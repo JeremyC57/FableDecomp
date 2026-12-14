@@ -1,0 +1,4 @@
+symbol	landed_source_or_registry	selection
+?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	00c34600	2
+?SetUserGain@CSoundEvent@@QAEXM@Z	00c20c80	2
+?Set2DPosition@CSoundEvent@@QAEXM@Z	00c20eb0	2

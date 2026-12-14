@@ -1,0 +1,12 @@
+action	old_symbol	new_symbol	target	witness	field
+RESPELL	?SetLength@CWideStringLengthView@@QAEXJ@Z	?SetLength@CWideString@@QAEXJ@Z	0099bc50	0099bc50	0099bc50
+REBIND	?MakeOwnCopyOfData@CWideStringLengthView@@QAEXXZ	?MakeOwnCopyOfData@CWideString@@IAEXXZ	0099b560	0099bc50	0099bca6
+REBIND	?Resize@CWideStringDataActions@@QAEXJG@Z	?resize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXIG@Z	0099cd60	0099bc50	0099bcb0
+REBIND	?Initialize@CWideStringDataActions@@QAEXJGABUCWideAllocator@@@Z	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@IGABV?$allocator@G@1@@Z	0099ca70	0099bc50	0099bcd5
+RESPELL	?resize@?$basic_string@GU?$char_traits@G@std@@U?$allocator@G@2@@std@@QAEXIG@Z	?resize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXIG@Z	0099cd60	0099cd60	0099cd60
+REBIND	?append@?$basic_string@GU?$char_traits@G@std@@U?$allocator@G@2@@std@@QAEAAV12@IG@Z	?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	0099cb00	0099cd60	0099cdb6
+REBIND	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	0099c550	0099cb00	0099cb8c
+RESPELL	??0CWideString@@QAE@ABVCCharString@@@Z	??0CWideString@@IAE@ABVCCharString@@@Z	0099b440	0099b440	0099b440
+REBIND	??0CWideBasicString@@QAE@IGABUCWideAllocator@@@Z	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@IGABV?$allocator@G@1@@Z	0099ca70	0099b440	0099b480
+REBIND	?g_CCharStringEmptyText@@3PADA	?NullChar@CCharString@@1DB	0129aaf4	0099b440	0099b4a0
+REBIND	??0CWideString@@AAE@ABVCCharString@@@Z	??0CWideString@@IAE@ABVCCharString@@@Z	0099b440	0099b6a0	0099b6a5

@@ -1,0 +1,3 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetEAX4ErrorCode@CEAXListener@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	_IsEqualGUID

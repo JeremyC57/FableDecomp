@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?LBP_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z	00656e8e	00656e8e
+RESPELL	?SubObj_dtor@@YIXPAUSubObj@@@Z	??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	00440c40	00656e8e

@@ -1,0 +1,16 @@
+source_condition	retail_primary_offset	FableWin_primary_offset	basis
+Initialised assertion	compiled out	+0054	FableWin checks the field and its assertion string names Initialised.
+RegionSeeds.empty()	+0097	+0243	FableWin calls the seed vector empty member. The retail comparison checks its begin and end pointers.
+nav_layer_init below layer count or zero	+010f,+0113	+02d3,+02d9	Both loops accept an in-range layer or the initial zero index for an empty input layer vector.
+nav_layer_init below input layer count	+01de	+0387	Both omit line initialisation and switchable input access for the synthetic layer of an empty input.
+c1 below switchable blockage count	+020e,+03af	+03ec	Both test the input blockage vector size. FableWin records c1 as signed long and the size comparison uses unsigned arithmetic.
+c1 below root grid size	+0444,+05c3	+0492	Both check the node vector size and permit an empty grid. The second c1 in the donor is also signed long.
+node type is blocked	+04cf,+04d7	+052a	The constructor writes ENavQuadTreeNodeType by reference. Its blocked enumerator is 2 in both donor type records.
+blocked replacement precondition	compiled out	+0545	The donor calls the node array subscript and GetBlockedNode before its first assertion.
+node type is navigable	+04f3,+04f6	+070b	The navigable enumerator is 1. The donor enters its cost query and constructs CNavNavigableLeafNode on this path.
+navigable replacement precondition	compiled out	+0726	The donor repeats the node array subscript and GetBlockedNode check before the cost query.
+remaining node type is non-leaf assertion	compiled out	+0973	The donor asserts the non-leaf enum value 0 when neither replacement applies.
+next cell begins a new row	+0579,+057b	+0af2,+0af7	Both test the signed remainder against zero. A new row resets X and advances Y.
+debug transition verification	no retail call	+0b79	FableWin calls VerifyTransitionPoints between SetUpRegions and the action point loop. The debug guard is inferred from this difference.
+action point iterator has not reached end	+0612,+0647	+0bf8	Both check the action point vector end. The donor names ap_it as the mutable vector iterator.
+action point is unreachable	+0621	+0c17	Both erase an unreachable position and otherwise advance the iterator.

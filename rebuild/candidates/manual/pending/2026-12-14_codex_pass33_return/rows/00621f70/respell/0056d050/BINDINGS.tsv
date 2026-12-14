@@ -1,0 +1,2 @@
+kind	field	before_symbol	after_symbol
+callee	0049c770	?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ

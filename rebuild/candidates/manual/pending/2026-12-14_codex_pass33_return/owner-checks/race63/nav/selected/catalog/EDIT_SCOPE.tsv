@@ -1,0 +1,42 @@
+kind	caller	target	old_name	new_name	basis
+self	00cbd510	00cbd510	??1CRecordSet_00cbd510@@UAE@XZ	??1CScriptBase@@UAE@XZ	respell/00cbd510/UNIT.tsv
+operand	00cbd510	00cbb200	??$_Destroy_range@USNamedCountedPair@@@@YIXPAUSNamedCountedPair@@0ABU?$allocator@USNamedCountedPair@@@@@Z	??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z	respell/00cbd510/UNIT.tsv
+operand	00cbd510	00cbb1b0	??$_Destroy_range@USConnectionPair@@@@YIXPAUSConnectionPair@@0ABU?$allocator@USConnectionPair@@@@@Z	??$__destroy_aux@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0ABU__false_type@0@@Z	respell/00cbd510/UNIT.tsv
+operand	00cbd510	00cbb090	?clear@CEventList@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ	respell/00cbd510/UNIT.tsv
+self	00d1cbd0	00d1cbd0	??_GCBase_00cbd510_Derived_00d1cbd0@@QAEPAXI@Z	??_GCQ_BountyHuntScript@NScript@@UAEPAXI@Z	respell/00cbd510/UNIT.tsv
+operand	00d1cbd0	00cdbc90	??1CMember_00cdbc90@@QAE@XZ	??1?$vector@UTeleportData@CQ_BountyHuntScript@NScript@@V?$allocator@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@@std@@QAE@XZ	respell/00cbd510/UNIT.tsv
+operand	00d1cbd0	00cd4470	??1CMember_00cd4470@@QAE@XZ	??1CTimer@@QAE@XZ	respell/00cbd510/UNIT.tsv
+operand	00d1cbd0	00cbd510	??1CBase_00cbd510@@QAE@XZ	??1CScriptBase@@UAE@XZ	respell/00cbd510/UNIT.tsv
+self	00d61c00	00d61c00		??_GCQ_GuildTrainingWillScript@NScript@@UAEPAXI@Z	respell/00cbd510/UNIT.tsv
+operand	00d61c00	00cbd510	?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	??1CScriptBase@@UAE@XZ	respell/00cbd510/UNIT.tsv
+self	00cbb090	00cbb090	?clear@CRetailList_CountedPointer@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ	respell/00cbd510/UNIT.tsv
+self	00cbb200	00cbb200	??$_Destroy_range@USNamedCountedPair@@@std@@YIXPAUSNamedCountedPair@@0ABU?$allocator@USNamedCountedPair@@@0@@Z	??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z	respell/00cbd510/UNIT.tsv
+operand	00d80c00	00cbd510	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	??1CScriptBase@@UAE@XZ	respell/00cbd510/UNIT.tsv
+self	00cd4470	00cd4470	?Dtor@CTimer@@QAEXXZ	??1CTimer@@QAE@XZ	respell/00cd4470/BINDINGS.tsv
+self	00cdebf0	00cdebf0		??_GCEntityScriptBase@@UAEPAXI@Z	exact copy in paired parent and farmer
+self	00cdd160	00cdd160		??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	exact copy in paired parent and farmer
+self	00ce1000	00ce1000		??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ	exact copy in paired parent and farmer
+self	00cdd250	00cdd250		??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	exact copy in paired parent and farmer
+self	00cdee00	00cdee00		?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	exact copy in paired parent and farmer
+self	00d99e40	00d99e40		??0CQ_HobbeToothContestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	exact copy in paired parent and farmer
+self	00d9e190	00d9e190		?Alloc@CQ_HobbeToothContestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	exact copy in paired parent and farmer
+self	00d9e1e0	00d9e1e0		??_GCQ_HobbeToothContestScript@NScript@@UAEPAXI@Z	exact copy in paired parent and farmer
+self	00d9c660	00d9c660		??_GCOrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z	exact copy in paired parent and farmer
+self	00cdedb0	00cdedb0		??0?$CCountedPointer@VCEntityScriptBase@@@@QAE@PAVCEntityScriptBase@@@Z	exact copy in paired parent and farmer
+self	00d9c560	00d9c560		?Alloc@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	exact copy in paired parent and farmer
+self	00d9c680	00d9c680		?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ	exact copy in paired parent and farmer
+self	007e74d0	007e74d0		??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	exact copy in paired parent and farmer
+self	006e7ab0	006e7ab0		??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	exact copy in paired parent and farmer
+self	006e7b80	006e7b80		??1CScriptGameResourceObjectMovieBase@@UAE@XZ	exact copy in paired parent and farmer
+self	00ddc500	00ddc500		?Alloc@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	owner-checks/race63/nav/selected/PRODUCTION.tsv
+self	00ddd430	00ddd430		?Main@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@EAEXXZ	owner-checks/race63/nav/selected/PRODUCTION.tsv
+self	00ddc5c0	00ddc5c0		??_GCPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@UAEPAXI@Z	owner-checks/race63/nav/selected/PRODUCTION.tsv
+self	00ddc5a0	00ddc5a0		?GetParentScript@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@UBEPAVCScriptBase@@XZ	owner-checks/race63/nav/selected/00ddc5a0
+self	00cdbf70	00cdbf70	??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	respell/00cdbf70
+self	00cdbfb0	00cdbfb0	??1CRetailTree_erase00cd344a@@QAE@XZ	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	respell/00cdbfb0
+self	00cdbeb0	00cdbeb0	??1CRetailTree_erase00cd344a@@QAE@XZ	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE@XZ	respell/00cdbeb0
+self	00cd27b4	00cd27b4	@FableDestVal_00cd27b4@4	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ	owner-checks/race63/nav/selected/cast-pair
+self	00cd2c1e	00cd2c1e		??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z	owner-checks/race63/nav/selected/cast-pair
+operand	00cd27b4	0099eae0	@FableBaseDtor_00cd27b4@4	??1CCharString@@QAE@XZ	coff 00cd27b4
+operand	00cdbeb0	00cd344a	?Erase@CRetailTree_erase00cd344a@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z	coff 00cdbeb0
+operand	00cd2c1e	00cd27b4	?AutoTinyScalarDestructor_00cd27b4@@YIXPAX@Z	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ	coff 00cd2c1e

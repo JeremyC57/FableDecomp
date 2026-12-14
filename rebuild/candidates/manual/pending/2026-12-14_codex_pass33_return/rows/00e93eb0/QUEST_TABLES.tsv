@@ -1,0 +1,11 @@
+table	address	slot	target	symbol	basis
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	012c2eec	0	00cdd250	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	registry
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	012c2eec	1	00cbd4b0	?RegisterMain@CScriptBase@@MAEXXZ	registry
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	012c2eec	2	00cbd4c0	?Main@CScriptBase@@MAEXXZ	registry
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	012c2eec	3	00cbd4d0	?Init@CScriptBase@@MAEXXZ	registry
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	012c2eec	4	00cbd4e0	?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z	registry
+??_7CV_HauntedHouseScript@NScript@@6B@	012ecb94	0	00e96e10	??_GCV_HauntedHouseScript@NScript@@UAEPAXI@Z	registry
+??_7CV_HauntedHouseScript@NScript@@6B@	012ecb94	1	00e93da0	?RegisterMain@CV_HauntedHouseScript@NScript@@UAEXXZ	registry
+??_7CV_HauntedHouseScript@NScript@@6B@	012ecb94	2	00e93eb0	?Main@CV_HauntedHouseScript@NScript@@UAEXXZ	entry
+??_7CV_HauntedHouseScript@NScript@@6B@	012ecb94	3	00e93d80	?Init@CV_HauntedHouseScript@NScript@@UAEXXZ	registry
+??_7CV_HauntedHouseScript@NScript@@6B@	012ecb94	4	00e93e60	?OnPersist@CV_HauntedHouseScript@NScript@@UAEXAAVCPersistContext@@@Z	registry

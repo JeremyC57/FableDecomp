@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+self	00493a40	00493a40	?Buynode@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	?_M_create_node@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@IAEPAU?$_List_node@PBVCMessageEvent@@@2@ABQBVCMessageEvent@@@Z

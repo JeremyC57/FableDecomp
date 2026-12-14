@@ -1,0 +1,170 @@
+offset	target	identity	object_symbol	landed_self
+0x14	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x23	0124efa8	LITERAL	??_C@_0M@CJFIGKEH@PC_UI_FRAME?$AA@	
+0x2b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x3e	005ee3b3	TREE	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ
+0x4d	00410de0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0x66	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x84	00593235	TREE	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ
+0x8f	00593235	TREE	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ
+0xc9	005bf482	TREE	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	
+0xf6	006869d0	TREE	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	
+0xfd	0042af3c	TREE	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+0x10f	005da240	TREE	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z	
+0x129	006869d0	TREE	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	
+0x130	005f81be	TREE	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	
+0x188	005947b6	TREE	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	
+0x1d7	012303f4	LITERAL	??_C@_0M@MIDDFJC@PC_SUB_LIST?$AA@	
+0x1df	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x1ec	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x1f6	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x1fd	012520dc	LITERAL	??_C@_0CL@DNBEBLDA@PC_EXPRESSIONS_ITEMS_CONTAINMENT@	
+0x205	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x212	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x21b	00429c15	TREE	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	
+0x223	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x238	012520bc	LITERAL	??_C@_0BO@MICOFILD@PC_POSITION_DUMMY_BOTTOM_LEFT?$AA@	
+0x240	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x24d	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x256	00429c15	TREE	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	
+0x25e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x2a2	0099f830	TREE	?GFIntToCharString@@YI?AVCCharString@@J@Z	
+0x2a8	0125209c	LITERAL	??_C@_0CA@EJADIEIM@PC_EXPRESSION_ITEM_CONTAINMENT_?$AA@	
+0x2b0	0099f690	TREE	??H@YI?AVCCharString@@PBDABV0@@Z	??H@YI?AVCCharString@@PBDABV0@@Z
+0x2b8	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x2c6	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z
+0x2dd	00bfea1a	TREE	??2@YAPAXI@Z	
+0x2e9	0042be50	TREE	??0CAction@NUISystem@@QAE@XZ	
+0x2f6	0042aa29	TREE	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	
+0x313	0053fde0	TREE	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	
+0x31a	00bfea1a	TREE	??2@YAPAXI@Z	
+0x32c	0122f844	TREE	??_7CActionParamULONG@NUISystem@@6B@	
+0x34a	0042b646	TREE	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	
+0x35f	00bfea1a	TREE	??2@YAPAXI@Z	
+0x36b	0042be50	TREE	??0CAction@NUISystem@@QAE@XZ	
+0x378	0042aa29	TREE	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	
+0x390	0053fde0	TREE	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	
+0x397	00bfea1a	TREE	??2@YAPAXI@Z	
+0x3a9	0122f844	TREE	??_7CActionParamULONG@NUISystem@@6B@	
+0x3c7	0042b646	TREE	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	
+0x3dc	00bfea1a	TREE	??2@YAPAXI@Z	
+0x3e8	0042be50	TREE	??0CAction@NUISystem@@QAE@XZ	
+0x3f5	0042aa29	TREE	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	
+0x411	0053fde0	TREE	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	
+0x418	00bfea1a	TREE	??2@YAPAXI@Z	
+0x42d	0122f844	TREE	??_7CActionParamULONG@NUISystem@@6B@	
+0x447	0042b646	TREE	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	
+0x46d	01250220	LITERAL	??_C@_0CE@IFGMKGAA@PC_EXPRESSION_ITEM_INSIDE_CONTAI@	
+0x475	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x482	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x48b	00429c15	TREE	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	
+0x493	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x4ae	01250244	LITERAL	??_C@_0DE@OPEMBCFE@PC_EXPRESSION_ITEM_ASSIGNMENT_IC@	
+0x4b6	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x4c3	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x4cc	00429c15	TREE	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	
+0x4d4	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x4e3	012501f4	LITERAL	??_C@_0CK@FINBLHMB@PC_EXPRESSION_ITEM_ASSIGNMENT_IC@	
+0x4eb	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x517	00581fa4	TREE	?GetQuickAccessItemGraphicIndex@CTCInventory@@QBEJJ@Z	?GetQuickAccessItemGraphicIndex@CTCInventory@@QAEJJ@Z
+0x52b	00bfea1a	TREE	??2@YAPAXI@Z	
+0x537	0042be50	TREE	??0CAction@NUISystem@@QAE@XZ	
+0x544	0042aa29	TREE	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	
+0x560	0053fde0	TREE	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	
+0x567	00bfea1a	TREE	??2@YAPAXI@Z	
+0x579	0122f844	TREE	??_7CActionParamULONG@NUISystem@@6B@	
+0x593	0042b646	TREE	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	
+0x5a9	00bfea1a	TREE	??2@YAPAXI@Z	
+0x5b5	0042be50	TREE	??0CAction@NUISystem@@QAE@XZ	
+0x5c2	0042aa29	TREE	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	
+0x5e6	0053fde0	TREE	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	
+0x5ed	00bfea1a	TREE	??2@YAPAXI@Z	
+0x5ff	0122f844	TREE	??_7CActionParamULONG@NUISystem@@6B@	
+0x61d	0042b646	TREE	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	
+0x632	00bfea1a	TREE	??2@YAPAXI@Z	
+0x63e	0042be50	TREE	??0CAction@NUISystem@@QAE@XZ	
+0x64b	0042aa29	TREE	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	
+0x65b	00bfea1a	TREE	??2@YAPAXI@Z	
+0x679	012366f4	TREE	??_7CActionParamSLONG@NUISystem@@6B@	
+0x693	0042b646	TREE	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	
+0x69a	00bfea1a	TREE	??2@YAPAXI@Z	
+0x6ac	012366f4	TREE	??_7CActionParamSLONG@NUISystem@@6B@	
+0x6c6	0042b646	TREE	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	
+0x6d5	0053fdb0	TREE	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@@Z	
+0x6fa	00429160	TREE	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	
+0x702	00429160	TREE	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	
+0x70a	00429160	TREE	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	
+0x712	004291de	TREE	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	
+0x71a	00429160	TREE	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	
+0x722	00429160	TREE	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	
+0x72a	00429160	TREE	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	
+0x735	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x760	01256c68	LITERAL	??_C@_0BF@FGNLHEGB@PC_TITLE_EXPRESSIONS?$AA@	
+0x768	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x775	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x77e	00429c15	TREE	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	
+0x786	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x790	013b8c60	UNPROVED	?TITLE_NAME@?A0x31a624e8@@3VCCharString@@A	
+0x7cb	00686d60	TREE	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	
+0x7d9	0099aed0	TREE	??0CWideString@@QAE@XZ	
+0x7df	01256dd8	LITERAL	??_C@_0BF@ODIKBJCN@TEXT_GUI_MENU_SOCIAL?$AA@	
+0x7e7	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x7f7	009c95e0	TREE	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z
+0x800	0099b7d0	TREE	??4CWideString@@QAEABV0@ABV0@@Z	??4CWideString@@QAEABV0@ABV0@@Z
+0x808	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x810	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x816	01256da8	LITERAL	??_C@_0CN@OHBHJDKN@TEXT_GUI_MENUGUIDE_SKILLS_EXPRES@	
+0x81e	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x824	01256f3c	LITERAL	??_C@_0BI@NFCECPA@PC_RING_PIC_EXPR_SOCIAL?$AA@	
+0x82c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x848	005f45b5	UNPROVED	?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	
+0x850	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x858	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x85e	01253cf0	LITERAL	??_C@_0BF@BDAABHNC@TEXT_GUI_MENU_RENOWN?$AA@	
+0x866	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x876	009c95e0	TREE	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z
+0x87f	0099b7d0	TREE	??4CWideString@@QAEABV0@ABV0@@Z	??4CWideString@@QAEABV0@ABV0@@Z
+0x887	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x88f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x895	01256d60	LITERAL	??_C@_0CN@BHJNJNFC@TEXT_GUI_MENUGUIDE_SKILLS_EXPRES@	
+0x89d	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x8a3	01256f24	LITERAL	??_C@_0BI@PNNIEMAP@PC_RING_PIC_EXPR_RENOWN?$AA@	
+0x8ab	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x8c7	005f45b5	UNPROVED	?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	
+0x8cf	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x8d7	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x8dd	01256d30	LITERAL	??_C@_0BI@LJPOBHAD@TEXT_GUI_MENU_ALIGNMENT?$AA@	
+0x8e5	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x8f5	009c95e0	TREE	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z
+0x8fe	0099b7d0	TREE	??4CWideString@@QAEABV0@ABV0@@Z	??4CWideString@@QAEABV0@ABV0@@Z
+0x906	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x90e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x914	01256d00	LITERAL	??_C@_0DA@BHBJJDLP@TEXT_GUI_MENUGUIDE_SKILLS_EXPRES@	
+0x91c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x922	01256f08	LITERAL	??_C@_0BL@ONOIGPPH@PC_RING_PIC_EXPR_ALIGNMENT?$AA@	
+0x92a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x946	005f45b5	UNPROVED	?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	
+0x94e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x956	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x95c	01256ccc	LITERAL	??_C@_0BG@BODDFJJM@TEXT_GUI_MENU_STEALTH?$AA@	
+0x964	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x974	009c95e0	TREE	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z
+0x97d	0099b7d0	TREE	??4CWideString@@QAEABV0@ABV0@@Z	??4CWideString@@QAEABV0@ABV0@@Z
+0x985	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x98d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x993	01256c9c	LITERAL	??_C@_0CO@PDIPEHDG@TEXT_GUI_MENUGUIDE_SKILLS_EXPRES@	
+0x99b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x9a1	01256eec	LITERAL	??_C@_0BJ@OGLPCPKO@PC_RING_PIC_EXPR_STEALTH?$AA@	
+0x9a9	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x9c5	005f45b5	UNPROVED	?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	
+0x9cd	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x9d5	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x9dd	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x9e5	004291de	TREE	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	
+0x9ed	004291de	TREE	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	
+0x9f5	004291de	TREE	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	
+0xa02	00bfea14	TREE	_free	
+0xa10	00bfea14	TREE	_free	
+0xa1e	00bfea14	TREE	_free	
+0xa2c	00bfea14	TREE	_free	
+0xa3a	00bfea14	TREE	_free	

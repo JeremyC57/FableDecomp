@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Save@CUserProfileManager@@QAEXXZ	?Save@CUserProfileManager@@QAEXXZ	0040a740	0040a740
+RESPELL	??1CBaseClassNonCopyable@@MAE@XZ	??1CAFile@@UAE@XZ	0099a300	0040a740

@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?_M_insert_dispatch@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@@2@U?$_List_const_iterator@VC2DLineF@@@2@1ABU__false_type@2@@Z	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z	005152c0	00a830a0

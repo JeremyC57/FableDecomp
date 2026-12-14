@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Main@CGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	?Main@CGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	00da7d30	00da7d30
+RESPELL	??_7CSpawnedFunc1@@6B@	??_7?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@6B@	012d771c	00da7d30
+RESPELL	?Add@CQ_MinionClifftopChaseScript@NScript@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00da7d30

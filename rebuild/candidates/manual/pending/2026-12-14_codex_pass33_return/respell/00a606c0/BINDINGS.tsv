@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetObjectTransform@CEngineInternalPrimitive2DStaticMesh@@QBE?AUCTransform2D@@XZ	??$__default_constructed_aux@UCEntry@CChecksumCacheFile@@@std@@YI?AUCEntry@CChecksumCacheFile@@PAU12@ABU__false_type@0@@Z	00a606c0	00a606c0
+RESPELL	??0CTransform2D@@QAE@XZ	??0CDateAndTime@@QAE@XZ	009e9ab0	00a606c0

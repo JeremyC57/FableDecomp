@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??1CRecordSet_00cbd510@@UAE@XZ	??1CScriptBase@@UAE@XZ	00cbd510	00cbd510
+RESPELL	??$_Destroy_range@USNamedCountedPair@@@@YIXPAUSNamedCountedPair@@0ABU?$allocator@USNamedCountedPair@@@@@Z	??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z	00cbb200	00cbd510
+RESPELL	??$_Destroy_range@USConnectionPair@@@@YIXPAUSConnectionPair@@0ABU?$allocator@USConnectionPair@@@@@Z	??$__destroy_aux@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0ABU__false_type@0@@Z	00cbb1b0	00cbd510
+RESPELL	?clear@CEventList@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ	00cbb090	00cbd510

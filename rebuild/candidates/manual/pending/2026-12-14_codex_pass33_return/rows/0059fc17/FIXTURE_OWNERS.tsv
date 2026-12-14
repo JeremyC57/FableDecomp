@@ -1,0 +1,8 @@
+symbol	landed_source_or_registry	selection
+?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	005d9a10	2
+?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	005d9aa0	2
+?GetTattoos@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@@Z	0071dd50	2
+?HasAPermanentTattooCoveringArea@CTCHeroMorph@@QBEJXZ	0071c2d0	2
+?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	006869d0	2
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	2
+??1CCharString@@QAE@XZ	0099eae0	2

@@ -1,0 +1,17 @@
+offset	target	identity	object_symbol	landed_self
+0x16	00410de0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0x2f	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x53	0076ea60	UNPROVED	?GetAllTrailsLastWeaponTrailPoints@CTCWeaponTrail@@QBEXAAV?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@@Z	?GetAllTrailsLastWeaponTrailPoints@CTCWeaponTrail@@QBEXAAVCPointPairVectorVector@@@Z
+0x77	007896af	UNPROVED	??$transform@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@2@VCGetThingFromIntelligentPointer@?A0x1cf7a899@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0V10@VCGetThingFromIntelligentPointer@?A0x1cf7a899@@@Z	
+0x92	007896e6	UNPROVED	??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0x1cf7a899@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0x1cf7a899@@@Z	
+0xdb	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0xe4	00bfea70	TREE	__ftol2	
+0xef	00bfea70	TREE	__ftol2	
+0xf9	00686a70	TREE	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	
+0x10f	00bfea70	TREE	__ftol2	
+0x11c	00434740	TREE	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
+0x124	0078971d	UNPROVED	??$GetAllThingsInRoughArea@VCThingGameObject@@V?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0x1cf7a899@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0x1cf7a899@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@AAV?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z	?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z
+0x174	00788617	UNPROVED	?ProcessPossibleStrike@CTCMeleeTrap@@AAEXMMABU?$pair@VC3DVector@@V1@@std@@0AAVCThing@@@Z	
+0x1b0	00bfea14	TREE	_free	
+0x1be	00bfea14	TREE	_free	
+0x1c7	007898cc	UNPROVED	??1?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z

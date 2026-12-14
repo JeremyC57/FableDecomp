@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite_Methods@@QBE?AVCEngineFadeDistance@@XZ	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ	00baa460	00baa460

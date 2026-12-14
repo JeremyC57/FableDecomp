@@ -1,0 +1,2 @@
+target	old	new	evidence
+00550890	?C3DAnimationState_FindFirstAnimation@@YIPAXPAX@Z	?FindFirstAnimation@C3DAnimationState@@UBEABV1@XZ	Native virtual slot in both 01249f50 and 01265128; see PDB_PASS33.tsv.

@@ -1,0 +1,17 @@
+symbol	landed_source_or_registry	selection
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	2
+??0CCharString@@QAE@ABV0@@Z	0099ec30	2
+??1CCharString@@QAE@XZ	0099eae0	2
+?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ	00621a20	2
+?IsQuestCardAvailable@CTCInventoryQuests@@QBE_NABVCTCQuestCard@@@Z	0061a260	2
+?ResetCamera@CGameCameraManager@@QAEXXZ	0069a990	2
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	2
+??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	0056d050	2
+?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	2
+?RemoveQuestCard@CTCHeroCentre@@QAEXPAVCThing@@@Z	0077d400	2
+?ActivateQuestCard@CQuestManager@@QAE_NPAVCThing@@_N@Z	004b4aa0	2
+?ActivateFeatCard@CQuestManager@@QAE_NPAVCThing@@@Z	004b1590	2
+?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z	0077dbc0	2
+?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ	005bc4c4	2
+?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z	0042a34e	2
+??1?$CCountedPointer@VCQuestManager@@@@QAE@XZ	004b8d30	2

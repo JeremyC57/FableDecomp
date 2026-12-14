@@ -1,0 +1,7 @@
+kind	target	old_name	new_name
+self	0070e520	?UpdateCachedAnims@CAnimateThing@@QAEXXZ	?UpdateCachedAnims@CAnimateThing@@ABEXXZ
+operand	013b86c9	?g_ValidateAnimationStates@@3_NA	?EnableAnimationLoadingStallReductionTechnique@NGlobalConsole@@3_NA
+operand	0070c770	?ValidateAnimationStates@CMeshDataBankAnimationAccess@@QAI_NPBVC3DAnimationBlendState@@@Z	?IsAnimStateBlendValid@?A0xca9f597d@@YI_NABVCMeshDataBank@@ABVC3DAnimationBlendState@@@Z
+operand	0070c770	?ValidateAnimationStates@CMeshDataBankAnimationAccess@@QAI_NPBVC3DAnimationBlendState@@@Z	?IsAnimStateBlendValid@?A0xca9f597d@@YI_NABVCMeshDataBank@@ABVC3DAnimationBlendState@@@Z
+operand	0070c770	?ValidateAnimationStates@CMeshDataBankAnimationAccess@@QAI_NPBVC3DAnimationBlendState@@@Z	?IsAnimStateBlendValid@?A0xca9f597d@@YI_NABVCMeshDataBank@@ABVC3DAnimationBlendState@@@Z
+operand	0070c770	?ValidateAnimationStates@CMeshDataBankAnimationAccess@@QAI_NPBVC3DAnimationBlendState@@@Z	?IsAnimStateBlendValid@?A0xca9f597d@@YI_NABVCMeshDataBank@@ABVC3DAnimationBlendState@@@Z

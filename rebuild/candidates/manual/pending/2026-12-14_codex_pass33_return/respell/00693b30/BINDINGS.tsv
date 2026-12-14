@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	00693b30	00693b30
+RESPELL	??_7CIntelligentPointer_CThingCreatureBase@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	0123e7d8	00693b30
+RESPELL	??_7CIntelligentPointer_CThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	00693b30
+RESPELL	?g_NextCreatureActionID@@3JA	?StaticCurrentActionID@CCreatureActionBase@@0JA	013ba8b4	00693b30

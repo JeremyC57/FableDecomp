@@ -1,0 +1,7 @@
+target	old_symbol	new_symbol	role
+00c26de0	?EquipItem@CItemManager_00c26de0@@QAEXPAUCItem_00c26de0@@@Z	?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z	self
+01213328	__ehhandler$?EquipItem@CItemManager_00c26de0@@QAEXPAUCItem_00c26de0@@@Z	__ehhandler$?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z	operand
+00c26090	?Equip@CItem_00c26de0@@QAEJPAUCOwner_00c26de0@@J@Z	?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z	operand
+00c11950	?UpdateAllThemeElements@COwner_00c26de0@@QAEXPAUCNode_00c26de0@@@Z	?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z	operand
+00c26390	?Detach@CItem_00c26de0@@QAEXPAUCOwner_00c26de0@@@Z	?Release@CStreamBuffer@@QAEXPAUCSoundEventManager@@@Z	operand
+00c26400	??1CItem_00c26de0@@QAE@XZ	??1CStreamBuffer@@QAE@XZ	operand

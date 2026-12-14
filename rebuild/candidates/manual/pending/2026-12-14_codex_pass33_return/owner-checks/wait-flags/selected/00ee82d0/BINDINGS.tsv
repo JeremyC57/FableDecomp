@@ -1,0 +1,13 @@
+action	old_symbol	new_symbol	target	witness
+SELF		?Main@CCS_OakValeRevisitedScript@NScript@@UAEXXZ	00ee82d0	00ee82d0
+KEEP	?PostAddScriptedEntities@CScriptBase@@QAEXXZ	?PostAddScriptedEntities@CScriptBase@@QAEXXZ	00cb8930	00ee82d0+0xe
+KEEP	??_C@_06HLGPEMKM@OakBay?$AA@	??_C@_06HLGPEMKM@OakBay?$AA@	012d31e4	00ee82d0+0x20
+KEEP	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00ee82d0+0x29
+KEEP	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	0099eae0	00ee82d0+0x47
+KEEP	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00ee82d0+0x5b
+KEEP	??_C@_06HLGPEMKM@OakBay?$AA@	??_C@_06HLGPEMKM@OakBay?$AA@	012d31e4	00ee82d0+0x66
+KEEP	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00ee82d0+0x6f
+KEEP	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	0099eae0	00ee82d0+0x8d
+KEEP	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00ee82d0+0x98
+KEEP	?AddLogbookStoryEntry@@YIXJ@Z	?AddLogbookStoryEntry@@YIXJ@Z	00cbe87f	00ee82d0+0xa6
+KEEP	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	00ee8390	00ee82d0+0xad

@@ -1,0 +1,5 @@
+address	length	fields	selection	sha256	symbol
+006e5360	33	1	2	3b06ce31d9ca9e43d6ce65f8acc52fc3f28d8ecbf3f2543509717acfbeb9bb03	??$_Destroy@PAVCLipSyncPhoneme@@@std@@YIXPAVCLipSyncPhoneme@@0@Z
+006e54d0	49	2	2	3277e40ff337ea25ada5fa3f2eb9a2b3c63374a22ea3bf41cd8f8ec8f6b9a0c0	??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ
+00a43e80	69	3	2	2a7abfa7653aa736806abf66c741722e809078630ecd1591283947b77a340bf8	??_GCLipSyncFrameData@@QAEPAXI@Z
+00a43ee0	49	2	2	0662f3fcbd4d432e1fa5fa0169b5041c878f480e554280bbf07d7e56a4938e5d	??$_Destroy@VCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@@Z

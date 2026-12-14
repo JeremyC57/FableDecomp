@@ -1,0 +1,40 @@
+offset	target	identity	object_symbol	landed_self
+0x36	00448300	TREE	??$__copy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	?Move_CountedPointer_00448300@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z
+0x47	00448860	TREE	??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0ABU__false_type@0@@Z
+0x6f	00448300	TREE	??$__copy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	?Move_CountedPointer_00448300@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z
+0x80	00448860	TREE	??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0ABU__false_type@0@@Z
+0xa8	00448300	TREE	??$__copy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	?Move_CountedPointer_00448300@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z
+0xb9	00448860	TREE	??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0ABU__false_type@0@@Z
+0xdd	004487c0	UNPROVED	??$__copy@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@PAU12@H@std@@YIPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	
+0xee	004488b0	TREE	??$__destroy_aux@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0ABU__false_type@0@@Z	
+0xfe	0044c6b0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	?Get@CGameDefinitionManager@@SIAAV1@XZ
+0x10b	004481d0	UNPROVED	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCControlsDef@@@@@Z	?GetDef_004481d0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+0x14f	00415fbc	TREE	?PeekDefinitionManager@CMainGameComponent@@QBEABVCGameDefinitionManager@@XZ	
+0x165	0040d2a0	TREE	?Get@CUserProfileManager@@SIAAV1@XZ	
+0x16c	004088e0	UNPROVED	?GetAssignedInputsPassive@CUserProfileManager@@QAEABV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@XZ	?CUserProfileManager_GetAssignedInputsPassive@@YIPAUVec@@PAVCUserProfileManager@@@Z
+0x1f5	00bfea1a	TREE	??2@YAPAXI@Z	
+0x206	01231814	UNPROVED	??_7CInputTypeMouseMovementEvent@@6B@	
+0x217	00bfea1a	TREE	??2@YAPAXI@Z	
+0x228	01231838	UNPROVED	??_7CInputTypeMouseWheelMovementEvent@@6B@	
+0x239	00bfea1a	TREE	??2@YAPAXI@Z	
+0x24a	0123185c	UNPROVED	??_7CInputTypeMouseWheelMovementUpEvent@@6B@	
+0x25b	00bfea1a	TREE	??2@YAPAXI@Z	
+0x26c	01231880	UNPROVED	??_7CInputTypeMouseWheelMovementDownEvent@@6B@	
+0x278	00bfea1a	TREE	??2@YAPAXI@Z	
+0x294	00447a40	UNPROVED	??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z	?OnEngineSurveyLMBHeld@@YIPAUObj@@PAU1@PAX1PAUPayload@@@Z
+0x2a0	00bfea1a	TREE	??2@YAPAXI@Z	
+0x2b1	012318a4	UNPROVED	??_7CInputTypeKeyboardKeyEvent@@6B@	
+0x2d4	00bfea1a	TREE	??2@YAPAXI@Z	
+0x2e1	012317cc	UNPROVED	??_7CInputTypeXboxPadLeftStickEvent@@6B@	
+0x2ef	00bfea1a	TREE	??2@YAPAXI@Z	
+0x2fc	012317f0	UNPROVED	??_7CInputTypeXboxPadRightStickEvent@@6B@	
+0x305	00bfea1a	TREE	??2@YAPAXI@Z	
+0x316	012317a8	UNPROVED	??_7CInputTypeXboxPadButtonEvent@@6B@	
+0x327	00447d90	TREE	?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z	?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z
+0x34d	00449320	UNPROVED	?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z	
+0x365	00449320	UNPROVED	?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z	
+0x37d	00449320	UNPROVED	?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z	
+0x3cb	00449130	TREE	?_M_insert_overflow@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z
+0x3e4	00bfe9bc	TREE	??3@YAXPAX@Z	
+0x409	00bfe9bc	TREE	??3@YAXPAX@Z	
+0x462	004495d0	UNPROVED	??$sort@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z	?Sort_SElement12_004495d0@@YIXPAUSElement12@@0USCompare@@@Z

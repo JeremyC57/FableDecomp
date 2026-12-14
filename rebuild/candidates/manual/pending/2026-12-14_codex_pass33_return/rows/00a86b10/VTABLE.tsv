@@ -1,0 +1,11 @@
+table	slot	target	proposed	landed
+0129de70	0	00bfea08	__purecall	
+0129de70	1	00bfea08	__purecall	
+0129de70	2	00bfea08	__purecall	
+0129de70	3	00a85f90	??_ECIPhysicsFacesSegmentBase@@UAEPAXI@Z	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z
+0129de70	4	00bfea08	__purecall	
+0129dea4	0	00a87110	?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ	?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ
+0129dea4	1	00a86100	?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ	?CPhysicsFacesSegmentLeaf_Sizeof@@YIHPAUS@@@Z
+0129dea4	2	00a860f0	?GetNoFaces@CPhysicsFacesSegmentLeaf@@MBEJXZ	?GetNoFaces@CPhysicsFacesSegmentLeaf@@MBEJXZ
+0129dea4	3	00a87120	??_ECPhysicsFacesSegmentLeaf@@MAEPAXI@Z	?CPhysicsFacesSegmentLeaf_scalar_deleting_destructor@@YIPAXPAUCPhysicsFacesSegmentLeaf@@HI@Z
+0129dea4	4	00a86e20	?GetPossibleCollisionSet@CPhysicsFacesSegmentLeaf@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z	?GetPossibleCollisionSet@CPhysicsFacesSegmentLeaf@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z

@@ -1,0 +1,56 @@
+offset	target	identity	object_symbol	landed_self
+0x30	00410de0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0x48	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x60	004c2dd0	TREE	??0C3DAnimationBlendState@@QAE@XZ	??0C3DAnimationBlendState@@QAE@XZ
+0x75	0070b460	TREE	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	?DrawGetEnvironment@@YIHPBE@Z
+0x7c	0070e650	TREE	?GetInterpolatedMeshAnim@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@M@Z	?GetInterpolatedMeshAnim@CAnimateThing@@QAEXPAVC3DAnimationBlendState@@M@Z
+0x85	01230018	LITERAL	??_C@_0BD@HLIOEIDB@UI_MISC_THINGS_DEF?$AA@	
+0x90	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x9b	0044c6b0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	?Get@CGameDefinitionManager@@SIAAV1@XZ
+0xa2	009ad390	TREE	?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z	
+0xac	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0xb6	0044c6b0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	?Get@CGameDefinitionManager@@SIAAV1@XZ
+0xbd	0042b312	TREE	??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z	
+0xdc	0052e580	TREE	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	
+0xe5	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0xec	0041cf47	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	
+0x104	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x10b	0041cf47	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	
+0x119	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x120	0041cf47	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	
+0x1e6	0122dee0	UNPROVED	__real@bf800000	
+0x1fe	00487050	TREE	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
+0x20b	005508d0	TREE	??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z	??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z
+0x22a	00410de0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0x243	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x26f	00410de0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0x288	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x2a4	00786870	UNPROVED	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	?GetPSkeletalMorph@CTCSkeletalMorph@@QAE?AUCCountedPointer_CSkeletalMorph@@XZ
+0x2ad	005ba124	UNPROVED	??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z	
+0x2b9	00a3c350	UNPROVED	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABUCCountedPointer@@@Z
+0x2c1	005ba0cc	UNPROVED	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	
+0x2c9	005ba0f8	UNPROVED	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	
+0x2d1	004ad460	TREE	??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ
+0x2e5	00410de0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0x2fe	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x31d	00706860	TREE	?GetHiddenMaterialNames@CTCHeroAttachableAppearanceModifiers@@QBE_NAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	
+0x32d	00410de0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0x346	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x388	00707b10	UNPROVED	?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@@Z	
+0x3a9	005ba765	UNPROVED	??$find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@@Z	_FableUmove_005ba765@4
+0x3ba	005ba778	UNPROVED	??$find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@@Z	_FableUmove_005ba778@4
+0x3c7	004292c0	TREE	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0x3d5	005bbaf9	UNPROVED	?erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@@Z	
+0x3dd	004292c0	TREE	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0x449	005bc1b0	UNPROVED	??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	
+0x46e	005bbfd6	UNPROVED	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z
+0x486	005bc216	TREE	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ
+0x509	005bc1b0	UNPROVED	??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	
+0x52b	005bbfd6	UNPROVED	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z
+0x540	005bc216	TREE	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ
+0x566	005bc2d7	UNPROVED	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+0x574	00bfea14	TREE	_free	
+0x57d	004ac8f0	TREE	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ
+0x585	005bc0d3	TREE	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ	
+0x58d	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+0x5a1	004c2df0	TREE	??1C3DAnimationBlendState@@UAE@XZ	

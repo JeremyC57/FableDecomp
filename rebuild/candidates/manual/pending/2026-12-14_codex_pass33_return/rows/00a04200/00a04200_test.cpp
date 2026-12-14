@@ -1,0 +1,38 @@
+#define FABLE_TEST_LINK_SUBJECT
+// Compile the anonymous member in the test translation unit exactly once.
+#include "00a04200.cpp"
+#include <stdio.h>
+#include <math.h>
+#include <float.h>
+#include <stdlib.h>
+#include <string.h>
+extern const float DELTA_NOTIONAL_ZERO=0.0001f;
+static unsigned cases,small,clampX,clampY;
+static double limit(double n) { return n < -1 ? -1 : n > 1 ? 1 : n; }
+static void require(bool ok) { if(!ok) { fprintf(stderr,"case %u failed\n",cases);exit(1); } }
+static C2DVector call(float x,float y) {
+    return TransformControllerInputFromRadiallyToRectangularlyLimited(C2DVector(x,y));
+}
+static void check(float x,float y) {
+    C2DVector actual=call(x,y);
+    ++cases;
+    double r2=double(x)*x+double(y)*y;
+    if(sqrt(r2)<DELTA_NOTIONAL_ZERO) {++small;require(!memcmp(&x,&actual.X,4) && !memcmp(&y,&actual.Y,4));return;}
+    double sin2=2.0*x*y/r2;
+    double expansion=1.0+(sqrt(2.0)-1.0)*sin2*sin2;
+    double horizontal=x*expansion,vertical=y*expansion;
+    if(fabs(horizontal)>1) ++clampX;
+    if(fabs(vertical)>1) ++clampY;
+    require(fabs(actual.X-limit(horizontal))<.00045 && fabs(actual.Y-limit(vertical))<.00045);
+}
+int main() {
+    for(int x=-96;x<=96;++x)
+        for(int y=-96;y<=96;++y) check(x/64.0f,y/64.0f);
+    float values[]={-0.000101f,-0.0001f,-0.000099f,-0.0f,0.0f,0.000099f,0.0001f,0.000101f};
+    for(unsigned i=0;i<8;++i) for(unsigned j=0;j<8;++j)check(values[i],values[j]);
+    unsigned nanBits=0x7fc00123;float n;memcpy(&n,&nanBits,4);
+    C2DVector unordered=call(n,.5f);require(_isnan(unordered.X) && _isnan(unordered.Y));
+    require(small && clampX && clampY);
+    printf("%u samples, %u below the radial cutoff, %u X limits, %u Y limits, one unordered input\n",cases,small,clampX,clampY);
+    puts("00a04200_TEST PASS");return 0;
+}

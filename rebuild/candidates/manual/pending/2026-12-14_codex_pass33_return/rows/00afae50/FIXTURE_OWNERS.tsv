@@ -1,0 +1,7 @@
+symbol	landed_source_or_registry	selection
+?GetTickRate@NParticleEngine@@YIJXZ	00aea9f0	2
+?GetGraphicBank@NParticleEngine@@YIABVCGraphicDataBank@@XZ	00aeaaa0	2
+?GetSystemTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z	00af2250	2
+?AddToBounds@C3DBoundingSphere@@QAEXABVC3DVector@@M@Z	00addd80	2
+?fabs@@YAMM@Z	00415a10	2
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	0041c780	2

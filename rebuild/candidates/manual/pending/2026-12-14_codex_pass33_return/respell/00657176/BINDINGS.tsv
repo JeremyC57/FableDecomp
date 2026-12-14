@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CCountedPointer_00657022@@QAE@PAX@Z	??0?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@Z	00657176	00657176
+RESPELL	?Destroy_00657022@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	00657022	00657176

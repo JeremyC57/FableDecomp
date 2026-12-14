@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	00668d90	00860130

@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	-	?FindFormatInfoIndexFromD3DFormat@CPixelFormat@@SIJW4_D3DFORMAT@@@Z	009e3620	009be420
+REMOVE	?g_formatCursor@@3PAHA	-	0129ba48	009e3620
+KEEP	-	?GD3DFormats@@3QBVCD3DFormatInfo@@B	0129ba40	009e3640

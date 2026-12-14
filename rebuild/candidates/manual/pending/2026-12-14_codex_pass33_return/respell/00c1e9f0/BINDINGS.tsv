@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ	?GetStreamBlockPadding@CSample@@QAEJXZ	00c1e9f0	00c1e9f0

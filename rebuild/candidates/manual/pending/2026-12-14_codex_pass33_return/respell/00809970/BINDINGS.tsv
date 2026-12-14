@@ -1,0 +1,3 @@
+offset	target	symbol	kind	addend
+0x15	00806ae0	??0CTargetPoint@NPlayerTargeting@@QAE@ABV01@@Z	20	0
+0x33	008092d0	?_M_insert_overflow@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@IAEXPAVCTargetPoint@NPlayerTargeting@@ABV34@ABU__false_type@2@I_N@Z	20	0

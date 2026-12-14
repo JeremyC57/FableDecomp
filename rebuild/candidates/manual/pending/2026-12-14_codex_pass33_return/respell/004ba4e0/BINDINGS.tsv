@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@U?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ba4e0	004ba4e0

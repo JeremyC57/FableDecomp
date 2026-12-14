@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?ForceDisableFollow@CQR_EscortTraderScript@@QAEXABVCScriptThing@@@Z	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	00e24090	00e24090

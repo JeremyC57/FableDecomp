@@ -1,0 +1,20 @@
+action	caller	base	old_symbol	new_symbol
+self	00a269c0	00a269c0	?GetAnimationStats@C3DAnimationInfo@@QAE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ	?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ
+self	006f91e0	006f91e0	?GetEmbeddedEventNames@CAnimationEventQuery_006f91e0@@QAEXJPAX@Z	?GetEmbeddedEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+self	006f9b50	006f9b50	?GetExtraEvents@CManager@NAnimationEvents@@QBEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	?GetExtraEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+self	006f9bb0	006f9bb0	?Render@CRenderHelper_006f9bb0@@QAEXPAX0@Z	?GetEvents@CManager@NAnimationEvents@@UBEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+self	009fc440	009fc440	?OnKill@@YIXPAUS@@@Z	?RemoveFromResourceList@CResource@@QAEXXZ
+self	00a24870	00a24870	?ConvertToMeshStats@C3DMeshLODInfo_Methods@@QAEXXZ	?ConvertToMeshStats@C3DMeshLODInfo@@AAEXXZ
+self	00a249a0	00a249a0		?RemoveLOD@C3DMeshInfo@@ABEXK_N@Z
+operand	006f91e0	00a269c0	?GetAnimationStats@C3DAnimationInfo@@QAE?AUCCountedPointer_C3DAnimationStats@@XZ	?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ
+operand	006f91e0	00a50bf0	?GetEmbeddedEventNames_00a50bf0@C3DAnimationStats@@QBEXPAX@Z	?GetAllEvents@C3DAnimationStats@@QBEXAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+operand	006f9bb0	006f91e0	?FirstPass@CRenderHelper_006f9bb0@@QAEXPAX0@Z	?GetEmbeddedEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+operand	006f9bb0	006f9b50	?SecondPass@CRenderHelper_006f9bb0@@QAEXPAX0@Z	?GetExtraEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+operand	009fc440	009fc020	?M@P@@QAEXPAUS@@@Z	?RemoveResource@CResourceList@@QAEXAAVCResource@@@Z
+operand	009ff6b0	009fc440	?CompleteLoad@CFrameData_009ff6b0@@QAEXXZ	?RemoveFromResourceList@CResource@@QAEXXZ
+operand	009ff6b0	009ff220	?UploadFrame@CFrameData_009ff6b0@@QAE_NJ@Z	?UploadFrame@CFrameData@CGraphicInfoFrame@@QAE_N_N@Z
+operand	00a249a0	00a24870	?ConvertToMeshStats@C3DMeshLODInfo@@QAEXXZ	?ConvertToMeshStats@C3DMeshLODInfo@@AAEXXZ
+operand	009ff710	009fc440	?CompleteLoad@CFrameData@@QAEXXZ	?RemoveFromResourceList@CResource@@QAEXXZ
+operand	009ff710	009ff220	?UploadFrame@CFrameData@@QAE_N_N@Z	?UploadFrame@CFrameData@CGraphicInfoFrame@@QAE_N_N@Z
+operand	00a269c0	00a24d70	?BuildSharedAnimation@CAnimationData@@QAEXXZ	?BuildSharedAnimation@CAnimationData@C3DAnimationInfo@@QAEXXZ
+operand	00a24870	009fc440	?RemoveFromList@C3DMeshLODInfo_Methods@@QAEXXZ	?RemoveFromResourceList@CResource@@QAEXXZ

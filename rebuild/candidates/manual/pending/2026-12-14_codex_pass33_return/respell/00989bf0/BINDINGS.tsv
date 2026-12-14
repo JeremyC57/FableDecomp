@@ -1,0 +1,9 @@
+kind	field	target	old_symbol	new_symbol
+self	00989bf0	00989bf0	?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ
+field	0x14	013bc430	?$S1@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4IA	?$S1@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4IA
+field	0x2f	013bc430	?$S1@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4IA	?$S1@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4IA
+field	0x34	00987670	??0CPixelShaderConstantVector@@QAE@XZ	??0C4DVector@@QAE@XZ
+field	0x3f	013bc3b0	?constants@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4PAUCPixelShaderConstantVector@@A	?ps_constants@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4PAVC4DVector@@A
+field	0x45	013bc430	?$S1@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4IA	?$S1@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4IA
+field	0x55	013bc3b0	?constants@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4PAUCPixelShaderConstantVector@@A	?ps_constants@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4PAVC4DVector@@A
+field	0xa1	013bc3b0	?constants@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4PAUCPixelShaderConstantVector@@A	?ps_constants@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4PAVC4DVector@@A

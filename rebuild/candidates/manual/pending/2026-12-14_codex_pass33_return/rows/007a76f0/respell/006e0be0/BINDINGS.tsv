@@ -1,0 +1,4 @@
+kind	field	before_symbol	after_symbol
+callee	0071a940	?RemoveDependentThing@CTCDependentThings@@QAEXPAVCThing@@@Z	?SetParticleAsAttached@CTCParticleAttachmentTracker@@QAEXAAVCThing@@@Z
+callee	0065f604	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z
+emission	006e0590	57-byte SetAlwaysUpdate selectable	removed, separate 85-byte owner is selected

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	006e7ab0	00d37530
+RESPELL	??1CScriptGameResourceObjectMovieFull@@UAE@XZ	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	00d37530

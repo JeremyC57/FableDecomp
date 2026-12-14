@@ -1,0 +1,30 @@
+owner	offset	target	verification	symbol
+007c2930	0x4	00a01b10	full source and RTTI	??0CBaseIntelligentPointer@@QAE@XZ
+007c2930	0xe	01237f1c	tree binding	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+007c2930	0x13	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+007c2930	0x1b	00a01b90	tree binding	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+0048a4f0	0x4	00a01c10	tree binding	??1CBaseIntelligentPointer@@UAE@XZ
+0048a4f0	0x11	00bfe9bc	tree binding	??3@YAXPAX@Z
+00410de0	0x10	0122e068	literal content	??_C@_06CBNGNPJL@bitset?$AA@
+00410de0	0x15	00bfeaf2	tree binding	_puts
+00410de0	0x1d	00bfeaec	tree binding	_abort
+004118c0	0xe	0122e068	literal content	??_C@_06CBNGNPJL@bitset?$AA@
+004118c0	0x13	00bfeaf2	tree binding	_puts
+004118c0	0x1b	00bfeaec	tree binding	_abort
+00985d50	0xd	0095edf0	tree binding	?TurnToFace@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+00985d50	0x39	0040f020	tree binding	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00985d50	0x57	006e28a0	tree binding	?IsTalking@CTCTalk@@QBE_NXZ
+00985d50	0x62	01299f58	literal content	??_C@_0CM@FNDPMIEE@TEXT_AI_OPINION_ACT_SHOUTING_PRA@
+00985d50	0x6b	0099ebf0	tree binding	??0CCharString@@QAE@PBDJ@Z
+00985d50	0x79	0095ed80	tree binding	?WaitForTextToLoadThenSpeak@CAIStateGroup_OpinionReactionRoot@@AAE?AW4EAIActionReturn@@ABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@@Z
+00985d50	0x88	0099eae0	tree binding	??1CCharString@@QAE@XZ
+00985d50	0x97	0128f350	literal content	??_C@_0CO@HGPPDOBB@ST_OPINION_NEUTRAL_SHOUTING_WITH@
+00985d50	0xa0	0099ebf0	tree binding	??0CCharString@@QAE@PBDJ@Z
+00985d50	0xac	00a01b10	full source and RTTI	??0CBaseIntelligentPointer@@QAE@XZ
+00985d50	0xb5	01237f1c	tree binding	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+00985d50	0xba	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00985d50	0xc2	00a01b90	tree binding	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+00985d50	0xec	008424f0	tree binding	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z
+00985d50	0xf4	0097df60	tree binding	?AIAction_PerformActionTargetFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@@Z
+00985d50	0xff	00693ef0	tree binding	??1CCreatureActionBase@@UAE@XZ
+00985d50	0x108	0099eae0	tree binding	??1CCharString@@QAE@XZ

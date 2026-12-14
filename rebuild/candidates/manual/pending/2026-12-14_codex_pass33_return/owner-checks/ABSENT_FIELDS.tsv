@@ -1,0 +1,9 @@
+caller	target	historical	proposed	bytes	offsets	emitted	historical_destinations	verdict
+0042a34e	0041c800	?_S_maximum@_Rb_tree_node_base@@SAPAU1@PAU1@@Z	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	572	0xf9	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z		ALREADY_CORRECT
+007865e0	007874c0	??_ECTCSkeletalMorph@@UAEPAXI@Z	??_GCTCSkeletalMorph@@UAEPAXI@Z	98				NO_FIELD
+004ff490	0099ebf0	??0CSectionName@@QAE@PBDH@Z	??0CCharString@@QAE@PBDJ@Z	203	0x50	??0CCharString@@QAE@PBDJ@Z		ALREADY_CORRECT
+0065f116	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	42	0x3,0x11	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ|?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		ALREADY_CORRECT
+006e55b0	00a01b50	@ResolveSpeaker@4	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	31	0x18	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		ALREADY_CORRECT
+008574d0	00a01b50	?GetPItem@CCreaturePointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	78	0x3e	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		ALREADY_CORRECT
+00857b70	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	314	0xf,0xe3	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ|?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		ALREADY_CORRECT
+00941550	00a01b50	?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	83	0x19,0x32	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ|?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		ALREADY_CORRECT

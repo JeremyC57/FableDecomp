@@ -1,0 +1,33 @@
+action	caller	base	old_symbol	new_symbol
+self	00c22a00	00c22a00	?ChangeScene@@YIXPAVCGraphicDataBank@@@Z	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ
+self	00c22920	00c22920		?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z
+self	00c23dd0	00c23dd0	?GetNextRegionOnRouteTo@@YIJPAVCWorldMap@@@Z	?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ
+self	00c23df0	00c23df0	?GetNextCirclePoint@CAIStateGroup_HoverHornetQueen@@QAEJXZ	?GetReadIndex@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QBEJXZ
+self	00c287e0	00c287e0	??1CStackOwner_00c287e0@@QAE@XZ	??1PKCHandleBasedMemoryPool@@QAE@XZ
+self	00c24240	00c24240	??1CVtable_012b3aa4@@QAE@XZ	??1?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@XZ
+self	00c23fe0	00c23fe0	??1CVtable_012b3a9c@@QAE@XZ	??1?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@XZ
+self	00c23ba0	00c23ba0	??1CVtable_012b3a94@@QAE@XZ	??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ
+self	00c29eb0	00c29eb0		??1CSoundEventGroup@@QAE@XZ
+self	00c271d0	00c271d0	??1T@@QAE@XZ	??1CCodaPlayback@@QAE@XZ
+operand	00c23ba0	012b3a94	??_7CVtable_012b3a94@@6B@	??_7?$PKCFrallocStatic@VCSoundEvent@@@@6B@
+operand	00c23fe0	012b3a9c	??_7CVtable_012b3a9c@@6B@	??_7?$PKCFrallocStatic@UCCodaPlayback@@@@6B@
+operand	00c24240	012b3aa4	??_7CVtable_012b3aa4@@6B@	??_7?$PKCFrallocStatic@VCSoundEventGroup@@@@6B@
+operand	00c22520	00c22a00	??1CBankArray@@QAE@XZ	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ
+operand	00c22520	012b3f10	??_7CVSConstantAmbient@@6B@	??_7CVtable_012b3f10@@6B@
+operand	00c22520	012b1ab0	??_7CVSConstantBase@@6B@	??_7CTypedListBase@@6B@
+operand	00c22520	012b38f0	??_7CVSConstantBump@@6B@	??_7CVtable_012b38f0@@6B@
+operand	00c22520	012b38a8	??_7CVSConstantColour@@6B@	??_7CVtable_012b38a8@@6B@
+operand	00c22520	012b3f58	??_7CVSConstantDirectional@@6B@	??_7CVtable_012b3f58@@6B@
+operand	00c22520	012b3860	??_7CVSConstantFog@@6B@	??_7CVtable_012b3860@@6B@
+operand	00c22520	012b3ec8	??_7CVSConstantMain@@6B@	??_7CVtable_012b3ec8@@6B@
+operand	00c22520	012b3ac8	??_7CVSConstantPointA@@6B@	??_7CVtable_012b3ac8@@6B@
+operand	00c22520	012b3b10	??_7CVSConstantPointB@@6B@	??_7CVtable_012b3b10@@6B@
+operand	00c22520	012b3ba8	??_7CVSConstantShadow@@6B@	??_7CVtable_012b3ba8@@6B@
+operand	00c22520	012b3b58	??_7CVSConstantSpot@@6B@	??_7CVtable_012b3b58@@6B@
+operand	00c22520	00c287e0	??1CStackOwner_00c287e0@@QAE@XZ	??1PKCHandleBasedMemoryPool@@QAE@XZ
+operand	00c22520	00c23ba0	??1CVtable_012b3a94@@QAE@XZ	??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ
+operand	00c22520	00c23fe0	??1CVtable_012b3a9c@@QAE@XZ	??1?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@XZ
+operand	00c22520	00c24240	??1CVtable_012b3aa4@@QAE@XZ	??1?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@XZ
+operand	00c287e0	012b37fc	??_7CListener_00c287e0@@6B@	??_7PKCFailedAllocationHandler@@6B@
+operand	00c287e0	012b4098	??_7CStackOwner_00c287e0@@6B@	??_7PKCHandleBasedMemoryPool@@6B@
+operand	00c287e0	00c27e60	?Cleanup@CStackOwner_00c287e0@@QAEXXZ	?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ

@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c645d0	?SetDistanceFactor@CEAXListener@@QAEJM@Z	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	self

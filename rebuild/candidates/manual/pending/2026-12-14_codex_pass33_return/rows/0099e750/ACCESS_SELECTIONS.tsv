@@ -1,0 +1,9 @@
+build	address	object	length	fields	symbol
+fixture	00403a00	00403a00.obj	11	0	?GetLength@CCharString@@QBEJXZ
+fixture	00403a10	00403a10.obj	15	1	?GetAsCharArray@CCharString@@QBEPBDXZ
+access0	0099e750	0099e750.obj	152	2	?GFHexCharStringToInt@@YIKABVCCharString@@@Z
+access0	00403a00	00403a00.obj	11	0	?GetLength@CCharString@@QBEJXZ
+access0	00403a10	00403a10.obj	15	1	?GetAsCharArray@CCharString@@QBEPBDXZ
+access1	0099e750	0099e750.obj	152	2	?GFHexCharStringToInt@@YIKABVCCharString@@@Z
+access1	00403a00	0099e750.obj	11	0	?GetLength@CCharString@@QBEJXZ
+access1	00403a10	0099e750.obj	15	1	?GetAsCharArray@CCharString@@QBEPBDXZ

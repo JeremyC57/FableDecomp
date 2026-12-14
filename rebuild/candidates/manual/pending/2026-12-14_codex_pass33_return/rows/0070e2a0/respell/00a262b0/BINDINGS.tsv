@@ -1,0 +1,3 @@
+kind	target	old_name	new_name
+self	00a262b0	?GetMesh@CPhysicsMeshInfo@@QBE?AV?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@XZ	?GetMesh@CPhysicsMeshInfo@@QBE?AV?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@XZ
+operand	009d54e0	?IsFinished@CBankFileAsyncData@@QAE_NXZ	?IsFinished@CBankFileAsyncData@@QBE_NXZ

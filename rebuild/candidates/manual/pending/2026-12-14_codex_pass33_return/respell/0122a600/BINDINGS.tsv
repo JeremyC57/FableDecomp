@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness	owner	offset
+SELECT	`dynamic atexit destructor for 'GFontTextureCache''	_$E2	0122a600	0122a600	0122a600	0

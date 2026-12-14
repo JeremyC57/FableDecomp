@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c24020	?CWorldMap_GetNextRegionOnRouteTo@@YIJPAVCWorldMap@@@Z	?Take@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@XZ	self
+00c24040	?CWorldMap_helper_00c24040@@YIJPAVCWorldMap@@@Z	?GetReadIndex@?$PKCFrallocStatic@UCCodaPlayback@@@@QBEJXZ	operand

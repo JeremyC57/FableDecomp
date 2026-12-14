@@ -1,0 +1,6 @@
+target	site	opcode	previous_landed	landed_owner
+004cff70	00ee939a	call	00ee91e0	CGlobal_DebugCycleThroughSpeechScript::Main
+004cffb0	00ee93a3	call	00ee91e0	CGlobal_DebugCycleThroughSpeechScript::Main
+004d0740	00ee9279	call	00ee91e0	CGlobal_DebugCycleThroughSpeechScript::Main
+004d0e20	00ee93d2	call	00ee91e0	CGlobal_DebugCycleThroughSpeechScript::Main
+00a394d0	00ee924b	call	00ee91e0	CGlobal_DebugCycleThroughSpeechScript::Main

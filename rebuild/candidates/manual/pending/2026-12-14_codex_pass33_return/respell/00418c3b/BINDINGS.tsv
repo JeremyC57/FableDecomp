@@ -1,0 +1,7 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ	?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ	00418c3b	00418c3b
+RESPELL	?GetSoundDirectory@@YI?AVCWideString@@XZ	?GetSoundDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a2b0	00418c3b
+RESPELL	?GetSoundDirectory@@YI?AVCWideString@@XZ	?GetSoundDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a2b0	00418c3b
+RESPELL	??0CMemoryFile@@QAE@ABVCWideString@@JK@Z	??0CMemoryFile@@QAE@ABVCWideString@@W4FileAccessType@@K@Z	009e97b0	00418c3b
+RESPELL	?GetSoundDirectory@@YI?AVCWideString@@XZ	?GetSoundDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a2b0	00418c3b
+RESPELL	??1CMemoryFile@@QAE@XZ	??1CMemoryFile@@UAE@XZ	00412020	00418c3b

@@ -1,0 +1,4 @@
+owner	offset	target	verification	symbol
+00c6ad10	0x42	00c6aae0	MMX companion and verified private ABI	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z
+00c6aae0	0x11	0139c8a8	tree binding	___security_cookie
+00c6aae0	0xc8	00bfe9f9	tree binding	@__security_check_cookie@4

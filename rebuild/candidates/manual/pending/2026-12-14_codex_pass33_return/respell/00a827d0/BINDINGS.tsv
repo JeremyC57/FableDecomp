@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABV__false_type@0@@Z	??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z	00a827d0	00a7a8d0

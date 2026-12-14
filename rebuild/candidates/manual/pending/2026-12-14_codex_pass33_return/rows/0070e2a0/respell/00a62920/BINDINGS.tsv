@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00a62920	??0CCriticalSectionLock_Methods@@QAE@PAU_RTL_CRITICAL_SECTION@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z

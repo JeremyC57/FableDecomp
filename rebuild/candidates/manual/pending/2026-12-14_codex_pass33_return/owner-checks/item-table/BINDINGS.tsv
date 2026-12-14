@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CBaseIntelligentPointer@@QAE@XZ	??0CSingleItemTable_012b504c@@QAE@XZ	00c35170	00c350f0
+RESPELL	??_7CBaseIntelligentPointer@@6B@	??_7CSingleItemTable_012b504c@@6B@	012b504c	00c35170
+RESPELL	??0CMember_00c35170@@QAE@XZ	??0CSingleItemTable_012b504c@@QAE@XZ	00c35170	00c1f640
+RESPELL	??0CMember8@N_00c35170@@QAE@XZ	??0CSingleItemTable_012b504c@@QAE@XZ	00c35170	00c20230

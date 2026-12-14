@@ -1,0 +1,23 @@
+offset	target	identity	object_symbol	landed_self
+0x33	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x49	00733190	TREE	?IsInMelee@CTCCombat@@QBE_NXZ	
+0x65	01375550	TREE	?ConstantFPS@CMainGameComponent@@1JA	
+0x7a	004cc340	TREE	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	
+0xa5	00669580	TREE	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+0xb0	0126ff9c	LITERAL	??_C@_0BD@MODFCPHH@POWER_UP_INDICATOR?$AA@	
+0xb9	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0xd6	00669d30	TREE	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	
+0xf4	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x104	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x13c	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x153	006a1440	TREE	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ
+0x162	0040dce0	TREE	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	
+0x175	006e0880	TREE	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	
+0x185	004a96f0	TREE	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+0x192	004a9760	TREE	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+0x19b	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ	
+0x1af	004acb50	TREE	??$GetTCDriver@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z	
+0x1ba	0124374c	LITERAL	??_C@_0N@BAEKADP@weapon_pos_a?$AA@	
+0x1c3	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x1d8	006e0be0	TREE	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+0x1e1	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ

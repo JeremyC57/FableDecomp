@@ -1,0 +1,4 @@
+address	length	fields	selection	sha256	symbol
+00a01b20	46	1	2	02a934c8e7a2f79e6a91551b3c925a50f0065d13aa3b1f77cbaf2b28e7813d9b	?ClearData@CBaseIntelligentPointer@@ABEXXZ
+00a01b50	54	1	2	324b143f28d6d3d34007ca91a1d480f17c3b632ff18c4b2261d6e9cdd6345e7c	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00871cb0	11	1	1	98ce3958822c57857d03177742315b4b5baaa85227d5bf5643a62049ae3f0595	?GetTarget@CCombatActionBase@@QBEPBVCThing@@XZ

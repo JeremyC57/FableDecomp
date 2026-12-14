@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?g_EmptyCharString@@3VCCharString@@A	?NullString@CScriptThing@@1VCCharString@@A	0143e8ec	00ee2a80

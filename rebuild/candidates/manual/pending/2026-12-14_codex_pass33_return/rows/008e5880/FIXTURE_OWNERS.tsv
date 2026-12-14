@@ -1,0 +1,14 @@
+symbol	landed_source_or_registry	selection
+?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z	008e5750	2
+?ModifyResponseForNearVerticalSlopes@CTCPhysicsBase@@IBEXAAVCPhysicsCollideResponse@@@Z	006b0610	2
+?ImpulseRespondToCollisonWithCylinder@CTCPhysicsBase@@IBE_NABVCPhysicsCollideResponse@@AAVC3DVector@@@Z	006afa40	2
+?RespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z	006afe60	2
+?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z	00723ac0	2
+?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	006aff00	2
+?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ	00686d20	2
+?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	006869d0	2
+?IsPosInMap@CWorldMap@@QBE_NABVC3DVector@@@Z	004fc600	2
+?GetStrongestEngineThemeAt@CWorldMap@@QBEJABVC3DVector@@AAJ@Z	0063adf0	2
+?fabs@@YAMM@Z	00415a10	2
+?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z	00436c80	2
+?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	00436ac0	2

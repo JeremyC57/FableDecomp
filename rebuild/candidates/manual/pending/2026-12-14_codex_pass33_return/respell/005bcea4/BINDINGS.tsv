@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?UpdateInventoryAnimXAxis@CTCInventoryBase_Retail@@QAEXXZ	?UpdateInventoryAnimXAxis@CTCInventoryBase@NInventory@@QAEXXZ	005bcea4	005bcea4

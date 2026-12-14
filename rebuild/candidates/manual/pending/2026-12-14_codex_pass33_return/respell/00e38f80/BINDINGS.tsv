@@ -1,0 +1,7 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	00e38f80	00e38f80
+RESPELL	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@	01238c8c	00e38f80
+RESPELL	??_7CSpawnedFuncPhase3@@6B@	??_7?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@6B@	012e37bc	00e38f80
+RESPELL	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00e38f80
+RESPELL	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	00e38f80
+RESPELL	?Add@CV_AssassinAttacksScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00e38f80

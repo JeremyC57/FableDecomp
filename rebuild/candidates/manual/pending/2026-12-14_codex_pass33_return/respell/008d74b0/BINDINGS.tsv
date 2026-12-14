@@ -1,0 +1,9 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?OnActivate@CModeDragonLanded@NCreatureMode@@UAEXXZ	?OnActivate@CModeDragonLanded@NCreatureMode@@UAEXXZ	008d74b0	008d74b0
+RESPELL	?OnActivate@CModeStandBase@NCreatureMode@@QAEXXZ	?OnActivate@CModeStandBase@@UAEXXZ	008621a0	008d74b0
+RESPELL	??0CBaseIntelligentPointer@NCreatureMode@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	008d74b0
+RESPELL	??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	008d74b0
+RESPELL	?SetPItem@CBaseIntelligentPointer@NCreatureMode@@QAEXPAUCBaseObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	008d74b0
+RESPELL	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCBaseObject@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	008d74b0
+RESPELL	?SetPItem@CBaseIntelligentPointer@NCreatureMode@@QAEXPAUCBaseObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	008d74b0
+RESPELL	??1CBaseIntelligentPointer@NCreatureMode@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	008d74b0

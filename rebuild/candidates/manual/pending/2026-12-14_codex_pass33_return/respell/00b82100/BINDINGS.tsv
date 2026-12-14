@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetMesh@C3DMeshInfo@@QBE_NAAUCMeshPointer@@KK@Z	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z	00a25e70	00b82100
+RESPELL	?Destroy@CMeshPointer@@QAEXXZ	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ	00a36ec0	00b82100
+RESPELL	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector@@PAVC3DMesh2@@@Z	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPBVC3DVector@@ABVC3DMesh2@@@Z	00b83750	00b82100

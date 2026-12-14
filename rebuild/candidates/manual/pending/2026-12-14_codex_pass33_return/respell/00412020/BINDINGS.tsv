@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	??1CMemoryFile@@UAE@XZ	00412020	00412020
+RESPELL	?g_vtbl_CTCInventoryItem@@3PAXA	??_7CMemoryFile@@6B@	0122e0fc	00412020
+RESPELL	@SomeCleanup@4	?Close@CMemoryFile@@UAEXXZ	009e9390	00412020
+RESPELL	@SubMemberDtor@4	??1CWideString@@QAE@XZ	0099b510	00412020
+RESPELL	@BaseOnDie@4	??1CAFile@@UAE@XZ	0099a300	00412020

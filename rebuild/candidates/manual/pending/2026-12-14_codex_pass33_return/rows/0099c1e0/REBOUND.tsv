@@ -1,0 +1,16 @@
+address	length	fields	selection	sha256	symbol
+0099aed0	15	1	2	66e75d2fdbcb499fb2dcbe0bff71138f8e75a8f88a80961b4a0a508c512cde46	??0CWideString@@QAE@XZ
+0050b550	27	1	2	6352d285833bfe27b9230568e7c5903b6f47211f0b733db92856261a335a675b	?allocate@?$allocator@G@std@@QAEPAGIPBX@Z
+0099c550	18	3	2	29ee5bba9472d374a35eb33a1edb1c54f9312da16b6ef1a356c46d7ef1ff792b	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ
+0099af10	15	1	2	cce20e1a6e8beeffc64d2c9ad6ecc8cb7d108af91c07b56d89091092181845c9	?GetAsCharArray@CWideString@@QBEPBGXZ
+0099af00	15	1	2	cce20e1a6e8beeffc64d2c9ad6ecc8cb7d108af91c07b56d89091092181845c9	??BCWideString@@QBEPBGXZ
+0099c7e0	306	6	2	bb08931a0114c55c847f0b8e0b8aea79903008452a717ef20d35b455e81888fd	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z
+0099ca40	44	1	2	c5eab68424d188712ba044460202dfa3305bcce55c2c01d2eac1f6a4c0aca964	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@PBGIABV?$allocator@G@1@@Z
+0099cc40	51	1	2	ea00cf519bd5f3bb84bc208202a9834b462f1bae2bfa9f5234c700234aeab0d2	??0CWideStringData@@QAE@PBGJ@Z
+0099b3c0	121	2	2	c8280908a6f3515cb4e3495cf21a866a5987aa1dc1998d27e4272e84dd906693	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z
+0099b4d0	62	2	2	d644a9df5186ba226ead8142de28ab8ade46dcce89b9a62afa59ce018bc0bd3e	?UnassignString@CWideString@@IAEXXZ
+0099b560	128	4	2	ce29c8123c808dd322dce241c2dabe3dd0270a8a2a3648ecb657ba6e63762870	?MakeOwnCopyOfData@CWideString@@IAEXXZ
+0099b510	68	3	2	c70d00ba2ac2216b633f44821c68ccb214fe3d3a5cdf4cfc9267906ff213b65e	??1CWideString@@QAE@XZ
+0099b7d0	47	1	2	02bdc79ddf47040bfdcd63148f17ed2431db517e3897258cc928464467a35dd8	??4CWideString@@QAEABV0@ABV0@@Z
+0099b8d0	104	3	2	ba624757a74535fe1e6a35f9aad88957f07f7eeed44cd3219e0dac667d69b8cc	??YCWideString@@QAEABV0@ABV0@@Z
+0099c1e0	609	31	1	505d70ee9a7e7234f58b34f7cf0def3eda3c0cc3df4d6a538be140d2b61126dc	?Replace@CWideString@@QAEXABV1@0@Z

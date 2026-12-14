@@ -1,0 +1,6 @@
+build	offset	target	kind	addend	basis	symbol	selected
+fixture	0x11b	00a64910	20	0x0	stock	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z	00a64ef0.obj
+chunk0	0x11b	00a64910	20	0x0	stock	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z	00a64ef0.obj
+chunk1	0x11b	00a64910	20	0x0	stock	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z	00a64ef0.obj
+direct0	0x11b	00a64910	20	0x0	stock	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z	00a64ef0.obj
+direct1	0x11b	00a64910	20	0x0	stock	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z	00a64ef0.obj

@@ -1,0 +1,15 @@
+# CMurderTwistAssassinGuard::Main
+
+The source at rows/00eb55d0 has a suspected extra conditional temporary. Its comment attributes an entry store to the release compiler. The FableWin function at 03a66940 has an ordinary constructor at +28, SetPredicate at +44 and cleanup at +53. Its exception-state store following construction does not establish the inferred dead expression before construction. This is an outstanding fidelity question.
+
+CLASS.tsv compares 84 in-class Main and factory trials. Each registration reference takes only the address of Alloc. The named controls use the old conditional expression and a real local filter whose block ends immediately after registration, with inline depth reset afterward. The trust controls remove the dead expression and initialize the debug local trusts_hero at entry, leaving its live reassignment in place. This gives 362 bytes in place of 370. The earlier lower-case assassin draft outside this directory was superseded after a macro import collision.
+
+v001_named matches the inherited Main and the 153-byte factory with 84/30-byte predicate destructors. v041_named hides actor cleanup and gives 25/45. v101_named forces the predicate at depth one for 84/46. LIMITS.tsv records 72 further controls including /Ob1, inliner thresholds and budget diagnostics. None gives the correct pair while preserving the script. These tests provide diagnostics only. No approval of the earlier inferred expression is implied. The supplemental executable in ../guard-live exercises v001_named. The initial failed fixture links are preserved in ../guard-rejected and ../guard-ports.
+
+Run agent33/pred_guard63.py, pred_guard_depth63.py and pred_guard_live63.py. The latter uses pred_guard_ports63.py for the test-only dependencies.
+
+## Independent source and sibling evidence
+
+agent33/pred_guard_donor63.py reads the line and local records. Both Ego_r and FableWin identify the same v_murdertwistfinal.hpp source checksum 8ea52e2265de5b64c1aa2554ae5a0814 with the method on lines 1130–1173. Registration is line 1132 in both. FableWin lists this, trusts_hero and _Fail_Val in LOCALS.tsv. The active Ego_d DBI lacks register_scripts. A later check recovered raw Ego_d records in owner-checks/wait-flags/RAW_*.tsv. For 00eb55d0 the GPROC at 0x53e5b4, PUB32 at 0x8e34834, PROCREF at 0x8f99bc8 and C13 data at 0x77f180 agree on 18 lines from 1130 through 1173 and locals this, trusts_hero and _Fail_Val. The exact conditional expression remains inferred.
+
+The adjacent CMurderTwistAssassin::Main at 00eb3f40 provides a closer witness than the debug exception state. Independent instruction comparison shows identical first 65 bytes of instructions after decoding relative targets, including the same extra entry store at +0f and the same live constructed object at +17, actor copy, predicate registration, cleanup and first frame call. SIBLING.tsv lists those sites. The 2026-11-12 GOTCHAS entry and 2026-11-20 FINDINGS_LOG describe folded conditional temporaries leaving exactly this form. This supports the original Inferred explanation of the flag. It still cannot recover a specific expression from that store.

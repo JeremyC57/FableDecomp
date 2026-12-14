@@ -1,0 +1,12 @@
+build	target	symbol	selected	bytes	fields	digest
+fixture	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	00d0ee70.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6
+thread0	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	00d0ee70.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6
+thread1	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	00d0ee70.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6
+script0	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	00d0ee70.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6
+script1	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	00d0ee70.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6
+cast0	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	0045019a.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6
+cast1	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	00d0ee70.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6
+cleanup0	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	0045019a.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6
+cleanup1	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	00d0ee70.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6
+distinct0	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	0045019a.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6
+distinct1	0045019a	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ	00d0ee70.obj	14	1	67d7c70aacc9a021487f0b146a422846204cfc8c27cadcc9c1da03b722c9a5d6

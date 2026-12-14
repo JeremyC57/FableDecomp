@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c44bc0	?ForwardMember_00c44bc0@CClass_00c44bc0@@QAEXPAUCTarget@@@Z	?Visit@CAmbientVolumeVisitor@@UAEXPAVCUnprovenListItem_012b4190@@@Z	self
+00c377b0	?Receive_00c377b0@CTarget@@QAEXJ@Z	?Accumulate@CUnprovenListItem_012b4190@@QAEXM@Z	operand

@@ -1,0 +1,1 @@
+The insert_unique copy at 00512da0 calls the iterator decrement copy at 0050e190 at offset 0x70. The same object emits its full 79-byte body under ??F?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAEAAU01@XZ. Its COFF fields bind to . Rebinding produces the complete retail body.

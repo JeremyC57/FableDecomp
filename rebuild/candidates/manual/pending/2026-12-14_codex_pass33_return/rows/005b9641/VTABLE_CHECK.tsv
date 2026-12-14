@@ -1,0 +1,5 @@
+table	address	slot	object_slots	manifest_slots	target	symbol	verification	landed_self
+??_7CBaseClass@@6B@	01231710	0	1	1	004371f0	??_ECBaseClass@@UAEPAXI@Z	COFF_WEAK_FALLBACK	??_GCBaseClass@@UAEPAXI@Z
+??_7C3DOrientationInterpolator@@6B@	01239824	0	1	1	004c2130	??_EC3DOrientationInterpolator@@UAEPAXI@Z	UNBOUND	?ScalarDeletingDestructor@C3DOrientationInterpolator@@QAEPAXI@Z
+??_7C3DAnimationBlendState@@6B@	01239838	0	1	1	004c3cd0	??_EC3DAnimationBlendState@@UAEPAXI@Z	UNBOUND	??_GC3DAnimationBlendState@@QAEPAXI@Z
+??_7C3DAnimationInterpolator@@6B@	01239840	0	1	1	004c3d10	??_EC3DAnimationInterpolator@@UAEPAXI@Z	COFF_WEAK_FALLBACK	??_GC3DAnimationInterpolator@@UAEPAXI@Z

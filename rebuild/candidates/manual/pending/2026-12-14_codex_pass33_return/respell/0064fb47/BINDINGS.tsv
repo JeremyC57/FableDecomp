@@ -1,0 +1,7 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetActionName@@YI_NABVCActionInputControl@@AAVCWideString@@_N@Z	?GetActionName@CGamePlayerInterface@@SI_NABVCActionInputControl@@AAVCWideString@@_N@Z	00446720	0064fb47
+RESPELL	??0CQuestInfoElementTick@NPlayerGui@@QAE@ABVCWideString@@_NM@Z	??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@ABVCWideString@@_NM@Z	00656c77	0064fb47
+RESPELL	??0?$CCountedPointer@UCQuestInfoElementTick@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementTick@1@@Z	??0?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@Z	00657176	0064fb47
+RESPELL	??$?0UCQuestInfoElementTick@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementTick@NPlayerGui@@@1@@Z	??$?0VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@@Z	00654c4a	0064fb47
+RESPELL	?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXV?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z	?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	0064a3ed	0064fb47
+RESPELL	??1?$CCountedPointer@UCQuestInfoElementTick@NPlayerGui@@@NPlayerGui@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	00654c1e	0064fb47

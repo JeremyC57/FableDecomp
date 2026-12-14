@@ -1,0 +1,18 @@
+action	caller	base	old_symbol	new_symbol
+self	00cbd510	00cbd510	??1CRecordSet_00cbd510@@UAE@XZ	??1CScriptBase@@UAE@XZ
+self	00d1cbd0	00d1cbd0	??_GCBase_00cbd510_Derived_00d1cbd0@@QAEPAXI@Z	??_GCQ_BountyHuntScript@NScript@@UAEPAXI@Z
+self	00d61c00	00d61c00		??_GCQ_GuildTrainingWillScript@NScript@@UAEPAXI@Z
+self	00cbb090	00cbb090	?clear@CRetailList_CountedPointer@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ
+self	00cbb1b0	00cbb1b0		??$__destroy_aux@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0ABU__false_type@0@@Z
+self	00cbb200	00cbb200	??$_Destroy_range@USNamedCountedPair@@@std@@YIXPAUSNamedCountedPair@@0ABU?$allocator@USNamedCountedPair@@@0@@Z	??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z
+self	00d80c00	00d80c00		??_GCQ_HeroSoulsArenaScript@NScript@@UAEPAXI@Z
+self	00cd4470	00cd4470	?Dtor@CTimer@@QAEXXZ	??1CTimer@@QAE@XZ
+self	00daada0	00daada0	?PersistTransfer_AttackOver_00daada0@CPersistable_00daada0@@UAEXPAVCPersistContext@@@Z	?OnPersist@CQ_NewOakValeIntroScript@NScript@@UAEXAAVCPersistContext@@@Z
+operand	00cbd510	00cbb1b0	??$_Destroy_range@USConnectionPair@@@@YIXPAUSConnectionPair@@0ABU?$allocator@USConnectionPair@@@@@Z	??$__destroy_aux@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0ABU__false_type@0@@Z
+operand	00cbd510	00cbb200	??$_Destroy_range@USNamedCountedPair@@@@YIXPAUSNamedCountedPair@@0ABU?$allocator@USNamedCountedPair@@@@@Z	??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z
+operand	00cbd510	00cbb090	?clear@CEventList@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ
+operand	00d1cbd0	00cbd510	??1CBase_00cbd510@@QAE@XZ	??1CScriptBase@@UAE@XZ
+operand	00d1cbd0	00cd4470	??1CMember_00cd4470@@QAE@XZ	??1CTimer@@QAE@XZ
+operand	00d1cbd0	00cdbc90	??1CMember_00cdbc90@@QAE@XZ	??1?$vector@UTeleportData@CQ_BountyHuntScript@NScript@@V?$allocator@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@@std@@QAE@XZ
+operand	00d61c00	00cbd510	?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	??1CScriptBase@@UAE@XZ
+operand	00d80c00	00cbd510	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	??1CScriptBase@@UAE@XZ

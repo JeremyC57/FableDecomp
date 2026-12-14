@@ -1,0 +1,3 @@
+address	length	fields	selection	sha256	symbol
+005df9e0	53	1	2	4e34c651dd9992059ff601cf424f99dff2c83afe27e82604bcee239f9f4c7bf9	??1?$CCountedPointer@$$CBVC3DAnimationStats@@@@QAE@XZ
+00a36d70	128	4	1	d5df573f56c64678e2bd05e5d9373ed00f4d65fa3d9ebc3bff565d8c4b18f174	?HasEvent@C3DMeshObject@@QBE_NABVCCharString@@ABVC3DAnimationBlendState@@ABVC3DAnimationManager@@@Z

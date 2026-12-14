@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CQuestInfoElementMiniGameBar_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z	00656873	00656873
+RESPELL	?CQuestInfoElementMiniGameBar_Destruct@@YIXPAX@Z	??1CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ	0064a515	00656873

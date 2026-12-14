@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Clone@CCreatureAction_Die@@QAEPAUCBase_0062ebc0@@XZ	?Clone@CCreatureAction_Die@@UBEPAVCCreatureActionBase@@XZ	008edbd0	008edbd0
+RESPELL	??0CBase_0062ebc0@@QAE@ABU0@@Z	??0CCreatureActionBase@@QAE@ABV0@@Z	0062ebc0	008edbd0

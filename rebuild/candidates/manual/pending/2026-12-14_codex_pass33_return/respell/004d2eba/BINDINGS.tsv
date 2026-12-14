@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CTCInventoryWeapons_Alloc@@YIPAVCTCInventoryWeapons@@PAVCThing@@@Z	?Alloc@CTCInventoryWeapons@@SIPAVCTCBase@@AAVCThing@@@Z	004d2eba	004d2eba
+RESPELL	??0CTCInventoryWeapons@@QAE@PAVCThing@@@Z	??0CTCInventoryWeapons@@QAE@AAVCThing@@@Z	005c3947	004d2eba

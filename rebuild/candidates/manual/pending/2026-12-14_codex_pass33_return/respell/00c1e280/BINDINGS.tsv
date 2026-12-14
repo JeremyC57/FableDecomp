@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?QueryDistance@CPathFinding_00c1e280@@QAEJXZ	?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ	00c1e280	00c1e280
+RESPELL	?Count@CSub_00c1e280@@QAEJXZ	?GetPCMBufferSize@CAudioFormat@@QAEKXZ	00c2d920	00c1e280
+RESPELL	?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ	?GetStreamBlockPadding@CSample@@QAEJXZ	00c1e9f0	00c1e280
+RESPELL	?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ	?GetStreamBlockPrefix@CSample@@QAEJXZ	00c1e9c0	00c1e280

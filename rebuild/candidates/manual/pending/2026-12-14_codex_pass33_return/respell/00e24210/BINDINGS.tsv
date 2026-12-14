@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?InFinalRegion@CQR_EscortTraderScript@@QAE_NXZ	?InFinalRegion@CQR_EscortTraderScript@NScript@@QAE_NXZ	00e24210	00e24210
+RESPELL	?Compare_00411570@@YIHPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	00e24210

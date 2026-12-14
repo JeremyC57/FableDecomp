@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+SELF		??_GCHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z	00d69e10	00d69e10
+KEEP	??1CEntityScriptBase@@UAE@XZ	??1CEntityScriptBase@@UAE@XZ	00f35b40	00d69e10+0x4
+KEEP	??3@YAXPAX@Z	??3@YAXPAX@Z	00bfe9bc	00d69e10+0x11

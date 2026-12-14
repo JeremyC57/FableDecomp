@@ -1,0 +1,3 @@
+kind	target	old_name	new_name
+self	0070cc70	?GetStartMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ	?GetEndMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ
+operand	00a3be70	??0C3DAnimationTransitionState@@QAE@ABUCIVCountedPointer@@0M@Z	??0C3DAnimationTransitionState@@QAE@ABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@0M@Z

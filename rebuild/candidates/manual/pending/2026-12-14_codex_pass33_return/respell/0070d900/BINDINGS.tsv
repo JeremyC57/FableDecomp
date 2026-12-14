@@ -1,0 +1,4 @@
+kind	field	before_symbol	after_symbol
+self	0070d900	?AddChild@CSpellContainerList@@QAEXPAUCComponentPtr@@@Z	?RemoveAllAnimsWithTypeFlags@CAnimateThing@@QAEXK@Z
+operand	0070d90d	?Push@CSubList@@QAEXPAUCComponentPtr@@@Z	??$remove_if@VCHasTypeFlags@CAnimSet@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXVCHasTypeFlags@CAnimSet@@@Z
+operand	0070d916	?Push@CSubList@@QAEXPAUCComponentPtr@@@Z	??$remove_if@VCHasTypeFlags@CAnimSet@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXVCHasTypeFlags@CAnimSet@@@Z

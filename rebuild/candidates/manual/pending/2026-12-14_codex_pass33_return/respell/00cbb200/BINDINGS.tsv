@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??$_Destroy_range@USNamedCountedPair@@@std@@YIXPAUSNamedCountedPair@@0ABU?$allocator@USNamedCountedPair@@@0@@Z	??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z	00cbb200	00cbb200

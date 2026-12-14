@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c1e050	??0CUIComponent_00c1e050@@QAE@PAUCUIOwner_00c1e050@@PAX1ABUSUIRect@@@Z	??0CMemorySample@@QAE@PAVCScriptHost@@PAXIABUCAudioFormat@@@Z	self
+00c1eaa0	??0CUIComponentBase_00c1e050@@QAE@PAUCUIOwner_00c1e050@@ABUSUIRect@@@Z	??0CSample@@QAE@PAVCScriptHost@@ABUCAudioFormat@@@Z	operand
+012b33a4	??_7CUIComponent_00c1e050@@6B@	??_7CMemorySample@@6B@	operand

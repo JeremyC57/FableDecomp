@@ -1,0 +1,10 @@
+offset	target	identity	object_symbol	landed_self
+0x15	008f0b20	TREE	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z
+0x1e	009fbec0	TREE	??0CResource@@QAE@XZ	??0CResource@@QAE@XZ
+0x57	01243a44	TREE	??_7CCardDef@@6B@	
+0x63	00686da0	TREE	?GetPWorldSeed@CTCBase@@IBEPAKXZ	
+0x7a	00497890	TREE	?GFROR13@@YIJK@Z	?GFROR13@@YIJK@Z
+0x10b	00431f90	TREE	??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	
+0x191	00bfea14	TREE	_free	
+0x1a0	01230ba0	TREE	??_7CDefPointeeBase@@6B@	
+0x1a5	009fc550	TREE	??1CResource@@UAE@XZ	

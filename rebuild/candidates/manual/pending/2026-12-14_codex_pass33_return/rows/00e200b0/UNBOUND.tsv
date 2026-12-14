@@ -1,0 +1,4 @@
+symbol	status
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	NOADDR unreachable from leaf, bound code and data
+?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data

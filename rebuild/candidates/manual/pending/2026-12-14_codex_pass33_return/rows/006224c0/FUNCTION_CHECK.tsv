@@ -1,0 +1,487 @@
+symbol	target	comparison	bytes	fields	different
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z		NO_OWNER			
+?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ	00419108	REBOUND	44	1	0
+?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	004291de	REBOUND	44	1	0
+??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ	00429c53	REBOUND	5	1	0
+??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ	004194b5	REBOUND	5	1	0
+??2@YAPAXIPAX@Z	00405c10	REBOUND	5	0	0
+??0__true_type@std@@QAE@XZ		NO_OWNER			
+??0__false_type@std@@QAE@XZ		NO_OWNER			
+?__copy_trivial_inline@std@@YAPAXPBX0PAX@Z		NO_OWNER			
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	0041c780	REBOUND	11	0	0
+?_M_incr@_List_iterator_base@std@@QAEXXZ	0041c7a0	REBOUND	7	0	0
+??9_List_iterator_base@std@@QBE_NABU01@@Z	0041c7c0	REBOUND	22	0	0
+?__stl_throw_out_of_range@std@@YAXPBD@Z		NO_OWNER			
+??$fill_n@PAPAVCComponent@NUISystem@@IPAV12@@std@@YIPAPAVCComponent@NUISystem@@PAPAV12@IABQAV12@@Z	0048514c	REBOUND	23	0	0
+?allocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEPAPAVCComponent@NUISystem@@IPBX@Z		NO_OWNER			
+?allocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@IPBX@Z		NO_OWNER			
+?allocate@?$allocator@U?$_List_node@J@std@@@std@@QAEPAU?$_List_node@J@2@IPBX@Z		NO_OWNER			
+?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	004292c0	REBOUND	44	0	0
+?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	004294e2	REBOUND	57	0	0
+??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	0041c820	REBOUND	16	0	0
+??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	0041c830	REBOUND	22	0	0
+?AddRef@CIVCountedPointeeBase@@QBEXXZ		NO_OWNER			
+?Release@CIVCountedPointeeBase@@QBEJXZ		NO_OWNER			
+??0C2DVector@@QAE@MM@Z		NO_OWNER			
+??0C2DVector@@QAE@ABV0@@Z		NO_OWNER			
+??GC2DVector@@QBE?AV0@ABV0@@Z		NO_OWNER			
+?Initialise@CRGBColour@@QAEXEEEE@Z		NO_OWNER			
+??1CDefPointeeBase@@UAE@XZ		NO_OWNER			
+??_GCDefPointeeBase@@UAEPAXI@Z	0042d9a0	REBOUND	36	3	0
+?IsOnWorldMap@CRegion@@QBE_NXZ		NO_OWNER			
+?Get@CMainGameComponent@@SIPAV1@XZ		NO_OWNER			
+?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ		NO_OWNER			
+?GetDisplayEngine@CMainGameComponent@@QAEAAVCDisplayEngine@@XZ		NO_OWNER			
+?GetDefGlobalIndex@CThing@@QBEKXZ		NO_OWNER			
+?IsDead@CThing@@QBE_NXZ		NO_OWNER			
+?GetString@CDefString@@QBE?AVCCharString@@XZ	00415d70	REBOUND	25	2	0
+??1CDefClassBase@@UAE@XZ		NO_OWNER			
+?ConvertX@CUIScreenUnitConverter@NUISystem@@SIMM@Z	0052e470	REBOUND	35	3	0
+?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z	0052e4d0	REBOUND	35	3	0
+?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	0052e580	REBOUND	80	5	0
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ		NO_OWNER			
+?GetRenownLevel@CTCHeroStats@@QBEJXZ		NO_OWNER			
+?StatGetInterfaceType@CTCQuestCard@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?GetScriptQuestName@CTCQuestCard@@QBEABVCCharString@@XZ		NO_OWNER			
+?GetGoldReward@CTCQuestCard@@QBEJXZ		NO_OWNER			
+?GetRenownReward@CTCQuestCard@@QBEJXZ		NO_OWNER			
+?GetQuestBoasts@CQuestManager@@QAEAAV?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCInventoryMap@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	00429160	REBOUND	44	1	0
+?ReleaseData@?$CCountedPointer@VCList@NUISystem@@@@QAEXXZ	00429288	REBOUND	44	1	0
+?ReleaseData@?$CCountedPointer@VCText@NUISystem@@@@QAEXXZ	0042925c	REBOUND	44	1	0
+??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	00429b72	REBOUND	5	1	0
+??1?$CCountedPointer@VCList@NUISystem@@@@QAE@XZ	00429d8e	REBOUND	5	1	0
+?ShareData@?$CCountedPointer@VCList@NUISystem@@@@QAEXPAVCList@NUISystem@@PAVCCPPointerInfo@@@Z	00429486	REBOUND	38	1	0
+?ShareData@?$CCountedPointer@VCText@NUISystem@@@@QAEXPAVCText@NUISystem@@PAVCCPPointerInfo@@@Z	00429460	REBOUND	38	1	0
+??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCList@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0042a2db	REBOUND	17	1	0
+??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCText@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0042a2ca	REBOUND	17	1	0
+??_GCAction@NUISystem@@QAEPAXI@Z		NO_OWNER			
+??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ	00429cfb	REBOUND	17	1	0
+??F?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ		NO_OWNER			
+?GFIntToWideString@@YI?AVCWideString@@J@Z	00405f00	REBOUND	62	5	0
+??_H@YGXPAXIHP6EPAX0@Z@Z	004038c0	REBOUND	48	0	0
+??_I@YGXPAXIHP6EX0@Z@Z	00401400	REBOUND	49	0	0
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCHeroCentre@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ		NO_OWNER			
+??0?$CCountedPointer@VCGraphicDataBank@@@@QAE@ABV0@@Z	0041ba30	REBOUND	25	0	0
+??C?$CCountedPointer@VCGraphicDataBank@@@@QBEPAVCGraphicDataBank@@XZ		NO_OWNER			
+??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ		NO_OWNER			
+??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ		NO_OWNER			
+?Get@?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ		NO_OWNER			
+?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	00428b10	REBOUND	11	0	0
+?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ		NO_OWNER			
+?_M_set@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@00@Z		NO_OWNER			
+??0?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$allocator@U?$_List_node@J@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@U?$_List_node@J@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+??0?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+??0?$allocator@J@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@J@std@@QAE@XZ		NO_OWNER			
+??0?$allocator@PAVCActionParam@NUISystem@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@PAVCActionParam@NUISystem@@@std@@QAE@XZ		NO_OWNER			
+??R?$less@K@std@@QBE_NABK0@Z		NO_OWNER			
+??0?$allocator@VCRegion@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@VCRegion@@@std@@QAE@XZ		NO_OWNER			
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ		NO_OWNER			
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ		NO_OWNER			
+??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ		NO_OWNER			
+??D?$scoped_ptr@VCWorld@@@boost@@QBEAAVCWorld@@XZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ		NO_OWNER			
+??0?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@W4ENullDef@@@Z		NO_OWNER			
+?size@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QBEIXZ		NO_OWNER			
+??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ		NO_OWNER			
+??0?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@ABV0@@Z		NO_OWNER			
+?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ		NO_OWNER			
+?end@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ		NO_OWNER			
+?clear@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ		NO_OWNER			
+??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ		NO_OWNER			
+??0?$CCountedPointer@VCList@NUISystem@@@@QAE@XZ		NO_OWNER			
+??C?$CCountedPointer@VCList@NUISystem@@@@QBEPAVCList@NUISystem@@XZ		NO_OWNER			
+??0?$CCountedPointer@VCText@NUISystem@@@@QAE@XZ		NO_OWNER			
+??1?$CCountedPointer@VCText@NUISystem@@@@QAE@XZ		NO_OWNER			
+??C?$CCountedPointer@VCText@NUISystem@@@@QBEPAVCText@NUISystem@@XZ		NO_OWNER			
+??0?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z		NO_OWNER			
+?size@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QBEIXZ		NO_OWNER			
+?begin@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@XZ		NO_OWNER			
+?_M_leftmost@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@XZ		NO_OWNER			
+?_M_rightmost@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@XZ		NO_OWNER			
+?_S_parent@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@PAU32@@Z		NO_OWNER			
+?_S_right@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@PAU_Rb_tree_node_base@2@@Z		NO_OWNER			
+?_M_root@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@XZ		NO_OWNER			
+?_S_left@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@PAU32@@Z		NO_OWNER			
+?_S_right@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@PAU32@@Z		NO_OWNER			
+??0?$pair@$$CBKVCUIState@NUISystem@@@std@@QAE@ABU01@@Z	0042a944	REBOUND	29	1	0
+??R?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@QBEABKABU?$pair@$$CBKVCUIState@NUISystem@@@1@@Z		NO_OWNER			
+??0?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@1@AB_N@Z		NO_OWNER			
+?begin@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@XZ		NO_OWNER			
+?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ		NO_OWNER			
+?size@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEIXZ		NO_OWNER			
+??0?$allocator@PAVCThing@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@PAVCThing@@@std@@QAE@XZ		NO_OWNER			
+??0?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@QAE@ABQAVCThing@@ABQAVCComponent@NUISystem@@@Z		NO_OWNER			
+??E?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAEAAU01@XZ		NO_OWNER			
+??D?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QBEABJXZ		NO_OWNER			
+??E?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAEAAU01@XZ		NO_OWNER			
+??0?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV01@@Z		NO_OWNER			
+?deallocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCActionParam@NUISystem@@@2@I@Z		NO_OWNER			
+??0?$allocator@U?$_List_node@J@std@@@std@@QAE@ABV01@@Z		NO_OWNER			
+?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z		NO_OWNER			
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QBEPBVCUIMiscThingsDef@NUISystem@@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAEXXZ		NO_OWNER			
+?size@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QBEIXZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCQuestCardDef@@@@QBEPBVCQuestCardDef@@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCQuestCardDef@@@@QAEXXZ		NO_OWNER			
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ		NO_OWNER			
+?_S_value@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@KIAAU?$pair@$$CBKVCUIState@NUISystem@@@2@PAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@Z		NO_OWNER			
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@IPBX@Z		NO_OWNER			
+?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEPBQAVCThing@@XZ		NO_OWNER			
+??D?$_Rb_tree_iterator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@std@@QBEABU?$pair@$$CBW4EQuestCardPrerequisite@@J@1@XZ		NO_OWNER			
+??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+??D?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QBEAAVCBoast@CQuestManager@@XZ		NO_OWNER			
+??0?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@AB_N@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@1@@Z		NO_OWNER			
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAVCRegion@@V1@V?$allocator@VCRegion@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAPAVCThing@@PAV1@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ		NO_OWNER			
+?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z		NO_OWNER			
+??1?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@K@std@@QAE@XZ		NO_OWNER			
+??0?$_Rb_tree_iterator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z		NO_OWNER			
+?_M_empty_initialize@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXXZ		NO_OWNER			
+??1?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU?$_Rb_tree_node@J@1@@Z		NO_OWNER			
+??0?$allocator@VCRegion@@@std@@QAE@ABV01@@Z		NO_OWNER			
+?deallocate@?$allocator@VCRegion@@@std@@QAEXPAVCRegion@@I@Z		NO_OWNER			
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z		NO_OWNER			
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z		NO_OWNER			
+?deallocate@?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@I@Z		NO_OWNER			
+?deallocate@?$allocator@K@std@@QAEXPAKI@Z		NO_OWNER			
+??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABV01@@Z		NO_OWNER			
+?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z		NO_OWNER			
+??0?$allocator@PAVCThing@@@std@@QAE@ABV01@@Z		NO_OWNER			
+?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z		NO_OWNER			
+??0?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ		NO_OWNER			
+?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z		NO_OWNER			
+??0?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@ABV01@@Z		NO_OWNER			
+?allocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEPAU?$_Rb_tree_node@J@2@IPBX@Z		NO_OWNER			
+??$__stl_alloc_rebind@PAVCComponent@NUISystem@@PAV12@@?$allocator@PAVCComponent@NUISystem@@@std@@QAEAAV01@AAV01@PBQAVCComponent@NUISystem@@@Z		NO_OWNER			
+??$max@I@std@@YAABIABI0@Z		NO_OWNER			
+??$_Construct@PAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@ABQAV12@@Z		NO_OWNER			
+??$__stl_alloc_rebind@U?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEAAV01@AAV01@PBU?$_List_node@PAVCActionParam@NUISystem@@@1@@Z		NO_OWNER			
+??$__stl_alloc_rebind@U?$_List_node@J@std@@U12@@?$allocator@U?$_List_node@J@std@@@std@@QAEAAV01@AAV01@PBU?$_List_node@J@1@@Z		NO_OWNER			
+??$_Destroy@J@std@@YAXPAJ@Z		NO_OWNER			
+??$_Construct@JJ@std@@YAXPAJABJ@Z		NO_OWNER			
+??$_Destroy@PAVCActionParam@NUISystem@@@std@@YAXPAPAVCActionParam@NUISystem@@@Z		NO_OWNER			
+??$_Construct@PAVCActionParam@NUISystem@@PAV12@@std@@YAXPAPAVCActionParam@NUISystem@@ABQAV12@@Z		NO_OWNER			
+?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	REBOUND	40	0	0
+??$?0$$CBKVCUIStateDef@NUISystem@@@?$pair@$$CBKVCUIState@NUISystem@@@std@@QAE@ABU?$pair@$$CBKVCUIStateDef@NUISystem@@@1@@Z		NO_OWNER			
+??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	0040dce0	REBOUND	21	0	0
+??$_Construct@VCRegion@@V1@@std@@YAXPAVCRegion@@ABV1@@Z		NO_OWNER			
+??$__stl_alloc_rebind@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@U12@@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@@std@@QAEAAV01@AAV01@PBU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z		NO_OWNER			
+??$_Construct@PAVCThing@@PAV1@@std@@YAXPAPAVCThing@@ABQAV1@@Z		NO_OWNER			
+??$__stl_alloc_rebind@VCRegion@@V1@@?$allocator@VCRegion@@@std@@QAEAAV01@AAV01@PBVCRegion@@@Z		NO_OWNER			
+??$__stl_alloc_rebind@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@@?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAV01@AAV01@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@1@@Z		NO_OWNER			
+??$__stl_alloc_rebind@KK@?$allocator@K@std@@QAEAAV01@AAV01@PBK@Z		NO_OWNER			
+??$__stl_alloc_rebind@V?$CIntelligentPointer@VCThing@@@@V1@@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEAAV01@AAV01@PBV?$CIntelligentPointer@VCThing@@@@@Z		NO_OWNER			
+??$__stl_alloc_rebind@PAVCThing@@PAV1@@?$allocator@PAVCThing@@@std@@QAEAAV01@AAV01@PBQAVCThing@@@Z		NO_OWNER			
+??$__stl_alloc_rebind@U?$_Rb_tree_node@J@std@@U12@@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEAAV01@AAV01@PBU?$_Rb_tree_node@J@1@@Z		NO_OWNER			
+?size@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QBEIXZ		NO_OWNER			
+?_M_set@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@00@Z		NO_OWNER			
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ		NO_OWNER			
+??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABW4ETCInterfaceType@@0@Z		NO_OWNER			
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ		NO_OWNER			
+??R?$less@J@std@@QBE_NABJ0@Z		NO_OWNER			
+?_M_root@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@XZ		NO_OWNER			
+?_S_left@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@PAU32@@Z		NO_OWNER			
+?_S_right@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@PAU32@@Z		NO_OWNER			
+??R?$less@W4EQuestCardPrerequisite@@@std@@QBE_NABW4EQuestCardPrerequisite@@0@Z		NO_OWNER			
+?_M_root@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@XZ		NO_OWNER			
+?_S_left@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@PAU32@@Z		NO_OWNER			
+?_S_right@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@PAU32@@Z		NO_OWNER			
+??R?$less@PAVCThing@@@std@@QBE_NABQAVCThing@@0@Z		NO_OWNER			
+?size@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ		NO_OWNER			
+?_M_set@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@00@Z		NO_OWNER			
+?_M_set@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@00@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@1@@Z		NO_OWNER			
+??F?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ	006235f0	REBOUND	79	0	0
+?_M_root@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@IBEAAPAU?$_Rb_tree_node@J@2@XZ		NO_OWNER			
+?_S_left@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIAAPAU?$_Rb_tree_node@J@2@PAU32@@Z		NO_OWNER			
+?_S_right@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIAAPAU?$_Rb_tree_node@J@2@PAU32@@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU?$_Rb_tree_node@J@1@@Z		NO_OWNER			
+??F?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAEAAU01@XZ		NO_OWNER			
+??R?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@std@@QBEABQAVCThing@@ABU?$pair@QAVCThing@@PAVCComponent@NUISystem@@@1@@Z		NO_OWNER			
+??R?$_Identity@J@std@@QBEABJABJ@Z		NO_OWNER			
+?allocate@?$allocator@VCRegion@@@std@@QAEPAVCRegion@@IPBX@Z		NO_OWNER			
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ		NO_OWNER			
+?_S_value@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@KIAAU?$pair@$$CBW4EQuestCardPrerequisite@@J@2@PAU?$_Rb_tree_node@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@Z		NO_OWNER			
+?_S_value@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@KIAAU?$pair@QAVCThing@@PAVCComponent@NUISystem@@@2@PAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@Z		NO_OWNER			
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@I@Z		NO_OWNER			
+?allocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@IPBX@Z		NO_OWNER			
+?allocate@?$allocator@PAVCThing@@@std@@QAEPAPAVCThing@@IPBX@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z		NO_OWNER			
+?_S_value@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIAAJPAU?$_Rb_tree_node@J@2@@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@ABU01@@Z		NO_OWNER			
+??R?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@std@@QBEABW4EQuestCardPrerequisite@@ABU?$pair@$$CBW4EQuestCardPrerequisite@@J@1@@Z		NO_OWNER			
+??$__uninitialized_copy@PAVCRegion@@PAV1@@std@@YIPAVCRegion@@PAV1@00ABU__false_type@0@@Z	0051b420	REBOUND	46	1	0
+??$__uninitialized_fill_n@PAVCRegion@@IV1@@std@@YIPAVCRegion@@PAV1@IABV1@ABU__false_type@0@@Z		NO_OWNER			
+??$_Destroy@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@std@@YAXPAU?$pair@QAVCThing@@PAVCComponent@NUISystem@@@0@@Z		NO_OWNER			
+??$fill_n@PAPAVCThing@@IPAV1@@std@@YIPAPAVCThing@@PAPAV1@IABQAV1@@Z		NO_OWNER			
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCQuestCard@@@@YIPBVCTCQuestCard@@PBVCTCBase@@PBV0@@Z		NO_OWNER			
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCHeroStats@@@@YIPAVCTCHeroStats@@PAVCTCBase@@PAV0@@Z		NO_OWNER			
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCQuestCard@@@@YIPAVCTCQuestCard@@PAVCTCBase@@PAV0@@Z		NO_OWNER			
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCInventoryMap@@@@YIPAVCTCInventoryMap@@PAVCTCBase@@PAV0@@Z		NO_OWNER			
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCHeroCentre@@@@YIPAVCTCHeroCentre@@PAVCTCBase@@PAV0@@Z		NO_OWNER			
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z		NO_OWNER			
+??$__stl_alloc_rebind@U?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@std@@U12@@?$allocator@U?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAEAAV01@AAV01@PBU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@1@@Z		NO_OWNER			
+?_M_leftmost@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@XZ		NO_OWNER			
+?_M_rightmost@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@XZ		NO_OWNER			
+?_S_parent@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@PAU32@@Z		NO_OWNER			
+?_M_leftmost@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@IBEAAPAU?$_Rb_tree_node@J@2@XZ		NO_OWNER			
+?_M_rightmost@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@IBEAAPAU?$_Rb_tree_node@J@2@XZ		NO_OWNER			
+?_S_parent@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIAAPAU?$_Rb_tree_node@J@2@PAU32@@Z		NO_OWNER			
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@IPBX@Z		NO_OWNER			
+??$__destroy_aux@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0ABU__true_type@0@@Z		NO_OWNER			
+??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z		NO_OWNER			
+??$__destroy_aux@PAPAVCThing@@@std@@YAXPAPAVCThing@@0ABU__true_type@0@@Z		NO_OWNER			
+??0?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@QAE@ABU01@@Z		NO_OWNER			
+??$_Destroy@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@@Z		NO_OWNER			
+??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@@std@@QAE@XZ		NO_OWNER			
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z		NO_OWNER			
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@2@I@Z		NO_OWNER			
+??$__stl_alloc_rebind@JJ@?$allocator@J@std@@QAEAAV01@AAV01@PBJ@Z		NO_OWNER			
+??$__stl_alloc_rebind@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@U12@@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@@std@@QAEAAV01@AAV01@PBU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@1@@Z		NO_OWNER			
+??1?$pair@$$CBVCCharString@@VC2DVector@@@std@@QAE@XZ		NO_OWNER			
+??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z		NO_OWNER			
+??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	00429c15	REBOUND	62	2	0
+?allocate@?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@PAV12@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@I@Z		NO_OWNER			
+?allocate@?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@2@@std@@QAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@I@Z		NO_OWNER			
+?allocate@?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAEPAU?$_List_node@J@2@I@Z		NO_OWNER			
+?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z		NO_OWNER			
+?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z	0042ab33	OPERAND_HOLD	37	1	0
+?_M_create_node@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@ABQAVCActionParam@NUISystem@@@Z	00429fbe	REBOUND	26	1	0
+?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@ABQAVCActionParam@NUISystem@@@Z	0042aadc	REBOUND	37	1	0
+??1?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??0CRGBColour@@QAE@EEEE@Z		NO_OWNER			
+?GetWorld@CMainGameComponent@@QAEAAVCWorld@@XZ		NO_OWNER			
+?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ		NO_OWNER			
+?GetGraphicsBank@CManager@NUISystem@@QAE?AV?$CCountedPointer@VCGraphicDataBank@@@@XZ		NO_OWNER			
+?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	00429f43	REBOUND	21	2	0
+?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z	00429c6f	REBOUND	59	3	0
+??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	0042aa29	REBOUND	62	2	0
+??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@1@PAU?$_List_node@PAVCActionParam@NUISystem@@@1@@Z		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@2@@std@@QAEXPAU?$_List_node@PAVCActionParam@NUISystem@@@2@I@Z		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@J@std@@@1@PAU?$_List_node@J@1@@Z		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAEXPAU?$_List_node@J@2@I@Z		NO_OWNER			
+?end@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ		NO_OWNER			
+?end@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@XZ		NO_OWNER			
+??8?$CBasicString@D@@QBE_NABV0@@Z	004a93c0	REBOUND	34	1	0
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	REBOUND	32	3	0
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z		NO_OWNER			
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ		NO_OWNER			
+??1?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QBEPBVCUIMiscThingsDef@NUISystem@@XZ		NO_OWNER			
+?size@?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QBEIXZ		NO_OWNER			
+??1?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCQuestCardDef@@@@QBEPBVCQuestCardDef@@XZ		NO_OWNER			
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ		NO_OWNER			
+?begin@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@XZ		NO_OWNER			
+?end@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@XZ		NO_OWNER			
+?_S_key@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@KIABKPAU_Rb_tree_node_base@2@@Z		NO_OWNER			
+?_S_key@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@KIABKPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@Z		NO_OWNER			
+?allocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@@2@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@I@Z		NO_OWNER			
+??A?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEABQAVCThing@@I@Z		NO_OWNER			
+??C?$_Rb_tree_iterator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@std@@QBEPBU?$pair@$$CBW4EQuestCardPrerequisite@@J@1@XZ		NO_OWNER			
+??C?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QBEPAVCBoast@CQuestManager@@XZ		NO_OWNER			
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@PAV12@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z		NO_OWNER			
+?end@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@2@XZ		NO_OWNER			
+?begin@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ		NO_OWNER			
+?end@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAVCRegion@@V1@V?$allocator@VCRegion@@@std@@@std@@QAE@ABV?$allocator@VCRegion@@@1@PAVCRegion@@@Z		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAVCRegion@@V1@V?$allocator@VCRegion@@@std@@@std@@QAEXPAVCRegion@@I@Z		NO_OWNER			
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z		NO_OWNER			
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@I@Z		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAEXPAKI@Z		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@PAV?$CIntelligentPointer@VCThing@@@@@Z		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAPAVCThing@@PAV1@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@PAPAVCThing@@@Z		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAPAVCThing@@PAV1@V?$allocator@PAVCThing@@@std@@@std@@QAEXPAPAVCThing@@I@Z		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@J@std@@@1@PAU?$_Rb_tree_node@J@1@@Z		NO_OWNER			
+?allocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAEPAU?$_Rb_tree_node@J@2@I@Z		NO_OWNER			
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	REBOUND	60	0	0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	REBOUND	60	0	0
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z		NO_OWNER			
+?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0	REBOUND	51	2	0
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	REBOUND	36	2	0
+?allocate@?$_STLP_alloc_proxy@PAVCRegion@@V1@V?$allocator@VCRegion@@@std@@@std@@QAEPAVCRegion@@I@Z		NO_OWNER			
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	004a9730	REBOUND	37	4	0
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	006a2ba0	REBOUND	37	4	0
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	0080dec0	REBOUND	37	4	0
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	0080e1a0	REBOUND	37	4	0
+?_S_key@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@KIABW4EQuestCardPrerequisite@@PAU?$_Rb_tree_node@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@Z		NO_OWNER			
+?begin@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ		NO_OWNER			
+?_S_key@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@KIABQAVCThing@@PAU_Rb_tree_node_base@2@@Z		NO_OWNER			
+?_S_key@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@KIABQAVCThing@@PAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@Z		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@std@@@2@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@I@Z		NO_OWNER			
+?allocate@?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@I@Z		NO_OWNER			
+?allocate@?$_STLP_alloc_proxy@PAPAVCThing@@PAV1@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@I@Z		NO_OWNER			
+??0?$pair@U?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@1@AB_N@Z		NO_OWNER			
+?begin@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ		NO_OWNER			
+?_S_key@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIABJPAU_Rb_tree_node_base@2@@Z		NO_OWNER			
+?_S_key@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIABJPAU?$_Rb_tree_node@J@2@@Z		NO_OWNER			
+??0?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@1@AB_N@Z		NO_OWNER			
+??$__destroy@PAPAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@00@Z		NO_OWNER			
+??$__destroy@PAKK@std@@YAXPAK00@Z		NO_OWNER			
+??$__destroy@PAPAVCThing@@PAV1@@std@@YAXPAPAVCThing@@00@Z		NO_OWNER			
+?_M_create_node@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@IAEPAU?$_Rb_tree_node@J@2@ABJ@Z		NO_OWNER			
+?allocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@std@@@2@@std@@QAEPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@I@Z		NO_OWNER			
+??$__destroy_aux@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0ABU__false_type@0@@Z		NO_OWNER			
+??$__destroy_aux@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0ABU__false_type@0@@Z		NO_OWNER			
+??$_Construct@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U12@@std@@YAXPAU?$pair@QAVCThing@@PAVCComponent@NUISystem@@@0@ABU10@@Z		NO_OWNER			
+??1?$CDefPointer@$$CBVCRegionDef@@@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAEXPAJI@Z		NO_OWNER			
+?deallocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@@2@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@2@I@Z		NO_OWNER			
+??$__destroy@PAJJ@std@@YAXPAJ00@Z		NO_OWNER			
+??_G?$pair@$$CBVCCharString@@VC2DVector@@@std@@QAEPAXI@Z		NO_OWNER			
+??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	0042ab58	REBOUND	27	1	0
+?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ	0042a168	REBOUND	39	1	0
+??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ	0042ab73	REBOUND	23	2	0
+?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	0042b687	REBOUND	26	1	0
+??0?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z	0042ab01	REBOUND	27	1	0
+?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ	0042a141	REBOUND	39	1	0
+??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ	0042ab1c	REBOUND	23	2	0
+?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z	0042b646	REBOUND	26	1	0
+??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z		NO_OWNER			
+??0?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z		NO_OWNER			
+??8CCharString@@QBE_NABV0@@Z		NO_OWNER			
+??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z	0042b312	REBOUND	98	1	0
+?GetPDef@CTCQuestCard@@QBE?AV?$CDefPointer@$$CBVCQuestCardDef@@@@XZ		NO_OWNER			
+?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z	0042bdf0	REBOUND	33	2	0
+?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCUIState@NUISystem@@@2@0@Z	0042cb08	REBOUND	136	3	0
+?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z	0042cee3	REBOUND	134	2	0
+?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z	0042d2c6	REBOUND	319	5	0
+?insert@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z	0042d4d3	REBOUND	29	1	0
+?IsQuestCardAvailable@CTCInventoryQuests@@QBE_NABVCTCQuestCard@@@Z		NO_OWNER			
+??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ		NO_OWNER			
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		NO_OWNER			
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		NO_OWNER			
+?end@?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@2@XZ		NO_OWNER			
+?begin@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ		NO_OWNER			
+?end@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ		NO_OWNER			
+??0?$_Vector_base@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAE@ABV?$allocator@VCRegion@@@1@@Z		NO_OWNER			
+??1?$_Vector_base@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAE@XZ		NO_OWNER			
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z		NO_OWNER			
+??1?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z		NO_OWNER			
+??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$_Vector_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z		NO_OWNER			
+??1?$_Vector_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ		NO_OWNER			
+?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ		NO_OWNER			
+??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z		NO_OWNER			
+?_M_erase@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@Z	00623560	REBOUND	51	2	0
+??$_Destroy@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0@Z		NO_OWNER			
+??$_Destroy@PAK@std@@YAXPAK0@Z		NO_OWNER			
+??$_Construct@V?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@ABV1@@Z		NO_OWNER			
+??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z		NO_OWNER			
+??$_M_find@W4EQuestCardPrerequisite@@@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@ABW4EQuestCardPrerequisite@@@Z		NO_OWNER			
+?_M_clear@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXXZ		NO_OWNER			
+??$__uninitialized_copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABU__false_type@0@@Z	004aa140	REBOUND	66	4	0
+??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThing@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@IABV1@ABU__false_type@0@@Z	004aa190	REBOUND	62	4	0
+?_M_insert@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAE?AU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@PAU_Rb_tree_node_base@2@0ABJ0@Z		NO_OWNER			
+??$__destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00@Z		NO_OWNER			
+??$__destroy@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@00@Z		NO_OWNER			
+?_M_create_node@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@ABU?$pair@QAVCThing@@PAVCComponent@NUISystem@@@2@@Z		NO_OWNER			
+??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??$_Destroy@PAJ@std@@YAXPAJ0@Z		NO_OWNER			
+??$_Destroy@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VC2DVector@@@0@@Z		NO_OWNER			
+?GetTC@CThing@@QAEAAVCTCBase@@W4ETCInterfaceType@@@Z		NO_OWNER			
+?GetTC@CThing@@QBEABVCTCBase@@W4ETCInterfaceType@@@Z		NO_OWNER			
+??0CAction@NUISystem@@QAE@XZ	0042be50	REBOUND	43	2	0
+?_M_clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXXZ		NO_OWNER			
+??0?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAE@ABV?$allocator@VCRegion@@@1@@Z		NO_OWNER			
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	REBOUND	63	3	0
+??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z		NO_OWNER			
+??0?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z		NO_OWNER			
+??1?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140	REBOUND	66	2	0
+?find@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@2@ABW4EQuestCardPrerequisite@@@Z		NO_OWNER			
+?clear@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXXZ		NO_OWNER			
+??0?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@J@1@@Z		NO_OWNER			
+?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	00436ac0	REBOUND	216	4	0
+?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@_N@2@ABJ@Z	00512da0	REBOUND	180	3	0
+??$_Destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0@Z		NO_OWNER			
+??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z		NO_OWNER			
+?_M_clear@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXXZ	004ac1d0	REBOUND	50	1	0
+?_M_insert@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QAVCThing@@PAVCComponent@NUISystem@@@2@0@Z	00624240	REBOUND	191	3	0
+??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ	00cd2d0b	REBOUND	14	1	0
+?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@2@@Z		NO_OWNER			
+?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z	00485dbc	REBOUND	137	5	0
+?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z	00486024	REBOUND	49	1	0
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	REBOUND	58	3	0
+??_F?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXXZ		NO_OWNER			
+??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	004ac8a0	REBOUND	66	2	0
+??1?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+?find@?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Const_traits@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@2@ABW4EQuestCardPrerequisite@@@Z		NO_OWNER			
+?clear@?$map@PAVCThing@@PAVCComponent@NUISystem@@U?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEXXZ		NO_OWNER			
+??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004406d0	REBOUND	50	1	0
+?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z	00436c80	REBOUND	50	1	0
+??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	005157f0	REBOUND	54	1	0
+?insert@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@2@ABJ@Z	00514230	REBOUND	40	1	0
+?insert_unique@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@std@@_N@2@ABU?$pair@QAVCThing@@PAVCComponent@NUISystem@@@2@@Z	00624620	REBOUND	180	3	0
+?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z	004ac940	REBOUND	265	9	0
+??$PeekTC@$$CBVCTCQuestCard@@@CThing@@QBE_NPAPBVCTCQuestCard@@@Z		NO_OWNER			
+??$GetTC@VCTCHeroStats@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroStats@@@Z		NO_OWNER			
+??$GetTC@VCTCQuestCard@@@CThing@@QAE_NPAPAVCTCQuestCard@@@Z		NO_OWNER			
+??$GetTC@VCTCInventoryMap@@@CThing@@QAE_NPAPAVCTCInventoryMap@@@Z		NO_OWNER			
+??$GetTC@VCTCHeroCentre@@@CThing@@QAE_NPAPAVCTCHeroCentre@@@Z		NO_OWNER			
+?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@@std@@QAEXXZ		NO_OWNER			
+??1?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ		NO_OWNER			
+?insert@?$map@PAVCThing@@PAVCComponent@NUISystem@@U?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@std@@_N@2@ABU?$pair@QAVCThing@@PAVCComponent@NUISystem@@@2@@Z		NO_OWNER			
+?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ad520	REBOUND	82	5	0
+??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@@std@@QAE@XZ		NO_OWNER			
+??1?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAE@XZ		NO_OWNER			
+??1?$map@VCCharString@@VC2DVector@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@4@@std@@QAE@XZ		NO_OWNER			
+??1CParentDefClassBase@@UAE@XZ	00430300	REBOUND	33	3	0
+??1CRegion@@QAE@XZ	0051a110	OPERAND_HOLD	158	8	0
+??1CUIStateDef@NUISystem@@UAE@XZ		NO_OWNER			
+??1?$pair@$$CBKVCUIStateDef@NUISystem@@@std@@QAE@XZ		NO_OWNER			
+??0?$pair@$$CBKVCUIStateDef@NUISystem@@@std@@QAE@ABKABVCUIStateDef@NUISystem@@@Z		NO_OWNER			
+??_GCRegion@@QAEPAXI@Z		NO_OWNER			
+??$_Destroy@VCRegion@@@std@@YAXPAVCRegion@@@Z		NO_OWNER			
+??$__destroy_aux@PAVCRegion@@@std@@YAXPAVCRegion@@0ABU__false_type@0@@Z		NO_OWNER			
+??$__destroy@PAVCRegion@@V1@@std@@YAXPAVCRegion@@00@Z		NO_OWNER			
+??$_Destroy@PAVCRegion@@@std@@YAXPAVCRegion@@0@Z		NO_OWNER			
+?_M_clear@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXXZ		NO_OWNER			
+??1?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAE@XZ		NO_OWNER			
+?_M_insert_overflow@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@ABV3@ABU__false_type@2@I_N@Z	0051cf10	REBOUND	282	7	0
+?push_back@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXABVCRegion@@@Z	0051d200	REBOUND	59	2	0
+?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@NUISystem@@ABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@3@W4QuestScreenType@@2@Z	0061e6d0	REBOUND	12356	513	0
+?OpenInventoryPC@CTCInventoryQuests@@UAEXXZ	006224c0	REBOUND	1338	66	0

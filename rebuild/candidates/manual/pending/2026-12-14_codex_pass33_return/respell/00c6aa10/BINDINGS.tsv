@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+self	00c6aa10	00c6aa10	?MixSamplesMMX@@YAXPBEJPAJG@Z	?mmxMixUnaligned@@YAXPBFIPAHG@Z

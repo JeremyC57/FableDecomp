@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??$__find@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	??$__find@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@V1@@std@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	0074cee0	0074a1e0

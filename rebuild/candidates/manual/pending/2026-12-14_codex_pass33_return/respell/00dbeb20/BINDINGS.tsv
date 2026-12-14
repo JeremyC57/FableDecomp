@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	00dbeb20
+RESPELL	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	007e74d0	00dbeb20

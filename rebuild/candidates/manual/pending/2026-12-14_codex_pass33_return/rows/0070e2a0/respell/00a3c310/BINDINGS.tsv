@@ -1,0 +1,3 @@
+kind	target	old_name	new_name
+self	00a3c310	?AddCombinationBlend@C3DAnimationBlendState@@QAEXABVC3DAnimationStateAlpha@@@Z	?AddCombinationBlend@C3DAnimationBlendState@@QAEXABVC3DAnimationStateAlpha@@@Z
+operand	00a3d380	?Bar@BlendSub@@QAEXPAVC3DAnimationStateAlpha@@@Z	?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z

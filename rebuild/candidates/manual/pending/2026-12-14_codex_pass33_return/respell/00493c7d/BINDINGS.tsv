@@ -1,0 +1,3 @@
+kind	field	target	old_symbol	new_symbol
+self	00493c7d	00493c7d	?ListNode_Insert_AtPosition@@YGPAPAUInsertNode_00493c7d@@PAPAU1@PAU1@K@Z	?insert@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@2@U32@ABQBVCMessageEvent@@@Z
+field	0x5	00493a40	?AllocateInsertNode_00493c7d@@YGPAUInsertNode_00493c7d@@K@Z	?_M_create_node@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@IAEPAU?$_List_node@PBVCMessageEvent@@@2@ABQBVCMessageEvent@@@Z

@@ -1,0 +1,70 @@
+class	native_table	catalog_slots	object_slots	slot	target	object_symbol	proof	donor_symbol_matches
+CANavQuadTreeNode	0129cbbc	23	23	0	00a19c00	??_ECANavQuadTreeNode@@UAEPAXI@Z	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	1	00a19b60	?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	2	00a19b50	?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	3	00bfea08	__purecall	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	4	00a19b70	?IsNeighbourOf@CANavQuadTreeNode@@UBE_NPBV1@@Z	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	5	00bfea08	__purecall	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	6	00bfea08	__purecall	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	7	00a19b80	?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	8	00a19b90	?GetPreferabilityCost@CANavQuadTreeNode@@UBEEXZ	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	9	00a19ba0	?IsSwitchable@CANavQuadTreeNode@@UBE_NXZ	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	10	00a19bb0	?IsSwitchableOn@CANavQuadTreeNode@@UBE_N_K@Z	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	11	00bfea08	__purecall	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	12	00bfea08	__purecall	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	13	00bfea08	__purecall	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	14	00bfea08	__purecall	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	15	00bfea08	__purecall	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	16	00a19bc0	?SetUpNeighboursWithLeaf@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	17	00a19bd0	?SetUpNeighbours@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	18	00a19be0	?CalculateChildrenNeighbours@CANavQuadTreeNode@@MAEXXZ	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	19	00a19bf0	?RemoveNeighbours@CANavQuadTreeNode@@MAEXXZ	packet tree	yes
+CANavQuadTreeNode	0129cbbc	23	23	20	00bfea08	__purecall	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	21	00bfea08	__purecall	packet tree	no
+CANavQuadTreeNode	0129cbbc	23	23	22	00bfea08	__purecall	packet tree	no
+CNavQuadTreeNode	0129dcd4	23	23	0	00a7d900	??_ECNavQuadTreeNode@@UAEPAXI@Z	packet tree	no
+CNavQuadTreeNode	0129dcd4	23	23	1	00a19b60	?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	2	00a19b50	?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	3	00a7b930	?HasNeighbours@CNavQuadTreeNode@@UBE_NXZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	4	00a19b70	?IsNeighbourOf@CANavQuadTreeNode@@UBE_NPBV1@@Z	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	5	00a7b940	?GetRegionID@CNavQuadTreeNode@@UBEJXZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	6	00a7b950	?GetNodeType@CNavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	7	00a19b80	?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	8	00a19b90	?GetPreferabilityCost@CANavQuadTreeNode@@UBEEXZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	9	00a19ba0	?IsSwitchable@CANavQuadTreeNode@@UBE_NXZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	10	00a19bb0	?IsSwitchableOn@CANavQuadTreeNode@@UBE_N_K@Z	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	11	00a76770	?GetLeafNodeAt@CNavQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	12	00a75fc0	?MakeRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	13	00a76010	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	14	00a76060	?RemoveRegionZero@CNavQuadTreeNode@@MAE_NXZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	15	00a761c0	?GetMemoryUsage@CNavQuadTreeNode@@MBEKAAK000@Z	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	16	00a75f10	?SetUpNeighboursWithLeaf@CNavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAVCANavQuadTreeNode@@@Z	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	17	00a75e30	?SetUpNeighbours@CNavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAVCANavQuadTreeNode@@@Z	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	18	00a75da0	?CalculateChildrenNeighbours@CNavQuadTreeNode@@MAEXXZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	19	00a75e00	?RemoveNeighbours@CNavQuadTreeNode@@MAEXXZ	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	20	00a789f0	?AddToIndexTable@CNavQuadTreeNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	egor,fablewin	yes
+CNavQuadTreeNode	0129dcd4	23	23	21	00a77d60	?SaveToFile@CNavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	packet tree	yes
+CNavQuadTreeNode	0129dcd4	23	23	22	00a77ca0	?ConvertIndexesToPointers@CNavQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z	egor,fablewin	yes
+CNavNavigableLeafNode	0129dda4	23	23	0	00a80340	??_ECNavNavigableLeafNode@@UAEPAXI@Z	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	1	00a7f2a0	?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	same-object exact body and FableWin slot	yes
+CNavNavigableLeafNode	0129dda4	23	23	2	00a7f290	?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	same-object exact body and FableWin slot	yes
+CNavNavigableLeafNode	0129dda4	23	23	3	00a76520	?HasNeighbours@CNavNavigableLeafNode@@UBE_NXZ	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	4	00a76c30	?IsNeighbourOf@CNavNavigableLeafNode@@UBE_NPBVCANavQuadTreeNode@@@Z	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	5	00a75a70	?GetRegionID@CNavNavigableLeafNode@@UBEJXZ	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	6	00a7f2b0	?GetNodeType@CNavNavigableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ	FableWin counterpart slot	yes
+CNavNavigableLeafNode	0129dda4	23	23	7	00a75a80	?GetRegion@CNavNavigableLeafNode@@UBEPBVCNavRegion@@XZ	same-object exact body and FableWin slot	yes
+CNavNavigableLeafNode	0129dda4	23	23	8	00a75a90	?GetPreferabilityCost@CNavNavigableLeafNode@@UBEEXZ	same-object exact body and FableWin slot	yes
+CNavNavigableLeafNode	0129dda4	23	23	9	00a19ba0	?IsSwitchable@CANavQuadTreeNode@@UBE_NXZ	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	10	00a19bb0	?IsSwitchableOn@CANavQuadTreeNode@@UBE_N_K@Z	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	11	00a75b40	?GetLeafNodeAt@CNavNavigableLeafNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z	FableWin counterpart slot	yes
+CNavNavigableLeafNode	0129dda4	23	23	12	00a77b00	?MakeRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	FableWin counterpart slot	yes
+CNavNavigableLeafNode	0129dda4	23	23	13	00a76490	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	FableWin counterpart slot	yes
+CNavNavigableLeafNode	0129dda4	23	23	14	00a75b50	?RemoveRegionZero@CNavNavigableLeafNode@@MAE_NXZ	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	15	00a76500	?GetMemoryUsage@CNavNavigableLeafNode@@MBEKAAK000@Z	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	16	00a76b90	?SetUpNeighboursWithLeaf@CNavNavigableLeafNode@@MAEXW4ENavQuadTreeNeighbours@@PAVCANavQuadTreeNode@@@Z	FableWin counterpart slot	yes
+CNavNavigableLeafNode	0129dda4	23	23	17	00a75b70	?SetUpNeighbours@CNavNavigableLeafNode@@MAEXW4ENavQuadTreeNeighbours@@PAVCANavQuadTreeNode@@@Z	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	18	00a19be0	?CalculateChildrenNeighbours@CANavQuadTreeNode@@MAEXXZ	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	19	00a76c10	?RemoveNeighbours@CNavNavigableLeafNode@@MAEXXZ	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	20	00a787d0	?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	packet tree	yes
+CNavNavigableLeafNode	0129dda4	23	23	21	00a77a10	?SaveToFile@CNavNavigableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	FableWin counterpart slot	yes
+CNavNavigableLeafNode	0129dda4	23	23	22	00a779b0	?ConvertIndexesToPointers@CNavNavigableLeafNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z	packet tree	yes

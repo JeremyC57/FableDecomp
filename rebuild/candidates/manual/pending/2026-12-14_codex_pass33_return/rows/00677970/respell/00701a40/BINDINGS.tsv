@@ -1,0 +1,2 @@
+kind	field	before_symbol	after_symbol
+self	00701a40	?CReactionFrequencyTraits_ControlledCount_GetType@@YIHXZ	?GetType@CReactionFrequencyTraits_ControlledCount@@UBE?AW4EReactionFrequencyType@@XZ

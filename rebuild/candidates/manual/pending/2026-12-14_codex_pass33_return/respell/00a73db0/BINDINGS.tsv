@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?CalculateNumberOfNavigationLineLevels@CPhysicsMesh@@ABEJXZ	?CalculateNumberOfNavigationLineLevels@CPhysicsMesh@@ABEJXZ	00a73db0	00a73db0
+RESPELL	?LowerBound@CHelperPointMap@@QBEPAUSHelperPointPair@@ABVCCharString@@@Z	?LowerBound@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QBEPBU?$pair@VCCharString@@VC3DHelperPoint@@@std@@ABVCCharString@@@Z	00a6f290	00a73db0
+RESPELL	??MCCharString@@QBE_NABV0@@Z	?FastCompare@CCharString@@QBE_NABV1@@Z	009e6530	00a73db0

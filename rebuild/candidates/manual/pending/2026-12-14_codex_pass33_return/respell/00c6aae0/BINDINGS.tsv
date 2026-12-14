@@ -1,0 +1,3 @@
+kind	field	target	old_symbol	new_symbol
+self	00c6aae0	00c6aae0	?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z
+fixture	+19	00c6aae0	?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z

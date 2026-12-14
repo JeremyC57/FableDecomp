@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c27a20	?CancelPending@CScriptMailboxClient_00c27a20@@QAEXXZ	?Finish@CCodaPlayback@@UAEXXZ	self

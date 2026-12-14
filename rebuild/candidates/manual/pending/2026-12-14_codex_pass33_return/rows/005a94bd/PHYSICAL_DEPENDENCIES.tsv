@@ -1,0 +1,68 @@
+referenced_symbol	source_or_registry_owner
+??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	00429c15
+??0CCharString@@QAE@PBDJ@Z	0099ebf0
+??0CWideString@@QAE@ABV0@@Z	0099b720
+??0CWideString@@QAE@XZ	0099aed0
+??1CCharString@@QAE@XZ	0099eae0
+??1CWideString@@QAE@XZ	0099b510
+??4CWideString@@QAEABV0@ABV0@@Z	0099b7d0
+??H@YI?AVCWideString@@ABV0@0@Z	0099be70
+??YCWideString@@QAEABV0@ABV0@@Z	0099b8d0
+?AddBuyItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISystem@@PAVCViewport@3@_N@Z	0059fee3
+?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z	0059c6b0
+?AddSellItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISystem@@PAVCViewport@3@_N@Z	0059ed42
+?AddWantedItemToList@CTCInventoryTrade@@QAEXJPAVCList@NUISystem@@PAVCViewport@3@@Z	0059cb90
+?ConstructSpecialShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAVCCharString@@@Z	005a29f4
+?ConstructSubtitles@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@@Z	0059df49
+?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	0041db1d
+?EntryExists@CBankFile@@QBE_NK@Z	
+?GFIntToWideString@@YI?AVCWideString@@J@Z	00405f00
+?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0
+?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	005bf482
+?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ	005bc4c4
+?GetCurrentScreen@CManager@NHeroInformationScreens@@QAEPBVCBase@2@XZ	0066e7bd
+?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	009ad410
+?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	006869d0
+?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z	009ad390
+?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	005d9a10
+?GetHighlightedItem@CTCInventoryBase@NInventory@@IBEJXZ	
+?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2
+?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z	005d97b0
+?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960
+?GetMaxStock@CTCShop@@QBEJJ@Z	
+?GetName@CTCShop@@QBEKXZ	00772610
+?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0
+?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	
+?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	
+?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	00437cd0
+?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z	009c9070
+?GetPlayer@CThing@@QAEAAVCPlayer@@XZ	004c7a30
+?GetStockList@CTCShop@@QBE?BV?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@XZ	00774610
+?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	005d9aa0
+?GetText@CTextEntry@NGameText@@QBE?AVCWideString@@XZ	009c7a40
+?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	009c95e0
+?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z	009c7d00
+?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z	005d96f0
+?GetWantedItemsList@CTCShop@@QBE?AV?$vector@JV?$allocator@J@std@@@std@@XZ	00774100
+?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ	005cc772
+?InitialiseSellableItems@CTCInventoryTrade@@QAEXXZ	0059d820
+?IsBarberShop@CTCShop@@QBE_NXZ	00772490
+?IsBuyable@CTCInventoryItem@@SI_NJ@Z	005d9b50
+?IsTattooShop@CTCShop@@QBE_NXZ	00772510
+?IsTitleShop@CTCShop@@QBE_NXZ	00772590
+?OnOpenMenus@CManager@NUISystem@@SIXXZ	0041d122
+?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ	005bd4ea
+?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	
+?PMainGameComponent@CMainGameComponent@@1PAV1@A	
+?PSoundManager@@3PAVCASoundManager@@A	
+?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0
+?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	0059db82
+?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	0059d9ad
+?SelectScreenOfType@CManager@NHeroInformationScreens@@QAEXW4EScreenType@2@@Z	0066e799
+?SetInventoryAnimRenderBox@CTCInventoryBase@NInventory@@QAEXABVC2DBoxF@@@Z	005bc58f
+?SetNumberOfSelectedItemOwned@CTCInventoryBase@NInventory@@IAEXJ@Z	005be284
+?insert_unique@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@U32@ABU?$pair@$$CBJJ@2@@Z	005b2a37
+?insert_unique@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@J@2@@Z	0042c082
+?insert_unique@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@PAVCList@2@@2@@Z	005b28f8
+?insert_unique@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@2@@Z	005b2b76
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0

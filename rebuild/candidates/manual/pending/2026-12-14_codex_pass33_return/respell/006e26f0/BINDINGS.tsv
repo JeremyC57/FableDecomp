@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?OnDie@CTCMapwho@@QAEXXZ	?DeleteData@?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@SIXPAX@Z	006e26f0	006e26f0
+RESPELL	?Cleanup@Sub28@@QAEXXZ	??1?$CParticleUpdateParameters@KK@NParticleEngine@@UAE@XZ	006e2500	006e26f0

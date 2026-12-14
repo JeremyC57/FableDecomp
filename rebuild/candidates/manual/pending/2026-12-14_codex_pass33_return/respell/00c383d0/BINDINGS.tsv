@@ -1,0 +1,4 @@
+kind	field	before_symbol	after_symbol
+self	00c383d0	?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+operand	00c383e7	?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+operand	00c383f0	?Add@CItemList_00c383d0@@QAEXPAUCRegisteredItem@@@Z	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z

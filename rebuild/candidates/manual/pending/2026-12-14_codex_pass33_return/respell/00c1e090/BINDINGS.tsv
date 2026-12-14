@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1e090	?CopyData@CVtable_012b33a4@@UAEJPAX@Z	?CopyData@CMemorySample@@UAEJPAX@Z	self

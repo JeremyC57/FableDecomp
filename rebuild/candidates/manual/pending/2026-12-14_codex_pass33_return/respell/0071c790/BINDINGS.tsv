@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?OnInitialActivate@CTCHeroMorph_Retail@@QAEXXZ	?OnInitialActivate@CTCHeroMorph@@UAEXXZ	0071c790	0071c790
+RESPELL	?InitialiseCustomTattoos@CTCHeroMorph_Retail@@QAEXXZ	?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ	0071c360	0071c790
+RESPELL	?UploadTextureMorphsToEngine@CTCHeroMorph_Retail@@QAEXPAVCIEngine@@PAUCLongSet@@_NM@Z	?UploadTextureMorphsToEngine@CTCAppearanceMorphBase@@QAEXAAVCIEngine@@PBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@_NM@Z	006ca7f0	0071c790

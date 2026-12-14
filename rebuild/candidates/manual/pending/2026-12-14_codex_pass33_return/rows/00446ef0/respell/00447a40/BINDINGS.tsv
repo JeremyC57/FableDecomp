@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00447a40	?OnEngineSurveyLMBHeld@@YIPAUObj@@PAU1@PAX1PAUPayload@@@Z	??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z

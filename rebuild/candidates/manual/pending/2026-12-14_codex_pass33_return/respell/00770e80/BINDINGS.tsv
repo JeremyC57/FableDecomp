@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??_7CIntelligentPointerConstThing@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c	00770e80
+RESPELL	?find@@YIPAUCIntelligentPointerConstThing@@PAU1@0ABU1@ABUrandom_access_iterator_tag@@@Z	??$__find@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	007379d0	00770e80
+RESPELL	?remove_copy@@YIPAUCIntelligentPointerConstThing@@PAU1@00ABU1@@Z	??$remove_copy@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@V1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABV1@@Z	00737ad0	00770e80
+RESPELL	?erase@CPtrVector@@QAEPAUCIntelligentPointerConstThing@@PAU2@0@Z	?erase@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV3@0@Z	00738d70	00770e80

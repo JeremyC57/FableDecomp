@@ -1,0 +1,20 @@
+action	caller	base	old_symbol	new_symbol
+self	00cb7e50	00cb7e50	?Add@CGuiVarTransferStruct@@QAEXPAUCGuiVar@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+self	00cb8d10	00cb8d10	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCSpawnedFuncBase@@@@SIXPAX@Z
+self	00cd1fb1	00cd1fb1	??ACSmallVector12@@QAEAAUCSmallVector12Element@@K@Z	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+self	00e95390	00e95390	??0?$CEntityScriptBinding@UCQ_EndGameFocalSitesScript@NScript@@@@QAE@ABVCCharString@@PAUCQ_EndGameFocalSitesScript@NScript@@P6A?AV?$CCountedPointer@VCEntityScriptBase@@@@1PAVCScriptDataBase@@PAVCScriptThing@@@ZK@Z	??0?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCV_HauntedHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
+self	00cb7940	00cb7940	?IsActiveThreadTerminating@@YIDPAUS@@@Z	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+self	00e93eb0	00e93eb0		?Main@CV_HauntedHouseScript@NScript@@UAEXXZ
+operand	00e95390	012ecc98	??_7?$CEntityScriptBinding@UCQ_EndGameFocalSitesScript@NScript@@@@6B@	??_7?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@6B@
+operand	00cb7e50	00cb8d10	?DeleteData@@YIXPAUCGuiVar@@@Z	?DeleteData@?$CCountedPointer@VCSpawnedFuncBase@@@@SIXPAX@Z
+drop	00d169e0	00cb7e50	?Add@CQ_AmbushTradersScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+drop	00d9d4f0	00cb7e50	?Add@CQ_HobbeToothContestScript@NScript@@QAEXPAUCSpawnedFuncWhisper@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+drop	00e9dac0	00cb7e50	?Add@CV_IntroductionToTrophiesScript@NScript@@QAEXPAUCSpawnedFuncWatch@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+drop	00f083a0	00cb7e50	?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncEnemyDeath@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+drop	00da7d30	00cb7e50	?Add@CQ_MinionClifftopChaseScript@NScript@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+drop	00d167c0	00cb7e50	?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+drop	00d16dc0	00cb7e50	?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncBounty@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+drop	00e1f3e0	00cb7e50	?Add@CQR_EscortTraderScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+drop	00e38f80	00cb7e50	?Add@CV_AssassinAttacksScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+drop	00f08a30	00cb7e50	?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+drop	00e6aac0	00cb7e50	?Add@CQ_AcolyteParentScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z

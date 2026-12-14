@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??$remove_copy@PAU?$CIntelligentPointer@$$CBVCThing@N00737ad0@@@N00737ad0@@PAU12@U12@@N00737ad0@@YIPAU?$CIntelligentPointer@$$CBVCThing@N00737ad0@@@0@PAU10@00ABU10@@Z	??$remove_copy@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@V1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABV1@@Z	00737ad0	00734190
+RESPELL	?GetPItem@CBaseIntelligentPointer@N00737ad0@@QBEPBVCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00737ad0
+RESPELL	?SetPItem@CBaseIntelligentPointer@N00737ad0@@QAEXPBVCThing@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	00737ad0

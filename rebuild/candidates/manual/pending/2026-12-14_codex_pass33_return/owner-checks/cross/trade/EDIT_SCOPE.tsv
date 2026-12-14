@@ -1,0 +1,70 @@
+action	caller	base	old_symbol	new_symbol
+self	00405ba0	00405ba0	?Std_Move_Backward@@YIPAXPAX00@Z	?__copy_trivial@std@@YIPAXPBX0PAX@Z
+self	005b30bb	005b30bb		??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z
+self	0042d1b7	0042d1b7	??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@@std@@QAEAAJABQAVCComponent@NUISystem@@@Z	??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAEAAJABQAVCComponent@NUISystem@@@Z
+self	00429fe3	00429fe3	?Buynode@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+self	0042ab33	0042ab33	?LinkedList_Insert_Before@@YGPAPAULinkedListInsertNode@@PAPAU1@PAU1@K@Z	?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+self	00772720	00772720	?GetMaxStock@CTCShop@@QAEJJ@Z	?GetMaxStock@CTCShop@@QBEJJ@Z
+self	005b1931	005b1931	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@Z
+self	005b1c41	005b1c41	?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAEXXZ
+self	0042a20a	0042a20a	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@Z
+self	005b21a1	005b21a1	?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAEXXZ
+self	005b1c18	005b1c18	?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAEXXZ
+self	004db806	004db806	?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAEXXZ
+self	004da225	004da225	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@Z
+self	005b1e23	005b1e23	?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAUCTextTreeNode@@@Z	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@Z
+self	005b1904	005b1904	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@Z
+self	004df81d	004df81d	?map@map_T_004df81d@std@@QAEPAU12@XZ	??0?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ
+self	004db82f	004db82f	?Alloc_24ByteStruct_3@@YIPAPAXPAPAXPAX1@Z	??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@J@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@1@@Z
+self	004dd19a	004dd19a	?TextureFormat_Handler_02@ListNodeOwner_004dd19a@@QAEPAU1@KK@Z	??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@1@@Z
+self	004dd1c4	004dd1c4	?OnReadFinished_3@@YIXPAUCActiveFile@@@Z	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ
+self	005a94bd	005a94bd		?OpenInventory@CTCInventoryTrade@@UAEXXZ
+self	0099f1f0	0099f1f0		?Sprintf@CCharString@@QAAXPBDZZ
+self	0099b510	0099b510		??1CWideString@@QAE@XZ
+self	0099c670	0099c670	?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z
+self	00a01b50	00a01b50		?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+self	00774610	00774610		?GetStockList@CTCShop@@QBE?BV?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@XZ
+self	0099b440	0099b440		??0CWideString@@IAE@ABVCCharString@@@Z
+self	0099c1e0	0099c1e0		?Replace@CWideString@@QAEXABV1@0@Z
+self	005d9aa0	005d9aa0		?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z
+self	005d94b0	005d94b0		?CacheDef@CTCInventoryItem@@CI_NJ@Z
+self	005d9b50	005d9b50		?IsBuyable@CTCInventoryItem@@SI_NJ@Z
+self	009e5170	009e5170		?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z
+self	009e6910	009e6910	?LowerBound@?$CVectorMap@VCCharString@@UCSymbolInfo@@V?$CCompareString@UCSymbolInfo@@@@@@QAEPAU?$pair@VCCharString@@UCSymbolInfo@@@std@@ABVCCharString@@@Z	?LowerBound@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z
+self	009e6530	009e6530		?FastCompare@CCharString@@QBE_NABV1@@Z
+self	005bd82e	005bd82e		?GetInventoryItemDef@CItem@NInventory@@ABE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@XZ
+self	005d97f0	005d97f0		?IsWeapon@CTCInventoryItem@@SI_NJ@Z
+self	005bec92	005bec92		?AddItem@CItem@NInventory@@QAEXJJJ@Z
+self	005b1dd9	005b1dd9	?BinarySearchTree_FindByIntKey@@YIPAUNode@@PAUTree@@PAXPAH@Z	?_M_lower_bound@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@ABEPAU_Rb_tree_node_base@2@ABJ@Z
+self	009ad9e0	009ad9e0	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z
+self	009ada10	009ada10	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+self	005bc988	005bc988		?GetHighlightedItem@CCategory@NInventory@@QBEJXZ
+self	005bcae3	005bcae3	?GetHighlightedItem@CTCInventoryBase@@QAEJXZ	?GetHighlightedItem@CTCInventoryBase@NInventory@@IBEJXZ
+self	0042bf06	0042bf06		??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+self	009cc190	009cc190	?EntryExists@CBankFile_Retail@@QBE_NK@Z	?EntryExists@CBankFile@@QBE_NK@Z
+self	0053fd00	0053fd00	??1CAction@@QAE@XZ	??1CAction@NUISystem@@QAE@XZ
+self	00405c10	00405c10	?CFourierAnalysis_00405c10@@YAPAXPAX0@Z	??2@YAPAXIPAX@Z
+self	0048514c	0048514c	??$fill_n@PAKIK@std@@YIPAKPAKIABK@Z	??$fill_n@PAPAVCComponent@NUISystem@@IPAV12@@std@@YIPAPAVCComponent@NUISystem@@PAPAV12@IABQAV12@@Z
+self	0099b3c0	0099b3c0		?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z
+self	005b1efc	005b1efc		??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z
+self	005ac10e	005ac10e		?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ
+operand	0042ab33	00429fe3	?LinkedList_AllocateNode@@YGPAULinkedListInsertNode@@K@Z	?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+operand	004dd19a	004db82f	?ListNode_AllocateNode_004dd19a@@YGXK@Z	??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@J@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@1@@Z
+operand	005bcae3	005bc988	?GetHandle@InvItem@@QAEJXZ	?GetHighlightedItem@CCategory@NInventory@@QBEJXZ
+operand	0099b6a0	0099b440	??0CWideString@@AAE@ABVCCharString@@@Z	??0CWideString@@IAE@ABVCCharString@@@Z
+operand	0099b8d0	0099c7e0	?_M_append@CWideBasicString@@QAEAAU1@PBG0ABUforward_iterator_tag@@@Z	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z
+operand	0099b8d0	0129a8e0	?g_FableEmptyWideString@@3PAGA	??_C@_11LOCGONAA@?$AA?$AA@
+operand	0099b940	0099c7e0	@FableWideStringAppendRange_0099C7E0@20	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z
+operand	0042d1b7	0042ad91	?_M_lower_bound@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABQAVCComponent@NUISystem@@@Z	?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@ABEPAU_Rb_tree_node_base@2@ABQAVCComponent@NUISystem@@@Z
+operand	0042d1b7	0042cdc3	?insert@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@J@2@@Z	?insert@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@J@2@@Z
+operand	009e5170	009e6910	?LowerBound@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z	?LowerBound@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z
+operand	005b30bb	005b1dd9	?_M_lower_bound@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QBEPAU_Rb_tree_node_base@2@ABJ@Z	?_M_lower_bound@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@ABEPAU_Rb_tree_node_base@2@ABJ@Z
+operand	005b30bb	005b2ea7	?insert@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@@2@U32@ABU?$pair@$$CBJJ@2@@Z	?insert@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@U32@ABU?$pair@$$CBJJ@2@@Z
+operand	004dd1c4	004db806	?CActiveFile_helper_004db806@@YIXPAUCActiveFile@@@Z	?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAEXXZ
+operand	005b1e23	005b157d	?Destroy_005b157d@CInner@@QAEXH@Z	??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z
+operand	0099b3c0	0099c670	?_M_range_initialize@CBasicStringW@@QAEXPBG0ABUforward_iterator_tag@@@Z	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z
+operand	0099b440	0099ca70	??0CWideBasicString@@QAE@IGABUCWideAllocator@@@Z	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@IGABV?$allocator@G@1@@Z
+operand	009ad410	009b21f0	?LowerBound@CNameCRCToIndexMap@@QBEPAUSNameIndex@@ABK@Z	?LowerBound@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QBEPBU?$pair@KJ@std@@ABK@Z
+operand	005d97f0	005d94b0	?CacheDef@CTCInventoryItem@@SI_NJ@Z	?CacheDef@CTCInventoryItem@@CI_NJ@Z
+operand	005d97f0	013b8c14	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A
+operand	0099ebf0	013bd800	?g_CCharStringInstanceCount_013BD800@@3HA	?NoStrings@CCharString@@1JA

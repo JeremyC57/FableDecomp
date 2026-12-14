@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00710c50	?Destroy_00710c50@@YIXPAUCCountedPointer@@0J@Z	??$__destroy_aux@PAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@YIXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@0ABU__false_type@0@@Z

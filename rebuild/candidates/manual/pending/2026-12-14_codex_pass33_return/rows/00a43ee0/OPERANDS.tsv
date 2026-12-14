@@ -1,0 +1,9 @@
+owner	offset	target	verification	symbol
+006e5360	0x13	0099eae0	tree binding	??1CCharString@@QAE@XZ
+006e54d0	0x13	0099eae0	tree binding	??1CCharString@@QAE@XZ
+006e54d0	0x26	00bfea14	tree binding	_free
+00a43e80	0x13	0099eae0	tree binding	??1CCharString@@QAE@XZ
+00a43e80	0x26	00bfea14	tree binding	_free
+00a43e80	0x36	00bfe9bc	tree binding	??3@YAXPAX@Z
+00a43ee0	0x13	0099eae0	tree binding	??1CCharString@@QAE@XZ
+00a43ee0	0x26	00bfea14	tree binding	_free

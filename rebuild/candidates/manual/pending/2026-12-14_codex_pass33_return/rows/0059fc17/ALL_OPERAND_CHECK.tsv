@@ -1,0 +1,34 @@
+owner	address	offset	target	symbol	verification	landed_self
+??8?$CBasicString@D@@QBE_NABV0@@Z	004a93c0	16	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	TREE	?Compare@?$CBasicString@D@@KIJPBD0@Z
+??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	0042af3c	11	009ad9e0	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	TREE	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z
+??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z	005b1e5a	b	0123586c	??_C@_0O@HNFFNLEN@CHeroTitleDef?$AA@	STRING	
+??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z	005b1e5a	13	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z	005b1e5a	28	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z	005b1e5a	3a	009ada10	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	TREE	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z
+??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ	00581353	f	00580a0b	??$__destroy_aux@PAV?$CDefPointer@$$CBVCTattooDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCTattooDef@@@@0ABU__false_type@0@@Z	TREE	
+??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ	00581353	1b	00bfea14	_free	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	10	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	15	00bfeaf2	_puts	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	1d	00bfeaec	_abort	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	e	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	13	00bfeaf2	_puts	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	1b	00bfeaec	_abort	TREE	
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	15	005d9a10	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	TREE	
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	2b	00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	40	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	5c	00706000	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z	PRIOR_RECEIPT	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJJ@Z
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	6f	005d9aa0	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	TREE	
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	8a	00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	9f	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	d0	0071dd50	?GetTattoos@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@@Z	TREE	?GetTattoos@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@@Z
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	102	0071c2d0	?HasAPermanentTattooCoveringArea@CTCHeroMorph@@QBEJXZ	TREE	?HasAPermanentTattooCoveringArea@CTCHeroMorph@@QBEJXZ
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	112	00581353	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ	TREE	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	15f	004a93c0	??8?$CBasicString@D@@QBE_NABV0@@Z	TREE	??8?$CBasicString@D@@QBE_NABV0@@Z
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	172	0059b679	?IsConflicting@CTattooDef@@QBE_NABV1@@Z	PRIOR_RECEIPT	?IsConflicting@CTattooDef_Methods@@QAE_NPAU1@@Z
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	188	00581353	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ	TREE	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	19f	006869d0	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	TREE	
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	1a6	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	TREE	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	1bc	005b1e5a	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z	TREE	
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	1d3	00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	1e8	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	0059fc17	202	00581353	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ	TREE	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ

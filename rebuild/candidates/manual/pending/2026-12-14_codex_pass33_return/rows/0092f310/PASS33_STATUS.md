@@ -1,0 +1,4 @@
+# GetGossipPhrase
+Restored the two shared-header opt-ins and loaded the genuine STLport map index declarations, size-compiled less and iterator bodies and expanded vector copy loops. The primary remains 1,945 bytes. These changes remove both bad map subscripts, the 280-byte vector overflow and both size-owner discrepancies. One unreachable 39-byte CCharString comparison still differs from the historical 108-byte target at 009E6530. Do not substitute its wordwise ordering for the lexicographic operation in the tree without resolving the PDB identity. Both voice lookups need the original CCharString return on 004FAEE0. No catalog change proposed yet.
+
+The optimized subject passes 10,368 configurations over activation, player eligibility, village and faction membership, speech component, missing symbol, voice suffix fallback, second category and complete random-seed evolution. The fixture uses actual STLport maps. The full source overlap list remains open.

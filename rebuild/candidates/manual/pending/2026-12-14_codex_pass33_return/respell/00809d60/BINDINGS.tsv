@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??$remove_copy_if@PAUCTargetPoint@NPlayerTargeting@N00809d60@@PAU123@U?$CFilter_Bind2@UCThingFilter_IsInFOV@N00809d60@@UCTargetPointFilter_IsStealableStockItem@2@@3@@N00809d60@@YIPAUCTargetPoint@NPlayerTargeting@0@PAU120@00U?$CFilter_Bind2@UCThingFilter_IsInFOV@N00809d60@@UCTargetPointFilter_IsStealableStockItem@2@@0@@Z	??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0xbe4ae2b5@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0xbe4ae2b5@@@@@Z	00809d60	00804020
+RESPELL	??RCThingFilter_IsInFOV@N00809d60@@QBE_NABUCTargetPoint@NPlayerTargeting@1@@Z	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	006a7380	00809d60
+RESPELL	?GetPItem@CBaseIntelligentPointer@N00809d60@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00809d60
+RESPELL	?GetShopTC@CTCStockItem@N00809d60@@QBEPAUCTCShop@2@XZ	?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ	007f4fc0	00809d60
+RESPELL	?SetPItem@CBaseIntelligentPointer@N00809d60@@QAEXPAUCThing@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	00809d60

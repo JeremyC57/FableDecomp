@@ -1,0 +1,12 @@
+symbol	landed_source_or_registry	selection
+?IsAbleToBeAttacked@NCreatureMode@@YI_NABVCThing@@@Z	0085fb30	2
+??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	006a80a0	2
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	2
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	2
+?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ	0073a6e0	2
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	2
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	2
+?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	2
+?ProcessPossibleStrike@CTCMeleeTrap@@AAEXMMABU?$pair@VC3DVector@@V1@@std@@0AAVCThing@@@Z	00788617	2
+?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	0049c6f0	2
+?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	0049c700	2

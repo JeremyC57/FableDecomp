@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?IsActiveThreadTerminating@@YIDPAUS@@@Z	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00cb7940

@@ -1,0 +1,80 @@
+slot	address	selected_symbol	self_registry	source_leaf	PDBs	status
+0	004ab170	??_GCScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	egor 00429bd0,fablewin 018cd720	existing
+1	004aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ	?GetName@CScriptThing@@UBEABVCCharString@@XZ	?GetName@CScriptThing@@UBEABVCCharString@@XZ	egor 00429270,fablewin 018c4cc0	existing
+2	004aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	egor 00429290,fablewin 018c4e90	existing
+3	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	egor 004292c0,fablewin 018c5090	existing
+4	004aa930	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z	egor 004292f0,fablewin 018c5290	existing
+5	004aa940	?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ	?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ	?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ	egor 00429310,fablewin 018c5460	existing
+6	004aa980	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	egor 00429350,fablewin 018c5650	existing
+7	004aa9a0	?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ	?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ	?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ	egor 00429370,fablewin 018c5820	existing
+8	004aa9e0	?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ	?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ	?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ	egor 004293b0,fablewin 018c5a10	existing
+9	004aaa10	?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ	?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ	?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ	egor 004293e0,fablewin 018c5c10	existing
+10	004aaa40	?GetAngleXY@CScriptThing@@UBEMXZ	?GetAngleXY@CScriptThing@@UBEMXZ	?GetAngleXY@CScriptThing@@UBEMXZ	egor 00429410,fablewin 018c5e10	existing
+11	004aaa60	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ	?GetPThing@@YIHPAVCScriptThing@@@Z		egor 00429430,fablewin 018c5fe0	port
+12	004aaa70	?GetPThingUniqueID@CScriptThing@@UBE_KXZ	?GetPThingUniqueID@CScriptThing@@UBE_KXZ	?GetPThingUniqueID@CScriptThing@@UBE_KXZ	egor 00429450,fablewin 018c61b0	existing
+13	004aaa90	?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ		?CScriptThing_GetCurrentStateGroupType@@YIHPAUS@@@Z	egor 00429470,fablewin 018c6380	port
+14	004aaaa0	?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ		?CScriptThing_GetCurrentScriptPriority@@YIHPAUS@@@Z	egor 00429490,fablewin 018c6550	port
+15	004aaab0	?IsSneaking@CScriptThing@@UBE_NXZ		?CScriptThing_IsSneaking@@YI_NPAUS@@@Z	egor 004294b0,fablewin 018c6720	port
+16	004aaac0	?IsAwareOfHero@CScriptThing@@UBE_NXZ		?CScriptThing_IsAwareOfHero@@YI_NPAUS@@@Z	egor 004294d0,fablewin 018c68f0	port
+17	004aaad0	?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z	egor 004294f0,fablewin 018c6ac0	existing
+18	004aaaf0	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	?M@S@@QAEDH@Z	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	egor 00429510,fablewin 018c6c90	port
+19	004abe60	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	?MsgWhoKilledMe@CScriptThing@@QAEPAV1@PAV1@@Z		egor 00429ea0,fablewin 018c6e60	port
+20	004aab10	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	egor 00429530,fablewin 018c7060	existing
+21	004aab30	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	egor 00429550,fablewin 018c7230	existing
+22	004aab50	?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z	egor 00429570,fablewin 018c7400	existing
+23	004aab70	?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z	egor 00429590,fablewin 018c75d0	existing
+24	004aab90	?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z	?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z	?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z	egor 004295b0,fablewin 018c77a0	existing
+25	004aabb0	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	egor 004295d0,fablewin 018c7980	existing
+26	004abec0	?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ		?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ	egor 00429ee0,fablewin 018c7b60	existing
+27	004aabd0	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z	egor 004295f0,fablewin 018c7d60	existing
+28	004abf00	?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ		?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ	egor 00429f20,fablewin 018c7f30	existing
+29	004aabf0	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	egor 00429610,fablewin 018c8130	existing
+30	004abf40	?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ		?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ	egor 00429f60,fablewin 018c8300	existing
+31	004aac10	?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ		?CScriptThing_MsgHowLongWasExpressionPerformed@@YIHPAUS@@@Z	egor 00429630,fablewin 018c8500	port
+32	004aac20	?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z	egor 00429650,fablewin 018c86d0	existing
+33	004abf80	?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ	?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ		egor 00429fa0,fablewin 018c88b0	existing
+34	004aac40	?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z	?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z	?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z	egor 00429670,fablewin 018c8ab0	existing
+35	004aac60	?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z	?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z	?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z	egor 00429690,fablewin 018c8c90	existing
+36	004aac80	?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ	?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ	?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ	egor 004296b0,fablewin 018c8e70	existing
+37	004aaca0	?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z	?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z	?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z	egor 004296d0,fablewin 018c9040	existing
+38	004aacc0	?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ	?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ	?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ	egor 004296f0,fablewin 018c9220	existing
+39	004aace0	?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	?CScriptThing_MsgPerformedAnyAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z		egor 00429710,fablewin 018c93f0	port
+40	004aad00	?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	?CScriptThing_MsgPerformedAnyNonAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z		egor 00429730,fablewin 018c95c0	port
+41	004aad20	?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	egor 00429750,fablewin 018c9790	existing
+42	004aad40	?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	egor 00429770,fablewin 018c9970	existing
+43	004aad60	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	egor 00429790,fablewin 018c9b50	existing
+44	004aad80	?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	egor 004297b0,fablewin 018c9d30	existing
+45	004aada0	?MsgOpenedChest@CScriptThing@@UBE_NXZ	?MsgOpenedChest@CScriptThing@@UBE_NXZ	?MsgOpenedChest@CScriptThing@@UBE_NXZ	egor 004297d0,fablewin 018c9f10	existing
+46	004aadc0	?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ	?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ	?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ	egor 004297f0,fablewin 018ca0e0	existing
+47	004aade0	?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ	?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ	?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ	egor 00429810,fablewin 018ca2b0	existing
+48	004aae00	?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ	?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ	?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ	egor 00429830,fablewin 018ca480	existing
+49	004aae20	?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ	?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ	?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ	egor 00429850,fablewin 018ca650	existing
+50	004aae40	?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ	?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ	?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ	egor 00429870,fablewin 018ca820	existing
+51	004aae60	?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ	?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ	?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ	egor 00429890,fablewin 018ca9f0	existing
+52	004aae80	?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ	?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ	?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ	egor 004298b0,fablewin 018cabc0	existing
+53	004aaea0	?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ	?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ	?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ	egor 004298d0,fablewin 018cad90	existing
+54	004aaec0	?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ	?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ	?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ	egor 004298f0,fablewin 018caf60	existing
+55	004aaee0	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z	egor 00429910,fablewin 018cb130	existing
+56	004aaf00	?MsgPerformedFlourish@CScriptThing@@UBE_NXZ	?MsgPerformedFlourish@CScriptThing@@UBE_NXZ	?MsgPerformedFlourish@CScriptThing@@UBE_NXZ	egor 00429930,fablewin 018cb310	existing
+57	004aaf20	?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ	?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ	?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ	egor 00429950,fablewin 018cb4e0	existing
+58	004aaf40	?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z	?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z	?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z	egor 00429970,fablewin 018cb6b0	existing
+59	004aaf60	?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z	?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z	?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z	egor 00429990,fablewin 018cb890	existing
+60	004aaf80	?MsgIsKicked@CScriptThing@@UBE_NXZ	?CScriptThing_MsgIsKicked@@YI_NPAVCScriptThing@@@Z		egor 004299b0,fablewin 018cba70	port
+61	004aafa0	?IsUnconscious@CScriptThing@@UBE_NXZ	?IsUnconscious@CScriptThing@@UBE_NXZ	?IsUnconscious@CScriptThing@@UBE_NXZ	egor 004299d0,fablewin 018cbc40	existing
+62	004aafc0	?IsUsable@CScriptThing@@UBE_NXZ	?IsUsable@CScriptThing@@UBE_NXZ	?IsUsable@CScriptThing@@UBE_NXZ	egor 004299f0,fablewin 018cbe10	existing
+63	004aafe0	?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z	egor 00429a10,fablewin 018cbfe0	existing
+64	004ab000	?IsOpenDoor@CScriptThing@@UBE_NXZ	?IsOpenDoor@CScriptThing@@UBE_NXZ	?IsOpenDoor@CScriptThing@@UBE_NXZ	egor 00429a30,fablewin 018cc1c0	existing
+65	004ab020	?IsSummonedCreature@CScriptThing@@UBE_NXZ	?IsSummonedCreature@CScriptThing@@UBE_NXZ	?IsSummonedCreature@CScriptThing@@UBE_NXZ	egor 00429a50,fablewin 018cc390	existing
+66	004ab040	?SetAsUsable@CScriptThing@@UAEX_N@Z	?CScriptThing_SetAsUsable@@YIXPAVCScriptThing@@HH@Z		egor 00429a70,fablewin 018cc560	port
+67	004ab060	?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z	?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z		egor 00429a90,fablewin 018cc740	existing
+68	004ab080	?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ	?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ	?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ	egor 00429ab0,fablewin 018cc920	existing
+69	004ab0a0	?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z	?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z		egor 00429ad0,fablewin 018ccaf0	existing
+70	004ab0c0	?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z	?SetToKillOnLevelUnload@CScriptThing@@QAEXH@Z		egor 00429af0,fablewin 018cccd0	port
+71	004ab0e0	?UpdateThingAttachment@CScriptThing@@UAEXXZ	?UpdateThingAttachment@CScriptThing@@UAEXXZ		egor 00429b10,fablewin 018cceb0	existing
+72	004ab0f0	?IncrementScriptCounter@CScriptThing@@UAEXXZ	?IncrementScriptCounter@CScriptThing@@UAEXXZ		egor 00429b30,fablewin 018cd080	existing
+73	004ab100	?DecrementScriptCounter@CScriptThing@@UAEXXZ	?DecrementScriptCounter@CScriptThing@@UAEXXZ		egor 00429b50,fablewin 018cd250	existing
+74	004ab110	?GetScriptCounter@CScriptThing@@UAEJXZ	?GetScriptCounter@CScriptThing@@UAEJXZ	?GetScriptCounter@CScriptThing@@UAEJXZ	egor 00429b70,fablewin 018cd420	existing
+75	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ	egor 00429b90,fablewin 018cd5f0	existing
+76	004aa890	?IsDead@CScriptThing@@UBE_NXZ	?CScriptThing_IsDead@@YI_NPAVCScriptThing@@@Z		egor 00429250,fablewin 018cd660	port
+77	004ab150	?IsNull@CScriptThing@@UBE_NXZ	?IsNull@CScriptThing@@UBE_NXZ	?IsNull@CScriptThing@@UBE_NXZ	egor 00429bb0,fablewin 018cd690	existing
+78	004aa8a0	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z	?CScriptThing_IsEqualTo@@YI_NPAXHH@Z		fablewin 018cd700	port

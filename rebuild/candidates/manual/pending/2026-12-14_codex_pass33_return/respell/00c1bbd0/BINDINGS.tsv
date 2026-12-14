@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1bbd0	?SetCurrentMapNumber_b@@YIXPAVCThing@@HF@Z	?SetLoopCount@CSoundPlayParameters@@QAEXH@Z	self

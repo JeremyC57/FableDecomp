@@ -1,0 +1,6 @@
+action	caller	base	old_symbol	new_symbol
+self	00d71980	00d71980		?Alloc@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+self	00d71a20	00d71a20		?GetParentScript@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+self	00d71a30	00d71a30		?Init@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+self	00d71a70	00d71a70		?OnPredicateFail@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+self	00d728a0	00d728a0		??_GCHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z

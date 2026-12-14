@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c08b80	?Initialize@CDiceHost_00c08b80@@QAEXPAPAX@Z	?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z	self
+01210a6d	__ehhandler$?Initialize@CDiceHost_00c08b80@@QAEXPAPAX@Z	__ehhandler$?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z	operand
+00c14e40	??0CTCDiceGame_00c08b80@@QAE@PAUCDiceHost_00c08b80@@PAPAXPAX@Z	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	operand

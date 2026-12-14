@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Hook@T@@QAEXHHHHHH@Z	?DrawExpressionButton@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@V?$CDefPointer@$$CBVCExpressionDef@@@@V?$allocator@V?$CDefPointer@$$CBVCExpressionDef@@@@@std@@@std@@JJJM@Z	006571b7	006571b7

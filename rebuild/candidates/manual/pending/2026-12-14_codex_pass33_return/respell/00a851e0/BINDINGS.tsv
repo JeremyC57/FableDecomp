@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??1CVectorTriple_00a851e0@@QAE@XZ	??1CNavigationLayer@CNavQuadTree@@QAE@XZ	00a851e0	00a7a8d0
+RESPELL	?DestroyRangeA_00a83420@@YIXPAUSEntryA_00a851e0@@0ABUSScalarTag@@@Z	??$__destroy_aux@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0ABU__false_type@0@@Z	00a83420	00a851e0
+RESPELL	?DestroyRangeB_00a827d0@@YIXPAUSEntryB_00a851e0@@0ABUSScalarTag@@@Z	??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z	00a827d0	00a851e0

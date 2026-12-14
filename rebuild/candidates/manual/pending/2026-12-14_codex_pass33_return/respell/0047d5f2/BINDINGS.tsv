@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?SetPDef@CTCInGameMenu_Methods@@QAEXJ@Z	?SetPDef@CTCInGameMenu@@QAEXJ@Z	0047d5f2	0047d5f2
+RESPELL	?GetDef@CGameDefinitionManager@@QBE_NJPAPAVCDefPointeeBase@@@Z	??$GetDef@VCInventoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryDef@@@@@Z	0048591c	0047d5f2

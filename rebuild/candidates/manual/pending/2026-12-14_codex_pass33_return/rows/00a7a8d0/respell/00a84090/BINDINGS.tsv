@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?erase@?$vector@V?$list@VC2DLineF@@H@std@@V?$allocator@V?$list@VC2DLineF@@H@std@@@2@@std@@QAEPAV?$list@VC2DLineF@@H@2@PAV32@0@Z	?erase@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@PAV32@0@Z	00a84090	00a84090
+RESPELL	??4?$list@VC2DLineF@@H@std@@QAEAAV01@ABV01@@Z	??4?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z	00517720	00a84090
+RESPELL	??$__destroy_aux@PAV?$list@VC2DLineF@@H@std@@@std@@YIXPAV?$list@VC2DLineF@@H@0@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z	00a827d0	00a84090

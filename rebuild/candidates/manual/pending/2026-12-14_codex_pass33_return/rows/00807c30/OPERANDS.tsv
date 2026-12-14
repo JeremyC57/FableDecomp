@@ -1,0 +1,18 @@
+owner	offset	target	verification	symbol
+00a01b20	0x1e	00bfe9bc	tree binding	??3@YAXPAX@Z
+00a01b50	0x24	00bfe9bc	tree binding	??3@YAXPAX@Z
+00807c30	0x3b	006a7380	tree binding	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00807c30	0x87	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00807c30	0x9c	006a7380	tree binding	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00807c30	0xe8	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00807c30	0xfd	006a7380	tree binding	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00807c30	0x149	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00807c30	0x15e	006a7380	tree binding	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00807c30	0x16a	00805920	tree binding	??RCTargetPointFilter_FurtherFromPosThan@?A0xff382992@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00807c30	0x17b	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00807c30	0x1c5	006a7380	tree binding	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00807c30	0x211	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00807c30	0x226	006a7380	tree binding	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00807c30	0x272	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00807c30	0x283	006a7380	tree binding	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00807c30	0x2cf	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ

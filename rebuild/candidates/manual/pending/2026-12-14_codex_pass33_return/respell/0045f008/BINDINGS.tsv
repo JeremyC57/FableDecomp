@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?_M_allocate_and_copy@?$vector@MV?$allocator@M@std@@@std@@IAEPAMIPBM0@Z	??$_M_allocate_and_copy@PBM@?$vector@MV?$allocator@M@std@@@std@@IAEPAMIPBM0@Z	0045f008	0045ef2d

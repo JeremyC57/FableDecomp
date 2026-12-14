@@ -1,0 +1,362 @@
+owner	offset	target	verification	symbol
+00cb2180	0xb	0143e8ad	unchanged HEAD symbol, relocation type and addend	?bIsSendingKeyMessage@@3_NA
+00cb2180	0x12	0143e8c4	unchanged HEAD symbol, relocation type and addend	?_SendMessage@@3P6GJPAUHWND__@@IIJ@ZA
+00cb2180	0x18	0143e8ad	unchanged HEAD symbol, relocation type and addend	?bIsSendingKeyMessage@@3_NA
+00cb26b0	0x11	0143cf0c	unchanged HEAD symbol, relocation type and addend	?g_hwndCurr@@3PAUHWND__@@A
+00cb26b0	0x20	0143e8ad	unchanged HEAD symbol, relocation type and addend	?bIsSendingKeyMessage@@3_NA
+00cb26b0	0x27	0143e8c4	unchanged HEAD symbol, relocation type and addend	?_SendMessage@@3P6GJPAUHWND__@@IIJ@ZA
+00cb26b0	0x30	0143cf0c	unchanged HEAD symbol, relocation type and addend	?g_hwndCurr@@3PAUHWND__@@A
+00cb26b0	0x3f	0143e8ad	unchanged HEAD symbol, relocation type and addend	?bIsSendingKeyMessage@@3_NA
+00cb26b0	0x46	0143e8c4	unchanged HEAD symbol, relocation type and addend	?_SendMessage@@3P6GJPAUHWND__@@IIJ@ZA
+00cb26b0	0x4c	0143e8ad	unchanged HEAD symbol, relocation type and addend	?bIsSendingKeyMessage@@3_NA
+00cb2710	0x2	0143cd1c	unchanged HEAD symbol, relocation type and addend	?g_dwIMELevel@@3KA
+00cb2710	0x15	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb2710	0x1b	0143fe48	unchanged HEAD symbol, relocation type and addend	__imp__lstrlenW@4
+00cb2710	0x21	0143e898	unchanged HEAD symbol, relocation type and addend	?g_IMECursorChars@@3KA
+00cb2710	0x2f	00cb26b0	rebound owner	?SendControlKeys@@YIXII@Z
+00cb2710	0x3c	013ac749	unchanged HEAD symbol, relocation type and addend	?g_bInsertMode@@3_NA
+00cb2710	0x6c	0143e8ad	unchanged HEAD symbol, relocation type and addend	?bIsSendingKeyMessage@@3_NA
+00cb2710	0x72	0143e8c4	unchanged HEAD symbol, relocation type and addend	?_SendMessage@@3P6GJPAUHWND__@@IIJ@ZA
+00cb2710	0x82	0143e8ad	unchanged HEAD symbol, relocation type and addend	?bIsSendingKeyMessage@@3_NA
+00cb2710	0x88	0143e8c4	unchanged HEAD symbol, relocation type and addend	?_SendMessage@@3P6GJPAUHWND__@@IIJ@ZA
+00cb2710	0x9b	0143e8ad	unchanged HEAD symbol, relocation type and addend	?bIsSendingKeyMessage@@3_NA
+00cb2710	0xa1	0143e8c4	unchanged HEAD symbol, relocation type and addend	?_SendMessage@@3P6GJPAUHWND__@@IIJ@ZA
+00cb2710	0xaf	0143e8ad	unchanged HEAD symbol, relocation type and addend	?bIsSendingKeyMessage@@3_NA
+00cb2710	0xb5	00cb26b0	rebound owner	?SendControlKeys@@YIXII@Z
+00cb2710	0xcd	00cb26b0	rebound owner	?SendControlKeys@@YIXII@Z
+00cb27f0	0x9	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb27f0	0x15	0143e518	unchanged HEAD symbol, relocation type and addend	?g_szCompAttrString@@3PAEA
+00cb27f0	0x1c	0143e894	unchanged HEAD symbol, relocation type and addend	?g_IMECursorBytes@@3KA
+00cb27f0	0x21	0143e898	unchanged HEAD symbol, relocation type and addend	?g_IMECursorChars@@3KA
+00cb2590	0x17	013ac748	file-static bool	_g_bVerticalCand
+00cb2d90	0xc	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb2d90	0x23	0143cd1c	unchanged HEAD symbol, relocation type and addend	?g_dwIMELevel@@3KA
+00cb2d90	0x28	00cb2c60	unchanged HEAD symbol, relocation type and addend	?ImeUi_FinalizeString@@YIX_N@Z
+00cb2d90	0x2d	00cb2d20	unchanged HEAD symbol, relocation type and addend	?SetCompStringColor@@YIXXZ
+00cb48a0	0x7	0139c8a8	unchanged HEAD symbol, relocation type and addend	___security_cookie
+00cb48a0	0x13	0143e8ae	unchanged HEAD symbol, relocation type and addend	?g_bInitialized@@3_NA
+00cb48a0	0x2f	0143e89c	unchanged HEAD symbol, relocation type and addend	?g_bDisableImeCompletely@@3KA
+00cb48a0	0x61	00cb5034	same-function offset	internal+794
+00cb48a0	0x6f	00cb5024	same-function offset	internal+784
+00cb48a0	0x75	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb48a0	0x80	00cb47c0	unchanged HEAD symbol, relocation type and addend	?CheckToggleState@@YIXXZ
+00cb48a0	0x85	00cb36e0	unchanged HEAD symbol, relocation type and addend	?SetImeApi@@YIXXZ
+00cb48a0	0x8a	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb48a0	0xaa	0143cd20	unchanged HEAD symbol, relocation type and addend	?g_dwIMELevelSaved@@3KA
+00cb48a0	0xaf	00cb2d90	rebound owner	?SetSupportLevel@@YIXK@Z
+00cb48a0	0xb5	0143cf0c	unchanged HEAD symbol, relocation type and addend	?g_hwndCurr@@3PAUHWND__@@A
+00cb48a0	0xbb	00cb5546	unchanged HEAD symbol, relocation type and addend	_ImmGetDefaultIMEWnd@4
+00cb48a0	0xcb	014402f0	unchanged HEAD symbol, relocation type and addend	__imp__SendMessageA@16
+00cb48a0	0xed	013ac820	unchanged HEAD symbol, relocation type and addend	?lAlt@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA
+00cb48a0	0xf3	014402cc	unchanged HEAD symbol, relocation type and addend	__imp__GetAsyncKeyState@4
+00cb48a0	0x10e	013ac820	unchanged HEAD symbol, relocation type and addend	?lAlt@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA
+00cb48a0	0x123	013ac81c	unchanged HEAD symbol, relocation type and addend	?lCtrl@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA
+00cb48a0	0x138	013ac81c	unchanged HEAD symbol, relocation type and addend	?lCtrl@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA
+00cb48a0	0x14f	013ac818	unchanged HEAD symbol, relocation type and addend	?lShift@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA
+00cb48a0	0x164	013ac818	unchanged HEAD symbol, relocation type and addend	?lShift@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA
+00cb48a0	0x17e	014402bc	unchanged HEAD symbol, relocation type and addend	__imp__GetFocus@0
+00cb48a0	0x185	014402c0	unchanged HEAD symbol, relocation type and addend	__imp__PostMessageA@16
+00cb48a0	0x1a2	013ac820	unchanged HEAD symbol, relocation type and addend	?lAlt@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA
+00cb48a0	0x1b4	013ac81c	unchanged HEAD symbol, relocation type and addend	?lCtrl@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA
+00cb48a0	0x1c6	013ac818	unchanged HEAD symbol, relocation type and addend	?lShift@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA
+00cb48a0	0x1d0	00cb27f0	rebound owner	?InitCompStringData@@YIXXZ
+00cb48a0	0x207	00cb5540	unchanged HEAD symbol, relocation type and addend	_ImmGetContext@4
+00cb48a0	0x221	0143fe48	unchanged HEAD symbol, relocation type and addend	__imp__lstrlenW@4
+00cb48a0	0x227	0143fedc	unchanged HEAD symbol, relocation type and addend	__imp__lstrcpyW@8
+00cb48a0	0x23f	0143ce04	unchanged HEAD symbol, relocation type and addend	?_ImmGetCompositionString@@3P6GJPAUHIMC__@@KPAXK@ZA
+00cb48a0	0x255	0143cf0c	unchanged HEAD symbol, relocation type and addend	?g_hwndCurr@@3PAUHWND__@@A
+00cb48a0	0x25e	00cb2710	rebound owner	?CancelCompString@@YIXPAUHWND__@@_NH@Z
+00cb48a0	0x268	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb48a0	0x270	0143e61c	unchanged HEAD symbol, relocation type and addend	?_SendCompString@@3P6IXXZA
+00cb48a0	0x275	00cb27f0	rebound owner	?InitCompStringData@@YIXXZ
+00cb48a0	0x291	0143ce04	unchanged HEAD symbol, relocation type and addend	?_ImmGetCompositionString@@3P6GJPAUHIMC__@@KPAXK@ZA
+00cb48a0	0x2a7	0143cf0c	unchanged HEAD symbol, relocation type and addend	?g_hwndCurr@@3PAUHWND__@@A
+00cb48a0	0x2af	00cb2710	rebound owner	?CancelCompString@@YIXPAUHWND__@@_NH@Z
+00cb48a0	0x2b9	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb48a0	0x2c5	0143e518	unchanged HEAD symbol, relocation type and addend	?g_szCompAttrString@@3PAEA
+00cb48a0	0x2ce	0143ce04	unchanged HEAD symbol, relocation type and addend	?_ImmGetCompositionString@@3P6GJPAUHIMC__@@KPAXK@ZA
+00cb48a0	0x2d5	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb48a0	0x2dd	0143e518	unchanged HEAD symbol, relocation type and addend	?g_szCompAttrString@@3PAEA
+00cb48a0	0x2eb	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb48a0	0x2f8	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb48a0	0x2fe	0143fe48	unchanged HEAD symbol, relocation type and addend	__imp__lstrlenW@4
+00cb48a0	0x314	0143e688	unchanged HEAD symbol, relocation type and addend	_g_dwCount
+00cb48a0	0x31e	0143e618	unchanged HEAD symbol, relocation type and addend	_g_dwSelection
+00cb48a0	0x328	0143d110	unchanged HEAD symbol, relocation type and addend	?g_szCandidate@@3PAY0BAA@GA
+00cb48a0	0x33d	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb48a0	0x354	0143fee8	unchanged HEAD symbol, relocation type and addend	__imp__lstrcatW@8
+00cb48a0	0x35c	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb48a0	0x362	0143cd58	unchanged HEAD symbol, relocation type and addend	?g_iReadingError@@3HA
+00cb48a0	0x368	0143cd50	unchanged HEAD symbol, relocation type and addend	_g_uCandPageSize
+00cb48a0	0x372	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb48a0	0x378	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb48a0	0x37f	0143e8a1	unchanged HEAD symbol, relocation type and addend	?g_bHorizontalReading@@3_NA
+00cb48a0	0x387	0143e640	unchanged HEAD symbol, relocation type and addend	?g_szReadingString@@3PAGA
+00cb48a0	0x38c	0143d110	unchanged HEAD symbol, relocation type and addend	?g_szCandidate@@3PAY0BAA@GA
+00cb48a0	0x392	0143e618	unchanged HEAD symbol, relocation type and addend	_g_dwSelection
+00cb48a0	0x399	0143e640	unchanged HEAD symbol, relocation type and addend	?g_szReadingString@@3PAGA
+00cb48a0	0x39f	0143fe48	unchanged HEAD symbol, relocation type and addend	__imp__lstrlenW@4
+00cb48a0	0x3a4	0143cd58	unchanged HEAD symbol, relocation type and addend	?g_iReadingError@@3HA
+00cb48a0	0x3aa	0143e640	unchanged HEAD symbol, relocation type and addend	?g_szReadingString@@3PAGA
+00cb48a0	0x3b1	0143e688	unchanged HEAD symbol, relocation type and addend	_g_dwCount
+00cb48a0	0x3c4	0143e688	unchanged HEAD symbol, relocation type and addend	_g_dwCount
+00cb48a0	0x3d4	0143ce04	unchanged HEAD symbol, relocation type and addend	?_ImmGetCompositionString@@3P6GJPAUHIMC__@@KPAXK@ZA
+00cb48a0	0x3d9	0143e894	unchanged HEAD symbol, relocation type and addend	?g_IMECursorBytes@@3KA
+00cb48a0	0x3de	0143e898	unchanged HEAD symbol, relocation type and addend	?g_IMECursorChars@@3KA
+00cb48a0	0x3e4	0143cd1c	unchanged HEAD symbol, relocation type and addend	?g_dwIMELevel@@3KA
+00cb48a0	0x3ed	0143e61c	unchanged HEAD symbol, relocation type and addend	?_SendCompString@@3P6IXXZA
+00cb48a0	0x3f2	0143e894	unchanged HEAD symbol, relocation type and addend	?g_IMECursorBytes@@3KA
+00cb48a0	0x3f9	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb48a0	0x400	0143fe48	unchanged HEAD symbol, relocation type and addend	__imp__lstrlenW@4
+00cb48a0	0x40a	00cb26b0	rebound owner	?SendControlKeys@@YIXII@Z
+00cb48a0	0x415	00cb5534	unchanged HEAD symbol, relocation type and addend	_ImmReleaseContext@8
+00cb48a0	0x41f	0143cf0c	unchanged HEAD symbol, relocation type and addend	?g_hwndCurr@@3PAUHWND__@@A
+00cb48a0	0x429	00cb2710	rebound owner	?CancelCompString@@YIXPAUHWND__@@_NH@Z
+00cb48a0	0x42e	00cb27f0	rebound owner	?InitCompStringData@@YIXXZ
+00cb48a0	0x459	00cb5104	same-function offset	internal+864
+00cb48a0	0x460	00cb50ec	same-function offset	internal+84c
+00cb48a0	0x467	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb48a0	0x470	0143e8dc	unchanged HEAD symbol, relocation type and addend	?bNoReentrance@?DB@??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4_NA
+00cb48a0	0x47a	0143e634	unchanged HEAD symbol, relocation type and addend	?g_himcOrg@@3PAUHIMC__@@A
+00cb48a0	0x48b	0143e8dc	unchanged HEAD symbol, relocation type and addend	?bNoReentrance@?DB@??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4_NA
+00cb48a0	0x491	00cb5552	unchanged HEAD symbol, relocation type and addend	_ImmGetConversionStatus@12
+00cb48a0	0x4a6	0143e634	unchanged HEAD symbol, relocation type and addend	?g_himcOrg@@3PAUHIMC__@@A
+00cb48a0	0x4b3	00cb555e	unchanged HEAD symbol, relocation type and addend	_ImmSetConversionStatus@12
+00cb48a0	0x4b9	0143e8dc	unchanged HEAD symbol, relocation type and addend	?bNoReentrance@?DB@??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4_NA
+00cb48a0	0x4bf	00cb47c0	unchanged HEAD symbol, relocation type and addend	?CheckToggleState@@YIXXZ
+00cb48a0	0x4cb	0143e8af	unchanged HEAD symbol, relocation type and addend	_g_bCandList
+00cb48a0	0x4d4	00cb5540	unchanged HEAD symbol, relocation type and addend	_ImmGetContext@4
+00cb48a0	0x4ef	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb48a0	0x4f6	0143cd00	unchanged HEAD symbol, relocation type and addend	?_GetCandidateList@@3P6IKPAUHIMC__@@KPAPAUtagCANDIDATELIST@@@ZA
+00cb48a0	0x511	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb48a0	0x519	0143e618	unchanged HEAD symbol, relocation type and addend	_g_dwSelection
+00cb48a0	0x51e	0143e688	unchanged HEAD symbol, relocation type and addend	_g_dwCount
+00cb48a0	0x52a	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb48a0	0x533	0143e688	unchanged HEAD symbol, relocation type and addend	_g_dwCount
+00cb48a0	0x550	0143fe48	unchanged HEAD symbol, relocation type and addend	__imp__lstrlenW@4
+00cb48a0	0x55f	0143e618	unchanged HEAD symbol, relocation type and addend	_g_dwSelection
+00cb48a0	0x56e	0143e688	unchanged HEAD symbol, relocation type and addend	_g_dwCount
+00cb48a0	0x582	0143cd50	unchanged HEAD symbol, relocation type and addend	_g_uCandPageSize
+00cb48a0	0x59e	0143e618	unchanged HEAD symbol, relocation type and addend	_g_dwSelection
+00cb48a0	0x5a8	0143cd50	unchanged HEAD symbol, relocation type and addend	_g_uCandPageSize
+00cb48a0	0x5b8	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb48a0	0x5c3	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb48a0	0x5d1	0143e618	unchanged HEAD symbol, relocation type and addend	_g_dwSelection
+00cb48a0	0x5dd	0143e618	unchanged HEAD symbol, relocation type and addend	_g_dwSelection
+00cb48a0	0x5e9	0143d110	unchanged HEAD symbol, relocation type and addend	?g_szCandidate@@3PAY0BAA@GA
+00cb48a0	0x604	0143d110	unchanged HEAD symbol, relocation type and addend	?g_szCandidate@@3PAY0BAA@GA
+00cb48a0	0x615	0143cd50	unchanged HEAD symbol, relocation type and addend	_g_uCandPageSize
+00cb48a0	0x62d	00cb2590	rebound owner	?ComposeCandidateLine@@YIXPAGHPBG@Z
+00cb48a0	0x653	0143cf08	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_Free@@3P6IXPAX@ZA
+00cb48a0	0x662	00cb5534	unchanged HEAD symbol, relocation type and addend	_ImmReleaseContext@8
+00cb48a0	0x667	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb48a0	0x685	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb48a0	0x693	0143e618	unchanged HEAD symbol, relocation type and addend	_g_dwSelection
+00cb48a0	0x6a1	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb48a0	0x6a9	0143e8af	unchanged HEAD symbol, relocation type and addend	_g_bCandList
+00cb48a0	0x6bc	0143d110	unchanged HEAD symbol, relocation type and addend	?g_szCandidate@@3PAY0BAA@GA
+00cb48a0	0x6c2	0143e688	unchanged HEAD symbol, relocation type and addend	_g_dwCount
+00cb48a0	0x6d2	0143e8af	unchanged HEAD symbol, relocation type and addend	_g_bCandList
+00cb48a0	0x6dc	00cb4340	unchanged HEAD symbol, relocation type and addend	?GetReadingString@@YGXPAUHWND__@@@Z
+00cb48a0	0x6e3	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb48a0	0x775	00bfe9f9	unchanged HEAD symbol, relocation type and addend	@__security_check_cookie@4
+00cb48a0	0x784	00cb4913	same-function offset	internal+73
+00cb48a0	0x788	00cb4a29	same-function offset	internal+189
+00cb48a0	0x78c	00cb498c	same-function offset	internal+ec
+00cb48a0	0x790	00cb5008	same-function offset	internal+768
+00cb48a0	0x84c	00cb4d68	same-function offset	internal+4c8
+00cb48a0	0x850	00cb4f40	same-function offset	internal+6a0
+00cb48a0	0x854	00cb4d04	same-function offset	internal+464
+00cb48a0	0x858	00cb4d5e	same-function offset	internal+4be
+00cb48a0	0x85c	00cb4f71	same-function offset	internal+6d1
+00cb48a0	0x860	00cb5004	same-function offset	internal+764
+00cb2820	0x1	0143e8ac	unchanged HEAD symbol, relocation type and addend	?g_bCaretDraw@@3_NA
+00cb2820	0xb	013ac708	unchanged HEAD symbol, relocation type and addend	?gSkinIME@@3UIMEUI_APPEARANCE@@A
+00cb2820	0x12	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb2820	0x2c	0143cd64	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_DrawRect@@3P6IXHHHHK@ZA
+00cb38e0	0x7	0139c8a8	unchanged HEAD symbol, relocation type and addend	___security_cookie
+00cb38e0	0x13	0143e8ae	unchanged HEAD symbol, relocation type and addend	?g_bInitialized@@3_NA
+00cb38e0	0x28	0143e890	unchanged HEAD symbol, relocation type and addend	?g_bImeEnabled@@3_NA
+00cb38e0	0x35	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x52	0143cd1c	unchanged HEAD symbol, relocation type and addend	?g_dwIMELevel@@3KA
+00cb38e0	0x68	00cb2f80	unchanged HEAD symbol, relocation type and addend	?DrawImeIndicator@@YIXXZ
+00cb38e0	0x6f	0143fdfc	unchanged HEAD symbol, relocation type and addend	__imp__GetTickCount@0
+00cb38e0	0x75	0143e8a8	unchanged HEAD symbol, relocation type and addend	?g_uCaretBlinkLast@@3IA
+00cb38e0	0x7b	0143e8a4	unchanged HEAD symbol, relocation type and addend	?g_uCaretBlinkTime@@3IA
+00cb38e0	0x88	0143e8a8	unchanged HEAD symbol, relocation type and addend	?g_uCaretBlinkLast@@3IA
+00cb38e0	0x8d	0143e8ac	unchanged HEAD symbol, relocation type and addend	?g_bCaretDraw@@3_NA
+00cb38e0	0x98	0143e8ac	unchanged HEAD symbol, relocation type and addend	?g_bCaretDraw@@3_NA
+00cb38e0	0x9e	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0xa4	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0xb4	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb38e0	0xba	0143fe48	unchanged HEAD symbol, relocation type and addend	__imp__lstrlenW@4
+00cb38e0	0xc0	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0xc6	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0xcf	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0xe8	0122d820	unchanged HEAD symbol, relocation type and addend	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@
+00cb38e0	0xf8	0143e690	unchanged HEAD symbol, relocation type and addend	?g_szMultiLineCompString@@3PAGA
+00cb38e0	0x101	0143cd1c	unchanged HEAD symbol, relocation type and addend	?g_dwIMELevel@@3KA
+00cb38e0	0x109	0143e894	unchanged HEAD symbol, relocation type and addend	?g_IMECursorBytes@@3KA
+00cb38e0	0x114	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb38e0	0x11e	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb38e0	0x124	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x12c	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb38e0	0x13d	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb38e0	0x146	0143e894	unchanged HEAD symbol, relocation type and addend	?g_IMECursorBytes@@3KA
+00cb38e0	0x152	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb38e0	0x15a	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb38e0	0x171	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb38e0	0x180	0143e8ac	unchanged HEAD symbol, relocation type and addend	?g_bCaretDraw@@3_NA
+00cb38e0	0x1a5	0143cf10	unchanged HEAD symbol, relocation type and addend	?g_szCompositionString@@3PAGA
+00cb38e0	0x1b6	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x1eb	0143e518	unchanged HEAD symbol, relocation type and addend	?g_szCompAttrString@@3PAEA
+00cb38e0	0x205	00cb4320	same-function offset	internal+a40
+00cb38e0	0x20b	0143cd08	unchanged HEAD symbol, relocation type and addend	?gSkinCompStr@@3U_SkinCompStr@@A
+00cb38e0	0x213	0143cd08	unchanged HEAD symbol, relocation type and addend	?gSkinCompStr@@3U_SkinCompStr@@A
+00cb38e0	0x21e	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb38e0	0x23b	0143cd08	unchanged HEAD symbol, relocation type and addend	?gSkinCompStr@@3U_SkinCompStr@@A
+00cb38e0	0x243	0143cd08	unchanged HEAD symbol, relocation type and addend	?gSkinCompStr@@3U_SkinCompStr@@A
+00cb38e0	0x24b	0143cd08	unchanged HEAD symbol, relocation type and addend	?gSkinCompStr@@3U_SkinCompStr@@A
+00cb38e0	0x255	0143cd1c	unchanged HEAD symbol, relocation type and addend	?g_dwIMELevel@@3KA
+00cb38e0	0x26c	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x278	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x295	0143cd64	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_DrawRect@@3P6IXHHHHK@ZA
+00cb38e0	0x2ad	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x2cf	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x2f2	0143e690	unchanged HEAD symbol, relocation type and addend	?g_szMultiLineCompString@@3PAGA
+00cb38e0	0x336	0143cd64	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_DrawRect@@3P6IXHHHHK@ZA
+00cb38e0	0x35d	0143e894	unchanged HEAD symbol, relocation type and addend	?g_IMECursorBytes@@3KA
+00cb38e0	0x36e	00cb2820	rebound owner	?DrawCaret@@YIXKKK@Z
+00cb38e0	0x385	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb38e0	0x39b	0143e898	unchanged HEAD symbol, relocation type and addend	?g_IMECursorChars@@3KA
+00cb38e0	0x3cc	0143cd1c	unchanged HEAD symbol, relocation type and addend	?g_dwIMELevel@@3KA
+00cb38e0	0x3e1	0143e894	unchanged HEAD symbol, relocation type and addend	?g_IMECursorBytes@@3KA
+00cb38e0	0x3f8	00cb2820	rebound owner	?DrawCaret@@YIXKKK@Z
+00cb38e0	0x402	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x414	0143e690	unchanged HEAD symbol, relocation type and addend	?g_szMultiLineCompString@@3PAGA
+00cb38e0	0x41a	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x41f	0143e690	unchanged HEAD symbol, relocation type and addend	?g_szMultiLineCompString@@3PAGA
+00cb38e0	0x427	0143fe48	unchanged HEAD symbol, relocation type and addend	__imp__lstrlenW@4
+00cb38e0	0x434	0143e690	unchanged HEAD symbol, relocation type and addend	?g_szMultiLineCompString@@3PAGA
+00cb38e0	0x444	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x451	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x467	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x480	0143e688	unchanged HEAD symbol, relocation type and addend	_g_dwCount
+00cb38e0	0x491	0143d110	unchanged HEAD symbol, relocation type and addend	?g_szCandidate@@3PAY0BAA@GA
+00cb38e0	0x4a3	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x4a9	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x4b7	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x4d0	01231640	unchanged HEAD symbol, relocation type and addend	??_C@_13COJANIEC@?$AA0?$AA?$AA@
+00cb38e0	0x4d9	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x4ea	0122d820	unchanged HEAD symbol, relocation type and addend	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@
+00cb38e0	0x4fd	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb38e0	0x50a	0143e8a1	unchanged HEAD symbol, relocation type and addend	?g_bHorizontalReading@@3_NA
+00cb38e0	0x514	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x525	0143e640	unchanged HEAD symbol, relocation type and addend	?g_szReadingString@@3PAGA
+00cb38e0	0x532	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb38e0	0x53b	0143e688	unchanged HEAD symbol, relocation type and addend	_g_dwCount
+00cb38e0	0x541	0143cd50	unchanged HEAD symbol, relocation type and addend	_g_uCandPageSize
+00cb38e0	0x54b	0143cd50	unchanged HEAD symbol, relocation type and addend	_g_uCandPageSize
+00cb38e0	0x550	013ac748	file-static bool	_g_bVerticalCand
+00cb38e0	0x561	0143e8a1	unchanged HEAD symbol, relocation type and addend	?g_bHorizontalReading@@3_NA
+00cb38e0	0x575	0143d110	unchanged HEAD symbol, relocation type and addend	?g_szCandidate@@3PAY0BAA@GA
+00cb38e0	0x580	0143d110	unchanged HEAD symbol, relocation type and addend	?g_szCandidate@@3PAY0BAA@GA
+00cb38e0	0x586	0143cd50	unchanged HEAD symbol, relocation type and addend	_g_uCandPageSize
+00cb38e0	0x58e	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x5ec	0143cd60	unchanged HEAD symbol, relocation type and addend	?g_screenHeight@@3IA
+00cb38e0	0x60c	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb38e0	0x627	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb38e0	0x630	0143e8a1	unchanged HEAD symbol, relocation type and addend	?g_bHorizontalReading@@3_NA
+00cb38e0	0x647	013ac748	file-static bool	_g_bVerticalCand
+00cb38e0	0x66f	0143cd54	unchanged HEAD symbol, relocation type and addend	?g_screenWidth@@3IA
+00cb38e0	0x690	013ac708	unchanged HEAD symbol, relocation type and addend	?gSkinIME@@3UIMEUI_APPEARANCE@@A
+00cb38e0	0x6ae	0143cd64	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_DrawRect@@3P6IXHHHHK@ZA
+00cb38e0	0x6b3	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb38e0	0x6ca	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb38e0	0x6df	013ac748	file-static bool	_g_bVerticalCand
+00cb38e0	0x6e8	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb38e0	0x6fe	013ac708	unchanged HEAD symbol, relocation type and addend	?gSkinIME@@3UIMEUI_APPEARANCE@@A
+00cb38e0	0x71d	0143cd64	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_DrawRect@@3P6IXHHHHK@ZA
+00cb38e0	0x723	013ac708	unchanged HEAD symbol, relocation type and addend	?gSkinIME@@3UIMEUI_APPEARANCE@@A
+00cb38e0	0x742	013ac708	unchanged HEAD symbol, relocation type and addend	?gSkinIME@@3UIMEUI_APPEARANCE@@A
+00cb38e0	0x752	0143cd64	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_DrawRect@@3P6IXHHHHK@ZA
+00cb38e0	0x764	013ac708	unchanged HEAD symbol, relocation type and addend	?gSkinIME@@3UIMEUI_APPEARANCE@@A
+00cb38e0	0x771	0143cd64	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_DrawRect@@3P6IXHHHHK@ZA
+00cb38e0	0x776	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb38e0	0x787	0143e8a1	unchanged HEAD symbol, relocation type and addend	?g_bHorizontalReading@@3_NA
+00cb38e0	0x7a5	0143cd58	unchanged HEAD symbol, relocation type and addend	?g_iReadingError@@3HA
+00cb38e0	0x7b4	0143e640	unchanged HEAD symbol, relocation type and addend	?g_szReadingString@@3PAGA
+00cb38e0	0x7bf	0143fedc	unchanged HEAD symbol, relocation type and addend	__imp__lstrcpyW@8
+00cb38e0	0x7c5	0143cd58	unchanged HEAD symbol, relocation type and addend	?g_iReadingError@@3HA
+00cb38e0	0x7cb	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x7eb	0143cd58	unchanged HEAD symbol, relocation type and addend	?g_iReadingError@@3HA
+00cb38e0	0x7f6	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x818	0143cd58	unchanged HEAD symbol, relocation type and addend	?g_iReadingError@@3HA
+00cb38e0	0x81e	013ac708	unchanged HEAD symbol, relocation type and addend	?gSkinIME@@3UIMEUI_APPEARANCE@@A
+00cb38e0	0x840	0143cd64	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_DrawRect@@3P6IXHHHHK@ZA
+00cb38e0	0x846	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x853	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x859	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x865	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x86c	0143e640	unchanged HEAD symbol, relocation type and addend	?g_szReadingString@@3PAGA
+00cb38e0	0x881	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x890	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x896	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x8b0	0143cd58	unchanged HEAD symbol, relocation type and addend	?g_iReadingError@@3HA
+00cb38e0	0x8b6	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x8d0	00bfe9f9	unchanged HEAD symbol, relocation type and addend	@__security_check_cookie@4
+00cb38e0	0x8dc	0143cd50	unchanged HEAD symbol, relocation type and addend	_g_uCandPageSize
+00cb38e0	0x8eb	0143d110	unchanged HEAD symbol, relocation type and addend	?g_szCandidate@@3PAY0BAA@GA
+00cb38e0	0x8f2	0143e688	unchanged HEAD symbol, relocation type and addend	_g_dwCount
+00cb38e0	0x8fe	0143e618	unchanged HEAD symbol, relocation type and addend	_g_dwSelection
+00cb38e0	0x904	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x910	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x929	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb38e0	0x932	013ac748	file-static bool	_g_bVerticalCand
+00cb38e0	0x93b	013ac708	unchanged HEAD symbol, relocation type and addend	?gSkinIME@@3UIMEUI_APPEARANCE@@A
+00cb38e0	0x954	0143cd64	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_DrawRect@@3P6IXHHHHK@ZA
+00cb38e0	0x95f	013ac708	unchanged HEAD symbol, relocation type and addend	?gSkinIME@@3UIMEUI_APPEARANCE@@A
+00cb38e0	0x97f	0143cd64	unchanged HEAD symbol, relocation type and addend	?ImeUiCallback_DrawRect@@3P6IXHHHHK@ZA
+00cb38e0	0x986	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x998	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb38e0	0x9a1	013ac748	file-static bool	_g_bVerticalCand
+00cb38e0	0x9c2	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x9d0	0143cd2c	unchanged HEAD symbol, relocation type and addend	?g_CaretInfo@@3UCompStringAttribute@@A
+00cb38e0	0x9db	0143e8a0	unchanged HEAD symbol, relocation type and addend	?g_bReadingWindow@@3_NA
+00cb38e0	0x9e4	013ac748	file-static bool	_g_bVerticalCand
+00cb38e0	0x9ef	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb38e0	0xa14	0143cd50	unchanged HEAD symbol, relocation type and addend	_g_uCandPageSize
+00cb38e0	0xa33	00bfe9f9	unchanged HEAD symbol, relocation type and addend	@__security_check_cookie@4
+00cb38e0	0xa40	00cb3ae9	same-function offset	internal+209
+00cb38e0	0xa44	00cb3af1	same-function offset	internal+211
+00cb38e0	0xa48	00cb3b19	same-function offset	internal+239
+00cb38e0	0xa4c	00cb3b21	same-function offset	internal+241
+00cb38e0	0xa50	00cb3b29	same-function offset	internal+249
+00cb37a0	0x4	0139c8a8	unchanged HEAD symbol, relocation type and addend	___security_cookie
+00cb37a0	0x10	014403d8	unchanged HEAD symbol, relocation type and addend	__imp__GetKeyboardLayout@4
+00cb37a0	0x16	0143e8d8	unchanged HEAD symbol, relocation type and addend	?hklPrev@?1??CheckInputLocale@@YIXXZ@4PAUHKL__@@A
+00cb37a0	0x1b	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb37a0	0x34	0143e8d8	unchanged HEAD symbol, relocation type and addend	?hklPrev@?1??CheckInputLocale@@YIXXZ@4PAUHKL__@@A
+00cb37a0	0x44	013ac74c	unchanged HEAD symbol, relocation type and addend	?g_aszIndicator@@3PAPBGA
+00cb37a0	0x4c	013ac74c	unchanged HEAD symbol, relocation type and addend	?g_aszIndicator@@3PAPBGA
+00cb37a0	0x52	0143e8c0	unchanged HEAD symbol, relocation type and addend	?g_pszIndicatior@@3PBGB
+00cb37a0	0x58	013ac748	file-static bool	_g_bVerticalCand
+00cb37a0	0x61	013ac74c	unchanged HEAD symbol, relocation type and addend	?g_aszIndicator@@3PAPBGA
+00cb37a0	0x67	013ac748	file-static bool	_g_bVerticalCand
+00cb37a0	0x74	013ac748	file-static bool	_g_bVerticalCand
+00cb37a0	0x80	013ac74c	unchanged HEAD symbol, relocation type and addend	?g_aszIndicator@@3PAPBGA
+00cb37a0	0x86	0143e8c0	unchanged HEAD symbol, relocation type and addend	?g_pszIndicatior@@3PBGB
+00cb37a0	0x8d	013ac74c	unchanged HEAD symbol, relocation type and addend	?g_aszIndicator@@3PAPBGA
+00cb37a0	0x94	0143e8c0	unchanged HEAD symbol, relocation type and addend	?g_pszIndicatior@@3PBGB
+00cb37a0	0x99	00cb28f0	unchanged HEAD symbol, relocation type and addend	?GetImeId@@YGKI@Z
+00cb37a0	0xa4	013ac748	file-static bool	_g_bVerticalCand
+00cb37a0	0xa9	0143e8b8	unchanged HEAD symbol, relocation type and addend	_g_hklCurrent
+00cb37a0	0xb1	013ac74c	unchanged HEAD symbol, relocation type and addend	?g_aszIndicator@@3PAPBGA
+00cb37a0	0xb7	0143e8c0	unchanged HEAD symbol, relocation type and addend	?g_pszIndicatior@@3PBGB
+00cb37a0	0xcf	0143feec	unchanged HEAD symbol, relocation type and addend	__imp__GetLocaleInfoA@16
+00cb37a0	0xd8	00cb21a0	rebound owner	?_strtoul@@YAKPBDPAPADH@Z
+00cb37a0	0xde	0143fef0	unchanged HEAD symbol, relocation type and addend	__imp__IsDBCSLeadByteEx@8
+00cb37a0	0xe3	0143e8bc	unchanged HEAD symbol, relocation type and addend	?g_uCodePage@@3IA
+00cb37a0	0xf2	0143e8bc	unchanged HEAD symbol, relocation type and addend	?g_uCodePage@@3IA
+00cb37a0	0xfc	0143ce08	unchanged HEAD symbol, relocation type and addend	?LeadByteTable@@3PAEA
+00cb37a0	0x110	00bfe9f9	unchanged HEAD symbol, relocation type and addend	@__security_check_cookie@4

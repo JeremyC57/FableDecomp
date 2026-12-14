@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00a25d20	?BuildMesh@CPhysicsMeshData@@QAEXXZ	?BuildMesh@CMeshData@CPhysicsMeshInfo@@QAEXXZ

@@ -1,0 +1,19 @@
+referenced_symbol	source_or_registry_owner
+??0CCharString@@QAE@PBDJ@Z	0099ebf0
+??0CReactionFrequencyTraits_ControlledCount@@QAE@KMM_N@Z	
+??0CReactionFrequencyTraits_LinearTime@@QAE@MM@Z	
+??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z	006fed30
+??1CCharString@@QAE@XZ	0099eae0
+??H@YI?AVCCharString@@PBDABV0@@Z	0099f690
+?ConstantFPS@CMainGameComponent@@1JA	
+?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z	009e5170
+?NullChar@CCharString@@1DB	
+?PeekNextItemType@CStringParser@@QAE?AW4EParsedItemType@@XZ	009ba900
+?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z	009baa90
+?ReadAsFloat@CStringParser@@QAEMXZ	009ba650
+?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ	009ba6f0
+?ReadAsStringUntilString@CStringParser@@QAE?AVCCharString@@ABV2@@Z	009ba330
+?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	009ba790
+?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	009b9e00
+?SkipWhitespace@CStringParser@@QAEJXZ	009b9c60
+?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	009e2590

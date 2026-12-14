@@ -1,0 +1,28 @@
+module	section_offset	frame_flags	inline	procedure
+23	0002:01e551b0	0x28030	1	NScript::CIsThingConscious::CIsThingConscious
+23	0002:01e552b0	0x28030	1	NScript::CIsThingConscious::~CIsThingConscious
+23	0002:01e55320	0x28020	1	NScript::CIsThingConscious::operator()
+23	0002:01e55390	0x28030	1	NScript::CIsThingConscious::Clone
+23	0002:01e55420	0x28020	1	NScript::CIsThingConscious::`scalar deleting destructor'
+23	0002:02096390	0x28030	1	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Alloc
+23	0002:02096450	0x28020	1	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::CNOVI_AffairWoman
+23	0002:020964a0	0x28020	1	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::GetParentScript
+23	0002:020964c0	0x28020	1	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Init
+23	0002:020965b0	0x28030	1	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Main
+23	0002:020a5f20	0x28020	1	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::`scalar deleting destructor'
+23	0002:020a6350	0x28020	1	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::~CNOVI_AffairWoman
+23	0002:0239f540	0x28030	1	NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingAlive>::~CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingAlive>
+23	0002:0239f5c0	0x28020	1	NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingAlive>::operator()
+23	0002:0239f630	0x28030	1	NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingAlive>::Clone
+23	0002:0239f6d0	0x28030	1	NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingConscious>::~CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingConscious>
+23	0002:0239f750	0x28020	1	NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingConscious>::operator()
+23	0002:0239f7c0	0x28030	1	NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingConscious>::Clone
+23	0002:023a5ff0	0x28020	1	NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingAlive>::`scalar deleting destructor'
+23	0002:023a6030	0x28020	1	NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingConscious>::`scalar deleting destructor'
+23	0002:023aaf30	0x28030	1	NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingAlive>::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingAlive>
+23	0002:023aafc0	0x28030	1	NScript::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingConscious>::CPredicate_And<NScript::CIsThingConscious,NScript::CIsThingConscious>
+23	0002:023b7530	0x28030	1	NScript::CIsThingConscious::CIsThingConscious
+23	0002:023bf600	0x28000	0	NScript::operator&&<NScript::CIsThingConscious,NScript::CIsThingAlive>
+23	0002:023bf650	0x28000	0	NScript::operator&&<NScript::CIsThingConscious,NScript::CIsThingConscious>
+23	0002:023c4640	0x28000	0	NScript::GFPredicateAnd<NScript::CIsThingConscious,NScript::CIsThingAlive>
+23	0002:023c4690	0x28000	0	NScript::GFPredicateAnd<NScript::CIsThingConscious,NScript::CIsThingConscious>

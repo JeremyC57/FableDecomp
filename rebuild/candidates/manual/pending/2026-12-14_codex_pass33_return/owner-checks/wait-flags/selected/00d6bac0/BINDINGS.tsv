@@ -1,0 +1,10 @@
+action	old_symbol	new_symbol	target	witness
+SELF		?Main@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@EAEXXZ	00d6bac0	00d6bac0
+KEEP	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	00cbe2ff	00d6bac0+0x25
+KEEP	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	00f35b30	00d6bac0+0x3b
+KEEP	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	00cbe2ff	00d6bac0+0x58
+KEEP	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	00f35b30	00d6bac0+0x63
+KEEP	?SpawnEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z	?SpawnEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z	00d6bb80	00d6bac0+0x82
+KEEP	??_C@_0BL@DNBHCEFN@CREATURE_BS_GUARD_CROSSBOW?$AA@	??_C@_0BL@DNBHCEFN@CREATURE_BS_GUARD_CROSSBOW?$AA@	012d22d4	00d6bac0+0x8e
+KEEP	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00d6bac0+0x93
+KEEP	?SpawnEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z	?SpawnEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z	00d6bb80	00d6bac0+0xa3

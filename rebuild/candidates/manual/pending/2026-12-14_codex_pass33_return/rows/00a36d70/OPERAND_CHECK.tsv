@@ -1,0 +1,5 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x31	00a242c0	TREE	?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z		20	0x0
+0x3d	00a269c0	OWNER_REVIEW	?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ	?GetAnimationStats@C3DAnimationInfo@@QAE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ	20	0x0
+0x4b	00a4eac0	TREE	?HasEvent@C3DAnimationStats@@QBE_NABVCCharString@@@Z		20	0x0
+0x70	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0

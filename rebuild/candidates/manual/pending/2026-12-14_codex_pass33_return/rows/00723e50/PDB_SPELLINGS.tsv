@@ -1,0 +1,4 @@
+role	retail_target	symbol	exact_null_terminated_spelling_in_PDB
+PROPOSED	013ce558	?GFastOneOverSqrtTable@@3PAKA	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+LEAF	00723e50	?SetRHSetAsFlushOnNormal@CTCPhysicsStandard@@UAEXABVC3DVector@@@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+PROPOSED	00723e50	?SetRHSetAsFlushOnNormal@CTCPhysicsStandard@@UAEXABVC3DVector@@@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb

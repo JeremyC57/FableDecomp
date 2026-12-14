@@ -1,0 +1,34 @@
+// Leaf: ??$__destroy_aux@PAV?$CDefPointer@$$CBVCTattooDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCTattooDef@@@@0ABU__false_type@0@@Z
+// Flags: /O2 /Oy /W3 /Gr
+#pragma optimize("s",on)
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTATTOODEF
+#define FABLE_RETAIL_CTATTOODEF_TYPENAME
+#define FABLE_RETAIL_CTATTOODEF_MEMBERS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_CTCHEROMORPH
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTattooDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCHeroMorph.h"
+
+namespace std {
+template void __destroy_aux<CDefPointer<const CTattooDef>*>(CDefPointer<const CTattooDef>*,CDefPointer<const CTattooDef>*,const __false_type&);
+}

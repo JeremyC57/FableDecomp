@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c26480	?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z	self

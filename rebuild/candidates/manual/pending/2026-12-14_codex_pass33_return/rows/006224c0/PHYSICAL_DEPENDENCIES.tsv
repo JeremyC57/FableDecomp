@@ -1,0 +1,88 @@
+referenced_symbol	source_or_registry_owner
+??0CBaseIntelligentPointer@@QAE@XZ	00a01b10,00c35170
+??0CCharString@@QAE@ABV0@@Z	0099ec30
+??0CCharString@@QAE@PBDJ@Z	0099ebf0
+??0CUIState@NUISystem@@QAE@ABV01@@Z	
+??0CUIState@NUISystem@@QAE@ABVCUIStateDef@1@@Z	
+??0CUIStateDef@NUISystem@@QAE@ABV01@@Z	
+??0CUIStateDef@NUISystem@@QAE@XZ	
+??0CWideString@@QAE@ABV0@@Z	0099b720
+??0CWideString@@QAE@PBG@Z	0099b6b0
+??0CWideString@@QAE@XZ	0099aed0
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10
+??1CCharString@@QAE@XZ	0099eae0
+??1CResource@@UAE@XZ	009fc550
+??1CWideString@@QAE@XZ	0099b510
+??4CWideString@@QAEABV0@ABV0@@Z	0099b7d0
+??H@YI?AVCCharString@@PBDABV0@@Z	0099f690
+??H@YI?AVCWideString@@ABV0@0@Z	0099be70
+??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30
+??H@YI?AVCWideString@@PBGABV0@@Z	0099bff0
+??YCWideString@@QAEABV0@ABV0@@Z	0099b8d0
+?BackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	
+?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	
+?CanAbortResourceLoad@CResource@@UBE_NJ@Z	0042d970
+?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ	
+?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	0041db1d
+?CreateMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAV?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@@Z	005ff190
+?CreateMenuEntryComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MMABVCCharString@@MV5@MV5@@Z	00428494
+?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	00603000
+?DefaultBackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	
+?DefaultBackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	
+?Delete@CIVCountedPointeeBase@@UBEXXZ	0042d930
+?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z	009ccdc0
+?GDefStringTable@@3VCDefStringTable@@A	
+?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0
+?GetAsUpperCase@CCharString@@QBE?AV1@XZ	0099ee20
+?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ	005bc4c4
+?GetCurrentScreen@CManager@NHeroInformationScreens@@QAEPBVCBase@2@XZ	0066e7bd
+?GetDebugMemoryInUse@CResource@@UBEKXZ	009fbf00
+?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z	009ad390
+?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2
+?GetLength@CWideString@@QBEJXZ	0099b220
+?GetLoadedRegion@CWorldMap@@QBEJXZ	004fb150
+?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	00449970
+?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z	005beb57
+?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0
+?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	
+?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	00437cd0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50
+?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z	0077dbc0
+?GetQuestName@CTCQuestCard@@QBE?AVCWideString@@XZ	00702310
+?GetQuestObjective@CTCQuestCard@@QBE?AVCWideString@@XZ	00702470
+?GetQuestSummary@CTCQuestCard@@QBE?AVCWideString@@XZ	00702400
+?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	004fb490
+?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	004fc180
+?GetRegionName@CTCQuestCard@@QBE?AVCCharString@@XZ	007025a0
+?GetRegionNumberFromName@CWorldMap@@QBEJABVCCharString@@@Z	004fc210
+?GetRegionsToDisplay@CTCInventoryMap@@QAEXAAV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	005fd410
+?GetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QBEJXZ	005bc4b2
+?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	009d49b0
+?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	009c95e0
+?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47
+?GetUnloadableMemory@CResource@@UBEKXZ	009fbef0
+?GetWorldMapOffset@CRegion@@QBE?BVC2DVector@@XZ	006bbf40
+?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ	00621a20
+?IsActiveQuestStartedInRegion@CQuestManager@@QBE_NABVCCharString@@@Z	004b1270
+?IsCore@CTCQuestCard@@QBE_NXZ	
+?IsOptional@CTCQuestCard@@QBE_NXZ	007022c0
+?IsResourceLoaded@CResource@@UBE_NXZ	0042d950
+?IsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@0_NA	
+?OnOpenMenus@CManager@NUISystem@@SIXXZ	0041d122
+?OnResourceLoadAborted@CResource@@UAEXXZ	0042d980
+?OnResourceLoaded@CResource@@UAEXXZ	0042d960
+?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ	005bd4ea
+?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	
+?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	
+?PMainGameComponent@CMainGameComponent@@1PAV1@A	
+?PSoundManager@@3PAVCASoundManager@@A	
+?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	00686a80
+?ResetDebugMemoryInUse@CResource@@UAEXXZ	009fbf10
+?SelectScreenOfType@CManager@NHeroInformationScreens@@QAEXW4EScreenType@2@@Z	0066e799
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90
+?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z	
+?Sprintf@CWideString@@QAAXPBGZZ	0099ba70
+?UnloadResource@CResource@@UAE_NXZ	0042d940
+?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z	0042971d
+?__copy_trivial@std@@YIPAXPBX0PAX@Z	
+?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z	004ac0f0

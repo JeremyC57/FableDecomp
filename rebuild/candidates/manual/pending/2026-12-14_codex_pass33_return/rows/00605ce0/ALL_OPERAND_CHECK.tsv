@@ -1,0 +1,83 @@
+owner	address	offset	target	symbol	verification	landed_self
+?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	004291de	1e	00bfe9bc	??3@YAXPAX@Z	TREE	
+??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ	00429c53	1	004291de	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	TREE	
+?clear@?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAEXXZ	00493911	12	00bfea14	_free	TREE	
+??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	00429c15	10	00bfea1a	??2@YAPAXI@Z	TREE	
+??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	00429c15	24	00428b10	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	TREE	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+??0?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@ABV?$allocator@PBVCMessageEvent@@@1@@Z	00493bc2	9	00bfea0e	_malloc	TREE	
+??1?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@XZ	00493bdd	4	00493911	?clear@?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAEXXZ	TREE	
+??1?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@XZ	00493bdd	10	00bfea14	_free	TREE	
+??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	006178f0	21	006af1c0	??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z	TREE	
+??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	006178f0	2e	006af180	??RCMessageEventFilter_OccuredBetween@@QBE_NABVCMessageEvent@@@Z	TREE	??RCMessageEventFilter_OccuredBetween@@QBE_NABVCMessageEvent@@@Z
+??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	006178f0	3c	00bfea0e	_malloc	TREE	
+?_M_clear@?$vector@JV?$allocator@J@std@@@std@@IAEXXZ	00440080	8	00bfea14	_free	TREE	
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990	36	00bfea0e	_malloc	TREE	
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990	69	00bfeae6	_memmove	TREE	
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990	a1	00bfeae6	_memmove	TREE	
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990	b6	00bfea14	_free	TREE	
+?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	00485ff3	29	00440990	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	TREE	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	c	00bfea0e	_malloc	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	4d	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	5f	006178f0	??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	PRIOR_RECEIPT	??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QAEJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAUCMessagePtrList@@@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	87	0050e540	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	TREE	?Find_0050e540@@YIPAJPAJ0ABJUCIteratorTag@@@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	c5	00440990	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	TREE	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	e7	00686a80	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	100	004fc190	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	123	0050e540	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	TREE	?Find_0050e540@@YIPAJPAJ0ABJUCIteratorTag@@@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	132	00686a80	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	14b	004fc190	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	179	00440990	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	TREE	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	180	012579ac	??_C@_0BO@LIMFBLNN@UI_MAP_MENU_MINI_MAP_TEMPLATE?$AA@	STRING	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	189	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	196	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	19d	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	1aa	00bfea1a	??2@YAPAXI@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	1be	00428b10	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	TREE	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	1d4	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	1db	00686a80	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	1e4	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	1ff	004fc190	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	20f	004fb490	?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	218	00603000	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	TREE	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	21f	01257980	??_C@_0CM@IGLCKFHI@UI_COMPONENT_CONTAINER_DESCRIPTI@	STRING	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	228	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	235	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	23c	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	249	00bfea1a	??2@YAPAXI@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	25d	00428b10	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	TREE	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	273	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	27a	00686a80	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	283	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	2a1	004fc190	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	2b0	004fb490	?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	2b9	00605570	?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	2d1	00bfe9bc	??3@YAXPAX@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	2ec	00bfe9bc	??3@YAXPAX@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	311	012579ac	??_C@_0BO@LIMFBLNN@UI_MAP_MENU_MINI_MAP_TEMPLATE?$AA@	STRING	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	324	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	32f	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	336	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	343	00bfea1a	??2@YAPAXI@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	357	00428b10	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	TREE	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	36d	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	374	00686a80	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	37d	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	398	004fc190	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	3a8	004fb490	?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	3b1	00603000	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	TREE	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	3b8	01257980	??_C@_0CM@IGLCKFHI@UI_COMPONENT_CONTAINER_DESCRIPTI@	STRING	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	3c1	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	3ce	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	3d5	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	3e2	00bfea1a	??2@YAPAXI@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	3f6	00428b10	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	TREE	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	40c	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	413	00686a80	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	41c	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	43a	004fc190	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	449	004fb490	?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	452	00605570	?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	46a	00bfe9bc	??3@YAXPAX@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	485	00bfe9bc	??3@YAXPAX@Z	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	49c	00bfea14	_free	TREE	
+?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	00605ce0	4ae	00bfea14	_free	TREE	

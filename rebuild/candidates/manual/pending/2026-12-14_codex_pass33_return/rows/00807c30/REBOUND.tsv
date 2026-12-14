@@ -1,0 +1,5 @@
+address	length	fields	selection	sha256	symbol
+00805920	73	0	2	52de5f57e7b056e5b9a477e4b0c24ee584774402f887106a8aa3f0b96983b10a	??RCTargetPointFilter_FurtherFromPosThan@?A0xff382992@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+00a01b20	46	1	2	02a934c8e7a2f79e6a91551b3c925a50f0065d13aa3b1f77cbaf2b28e7813d9b	?ClearData@CBaseIntelligentPointer@@ABEXXZ
+00a01b50	54	1	2	324b143f28d6d3d34007ca91a1d480f17c3b632ff18c4b2261d6e9cdd6345e7c	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00807c30	749	15	2	ea4e964e196eab9285b9ff46bbb59809f1bde253df9cf72c914e858bcd77f26b	??$__find_if@PAVCTargetPoint@NPlayerTargeting@@V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xff382992@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xff382992@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xff382992@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xff382992@@@std@@@@ABUrandom_access_iterator_tag@0@@Z

@@ -1,0 +1,11 @@
+address	length	fields	selection	sha256	symbol
+0041c780	11	0	2	0d9d4797ad8c81da5b9f78b6e3eba5066720c9a41fbd098a5dac1e8581c3c29c	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0041c7a0	7	0	2	fd057cf675cec7f5be3255e64b1e1783fcecb0fc95dd3934ab66e0e9ae4918d9	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0041c7c0	22	0	2	3e5f1961ab83ce257cba0431c7d9119ecc31d17d45d1bf10493929765a5b76c0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+005cc530	59	2	2	d06a6539a4fb9912a2ce128b2ee4d2289144ffb6df700ad74dccd1f8787ccb26	?GFRoundFloatNear@@YIMMJ@Z
+004fa9a0	58	0	2	4342972a54dfbf83c6d3b18edece1235f211b043e6d3d538a1823aa3a707dd14	?GFFloatToLongCeil@@YIJM@Z
+00af8f00	117	0	2	0adeb202a4b0cd20e51347f75d722012b91595f9299f139724390d60f2abe09f	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z
+004c22c0	85	0	2	29087acbde12a6c23229f1c6e354befce936391d7cc31746eabf3b6f318fdde3	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z
+00afe380	178	1	2	39dafc35a903cd8b89c88702ee4abbf7fcb6e3332b590c0fe5644605cef2da6f	?GetRecordedPos@CParticle@NParticleEngine@@QBE?AVC3DVector@@MM@Z
+0041be70	57	0	2	3bd95838c723944ef1fa4b6966e630828bf640475bd8556662255176f85a7adb	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+00afae50	2405	55	1	fd5063779acc6ac41937a9a535cea57f641b74110bd1a7e6577b9c78641604ea	?AddToBoundingSphere@CPSCRenderSprite@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z

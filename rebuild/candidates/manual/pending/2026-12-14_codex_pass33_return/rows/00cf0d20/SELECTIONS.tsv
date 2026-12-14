@@ -1,0 +1,6 @@
+link	address	cases	leaf_length	coff_fields	selected_table_slots	checked_slots
+fixture	00cf0d20	22464	2755	130	128	128
+script0	00cf0d20	22464	2755	130	128	128
+script1	00cf0d20	22464	2755	130	128	128
+thread0	00cf0d20	22464	2755	130	128	128
+thread1	00cf0d20	22464	2755	130	128	128

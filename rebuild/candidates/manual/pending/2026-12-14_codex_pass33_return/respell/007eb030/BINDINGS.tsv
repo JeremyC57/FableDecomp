@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z	006924b0	007eb030

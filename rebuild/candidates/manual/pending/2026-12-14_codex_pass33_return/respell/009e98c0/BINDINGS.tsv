@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??4?$back_insert_iterator@V?$vector@E@std@@@std@@QAEAAV01@ABE@Z	??4?$back_insert_iterator@V?$vector@EV?$allocator@E@std@@@std@@@std@@QAEAAV01@ABE@Z	009e98c0	009e98c0
+RESPELL	?_M_insert_overflow@?$vector@E@std@@QAEXPAEABEABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@IAEXPAEABEABU__true_type@2@I_N@Z	00485b6c	009e98c0

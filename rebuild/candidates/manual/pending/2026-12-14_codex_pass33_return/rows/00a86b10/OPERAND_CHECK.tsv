@@ -1,0 +1,3 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0xd	0129dea4	TREE	??_7CPhysicsFacesSegmentLeaf@@6B@		6	0x0
+0x12	00a87090	TREE	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z	20	0x0

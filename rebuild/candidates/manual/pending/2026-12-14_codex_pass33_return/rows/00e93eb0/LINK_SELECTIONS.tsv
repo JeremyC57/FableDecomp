@@ -1,0 +1,6 @@
+tag	owner	fields	cases	copy_ctor	thread
+fixture	00e93eb0.obj	204	49020	00e93eb0_test.obj	00e93eb0_test.obj
+script0	00e93eb0.obj	204	49020	004abe90.obj	script.obj
+script1	00e93eb0.obj	204	49020	004abe90.obj	script.obj
+thread0	00e93eb0.obj	204	2160	004abe90.obj	00cb7940.obj
+thread1	00e93eb0.obj	204	2160	004abe90.obj	00cb7940.obj

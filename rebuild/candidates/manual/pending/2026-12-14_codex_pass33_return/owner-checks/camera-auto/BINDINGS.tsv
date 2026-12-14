@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??0ScopedGuard@@QAE@PBDH@Z	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00699090
+RESPELL	?get@Sub100@@QAEPAUInner@@PAUScopedGuard@@@Z	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00699090
+RESPELL	@Inner_call_edx@8	?PlayCameraSoundThroughObservedThing@?A0x560a7971@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	00698a30	00699090
+RESPELL	??1ScopedGuard@@QAE@XZ	??1CCharString@@QAE@XZ	0099eae0	00699090

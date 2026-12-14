@@ -1,0 +1,24 @@
+owner	offset	target	verification	symbol
+007044d0	0x28	00bfe9bc	tree binding	??3@YAXPAX@Z
+00704580	0x2e	00bfe9bc	tree binding	??3@YAXPAX@Z
+004aa840	0x5	01238c8c	tree binding	??_7CScriptThing@@6B@
+004aa840	0x25	00bfe9bc	tree binding	??3@YAXPAX@Z
+004aa840	0x3e	0099a2e0	tree binding	??1CBaseClass@@UAE@XZ
+004371f0	0x4	0099a2e0	tree binding	??1CBaseClass@@UAE@XZ
+004371f0	0x11	00bfe9bc	tree binding	??3@YAXPAX@Z
+004ab170	0x5	01238c8c	tree binding	??_7CScriptThing@@6B@
+004ab170	0x25	00bfe9bc	tree binding	??3@YAXPAX@Z
+004ab170	0x3d	0099a2e0	tree binding	??1CBaseClass@@UAE@XZ
+004ab170	0x4a	00bfe9bc	tree binding	??3@YAXPAX@Z
+008ab980	0x2f	00bfe9bc	tree binding	??3@YAXPAX@Z
+004abe90	0x8	01238c8c	tree binding	??_7CScriptThing@@6B@
+00d34b30	0x42	01238c8c	tree binding	??_7CScriptThing@@6B@
+00d34b30	0x99	004abe90	tree binding	??0CScriptThing@@QAE@ABV0@@Z
+00d34b30	0xea	00704580	tree binding	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+00d34b30	0x10b	00704580	tree binding	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+00d34b30	0x11b	004aa840	tree binding	??1CScriptThing@@UAE@XZ
+00d34b30	0x137	00d34d10	full source and RTTI	??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z
+00d34b30	0x166	004abe90	tree binding	??0CScriptThing@@QAE@ABV0@@Z
+00d34b30	0x19d	00704580	tree binding	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+00d34b30	0x1ad	004aa840	tree binding	??1CScriptThing@@UAE@XZ
+00d34b30	0x1d5	008ad5f0	tree binding	?_M_insert_overflow@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXPAVCScriptThing@@ABV3@ABU__false_type@2@I_N@Z

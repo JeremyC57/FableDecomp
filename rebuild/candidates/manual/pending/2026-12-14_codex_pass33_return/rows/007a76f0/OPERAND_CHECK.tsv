@@ -1,0 +1,81 @@
+offset	target	identity	object_symbol	landed_self
+0xe	01268a5c	LITERAL	??_C@_0N@CLJGIAFN@SIMPLE_NOISE?$AA@	
+0x1b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x27	00662110	TREE	?MakeNoise@CThingCreatureBase@@QAEXABVCCharString@@@Z	?MakeNoise@CThingCreatureBase@@QAEXABVCCharString@@@Z
+0x30	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x47	00669580	TREE	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+0x75	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x80	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x90	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x99	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0xa2	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0xf3	0126ccd0	LITERAL	??_C@_0BB@ONKKHDIL@SHIELD_EFFECT_01?$AA@	
+0x124	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x135	0126ccbc	LITERAL	??_C@_0BB@JANNIHMO@SHIELD_EFFECT_04?$AA@	
+0x13c	0126cca8	LITERAL	??_C@_0BB@NPJMBBAJ@SHIELD_EFFECT_03?$AA@	
+0x143	0126cc94	LITERAL	??_C@_0BB@MGIHCAEI@SHIELD_EFFECT_02?$AA@	
+0x14c	0099efe0	TREE	??4CCharString@@QAEABV0@PBD@Z	??4CCharString@@QAEABV0@PBD@Z
+0x161	00669d30	TREE	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	
+0x172	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x17d	006e0880	TREE	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	
+0x188	00a01b10	TREE	??0CBaseIntelligentPointer@@QAE@XZ	
+0x195	01238c6c	TREE	??_7?$CIntelligentPointer@VCThing@@@@6B@	
+0x19a	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	
+0x1a3	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x1ae	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	
+0x1b7	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ	
+0x1be	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x1cd	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x1e3	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x202	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x21a	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x223	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x23a	006e0be0	TREE	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+0x243	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x24f	006e0480	TREE	?SetEmitterOrientation@CTCDParticleEmitter@@QAEXABVCRightHandedSet@@@Z	
+0x258	006e0590	TREE	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z
+0x263	0126cc80	LITERAL	??_C@_0BB@OJBPKGIP@LEFT_FEET_EFFECT?$AA@	
+0x26c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x27d	00669d30	TREE	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	
+0x288	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x29a	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x2a5	006e0880	TREE	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	
+0x2b0	00a01b10	TREE	??0CBaseIntelligentPointer@@QAE@XZ	
+0x2bd	01238c6c	TREE	??_7?$CIntelligentPointer@VCThing@@@@6B@	
+0x2c2	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	
+0x2cb	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x2d6	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	
+0x2df	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ	
+0x2e6	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x2f5	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x30b	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x32a	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x342	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x34b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x362	006e0be0	TREE	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+0x36b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x377	006e0480	TREE	?SetEmitterOrientation@CTCDParticleEmitter@@QAEXABVCRightHandedSet@@@Z	
+0x380	006e0590	TREE	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z
+0x38b	0126cc6c	LITERAL	??_C@_0BC@EIGMAOBO@RIGHT_FEET_EFFECT?$AA@	
+0x394	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x3a5	00669d30	TREE	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	
+0x3b0	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x3c2	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x3cd	006e0880	TREE	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	
+0x3d8	00a01b10	TREE	??0CBaseIntelligentPointer@@QAE@XZ	
+0x3e5	01238c6c	TREE	??_7?$CIntelligentPointer@VCThing@@@@6B@	
+0x3ea	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	
+0x3f3	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x3fe	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	
+0x407	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ	
+0x40e	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x41d	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x433	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x452	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x46a	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x473	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x48a	006e0be0	TREE	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+0x493	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x49f	006e0480	TREE	?SetEmitterOrientation@CTCDParticleEmitter@@QAEXABVCRightHandedSet@@@Z	
+0x4a8	006e0590	TREE	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z
+0x4b5	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ

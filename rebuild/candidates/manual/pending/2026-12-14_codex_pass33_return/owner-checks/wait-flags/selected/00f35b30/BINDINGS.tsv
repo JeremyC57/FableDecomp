@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+SELF		?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	00f35b30	00f35b30
+KEEP	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00f35b30+0x8

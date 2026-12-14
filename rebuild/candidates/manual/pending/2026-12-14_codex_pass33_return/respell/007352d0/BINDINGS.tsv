@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?__find@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z	??$__find@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	007379d0	007352d0
+RESPELL	?push_back@CThingPtrVector@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	?push_back@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	007398b0	007352d0

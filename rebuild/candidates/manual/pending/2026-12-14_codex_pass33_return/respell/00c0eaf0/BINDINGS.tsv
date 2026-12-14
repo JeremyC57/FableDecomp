@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?DeleteScript@CScriptHost@@QAEXPAUCScript@@@Z	?DeleteDriver@CScriptHost@@QAEXPAUCDriver@@@Z	00c0ead0	00c0eaf0

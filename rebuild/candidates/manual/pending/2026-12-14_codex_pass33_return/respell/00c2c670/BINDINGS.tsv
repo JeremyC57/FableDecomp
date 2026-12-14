@@ -1,0 +1,4 @@
+kind	field	before_symbol	after_symbol
+self	00c2c670	?ApplyTo@CFlagOverride@@QBEAAVCFlagState@@AAV2@@Z	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z
+operand	00c2c689	?SetGroupA@CFlagState@@QAEXGG@Z	?MergeGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+operand	00c2c69e	?SetGroupB@CFlagState@@QAEXGG@Z	?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z

@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetMemoryFootprint@CMap@@QAEJXZ	?GetPaddedSize@CSample@@QAEJXZ	00c1ea80	00c1ea80
+RESPELL	?BaseFootprintA@CMap@@QAEJXZ	?GetStreamBlockPadding@CSample@@QAEJXZ	00c1e9f0	00c1ea80
+RESPELL	?BaseFootprintB@CMap@@QAEJXZ	?GetStreamBlockPrefix@CSample@@QAEJXZ	00c1e9c0	00c1ea80

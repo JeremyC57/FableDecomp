@@ -1,0 +1,17 @@
+# CTCTrespasser deed lookup
+
+The original hold for 007bb1f0 was an extra strong definition. The 960-byte FrameUpdate still has that issue. The exact two-method registered version remains in ../../deedunit63 for coordinator review. This folder tests separate ownership. None of these replacements should be applied. The original private const member 007badd0 returns EOpinionDeedType and accepts a signed long. These controls preserve the unit's two decorated names and the existing call destinations.
+
+## Physical ownership
+
+selectable/PATCHES.json contains a private diagnostic overlay for engine/CTCTrespasser.h with a guarded in-class definition of GetDeedType. Both production sources opt in and the /Od /W3 drivers each see declarations only. The standalone getter uses an internal-scope explicit instantiation referring only to its own private member. Its reference is discarded in all executable images. FROZEN.tsv records the single unused NOADDR reference and the relocation identity check has no findings. Neither fixture owns either subject.
+
+The standalone helper passed 65,538 signed-index cases. The caller alone and the two reversed three-input links each passed 29,310 cases. METHODS.tsv, COPIES.tsv and FIELDS.tsv in selectable/ check seven selected bodies and 117 fields. joint0 takes the 44-byte getter from 007bb1f0.obj and joint1 takes it from 007badd0.obj. Both are byte exact, with no relocations. The caller has 958 bytes and 39 fields in all three tests. All four successful links report the existing LNK4078 mixed .rdata warning. In mixed/, strong0 and strong1 combine the actual 960-byte caller with the new selectable getter. legacy0 and legacy1 combine the selectable getter in the short caller with the earlier strong standalone getter. All four fail with LNK2005, in both input orders.
+
+## Source and register checks
+
+placement/FRAMES.tsv includes 39 independent caller builds. Ten callers are exact and all ten carry a strong getter. These controls include a member pointer in just the second call or in both calls, direct const access, a separate guarded local for the first result, and the existing typed 007bb150 SeeIfAnyOccupantsKnowAboutDeed before and after the caller as a selectable or ordinary body. The latter emits 145 bytes in these ordinary source-order controls. Neither its presence nor placement restores the short caller. Optimization probes are diagnostic only.
+
+placement/TRACE.tsv records the first access after each call, stopping at the next call. Offsets are hexadecimal and identify the operand field for GetDeedType. With own-base, after +2a1 the caller pushes the prior EDX at +2a6 and calls the nonstatic occupant method at +2a7 with the prior ECX as this. The second call field at +355 has no EDX read before the next call and ECX is replaced. With private-base, after +2a1 the caller replaces ECX at +2a7 and reaches the occupant method with no use of the old EDX. The second field moves to +353. The 44-byte helper writes neither register. The bare declaration produces the same 958-byte caller as the selectable definition. See rows/007bb1f0/compatibility/sibling-check63 for the incoming census and PDB evidence. Both PDB inline flags are clear. No claim of equivalent caller bytes is made.
+
+Run agent33/deedpair63.py, deedverify63.py, deedcross63.py and deedlife63.py from pass33 with ../venv/bin/python. The scripts build an isolated include view ahead of hdr/include. The earlier registered versions and all selected files remain unchanged.

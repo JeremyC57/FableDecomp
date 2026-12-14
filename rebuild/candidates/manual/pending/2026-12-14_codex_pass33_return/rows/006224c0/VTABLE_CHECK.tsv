@@ -1,0 +1,12 @@
+table	address	slot	object_slots	manifest_slots	target	symbol	verification	landed_self
+??_7CDefPointeeBase@@6B@	01230ba0	0	10	10	0042d9a0	??_ECDefPointeeBase@@UAEPAXI@Z	COFF_WEAK_FALLBACK	??_GCDefPointeeBase@@UAEPAXI@Z
+??_7CDefPointeeBase@@6B@	01230ba0	1	10	10	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE	?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7CDefPointeeBase@@6B@	01230ba0	2	10	10	0042d940	?UnloadResource@CResource@@UAE_NXZ	TREE	?UnloadResource@CResource@@UAE_NXZ
+??_7CDefPointeeBase@@6B@	01230ba0	3	10	10	009fbef0	?GetUnloadableMemory@CResource@@UBEKXZ	TREE	?GetUnloadableMemory@CResource@@UBEKXZ
+??_7CDefPointeeBase@@6B@	01230ba0	4	10	10	0042d950	?IsResourceLoaded@CResource@@UBE_NXZ	TREE	?IsResourceLoaded@CResource@@UBE_NXZ
+??_7CDefPointeeBase@@6B@	01230ba0	5	10	10	0042d960	?OnResourceLoaded@CResource@@UAEXXZ	TREE	?OnResourceLoaded@CResource@@UAEXXZ
+??_7CDefPointeeBase@@6B@	01230ba0	6	10	10	0042d970	?CanAbortResourceLoad@CResource@@UBE_NJ@Z	TREE	?CanAbortResourceLoad@CResource@@UBE_NJ@Z
+??_7CDefPointeeBase@@6B@	01230ba0	7	10	10	0042d980	?OnResourceLoadAborted@CResource@@UAEXXZ	TREE	?OnResourceLoadAborted@CResource@@UAEXXZ
+??_7CDefPointeeBase@@6B@	01230ba0	8	10	10	009fbf00	?GetDebugMemoryInUse@CResource@@UBEKXZ	TREE	?GetDebugMemoryInUse@CResource@@UBEKXZ
+??_7CDefPointeeBase@@6B@	01230ba0	9	10	10	009fbf10	?ResetDebugMemoryInUse@CResource@@UAEXXZ	TREE	?ResetDebugMemoryInUse@CResource@@UAEXXZ
+??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	0	1	1	004a9710	??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	TREE	

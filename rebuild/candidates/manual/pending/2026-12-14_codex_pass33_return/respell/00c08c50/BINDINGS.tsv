@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c08c50	?AddActionOnInactive@CList_00c08c50@@QAEXPAX@Z	?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z	self
+01210a8a	__ehhandler$?AddActionOnInactive@CList_00c08c50@@QAEXPAX@Z	__ehhandler$?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z	operand
+00c16050	??0CAction_00c08c50@@QAE@PAUCList_00c08c50@@PAXJ@Z	??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z	operand

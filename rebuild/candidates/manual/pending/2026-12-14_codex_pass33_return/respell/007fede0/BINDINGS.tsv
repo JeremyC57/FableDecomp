@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?GetFreeActionPoint@CTCUserActionPointBase@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ@Z	?GetFreeActionPoint@CTCUserActionPointBase@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ@Z	007fede0	007fede0
+RESPELL	??$Find@PAJJ@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	0050e540	007fede0

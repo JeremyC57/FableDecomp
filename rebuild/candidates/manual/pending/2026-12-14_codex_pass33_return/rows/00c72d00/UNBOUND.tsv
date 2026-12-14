@@ -1,0 +1,8 @@
+symbol	status
+?GetSize@CCodaBufferQueue@@QBEIXZ	NOADDR unreachable from leaf, bound code and data
+?IsCreated@CCodaBufferQueue@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+?GetBuffer@CCodaSource@@QBEPAVCSalBuffer@@XZ	NOADDR unreachable from leaf, bound code and data
+?Queue@CCodaSource@@QBEABVCCodaBufferQueue@@XZ	NOADDR unreachable from leaf, bound code and data
+?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z	NOADDR unreachable from leaf, bound code and data
+?GetOpenAL@CSalOpenALVoice@@IBEAAVCSalOpenAL@@XZ	NOADDR unreachable from leaf, bound code and data
+?CreateQueue@CSalOpenALVoice@@IAEHABVCCodaBufferQueue@@@Z	NOADDR unreachable from leaf, bound code and data

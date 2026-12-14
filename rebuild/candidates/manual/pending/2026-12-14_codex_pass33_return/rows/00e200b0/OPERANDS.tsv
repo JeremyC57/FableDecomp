@@ -1,0 +1,22 @@
+owner	offset	target	verification	symbol
+004aa840	0x5	01238c8c	tree binding	??_7CScriptThing@@6B@
+004aa840	0x25	00bfe9bc	tree binding	??3@YAXPAX@Z
+004aa840	0x3e	0099a2e0	tree binding	??1CBaseClass@@UAE@XZ
+004ab170	0x5	01238c8c	tree binding	??_7CScriptThing@@6B@
+004ab170	0x25	00bfe9bc	tree binding	??3@YAXPAX@Z
+004ab170	0x3d	0099a2e0	tree binding	??1CBaseClass@@UAE@XZ
+004ab170	0x4a	00bfe9bc	tree binding	??3@YAXPAX@Z
+00e200b0	0x7	00cb7940	tree binding	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+00e200b0	0x13	0122d70e	literal content	??_C@_00CNPNBAHC@?$AA@
+00e200b0	0x1c	0099ebf0	tree binding	??0CCharString@@QAE@PBDJ@Z
+00e200b0	0x3f	0099eae0	tree binding	??1CCharString@@QAE@XZ
+00e200b0	0x6e	00cb7940	tree binding	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+00e200b0	0x7f	00cb7940	tree binding	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+00e200b0	0x91	01238c8c	tree binding	??_7CScriptThing@@6B@
+00e200b0	0xb5	00cb7940	tree binding	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+00e200b0	0xc7	01238c8c	tree binding	??_7CScriptThing@@6B@
+00e200b0	0x101	01238c8c	tree binding	??_7CScriptThing@@6B@
+00e200b0	0x11d	00bfe9bc	tree binding	??3@YAXPAX@Z
+00e200b0	0x131	0099a2e0	tree binding	??1CBaseClass@@UAE@XZ
+00e200b0	0x13f	00cb7940	tree binding	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+00e200b0	0x148	004aa840	tree binding	??1CScriptThing@@UAE@XZ

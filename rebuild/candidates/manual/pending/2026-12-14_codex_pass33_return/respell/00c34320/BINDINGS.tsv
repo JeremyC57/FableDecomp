@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c34320	??0CEnginePrimitiveOcclusionManager@@QAE@XZ	??0CQuadHolder@@QAE@XZ	self
+00c20390	??0COcclusionBase_00c20390@@QAE@XZ	??0CSoundPosition@@QAE@XZ	operand
+00c1bd20	??0SFloatRange_00c1bd20@@QAE@MM@Z	??0CFloatPair@@QAE@MM@Z	operand

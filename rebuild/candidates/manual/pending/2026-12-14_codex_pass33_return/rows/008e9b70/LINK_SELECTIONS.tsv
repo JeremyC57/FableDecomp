@@ -1,0 +1,17 @@
+link	address	selected	bytes	fields	symbol
+fixture	005b33f4	008e9b70.obj	49	1	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+fixture	004365b0	008e9b70.obj	60	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+fixture	0040f020	008e9b70.obj	60	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+fixture	008e9b70	008e9b70.obj	1705	67	?AnimUpdate@CModeStrafe@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+shared0	005b33f4	005b33f4.obj	49	1	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+shared0	004365b0	008e9b70.obj	60	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+shared0	0040f020	008e9b70.obj	60	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+shared0	008e9b70	008e9b70.obj	1705	67	?AnimUpdate@CModeStrafe@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+shared0	0070d8c0	0070d8c0.obj	31	2	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z
+shared0	0070d8e0	0070d8e0.obj	31	2	?RemoveCombinationAnim@CAnimateThing@@QAEXPBVCAnimSet@@@Z
+shared1	005b33f4	008e9b70.obj	49	1	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+shared1	004365b0	008e9b70.obj	60	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+shared1	0040f020	008e9b70.obj	60	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+shared1	008e9b70	008e9b70.obj	1705	67	?AnimUpdate@CModeStrafe@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+shared1	0070d8c0	0070d8c0.obj	31	2	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z
+shared1	0070d8e0	0070d8e0.obj	31	2	?RemoveCombinationAnim@CAnimateThing@@QAEXPBVCAnimSet@@@Z

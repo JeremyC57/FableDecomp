@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c24280	?GetNextRegionOnRouteTo@@YIJPAVCWorldMap@@@Z	?Take@?$PKCFrallocStatic@VCSoundEventGroup@@@@UAEPAVCSoundEventGroup@@XZ	self
+00c242a0	?CWorldMap_ComputeIndex@@YIJPAVCWorldMap@@@Z	?GetReadIndex@?$PKCFrallocStatic@VCSoundEventGroup@@@@QBEJXZ	operand

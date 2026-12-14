@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?GetHighlightedItemText@CCategory@NInventory@@QBE?AVCWideString@@ABVCGameDefinitionManager@@@Z	?GetHighlightedItemText@CCategory@NInventory@@QBE?AVCWideString@@ABVCGameDefinitionManager@@@Z	005bda1d	005bda1d
+RESPELL	?GetItemDescription@CItemText@NInventory@@QBE?AVCWideString@@XZ	?GetItemDescription@CItem@NInventory@@QBE?AVCWideString@@XZ	005bd8a0	005bda1d

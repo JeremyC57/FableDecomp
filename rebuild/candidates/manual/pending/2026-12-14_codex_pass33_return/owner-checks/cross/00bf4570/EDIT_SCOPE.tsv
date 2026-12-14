@@ -1,0 +1,13 @@
+action	caller	base	old_symbol	new_symbol
+self	00988110	00988110	?EnablePixelShaders@CShaderRenderManagerPixelShaderView@@QAEXXZ	?EnablePixelShaders@CShaderRenderManager@@QAEXXZ
+self	00988190	00988190	?DisablePixelShaders@CShaderRenderManagerDisablePixelShaderView@@QAEXXZ	?DisablePixelShaders@CShaderRenderManager@@QAEXXZ
+self	00988a20	00988a20	?UpdatePixelShader@CShaderRenderManagerUpdatePixelShaderView@@QAEXXZ	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ
+self	00989bf0	00989bf0	?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ
+self	0098a760	0098a760	?UpdateLightGlobals@CShaderRenderManagerUpdateLightGlobalsView@@QAEXXZ	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ
+self	00987670	00987670	?M@C00987670@@QAEPAU1@XZ	??0C4DVector@@QAE@XZ
+self	004038c0	004038c0	?vector_constructor_iterator@@YGXPAXHHP6IX0@Z@Z	??_H@YGXPAXIHP6EPAX0@Z@Z
+self	00a05840	00a05840	?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ
+self	00405c10	00405c10	?CFourierAnalysis_00405c10@@YAPAXPAX0@Z	??2@YAPAXIPAX@Z
+operand	00989bf0	013bc430	?$S1@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4IA	?$S1@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4IA
+operand	00989bf0	00987670	??0CPixelShaderConstantVector@@QAE@XZ	??0C4DVector@@QAE@XZ
+operand	00989bf0	013bc3b0	?constants@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4PAUCPixelShaderConstantVector@@A	?ps_constants@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4PAVC4DVector@@A

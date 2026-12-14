@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z	?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z	00c1e300	00c1e300
+RESPELL	?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ	?GetStreamBlockPrefix@CSample@@QAEJXZ	00c1e9c0	00c1e300
+RESPELL	?GetPCMBufferSize@CSoundFormat@@QAEKXZ	?GetPCMBufferSize@CAudioFormat@@QAEKXZ	00c2d920	00c1e300
+RESPELL	?DecodeSoundData_00c34630@@YIJPAUCSoundFormat@@PAX1K@Z	?DecodeAdpcmToPcm@@YIJPAUCAudioFormat@@PBXPAXK@Z	00c34630	00c1e300

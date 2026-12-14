@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CParticleCreationParameters@@QAE@JJMABVCRightHandedSet@@@Z	??0CParticleCreationParameters@CTCDParticleEmitter@@QAE@JJMABVCRightHandedSet@@@Z	006e2640	006e2640
+RESPELL	??_7CParticleUpdateParameters@NParticleEngine@@6B@	??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@	0125ffdc	006e2640

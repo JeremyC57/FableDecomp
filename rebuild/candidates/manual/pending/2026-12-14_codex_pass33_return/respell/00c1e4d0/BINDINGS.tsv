@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetShortValue@CAudioOwner_00c1e4d0@@QAEJXZ	?GetNumChannels@CDriver@@UAEHXZ	00c1e4d0	00c1e4d0
+RESPELL	?g_AudioProfileSection_0143bb14@@3PAEA	?g_lock_0143bb14@@3VPKCCriticalSection@@A	0143bb14	00c1e4d0

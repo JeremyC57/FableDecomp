@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	004481d0	?GetDef_004481d0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCControlsDef@@@@@Z

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetRemainingTimeSeconds@CScriptModuleTimer@@QAEKXZ	?GetFirstBlock@CStreamedSample@@QAEKXZ	00c1d820	00c1d820
+RESPELL	?FramesRemaining@CScriptModuleTimer@@QAEKXZ	?GetAlignedPosition@CStreamedSample@@QAEKXZ	00c1d7d0	00c1d820

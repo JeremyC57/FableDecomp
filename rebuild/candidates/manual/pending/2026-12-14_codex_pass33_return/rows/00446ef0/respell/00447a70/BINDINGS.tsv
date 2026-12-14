@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00447a70	?GetType@CInputTypeMouseButtonEvent@@QAEHXZ	?GetType@CInputTypeMouseButtonEvent@@UBE?AW4EInputType@NControlSystem@@XZ

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	@FableDualDestval_006568bb@4	??1CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@XZ	006568bb	006568bb
+RESPELL	@FableBaseDtor_006568bb@4	??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	00440c40	006568bb

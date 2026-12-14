@@ -1,0 +1,9 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x68	00c20ee0	TREE	?GetMode@CSoundEvent@@QAEJXZ		20	0x0
+0x80	00c20ee0	TREE	?GetMode@CSoundEvent@@QAEJXZ		20	0x0
+0xc3	00c34600	TREE	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	20	0x0
+0x118	00c20c80	TREE	?SetUserGain@CSoundEvent@@QAEXM@Z		20	0x0
+0x136	00c20c50	TREE	?SetUserPitch@CSoundEvent@@QAEXM@Z		20	0x0
+0x147	00c34600	TREE	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	20	0x0
+0x167	00c20e50	TREE	?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z		20	0x0
+0x191	00c20eb0	TREE	?Set2DPosition@CSoundEvent@@QAEXM@Z		20	0x0

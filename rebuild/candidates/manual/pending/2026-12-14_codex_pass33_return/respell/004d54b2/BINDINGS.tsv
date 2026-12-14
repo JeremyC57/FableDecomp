@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CTCShotDefinitionThrowPredictive@@QAE@PAX@Z	??0CTCShotDefinitionThrowPredictive@NThingShot@@QAE@AAVCThing@@@Z	004d54b2	004d54b2
+RESPELL	??0CEnginePrimitiveGroupManager@N_004d545a@@QAE@PAX@Z	??0CTCShotDefinitionThrow@NThingShot@@QAE@AAVCThing@@@Z	004d545a	004d54b2
+RESPELL	??_7CTCShotDefinitionThrowPredictive@@6B@	??_7CTCShotDefinitionThrowPredictive@NThingShot@@6B@	0123ce9c	004d54b2

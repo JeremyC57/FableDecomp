@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+self	0098a760	0098a760	?UpdateLightGlobals@CShaderRenderManagerUpdateLightGlobalsView@@QAEXXZ	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ

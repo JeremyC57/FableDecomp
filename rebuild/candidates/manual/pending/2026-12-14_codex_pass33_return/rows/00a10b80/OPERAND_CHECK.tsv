@@ -1,0 +1,19 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1b	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x37	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0x44	01397098	TREE	?g_uCP@@3IA		6	0x0
+0x5b	0143fe74	TREE	__imp__MultiByteToWideChar@24		6	0x0
+0x6b	00bfea30	TREE	__alloca_probe		20	0x0
+0x85	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0x95	01397098	TREE	?g_uCP@@3IA		6	0x0
+0xa3	0143fe74	TREE	__imp__MultiByteToWideChar@24		6	0x0
+0xc0	00bfed94	TREE	_wcslen		20	0x0
+0xf5	00a10240	TREE	?IsEastAsianChar@@YA_NG@Z		20	0x0
+0x102	00a10240	TREE	?IsEastAsianChar@@YA_NG@Z		20	0x0
+0x10d	00a0fe80	TREE	?IsNonBeginningChar@@YA_NG@Z		20	0x0
+0x11a	00a10170	TREE	?IsNonEndingChar@@YA_NG@Z		20	0x0
+0x131	01397098	TREE	?g_uCP@@3IA		6	0x0
+0x148	0143fd98	TREE	__imp__WideCharToMultiByte@32		6	0x0
+0x160	01397098	TREE	?g_uCP@@3IA		6	0x0
+0x169	0143fd98	TREE	__imp__WideCharToMultiByte@32		6	0x0
+0x1ac	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0

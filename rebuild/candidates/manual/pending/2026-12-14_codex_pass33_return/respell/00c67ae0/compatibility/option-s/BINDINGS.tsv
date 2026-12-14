@@ -1,0 +1,6 @@
+target	old_symbol	new_symbol	role
+00c67ae0	?SetAllParameters@CEAXListener@@QAEJPBU_EAXCONTEXTPROPERTIES@@@Z	?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z	self
+00c64420	?SetPrimaryFXSlotID@CEAXListener@@QAEJU_GUID@@@Z	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	operand
+00c645d0	?SetDistanceFactor@CEAXListener@@QAEJM@Z	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	operand
+00c64630	?SetAirAbsorptionHF@CEAXListener@@QAEJM@Z	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	operand
+00c646e0	?SetHFReference@CEAXListener@@QAEJM@Z	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	operand

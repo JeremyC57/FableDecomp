@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetHairCardDef@@YI?AV?$CDefPointer@VCHairCardDef@@@@J@Z	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	005d9a10	0059c983
+RESPELL	?GetTattooCardDef@@YI?AU?$CClearingDefPointer@UCTattooCardDef@@@@J@Z	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	005d9aa0	0059c983

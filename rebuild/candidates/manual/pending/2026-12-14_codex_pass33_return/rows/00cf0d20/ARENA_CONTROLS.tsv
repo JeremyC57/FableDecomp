@@ -1,0 +1,19 @@
+trial	change	main_bytes	main_fields	same_bytes_and_normalized_fields	factory	timer	scripted_dtor	scripted_deleting	movie_dtor	movie_deleting	other_strong
+ret0	Standalone R2 factory and implicit copy	2858	143	no	155	-	-	46	-	46	
+ret1	Depth zero on entity base only	2842	144	no	145	-	-	46	-	46	
+ret2	Declared CScriptThing copy only	2826	142	no	145	-	-	46	-	46	
+gb32	Canonical inline copy and base depth zero	2858	143	no	145	-	-	46	-	46	
+gb02	Shared Orchard scripted release plus inline copy and base depth zero	2694	128	no	145	-	66	87	-	46	
+gret1_0	Cold depth zero on retry exit	2694	128	no	145	-	66	87	-	46	
+gret1_7	Cold depth zero at last movie completion	2761	138	no	145	-	66	87	66	87	
+inlGT88	Higher inline threshold	2774	130	no	145	-	66	87	-	46	
+gnst1T130	External CScriptThing destructor with T130	2694	128	no	145	-	66	87	-	46	
+ggS46T80	Shared handle release with S46 T80	2694	128	no	145	-	66	87	66	30	
+sgS56	Shared handle release with S56	3364	149	no	145	-	66	87	66	30	
+pm3	Expanded movie counted release	2541	112	no	145	-	66	87	66	87	
+gshape2	while true script loop with trailing frame call	2847	132	no	145	-	66	87	-	46	
+lp01	Explicit guarded initial retry	2694	128	no	145	-	66	87	-	46	
+group1	Two original group members and corrected factory	2755	130	yes	145	20	66	87	-	46	?Main,?DoMission
+group3	Both original members with spawned destructor declaration	2755	130	yes	145	20	66	87	-	46	?DoMission,?Main
+group5	Only the Secret Passage mission sibling with corrected factory	2755	130	yes	145	-	66	87	-	46	?DoMission
+revised1	Reduced grouped proposal with shared copy and original destructor declarations	2755	130	yes	145	-	66	87	-	46	?DoMission

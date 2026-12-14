@@ -1,0 +1,21 @@
+action	caller	base	old_symbol	new_symbol
+self	00bf3700	00bf3700	?Init@C@@QAEXHGG@Z	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z
+self	009d68a0	009d68a0	?DiscardAsyncData@@YIXPAUS@@@Z	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+self	009d67e0	009d67e0	?DiscardAsyncData@CBankFileAsync@@QAEXAAUCAsyncDataPointer@@@Z	?DiscardAsyncData@CBankFileAsync@@QAEXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+self	00b6db80	00b6db80		?CloseStaticMap@CEngineWaterRenderer@@QAEXXZ
+self	00bf38f0	00bf38f0		?Clear@CEngineLandscapePatch@@QAEXXZ
+self	00be0420	00be0420		?SetBlockToHighPriority@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+self	00a05840	00a05840	?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ
+self	004038c0	004038c0	?vector_constructor_iterator@@YGXPAXHHP6IX0@Z@Z	??_H@YGXPAXIHP6EPAX0@Z@Z
+operand	009d67e0	009d7b00	?push_back@CDisposalList@@QAEXABUCAsyncDataPointer@@@Z	?push_back@?$list@V?$CCountedPointer@VCBankFileAsyncData@@@@V?$allocator@V?$CCountedPointer@VCBankFileAsyncData@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+operand	009d68a0	009d67e0	?M@SubObj@@QAEXPAX@Z	?DiscardAsyncData@CBankFileAsync@@QAEXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+operand	00b6db80	009d68a0	?DiscardAsyncData@@YIXPAUCAsyncPointer@@@Z	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+operand	00bdc510	01436ea8	?DAT_01436ea8@@3PAEA	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A
+operand	00bdc3c0	009d68a0	?DiscardAsyncData@@YIXPAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+operand	00be0420	0139a728	?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A	?StaticMapLoadingPriority@@3JA
+operand	00bf38f0	009d68a0	?Discard@CCountedResourcePointer@@QAEXXZ	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+operand	00b684f0	00bd9ce0	?ClearTexturePool@CEngineLandscapeMemoryManagerCallView@@QAEXXZ	?FreeDisposalList@CEngineLandscapeMemoryManager@@QAEXXZ
+operand	00b684f0	00bdc180	?UpdateBackgroundLOD@CEngineLandscapeMapCallView@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z	?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z
+operand	00b684f0	00bdc020	?UpdateBackgroundTesselation@CEngineLandscapeMapCallView@@QAEXXZ	?UpdateBackgroundTesselation@CEngineLandscapeMap@@QAEXXZ
+operand	00b684f0	00bdc510	?UpdateForeground@CEngineLandscapeMapCallView@@QAE?AW4LS_LOADING_STATUS@@XZ	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ
+operand	00b68610	00bdc510	?UpdateForeground@CEngineLandscapeMap@@QAEHXZ	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ

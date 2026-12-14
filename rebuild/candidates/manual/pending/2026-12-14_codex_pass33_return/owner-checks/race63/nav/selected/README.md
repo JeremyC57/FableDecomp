@@ -1,0 +1,43 @@
+# Prison Race starting guard, 00ddd430
+
+Use the four sources in this directory as one proposal for the guard, its 00ddc500 Alloc, 00ddc5c0 scalar deleting destructor and 00ddc5a0 GetParentScript. Keep the original 00ddc5b0 Init. The coordinator retains control of promotion. The original rows/00ddd430 files and the repository are unchanged. The standalone grade is RELOCATION_MATCH at 2044 bytes and 103 fields, with 91 relocation checks and 12 literal references. The 2048-byte catalog span includes alignment. Status remains OWNER_DEPENDENT until the older 00d246c0 cast calls and the shared catalog edits are reconciled.
+
+## What changed
+
+The frozen submission matched Main but also compiled a 25-byte ordinary movie destructor and a 46-byte deleting destructor. The direct declaration-only counted movie specialization hid the generic destructor. Removing it alone gave 2012 bytes in Main. The existing notes in prior/00ddd430 record those controls. The selected objects use generic CCountedPointer cleanup and the existing assertion facility. Validate has no runtime code in this release build. The explicit calls, the conditional check in Validate and the grouping of the factories are inferences. No movie cleanup debt exemption is needed.
+
+The two original debug records in ../../PROCEDURES.tsv, ../../LINES.tsv and ../../SCOPES.tsv give the method, its two principal scopes, 11 locals including this and the inner movement block. FableWin module 23 marks Alloc, constructor and Main inline. The retail owner of the starting guard is CQ_PrisonRaceScript, corroborated by both public streams in PDB.tsv. The separate short and long intro cancellation paths preserve the map, pause and movie cleanup before the actor return. The extra scope and labels implement that ordering. The donor records do not prove those labels or that exact scope spelling. No cached timer index was added. The real quest registration before the race registration is for CQ_HobbeToothContestScript, whose WhisperCommentTimer is another consumer of the shared destructor. Only the two genuine Alloc members have six-byte private registration references. No Orchard farmer script body is requested by these three sources.
+
+All three use the same compiler settings recorded in their sources. Compile each independently with VC7.1 RTM 13.10.3077. The g option is restored under the compiler guard at file entry. The source order is a measured inference. The getter has just the four-byte reference load. The three frozen companion sources all exported a strong copy of the guard factory. OLD_STRONG.tsv records their disposition. The new factory copies are selection 2, and only the standalone getter is a strong public definition. PRIOR_FIELDS.tsv confirms all 111 primary operands across the four replacements retain their symbols, offsets, types, addends and destinations.
+
+The incremental manifest is ../00ddd430/PATCHES.json. packet/PATCHES.json includes the existing Orchard declarations needed against the frozen tree. The local copies beside the three owning sources repeat this complete manifest for independent replay. Deduplicate identical blocks. The new opt-ins cover the guard, CCountedPointer, CTimer, the STLport allocation proxy, tree base and empty-tree initialization. The central merge places the tree-base directive within the pre-existing conditional. MERGED.tsv and packet/PACKET.tsv cover all eight source/test compilations. The packet test check resolves compiler-private $SG numbers by the literal bytes they designate. The public names and the production instruction bytes are compared directly.
+
+## Measurements and limitations
+
+controls/NEGATIVE.tsv contains fresh single-file controls built on the merged tree. Swapping registration order or omitting the quest gives 2060 bytes with 103 fields, and 685 differing overlapping raw bytes. Dropping the initial g setting leaves 2044 exact bytes in Main but a 46-byte movie scalar copy. Resetting optimization at the end of the file affects delayed function generation and produces 1884 bytes with 104 fields. Earlier navagent33/navprison6.log tmr0_32 reached 2044 bytes with a cached index but still had 20 incorrect bytes starting at +51f. The paired Farmer trial pa0_2_9_0 in navagent33/navprison9.log grew the separate Farmer to 2447 bytes. These are excluded from the selected inputs.
+
+Each of the three grouped production objects has exactly 13 retail bodies and two private references. Every other catalogued body grades EQ. Each has a 53-byte counted movie destructor and the 87-byte movie scalar, as well as both scripted actor destructors at 66 and 87. It emits no standalone ordinary movie destructor. The explicit ordinary-movie exercise in cast-pair/complete.cpp makes the linker select the real 66-byte function, from 00d9c680.obj or 00d9e1e0.obj according to input order. The primary reaches the counted movie destructor at +30d and +3c7, the map destructor at +327 and +3e1, and the timer destructor at +7b6 and +7e7.
+
+PE.tsv inventories 22 actual links. The direct links reverse the subject and /Od fixture. The extended links reverse the production inputs and keep the fixture last. Use only the direct images under the four subject directories, the script, thread, cast, full and live images in 00ddd430/positive/fixed and the flags and complete images in cast-pair. Each has a map, input hashes and link and run logs. Earlier whole links lacked the unused Orchard distance service. The first live attempt under 00ddd430/positive used a novtable default actor and faulted on a virtual call. The fixed fixture constructs Me using the genuine linked 004abe90 copy. No output from the failed probes enters PE.tsv. Some links have LNK4078 for differently attributed .rdata sections. Each physical table word was read from the resulting image.
+
+| Each order | Production inputs | Selected retail bodies | Checked fields | Table words |
+| --- | ---: | ---: | ---: | ---: |
+| Direct, except getter | 1 | 13 | 136 | 53 |
+| Getter only | 1 | 1 | 0 | 0 |
+| Script | 18 | 31 | 145 | 132 |
+| Thread | 20 | 33 | 146 | 132 |
+| Cast | 24 | 37 | 158 | 132 |
+| Full | 38 | 40 | 159 | 132 |
+| Live movie | 38 | 41 | 161 | 132 |
+| Pair flag exercise | 38 | 42 | 163 | 132 |
+| Pair plus complete movie | 38 | 43 | 166 | 132 |
+
+Each main fixture runs 22176 scenarios and 4096 guard factory/deletion checks. The extended movie tests run 44352 scenarios, including 39744 movies, half shared, and 2304 interrupted paths. The observed immediate and nested releases were both 39744. The complete images add 4096 ordinary movie destructions. The 25-byte CCPPointerInfo constructor used only to create live fixture payloads is recorded separately in FIXTURE_ONLY.tsv.
+
+The 53 words cover actor, movie, resource base, entity base, guard and quest. The 79 additional CScriptThing slots come from the script copy owner. The guard table at 012dca48 selects its scalar and Main from 00ddd430.obj in the first group order and 00ddc5c0.obj in reverse. Init and GetParentScript are from their own owners. LINKED_SLOTS.tsv checks the weak _E to _G aliases, the resolved PC and the provider for every word. The 132 words in each complete image include 105 fixture services and two CRT purecall entries. The game, cast indexing, input messages, actor movement and thread state are simulated. The final links exercise the actual changed factories, timer, map destruction, actor copy and cleanup. They do not exercise the entire game.
+
+## Identity and proposed retirement
+
+catalog/EDIT_SCOPE.tsv is a scoped temporary replay including the prior Orchard changes. catalog/CATALOG.tsv holds two separate proposed corrections to the descriptive pair labels. BEFORE_ALARMS.tsv preserves the two original warnings. The checked replay has zero warnings or hard errors for 17 methods. Correct the old CRecordSet spelling at 00cbd510 to CScriptBase destruction, the Dtor surrogate at 00cd4470 to the CTimer destructor, and the ambiguous CRetailTree name at 00cdbfb0 to the cast map destructor. The separate tree destructor is 00cdbeb0 and 00cdbf70 constructs the map. The legacy 00d246c0 still used CCutsceneCastMap::Construct and Destroy in the central pending-caller inventory at the time of this check. That source is under separate review.
+
+The pair correction is described in cast-pair/README.md. The existing erase owner supplies two more generated methods without adding any production source. Deactivate old units only after all replacements and caller edits are staged and the independent physical checks still pass. The arithmetic and source guard is raceblock63.txt at the pass root. The private check command from there is PYTHONPATH=. ../venv/bin/python navagent33/navprisoncheck.py.

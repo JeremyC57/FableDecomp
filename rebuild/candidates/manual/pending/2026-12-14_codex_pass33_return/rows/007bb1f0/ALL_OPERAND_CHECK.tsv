@@ -1,0 +1,67 @@
+owner	address	offset	target	symbol	verification	landed_self
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	1e	00bfe9bc	??3@YAXPAX@Z	TREE	
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	24	00bfe9bc	??3@YAXPAX@Z	TREE	
+??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	004a9760	8	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	004a9760	10	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+??$?9VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z	005cbdd2	6	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	4	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	TREE	
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	11	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	TREE	
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	16	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	4	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	f	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z	0050f3f0	4	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	TREE	
+??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z	0050f3f0	11	0123e7e0	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	TREE	
+??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z	0050f3f0	16	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	007bb660	d	0049c770	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ	TREE	
+??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	007bb660	54	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	007bb660	63	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	007bb660	70	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	TREE	
+??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	007bb660	7d	0123e7e0	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	TREE	
+??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	007bb660	82	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	007bb660	8f	006604eb	?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	TREE	
+??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	007bb660	98	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	10	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	15	00bfeaf2	_puts	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	1d	00bfeaec	_abort	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	e	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	13	00bfeaf2	_puts	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	1b	00bfeaec	_abort	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	2a	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	4b	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	55	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	92	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	fc	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	12f	00686d90	?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	136	007bb660	??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	PRIOR_RECEIPT	??$GetAllThings@VCThingAICreature@@U?$CResultList@V?$CIntelligentPointer@VCThingAICreature@@@@@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAU?$CResultList@V?$CIntelligentPointer@VCThingAICreature@@@@@@@Z
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	13d	0126de88	??_C@_0BK@KNJKIDIJ@OPINION_SOURCE_TRESPASSER?$AA@	STRING	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	14d	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	157	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	169	00700780	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	175	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	19a	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	1c2	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	1cc	006c6990	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	TREE	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	1d8	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	1e5	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	1ea	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	1f3	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	1fe	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	207	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	20e	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	21d	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	231	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	255	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	2a1	007badd0	?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z	PRIOR_RECEIPT	?GetDeedType@CTCTrespasser@@QAEJJ@Z
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	2a8	007bb150	?SeeIfAnyOccupantsKnowAboutDeed@CTCTrespasser@@AAE_NJW4EOpinionDeedType@@@Z	TREE	?SeeIfAnyOccupantsKnowAboutDeed@CTCTrespasser@@AAE_NJW4EOpinionDeedType@@@Z
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	2b3	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	2cb	01375550	?ConstantFPS@CMainGameComponent@@1JA	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	2d0	0049d870	?GetFrame@CWorld@@SIJXZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	304	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	343	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	34c	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	355	007badd0	?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z	PRIOR_RECEIPT	?GetDeedType@CTCTrespasser@@QAEJJ@Z
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	35d	006c6990	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	TREE	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	375	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	380	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	395	01375550	?ConstantFPS@CMainGameComponent@@1JA	TREE	
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	3a2	0049d870	?GetFrame@CWorld@@SIJXZ	TREE	

@@ -1,0 +1,5 @@
+target	old_symbol	new_symbol	role
+00c45940	?GetLevel@CAmbientCube@@QBEMXZ	?GetLevel@CAmbientCube@@QBEMXZ	self
+0128f604	__real@40490fdb	_kPi	operand
+0128f608	__real@40c90fdb	_kTwoPi	operand
+012b1eb8	__real@c0490fdb	_kMinusPi	operand

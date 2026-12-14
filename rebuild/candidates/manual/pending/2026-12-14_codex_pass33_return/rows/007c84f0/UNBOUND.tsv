@@ -1,0 +1,4 @@
+symbol	status
+??0forward_iterator_tag@std@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??0bidirectional_iterator_tag@std@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??0random_access_iterator_tag@std@@QAE@XZ	NOADDR unreachable from leaf, bound code and data

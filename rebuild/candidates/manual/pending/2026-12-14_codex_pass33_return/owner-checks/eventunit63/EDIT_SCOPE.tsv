@@ -1,0 +1,75 @@
+action	caller	base	old_symbol	new_symbol
+self	00c20720	00c20720		?CheckState@CSoundEvent@@QAEXJ@Z
+self	00c20750	00c20750	?GetActivePlayer@CSoundEvent@@QAEPAUCSoundPlayer@@XZ	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+self	00c207a0	00c207a0		?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+self	00c207f0	00c207f0		??1CSoundEvent@@QAE@XZ
+self	00c20810	00c20810		?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self	00c20950	00c20950	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@@Z	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
+self	00c209c0	00c209c0	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z
+self	00c20a20	00c20a20	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@PAUCPhysicalPlayer@@@Z	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z
+self	00c20b50	00c20b50	?StopPhysical@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z	?StopPhysical@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z
+self	00c20be0	00c20be0	?GetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSEventLevel@@@Z	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+self	00c20c50	00c20c50		?SetUserPitch@CSoundEvent@@QAEXM@Z
+self	00c20c80	00c20c80		?SetUserGain@CSoundEvent@@QAEXM@Z
+self	00c20cb0	00c20cb0		?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+self	00c20df0	00c20df0	?ResetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self	00c20e50	00c20e50		?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z
+self	00c20e80	00c20e80	?MarkIfMatches@CSoundEvent@@QAEXJJ@Z	?SetPositionParameters@CSoundEvent@@QAEXMM@Z
+self	00c20eb0	00c20eb0		?Set2DPosition@CSoundEvent@@QAEXM@Z
+self	00c20ee0	00c20ee0		?GetMode@CSoundEvent@@QAEJXZ
+self	00c20f20	00c20f20		?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+self	00c20f40	00c20f40		?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+self	00c20f60	00c20f60		?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+self	00c20fd0	00c20fd0		?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+self	00c20fe0	00c20fe0		?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+self	00c20ff0	00c20ff0		?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+self	00c21000	00c21000		?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+self	00c21010	00c21010		?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+self	00c212f0	00c212f0		?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+self	00c21310	00c21310		?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+self	00c21330	00c21330		?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+self	00c21360	00c21360		?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+self	00c21380	00c21380		?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z
+self	00c213b0	00c213b0	?ForwardIgnoringArgs_00c213b0@CClass_00c213b0@@QAEXJ@Z	?GetPlaybackKind@CSoundEvent@@UAEJPAUCSoundEventManager@@@Z
+self	00c213c0	00c213c0		?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self	00c21560	00c21560		?ReturnToIdle@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self	00c21620	00c21620		?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self	00c216d0	00c216d0		?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self	00c21700	00c21700		?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self	00c21780	00c21780		?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self	00c21a20	00c21a20	?ActivateThemeDensityDisplay@CThemeDisplay_00c21a20@@QAEXJ@Z	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+self	00c21a50	00c21a50		?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+self	00c21d50	00c21d50	?GetAddr@T@@QAEPAUSub@@XZ	?GetIndexSlot@CSoundEvent@@UAEPAJXZ
+self	00c21f30	00c21f30	?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z	?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z
+self	00c25ca0	00c25ca0		??1CSampleRef@@QAE@XZ
+self	00c29ee0	00c29ee0	?RemoveAgent@CSteeringGroup@@QAEXPAUCSteeringWorld@@PAVCSteeringAgent@@@Z	?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAVCSoundEvent@@@Z
+self	00c34410	00c34410	?GetPitch@CVoiceParams@@QBEMPBUCVoiceContext@@@Z	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+self	00c345f0	00c345f0		?GetPan@CQuadHolder@@QBEMXZ
+operand	00c10cd0	00c21750	?Assign@CSoundEvent@@QAEXPAUCSoundEventManager@@PAX@Z	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+operand	00c11950	00c21a20	?Update@CElement_00c11950@@QAEXPAUCEditControlCentre_00c11950@@@Z	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+operand	00c12270	00c21700	?OnCreated@CEntity_00c12270@@QAEXPAUCTCHero_00c12270@@@Z	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+operand	00c12300	00c20f60	?CountInto@CPanelItem@@QAEXPAUCPanelItemStats@@@Z	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+operand	00c12680	00c20f40	?IsPlayingVirtual@CSoundEvent_00c12680@@QAEJXZ	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+operand	00c207a0	00c20720	?CheckState_00C20720@CUnprovenStateObject_00C20720@@QAEXJ@Z	?CheckState@CSoundEvent@@QAEXJ@Z
+operand	00c20be0	00c20750	?GetActivePlayer@CSoundEvent@@QAEPAUCSoundPlayer@@XZ	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+operand	00c20c10	00c20be0	?GetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSEventLevel@@@Z	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+operand	00c20cb0	00c34440		?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+operand	00c21330	00c20ee0	?GetMode@CSoundEvent@@QBEJXZ	?GetMode@CSoundEvent@@QAEJXZ
+operand	00c21620	00c207a0	?IsPlayingVirtual_00c207a0@CSoundEvent@@QAEJXZ	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+operand	00c21620	00c21f30	?Add@CSoundEventSet@@QAEXPAUCSoundEvent@@@Z	?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z
+operand	00c21620	00c25cb0		?Release@CSampleRef@@QAEXXZ
+operand	00c21620	00c29ee0	?RemoveAgent@CSteeringGroup@@QAEXPAUCSoundEventManager@@PAUCSoundEvent@@@Z	?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAVCSoundEvent@@@Z
+operand	00c216d0	00c20950	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@@Z	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
+operand	00c216d0	00c20b50	?StopPhysical@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z	?StopPhysical@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z
+operand	00c21700	00c20880	?EnterState4@CSoundEvent@@QAEPAXPAUCSoundEventManager@@@Z	?WaitForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+operand	00c21750	00c209c0	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z
+operand	00c21750	00c20a20	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@PAUCPhysicalPlayer@@@Z	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z
+operand	00c21a20	00c20720	?Dispatch@CThemeDisplay_00c21a20@@QAEXJ@Z	?CheckState@CSoundEvent@@QAEXJ@Z
+operand	00c21a20	00c20920	?SetStateValue_00c20920@@YGXJ@Z	?StopWaitingForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+operand	00c21a20	00c21780	?Process@CThemeDisplay_00c21a20@@QAEXJ@Z	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+operand	00c21a50	00c34440		?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+operand	00c21ba0	00c20720	?Init@CScriptModuleBase@@QAEXJ@Z	?CheckState@CSoundEvent@@QAEXJ@Z
+operand	00c21c20	00c20720	?Clear@Object@Row00c21c20@@QAEXH@Z	?CheckState@CSoundEvent@@QAEXJ@Z
+operand	00c21c20	00c20cb0	?Check@Object@Row00c21c20@@QAEHPAUOwner@2@@Z	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+operand	00c21c20	00c213c0	?Bind@Object@Row00c21c20@@QAEXPAUOwner@2@@Z	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+operand	00c239b0	00c207f0	??1SEntry_00c239b0@@QAE@XZ	??1CSoundEvent@@QAE@XZ

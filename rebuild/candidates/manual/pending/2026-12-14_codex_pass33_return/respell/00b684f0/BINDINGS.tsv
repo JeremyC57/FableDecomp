@@ -1,0 +1,5 @@
+kind	field	target	old_symbol	new_symbol
+field	0x2e	00bd9ce0	?ClearTexturePool@CEngineLandscapeMemoryManagerCallView@@QAEXXZ	?FreeDisposalList@CEngineLandscapeMemoryManager@@QAEXXZ
+field	0x75	00bdc180	?UpdateBackgroundLOD@CEngineLandscapeMapCallView@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z	?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z
+field	0xa6	00bdc510	?UpdateForeground@CEngineLandscapeMapCallView@@QAE?AW4LS_LOADING_STATUS@@XZ	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ
+field	0xe6	00bdc020	?UpdateBackgroundTesselation@CEngineLandscapeMapCallView@@QAEXXZ	?UpdateBackgroundTesselation@CEngineLandscapeMap@@QAEXXZ

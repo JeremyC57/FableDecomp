@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1eb30	?Expand@?$CUnprovenPointerArray@VCUnprovenPointerElement_00C1EB30@@@@QAEXK@Z	?Grow@?$CPtrArray@PAUCSample@@@@QAEXK@Z	self

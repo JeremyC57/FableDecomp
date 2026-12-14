@@ -1,0 +1,4 @@
+role	retail_target	symbol	exact_null_terminated_spelling_in_PDB
+LANDED_SELF	005bcae3	?GetHighlightedItem@CTCInventoryBase@@QAEJXZ	NO_EXACT_RECORD_FOUND
+OPERAND_SPLIT	005bcae3	?GetHighlightedItem@CTCInventoryBase@NInventory@@IBEJXZ	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+LEAF	005a94bd	?OpenInventory@CTCInventoryTrade@@UAEXXZ	Ego_d.pdb,Ego_r.pdb,FableWin.pdb

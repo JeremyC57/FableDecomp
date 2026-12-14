@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetFollowingEntityList@CGameScriptInterface@@UBE_NABUCScriptThingRef@@AAUCScriptThingVector@@@Z	?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	008a80f0	008a80f0
+RESPELL	?GetFollowers@CTCFollowed_Retail@@QAEXAAUCThingVector@@@Z	?GetFollowers@CTCFollowed@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	006d5850	008a80f0
+RESPELL	?__find@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z	??$__find@PAVCScriptThing@@V1@@std@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	008ab5d0	008a80f0
+RESPELL	?push_back@CScriptThingVector@@QAEXABVCScriptThing@@@Z	?push_back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXABVCScriptThing@@@Z	008adf90	008a80f0

@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c0a5b0	?Get@T@@QAEHXZ	?GetMixer@CSoundSystem@@UAEPAVCMixer@LHA@@XZ	self

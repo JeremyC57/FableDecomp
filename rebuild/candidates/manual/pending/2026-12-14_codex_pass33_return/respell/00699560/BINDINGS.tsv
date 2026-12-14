@@ -1,0 +1,12 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?SetEarthquakeAt@CGameCameraManager@@QAEXABUCQuakeVector@@MM_N@Z	?SetEarthquakeAt@CGameCameraManager@@QAEXABVC3DVector@@MM_N@Z	00699560	00699560
+RESPELL	?GetRandom@CQuakeWorld@@QAEAAUCQuakeRandom@@XZ	?GetWorldSeed@CWorld@@QBEPAKXZ	0049d810	00699560
+RESPELL	?FloatRandom@@YIMMPAUCQuakeRandom@@@Z	?GFFloatRandom@@YIMMPAK@Z	004978a0	00699560
+RESPELL	?Rotate@CQuakeVector@@QAEXABU1@M@Z	?Rotate@C3DVector@@QAEXABV1@M@Z	00a13c60	00699560
+KEEP	?GetFrame@CWorld@@SIJXZ	?GetFrame@CWorld@@SIJXZ	0049d870	00699560
+RESPELL	?GetRandom@CQuakeWorld@@QAEAAUCQuakeRandom@@XZ	?GetWorldSeed@CWorld@@QBEPAKXZ	0049d810	00699560
+KEEP	?GFROR13@@YIJK@Z	?GFROR13@@YIJK@Z	00497890	00699560
+KEEP	__real@4f800000	__real@4f800000	0122dcb4	00699560
+KEEP	__real@3f000000	__real@3f000000	0122f59c	00699560
+RESPELL	?ConstructQuake@@YIXPAUCQuake@@ABU1@@Z	??$_Construct@VCQuake@CGameCameraManager@@V12@@std@@YIXPAVCQuake@CGameCameraManager@@ABV12@@Z	0069c860	00699560
+RESPELL	?Insert@CQuakeArray@@QAEXPAUCQuake@@ABU2@ABUCQuakePodTag@@I_N@Z	?_M_insert_overflow@?$vector@VCQuake@CGameCameraManager@@V?$allocator@VCQuake@CGameCameraManager@@@std@@@std@@IAEXPAVCQuake@CGameCameraManager@@ABV34@ABU__false_type@2@I_N@Z	0069d300	00699560

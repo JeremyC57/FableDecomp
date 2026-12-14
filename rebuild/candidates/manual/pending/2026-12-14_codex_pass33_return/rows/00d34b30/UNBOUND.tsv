@@ -1,0 +1,13 @@
+symbol	status
+?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ	NOADDR unreachable from leaf, bound code and data
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??4CBaseClass@@QAEAAV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??0CBaseClass@@QAE@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??0forward_iterator_tag@std@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??0bidirectional_iterator_tag@std@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??0random_access_iterator_tag@std@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??$__copy_backward@PAVCScriptThing@@PAV1@H@std@@YAPAVCScriptThing@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	NOADDR unreachable from leaf, bound code and data
+??$__copy_backward_ptrs@PAVCScriptThing@@PAV1@@std@@YAPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z	NOADDR unreachable from leaf, bound code and data
+??$fill@PAVCScriptThing@@V1@@std@@YAXPAVCScriptThing@@0ABV1@@Z	NOADDR unreachable from leaf, bound code and data
+??$_Construct@VCScriptThing@@V1@@std@@YAXPAVCScriptThing@@ABV1@@Z	NOADDR unreachable from leaf, bound code and data
+??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YAPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z	NOADDR unreachable from leaf, bound code and data

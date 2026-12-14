@@ -1,0 +1,3 @@
+The ordinary Wibo run passes 16,128 optimized-object cases. The companion Wine run of the same executable with the right-only argument checks 256 additional cases where the left dummy lookup fails and the right one succeeds. The retail method assigns its mesh pointer in the left-success branch only. Later it copies the right eye orientation to local mesh +0x24; the observed exception is a Win32 write access violation inside the null object orientation range 0x24..0x3b. The handler validates the exception code, access type and fault-address range. right-only.log records the Wine result.
+
+The normal fixture calculates independent trigonometric expectations in turns for both axes. The earlier model-only harness used radians.

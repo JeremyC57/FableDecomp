@@ -1,0 +1,5 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+EQ	EQ	00a0fe80	a	static	737	737	y	y	?IsNonBeginningChar@@YA_NG@Z
+EQ	EQ	00a10170	a	static	197	197	y	y	?IsNonEndingChar@@YA_NG@Z
+EQ	EQ	00a10240	a	static	105	105	y	y	?IsEastAsianChar@@YA_NG@Z
+EQ	EQ	00a10350	a	static	53	53	y	y	?FindNonWhiteSpaceBackward@@YIPBGPBG0@Z

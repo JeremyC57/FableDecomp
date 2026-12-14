@@ -1,0 +1,59 @@
+action	caller	base	old_symbol	new_symbol
+self	00e2ec30	00e2ec30		?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThing@@XZ
+self	00d27d20	00d27d20		?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ
+self	00d767f0	00d767f0		?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
+self	00e0ca50	00e0ca50		?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ
+self	00eea240	00eea240		?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ
+self	00ef9280	00ef9280		?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ
+self	00f1eed0	00f1eed0		?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ
+self	00e8d2d0	00e8d2d0		?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ
+self	00e200b0	00e200b0		?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+self	004aaa60	004aaa60	?GetPThing@@YIHPAVCScriptThing@@@Z	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ
+self	004aaa90	004aaa90		?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+self	004aaaa0	004aaaa0		?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ
+self	004aaab0	004aaab0		?IsSneaking@CScriptThing@@UBE_NXZ
+self	004aaac0	004aaac0		?IsAwareOfHero@CScriptThing@@UBE_NXZ
+self	004aaaf0	004aaaf0	?M@S@@QAEDH@Z	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+self	004abe60	004abe60	?MsgWhoKilledMe@CScriptThing@@QAEPAV1@PAV1@@Z	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ
+self	004aac10	004aac10		?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ
+self	004aace0	004aace0	?CScriptThing_MsgPerformedAnyAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z	?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ
+self	004aad00	004aad00	?CScriptThing_MsgPerformedAnyNonAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z	?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ
+self	004aaf80	004aaf80	?CScriptThing_MsgIsKicked@@YI_NPAVCScriptThing@@@Z	?MsgIsKicked@CScriptThing@@UBE_NXZ
+self	004ab040	004ab040	?CScriptThing_SetAsUsable@@YIXPAVCScriptThing@@HH@Z	?SetAsUsable@CScriptThing@@UAEX_N@Z
+self	004ab0c0	004ab0c0	?SetToKillOnLevelUnload@CScriptThing@@QAEXH@Z	?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z
+self	004aa890	004aa890	?CScriptThing_IsDead@@YI_NPAVCScriptThing@@@Z	?IsDead@CScriptThing@@UBE_NXZ
+self	004aa8a0	004aa8a0	?CScriptThing_IsEqualTo@@YI_NPAXHH@Z	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z
+self	00d75060	00d75060		?FinalRound@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
+self	00df6010	00df6010		?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ
+self	00e5e5a0	00e5e5a0		?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ
+self	00e5ebd0	00e5ebd0		?MakeHenchmanComment@CV_BodyGuardScript@NScript@@QAE_NABVCCharString@@JW4EHENCHMAN_COMMENT@12@ABVCScriptThing@@@Z
+self	00cb7940	00cb7940	?IsActiveThreadTerminating@@YIDPAUS@@@Z	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+self	00e1f3a0	00e1f3a0	?EscortTrader@CQR_EscortTraderScript@@QAEXXZ	?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ
+self	00e1e530	00e1e530	?HandleTraderEscortQuestEnd@CQR_EscortTraderScript@Row00e1e530@@QAEXXZ	?WatchForTermination@CQR_EscortTraderScript@NScript@@QAEXXZ
+self	00d032f0	00d032f0		?CheckAnyBanditsKilled@CQ_BanditCampScript@NScript@@QAEXXZ
+self	00cd4470	00cd4470	?Dtor@CTimer@@QAEXXZ	??1CTimer@@QAE@XZ
+self	00f14270	00f14270	?GetFanfareMusic@CQ_ArenaScript@@QAEJJ@Z	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z
+self	00cdbf70	00cdbf70	??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ
+self	00cdbfb0	00cdbfb0	??1CRetailTree_erase00cd344a@@QAE@XZ	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ
+self	0045019a	0045019a	?ReleaseFirstMember_0045019a@CFirstMemberOwner_0045019a@@QAEXXZ	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ
+self	004502eb	004502eb	?Init@T@@QAEPAU1@HH@Z	??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z
+self	0045151c	0045151c	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ
+self	0046496f	0046496f	?erase@?$vector@K@std@@QAEPAKPAK0@Z	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z
+self	00450c72	00450c72	?Init@T@@QAEPAU1@H@Z	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z
+self	00e1e670	00e1e670	?EndMission@CQR_EscortTraderScript@@QAEXXZ	?EndMission@CQR_EscortTraderScript@NScript@@QAEXXZ
+self	00d71980	00d71980		?Alloc@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+self	00d71a20	00d71a20		?GetParentScript@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+self	00d71a30	00d71a30		?Init@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+self	00d71a70	00d71a70		?OnPredicateFail@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+self	00d728a0	00d728a0		??_GCHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+operand	00e1f3a0	00cb7940	?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+operand	00e1e530	00e1e670	?EndMission@CQR_EscortTraderScript@Row00e1e530@@QAEXXZ	?EndMission@CQR_EscortTraderScript@NScript@@QAEXXZ
+operand	00e1e530	00cb7940	?IsActiveThreadTerminating@CQR_EscortTraderScript@Row00e1e530@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+operand	004abe60	004abe90	?HandleNull@CScriptThing@@QAEXPAV1@@Z	??0CScriptThing@@QAE@ABV0@@Z
+operand	00d8ee50	00cb7940	?IsActiveThreadTerminating@CQ_HobbeCaveScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+operand	00e3a150	00cb7940	?IsActiveThreadTerminating@CV_BordelloScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+operand	00d032f0	004502eb	??0?$_STLP_alloc_proxy@K@@QAE@ABU?$allocator@K@@PAK@Z	??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z
+operand	00d032f0	0045151c	??1ThingIDVector@@QAE@XZ	??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ
+operand	00d032f0	00cb7940	?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+operand	00d032f0	0046496f	?erase@ThingIDVector@@QAEPAKPAK0@Z	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z
+operand	00e39140	0143e8ec	?NullString@CScriptThing@@2VCCharString@@A	?NullString@CScriptThing@@1VCCharString@@A

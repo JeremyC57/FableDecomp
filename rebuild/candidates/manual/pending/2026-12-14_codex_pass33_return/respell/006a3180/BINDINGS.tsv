@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??$__uninitialized_fill_n@PAUCThingGraphicArgPasser@FableFill_006a3180@@IU12@@std@@YIPAUCThingGraphicArgPasser@FableFill_006a3180@@PAU12@IABU12@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@IU123@@std@@YIPAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@PAU123@IABU123@ABU__false_type@0@@Z	006a3180	006a3950
+RESPELL	??0CBaseIntelligentPointer@FableFill_006a3180@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	006a3180
+RESPELL	??_7?$CIntelligentPointer@VCThing@FableFill_006a3180@@@FableFill_006a3180@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	006a3180
+RESPELL	?GetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QBEPAVCBaseObject@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	006a3180
+RESPELL	?SetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QAEXPAVCBaseObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	006a3180

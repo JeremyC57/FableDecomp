@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1ea40	?IncrementLifetimer@@YIXPAUCParticle@@@Z	?Release@CSample@@QAEXXZ	self

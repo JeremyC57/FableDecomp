@@ -1,0 +1,118 @@
+symbol	target	comparison	bytes	fields	different
+??0C2DVector@@QAE@ABV0@@Z		NO_OWNER			
+?AddRef@CIVCountedPointeeBase@@QBEXXZ		NO_OWNER			
+??2@YAPAXIPAX@Z	00405c10	REBOUND	5	0	0
+??0__false_type@std@@QAE@XZ		NO_OWNER			
+??0forward_iterator_tag@std@@QAE@XZ		NO_OWNER			
+??0bidirectional_iterator_tag@std@@QAE@XZ		NO_OWNER			
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z		NO_OWNER			
+??1CInputTypeBase@@UAE@XZ		NO_OWNER			
+??_GCInputTypeBase@@UAEPAXI@Z	00447a20	REBOUND	31	2	0
+??_GCInputTypeBase@@UAEPAXI@Z	00447ab0	REBOUND	31	2	0
+??_GCInputTypeBase@@UAEPAXI@Z	00447ad0	REBOUND	31	2	0
+??_GCInputTypeBase@@UAEPAXI@Z	00447af0	REBOUND	31	2	0
+??_GCInputTypeBase@@UAEPAXI@Z	00447b10	REBOUND	31	2	0
+??_GCInputTypeBase@@UAEPAXI@Z	00447b30	REBOUND	31	2	0
+??_GCInputTypeBase@@UAEPAXI@Z	00447b50	REBOUND	31	2	0
+??_GCInputTypeBase@@UAEPAXI@Z	00447b70	REBOUND	31	2	0
+??_GCInputTypeBase@@UAEPAXI@Z	00447b90	REBOUND	31	2	0
+??0CInputTypeBase@@QAE@XZ		NO_OWNER			
+??0CInputTypeXboxPadButtonEvent@@QAE@W4EXboxControllerButton@@@Z		NO_OWNER			
+??_GCInputTypeXboxPadButtonEvent@@UAEPAXI@Z		NO_OWNER			
+??0CInputTypeMouseMovementEvent@@QAE@XZ		NO_OWNER			
+??_GCInputTypeMouseMovementEvent@@UAEPAXI@Z		NO_OWNER			
+??0CInputTypeMouseWheelMovementEvent@@QAE@XZ		NO_OWNER			
+??_GCInputTypeMouseWheelMovementEvent@@UAEPAXI@Z		NO_OWNER			
+??0CInputTypeMouseWheelMovementUpEvent@@QAE@XZ		NO_OWNER			
+??_GCInputTypeMouseWheelMovementUpEvent@@UAEPAXI@Z		NO_OWNER			
+??0CInputTypeMouseWheelMovementDownEvent@@QAE@XZ		NO_OWNER			
+??_GCInputTypeMouseWheelMovementDownEvent@@UAEPAXI@Z		NO_OWNER			
+??0CInputTypeXboxPadLeftStickEvent@@QAE@XZ		NO_OWNER			
+??_GCInputTypeXboxPadLeftStickEvent@@UAEPAXI@Z		NO_OWNER			
+??0CInputTypeXboxPadRightStickEvent@@QAE@XZ		NO_OWNER			
+??_GCInputTypeXboxPadRightStickEvent@@UAEPAXI@Z		NO_OWNER			
+??0?$CDefPointer@$$CBVCControlsDef@@@@QAE@W4ENullDef@@@Z		NO_OWNER			
+?size@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QBEIXZ		NO_OWNER			
+?empty@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QBE_NXZ		NO_OWNER			
+??0?$CDefPointer@$$CBVCGlobalDef@@@@QAE@ABV0@@Z		NO_OWNER			
+??0?$CCountedPointer@$$CBVCInputTypeBase@@@@QAE@XZ		NO_OWNER			
+?IsNull@?$CCountedPointer@$$CBVCInputTypeBase@@@@QBE_NXZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCControlsDef@@@@QBEPBVCControlsDef@@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCControlsDef@@@@QAEXXZ		NO_OWNER			
+?begin@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@QAEPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@XZ		NO_OWNER			
+?end@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@QAEPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@XZ		NO_OWNER			
+?begin@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@XZ		NO_OWNER			
+?end@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@XZ		NO_OWNER			
+?begin@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QBEPBVCActionInputControl@@XZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCGlobalDef@@@@QBEPBVCGlobalDef@@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCGlobalDef@@@@QAEXXZ		NO_OWNER			
+?ReleaseData@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXXZ	00447760	REBOUND	53	1	0
+??0?$CCountedPointer@$$CBVCInputTypeBase@@@@QAE@ABV0@@Z		NO_OWNER			
+??$_Construct@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V1@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@ABV1@@Z		NO_OWNER			
+?size@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@QBEIXZ		NO_OWNER			
+?_M_set@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@00@Z		NO_OWNER			
+?allocate@?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@IPBX@Z		NO_OWNER			
+?size@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QBEIXZ		NO_OWNER			
+?_M_set@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@00@Z		NO_OWNER			
+?allocate@?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@IPBX@Z		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ		NO_OWNER			
+?deallocate@?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@I@Z		NO_OWNER			
+?deallocate@?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@I@Z		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ		NO_OWNER			
+??$max@I@std@@YIABIABI0@Z		NO_OWNER			
+??$__uninitialized_copy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@00ABU__false_type@0@@Z	004477c0	REBOUND	50	0	0
+??$__uninitialized_fill_n@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@IV1@@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@IABV1@ABU__false_type@0@@Z	00447800	REBOUND	46	0	0
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ		NO_OWNER			
+?ShareData@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@PAVCCPPointerInfo@@@Z	00447920	REBOUND	67	1	0
+??0random_access_iterator_tag@std@@QAE@XZ		NO_OWNER			
+??0CInputTypeKeyboardKeyEvent@@QAE@W4EInputKey@@ABVC2DVector@@@Z		NO_OWNER			
+??_GCInputTypeKeyboardKeyEvent@@UAEPAXI@Z		NO_OWNER			
+??1?$CDefPointer@$$CBVCControlsDef@@@@QAE@XZ		NO_OWNER			
+??4?$CDefPointer@$$CBVCControlsDef@@@@QAEAAV0@ABV0@@Z		NO_OWNER			
+??C?$CDefPointer@$$CBVCControlsDef@@@@QBEPBVCControlsDef@@XZ		NO_OWNER			
+??A?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QBEABVCActionInputControl@@I@Z		NO_OWNER			
+??1?$CDefPointer@$$CBVCGlobalDef@@@@QAE@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCGlobalDef@@@@QBEPBVCGlobalDef@@XZ		NO_OWNER			
+??1?$CCountedPointer@$$CBVCInputTypeBase@@@@QAE@XZ		NO_OWNER			
+?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z	00447d90	REBOUND	103	3	0
+??1?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAE@XZ		NO_OWNER			
+?Sort@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QAEXXZ		NO_OWNER			
+??0?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAE@ABW4EGameAction@@ABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z		NO_OWNER			
+??0?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAE@ABU01@@Z		NO_OWNER			
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ		NO_OWNER			
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCControlsDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z		NO_OWNER			
+??4?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEAAV0@ABV0@@Z		NO_OWNER			
+??_G?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEPAXI@Z		NO_OWNER			
+??_G?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEPAXI@Z		NO_OWNER			
+?GetPGlobalDef@CGameDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCGlobalDef@@@@XZ		NO_OWNER			
+?Update@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QAEXXZ		NO_OWNER			
+??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCControlsDef@@@@@Z	004481d0	REBOUND	108	1	0
+??$_Construct@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@U12@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@ABU10@@Z		NO_OWNER			
+??$__uninitialized_copy@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@PAU12@@std@@YIPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@PAU10@00ABU__false_type@0@@Z	00448280	REBOUND	56	0	0
+??$__uninitialized_fill_n@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@IU12@@std@@YIPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z	004482c0	REBOUND	52	0	0
+??$__copy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00448300	REBOUND	115	1	0
+??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z	00448380	REBOUND	78	1	0
+??$_Destroy@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@@Z		NO_OWNER			
+??$_Destroy@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z		NO_OWNER			
+??$__copy_ptrs@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@00ABU__false_type@0@@Z		NO_OWNER			
+??$__copy@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@PAU12@H@std@@YIPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	004487c0	REBOUND	145	1	0
+??$__destroy_aux@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0ABU__false_type@0@@Z	004488b0	REBOUND	77	1	0
+??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0ABU__false_type@0@@Z	00448860	REBOUND	76	1	0
+??$__copy_ptrs@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@PAU12@@std@@YIPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@PAU10@00ABU__false_type@0@@Z		NO_OWNER			
+??$__destroy@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@U12@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@00@Z		NO_OWNER			
+??$__destroy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@V1@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@00@Z		NO_OWNER			
+??$_Destroy@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0@Z		NO_OWNER			
+??$_Destroy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0@Z		NO_OWNER			
+?_M_clear@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@IAEXXZ		NO_OWNER			
+?_M_clear@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@IAEXXZ		NO_OWNER			
+?erase@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@QAEPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@PAU32@0@Z		NO_OWNER			
+?erase@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV3@0@Z		NO_OWNER			
+?_M_insert_overflow@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z	00449130	REBOUND	240	6	0
+?_M_insert_overflow@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@ABV3@ABU__false_type@2@I_N@Z	00449050	REBOUND	218	6	0
+?clear@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@QAEXXZ		NO_OWNER			
+?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z	00449320	REBOUND	64	1	0
+?clear@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXXZ		NO_OWNER			
+?push_back@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@QAEXABU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@@Z		NO_OWNER			
+?push_back@?$CArray@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@@QAEXABU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@Z		NO_OWNER			
+?Insert@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QAEXABW4EGameAction@@ABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z		NO_OWNER			
+?SetControlScheme@CGamePlayerInterface@@QAEXJ@Z	00446ef0	REBOUND	1174	39	0

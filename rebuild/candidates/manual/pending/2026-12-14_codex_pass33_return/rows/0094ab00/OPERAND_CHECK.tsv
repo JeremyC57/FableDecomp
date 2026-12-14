@@ -1,0 +1,101 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x21	00bfea0e	TREE	_malloc		20	0x0
+0x39	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x48	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x5c	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x7d	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0xa6	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0xb1	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0xc1	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0xd1	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0xda	00bfea0e	TREE	_malloc		20	0x0
+0x10c	00a01b10	BRANCH_TREE	??0CBaseIntelligentPointer@@QAE@XZ		20	0x0
+0x11a	0125a858	TREE	??_7?$CIntelligentPointer@VCThingObject@@@@6B@		6	0x0
+0x11f	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0x128	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x135	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0x13e	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ		20	0x0
+0x160	008fcfd0	TREE	?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ		20	0x0
+0x177	00497890	TREE	?GFROR13@@YIJK@Z	?GFROR13@@YIJK@Z	20	0x0
+0x1a7	00a01b10	BRANCH_TREE	??0CBaseIntelligentPointer@@QAE@XZ		20	0x0
+0x1b4	0125a858	TREE	??_7?$CIntelligentPointer@VCThingObject@@@@6B@		6	0x0
+0x1b9	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0x1c2	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x1cb	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0x1d4	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ		20	0x0
+0x1dc	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x254	007b8840	TREE	?GetSeat@CTCTavernTable@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ3PBVCCharString@@@Z		20	0x0
+0x269	00bfea14	TREE	_free		20	0x0
+0x296	00bfea14	TREE	_free		20	0x0
+0x2a8	00bfea14	TREE	_free		20	0x0
+0x2b4	008fcf40	TREE	?Terminate@CAIStateGroupBase@@QAEXXZ		20	0x0
+0x2cb	007b8590	TREE	?GetTankard@CTCTavernTable@@QAEPAVCThingObject@@J@Z		20	0x0
+0x2d6	00a01b10	BRANCH_TREE	??0CBaseIntelligentPointer@@QAE@XZ		20	0x0
+0x2e3	01238c6c	TREE	??_7?$CIntelligentPointer@VCThing@@@@6B@		6	0x0
+0x2e8	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0x2f1	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x2fa	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0x303	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ		20	0x0
+0x316	00bfea14	TREE	_free		20	0x0
+0x328	00bfea14	TREE	_free		20	0x0
+0x334	00949580	TREE	?WalktoSeatAndSit@CAIStateGroup_GoToPub@@IAE_N_N@Z		20	0x0
+0x344	01375550	TREE	?ConstantFPS@CMainGameComponent@@1JA		6	0x0
+0x34d	008fcfd0	TREE	?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ		20	0x0
+0x364	00497890	TREE	?GFROR13@@YIJK@Z	?GFROR13@@YIJK@Z	20	0x0
+0x376	0049d870	TREE	?GetFrame@CWorld@@SIJXZ		20	0x0
+0x390	0122dcb4	LITERAL	__real@4f800000		6	0x0
+0x396	01292d60	LITERAL	__real@42c80000		6	0x0
+0x3a1	00bfea70	TREE	__ftol2		20	0x0
+0x3b4	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x3d6	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x434	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x454	0073ae10	TREE	?AddMode@CTCCreatureModeManager@@QAE_NK@Z		20	0x0
+0x45b	0097e200	TREE	?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ		20	0x0
+0x46e	00792240	TREE	??1?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ	??1?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ	20	0x0
+0x477	008fcf40	TREE	?Terminate@CAIStateGroupBase@@QAEXXZ		20	0x0
+0x4b6	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x4d6	0073aba0	TREE	?RemoveMode@CTCCreatureModeManager@@QAEXK@Z		20	0x0
+0x4df	0094a3b0	TREE	?ChooseAction@CAIStateGroup_GoToPub@@IAE_N_N@Z		20	0x0
+0x508	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x534	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x539	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x542	0099e960	TREE	??9CCharString@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z	20	0x0
+0x55a	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x55f	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x568	0099e960	TREE	??9CCharString@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z	20	0x0
+0x590	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x5a5	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x5ac	00947fb0	TREE	?IsStaffed@CAIStateGroup_GoToPub@@IAE_NXZ	?IsStaffed@CAIStateGroup_GoToPub@@IAE_NXZ	20	0x0
+0x5bd	0049d870	TREE	?GetFrame@CWorld@@SIJXZ		20	0x0
+0x5db	008fd010	TREE	?IsStopping@CAIStateGroupBase@@IBE_NXZ	?IsStopping@CAIStateGroupBase@@IBE_NXZ	20	0x0
+0x5fb	004cc340	TREE	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z		20	0x0
+0x606	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x626	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x646	0122dedc	LITERAL	__real@00000000		6	0x0
+0x659	00948880	TREE	?Drink@CAIStateGroup_GoToPub@@IAE_NXZ		20	0x0
+0x667	0122dedc	LITERAL	__real@00000000		6	0x0
+0x68c	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x697	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x6a7	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x6c7	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x6ee	007b8530	TREE	?SetSeatState@CTCTavernTable@@QAEXJ_N@Z		20	0x0
+0x6f7	00835620	TREE	??0CBrainOutput@@QAE@XZ	??0CBrainOutput@@QAE@XZ	20	0x0
+0x6fe	01293074	LITERAL	??_C@_0BD@CPFBOKFF@SIT_AT_TABLE_OUTOF?$AA@		6	0x0
+0x707	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x723	00860150	TREE	??0CCreatureAction_GetUpFromSitting@@QAE@AAVCThingCreatureBase@@ABVCCharString@@J_N@Z		20	0x0
+0x72c	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x73f	00662210	TREE	?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z		20	0x0
+0x754	00860130	BRANCH_REVIEW	?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z		20	0x0
+0x761	0088b8f0	TREE	?SetOutput@CAIBrain@@QAEXABVCBrainOutput@@@Z		20	0x0
+0x768	009486d0	TREE	?FreeSeat@CAIStateGroup_GoToPub@@IAEXXZ		20	0x0
+0x78e	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x7ae	0073aba0	TREE	?RemoveMode@CTCCreatureModeManager@@QAEXK@Z		20	0x0
+0x7ba	0062e900	TREE	??1CCombatActionBase@@UAE@XZ	??1CCombatActionBase@@UAE@XZ	20	0x0
+0x7c3	006d60c0	TREE	??1CBrainOutput@@QAE@XZ	??1CBrainOutput@@QAE@XZ	20	0x0
+0x7c9	01375550	TREE	?ConstantFPS@CMainGameComponent@@1JA		6	0x0
+0x7d2	0049d870	TREE	?GetFrame@CWorld@@SIJXZ		20	0x0
+0x7e4	01292d5c	LITERAL	__real@42700000		6	0x0
+0x7eb	00bfea70	TREE	__ftol2		20	0x0
+0x7f5	0094aac0	TREE	?PayAtBar@CAIStateGroup_GoToPub@@IAE_NXZ	?PayAtBar@CAIStateGroup_GoToPub@@IAE_NXZ	20	0x0
+0x800	0097f870	TREE	?AIAction_MinionWander@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EMovementType@@PAVCThingBuilding@@@Z		20	0x0
+0x807	008fcf40	TREE	?Terminate@CAIStateGroupBase@@QAEXXZ		20	0x0

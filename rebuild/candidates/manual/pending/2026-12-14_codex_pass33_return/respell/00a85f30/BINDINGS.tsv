@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?ResizeCleared@CMarkerVector_00a85f30@@QAEXI@Z	?resize@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXI@Z	00a85f30	00a85f30
+RESPELL	?resize@CMarkerVector_00a85f30@@QAEXIABUSMarker_00a85f30@@@Z	?resize@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXIABVCNavigationLayer@CNavQuadTree@@@Z	00a85ec0	00a85f30
+RESPELL	??1SMarker_00a85f30@@QAE@XZ	??1CNavigationLayer@CNavQuadTree@@QAE@XZ	00a851e0	00a85f30

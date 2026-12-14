@@ -1,0 +1,13 @@
+symbol	target	comparison	bytes	fields	different
+?GFSin@@YINM@Z		NO_OWNER			
+?GFCos@@YINM@Z		NO_OWNER			
+?GFFastOneOverSqrt@@YIMM@Z		NO_OWNER			
+?GFSqr@@YIMM@Z		NO_OWNER			
+??0C3DVector@@QAE@XZ		NO_OWNER			
+??0C3DVector@@QAE@MMM@Z		NO_OWNER			
+??TC3DVector@@QBE?BV0@ABV0@@Z		NO_OWNER			
+?InitialiseFromAngles@C3DVector@@QAEABV1@MMM@Z		NO_OWNER			
+?Normalise@C3DVector@@QAEAAV1@XZ		NO_OWNER			
+?SetForward@CRightHandedSet@@QAEXABVC3DVector@@@Z		NO_OWNER			
+?SetUp@CRightHandedSet@@QAEXABVC3DVector@@@Z		NO_OWNER			
+?SetRHSetAsFlushOnNormal@CTCPhysicsStandard@@UAEXABVC3DVector@@@Z	00723e50	REBOUND	310	7	0

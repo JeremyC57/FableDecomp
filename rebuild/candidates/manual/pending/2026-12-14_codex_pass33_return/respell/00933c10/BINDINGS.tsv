@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	00933c10
+RESPELL	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@	0125aaec	00933c10
+RESPELL	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	00933c10
+RESPELL	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00933c10
+RESPELL	??1CBaseIntelligentPointerCtor@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00933c10

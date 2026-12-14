@@ -1,0 +1,16 @@
+action	caller	base	old_symbol	new_symbol
+self	00a25e70	00a25e70	?GetMesh@C3DMeshInfo@@QBE_NAAUCMeshPointer@@KK@Z	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z
+self	00baa460	00baa460	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite_Methods@@QBE?AVCEngineFadeDistance@@XZ	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ
+self	00b83750	00b83750	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector@@PAVC3DMesh2@@@Z	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPBVC3DVector@@ABVC3DMesh2@@@Z
+self	00b83520	00b83520	?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z	?find@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@ABK@Z
+operand	00b83750	00b83520	?TreeFind@CCache@@QAE?AUiterator@1@ABK@Z	?find@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@ABK@Z
+operand	00bac0f0	00baa870	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@QAEXPAVCEngineInternalPrimitiveRepeatedZSprite@@@Z	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+operand	00bac0f0	00bac800	?_M_fill_insert@CSortList@@QAEXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@KABQAV2@@Z	?_M_fill_insert@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@IABQAV3@@Z
+operand	00b90270	009ccdc0	?FindIndexBySymbol@CBankFileCallView@@QBEKABVCCharString@@@Z	?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z
+operand	00b90270	00a25e70	?GetMesh@C3DMeshInfoCallView@@QBE_NAAU?$CCountedPointerRetail@$$CBVC3DMesh2@@@@KK@Z	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z
+operand	00b90270	00a5d5f0	?GetVertexShader@CShaderResourceCallView@@QBEPAVCVertexShader@@PAV2@ABVCCharString@@@Z	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z
+operand	00b90270	00a24280	?MeshInfoAtIndex@CMeshDataBankCallView@@QAEPAVC3DMeshInfo_PDB@@K@Z	?PeekStaticMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z
+operand	00a25e70	00a2acc0	??4CMeshPointer@@QAEAAU0@ABU0@@Z	??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z
+operand	00b82100	00a36ec0	?Destroy@CMeshPointer@@QAEXXZ	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+operand	00b82100	00b83750	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector@@PAVC3DMesh2@@@Z	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPBVC3DVector@@ABVC3DMesh2@@@Z
+operand	00b82100	00a25e70	?GetMesh@C3DMeshInfo@@QBE_NAAUCMeshPointer@@KK@Z	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z

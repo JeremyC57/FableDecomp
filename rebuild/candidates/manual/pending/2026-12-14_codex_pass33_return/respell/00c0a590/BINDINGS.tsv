@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c0a590	?Get@T@@QAEHXZ	?GetEngine@CSoundSystem@@UAEPAVCEngine@LHA@@XZ	self

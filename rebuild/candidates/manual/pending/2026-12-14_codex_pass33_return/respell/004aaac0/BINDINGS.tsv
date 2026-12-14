@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CScriptThing_IsAwareOfHero@@YI_NPAUS@@@Z	?IsAwareOfHero@CScriptThing@@UBE_NXZ	004aaac0	004aaac0

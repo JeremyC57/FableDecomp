@@ -1,0 +1,28 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1b	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x26	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x36	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x55	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x77	007fef40	TREE	?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z		20	0x0
+0x9d	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0xc0	0073a6e0	TREE	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ		20	0x0
+0xd7	008fcfa0	TREE	?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ		20	0x0
+0xde	008fcfd0	TREE	?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ		20	0x0
+0xf5	00497890	TREE	?GFROR13@@YIJK@Z	?GFROR13@@YIJK@Z	20	0x0
+0xfb	013bb700	TREE	_RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS		6	0x0
+0x110	0049d870	TREE	?GetFrame@CWorld@@SIJXZ		20	0x0
+0x116	013bb6fc	TREE	_MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS		6	0x0
+0x126	00835620	TREE	??0CBrainOutput@@QAE@XZ	??0CBrainOutput@@QAE@XZ	20	0x0
+0x145	00858030	TREE	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z		20	0x0
+0x14a	013bb6f0	BRANCH_REVIEW	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0xf1e162d2@@3VCCharString@@A		6	0x0
+0x156	01276c2c	TREE	??_7CCreatureAction_GetUpFromSitting@@6B@		6	0x0
+0x169	008574d0	TREE	?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z	?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z	20	0x0
+0x179	00662210	TREE	?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z		20	0x0
+0x19d	00668d90	BRANCH_TREE	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z		20	0x0
+0x1aa	0088b8f0	TREE	?SetOutput@CAIBrain@@QAEXABVCBrainOutput@@@Z		20	0x0
+0x1b3	0073aba0	TREE	?RemoveMode@CTCCreatureModeManager@@QAEXK@Z		20	0x0
+0x1bf	0062e900	TREE	??1CCombatActionBase@@UAE@XZ	??1CCombatActionBase@@UAE@XZ	20	0x0
+0x1c8	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ		20	0x0
+0x1ea	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x213	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x22c	00801a50	TREE	?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ	?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ	20	0x0

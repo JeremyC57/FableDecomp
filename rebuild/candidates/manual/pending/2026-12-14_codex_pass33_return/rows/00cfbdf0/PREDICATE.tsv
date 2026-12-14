@@ -1,0 +1,3 @@
+table	function	target	length	retail_length	fields	check	map_winner
+??_7CPredicateBase@NScript@@6B@	??_GCPredicateBase@NScript@@UAEPAXI@Z	00cddb40	31	31	2	EQ	subject in all seven primary links
+??_7CIsThingAlive@NScript@@6B@	??_GCIsThingAlive@NScript@@UAEPAXI@Z	00cdf160	45	45	4	EQ	subject in all seven primary links

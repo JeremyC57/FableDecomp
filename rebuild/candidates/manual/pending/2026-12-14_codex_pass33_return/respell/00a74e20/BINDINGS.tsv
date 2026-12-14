@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REBIND	??4CElement12_00515320@@QAEAAU0@ABU0@@Z	??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z	00515320	00a74e20
+RESPELL	?Fill_CElement12_00515320_00a74e20@@YIXPAUCElement12_00515320@@0ABU1@@Z	??$fill@PAV?$CArray@VC2DLineF@@@@V1@@std@@YIXPAV?$CArray@VC2DLineF@@@@0ABV1@@Z	00a74e20	00a74e20

@@ -1,0 +1,29 @@
+pdb	module	record	stream_offset	value_or_parent	name_or_start	end
+FableWin	23	proc	0x971fc	0x1efe940	NScript::CQ_BanditCampBossBattleScript::BanditKingMissionProcess
+FableWin	23	flag	0x97264	0x28030	
+FableWin	23	local	0x97284	-660	this
+FableWin	23	local	0x97298	-56	HealthBarIndex
+FableWin	23	local	0x972b4	-52	ScaredHealth
+FableWin	23	local	0x972d0	-45	_Fail_Val
+FableWin	23	local	0x972e8	-44	AllWalls
+FableWin	23	local	0x97300	-24	BanditKing
+FableWin	23	block	0x97318	0x971fc	0x274	0x695
+FableWin	23	local	0x97330	-128	seh_hero
+FableWin	23	local	0x97348	-112	seh_king
+FableWin	23	local	0x97360	-96	speech_movie
+FableWin	23	local	0x9737c	-80	PauseMyEntitiesPlease
+FableWin	23	local	0x973a0	-76	mymap
+FableWin	23	block	0x973b8	0x971fc	0x76e	0x806
+FableWin	23	local	0x973d0	-132	i
+FableWin	23	block	0x973e4	0x971fc	0x8a4	0xa43
+FableWin	23	local	0x973fc	-152	DelayBanditKingTimer
+FableWin	23	local	0x97420	-148	seh_king
+FableWin	23	block	0x9743c	0x971fc	0xda6	0x15cf
+FableWin	23	local	0x97454	-164	Sister
+FableWin	23	block	0x97468	0x9743c	0xed5	0x15b6
+FableWin	23	local	0x97480	-252	seh_hero
+FableWin	23	local	0x97498	-236	seh_king
+FableWin	23	local	0x974b0	-220	speech_movie
+FableWin	23	local	0x974cc	-204	seh_sister
+FableWin	23	local	0x974e4	-188	PauseMyEntitiesPlease
+FableWin	23	local	0x97508	-184	mymap

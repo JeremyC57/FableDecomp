@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00770950	??1CRetailVector_SBufferEntry12@@QAE@XZ	?_M_clear@?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@IAEXXZ

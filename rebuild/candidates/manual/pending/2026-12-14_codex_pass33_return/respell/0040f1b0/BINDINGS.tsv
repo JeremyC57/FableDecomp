@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Reset@?$CCountedPointer@VCUserProfileManager@@@@QAEXPAVCUserProfileManager@@@Z	?Reset@?$CCountedPointer@VCUserProfileManager@@@@QAEXPAVCUserProfileManager@@@Z	0040f1b0	0040f1b0

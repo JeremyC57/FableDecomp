@@ -1,0 +1,24 @@
+symbol	status
+?__stl_throw_out_of_range@std@@YAXPBD@Z	NOADDR unreachable from leaf, bound code and data
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	NOADDR unreachable from leaf, bound code and data
+?GFFastOneOverSqrt@@YIMM@Z	NOADDR unreachable from leaf, bound code and data
+?GFSqr@@YIMM@Z	NOADDR unreachable from leaf, bound code and data
+??0C3DVector@@QAE@MMM@Z	NOADDR unreachable from leaf, bound code and data
+??GC3DVector@@QBE?BV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	NOADDR unreachable from leaf, bound code and data
+?Dot@C3DVector@@QBE?BMABV1@@Z	NOADDR unreachable from leaf, bound code and data
+?Normalise@C3DVector@@QAEAAV1@XZ	NOADDR unreachable from leaf, bound code and data
+?IsThingLineOfSight@CTCPerceiveThing@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+?IsThingExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+?IsThingSmelt@CTCPerceiveThing@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+?IsThingHeard@CTCPerceiveThing@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+?GFCos@@YINM@Z	NOADDR unreachable from leaf, bound code and data
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	NOADDR unreachable from leaf, bound code and data
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	NOADDR unreachable from leaf, bound code and data
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	NOADDR unreachable from leaf, bound code and data
+??$max@M@std@@YAABMABM0@Z	NOADDR unreachable from leaf, bound code and data
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	NOADDR unreachable from leaf, bound code and data
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	NOADDR unreachable from leaf, bound code and data
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	NOADDR unreachable from leaf, bound code and data
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	NOADDR unreachable from leaf, bound code and data
+??$GetTC@VCTCPerceiveThing@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCPerceiveThing@@@Z	NOADDR unreachable from leaf, bound code and data

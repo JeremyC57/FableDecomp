@@ -1,0 +1,8 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?LinearInsert@@YIXPAUSymbolRecord@@0U1@UNonscalarTag@@@Z	??$__linear_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e6fa0	009e6fa0
+RESPELL	??MSymbolString@@QBE_NABU0@@Z	?FastCompare@CCharString@@QBE_NABV1@@Z	009e6530	009e6fa0
+RESPELL	?MoveBackward@@YIPAUSymbolRecord@@PAU1@00AAUNonscalarTag@@H@Z	??$__copy_backward@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	009e6410	009e6fa0
+RESPELL	??0SymbolString@@QAE@ABU0@@Z	??0CCharString@@QAE@ABV0@@Z	0099ec30	009e6fa0
+RESPELL	??0SymbolString@@QAE@ABU0@@Z	??0CCharString@@QAE@ABV0@@Z	0099ec30	009e6fa0
+RESPELL	??0SymbolString@@QAE@ABU0@@Z	??0CCharString@@QAE@ABV0@@Z	0099ec30	009e6fa0
+RESPELL	?UnguardedInsert@@YIXPAUSymbolRecord@@U1@UNonscalarTag@@@Z	??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e66f0	009e6fa0

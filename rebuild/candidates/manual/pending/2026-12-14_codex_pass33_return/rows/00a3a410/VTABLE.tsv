@@ -1,0 +1,25 @@
+table	slot	target	proposed	landed
+0129c82c	0	009fcca0	??_ECBankStateBlock@@UAEPAXI@Z	
+0129c82c	1	00bfea08	__purecall	
+0129c82c	2	00bfea08	__purecall	
+0129c82c	3	00bfea08	__purecall	
+0122d06c	0	004016b0	??_ECDiskFileWin32@@UAEPAXI@Z	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z
+0122d06c	1	0099a6a0	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	
+0122d06c	2	0099a920	?Close@CDiskFileWin32@@UAEXXZ	?Close@CDiskFileWin32@@UAEXXZ
+0122d06c	3	0099a960	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
+0122d06c	4	0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z
+0122d06c	5	0099abf0	?SetPosition@CDiskFileWin32@@UAEXJ@Z	?SetPosition@CDiskFileWin32_Methods@@QAEXJ@Z
+0122d06c	6	0099ac90	?MovePosition@CDiskFileWin32@@UAEXJ@Z	?MovePosition@CDiskFileWin32@@UAEXJ@Z
+0122d06c	7	0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	?GetPosition@CDiskFileWin32@@UBEJXZ
+0122d06c	8	0099a560	?SetLength@CDiskFileWin32@@UAEXJ@Z	?SetLength@CDiskFileWin32@@UAEXJ@Z
+0122d06c	9	00401670	?GetLength@CDiskFileWin32@@UBEJXZ	?GetLength@CDiskFileWin32@@UBEJXZ
+0122d06c	10	00401680	?IsOpen@CDiskFileWin32@@UBE_NXZ	?IsOpen@CDiskFileWin32@@UBE_NXZ
+0122d06c	11	00401690	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
+0122d06c	12	00401650	?IsIOFinished@CAFile@@UBE_NXZ	?IsIOFinished@CAFile@@UBE_NXZ
+0122d06c	13	00401660	?GetAlignment@CAFile@@UBEJXZ	?GetAlignment@CAFile@@UBEJXZ
+0122d06c	14	0099ae00	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ
+0122d06c	15	0099a5a0	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ
+0129cfd0	0	00a3a360	??_ECWADBankStateBlock@@UAEPAXI@Z	??_GCBankStateBlock@@UAEPAXI@Z
+0129cfd0	1	00a3a2c0	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	?CWADBankStateBlock_GetDefault@@YGXH@Z
+0129cfd0	2	00a3a2d0	?CreateCRC@CWADBankStateBlock@@UAEKXZ	?CWADBankStateBlock_CreateCRC@@YIHXZ
+0129cfd0	3	00a3a2e0	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	?Set@CWADBankStateBlock@@QAEXPBVCBankStateBlock@@@Z

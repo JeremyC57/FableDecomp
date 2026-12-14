@@ -1,0 +1,55 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x15	009e1bc0	TREE	?GFGetTime@@YINXZ	?GFGetTime@@YINXZ	20	0x0
+0x2a	005295b0	TREE	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	20	0x0
+0x36	00a80860	TREE	??4?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@QAEAAV01@ABV01@@Z		20	0x0
+0x42	00a81790	TREE	??4?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QAEAAV01@ABV01@@Z		20	0x0
+0x50	00a80860	TREE	??4?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@QAEAAV01@ABV01@@Z		20	0x0
+0x5c	00a81690	TREE	??4?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QAEAAV01@ABV01@@Z		20	0x0
+0x74	00a85870	TREE	??$__copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@H@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z		20	0x0
+0x87	00a85930	TREE	??$__destroy_aux@PAVCNavigationLayer@CNavQuadTree@@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@0ABU__false_type@0@@Z	??$__destroy_aux@PAVCNavigationLayer@CNavQuadTree@@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@0ABU__false_type@0@@Z	20	0x0
+0xa2	0129dd98	LITERAL	__real@3d000000		6	0x0
+0xa7	00bfea70	TREE	__ftol2		20	0x0
+0xb0	0129dd98	LITERAL	__real@3d000000		6	0x0
+0xb9	00bfea70	TREE	__ftol2		20	0x0
+0xdd	00a85a60	TREE	?reserve@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXI@Z		20	0x0
+0x122	01238164	LITERAL	__real@41800000		6	0x0
+0x133	01238164	LITERAL	__real@41800000		6	0x0
+0x167	00a85e40	TREE	?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z	?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z	20	0x0
+0x179	00a83420	TREE	??$__destroy_aux@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0ABU__false_type@0@@Z		20	0x0
+0x187	00bfea14	TREE	_free		20	0x0
+0x19c	00a827d0	OWNER_REVIEW	??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABV__false_type@0@@Z	20	0x0
+0x1aa	00bfea14	TREE	_free		20	0x0
+0x1bb	00bfea14	TREE	_free		20	0x0
+0x1f5	00a7a5e0	BRANCH_REVIEW	?InitialiseLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@@Z		20	0x0
+0x234	00bfea0e	TREE	_malloc		20	0x0
+0x25c	005152c0	TREE	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z	20	0x0
+0x27a	00a825d0	OWNER_REVIEW	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABU01@@Z	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABV01@@Z	20	0x0
+0x2c3	00bfea0e	TREE	_malloc		20	0x0
+0x2ed	00a83030	TREE	??$__uninitialized_copy@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@PAU12@@std@@YIPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAU10@00ABU__false_type@0@@Z		20	0x0
+0x2ff	00a825d0	OWNER_REVIEW	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABU01@@Z	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABV01@@Z	20	0x0
+0x320	00a83420	TREE	??$__destroy_aux@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0ABU__false_type@0@@Z		20	0x0
+0x32e	00bfea14	TREE	_free		20	0x0
+0x35f	00bfea14	TREE	_free		20	0x0
+0x371	00bfea14	TREE	_free		20	0x0
+0x3d6	00a853a0	OWNER_REVIEW	??$sort@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z	?Sort_SElement16_00a853a0@@YIXPAUSElement16@@0USCompare@@@Z	20	0x0
+0x418	00bfeae6	TREE	_memmove		20	0x0
+0x432	00a81890	TREE	?_M_fill_insert@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXPAPAVCANavQuadTreeNode@@IABQAV3@@Z	?_M_fill_insert@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXPAPAVCANavQuadTreeNode@@IABQAV3@@Z	20	0x0
+0x46c	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0x47c	0099a2f0	TREE	??0CBaseClassNonCopyable@@IAE@XZ		20	0x0
+0x4be	0129dcd4	TREE	??_7CNavQuadTreeNode@@6B@		6	0x0
+0x4c3	00a79b30	TREE	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	20	0x0
+0x4ed	013d2d2c	BRANCH_REVIEW	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A		6	0x0
+0x501	00a76e00	TREE	?GetPreferabilityCostForNode@CNavQuadTree@@QBEEPBVCANavQuadTreeNode@@@Z		20	0x0
+0x51b	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0x52b	0099a2f0	TREE	??0CBaseClassNonCopyable@@IAE@XZ		20	0x0
+0x558	0129dda4	TREE	??_7CNavNavigableLeafNode@@6B@		6	0x0
+0x582	01238164	LITERAL	__real@41800000		6	0x0
+0x590	01230894	TREE	_MAX_NODE_SIZE		6	0x0
+0x5a0	01230894	TREE	_MAX_NODE_SIZE		6	0x0
+0x5b2	00bfea14	TREE	_free		20	0x0
+0x5d1	00a769a0	OWNER_REVIEW	?CalculateNeighbours@CNavQuadTree@@ABEXAAV?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	?CalculateNeighbours@CNavQuadTree@@ABEXAAU?$vector@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	20	0x0
+0x5fd	00a77480	TREE	?JoinNavigationLayers@CNavQuadTree@@AAEXXZ		20	0x0
+0x608	00a7a0a0	BRANCH_REVIEW	?SetUpRegions@CNavQuadTree@@AAEXJ@Z		20	0x0
+0x61b	00a77570	TREE	?IsActionPointReachable@CNavQuadTree@@ABE_NABVCNavigationPosition@@@Z		20	0x0
+0x634	00a7d170	OWNER_REVIEW	??$__copy@PAVCNavigationPosition@@PAV1@H@std@@YIPAVCNavigationPosition@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	?Copy_SElement12_00a7d170@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	20	0x0
+0x66c	00a77e80	TREE	?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z	?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z	20	0x0

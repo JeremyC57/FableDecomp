@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00a7d170	??$__copy@PAVCNavigationPosition@@PAV1@H@std@@YIPAVCNavigationPosition@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	style	The ActionPoints erase in Initialise at 00A7AF03 invokes the STLport random-access copy on 12-byte CNavigationPosition objects. Same 74 bytes as the frozen anonymous element copy. See PROBES.md.

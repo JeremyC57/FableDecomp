@@ -1,0 +1,8 @@
+caller	scratch_object	variation	bytes	fields	public_copy_bytes	base_copy_bytes	primary_cleanup
+00d032f0	dk000	Implicit vector destructor at depth two	723	29	14	14	3 allocator deallocations
+00d032f0	dk100	Base destructor declaration only	645	28	5	-	2 base destructor calls
+00d032f0	vk10	Base declaration and forceinline public destructor	645	28	5	-	2 base destructor calls
+00d032f0	dk110	Base declaration and extern public destructor	645	28	-	-	2 public destructor calls
+00d032f0	depth1	Implicit vector destructor at depth one	687	32	25	14	2 base destructor calls
+00d0ee70	shared64	Current proposed production object	1989	84	14	14	2 public destructor calls
+00d032f0	kdestroy	Shared vector element destruction with specialization depth one and caller depth two	645	28	14	14	2 base destructor calls

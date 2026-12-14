@@ -1,0 +1,44 @@
+referenced_symbol	source_or_registry_owner
+??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	0042aa29
+??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	00429c15
+??0CAction@NUISystem@@QAE@XZ	0042be50
+??0CCharString@@QAE@ABV0@@Z	0099ec30
+??0CCharString@@QAE@PBDJ@Z	0099ebf0
+??0CWideString@@QAE@ABV0@@Z	0099b720
+??0CWideString@@QAE@XZ	0099aed0
+??1CActionParamSLONG@NUISystem@@UAE@XZ	
+??1CActionParamULONG@NUISystem@@UAE@XZ	
+??1CCharString@@QAE@XZ	0099eae0
+??1CWideString@@QAE@XZ	0099b510
+??4CWideString@@QAEABV0@ABV0@@Z	0099b7d0
+??9CCharString@@QBE_NPBD@Z	0099e960
+??H@YI?AVCCharString@@PBDABV0@@Z	0099f690
+??YCWideString@@QAEABV0@ABV0@@Z	0099b8d0
+??YCWideString@@QAEABV0@PBG@Z	0099b940
+?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@@Z	0053fdb0
+?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0053fde0
+?ContructItemListsPC@CTCInventory@@QAEXAAV?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	00590198
+?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	0041db1d
+?CreateMenuDescPC@CTCInventory@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z	00582673
+?CreateMenuEntryComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MMABVCCharString@@MV5@MV5@@Z	00428494
+?GFIntToCharString@@YI?AVCCharString@@J@Z	0099f830
+?GFIntToWideString@@YI?AVCWideString@@J@Z	00405f00
+?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	005bf482
+?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	005d9a10
+?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2
+?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	
+?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	
+?GetQuickAccessItemGraphicIndex@CTCInventory@@QBEJJ@Z	
+?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	005d9aa0
+?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	009c95e0
+?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z	005d96f0
+?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ	005cc772
+?IsBook@CTCInventoryItem@@SI_NJ@Z	005d9970
+?IsExpression@CTCInventoryItem@@SI_NJ@Z	005d9830
+?PMainGameComponent@CMainGameComponent@@1PAV1@A	
+?PeekDefinitionManager@CMainGameComponent@@QBEABVCGameDefinitionManager@@XZ	00415fbc
+?_M_insert@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJJ@2@0@Z	004e5425
+?clear@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEXXZ	004db91f
+?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ	00593235
+?erase@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@PAU32@@Z	00593139
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0

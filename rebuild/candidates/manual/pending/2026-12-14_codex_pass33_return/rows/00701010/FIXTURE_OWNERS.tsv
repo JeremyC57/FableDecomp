@@ -1,0 +1,11 @@
+symbol	landed_source_or_registry	selection
+??1CCharString@@QAE@XZ	0099eae0	2
+?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	009d49b0	2
+?IsAlliedWithFaction@CTCEnemy@@QBE_NPBVCFaction@@@Z	0076c7f0	2
+?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	006cf810	2
+?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	2
+?GetFrame@CWorld@@SIJXZ	0049d870	2
+?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	0049d9d0	2
+?GetThingAttitudeToPlayer@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@@Z	00701840	2
+??0COpinionSet@@QAE@XZ	004538eb	2
+?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z	00700ae0	2

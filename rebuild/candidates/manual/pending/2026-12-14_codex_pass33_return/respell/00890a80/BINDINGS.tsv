@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?ClearOpinionSource@COpinionReactionManager_Retail@@QAEXPAUCThing_Retail@@_N@Z	?ClearOpinionSource@COpinionReactionManager@@QAEXAAVCThing@@_N@Z	007008c0	00890a80

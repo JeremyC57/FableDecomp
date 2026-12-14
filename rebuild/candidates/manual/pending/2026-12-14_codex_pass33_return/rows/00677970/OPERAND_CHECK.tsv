@@ -1,0 +1,163 @@
+offset	target	identity	object_symbol	landed_self
+0x8	0125b7b8	LITERAL	??_C@_04JLNLIMPC@?4Set?$AA@	
+0x11	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x21	009b9e00	TREE	?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	
+0x2c	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x42	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x4d	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x52	0122e028	LITERAL	??_C@_01ODHLEDKK@?$CI?$AA@	
+0x65	0122e028	LITERAL	??_C@_01ODHLEDKK@?$CI?$AA@	
+0x6a	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x75	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x8f	009e2590	TREE	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z
+0xa3	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0xae	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0xb3	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0xc8	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0xcd	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0xda	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0xed	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0xf4	0122e028	LITERAL	??_C@_01ODHLEDKK@?$CI?$AA@	
+0xfd	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x10e	009ba330	TREE	?ReadAsStringUntilString@CStringParser@@QAE?AVCCharString@@ABV2@@Z	
+0x117	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x123	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x12e	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x133	0122e028	LITERAL	??_C@_01ODHLEDKK@?$CI?$AA@	
+0x148	0122e028	LITERAL	??_C@_01ODHLEDKK@?$CI?$AA@	
+0x14d	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x15a	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x173	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x178	0125b7b0	LITERAL	??_C@_06LACFBFGA@Linear?$AA@	
+0x188	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x18d	0125b79c	LITERAL	??_C@_0BC@HFIIPEEE@PeriodicFrequency?$AA@	
+0x1a1	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x1a6	0125b78c	LITERAL	??_C@_0BA@GFDJADLN@ControlledCount?$AA@	
+0x1bf	0125b7b0	LITERAL	??_C@_06LACFBFGA@Linear?$AA@	
+0x1c6	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x1d5	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x1e5	0040f7e0	TREE	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+0x1f1	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x1fc	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x201	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x216	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x21b	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x228	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x23b	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x24b	0040f7e0	TREE	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+0x251	01375550	TREE	?ConstantFPS@CMainGameComponent@@1JA	
+0x258	00bfea1a	TREE	??2@YAPAXI@Z	
+0x271	0122dcb4	UNPROVED	__real@4f800000	
+0x28c	006ff9a0	UNPROVED	??0CReactionFrequencyTraits_LinearTime@@QAE@MM@Z	??0CReactionFrequencyTraits_LinearTimeRetail@@QAE@MM@Z
+0x2a2	00bfea1a	TREE	??2@YAPAXI@Z	
+0x2bb	0122dcb4	UNPROVED	__real@4f800000	
+0x2cc	0125b6c8	UNPROVED	__real@3e4ccccd	
+0x2da	0125b6c8	UNPROVED	__real@3e4ccccd	
+0x2e2	006ff9a0	UNPROVED	??0CReactionFrequencyTraits_LinearTime@@QAE@MM@Z	??0CReactionFrequencyTraits_LinearTimeRetail@@QAE@MM@Z
+0x2fd	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x30c	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x311	0122e020	LITERAL	??_C@_01PKGAHCOL@?$CJ?$AA@	
+0x327	0125b79c	LITERAL	??_C@_0BC@HFIIPEEE@PeriodicFrequency?$AA@	
+0x32e	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x33d	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x34d	0040f7e0	TREE	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+0x359	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x364	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x369	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x37e	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x383	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x390	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x3a3	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x3b3	0040f7e0	TREE	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+0x3bf	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x3ca	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x3cf	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x3e4	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x3e9	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x3f6	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x409	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x419	0040f7e0	TREE	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+0x425	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x430	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x435	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x44a	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x44f	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x45c	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x46f	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x47f	0040f7e0	TREE	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+0x486	00bfea1a	TREE	??2@YAPAXI@Z	
+0x4a8	006fed30	TREE	??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z	??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z
+0x4be	00bfea1a	TREE	??2@YAPAXI@Z	
+0x4de	012462a8	UNPROVED	__real@40a00000	
+0x4ec	0125b6c8	UNPROVED	__real@3e4ccccd	
+0x4fa	0125b6c8	UNPROVED	__real@3e4ccccd	
+0x502	006fed30	TREE	??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z	??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z
+0x51d	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x528	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x52d	0122e020	LITERAL	??_C@_01PKGAHCOL@?$CJ?$AA@	
+0x540	0122e020	LITERAL	??_C@_01PKGAHCOL@?$CJ?$AA@	
+0x545	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x550	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x561	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x570	0125b78c	LITERAL	??_C@_0BA@GFDJADLN@ControlledCount?$AA@	
+0x577	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x586	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x596	005d8167	UNPROVED	?TransferIn@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCStringParser@@AAK@Z	
+0x5a2	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x5ad	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x5b2	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x5c7	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x5cc	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x5d9	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x5ec	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x5fc	0040f7e0	TREE	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+0x608	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x613	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x618	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x62b	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x630	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x63b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x64a	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x65e	0040f7e0	TREE	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+0x66a	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x677	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x67c	0122e020	LITERAL	??_C@_01PKGAHCOL@?$CJ?$AA@	
+0x68c	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x691	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x6a9	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x6b0	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x6bc	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x6cb	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x6d0	0122e020	LITERAL	??_C@_01PKGAHCOL@?$CJ?$AA@	
+0x6ea	0122e020	LITERAL	??_C@_01PKGAHCOL@?$CJ?$AA@	
+0x6f1	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x700	00bfea1a	TREE	??2@YAPAXI@Z	
+0x71f	006fee20	UNPROVED	??0CReactionFrequencyTraits_ControlledCount@@QAE@KMM_N@Z	??0CReactionFrequencyTraits_ControlledCountRetail@@QAE@KMM_N@Z
+0x735	00bfea1a	TREE	??2@YAPAXI@Z	
+0x748	0125b6c8	UNPROVED	__real@3e4ccccd	
+0x75e	0125b6c8	UNPROVED	__real@3e4ccccd	
+0x767	006fee20	UNPROVED	??0CReactionFrequencyTraits_ControlledCount@@QAE@KMM_N@Z	??0CReactionFrequencyTraits_ControlledCountRetail@@QAE@KMM_N@Z
+0x78e	0122e024	LITERAL	??_C@_01IHBHIGKO@?0?$AA@	
+0x795	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x7a4	009b9c60	TREE	?SkipWhitespace@CStringParser@@QAEJXZ	
+0x7b8	00403ff0	TREE	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z	?TransferIn@?$CPersistTraits@_N@@QAEXPAVCPersistContext@@PAVCStringParser@@PA_N@Z
+0x7bf	00bfea1a	TREE	??2@YAPAXI@Z	
+0x7e1	006fee20	UNPROVED	??0CReactionFrequencyTraits_ControlledCount@@QAE@KMM_N@Z	??0CReactionFrequencyTraits_ControlledCountRetail@@QAE@KMM_N@Z
+0x7f7	00bfea1a	TREE	??2@YAPAXI@Z	
+0x809	0125b6c8	UNPROVED	__real@3e4ccccd	
+0x81d	0125b6c8	UNPROVED	__real@3e4ccccd	
+0x828	006fee20	UNPROVED	??0CReactionFrequencyTraits_ControlledCount@@QAE@KMM_N@Z	??0CReactionFrequencyTraits_ControlledCountRetail@@QAE@KMM_N@Z
+0x843	009ba790	TREE	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+0x84e	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x853	0122e020	LITERAL	??_C@_01PKGAHCOL@?$CJ?$AA@	
+0x866	0122e020	LITERAL	??_C@_01PKGAHCOL@?$CJ?$AA@	
+0x86b	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x876	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x887	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x890	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x89f	0122e020	LITERAL	??_C@_01PKGAHCOL@?$CJ?$AA@	
+0x8a4	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x8b3	0125b75c	LITERAL	??_C@_0DA@MAMNFMOD@Unknown?5command?5for?5TOpinionTran@	
+0x8bc	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x8cb	009baa90	TREE	?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z	
+0x8d4	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ

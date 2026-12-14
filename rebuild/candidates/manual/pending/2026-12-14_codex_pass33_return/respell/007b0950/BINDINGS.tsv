@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?StopSound@CTCSoundEmitter@@QAEXK@Z	?StopAttachedSound@CTCSoundPlayer@@QAEXK@Z	0066add0	007b0950
+RESPELL	?DisplayMiniGameInfo@CDrawQuestInfo@@QAEX_NJJ@Z	?DisplayMiniGameInfo@CDrawQuestInfo@NPlayerGui@@QAEX_NW4EMiniGameType@@J@Z	00654593	007b0950

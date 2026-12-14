@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	@CCreatureAction_GetUpFromSitting_IsMovementUsingPhysics@4	?IsMovementUsingPhysics@CCreatureAction_GetUpFromSitting@@UBE_NXZ	008601d0	009397e0

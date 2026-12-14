@@ -1,0 +1,16 @@
+owner	offset	target	verification	symbol
+00873690	0x10	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00873690	0x21	0084d080	tree binding	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ
+00873690	0x2d	0122f59c	literal content	__real@3f000000
+00873690	0x39	0122f59c	literal content	__real@3f000000
+00873690	0x55	012544ac	literal content	__real@3f2aaaab
+00873690	0x69	012544ac	literal content	__real@3f2aaaab
+00873690	0x83	01230a5c	literal content	__real@3c23d70a
+00873690	0x9b	0126f42c	literal content	__real@3ccccccd
+00873690	0xb1	01277638	literal content	__real@be71c71c
+00873690	0xcc	01277634	literal content	__real@3e0e38e4
+00873690	0x101	0124f2b8	literal content	__real@401921fb60000000
+00873690	0x11f	0122dedc	literal content	__real@00000000
+00873690	0x168	00a14440	tree binding	?AccurateNormalise@C3DVector@@QAEAAV1@XZ
+00873690	0x20e	00a13c60	tree binding	?Rotate@C3DVector@@QAEXABV1@M@Z
+00873690	0x217	00a14440	tree binding	?AccurateNormalise@C3DVector@@QAEAAV1@XZ

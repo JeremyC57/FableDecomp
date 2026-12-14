@@ -1,0 +1,12 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0xe	00cb8930	TREE	?PostAddScriptedEntities@CScriptBase@@QAEXXZ		20	0x0
+0x20	012d31e4	LITERAL	??_C@_06HLGPEMKM@OakBay?$AA@		6	0x0
+0x29	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x47	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x5b	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x66	012d31e4	LITERAL	??_C@_06HLGPEMKM@OakBay?$AA@		6	0x0
+0x6f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x8d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x98	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xa6	00cbe87f	TREE	?AddLogbookStoryEntry@@YIXJ@Z		20	0x0
+0xad	00ee8390	BRANCH_REVIEW	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ		20	0x0

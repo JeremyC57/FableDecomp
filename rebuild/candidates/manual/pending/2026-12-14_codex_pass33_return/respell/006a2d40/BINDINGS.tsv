@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?iter_swap@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@0@Z	??$swap@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@YIXAAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0@Z	006a2d40	006a3440

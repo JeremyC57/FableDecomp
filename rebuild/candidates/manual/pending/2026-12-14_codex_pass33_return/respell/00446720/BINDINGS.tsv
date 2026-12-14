@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetActionName@@YI_NABVCActionInputControl@@AAVCWideString@@_N@Z	?GetActionName@CGamePlayerInterface@@SI_NABVCActionInputControl@@AAVCWideString@@_N@Z	00446720	00446720

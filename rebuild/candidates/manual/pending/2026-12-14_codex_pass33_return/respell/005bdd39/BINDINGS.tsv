@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GlobalUpdate@CTCInventoryBase_Retail@@UAEXM@Z	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z	005bdd39	005bdd39
+RESPELL	?SetAsSelected@CCategory_Retail@@QAEX_N@Z	?SetAsSelected@CCategory@NInventory@@QAEX_N@Z	005bc934	005bdd39
+RESPELL	?UpdateInventoryAnim@CTCInventoryBase_Retail@@QAEXXZ	?UpdateInventoryAnim@CTCInventoryBase@NInventory@@QAEXXZ	005bd699	005bdd39

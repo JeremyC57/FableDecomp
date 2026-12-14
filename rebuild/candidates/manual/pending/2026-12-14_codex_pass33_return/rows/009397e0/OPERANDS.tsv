@@ -1,0 +1,50 @@
+owner	offset	target	verification	symbol
+00860150	0x1f	00858030	tree binding	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+00860150	0x34	01276c2c	tree binding	??_7CCreatureAction_GetUpFromSitting@@6B@
+00860150	0x45	008574d0	tree binding	?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z
+004cdae0	0x17	00497890	tree binding	?GFROR13@@YIJK@Z
+0048afb0	0x1f	00bfe9bc	tree binding	??3@YAXPAX@Z
+008601f0	0x4	0062e900	tree binding	??1CCombatActionBase@@UAE@XZ
+008601f0	0x11	00bfe9bc	tree binding	??3@YAXPAX@Z
+0048c5c0	0x1f	00bfe9bc	tree binding	??3@YAXPAX@Z
+00668d90	0x1f	00bfe9bc	tree binding	??3@YAXPAX@Z
+00668d90	0x3a	00bfea1a	tree binding	??2@YAPAXI@Z
+00668d90	0x50	00668610	tree binding	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z
+0078b2a0	0x4	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+0078b2a0	0xf	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+006d60c0	0x8	00a01c10	tree binding	??1CBaseIntelligentPointer@@UAE@XZ
+006d60c0	0x29	00bfe9bc	tree binding	??3@YAXPAX@Z
+00860130	0x18	00668d90	full source and RTTI	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+00410de0	0x10	0122e068	literal content	??_C@_06CBNGNPJL@bitset?$AA@
+00410de0	0x15	00bfeaf2	tree binding	_puts
+00410de0	0x1d	00bfeaec	tree binding	_abort
+004118c0	0xe	0122e068	literal content	??_C@_06CBNGNPJL@bitset?$AA@
+004118c0	0x13	00bfeaf2	tree binding	_puts
+004118c0	0x1b	00bfeaec	tree binding	_abort
+009397e0	0x1b	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+009397e0	0x26	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+009397e0	0x36	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+009397e0	0x55	0040f020	tree binding	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+009397e0	0x77	007fef40	tree binding	?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z
+009397e0	0x9d	0040f020	tree binding	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+009397e0	0xc0	0073a6e0	tree binding	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ
+009397e0	0xd7	008fcfa0	tree binding	?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ
+009397e0	0xde	008fcfd0	tree binding	?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ
+009397e0	0xf5	00497890	tree binding	?GFROR13@@YIJK@Z
+009397e0	0xfb	013bb700	tree binding	_RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS
+009397e0	0x110	0049d870	tree binding	?GetFrame@CWorld@@SIJXZ
+009397e0	0x116	013bb6fc	tree binding	_MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS
+009397e0	0x126	00835620	tree binding	??0CBrainOutput@@QAE@XZ
+009397e0	0x145	00858030	tree binding	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+009397e0	0x14a	013bb6f0	full source and RTTI	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0xf1e162d2@@3VCCharString@@A
+009397e0	0x156	01276c2c	tree binding	??_7CCreatureAction_GetUpFromSitting@@6B@
+009397e0	0x169	008574d0	tree binding	?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z
+009397e0	0x179	00662210	tree binding	?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z
+009397e0	0x19d	00668d90	full source and RTTI	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+009397e0	0x1aa	0088b8f0	tree binding	?SetOutput@CAIBrain@@QAEXABVCBrainOutput@@@Z
+009397e0	0x1b3	0073aba0	tree binding	?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+009397e0	0x1bf	0062e900	tree binding	??1CCombatActionBase@@UAE@XZ
+009397e0	0x1c8	00a01c10	tree binding	??1CBaseIntelligentPointer@@UAE@XZ
+009397e0	0x1ea	00bfe9bc	tree binding	??3@YAXPAX@Z
+009397e0	0x213	0040f020	tree binding	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+009397e0	0x22c	00801a50	tree binding	?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ

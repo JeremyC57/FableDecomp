@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c27e60	?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ	?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ	self

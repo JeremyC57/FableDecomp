@@ -1,0 +1,5 @@
+kind	field	target	old_symbol	new_symbol
+self	004016b0	004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	??_GCDiskFileWin32@@UAEPAXI@Z
+field	0x5	0122d06c	?CDiskFileWin32_vftable@@3PBXB	??_7CDiskFileWin32@@6B@
+field	0xa	0099a920	?Member599270@@YIXPAX@Z	?Close@CDiskFileWin32@@UAEXXZ
+field	0x19	0099a300	?BaseDtor_0099a300@@YIXPAX@Z	??1CAFile@@UAE@XZ

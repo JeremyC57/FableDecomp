@@ -1,0 +1,15 @@
+symbol	status
+?IncRef@CCharStringData@@QAEXXZ	NOADDR unreachable from leaf, bound code and data
+?DecRef@CCharStringData@@QAEXXZ	NOADDR unreachable from leaf, bound code and data
+?GetRefs@CCharStringData@@QBEJXZ	NOADDR unreachable from leaf, bound code and data
+?InitMemory@CCharString@@SIXXZ	NOADDR unreachable from leaf, bound code and data
+?Append@?$CBasicString@D@@QAEXPBD@Z	NOADDR unreachable from leaf, bound code and data
+?PeekData@?$CBasicString@D@@QBEPBDXZ	NOADDR unreachable from leaf, bound code and data
+?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	NOADDR unreachable from leaf, bound code and data
+?empty@?$vector@JV?$allocator@J@std@@@std@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+?DeallocateData@?$CBasicString@D@@IAEXXZ	NOADDR unreachable from leaf, bound code and data
+?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	NOADDR unreachable from leaf, bound code and data
+??0CCharStringData@@QAE@PBD@Z	NOADDR unreachable from leaf, bound code and data
+??0CCharStringData@@QAE@PBDJ@Z	NOADDR unreachable from leaf, bound code and data
+??_GCCharStringData@@QAEPAXI@Z	NOADDR unreachable from leaf, bound code and data
+?SetString@CCharString@@IAEXABV1@@Z	NOADDR unreachable from leaf, bound code and data

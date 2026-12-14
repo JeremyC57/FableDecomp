@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?g_AutoTinyThunkObject_0143e8ec@@3UAutoTinyThunkTarget@@A	?NullString@CScriptThing@@1VCCharString@@A	0143e8ec	0122ae60
+REPLACE	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ	0099eae0	0122ae60
+REPLACE	?GlobalMethodTailThunk_0122ae60@@YIXXZ	_$E2	0122ae60	0122ae60

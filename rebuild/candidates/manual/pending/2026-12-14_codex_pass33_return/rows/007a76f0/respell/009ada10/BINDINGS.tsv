@@ -1,0 +1,2 @@
+kind	field	before_symbol	after_symbol
+self	009ada10	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z

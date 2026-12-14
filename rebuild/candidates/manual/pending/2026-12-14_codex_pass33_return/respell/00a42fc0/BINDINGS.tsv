@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?EntryExists@CLipSyncDataBank@@QAE_NJ@Z	?EntryExists@CBankFile@@QBE_NK@Z	009cc190	00a42fc0
+RESPELL	?BuildLipSync@CLipSyncEntryData@@QAEXXZ	?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ	00a42ea0	00a42fc0

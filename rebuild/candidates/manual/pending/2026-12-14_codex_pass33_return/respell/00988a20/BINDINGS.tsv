@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+self	00988a20	00988a20	?UpdatePixelShader@CShaderRenderManagerUpdatePixelShaderView@@QAEXXZ	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ

@@ -1,0 +1,13 @@
+source	section	candidate_retail	size	erase	free	symbol
+00ee91e0	89	004d0740	66	004cf810	00bfea14	??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ
+00ee91e0	89	004d0e20	66	004cf810	00bfea14	??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ
+00ee91e0	91	004d0740	66	004cf810	00bfea14	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ
+00ee91e0	91	004d0e20	66	004cf810	00bfea14	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ
+004d1d50	25	004d0740	66	004cf810	00bfea14	??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ
+004d1d50	25	004d0e20	66	004cf810	00bfea14	??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ
+004d1d50	27	004d0740	66	004cf810	00bfea14	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ
+004d1d50	27	004d0e20	66	004cf810	00bfea14	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ
+004d0740	3	004d0740	66	004cf810	00bfea14	??1CRetailTree_erase004cf810@@QAE@XZ
+004d0740	3	004d0e20	66	004cf810	00bfea14	??1CRetailTree_erase004cf810@@QAE@XZ
+004d0e20	3	004d0740	66	004cf810	00bfea14	??1CRetailTree_erase004cf810@@QAE@XZ
+004d0e20	3	004d0e20	66	004cf810	00bfea14	??1CRetailTree_erase004cf810@@QAE@XZ

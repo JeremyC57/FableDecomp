@@ -1,0 +1,16 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x2c	0084f1b0	TREE	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ		20	0x0
+0x33	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ		20	0x0
+0xd6	01238e00	LITERAL	__real@3b360b61		6	0x0
+0xdc	0123078c	LITERAL	__real@3e800000		6	0x0
+0x117	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x11d	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x13d	0087aa10	BRANCH_REVIEW	??$GetRootsNumerically@VCTanMethod@?A0x7d96e25b@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCTanMethod@?A0x7d96e25b@@JJ@Z	??$GetRootsNumerically@VCTanMethod@?A0xedabe112@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCTanMethod@?A0xedabe112@@JJ@Z	20	0x0
+0x147	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x14d	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x16e	0087aff0	BRANCH_REVIEW	??$GetRootsNumerically@VCCotMethod@?A0x7d96e25b@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCCotMethod@?A0x7d96e25b@@JJ@Z	??$GetRootsNumerically@VCCotMethod@?A0x142e7368@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCCotMethod@?A0x142e7368@@JJ@Z	20	0x0
+0x178	0045ef2d	TREE	??4?$vector@MV?$allocator@M@std@@@std@@QAEAAV01@ABV01@@Z		20	0x0
+0x186	00bfea14	TREE	_free		20	0x0
+0x1aa	00bfea70	TREE	__ftol2		20	0x0
+0x1b6	0122dedc	LITERAL	__real@00000000		6	0x0
+0x22a	00bfea14	TREE	_free		20	0x0

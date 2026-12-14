@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Alloc@CSignpost@CPersonalScript_alextestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CSignpost@CPersonalScript_alextestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00eed5d0	00eed5d0

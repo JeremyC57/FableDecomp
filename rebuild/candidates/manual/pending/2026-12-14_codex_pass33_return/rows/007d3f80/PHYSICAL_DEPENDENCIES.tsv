@@ -1,0 +1,13 @@
+referenced_symbol	source_or_registry_owner
+??0CCharString@@QAE@PBDJ@Z	0099ebf0
+??1CCharString@@QAE@XZ	0099eae0
+?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	005ea9b0
+?EnableCourse@CTCTavernGameCoinGolf@@QAEXJ@Z	007d2cc0
+?FindObstacles@CTCTavernGameCoinBase@@QAEXXZ	008efb00
+?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0
+?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	009ad410
+?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0
+?OnInitialActivate@CTCTavernGame@@UAEXXZ	005ea650
+?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z	005eabc0

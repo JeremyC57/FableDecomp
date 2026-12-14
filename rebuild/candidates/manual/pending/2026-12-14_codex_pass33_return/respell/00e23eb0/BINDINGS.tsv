@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?ForceEnableWait@CQR_EscortTraderScript@@QAEXABVCScriptThing@@@Z	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	00e23eb0	00e23eb0

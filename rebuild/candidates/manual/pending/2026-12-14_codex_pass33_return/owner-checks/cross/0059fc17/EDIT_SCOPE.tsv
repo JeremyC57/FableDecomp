@@ -1,0 +1,14 @@
+action	caller	base	old_symbol	new_symbol
+self	0059b679	0059b679	?IsConflicting@CTattooDef_Methods@@QAE_NPAU1@@Z	?IsConflicting@CTattooDef@@QBE_NABV1@@Z
+self	00706000	00706000	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJJ@Z	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z
+self	0089b2b0	0089b2b0		?IsWearingClothingItem@CGameScriptInterface@@UBE_NABVCScriptThing@@ABVCCharString@@@Z
+self	009ad9e0	009ad9e0	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z
+self	009ada10	009ada10	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+operand	0089b2b0	00706000	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers_Retail@@QAE_NJJ@Z	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z
+self	005d9aa0	005d9aa0		?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z
+self	0059c983	0059c983		?IsSpecialCase@CTCInventoryTrade@@QAE_NJ@Z
+self	005b1efc	005b1efc		??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z
+self	00580a0b	00580a0b		??$__destroy_aux@PAV?$CDefPointer@$$CBVCTattooDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCTattooDef@@@@0ABU__false_type@0@@Z
+self	0057f9bf	0057f9bf		??_G?$CDefPointer@$$CBVCTattooDef@@@@QAEPAXI@Z
+operand	0071dd50	00721b10	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCTattooDef@@@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCTattooDef@@@@ABV3@ABU__false_type@2@I_N@Z
+operand	0059c983	005d9aa0	?GetTattooCardDef@@YI?AU?$CClearingDefPointer@UCTattooCardDef@@@@J@Z	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z

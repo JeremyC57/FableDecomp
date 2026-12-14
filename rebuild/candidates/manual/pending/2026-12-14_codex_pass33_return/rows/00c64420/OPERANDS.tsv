@@ -1,0 +1,7 @@
+owner	offset	target	verification	symbol
+00c64420	0xa	012b9468	tree binding	_EAXPROPERTYID_EAX40_FXSlot0
+00c64420	0x1e	012b9478	tree binding	_EAXPROPERTYID_EAX40_FXSlot1
+00c64420	0x39	012b9488	tree binding	_EAXPROPERTYID_EAX40_FXSlot2
+00c64420	0x54	012b9498	tree binding	_EAXPROPERTYID_EAX40_FXSlot3
+00c64420	0x6f	012b9438	tree binding	_EAX_NULL_GUID
+00c64420	0xf4	012b94b8	tree binding	_EAX_REVERB_EFFECT

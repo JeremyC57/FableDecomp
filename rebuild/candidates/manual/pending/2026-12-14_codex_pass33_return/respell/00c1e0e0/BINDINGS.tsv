@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1e0e0	?Get@T@@QAEHXZ	?GetStreamPosition@CSample@@UAEJXZ	self

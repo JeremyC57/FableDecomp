@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Update@CScriptModuleOpenChest@NCameraModes@@QAEXXZ	?Update@CScriptModuleOpenChest@NCameraModes@@UAEXXZ	00853830	00853830
+RESPELL	?GetPItem@CBaseIntelligentPointer@NCameraModes@@QAEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00853830
+RESPELL	?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z	?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	004c12d0	00853830

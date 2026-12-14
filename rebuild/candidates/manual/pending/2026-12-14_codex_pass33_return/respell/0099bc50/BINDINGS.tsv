@@ -1,0 +1,8 @@
+action	old_symbol	new_symbol	target	witness	field
+RESPELL	?SetLength@CWideStringLengthView@@QAEXJ@Z	?SetLength@CWideString@@QAEXJ@Z	0099bc50	0099bc50	0099bc50
+KEEP	_free	_free	00bfea14	0099bc50	0099bc82
+KEEP	??3@YAXPAX@Z	??3@YAXPAX@Z	00bfe9bc	0099bc50	0099bc8b
+REBIND	?MakeOwnCopyOfData@CWideStringLengthView@@QAEXXZ	?MakeOwnCopyOfData@CWideString@@IAEXXZ	0099b560	0099bc50	0099bca6
+REBIND	?Resize@CWideStringDataActions@@QAEXJG@Z	?resize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXIG@Z	0099cd60	0099bc50	0099bcb0
+KEEP	??2@YAPAXI@Z	??2@YAPAXI@Z	00bfea1a	0099bc50	0099bcbd
+REBIND	?Initialize@CWideStringDataActions@@QAEXJGABUCWideAllocator@@@Z	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@IGABV?$allocator@G@1@@Z	0099ca70	0099bc50	0099bcd5

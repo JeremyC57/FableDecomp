@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c24570	?TransferAllFrom_CItemCollectionOwner_00c24570@CItemCollectionOwner_00c24570@@QAEXPAUCItemSource@@@Z	?TransferAllFrom@CVtable_012b3ac8@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b39b8@@@@@Z	self

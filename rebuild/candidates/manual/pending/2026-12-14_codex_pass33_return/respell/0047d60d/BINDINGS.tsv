@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?OnCreate@CTCInGameMenu@@QAEXXZ	?OnCreate@CTCInGameMenu@@UAEXXZ	0047d60d	0047d60d
+RESPELL	?ApplyGuiField@CTCInGameMenu@@QAEXH@Z	?SetPDef@CTCInGameMenu@@QAEXJ@Z	0047d5f2	0047d60d

@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c21ee0	?Lookup@CRegistryOwner_00c21ee0@@QAEJJ@Z	?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z	self

@@ -1,0 +1,5 @@
+target	old_symbol	new_symbol	role
+00c20880	?WaitForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	?WaitForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	self
+00c25c60	?GetSample@CSampleRef@@QAEJXZ	?GetSample@CSampleRef@@QAEPAUCSample@@XZ	operand
+00c34410	?GetPitch@CSoundParams@@QAEMPAUCSoundEventManager@@@Z	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	operand
+00c351b0	?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z	?Start@CVirtualPlayer@@QAEXPAUCSample@@PAUSSamplePlaybackPosition@@M@Z	operand

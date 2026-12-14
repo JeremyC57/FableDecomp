@@ -1,0 +1,3 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+EQ	EQ	00c6aae0	a	static	211	211	y	y	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z
+NOADDR	NOADDR	-	-	static	7	-	n	n	?PerChannel@@YAIII@Z

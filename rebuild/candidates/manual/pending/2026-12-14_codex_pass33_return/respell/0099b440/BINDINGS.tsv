@@ -1,0 +1,7 @@
+action	old_symbol	new_symbol	target	witness	field
+RESPELL	??0CWideString@@QAE@ABVCCharString@@@Z	??0CWideString@@IAE@ABVCCharString@@@Z	0099b440	0099b440	0099b440
+KEEP	?NoStrings@CWideString@@1JA	?NoStrings@CWideString@@1JA	013bca20	0099b440	0099b442
+KEEP	?NoStrings@CWideString@@1JA	?NoStrings@CWideString@@1JA	013bca20	0099b440	0099b44f
+KEEP	??2@YAPAXI@Z	??2@YAPAXI@Z	00bfea1a	0099b440	0099b468
+REBIND	??0CWideBasicString@@QAE@IGABUCWideAllocator@@@Z	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@IGABV?$allocator@G@1@@Z	0099ca70	0099b440	0099b480
+REBIND	?g_CCharStringEmptyText@@3PADA	?NullChar@CCharString@@1DB	0129aaf4	0099b440	0099b4a0

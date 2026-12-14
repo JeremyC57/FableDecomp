@@ -1,0 +1,17 @@
+link	address	symbol	selected	bytes	fields	retail	result
+sel00	00cdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	00cdf160.obj	45	4	45	EQ
+sel00	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	00e241b0.obj	84	5	84	EQ
+sel00	00cddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	00cdf160.obj	31	2	31	EQ
+sel00	00eb55d0	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	00eb55d0.obj	370	20	370	EQ
+sel01	00cdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	00eb55d0.obj	30	2	45	NEQ
+sel01	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	00e241b0.obj	84	5	84	EQ
+sel01	00cddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	00eb55d0.obj	31	2	31	EQ
+sel01	00eb55d0	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	00eb55d0.obj	370	20	370	EQ
+sel10	00cdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	00e241b0.obj	30	2	45	NEQ
+sel10	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	00e241b0.obj	84	5	84	EQ
+sel10	00cddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	00e241b0.obj	31	2	31	EQ
+sel10	00eb55d0	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	00eb55d0.obj	370	20	370	EQ
+sel11	00cdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	00eb55d0.obj	30	2	45	NEQ
+sel11	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	00e241b0.obj	84	5	84	EQ
+sel11	00cddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	00eb55d0.obj	31	2	31	EQ
+sel11	00eb55d0	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	00eb55d0.obj	370	20	370	EQ

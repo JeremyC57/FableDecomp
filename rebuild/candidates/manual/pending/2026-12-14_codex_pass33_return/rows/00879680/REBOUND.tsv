@@ -1,0 +1,15 @@
+address	length	fields	selection	sha256	symbol
+00405c10	5	0	2	99712f5745d56904d51e658eeac81bb39a7a2acb4c8834e9af91b4ef58557a0d	??2@YAPAXIPAX@Z
+00405ba0	30	1	2	c0dafd9901d83a21116ee902037e1721516cca52406835e5cbbb26667117110a	?__copy_trivial@std@@YIPAXPBX0PAX@Z
+00415a10	7	0	2	80e39e00406905ca532801f1aac5fea7480f8ab9fc28b5c6fe1dd372ac2b4174	?fabs@@YAMM@Z
+0043e060	30	0	2	0dbb1d62a94d2900bb2168b1b0397ab5082a4913ab0f6e0144d679ee9ba41046	??$fill_n@PAMIM@std@@YIPAMPAMIABM@Z
+0045f008	50	2	2	f35907334caceb1e63ba6f51bec4afd81fe12028d543ce54fd9e16882bf40887	??$_M_allocate_and_copy@PBM@?$vector@MV?$allocator@M@std@@@std@@IAEPAMIPBM0@Z
+00450e3a	52	1	2	b4cf2bde22e0f68a91ae5cd6037e962a2f1153abd4ebbdf9722b699e77c4caab	??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z
+0041971e	14	1	2	da90d2c6f08cf4ccdc62636288486184873581c39fed471169b3b09a1fb0d190	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+00440070	14	1	2	dace37c53fad4840f3eb75aa7fb28789ab0c34600051bb465557612d5d2967ec	?_M_clear@?$vector@MV?$allocator@M@std@@@std@@IAEXXZ
+004408a0	216	4	2	08ab01304ada7175710709b65efefd0e364586dc9d965c228a6f9f2f26b6d903	?_M_insert_overflow@?$vector@MV?$allocator@M@std@@@std@@IAEXPAMABMABU__true_type@2@I_N@Z
+0045ef2d	184	5	2	f20a375b648da00b3c4b814e10633f7865e50ba172464597c0d5c9685d63d85c	??4?$vector@MV?$allocator@M@std@@@std@@QAEAAV01@ABV01@@Z
+00568850	50	1	2	e4ac6bd08f859cde42df48e2b73fdb990735c5720ea2dc8d99e300be5f5eacd7	?push_back@?$vector@MV?$allocator@M@std@@@std@@QAEXABM@Z
+0087aa10	1504	38	2	82c2ada798c006ddbb3c383921ed3cc0277302b3f2a91501aaf71122969302fa	??$GetRootsNumerically@VCTanMethod@?A0x7d96e25b@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCTanMethod@?A0x7d96e25b@@JJ@Z
+0087aff0	1522	43	2	c03ef70d9ca2abe5e21fa28c8cd139908b238e2692979bbcb435a602806d5241	??$GetRootsNumerically@VCCotMethod@?A0x7d96e25b@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCCotMethod@?A0x7d96e25b@@JJ@Z
+00879680	573	15	2	c09833566cd93bba647faed04bd78475eebe3b38f66b706d971d1e4e13fac53c	?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z

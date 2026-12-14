@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?ClearAllParticles@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z	00af58a0	00aed140

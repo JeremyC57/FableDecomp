@@ -1,0 +1,11 @@
+symbol	leaf_count	units
+??0CCachedFile@@QAE@J@Z	1	respell/00826420,respell/00a5b590
+??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	1	respell/00b90270,respell/00b91460
+?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z	2	rows/00509a20/respell/009fc3d0,rows/005b9641/respell/009fc3d0
+?CheckState@CSoundEvent@@QAEXJ@Z	1	respell/00c207a0,respell/00c21a20,rows/00c20720,rows/00c213c0
+?FindDominantAnimation@C3DAnimationTransitionState@@UBEABVC3DAnimationState@@XZ	2	rows/005b9641/respell/00710540,rows/0070e2a0/respell/00710540
+?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z	1	rows/007bb1f0,rows/007bb1f0/respell/007badd0
+?GetHelperPointPositionStatic@CPhysicsMesh@@QBE?AVC3DVector@@ABVCCharString@@J@Z	2	respell/00a6c9c0,rows/00509a20/respell/00a6c9c0
+?GetNextNeighbour@CNavigatorManager@@QAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@PA_N@Z	1	respell/00a15140,respell/00a15890
+?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	2	respell/009ad9e0,rows/004a1cb0/respell/009ad9e0
+?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z	1	rows/00752b00,rows/00752b00/respell/00751fc0

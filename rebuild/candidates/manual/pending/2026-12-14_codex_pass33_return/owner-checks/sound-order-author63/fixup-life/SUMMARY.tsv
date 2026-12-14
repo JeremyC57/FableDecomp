@@ -1,0 +1,13 @@
+family	entries	caller_exact	rotations_exact	selectable	length_757	rotation_107	length_and_rotation	fixup_exact	warnings
+inputs	20	19	20	20	0	11	0	0	0
+near	78	78	78	78	2	70	2	0	0
+logic	31	31	31	31	0	11	0	0	0
+branch	72	72	72	72	0	32	0	0	0
+predicate	56	56	56	56	2	34	0	0	0
+budget	30	30	30	30	0	16	0	0	0
+roles	85	85	85	85	5	79	4	0	0
+call	57	57	57	57	0	36	0	0	0
+back	102	102	102	102	0	36	0	0	0
+carry	72	72	72	72	25	57	25	0	0
+rotate	78	78	69	78	23	72	23	0	0
+Total	681	680	672	681	57	454	54	0	0

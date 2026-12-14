@@ -1,0 +1,2 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?GetTimeFrom24HourClock@CGameTimeManager@@QBEMJ@Z

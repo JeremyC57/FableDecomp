@@ -1,0 +1,9 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABUCLongVector@@0@Z	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z	00659c7e	00659c7e
+RESPELL	?Clear@CCrateTaskList@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAEXXZ	0065ff2d	00659c7e
+RESPELL	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00659c7e
+RESPELL	??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z	??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z	0065ef94	00659c7e
+RESPELL	?push_back@CCrateTaskList@@QAEXABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z	?push_back@?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z	006605a1	00659c7e
+RESPELL	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00659c7e
+RESPELL	??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z	??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z	0065ef94	00659c7e
+RESPELL	?push_back@CCrateTaskList@@QAEXABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z	?push_back@?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z	006605a1	00659c7e

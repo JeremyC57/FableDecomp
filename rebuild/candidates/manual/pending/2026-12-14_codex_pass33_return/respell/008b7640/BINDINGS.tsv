@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ	?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ	008b7640	008b7640
+RESPELL	?g_pGameUI_013b8790@@3PAUCGameUI@@A	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	008b7640
+RESPELL	?GetMiniMapDisplay@CGameUI@@QAEPAVCMiniMapDisplay@@J@Z	?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ	00437ce0	008b7640
+RESPELL	?Refresh@CMiniMapDisplay@@QAEXXZ	?UpdateMarkers@CMiniMapDisplay@@QAEX_N@Z	0082b7c0	008b7640

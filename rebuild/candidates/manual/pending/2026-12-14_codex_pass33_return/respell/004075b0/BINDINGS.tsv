@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant@@YIXPAVCUserProfileManager@@@Z	?CaptureBackBufferForUIBackgroundIfNonExistant@CUserProfileManager@@QAEXXZ	004075b0	004075b0
+RESPELL	?CUserProfileManager_CaptureBackBufferForUIBackground@@YIXPAVCUserProfileManager@@@Z	?CaptureBackBufferForUIBackground@CUserProfileManager@@QAEXXZ	00406cc0	004075b0

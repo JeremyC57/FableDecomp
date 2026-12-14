@@ -1,0 +1,25 @@
+symbol	status
+??0C3DVector@@QAE@MMM@Z	NOADDR unreachable from leaf, bound code and data
+??0C3DVector@@QAE@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??HC3DVector@@QBE?BV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??DC3DVector@@QBE?BV0@M@Z	NOADDR unreachable from leaf, bound code and data
+?GetDebugRenderHandles@CThingAICreature@@QAEAAV?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@XZ	NOADDR unreachable from leaf, bound code and data
+?IsDrawingPerceptionDebug@CThingManager@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	NOADDR unreachable from leaf, bound code and data
+?IsThingLineOfSight@CTCPerceiveThing@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+?IsThingExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+?IsThingSmelt@CTCPerceiveThing@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z	NOADDR unreachable from leaf, bound code and data
+?Initialise@CRGBColour@@QAEXEEEE@Z	NOADDR unreachable from leaf, bound code and data
+??0CRGBColour@@QAE@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??0CRGBColour@@QAE@EEE@Z	NOADDR unreachable from leaf, bound code and data
+??1CEnginePrimitiveText@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??D?$CCountedPointer@VCFontBank@@@@QBEAAVCFontBank@@XZ	NOADDR unreachable from leaf, bound code and data
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ	NOADDR unreachable from leaf, bound code and data
+??D?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QBEAAVCEnginePrimitiveHandle@@XZ	NOADDR unreachable from leaf, bound code and data
+??F?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAU01@XZ	NOADDR unreachable from leaf, bound code and data
+??0?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	NOADDR unreachable from leaf, bound code and data
+?PeekDebugFont@CMainGameComponent@@QBEABVCFontBank@@XZ	NOADDR unreachable from leaf, bound code and data
+?end@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@XZ	NOADDR unreachable from leaf, bound code and data
+?back@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@XZ	NOADDR unreachable from leaf, bound code and data

@@ -1,0 +1,13 @@
+symbol	status
+_sqrtf	NOADDR unreferenced, no external binding or call in the object
+?sqrt@@YAMM@Z	NOADDR unreferenced, no external binding or call in the object
+?GFFastSqrt@@YIMM@Z	NOADDR unreferenced, no external binding or call in the object
+?GFRoot@@YIMM@Z	NOADDR unreferenced, no external binding or call in the object
+??0C2DVector@@QAE@MM@Z	NOADDR unreferenced, no external binding or call in the object
+??0C2DVector@@QAE@ABV0@@Z	NOADDR unreferenced, no external binding or call in the object
+?Dot@C2DVector@@QBEMABV1@@Z	NOADDR unreferenced, no external binding or call in the object
+?GetMagnitude@C2DVector@@QBEMXZ	NOADDR unreferenced, no external binding or call in the object
+?GFArcCos@@YIMN@Z	NOADDR unreferenced, no external binding or call in the object
+?GFSin@@YINM@Z	NOADDR unreferenced, no external binding or call in the object
+?GFCos@@YINM@Z	NOADDR unreferenced, no external binding or call in the object
+?GFSqr@@YIMM@Z	NOADDR unreferenced, no external binding or call in the object

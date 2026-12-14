@@ -1,0 +1,14 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Init@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEXXZ	00f09640	00f09640
+RESPELL	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@	01238c8c	00f09640
+RESPELL	??_7CSpawnedFuncAmbush@@6B@	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@	012f7ebc	00f09640
+RESPELL	?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z	?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	00f09950	00f09640
+RESPELL	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00f09640
+RESPELL	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	00f09640
+RESPELL	?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00f09640
+RESPELL	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@	01238c8c	00f09640
+RESPELL	??_7CSpawnedFuncAmbush@@6B@	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@	012f7ebc	00f09640
+RESPELL	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	00f09830	00f09640
+RESPELL	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00f09640
+RESPELL	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	00f09640
+RESPELL	?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00f09640

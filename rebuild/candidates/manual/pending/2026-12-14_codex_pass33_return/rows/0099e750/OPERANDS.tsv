@@ -1,0 +1,4 @@
+owner	offset	target	verification	symbol
+00403a10	0x7	0129aaf4	tree binding	?NullChar@CCharString@@1DB
+0099e750	0x19	0129aaf4	tree binding	?NullChar@CCharString@@1DB
+0099e750	0x43	0129aaf4	tree binding	?NullChar@CCharString@@1DB

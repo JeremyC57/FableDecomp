@@ -1,0 +1,8 @@
+address	length	fields	selection	sha256	symbol
+005b33f4	49	1	2	80359fd53f0e2a71e4c62c18a6dfc1b681f2a00f263cdff44d7faa787032e4bf	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+0040dce0	21	0	2	cbcd64f2d6d01f91e2f175b245cbd1eafa7cb820e7088a797a853a3b5be9760c	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+004365b0	60	0	2	8d8bc0770d4d17d1d7830ecf17853c4f39802b657d45dc6872d4b6739b501ce1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0040f020	60	0	2	8d8bc0770d4d17d1d7830ecf17853c4f39802b657d45dc6872d4b6739b501ce1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00410de0	63	3	2	c8ab53c82248935df98c40785046edd33e22c279ed7d1d45ac72c1cfd5a77cf1	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+004118c0	58	3	2	3a3fc97973c7c9aeedfd66be233d0fa5a14b2e10d6753a7e0d7d0033a3f9f6a3	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+008e9b70	1705	67	1	b4b4fcabe9ebcab6b71379f4ee8694af2168089b65daf24d659098811fae79e7	?AnimUpdate@CModeStrafe@NCreatureMode@@UAEXAAVCAnimateThing@@@Z

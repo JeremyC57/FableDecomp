@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NPAVCThing@@@Z	??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NABVCThingCreatureBase@@@Z	006a7570	007f6df0
+RESPELL	??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NPAVCThing@@@Z	??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NABVCThing@@@Z	006a7580	007f6df0
+RESPELL	??RCThingFilter_IsNotList@@QBE_NPAVCThing@@@Z	??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z	006a7eb0	007f6df0
+RESPELL	??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z	??RCThingFilter_IsValidAttackTargetForCreature@?A0xe4fb0606@@QBE_NABVCThingCreatureBase@@@Z	007f6df0	007f6df0
+RESPELL	?IsAICreatureAwareOfMoreGenerous_00864600@@YI_NPAVCThingAICreature@@PAVCThing@@_N@Z	?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z	00864600	007f6df0

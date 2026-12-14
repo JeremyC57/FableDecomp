@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetAnimationStats@C3DAnimationInfo@@QAE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ	?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ	00a269c0	00a269c0
+REBIND	?BuildSharedAnimation@CAnimationData@@QAEXXZ	?BuildSharedAnimation@CAnimationData@C3DAnimationInfo@@QAEXXZ	00a24d70	00a269c0

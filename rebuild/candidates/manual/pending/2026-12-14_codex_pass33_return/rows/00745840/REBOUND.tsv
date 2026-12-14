@@ -1,0 +1,13 @@
+address	length	fields	selection	sha256	symbol
+0041c780	11	0	2	0d9d4797ad8c81da5b9f78b6e3eba5066720c9a41fbd098a5dac1e8581c3c29c	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0041c7b0	8	0	2	660f659b9a50f4efb0a2438c33ee55c27f9aeba7419663add4b9c7b34ebfad2e	?_M_decr@_List_iterator_base@std@@QAEXXZ
+00661600	23	0	2	0fb5f77897f0f902de453b813d061e0eb5b3e4bdaaec3fa7e8b2c8a2d8cecf44	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ
+00744430	4	0	2	8dafdbcc4e7afc53cb6e0134a4c5abd8146cb0894cd244203d136c6aebe0326f	?IsAwarenessOfThingDirect@CTCPerceiveThing@@QBE_NXZ
+004c3120	117	1	2	00d2351f3a3beabe2eca8c4ee574902db6c973d1786bd2e42e3bdd8eabb02e12	??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z
+004c3090	143	0	2	dfc6bc045dbe202b347436730f471d7c18d2d675dde06ff7330d1f2faca88f7d	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z
+00a01b20	46	1	2	02a934c8e7a2f79e6a91551b3c925a50f0065d13aa3b1f77cbaf2b28e7813d9b	?ClearData@CBaseIntelligentPointer@@ABEXXZ
+00a01b50	54	1	2	324b143f28d6d3d34007ca91a1d480f17c3b632ff18c4b2261d6e9cdd6345e7c	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00643b3b	25	1	2	4e02968eabad1d0d431385f1f391fa10ccc5e6dac880bd692646769926eda536	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+007446a0	8	1	2	df6bc00cd387eda87883fd2bd0f2b42e2fdf9791520087c8313e1bc6bb63ec10	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+007467d0	20	1	2	616d2a3810e304b83af7d0bdaf59bcbd1b5b9d51cfe253124632a4a0434205d9	?push_back@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ
+00745840	1068	52	1	6a81ee04f4459e27ad1f55654fca961ef0798c1b59a91bcbe00ca7ac6a2860cd	?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z

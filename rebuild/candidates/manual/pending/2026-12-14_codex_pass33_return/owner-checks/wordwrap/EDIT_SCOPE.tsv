@@ -1,0 +1,4 @@
+action	caller	base	old_symbol	new_symbol
+self	00a10350	00a10350		?FindNonWhiteSpaceBackward@@YIPBGPBG0@Z
+self	00a10720	00a10720		?WordWrap_TokenizeW@@YIHPBGPAPAG@Z
+operand	00a10800	00a102b0	?WordWrap_CanBreakAt@@YI_NPBG0@Z	?WordWrap_CanBreakLineAt@@YI_NPBG0@Z

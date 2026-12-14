@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?EventScanEnd@@YIXPAUS@@PAXPAE@Z	?EventScanEnd@CInputManager@@QBEXAAVCInputEventScanInfo@@@Z	009f4ac0	009f4ac0

@@ -1,0 +1,9 @@
+action	caller	base	old_symbol	new_symbol
+self	00af5090	00af5090		?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z
+self	00af5330	00af5330		?DeleteParticle@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@AAU34@@Z
+self	00af58a0	00af58a0	?ClearAllParticles@CParticleSystem@@QAEXPAVCEnginePrimitiveHandle@@@Z	?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z
+self	00454961	00454961	?CActiveFile_AllocateArray@@YGPAXHHH@Z	??$_M_allocate_and_copy@PBJ@?$vector@JV?$allocator@J@std@@@std@@IAEPAJIPBJ0@Z
+operand	00454961	0045493e	?Copy_MemoryStepped@@YIPAXHHPAXPBX@Z	??$__uninitialized_copy@PBJPAJ@std@@YIPAJPBJ0PAJABU__true_type@0@@Z
+operand	00aed140	00af58a0	?ClearAllParticles@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z
+operand	00af58a0	00af5090	?ClearParticle@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCParticle@NParticleEngine@@@@@Z	?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z
+operand	00af5330	00af5090	?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@V?$_List_val@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@@std@@@Z	?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z

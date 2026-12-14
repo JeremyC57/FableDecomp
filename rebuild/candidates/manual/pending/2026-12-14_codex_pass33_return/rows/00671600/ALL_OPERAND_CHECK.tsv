@@ -1,0 +1,74 @@
+owner	address	offset	target	symbol	verification	landed_self
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	d	00676be0	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z	TREE	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	18	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	23	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	2e	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	39	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	47	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	55	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	63	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	71	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	7f	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	8d	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	9b	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	a9	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	b7	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	c5	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	d3	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	e1	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	ef	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	fd	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	10b	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	119	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	127	00671c10	??$Transfer@W4ESex@@@CPersistContext@@QAEXAAW4ESex@@@Z	TREE	??$Transfer@W4ESex@@@CPersistContext@@QAEXAAW4ESex@@@Z
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	135	00671cf0	??$Transfer@W4ECreatureType@@@CPersistContext@@QAEXAAW4ECreatureType@@@Z	TREE	??$Transfer@W4ECreatureType@@@CPersistContext@@QAEXAAW4ECreatureType@@@Z
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	143	006724b0	??$TransferVector@W4ENavigatorType@@@CPersistContext@@QAEXAAV?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@@Z	PRIOR_RECEIPT	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	15e	006720b0	??$sort@PAW4ENavigatorType@@@std@@YIXPAW4ENavigatorType@@0@Z	TREE	??$sort@PAW4ENavigatorType@@@std@@YIXPAW4ENavigatorType@@0@Z
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	173	00671bb0	??$adjacent_find@PAW4ENavigatorType@@U?$equal_to@W4ENavigatorType@@@std@@@std@@YIPAW4ENavigatorType@@PAW41@0U?$equal_to@W4ENavigatorType@@@0@@Z	TREE	??$adjacent_find@PAW4ENavigatorType@@U?$equal_to@W4ENavigatorType@@@std@@@std@@YIPAW4ENavigatorType@@PAW41@0U?$equal_to@W4ENavigatorType@@@0@@Z
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	18b	00671be0	??$__unique_copy@PAW4ENavigatorType@@PAW41@U?$equal_to@W4ENavigatorType@@@std@@@std@@YIPAW4ENavigatorType@@PAW41@00U?$equal_to@W4ENavigatorType@@@0@ABUforward_iterator_tag@0@@Z	PRIOR_RECEIPT	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	194	00672070	?erase@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@PAW43@0@Z	TREE	?erase@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@PAW43@0@Z
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	1a2	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	1b0	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	1be	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	1cc	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	1da	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	1e8	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	1f6	00671dd0	??$Transfer@W4ECreatureInteractionType@@@CPersistContext@@QAEXAAW4ECreatureInteractionType@@@Z	TREE	??$Transfer@W4ECreatureInteractionType@@@CPersistContext@@QAEXAAW4ECreatureInteractionType@@@Z
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	204	00671eb0	??$Transfer@W4EThingCreatureProperty@@@CPersistContext@@QAEXAAW4EThingCreatureProperty@@@Z	TREE	??$Transfer@W4EThingCreatureProperty@@@CPersistContext@@QAEXAAW4EThingCreatureProperty@@@Z
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	212	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	220	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	22e	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	23c	00451e11	??$Transfer@VCEngineGraphic@@@CPersistContext@@QAEXAAVCEngineGraphic@@@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	24a	00451e11	??$Transfer@VCEngineGraphic@@@CPersistContext@@QAEXAAVCEngineGraphic@@@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	258	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	266	00671f90	??$Transfer@W4EControlledMovementType@@@CPersistContext@@QAEXAAW4EControlledMovementType@@@Z	TREE	??$Transfer@W4EControlledMovementType@@@CPersistContext@@QAEXAAW4EControlledMovementType@@@Z
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	274	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	282	0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	290	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	29e	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	2ac	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	2c4	0125b41c	??_C@_0BI@KPOHNEJD@DeferHitsIfBehindHitter?$AA@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	2d4	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	2ff	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	30d	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	31b	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	334	0125b408	??_C@_0BC@IKLJFPGO@LeaveDeadCreature?$AA@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	343	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	374	0125b3f8	??_C@_0N@MJFKNNCG@AbleToStrafe?$AA@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	383	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	3b3	0125b3e4	??_C@_0BD@CCMEJAJG@CreateDummyOnDeath?$AA@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	3c2	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	3f3	0125b3d4	??_C@_0P@HIDCNDLN@ImmuneToAttack?$AA@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	402	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	433	0125b3bc	??_C@_0BI@JEBPBLGA@UseMeleeWeaponAsDefault?$AA@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	443	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	474	0125b39c	??_C@_0BO@INNCNDKF@UnsheatheWeaponsAutomatically?$AA@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	484	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	4b5	0125b390	??_C@_0L@KCIOOFKO@IsWillable?$AA@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	4c4	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	4f3	0125b37c	??_C@_0BB@KNBKAOOB@IsIndestructible?$AA@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	502	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	532	0125b358	??_C@_0CE@CBCEMAFK@IsInvulnerableDuringGenericRespo@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	541	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	571	0125b340	??_C@_0BF@GKBFFBAH@IsPushedByExplosions?$AA@	STRING	
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	583	004045c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	TREE	

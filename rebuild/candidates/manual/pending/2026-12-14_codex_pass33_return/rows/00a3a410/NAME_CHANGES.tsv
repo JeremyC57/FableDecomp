@@ -1,0 +1,16 @@
+unit	kind	field	target	old_symbol	new_symbol
+00a3a2c0	self	00a3a2c0	00a3a2c0	?CWADBankStateBlock_GetDefault@@YGXH@Z	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+00a3a2d0	self	00a3a2d0	00a3a2d0	?CWADBankStateBlock_CreateCRC@@YIHXZ	?CreateCRC@CWADBankStateBlock@@UAEKXZ
+00a3a2e0	self	00a3a2e0	00a3a2e0	?Set@CWADBankStateBlock@@QAEXPBVCBankStateBlock@@@Z	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+00a3a2f0	binding	00a3a380	00a3a2f0	?Destroy_00a3a2f0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z
+00a3a380	self	00a3a380	00a3a380	??0CCountedPointer_00a3a2f0@@QAE@PAX@Z	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z
+00a3a380	field	0x26	00a3a2f0	?Destroy_00a3a2f0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z
+004016b0	self	004016b0	004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	??_GCDiskFileWin32@@UAEPAXI@Z
+004016b0	field	0x5	0122d06c	?CDiskFileWin32_vftable@@3PBXB	??_7CDiskFileWin32@@6B@
+004016b0	field	0xa	0099a920	?Member599270@@YIXPAX@Z	?Close@CDiskFileWin32@@UAEXXZ
+004016b0	field	0x19	0099a300	?BaseDtor_0099a300@@YIXPAX@Z	??1CAFile@@UAE@XZ
+00a3a360	self	00a3a360	00a3a360	??_GCBankStateBlock@@UAEPAXI@Z	??_GCWADBankStateBlock@@UAEPAXI@Z
+0099abf0	self	0099abf0	0099abf0	?SetPosition@CDiskFileWin32_Methods@@QAEXJ@Z	?SetPosition@CDiskFileWin32@@UAEXJ@Z
+0099abf0	field	0x5f	01369380	__TI2?AUCBBBFileException@@	__TI2?AVCBBBFileException@@
+009e9ab0	self	009e9ab0	009e9ab0	?Init@T@@QAEPAU1@XZ	??0CDateAndTime@@QAE@XZ
+0099ae50	self	0099ae50	0099ae50	??0CNamedHandle_0099ae50@@QAE@VCCharString@@PAX@Z	??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z

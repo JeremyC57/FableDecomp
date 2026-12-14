@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	00654258	00654258
+RESPELL	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	00654258
+RESPELL	?Reserve@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z	00657037	00654258

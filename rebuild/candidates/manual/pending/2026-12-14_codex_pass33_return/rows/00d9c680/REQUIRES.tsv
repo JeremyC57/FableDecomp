@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	proposal
+00cbd510	??1CRecordSet_00cbd510@@UAE@XZ	??1CScriptBase@@UAE@XZ	respell/00cbd510
+00cd4470	?Dtor@CTimer@@QAEXXZ	??1CTimer@@QAE@XZ	respell/00cd4470

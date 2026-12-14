@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CTCShotDefinitionQueenHornetShot@@QAE@PAX@Z	??0CTCShotDefinitionQueenHornetShot@NThingShot@@QAE@AAVCThing@@@Z	007bcf67	007bcf67
+RESPELL	??0CEnginePrimitiveGroupManager@N_004dca3a@@QAE@PAX@Z	??0CTCShotDefinitionSpreadShotProjectile@NThingShot@@QAE@AAVCThing@@@Z	004dca3a	007bcf67
+RESPELL	??_7CTCShotDefinitionQueenHornetShot@@6B@	??_7CTCShotDefinitionQueenHornetShot@NThingShot@@6B@	0126dfec	007bcf67

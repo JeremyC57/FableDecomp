@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?Render@CRenderHelper_006f9bb0@@QAEXPAX0@Z	?GetEvents@CManager@NAnimationEvents@@UBEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	006f9bb0	006f9bb0
+REBIND	?FirstPass@CRenderHelper_006f9bb0@@QAEXPAX0@Z	?GetEmbeddedEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	006f91e0	006f9bb0
+REBIND	?SecondPass@CRenderHelper_006f9bb0@@QAEXPAX0@Z	?GetExtraEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	006f9b50	006f9bb0

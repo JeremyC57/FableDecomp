@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CCreatureAction_GetUpFromSitting_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_GetUpFromSitting@@HI@Z	??_GCCreatureAction_GetUpFromSitting@@UAEPAXI@Z	008601f0	009397e0

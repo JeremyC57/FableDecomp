@@ -1,0 +1,29 @@
+table	slot	native_address	coff_reference	resolved_function	verification	physical_body	frozen_self
+??_7CIVCountedPointeeBase@@6B@	0	004664e0	??_ECIVCountedPointeeBase@@UAEPAXI@Z	??_GCIVCountedPointeeBase@@UAEPAXI@Z	COFF_FALLBACK_BODY	31 bytes / 2 decoded fields	
+??_7CIVCountedPointeeBase@@6B@	1	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE		?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7C3DAnimationStateBase@@6B@	0	00550820	??_EC3DAnimationStateBase@@UAEPAXI@Z	??_GC3DAnimationStateBase@@UAEPAXI@Z	COFF_FALLBACK_BODY	31 bytes / 2 decoded fields	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+??_7C3DAnimationStateBase@@6B@	1	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE		?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7C3DAnimationStateBase@@6B@	2	00bfea08	__purecall	__purecall	TREE		
+??_7C3DAnimationStateBase@@6B@	3	00bfea08	__purecall	__purecall	TREE		
+??_7C3DAnimationStateBase@@6B@	4	00bfea08	__purecall	__purecall	TREE		
+??_7C3DAnimationStateBase@@6B@	5	00bfea08	__purecall	__purecall	TREE		
+??_7CBaseClass@@6B@	0	004371f0	??_ECBaseClass@@UAEPAXI@Z	??_GCBaseClass@@UAEPAXI@Z	COFF_FALLBACK_BODY	30 bytes / 2 decoded fields	??_GCBaseClass@@UAEPAXI@Z
+??_7C3DAnimationState@@6B@	0	005508b0	??_EC3DAnimationState@@UAEPAXI@Z	??_GC3DAnimationState@@UAEPAXI@Z	COFF_FALLBACK_BODY	31 bytes / 2 decoded fields	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+??_7C3DAnimationState@@6B@	1	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE		?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7C3DAnimationState@@6B@	2	00550880	?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ	?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ	TREE		?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ
+??_7C3DAnimationState@@6B@	3	00550890	?FindFirstAnimation@C3DAnimationState@@UBEABV1@XZ	?FindFirstAnimation@C3DAnimationState@@UBEABV1@XZ	VERIFIED_COMPANION	3 bytes, 0 fields, 0 differing nonrelocation bytes	?C3DAnimationState_FindFirstAnimation@@YIPAXPAX@Z
+??_7C3DAnimationState@@6B@	4	005508a0	?FindDominantAnimation@C3DAnimationState@@UBEABV1@XZ	?FindDominantAnimation@C3DAnimationState@@UBEABV1@XZ	VERIFIED_COMPANION	3 bytes, 0 fields, 0 differing nonrelocation bytes	?C3DAnimationState_FindDominantAnimation@@YIPAXPAX@Z
+??_7C3DAnimationState@@6B@	5	00a3be10	?Validate@C3DAnimationState@@UAEXXZ	?Validate@C3DAnimationState@@UAEXXZ	TREE		?Validate@C3DAnimationState@@UAEXXZ
+??_7C3DAnimationStateAlpha@@6B@	0	0070fe30	??_EC3DAnimationStateAlpha@@UAEPAXI@Z	??_GC3DAnimationStateAlpha@@UAEPAXI@Z	COFF_FALLBACK_BODY	31 bytes / 2 decoded fields	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+??_7C3DAnimationStateAlpha@@6B@	1	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE		?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7C3DAnimationStateAlpha@@6B@	2	0070fe20	?GetType@C3DAnimationStateAlpha@@UBE?AW4EType@C3DAnimationStateBase@@XZ	?GetType@C3DAnimationStateAlpha@@UBE?AW4EType@C3DAnimationStateBase@@XZ	VERIFIED_COMPANION	6 bytes, 0 fields, 0 differing nonrelocation bytes	?C3DAnimationStateAlpha_GetType@@YIHXZ
+??_7C3DAnimationStateAlpha@@6B@	3	00550890	?FindFirstAnimation@C3DAnimationState@@UBEABV1@XZ	?FindFirstAnimation@C3DAnimationState@@UBEABV1@XZ	VERIFIED_COMPANION	3 bytes, 0 fields, 0 differing nonrelocation bytes	?C3DAnimationState_FindFirstAnimation@@YIPAXPAX@Z
+??_7C3DAnimationStateAlpha@@6B@	4	005508a0	?FindDominantAnimation@C3DAnimationState@@UBEABV1@XZ	?FindDominantAnimation@C3DAnimationState@@UBEABV1@XZ	VERIFIED_COMPANION	3 bytes, 0 fields, 0 differing nonrelocation bytes	?C3DAnimationState_FindDominantAnimation@@YIPAXPAX@Z
+??_7C3DAnimationStateAlpha@@6B@	5	00a3be20	?Validate@C3DAnimationStateAlpha@@UAEXXZ	?Validate@C3DAnimationStateAlpha@@UAEXXZ	VERIFIED_COMPANION	1 bytes, 0 fields, 0 differing nonrelocation bytes	?C3DAnimationStateAlpha_Validate@@YIXXZ
+??_7C3DAnimationBlendState@@6B@	0	004c3cd0	??_EC3DAnimationBlendState@@UAEPAXI@Z	??_GC3DAnimationBlendState@@UAEPAXI@Z	COFF_FALLBACK_BODY	56 bytes / 2 decoded fields	??_GC3DAnimationBlendState@@QAEPAXI@Z
+??_7C3DAnimationTransitionState@@6B@	0	007108e0	??_EC3DAnimationTransitionState@@UAEPAXI@Z	??_GC3DAnimationTransitionState@@UAEPAXI@Z	COFF_FALLBACK_BODY	30 bytes / 2 decoded fields	
+??_7C3DAnimationTransitionState@@6B@	1	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE		?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7C3DAnimationTransitionState@@6B@	2	00710520	?GetType@C3DAnimationTransitionState@@UBE?AW4EType@C3DAnimationStateBase@@XZ	?GetType@C3DAnimationTransitionState@@UBE?AW4EType@C3DAnimationStateBase@@XZ	TREE		?GetType@C3DAnimationTransitionState@@UBE?AW4EType@C3DAnimationStateBase@@XZ
+??_7C3DAnimationTransitionState@@6B@	3	00710530	?FindFirstAnimation@C3DAnimationTransitionState@@UBEABVC3DAnimationState@@XZ	?FindFirstAnimation@C3DAnimationTransitionState@@UBEABVC3DAnimationState@@XZ	PRIOR_RECEIPT		
+??_7C3DAnimationTransitionState@@6B@	4	00710540	?FindDominantAnimation@C3DAnimationTransitionState@@UBEABVC3DAnimationState@@XZ	?FindDominantAnimation@C3DAnimationTransitionState@@UBEABVC3DAnimationState@@XZ	PRIOR_RECEIPT		
+??_7C3DAnimationTransitionState@@6B@	5	00a3be30	?Validate@C3DAnimationTransitionState@@UAEXXZ	?Validate@C3DAnimationTransitionState@@UAEXXZ	TREE		?Validate@C3DAnimationTransitionState@@UAEXXZ

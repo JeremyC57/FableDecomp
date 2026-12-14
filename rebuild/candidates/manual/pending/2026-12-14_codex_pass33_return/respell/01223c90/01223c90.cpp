@@ -1,0 +1,12 @@
+// Leaf: _$E1
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+
+namespace {
+CCharString REACTION_MANAGER_DEF_INSTANTIATION_NAME("OPINION_REACTION_MANAGER_INSTANCE", -1);
+}
+namespace {
+    const float COMMENT_ABOUT_HERO_TO_FRIEND_DISTANCE = 5.0f;
+    const float POINT_CALL_FRIEND_DISTANCE = COMMENT_ABOUT_HERO_TO_FRIEND_DISTANCE;
+}

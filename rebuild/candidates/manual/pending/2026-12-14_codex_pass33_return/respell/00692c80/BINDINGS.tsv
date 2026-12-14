@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00692c80
+RESPELL	?GetWorld@CThingCreatureBase@@QBEPAVCWorld@@XZ	?PeekWorld@CThing@@IBEABVCWorld@@XZ	004c7ab0	00692c80
+RESPELL	?GetEntrySymbol@CBankFile@@QBE?AUCRetailString@@K@Z	?GetEntrySymbol@CBankFile@@QBE?AVCCharString@@K@Z	009cc1d0	00692c80
+RESPELL	??0CRetailString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00692c80
+RESPELL	??0CRetailString@@QAE@ABU0@@Z	??0CCharString@@QAE@ABV0@@Z	0099ec30	00692c80

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?ClearAll@CQueueOwner_00c0ec60@@QAEXXZ	?ClearAll@CScriptHost@@QAEXXZ	00c0ec60	00c0ec60
+RESPELL	?Remove@CQueueOwner_00c0ec60@@QAEXPAX@Z	?DestroyOwner@CScriptHost@@QAEXPAUCSample@@@Z	00c0ec10	00c0ec60

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+SELF	?GetNextNeighbour@CNavigatorBase@@QAEPAVCANavQuadTreeNode@@PBV2@0ABVC2DVector@@@Z	?GetNextNeighbour@CNavigatorBase@@UAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@@Z	00a472f0	00a472f0
+REBIND	?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	013d2d2c	00a472f0

@@ -1,0 +1,10 @@
+build	address	cases	bytes	fields	slots	correct_slots	predicate_copy
+fixture	00db1f00	24576	2714	132	131	131	EQ
+script0	00db1f00	24576	2714	132	131	131	EQ
+script1	00db1f00	24576	2714	132	131	131	EQ
+thread0	00db1f00	24576	2714	132	131	131	EQ
+thread1	00db1f00	24576	2714	132	131	131	EQ
+owners0	00db1f00	24576	2714	132	131	131	EQ
+owners1	00db1f00	24576	2714	132	131	131	EQ
+legacy0	00db1f00	24576	2714	132	131	131	legacy mismatch
+legacy1	00db1f00	24576	2714	132	131	131	EQ

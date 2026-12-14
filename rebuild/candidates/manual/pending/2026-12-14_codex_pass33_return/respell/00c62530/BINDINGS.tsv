@@ -1,0 +1,4 @@
+kind	field	before_symbol	after_symbol
+self	00c62530	?Play@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z	?Play@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+operand	00c62587	??0SEventRecord@@QAE@XZ	??0CSoundPosition@@QAE@XZ
+operand	00c62669	?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z

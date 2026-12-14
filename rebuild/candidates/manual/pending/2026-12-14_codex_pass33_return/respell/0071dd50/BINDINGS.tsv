@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCTattooDef@@@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCTattooDef@@@@ABV3@ABU__false_type@2@I_N@Z	00721b10	0071dd50

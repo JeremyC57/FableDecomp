@@ -1,0 +1,7 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	??0CTCInventoryClothing@@QAE@AAVCThing@@@Z	??0CTCInventoryClothing@@QAE@AAVCThing@@@Z	004e7cc3	004e7cc3
+RESPELL	??0CTCInventoryBase@@QAE@PAVCThing@@@Z	??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z	005bff07	004e7cc3
+RESPELL	??_7CTCInventoryClothing@@6BCTCInventoryBase@@@	??_7CTCInventoryClothing@@6BCTCInventoryBase@NInventory@@@	0124356c	004e7cc3
+RESPELL	??0CSuitPartMap@@QAE@XZ	??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ	004df7ff	004e7cc3
+RESPELL	??0CMorphHandleMap@@QAE@XZ	??0?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE@XZ	004e76df	004e7cc3
+RESPELL	??0CComponentItemMap@@QAE@XZ	??0?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ	004df81d	004e7cc3

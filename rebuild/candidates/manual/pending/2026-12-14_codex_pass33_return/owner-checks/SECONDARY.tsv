@@ -1,0 +1,17 @@
+emitter	address	order	bytes	fields	selection	rebound_sha256	name
+0047e07f	004861c3	order0	28	2	2	38eac69cecef6754613c2e7d79f55c7493bac93c7f3bfadf765ed9b9c2c81f57	??_GCTCInGameMenu@@UAEPAXI@Z
+0047e07f	004861c3	order1	28	2	2	38eac69cecef6754613c2e7d79f55c7493bac93c7f3bfadf765ed9b9c2c81f57	??_GCTCInGameMenu@@UAEPAXI@Z
+007dcf90	007dd1c0	order0	48	4	2	c37ceaf9eb53c09ef948ac5a7ffd0d28b0a17e667f4c402402bbfab59324d677	??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z
+007dcf90	007dd1c0	order1	48	4	2	c37ceaf9eb53c09ef948ac5a7ffd0d28b0a17e667f4c402402bbfab59324d677	??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z
+00c287e0	00c21d80	order0	7	1	2	e04711b57ca03e0338ac72c98464dad3ff402ecc02d89188f5f597d81998a80f	??1PKCFailedAllocationHandler@@UAE@XZ
+00c287e0	00c21d80	order1	7	1	2	e04711b57ca03e0338ac72c98464dad3ff402ecc02d89188f5f597d81998a80f	??1PKCFailedAllocationHandler@@UAE@XZ
+00c287e0	00c21dc0	order0	31	2	2	b87ca39977fe567b6ca18c35cf3c7cd1bba3d3cf24c37245d90481b9a0a6431f	??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+00c287e0	00c21dc0	order1	31	2	2	b87ca39977fe567b6ca18c35cf3c7cd1bba3d3cf24c37245d90481b9a0a6431f	??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+00c287e0	00c29ca0	order0	42	1	2	861d119e21dd75331da563f84767d166c73d2fe5f3c292a6114554f66f4384fd	??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+00c287e0	00c29ca0	order1	42	1	2	861d119e21dd75331da563f84767d166c73d2fe5f3c292a6114554f66f4384fd	??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+00c44d80	00c45070	order0	7	1	2	3135073ac4889b9367329e9c5664d958d1ca9aed61796b391781e379d7b9878e	??1CAmbientVolumeVisitor@@UAE@XZ
+00c44d80	00c45070	order1	7	1	2	3135073ac4889b9367329e9c5664d958d1ca9aed61796b391781e379d7b9878e	??1CAmbientVolumeVisitor@@UAE@XZ
+00c44d80	00c45080	order0	30	2	2	20c9a74ab2b4bb4b77d1ac63802bb5d411c6a3dad2f0cd7c6cc3b5398b196ac5	??_GCAmbientVolumeVisitor@@UAEPAXI@Z
+00c44d80	00c45080	order1	30	2	2	20c9a74ab2b4bb4b77d1ac63802bb5d411c6a3dad2f0cd7c6cc3b5398b196ac5	??_GCAmbientVolumeVisitor@@UAEPAXI@Z
+00c44d80	00c2ab70	order0	31	2	2	df87211d9503c4dd616024aeab95c33af16f48b83e3e653db3b8d093ae3ab28d	??_GCVtable_012b4150@@UAEPAXI@Z
+00c44d80	00c2ab70	order1	31	2	2	df87211d9503c4dd616024aeab95c33af16f48b83e3e653db3b8d093ae3ab28d	??_GCVtable_012b4150@@UAEPAXI@Z

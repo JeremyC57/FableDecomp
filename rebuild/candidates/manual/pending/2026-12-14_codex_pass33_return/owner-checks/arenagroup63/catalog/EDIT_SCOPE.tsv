@@ -1,0 +1,58 @@
+kind	caller	target	old_name	new_name	basis
+self	00cbd510	00cbd510	??1CRecordSet_00cbd510@@UAE@XZ	??1CScriptBase@@UAE@XZ	respell/00cbd510/UNIT.tsv
+operand	00cbd510	00cbb200	??$_Destroy_range@USNamedCountedPair@@@@YIXPAUSNamedCountedPair@@0ABU?$allocator@USNamedCountedPair@@@@@Z	??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z	respell/00cbd510/UNIT.tsv
+operand	00cbd510	00cbb1b0	??$_Destroy_range@USConnectionPair@@@@YIXPAUSConnectionPair@@0ABU?$allocator@USConnectionPair@@@@@Z	??$__destroy_aux@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0ABU__false_type@0@@Z	respell/00cbd510/UNIT.tsv
+operand	00cbd510	00cbb090	?clear@CEventList@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ	respell/00cbd510/UNIT.tsv
+self	00d1cbd0	00d1cbd0	??_GCBase_00cbd510_Derived_00d1cbd0@@QAEPAXI@Z	??_GCQ_BountyHuntScript@NScript@@UAEPAXI@Z	respell/00cbd510/UNIT.tsv
+operand	00d1cbd0	00cdbc90	??1CMember_00cdbc90@@QAE@XZ	??1?$vector@UTeleportData@CQ_BountyHuntScript@NScript@@V?$allocator@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@@std@@QAE@XZ	respell/00cbd510/UNIT.tsv
+operand	00d1cbd0	00cd4470	??1CMember_00cd4470@@QAE@XZ	??1CTimer@@QAE@XZ	respell/00cbd510/UNIT.tsv
+operand	00d1cbd0	00cbd510	??1CBase_00cbd510@@QAE@XZ	??1CScriptBase@@UAE@XZ	respell/00cbd510/UNIT.tsv
+self	00d61c00	00d61c00		??_GCQ_GuildTrainingWillScript@NScript@@UAEPAXI@Z	respell/00cbd510/UNIT.tsv
+operand	00d61c00	00cbd510	?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	??1CScriptBase@@UAE@XZ	respell/00cbd510/UNIT.tsv
+self	00cbb090	00cbb090	?clear@CRetailList_CountedPointer@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ	respell/00cbd510/UNIT.tsv
+self	00cbb200	00cbb200	??$_Destroy_range@USNamedCountedPair@@@std@@YIXPAUSNamedCountedPair@@0ABU?$allocator@USNamedCountedPair@@@0@@Z	??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z	respell/00cbd510/UNIT.tsv
+operand	00d80c00	00cbd510	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	??1CScriptBase@@UAE@XZ	respell/00cbd510/UNIT.tsv
+self	00cd4470	00cd4470	?Dtor@CTimer@@QAEXXZ	??1CTimer@@QAE@XZ	respell/00cd4470/BINDINGS.tsv
+self	00cdebf0	00cdebf0		??_GCEntityScriptBase@@UAEPAXI@Z	exact copy in paired parent and farmer
+self	00cdd160	00cdd160		??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	exact copy in paired parent and farmer
+self	00ce1000	00ce1000		??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ	exact copy in paired parent and farmer
+self	00cdd250	00cdd250		??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	exact copy in paired parent and farmer
+self	00cdee00	00cdee00		?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	exact copy in paired parent and farmer
+self	00d99e40	00d99e40		??0CQ_HobbeToothContestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	exact copy in paired parent and farmer
+self	00d9e190	00d9e190		?Alloc@CQ_HobbeToothContestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	exact copy in paired parent and farmer
+self	00d9e1e0	00d9e1e0		??_GCQ_HobbeToothContestScript@NScript@@UAEPAXI@Z	exact copy in paired parent and farmer
+self	00d9c660	00d9c660		??_GCOrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z	exact copy in paired parent and farmer
+self	00cdedb0	00cdedb0		??0?$CCountedPointer@VCEntityScriptBase@@@@QAE@PAVCEntityScriptBase@@@Z	exact copy in paired parent and farmer
+self	00d9c560	00d9c560		?Alloc@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	exact copy in paired parent and farmer
+self	00d9c680	00d9c680		?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ	exact copy in paired parent and farmer
+self	007e74d0	007e74d0		??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	exact copy in paired parent and farmer
+self	006e7ab0	006e7ab0		??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	exact copy in paired parent and farmer
+self	006e7b80	006e7b80		??1CScriptGameResourceObjectMovieBase@@UAE@XZ	exact copy in paired parent and farmer
+self	00704430	00704430		??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z	owner-checks/arenagroup63/PRODUCTION.tsv
+self	00cf4ec0	00cf4ec0		?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ	owner-checks/arenagroup63/PRODUCTION.tsv
+self	00cdf120	00cdf120		??RCIsThingAlive@NScript@@UBE_NXZ	respell/00cdf120
+self	00cdf130	00cdf130		?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ	respell/00cdf130
+self	00cf4ea0	00cf4ea0		??_GCFanMarker@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z	owner-checks/arenagroup63/PRODUCTION.tsv
+self	00cf0d20	00cf0d20		?Main@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ	owner-checks/arenagroup63/PRODUCTION.tsv
+self	00cf0d00	00cf0d00		??_GCEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z	owner-checks/arenagroup63/PRODUCTION.tsv
+self	00cdf160	00cdf160		??_GCIsThingAlive@NScript@@UAEPAXI@Z	owner-checks/arenagroup63/PRODUCTION.tsv
+self	00cddb40	00cddb40		??_GCPredicateBase@NScript@@UAEPAXI@Z	owner-checks/arenagroup63/PRODUCTION.tsv
+self	00cf4df0	00cf4df0		?Alloc@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	owner-checks/arenagroup63/PRODUCTION.tsv
+self	00cf0c40	00cf0c40		?Alloc@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	owner-checks/arenagroup63/PRODUCTION.tsv
+self	004aaa60	004aaa60	?GetPThing@@YIHPAVCScriptThing@@@Z	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ	respell/004aaa60
+self	004aaa90	004aaa90		?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ	respell/004aaa90
+self	004aaaa0	004aaaa0		?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ	respell/004aaaa0
+self	004aaab0	004aaab0		?IsSneaking@CScriptThing@@UBE_NXZ	respell/004aaab0
+self	004aaac0	004aaac0		?IsAwareOfHero@CScriptThing@@UBE_NXZ	respell/004aaac0
+self	004aaaf0	004aaaf0	?M@S@@QAEDH@Z	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	respell/004aaaf0
+self	004abe60	004abe60	?MsgWhoKilledMe@CScriptThing@@QAEPAV1@PAV1@@Z	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	respell/004abe60
+self	004aac10	004aac10		?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ	respell/004aac10
+self	004aace0	004aace0	?CScriptThing_MsgPerformedAnyAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z	?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	respell/004aace0
+self	004aad00	004aad00	?CScriptThing_MsgPerformedAnyNonAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z	?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	respell/004aad00
+self	004aaf80	004aaf80	?CScriptThing_MsgIsKicked@@YI_NPAVCScriptThing@@@Z	?MsgIsKicked@CScriptThing@@UBE_NXZ	respell/004aaf80
+self	004ab040	004ab040	?CScriptThing_SetAsUsable@@YIXPAVCScriptThing@@HH@Z	?SetAsUsable@CScriptThing@@UAEX_N@Z	respell/004ab040
+self	004ab0c0	004ab0c0	?SetToKillOnLevelUnload@CScriptThing@@QAEXH@Z	?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z	respell/004ab0c0
+self	004aa890	004aa890	?CScriptThing_IsDead@@YI_NPAVCScriptThing@@@Z	?IsDead@CScriptThing@@UBE_NXZ	respell/004aa890
+self	004aa8a0	004aa8a0	?CScriptThing_IsEqualTo@@YI_NPAXHH@Z	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z	respell/004aa8a0
+self	00cf4e90	00cf4e90		?GetParentScript@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ	owner-checks/arenagroup63/00cf4e90
+self	00cf0ce0	00cf0ce0		?GetParentScript@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ	owner-checks/arenagroup63/00cf0ce0

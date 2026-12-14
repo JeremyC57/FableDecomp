@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CVillageTaskCarryCrate_IsTaskAvailable@@YI_NPAUS@@@Z	?IsTaskAvailable@CVillageTaskCarryCrate@@UBE_NXZ	00861020	00861020

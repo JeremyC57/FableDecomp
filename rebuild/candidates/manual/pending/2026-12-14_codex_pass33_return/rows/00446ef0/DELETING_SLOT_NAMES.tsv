@@ -1,0 +1,28 @@
+target	role	symbol	exact_PDBs	frozen_self
+004455d0	vftable	??_7CInputTypeBase@@6B@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	
+004455d0	coff_slot	??_ECInputTypeBase@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	
+004455d0	coff_fallback	??_GCInputTypeBase@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	
+00447ad0	vftable	??_7CInputTypeXboxPadButtonEvent@@6B@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447ad0	coff_slot	??_ECInputTypeXboxPadButtonEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447ad0	coff_fallback	??_GCInputTypeXboxPadButtonEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b30	vftable	??_7CInputTypeMouseMovementEvent@@6B@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b30	coff_slot	??_ECInputTypeMouseMovementEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b30	coff_fallback	??_GCInputTypeMouseMovementEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b50	vftable	??_7CInputTypeMouseWheelMovementEvent@@6B@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b50	coff_slot	??_ECInputTypeMouseWheelMovementEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b50	coff_fallback	??_GCInputTypeMouseWheelMovementEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b70	vftable	??_7CInputTypeMouseWheelMovementUpEvent@@6B@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b70	coff_slot	??_ECInputTypeMouseWheelMovementUpEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b70	coff_fallback	??_GCInputTypeMouseWheelMovementUpEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b90	vftable	??_7CInputTypeMouseWheelMovementDownEvent@@6B@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b90	coff_slot	??_ECInputTypeMouseWheelMovementDownEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b90	coff_fallback	??_GCInputTypeMouseWheelMovementDownEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447af0	vftable	??_7CInputTypeXboxPadLeftStickEvent@@6B@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447af0	coff_slot	??_ECInputTypeXboxPadLeftStickEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447af0	coff_fallback	??_GCInputTypeXboxPadLeftStickEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b10	vftable	??_7CInputTypeXboxPadRightStickEvent@@6B@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b10	coff_slot	??_ECInputTypeXboxPadRightStickEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447b10	coff_fallback	??_GCInputTypeXboxPadRightStickEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447a20	vftable	??_7CInputTypeKeyboardKeyEvent@@6B@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447a20	coff_slot	??_ECInputTypeKeyboardKeyEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z
+00447a20	coff_fallback	??_GCInputTypeKeyboardKeyEvent@@UAEPAXI@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb	??_GCInputTypeBase@@UAEPAXI@Z

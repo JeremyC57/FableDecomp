@@ -1,0 +1,6 @@
+symbol	status
+?GetParams@CCodaSource@@QBEABUCODASOURCE@@XZ	NOADDR unreachable from leaf, bound code and data
+?GetHeadroomGain@CSalOpenAL@@QBEMXZ	NOADDR unreachable from leaf, bound code and data
+?GetOpenAL@CSalOpenALVoice@@IBEAAVCSalOpenAL@@XZ	NOADDR unreachable from leaf, bound code and data
+?Get2DParams@CCoda2DSource@@QBEABUCODA2DSOURCE@@XZ	NOADDR unreachable from leaf, bound code and data
+?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z	NOADDR unreachable from leaf, bound code and data

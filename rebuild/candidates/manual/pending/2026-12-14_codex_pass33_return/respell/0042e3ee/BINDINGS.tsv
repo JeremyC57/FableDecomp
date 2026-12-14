@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Input@CNewFrontendGameComponent@@AAEXXZ	?Input@CNewFrontendGameComponent@@AAEXXZ	0042e3ee	0042e3ee
+RESPELL	?ProcessInput@CConsole@@QAEXABVCInputEvent@@@Z	?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z	009ea530	0042e3ee
+RESPELL	?GetMouseWheel@CInputEvent@@QBEMXZ	?GetMouseWheelMovement@CInputEvent@@QBEMXZ	00a03bb0	0042e3ee
+RESPELL	?IsLocked@CActiveJoystick@@QBE_NXZ	?HasExplicitMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QBE_NXZ	0049bb50	0042e3ee
+RESPELL	?GetDeviceNumber@CActiveJoystick@@QBEJXZ	?GetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QBEJXZ	0049bb40	0042e3ee

@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?push_back@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEXABQAVCDrawBase@NPlayerGui@@@Z	?push_back@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEXABQAVCDrawBase@NPlayerGui@@@Z	00656806	00656806

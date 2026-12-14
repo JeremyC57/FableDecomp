@@ -1,0 +1,2 @@
+kind	field	before_symbol	after_symbol
+self	00c2a390	?Evaluate@CHeightSource@@QAEMABUSPosition2D@@@Z	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z

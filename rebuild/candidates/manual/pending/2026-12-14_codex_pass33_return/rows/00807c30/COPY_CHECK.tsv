@@ -1,0 +1,12 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GFSqr@@YIMM@Z
+EQ	EQ	00805920	a	pickany	73	73	y	y	??RCTargetPointFilter_FurtherFromPosThan@?A0xff382992@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?ClearData@CBaseIntelligentPointer@@ABEXXZ
+EQ	EQ	00a01b50	a,b	pickany	54	54	y	y	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@PBVCBaseObject@@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??RCTargetPointFilter_IsLockedTarget@?A0xff382992@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??R?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xff382992@@@std@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xff382992@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xff382992@@@std@@@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z

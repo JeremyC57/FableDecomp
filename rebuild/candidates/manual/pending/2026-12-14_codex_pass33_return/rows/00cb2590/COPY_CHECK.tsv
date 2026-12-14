@@ -1,0 +1,14 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?SendKeyMsg@@YIJPAUHWND__@@II@Z
+EQ	EQ	00cb26b0	a2	static	83	83	n	n	?SendControlKeys@@YIXII@Z
+EQ	EQ	00cb2710	a2	static	215	215	n	n	?CancelCompString@@YIXPAUHWND__@@_NH@Z
+EQ	EQ	00cb27f0	a2	static	39	39	n	n	?InitCompStringData@@YIXXZ
+EQ	EQ	00cb2d90	a2	static	50	50	n	n	?SetSupportLevel@@YIXK@Z
+EQ	EQ	00cb48a0	b	pickany	2160	2160	n	n	?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z
+EQ	EQ	00cb2820	a2	static	50	50	n	n	?DrawCaret@@YIXKKK@Z
+EQ	EQ	00cb38e0	b	pickany	2644	2644	n	n	?ImeUi_RenderUI@@YIX_N0@Z
+EQ	EQ	00cb21a0	a2	static	143	143	n	n	?_strtoul@@YAKPBDPAPADH@Z
+EQ	EQ	00cb37a0	b	pickany	280	280	n	n	?CheckInputLocale@@YIXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Render@?$IMEReference@P6IXXZ@?A0x54301415@@SIP6IX_N0@ZXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Locale@?$IMEReference@P6IXXZ@?A0x54301415@@SIP6IXXZXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$IMEReference@P6IXXZ@?A0x54301415@@SIP6IJPAUHWND__@@IIJPA_N@ZXZ

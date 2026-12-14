@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+field	0x64	009d68a0	?Discard@CCountedResourcePointer@@QAEXXZ	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z

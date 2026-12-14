@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c13140	?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z	?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z	self
+00c12cd0	?FindEntry_00c12cd0@CSoundEventManager@@QAEPAUCSoundEventEntry_00c13140@@JJPBUCPKVoiceParams@@J@Z	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	operand

@@ -1,0 +1,10 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?ClearData@CBaseIntelligentPointer@@ABEXXZ
+EQ	EQ	00a01b50	a,a2,b	pickany	54	54	y	y	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@PBVCBaseObject@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+EQ	EQ	004cc340	b	pickany	36	36	n	n	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??RCTargetPointIsNotEnemyOfThing@?A0x4b69515f@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z

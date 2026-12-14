@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?AssignCreatureToTask@CVillageTaskCarryCrate@@QAEXPAVCBaseObject@@@Z	?AssignCreatureToTask@CVillageTaskCarryCrate@@UAEXABVCThing@@@Z	00860fd0	00860fd0
+RESPELL	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c	00860fd0

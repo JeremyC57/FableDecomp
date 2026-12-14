@@ -1,0 +1,3 @@
+kind	field	target	old_symbol	new_symbol
+self	0099abf0	0099abf0	?SetPosition@CDiskFileWin32_Methods@@QAEXJ@Z	?SetPosition@CDiskFileWin32@@UAEXJ@Z
+field	0x5f	01369380	__TI2?AUCBBBFileException@@	__TI2?AVCBBBFileException@@

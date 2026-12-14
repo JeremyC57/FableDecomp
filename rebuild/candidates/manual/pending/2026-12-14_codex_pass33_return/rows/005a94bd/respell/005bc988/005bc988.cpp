@@ -1,0 +1,22 @@
+// Leaf: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ
+// Flags: /O2 /Oy /W3
+#pragma optimize("s",on)
+#define FABLE_RETAIL_NINVENTORY_CITEM_GETTERS
+#define FABLE_RETAIL_CTCINVENTORYBASE_HIGHLIGHTEDITEM
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+#define FABLE_RETAIL_CCATEGORY_GETHIGHLIGHTEDITEM
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_INDEX_START
+#include "engine/NInventory_CTCInventoryBase.h"
+
+long NInventory::CCategory::GetHighlightedItem() const
+{
+    if (HighlightedItemIndex >= 0) return (ItemsInCategory[HighlightedItemIndex]).GetItemType();
+    return 0;
+}

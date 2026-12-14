@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CallIfNonNull_00656ffe@@YIXPAUCTarget@@@Z	?DeleteData@?$CCountedPointer@VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	00656ffe	00656ffe
+RESPELL	?Method_00656e6f@CTarget@@QAEXJ@Z	??_GCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z	00656e6f	00656ffe

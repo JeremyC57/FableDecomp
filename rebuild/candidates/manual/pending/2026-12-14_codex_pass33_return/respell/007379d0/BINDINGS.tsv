@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?find@std@@YIPAUCBaseIntelligentPointer@@PAU2@0AAU2@ABUrandom_access_iterator_tag@@@Z	??$__find@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	007379d0	00734190
+RESPELL	?GetPItem@CBaseIntelligentPointer@@QAEPAXXZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	007379d0

@@ -1,0 +1,19 @@
+# Ambush Traders actor copies
+
+Conditional local proposal. No packet, checkout, primary or shared header edit. Relative to the frozen names the 440-byte BanditHireSetup used separate CScriptThingParam and CScriptThingStored stand-ins for the same actor. Its calls to the real copy and destructor had the wrong names. The spawned callback at slot 4 of 012f7ebc had an invented CDispatcher_00f06370 name and used CEvent_00f06370 for the same actor. Apply the eight substitutions in EDIT_SCOPE.tsv together. The actual prior and proposed operands are in FIELDS.tsv and each subject directory has BINDINGS.tsv plus REBOUND.tsv.
+
+Two extra self records deserve attention. The named 00f081e0 row has no self entry in the frozen list. The caller at 00f063b0 and the PDBs already use its correct name. The original 00f06370 Fire method must be retired with the invented label. The reconstructed template instantiation is selectable. The previous body was strong. OLD.tsv records both original sizes, field counts and identical rebound digests. The two scripts share the same template and no extra named strong method. No other caller changed here.
+
+## Evidence
+
+Both Ego_r and FableWin contain all eight names checked in PDB.tsv. The CLevelScriptBase game reference and master data at +0x40 and +0x44 give the actual CQ_SunnyvaleMasterData::AmbushTradersBanditHireCount at +0xd0. The raw copy into the by-value actor argument expands. The specialized CSpawnedFunc1 constructor limits inline depth for the nested call, giving the copy at +0x161 and destructor at +0x16a. SHAPES.tsv shows that 0 and 1 both work. The default template with an ordinary actor copy gives 512 bytes. Declaring the actor destructor only gives 392. The depth-zero choice is the smallest supported value. No second actor class is used in production.
+
+The formerly unbound task table now selects the exact 40-byte deleting entry 00f09c70 at slot 0 and the exact 50-byte method 00f06370 at slot 4. The table at +0x152 and the member function 00f07b80 at +0x159 jointly establish the event type. The callback copies that same actor by value, dispatches the stored member pointer and sets StopRunning. The production base destructor is declaration only. Without this opt-in the emitted CSpawnedFuncBase destructor is 76 bytes against 35. The test's base lifecycle is a fixture.
+
+## Tests and scope
+
+Five links each execute 8,192 cases. The task test invokes the actual slot and checks the argument, receiver, reference count and post-dispatch state. The hire test checks invalid, zero and positive health, cancellation and completion at every wait, text, mode, count, region, function pointer, task ownership and return value. The test reclaims the queued task through its virtual destructor. INPUT files pin every object. group0 and group1 reverse the complete input list including the driver. callback0 puts the callback first. LINKS, REPLAY, LIVE_FIELDS and SLOTS record the selected production objects and resolved operands. The three groups each check nine selected methods, 39 fields and 87 physical slots. Of those slots 83 point to unused or service fixtures. Only the four production slots are byte claims. Across all five images there are 39 checked bodies and 166 fields. LNK4078 concerns the stock runtime .rdata attributes.
+
+The staged checker under this directory uses private catalog copies. Both strict leaves pass with zero hard findings or warnings. The two EQ_AMBIG rows on CBaseClass deleting refer to the same function name on 004371f0 and 0099a470. Every physical CBaseClass table points to the matching 30-byte 004371f0. Keep the existing independent catalog resolution of that ambiguity as a prerequisite. The frozen tables remain unchanged.
+
+Replay from pass33 using ../venv/bin/python with agent33/ambush63.py, ambush_owner63.py, ambush_group63.py, ambush_proof63.py and ambush_gate63.py in order.

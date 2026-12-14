@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?_Destroy@@YIXPAUCIntelligentPointer@@0PAX@Z	??$__destroy_aux@PAV?$CIntelligentPointer@$$CBVCThing@@@@@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@0ABU__false_type@0@@Z	004da5a1	004da5a1

@@ -1,0 +1,11 @@
+address	length	fields	selection	sha256	symbol
+006e70a0	36	3	2	fac942556afc4485e53ccc704bdca1df49f845017843807a2b157f60bdcc5d2c	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+00e95380	1	0	2	ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e	?Return@TRetVoid@@QAEXXZ
+006e7a60	18	2	2	20c64525dfa832e7500fd2071d1519621bfd9a9e18191c711891ef24ae94e358	??0CScriptGameResourceObjectBase@@QAE@XZ
+004aa840	66	3	2	5aa58f8e6b624fb6abbc2496c0f63791f6a7ae480b3e86d9e93f148d23fe4afa	??1CScriptThing@@UAE@XZ
+004ab170	87	4	2	7598bad2f69f53de4ca1f812b9d93cf62cc459891dc0b0c18e24b95d77c36912	??_GCScriptThing@@UAEPAXI@Z
+004ab130	28	0	2	2f058b3a91d179c5bd531a6c5a536915b23fc9e4edce96b78b2029d7d2376000	?IsAlive@CScriptThing@@UBE_NXZ
+007e72a0	26	2	2	bc368235ad4cbb0c32dc7a3193c875cd9ea5a2447ae8dfb3bfe82bc059095d7a	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+007e74d0	66	3	2	63d35277586994402fc860945a37ce38ac2c40da11870d375fe4034f4c2df9ba	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+007e7520	87	4	2	75171359c4a29de89bae71a2fd7ba21044adb9b90e81234cc30c50360e7f3276	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00eea240	384	16	1	d963b37216c422a670d71bd3eff0f2bdce0be712193dda973c3e78eb9e0e02a5	?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ

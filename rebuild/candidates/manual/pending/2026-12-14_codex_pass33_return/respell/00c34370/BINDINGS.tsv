@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c34370	?Set@CEnginePrimitiveOcclusionManager@@QAEXPBUSOcclusionSetup@@PBUSOcclusionFade@@@Z	?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z	self

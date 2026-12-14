@@ -1,0 +1,17 @@
+symbol	status
+??0__false_type@std@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+?PeekData@?$CBasicString@D@@QBEPBDXZ	NOADDR unreachable from leaf, bound code and data
+?GetLength@?$CBasicString@D@@QBEKXZ	NOADDR unreachable from leaf, bound code and data
+??$_Construct@VCCharString@@V1@@std@@YAXPAVCCharString@@ABV1@@Z	NOADDR unreachable from leaf, bound code and data
+?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEIXZ	NOADDR unreachable from leaf, bound code and data
+?_M_set@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@00@Z	NOADDR unreachable from leaf, bound code and data
+?allocate@?$allocator@VCCharString@@@std@@QAEPAVCCharString@@IPBX@Z	NOADDR unreachable from leaf, bound code and data
+?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	NOADDR unreachable from leaf, bound code and data
+??$max@I@std@@YAABIABI0@Z	NOADDR unreachable from leaf, bound code and data
+??$__uninitialized_copy@PAVCCharString@@PAV1@@std@@YAPAVCCharString@@PAV1@00ABU__false_type@0@@Z	NOADDR unreachable from leaf, bound code and data
+??$__uninitialized_fill_n@PAVCCharString@@IV1@@std@@YAPAVCCharString@@PAV1@IABV1@ABU__false_type@0@@Z	NOADDR unreachable from leaf, bound code and data
+??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	NOADDR unreachable from leaf, bound code and data
+?StartsWith@CCharString@@QBE_NABV1@@Z	NOADDR unreachable from leaf, bound code and data
+??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	NOADDR unreachable from leaf, bound code and data
+??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	NOADDR unreachable from leaf, bound code and data
+??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	NOADDR unreachable from leaf, bound code and data

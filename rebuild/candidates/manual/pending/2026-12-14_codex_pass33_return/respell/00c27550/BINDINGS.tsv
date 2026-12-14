@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c27550	?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z	?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z	self

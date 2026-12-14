@@ -1,0 +1,5 @@
+action	caller	base	old_symbol	new_symbol
+self	00c72a40	00c72a40	?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z	?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z
+operand	00c72e00	00c71f80	?ComputePitchScale@CAudioSource@@QAEXPBM_J@Z	?ComputePitchScale@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+operand	00c72e00	00c733d0	?ApplySoftware@CAudioSource@@QAEXPAVCAudioObject@@K@Z	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z
+operand	00c72af0	00c71f10	?SetPitchProperties@CAudioSource@@QAEXPBM_J@Z	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z

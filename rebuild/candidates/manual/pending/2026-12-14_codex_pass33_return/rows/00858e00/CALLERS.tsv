@@ -1,0 +1,4 @@
+witness	binding
+0085b720	?GetHelperPointNamesFromStrikeEventName@?A0xfcab76fa@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z
+00859a70	?GetHelperPointNamesFromStrikeEventName@?A0x09a35b54@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z
+00859040	?GetHelperPointNamesFromStrikeEventName@?A0x18bdb817@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z

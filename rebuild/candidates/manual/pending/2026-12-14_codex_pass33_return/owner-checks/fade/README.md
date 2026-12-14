@@ -1,0 +1,11 @@
+# Reverb mix verification at 00c6ad10
+
+The assigned replacement is the 89-byte nonvirtual mix method, plus its private 211-byte /GS ramp kernel. Its only external function definition is the assigned method. The other three mix operations belong to separate units. The two static ramp copies in 00c6ad10 and 00c6ac90 each have the same code, both cookie operands and the same private ABI as 00c6aae0.
+
+Apply the changes in EDIT_SCOPE.tsv with the corresponding respell sources, CATALOG.tsv, rows/00c6ad10/DESCRIPTIVE.tsv and REGISTRY_REMOVE.tsv. The old style guess for 00c6aae0 is replaced by the file-local kernel name in both GameCODA SDK libraries. Both libraries name the four software reverb operations on CSalSwReverb. The base receiver used for the PC port comes from GetReverb and the three native voice callers. Retain the one-source qualification on those four methods. The SDK does not establish a nonvirtual base declaration. See rows/00c6ad10/PROBES.md and FAMILY_FIELDS.tsv for the direct calls and shared platform data.
+
+## Test entry and integration
+
+The pre-existing separate kernel harness at respell/00c6aae0 contains one test entry, MixQuadsMMX_00c6aae0. WRAPPER.tsv verifies the unchanged 33-byte body and the sole call name correction at +0x19 against the frozen object. The wrapper has no retail identity. Keep that TU for its standalone test and omit it from the production link when integrating both local ramp copies. Its static leaf has no external callers. Retain the 00c6aae0 binding for the local copies. Do not add the wrapper to either mix method. LEAVES.tsv explicitly reports the harness's external definition. The eight production units have none beyond their own leaves.
+
+stagefade63.py checks the scoped changes on a private catalog. fadelabel63.py verifies SDK names and applies the five proven label corrections there. All nine strict comparisons pass with no unresolved warnings, unequal copies or tables. fadeproof63.py compares all 13 merged-header bodies and checks the final destinations in five executables with 22 selected bodies and 43 fields. The standalone test passes 210 cases. Native and actual CODA callback orders pass 420 each, as does the portable combined build. Only the two with-coda links use the four real allocation and destructor objects. The simpler probe supplies the platform boundary.

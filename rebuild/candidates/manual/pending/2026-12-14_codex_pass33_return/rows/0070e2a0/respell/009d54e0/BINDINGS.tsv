@@ -1,0 +1,5 @@
+kind	target	old_name	new_name
+self	009d54e0	?IsFinished@CBankFileAsyncData@@QAE_NXZ	?IsFinished@CBankFileAsyncData@@QBE_NXZ
+operand	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+operand	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ
+operand	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ

@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??_7CIntelligentPointerConstThing@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c	007ffdb0
+RESPELL	?find@@YIPAUCIntelligentPointerConstThing@@PAU1@0ABU1@ABUrandom_access_iterator_tag@@@Z	??$__find@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	007379d0	007ffdb0
+RESPELL	?remove_copy@@YIPAUCIntelligentPointerConstThing@@PAU1@00ABU1@@Z	??$remove_copy@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@V1@@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABV1@@Z	00737ad0	007ffdb0
+RESPELL	?__copy@@YIPAUCIntelligentPointerConstThing@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00737d50	007ffdb0

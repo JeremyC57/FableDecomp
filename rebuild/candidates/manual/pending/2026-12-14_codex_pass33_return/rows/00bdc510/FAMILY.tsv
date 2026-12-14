@@ -1,0 +1,14 @@
+unit	address	length	fields	selection	sha256	symbol
+00b684f0	00b684f0	273	8	1	f93edbbf1912a2cc90ade080c1205f9b95139493c7b117b25a2c6881a765907c	?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+00b684f0	0041c780	11	0	2	0d9d4797ad8c81da5b9f78b6e3eba5066720c9a41fbd098a5dac1e8581c3c29c	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+00b684f0	0041c7a0	7	0	2	fd057cf675cec7f5be3255e64b1e1783fcecb0fc95dd3934ab66e0e9ae4918d9	?_M_incr@_List_iterator_base@std@@QAEXXZ
+00b684f0	0041c7c0	22	0	2	3e5f1961ab83ce257cba0431c7d9119ecc31d17d45d1bf10493929765a5b76c0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+00b68610	00b68610	440	14	1	9ded0e8bc77e01121f7f399e3036c224b96d2ff8a5684758bd010762c2bb43c2	?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z
+00bf3700	00bf3700	28	0	1	ec2d081633031b4a0a86c4e0709bab59828c1c03ae9055ebd36df5290bd28855	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z
+009d68a0	009d68a0	16	1	1	8b9eb11289de14f74f593ebd562896f36426ec16d0019894e07208e2f2f48722	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+009d67e0	009d67e0	180	9	1	383133756e301bf51ca7fc9a547fdd741778d9da6a11b7b10ab2ef313ca616af	?DiscardAsyncData@CBankFileAsync@@QAEXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+00b6db80	00b6db80	178	5	1	8434780a1090a85022566d8abd9feab8a2754f34dbe9214f720fca71cec1be87	?CloseStaticMap@CEngineWaterRenderer@@QAEXXZ
+00bf38f0	00bf38f0	132	4	1	7a6b6f59e47dbb85bab71c26a38a93ec995a98c590bbbf1f7503434b2007fd36	?Clear@CEngineLandscapePatch@@QAEXXZ
+00bdc3c0	00bdc3c0	133	4	1	1315823da9436803f66b6d073aabfc3b781d2c6deb028548e150b4156def38cc	?OnMapVisibilityChanged@CEngineLandscapeMap@@QAEX_N@Z
+00be0420	00be0420	54	3	1	43f981349b4c440452371d60ab3254b5d6cfb970a8be27f37920e079970206d6	?SetBlockToHighPriority@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+00a05840	00a05840	121	0	1	241266f3fcf6bc0f8c28f987bad17df0a7e642b52e4b83415d331bd6bef74443	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ

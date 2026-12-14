@@ -1,0 +1,6 @@
+target	old_symbol	new_symbol	role
+00c287e0	??1CStackOwner_00c287e0@@QAE@XZ	??1PKCHandleBasedMemoryPool@@QAE@XZ	self
+012134c7	__ehhandler$??1CStackOwner_00c287e0@@QAE@XZ	__ehhandler$??1PKCHandleBasedMemoryPool@@QAE@XZ	operand
+012b4098	??_7CStackOwner_00c287e0@@6B@	??_7PKCHandleBasedMemoryPool@@6B@	operand
+00c27e60	?Cleanup@CStackOwner_00c287e0@@QAEXXZ	?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ	operand
+012b37fc	??_7CListener_00c287e0@@6B@	??_7PKCFailedAllocationHandler@@6B@	operand

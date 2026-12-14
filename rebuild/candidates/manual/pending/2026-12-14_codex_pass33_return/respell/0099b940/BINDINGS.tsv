@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness	field
+KEEP	??YCWideString@@QAEABV0@PBG@Z	??YCWideString@@QAEABV0@PBG@Z	0099b940	0099b940	0099b940
+KEEP	?MakeOwnCopyOfData@CWideString@@IAEXXZ	?MakeOwnCopyOfData@CWideString@@IAEXXZ	0099b560	0099b940	0099b949
+REBIND	@FableWideStringAppendRange_0099C7E0@20	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z	0099c7e0	0099b940	0099b974
+REBIND	?AllocStringData@CWideString@@AAEPAVCWideStringData@@PBGJ@Z	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	0099b3c0	0099b940	0099b993

@@ -1,0 +1,74 @@
+offset	target	identity	object_symbol	landed_self
+0xd	00676be0	TREE	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z
+0x18	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x23	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x2e	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x39	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x47	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x55	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x63	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x71	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x7f	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x8d	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x9b	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0xa9	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0xb7	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0xc5	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0xd3	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0xe1	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0xef	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0xfd	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x10b	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x119	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x127	00671c10	TREE	??$Transfer@W4ESex@@@CPersistContext@@QAEXAAW4ESex@@@Z	??$Transfer@W4ESex@@@CPersistContext@@QAEXAAW4ESex@@@Z
+0x135	00671cf0	TREE	??$Transfer@W4ECreatureType@@@CPersistContext@@QAEXAAW4ECreatureType@@@Z	??$Transfer@W4ECreatureType@@@CPersistContext@@QAEXAAW4ECreatureType@@@Z
+0x143	006724b0	UNPROVED	??$TransferVector@W4ENavigatorType@@@CPersistContext@@QAEXAAV?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@@Z	
+0x15e	006720b0	TREE	??$sort@PAW4ENavigatorType@@@std@@YIXPAW4ENavigatorType@@0@Z	??$sort@PAW4ENavigatorType@@@std@@YIXPAW4ENavigatorType@@0@Z
+0x173	00671bb0	TREE	??$adjacent_find@PAW4ENavigatorType@@U?$equal_to@W4ENavigatorType@@@std@@@std@@YIPAW4ENavigatorType@@PAW41@0U?$equal_to@W4ENavigatorType@@@0@@Z	??$adjacent_find@PAW4ENavigatorType@@U?$equal_to@W4ENavigatorType@@@std@@@std@@YIPAW4ENavigatorType@@PAW41@0U?$equal_to@W4ENavigatorType@@@0@@Z
+0x18b	00671be0	UNPROVED	??$__unique_copy@PAW4ENavigatorType@@PAW41@U?$equal_to@W4ENavigatorType@@@std@@@std@@YIPAW4ENavigatorType@@PAW41@00U?$equal_to@W4ENavigatorType@@@0@ABUforward_iterator_tag@0@@Z	
+0x194	00672070	TREE	?erase@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@PAW43@0@Z	?erase@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@PAW43@0@Z
+0x1a2	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x1b0	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x1be	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x1cc	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x1da	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x1e8	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x1f6	00671dd0	TREE	??$Transfer@W4ECreatureInteractionType@@@CPersistContext@@QAEXAAW4ECreatureInteractionType@@@Z	??$Transfer@W4ECreatureInteractionType@@@CPersistContext@@QAEXAAW4ECreatureInteractionType@@@Z
+0x204	00671eb0	TREE	??$Transfer@W4EThingCreatureProperty@@@CPersistContext@@QAEXAAW4EThingCreatureProperty@@@Z	??$Transfer@W4EThingCreatureProperty@@@CPersistContext@@QAEXAAW4EThingCreatureProperty@@@Z
+0x212	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x220	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x22e	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x23c	00451e11	TREE	??$Transfer@VCEngineGraphic@@@CPersistContext@@QAEXAAVCEngineGraphic@@@Z	
+0x24a	00451e11	TREE	??$Transfer@VCEngineGraphic@@@CPersistContext@@QAEXAAVCEngineGraphic@@@Z	
+0x258	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x266	00671f90	TREE	??$Transfer@W4EControlledMovementType@@@CPersistContext@@QAEXAAW4EControlledMovementType@@@Z	??$Transfer@W4EControlledMovementType@@@CPersistContext@@QAEXAAW4EControlledMovementType@@@Z
+0x274	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x282	0043314a	TREE	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	
+0x290	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x29e	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x2ac	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x2c4	0125b41c	LITERAL	??_C@_0BI@KPOHNEJD@DeferHitsIfBehindHitter?$AA@	
+0x2d4	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	
+0x2ff	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x30d	00431061	TREE	??$Transfer@M@CPersistContext@@QAEXAAM@Z	
+0x31b	00431102	TREE	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	
+0x334	0125b408	LITERAL	??_C@_0BC@IKLJFPGO@LeaveDeadCreature?$AA@	
+0x343	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	
+0x374	0125b3f8	LITERAL	??_C@_0N@MJFKNNCG@AbleToStrafe?$AA@	
+0x383	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	
+0x3b3	0125b3e4	LITERAL	??_C@_0BD@CCMEJAJG@CreateDummyOnDeath?$AA@	
+0x3c2	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	
+0x3f3	0125b3d4	LITERAL	??_C@_0P@HIDCNDLN@ImmuneToAttack?$AA@	
+0x402	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	
+0x433	0125b3bc	LITERAL	??_C@_0BI@JEBPBLGA@UseMeleeWeaponAsDefault?$AA@	
+0x443	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	
+0x474	0125b39c	LITERAL	??_C@_0BO@INNCNDKF@UnsheatheWeaponsAutomatically?$AA@	
+0x484	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	
+0x4b5	0125b390	LITERAL	??_C@_0L@KCIOOFKO@IsWillable?$AA@	
+0x4c4	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	
+0x4f3	0125b37c	LITERAL	??_C@_0BB@KNBKAOOB@IsIndestructible?$AA@	
+0x502	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	
+0x532	0125b358	LITERAL	??_C@_0CE@CBCEMAFK@IsInvulnerableDuringGenericRespo@	
+0x541	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	
+0x571	0125b340	LITERAL	??_C@_0BF@GKBFFBAH@IsPushedByExplosions?$AA@	
+0x583	004045c0	TREE	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	

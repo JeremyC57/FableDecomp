@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CDrawTargetInfo@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawTargetInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064dab4	0064dab4
+RESPELL	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	0064dab4
+RESPELL	??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ	??0CFadeInFadeOutBase@@QAE@XZ	00436560	0064dab4
+RESPELL	??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ	??0CFadeInFadeOutBase@@QAE@XZ	00436560	0064dab4

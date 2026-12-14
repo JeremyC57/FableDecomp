@@ -1,0 +1,5 @@
+kind	field	target	old_symbol	new_symbol
+self	009d67e0	009d67e0	?DiscardAsyncData@CBankFileAsync@@QAEXAAUCAsyncDataPointer@@@Z	?DiscardAsyncData@CBankFileAsync@@QAEXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+field	0x16	00a62920	??0CCriticalSectionLock@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+field	0x35	00a62920	??0CCriticalSectionLock@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+field	0x67	009d7b00	?push_back@CDisposalList@@QAEXABUCAsyncDataPointer@@@Z	?push_back@?$list@V?$CCountedPointer@VCBankFileAsyncData@@@@V?$allocator@V?$CCountedPointer@VCBankFileAsyncData@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCBankFileAsyncData@@@@@Z

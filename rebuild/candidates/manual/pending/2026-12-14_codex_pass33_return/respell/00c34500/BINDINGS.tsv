@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?SetGainScale@CVoiceParams@@QAEHM@Z	?SetUserGain@CQuadHolder@@QAEHM@Z	00c34500	00c34500

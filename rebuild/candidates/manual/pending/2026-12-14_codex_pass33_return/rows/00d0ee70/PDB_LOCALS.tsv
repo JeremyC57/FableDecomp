@@ -1,0 +1,3 @@
+procedure	debug_bytes	local_count	locals
+NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre	3105	15	this, FirstAreaDeaths, _Fail_Val, followers, KilledCreatures, EnemiesToKill, i, i, AllBandits, NewLeader, seh_hero, speech_movie, PauseMyEntitiesPlease, mymap, i
+NScript::CQ_BanditCampScript::CheckAnyBanditsKilled	1057	7	this, FailedBoast, BanditsKilled, _Fail_Val, BanditBoastID, KilledCreatures, i

@@ -1,0 +1,16 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x40	0046644c	TREE	??0CDefClassBase@@QAE@ABV0@@Z	??0CDefClassBase@@QAE@ABV0@@Z	20	0x0
+0x50	012fb500	TREE	??_7CHeroSoulsCreatureDef@@6B@		6	0x0
+0x55	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x62	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0xb6	00f27060	TREE	??0CHeroSoulsCreatureDef@@QAE@ABV0@@Z		20	0x0
+0xfe	00f27190	TREE	??4CHeroSoulsCreatureDef@@QAEAAV0@ABV0@@Z		20	0x0
+0x11e	00f27190	TREE	??4CHeroSoulsCreatureDef@@QAEAAV0@ABV0@@Z		20	0x0
+0x137	00f279e0	TREE	??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z	??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z	20	0x0
+0x15c	00f27060	TREE	??0CHeroSoulsCreatureDef@@QAE@ABV0@@Z		20	0x0
+0x18f	00f27190	TREE	??4CHeroSoulsCreatureDef@@QAEAAV0@ABV0@@Z		20	0x0
+0x19f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1a8	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1b4	01230ba0	TREE	??_7CDefPointeeBase@@6B@		6	0x0
+0x1b9	009fc550	TREE	??1CResource@@UAE@XZ		20	0x0
+0x1e1	00f27a10	BRANCH_REVIEW	?_M_insert_overflow@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXPAVCHeroSoulsCreatureDef@@ABV3@ABU__false_type@2@I_N@Z		20	0x0

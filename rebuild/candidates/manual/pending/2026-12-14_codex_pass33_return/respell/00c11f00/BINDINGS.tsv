@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c11f00	?OnKey@CSoundEventManager@@QAEXK@Z	?AcquireEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z	self
+00c21df0	?IsBusy@CSoundEventSet@@QAEJXZ	?TakeFreeEvent@CSoundEventSet@@QAEPAUCSoundEvent@@XZ	operand

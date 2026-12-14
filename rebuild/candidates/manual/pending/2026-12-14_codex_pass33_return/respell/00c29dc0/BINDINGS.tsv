@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c29dc0	?GetPositionFlag@CSoundEventGroup@@UAE_NPAUCSoundEventManager@@@Z	?GetPositionFlag@CSoundEventGroup@@UAE_NPAUCSoundEventManager@@@Z	self

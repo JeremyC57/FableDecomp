@@ -1,0 +1,16 @@
+symbol	status
+??4CBaseClass@@QAEAAV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??4CTimer@@QAEAAV0@J@Z	NOADDR unreachable from leaf, bound code and data
+??OCTimer@@QBE_NJ@Z	NOADDR unreachable from leaf, bound code and data
+??0CBaseClass@@QAE@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	NOADDR unreachable from leaf, bound code and data
+??D?$CCountedPointer@VCScriptThing@@@@QBEAAVCScriptThing@@XZ	NOADDR unreachable from leaf, bound code and data
+?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+??0?$TRet@_N@@QAE@AB_N@Z	NOADDR unreachable from leaf, bound code and data
+??1?$TRet@_N@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+?Return@?$TRet@_N@@QAE_NXZ	NOADDR unreachable from leaf, bound code and data
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ	NOADDR unreachable from leaf, bound code and data
+?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ	NOADDR unreachable from leaf, bound code and data
+??9CScriptThing@@QBE_NABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ	NOADDR unreachable from leaf, bound code and data

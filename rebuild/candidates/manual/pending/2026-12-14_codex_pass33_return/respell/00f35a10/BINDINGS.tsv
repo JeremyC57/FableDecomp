@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?RemoveModeWithAction@CModeSitBase@@QAEXPAVCCreatureActionBase@@@Z	?SetPredicate@CSpawnedFuncBase@@QAEXABVCPredicateBase@NScript@@@Z	00f35a10	00f35a10
+RESPELL	?RemoveMode@ModeContainer2C@@QAEXH@Z	?Reset@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAEXPBVCPredicateBase@NScript@@@Z	00f35aa0	00f35a10

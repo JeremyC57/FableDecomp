@@ -1,0 +1,1 @@
+The default test links the optimized production object and runs 16,384 clothing previews. The 512-case reference model has its own standalone source, executable and receipts under compatibility/clothing-model. The two twelve-owner physical links are under compatibility/clothing-real-owners.

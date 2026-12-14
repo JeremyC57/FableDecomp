@@ -1,0 +1,4 @@
+kind	field	before_symbol	after_symbol
+self	00729200	?Update@CTCCreatureExpression@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z	?Update@CTCCreatureExpression@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z
+operand	00729214	?UpdateBlinking@CTCCreatureExpression@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z	?UpdateBlinking@CTCCreatureExpression@@IAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z
+operand	00729228	?Update@CExpressionState@@QAEXM@Z	?Update@CExpressionState@CTCCreatureExpression@@QAEXM@Z

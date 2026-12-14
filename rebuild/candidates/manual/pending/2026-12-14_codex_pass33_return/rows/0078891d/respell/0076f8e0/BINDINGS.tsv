@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	0076f8e0	?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord14@FableCopy_0076f8e0@@@FableCopy_0076f8e0@@PBU23@0PAU23@ABU__false_type@@@Z	??$__uninitialized_copy@PBU?$pair@VC3DVector@@V1@@std@@PAU12@@std@@YIPAU?$pair@VC3DVector@@V1@@0@PBU10@0PAU10@ABU__false_type@0@@Z

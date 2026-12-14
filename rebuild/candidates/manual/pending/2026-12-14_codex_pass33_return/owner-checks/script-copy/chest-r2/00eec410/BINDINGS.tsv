@@ -1,0 +1,3 @@
+kind	old_symbol	new_symbol	target	offset
+SELF	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ	00eec410	-
+OPERAND	?NullString@CScriptThing@@2VCCharString@@A	?NullString@CScriptThing@@1VCCharString@@A	0143e8ec	0xc7

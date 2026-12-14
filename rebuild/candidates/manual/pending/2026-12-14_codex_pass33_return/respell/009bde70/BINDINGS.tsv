@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Destroy@CInputProcessManager@@QAEPAV1@XZ	??0CSubTitle@@QAE@XZ	009bde70	009bde70
+RESPELL	?Release@SubA@@QAE_JXZ	??0CWideString@@QAE@XZ	0099aed0	009bde70
+RESPELL	?Release@SubB@@QAE_JXZ	??0CCharString@@QAE@XZ	0099e4b0	009bde70

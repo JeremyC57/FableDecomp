@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?OnDie@CTCMapwho@@QAEXXZ	?DeleteData@?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	00656fe9	00656fe9
+RESPELL	@FableH1_5c281c_0065688f@4	??1CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ	0065688f	00656fe9

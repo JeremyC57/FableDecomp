@@ -1,0 +1,7 @@
+symbol	status
+?IsDead@CThing@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ	NOADDR unreachable from leaf, bound code and data
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	NOADDR unreachable from leaf, bound code and data
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@PBVCBaseObject@@@Z	NOADDR unreachable from leaf, bound code and data
+??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ	NOADDR unreachable from leaf, bound code and data
+??RCTargetPointIsNotEnemyOfThing@?A0x4b69515f@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	NOADDR unreachable from leaf, bound code and data

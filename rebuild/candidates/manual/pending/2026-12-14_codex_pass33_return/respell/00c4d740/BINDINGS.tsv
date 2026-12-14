@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+EMISSION	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	00c4d740	00c4d740

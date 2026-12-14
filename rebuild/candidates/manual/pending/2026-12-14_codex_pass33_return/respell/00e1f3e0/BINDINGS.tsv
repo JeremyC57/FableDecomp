@@ -1,0 +1,8 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ	00e1f3e0	00e1f3e0
+RESPELL	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@	01238c8c	00e1f3e0
+RESPELL	??_7CSpawnedFuncPhase3@@6B@	??_7?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@6B@	012e15d0	00e1f3e0
+RESPELL	?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXUCScriptThingRuntime@@@Z	?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z	00e1f520	00e1f3e0
+RESPELL	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00e1f3e0
+RESPELL	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	00e1f3e0
+RESPELL	?Add@CQR_EscortTraderScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00e1f3e0

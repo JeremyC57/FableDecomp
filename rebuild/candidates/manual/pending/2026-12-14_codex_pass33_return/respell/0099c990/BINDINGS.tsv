@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness	field
+KEEP	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	0099c990	0099c990	0099c990
+REBIND	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	0099c550	0099c990	0099c9a3
+KEEP	_malloc	_malloc	00bfea0e	0099c990	0099c9cf
+KEEP	_memmove	_memmove	00bfeae6	0099c990	0099c9f1
+KEEP	_free	_free	00bfea14	0099c990	0099ca0d

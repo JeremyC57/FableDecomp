@@ -1,0 +1,37 @@
+owner	address	offset	target	symbol	verification	landed_self
+?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z	00681500	18	00701010	?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	TREE	
+?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z	00681500	25	00701840	?GetThingAttitudeToPlayer@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@@Z	TREE	
+?GetString@CDefString@@QBE?AVCCharString@@XZ	00415d70	a	013ca828	?GDefStringTable@@3VCDefStringTable@@A	TREE	
+?GetString@CDefString@@QBE?AVCCharString@@XZ	00415d70	f	009d49b0	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	TREE	
+??BCDefString@@QBE?AVCCharString@@XZ	00415dd0	a	013ca828	?GDefStringTable@@3VCDefStringTable@@A	TREE	
+??BCDefString@@QBE?AVCCharString@@XZ	00415dd0	f	009d49b0	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	10	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	15	00bfeaf2	_puts	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	1d	00bfeaec	_abort	TREE	
+??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ	0041971e	8	00bfea14	_free	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	e	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	13	00bfeaf2	_puts	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	1b	00bfeaec	_abort	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	86	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	c1	013ca828	?GDefStringTable@@3VCDefStringTable@@A	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	c6	009d49b0	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	cc	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	dc	006b93d0	?GetPFaction@CFactionManager@@QBEPAVCFaction@@ABVCCharString@@@Z	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	e7	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	109	0076c7f0	?IsAlliedWithFaction@CTCEnemy@@QBE_NPBVCFaction@@@Z	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	121	0076c7f0	?IsAlliedWithFaction@CTCEnemy@@QBE_NPBVCFaction@@@Z	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	153	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	186	0049d870	?GetFrame@CWorld@@SIJXZ	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	1c2	004538eb	??0COpinionSet@@QAE@XZ	TREE	??0COpinionSet@@QAE@XZ
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	1e8	00701010	?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	1f4	00701840	?GetThingAttitudeToPlayer@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@@Z	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	217	00700ae0	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z	TREE	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	27d	0049d870	?GetFrame@CWorld@@SIJXZ	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	2f2	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	2fa	0049d9d0	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	301	00487dc0	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	TREE	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	3a5	006cf810	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	TREE	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	3d6	0122dedc	__real@00000000	POOL	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	4c0	01230a5c	__real@3c23d70a	POOL	
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	535	006cf810	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	TREE	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	565	00bfea14	_free	TREE	

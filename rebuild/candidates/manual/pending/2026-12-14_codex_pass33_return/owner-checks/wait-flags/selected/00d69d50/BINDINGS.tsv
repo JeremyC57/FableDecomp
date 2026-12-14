@@ -1,0 +1,8 @@
+action	old_symbol	new_symbol	target	witness
+SELF		?Alloc@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d69d50	00d69d50
+KEEP	??2@YAPAXI@Z	??2@YAPAXI@Z	00bfea1a	00d69d50+0xa
+KEEP	??_7CEntityScriptBase@@6B@	??_7CEntityScriptBase@@6B@	012c3224	00d69d50+0x27
+KEEP	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00d69d50+0x2c
+KEEP	??_7CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@6B@	??_7CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@6B@	012d20bc	00d69d50+0x36
+KEEP	??2@YAPAXI@Z	??2@YAPAXI@Z	00bfea1a	00d69d50+0x4d
+KEEP	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	00cdee00	00d69d50+0x63

@@ -1,0 +1,11 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1	013ce758	TREE	?GetWidthW@@3P6II_W@ZA		6	0x0
+0x3d	013ce758	TREE	?GetWidthW@@3P6II_W@ZA		6	0x0
+0x59	00a10350	TREE	?FindNonWhiteSpaceBackward@@YIPBGPBG0@Z		20	0x0
+0x67	00a10310	TREE	?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z		20	0x0
+0x87	00a10350	TREE	?FindNonWhiteSpaceBackward@@YIPBGPBG0@Z		20	0x0
+0x14e	00a10240	TREE	?IsEastAsianChar@@YA_NG@Z		20	0x0
+0x15b	00a10240	TREE	?IsEastAsianChar@@YA_NG@Z		20	0x0
+0x166	00a0fe80	TREE	?IsNonBeginningChar@@YA_NG@Z		20	0x0
+0x173	00a10170	TREE	?IsNonEndingChar@@YA_NG@Z		20	0x0
+0x1ae	00a10310	TREE	?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z		20	0x0

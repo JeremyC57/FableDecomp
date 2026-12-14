@@ -1,0 +1,105 @@
+owner	address	offset	target	symbol	verification	landed_self
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	1e	00bfe9bc	??3@YAXPAX@Z	TREE	
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	24	00bfe9bc	??3@YAXPAX@Z	TREE	
+?Calc@CCRC@@SIKKPBXK@Z	004014a0	24	0129a168	?CRC32TAB@@3QBKB	TREE	
+??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	004a9760	8	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	004a9760	10	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+?GetAsCharArray@CCharString@@QBEPBDXZ	00403a10	7	0129aaf4	?NullChar@CCharString@@1DB	TREE	
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	4	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	TREE	
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	11	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	TREE	
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	16	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	4	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	f	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	00669580	8	01231ff0	??_C@_0BD@CMJOFABD@CSpecialEffectsDef?$AA@	STRING	
+??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	00669580	11	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	00669580	28	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	00669580	3c	009ada10	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	TREE	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	10	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	15	00bfeaf2	_puts	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	1d	00bfeaec	_abort	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	e	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	13	00bfeaf2	_puts	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	1b	00bfeaec	_abort	TREE	
+?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	00669d30	1a	0129aaf4	?NullChar@CCharString@@1DB	TREE	
+?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	00669d30	28	004014a0	?Calc@CCRC@@SIKKPBXK@Z	TREE	?Calc@CCRC@@SIKKPBXK@Z
+?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	00669d30	40	006699c0	?find@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@ABK@Z	TREE	?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	e	01268a5c	??_C@_0N@CLJGIAFN@SIMPLE_NOISE?$AA@	STRING	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	1b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	27	00662110	?MakeNoise@CThingCreatureBase@@QAEXABVCCharString@@@Z	TREE	?MakeNoise@CThingCreatureBase@@QAEXABVCCharString@@@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	30	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	47	00669580	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	TREE	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	75	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	80	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	90	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	99	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	a2	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	f3	0126ccd0	??_C@_0BB@ONKKHDIL@SHIELD_EFFECT_01?$AA@	STRING	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	124	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	135	0126ccbc	??_C@_0BB@JANNIHMO@SHIELD_EFFECT_04?$AA@	STRING	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	13c	0126cca8	??_C@_0BB@NPJMBBAJ@SHIELD_EFFECT_03?$AA@	STRING	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	143	0126cc94	??_C@_0BB@MGIHCAEI@SHIELD_EFFECT_02?$AA@	STRING	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	14c	0099efe0	??4CCharString@@QAEABV0@PBD@Z	TREE	??4CCharString@@QAEABV0@PBD@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	161	00669d30	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	172	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	17d	006e0880	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	188	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	195	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	19a	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	1a3	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	1ae	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	1b7	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	1be	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	1cd	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	1e3	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	202	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	21a	0122d70e	??_C@_00CNPNBAHC@?$AA@	STRING	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	223	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	23a	006e0be0	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	TREE	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	243	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	24f	006e0480	?SetEmitterOrientation@CTCDParticleEmitter@@QAEXABVCRightHandedSet@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	258	006e0590	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z	TREE	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	263	0126cc80	??_C@_0BB@OJBPKGIP@LEFT_FEET_EFFECT?$AA@	STRING	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	26c	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	27d	00669d30	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	288	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	29a	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	2a5	006e0880	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	2b0	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	2bd	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	2c2	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	2cb	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	2d6	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	2df	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	2e6	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	2f5	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	30b	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	32a	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	342	0122d70e	??_C@_00CNPNBAHC@?$AA@	STRING	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	34b	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	362	006e0be0	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	TREE	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	36b	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	377	006e0480	?SetEmitterOrientation@CTCDParticleEmitter@@QAEXABVCRightHandedSet@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	380	006e0590	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z	TREE	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	38b	0126cc6c	??_C@_0BC@EIGMAOBO@RIGHT_FEET_EFFECT?$AA@	STRING	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	394	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	3a5	00669d30	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	3b0	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	3c2	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	3cd	006e0880	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	3d8	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	3e5	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	3ea	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	3f3	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	3fe	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	407	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	40e	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	41d	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	433	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	452	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	46a	0122d70e	??_C@_00CNPNBAHC@?$AA@	STRING	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	473	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	48a	006e0be0	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	TREE	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	493	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	49f	006e0480	?SetEmitterOrientation@CTCDParticleEmitter@@QAEXABVCRightHandedSet@@@Z	TREE	
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	4a8	006e0590	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z	TREE	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	4b5	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ

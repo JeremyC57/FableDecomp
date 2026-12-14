@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??$remove_copy_if@PAU?$pair@U?$CIntelligentPointer@$$CBUCThing@N00748d80@@@N00748d80@@UCDangerStatus@NStealth@2@@N00748d80@@PAU12@UCDeadDangerThing@2@@N00748d80@@YIPAU?$pair@U?$CIntelligentPointer@$$CBUCThing@N00748d80@@@N00748d80@@UCDangerStatus@NStealth@2@@0@PAU10@00UCDeadDangerThing@0@@Z	??$remove_copy_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@VCDeadDangerThing@?A0xbb6c5c3a@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00VCDeadDangerThing@?A0xbb6c5c3a@@@Z	00748d80	00748d80
+RESPELL	?GetPItem@CBaseIntelligentPointer@N00748d80@@QBEPBUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00748d80
+RESPELL	?GetPItem@CBaseIntelligentPointer@N00748d80@@QBEPBUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00748d80
+RESPELL	?GetPItem@CBaseIntelligentPointer@N00748d80@@QBEPBUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00748d80
+RESPELL	?SetPItem@CBaseIntelligentPointer@N00748d80@@QAEXPBUCThing@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	00748d80

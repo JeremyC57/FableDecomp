@@ -1,0 +1,24 @@
+address	body	offset	status	target	symbol	landed
+00d34b30	007044d0	0x28	binding	00bfe9bc	??3@YAXPAX@Z	
+00d34b30	00704580	0x2e	binding	00bfe9bc	??3@YAXPAX@Z	
+00d34b30	004aa840	0x5	binding	01238c8c	??_7CScriptThing@@6B@	
+00d34b30	004aa840	0x25	binding	00bfe9bc	??3@YAXPAX@Z	
+00d34b30	004aa840	0x3e	binding	0099a2e0	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+00d34b30	004371f0	0x4	binding	0099a2e0	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+00d34b30	004371f0	0x11	binding	00bfe9bc	??3@YAXPAX@Z	
+00d34b30	004ab170	0x5	binding	01238c8c	??_7CScriptThing@@6B@	
+00d34b30	004ab170	0x25	binding	00bfe9bc	??3@YAXPAX@Z	
+00d34b30	004ab170	0x3d	binding	0099a2e0	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+00d34b30	004ab170	0x4a	binding	00bfe9bc	??3@YAXPAX@Z	
+00d34b30	008ab980	0x2f	binding	00bfe9bc	??3@YAXPAX@Z	
+00d34b30	004abe90	0x8	binding	01238c8c	??_7CScriptThing@@6B@	
+00d34b30	00d34b30	0x42	binding	01238c8c	??_7CScriptThing@@6B@	
+00d34b30	00d34b30	0x99	binding	004abe90	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00d34b30	00d34b30	0xea	binding	00704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	
+00d34b30	00d34b30	0x10b	binding	00704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	
+00d34b30	00d34b30	0x11b	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00d34b30	00d34b30	0x137	replacement	00d34d10	??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z	?UninitFillN_CElement12_004abe90_00d34d10@@YIPAUCElement12_004abe90@@PAU1@KABU1@@Z
+00d34b30	00d34b30	0x166	binding	004abe90	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00d34b30	00d34b30	0x19d	binding	00704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	
+00d34b30	00d34b30	0x1ad	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00d34b30	00d34b30	0x1d5	binding	008ad5f0	?_M_insert_overflow@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXPAVCScriptThing@@ABV3@ABU__false_type@2@I_N@Z	

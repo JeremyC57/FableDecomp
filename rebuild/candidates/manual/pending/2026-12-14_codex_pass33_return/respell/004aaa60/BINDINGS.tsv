@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetPThing@@YIHPAVCScriptThing@@@Z	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ	004aaa60	004aaa60

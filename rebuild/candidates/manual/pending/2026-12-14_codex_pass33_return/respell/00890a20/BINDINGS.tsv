@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?AttachOpinionSource@COpinionReactionManager_Retail@@QAE_NPAUCThing_Retail@@ABVCCharString@@PAPAUCTCOpinionSource_Retail@@@Z	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	00700780	00890a20

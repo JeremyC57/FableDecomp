@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c26390	?Release@CStreamBuffer@@QAEXPAUCPanel@@@Z	?Release@CStreamBuffer@@QAEXPAUCSoundEventManager@@@Z	self
+00c1ea40	?Release@CSoundSample@@QAEXXZ	?Release@CSample@@QAEXXZ	operand

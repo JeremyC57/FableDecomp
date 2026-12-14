@@ -1,0 +1,8 @@
+address	length	fields	selection	sha256	symbol
+00643970	18	0	2	f0d0d9e3841cc81b18ae09b38356f5adf688c12baf5debb4092f754cda3d0334	?GetTRPos@C2DBoxF@@QBE?AVC2DVector@@XZ
+0041a7e0	39	0	2	45aee11b1ea662ed6667d3dd9e8c506f9ce34f76c7894f4c0503e49e20edf657	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z
+004371a0	34	0	2	1733eb3ed9739e40e395b02429a3f0a8e6539fd5420fa22a78d7c22bf9ff7da4	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z
+0041beb0	171	0	2	dc232c53d92c5c1c6fdca280ef4a1d96be6e91252593d6d93013cc4dc25c3f4a	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z
+00643be2	13	0	2	92cc717a84d19f7508f1de0c75496e80c5aa2e6b60cb45a7a90a27250efe16bb	?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+00493ac2	153	1	2	77801083ba31075a3b26c669b362f1f03232a4322640f2cfa57e62c89f218e2d	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+00651273	1681	47	1	072d4f55d4c65015becb601fce4dc7db75e2ba3fb070217744220e0045ec83c1	?DrawAt@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?IsTurncoated@CTCTurncoat_Retail@@QAE_NXZ	?IsTurncoated@CTCTurncoat@@QBE_NXZ	007c7890	008a19b0
+RESPELL	?IsThingTurncoated@CGameScriptInterface@@QBE_NABVCScriptThing@@@Z	?IsThingTurncoated@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a19b0	008a19b0

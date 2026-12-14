@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	004477c0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@00ABU__false_type@0@@Z

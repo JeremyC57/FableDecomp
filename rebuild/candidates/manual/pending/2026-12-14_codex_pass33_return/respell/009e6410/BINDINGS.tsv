@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CopyBackward_PairCharStringSymbolInfo_009e6410@@YIPAUPairCharStringSymbolInfo@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy_backward@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	009e6410	009e6410

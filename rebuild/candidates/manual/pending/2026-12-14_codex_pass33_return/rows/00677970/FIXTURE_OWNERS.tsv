@@ -1,0 +1,15 @@
+symbol	landed_source_or_registry	selection
+??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z	006fed30	2
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	2
+??1CCharString@@QAE@XZ	0099eae0	2
+??H@YI?AVCCharString@@PBDABV0@@Z	0099f690	2
+?SkipWhitespace@CStringParser@@QAEJXZ	009b9c60	2
+?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	009b9e00	2
+?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	009ba790	2
+?ReadAsStringUntilString@CStringParser@@QAE?AVCCharString@@ABV2@@Z	009ba330	2
+?PeekNextItemType@CStringParser@@QAE?AW4EParsedItemType@@XZ	009ba900	2
+?ReadAsFloat@CStringParser@@QAEMXZ	009ba650	2
+?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ	009ba6f0	2
+?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z	009e5170	2
+?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z	009baa90	2
+?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	009e2590	2

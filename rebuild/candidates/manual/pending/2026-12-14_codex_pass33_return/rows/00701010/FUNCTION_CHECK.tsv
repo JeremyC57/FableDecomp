@@ -1,0 +1,70 @@
+symbol	target	comparison	bytes	fields	different
+??0__true_type@std@@QAE@XZ		NO_OWNER			
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	0041c780	REBOUND	11	0	0
+?_M_incr@_List_iterator_base@std@@QAEXXZ	0041c7a0	REBOUND	7	0	0
+??9_List_iterator_base@std@@QBE_NABU01@@Z	0041c7c0	REBOUND	22	0	0
+?__stl_throw_out_of_range@std@@YAXPBD@Z		NO_OWNER			
+?GetType@CClass@@QBEKXZ		NO_OWNER			
+?AddRef@CIVCountedPointeeBase@@QBEXXZ		NO_OWNER			
+?GetFactionManager@CWorld@@QAEAAVCFactionManager@@XZ		NO_OWNER			
+?Get@CMainGameComponent@@SIPAV1@XZ		NO_OWNER			
+?PeekWorld@CMainGameComponent@@QBEABVCWorld@@XZ		NO_OWNER			
+?GetWorld@CMainGameComponent@@QAEAAVCWorld@@XZ		NO_OWNER			
+?GetParentThing@CTCBase@@QBEABVCThing@@XZ		NO_OWNER			
+?GetForcedAttitude@CTCCreatureOpinionOfHero@@QBE?AW4EOpinionAttitudeType@@XZ		NO_OWNER			
+?GetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QBEJXZ		NO_OWNER			
+?StatGetInterfaceType@CTCCreatureOpinionOfHero@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?PeekRestrictToFactionIsReversed@CTCOpinionSource@@QBE_NXZ		NO_OWNER			
+?PeekReactionFlags@CTCOpinionSource@@QBEPB_NXZ		NO_OWNER			
+?IsReactNonstop@CTCOpinionSource@@QBE_NXZ		NO_OWNER			
+?StatGetInterfaceType@CTCWife@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z	00681500	REBOUND	44	2	0
+?StatGetInterfaceType@CTCEnemy@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?GetString@CDefString@@QBE?AVCCharString@@XZ	00415d70	REBOUND	25	2	0
+??0?$CDefPointer@$$CBVCFactionDef@@@@QAE@ABV0@@Z		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCFactionDef@@@@QBEPBVCFactionDef@@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCFactionDef@@@@QBEPBVCFactionDef@@XZ		NO_OWNER			
+??D?$_List_iterator@PAVCReactionMatch@@U?$_Const_traits@PAVCReactionMatch@@@std@@@std@@QBEABQAVCReactionMatch@@XZ		NO_OWNER			
+??E?$_List_iterator@PAVCReactionMatch@@U?$_Const_traits@PAVCReactionMatch@@@std@@@std@@QAEAAU01@XZ		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?begin@?$vector@_NV?$allocator@_N@std@@@std@@QBEPB_NXZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCFactionDef@@@@QAEXXZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCOpinionReactionManagerDef@@@@QBEPBVCOpinionReactionManagerDef@@XZ		NO_OWNER			
+??0?$_List_iterator@PAVCReactionMatch@@U?$_Const_traits@PAVCReactionMatch@@@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+??1?$allocator@M@std@@QAE@XZ		NO_OWNER			
+?deallocate@?$allocator@M@std@@QAEXPAMI@Z		NO_OWNER			
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z		NO_OWNER			
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z		NO_OWNER			
+??$GFDebugPDynamicCast@PBVCThing@@PBVCThingAICreature@@@@YIPBVCThingAICreature@@PBVCThing@@PBV0@@Z		NO_OWNER			
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ		NO_OWNER			
+??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z		NO_OWNER			
+??BCDefString@@QBE?AVCCharString@@XZ	00415dd0	REBOUND	25	2	0
+??A?$vector@_NV?$allocator@_N@std@@@std@@QBEAB_NI@Z		NO_OWNER			
+??1?$CDefPointer@$$CBVCFactionDef@@@@QAE@XZ		NO_OWNER			
+?begin@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QBE?AU?$_List_iterator@PAVCReactionMatch@@U?$_Const_traits@PAVCReactionMatch@@@std@@@2@XZ		NO_OWNER			
+?end@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QBE?AU?$_List_iterator@PAVCReactionMatch@@U?$_Const_traits@PAVCReactionMatch@@@std@@@2@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCOpinionReactionManagerDef@@@@QBEPBVCOpinionReactionManagerDef@@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ		NO_OWNER			
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z		NO_OWNER			
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z		NO_OWNER			
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	REBOUND	60	0	0
+??$__destroy@PAMM@std@@YAXPAM00@Z		NO_OWNER			
+?IsAttitudeEnabled@CTCCreatureOpinionOfHero@@QBE_NW4EOpinionAttitudeType@@@Z		NO_OWNER			
+?IsReactionEnabled@CTCCreatureOpinionOfHero@@QBE_NW4EOpinionReactionType@@@Z		NO_OWNER			
+?PeekRestrictToFactionAndAllies@CTCOpinionSource@@QBE?AV?$CDefPointer@$$CBVCFactionDef@@@@XZ		NO_OWNER			
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z		NO_OWNER			
+??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ		NO_OWNER			
+??$_Destroy@PAM@std@@YAXPAM0@Z		NO_OWNER			
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	REBOUND	63	3	0
+??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ	0041971e	REBOUND	14	1	0
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	REBOUND	58	3	0
+??1?$CArray@M@@QAE@XZ		NO_OWNER			
+??$PeekTC@$$CBVCTCEnemy@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCEnemy@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCCreatureOpinionOfHero@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCWife@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCWife@@@Z		NO_OWNER			
+??1COpinionSet@@QAE@XZ		NO_OWNER			
+??$PeekTC@$$CBVCTCEnemy@@@CThing@@QBE_NPAPBVCTCEnemy@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@QBE_NPAPBVCTCCreatureOpinionOfHero@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCWife@@@CThing@@QBE_NPAPBVCTCWife@@@Z		NO_OWNER			
+?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	00701010	REBOUND	1405	23	0

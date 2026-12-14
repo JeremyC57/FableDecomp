@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?ClearOpinionSource@COpinionReactionManager@@QAEXPAVCThing@@_N@Z	?ClearOpinionSource@COpinionReactionManager@@QAEXAAVCThing@@_N@Z	007008c0	00784260
+REPLACE	?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c5920	00784260
+REPLACE	?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	00700780	00784260

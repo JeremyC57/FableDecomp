@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Add@C@@QAEXPAX@Z	?SetMaximumMemory@CResourceList@@QAEXK@Z	009fc520	009fc520
+RESPELL	?Helper@C@@QAEXPAX@Z	?ShrinkResources@CResourceList@@QAEXK@Z	009fc210	009fc520

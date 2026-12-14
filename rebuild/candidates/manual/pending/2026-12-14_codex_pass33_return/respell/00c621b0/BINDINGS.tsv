@@ -1,0 +1,6 @@
+kind	field	before_symbol	after_symbol
+self	00c621b0	?Update@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z	?Update@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z
+operand	00c621f7	??0CMessageListOwner_00c203a0@@QAE@XZ	??0CSoundPlayParameterOverride@@QAE@XZ
+operand	00c6221c	??0SEventRecord@@QAE@XZ	??0CSoundPosition@@QAE@XZ
+operand	00c6225f	?SetFilter_00c20440@CPKVoiceParams@@QAEXJ@Z	?SetLoopCount@CSoundPlayParameterOverride@@QAEXH@Z
+operand	00c6226f	?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z

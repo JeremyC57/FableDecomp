@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?SetData@T@@QAEXPAUObj@@@Z	?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z	004193e8	004193e8

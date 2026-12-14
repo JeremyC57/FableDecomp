@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00710310	?merge@@YIPAUCAnimSetIterator@@PAU1@0000VCAnimSetItPriorityLessThan@@@Z	??$merge@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@PAU12@PAU12@VCAnimSetItPriorityLessThan@@@std@@YIPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@PAU10@0000VCAnimSetItPriorityLessThan@@@Z

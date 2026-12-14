@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CGameScriptInterface_CameraShake@@YIXPBVCGameScriptInterface@@MM@Z	?CameraShake@CGameScriptInterface@@UBEXMM@Z	0088ece0	0088ece0
+RESPELL	?SetEarthquakeAt@CCamObj@@QAEXPAVC3DVector@@MM_N@Z	?SetEarthquakeAt@CGameCameraManager@@QAEXABVC3DVector@@MM_N@Z	00699560	0088ece0

@@ -1,0 +1,12 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetGenericObject@CEngineTreeFilerBase@@IAEPAXK@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?SetGenericObject@CEngineTreeFilerBase@@IAEXKPAX@Z
+EQ	EQ	00bc9b30	a,b,c	pickany	66	66	y	y	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?GetKey@CEngineVertexBufferPool@@QAEXPAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?AddNewResource@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@IAEXPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAK@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetEntry@?$CEngineTreeFiler@VCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@@QAEPAVCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@K@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?SetEntry@?$CEngineTreeFiler@VCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@@QAEXKPAVCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	115	-	n	n	?FindID@CEngineTreeFilerBase@@QAEKPAK@Z
+NOADDR	NOADDR	-	-	pickany	125	-	n	n	?AddKey@CEngineTreeFilerBase@@QAEKPAK@Z
+NOADDR	NOADDR	-	-	pickany	247	-	n	n	?GetResource@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@IAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAK@Z

@@ -1,0 +1,26 @@
+symbol	target	comparison	bytes	fields	different
+??0C2DVector@@QAE@MM@Z		NO_OWNER			
+??0C2DVector@@QAE@ABV0@@Z		NO_OWNER			
+??HC2DVector@@QBE?AV0@ABV0@@Z		NO_OWNER			
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ		NO_OWNER			
+??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z		NO_OWNER			
+??0C2DBoxF@@QAE@ABV0@@Z		NO_OWNER			
+?GetTRPos@C2DBoxF@@QBE?AVC2DVector@@XZ		NO_OWNER			
+??0C2DExtentsF@@QAE@MM@Z		NO_OWNER			
+??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	0041a7e0	REBOUND	39	0	0
+??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	004371a0	REBOUND	34	0	0
+??0CRGBColour@@QAE@EEEE@Z		NO_OWNER			
+?Initialise@CRGBColour@@QAEXEEEE@Z		NO_OWNER			
+??0CRGBColour@@QAE@ABV0@@Z		NO_OWNER			
+??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z	0041beb0	REBOUND	171	0	0
+?ScaleAlpha@CPlayerGui@@QBEEE@Z		NO_OWNER			
+?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z		NO_OWNER			
+?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	00643be2	REBOUND	13	0	0
+??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z	00493ac2	REBOUND	153	1	0
+??D?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEAAVCDrawQuestInfo@NPlayerGui@@XZ		NO_OWNER			
+?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ		NO_OWNER			
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ		NO_OWNER			
+?GetQuestInfo@CPlayerGui@@QAEAAVCDrawQuestInfo@NPlayerGui@@XZ		NO_OWNER			
+??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z		NO_OWNER			
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ		NO_OWNER			
+?DrawAt@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	00651273	REBOUND	1681	47	0

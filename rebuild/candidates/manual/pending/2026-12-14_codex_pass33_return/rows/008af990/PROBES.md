@@ -1,0 +1,16 @@
+# CombatDialogueManager::GetBestSpeechForCreature
+
+The pass 33 hold was test_port. The test now instantiates the ordinary const tree lookup in the shared headers. No sibling includes or linker aliases remain. The optimized object passed 65,536 cases standalone and in each link order with the five replacement owners and the actual filter callback 006af1c0. The overlapping fixture functions are selectable. See FIXTURE_OWNERS.tsv. The production object defines just one strong function and emits no vftables.
+
+## Identity and ownership
+
+Ego_r 008ee430, FableWin 02a47890 and caller 006eb390 agree on the subject. REBOUND.tsv and OPERANDS.tsv cover all 688 bytes, 25 tracked relocations and the additional float at +0x220. The literal at 012786a8 also occurs in 008e52f0. Apply that shared correction once. The old list destructor produced 62 bytes, then 25 after separating clear. Expanding the empty derived destructor while leaving the base destructor and clear out of line binds both cleanup sites directly to the existing 23-byte _List_base at 00493bdd, as in 00492973. This avoids introducing a derived alias. The uncalled five-byte list wrapper has no binding. All 23 mapped copies match. The unreferenced 0041c7b0 and 0041c830 STLport copies already have corresponding tree bindings. Only debug records refer to them. No caller or registry changes are requested there.
+
+## Apply the seven replacements together
+
+* Ego_r 0049cb32 and FableWin 01a75e1b agree with 00492973 on the const FindAllMessages overload at 00493eab. The old declaration lost const qualification. The filter at 006af1c0 takes CMessageEvent by const reference. The output is a list of pointers to const messages.
+* That overload appends to the sentinel, retaining event order. Its 00493d16 callee is push_back. It invokes insert at 00493c7d, which obtains its node at 00493a40. This replaces the old push-front wrapper, free function and integer-node placeholder with the corresponding STLport operations. The four address helpers are anonymous and each refers only to its own specialization. The five raw replacements, including the iterator below, remain selectable.
+* The debug builds identify the const attacker-map iterator and pre-increment returning a reference. The unsigned 64-bit key and CThingCreatureBase pointer agree with the 008bf800 caller. The 62-byte 006ef790 and the 44-byte shared increment both match.
+* The existing callers 0089af30 and 006e97f0 keep their own names. Only the call operands at +0x36 and +0xcf change spelling. FableWin 024187c0 and Ego_r confirm the const defender overload. Its complete body is 360 bytes. Its test uses the declared string table and instantiates the shared map search. Both orders with 006f0250 passed all 1,296 cases. The cutscene caller passed 8,192 lists twice in each build. The four message units passed 8,192 cases each and the successor fixture checked 8,128 cases.
+
+NAME_CHANGES.tsv lists each change. Each replacement carries BEFORE_AFTER_PRIMARY.tsv, BEFORE_AFTER_FIELDS.tsv and BINDINGS.tsv. FAMILY.tsv and FAMILY_FIELDS.tsv cover 34 bodies and 47 fields. LINK_SELECTIONS.tsv checks 105 linked code selections across 20 runs, including both orders on all six consumers. The unmodified checker still sees the old iterator name until these replacements land.

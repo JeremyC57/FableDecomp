@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?_Cons_val_pair_EHeroMorphType_CEntry_v2@@YIXPAX@Z	?SetPredicate@CScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	00cb7920	00cb7920
+RESPELL	?_Cons_val_tail_00f35a10@@YIXPAX@Z	?SetPredicate@CSpawnedFuncBase@@QAEXABVCPredicateBase@NScript@@@Z	00f35a10	00cb7920

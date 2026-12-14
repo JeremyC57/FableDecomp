@@ -1,0 +1,8 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x88	00bc9b30	TREE	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	20	0x0
+0xc6	00bf3030	TREE	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z		20	0x0
+0xe0	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0x104	00ac20c0	OWNER_REVIEW	?IsBusy@CVertexBufferBase@@QBE_NXZ	?Run@T@@QAEXXZ	20	0x0
+0x120	00ac20d0	TREE	?Sizeof@CVertexBufferBase@@QBEKXZ	?Sizeof@CVertexBufferBase@@QBEKXZ	20	0x0
+0x159	00bf3380	OWNER_REVIEW	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAUCEngineDynamic3DResource@@PAKHJJKH@Z	20	0x0
+0x17b	00ac20d0	TREE	?Sizeof@CVertexBufferBase@@QBEKXZ	?Sizeof@CVertexBufferBase@@QBEKXZ	20	0x0

@@ -1,0 +1,10 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@NRemap006a23e0@@QAEXXZ	?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXXZ	006a23e0	00705d40
+RESPELL	?GetAllCarriedThings@CTCCarrying@NRemap006a23e0@@QAEXAAUObjects@2@@Z	?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	006a2220	006a23e0
+RESPELL	??0CBaseIntelligentPointer@NRemap006a23e0@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	006a23e0
+RESPELL	??_7Ptr@NRemap006a23e0@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	006a23e0
+RESPELL	?SetPItem@CBaseIntelligentPointer@NRemap006a23e0@@QAEXPAUObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	006a23e0
+RESPELL	?GetPItem@CBaseIntelligentPointer@NRemap006a23e0@@QBEPAUObject@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	006a23e0
+RESPELL	??$_M_insert_overflow@U__false_type@NRemap006a23e0@@@vector@NRemap006a23e0@@QAEXPAUEntry@1@ABU21@ABU__false_type@1@HH@Z	?_M_insert_overflow@?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEXPAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@ABU345@ABU__false_type@2@I_N@Z	006a3950	006a23e0
+RESPELL	??1CBaseIntelligentPointer@NRemap006a23e0@@UAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	006a23e0
+RESPELL	?SetBypassScreenFilter@CEnvironmentSpellEffectInterfaceMethods@NRemap006a23e0@@QAEXAAUvector@2@H@Z	?ScreenFilterSetFlags@CEnvironmentSpellEffectInterpolator@@QAEXABV?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAX@Z	006b83e0	006a23e0

@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c219f0	?ProcessEvent@CInputEventProcessor_00c219f0@@QAEJPAVCInputEvent@@@Z	?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z	self
+00c208e0	?BeginEvent@CInputEventProcessor_00c219f0@@QAEXPAVCInputEvent@@@Z	?StopWaitingForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	operand
+00c21780	?HandleEvent@CInputEventProcessor_00c219f0@@QAEXPAVCInputEvent@@@Z	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	operand

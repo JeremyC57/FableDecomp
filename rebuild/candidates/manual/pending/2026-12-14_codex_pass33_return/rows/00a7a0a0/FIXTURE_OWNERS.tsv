@@ -1,0 +1,13 @@
+symbol	landed_source_or_registry	selection
+?GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z	00a770b0	2
+??_GCNavRegion@@QAEPAXI@Z	00a833b0	2
+?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ	00a80a20	2
+??_GCANavQuadTreeNode@@UAEPAXI@Z	00a19c00	2
+??_GCANavQuadTreeNode@@UAEPAXI@Z	00a7d990	2
+?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	00a19b50	2
+?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	00a19b60	2
+?IsNeighbourOf@CANavQuadTreeNode@@UBE_NPBV1@@Z	00a19b70	2
+?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ	00a19b80	2
+?GetPreferabilityCost@CANavQuadTreeNode@@UBEEXZ	00a19b90	2
+?IsSwitchable@CANavQuadTreeNode@@UBE_NXZ	00a19ba0	2
+?IsSwitchableOn@CANavQuadTreeNode@@UBE_N_K@Z	00a19bb0	2

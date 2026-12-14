@@ -1,0 +1,16 @@
+symbol	landed_source_or_registry	selection
+??1CCharString@@QAE@XZ	0099eae0	2
+?UnassignString@CCharString@@IAEXXZ	0099e9b0	2
+??1CCharStringData@@QAE@XZ	009a0430	2
+??0CCharString@@QAE@ABV0@@Z	0099ec30	2
+??0?$CBasicString@D@@QAE@PBD@Z	009a0590	2
+?SetString@?$CBasicString@D@@IAEXPBDK@Z	009a0300	2
+?Append@?$CBasicString@D@@QAEXPBDK@Z	009a04e0	2
+?ExtendData@?$CBasicString@D@@IAEXK@Z	009a01c0	2
+?GFIntToCharString@@YI?AVCCharString@@J@Z	0099f830	2
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	2
+?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z	0099ea60	2
+??1?$CBasicString@D@@QAE@XZ	009a0190	2
+??0?$CBasicString@D@@QAE@PBDK@Z	009a05e0	2
+??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z	00512630	2
+??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z	0050fa40	2

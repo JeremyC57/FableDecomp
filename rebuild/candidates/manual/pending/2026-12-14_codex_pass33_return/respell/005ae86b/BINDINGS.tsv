@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?OpenInventoryPC@CTCInventoryTrade@@QAEXXZ	?OpenInventoryPC@CTCInventoryTrade@@UAEXXZ	005ae86b	005ae86b
+RESPELL	?PrepareScreen@CTCInventoryTrade@@QAEXXZ	?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ	005bc6ed	005ae86b
+RESPELL	?push_back@CComponentVector@@QAEXABQAVCComponent@NUISystem@@@Z	?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z	00486024	005ae86b

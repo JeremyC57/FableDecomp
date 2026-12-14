@@ -1,0 +1,9 @@
+# Node allocator destructor
+
+The assignment reports a test that did not compile and a hard-coded address. The current header supplies the libpk node allocator type and both virtual members. The 32-byte destructor produces its own table pointer and two delete[] references. The tree constructor supplies 20-byte node evidence. See rows/00c22a00/PROBES.md and the two NODE_SLOTS entries per order with respell/00c22520.
+
+SOURCES.tsv lists the eleven addresses checked against the merged headers. Use EDIT_SCOPE.tsv only for these callers. CATALOG.tsv lists eight display corrections. These are private library descriptions, with no PDB claim. Use the associated DESCRIPTIVE.tsv and the consolidated registry. Keep the PKC naming separate from the engine memory pool. The three reachable handler records are compiler-generated under /EHsc. EXCEPTIONS.tsv records the pushed retail handler and linked selection in each order.
+
+The independent replay here checks ten production bodies and 95 operands per order. In each, 00c22520 has seven distinct calls to 00c22a00, including the six adjacent node allocators. The table at 012b3820 is supplied once by the destructor and once by the constructor. In both orders the 00c22920 and 00c23dd0 overrides win and Take uses the 12-byte 00c23df0 ring method. No engine route or scene change method owns these slots.
+
+Use order0 and order1 in respell/00c287e0 for the wider 205-body test. That test uses a service at 00c23ba0 to observe the unrelated event allocator lifetime. The standalone 00c23ba0 test independently passes 257 sizes. It is excluded from the ten physical bodies above. The fixture-first pool1 control replaces 24 other weak methods. The broader pool initializer and host service limits are documented in movie63-closure.md. This decision applies only to the assigned node allocator.

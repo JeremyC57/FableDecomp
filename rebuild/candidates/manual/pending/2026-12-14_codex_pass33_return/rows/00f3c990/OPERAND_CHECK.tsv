@@ -1,0 +1,17 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0xa	0139c8a8	TREE	___security_cookie		6	0x0
+0x55	00bfeae6	TREE	_memmove		20	0x0
+0x81	00bfeae6	TREE	_memmove		20	0x0
+0xa6	00451583	TREE	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z		20	0x0
+0xbf	00451583	TREE	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z		20	0x0
+0xdb	00512630	TREE	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z	20	0x0
+0x417	00bfea0e	TREE	_malloc		20	0x0
+0x437	00bfeae6	TREE	_memmove		20	0x0
+0x454	00bfea14	TREE	_free		20	0x0
+0x4bc	00bfea0e	TREE	_malloc		20	0x0
+0x4dc	00bfeae6	TREE	_memmove		20	0x0
+0x4ff	00bfea14	TREE	_free		20	0x0
+0x580	00bfea14	TREE	_free		20	0x0
+0x58d	00bfea14	TREE	_free		20	0x0
+0x59e	00bfea14	TREE	_free		20	0x0
+0x5aa	00bfe9f9	TREE	@__security_check_cookie@4		20	0x0

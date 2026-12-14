@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??$remove_copy_if@PAU?$pair@U?$CIntelligentPointer@VCThing@N0080df90@@@N0080df90@@J@N0080df90@@PAU12@UCIsFirstElementEqualTo@2@@N0080df90@@YIPAU?$pair@U?$CIntelligentPointer@VCThing@N0080df90@@@N0080df90@@J@0@PAU10@00UCIsFirstElementEqualTo@0@@Z	??$remove_copy_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@PAU12@VCIsFirstElementEqualTo@?A0xb469276e@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@00VCIsFirstElementEqualTo@?A0xb469276e@@@Z	0080df90	0080e2f0
+RESPELL	?GetPItem@CBaseIntelligentPointer@N0080df90@@QBEPAVCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	0080df90
+RESPELL	?SetPItem@CBaseIntelligentPointer@N0080df90@@QAEXPAVCBaseObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	0080df90
+RESPELL	??1CBaseIntelligentPointer@N0080df90@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	0080df90

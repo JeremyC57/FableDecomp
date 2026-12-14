@@ -1,0 +1,3 @@
+kind	field	target	old_symbol	new_symbol
+self	00c6ac90	00c6ac90	?MixBlockRamped@CSoundMixer@@QAEXPBFFF@Z	?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z
+operand	00c6acac	00c6aae0	?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z

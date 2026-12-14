@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?SetToKillOnLevelUnload@CScriptThing@@QAEXH@Z	?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z	004ab0c0	004ab0c0

@@ -1,0 +1,156 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x19	00a23e40	TREE	?IsLoaded@C3DMeshInfo@@QBE_NXZ		20	0x0
+0x2b	00a256f0	TREE	?BeginLoading@C3DMeshInfo@@QBEXK_N0@Z	?BeginLoading@C3DMeshInfo@@QBEXK_N0@Z	20	0x0
+0x6e	00a256f0	TREE	?BeginLoading@C3DMeshInfo@@QBEXK_N0@Z	?BeginLoading@C3DMeshInfo@@QBEXK_N0@Z	20	0x0
+0x87	01436e80	TREE	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A		6	0x0
+0xae	00a25e70	OWNER_REVIEW	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z	?GetMesh@C3DMeshInfo@@QBE_NAAUCMeshPointer@@KK@Z	20	0x0
+0xbe	00a36ec0	TREE	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ		20	0x0
+0xd0	01436e88	TREE	?g_pLocalDetailGenerator@@3PAVCEngineLocalDetailGenerator@@A		6	0x0
+0xdd	01436e9c	TREE	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A		6	0x0
+0x103	01436e9c	TREE	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A		6	0x0
+0x108	00b46c80	TREE	?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ		20	0x0
+0x12f	01436e4c	TREE	?g_pEngineBillboardGenerator@@3PAVCEngineBillboardGenerator@@A		6	0x0
+0x135	00b8b780	BRANCH_REVIEW	?RenderBillboard@CEngineBillboardGenerator@@QAEXPBVC3DMesh2@@PAVCEngineBillboard@@MMJ@Z		20	0x0
+0x14a	00a36ec0	TREE	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ		20	0x0
+0x14f	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x390
+0x15f	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x0
+0x164	00987fe0	TREE	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ		20	0x0
+0x169	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x391
+0x179	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x0
+0x17e	00988110	OWNER_REVIEW	?EnablePixelShaders@CShaderRenderManager@@QAEXXZ	?EnablePixelShaders@CShaderRenderManagerPixelShaderView@@QAEXXZ	20	0x0
+0x184	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x8
+0x192	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x0
+0x197	0098b5e0	TREE	?SetVertexShaderConstantLayout@CShaderRenderManager@@QAEXJ@Z		20	0x0
+0x19c	013cb508	TREE	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A		6	0x0
+0x1cb	01436e9c	TREE	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A		6	0x0
+0x1f1	01436e9c	TREE	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A		6	0x0
+0x1f6	00b46c80	TREE	?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ		20	0x0
+0x200	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0x20b	00988020	TREE	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z		20	0x0
+0x211	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0x21a	00988140	TREE	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z		20	0x0
+0x233	01436ea0	TREE	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A		6	0x0
+0x2c8	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x2d9	01238798	LITERAL	__real@bf000000		6	0x0
+0x2e3	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x352	0122dedc	LITERAL	__real@00000000		6	0x0
+0x360	0122dedc	LITERAL	__real@00000000		6	0x0
+0x36e	0122dedc	LITERAL	__real@00000000		6	0x0
+0x37a	0122dedc	LITERAL	__real@00000000		6	0x0
+0x388	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x392	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x3a6	0122dedc	LITERAL	__real@00000000		6	0x0
+0x3c1	0122dedc	LITERAL	__real@00000000		6	0x0
+0x3f4	013ce558	TREE	?GFastOneOverSqrtTable@@3PAKA		6	0x0
+0x422	0122ded4	LITERAL	__real@40400000		6	0x0
+0x42c	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x448	0122dedc	LITERAL	__real@00000000		6	0x0
+0x454	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x460	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x4e1	0122dedc	LITERAL	__real@00000000		6	0x0
+0x4eb	0122dedc	LITERAL	__real@00000000		6	0x0
+0x4f5	0122dedc	LITERAL	__real@00000000		6	0x0
+0x50b	0122dedc	LITERAL	__real@00000000		6	0x0
+0x519	0122dedc	LITERAL	__real@00000000		6	0x0
+0x527	0122dedc	LITERAL	__real@00000000		6	0x0
+0x577	0122dedc	LITERAL	__real@00000000		6	0x0
+0x655	00bfeb40	TREE	__CIpow		20	0x0
+0x678	00bfeb40	TREE	__CIpow		20	0x0
+0x684	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x6c4	0122dedc	LITERAL	__real@00000000		6	0x0
+0x835	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x841	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x84b	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x871	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x87d	0122dedc	LITERAL	__real@00000000		6	0x0
+0x8a0	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x8cc	00baa460	OWNER_REVIEW	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite_Methods@@QBE?AVCEngineFadeDistance@@XZ	20	0x0
+0x8d5	012a52c0	LITERAL	__real@3da2f983		6	0x0
+0x8dc	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0x8e5	0124f2b8	LITERAL	__real@401921fb60000000		6	0x0
+0x8f4	01230a5c	LITERAL	__real@3c23d70a		6	0x0
+0x905	00989a60	TREE	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z		20	0x0
+0x90a	01436ea0	TREE	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A		6	0x0
+0x92b	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0x933	00989b00	TREE	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z		20	0x0
+0x947	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x95c	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0x963	00989b00	TREE	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z		20	0x0
+0x969	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x976	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0x9a7	00989a60	TREE	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z		20	0x0
+0x9b1	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0x9e4	00989a60	TREE	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z		20	0x0
+0x9fb	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0xa22	00989a60	TREE	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z		20	0x0
+0xa28	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0xa39	00989a60	TREE	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z		20	0x0
+0xa51	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0xa59	0122ded8	LITERAL	__real@3f800000		6	0x0
+0xa73	00989b00	TREE	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z		20	0x0
+0xa79	01436ea0	TREE	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A		6	0x0
+0xa8c	00987f70	TREE	?Set@CPreTransposedBoneMatrix@@QAEXABVCMatrix3x4@@@Z	?Set@CPreTransposedBoneMatrix@@QAEXABVCMatrix3x4@@@Z	20	0x0
+0xa92	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0xaa3	009896d0	TREE	?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKJPAM@Z	?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKJPAM@Z	20	0x0
+0xaa8	01436ea0	TREE	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A		6	0x0
+0xac8	0125b24c	LITERAL	__real@3c800000		6	0x0
+0xace	012a2788	LITERAL	__real@3f90000000000000		6	0x0
+0xae1	0125b24c	LITERAL	__real@3c800000		6	0x0
+0xae7	012a2788	LITERAL	__real@3f90000000000000		6	0x0
+0xaf3	012a41b0	LITERAL	__real@bc800000		6	0x0
+0xb08	0125b24c	LITERAL	__real@3c800000		6	0x0
+0xb15	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0xb1a	00989b00	TREE	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z		20	0x0
+0xb20	01436e80	TREE	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A		6	0x0
+0xb2c	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0xb41	0122ded8	LITERAL	__real@3f800000		6	0x0
+0xb53	0122ded8	LITERAL	__real@3f800000		6	0x0
+0xb67	0122ded8	LITERAL	__real@3f800000		6	0x0
+0xb77	0122dee0	LITERAL	__real@bf800000		6	0x0
+0xb90	00989b00	TREE	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z		20	0x0
+0xb9d	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0xba5	009896d0	TREE	?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKJPAM@Z	?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKJPAM@Z	20	0x0
+0xbab	01436e98	TREE	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A		6	0x0
+0xbc8	01436e18	TREE	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A		6	0x0
+0xc36	01436e18	TREE	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A		6	0x0
+0xca1	01436e18	TREE	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A		6	0x0
+0xca7	01396dd8	TREE	?D3DAlphaFuncModeTable@CRenderStateManager@@0PAKA		6	0x10
+0xd0e	01436e18	TREE	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A		6	0x0
+0xd7b	01436e18	TREE	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A		6	0x0
+0xde9	01436e18	TREE	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A		6	0x0
+0xdef	01396dc8	TREE	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA		6	0x0
+0xe56	01436e18	TREE	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A		6	0x0
+0xe5c	01396dc8	TREE	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA		6	0x0
+0xec3	01436e18	TREE	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A		6	0x0
+0xec9	01396e58	TREE	?D3DTextureFilterModeTable@CRenderStateManager@@0PAKA		6	0x0
+0xf30	01436e18	TREE	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A		6	0x0
+0xf36	01396e58	TREE	?D3DTextureFilterModeTable@CRenderStateManager@@0PAKA		6	0x0
+0xf9e	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0xfe5	0098b930	TREE	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z		20	0x0
+0xff5	00988a20	OWNER_REVIEW	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ	?UpdatePixelShader@CShaderRenderManagerUpdatePixelShaderView@@QAEXXZ	20	0x0
+0x1001	00989bf0	OWNER_REVIEW	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ	20	0x0
+0x100f	00989640	TREE	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	20	0x0
+0x101b	00989760	TREE	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	20	0x0
+0x102a	009897c0	TREE	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	20	0x0
+0x1038	0098a760	OWNER_REVIEW	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ	?UpdateLightGlobals@CShaderRenderManagerUpdateLightGlobalsView@@QAEXXZ	20	0x0
+0x1049	00988290	TREE	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	20	0x0
+0x1055	00988a50	TREE	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	20	0x0
+0x1067	00b905a0	TREE	?PrepareOcclusionTest@CEnginePrimitiveManagerOcclusionBase@@IAEXAAVCEngineInternalPrimitiveOcclusionBase@@W4ERenderPassType@@AAK@Z		20	0x0
+0x1077	01436e5c	TREE	?GPOcclusionManager@NEngineInternal@@3PAVCEngineOcclusionManager@@A		6	0x0
+0x107c	00b8d090	TREE	?StartOcclusionTest@CEngineOcclusionManager@@QAEXXZ		20	0x0
+0x109a	01436e14	TREE	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A		6	0x0
+0x1142	00a058c0	TREE	?RealiseRenderState@CRenderStateManager@@QAEXXZ		20	0x0
+0x1171	01436e5c	TREE	?GPOcclusionManager@NEngineInternal@@3PAVCEngineOcclusionManager@@A		6	0x0
+0x1177	00b8d0a0	TREE	?EndOcclusionTest@CEngineOcclusionManager@@QAEXK@Z		20	0x0
+0x117d	013cb508	TREE	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A		6	0x0
+0x1182	00a05840	OWNER_REVIEW	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ	20	0x0
+0x118f	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x0
+0x1194	0098b5e0	TREE	?SetVertexShaderConstantLayout@CShaderRenderManager@@QAEXJ@Z		20	0x0
+0x11a1	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x390
+0x11aa	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x0
+0x11b1	00987fe0	TREE	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ		20	0x0
+0x11b8	009880e0	TREE	?DisableVertexShaders@CShaderRenderManager@@QAEXXZ		20	0x0
+0x11c5	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x391
+0x11ce	013bc470	TREE	?SingletonInstance@CShaderRenderManager@@0V1@A		6	0x0
+0x11d5	00988110	OWNER_REVIEW	?EnablePixelShaders@CShaderRenderManager@@QAEXXZ	?EnablePixelShaders@CShaderRenderManagerPixelShaderView@@QAEXXZ	20	0x0
+0x11e7	00988190	OWNER_REVIEW	?DisablePixelShaders@CShaderRenderManager@@QAEXXZ	?DisablePixelShaders@CShaderRenderManagerDisablePixelShaderView@@QAEXXZ	20	0x0

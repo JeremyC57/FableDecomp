@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??$__destroy_aux@PAU?$pair@_KV?$list@VC2DLineF@@@std@@@std@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z	??$__destroy_aux@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0ABU__false_type@0@@Z	00a83420	00a85930
+RESPELL	??$__destroy_aux@PAV?$list@VC2DLineF@@@std@@@std@@YIXPAV?$list@VC2DLineF@@@0@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z	00a827d0	00a85930

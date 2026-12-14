@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+self	00988190	00988190	?DisablePixelShaders@CShaderRenderManagerDisablePixelShaderView@@QAEXXZ	?DisablePixelShaders@CShaderRenderManager@@QAEXXZ

@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00711190	?__insertion_sort@@YIXPAUCAnimSetIterator@@0VCAnimSetItPriorityLessThan@@@Z	??$__insertion_sort@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@VCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@0VCAnimSetItPriorityLessThan@@@Z

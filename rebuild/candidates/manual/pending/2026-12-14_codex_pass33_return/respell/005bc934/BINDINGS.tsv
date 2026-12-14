@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?SetAsSelected@CCategory_Retail@@QAEX_N@Z	?SetAsSelected@CCategory@NInventory@@QAEX_N@Z	005bc934	005bc934

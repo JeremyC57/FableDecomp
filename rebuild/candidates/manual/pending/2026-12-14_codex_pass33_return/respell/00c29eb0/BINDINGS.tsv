@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c29eb0	??1CSteeringGroup@@QAE@XZ	??1CSoundEventGroup@@QAE@XZ	self
+012b40a4	??_7CSteeringGroup@@6B@	??_7CSoundEventGroup@@6B@	operand

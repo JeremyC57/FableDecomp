@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	??_GCTCSkeletalMorph@@UAEPAXI@Z	??_GCTCSkeletalMorph@@UAEPAXI@Z	007874c0	007874c0
+RESPELL	??1CCountedPointerSkeletalMorph@@QAE@XZ	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	005ba4f1	007874c0
+RESPELL	??1CSkeletalMorphArray@@QAE@XZ	??1?$vector@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@QAE@XZ	00787340	007874c0

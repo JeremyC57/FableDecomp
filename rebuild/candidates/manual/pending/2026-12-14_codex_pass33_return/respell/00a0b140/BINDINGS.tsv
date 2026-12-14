@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?SetWorldTransform@CRenderManagerCore_Methods@@QAEXABVCMatrix3x4@@@Z	?SetWorldTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z	00a0b140	00b2fc50

@@ -1,0 +1,3 @@
+address	length	fields	selection	sha256	symbol
+00415a10	7	0	2	80e39e00406905ca532801f1aac5fea7480f8ab9fc28b5c6fe1dd372ac2b4174	?fabs@@YAMM@Z
+00856310	600	4	1	49157d997e39e10d3f2864301ba4ff9faa37802abc19e9afa6f5762d6c672dc7	?ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis@?A0x8d4ffb21@@YIXAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABVCThing@@@Z

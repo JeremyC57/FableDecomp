@@ -1,0 +1,17 @@
+owner	offset	target	verification	symbol
+009a23e0	0x11	013c5a80	tree binding	?GFontTextureCache@?A0xb3cd2c18@@3VCTexture@@A
+009a23e0	0x16	009fa450	tree binding	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z
+009a23e0	0x32	013bd808	tree binding	?GFontTextureCacheUpdateMask@?A0xb3cd2c18@@3PAEA
+009a23e0	0x40	013bda24	tree binding	?textureCacheMem@?A0xb3cd2c18@@3PAEA
+009a23e0	0x72	0138e070	tree binding	?GFontTextureBytesPerPixel@?A0xb3cd2c18@@3JA
+009a23e0	0x92	013c5a88	tree binding	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A
+009a23e0	0x98	013c5a88	tree binding	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A
+009a23e0	0xa1	013c5a88	tree binding	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A
+009a23e0	0xfb	013c5a88	tree binding	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A
+009a23e0	0x101	013c5a88	tree binding	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A
+009a23e0	0x10a	013c5a88	tree binding	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A
+009a23e0	0x164	013c5a88	tree binding	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A
+009a23e0	0x1b2	013bd808	tree binding	?GFontTextureCacheUpdateMask@?A0xb3cd2c18@@3PAEA
+009a23e0	0x1d7	013c5a80	tree binding	?GFontTextureCache@?A0xb3cd2c18@@3VCTexture@@A
+009a23e0	0x1dc	009f9de0	tree binding	?Unlock@CTexture@@QAEXK@Z
+009a23e0	0x1e5	013c5a70	tree binding	?GFontTextureCacheUpdateFlag@?A0xb3cd2c18@@3_NA

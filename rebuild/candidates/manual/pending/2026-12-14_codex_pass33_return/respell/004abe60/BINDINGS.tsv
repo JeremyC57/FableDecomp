@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?MsgWhoKilledMe@CScriptThing@@QAEPAV1@PAV1@@Z	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	004abe60	004abe60
+REBIND	?HandleNull@CScriptThing@@QAEXPAV1@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	004abe60

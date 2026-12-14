@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c1eb10	?Op@C@@QAEXXZ	??1CSample@@UAE@XZ	self
+012b3404	?g_vt_c1eb10@@3HA	??_7CSample@@6B@	operand
+00c1ebf0	?M_00c1ebf0@Sub@@QAEXPAX@Z	?Remove@?$CPtrArray@PAUCSample@@@@QAEXPAUCSample@@@Z	operand

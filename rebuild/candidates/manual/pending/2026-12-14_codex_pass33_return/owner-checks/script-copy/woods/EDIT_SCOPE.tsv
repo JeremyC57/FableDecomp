@@ -1,0 +1,4 @@
+action	caller	base	old_symbol	new_symbol
+self	00d874f0	00d874f0		?Main@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+operand	00d874f0	004abe90	??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+operand	00d874f0	004aa840	??1CScriptThingCopy@@UAE@XZ	??1CScriptThing@@UAE@XZ

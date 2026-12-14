@@ -1,0 +1,14 @@
+family	unit	target	caller	bytes	fields	type	old_name	proposed	directory	orders
+00509a20	rows/00509a20/respell/0099ebf0	0099ebf0	00699090	157	0x22,0x58	UNCHANGED_SELF	??0ScopedGuard@@QAE@PBDH@Z	??0CCharString@@QAE@PBDJ@Z	owner-checks/camera-auto	sound0,sound1
+007e0f20	rows/007e0f20/respell/004a96f0	004a96f0	00961e80	177	0x82	UNCHANGED_SELF	??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	owner-checks/troll	linked0,linked1
+007e0f20	rows/007e0f20/respell/00a01b10	00a01b10	006a23e0	311	0x47,0x73	EXISTING_VARIANTS	??0CBaseIntelligentPointer@NRemap006a23e0@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	owner-checks/carrying	carry0,carry1
+00c64420	rows/00c64420	00c64420	00c67ae0	288	0xd4	NO_FROZEN_SELF	?SetPrimaryFXSlotID@CEAXListener@@QAEJU_GUID@@@Z	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	respell/00c67ae0/compatibility/option-s	joint0,joint1
+companion	respell/004df88a	004df88a	00771030	40	0x7	EXISTING_VARIANTS	?DestructMember_004df88a@@YIXPAX@Z	??1?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ	respell/00770e50	linked0,linked1
+companion	respell/00440c40	00440c40	007dd1c0	48	0x7	EXISTING_VARIANTS	?DestructFirstMember_00440c40@@YIXPAX@Z	??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	respell/007dcf90	order0,order1
+companion	respell/0075f2b0	0075f2b0	007dd1c0	48	0xf	NO_FROZEN_SELF	?DestructSecondMember_0075f2b0@@YIXPAX@Z	??1?$CCountedPointer@VCCardinalSpline@@@@QAE@XZ	respell/007dcf90	order0,order1
+companion	respell/00a01b50	00a01b50	00748d80	129	0x23,0x2e,0x43	EXISTING_VARIANTS	?GetPItem@CBaseIntelligentPointer@N00748d80@@QBEPBUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	owner-checks/stealth	caller0,caller1
+companion	respell/00a01b50	00a01b50	00699090	157	0x38,0x6e	EXISTING_VARIANTS	?get@Sub100@@QAEPAUInner@@PAUScopedGuard@@@Z	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	owner-checks/camera-auto	sound0,sound1
+companion	respell/00c645d0	00c645d0	00c67ae0	288	0xe3	NO_FROZEN_SELF	?SetDistanceFactor@CEAXListener@@QAEJM@Z	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	respell/00c67ae0/compatibility/option-s	joint0,joint1
+companion	respell/00c64630	00c64630	00c67ae0	288	0xf0	NO_FROZEN_SELF	?SetAirAbsorptionHF@CEAXListener@@QAEJM@Z	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	respell/00c67ae0/compatibility/option-s	joint0,joint1
+companion	respell/00c646e0	00c646e0	00c67ae0	288	0xff	NO_FROZEN_SELF	?SetHFReference@CEAXListener@@QAEJM@Z	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	respell/00c67ae0/compatibility/option-s	joint0,joint1
+companion	respell/00a01b50	00a01b50	006a23e0	311	0x82	EXISTING_VARIANTS	?GetPItem@CBaseIntelligentPointer@NRemap006a23e0@@QBEPAUObject@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	owner-checks/carrying	carry0,carry1

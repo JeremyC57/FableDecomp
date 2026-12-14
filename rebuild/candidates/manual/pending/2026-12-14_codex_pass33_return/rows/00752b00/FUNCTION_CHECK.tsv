@@ -1,0 +1,15 @@
+symbol	target	comparison	bytes	fields	different
+_fabsf		NO_OWNER			
+?fabs@@YAMM@Z	00415a10	REBOUND	7	0	0
+?GFIsSignedAngleWithinRange@@YI_NMM@Z		NO_OWNER			
+?GFGetSign@@YIJM@Z	00437160	REBOUND	30	1	0
+?SetHeadTurnState@CTCLook@@AAEXJ@Z	007517b0	REBOUND	32	0	0
+?Get@?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ		NO_OWNER			
+?GetHeadTurnRangeXY@CTCLook@@ABEMXZ		NO_OWNER			
+?GetHeadTurnRangeYZUp@CTCLook@@ABEMXZ		NO_OWNER			
+?GetHeadTurnRangeYZDown@CTCLook@@ABEMXZ		NO_OWNER			
+?GetEyesTurnRangeXY@CTCLook@@ABEMXZ		NO_OWNER			
+?GetEyesTurnRangeYZ@CTCLook@@ABEMXZ		NO_OWNER			
+?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z	00751fc0	REBOUND	58	2	0
+?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z	00752b00	REBOUND	757	27	0

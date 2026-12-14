@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00448300	?Move_CountedPointer_00448300@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z

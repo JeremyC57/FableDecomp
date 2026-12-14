@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?OnKill@@YIXPAUS@@@Z	?RemoveFromResourceList@CResource@@QAEXXZ	009fc440	009fc440
+REBIND	?M@P@@QAEXPAUS@@@Z	?RemoveResource@CResourceList@@QAEXAAVCResource@@@Z	009fc020	009fc440

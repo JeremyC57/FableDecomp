@@ -1,0 +1,5 @@
+address	length	fields	selection	sha256	symbol
+00a10b80	450	18	1	343bba0e0d13a5bc2a2b44f4b7ad09003f6bf6b0ccea76a3b7023a5c927e4855	?TokenizeA@WordWrap_String@@QAEHPAPAD@Z
+00a0fe80	737	1	1	23c3e65a0abf039d8c85f348054f15e64a81e13b053ea468fc13544857861c3e	?IsNonBeginningChar@@YA_NG@Z
+00a10170	197	1	1	3d37683aeee032f5a4abf09448c92fd211206b063e5d91aa6241ae6d11619936	?IsNonEndingChar@@YA_NG@Z
+00a10240	105	1	1	fca8915047be7e462adfdc31b1d3fc2634290a5967c3b4c8deac461d6194a336	?IsEastAsianChar@@YA_NG@Z

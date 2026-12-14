@@ -1,0 +1,5 @@
+address	length	fields	selection	sha256	symbol
+00a01b20	46	1	2	02a934c8e7a2f79e6a91551b3c925a50f0065d13aa3b1f77cbaf2b28e7813d9b	?ClearData@CBaseIntelligentPointer@@ABEXXZ
+00a01b50	54	1	2	324b143f28d6d3d34007ca91a1d480f17c3b632ff18c4b2261d6e9cdd6345e7c	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+004cc340	36	2	2	9ba4ba3e8eb3da4398fbfc02fa2846046b8b892851b9046591a8e736fcd4809d	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+00807f20	480	28	2	018d28f710260b9abce7e5453b6d2498f2f4d344186dced33c3c98221971538a	??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCTargetPointIsNotEnemyOfThing@?A0x4b69515f@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCTargetPointIsNotEnemyOfThing@?A0x4b69515f@@ABUrandom_access_iterator_tag@0@@Z

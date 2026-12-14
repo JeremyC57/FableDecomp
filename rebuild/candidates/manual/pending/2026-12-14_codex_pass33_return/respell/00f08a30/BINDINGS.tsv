@@ -1,0 +1,7 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	00f08a30	00f08a30
+RESPELL	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@	01238c8c	00f08a30
+RESPELL	??_7CSpawnedFuncAmbush@@6B@	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@	012f7ebc	00f08a30
+RESPELL	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00f08a30
+RESPELL	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	00f08a30
+RESPELL	?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00f08a30

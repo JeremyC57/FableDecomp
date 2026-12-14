@@ -1,0 +1,3 @@
+address	length	fields	selection	sha256	symbol
+006bb350	51	3	2	982e7c44844492a0197ce6dc41448f5aec9f8c2ec6f3edffb1c9627b8b58afca	?GetTimeFrom24HourClock@CGameTimeManager@@QBEMJ@Z
+006bb4a0	265	14	1	fad213ec9171341f18d051a7d1d676c9b83ad774bfff37902bc4c28fc6b0c5d4	?IsVillageTimeBetween@CGameTimeManager@@QBE_NJJ@Z

@@ -1,0 +1,3 @@
+address	symbol	evidence
+0099b440	??0CWideString@@IAE@ABVCCharString@@@Z	FableWin 02F67CD0 protected CCharString conversion. Caller 0099B6A0 changed in lockstep.
+0099bc50	?SetLength@CWideString@@QAEXJ@Z	FableWin 02F66650, caller 0048DE8A. Real class and long argument.

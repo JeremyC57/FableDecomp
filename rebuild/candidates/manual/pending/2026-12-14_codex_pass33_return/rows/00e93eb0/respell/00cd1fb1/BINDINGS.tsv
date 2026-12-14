@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??ACSmallVector12@@QAEAAUCSmallVector12Element@@K@Z	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z	00cd1fb1	00cd1fb1

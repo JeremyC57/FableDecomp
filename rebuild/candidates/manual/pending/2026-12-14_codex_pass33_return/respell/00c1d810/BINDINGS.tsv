@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?IsFinished@@YIHPAUS@@@Z	?GetReadLength@CStreamedSample@@QAEKXZ	00c1d810	00c1d810
+RESPELL	?isf_count@@YIHPAUS@@@Z	?GetStreamBlockPrefix@CSample@@QAEJXZ	00c1e9c0	00c1d810

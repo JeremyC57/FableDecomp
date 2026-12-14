@@ -1,0 +1,8 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?_Adjust_heap@FableHeap_006a3300@@YIXPAU?$pair@JU?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@@1@JJU21@UCKeyPairCompareLess@1@@Z	??$__adjust_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	006a3300	006a34a0
+RESPELL	?GetPItem@CBaseIntelligentPointer@FableHeap_006a3300@@QBEPAVCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	006a3300
+RESPELL	?SetPItem@CBaseIntelligentPointer@FableHeap_006a3300@@QAEXPAVCBaseObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	006a3300
+RESPELL	??0CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	006a3300
+RESPELL	??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	006a3300
+RESPELL	?_Push_heap@FableHeap_006a3300@@YIXPAU?$pair@JU?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@@1@JJU21@UCKeyPairCompareLess@1@@Z	??$__push_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	006a2e20	006a3300
+RESPELL	??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	006a3300

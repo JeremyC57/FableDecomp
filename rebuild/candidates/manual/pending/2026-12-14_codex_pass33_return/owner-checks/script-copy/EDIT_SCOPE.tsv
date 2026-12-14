@@ -1,0 +1,6 @@
+action	caller	base	old_symbol	new_symbol
+operand	00ead800	004abe90	??0CScriptThing_Calls@@QAE@ABU0@@Z	??0CScriptThing@@QAE@ABV0@@Z
+self	00d408b0	00d408b0		?Main@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ
+operand	00d408b0	004abe90	??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+operand	00d408b0	01231710	??_7CBaseClassNative@@6B@	??_7CBaseClass@@6B@
+operand	00d408b0	01238c8c	??_7ScriptMethods@@6B@	??_7CScriptThing@@6B@

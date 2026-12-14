@@ -1,0 +1,6 @@
+address	length	fields	selection	sha256	symbol
+0040f020	60	0	2	8d8bc0770d4d17d1d7830ecf17853c4f39802b657d45dc6872d4b6739b501ce1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00410de0	63	3	2	c8ab53c82248935df98c40785046edd33e22c279ed7d1d45ac72c1cfd5a77cf1	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+004118c0	58	3	2	3a3fc97973c7c9aeedfd66be233d0fa5a14b2e10d6753a7e0d7d0033a3f9f6a3	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0089c910	1016	35	2	e52fc5a48e5932fdea22cf542618013872589d5549ec20583e0f6dda08fcff86	?CanThingBe_Sensed_ByOtherThing@CGameScriptInterface@@ABE_NABVCScriptThing@@0J@Z
+0089ce70	616	15	1	ddf5b360669e02ac615f698027eb15881dcc9613f5b51e69d0b5624345ae92e4	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z

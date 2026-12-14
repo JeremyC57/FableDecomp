@@ -1,0 +1,32 @@
+owner	offset	target	verification	symbol
+009a4400	0x1f	00bfe9bc	tree binding	??3@YAXPAX@Z
+009c9fc0	0x1f	00bfe9bc	tree binding	??3@YAXPAX@Z
+00b49810	0x4	013d2880	tree binding	?GEnableSIMD@@3_NA
+00bdd3e0	0x27	00bf3a40	tree binding	??1CEngineLandscapePatch@@UAE@XZ
+00bdd3e0	0x39	00bf36e0	tree binding	??_VCEngineLandscapePatch@@SIXPAXPAVCMovableResource@@@Z
+00bdd3e0	0x48	00bf3a40	tree binding	??1CEngineLandscapePatch@@UAE@XZ
+00bdd3e0	0x56	00bf36a0	tree binding	??3CEngineLandscapePatch@@SIXPAXPAVCMovableResource@@@Z
+009a4440	0x2e	00bfe9bc	tree binding	??3@YAXPAX@Z
+00bdc510	0x11	01436ea0	tree binding	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A
+00bdc510	0x2e	013d2880	tree binding	?GEnableSIMD@@3_NA
+00bdc510	0x13b	01436ea8	tree binding	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A
+00bdc510	0x18e	0139a728	tree binding	?StaticMapLoadingPriority@@3JA
+00bdc510	0x1a1	009d6100	tree binding	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z
+00bdc510	0x1a9	009a4440	tree binding	??4?$CCountedPointer@VCBankFileAsyncData@@@@QAEAAV0@ABV0@@Z
+00bdc510	0x1b2	009a4400	tree binding	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+00bdc510	0x1ca	009d54e0	verified replacement owner	?IsFinished@CBankFileAsyncData@@QBE_NXZ
+00bdc510	0x1d9	009d5530	tree binding	?GetData@CBankFileAsyncData@@QAEPAXXZ
+00bdc510	0x1e3	00994930	tree binding	??0CMemoryDataInputStream@@QAE@PBXK@Z
+00bdc510	0x1f5	00bfeb22	tree binding	??_U@YAPAXI@Z
+00bdc510	0x20b	00bf36c0	tree binding	??_UCEngineLandscapePatch@@SIPAXIPAVCMovableResource@@@Z
+00bdc510	0x214	00bf3a10	independent owner	??0CEngineLandscapePatch@@QAE@XZ
+00bdc510	0x222	004038c0	verified replacement owner	??_H@YGXPAXIHP6EPAX0@Z@Z
+00bdc510	0x29a	00bf3700	verified replacement owner	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z
+00bdc510	0x2b5	00bf3a90	tree binding	?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z
+00bdc510	0x2e6	00bfe9bc	tree binding	??3@YAXPAX@Z
+00bdc510	0x2f8	00993b10	tree binding	??1CDataStream@@UAE@XZ
+00bdc510	0x348	00bf4220	tree binding	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z
+00bdc510	0x37f	00993b10	tree binding	??1CDataStream@@UAE@XZ
+00bdc510	0x3ac	009d68a0	verified replacement owner	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+00bdc510	0x408	00bf4220	tree binding	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z
+00bdc510	0x453	00bfeb1c	tree binding	??_V@YAXPAX@Z

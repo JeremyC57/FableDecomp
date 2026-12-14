@@ -1,0 +1,6 @@
+kind	field	target	old_symbol	new_symbol
+self	00c5c880	00c5c880	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z
+operand	00c5c8bc	0143bc2c	?g_pCodaSystem@@3PAUCCodaSystem@@A	?g_pSal@@3PAVCSalPlatform@@A
+operand	00c5c8c9	00c6ad10	?MixRamped@CSoftwareMixer@@QAEXPBFKGF@Z	?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z
+operand	00c5c8f3	0143bc2c	?g_pCodaSystem@@3PAUCCodaSystem@@A	?g_pSal@@3PAVCSalPlatform@@A
+operand	00c5c900	00c6acc0	?Mix@CSoftwareMixer@@QAEXPBFKG@Z	?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z

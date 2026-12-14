@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1d9a0	?Get@T@@QAEHXZ	?GetHeaderSize@CSample@@UAEJXZ	self

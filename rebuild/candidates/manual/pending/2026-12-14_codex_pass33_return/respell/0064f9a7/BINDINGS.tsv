@@ -1,0 +1,8 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJPAUCCounter@2@ABVCCharString@@M@Z	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCounter@@ABVCCharString@@M@Z	0064f9a7	0064f9a7
+RESPELL	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@@Z	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z	0064a37b	0064f9a7
+RESPELL	??0CQuestInfoElementCounter@NPlayerGui@@QAE@PAUCCounter@1@JM@Z	??0CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@ABVCCounter@@JM@Z	00656ba2	0064f9a7
+RESPELL	??0?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementCounter@1@@Z	??0?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@Z	006570fa	0064f9a7
+RESPELL	??$?0UCQuestInfoElementCounter@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@1@@Z	??$?0VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@@Z	00654bc0	0064f9a7
+RESPELL	?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXV?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z	?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	0064a3ed	0064f9a7
+RESPELL	??1?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@NPlayerGui@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	00654b94	0064f9a7

@@ -1,0 +1,10 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?OnDeactivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ	?OnDeactivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ	008d7730	008d7730
+RESPELL	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	008d7730
+RESPELL	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	008d7730
+RESPELL	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	008d7730
+RESPELL	?Kill@CThing@NCreatureMode@@QAEX_N@Z	?Kill@CThing@@QAEX_N@Z	004c9b80	008d7730
+RESPELL	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	008d7730
+RESPELL	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	008d7730
+RESPELL	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	008d7730
+RESPELL	?Kill@CThing@NCreatureMode@@QAEX_N@Z	?Kill@CThing@@QAEX_N@Z	004c9b80	008d7730

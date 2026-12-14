@@ -1,0 +1,9 @@
+kind	old_symbol	new_symbol	target	offset
+SELF		?Main@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ	00d408b0	-
+OPERAND	??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	0x18
+OPERAND	??1ScriptThingCopy@@QAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	0x35
+OPERAND	?InitializeCBaseObject@ScriptResource@@QAEXXZ	??0CBaseObject@@IAE@XZ	0099a380	0x55
+OPERAND	?ResourceVTable@@3QBEB	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	0127094c	0x61
+OPERAND	??_7CBaseClassNative@@6B@	??_7CBaseClass@@6B@	01231710	0xdb
+OPERAND	??_7ScriptMethods@@6B@	??_7CScriptThing@@6B@	01238c8c	0xe1
+OPERAND	??1ScriptResource@@QAE@XZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	007e74d0	0x11a

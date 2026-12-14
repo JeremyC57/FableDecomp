@@ -1,0 +1,50 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1b	0099b2c0	TREE	?ToCharString@CWideString@@QBE?AVCCharString@@XZ		20	0x0
+0x23	009ccdc0	TREE	?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z		20	0x0
+0x2e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x44	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0x51	0129cfd0	BRANCH_REVIEW	??_7CWADBankStateBlock@@6B@		6	0x0
+0x5f	00a3a380	OWNER_REVIEW	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z	??0CCountedPointer_00a3a2f0@@QAE@PAX@Z	20	0x0
+0x66	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x6f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x9a	0099b2c0	TREE	?ToCharString@CWideString@@QBE?AVCCharString@@XZ		20	0x0
+0xa2	009cd620	TREE	?AddEntry@CBankFile@@QAEXABVCCharString@@K0V?$CCountedPointer@VCBankStateBlock@@@@@Z		20	0x0
+0xab	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xb4	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xc0	0099b2c0	TREE	?ToCharString@CWideString@@QBE?AVCCharString@@XZ		20	0x0
+0xc8	009ccdc0	TREE	?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z		20	0x0
+0xd3	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xec	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0xfc	00999110	TREE	?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z	?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z	20	0x0
+0x10e	0099ad80	TREE	??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z	??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z	20	0x0
+0x12b	009cc240	TREE	?GetEntryDataSize@CBankFile@@QBEKK@Z		20	0x0
+0x13f	009e9ab0	OWNER_REVIEW	??0CDateAndTime@@QAE@XZ	?Init@T@@QAEPAU1@XZ	20	0x0
+0x14b	009e9ab0	OWNER_REVIEW	??0CDateAndTime@@QAE@XZ	?Init@T@@QAEPAU1@XZ	20	0x0
+0x157	009e9ab0	OWNER_REVIEW	??0CDateAndTime@@QAE@XZ	?Init@T@@QAEPAU1@XZ	20	0x0
+0x16d	009cbe90	TREE	?ReadInfo@CBankFileEntryUpdateData@@QBEXKPAXK@Z		20	0x0
+0x186	0099a5a0	TREE	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	20	0x0
+0x190	009e9b20	TREE	??9CDateAndTime@@QBE_NABV0@@Z	??9CDateAndTime@@QBE_NABV0@@Z	20	0x0
+0x1b8	009cc240	TREE	?GetEntryDataSize@CBankFile@@QBEKK@Z		20	0x0
+0x1e9	004110d0	TREE	?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z	?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z	20	0x0
+0x203	009cc240	TREE	?GetEntryDataSize@CBankFile@@QBEKK@Z		20	0x0
+0x20e	009cc2a0	TREE	?ReadEntryData@CBankFile@@QAEXKKPAXK@Z		20	0x0
+0x244	004110d0	TREE	?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z	?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z	20	0x0
+0x264	0099a960	TREE	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	20	0x0
+0x26e	0099abf0	OWNER_REVIEW	?SetPosition@CDiskFileWin32@@UAEXJ@Z	?SetPosition@CDiskFileWin32_Methods@@QAEXJ@Z	20	0x0
+0x2a5	00bfea14	TREE	_free		20	0x0
+0x2b6	00bfea14	TREE	_free		20	0x0
+0x2dd	00994700	TREE	??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z	??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z	20	0x0
+0x2e6	00996af0	TREE	??0CMemoryDataOutputStream@@QAE@XZ	??0CMemoryDataOutputStream@@QAE@XZ	20	0x0
+0x2f7	0099a5a0	TREE	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	20	0x0
+0x30a	00996cc0	TREE	?Write@CMemoryDataOutputStream@@UAEXPBXJ@Z	?Write@CMemoryDataOutputStream@@UAEXPBXJ@Z	20	0x0
+0x318	00995ee0	TREE	??0CMemoryDataInputStream@@QAE@ABVCMemoryDataOutputStream@@@Z	??0CMemoryDataInputStream@@QAE@ABVCMemoryDataOutputStream@@@Z	20	0x0
+0x326	00994b40	TREE	?GetLength@CMemoryDataOutputStream@@QBEKXZ		20	0x0
+0x33d	009d1320	TREE	?UpdateEntry@CBankFile@@QAEXKAAVCDataInputStream@@K0K_N@Z	?UpdateEntry@CBankFile@@QAEXKAAVCDataInputStream@@K0K_N@Z	20	0x0
+0x346	00993b10	TREE	??1CDataStream@@UAE@XZ		20	0x0
+0x34f	00996b30	TREE	??1CMemoryDataOutputStream@@UAE@XZ		20	0x0
+0x35b	00994780	TREE	??1CFileDataInputStream@@UAE@XZ	??1CFileDataInputStream@@UAE@XZ	20	0x0
+0x367	0122d06c	TREE	??_7CDiskFileWin32@@6B@		6	0x0
+0x36c	0099a920	TREE	?Close@CDiskFileWin32@@UAEXXZ	?Close@CDiskFileWin32@@UAEXXZ	20	0x0
+0x375	0099b510	TREE	??1CWideString@@QAE@XZ		20	0x0
+0x37e	0099a300	OWNER_REVIEW	??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	20	0x0
+0x387	0099b510	TREE	??1CWideString@@QAE@XZ		20	0x0

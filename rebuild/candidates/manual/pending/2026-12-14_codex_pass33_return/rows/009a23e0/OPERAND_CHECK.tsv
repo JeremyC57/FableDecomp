@@ -1,0 +1,17 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x11	013c5a80	BRANCH_REVIEW	?GFontTextureCache@?A0xb3cd2c18@@3VCTexture@@A		6	0x0
+0x16	009fa450	TREE	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	20	0x0
+0x32	013bd808	BRANCH_REVIEW	?GFontTextureCacheUpdateMask@?A0xb3cd2c18@@3PAEA		6	0x0
+0x40	013bda24	BRANCH_REVIEW	?textureCacheMem@?A0xb3cd2c18@@3PAEA		6	0x0
+0x72	0138e070	BRANCH_REVIEW	?GFontTextureBytesPerPixel@?A0xb3cd2c18@@3JA		6	0x0
+0x92	013c5a88	BRANCH_REVIEW	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A		6	0x4
+0x98	013c5a88	BRANCH_REVIEW	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A		6	0x0
+0xa1	013c5a88	BRANCH_REVIEW	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A		6	0x0
+0xfb	013c5a88	BRANCH_REVIEW	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A		6	0x4
+0x101	013c5a88	BRANCH_REVIEW	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A		6	0x0
+0x10a	013c5a88	BRANCH_REVIEW	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A		6	0x0
+0x164	013c5a88	BRANCH_REVIEW	?GFontPixelLookupTable@?A0xb3cd2c18@@3V?$CArray@E@@A		6	0x0
+0x1b2	013bd808	BRANCH_REVIEW	?GFontTextureCacheUpdateMask@?A0xb3cd2c18@@3PAEA		6	0x0
+0x1d7	013c5a80	BRANCH_REVIEW	?GFontTextureCache@?A0xb3cd2c18@@3VCTexture@@A		6	0x0
+0x1dc	009f9de0	TREE	?Unlock@CTexture@@QAEXK@Z	?Unlock@CTexture@@QAEXK@Z	20	0x0
+0x1e5	013c5a70	BRANCH_REVIEW	?GFontTextureCacheUpdateFlag@?A0xb3cd2c18@@3_NA		6	0x0

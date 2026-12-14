@@ -1,0 +1,30 @@
+referenced_symbol	source_or_registry_owner
+??$__stable_sort_aux@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@U12@HVCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@00PAHVCAnimSetItPriorityLessThan@@@Z	00711b80
+??0C3DAnimationTransitionState@@QAE@ABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@0M@Z	
+??0CBaseClass@@QAE@XZ	0099a2d0
+??1CBaseClass@@UAE@XZ	0099a2e0
+?AddCombinationBlend@C3DAnimationBlendState@@QAEXABVC3DAnimationStateAlpha@@@Z	00a3c310
+?DELTA_NOTIONAL_ZERO@@3MB	
+?Delete@CIVCountedPointeeBase@@UBEXXZ	0042d930
+?EnableCombinationAnimations@NGlobalConsole@@3_NA	
+?FindDominantAnimation@C3DAnimationState@@UBEABV1@XZ	
+?FindDominantAnimation@C3DAnimationTransitionState@@UBEABVC3DAnimationState@@XZ	
+?FindFirstAnimation@C3DAnimationState@@UBEABV1@XZ	
+?FindFirstAnimation@C3DAnimationTransitionState@@UBEABVC3DAnimationState@@XZ	00710530
+?GFWorld3DDistanceSmallerThan@@YI_NABVC3DVector@@0M@Z	006614f0
+?GetInterpolatedTime@CAnimSet@@ABEMMJ@Z	0070c800
+?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0
+?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ	00550880
+?GetType@C3DAnimationTransitionState@@UBE?AW4EType@C3DAnimationStateBase@@XZ	00710520
+?IsLoaded@C3DAnimationInfo@@QBE_NXZ	
+?PMainGameComponent@CMainGameComponent@@1PAV1@A	
+?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z	00a242c0
+?SetBaseAnimation@C3DAnimationBlendState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z	00a3c2d0
+?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	
+?TouchAnimation@C3DAnimationInfo@@QBEXXZ	00a26a50
+?Validate@C3DAnimationState@@UAEXXZ	00a3be10
+?Validate@C3DAnimationTransitionState@@UAEXXZ	00a3be30
+?g_AnimationLOD@@3_NA	
+?g_primitiveDrawDistanceScale@@3MA	
+?reserve@?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@QAEXI@Z	00710b00

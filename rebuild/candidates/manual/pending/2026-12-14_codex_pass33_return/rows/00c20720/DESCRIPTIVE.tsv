@@ -1,0 +1,24 @@
+address	symbol	basis	note
+00c239b0	??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c23ba0	??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c23be0	?Take@?$PKCFrallocStatic@VCSoundEvent@@@@UAEPAVCSoundEvent@@XZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c23c00	?GetReadIndex@?$PKCFrallocStatic@VCSoundEvent@@@@QBEJXZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c21ba0	??0CSoundEvent@@QAE@XZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c34320	??0CQuadHolder@@QAE@XZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c1bd20	??0CFloatPair@@QAE@MM@Z	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c25ca0	??1CSampleRef@@QAE@XZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c35370	?GetPosition@CVirtualPlayer@@UAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c35440	?Release@CVirtualPlayer@@UAEXXZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c35450	?Finish@CVirtualPlayer@@UAEXXZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c35460	?Update@CVirtualPlayer@@UAEXXZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c35470	?SetGain@CVirtualPlayer@@UAEXPAUCSoundEventManager@@M@Z	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c35480	?SetDistance@CVirtualPlayer@@UAEXM@Z	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c35490	?SetRecord@CVirtualPlayer@@UAEXPAUCSoundPosition@@@Z	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md.
+00c21c20	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z	style	Manager and position holder. See rows/00c20720/EVENT_NAMES.md.
+00c34370	?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z	style	Manager and position holder. See rows/00c20720/EVENT_NAMES.md.
+00c11f00	?AcquireEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z	style	Libpk, caller and pool evidence in EVENT_NAMES.md
+00c21df0	?TakeFreeEvent@CSoundEventSet@@QAEPAUCSoundEvent@@XZ	style	Libpk, caller and pool evidence in EVENT_NAMES.md
+00c12940	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	style	Libpk, caller and pool evidence in EVENT_NAMES.md
+00c12cd0	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	style	Libpk, caller and pool evidence in EVENT_NAMES.md
+00c207a0	?IsPlayingVirtual@CSoundEvent@@QAEJXZ	style	The existing 00C21A50 binding identifies IsPlayingVirtual. At 00C207A0, CheckState(-1) precedes the comparison of State at +0xAC against 5. The result is a full integer. Use long as in the existing caller and shared declaration. Retire the address-suffixed alias in 00C21620 together with that caller.
+00c21a20	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	style	The old theme label conflicts with the manager argument and state 2. At 00C21A20 the same event calls CheckState(2), StopWaitingForData at 00C20920, then Play at 00C21780. The middle call retains ECX across CheckState. The earlier stdcall declaration lost the receiver. ResumeAfterData describes that sequence. Coordinate the caller at 00C11950 before switching its binding.

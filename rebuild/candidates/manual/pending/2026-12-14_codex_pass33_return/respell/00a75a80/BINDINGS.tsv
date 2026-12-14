@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CNavNavigableLeafNode_GetRegion@@YIHPBE@Z	?GetRegion@CNavNavigableLeafNode@@UBEPBVCNavRegion@@XZ	00a75a80	00a7a8d0

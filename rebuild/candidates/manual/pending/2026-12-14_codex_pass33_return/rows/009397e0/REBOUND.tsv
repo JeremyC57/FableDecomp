@@ -1,0 +1,16 @@
+address	length	fields	selection	sha256	symbol
+00860150	82	3	2	ed6e17dd113ce334f0069e3240559d55f893148d7be67e4d4bdcd5855f0ce95e	??0CCreatureAction_GetUpFromSitting@@QAE@AAVCThingCreatureBase@@ABVCCharString@@J_N@Z
+00497890	13	0	2	7aab1c9dead4110e8ce2f90d32426c413fd14afcb9c0191f10efd9c861c1327b	?GFROR13@@YIJK@Z
+004cdae0	47	1	2	0cf5223e97beb16dff287ca203e09bc2e10b6e5fb63bda6ede48dca25fbaf540	?GFRandom@@YIKKPAK@Z
+0048afb0	53	1	2	9839159da511c024aa9879bc351f4fd62ea2c20cc9d18b52da78c1016f22c724	?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ
+00668610	11	0	2	87956db89092b2e0797d42672f056ff7c01c2b2cf6a4716f6975fc6a0abf209e	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z
+008601f0	30	2	2	b4217fb6bf51a6f386041d200bbeb32e7e4076d896216fea90c0b50ec855e4ed	??_GCCreatureAction_GetUpFromSitting@@UAEPAXI@Z
+0048c5c0	53	1	2	60fc370533fabbad60dadc990bc85acf41835ad8f9e38d6ff747a35131c5a493	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+00668d90	103	3	2	152314fe5e6ca3a89d0e168bd3f71b13b5dd3b663e3b6073fe70ee929e696c5c	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+0040f020	60	0	2	8d8bc0770d4d17d1d7830ecf17853c4f39802b657d45dc6872d4b6739b501ce1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0078b2a0	36	2	2	34bd2157667f3331768f0f8c2e51402282b5277d5e5a30c93b29919fa0e55a34	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingObject@@@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@@Z
+006d60c0	57	2	2	1a457cb434bea0ccd3915069f9e1936def81e736b4ca052ed885aa5d979867e6	??1CBrainOutput@@QAE@XZ
+00860130	32	1	2	058d8daf3060b6da15c385bca8cdbed9b635f1aa70c24baaa0fc07ea97b51c57	?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z
+00410de0	63	3	2	c8ab53c82248935df98c40785046edd33e22c279ed7d1d45ac72c1cfd5a77cf1	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+004118c0	58	3	2	3a3fc97973c7c9aeedfd66be233d0fa5a14b2e10d6753a7e0d7d0033a3f9f6a3	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+009397e0	571	27	1	110a77071eeee13d440815dd0bca33b62a4e8c79beaac40e8f085ebff855bf84	?OnReplace@CAIStateGroup_SitRoundCampfire@@UAEXXZ

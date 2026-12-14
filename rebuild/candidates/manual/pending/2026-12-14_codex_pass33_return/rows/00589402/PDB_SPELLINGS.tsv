@@ -1,0 +1,4 @@
+role	retail_target	symbol	exact_null_terminated_spelling_in_PDB
+OPERAND_SPLIT	009ad9e0	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+LANDED_SELF	009ad9e0	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	NO_EXACT_RECORD_FOUND
+LEAF	00589402	?GetStyleCardsListUIComponentPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb

@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?resize@CArrayPair@@QAEXIABUPair@@@Z	?resize@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXIABVC2DCoordI@@@Z	00656fab	00656fab
+RESPELL	?erase_00515c20@CArrayPair@@QAEXPAUPair@@0@Z	?erase@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEPAVC2DCoordI@@PAV3@0@Z	00515c20	00656fab
+RESPELL	?_Insert_n_00656a40@CArrayPair@@QAEXPAUPair@@IABU2@@Z	?_M_fill_insert@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXPAVC2DCoordI@@IABV3@@Z	00656a40	00656fab

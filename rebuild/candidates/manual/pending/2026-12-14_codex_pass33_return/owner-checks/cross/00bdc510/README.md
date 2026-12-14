@@ -1,0 +1,15 @@
+# Landscape map FIX and bank wait callers
+
+Use FIX/INDEX.tsv for the replacement path and matching test. Do not add a second translation unit. The twelve addresses in SOURCES.tsv include the primary and the shared 004038c0 iterator. Apply EDIT_SCOPE.tsv by caller and target. The display changes in CATALOG.tsv use the actual data names and the array allocator from DONOR.tsv. Apply the common shadow pointer change only once. See the companion article in rows/00bdc510/PROBES.md and the 00bf4570 capture changes for 00a05840.
+
+Each of the four map links has 12 selected bodies and 45 checked physical operands. The 48-byte generated iterator wins from 004038c0 and from the map itself in different orders. UNDNAME.log confirms the remaining checker warning refers to the compiler's vector constructor iterator, already correctly labelled. The exact unmodified ??_E deleting copy is 97 bytes at 00bdd3e0 and is checked in all four images. The checker also compares it with the distinct 100-byte ??_G at 00bf5d30 only when folding E and G. Keep the two different self names. The map has no direct reference to the latter.
+
+## Bank owners
+
+Reuse 009d54e0 and 00a62920 under rows/0070e2a0/respell. The earlier 009d5b60 spelling of the lock blocked this group. Apply bankwait/PATCHES.json after the shared additions. The six sources under bankwait share group_test.cpp. EDIT_SCOPE.tsv records five self and six existing operand changes. NAME_CHANGES.tsv gives the 14 changed call or data fields. BEFORE_AFTER.tsv compares the previous objects and the new C++ with retail. DONOR.tsv records raw PDB offsets. Both orders use the same constructor from 0070e2a0 and the frozen destructor 00a629a0, plus all six changes. Both ran 16,384 cases with the actual Windows critical section imports. The test supplies pool, allocator, restart and file manager services. Each order has eight exact functions and 34 fields.
+
+* The 00a62960 member is Release. The otherwise identical destructor is at 00a629a0. The bank releases early before waiting, and its stack object is still destroyed on exit. Existing 009c4230 uses Release. IsLocked is backed by FableWin 0bc78f9a.
+* At 0098f370, a ten-byte tail transfer replaces a receiver with the static Manager and forwards the UID to 0098f1e0. FableWin 0b966eaa names CThreadedFile::WaitForObjectToFinish. FableWin 0ab6afea names its Manager. Retire both the generic thunk and the guessed WaitForRead. The old thunk did not account for the caller's stack argument.
+* FableWin 07f1fa1b and both Ego donors give private SetupBuffer. The virtual callback at 009d5440 takes EThreadedFilePriority. The whole callback and the two WaitUntilFinished exit paths still compare exactly. The 310-byte SetupBuffer keeps the landed /d2inlT78 option for the allocator expansion. The const CBankFile::Align in 009d5260 agrees with FableWin and the original 24 bytes at 009cbb90.
+
+These tests concern the selected functions. They do not exercise asynchronous disk I/O or concurrency in the full engine.

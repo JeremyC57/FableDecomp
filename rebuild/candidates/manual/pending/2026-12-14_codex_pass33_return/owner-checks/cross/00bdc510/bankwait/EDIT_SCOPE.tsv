@@ -1,0 +1,12 @@
+action	caller	base	old_symbol	new_symbol
+self	00a62960	00a62960	??1CCriticalSectionLock@@QAE@XZ	?Release@CCriticalSectionLock@@QAEXXZ
+self	009d5440	009d5440	?OnFileReadBegin@CBankFileAsyncData@@QAE_NPAPAXK@Z	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z
+self	009d52d0	009d52d0	?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+self	009cbb90	009cbb90	?Align@CBankFile_Retail@@QAEKK@Z	?Align@CBankFile@@QBEKK@Z
+self	0098f370	0098f370		?WaitForObjectToFinish@CThreadedFile@@QAEXK@Z
+operand	009d5440	009d52d0	?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+operand	009d5b60	00a62920	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+operand	009d5b60	00a629a0	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ
+operand	009d5b60	00a62960	?Unlock@CCriticalSectionLock_Retail@@QAEXXZ	?Release@CCriticalSectionLock@@QAEXXZ
+operand	009d5b60	0098f370	?WaitForRead@CThreadedFile@@QAEXK@Z	?WaitForObjectToFinish@CThreadedFile@@QAEXK@Z
+operand	009d52d0	009cbb90	?Align@CBankFileAsyncRetail@@QAEKK@Z	?Align@CBankFile@@QBEKK@Z

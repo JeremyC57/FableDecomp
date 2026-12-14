@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CCharString_GetLength@@YIJPBVCCharString@@@Z	?GetLength@CCharString@@QBEJXZ	00403a00	00403a00

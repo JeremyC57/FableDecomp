@@ -1,0 +1,16 @@
+action	caller	base	old_symbol	new_symbol
+self	00c6ac60	00c6ac60	?Scale@CSampleScaler_00c6ac60@@QAEXPAXG@Z	?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z
+self	00c6ac90	00c6ac90		?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z
+self	00c6acc0	00c6acc0	?MixBlocks@CSoundMixer@@QAEXPBEKG@Z	?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z
+self	00c6aa10	00c6aa10		?mmxMixUnaligned@@YAXPBFIPAHG@Z
+self	00c6aae0	00c6aae0	?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z
+operand	00c6ac60	00c6aa10	?ScaleSamplesByPackedVolume@@YAXPAXJPBXG@Z	?mmxMixUnaligned@@YAXPBFIPAHG@Z
+operand	00c6acc0	00c6aa10	?MixSamplesMMX@@YAXPBEJPAJG@Z	?mmxMixUnaligned@@YAXPBFIPAHG@Z
+operand	00c54ea0	00c6ac90	?Ramp@CVolumeScaler@@QAEXPAXGJ@Z	?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z
+operand	00c54ea0	00c6ac60	?Scale@CVolumeScaler@@QAEXPAXG@Z	?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z
+operand	00c5c800	00c6ac60	?MixMono@CSoftwareMixer@@QAEXPBFG@Z	?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z
+operand	00c5c800	00c6ac90	?MixMonoRamped@CSoftwareMixer@@QAEXPBFGF@Z	?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z
+operand	00c5c800	0143bc2c	?g_pCodaSystem@@3PAUCCodaSystem@@A	?g_pSal@@3PAVCSalPlatform@@A
+operand	00c5c880	00c6acc0	?Mix@CSoftwareMixer@@QAEXPBFKG@Z	?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z
+operand	00c5c880	00c6ad10	?MixRamped@CSoftwareMixer@@QAEXPBFKGF@Z	?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z
+operand	00c6ac90	00c6aae0	?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z

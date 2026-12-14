@@ -1,0 +1,17 @@
+link	address	symbol	selected	bytes	fields	retail	result
+sel00	00cdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	00cdf160.obj	45	4	45	EQ
+sel00	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	00e241b0.obj	84	5	84	EQ
+sel00	00cddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	00cdf160.obj	31	2	31	EQ
+sel00	00cfbdf0	?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00cfbdf0.obj	2317	112	2317	EQ
+sel01	00cdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	00cfbdf0.obj	45	4	45	EQ
+sel01	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	00e241b0.obj	84	5	84	EQ
+sel01	00cddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	00cfbdf0.obj	31	2	31	EQ
+sel01	00cfbdf0	?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00cfbdf0.obj	2317	112	2317	EQ
+sel10	00cdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	00e241b0.obj	30	2	45	NEQ
+sel10	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	00e241b0.obj	84	5	84	EQ
+sel10	00cddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	00e241b0.obj	31	2	31	EQ
+sel10	00cfbdf0	?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00cfbdf0.obj	2317	112	2317	EQ
+sel11	00cdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	00cfbdf0.obj	45	4	45	EQ
+sel11	00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	00e241b0.obj	84	5	84	EQ
+sel11	00cddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	00cfbdf0.obj	31	2	31	EQ
+sel11	00cfbdf0	?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00cfbdf0.obj	2317	112	2317	EQ

@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1ea50	?Get@T@@QAEHHH@Z	?ReadIntoBuffer@CSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	self

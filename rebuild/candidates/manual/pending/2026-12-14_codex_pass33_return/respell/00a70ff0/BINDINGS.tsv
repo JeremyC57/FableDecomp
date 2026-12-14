@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?__linear_insert@@YIXPAUSNamedRecord@@0U1@USNameLess@@@Z	??$__linear_insert@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0U10@V?$CCompareString@VC3DDummyObject@@@@@Z	00a70ff0	00a70ff0
+RESPELL	??MCCharString@@QBE_NABV0@@Z	?FastCompare@CCharString@@QBE_NABV1@@Z	009e6530	00a70ff0
+RESPELL	?__copy_backward@@YIPAUSNamedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	??$__copy_backward@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a6e840	00a70ff0
+RESPELL	?__unguarded_linear_insert@@YIXPAUSNamedRecord@@U1@USNameLess@@@Z	??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@U10@V?$CCompareString@VC3DDummyObject@@@@@Z	00a6f070	00a70ff0

@@ -1,0 +1,21 @@
+trial	change	main_bytes	main_fields	same_bytes_and_normalized_fields	factory	timer	scripted_dtor	scripted_deleting	movie_dtor	movie_deleting	other_strong
+ret00	Prior timer and scripted destructor declaration	6164	255	yes	145	20	-	30	-	46	??1CTimer
+ret01	Inline timer and scripted destructor declaration	6088	251	no	145	-	-	30	-	46	
+ret10	Implicit scripted destructor only	6304	268	no	145	20	-	46	-	46	??1CTimer
+timer0	Shared expanded resource base and scripted counted release	6164	255	yes	145	20	66	87	-	46	??1CTimer
+timer1	Inline timer definition	6088	251	no	145	-	66	87	-	46	
+timer2	Declaration only	6148	248	no	145	-	66	87	-	46	
+timer3	Inline timer after script class	6088	251	no	145	-	66	87	-	46	
+timer4	Inline in class declaration	6088	251	no	145	-	66	87	-	46	
+timer5	In-class timer body	6088	251	no	145	-	66	87	-	46	
+timer6	Timer auto_inline off	6148	248	no	145	20	66	87	-	46	
+timer7	Timer depth one	6088	251	no	145	-	66	87	-	46	
+timer8	Timer depth zero	6088	251	no	145	-	66	87	-	46	
+timer9	Inline noinline timer	6148	248	no	145	20	66	87	-	46	
+ex0_0	Depth zero around late nonmovie exits	6248	256	no	145	20	66	87	66	87	
+ex1_0	Depth zero around late movie and nonmovie exits	6216	256	no	145	20	66	87	66	87	
+ex2_0	Include trailing poll in late nonmovie scope	6232	255	no	145	20	66	87	66	87	
+ex0_4	Depth one around late nonmovie exits	6088	251	no	145	-	66	87	-	46	
+pfm3	Expanded counted movie release	6040	245	no	145	-	-	30	66	87	
+do0_0	Uniform do while cancellation checks	6360	268	no	145	-	-	30	-	46	
+ffS46T80	Inline timer with S46 T80	6088	251	no	145	-	-	30	66	30	

@@ -1,0 +1,11 @@
+symbol	landed_source_or_registry	selection
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	2
+??1CCharString@@QAE@XZ	0099eae0	2
+?OnInitialActivate@CTCTavernGame@@UAEXXZ	005ea650	2
+?FindObstacles@CTCTavernGameCoinBase@@QAEXXZ	008efb00	2
+?EnableCourse@CTCTavernGameCoinGolf@@QAEXJ@Z	007d2cc0	2
+?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	005ea9b0	2
+?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z	005eabc0	2
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	2
+?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	009ad410	2
+?LoadDef@CDefinitionManager@@IBEXK@Z	009ad6e0	2

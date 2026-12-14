@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?Clone@CCreatureAction_GetUpFromSitting@@QBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ	00860290	009397e0

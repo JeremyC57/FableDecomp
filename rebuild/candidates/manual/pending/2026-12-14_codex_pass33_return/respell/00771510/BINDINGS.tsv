@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?SetupFromDef@CStateStackOwner_00771510@@QAEXPAUCStateDef@@@Z	?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z	007713c0	00771510

@@ -1,0 +1,10 @@
+module	section_offset	frame_flags	inline	procedure
+23	0002:01eec310	0x28030	1	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Alloc
+23	0002:01eec3d0	0x28020	1	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::CNecropolisGhost
+23	0002:01eec420	0x28020	1	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::GetParentScript
+23	0002:01eec440	0x28030	1	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Init
+23	0002:01eec4e0	0x28020	1	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::OnPersist
+23	0002:01eec510	0x28030	1	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Main
+23	0002:01eed770	0x28020	1	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::SetGraveNumber
+23	0002:01ef14e0	0x28020	1	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::`scalar deleting destructor'
+23	0002:01ef17f0	0x28020	1	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::~CNecropolisGhost

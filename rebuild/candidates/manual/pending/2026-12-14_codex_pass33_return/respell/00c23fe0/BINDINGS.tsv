@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c23fe0	??1CVtable_012b3a9c@@QAE@XZ	??1?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@XZ	self
+012b3a9c	??_7CVtable_012b3a9c@@6B@	??_7?$PKCFrallocStatic@UCCodaPlayback@@@@6B@	operand
+00c271d0	??1SEntry_00c23e00@@QAE@XZ	??1CCodaPlayback@@QAE@XZ	operand

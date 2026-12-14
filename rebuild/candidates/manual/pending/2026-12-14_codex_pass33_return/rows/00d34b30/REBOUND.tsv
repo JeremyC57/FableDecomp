@@ -1,0 +1,11 @@
+address	length	fields	selection	sha256	symbol
+007044d0	67	1	2	d6e86d8e3a020f22420cdee918847f2f2ff4d32b516acc5b3cd711f7d81c3a08	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z
+00704580	72	1	2	e48b39982fed668d177679daf406ba1c72afd31faa5538518f0756aaea5d1b04	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+004aa840	66	3	2	5aa58f8e6b624fb6abbc2496c0f63791f6a7ae480b3e86d9e93f148d23fe4afa	??1CScriptThing@@UAE@XZ
+004371f0	30	2	2	63c45cd7c360dabede93265b613cfbf0709d54e033b2233c2f881462d445ea11	??_GCBaseClass@@UAEPAXI@Z
+00405c10	5	0	2	99712f5745d56904d51e658eeac81bb39a7a2acb4c8834e9af91b4ef58557a0d	??2@YAPAXIPAX@Z
+00704430	25	0	2	909f0997791cc7695e02e33fefddfc5fd9b782b41f205befe34e759abf4bcf8e	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z
+004ab170	87	4	2	7598bad2f69f53de4ca1f812b9d93cf62cc459891dc0b0c18e24b95d77c36912	??_GCScriptThing@@UAEPAXI@Z
+008ab980	74	1	2	eea8f5b4daeb6d005ce07f2af99585aa47e28ea567d4ec3ed1dfbfab68e0eae0	??4CScriptThing@@QAEAAV0@ABV0@@Z
+004abe90	33	1	2	3c497d08782ebf50f8d8813805f1e16fc8c68869028ff7033e4ecbfed3ef1da9	??0CScriptThing@@QAE@ABV0@@Z
+00d34b30	480	10	2	b96705c6a879ca2b4368c5c5e0ac1f6f0608a6fa7ac4a52a91235944143b13c1	?_M_fill_insert@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXPAVCScriptThing@@IABV3@@Z

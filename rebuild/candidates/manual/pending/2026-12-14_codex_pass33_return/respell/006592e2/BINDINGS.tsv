@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?AddTorchToVillage@CTCVillage@@QAEXAAVCThing@@@Z	?AddTorchToVillage@CTCVillage@@QAEXAAVCThing@@@Z	006592e2	006592e2
+RESPELL	??0CIntelligentPointer@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	006592e2
+RESPELL	?push_back@CThingList@@QAEXABUCIntelligentPointer@@@Z	?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ba4e0	006592e2
+RESPELL	??1CIntelligentPointer@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	006592e2

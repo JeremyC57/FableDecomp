@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?AddThingToNotAttack@CTCTargetingAI@@QAEXAAVCThing@@@Z	?AddThingToNotAttack@CTCTargetingAI@@QAEXAAVCThing@@@Z	007f61b0	007f61b0
+RESPELL	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	007f61b0
+RESPELL	?push_back@CThingPointerList@@QAEXABUCIntelligentPointer@@@Z	?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ba4e0	007f61b0

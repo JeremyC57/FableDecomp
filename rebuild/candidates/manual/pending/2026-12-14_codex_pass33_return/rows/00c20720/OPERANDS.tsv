@@ -1,0 +1,4 @@
+owner	offset	target	verification	symbol
+00c20720	0xf	00c20744	section offset	$L1436
+00c20720	0x16	00c20740	section offset	$L1437
+00c20720	0x20	00c2073a	section offset	$L1319

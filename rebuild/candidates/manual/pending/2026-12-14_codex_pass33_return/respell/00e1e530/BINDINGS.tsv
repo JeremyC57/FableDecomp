@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CCharString@@QAE@PBDH@Z	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00e1e530
+REPLACE	?IsActiveThreadTerminating@CQR_EscortTraderScript@Row00e1e530@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00e1e530
+RESPELL	?HandleTraderEscortQuestEnd@CQR_EscortTraderScript@Row00e1e530@@QAEXXZ	?WatchForTermination@CQR_EscortTraderScript@NScript@@QAEXXZ	00e1e530	00e1e530
+REPLACE	?EndMission@CQR_EscortTraderScript@Row00e1e530@@QAEXXZ	?EndMission@CQR_EscortTraderScript@NScript@@QAEXXZ	00e1e670	00e1e530

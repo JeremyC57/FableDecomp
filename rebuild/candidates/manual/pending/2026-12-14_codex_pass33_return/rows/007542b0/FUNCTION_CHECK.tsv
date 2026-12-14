@@ -1,0 +1,35 @@
+symbol	target	comparison	bytes	fields	different
+?Clear@C3DVector@@QAEXXZ		NO_OWNER			
+??0C3DVector@@QAE@XZ		NO_OWNER			
+??0C3DVector@@QAE@MMM@Z		NO_OWNER			
+??0C3DVector@@QAE@ABV0@@Z		NO_OWNER			
+??TC3DVector@@QBE?BV0@ABV0@@Z		NO_OWNER			
+?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ		NO_OWNER			
+?GetUp@CRightHandedSet@@QBEABVC3DVector@@XZ		NO_OWNER			
+?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	0049ce00	REBOUND	55	0	0
+?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z	004bbe10	REBOUND	50	0	0
+??0CMatrix3x4@@QAE@XZ		NO_OWNER			
+?TransformVector@CMatrix3x4@@QBEXAAVC3DVector@@@Z		NO_OWNER			
+?AddRef@CIVCountedPointeeBase@@QBEXXZ		NO_OWNER			
+?Release@CIVCountedPointeeBase@@QBEJXZ		NO_OWNER			
+?IsDead@CThing@@QBE_NXZ		NO_OWNER			
+?GetScale@CThingPhysical@@QBEMXZ		NO_OWNER			
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ		NO_OWNER			
+??0CEnginePrimitive@@IAE@W4EEnginePrimitiveType@@W4EEngineInterpolationSet@@@Z		NO_OWNER			
+??0CRGBColour@@QAE@XZ	004048e0	REBOUND	3	0	0
+??0CRightHandedSet@@QAE@XZ		NO_OWNER			
+??0CEnginePrimitiveAttachmentInfo@@QAE@XZ		NO_OWNER			
+?GetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QBEEXZ		NO_OWNER			
+?PeekLightingChannel@CTCGraphicAppearance@NGraphicAppearance@@QBEABVCEnginePrimitiveThemeChannelDesc@@XZ		NO_OWNER			
+??1CEnginePrimitiveAttachmentInfo@@QAE@XZ		NO_OWNER			
+??0?$CIVCountedPointer@VCEngineMeshEffect@@@@QAE@XZ		NO_OWNER			
+??1?$CIVCountedPointer@VCEngineMeshEffect@@@@QAE@XZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ		NO_OWNER			
+?Release@?$CIVCountedPointer@VCEngineMeshEffect@@@@QAEXXZ		NO_OWNER			
+??$IS_THING_ALIVE@PAVCThingCreatureBase@@@@YI_NABQAVCThingCreatureBase@@@Z	005c05c0	REBOUND	21	0	0
+?TransformRightHandedSet@CMatrix3x4@@QBEXAAVCRightHandedSet@@@Z		NO_OWNER			
+??0CEnginePrimitiveStaticMesh@@QAE@XZ		NO_OWNER			
+??1CEnginePrimitiveStaticMesh@@QAE@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ		NO_OWNER			
+??4?$CIVCountedPointer@VCEngineMeshEffect@@@@QAEAAV0@ABV0@@Z		NO_OWNER			
+?OnAppearanceDraw@CTCLook@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z	007542b0	REBOUND	2266	43	0

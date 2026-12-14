@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+self	0084f570	?erase@?$vector@V?$CCountedPointer@UCPredicateHolderElement@@@@@@QAEPAV?$CCountedPointer@UCPredicateHolderElement@@@@PAV2@@Z	?erase@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV3@@Z
+operand	0084f58b	?__copy@@YIPAV?$CCountedPointer@UCPredicateHolderElement@@@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z

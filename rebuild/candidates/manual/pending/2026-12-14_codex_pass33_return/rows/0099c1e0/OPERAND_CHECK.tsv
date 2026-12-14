@@ -1,0 +1,32 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x5	013bca20	TREE	?NoStrings@CWideString@@1JA		6	0x0
+0x12	013bca20	TREE	?NoStrings@CWideString@@1JA		6	0x0
+0x26	0129a8e0	LITERAL	??_C@_11LOCGONAA@?$AA?$AA@		6	0x0
+0x3c	0129a8e0	LITERAL	??_C@_11LOCGONAA@?$AA?$AA@		6	0x0
+0x52	00bfeb2e	TREE	_wcsstr		20	0x0
+0x65	013bca20	TREE	?NoStrings@CWideString@@1JA		6	0x0
+0x70	013bca20	TREE	?NoStrings@CWideString@@1JA		6	0x0
+0x88	0099b3c0	TREE	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z		20	0x0
+0x94	00bfed94	TREE	_wcslen		20	0x0
+0xa7	0099b560	TREE	?MakeOwnCopyOfData@CWideString@@IAEXXZ	?MakeOwnCopyOfData@CWideString@@IAEXXZ	20	0x0
+0xae	0129a8e0	LITERAL	??_C@_11LOCGONAA@?$AA?$AA@		6	0x0
+0xd9	0099c7e0	BRANCH_REVIEW	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z		20	0x0
+0xf9	0099b560	TREE	?MakeOwnCopyOfData@CWideString@@IAEXXZ	?MakeOwnCopyOfData@CWideString@@IAEXXZ	20	0x0
+0x108	0129a8e0	LITERAL	??_C@_11LOCGONAA@?$AA?$AA@		6	0x0
+0x130	0099c7e0	BRANCH_REVIEW	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z		20	0x0
+0x170	00bfea14	TREE	_free		20	0x0
+0x179	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x181	013bca20	TREE	?NoStrings@CWideString@@1JA		6	0x0
+0x18d	013bca20	TREE	?NoStrings@CWideString@@1JA		6	0x0
+0x192	00bfeb2e	TREE	_wcsstr		20	0x0
+0x1ad	0099b6b0	TREE	??0CWideString@@QAE@PBG@Z	??0CWideString@@QAE@PBG@Z	20	0x0
+0x1b7	0099b8d0	TREE	??YCWideString@@QAEABV0@ABV0@@Z	??YCWideString@@QAEABV0@ABV0@@Z	20	0x0
+0x1e1	00bfea14	TREE	_free		20	0x0
+0x1ea	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x1f3	013bca20	TREE	?NoStrings@CWideString@@1JA		6	0x0
+0x204	013bca20	TREE	?NoStrings@CWideString@@1JA		6	0x0
+0x217	0099b4d0	TREE	?UnassignString@CWideString@@IAEXXZ		20	0x0
+0x23d	00bfea14	TREE	_free		20	0x0
+0x246	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x24e	013bca20	TREE	?NoStrings@CWideString@@1JA		6	0x0
+0x256	013bca20	TREE	?NoStrings@CWideString@@1JA		6	0x0

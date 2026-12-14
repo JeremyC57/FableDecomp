@@ -1,0 +1,56 @@
+owner	address	offset	target	symbol	verification	landed_self
+?GetVStringExtents@CFontBank@@QBE?AVC2DExtentsF@@ABVCWideString@@@Z	00437210	10	0099af10	?GetAsCharArray@CWideString@@QBEPBGXZ	TREE	
+?GetVStringExtents@CFontBank@@QBE?AVC2DExtentsF@@ABVCWideString@@@Z	00437210	25	009e1da0	?GFAXToVX@@YIMM@Z	TREE	
+?GetVStringExtents@CFontBank@@QBE?AVC2DExtentsF@@ABVCWideString@@@Z	00437210	33	009e1dd0	?GFAYToVY@@YIMM@Z	TREE	
+??0CWStringParser@@QAE@PBG@Z	00437260	4	0099a2d0	??0CBaseClass@@QAE@XZ	TREE	??0CBaseClass@@QAE@XZ
+??0CWStringParser@@QAE@PBG@Z	00437260	11	01231718	??_7CWStringParser@@6B@	TREE	
+??0CWStringParser@@QAE@PBG@Z	00437260	16	00a0c8e0	?Init@CWStringParser@@QAEXPBG@Z	TREE	?Init@CWStringParser@@QAEXPBG@Z
+??0CWParsedItem@@QAE@XZ	0043c3f0	7	0099aed0	??0CWideString@@QAE@XZ	TREE	
+??1CWParsedItem@@QAE@XZ	0043c400	4	0099b510	??1CWideString@@QAE@XZ	TREE	
+?GetVStringWidth@CFontBank@@QBEMABVCWideString@@@Z	0043e4d0	10	0099af10	?GetAsCharArray@CWideString@@QBEPBGXZ	TREE	
+?GetVStringWidth@CFontBank@@QBEMABVCWideString@@@Z	0043e4d0	25	009e1da0	?GFAXToVX@@YIMM@Z	TREE	
+?GetVStringWidth@CFontBank@@QBEMABVCWideString@@@Z	0043e4d0	33	009e1dd0	?GFAYToVY@@YIMM@Z	TREE	
+??_GCWStringParser@@UAEPAXI@Z	0043e520	4	0099a2e0	??1CBaseClass@@UAE@XZ	TREE	??1CBaseClass@@UAE@XZ
+??_GCWStringParser@@UAEPAXI@Z	0043e520	11	00bfe9bc	??3@YAXPAX@Z	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	1c	0099af00	??BCWideString@@QBEPBGXZ	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	27	0099a2d0	??0CBaseClass@@QAE@XZ	TREE	??0CBaseClass@@QAE@XZ
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	34	01231718	??_7CWStringParser@@6B@	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	39	00a0c8e0	?Init@CWStringParser@@QAEXPBG@Z	TREE	?Init@CWStringParser@@QAEXPBG@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	42	0099aed0	??0CWideString@@QAE@XZ	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	50	00a0cd40	?ReadAsStringUntilWhitespace@CWStringParser@@QAE_NPAVCWParsedItem@@@Z	TREE	?ReadAsStringUntilWhitespace@CWStringParser@@QAE_NPAVCWParsedItem@@@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	65	00a0cb80	?GetString@CWParsedItem@@QBEABVCWideString@@XZ	TREE	?GetString@CWParsedItem@@QBEABVCWideString@@XZ
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	70	0099af10	?GetAsCharArray@CWideString@@QBEPBGXZ	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	85	009e1da0	?GFAXToVX@@YIMM@Z	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	93	009e1dd0	?GFAYToVY@@YIMM@Z	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	a0	00bfea70	__ftol2	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	cd	00a0cb80	?GetString@CWParsedItem@@QBEABVCWideString@@XZ	TREE	?GetString@CWParsedItem@@QBEABVCWideString@@XZ
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	d6	0099b8d0	??YCWideString@@QAEABV0@ABV0@@Z	TREE	??YCWideString@@QAEABV0@ABV0@@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	db	0122d820	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	STRING	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	e4	0099b6b0	??0CWideString@@QAE@PBG@Z	TREE	??0CWideString@@QAE@PBG@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	f1	0099af10	?GetAsCharArray@CWideString@@QBEPBGXZ	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	106	009e1da0	?GFAXToVX@@YIMM@Z	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	114	009e1dd0	?GFAYToVY@@YIMM@Z	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	121	00bfea70	__ftol2	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	12c	0099b510	??1CWideString@@QAE@XZ	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	150	0122d820	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	STRING	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	155	0099b940	??YCWideString@@QAEABV0@PBG@Z	TREE	??YCWideString@@QAEABV0@PBG@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	163	01231728	??_C@_13LBAGMAIH@?$AA?6?$AA?$AA@	STRING	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	168	0099b940	??YCWideString@@QAEABV0@PBG@Z	TREE	??YCWideString@@QAEABV0@PBG@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	17d	01231728	??_C@_13LBAGMAIH@?$AA?6?$AA?$AA@	STRING	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	182	0099b940	??YCWideString@@QAEABV0@PBG@Z	TREE	??YCWideString@@QAEABV0@PBG@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	187	0122d820	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	STRING	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	190	0099b6b0	??0CWideString@@QAE@PBG@Z	TREE	??0CWideString@@QAE@PBG@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	19d	0099af10	?GetAsCharArray@CWideString@@QBEPBGXZ	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	1b2	009e1da0	?GFAXToVX@@YIMM@Z	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	1c0	009e1dd0	?GFAYToVY@@YIMM@Z	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	1d1	00bfea70	__ftol2	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	1de	0099b510	??1CWideString@@QAE@XZ	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	1e3	0122d820	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	STRING	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	1ec	00a0cb80	?GetString@CWParsedItem@@QBEABVCWideString@@XZ	TREE	?GetString@CWParsedItem@@QBEABVCWideString@@XZ
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	1f7	0099bf30	??H@YI?AVCWideString@@ABV0@PBG@Z	TREE	??H@YI?AVCWideString@@ABV0@PBG@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	200	0099b8d0	??YCWideString@@QAEABV0@ABV0@@Z	TREE	??YCWideString@@QAEABV0@ABV0@@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	209	0099b510	??1CWideString@@QAE@XZ	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	212	00a0c910	?SkipWhitespace@CWStringParser@@QAEJXZ	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	220	00a0cd40	?ReadAsStringUntilWhitespace@CWStringParser@@QAE_NPAVCWParsedItem@@@Z	TREE	?ReadAsStringUntilWhitespace@CWStringParser@@QAE_NPAVCWParsedItem@@@Z
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	231	0099b510	??1CWideString@@QAE@XZ	TREE	
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	23a	0099a2e0	??1CBaseClass@@UAE@XZ	TREE	??1CBaseClass@@UAE@XZ

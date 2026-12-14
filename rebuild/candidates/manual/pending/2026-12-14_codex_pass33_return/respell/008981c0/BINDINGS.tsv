@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?AddTattooToHero@CGameScriptInterface@@UBEXABVCCharString@@@Z	?AddTattooToHero@CGameScriptInterface@@UBEXABVCCharString@@@Z	008981c0	008981c0
+RESPELL	?g_pEngine@@3PAUCEngine_Retail@@A	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	008981c0
+RESPELL	?GetDefGlobalIndexFromName@CDefinitionManager_Retail@@QBEJABVCCharString@@@Z	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	009ad410	008981c0
+RESPELL	?g_pEngine@@3PAUCEngine_Retail@@A	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	008981c0
+RESPELL	?UploadTextureMorphsToEngine@CTCHeroMorph@@QAEXPAVCIEngine@@PAUCLongSet@@_NM@Z	?UploadTextureMorphsToEngine@CTCAppearanceMorphBase@@QAEXAAVCIEngine@@PBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@_NM@Z	006ca7f0	008981c0

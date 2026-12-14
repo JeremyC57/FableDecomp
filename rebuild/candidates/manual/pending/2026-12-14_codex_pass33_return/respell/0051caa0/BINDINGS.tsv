@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??4?$CVector@VC2DLineF@@@@QAEAAV0@ABV0@@Z	??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z	00515320	0051caa0
+RESPELL	??4?$CVector@VCSwitchableBlockage@CNavigationAreaUpdate@@@@QAEAAV0@ABV0@@Z	??4?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAEAAV01@ABV01@@Z	0051bcd0	0051caa0

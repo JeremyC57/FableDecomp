@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+self	00c27d80	?MergeByteD@CMaskedChickenSign@@QAEXGG@Z	?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+operand	00c27dac	?SetByteD@CMaskedChickenSign@@QAEXGE@Z	?SetPitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z

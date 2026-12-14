@@ -1,0 +1,22 @@
+address	length	fields	masked_differences	verified_static_operands	unequal_helpers	symbol
+00a15140	731	11	0	00a153b3+0		?GetNextNeighbour@CNavigatorManager@@QAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@PA_N@Z
+00a15890	1973	52	0			?OutputWorld@CNavigatorManager@@QAEXABVC2DVector@@E@Z
+00a472f0	708	11	0	00a47564+0		?GetNextNeighbour@CNavigatorBase@@QAEPAVCANavQuadTreeNode@@PBV2@0ABVC2DVector@@@Z
+00a75c20	123	7	0	00a75c35+0,00a75c4d+0,00a75c65+0,00a75c7d+0		??1CNavQuadTreeNode@@UAE@XZ
+00a75ca0	57	1	0	00a75ca8+0		?SetTLNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+00a75ce0	57	1	0	00a75ce8+0		?SetTRNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+00a75d20	57	1	0	00a75d28+0		?SetBLNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+00a75d60	57	1	0	00a75d68+0		?SetBRNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+00a76060	347	5	0	00a7606f+0		?RemoveRegionZero@CNavQuadTreeNode@@MAE_NXZ
+00a76340	33	4	0	00a76345+4,00a7634e+8,00a76354+13,00a7635a+12		?SetBlockedNode@CNavQuadTree@@SIXMMJJ@Z
+00a76770	321	18	0	00a767a5+0,00a767b7+12,00a767c0+13,00a767d2+4,00a767d8+8,00a767fe+12,00a76807+13,00a76816+4,00a7681c+8,00a76837+0,00a76849+12,00a76852+13,00a7687c+12,00a76885+13,00a76894+4,00a7689a+8		?GetLeafNodeAt@CNavQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
+00a770b0	533	18	0	00a77242+0,00a77280+0,00a7728a+13,00a77290+12,00a7729d+4,00a772a3+8		?GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z
+00a78b20	678	9	0	00a78c5a+0		?SaveToFile@CNavQuadTree@@QBEXAAVCAFile@@@Z
+00a792e0	238	4	0	00a7933c+0		?ClearNodes@CNavQuadTree@@AAEXXZ
+00a79b30	1381	57	0	00a79c8a+0,00a79d9c+0,00a79eae+0,00a79fc0+0		?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+00a7af60	2503	76	0	00a7b1f5+0,00a7b4c2+13,00a7b4c7+0		?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z
+00a7cb50	51	1	0	00a7cb68+0		??$for_each@PAPAVCANavQuadTreeNode@@VCDeleteNavNode@@@std@@YI?AVCDeleteNavNode@@PAPAVCANavQuadTreeNode@@0V1@@Z
+012243d0	76	12	0	012243d1+0,012243dd+12,012243e2+13,012243ef+4,012243f9+8,01224402+14,01224408+0,01224411+15		_$E1
+0122aad0	20	4	0	0122aad2+0,0122aadb+0		_$E2
+00a80e90	78	1	0			??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABU__false_type@1@@Z
+00a83110	81	2	0			??0CNavRegion@@QAE@ABV0@@Z

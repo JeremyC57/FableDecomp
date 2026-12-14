@@ -1,0 +1,4 @@
+kind	old_symbol	new_symbol	target	offset
+SELF	?Fire_CDispatcher_00f06370@CDispatcher_00f06370@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ	00f06370	-
+OPERAND	??_7CEventBase@@6B@	??_7CBaseClass@@6B@	01231710	0x8
+OPERAND	??_7CEvent_00f06370@@6B@	??_7CScriptThing@@6B@	01238c8c	0xe

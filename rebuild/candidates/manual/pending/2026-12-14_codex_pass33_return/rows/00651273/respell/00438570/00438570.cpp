@@ -1,0 +1,36 @@
+#ifndef FABLE_TEST_GUI_CACHE_DECLARATIONS
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#endif
+// Flags: /O2 /Oy /W3
+// Leaf: ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+#define FABLE_RETAIL_PLAYER_GUI_DEF_CACHE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_SET_OWNER_PASS30
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_CTOR
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CDefPointer.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CPlayerGuiDef.h"
+#ifndef FABLE_TEST_GUI_CACHE_DECLARATIONS
+inline __declspec(noinline) CGameDefinitionManager& FABLE_FASTCALL CGameDefinitionManager::Get() { return *PClass; }
+const CPlayerGuiDef& FABLE_FASTCALL CPlayerGui::PeekGuiDef()
+{
+    if (PGuiDef.IsNull())
+        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
+    return *PGuiDef;
+}
+#endif

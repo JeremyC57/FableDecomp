@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?DrawPreparePrimitivesForRendering@CTCInGameMenu@@QAEXABUCDrawPrepareContext@@@Z	?DrawPreparePrimitivesForRendering@CTCInGameMenu@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	0047d1ac	0047d1ac

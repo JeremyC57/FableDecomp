@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness	owner	offset
+REBIND	?g_FontTextureCacheDirty@@3_NA	?GFontTextureCacheUpdateFlag@?A0x15d18087@@3_NA	013c5a70	009a25d0	009a25d0	0x78
+REBIND	?g_FontCacheLayoutSecond@@3UCFontCacheLayout@@A	?g_StreamingFontCacheBufferData2@?A0x15d18087@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A	013c7ac8	009a25d0	009a25d0	0x6a7
+REBIND	?g_FontCacheLayout@@3UCFontCacheLayout@@A	?g_StreamingFontCacheBufferData@?A0x15d18087@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A	013c5a98	009a25d0	009a25d0	0x6ae

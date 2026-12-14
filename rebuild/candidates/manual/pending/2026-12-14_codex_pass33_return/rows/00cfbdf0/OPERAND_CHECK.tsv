@@ -1,0 +1,113 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0xf	012c32f0	TREE	??_7CIsThingAlive@NScript@@6B@		6	0x0
+0x23	004abe90	TREE	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z	20	0x0
+0x32	00f35b10	TREE	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z		20	0x0
+0x45	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x54	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x66	0099a2d0	TREE	??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ	20	0x0
+0x71	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0xa9	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xcb	00704580	TREE	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z		20	0x0
+0xd8	012c7c34	LITERAL	??_C@_08NAIFJCHH@GhostPos?$AA@		6	0x0
+0xe1	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x104	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x10b	012c7c28	LITERAL	??_C@_09MFBBAEME@SpotTaken?$AA@		6	0x0
+0x114	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x12f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x14a	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x151	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x162	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x170	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x1ab	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1b3	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x1d1	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1e0	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x1e9	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1f0	012c7c18	LITERAL	??_C@_0BA@JJOOEEKC@Ghost_Appear_01?$AA@		6	0x0
+0x1f9	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x22f	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x24b	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x25f	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x268	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x271	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x277	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x28c	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x2ba	00cbe2ff	TREE	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z		20	0x0
+0x2d3	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2e2	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x2eb	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2f2	012c7c18	LITERAL	??_C@_0BA@JJOOEEKC@Ghost_Appear_01?$AA@		6	0x0
+0x2fb	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x331	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x34d	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x361	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x36a	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x373	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x3b1	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3d7	0099f830	TREE	?GFIntToCharString@@YI?AVCCharString@@J@Z		20	0x0
+0x3dd	012c7bf4	LITERAL	??_C@_0CD@FAPHFKEN@TEXT_QST_B03_GHOST_MALE_NEAR_GRA@		6	0x0
+0x3e9	0099f690	TREE	??H@YI?AVCCharString@@PBDABV0@@Z	??H@YI?AVCCharString@@PBDABV0@@Z	20	0x0
+0x400	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x40e	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x434	0099f830	TREE	?GFIntToCharString@@YI?AVCCharString@@J@Z		20	0x0
+0x43a	012c7bd4	LITERAL	??_C@_0BO@MAEIIMFF@TEXT_QST_B03_GHOST_NEAR_GRAVE?$AA@		6	0x0
+0x446	0099f690	TREE	??H@YI?AVCCharString@@PBDABV0@@Z	??H@YI?AVCCharString@@PBDABV0@@Z	20	0x0
+0x45a	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x463	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x469	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x49d	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x4ac	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x4b5	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x4bc	012c7c18	LITERAL	??_C@_0BA@JJOOEEKC@Ghost_Appear_01?$AA@		6	0x0
+0x4c5	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x4fc	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x505	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x50e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x539	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x573	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x58f	00704580	TREE	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x596	012c7c34	LITERAL	??_C@_08NAIFJCHH@GhostPos?$AA@		6	0x0
+0x59f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x5c3	012c7c28	LITERAL	??_C@_09MFBBAEME@SpotTaken?$AA@		6	0x0
+0x5d7	0099e960	TREE	??9CCharString@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z	20	0x0
+0x5e2	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x5ee	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x5f7	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x5fe	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x64f	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x65e	012c7c34	LITERAL	??_C@_08NAIFJCHH@GhostPos?$AA@		6	0x0
+0x667	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x68a	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x68f	012c7c28	LITERAL	??_C@_09MFBBAEME@SpotTaken?$AA@		6	0x0
+0x69d	004aa900	TREE	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	20	0x0
+0x6a4	0099e960	TREE	??9CCharString@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z	20	0x0
+0x6af	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x6b6	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x6db	012c7c28	LITERAL	??_C@_09MFBBAEME@SpotTaken?$AA@		6	0x0
+0x6e4	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x6ff	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x729	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x74b	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x752	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x76f	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x782	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x79e	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x7b4	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x7d0	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x7e4	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x802	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x814	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x825	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x836	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x849	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x85f	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x870	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x883	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x895	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x8a6	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x8b9	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x8cf	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x8e3	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x8ec	00cd4470	OWNER_REVIEW	??1CTimer@@QAE@XZ	?Dtor@CTimer@@QAEXXZ	20	0x0
+0x8f5	00cd4470	OWNER_REVIEW	??1CTimer@@QAE@XZ	?Dtor@CTimer@@QAEXXZ	20	0x0
+0x8fe	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0

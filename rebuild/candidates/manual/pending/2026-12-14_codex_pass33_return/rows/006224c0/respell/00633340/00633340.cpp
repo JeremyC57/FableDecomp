@@ -1,0 +1,24 @@
+// Leaf: ??$uninitialized_fill_n@PAVCUIStateDef@NUISystem@@IV12@@std@@YIPAVCUIStateDef@NUISystem@@PAV12@IABV12@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_STLP_VECTOR_ORIGINAL_RESIZE_INSERT_CHAIN_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_PDCB_TYPED_MEMBERS
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#include <new>
+#include "engine/CDefString.h"
+#include "engine/CVectorMap.h"
+#include "engine/NUISystem_CUIStateDef.h"
+
+namespace std {
+template NUISystem::CUIStateDef* __fastcall uninitialized_fill_n(NUISystem::CUIStateDef*,unsigned,const NUISystem::CUIStateDef&);
+}

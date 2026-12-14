@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+self	00c27ba0	?SetWordC@CMaskedChickenSign@@QAEXGG@Z	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+operand	00c27bb2	?SetWordC@CChickenSign@@QAEXG@Z	?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z

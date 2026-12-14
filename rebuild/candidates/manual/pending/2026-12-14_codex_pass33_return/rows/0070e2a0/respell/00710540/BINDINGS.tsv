@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00710540	?C3DAnimationTransitionState_FindDominantAnimation@@YIABVC3DAnimationState@@PAVC3DAnimationTransitionState@@@Z	?FindDominantAnimation@C3DAnimationTransitionState@@UBEABVC3DAnimationState@@XZ

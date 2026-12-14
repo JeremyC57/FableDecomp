@@ -1,0 +1,13 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z	?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z	006e11f0	006e11f0
+RESPELL	?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A	?PCurrentThingManager@CThing@@0PAVCThingManager@@A	013b8a1c	006e11f0
+RESPELL	??0CCharString@X_006e11f0@@QAE@PBDH@Z	??0CCharString@@QAE@PBDJ@Z	0099ebf0	006e11f0
+RESPELL	?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	009ad410	006e11f0
+RESPELL	??1CCharString@X_006e11f0@@QAE@XZ	??1CCharString@@QAE@XZ	0099eae0	006e11f0
+RESPELL	?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	?g_IdentityRHSet@@3VCRightHandedSet@@B	01380104	006e11f0
+RESPELL	??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z	006a06e0	006e11f0
+RESPELL	??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	0099a300	006e11f0
+RESPELL	?Scale@X_006e11f0@@3MB	__real@3f666666	0125fedc	006e11f0
+RESPELL	??0CParticleCreationParameters@X_006e11f0@@QAE@HHMABUCRightHandedSet@1@@Z	??0CParticleCreationParameters@CTCDParticleEmitter@@QAE@JJMABVCRightHandedSet@@@Z	006e2640	006e11f0
+RESPELL	?Reset@?$CCountedPointer@UCParticleCreationParameters@X_006e11f0@@@X_006e11f0@@QAEXPAUCParticleCreationParameters@2@@Z	?Reset@?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QAEXPAVCParticleCreationParameters@CTCDParticleEmitter@@@Z	006e2710	006e11f0
+RESPELL	?Kill@CThing@X_006e11f0@@QAEX_N@Z	?Kill@CThing@@QAEX_N@Z	004c9b80	006e11f0

@@ -1,0 +1,7 @@
+target	old_symbol	new_symbol	role
+00c21ba0	??0CScriptModuleBase@@QAE@XZ	??0CSoundEvent@@QAE@XZ	self
+01212a63	__ehhandler$??0CScriptModuleBase@@QAE@XZ	__ehhandler$??0CSoundEvent@@QAE@XZ	operand
+012b3674	??_7CScriptModuleBase@@6B@	??_7CSoundEvent@@6B@	operand
+00c34320	??0COcclusion_00c21ba0@@QAE@XZ	??0CQuadHolder@@QAE@XZ	operand
+012b37dc	??_7CListener_00c21ba0@@6B@	??_7CVirtualPlayer@@6B@	operand
+00c20720	?Init@CScriptModuleBase@@QAEXJ@Z	?CheckState@CSoundEvent@@QAEXJ@Z	operand

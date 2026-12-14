@@ -1,0 +1,12 @@
+symbol	landed_source_or_registry	selection
+?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z	00681500	2
+?IsSpeechAllowed@CombatDialogueManager@@QBE_NABVCThingCreatureBase@@@Z	008af5f0	2
+?GetCurrentWorldFrame@CMainGameComponent@@QBEJXZ	004167c8	2
+?GetWorldSeed@CWorld@@QBEPAKXZ	0049d810	2
+?GFROR13@@YIJK@Z	00497890	2
+?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z	0085f010	2
+?GetHealthPercentage@CThingPhysical@@QBEMXZ	006a4e40	2
+?GetThingAttitudeToPlayer@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@@Z	00701840	2
+?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z	006e9360	2
+??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z	006af1c0	2
+?find@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Const_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@2@ABK@Z	008aef20	2

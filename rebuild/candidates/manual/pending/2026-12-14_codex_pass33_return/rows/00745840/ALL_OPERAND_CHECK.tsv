@@ -1,0 +1,59 @@
+owner	address	offset	target	symbol	verification	landed_self
+??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z	004c3120	5c	0099b720	??0CWideString@@QAE@ABV0@@Z	TREE	??0CWideString@@QAE@ABV0@@Z
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	1e	00bfe9bc	??3@YAXPAX@Z	TREE	
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	24	00bfe9bc	??3@YAXPAX@Z	TREE	
+?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ	00643b3b	2	0122dedc	__real@00000000	POOL	
+?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	007446a0	4	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?push_back@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	007467d0	e	007464a0	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	d	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	1b	013b8a80	?DrawPerceptionDebug@CThingManager@@0_NA	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	22	00686ae0	?GetThingManager@CTCBase@@IAEAAVCThingManager@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	5f	007464a0	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	79	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	80	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	8b	0125aadc	__real@3fc00000	POOL	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	a2	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	ae	0125aadc	__real@3fc00000	POOL	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	f2	0122dedc	__real@00000000	POOL	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	11f	007464a0	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	12b	0125aadc	__real@3fc00000	POOL	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	154	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	1ac	007467d0	?push_back@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	PRIOR_RECEIPT	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	1c7	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	1ce	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	1da	0125aadc	__real@3fc00000	POOL	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	1f0	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	231	0125aadc	__real@3fc00000	POOL	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	245	004c3090	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	TREE	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	25c	0099e4b0	??0CCharString@@QAE@XZ	TREE	??0CCharString@@QAE@XZ
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	268	0126895c	??_C@_02PLMAJCKG@S?5?$AA@	STRING	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	271	0099f100	??YCCharString@@QAEABV0@PBD@Z	TREE	??YCCharString@@QAEABV0@PBD@Z
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	27d	01268958	??_C@_02OMLKHGOL@L?5?$AA@	STRING	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	286	0099f100	??YCCharString@@QAEABV0@PBD@Z	TREE	??YCCharString@@QAEABV0@PBD@Z
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	292	01268954	??_C@_02ODGLENGE@E?5?$AA@	STRING	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	29b	0099f100	??YCCharString@@QAEABV0@PBD@Z	TREE	??YCCharString@@QAEABV0@PBD@Z
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	2a7	01268950	??_C@_02OCKJCHFD@D?5?$AA@	STRING	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	2af	0122dedc	__real@00000000	POOL	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	2c0	0126894c	??_C@_03HKICJJNE@iD?5?$AA@	STRING	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	2c9	0099f100	??YCCharString@@QAEABV0@PBD@Z	TREE	??YCCharString@@QAEABV0@PBD@Z
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	2dd	0122dedc	__real@00000000	POOL	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	2f1	01268948	??_C@_02MDINNEEG@s?5?$AA@	STRING	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	305	009a08b0	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	TREE	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	30b	0122dcec	??_C@_01DGKLNCNG@R?$AA@	STRING	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	314	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	TREE	??H@YI?AVCCharString@@PBDABV0@@Z
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	31f	0099f600	??H@YI?AVCCharString@@ABV0@PBD@Z	TREE	??H@YI?AVCCharString@@ABV0@PBD@Z
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	329	0099f0a0	??YCCharString@@QAEABV0@ABV0@@Z	TREE	??YCCharString@@QAEABV0@ABV0@@Z
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	332	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	33b	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	344	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	349	0122d70e	??_C@_00CNPNBAHC@?$AA@	STRING	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	352	0099e960	??9CCharString@@QBE_NPBD@Z	TREE	??9CCharString@@QBE_NPBD@Z
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	377	007464a0	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	390	00686d60	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	39e	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	3aa	01266308	__real@40900000	POOL	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	3e3	0099e480	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	TREE	?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	3fb	004c3120	??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	40c	0099b510	??1CWideString@@QAE@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	415	0099b510	??1CWideString@@QAE@XZ	TREE	
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	41e	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ

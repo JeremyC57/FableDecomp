@@ -1,0 +1,7 @@
+symbol	status
+?GetZeroSizeArray@?$CArray@E@@AAEPAEXZ	NOADDR unreferenced, no external binding or call in the object
+?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ	NOADDR unreferenced, no external binding or call in the object
+?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ	NOADDR unreferenced, no external binding or call in the object
+?front@?$vector@EV?$allocator@E@std@@@std@@QAEAAEXZ	NOADDR unreferenced, no external binding or call in the object
+??A?$CArray@E@@QAEAAEI@Z	NOADDR unreferenced, no external binding or call in the object
+?GetAsCArray@?$CArray@E@@QAEPAEXZ	NOADDR unreferenced, no external binding or call in the object

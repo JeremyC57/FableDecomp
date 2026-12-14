@@ -1,0 +1,4 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x9	012b3820	BRANCH_REVIEW	??_7?$PKCFrallocStatic@UPKCTRRedblackNode@@@@6B@		6	0x0
+0xe	00bfeb1c	TREE	??_V@YAXPAX@Z		20	0x0
+0x17	00bfeb1c	TREE	??_V@YAXPAX@Z		20	0x0

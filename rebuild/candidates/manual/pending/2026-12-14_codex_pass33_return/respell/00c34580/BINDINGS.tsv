@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?SetUnprovenParameter28@CVoiceParams@@QAEHM@Z	?Set2DPosition@CQuadHolder@@QAEHM@Z	00c34580	00c34580

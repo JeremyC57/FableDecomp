@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c09270	?Refresh@CTCInventoryExperience_00c09270@@QAEXXZ	?Process@CSoundSystem@@UAEXXZ	self
+01210b62	__ehhandler$?Refresh@CTCInventoryExperience_00c09270@@QAEXXZ	__ehhandler$?Process@CSoundSystem@@UAEXXZ	operand
+00c091f0	?Rebuild@CTCInventoryExperience_00c09270@@QAEXXZ	?Update@CSoundSystem@@QAEXXZ	operand

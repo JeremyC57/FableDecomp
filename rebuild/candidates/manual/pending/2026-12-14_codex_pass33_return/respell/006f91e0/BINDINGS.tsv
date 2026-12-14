@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetEmbeddedEventNames@CAnimationEventQuery_006f91e0@@QAEXJPAX@Z	?GetEmbeddedEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	006f91e0	006f91e0
+REBIND	?GetAnimationStats@C3DAnimationInfo@@QAE?AUCCountedPointer_C3DAnimationStats@@XZ	?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ	00a269c0	006f91e0
+REBIND	?GetEmbeddedEventNames_00a50bf0@C3DAnimationStats@@QBEXPAX@Z	?GetAllEvents@C3DAnimationStats@@QBEXAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	00a50bf0	006f91e0

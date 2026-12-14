@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CScriptThing_MsgPerformedAnyNonAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z	?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	004aad00	004aad00

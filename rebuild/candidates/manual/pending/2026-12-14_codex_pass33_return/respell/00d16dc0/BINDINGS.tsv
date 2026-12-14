@@ -1,0 +1,12 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	00d16dc0	00d16dc0
+RESPELL	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@	01238c8c	00d16dc0
+RESPELL	??_7CSpawnedFuncBounty@@6B@	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@	012ca5e0	00d16dc0
+RESPELL	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00d16dc0
+RESPELL	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	00d16dc0
+RESPELL	?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncBounty@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00d16dc0
+RESPELL	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@	01238c8c	00d16dc0
+RESPELL	??_7CSpawnedFuncBounty@@6B@	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@	012ca5e0	00d16dc0
+RESPELL	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00d16dc0
+RESPELL	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	00d16dc0
+RESPELL	?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncBounty@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00d16dc0

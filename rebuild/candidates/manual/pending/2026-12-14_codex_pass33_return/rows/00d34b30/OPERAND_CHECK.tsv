@@ -1,0 +1,11 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x42	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x99	004abe90	TREE	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z	20	0x0
+0xea	00704580	TREE	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x10b	00704580	TREE	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x11b	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x137	00d34d10	OWNER_REVIEW	??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z	?UninitFillN_CElement12_004abe90_00d34d10@@YIPAUCElement12_004abe90@@PAU1@KABU1@@Z	20	0x0
+0x166	004abe90	TREE	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z	20	0x0
+0x19d	00704580	TREE	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x1ad	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x1d5	008ad5f0	TREE	?_M_insert_overflow@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXPAVCScriptThing@@ABV3@ABU__false_type@2@I_N@Z		20	0x0

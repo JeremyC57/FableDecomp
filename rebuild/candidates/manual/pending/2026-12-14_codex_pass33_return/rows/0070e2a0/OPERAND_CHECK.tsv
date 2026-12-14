@@ -1,0 +1,16 @@
+offset	target	identity	object_symbol	landed_self
+0x1d	0070d940	UNPROVED	?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z	
+0x74	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+0x8f	0070d940	UNPROVED	?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z	
+0xe6	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+0x110	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x12e	00786870	UNPROVED	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	?GetPSkeletalMorph@CTCSkeletalMorph@@QAE?AUCCountedPointer_CSkeletalMorph@@XZ
+0x157	00bfe9bc	TREE	??3@YAXPAX@Z	
+0x16f	00786870	UNPROVED	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	?GetPSkeletalMorph@CTCSkeletalMorph@@QAE?AUCCountedPointer_CSkeletalMorph@@XZ
+0x18f	00a3c350	UNPROVED	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABUCCountedPointer@@@Z
+0x1b1	00bfe9bc	TREE	??3@YAXPAX@Z	
+0x1de	00bfe9bc	TREE	??3@YAXPAX@Z	
+0x1ed	00786870	UNPROVED	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	?GetPSkeletalMorph@CTCSkeletalMorph@@QAE?AUCCountedPointer_CSkeletalMorph@@XZ
+0x20d	00a3c350	UNPROVED	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABUCCountedPointer@@@Z
+0x22f	00bfe9bc	TREE	??3@YAXPAX@Z	
+0x25c	00bfe9bc	TREE	??3@YAXPAX@Z	

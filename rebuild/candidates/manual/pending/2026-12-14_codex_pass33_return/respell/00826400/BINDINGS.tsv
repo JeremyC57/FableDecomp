@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+SELF	?CCachedFile_GetPathname@@YIPAXPAVCCachedFile@@HPAVCCharString@@@Z	?GetPathname@CCachedFile@@UBE?AVCWideString@@XZ	00826400	00826400
+REBIND	?copyCtor@CCharString@@QAEPAXPAD@Z	??0CWideString@@QAE@ABV0@@Z	0099b720	00826400

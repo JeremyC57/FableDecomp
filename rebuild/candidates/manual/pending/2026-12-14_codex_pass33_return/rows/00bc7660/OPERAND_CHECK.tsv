@@ -1,0 +1,23 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1a	01436e7c	TREE	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A		6	0x0
+0x36	00beb540	TREE	??2CEngineSubPrimitiveBase@@SIPAXI@Z		20	0x0
+0x44	00bc7a50	OWNER_REVIEW	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z	??0CEngineSubPrimitiveText@@QAE@PAX@Z	20	0x0
+0x71	0099b7d0	TREE	??4CWideString@@QAEABV0@ABV0@@Z	??4CWideString@@QAEABV0@ABV0@@Z	20	0x0
+0x7d	01436e84	TREE	?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A		6	0x0
+0x9e	01436e98	TREE	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A		6	0x0
+0x143	009fbfb0	TREE	?ListRemove@CResource@@AAEXXZ		20	0x0
+0x155	009fbf90	TREE	?ListInsert@CResource@@AAEXPAV1@0@Z		20	0x0
+0x177	009fbfb0	TREE	?ListRemove@CResource@@AAEXXZ		20	0x0
+0x189	009fbf90	TREE	?ListInsert@CResource@@AAEXPAV1@0@Z		20	0x0
+0x1b3	009fde80	TREE	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z		20	0x0
+0x1c1	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0x1d0	009fe380	TREE	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z		20	0x0
+0x1fc	009fde80	TREE	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z		20	0x0
+0x205	009ff6b0	TREE	?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z	?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z	20	0x0
+0x22c	009fcba0	TREE	?Uninitialise@CGraphicFrameData@@QAEXXZ	?Uninitialise@CGraphicFrameData@@QAEXXZ	20	0x0
+0x24d	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x25c	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x284	01436e7c	TREE	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A		6	0x0
+0x289	00b4a6a0	TREE	?Layer2DToSortDistance@CEnginePrimitiveRenderer2D@@QAEMW4EEngine2DLayer@@@Z		20	0x0
+0x2a3	01436e74	TREE	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A		6	0x0
+0x2a8	00b84720	TREE	?AddSubPrimitive@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@PAVCEngineSubPrimitiveBase@@MPAVCEnginePrimitiveManager@@@Z		20	0x0

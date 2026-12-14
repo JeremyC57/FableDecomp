@@ -1,0 +1,55 @@
+symbol	target	comparison	bytes	fields	different
+??2@YAPAXIPAX@Z	00405c10	REBOUND	5	0	0
+??0__false_type@std@@QAE@XZ		NO_OWNER			
+??0CDefString@@QAE@XZ	0042d9d0	REBOUND	9	0	0
+?Release@CIVCountedPointeeBase@@QBEJXZ		NO_OWNER			
+??1CDefPointeeBase@@UAE@XZ		NO_OWNER			
+??_GCDefPointeeBase@@UAEPAXI@Z	0042d9a0	REBOUND	36	3	0
+??1CDefClassBase@@UAE@XZ		NO_OWNER			
+??0CDefPointeeBase@@QAE@XZ	0042d910	REBOUND	18	2	0
+??4?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEAAV0@ABV0@@Z		NO_OWNER			
+??4CIVCountedPointeeBase@@QAEAAV0@ABV0@@Z		NO_OWNER			
+?GFRandom@@YIKKPAK@Z	004cdae0	REBOUND	47	1	0
+?begin@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEPAPAVCCard@@XZ		NO_OWNER			
+?end@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEPAPAVCCard@@XZ		NO_OWNER			
+??A?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEAAPAVCCard@@I@Z		NO_OWNER			
+??0?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAE@W4ENullDef@@@Z		NO_OWNER			
+?begin@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEPBVCCardDef@@XZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QBEPBVCTavernGameCardBaseDef@@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAEXXZ		NO_OWNER			
+??0?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@XZ		NO_OWNER			
+?deallocate@?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@I@Z		NO_OWNER			
+??0?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@ABV01@@Z		NO_OWNER			
+??$_Destroy@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@@Z		NO_OWNER			
+??0CDefClassBase@@AAE@XZ	0042d9e0	REBOUND	29	2	0
+??_GCDefClassBase@@UAEPAXI@Z	0042dab0	REBOUND	36	3	0
+??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z	006313a0	REBOUND	27	1	0
+??4CResource@@QAEAAV0@ABV0@@Z	00431f60	REBOUND	45	0	0
+??A?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEABVCCardDef@@I@Z		NO_OWNER			
+??1?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAE@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QBEPBVCTavernGameCardBaseDef@@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@1@@Z		NO_OWNER			
+??$__destroy_aux@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0ABU__false_type@0@@Z		NO_OWNER			
+??4CDefPointeeBase@@QAEAAV0@ABV0@@Z		NO_OWNER			
+??1?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??0?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@@Z		NO_OWNER			
+??$__destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00@Z		NO_OWNER			
+??4CCardDef@@QAEAAV0@ABV0@@Z	007d79c0	DIFFER	102	2	92
+??0?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@@Z		NO_OWNER			
+??$_Destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0@Z		NO_OWNER			
+??1?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??0?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ		NO_OWNER			
+??1?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ		NO_OWNER			
+??0?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAE@XZ		NO_OWNER			
+??1?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAE@XZ		NO_OWNER			
+??1CParentDefClassBase@@UAE@XZ	00430300	REBOUND	33	3	0
+??0CCardDef@@QAE@ABV0@@Z		NO_OWNER			
+??1CCardDef@@UAE@XZ	007d7950	DIFFER	5	1	1
+??$_Construct@VCCardDef@@V1@@std@@YAXPAVCCardDef@@ABV1@@Z		NO_OWNER			
+??0CParentDefClassBase@@QAE@XZ	00430370	REBOUND	51	2	0
+??_GCParentDefClassBase@@UAEPAXI@Z	004303f0	REBOUND	54	4	0
+??_GCCardDef@@UAEPAXI@Z	004ec0d4	REBOUND	28	2	0
+??0CCardDef@@QAE@XZ	007d7a00	REBOUND	51	2	0
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	007d75a0	REBOUND	465	9	0

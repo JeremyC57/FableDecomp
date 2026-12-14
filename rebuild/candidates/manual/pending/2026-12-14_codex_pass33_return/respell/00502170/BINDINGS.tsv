@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z	00502170	00502170
+RESPELL	?GetLevelFilesFromWorldFile@CWorldMap@@QAEXABVCWideString@@AAU?$vector@VCWideString@@@@@Z	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00501d30	00502170
+RESPELL	?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z	?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z	009d5200	00502170
+RESPELL	?EndUpdateEntries@CBankFileAsync@@QAEXXZ	?EndUpdateEntries@CBankFile@@QAEXXZ	009cea70	00502170

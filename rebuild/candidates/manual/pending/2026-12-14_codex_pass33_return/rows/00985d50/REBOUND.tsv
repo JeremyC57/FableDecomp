@@ -1,0 +1,7 @@
+address	length	fields	selection	sha256	symbol
+0040f020	60	0	2	8d8bc0770d4d17d1d7830ecf17853c4f39802b657d45dc6872d4b6739b501ce1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+007c2930	37	4	2	de4fe37f1116c1e4c1f598227b426eb8e1ffe9e9c6226fc70b50c29e63e96f63	??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z
+0048a4f0	30	2	2	d9ab7ea0229b2fb4154b0a0d6a3b100d3a1ad04c47a5689d91ef001a5395fba3	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+00410de0	63	3	2	c8ab53c82248935df98c40785046edd33e22c279ed7d1d45ac72c1cfd5a77cf1	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+004118c0	58	3	2	3a3fc97973c7c9aeedfd66be233d0fa5a14b2e10d6753a7e0d7d0033a3f9f6a3	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+00985d50	309	17	1	5a2a6ac1fd637f2c5481855c0d41b3e7bf6826fe5bccdf37dc0c865021586fc6	?ShoutAweUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ

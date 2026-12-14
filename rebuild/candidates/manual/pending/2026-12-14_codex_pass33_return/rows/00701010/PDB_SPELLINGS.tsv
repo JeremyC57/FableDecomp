@@ -1,0 +1,2 @@
+role	retail_target	symbol	exact_null_terminated_spelling_in_PDB
+LEAF	00701010	?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb

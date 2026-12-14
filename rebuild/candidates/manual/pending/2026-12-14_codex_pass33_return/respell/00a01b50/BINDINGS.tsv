@@ -1,0 +1,2 @@
+kind	address	before_symbol	after_symbol
+self	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ

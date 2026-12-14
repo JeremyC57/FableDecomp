@@ -1,0 +1,2 @@
+target	old	new	evidence
+0070fe20	?C3DAnimationStateAlpha_GetType@@YIHXZ	?GetType@C3DAnimationStateAlpha@@UBE?AW4EType@C3DAnimationStateBase@@XZ	PDB virtual declaration and original 01265128 virtual slot; see PDB_PASS33.tsv.

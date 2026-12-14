@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??_GCBase_00cbd510_Derived_00d1cbd0@@QAEPAXI@Z	??_GCQ_BountyHuntScript@NScript@@UAEPAXI@Z	00d1cbd0	00d1cbd0
+RESPELL	??1CMember_00cdbc90@@QAE@XZ	??1?$vector@UTeleportData@CQ_BountyHuntScript@NScript@@V?$allocator@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@@std@@QAE@XZ	00cdbc90	00d1cbd0
+RESPELL	??1CMember_00cd4470@@QAE@XZ	??1CTimer@@QAE@XZ	00cd4470	00d1cbd0
+RESPELL	??1CBase_00cbd510@@QAE@XZ	??1CScriptBase@@UAE@XZ	00cbd510	00d1cbd0

@@ -1,0 +1,36 @@
+referenced_symbol	source_or_registry_owner
+??0CCharString@@QAE@ABV0@@Z	0099ec30
+??0CCharString@@QAE@PBDJ@Z	0099ebf0
+??0CCharString@@QAE@XZ	0099e4b0
+??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	00404720
+??1CBaseClass@@UAE@XZ	0099a2e0
+??1CCharString@@QAE@XZ	0099eae0
+??1CPhysicsMeshObject@@UAE@XZ	00a127d0
+??4CCharString@@QAEABV0@ABV0@@Z	0099efb0
+??8?$CBasicString@D@@QBE_NPBD@Z	004115a0
+??9CCharString@@QBE_NABV0@@Z	0099e900
+??H@YI?AVCCharString@@ABV0@PBD@Z	0099f600
+??RCThingFilter_HasNavigationInformation@@QBE_NABVCThingPhysical@@@Z	0050eef0
+??RCThingFilter_IsInQuestOrNullQuest@@QBE_NABVCThing@@@Z	006a7c60
+??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z	0050ef30
+?ACTION_POINT@@3VCCharString@@B	
+?ClipTo@C2DBoxI@@QAEXABV1@@Z	0049c810
+?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570
+?GetAllDummyObjectNames@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	004bdb40
+?GetAllHelperPointNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	
+?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	004c08c0
+?GetHelperPointPositionStatic@CPhysicsMeshObject@@QBE?AVC3DVector@@ABVCCharString@@J@Z	00a11760
+?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	006a4f60
+?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z	0063e590
+?GetNoNavCollisionLineLists@CThingPhysical@@QBEJXZ	006a4f10
+?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ	006b0850
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0
+?GetSubString@CCharString@@QBE?AV1@KK@Z	0099ec70
+?IsPassableAt@CMap@@QBE_NABVC2DCoordI@@@Z	0081f3d0
+?IsPrefNavAt@CMap@@QBE_NABVC2DCoordI@@@Z	0081f4b0
+?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B	
+?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ	0049c770
+?ReadAsInteger@CStringParser@@QAEJXZ	009ba540
+?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z	009b9ba0
+?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z	
+?_M_fill_insert@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IABV34@@Z	0051d630

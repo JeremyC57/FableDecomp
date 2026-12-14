@@ -1,0 +1,7 @@
+target	old_symbol	new_symbol	role
+00c13310	?LoadLayer@CNavigationHost_00c13310@@QAEJPAX0@Z	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	self
+012117ee	__ehhandler$?LoadLayer@CNavigationHost_00c13310@@QAEJPAX0@Z	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	operand
+00c203a0	??0CMessageListOwner_00c203a0@@QAE@XZ	??0CSoundPlayParameterOverride@@QAE@XZ	operand
+00c20390	??0SEventRecord@@QAE@XZ	??0CSoundPosition@@QAE@XZ	operand
+00c27c10	?Bind@SNavigationRequest_00c13310@@QAEXPAX@Z	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z	operand
+00c131c0	?Load@CNavigationHost_00c13310@@QAEJPAXPAUSNavigationRequest_00c13310@@@Z	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	operand

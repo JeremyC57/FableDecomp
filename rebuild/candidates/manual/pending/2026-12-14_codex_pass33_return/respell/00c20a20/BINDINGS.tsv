@@ -1,0 +1,7 @@
+target	old_symbol	new_symbol	role
+00c20a20	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@PAUCPhysicalPlayer@@@Z	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z	self
+00c345f0	?GetDistance@CSoundParams@@QAEMXZ	?GetPan@CQuadHolder@@QBEMXZ	operand
+00c26410	?Start@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z	?AddUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z	operand
+00c34440	?GetGain@CSoundParams@@QAEMPAUCSoundEventManager@@@Z	?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	operand
+00c34410	?GetPitch@CSoundParams@@QAEMPAUCSoundEventManager@@@Z	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	operand
+00c271f0	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAVCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z	operand

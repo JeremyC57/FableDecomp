@@ -1,0 +1,6 @@
+address	symbol	evidence
+012c7ba4	??_7CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@6B@	Both PDB name sets, native 012c7ba4 and registered factory. See owner-checks/ghost-guard63/PDB_NAMES.tsv and SLOTS.tsv.
+00cfbdd0	??_GCNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z	Both PDB name sets, native 012c7ba4 and registered factory. See owner-checks/ghost-guard63/PDB_NAMES.tsv and SLOTS.tsv.
+00cfbd80	?GetParentScript@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@UBEPAVCScriptBase@@XZ	Both PDB name sets, native 012c7ba4 and registered factory. See owner-checks/ghost-guard63/PDB_NAMES.tsv and SLOTS.tsv.
+00cfbd90	?Init@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	Both PDB name sets, native 012c7ba4 and registered factory. See owner-checks/ghost-guard63/PDB_NAMES.tsv and SLOTS.tsv.
+00cfe000	?OnPersist@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXAAVCPersistContext@@@Z	Both PDB name sets, native 012c7ba4 and registered factory. See owner-checks/ghost-guard63/PDB_NAMES.tsv and SLOTS.tsv.

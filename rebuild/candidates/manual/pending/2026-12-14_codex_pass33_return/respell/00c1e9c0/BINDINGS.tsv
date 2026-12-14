@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ	?GetStreamBlockPrefix@CSample@@QAEJXZ	00c1e9c0	00c1e9c0

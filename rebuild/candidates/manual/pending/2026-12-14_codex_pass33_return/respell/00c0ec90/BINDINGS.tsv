@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?IsUnreferenced@CScriptOwnerThing@@QBE_NXZ	?IsUnreferenced@CSample@@QBE_NXZ	00c1ea20	00c0ec90
+RESPELL	?DestroyOwner@CScriptHost@@QAEXPAUCScriptOwnerThing@@@Z	?DestroyOwner@CScriptHost@@QAEXPAUCSample@@@Z	00c0ec10	00c0ec90

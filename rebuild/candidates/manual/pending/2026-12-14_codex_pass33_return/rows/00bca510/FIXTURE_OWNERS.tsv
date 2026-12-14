@@ -1,0 +1,5 @@
+symbol	landed_source_or_registry	selection
+?FindID@CEngineTreeFilerBase@@QAEKPAK@Z	00bc9b80	2
+?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	00bc9b30	2
+?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	00bf3030	2
+?Sizeof@CVertexBufferBase@@QBEKXZ	00ac20d0	2

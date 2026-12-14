@@ -1,0 +1,10 @@
+vftable	native_slot_target	coff_slot	coff_fallback	object_size	fields	nonreloc_diff	subsequent_cc	operand_hold	frozen_self
+??_7CInputTypeBase@@6B@	004455d0	??_ECInputTypeBase@@UAEPAXI@Z	??_GCInputTypeBase@@UAEPAXI@Z	31	2	0	1		
+??_7CInputTypeXboxPadButtonEvent@@6B@	00447ad0	??_ECInputTypeXboxPadButtonEvent@@UAEPAXI@Z	??_GCInputTypeXboxPadButtonEvent@@UAEPAXI@Z	31	2	0	1		??_GCInputTypeBase@@UAEPAXI@Z
+??_7CInputTypeMouseMovementEvent@@6B@	00447b30	??_ECInputTypeMouseMovementEvent@@UAEPAXI@Z	??_GCInputTypeMouseMovementEvent@@UAEPAXI@Z	31	2	0	1		??_GCInputTypeBase@@UAEPAXI@Z
+??_7CInputTypeMouseWheelMovementEvent@@6B@	00447b50	??_ECInputTypeMouseWheelMovementEvent@@UAEPAXI@Z	??_GCInputTypeMouseWheelMovementEvent@@UAEPAXI@Z	31	2	0	1		??_GCInputTypeBase@@UAEPAXI@Z
+??_7CInputTypeMouseWheelMovementUpEvent@@6B@	00447b70	??_ECInputTypeMouseWheelMovementUpEvent@@UAEPAXI@Z	??_GCInputTypeMouseWheelMovementUpEvent@@UAEPAXI@Z	31	2	0	1		??_GCInputTypeBase@@UAEPAXI@Z
+??_7CInputTypeMouseWheelMovementDownEvent@@6B@	00447b90	??_ECInputTypeMouseWheelMovementDownEvent@@UAEPAXI@Z	??_GCInputTypeMouseWheelMovementDownEvent@@UAEPAXI@Z	31	2	0	1		??_GCInputTypeBase@@UAEPAXI@Z
+??_7CInputTypeXboxPadLeftStickEvent@@6B@	00447af0	??_ECInputTypeXboxPadLeftStickEvent@@UAEPAXI@Z	??_GCInputTypeXboxPadLeftStickEvent@@UAEPAXI@Z	31	2	0	1		??_GCInputTypeBase@@UAEPAXI@Z
+??_7CInputTypeXboxPadRightStickEvent@@6B@	00447b10	??_ECInputTypeXboxPadRightStickEvent@@UAEPAXI@Z	??_GCInputTypeXboxPadRightStickEvent@@UAEPAXI@Z	31	2	0	1		??_GCInputTypeBase@@UAEPAXI@Z
+??_7CInputTypeKeyboardKeyEvent@@6B@	00447a20	??_ECInputTypeKeyboardKeyEvent@@UAEPAXI@Z	??_GCInputTypeKeyboardKeyEvent@@UAEPAXI@Z	31	2	0	1		??_GCInputTypeBase@@UAEPAXI@Z

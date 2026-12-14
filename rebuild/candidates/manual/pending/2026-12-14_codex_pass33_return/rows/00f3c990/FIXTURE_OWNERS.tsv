@@ -1,0 +1,11 @@
+symbol	landed_source_or_registry	selection
+?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z	009b4a20	2
+?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	00485ff3	2
+??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	00451583	2
+??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@IABV?$allocator@_N@1@@Z	00450ccc	2
+?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	005135d0	2
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990	2
+?allocate@?$allocator@G@std@@QAEPAGIPBX@Z	0050b550	2
+?_M_clear@?$vector@JV?$allocator@J@std@@@std@@IAEXXZ	00440080	2
+??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00514160	2
+??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z	0050fa40	2

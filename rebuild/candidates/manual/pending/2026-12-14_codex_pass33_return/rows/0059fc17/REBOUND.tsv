@@ -1,0 +1,11 @@
+address	length	fields	selection	sha256	symbol
+00411570	40	0	2	3538aba2bf10b5c18df2ecfcefb32ca1ab44a96369aa4a04c68f43f2a69b047d	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004a93c0	34	1	2	377bea6a7b5dd63ceeae8bfa40fe0980e5d1acc8607873e99c7ac68f81af70e4	??8?$CBasicString@D@@QBE_NABV0@@Z
+0059b679	44	0	2	3d6bb70d5e3960ac7d96b09650a9ab1a04e1522fefc80e05075bdbf7bb0ba525	?IsConflicting@CTattooDef@@QBE_NABV1@@Z
+0040f020	60	0	2	8d8bc0770d4d17d1d7830ecf17853c4f39802b657d45dc6872d4b6739b501ce1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0042af3c	98	1	2	b750e59da300e40430766541f53dc9ba98d5aa408d16dd0dca7f4f25dbaeba0d	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+005b1e5a	162	4	2	6dcf8936524a163553c720afbdf0bf2feb0745d27bb4bed35f1572640212861f	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+00581353	35	2	2	3f0b7385075be585fe15240f5e3ca85c96a5ab3cb68e30aca500bdbf49128112	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ
+00410de0	63	3	2	c8ab53c82248935df98c40785046edd33e22c279ed7d1d45ac72c1cfd5a77cf1	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+004118c0	58	3	2	3a3fc97973c7c9aeedfd66be233d0fa5a14b2e10d6753a7e0d7d0033a3f9f6a3	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0059fc17	716	19	1	b909c3822bd2575ef8e731832bc06336d60533b3105798fbb16a3c2f2e2358c5	?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z

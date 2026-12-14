@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REBIND	?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	013d2d2c	00a792e0
+REBIND	?clear@CNavConnectorNodeMap@@QAEXXZ	?DeallocateMemory@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEXXZ	00a83fd0	00a792e0

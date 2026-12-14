@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?OpenInventory@CTCInventoryExperience@@UAEXXZ	?OpenInventory@CTCInventoryExperience@@UAEXXZ	0056fad7	0056fad7
+RESPELL	?PrepareScreen@CTCInventoryExperience@@QAEXXZ	?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ	005bc6ed	0056fad7
+RESPELL	?clear@CTutorialSoundHandleMap@@QAEXXZ	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ	005795c3	0056fad7

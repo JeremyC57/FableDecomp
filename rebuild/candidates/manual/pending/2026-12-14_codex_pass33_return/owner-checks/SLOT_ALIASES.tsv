@@ -1,0 +1,5 @@
+caller	target	link	table	reference	symbol	pc	selected	sha256
+007865e0	007874c0	fixture0	0126b6f4	??_ECTCSkeletalMorph@@UAEPAXI@Z	??_GCTCSkeletalMorph@@UAEPAXI@Z	0x401070	007874c0.obj	757941e1707e43493cfc571ade478e6ed444a1f59517c7f6db6feddc4282d51c
+007865e0	007874c0	fixture1	0126b6f4	??_ECTCSkeletalMorph@@UAEPAXI@Z	??_GCTCSkeletalMorph@@UAEPAXI@Z	0x402120	007874c0.obj	757941e1707e43493cfc571ade478e6ed444a1f59517c7f6db6feddc4282d51c
+007865e0	007874c0	activation0	0126b6f4	??_ECTCSkeletalMorph@@UAEPAXI@Z	??_GCTCSkeletalMorph@@UAEPAXI@Z	0x401090	007874c0.obj	757941e1707e43493cfc571ade478e6ed444a1f59517c7f6db6feddc4282d51c
+007865e0	007874c0	activation1	0126b6f4	??_ECTCSkeletalMorph@@UAEPAXI@Z	??_GCTCSkeletalMorph@@UAEPAXI@Z	0x4020e0	007874c0.obj	757941e1707e43493cfc571ade478e6ed444a1f59517c7f6db6feddc4282d51c

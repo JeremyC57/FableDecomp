@@ -1,0 +1,2 @@
+procedure	debug_bytes	local_count	locals
+NScript::CQ_BanditCampBossBattleScript::ProcessHostageCutscenes	4992	24	this, Hostage2, _Fail_Val, HostageDeathScenePlayed, Hostage1, seh_hero, seh_hostage2, speech_movie, PauseMyEntitiesPlease, seh_hostage1, mymap, seh_hero, seh_hostage2, speech_movie, PauseMyEntitiesPlease, seh_hostage1, mymap, AllBandits, NewLeader, seh_hero, speech_movie, PauseMyEntitiesPlease, mymap, i

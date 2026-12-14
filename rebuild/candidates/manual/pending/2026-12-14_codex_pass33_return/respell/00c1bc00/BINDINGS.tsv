@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c1bc00	?SetCurrentMapNumber@CThing@@QAEXF@Z	?SetGroup@CSoundPlayParameters@@QAEXI@Z	self

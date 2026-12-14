@@ -1,0 +1,3 @@
+symbol	status
+?SetEAX4ErrorCode@CEAXListener@@QAEXJ@Z	NOADDR unreachable from leaf, bound code and data
+_IsEqualGUID	NOADDR unreachable from leaf, bound code and data

@@ -1,0 +1,14 @@
+// Leaf: ??1CMemoryFile@@UAE@XZ
+#define FABLE_RETAIL_MEMORY_FILE_LIFETIME_PASS33
+#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CAFILE_NOVTABLE
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CMEMORYFILE
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CMemoryFile.h"
+
+CMemoryFile::~CMemoryFile()
+{
+    Close();
+}

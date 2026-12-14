@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+field	0x20	0139a728	?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A	?StaticMapLoadingPriority@@3JA

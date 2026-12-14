@@ -1,0 +1,4 @@
+symbol	landed_source_or_registry	selection
+?CleanUp@CVertexPairContraction@QuadricOptimiserInternals@@QAEXXZ	00ac7b00	2
+?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z	0042971d	2
+?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	004cf810	2

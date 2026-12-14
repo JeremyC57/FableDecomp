@@ -1,0 +1,16 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x3b	006a7380	TREE	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z		20	0x0
+0x87	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x9c	006a7380	TREE	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z		20	0x0
+0xe8	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0xfd	006a7380	TREE	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z		20	0x0
+0x149	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x15e	006a7380	TREE	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z		20	0x0
+0x16a	00805920	OWNER_REVIEW	??RCTargetPointFilter_FurtherFromPosThan@?A0xff382992@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	??RCTargetPointFilter_FurtherFromPosThan@@QBE_NABUCTargetPoint@@@Z	20	0x0
+0x17b	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x1c5	006a7380	TREE	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z		20	0x0
+0x211	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x226	006a7380	TREE	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z		20	0x0
+0x272	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x283	006a7380	TREE	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z		20	0x0
+0x2cf	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0

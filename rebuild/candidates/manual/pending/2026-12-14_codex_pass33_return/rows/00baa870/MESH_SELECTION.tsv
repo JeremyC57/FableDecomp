@@ -1,0 +1,17 @@
+fixture	link	address	provider	length	fields	direct_group_references	symbol
+00baa870	mesh0	00baa870	00baa870.obj	4600	155	2	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+00baa870	mesh0	00a25e70	00a25e70.obj	755	27	4	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z
+00baa870	mesh0	00baa460	00baa460.obj	112	1	0	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ
+00baa870	mesh0	00a2acc0	00a2acc0.obj	72	1	0	??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z
+00baa870	mesh1	00baa870	00baa870.obj	4600	155	2	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+00baa870	mesh1	00a25e70	00a25e70.obj	755	27	4	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z
+00baa870	mesh1	00baa460	00baa870.obj	112	1	0	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ
+00baa870	mesh1	00a2acc0	00a2acc0.obj	72	1	0	??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z
+00baa870	owners0	00baa870	00baa870.obj	4600	155	1	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+00baa870	owners0	00baa460	00baa460.obj	112	1	0	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ
+00baa870	owners1	00baa870	00baa870.obj	4600	155	1	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+00baa870	owners1	00baa460	00baa870.obj	112	1	0	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ
+00a25e70	owners0	00a25e70	00a25e70.obj	755	27	4	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z
+00a25e70	owners0	00a2acc0	00a2acc0.obj	72	1	0	??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z
+00a25e70	owners1	00a25e70	00a25e70.obj	755	27	4	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z
+00a25e70	owners1	00a2acc0	00a25e70.obj	72	1	0	??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z

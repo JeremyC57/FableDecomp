@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	_CTCInventoryTrade_GlobalUpdate	?GlobalUpdate@CTCInventoryTrade@@UAEX_N@Z	0059b717	0059b717
+RESPELL	_ForwardTarget_005bdd39	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z	005bdd39	0059b717

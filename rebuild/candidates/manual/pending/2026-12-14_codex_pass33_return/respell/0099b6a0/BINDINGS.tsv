@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness	field
+KEEP	?CreateFromCharString@CWideString@@SI?AV1@ABVCCharString@@@Z	?CreateFromCharString@CWideString@@SI?AV1@ABVCCharString@@@Z	0099b6a0	0099b6a0	0099b6a0
+REBIND	??0CWideString@@AAE@ABVCCharString@@@Z	??0CWideString@@IAE@ABVCCharString@@@Z	0099b440	0099b6a0	0099b6a5

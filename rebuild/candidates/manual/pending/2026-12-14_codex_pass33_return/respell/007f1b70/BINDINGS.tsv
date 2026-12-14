@@ -1,0 +1,7 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z	?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z	007f1b70	007f1b70
+RESPELL	?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	007f1b70
+RESPELL	??0CCharString@NFactory007f1b70@@QAE@PBDH@Z	??0CCharString@@QAE@PBDJ@Z	0099ebf0	007f1b70
+RESPELL	?GetDef@CGameDefinitionManager@NFactory007f1b70@@QAEXABUCCharString@2@AAPAUCThingBaseDef@2@@Z	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	00528760	007f1b70
+RESPELL	??1CCharString@NFactory007f1b70@@QAE@XZ	??1CCharString@@QAE@XZ	0099eae0	007f1b70
+RESPELL	?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z	??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z	007f1ee0	007f1b70

@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z	??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z	0065ef94	0065ef94
+RESPELL	??0CVillageTask@@QAE@XZ	??0CBaseObject@@IAE@XZ	0099a380	0065ef94
+RESPELL	??_7CIntelligentPointerConstThing@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c	0065ef94
+RESPELL	??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	0065ef94

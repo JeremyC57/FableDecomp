@@ -1,0 +1,3 @@
+The incoming symbol from 008591E0 and the production symbol differ only in the compiler path token. FullDecomp's anonymous namespace comparison and COFF selection data show a single strong definition. Both PDBs identify the global switch. The other three fields are CThing::GetPos, DELTA_NOTIONAL_ZERO and a negative one float. All four rebind exactly.
+
+The 7-byte fabs(float) is the ordinary VC math.h selection-2 inline. The landed 00415A10 owner documents this specific header case under R-LNK2005-HEADER. It too emits selection 2. In addition to the one-source test, both actual Microsoft link orders with the existing owner passed 2,916 cases. The compiler-generated initialiser name is local. No alias or duplicate strong definition is required.

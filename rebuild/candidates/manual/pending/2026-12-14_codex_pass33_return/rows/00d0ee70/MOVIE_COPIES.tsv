@@ -1,0 +1,3 @@
+symbol	produced	expected	selection	byte_field_selection_equal_to_HEAD	selected_executable_copies
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	25	66	2	00d62480,00ed8680,00ea2720,00e50fd0	
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	46	87	2	00d62480,00ed8680,00ea2720,00e50fd0	fixture,script0,script1,thread0,thread1,cast0,cast1,cleanup0,cleanup1,distinct0,distinct1

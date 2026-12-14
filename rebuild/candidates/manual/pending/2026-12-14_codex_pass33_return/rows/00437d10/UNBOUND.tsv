@@ -1,0 +1,6 @@
+symbol	status
+?GetWidth@C2DBoxF@@QBEMXZ	NOADDR unreachable from leaf, bound code and data
+??0C2DExtentsF@@QAE@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??1CWStringParser@@UAE@XZ	NOADDR unreachable from leaf, bound code and data
+??0CWParsedItem@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??1CWParsedItem@@QAE@XZ	NOADDR unreachable from leaf, bound code and data

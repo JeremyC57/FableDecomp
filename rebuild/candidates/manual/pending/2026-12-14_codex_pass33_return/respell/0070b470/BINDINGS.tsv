@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?DrawGetEnvironment@CWorld@@QAEPAVCIDrawEnvironment@@XZ	?PeekAnimation@CTCAnimationComplex@@QBEABVCAnimateThing@@XZ	0070b470	0070b470

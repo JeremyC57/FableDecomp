@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+self	00a3a2e0	00a3a2e0	?Set@CWADBankStateBlock@@QAEXPBVCBankStateBlock@@@Z	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z

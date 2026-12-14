@@ -1,0 +1,5 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?ClearData@CBaseIntelligentPointer@@ABEXXZ
+EQ	EQ	00a01b50	a,b	pickany	54	54	y	y	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

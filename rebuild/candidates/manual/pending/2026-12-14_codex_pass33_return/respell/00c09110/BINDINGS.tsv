@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c09110	?Process@CInventorySetup_00c09110@@QAE_NPAX0@Z	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z	self
+01210b2c	__ehhandler$?Process@CInventorySetup_00c09110@@QAE_NPAX0@Z	__ehhandler$?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z	operand
+00c08d20	??0CRequest_00c09110@@QAE@PAX@Z	??0CVtable_012b1b40@@QAE@PAX@Z	operand

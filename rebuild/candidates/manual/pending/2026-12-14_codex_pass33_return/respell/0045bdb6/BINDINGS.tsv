@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??4CBase_00431ed0_Derived_0045bdb6@@QAEAAU0@ABU0@@Z	??4CMessageEventDef@@QAEAAV0@ABV0@@Z	0045bdb6	0045bdb6
+RESPELL	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	00431ed0	0045bdb6

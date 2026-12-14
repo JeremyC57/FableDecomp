@@ -1,0 +1,9 @@
+symbol	status
+??0C3DVector@@QAE@MMM@Z	NOADDR unreachable from leaf, bound code and data
+??GC3DVector@@QBE?BV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	NOADDR unreachable from leaf, bound code and data
+?GFSqr@@YIMM@Z	NOADDR unreachable from leaf, bound code and data
+??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@PBVCBaseObject@@@Z	NOADDR unreachable from leaf, bound code and data
+??RCTargetPointFilter_IsLockedTarget@?A0xff382992@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	NOADDR unreachable from leaf, bound code and data
+??R?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xff382992@@@std@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	NOADDR unreachable from leaf, bound code and data
+??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xff382992@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xff382992@@@std@@@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	NOADDR unreachable from leaf, bound code and data

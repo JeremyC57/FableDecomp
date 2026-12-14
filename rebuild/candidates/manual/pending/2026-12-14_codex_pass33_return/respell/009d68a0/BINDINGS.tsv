@@ -1,0 +1,3 @@
+kind	field	target	old_symbol	new_symbol
+self	009d68a0	009d68a0	?DiscardAsyncData@@YIXPAUS@@@Z	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+field	0xb	009d67e0	?M@SubObj@@QAEXPAX@Z	?DiscardAsyncData@CBankFileAsync@@QAEXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z

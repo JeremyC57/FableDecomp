@@ -1,0 +1,14 @@
+control	primary_bytes	primary_fields	cleanup_calls_at_operand_offsets	complete_bytes	deleting_bytes
+retained	2078	104	P@3f6 M@5c0 M@6e2 P@7ca	25	46
+direct	2034	100	M@401 M@5b4 M@6c4 M@7af	66	87
+direct + budget	2560	129	M@41e M@5ff M@73a P@81b P@87c	66	87
+direct + orchard	2034	100	M@401 M@5b4 M@6c4 M@7af	66	87
+direct + orchard + budget	2467	120	M@41e M@5ff M@73a P@81b	66	87
+ReleaseData	2034	100	M@401 M@5b4 M@6c4 M@7af	66	87
+ReleaseData + budget	2656	135	M@76e	66	87
+ReleaseData + orchard	2034	100	M@401 M@5b4 M@6c4 M@7af	66	87
+ReleaseData + orchard + budget	2513	124	M@768	66	87
+complete-members	2034	100	M@401 M@5b4 M@6c4 M@7af	66	87
+complete-members + budget	2656	135	M@76e	66	87
+complete-members + orchard	2034	100	M@401 M@5b4 M@6c4 M@7af	66	87
+complete-members + orchard + budget	2513	124	M@768	66	87

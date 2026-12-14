@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0COpinionReactionManager@@QAE@PAVCWorld@@@Z	??0COpinionReactionManager@@QAE@ABVCWorld@@@Z	007004b0	007004b0
+RESPELL	??0CBaseIntelligentPointerReal@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	007004b0
+RESPELL	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	007004b0
+RESPELL	??_7CIntelligentPointerConstCreature@@6B@	??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@	01264bac	007004b0
+RESPELL	?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerReactionDef@@@Z	??$GetDef@VCOpinionReactionManagerDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCOpinionReactionManagerDef@@@@@Z	00701c90	007004b0

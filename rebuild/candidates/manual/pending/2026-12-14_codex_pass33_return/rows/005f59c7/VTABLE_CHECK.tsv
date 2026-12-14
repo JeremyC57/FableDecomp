@@ -1,0 +1,4 @@
+table	address	slot	object_slots	manifest_slots	target	symbol	verification	landed_self
+??_7CActionParam@NUISystem@@6B@	0122f83c	0	1	1	0041c88f	??_ECActionParam@NUISystem@@UAEPAXI@Z	COFF_WEAK_FALLBACK	??_GCActionParam@NUISystem@@UAEPAXI@Z
+??_7CActionParamSLONG@NUISystem@@6B@	012366f4	0	1	1	0047cebd	??_ECActionParamSLONG@NUISystem@@UAEPAXI@Z	COFF_WEAK_FALLBACK	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+??_7CActionParamULONG@NUISystem@@6B@	0122f844	0	1	1	0041c8c5	??_ECActionParamULONG@NUISystem@@UAEPAXI@Z	COFF_WEAK_FALLBACK	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z

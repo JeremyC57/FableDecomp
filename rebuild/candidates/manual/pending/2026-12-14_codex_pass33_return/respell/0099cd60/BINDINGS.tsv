@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness	field
+RESPELL	?resize@?$basic_string@GU?$char_traits@G@std@@U?$allocator@G@2@@std@@QAEXIG@Z	?resize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXIG@Z	0099cd60	0099cd60	0099cd60
+KEEP	_memmove	_memmove	00bfeae6	0099cd60	0099cd8e
+REBIND	?append@?$basic_string@GU?$char_traits@G@std@@U?$allocator@G@2@@std@@QAEAAV12@IG@Z	?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	0099cb00	0099cd60	0099cdb6

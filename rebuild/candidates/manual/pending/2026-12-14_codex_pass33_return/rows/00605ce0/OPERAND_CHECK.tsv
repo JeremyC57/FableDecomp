@@ -1,0 +1,66 @@
+offset	target	identity	object_symbol	landed_self
+0xc	00bfea0e	TREE	_malloc	
+0x4d	00686a70	TREE	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	
+0x5f	006178f0	UNPROVED	??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QAEJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAUCMessagePtrList@@@Z
+0x87	0050e540	TREE	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	?Find_0050e540@@YIPAJPAJ0ABJUCIteratorTag@@@Z
+0xc5	00440990	TREE	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+0xe7	00686a80	TREE	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	
+0x100	004fc190	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+0x123	0050e540	TREE	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	?Find_0050e540@@YIPAJPAJ0ABJUCIteratorTag@@@Z
+0x132	00686a80	TREE	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	
+0x14b	004fc190	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+0x179	00440990	TREE	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+0x180	012579ac	LITERAL	??_C@_0BO@LIMFBLNN@UI_MAP_MENU_MINI_MAP_TEMPLATE?$AA@	
+0x189	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x196	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x19d	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x1aa	00bfea1a	TREE	??2@YAPAXI@Z	
+0x1be	00428b10	TREE	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+0x1d4	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x1db	00686a80	TREE	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	
+0x1e4	00686a70	TREE	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	
+0x1ff	004fc190	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+0x20f	004fb490	TREE	?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	
+0x218	00603000	TREE	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+0x21f	01257980	LITERAL	??_C@_0CM@IGLCKFHI@UI_COMPONENT_CONTAINER_DESCRIPTI@	
+0x228	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x235	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x23c	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x249	00bfea1a	TREE	??2@YAPAXI@Z	
+0x25d	00428b10	TREE	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+0x273	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x27a	00686a80	TREE	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	
+0x283	00686a70	TREE	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	
+0x2a1	004fc190	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+0x2b0	004fb490	TREE	?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	
+0x2b9	00605570	TREE	?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	
+0x2d1	00bfe9bc	TREE	??3@YAXPAX@Z	
+0x2ec	00bfe9bc	TREE	??3@YAXPAX@Z	
+0x311	012579ac	LITERAL	??_C@_0BO@LIMFBLNN@UI_MAP_MENU_MINI_MAP_TEMPLATE?$AA@	
+0x324	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x32f	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x336	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x343	00bfea1a	TREE	??2@YAPAXI@Z	
+0x357	00428b10	TREE	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+0x36d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x374	00686a80	TREE	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	
+0x37d	00686a70	TREE	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	
+0x398	004fc190	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+0x3a8	004fb490	TREE	?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	
+0x3b1	00603000	TREE	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+0x3b8	01257980	LITERAL	??_C@_0CM@IGLCKFHI@UI_COMPONENT_CONTAINER_DESCRIPTI@	
+0x3c1	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x3ce	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x3d5	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x3e2	00bfea1a	TREE	??2@YAPAXI@Z	
+0x3f6	00428b10	TREE	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+0x40c	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x413	00686a80	TREE	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	
+0x41c	00686a70	TREE	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	
+0x43a	004fc190	TREE	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+0x449	004fb490	TREE	?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	
+0x452	00605570	TREE	?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	
+0x46a	00bfe9bc	TREE	??3@YAXPAX@Z	
+0x485	00bfe9bc	TREE	??3@YAXPAX@Z	
+0x49c	00bfea14	TREE	_free	
+0x4ae	00bfea14	TREE	_free	

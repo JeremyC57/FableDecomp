@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REBIND	?ProcessNavigationLines@CPhysicsMesh@@QAEXXZ	?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ	00a74180	00a74360
+REBIND	?erase@CLineArray@@QAEPAVC2DLineF@@PAV2@0@Z	?erase@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAVC2DLineF@@PAV3@0@Z	00a748e0	00a74360
+REBIND	?resize@CLineArrayVector@@QAEXKABUCLineArray@@@Z	?resize@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@QAEXIABV?$CArray@VC2DLineF@@@@@Z	00a75230	00a74360

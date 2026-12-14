@@ -1,0 +1,5 @@
+order	bodies	fields	slots	copies	overlaps	selected_holds	all_holds
+fixture0	7	105	113	8	1	006e7b80,006e7bd0	3
+fixture1	8	106	34	9	1	004ab170,006e7b80,006e7bd0	3
+real0	9	108	113	16	0	006e7b80,006e7bd0	2
+real1	9	108	113	16	0	-	2

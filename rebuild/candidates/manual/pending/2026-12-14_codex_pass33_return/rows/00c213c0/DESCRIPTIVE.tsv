@@ -1,0 +1,13 @@
+address	symbol	basis	note
+00c20ee0	?GetMode@CSoundEvent@@QAEJXZ	style	GetMode matches the existing non-const binding at 00C21360. The event mode is at +48 after CheckState(-1).
+00c20c50	?SetUserPitch@CSoundEvent@@QAEXM@Z	style	History called +70 SetParam70. The tracked callback writes user pitch to event+70 (holder+38) and bit 1 marks a pitch change.
+00c20c80	?SetUserGain@CSoundEvent@@QAEXM@Z	style	The tracked callback writes user gain at event+68 (holder+30). A change sets bit 2.
+00c20e50	?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z	style	The passed 16-byte position is the shared CSoundPosition returned by 00C34600. A change sets bits 2 and 4.
+00c20eb0	?Set2DPosition@CSoundEvent@@QAEXM@Z	style	The 2D branch writes holder+28 and sets bit 4 on change. This is the existing 00C21360 call.
+00c21330	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	style	Slot 8 of 012B3674 corresponds to the shared GetPositionFlag method of the group. Mode zero returns false. Otherwise it returns the head-relative flag.
+00c21360	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	style	Slot 7 of 012B3674 corresponds to ApplyPan on the group interface. It forwards the float only in 2D mode.
+00c20370	??8@YIHABUCSoundPosition@@0@Z	style	The fastcall comparison checks Relative at +C then calls the existing 00C256F0 vector equality at offset zero. The caller passes two complete sound positions.
+00c344d0	?SetUserPitch@CQuadHolder@@QAEHM@Z	style	Pitch callback output lands at CQuadHolder+38 and controls bit 1 in the event.
+00c34500	?SetUserGain@CQuadHolder@@QAEHM@Z	style	Gain callback output lands at CQuadHolder+30 and controls bit 2 in the event.
+00c34580	?Set2DPosition@CQuadHolder@@QAEHM@Z	style	The 2D pan callback changes the float at CQuadHolder+28. It is mutually exclusive with the spatial branch.
+00c345b0	?Set3DPosition@CQuadHolder@@QAEHABUCSoundPosition@@@Z	style	The 3D path compares two CSoundPosition records, then writes the full 16-byte value at CQuadHolder+0 when changed. Its caller sets dirty mask 6.

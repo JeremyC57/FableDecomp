@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??$Transfer@VCCreatureEntry@@@CPersistContext@@QAEXPBDAAU?$vector@VCCreatureEntry@@@@@Z	??$TransferVectorOfSubComponents@VCHeroSoulsCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@@Z	00f274d0	00f274d0
+REPLACE	??0CCreatureEntry@@QAE@XZ	??0CHeroSoulsCreatureDef@@QAE@XZ	00f27650	00f274d0
+REPLACE	?resize@?$vector@VCCreatureEntry@@@@QAEXJABVCCreatureEntry@@@Z	?resize@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEXIABVCHeroSoulsCreatureDef@@@Z	00f27710	00f274d0
+REPLACE	??1CCreatureEntry@@QAE@XZ	??1CHeroSoulsCreatureDef@@UAE@XZ	00f270d0	00f274d0
+REPLACE	??_7?$CPersistContext_TransferableVector@VCCreatureEntry@@@@6B@	??_7?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@6B@	012fb570	00f274d0

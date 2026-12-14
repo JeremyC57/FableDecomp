@@ -1,0 +1,8 @@
+kind	old_symbol	new_symbol	target	offset
+SELF		?Alloc@CSpeedFriend@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d407c0	-
+OPERAND		??2@YAPAXI@Z	00bfea1a	0xa
+OPERAND		??_7CEntityScriptBase@@6B@	012c3224	0x27
+OPERAND		??0CScriptThing@@QAE@ABV0@@Z	004abe90	0x2c
+OPERAND		??_7CSpeedFriend@CQ_GuildTrainingScript@NScript@@6B@	012cdf28	0x36
+OPERAND		??2@YAPAXI@Z	00bfea1a	0x4d
+OPERAND		?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	00cdee00	0x63

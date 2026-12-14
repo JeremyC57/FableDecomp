@@ -1,0 +1,15 @@
+address	symbol	evidence
+00a3a2c0	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	lib_wad_bank PDB symbols and original state-block virtual slot 1
+00a3a2d0	?CreateCRC@CWADBankStateBlock@@UAEKXZ	lib_wad_bank PDB symbols and original state-block virtual slot 2
+00a3a2e0	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	lib_wad_bank PDB symbols and original state-block virtual slot 3
+00a3a2f0	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z	FableWin typed template and fixed function address stored by the 00A3A380 production constructor
+00a3a380	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z	FableWin line 12, original Ego_d module, typed constructor COMDAT identical and fixed direct call
+0129cfd0	??_7CWADBankStateBlock@@6B@	Retail RTTI and all four independently checked virtual table operands
+0122d70e	""	The NUL byte in the COFF section matches the NUL byte at the native argument.
+0099ae50	??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z	FableWin 02fedae0, Ego_r 00b04820 and caller 009e95f0. The second parameter is the exception type.
+0099abf0	?SetPosition@CDiskFileWin32@@UAEXJ@Z	CDiskFileWin32 virtual slot 5, caller 0055cfb0 and both original PDBs.
+004016b0	??_GCDiskFileWin32@@UAEPAXI@Z	Retail CDiskFileWin32 RTTI, slot zero at 0122d06c. Compiler weak fallback to the scalar deleting form.
+00a3a360	??_GCWADBankStateBlock@@UAEPAXI@Z	Retail CWADBankStateBlock RTTI, slot zero at 0129cfd0. The shared base vptr is installed during destruction.
+009e9ab0	??0CDateAndTime@@QAE@XZ	Ego_r 00b3bae0, registered caller 00412090 and all three time fields inside CFileInformation.
+01369380	__TI2?AVCBBBFileException@@	CBBBFileException and CExceptionBase are both class types. Same ThrowInfo as 0099aa90.
+0122d06c	??_7CDiskFileWin32@@6B@	Retail CDiskFileWin32 RTTI and existing constructor 00415c30.

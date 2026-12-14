@@ -1,0 +1,40 @@
+offset	target	identity	object_symbol	landed_self
+0x2a	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x4b	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x55	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x92	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0xfc	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x12f	00686d90	TREE	?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ	
+0x136	007bb660	UNPROVED	??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	??$GetAllThings@VCThingAICreature@@U?$CResultList@V?$CIntelligentPointer@VCThingAICreature@@@@@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAU?$CResultList@V?$CIntelligentPointer@VCThingAICreature@@@@@@@Z
+0x13d	0126de88	LITERAL	??_C@_0BK@KNJKIDIJ@OPINION_SOURCE_TRESPASSER?$AA@	
+0x14d	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x157	00686a70	TREE	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	
+0x169	00700780	TREE	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	
+0x175	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x19a	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x1c2	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x1cc	006c6990	TREE	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z
+0x1d8	00a01b10	TREE	??0CBaseIntelligentPointer@@QAE@XZ	
+0x1e5	01238c6c	TREE	??_7?$CIntelligentPointer@VCThing@@@@6B@	
+0x1ea	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	
+0x1f3	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x1fe	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	
+0x207	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ	
+0x20e	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x21d	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x231	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x255	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x2a1	007badd0	UNPROVED	?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z	?GetDeedType@CTCTrespasser@@QAEJJ@Z
+0x2a8	007bb150	TREE	?SeeIfAnyOccupantsKnowAboutDeed@CTCTrespasser@@AAE_NJW4EOpinionDeedType@@@Z	?SeeIfAnyOccupantsKnowAboutDeed@CTCTrespasser@@AAE_NJW4EOpinionDeedType@@@Z
+0x2b3	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x2cb	01375550	TREE	?ConstantFPS@CMainGameComponent@@1JA	
+0x2d0	0049d870	TREE	?GetFrame@CWorld@@SIJXZ	
+0x304	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x343	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x34c	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x355	007badd0	UNPROVED	?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z	?GetDeedType@CTCTrespasser@@QAEJJ@Z
+0x35d	006c6990	TREE	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z
+0x375	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x380	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x395	01375550	TREE	?ConstantFPS@CMainGameComponent@@1JA	
+0x3a2	0049d870	TREE	?GetFrame@CWorld@@SIJXZ	

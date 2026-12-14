@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CScriptThing_MsgIsKicked@@YI_NPAVCScriptThing@@@Z	?MsgIsKicked@CScriptThing@@UBE_NXZ	004aaf80	004aaf80

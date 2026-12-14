@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c1eaa0	??0CUIComponentBase@@QAE@PAUCUIOwner@@ABUSUIRect@@@Z	??0CSample@@QAE@PAVCScriptHost@@ABUCAudioFormat@@@Z	self
+012b3404	??_7CUIComponentBase@@6B@	??_7CSample@@6B@	operand
+00c1eb30	?Grow@?$CPtrArray@PAUCUIComponentBase@@@@QAEXK@Z	?Grow@?$CPtrArray@PAUCSample@@@@QAEXK@Z	operand

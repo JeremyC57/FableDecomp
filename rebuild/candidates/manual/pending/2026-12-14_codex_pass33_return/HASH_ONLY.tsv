@@ -1,0 +1,9 @@
+table	original_column	records
+owner-checks/bandit-nav63/COUNTED.tsv	restored	2
+owner-checks/bandit-nav63/LITERALS.tsv	data	284
+owner-checks/headunit63/LITERALS.tsv	hex	122
+owner-checks/deedunit63/LITERALS.tsv	hex	14
+owner-checks/script-copy/movie-callers63/villager/LITERALS.tsv	bytes	41
+rows/00671600/compatibility/compiler-scheduling/DONOR_BUILD_RECORDS.tsv	record	6
+rows/006224c0/compatibility/merged63/selected/STRINGS.tsv	hex	216
+rows/006224c0/compatibility/merged63/previous/STRINGS.tsv	hex	216

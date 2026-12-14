@@ -1,0 +1,16 @@
+symbol	landed_source_or_registry	selection
+??0CCharString@@QAE@XZ	0099e4b0	2
+??1CCharString@@QAE@XZ	0099eae0	2
+??4CCharString@@QAEABV0@PBD@Z	0099efe0	2
+??4CCharString@@QAEABV0@ABV0@@Z	0099efb0	2
+?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ	00662160	2
+??1CPrimitive@NGraphicAppearance@@QAE@XZ	004c4160	2
+??0CEnginePrimitiveMorphedStaticMesh@@QAE@XZ	007554c0	2
+??1CEnginePrimitiveMorphedStaticMesh@@QAE@XZ	00755520	2
+??4?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	00728830	2
+?GetFirstPrimitiveWithDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBEPBVCPrimitive@2@ABVCCharString@@@Z	004bc410	2
+?GetTintColour@CTCGraphicAppearance@NGraphicAppearance@@QBE?BVCRGBColour@@XZ	004bd040	2
+?GetPMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAE?AV?$CIVCountedPointer@VCEngineMeshEffect@@@@XZ	004bcf50	2
+?AddPersistentPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEPAVCPrimitive@2@ABV32@@Z	004c0050	2
+?SetFromVectorAndAngle@CMatrix3x4@@QAEXABVC3DVector@@M@Z	00a55f90	2
+?SetAttachedPrimitiveGraphics@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCPrimitive@2@ABVCEnginePrimitive@@AAVCEnginePrimitiveAttachmentInfo@@PBV32@@Z	004bd690	2

@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c24240	??1CVtable_012b3aa4@@QAE@XZ	??1?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@XZ	self
+012b3aa4	??_7CVtable_012b3aa4@@6B@	??_7?$PKCFrallocStatic@VCSoundEventGroup@@@@6B@	operand
+00c29eb0	??1SEntry_00c24050@@QAE@XZ	??1CSoundEventGroup@@QAE@XZ	operand

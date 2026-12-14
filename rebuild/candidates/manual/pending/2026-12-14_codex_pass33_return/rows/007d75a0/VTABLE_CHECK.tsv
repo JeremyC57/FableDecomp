@@ -1,0 +1,86 @@
+table	address	slot	object_slots	manifest_slots	target	symbol	verification	landed_self
+??_7CDefPointeeBase@@6B@	01230ba0	0	10	10	0042d9a0	??_ECDefPointeeBase@@UAEPAXI@Z	COFF_WEAK_FALLBACK	??_GCDefPointeeBase@@UAEPAXI@Z
+??_7CDefPointeeBase@@6B@	01230ba0	1	10	10	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE	?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7CDefPointeeBase@@6B@	01230ba0	2	10	10	0042d940	?UnloadResource@CResource@@UAE_NXZ	TREE	?UnloadResource@CResource@@UAE_NXZ
+??_7CDefPointeeBase@@6B@	01230ba0	3	10	10	009fbef0	?GetUnloadableMemory@CResource@@UBEKXZ	TREE	?GetUnloadableMemory@CResource@@UBEKXZ
+??_7CDefPointeeBase@@6B@	01230ba0	4	10	10	0042d950	?IsResourceLoaded@CResource@@UBE_NXZ	TREE	?IsResourceLoaded@CResource@@UBE_NXZ
+??_7CDefPointeeBase@@6B@	01230ba0	5	10	10	0042d960	?OnResourceLoaded@CResource@@UAEXXZ	TREE	?OnResourceLoaded@CResource@@UAEXXZ
+??_7CDefPointeeBase@@6B@	01230ba0	6	10	10	0042d970	?CanAbortResourceLoad@CResource@@UBE_NJ@Z	TREE	?CanAbortResourceLoad@CResource@@UBE_NJ@Z
+??_7CDefPointeeBase@@6B@	01230ba0	7	10	10	0042d980	?OnResourceLoadAborted@CResource@@UAEXXZ	TREE	?OnResourceLoadAborted@CResource@@UAEXXZ
+??_7CDefPointeeBase@@6B@	01230ba0	8	10	10	009fbf00	?GetDebugMemoryInUse@CResource@@UBEKXZ	TREE	?GetDebugMemoryInUse@CResource@@UBEKXZ
+??_7CDefPointeeBase@@6B@	01230ba0	9	10	10	009fbf10	?ResetDebugMemoryInUse@CResource@@UAEXXZ	TREE	?ResetDebugMemoryInUse@CResource@@UAEXXZ
+??_7CDefClassBase@@6B@	01230bcc	0	25	25	0042dab0	??_ECDefClassBase@@UAEPAXI@Z	COFF_WEAK_FALLBACK	??_GCDefClassBase@@UAEPAXI@Z
+??_7CDefClassBase@@6B@	01230bcc	1	25	25	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE	?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7CDefClassBase@@6B@	01230bcc	2	25	25	009ace90	?UnloadResource@CDefClassBase@@UAE_NXZ	TREE	
+??_7CDefClassBase@@6B@	01230bcc	3	25	25	009fbef0	?GetUnloadableMemory@CResource@@UBEKXZ	TREE	?GetUnloadableMemory@CResource@@UBEKXZ
+??_7CDefClassBase@@6B@	01230bcc	4	25	25	0042d950	?IsResourceLoaded@CResource@@UBE_NXZ	TREE	?IsResourceLoaded@CResource@@UBE_NXZ
+??_7CDefClassBase@@6B@	01230bcc	5	25	25	0042d960	?OnResourceLoaded@CResource@@UAEXXZ	TREE	?OnResourceLoaded@CResource@@UAEXXZ
+??_7CDefClassBase@@6B@	01230bcc	6	25	25	0042d970	?CanAbortResourceLoad@CResource@@UBE_NJ@Z	TREE	?CanAbortResourceLoad@CResource@@UBE_NJ@Z
+??_7CDefClassBase@@6B@	01230bcc	7	25	25	0042d980	?OnResourceLoadAborted@CResource@@UAEXXZ	TREE	?OnResourceLoadAborted@CResource@@UAEXXZ
+??_7CDefClassBase@@6B@	01230bcc	8	25	25	009fbf00	?GetDebugMemoryInUse@CResource@@UBEKXZ	TREE	?GetDebugMemoryInUse@CResource@@UBEKXZ
+??_7CDefClassBase@@6B@	01230bcc	9	25	25	009fbf10	?ResetDebugMemoryInUse@CResource@@UAEXXZ	TREE	?ResetDebugMemoryInUse@CResource@@UAEXXZ
+??_7CDefClassBase@@6B@	01230bcc	10	25	25	0042da10	?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ	TREE	?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ
+??_7CDefClassBase@@6B@	01230bcc	11	25	25	0042da20	?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z	TREE	?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z
+??_7CDefClassBase@@6B@	01230bcc	12	25	25	0042da30	?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z	TREE	?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z
+??_7CDefClassBase@@6B@	01230bcc	13	25	25	0042da40	?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z	TREE	?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z
+??_7CDefClassBase@@6B@	01230bcc	14	25	25	0042da60	?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z	TREE	?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z
+??_7CDefClassBase@@6B@	01230bcc	15	25	25	0042da50	?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z	TREE	?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z
+??_7CDefClassBase@@6B@	01230bcc	16	25	25	0042da70	?IsParentDef@CDefClassBase@@UBE_NXZ	TREE	?IsParentDef@CDefClassBase@@UBE_NXZ
+??_7CDefClassBase@@6B@	01230bcc	17	25	25	0042da80	?PostTransfer@CDefClassBase@@UAEXXZ	TREE	?PostTransfer@CDefClassBase@@UAEXXZ
+??_7CDefClassBase@@6B@	01230bcc	18	25	25	00bfea08	__purecall	TREE	
+??_7CDefClassBase@@6B@	01230bcc	19	25	25	00bfea08	__purecall	TREE	
+??_7CDefClassBase@@6B@	01230bcc	20	25	25	00bfea08	__purecall	TREE	
+??_7CDefClassBase@@6B@	01230bcc	21	25	25	009acab0	?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z	TREE	?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z
+??_7CDefClassBase@@6B@	01230bcc	22	25	25	009acb20	?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z	TREE	?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z
+??_7CDefClassBase@@6B@	01230bcc	23	25	25	0042da90	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	TREE	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
+??_7CDefClassBase@@6B@	01230bcc	24	25	25	0042daa0	?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	TREE	?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
+??_7CCardDef@@6B@	01243a44	0	25	25	004ec0d4	??_ECCardDef@@UAEPAXI@Z	PRIOR_RECEIPT	?CCardDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+??_7CCardDef@@6B@	01243a44	1	25	25	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE	?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7CCardDef@@6B@	01243a44	2	25	25	009ace90	?UnloadResource@CDefClassBase@@UAE_NXZ	TREE	
+??_7CCardDef@@6B@	01243a44	3	25	25	009fbef0	?GetUnloadableMemory@CResource@@UBEKXZ	TREE	?GetUnloadableMemory@CResource@@UBEKXZ
+??_7CCardDef@@6B@	01243a44	4	25	25	0042d950	?IsResourceLoaded@CResource@@UBE_NXZ	TREE	?IsResourceLoaded@CResource@@UBE_NXZ
+??_7CCardDef@@6B@	01243a44	5	25	25	0042d960	?OnResourceLoaded@CResource@@UAEXXZ	TREE	?OnResourceLoaded@CResource@@UAEXXZ
+??_7CCardDef@@6B@	01243a44	6	25	25	0042d970	?CanAbortResourceLoad@CResource@@UBE_NJ@Z	TREE	?CanAbortResourceLoad@CResource@@UBE_NJ@Z
+??_7CCardDef@@6B@	01243a44	7	25	25	0042d980	?OnResourceLoadAborted@CResource@@UAEXXZ	TREE	?OnResourceLoadAborted@CResource@@UAEXXZ
+??_7CCardDef@@6B@	01243a44	8	25	25	009fbf00	?GetDebugMemoryInUse@CResource@@UBEKXZ	TREE	?GetDebugMemoryInUse@CResource@@UBEKXZ
+??_7CCardDef@@6B@	01243a44	9	25	25	009fbf10	?ResetDebugMemoryInUse@CResource@@UAEXXZ	TREE	?ResetDebugMemoryInUse@CResource@@UAEXXZ
+??_7CCardDef@@6B@	01243a44	10	25	25	004303b0	?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ	TREE	?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ
+??_7CCardDef@@6B@	01243a44	11	25	25	004303c0	?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z	TREE	?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z
+??_7CCardDef@@6B@	01243a44	12	25	25	009b00d0	?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z	TREE	
+??_7CCardDef@@6B@	01243a44	13	25	25	009b0170	?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z	TREE	?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z
+??_7CCardDef@@6B@	01243a44	14	25	25	009ad4a0	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	TREE	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
+??_7CCardDef@@6B@	01243a44	15	25	25	009ad510	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	TREE	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
+??_7CCardDef@@6B@	01243a44	16	25	25	004303d0	?IsParentDef@CParentDefClassBase@@UBE_NXZ	TREE	?IsParentDef@CParentDefClassBase@@UBE_NXZ
+??_7CCardDef@@6B@	01243a44	17	25	25	0042da80	?PostTransfer@CDefClassBase@@UAEXXZ	TREE	?PostTransfer@CDefClassBase@@UAEXXZ
+??_7CCardDef@@6B@	01243a44	18	25	25	004ec0b3	?Transfer@CCardDef@@UAEXAAVCPersistContext@@@Z	TREE	?Transfer@CCardDef@@UAEXAAVCPersistContext@@@Z
+??_7CCardDef@@6B@	01243a44	19	25	25	004ec0f0	?Copy@CCardDef@@UAEXPBVCDefClassBase@@@Z	PRIOR_RECEIPT	?CCardDef_Copy@@YIXPAVCCardDef@@HPBVCDefClassBase@@@Z
+??_7CCardDef@@6B@	01243a44	20	25	25	004ec0af	?GetSizeofClass@CCardDef@@UAEKXZ	TREE	?GetSizeofClass@CCardDef@@UAEKXZ
+??_7CCardDef@@6B@	01243a44	21	25	25	009b0200	?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z	TREE	
+??_7CCardDef@@6B@	01243a44	22	25	25	009aed70	?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z	TREE	
+??_7CCardDef@@6B@	01243a44	23	25	25	0042da90	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	TREE	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
+??_7CCardDef@@6B@	01243a44	24	25	25	004303e0	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	TREE	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
+??_7CParentDefClassBase@@6B@	01230cbc	0	25	25	004303f0	??_ECParentDefClassBase@@UAEPAXI@Z	COFF_WEAK_FALLBACK	??_GCParentDefClassBase@@UAEPAXI@Z
+??_7CParentDefClassBase@@6B@	01230cbc	1	25	25	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE	?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7CParentDefClassBase@@6B@	01230cbc	2	25	25	009ace90	?UnloadResource@CDefClassBase@@UAE_NXZ	TREE	
+??_7CParentDefClassBase@@6B@	01230cbc	3	25	25	009fbef0	?GetUnloadableMemory@CResource@@UBEKXZ	TREE	?GetUnloadableMemory@CResource@@UBEKXZ
+??_7CParentDefClassBase@@6B@	01230cbc	4	25	25	0042d950	?IsResourceLoaded@CResource@@UBE_NXZ	TREE	?IsResourceLoaded@CResource@@UBE_NXZ
+??_7CParentDefClassBase@@6B@	01230cbc	5	25	25	0042d960	?OnResourceLoaded@CResource@@UAEXXZ	TREE	?OnResourceLoaded@CResource@@UAEXXZ
+??_7CParentDefClassBase@@6B@	01230cbc	6	25	25	0042d970	?CanAbortResourceLoad@CResource@@UBE_NJ@Z	TREE	?CanAbortResourceLoad@CResource@@UBE_NJ@Z
+??_7CParentDefClassBase@@6B@	01230cbc	7	25	25	0042d980	?OnResourceLoadAborted@CResource@@UAEXXZ	TREE	?OnResourceLoadAborted@CResource@@UAEXXZ
+??_7CParentDefClassBase@@6B@	01230cbc	8	25	25	009fbf00	?GetDebugMemoryInUse@CResource@@UBEKXZ	TREE	?GetDebugMemoryInUse@CResource@@UBEKXZ
+??_7CParentDefClassBase@@6B@	01230cbc	9	25	25	009fbf10	?ResetDebugMemoryInUse@CResource@@UAEXXZ	TREE	?ResetDebugMemoryInUse@CResource@@UAEXXZ
+??_7CParentDefClassBase@@6B@	01230cbc	10	25	25	004303b0	?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ	TREE	?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ
+??_7CParentDefClassBase@@6B@	01230cbc	11	25	25	004303c0	?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z	TREE	?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z
+??_7CParentDefClassBase@@6B@	01230cbc	12	25	25	009b00d0	?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z	TREE	
+??_7CParentDefClassBase@@6B@	01230cbc	13	25	25	009b0170	?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z	TREE	?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z
+??_7CParentDefClassBase@@6B@	01230cbc	14	25	25	009ad4a0	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	TREE	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
+??_7CParentDefClassBase@@6B@	01230cbc	15	25	25	009ad510	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	TREE	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
+??_7CParentDefClassBase@@6B@	01230cbc	16	25	25	004303d0	?IsParentDef@CParentDefClassBase@@UBE_NXZ	TREE	?IsParentDef@CParentDefClassBase@@UBE_NXZ
+??_7CParentDefClassBase@@6B@	01230cbc	17	25	25	0042da80	?PostTransfer@CDefClassBase@@UAEXXZ	TREE	?PostTransfer@CDefClassBase@@UAEXXZ
+??_7CParentDefClassBase@@6B@	01230cbc	18	25	25	00bfea08	__purecall	TREE	
+??_7CParentDefClassBase@@6B@	01230cbc	19	25	25	00bfea08	__purecall	TREE	
+??_7CParentDefClassBase@@6B@	01230cbc	20	25	25	00bfea08	__purecall	TREE	
+??_7CParentDefClassBase@@6B@	01230cbc	21	25	25	009b0200	?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z	TREE	
+??_7CParentDefClassBase@@6B@	01230cbc	22	25	25	009aed70	?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z	TREE	
+??_7CParentDefClassBase@@6B@	01230cbc	23	25	25	0042da90	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	TREE	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
+??_7CParentDefClassBase@@6B@	01230cbc	24	25	25	004303e0	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	TREE	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ

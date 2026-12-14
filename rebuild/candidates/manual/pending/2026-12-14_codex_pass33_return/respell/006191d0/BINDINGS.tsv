@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	@VecDelDtor@12	??_G?$pair@$$CBJVCRegion@@@std@@QAEPAXI@Z	006191d0	006191d0
+RESPELL	@InnerDtor_0051a110@4	??1CRegion@@QAE@XZ	0051a110	006191d0

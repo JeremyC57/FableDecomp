@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?GetAllActiveThingMapsInArea@CThingMapManager@NThingMap@@QBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	?GetAllActiveThingMapsInArea@CThingMapManager@NThingMap@@QBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	006384b0	006384b0
+RESPELL	?_M_insert_overflow@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXPAPAVCThingMap@NThingMap@@ABQAV34@ABV__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@IAEXPAPAVCThingMap@NThingMap@@ABQAV34@ABU__true_type@2@I_N@Z	00639170	006384b0
+REPLACE	?Overlapping@C2DBoxI@@QBEHABV1@@Z	?Overlapping@C2DBoxI@@QBE_NABV1@@Z	004fab40	006384b0
+REPLACE	?Resize_CRetailVector_00639730@CRetailVector_00639730@@QAEXKABJ@Z	?resize@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXIABQAVCThingMap@NThingMap@@@Z	00639730	006384b0
+RESPELL	?InsertN@CRetailVector_00639730@@QAEXPAJKABJ@Z	?_M_fill_insert@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXPAPAVCThingMap@NThingMap@@IABQAV34@@Z	006392b0	00639730

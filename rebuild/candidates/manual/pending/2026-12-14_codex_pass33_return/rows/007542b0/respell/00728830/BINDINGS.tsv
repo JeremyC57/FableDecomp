@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+copy	005bbc93	shallow 20-byte record copy	original typed CEngineTextureMorph copy construction
+copy	00728680	local unverified copy ranges	original std::__copy with nested blend assignment

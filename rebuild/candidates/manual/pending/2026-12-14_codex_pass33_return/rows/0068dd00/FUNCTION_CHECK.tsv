@@ -1,0 +1,60 @@
+symbol	target	comparison	bytes	fields	different
+?__stl_throw_out_of_range@std@@YAXPBD@Z		NO_OWNER			
+??0CGameEvent@@QAE@J@Z	004159b0	REBOUND	27	0	0
+?IsSpellMode@CPlayer@@QBE_NXZ		NO_OWNER			
+?GetUniqueID@CThing@@QBE_KXZ		NO_OWNER			
+?IsDead@CThing@@QBE_NXZ		NO_OWNER			
+?IsMapTableToShowQuestCardsWhenUsed@CWorld@@QBE_NXZ		NO_OWNER			
+?StatGetInterfaceType@CTCCarrying@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCActionUseBase@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?IsUsable@CTCActionUseBase@@QBE_NXZ		NO_OWNER			
+?StatGetClassTypeName@CTCActionUseReadable@@SI?AVCCharString@@XZ	004d2b8d	REBOUND	19	2	0
+?StatGetInterfaceType@CTCActionUseScriptedHook@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?IsUsable@CTCActionUseScriptedHook@@QBE_NXZ		NO_OWNER			
+?StatGetInterfaceType@CTCTargetingBase@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCSoundPlayer@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCExpression@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	REBOUND	46	1	0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	REBOUND	54	1	0
+?AddData@CGameEvent@@QAEXJPBX@Z	009f1760	REBOUND	51	0	0
+??8?$CBasicString@D@@QBE_NABV0@@Z	004a93c0	REBOUND	34	1	0
+?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCReadableDef@@@@QBEPBVCReadableDef@@XZ		NO_OWNER			
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z		NO_OWNER			
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z		NO_OWNER			
+??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z	00436380	REBOUND	21	0	0
+??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	0040dce0	REBOUND	21	0	0
+??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z	0043dbd0	REBOUND	21	0	0
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+??8CCharString@@QBE_NABV0@@Z		NO_OWNER			
+?AddUBYTE@CGameEvent@@QAEXE@Z	004159e0	REBOUND	15	1	0
+?AddUHUGE@CGameEvent@@QAEX_K@Z		NO_OWNER			
+?GetPPlayerCharacter@CPlayer@@QBEPAVCThingPlayerCreature@@XZ		NO_OWNER			
+??D?$CDefPointer@$$CBVCReadableDef@@@@QBEABVCReadableDef@@XZ		NO_OWNER			
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z		NO_OWNER			
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z		NO_OWNER			
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	REBOUND	60	0	0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	REBOUND	60	0	0
+?PeekDef@CTCActionUseReadable@@QBEABVCReadableDef@@XZ		NO_OWNER			
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z		NO_OWNER			
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	REBOUND	63	3	0
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	REBOUND	58	3	0
+??$GetTC@VCTCHero@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHero@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCCarrying@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCActionUseBase@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCTargetingBase@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCTargetingBase@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCExpression@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCExpression@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCActionUseScriptedHook@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCActionUseScriptedHook@@@Z		NO_OWNER			
+??$GetTC@VCTCBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCBase@@@Z		NO_OWNER			
+??$GetTC@VCTCSoundPlayer@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCSoundPlayer@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCTargetingBase@@@CThing@@QBE_NPAPBVCTCTargetingBase@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCExpression@@@CThing@@QBE_NPAPBVCTCExpression@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCActionUseScriptedHook@@@CThing@@QBE_NPAPBVCTCActionUseScriptedHook@@@Z		NO_OWNER			
+??$GetTCOfLeafType@VCTCActionUseReadable@@@CThing@@QAE_NPAPAVCTCActionUseReadable@@@Z		NO_OWNER			
+??$GetTC@VCTCSoundPlayer@@@CThing@@QAE_NPAPAVCTCSoundPlayer@@@Z		NO_OWNER			
+?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068dd00	REBOUND	1471	45	0

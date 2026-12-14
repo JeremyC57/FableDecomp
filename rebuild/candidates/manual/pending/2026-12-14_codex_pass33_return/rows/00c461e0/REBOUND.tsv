@@ -1,0 +1,6 @@
+address	length	fields	selection	sha256	symbol
+00c46290	18	0	2	0d4641e22a94bf3e3d952540cba846c6865d42df80cd139af0ea42c5333f9379	??0CFloatPair@@QAE@MM@Z
+00c462b0	14	0	2	67f876077d4dc1c96410a30d5af27b4f8d2ec3e1b272b36e85180c0186b4fcfb	?Interpolate@CFloatPair@@QBEMM@Z
+00c462c0	32	0	2	57f9adde7e32b480059e3fde6242f3705bd9070fa8c41d7ba5f9e6c9838e011d	??0CFloatQuad@@QAE@MMMM@Z
+00c462e0	51	0	2	d1cdfc8ff18f89993594e27e2736e8d3335457a00dd56d56445452df114bd1ee	?Interpolate@CFloatQuad@@QBEMMM@Z
+00c461e0	163	1	1	23790ce268b72ba18f58a2b4b542f0c7efdfbcbd00b44e09d2aedd6e447a88dc	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z

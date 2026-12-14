@@ -1,0 +1,7 @@
+kind	field	before_symbol	after_symbol
+self	00694d10	?Initialise@CCreatureActionBase@@UAEXXZ	?Initialise@CCreatureActionBase@@UAEXXZ
+operand	00694d73	?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ
+operand	00694d7e	?DisableFlag@CControlFlags@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z
+operand	00694d87	?DisableFlag@CControlFlags@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z
+operand	00694d90	?DisableFlag@CControlFlags@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z
+operand	00694d99	?DisableFlag@CControlFlags@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z

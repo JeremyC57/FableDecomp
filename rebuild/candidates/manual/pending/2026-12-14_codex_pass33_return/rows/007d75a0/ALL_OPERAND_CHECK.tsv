@@ -1,0 +1,38 @@
+owner	address	offset	target	symbol	verification	landed_self
+??_GCDefPointeeBase@@UAEPAXI@Z	0042d9a0	5	01230ba0	??_7CDefPointeeBase@@6B@	TREE	
+??_GCDefPointeeBase@@UAEPAXI@Z	0042d9a0	a	009fc550	??1CResource@@UAE@XZ	TREE	
+??_GCDefPointeeBase@@UAEPAXI@Z	0042d9a0	17	00bfe9bc	??3@YAXPAX@Z	TREE	
+??0CDefPointeeBase@@QAE@XZ	0042d910	4	009fbec0	??0CResource@@QAE@XZ	TREE	??0CResource@@QAE@XZ
+??0CDefPointeeBase@@QAE@XZ	0042d910	a	01230ba0	??_7CDefPointeeBase@@6B@	TREE	
+?GFRandom@@YIKKPAK@Z	004cdae0	17	00497890	?GFROR13@@YIJK@Z	TREE	?GFROR13@@YIJK@Z
+??0CDefClassBase@@AAE@XZ	0042d9e0	4	009fbec0	??0CResource@@QAE@XZ	TREE	??0CResource@@QAE@XZ
+??0CDefClassBase@@AAE@XZ	0042d9e0	e	01230bcc	??_7CDefClassBase@@6B@	TREE	
+??_GCDefClassBase@@UAEPAXI@Z	0042dab0	5	01230ba0	??_7CDefPointeeBase@@6B@	TREE	
+??_GCDefClassBase@@UAEPAXI@Z	0042dab0	a	009fc550	??1CResource@@UAE@XZ	TREE	
+??_GCDefClassBase@@UAEPAXI@Z	0042dab0	17	00bfe9bc	??3@YAXPAX@Z	TREE	
+??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z	006313a0	a	00431f90	??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	TREE	
+??4CCardDef@@QAEAAV0@ABV0@@Z	007d79c0	a	a5be62bf	??4CResource@@QAEAAV0@ABV0@@Z	UNBOUND	
+??4CCardDef@@QAEAAV0@ABV0@@Z	007d79c0	4f	f95efa2f	??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z	UNBOUND	
+??1CParentDefClassBase@@UAE@XZ	00430300	c	00bfea14	_free	TREE	
+??1CParentDefClassBase@@UAE@XZ	00430300	15	01230ba0	??_7CDefPointeeBase@@6B@	TREE	
+??1CParentDefClassBase@@UAE@XZ	00430300	1d	009fc550	??1CResource@@UAE@XZ	TREE	
+??1CCardDef@@UAE@XZ	007d7950	1	47096ae0	??1CParentDefClassBase@@UAE@XZ	UNBOUND	
+??0CParentDefClassBase@@QAE@XZ	00430370	4	009fbec0	??0CResource@@QAE@XZ	TREE	??0CResource@@QAE@XZ
+??0CParentDefClassBase@@QAE@XZ	00430370	12	01230cbc	??_7CParentDefClassBase@@6B@	TREE	
+??_GCParentDefClassBase@@UAEPAXI@Z	004303f0	c	00bfea14	_free	TREE	
+??_GCParentDefClassBase@@UAEPAXI@Z	004303f0	17	01230ba0	??_7CDefPointeeBase@@6B@	TREE	
+??_GCParentDefClassBase@@UAEPAXI@Z	004303f0	1c	009fc550	??1CResource@@UAE@XZ	TREE	
+??_GCParentDefClassBase@@UAEPAXI@Z	004303f0	29	00bfe9bc	??3@YAXPAX@Z	TREE	
+??_GCCardDef@@UAEPAXI@Z	004ec0d4	4	00430300	??1CParentDefClassBase@@UAE@XZ	TREE	
+??_GCCardDef@@UAEPAXI@Z	004ec0d4	11	00bfe9bc	??3@YAXPAX@Z	TREE	
+??0CCardDef@@QAE@XZ	007d7a00	4	009fbec0	??0CResource@@QAE@XZ	TREE	??0CResource@@QAE@XZ
+??0CCardDef@@QAE@XZ	007d7a00	2b	01243a44	??_7CCardDef@@6B@	TREE	
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	007d75a0	15	008f0b20	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	TREE	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	007d75a0	1e	009fbec0	??0CResource@@QAE@XZ	TREE	??0CResource@@QAE@XZ
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	007d75a0	57	01243a44	??_7CCardDef@@6B@	TREE	
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	007d75a0	63	00686da0	?GetPWorldSeed@CTCBase@@IBEPAKXZ	TREE	
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	007d75a0	7a	00497890	?GFROR13@@YIJK@Z	TREE	?GFROR13@@YIJK@Z
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	007d75a0	10b	00431f90	??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	TREE	
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	007d75a0	191	00bfea14	_free	TREE	
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	007d75a0	1a0	01230ba0	??_7CDefPointeeBase@@6B@	TREE	
+?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	007d75a0	1a5	009fc550	??1CResource@@UAE@XZ	TREE	

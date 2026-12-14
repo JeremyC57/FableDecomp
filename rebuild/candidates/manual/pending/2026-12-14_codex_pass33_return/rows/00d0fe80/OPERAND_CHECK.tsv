@@ -1,0 +1,170 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x11	012c8398	LITERAL	??_C@_0BB@GMNMBLAL@BanditCampCentre?$AA@		6	0x0
+0x1e	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x3c	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x4f	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x5e	012c8398	LITERAL	??_C@_0BB@GMNMBLAL@BanditCampCentre?$AA@		6	0x0
+0x67	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x85	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x90	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x9f	012c8a00	LITERAL	??_C@_0N@KOEPGAEM@CampHostage2?$AA@		6	0x0
+0xa8	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xc6	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xcd	012c8a10	LITERAL	??_C@_0M@FGNNFHGI@CampHostage?$AA@		6	0x0
+0xd6	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xf4	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xfb	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x113	012c8398	LITERAL	??_C@_0BB@GMNMBLAL@BanditCampCentre?$AA@		6	0x0
+0x11c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x134	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x143	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x152	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x15b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x183	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x18c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1ca	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1df	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1ee	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x21f	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x232	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x252	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x266	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x28c	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x2a0	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x2b2	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x2cc	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x2d9	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x2f4	007e72a0	TREE	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ		20	0x0
+0x2fd	007e72a0	TREE	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ		20	0x0
+0x306	007e72a0	TREE	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ		20	0x0
+0x350	00cdbf70	OWNER_REVIEW	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ	20	0x0
+0x357	01255174	LITERAL	??_C@_04OFENBKHB@HERO?$AA@		6	0x0
+0x360	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x36e	00cd3d2e	TREE	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	20	0x0
+0x37c	0099a3b0	TREE	??4CBaseObject@@IAEAAV0@ABV0@@Z		20	0x0
+0x38c	008ab1e0	TREE	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x395	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x39c	012c9b84	LITERAL	??_C@_05DMFDIFH@HOST1?$AA@		6	0x0
+0x3a5	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x3b3	00cd3d2e	TREE	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	20	0x0
+0x3c1	0099a3b0	TREE	??4CBaseObject@@IAEAAV0@ABV0@@Z		20	0x0
+0x3ce	008ab1e0	TREE	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x3d7	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x3de	012c9b7c	LITERAL	??_C@_05CIOIGLJE@HOST2?$AA@		6	0x0
+0x3e7	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x3f5	00cd3d2e	TREE	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	20	0x0
+0x403	0099a3b0	TREE	??4CBaseObject@@IAEAAV0@ABV0@@Z		20	0x0
+0x410	008ab1e0	TREE	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x419	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x422	0099a380	TREE	??0CBaseObject@@IAE@XZ		20	0x0
+0x429	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x435	01260ef4	TREE	??_7CScriptGameResourceObjectMovieBase@@6B@		6	0x0
+0x442	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x460	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x483	012c9b58	LITERAL	??_C@_0CC@GCEFEKN@CS_BANDITCAMP_HOSTAGEFREE_NOTOPE@		6	0x0
+0x48c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x49e	00cbfb7d	TREE	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	20	0x0
+0x4a7	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x4ba	012c8a1c	LITERAL	??_C@_0L@PPAHJGI@Gate3Guard?$AA@		6	0x0
+0x4c3	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x4f4	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x4fd	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x515	006e7ab0	TREE	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ		20	0x0
+0x521	0126008c	TREE	??_7CScriptGameResourceObjectBase@@6B@		6	0x0
+0x526	0099a430	TREE	??1CBaseObject@@MAE@XZ		20	0x0
+0x52f	00cdbfb0	OWNER_REVIEW	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	??1CRetailTree_erase00cd344a@@QAE@XZ	20	0x0
+0x538	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x541	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x54a	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x554	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x562	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x57d	007e72a0	TREE	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ		20	0x0
+0x586	007e72a0	TREE	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ		20	0x0
+0x58f	007e72a0	TREE	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ		20	0x0
+0x5d9	00cdbf70	OWNER_REVIEW	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ	20	0x0
+0x5e0	01255174	LITERAL	??_C@_04OFENBKHB@HERO?$AA@		6	0x0
+0x5e9	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x5f7	00cd3d2e	TREE	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	20	0x0
+0x605	0099a3b0	TREE	??4CBaseObject@@IAEAAV0@ABV0@@Z		20	0x0
+0x612	008ab1e0	TREE	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x61b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x622	012c9b84	LITERAL	??_C@_05DMFDIFH@HOST1?$AA@		6	0x0
+0x62b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x639	00cd3d2e	TREE	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	20	0x0
+0x647	0099a3b0	TREE	??4CBaseObject@@IAEAAV0@ABV0@@Z		20	0x0
+0x654	008ab1e0	TREE	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x65d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x664	012c9b7c	LITERAL	??_C@_05CIOIGLJE@HOST2?$AA@		6	0x0
+0x66d	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x67b	00cd3d2e	TREE	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	20	0x0
+0x689	0099a3b0	TREE	??4CBaseObject@@IAEAAV0@ABV0@@Z		20	0x0
+0x699	008ab1e0	TREE	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x6a2	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x6ab	0099a380	TREE	??0CBaseObject@@IAE@XZ		20	0x0
+0x6b2	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x6be	01260ef4	TREE	??_7CScriptGameResourceObjectMovieBase@@6B@		6	0x0
+0x6cb	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x6e9	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x70c	012c9b3c	LITERAL	??_C@_0BK@KGENLGJN@CS_BANDITCAMP_HOSTAGEFREE?$AA@		6	0x0
+0x715	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x727	00cbfb7d	TREE	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	20	0x0
+0x730	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x743	012c8a1c	LITERAL	??_C@_0L@PPAHJGI@Gate3Guard?$AA@		6	0x0
+0x74c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x77d	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x786	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x79e	006e7ab0	TREE	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ		20	0x0
+0x7aa	0126008c	TREE	??_7CScriptGameResourceObjectBase@@6B@		6	0x0
+0x7af	0099a430	TREE	??1CBaseObject@@MAE@XZ		20	0x0
+0x7b8	00cdbfb0	OWNER_REVIEW	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	??1CRetailTree_erase00cd344a@@QAE@XZ	20	0x0
+0x7c1	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x7ca	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x7d3	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x7df	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x7f0	004ab130	TREE	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ	20	0x0
+0x7fd	004ab130	TREE	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ	20	0x0
+0x808	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x815	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x824	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x831	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x855	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x866	0099a380	TREE	??0CBaseObject@@IAE@XZ		20	0x0
+0x86d	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x879	01260ef4	TREE	??_7CScriptGameResourceObjectMovieBase@@6B@		6	0x0
+0x886	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x8a4	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x8bc	007e72a0	TREE	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ		20	0x0
+0x915	00cdbf70	OWNER_REVIEW	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ	20	0x0
+0x91c	012c9b20	LITERAL	??_C@_0BK@HNGCCHE@CS_BANDITCAMP_HOSTAGEKILL?$AA@		6	0x0
+0x925	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x937	00cbfb7d	TREE	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	20	0x0
+0x940	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x947	012c8a1c	LITERAL	??_C@_0L@PPAHJGI@Gate3Guard?$AA@		6	0x0
+0x950	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x97b	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x984	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x98d	00cdbfb0	OWNER_REVIEW	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	??1CRetailTree_erase00cd344a@@QAE@XZ	20	0x0
+0x996	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x9aa	006e7ab0	TREE	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ		20	0x0
+0x9b6	0126008c	TREE	??_7CScriptGameResourceObjectBase@@6B@		6	0x0
+0x9bb	0099a430	TREE	??1CBaseObject@@MAE@XZ		20	0x0
+0x9c2	012c9ad0	LITERAL	??_C@_0BF@KJCONHPN@DefensiveGuardBandit?$AA@		6	0x0
+0x9d7	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x9f5	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xa1a	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xa6e	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xa7b	008ac970	TREE	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ		20	0x0
+0xa87	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0xa90	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xa97	012c9ab8	LITERAL	??_C@_0BF@LPJACHIF@DefensiveGuardLeader?$AA@		6	0x0
+0xaa0	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xaa7	012c9a98	LITERAL	??_C@_0BO@EEDJCEMH@CREATURE_BANDIT_LEADER_LEVEL2?$AA@		6	0x0
+0xab0	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xaf7	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xb00	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xb09	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xb12	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xb3b	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xb44	008ac970	TREE	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ		20	0x0
+0xb51	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xb5a	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0

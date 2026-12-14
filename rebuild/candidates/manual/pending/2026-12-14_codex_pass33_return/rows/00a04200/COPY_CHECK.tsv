@@ -1,0 +1,13 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GFFastSqrt@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GFRoot@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Dot@C2DVector@@QBEMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetMagnitude@C2DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?GFArcCos@@YIMN@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFSin@@YINM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFCos@@YINM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GFSqr@@YIMM@Z

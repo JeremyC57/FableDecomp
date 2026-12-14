@@ -1,0 +1,18 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0xd	0095edf0	TREE	?TurnToFace@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	?TurnToFace@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	20	0x0
+0x39	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x57	006e28a0	TREE	?IsTalking@CTCTalk@@QBE_NXZ	?IsTalking@CTCTalk@@QBE_NXZ	20	0x0
+0x62	01299f58	LITERAL	??_C@_0CM@FNDPMIEE@TEXT_AI_OPINION_ACT_SHOUTING_PRA@		6	0x0
+0x6b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x79	0095ed80	TREE	?WaitForTextToLoadThenSpeak@CAIStateGroup_OpinionReactionRoot@@AAE?AW4EAIActionReturn@@ABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@@Z		20	0x0
+0x88	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x97	0128f350	LITERAL	??_C@_0CO@HGPPDOBB@ST_OPINION_NEUTRAL_SHOUTING_WITH@		6	0x0
+0xa0	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xac	00a01b10	BRANCH_TREE	??0CBaseIntelligentPointer@@QAE@XZ		20	0x0
+0xb5	01237f1c	TREE	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@		6	0x0
+0xba	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0xc2	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0xec	008424f0	TREE	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	20	0x0
+0xf4	0097df60	TREE	?AIAction_PerformActionTargetFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@@Z	?AIAction_PerformActionTargetFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@@Z	20	0x0
+0xff	00693ef0	TREE	??1CCreatureActionBase@@UAE@XZ	??1CCreatureActionBase@@UAE@XZ	20	0x0
+0x108	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0

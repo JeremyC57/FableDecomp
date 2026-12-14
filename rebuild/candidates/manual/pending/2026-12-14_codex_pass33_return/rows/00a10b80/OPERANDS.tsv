@@ -1,0 +1,22 @@
+owner	offset	target	verification	symbol
+00a10b80	0x1b	00bfe9bc	tree binding	??3@YAXPAX@Z
+00a10b80	0x37	00bfea1a	tree binding	??2@YAPAXI@Z
+00a10b80	0x44	01397098	tree binding	?g_uCP@@3IA
+00a10b80	0x5b	0143fe74	tree binding	__imp__MultiByteToWideChar@24
+00a10b80	0x6b	00bfea30	tree binding	__alloca_probe
+00a10b80	0x85	00bfea1a	tree binding	??2@YAPAXI@Z
+00a10b80	0x95	01397098	tree binding	?g_uCP@@3IA
+00a10b80	0xa3	0143fe74	tree binding	__imp__MultiByteToWideChar@24
+00a10b80	0xc0	00bfed94	tree binding	_wcslen
+00a10b80	0xf5	00a10240	tree binding	?IsEastAsianChar@@YA_NG@Z
+00a10b80	0x102	00a10240	tree binding	?IsEastAsianChar@@YA_NG@Z
+00a10b80	0x10d	00a0fe80	tree binding	?IsNonBeginningChar@@YA_NG@Z
+00a10b80	0x11a	00a10170	tree binding	?IsNonEndingChar@@YA_NG@Z
+00a10b80	0x131	01397098	tree binding	?g_uCP@@3IA
+00a10b80	0x148	0143fd98	tree binding	__imp__WideCharToMultiByte@32
+00a10b80	0x160	01397098	tree binding	?g_uCP@@3IA
+00a10b80	0x169	0143fd98	tree binding	__imp__WideCharToMultiByte@32
+00a10b80	0x1ac	00bfe9bc	tree binding	??3@YAXPAX@Z
+00a0fe80	0x2	013ce760	tree binding	?g_uOption@@3IA
+00a10170	0x2	013ce760	tree binding	?g_uOption@@3IA
+00a10240	0x2	013ce760	tree binding	?g_uOption@@3IA

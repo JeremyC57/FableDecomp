@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetFanfareMusic@CQ_ArenaScript@@QAEJJ@Z	?GetFanfareMusic@CQ_ArenaScript@NScript@@QAE?AW4EMusicSetType@@H@Z	00f14270	00f0fb70

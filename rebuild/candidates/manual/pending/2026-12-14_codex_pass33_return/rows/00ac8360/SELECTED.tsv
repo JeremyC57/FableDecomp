@@ -1,0 +1,7 @@
+order	symbol	selected
+0	?IsIllegal@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NXZ	00ac8360.obj
+0	?CleanUp@CVertexPairContraction@QuadricOptimiserInternals@@QAEXXZ	00ac7b00.obj
+0	?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z	0042971d.obj
+1	?IsIllegal@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NXZ	00ac8360.obj
+1	?CleanUp@CVertexPairContraction@QuadricOptimiserInternals@@QAEXXZ	00ac7b00.obj
+1	?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z	0042971d.obj

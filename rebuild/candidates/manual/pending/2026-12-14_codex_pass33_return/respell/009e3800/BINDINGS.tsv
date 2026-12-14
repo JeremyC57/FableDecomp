@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CPixelFormat_GetByteColourDepth@@YIKPAVCPixelFormat@@@Z	?GetByteColourDepth@CPixelFormat@@QBEKXZ	009e3800	009f4120
+REMOVE	?g_pixFmtTable@@3PAUPixFmtEntry@@A	-	0129ba48	009e3800
+KEEP	-	?GD3DFormats@@3QBVCD3DFormatInfo@@B	0129ba40	009e3640

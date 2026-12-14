@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+binding	00a3a380	00a3a2f0	?Destroy_00a3a2f0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z

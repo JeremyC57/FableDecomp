@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Update@CQuestInfoElementBar@@QAE_NXZ	?Update@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAE_NXZ	006463ff	006463ff
+RESPELL	?IS_THING_ALIVE@@YI_NPBV?$CIntelligentPointer@VCThingPhysical@@@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThingPhysical@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z	00655d04	006463ff
+RESPELL	?IS_THING_ALIVE_RAW@@YI_NPBQAVCThing@@@Z	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	0040dce0	006463ff
+RESPELL	??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAE@PBVCThingPhysical@@@Z	00655145	006463ff
+RESPELL	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z	00655180	006463ff

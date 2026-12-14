@@ -1,0 +1,17 @@
+field	target	reference	selected	type	addend
+00bc9d4d	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	?Sizeof@CVertexBufferBase@@QBEKXZ	20	0
+00bc9bb6	00bc9b30	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	20	0
+00bc9fe8	00bc9b30	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	20	0
+00bca022	00bf3030	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	20	0
+00bca24e	00bc9b30	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	20	0
+00bca289	00bf3030	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	20	0
+00bca2a3	00bfea1a	??2@YAPAXI@Z	??2@YAPAXI@Z	20	0
+00bca2c7	00ac20c0	?IsBusy@CVertexBufferBase@@QBE_NXZ	?IsBusy@CVertexBufferBase@@QBE_NXZ	20	0
+00bca2e3	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	?Sizeof@CVertexBufferBase@@QBEKXZ	20	0
+00bca598	00bc9b30	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	20	0
+00bca5d6	00bf3030	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z	20	0
+00bca5f0	00bfea1a	??2@YAPAXI@Z	??2@YAPAXI@Z	20	0
+00bca614	00ac20c0	?IsBusy@CVertexBufferBase@@QBE_NXZ	?IsBusy@CVertexBufferBase@@QBE_NXZ	20	0
+00bca630	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	?Sizeof@CVertexBufferBase@@QBEKXZ	20	0
+00bca669	00bf3380	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	20	0
+00bca68b	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	?Sizeof@CVertexBufferBase@@QBEKXZ	20	0

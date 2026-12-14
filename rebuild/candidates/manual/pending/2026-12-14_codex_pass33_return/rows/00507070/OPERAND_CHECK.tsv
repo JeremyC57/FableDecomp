@@ -1,0 +1,40 @@
+offset	target	identity	object_symbol	landed_self
+0x26	00517200	TREE	??$__copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+0x37	00519eb0	TREE	??$__destroy_aux@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z	??$__destroy_aux@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z
+0x7a	0099e4b0	TREE	??0CCharString@@QAE@XZ	??0CCharString@@QAE@XZ
+0x95	0099efb0	TREE	??4CCharString@@QAEABV0@ABV0@@Z	
+0xd1	00440990	TREE	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+0xf8	00bfea0e	TREE	_malloc	
+0x12a	00bfeae6	TREE	_memmove	
+0x16c	00440990	TREE	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+0x18f	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z
+0x19c	00514160	TREE	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+0x1db	00bfea0e	TREE	_malloc	
+0x200	00518c00	TREE	??$__uninitialized_copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z
+0x212	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z
+0x21f	00514160	TREE	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+0x23d	00bfea14	TREE	_free	
+0x247	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x25f	00bfea14	TREE	_free	
+0x286	00bfea14	TREE	_free	
+0x297	00bfea14	TREE	_free	
+0x2a3	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x2db	013b864a	TREE	?GBuildRetailStaticMaps@@3_NA	
+0x2e9	013b864b	TREE	?g_bEnableMapOptimisations@@3_NA	
+0x2f6	00415fbc	TREE	?PeekDefinitionManager@CMainGameComponent@@QBEABVCGameDefinitionManager@@XZ	
+0x32b	00512ce0	TREE	??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z	??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
+0x34b	0051ac70	TREE	??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z	??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z
+0x373	0051d240	TREE	?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXI@Z	?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXI@Z
+0x38a	013b864b	TREE	?g_bEnableMapOptimisations@@3_NA	
+0x3bb	00512ce0	TREE	??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z	??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
+0x3db	0051ac70	TREE	??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z	??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z
+0x406	00bfea0e	TREE	_malloc	
+0x425	00bfeae6	TREE	_memmove	
+0x452	00bfea0e	TREE	_malloc	
+0x4a1	00512da0	TREE	?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@_N@2@ABJ@Z	
+0x4cd	00512da0	TREE	?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@_N@2@ABJ@Z	
+0x4e8	00512ce0	TREE	??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z	??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
+0x50a	004a9cb0	TREE	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z
+0x513	00bfea14	TREE	_free	
+0x543	00bfea14	TREE	_free	
+0x56e	00bfea14	TREE	_free	

@@ -1,0 +1,5 @@
+symbol	landed_source_or_registry	selection
+?GFGetSignedAngleDifference@@YIMMM@Z	00a441e0	2
+?CentreHead@CTCLook@@AAEXXZ	007528a0	2
+?ChangeHeadAngleXY@CTCLook@@AAEXMM@Z	00752120	2
+?ChangeHeadAngleYZ@CTCLook@@AAEXMM@Z	00752190	2

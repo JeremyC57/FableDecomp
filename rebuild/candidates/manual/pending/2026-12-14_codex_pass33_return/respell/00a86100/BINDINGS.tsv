@@ -1,0 +1,2 @@
+kind	address	before_symbol	after_symbol
+self	00a86100	?CPhysicsFacesSegmentLeaf_Sizeof@@YIHPAUS@@@Z	?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ

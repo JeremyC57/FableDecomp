@@ -1,0 +1,6 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x5	0122dedc	LITERAL	__real@00000000		6	0x0
+0xd1	0122f59c	LITERAL	__real@3f000000		6	0x0
+0xe9	0122f59c	LITERAL	__real@3f000000		6	0x0
+0xfe	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x10c	0122dedc	LITERAL	__real@00000000		6	0x0

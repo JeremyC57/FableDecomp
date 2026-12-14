@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	??4CRegion@@QAEAAV0@ABV0@@Z	??4CRegion@@QAEAAV0@ABV0@@Z	00519b80	00519b80
+RESPELL	??4?$CRetailMap@VCCharString@@VC2DVector@@@@QAEAAU0@ABU0@@Z	??4?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	00517370	00519b80

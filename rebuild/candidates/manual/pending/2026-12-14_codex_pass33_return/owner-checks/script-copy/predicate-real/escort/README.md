@@ -1,0 +1,11 @@
+# CTraderToEscort::Main
+
+The unmodified primary recompiles to exactly 14,510 bytes and 663 fields. The original strict header failure, Scythe proposal, corrected map names and pre-existing calls are described in rows/00e20600/PROBES.md. The independent check here keeps all those names and tests the five additional strong methods and the predicate lifetimes.
+
+OWNERS.tsv and STRONG.tsv compare declaration-only and inline alternatives. Dropping the Scythe definition changes Main to 14,726/688. Hiding CTimer construction, CTimer destruction or CScriptThing default construction independently gives 14,430/658, 14,382/654 or 14,494/662. Inline CTimer construction alone preserves both counts with 614 different nonrelocated bytes. The default inline TRetVoid::Return gives 14,527/664. RETURN.tsv tests the actual declaration-only TRetVoid control, also in combination with timer and actor declarations, with and without Scythe and /Ob1. The single change gives 14,734/688 at stock flags and 14,542/674 at /Ob1. DECL.tsv tests inline declarations and scoped expansion settings. PAIR.tsv tests template and explicit destructor definitions. The versions that lose the full 00e241b0 body or expand the wrong cleanup also change Main. Only the baseline, equivalent whitespace-only rewrite and ordinary inline predicate at depth two retain the original bytes, each with the same five strong siblings. In each table a plus is a matching length and non-field comparison, an exclamation mark denotes a strong function, and the same column also requires an unchanged full relocation report.
+
+These controls do not grant the script permission to include unrelated strong definitions. The two prior movie cleanup mismatches are unchanged. The new physical results in ../escort-live/ add the 30-byte selectable 00cdf160 to the holds. No source or header promotion is requested.
+
+Reproduce via agent33/pred_escort63.py, pred_escort_owner63.py, pred_escort_decl63.py, pred_escort_return63.py and pred_and63.py.
+
+SIZE.tsv adds 51 tests of /d2inlS1 to /d2inlS48 on the Scythe split, also with selectable and declaration-only timer and actor variants. No match. The all-declaration timer and actor variant with in-class TRetVoid repeatedly gives 14,533/671. Its predicate and movie cleanup conflicts also persist. Run agent33/pred_escort_size63.py.

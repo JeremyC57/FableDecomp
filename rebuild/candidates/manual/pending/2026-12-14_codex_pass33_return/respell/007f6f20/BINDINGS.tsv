@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??$GetCompareValueForThing@VCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEMPAVCThingCreatureBase@@@Z	??$GetCompareValueForThing@VCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingCreatureBase@@@Z	007f6bf0	007f6f20

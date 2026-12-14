@@ -1,0 +1,12 @@
+address	length	fields	selection	sha256	symbol
+0041c780	11	0	2	0d9d4797ad8c81da5b9f78b6e3eba5066720c9a41fbd098a5dac1e8581c3c29c	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0041c7a0	7	0	2	fd057cf675cec7f5be3255e64b1e1783fcecb0fc95dd3934ab66e0e9ae4918d9	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0041c7c0	22	0	2	3e5f1961ab83ce257cba0431c7d9119ecc31d17d45d1bf10493929765a5b76c0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+00681500	44	2	2	265f0546ea2107a652917b869a37fbb73093ce9e61c03effbff2995650aabdae	?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z
+00415d70	25	2	2	5d25bf8d028f3d3177c51c19da040833f927308f2fb913e47b0b59ef34ae1a66	?GetString@CDefString@@QBE?AVCCharString@@XZ
+00415dd0	25	2	2	87ae93c4e61de1e833e19d0535ec48e28317f85f29a054f7e566ad5facd19ea1	??BCDefString@@QBE?AVCCharString@@XZ
+004365b0	60	0	2	8d8bc0770d4d17d1d7830ecf17853c4f39802b657d45dc6872d4b6739b501ce1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00410de0	63	3	2	c8ab53c82248935df98c40785046edd33e22c279ed7d1d45ac72c1cfd5a77cf1	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0041971e	14	1	2	da90d2c6f08cf4ccdc62636288486184873581c39fed471169b3b09a1fb0d190	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+004118c0	58	3	2	3a3fc97973c7c9aeedfd66be233d0fa5a14b2e10d6753a7e0d7d0033a3f9f6a3	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+00701010	1405	23	1	79d13730c010e2ba0c8a53e9238b085a73964704b169414e56ce97664a7a4fcd	?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z

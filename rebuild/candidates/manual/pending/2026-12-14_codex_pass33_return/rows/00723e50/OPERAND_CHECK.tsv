@@ -1,0 +1,8 @@
+offset	target	identity	object_symbol	landed_self
+0x1f	0123078c	UNPROVED	__real@3e800000	
+0x25	0122ed70	TREE	__real@0000000000000000	
+0x36	0124f2b8	UNPROVED	__real@401921fb60000000	
+0x4c	0122ed70	TREE	__real@0000000000000000	
+0xb4	013ce558	TREE	?GFastOneOverSqrtTable@@3PAKA	
+0xd8	0122ded4	UNPROVED	__real@40400000	
+0xe2	0122f59c	UNPROVED	__real@3f000000	

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??0CAliveScriptThing@@QAE@ABVCScriptThing@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00eed6b0
+RESPELL	?SetPredicate@CSignpost@CPersonalScript_alextestScript@NScript@@QAEXABVCIsThingAlive@3@@Z	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	00f35b10	00eed6b0

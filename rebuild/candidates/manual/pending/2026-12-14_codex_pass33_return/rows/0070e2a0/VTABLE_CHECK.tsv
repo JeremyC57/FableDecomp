@@ -1,0 +1,29 @@
+table	address	slot	object_slots	manifest_slots	target	symbol	verification	landed_self
+??_7CIVCountedPointeeBase@@6B@	012354d0	0	2	2	004664e0	??_ECIVCountedPointeeBase@@UAEPAXI@Z	TREE	
+??_7CIVCountedPointeeBase@@6B@	012354d0	1	2	2	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE	?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7C3DAnimationStateBase@@6B@	01249f34	0	6	6	00550820	??_EC3DAnimationStateBase@@UAEPAXI@Z	PRIOR_RECEIPT	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+??_7C3DAnimationStateBase@@6B@	01249f34	1	6	6	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE	?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7C3DAnimationStateBase@@6B@	01249f34	2	6	6	00bfea08	__purecall	TREE	
+??_7C3DAnimationStateBase@@6B@	01249f34	3	6	6	00bfea08	__purecall	TREE	
+??_7C3DAnimationStateBase@@6B@	01249f34	4	6	6	00bfea08	__purecall	TREE	
+??_7C3DAnimationStateBase@@6B@	01249f34	5	6	6	00bfea08	__purecall	TREE	
+??_7CBaseClass@@6B@	01231710	0	1	1	004371f0	??_ECBaseClass@@UAEPAXI@Z	COFF_WEAK_FALLBACK	??_GCBaseClass@@UAEPAXI@Z
+??_7C3DAnimationState@@6B@	01249f50	0	6	6	005508b0	??_EC3DAnimationState@@UAEPAXI@Z	PRIOR_RECEIPT	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+??_7C3DAnimationState@@6B@	01249f50	1	6	6	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE	?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7C3DAnimationState@@6B@	01249f50	2	6	6	00550880	?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ	TREE	?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ
+??_7C3DAnimationState@@6B@	01249f50	3	6	6	00550890	?FindFirstAnimation@C3DAnimationState@@UBEABV1@XZ	PRIOR_RECEIPT	?C3DAnimationState_FindFirstAnimation@@YIPAXPAX@Z
+??_7C3DAnimationState@@6B@	01249f50	4	6	6	005508a0	?FindDominantAnimation@C3DAnimationState@@UBEABV1@XZ	PRIOR_RECEIPT	?C3DAnimationState_FindDominantAnimation@@YIPAXPAX@Z
+??_7C3DAnimationState@@6B@	01249f50	5	6	6	00a3be10	?Validate@C3DAnimationState@@UAEXXZ	TREE	?Validate@C3DAnimationState@@UAEXXZ
+??_7C3DAnimationStateAlpha@@6B@	01265128	0	6	6	0070fe30	??_EC3DAnimationStateAlpha@@UAEPAXI@Z	PRIOR_RECEIPT	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+??_7C3DAnimationStateAlpha@@6B@	01265128	1	6	6	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE	?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7C3DAnimationStateAlpha@@6B@	01265128	2	6	6	0070fe20	?GetType@C3DAnimationStateAlpha@@UBE?AW4EType@C3DAnimationStateBase@@XZ	PRIOR_RECEIPT	?C3DAnimationStateAlpha_GetType@@YIHXZ
+??_7C3DAnimationStateAlpha@@6B@	01265128	3	6	6	00550890	?FindFirstAnimation@C3DAnimationState@@UBEABV1@XZ	PRIOR_RECEIPT	?C3DAnimationState_FindFirstAnimation@@YIPAXPAX@Z
+??_7C3DAnimationStateAlpha@@6B@	01265128	4	6	6	005508a0	?FindDominantAnimation@C3DAnimationState@@UBEABV1@XZ	PRIOR_RECEIPT	?C3DAnimationState_FindDominantAnimation@@YIPAXPAX@Z
+??_7C3DAnimationStateAlpha@@6B@	01265128	5	6	6	00a3be20	?Validate@C3DAnimationStateAlpha@@UAEXXZ	PRIOR_RECEIPT	?C3DAnimationStateAlpha_Validate@@YIXXZ
+??_7C3DAnimationBlendState@@6B@	01239838	0	1	1	004c3cd0	??_EC3DAnimationBlendState@@UAEPAXI@Z	PRIOR_RECEIPT	??_GC3DAnimationBlendState@@QAEPAXI@Z
+??_7C3DAnimationTransitionState@@6B@	01265144	0	6	6	007108e0	??_EC3DAnimationTransitionState@@UAEPAXI@Z	PRIOR_RECEIPT	
+??_7C3DAnimationTransitionState@@6B@	01265144	1	6	6	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	TREE	?Delete@CIVCountedPointeeBase@@UBEXXZ
+??_7C3DAnimationTransitionState@@6B@	01265144	2	6	6	00710520	?GetType@C3DAnimationTransitionState@@UBE?AW4EType@C3DAnimationStateBase@@XZ	TREE	?GetType@C3DAnimationTransitionState@@UBE?AW4EType@C3DAnimationStateBase@@XZ
+??_7C3DAnimationTransitionState@@6B@	01265144	3	6	6	00710530	?FindFirstAnimation@C3DAnimationTransitionState@@UBEABVC3DAnimationState@@XZ	PRIOR_RECEIPT	
+??_7C3DAnimationTransitionState@@6B@	01265144	4	6	6	00710540	?FindDominantAnimation@C3DAnimationTransitionState@@UBEABVC3DAnimationState@@XZ	PRIOR_RECEIPT	
+??_7C3DAnimationTransitionState@@6B@	01265144	5	6	6	00a3be30	?Validate@C3DAnimationTransitionState@@UAEXXZ	TREE	?Validate@C3DAnimationTransitionState@@UAEXXZ

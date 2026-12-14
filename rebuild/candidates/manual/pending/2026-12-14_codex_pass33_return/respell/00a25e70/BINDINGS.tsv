@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00a25e70	?GetMesh@C3DMeshInfo@@QBE_NAAUCMeshPointer@@KK@Z	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z	self
+00a2acc0	??4CMeshPointer@@QAEAAU0@ABU0@@Z	??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z	operand

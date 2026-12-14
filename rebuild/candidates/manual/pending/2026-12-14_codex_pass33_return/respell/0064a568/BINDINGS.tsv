@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Update@CQuestInfoElementMiniGameBar@@QAE_NXZ	?Update@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAE_NXZ	0064a568	0064a568

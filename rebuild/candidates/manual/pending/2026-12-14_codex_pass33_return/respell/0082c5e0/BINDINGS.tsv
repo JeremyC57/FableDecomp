@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?_Construct@N0082c5e0@@YIXPAUCMarkerInfo@@ABU2@@Z	??$_Construct@VCMarkerInfo@CMiniMapDisplay@@V12@@std@@YIXPAVCMarkerInfo@CMiniMapDisplay@@ABV12@@Z	0082c5e0	0082c5e0
+RESPELL	??0CBaseIntelligentPointer@N0082c5e0@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	0082c5e0
+RESPELL	??_7CThingConstPointer@N0082c5e0@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c	0082c5e0
+RESPELL	?GetPItem@CBaseIntelligentPointer@N0082c5e0@@QBEPAUCBaseObject@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	0082c5e0
+RESPELL	?SetPItem@CBaseIntelligentPointer@N0082c5e0@@QAEXPAUCBaseObject@2@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	0082c5e0

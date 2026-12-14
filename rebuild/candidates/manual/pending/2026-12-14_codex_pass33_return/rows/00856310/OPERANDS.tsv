@@ -1,0 +1,5 @@
+owner	offset	target	verification	symbol
+00856310	0x1	0137574b	independent owner	?GEnableCombatWeaponTrailExtension@NGlobalConsole@@3_NA
+00856310	0x16	004c73d0	tree binding	?GetPos@CThing@@QBEABVC3DVector@@XZ
+00856310	0x6f	0129ba3c	tree binding	?DELTA_NOTIONAL_ZERO@@3MB
+00856310	0x84	0122dee0	literal content	__real@bf800000

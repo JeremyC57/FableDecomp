@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?EntryExists@CDataBank@NGameText@@QAE_NK@Z	?EntryExists@CBankFile@@QBE_NK@Z	009cc190	007f4b60

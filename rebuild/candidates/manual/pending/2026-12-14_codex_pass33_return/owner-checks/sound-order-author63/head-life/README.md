@@ -1,0 +1,19 @@
+# CTCLook range check and receiver lifetime
+
+The 757-byte SetHeadLooking at 00752b00 still needs the ordinary 00751fc0 alongside it on these builds. Treat all versions here as controls. The complete registered owner is in ../../headunit63. Do not add the selectable replacement to that group. The original hold was an additional strong definition. The private bool range predicate, formerly labelled public long, follows rows/00752b00/respell/00751fc0/PDB_PASS33.tsv. No new spelling, access, ABI or header changes are required for this experiment.
+
+## Caller and paths
+
+FLAGS.tsv, FRONT.tsv and CALLER.tsv contain 79 additional controls. The 15 exact callers all include the ordinary definition. A real FrameUpdateHeadLookAtPos from 007530d0 keeps its 150 bytes and three fields in all 16 caller controls. PARTIAL.tsv adds 15 controls for the direct first range call, later expansion and typed definition access. Three more budget trials are retained with compiler C2156 and excluded from the grades. The optimizer controls are diagnostic only. A 757-byte result from frontclass1 or frontclass2 has 30 fields, so size alone is misleading.
+
+At own0, the 27-field caller has its first range-call opcode at +df and field at +e0. The pointer in EDX remains in use. paths/FIRST_USE.tsv traces the first access on each reachable branch, terminating at calls or returns. Four paths read [EDX+30] at +192 or +1e5, [EDX+34] at +215, and [EDX+38] at +231. Offsets in this note are hexadecimal. The class0 selectable version makes the same first call and later expansion, but uses EDI with the first call field at +e1. Its size is 758. The helper itself is exact at 58 bytes and two fields. A local reference, different neighboring caller or scoped inline control has not reproduced the required EDX lifetime. These are observations of the builds, not a proof that all C++ sources are exhausted.
+
+paths/ contains two fresh two-input links with 58 fields checked across them. The 23,040-case fixture also exercises four explicit branches with eyes enabled. The first two use (.45,.11) and disable or enable turning. The others use (.01,.28) and (.01,-.17) with turning off. The branch identification comes from static paths, separate from the runtime result. Both builds passed. The old standalone strong 00751fc0 failed to coexist in either order with class0 (both0, both1) or own0 (strong0, strong1).
+
+## Standalone selectable comparison
+
+selectable/ uses the existing shared class-body option for both compiled copies of IsWithinYZHeadRange. The standalone file explicitly instantiates a C++03 reference to its one private leaf. The reference has internal scope, is uncalled and is discarded by the linker. Neither test object defines either subject. FROZEN.tsv records five unused NOADDR entries, including that reference. There are no adverse typed identities. The PDB inline flags are clear. This comparison does not authorize changing the production ownership.
+
+The direct helper passed 2,025 cases. The caller and two reversed joint builds each passed those plus the four new and 23,040 existing caller checks. METHODS.tsv, COPIES.tsv and FIELDS.tsv record seven selected bodies and 89 fields in four images. joint0 selects 00752b00.obj for the 58-byte range check and joint1 selects 00751fc0.obj. Both copies match the exact strong body and its field names. The caller is still 758 bytes. mixed/matched0 and matched1 link the 757-byte strong caller with the proposed selectable standalone range owner. Both fail with LNK2005. No override or force option was used. Successful links emit the existing mixed .rdata warning LNK4078.
+
+The local scripts in agent33 are headlife63.py, headopts63.py, headpos63.py, headpartial63.py, headcuts63.py, headphys63.py, headpair63.py, headpairproof63.py and headcross63.py. Build from pass33 with ../venv/bin/python. All ownership experiments and tests in this directory are separate from the registered controls.

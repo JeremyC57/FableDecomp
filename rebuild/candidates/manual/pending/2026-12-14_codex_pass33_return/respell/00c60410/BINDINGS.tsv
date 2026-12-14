@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c60410	?ClearEvents@CEAXListener@@QAEXXZ	?DeleteChangesList@CEAXListener@@QAEXXZ	self

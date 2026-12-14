@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?Construct@WorldObj@@QAEPAU1@PAUWorldCtx@@@Z	??0CWorld@@QAE@ABVCWorldInit@@@Z	004a67d0	0041735a
+RESPELL	?DeleteData@CountedPtr@@QAEXPAUWorldObj@@@Z	?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z	004193e8	0041735a
+RESPELL	??0CCharString2@@QAE@HH@Z	??0CCharString@@QAE@PBDJ@Z	0099ebf0	0041735a
+RESPELL	??1CCharString2@@QAE@XZ	??1CCharString@@QAE@XZ	0099eae0	0041735a

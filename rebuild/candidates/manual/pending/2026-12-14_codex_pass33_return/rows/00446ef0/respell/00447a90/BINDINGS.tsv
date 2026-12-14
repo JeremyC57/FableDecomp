@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00447a90	?IsInputTypeWithMouseButton@CInputTypeMouseButtonEvent@@UAE_NJ@Z	?IsInputTypeWithMouseButton@CInputTypeMouseButtonEvent@@UBE_NW4EMouseButtonControl@@@Z

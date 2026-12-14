@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+self	00bf3700	00bf3700	?Init@C@@QAEXHGG@Z	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z

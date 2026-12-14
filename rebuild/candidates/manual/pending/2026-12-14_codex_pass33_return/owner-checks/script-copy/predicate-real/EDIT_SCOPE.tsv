@@ -1,0 +1,5 @@
+action	caller	base	old_symbol	new_symbol
+self	00cdf120	00cdf120		??RCIsThingAlive@NScript@@UBE_NXZ
+self	00cdf130	00cdf130		?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+self	00cddab0	00cddab0		??RCIsThingConscious@NScript@@UBE_NXZ
+self	00cddae0	00cddae0		?Clone@CIsThingConscious@NScript@@UBEPAVCPredicateBase@2@XZ

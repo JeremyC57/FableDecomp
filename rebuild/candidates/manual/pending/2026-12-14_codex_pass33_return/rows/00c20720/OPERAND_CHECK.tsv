@@ -1,0 +1,4 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0xf	00c20744	LOCAL	$L1436		6	0x0
+0x16	00c20740	LOCAL	$L1437		6	0x0
+0x20	00c2073a	LOCAL	$L1319		6	0x0

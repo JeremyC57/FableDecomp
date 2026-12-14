@@ -1,0 +1,9 @@
+# CGuardOutsideWoods controls and the actor constructor
+
+Use the five proposals in accepted/ plus 006e7b40/ here. They are conditional local replacements. EDIT_SCOPE.tsv here and the original 00d874f0/ are the earlier experiment, superseded for that address. No edit is needed in the identity tables for 006e7b40. No frozen files were changed.
+
+The original 00d874f0 used a separate CScriptThingCopy type. Retail calls 004abe90 and 004aa840 at +0x21 and +0x3a. Both PDBs and the registered 004abe90 copy identify CScriptThing itself. The first shared-class version kept all 1418 bytes and the 64 relocation targets. It still emitted a 25-byte CIsThingAlive destructor where 00e241b0 has 84. Even though the linker discarded it, the owner was held. See HOLDS.tsv and the controls in FACTORY.tsv and HANDLE.tsv. The in-class solution in accepted/ removes this copy altogether.
+
+In links/ reversing the order also exposed the short actor scalar supplied by the existing 006e7b40. In SHARED.tsv only shared11 gives the correct 26-byte default constructor and 87-byte deleting body at 004ab170. The 006e7b40 proposal uses existing shared switches for actor cleanup and generic ReleaseData expansion. It retains the existing private self-reference for the default constructor. No new specialization is required. The discarded specialization experiment is kept in specialization/. OLD.tsv and 006e7b40/BINDINGS.tsv give the old/new proof, with no name or target changes. The direct test passes 8192 construction and destruction cases with storage guards and heap deletion. The new constructor also participates in both final accepted/joint/ links. FWFRAME.tsv derives from fwflags33.py. PDB.tsv contains exact string offsets, including any absences.
+
+Use agent33/woods_default63.py and woods_proof63.py for this earlier control and its actor correction. See accepted/README.md for the current proof.

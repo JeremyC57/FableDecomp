@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?IsUnreferenced@CScriptOwnerThing@@QBE_NXZ	?IsUnreferenced@CSample@@QBE_NXZ	00c1ea20	00c1ea20

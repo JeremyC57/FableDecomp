@@ -1,0 +1,2 @@
+kind	field	target	old_symbol	new_symbol
+self	00a3a2d0	00a3a2d0	?CWADBankStateBlock_CreateCRC@@YIHXZ	?CreateCRC@CWADBankStateBlock@@UAEKXZ

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CStringOwner_00a60510@@QAE@XZ	??0CEntry@CChecksumCacheFile@@QAE@XZ	00a60510	00a60510
+RESPELL	??0CMember_009e9ab0Member@@QAE@XZ	??0CDateAndTime@@QAE@XZ	009e9ab0	00a60510

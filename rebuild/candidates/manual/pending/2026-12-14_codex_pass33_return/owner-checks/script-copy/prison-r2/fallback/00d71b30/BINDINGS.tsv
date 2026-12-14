@@ -1,0 +1,3 @@
+kind	old_symbol	new_symbol	target	offset
+SELF	?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	00d71b30	-
+OPERAND	?NullString@CScriptThing@@2VCCharString@@A	?NullString@CScriptThing@@1VCCharString@@A	0143e8ec	0x266

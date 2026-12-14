@@ -1,0 +1,6 @@
+witness	offset	target	symbol
+00afcc30	0x1476	00af5090	?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z
+00b0dc20	0x43a	00af5330	?DeleteParticle@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@AAU34@@Z
+00b0dc20	0xd56	00af5330	?DeleteParticle@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@AAU34@@Z
+00454886	0x34	00454961	??$_M_allocate_and_copy@PBJ@?$vector@JV?$allocator@J@std@@@std@@IAEPAJIPBJ0@Z
+00454886	0xa3	0045493e	??$__uninitialized_copy@PBJPAJ@std@@YIPAJPBJ0PAJABU__true_type@0@@Z

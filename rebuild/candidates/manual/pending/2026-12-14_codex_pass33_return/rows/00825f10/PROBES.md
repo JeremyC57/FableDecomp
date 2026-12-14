@@ -1,0 +1,5 @@
+# 00825F10 · descriptive tree base destructor
+
+A 14-byte member conditionally frees the first word, with no element loop, size computation, base adjustment or further member access. The immediately following two destructor bodies release their tree headers in this way after clearing the trees. The first calls the unsigned 64-bit set eraser at 00824830. The second calls the corresponding map eraser at 00824870. The next constructor at 00826000 copies that set. Ego_r 0067F4E0 and 0067F590 also place these tree specializations beside the height map version conversion.
+
+There is no xref to this copy. A vector base, the neighboring map base, and other allocator specializations can share the same code. This is a best-evidence attribution to the first adjacent tree, recorded as descriptive. The official shared STLport tree base emits 14 matching bytes with its call resolved to free at 00BFEA14. The test releases 2048 allocated headers and 2048 detached headers. A detached header is freed by the fixture before the null path executes.

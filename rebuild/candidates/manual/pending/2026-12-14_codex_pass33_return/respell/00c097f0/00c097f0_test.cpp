@@ -1,0 +1,86 @@
+#define FABLE_TEST_LINK_SUBJECT
+#include <stdio.h>
+#include <stdlib.h>
+#include <assert.h>
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#include "libpk/CSoundSystem.h"
+#ifdef FABLE_TEST_WITH_RELEASE_OWNER
+#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+#include "libpk/CScriptHost.h"
+#endif
+
+static CVtable012b2ab0* active;
+static void* source;
+static unsigned posts, deletes;
+static CScriptHost* expectedHost;
+void __cdecl operator delete(void* block)
+{
+    if (block && block==active) {
+        assert(!expectedHost);
+        ++deletes;
+    }
+    free(block);
+}
+#ifdef FABLE_TEST_WITH_RELEASE_OWNER
+CScriptHost::CScriptHost(void* owner) : Owner(owner) {}
+CScriptHost::~CScriptHost() {}
+inline void CScriptHost::Post()
+{
+    if (this != expectedHost || active->m_pHelper != this || active->m_pSource != source)
+        abort();
+    expectedHost = 0;
+    ++posts;
+}
+long CScriptHost::GetEventCount() { abort(); return 0; }
+void* CScriptHost::GetEventByIndex(unsigned long) { abort(); return 0; }
+void CScriptHost::ClearEvents() { abort(); }
+inline long CScriptHost::GetQueuedEvent(long, long*, long*) { abort(); return 0; }
+bool CScriptHost::TryActivate(void*) { abort(); return false; }
+
+#else
+inline CVtable012b2ab0::~CVtable012b2ab0()
+{
+    assert(this==active && m_pSource==source && m_pHelper==expectedHost);
+    if (m_pHelper) ++posts;
+    m_pHelper=0;
+    expectedHost=0;
+}
+#endif
+inline LHA::CDriver* CVtable012b2ab0::Add16BitDriver(void*, const LHA::C16BitDescriptor&,
+                                             const LHA::CResourceOptions&)
+{
+    abort();
+    return 0;
+}
+inline int CVtable012b2ab0::RemoveDriver(LHA::CDriver*) { abort(); return 0; }
+
+inline CVtable012b2ab0::CVtable012b2ab0(void* source) : m_pSource(source), m_pHelper(0) {}
+template<class T> static void require(T method) { if (!method) abort(); }
+
+int main()
+{
+    require(&CVtable012b2ab0::Add16BitDriver);
+    require(&CVtable012b2ab0::RemoveDriver);
+#ifdef FABLE_TEST_WITH_RELEASE_OWNER
+    CScriptHost host(0);
+#endif
+    unsigned words[4]={0};
+    for (unsigned i=0; i<4096; ++i) {
+        source=i&2 ? &words[(i>>2)&3] : 0;
+        active=new CVtable012b2ab0(source);
+#ifdef FABLE_TEST_WITH_RELEASE_OWNER
+        expectedHost=i&1 ? &host : 0;
+#else
+        expectedHost=i&1 ? reinterpret_cast<CScriptHost*>(words) : 0;
+#endif
+        active->m_pHelper=expectedHost;
+        unsigned saved=posts;
+        delete active;
+        assert(posts==saved+(i&1) && deletes==i+1);
+        active=0;
+        delete active;
+        assert(deletes==i+1);
+    }
+    puts("00c097f0_TEST PASS 4096 typed deletes plus null");
+    return 0;
+}

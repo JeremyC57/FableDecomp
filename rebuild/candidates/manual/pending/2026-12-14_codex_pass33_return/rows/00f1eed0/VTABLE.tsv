@@ -1,0 +1,114 @@
+table	slot	target	proposed	landed
+0126008c	0	006e70a0	??_ECScriptGameResourceObjectBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+0126008c	1	0099a400	?Validate@CBaseObject@@UBEXXZ	
+01238c8c	0	004ab170	??_ECScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z
+01238c8c	1	004aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ	?GetName@CScriptThing@@UBEABVCCharString@@XZ
+01238c8c	2	004aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+01238c8c	3	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+01238c8c	4	004aa930	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+01238c8c	5	004aa940	?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ	?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ
+01238c8c	6	004aa980	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+01238c8c	7	004aa9a0	?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ	?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ
+01238c8c	8	004aa9e0	?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ	?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ
+01238c8c	9	004aaa10	?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ	?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ
+01238c8c	10	004aaa40	?GetAngleXY@CScriptThing@@UBEMXZ	?GetAngleXY@CScriptThing@@UBEMXZ
+01238c8c	11	004aaa60	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ	?GetPThing@@YIHPAVCScriptThing@@@Z
+01238c8c	12	004aaa70	?GetPThingUniqueID@CScriptThing@@UBE_KXZ	?GetPThingUniqueID@CScriptThing@@UBE_KXZ
+01238c8c	13	004aaa90	?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ	
+01238c8c	14	004aaaa0	?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ	
+01238c8c	15	004aaab0	?IsSneaking@CScriptThing@@UBE_NXZ	
+01238c8c	16	004aaac0	?IsAwareOfHero@CScriptThing@@UBE_NXZ	
+01238c8c	17	004aaad0	?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	18	004aaaf0	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	?M@S@@QAEDH@Z
+01238c8c	19	004abe60	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	?MsgWhoKilledMe@CScriptThing@@QAEPAV1@PAV1@@Z
+01238c8c	20	004aab10	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	21	004aab30	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	22	004aab50	?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	23	004aab70	?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	24	004aab90	?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z	?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z
+01238c8c	25	004aabb0	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z
+01238c8c	26	004abec0	?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ	
+01238c8c	27	004aabd0	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	28	004abf00	?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ	
+01238c8c	29	004aabf0	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z
+01238c8c	30	004abf40	?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ	
+01238c8c	31	004aac10	?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ	
+01238c8c	32	004aac20	?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	33	004abf80	?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ	?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ
+01238c8c	34	004aac40	?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z	?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z
+01238c8c	35	004aac60	?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z	?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z
+01238c8c	36	004aac80	?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ	?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ
+01238c8c	37	004aaca0	?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z	?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z
+01238c8c	38	004aacc0	?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ	?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ
+01238c8c	39	004aace0	?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	?CScriptThing_MsgPerformedAnyAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z
+01238c8c	40	004aad00	?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	?CScriptThing_MsgPerformedAnyNonAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z
+01238c8c	41	004aad20	?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
+01238c8c	42	004aad40	?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	43	004aad60	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	44	004aad80	?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	45	004aada0	?MsgOpenedChest@CScriptThing@@UBE_NXZ	?MsgOpenedChest@CScriptThing@@UBE_NXZ
+01238c8c	46	004aadc0	?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ	?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ
+01238c8c	47	004aade0	?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ	?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ
+01238c8c	48	004aae00	?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ	?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ
+01238c8c	49	004aae20	?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ	?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ
+01238c8c	50	004aae40	?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ	?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ
+01238c8c	51	004aae60	?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ	?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ
+01238c8c	52	004aae80	?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ	?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ
+01238c8c	53	004aaea0	?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ	?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ
+01238c8c	54	004aaec0	?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ	?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ
+01238c8c	55	004aaee0	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z
+01238c8c	56	004aaf00	?MsgPerformedFlourish@CScriptThing@@UBE_NXZ	?MsgPerformedFlourish@CScriptThing@@UBE_NXZ
+01238c8c	57	004aaf20	?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ	?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ
+01238c8c	58	004aaf40	?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z	?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z
+01238c8c	59	004aaf60	?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z	?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z
+01238c8c	60	004aaf80	?MsgIsKicked@CScriptThing@@UBE_NXZ	?CScriptThing_MsgIsKicked@@YI_NPAVCScriptThing@@@Z
+01238c8c	61	004aafa0	?IsUnconscious@CScriptThing@@UBE_NXZ	?IsUnconscious@CScriptThing@@UBE_NXZ
+01238c8c	62	004aafc0	?IsUsable@CScriptThing@@UBE_NXZ	?IsUsable@CScriptThing@@UBE_NXZ
+01238c8c	63	004aafe0	?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z
+01238c8c	64	004ab000	?IsOpenDoor@CScriptThing@@UBE_NXZ	?IsOpenDoor@CScriptThing@@UBE_NXZ
+01238c8c	65	004ab020	?IsSummonedCreature@CScriptThing@@UBE_NXZ	?IsSummonedCreature@CScriptThing@@UBE_NXZ
+01238c8c	66	004ab040	?SetAsUsable@CScriptThing@@UAEX_N@Z	?CScriptThing_SetAsUsable@@YIXPAVCScriptThing@@HH@Z
+01238c8c	67	004ab060	?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z	?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z
+01238c8c	68	004ab080	?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ	?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ
+01238c8c	69	004ab0a0	?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z	?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z
+01238c8c	70	004ab0c0	?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z	?SetToKillOnLevelUnload@CScriptThing@@QAEXH@Z
+01238c8c	71	004ab0e0	?UpdateThingAttachment@CScriptThing@@UAEXXZ	?UpdateThingAttachment@CScriptThing@@UAEXXZ
+01238c8c	72	004ab0f0	?IncrementScriptCounter@CScriptThing@@UAEXXZ	?IncrementScriptCounter@CScriptThing@@UAEXXZ
+01238c8c	73	004ab100	?DecrementScriptCounter@CScriptThing@@UAEXXZ	?DecrementScriptCounter@CScriptThing@@UAEXXZ
+01238c8c	74	004ab110	?GetScriptCounter@CScriptThing@@UAEJXZ	?GetScriptCounter@CScriptThing@@UAEJXZ
+01238c8c	75	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ
+01238c8c	76	004aa890	?IsDead@CScriptThing@@UBE_NXZ	?CScriptThing_IsDead@@YI_NPAVCScriptThing@@@Z
+01238c8c	77	004ab150	?IsNull@CScriptThing@@UBE_NXZ	?IsNull@CScriptThing@@UBE_NXZ
+01238c8c	78	004aa8a0	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z	?CScriptThing_IsEqualTo@@YI_NPAXHH@Z
+01260ef4	0	006e7bd0	??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+01260ef4	1	0099a400	?Validate@CBaseObject@@UBEXXZ	
+0127094c	0	007e7520	??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+0127094c	1	007e72c0	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+0127094c	2	007e72d0	?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+0127094c	3	007e72e0	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+0127094c	4	007e72f0	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z	
+0127094c	5	007e7300	?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z	?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z
+0127094c	6	007e7310	?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z	?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z
+0127094c	7	007e7320	?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z	?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z
+0127094c	8	007e7330	?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+0127094c	9	007e7340	?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z	?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z
+0127094c	10	007e7360	?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	
+0127094c	11	007e7370	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+0127094c	12	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	
+0127094c	13	007e7390	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	
+0127094c	14	007e7380	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z
+0127094c	15	007e73a0	?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z	?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z
+0127094c	16	007e73b0	?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z	?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z
+0127094c	17	007e73c0	?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z	?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z
+0127094c	18	007e73d0	?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z	
+0127094c	19	007e73e0	?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z	?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z
+0127094c	20	007e73f0	?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z	?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z
+0127094c	21	007e7400	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	
+0127094c	22	007e7410	?ClearAllActionsIncludingLoopingAnimations@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	
+0127094c	23	007e7420	?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z	?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z
+0127094c	24	007e7430	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	
+0127094c	25	007e7440	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	
+0127094c	26	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	
+0127094c	27	007e7460	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	
+0127094c	28	007e7470	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z
+0127094c	29	007e7480	?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z

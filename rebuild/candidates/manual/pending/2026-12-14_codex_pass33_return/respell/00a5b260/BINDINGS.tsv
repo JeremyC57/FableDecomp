@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+SELF	?Open@CCachedFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	00a5b260	00a5b260
+REBIND	?Reset@CCountedPointer_CAFile@@QAEXPAVCAFile@@@Z	?Reset@?$CCountedPointer@VCAFile@@@@QAEXPAVCAFile@@@Z	0050f550	00a5b260
+REBIND	??1CBaseClassNonCopyable@@MAE@XZ	??1CAFile@@UAE@XZ	0099a300	00a5b260

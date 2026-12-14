@@ -1,0 +1,88 @@
+offset	target	identity	object_symbol	landed_self
+0xd	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x1c	0124efa8	LITERAL	??_C@_0M@CJFIGKEH@PC_UI_FRAME?$AA@	
+0x21	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x5b	005bf482	TREE	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	
+0x67	005d9970	TREE	?IsBook@CTCInventoryItem@@SI_NJ@Z	?IsBook@CTCInventoryItem@@SI_NJ@Z
+0x74	00593139	TREE	?erase@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@PAU32@@Z	
+0xa2	005d9830	TREE	?IsExpression@CTCInventoryItem@@SI_NJ@Z	?IsExpression@CTCInventoryItem@@SI_NJ@Z
+0xb5	005d96f0	TREE	?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z	
+0xdd	005d9a10	TREE	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	
+0xeb	005d9aa0	TREE	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	
+0x102	00581765	TREE	?IsInvalidCustomTattoo@CTattooDef@@QBE_NXZ	?IsInvalidCustomTattoo@CTattooDef@@QBE_NXZ
+0x114	005947b6	TREE	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	
+0x160	006869d0	TREE	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	
+0x167	009ad9e0	TREE	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z
+0x17a	0057ff92	TREE	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	
+0x1a4	005947b6	TREE	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	
+0x1e1	005d9a10	TREE	?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z	
+0x1ef	005d9aa0	TREE	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z	
+0x206	00581765	TREE	?IsInvalidCustomTattoo@CTattooDef@@QBE_NXZ	?IsInvalidCustomTattoo@CTattooDef@@QBE_NXZ
+0x218	005947b6	TREE	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	
+0x26c	0099aed0	TREE	??0CWideString@@QAE@XZ	
+0x278	01250da8	LITERAL	??_C@_0BH@KIKGPLH@PC_MENU_ENTRY_HAIRCUTS?$AA@	
+0x27d	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x289	01250d94	LITERAL	??_C@_0BC@DEDJBLGC@PC_HAIRCUTS_TITLE?$AA@	
+0x293	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x2a8	0058315b	TREE	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z
+0x2b0	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x2bc	01250d80	LITERAL	??_C@_0BD@CFFCMKFG@PC_HAIRCUTS_BUTTON?$AA@	
+0x2c1	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x2d4	01250d6c	LITERAL	??_C@_0BB@IMKBABAL@PC_TEXT_HAIRCUTS?$AA@	
+0x2d9	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x2f3	0099b7d0	TREE	??4CWideString@@QAEABV0@ABV0@@Z	??4CWideString@@QAEABV0@ABV0@@Z
+0x2fb	005cc772	TREE	?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ	
+0x304	0099b8d0	TREE	??YCWideString@@QAEABV0@ABV0@@Z	??YCWideString@@QAEABV0@ABV0@@Z
+0x30c	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x317	00405f00	TREE	?GFIntToWideString@@YI?AVCWideString@@J@Z	
+0x320	0099b8d0	TREE	??YCWideString@@QAEABV0@ABV0@@Z	??YCWideString@@QAEABV0@ABV0@@Z
+0x328	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x347	01250af8	LITERAL	??_C@_0BF@GMIPIGFH@PC_HAIRCUTS_SUBTITLE?$AA@	
+0x34c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x374	01250d50	LITERAL	??_C@_0BK@OGGFFEED@PC_MENU_ENTRY_FACIAL_HAIR?$AA@	
+0x379	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x385	01250d38	LITERAL	??_C@_0BF@DJHLBFPO@PC_FACIAL_HAIR_TITLE?$AA@	
+0x38f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x3a4	0058315b	TREE	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z
+0x3ac	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x3b8	01250d20	LITERAL	??_C@_0BG@NMOGFHDH@PC_FACIAL_HAIR_BUTTON?$AA@	
+0x3bd	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x3ce	01250d0c	LITERAL	??_C@_0BE@HNODOMNI@PC_TEXT_FACIAL_HAIR?$AA@	
+0x3d6	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x3f1	0099b7d0	TREE	??4CWideString@@QAEABV0@ABV0@@Z	??4CWideString@@QAEABV0@ABV0@@Z
+0x3f9	005cc772	TREE	?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ	
+0x402	0099b8d0	TREE	??YCWideString@@QAEABV0@ABV0@@Z	??YCWideString@@QAEABV0@ABV0@@Z
+0x40a	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x415	00405f00	TREE	?GFIntToWideString@@YI?AVCWideString@@J@Z	
+0x41e	0099b8d0	TREE	??YCWideString@@QAEABV0@ABV0@@Z	??YCWideString@@QAEABV0@ABV0@@Z
+0x426	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x442	01250ab4	LITERAL	??_C@_0BI@JONHMKPM@PC_FACIAL_HAIR_SUBTITLE?$AA@	
+0x447	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x46f	01250cf4	LITERAL	??_C@_0BG@HHJJFPJI@PC_MENU_ENTRY_TATTOOS?$AA@	
+0x474	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x480	01250ce0	LITERAL	??_C@_0BB@BKLFIOFJ@PC_TATTOOS_TITLE?$AA@	
+0x48a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x49f	0058315b	TREE	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0ABVCCharString@@0@Z
+0x4a7	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x4b3	01250ccc	LITERAL	??_C@_0BC@JEHHKPOH@PC_TATTOOS_BUTTON?$AA@	
+0x4b8	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x4c9	01250cbc	LITERAL	??_C@_0BA@IPCFDHEI@PC_TEXT_TATTOOS?$AA@	
+0x4d1	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x4ec	0099b7d0	TREE	??4CWideString@@QAEABV0@ABV0@@Z	??4CWideString@@QAEABV0@ABV0@@Z
+0x4f4	005cc772	TREE	?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ	
+0x4fd	0099b8d0	TREE	??YCWideString@@QAEABV0@ABV0@@Z	??YCWideString@@QAEABV0@ABV0@@Z
+0x505	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x510	00405f00	TREE	?GFIntToWideString@@YI?AVCWideString@@J@Z	
+0x519	0099b8d0	TREE	??YCWideString@@QAEABV0@ABV0@@Z	??YCWideString@@QAEABV0@ABV0@@Z
+0x521	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x53d	01250a7c	LITERAL	??_C@_0BE@KMIJDNFM@PC_TATTOOS_SUBTITLE?$AA@	
+0x542	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x565	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x572	00bfea14	TREE	_free	
+0x580	00bfea14	TREE	_free	
+0x58e	00bfea14	TREE	_free	
+0x59c	00bfea14	TREE	_free	
+0x5b3	006869d0	TREE	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	
+0x5ba	009ad9e0	TREE	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z
+0x5d1	0057ff92	TREE	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	
+0x5fb	005947b6	TREE	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	

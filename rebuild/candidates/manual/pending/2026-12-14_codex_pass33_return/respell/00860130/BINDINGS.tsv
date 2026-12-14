@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z	?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z	00860130	009397e0

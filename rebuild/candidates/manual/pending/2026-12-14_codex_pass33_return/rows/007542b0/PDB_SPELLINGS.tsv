@@ -1,0 +1,5 @@
+role	retail_target	symbol	exact_null_terminated_spelling_in_PDB
+LANDED_SELF	00642390	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@01@J@Z	NO_EXACT_RECORD_FOUND
+OPERAND_SPLIT	00642390	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+PROPOSED	00642390	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+LEAF	007542b0	?OnAppearanceDraw@CTCLook@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb

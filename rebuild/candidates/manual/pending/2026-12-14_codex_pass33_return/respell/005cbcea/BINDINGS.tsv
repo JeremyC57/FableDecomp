@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?OnItemSelected@CTCInventoryWeapons@@QAEXJPA_N@Z	?OnItemSelected@CTCInventoryWeapons@@UAEXJAA_N@Z	005cbcea	005cbcea
+RESPELL	?IsAugmentation@@YI_NJ@Z	?IsWeapon@CTCInventoryItem@@SI_NJ@Z	005d97f0	005cbcea

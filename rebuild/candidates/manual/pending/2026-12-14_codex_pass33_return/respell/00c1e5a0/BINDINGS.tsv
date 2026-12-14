@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CThingSearchClient@@QAE@PAUCThingSearchOwner@@ABUSSearchRecord@@@Z	??0CDriver@@QAE@PAUCSample@@ABUCSoundPlayParameters@@@Z	00c1e5a0	00c1e5a0
+RESPELL	??_7CThingSearchClient@@6B@	??_7CDriver@@6B@	012b33f0	00c1e5a0

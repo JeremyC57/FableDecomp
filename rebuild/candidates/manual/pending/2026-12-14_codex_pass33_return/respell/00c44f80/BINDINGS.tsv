@@ -1,0 +1,7 @@
+target	old_symbol	new_symbol	role
+00c44f80	??1CAmbientEmitter@@QAE@XZ	??1CAmbientEmitter@@QAE@XZ	self
+00c61bd0	??1CLast_00c44f80@@QAE@XZ	??1CPKArray@@QAE@XZ	operand
+012b7ce8	??_7CContainerB_00c44f80@@6B@	??_7CVtable_012b7ce8@@6B@	operand
+012b1ab0	??_7CRoot_00c44f80@@6B@	??_7CTypedListBase@@6B@	operand
+012b7ca0	??_7CContainerA_00c44f80@@6B@	??_7CVtable_012b7ca0@@6B@	operand
+00c22a00	??1CBankArray@@QAE@XZ	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	operand

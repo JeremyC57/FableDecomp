@@ -1,0 +1,11 @@
+vtable	address	slot	target	symbol	registry
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	012c2eec	0	00cdd250	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	012c2eec	1	00cbd4b0	?RegisterMain@CScriptBase@@MAEXXZ	?RegisterMain@CScriptBase@@MAEXXZ
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	012c2eec	2	00cbd4c0	?Main@CScriptBase@@MAEXXZ	?Main@CScriptBase@@MAEXXZ
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	012c2eec	3	00cbd4d0	?Init@CScriptBase@@MAEXXZ	?Init@CScriptBase@@MAEXXZ
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	012c2eec	4	00cbd4e0	?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z	?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z
+??_7CQ_NewOakValeIntroScript@NScript@@6B@	012d7a28	0	00dbefa0	??_GCQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z	
+??_7CQ_NewOakValeIntroScript@NScript@@6B@	012d7a28	1	00daace0	?RegisterMain@CQ_NewOakValeIntroScript@NScript@@UAEXXZ	
+??_7CQ_NewOakValeIntroScript@NScript@@6B@	012d7a28	2	00dabac0	?Main@CQ_NewOakValeIntroScript@NScript@@UAEXXZ	
+??_7CQ_NewOakValeIntroScript@NScript@@6B@	012d7a28	3	00daadd0	?Init@CQ_NewOakValeIntroScript@NScript@@UAEXXZ	
+??_7CQ_NewOakValeIntroScript@NScript@@6B@	012d7a28	4	00daada0	?OnPersist@CQ_NewOakValeIntroScript@NScript@@UAEXAAVCPersistContext@@@Z	?PersistTransfer_AttackOver_00daada0@CPersistable_00daada0@@UAEXPAVCPersistContext@@@Z

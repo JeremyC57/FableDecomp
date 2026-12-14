@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?IsCreatureAssignedToTask@CVillageTaskPatrol@@QAE_NJ@Z	?IsCreatureAssignedToTask@CVillageTaskPatrol@@UBE_NABVCThing@@@Z	0065eedd	0065eedd
+RESPELL	@FableAssignee_0065eedd@4	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	0065eedd

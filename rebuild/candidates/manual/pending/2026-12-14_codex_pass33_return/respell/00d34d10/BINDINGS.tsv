@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?UninitFillN_CElement12_004abe90_00d34d10@@YIPAUCElement12_004abe90@@PAU1@KABU1@@Z	??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z	00d34d10	00d34d10
+RESPELL	??0CElement12_004abe90@@QAE@ABU0@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00d34d10

@@ -1,0 +1,25 @@
+form	extent	fields	diff	simd end: scalar diff
+sse-0000	2696	14	1931	873:120
+sse-0001	0	0	99999	(PosixPath('/tmp/pass32-obb/sse-0001.cpp'), 'sse-0001.cpp\r\n')
+sse-0002	2696	14	1931	873:120
+sse-0010	2696	14	1931	873:120
+sse-0011	0	0	99999	(PosixPath('/tmp/pass32-obb/sse-0011.cpp'), 'sse-0011.cpp\r\n')
+sse-0012	2696	14	1931	873:120
+sse-0100	2692	14	1854	869:220
+sse-0101	0	0	99999	(PosixPath('/tmp/pass32-obb/sse-0101.cpp'), 'sse-0101.cpp\r\n')
+sse-0102	2692	14	1854	869:220
+sse-0110	2692	14	1854	869:220
+sse-0111	0	0	99999	(PosixPath('/tmp/pass32-obb/sse-0111.cpp'), 'sse-0111.cpp\r\n')
+sse-0112	2692	14	1854	869:220
+sse-1000	2745	14	2007	922:109
+sse-1001	0	0	99999	(PosixPath('/tmp/pass32-obb/sse-1001.cpp'), 'sse-1001.cpp\r\n')
+sse-1002	2745	14	2007	922:109
+sse-1010	2745	14	2007	922:109
+sse-1011	0	0	99999	(PosixPath('/tmp/pass32-obb/sse-1011.cpp'), 'sse-1011.cpp\r\n')
+sse-1012	2745	14	2007	922:109
+sse-1100	2729	14	2103	908:1676
+sse-1101	0	0	99999	(PosixPath('/tmp/pass32-obb/sse-1101.cpp'), 'sse-1101.cpp\r\n')
+sse-1102	2729	14	2103	908:1676
+sse-1110	2729	14	2103	908:1676
+sse-1111	0	0	99999	(PosixPath('/tmp/pass32-obb/sse-1111.cpp'), 'sse-1111.cpp\r\n')
+sse-1112	2729	14	2103	908:1676

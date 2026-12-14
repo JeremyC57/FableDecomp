@@ -1,0 +1,33 @@
+referenced_symbol	source_or_registry_owner
+??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@ABV01@@Z	00514400
+??0C3DAnimationBlendState@@QAE@XZ	004c2dd0
+??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z	00550a20
+??0C3DOrientationInterpolator@@QAE@ABV0@@Z	
+??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z	005508d0
+??0CBaseClass@@QAE@XZ	0099a2d0
+??0CCharString@@QAE@PBDJ@Z	0099ebf0
+??0CCompositeBlendDesc@@QAE@ABV0@@Z	005ba48a
+??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	00487050
+??1C3DAnimationBlendState@@UAE@XZ	004c2df0
+??1CBaseClass@@UAE@XZ	0099a2e0
+??1CCharString@@QAE@XZ	0099eae0
+??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	005bc216
+?BackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	
+?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	
+?DefaultBackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	
+?DefaultBackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	
+?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0
+?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	
+?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z	009ad390
+?GetHiddenMaterialNames@CTCHeroAttachableAppearanceModifiers@@QBE_NAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	00706860
+?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2
+?GetInterpolatedMeshAnim@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@M@Z	
+?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@@Z	00707b10
+?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	
+?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	
+?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47
+?IsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@0_NA	
+?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	
+?erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@@Z	005bbaf9
+?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z	005bbe32
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0

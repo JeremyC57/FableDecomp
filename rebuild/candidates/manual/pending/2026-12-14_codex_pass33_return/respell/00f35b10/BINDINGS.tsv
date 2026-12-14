@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	00f35b10	00f35b10

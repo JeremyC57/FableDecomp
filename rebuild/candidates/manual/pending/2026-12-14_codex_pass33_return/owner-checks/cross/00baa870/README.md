@@ -1,0 +1,14 @@
+# Repeated Z-sprite renderer
+
+The assigned 00BAA870 production function is 4,600 bytes. The remaining eight bytes before the next start are alignment. All 155 relocation fields and the nine other mapped sections are covered by the row receipts. The frozen pointer name from 00BAC0F0 had public access. Both debug symbols show a private function and nonconst reference. Keep the caller and the matching GetTransitionFade and GetMesh replacements with this row. SOURCES.tsv and EDIT_SCOPE.tsv cover eight primary changes, including the two old mesh aliases. Use the shader and capture proposals described under 00BF4570 and the scratch accessors 00F36EE0 and 00F36F10. Follow the 00B90270 constructor proof for the generated scalar destructor. Keep the independent 00B91460 wrapper outside the combined link.
+
+spritephysical63.py checks the separate and grouped images. The five renderer images account for 235 literal references. spritechain63.py adds a separate driver in chain/chain_test.cpp that calls RenderNonsortedPrimitives with a single queued sprite. Its real +F9 operand reaches the renderer, which calls GetMesh, and the scratch manager supplies both texture and surface. The list is empty after the caller returns. Both orders pass all 4,096 paths. spriteproof63.py compares nine physical bodies and 199 fields in each executable, including four converting assignments and the renderer constants. The standalone caller test covers multi-element sort order. The mixed links reported the existing LNK4078 .rdata attribute warning.
+
+## Scope of the naming evidence
+
+The renderer has zero name warnings. Two related units have residual catalog warnings. Neither creates a new split.
+
+* GetMesh calls the converting member template four times. Both providers for 00A2ACC0 match all 72 bytes and the release field. The checker cannot parse this template assignment operator correctly, even with the abbreviated catalog label. Keep the existing complete catalog label and the full COFF spelling from BINDINGS.tsv. The 00A2ACC0 row in CATALOG.tsv records the diagnostic control only. The other two catalog changes have direct PDB evidence in respell/009fc440 and respell/00f36ee0.
+* RunSimulation at 00B82100 +127 retains the exact particle vector resize reference from the prior source and the same one as 00B81F30. The generic 00B840A0 label and stand-in are inherited. A tentative typed wrapper in particle/ produced 77 bytes instead of 32. Exclude that trial.
+
+The historical 00BAC800 insertion helper calls a repeated-sprite overflow specialization, while 00BAC720 currently models a base primitive vector. An actual link using those two older sources failed. The extra driver traps overflow, which the caller's shrink-to-zero never requests. The test still links the real 00BAC800 and its fill implementation. No production edits to either legacy helper are proposed here.

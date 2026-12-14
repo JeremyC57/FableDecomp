@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?ActivateFeatCard@CQuestManager@@QAE_NPAVCThing@@@Z	?ActivateFeatCard@CQuestManager@@QAE_NPAVCThing@@@Z	004b1590	004b1590
+RESPELL	?clear@CObjectiveList@@QAEXXZ	?clear@?$_List_base@VCObjective@CQuestManager@@V?$allocator@VCObjective@CQuestManager@@@std@@@std@@QAEXXZ	004b8c50	004b1590
+RESPELL	?push_back@CThingPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ba4e0	004b1590
+RESPELL	?remove_if@CQuestCardList@@QAEXVCIsQuestCardWithFeatIndex@@@Z	??$remove_if@VCIsQuestCardWithFeatIndex@@@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAEXVCIsQuestCardWithFeatIndex@@@Z	004b91a0	004b1590

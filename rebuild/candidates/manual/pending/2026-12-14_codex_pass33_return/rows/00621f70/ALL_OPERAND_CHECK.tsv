@@ -1,0 +1,52 @@
+owner	address	offset	target	symbol	verification	landed_self
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	1e	00bfe9bc	??3@YAXPAX@Z	TREE	
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	24	00bfe9bc	??3@YAXPAX@Z	TREE	
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	4	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	f	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	10	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	15	00bfeaf2	_puts	TREE	
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	1d	00bfeaec	_abort	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	e	0122e068	??_C@_06CBNGNPJL@bitset?$AA@	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	13	00bfeaf2	_puts	TREE	
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	1b	00bfeaec	_abort	TREE	
+??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004406d0	27	00bfea14	_free	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	e	005bc4c4	?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	31	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	58	0077dbc0	?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z	TREE	?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	86	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	91	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	a6	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	d6	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	114	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	12f	013b89fc	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	137	004b1590	?ActivateFeatCard@CQuestManager@@QAE_NPAVCThing@@@Z	TREE	?ActivateFeatCard@CQuestManager@@QAE_NPAVCThing@@@Z
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	144	004406d0	??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	156	004b4aa0	?ActivateQuestCard@CQuestManager@@QAE_NPAVCThing@@_N@Z	TREE	?ActivateQuestCard@CQuestManager@@QAE_NPAVCThing@@_N@Z
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	15f	005bc4c4	?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	184	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	19b	0077d400	?RemoveQuestCard@CTCHeroCentre@@QAEXPAVCThing@@@Z	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	1a2	01258b0c	??_C@_0L@MMJPDPOG@GuildDoors?$AA@	STRING	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	1b3	0099ebf0	??0CCharString@@QAE@PBDJ@Z	TREE	??0CCharString@@QAE@PBDJ@Z
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	1c1	0099ec30	??0CCharString@@QAE@ABV0@@Z	TREE	??0CCharString@@QAE@ABV0@@Z
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	1c8	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	1dc	0056d050	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	1e7	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	1f0	0099eae0	??1CCharString@@QAE@XZ	TREE	??1CCharString@@QAE@XZ
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	200	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	20b	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	223	01237f08	__real@3e22f983	POOL	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	22d	0122dedc	__real@00000000	POOL	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	23e	0122ded8	__real@3f800000	POOL	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	24f	01237f00	__real@3ff0000000000000	POOL	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	254	00bfeb28	__CIfmod	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	25e	0122dedc	__real@00000000	POOL	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	26f	0122ded8	__real@3f800000	POOL	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	291	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	2a7	0069a990	?ResetCamera@CGameCameraManager@@QAEXXZ	TREE	?ResetCamera@CGameCameraManager@@QAEXXZ
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	2be	00623af0	?find@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@2@ABQAVCThing@@@Z	PRIOR_RECEIPT	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	2da	0042a34e	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	2e7	00bfea14	_free	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	320	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	TREE	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	33b	0061a260	?IsQuestCardAvailable@CTCInventoryQuests@@QBE_NABVCTCQuestCard@@@Z	PRIOR_RECEIPT	
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	3ea	00621a20	?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ	TREE	?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ
+?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	00621f70	439	00bfea14	_free	TREE	

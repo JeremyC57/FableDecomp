@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c23370	?Script_ThrowKeyAccessError_00c23370@@YGJPAX0@Z	?IsKeyEqual@CVtable_012b38f0@@UBEHPBX0@Z	self
+01212ea8	__ehhandler$?Script_ThrowKeyAccessError_00c23370@@YGJPAX0@Z	__ehhandler$?IsKeyEqual@CVtable_012b38f0@@UBEHPBX0@Z	operand
+0143bb2c	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA	operand

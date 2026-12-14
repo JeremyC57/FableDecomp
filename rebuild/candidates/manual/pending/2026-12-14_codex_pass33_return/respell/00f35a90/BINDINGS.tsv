@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	@CallIfSet@4	?DeleteData@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@SIXPAX@Z	00f35a90	00f35a90

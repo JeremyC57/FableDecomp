@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CEnginePrimitiveManagerOcclusionBase_scalar_deleting_destructor@@YIPAXPAUCEnginePrimitiveManagerOcclusionBase@@HI@Z	??_GCEnginePrimitiveManagerOcclusionBase@@UAEPAXI@Z	00b91460	00b91460
+RESPELL	?CEnginePrimitiveManagerOcclusionBase_dtor@@YIXPAUCEnginePrimitiveManagerOcclusionBase@@@Z	??1CEnginePrimitiveManagerOcclusionBase@@UAE@XZ	00b38590	00b91460

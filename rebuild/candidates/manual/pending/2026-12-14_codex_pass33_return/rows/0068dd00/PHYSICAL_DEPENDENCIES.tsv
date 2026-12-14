@@ -1,0 +1,14 @@
+referenced_symbol	source_or_registry_owner
+??0CCharString@@QAE@PBDJ@Z	0099ebf0
+?AddData@CGameEvent@@QAEXJPBX@Z	009f1760
+?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z	00a0d340
+?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570
+?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z	006c9fa0
+?IsEventButtonHeld@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	00687b30
+?IsEventButtonPressed@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	00687a90
+?IsEventButtonReleased@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	00687bd0
+?IsEventGameAction@CInputProcessGameBase@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z	00687cf0
+?IsTargetedThingOfType@CTCTargetingBase@@QBE_NW4ETargetingType@@@Z	007f5a70
+?IsThingVulnerableToMeleeStrikesFromThing@NTargeting@@YI_NABVCThing@@0@Z	007f59f0
+?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z	0066bd00
+void	

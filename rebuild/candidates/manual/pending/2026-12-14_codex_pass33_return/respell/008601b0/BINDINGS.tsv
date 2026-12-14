@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CCreatureAction_GetUpFromSitting_IsPreventingNormalMovement@@YI_NXZ	?IsPreventingNormalMovement@CCreatureAction_GetUpFromSitting@@UBE_NXZ	008601b0	009397e0

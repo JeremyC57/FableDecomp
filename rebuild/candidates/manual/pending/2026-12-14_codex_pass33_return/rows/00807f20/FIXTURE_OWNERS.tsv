@@ -1,0 +1,5 @@
+symbol	landed_source_or_registry	selection
+?AreThingsEnemies@CTCEnemy@@SI_NABVCThing@@0@Z	0076d2f0	2
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	2
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	2
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	2

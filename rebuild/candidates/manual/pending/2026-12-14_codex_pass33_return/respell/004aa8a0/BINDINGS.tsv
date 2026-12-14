@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CScriptThing_IsEqualTo@@YI_NPAXHH@Z	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z	004aa8a0	004aa8a0

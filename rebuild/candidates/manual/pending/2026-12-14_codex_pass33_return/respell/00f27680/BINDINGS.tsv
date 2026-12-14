@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Size@?$CPersistContext_TransferableVector@VCHeroSoulsCreatureDef@@@@EAEJXZ	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEJXZ	00f27680	00f27680

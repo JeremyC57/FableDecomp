@@ -1,0 +1,3 @@
+symbol	status
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ	NOADDR unreachable from leaf, bound code and data
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	NOADDR unreachable from leaf, bound code and data

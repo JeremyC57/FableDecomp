@@ -1,0 +1,59 @@
+table_address	slot	target	symbol	staged_self	evidence	Ego_r	FableWin
+0126008c	0	006e70a0	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	self	0001:0030f380	0002:00cd8c50
+0126008c	1	0099a400	?Validate@CBaseObject@@UBEXXZ		binding	0001:00701050	0002:018b5ff0
+0127094c	0	007e7520	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	self	0001:0030fdd0	0002:0101bd20
+0127094c	1	007e72c0	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ	self	0001:005050a0	0002:0101ba80
+0127094c	2	007e72d0	?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	self	0001:003e1b20	0002:01018570
+0127094c	3	007e72e0	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	self	0001:003e1b40	0002:01018750
+0127094c	4	007e72f0	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z		binding	0001:003e1b60	0002:01018930
+0127094c	5	007e7300	?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z	?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z	self	0001:003e1b90	0002:01018b20
+0127094c	6	007e7310	?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z	?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z	self	0001:003e1bd0	0002:01018d20
+0127094c	7	007e7320	?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z	?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z	self	0001:003e1bf0	0002:01018f10
+0127094c	8	007e7330	?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	self	0001:003e1c20	0002:010190f0
+0127094c	9	007e7340	?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z	?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z	self	0001:003e1c40	0002:010192d0
+0127094c	10	007e7360	?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ		binding	0001:003e1c60	0002:010194b0
+0127094c	11	007e7370	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	self	0001:003e1c70	0002:01019680
+0127094c	12	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		binding	0001:003e1e60	0002:01019850
+0127094c	13	007e7390	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		binding	0001:003e1ca0	0002:01019c40
+0127094c	14	007e7380	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	self	0001:003e1c80	0002:01019a50
+0127094c	15	007e73a0	?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z	?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z	self	0001:003e1cc0	0002:01019e30
+0127094c	16	007e73b0	?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z	?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z	self	0001:003e1ce0	0002:0101a030
+0127094c	17	007e73c0	?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z	?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z	self	0001:003e1d00	0002:0101a210
+0127094c	18	007e73d0	?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z		binding	0001:003e1d20	0002:0101a3f0
+0127094c	19	007e73e0	?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z	?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z	self	0001:003e1d40	0002:0101a5f0
+0127094c	20	007e73f0	?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z	?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z	self	0001:003e1d60	0002:0101a7f0
+0127094c	21	007e7400	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ		binding	0001:003e1d80	0002:0101aa00
+0127094c	22	007e7410	?ClearAllActionsIncludingLoopingAnimations@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ		binding	0001:003e1d90	0002:0101abd0
+0127094c	23	007e7420	?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z	?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z	self	0001:003e1da0	0002:0101ada0
+0127094c	24	007e7430	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ		binding	0001:003e1dc0	0002:0101af80
+0127094c	25	007e7440	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ		binding	0001:003e1dd0	0002:0101b150
+0127094c	26	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		binding	0001:003e1de0	0002:0101b320
+0127094c	27	007e7460	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		binding	0001:003e1e00	0002:0101b4f0
+0127094c	28	007e7470	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z	self	0001:003e1e20	0002:0101b6c0
+0127094c	29	007e7480	?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	self	0001:003e1e40	0002:0101b8a0
+01260ef4	0	006e7bd0	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	self	0001:0030fdd0	0002:00cd8cf0
+01260ef4	1	0099a400	?Validate@CBaseObject@@UBEXXZ		binding	0001:00701050	0002:018b5ff0
+012c3224	0	00cdebf0	??_GCEntityScriptBase@@UAEPAXI@Z	??_GCEntityScriptBase@@UAEPAXI@Z	self	0001:00a1a060	0002:01e57c40
+012c3224	1	00bfea08	__purecall		binding	0001:00895020	0002:01df4446
+012c3224	2	00cdebb0	?Init@CEntityScriptBase@@UAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	self	0001:005050a0	0002:01e57c00
+012c3224	3	00bfea08	__purecall		binding	0001:00895020	0002:01df4446
+012c3224	4	00cdebc0	?OnPersist@CEntityScriptBase@@UAEXAAVCPersistContext@@@Z	?OnPersist@CEntityScriptBase@@UAEXAAVCPersistContext@@@Z	self	0001:000917a0	0002:01e57c10
+012c3224	5	00cdebd0	?OnPredicateFail@CEntityScriptBase@@UAEXXZ	?OnPredicateFail@CEntityScriptBase@@UAEXXZ	self	0001:005050a0	0002:01e57c20
+012c3224	6	00cdebe0	?OnInterrupted@CEntityScriptBase@@UAEXXZ	?OnInterrupted@CEntityScriptBase@@UAEXXZ	self	0001:005050a0	0002:01e57c30
+012d6b64	0	00d9c660	??_GCOrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z	??_GCOrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z	self	0001:00a1a060	0002:02059090
+012d6b64	1	00d9c680	?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ	?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ	self	0001:009c41c0	0002:02055d10
+012d6b64	2	00d9c610	?Init@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ		compiled	0001:009c4090	0002:02055c50
+012d6b64	3	00d9c600	?GetParentScript@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UBEPAVCScriptBase@@XZ		compiled	0001:008c4ad0	0002:02055c30
+012d6b64	4	00cdebc0	?OnPersist@CEntityScriptBase@@UAEXAAVCPersistContext@@@Z	?OnPersist@CEntityScriptBase@@UAEXAAVCPersistContext@@@Z	self	0001:000917a0	0002:01e57c10
+012d6b64	5	00cdebd0	?OnPredicateFail@CEntityScriptBase@@UAEXXZ	?OnPredicateFail@CEntityScriptBase@@UAEXXZ	self	0001:005050a0	0002:01e57c20
+012d6b64	6	00cdebe0	?OnInterrupted@CEntityScriptBase@@UAEXXZ	?OnInterrupted@CEntityScriptBase@@UAEXXZ	self	0001:005050a0	0002:01e57c30
+012d65cc	0	00d9e1e0	??_GCQ_HobbeToothContestScript@NScript@@UAEPAXI@Z	??_GCQ_HobbeToothContestScript@NScript@@UAEPAXI@Z	self	0001:009c7d50	0002:02058f50
+012d65cc	1	00d9a0a0	?RegisterMain@CQ_HobbeToothContestScript@NScript@@UAEXXZ		compiled	0001:009c5840	0002:020504a0
+012d65cc	2	00d9a190	?Main@CQ_HobbeToothContestScript@NScript@@UAEXXZ		compiled	0001:009c64b0	0002:02050a30
+012d65cc	3	00d99e80	?Init@CQ_HobbeToothContestScript@NScript@@UAEXXZ		compiled	0001:009c2aa0	0002:02050600
+012d65cc	4	00d9a160	?OnPersist@CQ_HobbeToothContestScript@NScript@@UAEXAAVCPersistContext@@@Z		compiled	0001:009c5d50	0002:020505d0
+012c2eec	0	00cdd250	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	self	-	0002:023a3140
+012c2eec	1	00cbd4b0	?RegisterMain@CScriptBase@@MAEXXZ	?RegisterMain@CScriptBase@@MAEXXZ	self	0001:005050a0	0002:01dfac10
+012c2eec	2	00cbd4c0	?Main@CScriptBase@@MAEXXZ	?Main@CScriptBase@@MAEXXZ	self	0001:005050a0	0002:01dfac20
+012c2eec	3	00cbd4d0	?Init@CScriptBase@@MAEXXZ	?Init@CScriptBase@@MAEXXZ	self	0001:005050a0	0002:01dfac30
+012c2eec	4	00cbd4e0	?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z	?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z	self	0001:000917a0	0002:01dfac40

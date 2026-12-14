@@ -1,0 +1,12 @@
+address	length	fields	selection	sha256	symbol
+00e95380	1	0	2	ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e	?Return@TRetVoid@@QAEXXZ
+006e70a0	36	3	2	fac942556afc4485e53ccc704bdca1df49f845017843807a2b157f60bdcc5d2c	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+00cbe09a	25	0	2	1577343a66275c27ea258c329e1375a29e9e1f9e21c8b077918ed2e3a92a0872	??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00cbe0b3	13	0	2	fe55a71c524ec0d60cad2f9121bb66ed8c513a5cc6f89b1c3751e07017ba7e43	??1CWideScreenMagicPauseEntities@@QAE@XZ
+006e7a60	18	2	2	20c64525dfa832e7500fd2071d1519621bfd9a9e18191c711891ef24ae94e358	??0CScriptGameResourceObjectBase@@QAE@XZ
+004aa980	18	1	2	f5c90c753c25a2a2cac25d36b81d4dab11a2555b125fed4241097a24392f47e5	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+004aabd0	17	0	2	603c3234ffa5bca17c4b3124e2571ebfa43f40a54e0095e36db679fee9ce7957	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z
+007e72a0	26	2	2	bc368235ad4cbb0c32dc7a3193c875cd9ea5a2447ae8dfb3bfe82bc059095d7a	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+007e74d0	66	3	2	63d35277586994402fc860945a37ce38ac2c40da11870d375fe4034f4c2df9ba	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+007e7520	87	4	2	75171359c4a29de89bae71a2fd7ba21044adb9b90e81234cc30c50360e7f3276	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e8d2d0	3275	175	1	1764a2c30fd922c897ef556794ac835260cb8203db97df849efc82e55fab14d2	?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ

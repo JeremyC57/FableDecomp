@@ -1,0 +1,9 @@
+order	symbol	selected
+0	?FindAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXXZ	00ac9a60.obj
+0	?GetIntersection@CIndexList@QuadricOptimiserInternals@@QBE?AV12@ABV12@@Z	00ac8960.obj
+0	?JoinAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAE_NKK@Z	00ac8ae0.obj
+0	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z	00ad3a10.obj
+1	?FindAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXXZ	00ac9a60.obj
+1	?GetIntersection@CIndexList@QuadricOptimiserInternals@@QBE?AV12@ABV12@@Z	00ac8960.obj
+1	?JoinAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAE_NKK@Z	00ac8ae0.obj
+1	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z	00ad3a10.obj

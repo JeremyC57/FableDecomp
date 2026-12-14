@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CTCInventoryBase_GetCanItemBeQuickAssigned@@YI_NPBUCTCInventoryBase@@@Z	?HasExplicitMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QBE_NXZ	0049bb50	0049bb50

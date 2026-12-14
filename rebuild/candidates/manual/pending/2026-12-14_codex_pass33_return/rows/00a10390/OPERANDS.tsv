@@ -1,0 +1,14 @@
+owner	offset	target	verification	symbol
+00a10390	0x1	013ce758	tree binding	?GetWidthW@@3P6II_W@ZA
+00a10390	0x3d	013ce758	tree binding	?GetWidthW@@3P6II_W@ZA
+00a10390	0x59	00a10350	independent owner	?FindNonWhiteSpaceBackward@@YIPBGPBG0@Z
+00a10390	0x67	00a10310	independent owner	?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z
+00a10390	0x87	00a10350	independent owner	?FindNonWhiteSpaceBackward@@YIPBGPBG0@Z
+00a10390	0x14e	00a10240	tree binding	?IsEastAsianChar@@YA_NG@Z
+00a10390	0x15b	00a10240	tree binding	?IsEastAsianChar@@YA_NG@Z
+00a10390	0x166	00a0fe80	tree binding	?IsNonBeginningChar@@YA_NG@Z
+00a10390	0x173	00a10170	tree binding	?IsNonEndingChar@@YA_NG@Z
+00a10390	0x1ae	00a10310	independent owner	?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z
+00a0fe80	0x2	013ce760	tree binding	?g_uOption@@3IA
+00a10170	0x2	013ce760	tree binding	?g_uOption@@3IA
+00a10240	0x2	013ce760	tree binding	?g_uOption@@3IA

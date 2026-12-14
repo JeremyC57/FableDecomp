@@ -1,0 +1,2 @@
+target	old	new	evidence
+00a3be70	??0C3DAnimationTransitionState@@QAE@ABUCIVCountedPointer@@0M@Z	??0C3DAnimationTransitionState@@QAE@ABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@0M@Z	Typed transition ctor called from 0070c900 and emitted by all three original PDBs.

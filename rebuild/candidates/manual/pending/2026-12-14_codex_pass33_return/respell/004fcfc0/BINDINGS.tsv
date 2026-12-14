@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetLevelScriptName@S@@QAEPAHH@Z	?GetLevelScriptName@CWorldMap@@QBEABVCCharString@@J@Z	004fcfc0	004fcfc0

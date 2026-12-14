@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	0076ea60	?GetAllTrailsLastWeaponTrailPoints@CTCWeaponTrail@@QBEXAAVCPointPairVectorVector@@@Z	?GetAllTrailsLastWeaponTrailPoints@CTCWeaponTrail@@QBEXAAV?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@@Z

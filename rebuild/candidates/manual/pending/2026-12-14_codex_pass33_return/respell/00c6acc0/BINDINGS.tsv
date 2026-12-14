@@ -1,0 +1,3 @@
+kind	field	target	old_symbol	new_symbol
+self	00c6acc0	00c6acc0	?MixBlocks@CSoundMixer@@QAEXPBEKG@Z	?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z
+operand	00c6acf2	00c6aa10	?MixSamplesMMX@@YAXPBEJPAJG@Z	?mmxMixUnaligned@@YAXPBFIPAHG@Z

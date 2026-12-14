@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00e1f3a0
+RESPELL	?EscortTrader@CQR_EscortTraderScript@@QAEXXZ	?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ	00e1f3a0	00e1f3a0

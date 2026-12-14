@@ -1,0 +1,7 @@
+# CEAXListener joint build for review
+
+The standalone 00C67AE0 draft at the parent level still has a two-byte reload. This folder is the exact alternative permitted for review under EXTRA_RULES R3.3. The Pass 33 standalone strong-definition gate remains open. The two non-inline members must be treated as one translation unit. Do not add a separate 00C645D0 object or combine the two original owner files.
+
+The new body uses exactly the definition from respell/00c645d0. The stronger call-clobber information lets VC7.1 preserve the receiver across that setter. The grouped build emits exactly two strong functions, one for each assigned address in OWNERS.tsv. Both equal the original bytes and fields. The setter also agrees with the standalone 96-byte port. BINDINGS.tsv records the caller changes. See rows/00c64420/BINDERS.tsv for every related SDK name.
+
+This group was built with the combined header set. The two individual tests were separately compiled with /Od /W3 and linked with just the joint production object. The caller passed 750 cases and the setter 4,500. The independent family suite linked the seven production objects covering eight methods in forward and reverse order. In each image 2,889 cases passed, all 2,643 bytes agreed after rebinding, and every one of the 70 operands was checked, including GUID contents, constants and jump table destinations. SELECTIONS.tsv and PHYSICAL_FIELDS.tsv show each actual provider. The joint case excludes both duplicate standalone objects.

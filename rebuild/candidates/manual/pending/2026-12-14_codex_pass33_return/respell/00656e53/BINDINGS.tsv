@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z	00656e53	00656e53
+RESPELL	?AutoTinyScalarDestructor_0065688f@@YIXPAX@Z	??1CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ	0065688f	00656e53

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Add@CGuiVarTransferStruct@@QAEXPAUCGuiVar@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00cb7e50
+RESPELL	?DeleteData@@YIXPAUCGuiVar@@@Z	?DeleteData@?$CCountedPointer@VCSpawnedFuncBase@@@@SIXPAX@Z	00cb8d10	00cb7e50

@@ -1,0 +1,10 @@
+symbol	status
+?GetAnimationIndex@C3DAnimationState@@QBEKXZ	NOADDR unreachable from leaf, bound code and data
+?PeekMeshBank@C3DAnimationManager@@QBEPBVCMeshDataBank@@XZ	NOADDR unreachable from leaf, bound code and data
+?IsAnimated@C3DMeshStats@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+??D?$CIVCountedPointer@VC3DAnimationStateBase@@@@QBEAAVC3DAnimationStateBase@@XZ	NOADDR unreachable from leaf, bound code and data
+??C?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QBEPAVCSharedData@C3DAnimationBlendState@@XZ	NOADDR unreachable from leaf, bound code and data
+??C?$CCountedPointer@$$CBVC3DMeshStats@@@@QBEPBVC3DMeshStats@@XZ	NOADDR unreachable from leaf, bound code and data
+??C?$CCountedPointer@$$CBVC3DAnimationStats@@@@QBEPBVC3DAnimationStats@@XZ	NOADDR unreachable from leaf, bound code and data
+?PeekBaseAnimation@C3DAnimationBlendState@@QBEABVC3DAnimationStateBase@@XZ	NOADDR unreachable from leaf, bound code and data
+?IsAnimated@C3DMeshObject@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data

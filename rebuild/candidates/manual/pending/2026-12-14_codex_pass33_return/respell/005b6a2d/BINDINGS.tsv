@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CloseInventory@CTCInventoryClothing@@QAEXXZ	?CloseInventory@CTCInventoryClothing@@UAEXXZ	005b6a2d	005b6a2d
+RESPELL	?clear@CMorphPrimitiveHandleMap@@QAEXXZ	?clear@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXXZ	004e4108	005b6a2d

@@ -1,0 +1,206 @@
+symbol	target	comparison	bytes	fields	different
+?AddRef@CIVCountedPointeeBase@@QBEXXZ		NO_OWNER			
+?Release@CIVCountedPointeeBase@@QBEJXZ		NO_OWNER			
+??0CBaseClass@@QAE@ABV0@@Z		NO_OWNER			
+??_GCBaseClass@@UAEPAXI@Z	004371f0	REBOUND	30	2	0
+??_GCBaseClass@@UAEPAXI@Z	0099a470	DIFFER	30	2	22
+??2@YAPAXIPAX@Z	00405c10	REBOUND	5	0	0
+??0__false_type@std@@QAE@XZ		NO_OWNER			
+??0forward_iterator_tag@std@@QAE@XZ		NO_OWNER			
+??0bidirectional_iterator_tag@std@@QAE@XZ		NO_OWNER			
+?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	004292c0	REBOUND	44	0	0
+??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	0041c830	REBOUND	22	0	0
+??0C2DVector@@QAE@XZ		NO_OWNER			
+??0C2DVector@@QAE@ABV0@@Z		NO_OWNER			
+??YC2DVector@@QAEABV0@ABV0@@Z		NO_OWNER			
+??0C3DVector@@QAE@MMM@Z		NO_OWNER			
+??0C3DVector@@QAE@ABV0@@Z		NO_OWNER			
+??0CRGBColour@@QAE@EEEE@Z		NO_OWNER			
+?Initialise@CRGBColour@@QAEXEEEE@Z		NO_OWNER			
+??0CRGBColour@@QAE@ABV0@@Z		NO_OWNER			
+?IsInventoryOpen@CTCInventoryBase@NInventory@@QBE_NXZ		NO_OWNER			
+?StatGetInterfaceType@CTCAnimationComplex@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ		NO_OWNER			
+??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z		NO_OWNER			
+??0C2DBoxF@@QAE@ABV0@@Z		NO_OWNER			
+??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	004371a0	REBOUND	34	0	0
+??0C3DBoundingSphere@@QAE@ABVC3DVector@@M@Z		NO_OWNER			
+?PeekEngineMorphs@CEngineTextureMorphSet@@QBEABV?$CArray@VCEngineTextureMorph@@@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCHeroMorph@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCSkeletalMorph@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCHeroAttachableAppearanceModifiers@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	0052e580	REBOUND	80	5	0
+??0C2DExtentsF@@QAE@XZ		NO_OWNER			
+??1C3DOrientationInterpolator@@UAE@XZ		NO_OWNER			
+??0C3DBoundingSphere@@QAE@ABV0@@Z		NO_OWNER			
+??0CRightHandedSet@@QAE@ABV0@@Z	0049cf80	REBOUND	43	0	0
+??0CIsMeshInfoWithIndex@@QAE@J@Z		NO_OWNER			
+??RCIsMeshInfoWithIndex@@QBE_NABVCMeshInfo@NGraphicAppearance@@@Z		NO_OWNER			
+??0CIsMeshAndMorphInfoWithIndex@@QAE@J@Z		NO_OWNER			
+??RCIsMeshAndMorphInfoWithIndex@@QBE_NABU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@Z		NO_OWNER			
+??0?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@ABV0@@Z		NO_OWNER			
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?clear@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAEXXZ		NO_OWNER			
+??0?$allocator@VCCharString@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@VCCharString@@@std@@QAE@XZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ		NO_OWNER			
+??0?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@W4ENullDef@@@Z		NO_OWNER			
+??0?$CDefPointer@$$CBVCInventoryDef@@@@QAE@ABV0@@Z		NO_OWNER			
+?empty@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QBE_NXZ		NO_OWNER			
+??0?$allocator@VCEngineTextureMorph@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@VCEngineTextureMorph@@@std@@QAE@XZ		NO_OWNER			
+??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	005ba0f8	REBOUND	44	1	0
+??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	005ba0cc	REBOUND	44	1	0
+?begin@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAEPAVCMeshInfo@NGraphicAppearance@@XZ		NO_OWNER			
+?end@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAEPAVCMeshInfo@NGraphicAppearance@@XZ		NO_OWNER			
+?size@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QBEIXZ		NO_OWNER			
+??A?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAEAAVCMeshInfo@NGraphicAppearance@@I@Z		NO_OWNER			
+??0?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@QAE@XZ		NO_OWNER			
+?begin@?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAEPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@2@XZ		NO_OWNER			
+?end@?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAEPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@2@XZ		NO_OWNER			
+?size@?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QBEIXZ		NO_OWNER			
+??A?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAEAAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@1@I@Z		NO_OWNER			
+??0?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@QAE@XZ		NO_OWNER			
+??E?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEAAU01@XZ		NO_OWNER			
+?Release@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAEXXZ		NO_OWNER			
+?_M_empty_initialize@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@AAEXXZ		NO_OWNER			
+??1?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAE@XZ		NO_OWNER			
+?deallocate@?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAEXPAU?$_Rb_tree_node@VCCharString@@@2@I@Z		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QBEPBVCUIMiscThingsDef@NUISystem@@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAEXXZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCInventoryDef@@@@QBEPBVCInventoryDef@@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ		NO_OWNER			
+?size@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QBEIXZ		NO_OWNER			
+??0?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@ABU01@@Z		NO_OWNER			
+??D?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QBEAAU?$pair@$$CBJVCEnginePrimitiveHandle@@@1@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAVCEngineTextureMorph@@V1@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAVCMeshInfo@NGraphicAppearance@@V12@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@U12@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??0?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAE@XZ		NO_OWNER			
+?allocate@?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAEPAU?$_Rb_tree_node@VCCharString@@@2@IPBX@Z		NO_OWNER			
+??0?$allocator@VCEngineTextureMorph@@@std@@QAE@ABV01@@Z		NO_OWNER			
+?allocate@?$allocator@VCEngineTextureMorph@@@std@@QAEPAVCEngineTextureMorph@@IPBX@Z		NO_OWNER			
+?deallocate@?$allocator@VCEngineTextureMorph@@@std@@QAEXPAVCEngineTextureMorph@@I@Z		NO_OWNER			
+?deallocate@?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@QAEXPAVCMeshInfo@NGraphicAppearance@@I@Z		NO_OWNER			
+?deallocate@?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@QAEXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@2@I@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@1@@Z		NO_OWNER			
+??0?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAE@ABV01@@Z		NO_OWNER			
+??0?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@QAE@ABV01@@Z		NO_OWNER			
+??0?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@QAE@ABV01@@Z		NO_OWNER			
+??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z	005ba124	REBOUND	25	0	0
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ		NO_OWNER			
+??$__find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@ABUrandom_access_iterator_tag@0@@Z		NO_OWNER			
+??$__find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@ABUrandom_access_iterator_tag@0@@Z		NO_OWNER			
+?size@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBEIXZ		NO_OWNER			
+??1?$allocator@VCCompositeBlendDesc@@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAVCCompositeBlendDesc@@V1@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$allocator@VCCompositeBlendDesc@@@std@@QAE@ABV01@@Z		NO_OWNER			
+?allocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEPAVCCompositeBlendDesc@@IPBX@Z		NO_OWNER			
+?deallocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEXPAVCCompositeBlendDesc@@I@Z		NO_OWNER			
+??$_Destroy@VCMeshInfo@NGraphicAppearance@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@@Z		NO_OWNER			
+??$_Construct@VCCompositeBlendDesc@@V1@@std@@YIXPAVCCompositeBlendDesc@@ABV1@@Z		NO_OWNER			
+??$_Destroy@VCCompositeBlendDesc@@@std@@YIXPAVCCompositeBlendDesc@@@Z		NO_OWNER			
+??0random_access_iterator_tag@std@@QAE@XZ		NO_OWNER			
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	REBOUND	60	0	0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	REBOUND	60	0	0
+??0C3DOrientationInterpolator@@QAE@ABV0@@Z		NO_OWNER			
+??_GC3DOrientationInterpolator@@UAEPAXI@Z		NO_OWNER			
+??1?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@XZ		NO_OWNER			
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ		NO_OWNER			
+??1?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QBEPBVCUIMiscThingsDef@NUISystem@@XZ		NO_OWNER			
+??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCInventoryDef@@@@QBEPBVCInventoryDef@@XZ		NO_OWNER			
+?erase@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@@Z		NO_OWNER			
+??C?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QBEPAU?$pair@$$CBJVCEnginePrimitiveHandle@@@1@XZ		NO_OWNER			
+??E?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE?AU01@H@Z		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@VCCharString@@@std@@U12@V?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+?begin@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@XZ		NO_OWNER			
+?end@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@XZ		NO_OWNER			
+?get_allocator@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QBE?AV?$allocator@VCEngineTextureMorph@@@2@XZ		NO_OWNER			
+??1?$_Vector_base@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_Vector_base@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_Vector_base@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@VCCharString@@@std@@U12@V?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@1@PAU?$_Rb_tree_node@VCCharString@@@1@@Z		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAVCEngineTextureMorph@@V1@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV?$allocator@VCEngineTextureMorph@@@1@PAVCEngineTextureMorph@@@Z		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAVCMeshInfo@NGraphicAppearance@@V12@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAE@ABV?$allocator@VCMeshInfo@NGraphicAppearance@@@1@PAVCMeshInfo@NGraphicAppearance@@@Z		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@U12@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@1@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@1@@Z		NO_OWNER			
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z		NO_OWNER			
+??$find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@@Z	005ba765	OPERAND_HOLD	19	1	0
+??$find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@@Z	005ba778	OPERAND_HOLD	19	1	0
+??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCAnimationComplex@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCHeroMorph@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHeroMorph@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCSkeletalMorph@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCSkeletalMorph@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCHeroAttachableAppearanceModifiers@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHeroAttachableAppearanceModifiers@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z		NO_OWNER			
+?get_allocator@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBE?AV?$allocator@VCCompositeBlendDesc@@@2@XZ		NO_OWNER			
+??1?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAVCCompositeBlendDesc@@V1@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV?$allocator@VCCompositeBlendDesc@@@1@PAVCCompositeBlendDesc@@@Z		NO_OWNER			
+??$__destroy_aux@PAVCMeshInfo@NGraphicAppearance@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@0ABU__false_type@0@@Z		NO_OWNER			
+??$__uninitialized_copy@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@0@@Z	005baf28	REBOUND	43	1	0
+??$__destroy_aux@PAVCCompositeBlendDesc@@@std@@YIXPAVCCompositeBlendDesc@@0ABU__false_type@0@@Z		NO_OWNER			
+??0C3DAnimationBlendState@@QAE@ABV0@@Z		NO_OWNER			
+??1C3DAnimationBlendState@@UAE@XZ	004c2df0	REBOUND	35	1	0
+??_GC3DAnimationBlendState@@UAEPAXI@Z		NO_OWNER			
+??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z	0042b312	REBOUND	98	1	0
+?GetPDef@CTCInventoryBase@NInventory@@IBE?AV?$CDefPointer@$$CBVCInventoryDef@@@@XZ		NO_OWNER			
+??1?$_Rb_tree_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ		NO_OWNER			
+?begin@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@XZ		NO_OWNER			
+?end@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@XZ		NO_OWNER			
+??0?$_Rb_tree_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z		NO_OWNER			
+??0?$_Vector_base@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV?$allocator@VCEngineTextureMorph@@@1@@Z		NO_OWNER			
+??0?$_Vector_base@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@IABV?$allocator@VCEngineTextureMorph@@@1@@Z		NO_OWNER			
+??0?$_Vector_base@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAE@ABV?$allocator@VCMeshInfo@NGraphicAppearance@@@1@@Z		NO_OWNER			
+??0?$_Vector_base@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@1@@Z		NO_OWNER			
+??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NPAPAVCTCAnimationComplex@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCHeroMorph@@@CThing@@QBE_NPAPBVCTCHeroMorph@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCSkeletalMorph@@@CThing@@QBE_NPAPBVCTCSkeletalMorph@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCHeroAttachableAppearanceModifiers@@@CThing@@QBE_NPAPBVCTCHeroAttachableAppearanceModifiers@@@Z		NO_OWNER			
+??$PeekTC@$$CBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QBE_NPAPBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z		NO_OWNER			
+??$__destroy@PAVCMeshInfo@NGraphicAppearance@@V12@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@00@Z		NO_OWNER			
+??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z	005baa6b	REBOUND	54	1	0
+??$__destroy@PAVCCompositeBlendDesc@@V1@@std@@YIXPAVCCompositeBlendDesc@@00@Z		NO_OWNER			
+??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z	00550a20	REBOUND	65	3	0
+??_GC3DAnimationInterpolator@@UAEPAXI@Z	004c3d10	REBOUND	30	2	0
+??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	004ac8f0	REBOUND	66	2	0
+??1?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	004ad4a0	REBOUND	66	2	0
+??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	00550a70	REBOUND	265	4	0
+??0?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@VCCharString@@@1@@Z		NO_OWNER			
+??0?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV?$allocator@VCEngineTextureMorph@@@1@@Z		NO_OWNER			
+??0?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAE@ABV?$allocator@VCMeshInfo@NGraphicAppearance@@@1@@Z		NO_OWNER			
+??0?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@1@@Z		NO_OWNER			
+??$_Destroy@PAVCMeshInfo@NGraphicAppearance@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@0@Z		NO_OWNER			
+??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	005bb346	REBOUND	55	2	0
+??$_Destroy@PAVCCompositeBlendDesc@@@std@@YIXPAVCCompositeBlendDesc@@0@Z		NO_OWNER			
+??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	004ad460	REBOUND	54	1	0
+??1?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1CEngineTextureMorph@@QAE@XZ		NO_OWNER			
+??0CEngineTextureMorph@@QAE@ABV0@@Z		NO_OWNER			
+??_GCEngineTextureMorph@@QAEPAXI@Z	005bbbce	REBOUND	37	2	0
+??$_Construct@VCEngineTextureMorph@@V1@@std@@YIXPAVCEngineTextureMorph@@ABV1@@Z		NO_OWNER			
+??$_Destroy@VCEngineTextureMorph@@@std@@YIXPAVCEngineTextureMorph@@@Z		NO_OWNER			
+??$__uninitialized_copy@PBVCEngineTextureMorph@@PAV1@@std@@YIPAVCEngineTextureMorph@@PBV1@0PAV1@ABU__false_type@0@@Z	005bbc93	REBOUND	43	1	0
+??$__destroy_aux@PAVCEngineTextureMorph@@@std@@YIXPAVCEngineTextureMorph@@0ABU__false_type@0@@Z	005bbf80	REBOUND	29	1	0
+??0?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV01@@Z	005bbdf1	REBOUND	60	2	0
+??$__destroy@PAVCEngineTextureMorph@@V1@@std@@YIXPAVCEngineTextureMorph@@00@Z		NO_OWNER			
+??$_Destroy@PAVCEngineTextureMorph@@@std@@YIXPAVCEngineTextureMorph@@0@Z	005bc0c6	REBOUND	13	1	0
+??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ	005bc0d3	REBOUND	35	2	0
+??1?$CArray@VCEngineTextureMorph@@@@QAE@XZ		NO_OWNER			
+??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	005bc1b0	REBOUND	102	3	0
+??1CEngineTextureMorphSet@@QAE@XZ		NO_OWNER			
+??1?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAE@XZ		NO_OWNER			
+??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z	005bc277	REBOUND	31	2	0
+??$_Destroy@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@@Z		NO_OWNER			
+??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0ABU__false_type@0@@Z	005bc29e	REBOUND	29	1	0
+??$__destroy@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@U12@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@00@Z		NO_OWNER			
+??$_Destroy@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0@Z		NO_OWNER			
+??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ	005bc2d7	REBOUND	35	2	0
+?DrawPreparePrimitivesForRendering@CTCInventoryClothing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	005b9641	REBOUND	1455	55	0

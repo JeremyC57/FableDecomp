@@ -1,0 +1,4 @@
+coff_symbol	native_target	receipt	basis
+?CLOTHES_SUBTITLE@?A0xa8368d9b@@3VCCharString@@A	013b8b74	packet/codex32/rows/005ac10e/revisit/PRIMARY_OPERANDS.tsv	debug static and native initializer
+?WEAPONS_SUBTITLE@?A0xa8368d9b@@3VCCharString@@A	013b8b70	packet/codex32/rows/005ac10e/revisit/PRIMARY_OPERANDS.tsv	debug static and native initializer
+?ITEMS_SUBTITLE@?A0xa8368d9b@@3VCCharString@@A	013b8b78	packet/codex32/rows/005ac10e/revisit/PRIMARY_OPERANDS.tsv	debug static and native initializer

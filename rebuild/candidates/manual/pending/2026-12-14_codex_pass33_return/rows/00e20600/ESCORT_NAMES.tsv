@@ -1,0 +1,8 @@
+target	FableWin	method_record	offsets_in_main	PUBLIC32
+00e23eb0	03914520	(23, '0002:02185520', 1)	0x1e0b,0x1f30,0x216d	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z
+00e23f30	039139a0	(23, '0002:021849a0', 1)	0x6be	?GetRandomSpeech@CTraderToEscort@CQR_EscortTraderScript@NScript@@AAE?AVCCharString@@XZ
+00e24090	03914430	(23, '0002:02185430', 1)	0x312,0x9f7,0x1069,0x2d6d	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z
+00e24210	039138c0	(23, '0002:021848c0', 1)	0x2181	?InFinalRegion@CQR_EscortTraderScript@NScript@@QAE_NXZ
+00e24260	03913910	(23, '0002:02184910', 1)	0x698	?GetTraderRandomSpeechEnabled@CQR_EscortTraderScript@NScript@@QAE_NXZ
+00e242d0	03913e20	(23, '0002:02184e20', 1)	0x2da,0x1bbc,0x2930	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z
+00e24450	03914150	(23, '0002:02185150', 1)	0x1fad	?ExpressionEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z

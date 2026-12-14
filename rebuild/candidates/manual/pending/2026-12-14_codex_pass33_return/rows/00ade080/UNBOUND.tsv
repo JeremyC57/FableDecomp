@@ -1,0 +1,21 @@
+symbol	status
+??0C3DVector@@QAE@MMM@Z	NOADDR unreachable from leaf, bound code and data
+??GC3DVector@@QBE?BV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??HC3DVector@@QBE?BV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??DC3DVector@@QBE?BV0@M@Z	NOADDR unreachable from leaf, bound code and data
+?LimitLower@C3DVector@@QAEXABV1@@Z	NOADDR unreachable from leaf, bound code and data
+?LimitUpper@C3DVector@@QAEXABV1@@Z	NOADDR unreachable from leaf, bound code and data
+?GetCenter@C3DBoundingBox@@QBE?BVC3DVector@@XZ	NOADDR unreachable from leaf, bound code and data
+?GetDiagonal@C3DBoundingBox@@QBE?BVC3DVector@@XZ	NOADDR unreachable from leaf, bound code and data
+?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z	NOADDR unreachable from leaf, bound code and data
+?TransformVector@CMatrix3x4@@QBEXAAVC3DVector@@@Z	NOADDR unreachable from leaf, bound code and data
+??0C4DVector@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+??0C4DVector@@QAE@ABVC3DVector@@M@Z	NOADDR unreachable from leaf, bound code and data
+?ToC3DVector@C4DVector@@QBE?AVC3DVector@@XZ	NOADDR unreachable from leaf, bound code and data
+?Initialise@C4DVector@@QAEXMMMM@Z	NOADDR unreachable from leaf, bound code and data
+??4C4DVector@@QAEABV0@ABVC3DVector@@@Z	NOADDR unreachable from leaf, bound code and data
+?TransformTransposedAssumeW@CMatrix4x4@@QBEXABVC4DVector@@AAV2@M@Z	NOADDR unreachable from leaf, bound code and data
+?AlignedTransformTransposedAssumeW@CMatrix4x4@@QBEXPAVC4DVector@@KM@Z	NOADDR unreachable from leaf, bound code and data
+?InitialiseTransposed@CMatrix4x4@@QAEXABVCMatrix3x4@@@Z	NOADDR unreachable from leaf, bound code and data
+??0CMatrix4x4@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+?TransformTransposedAssumeW@CMatrix4x4@@QBEXAAVC4DVector@@M@Z	NOADDR unreachable from leaf, bound code and data

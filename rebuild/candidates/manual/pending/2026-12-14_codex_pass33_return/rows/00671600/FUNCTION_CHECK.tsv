@@ -1,0 +1,13 @@
+symbol	target	comparison	bytes	fields	different
+??0forward_iterator_tag@std@@QAE@XZ		NO_OWNER			
+??0bidirectional_iterator_tag@std@@QAE@XZ		NO_OWNER			
+?begin@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@XZ		NO_OWNER			
+?end@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@XZ		NO_OWNER			
+??$__value_type@W4ENavigatorType@@@std@@YIPAW4ENavigatorType@@PBW41@@Z		NO_OWNER			
+??0?$equal_to@W4ENavigatorType@@@std@@QAE@XZ		NO_OWNER			
+??0random_access_iterator_tag@std@@QAE@XZ		NO_OWNER			
+??$__equal_to@W4ENavigatorType@@@std@@YI?AU?$equal_to@W4ENavigatorType@@@0@PAW4ENavigatorType@@@Z		NO_OWNER			
+??$adjacent_find@PAW4ENavigatorType@@@std@@YIPAW4ENavigatorType@@PAW41@0@Z		NO_OWNER			
+??$unique_copy@PAW4ENavigatorType@@PAW41@@std@@YIPAW4ENavigatorType@@PAW41@00@Z		NO_OWNER			
+??$unique@PAW4ENavigatorType@@@std@@YIPAW4ENavigatorType@@PAW41@0@Z		NO_OWNER			
+?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	00671600	REBOUND	1450	73	0

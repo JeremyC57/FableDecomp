@@ -1,0 +1,120 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1e	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x32	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x43	012d26f8	LITERAL	??_C@_09LOHCEFJN@HTG_Guard?$AA@		6	0x0
+0x58	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x76	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x7d	012d270c	LITERAL	??_C@_0N@DCFJILA@HTG_Prisoner?$AA@		6	0x0
+0x86	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xa4	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xad	0099a2d0	TREE	??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ	20	0x0
+0xb4	012d2ed8	LITERAL	??_C@_0BB@JLCONABI@HTG_TalkingPoint?$AA@		6	0x0
+0xc0	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0xcd	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x116	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x130	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x139	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x142	00cbed00	TREE	?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z		20	0x0
+0x15b	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x186	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x1a0	00cbe2ff	TREE	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z		20	0x0
+0x1b3	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x1cd	00cbe2ff	TREE	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z		20	0x0
+0x1d8	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x1e9	00cbed48	BRANCH_REVIEW	?AreAllThingsInVectorAlive@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z		20	0x0
+0x1f4	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x20f	008ac9d0	TREE	?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@0@Z	?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@0@Z	20	0x0
+0x216	012d26f8	LITERAL	??_C@_09LOHCEFJN@HTG_Guard?$AA@		6	0x0
+0x21f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x23d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x267	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x27c	0143e8ec	BRANCH_REVIEW	?NullString@CScriptThing@@1VCCharString@@A		6	0x0
+0x285	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x29a	0099e7f0	TREE	?GFCharStringToInt@@YIJABVCCharString@@@Z		20	0x0
+0x2a5	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2b8	00d77314	LOCAL	$L8224		6	0x0
+0x2f8	012d2eb0	LITERAL	??_C@_0CH@MJLHNHHG@TEXT_QST_030_BSJ_CONVERSATION_GU@		6	0x0
+0x304	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x32e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x335	012d2e88	LITERAL	??_C@_0CH@NLACHIJI@TEXT_QST_030_BSJ_CONVERSATION_GU@		6	0x0
+0x341	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x36b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x37c	012d2e60	LITERAL	??_C@_0CH@OCJKIELF@TEXT_QST_030_BSJ_CONVERSATION_GU@		6	0x0
+0x388	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x3f2	012d2e38	LITERAL	??_C@_0CH@BIGLAMCE@TEXT_QST_030_DFO_CONVERSATION_GU@		6	0x0
+0x3fe	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x43c	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x443	012d2e0c	LITERAL	??_C@_0CJ@LADAIPEO@TEXT_QST_030_DFO_CONVERSATION_PR@		6	0x0
+0x44f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x47a	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x48b	012d2de4	LITERAL	??_C@_0CH@DDEGFPOH@TEXT_QST_030_DFO_CONVERSATION_GU@		6	0x0
+0x494	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x4f8	012d2dbc	LITERAL	??_C@_0CH@ONBDOGIP@TEXT_QST_030_DFT_CONVERSATION_GU@		6	0x0
+0x504	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x52b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x532	012d2d94	LITERAL	??_C@_0CH@PPKGEJGB@TEXT_QST_030_DFT_CONVERSATION_GU@		6	0x0
+0x53b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x55f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x570	012d2d6c	LITERAL	??_C@_0CH@MGDOLFEM@TEXT_QST_030_DFT_CONVERSATION_GU@		6	0x0
+0x57c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x5e6	012d2d44	LITERAL	??_C@_0CG@CCMHGKEL@TEXT_QST_030_GW_CONVERSATION_GUA@		6	0x0
+0x5ef	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x613	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x61a	012d2d1c	LITERAL	??_C@_0CG@DAHCMFKF@TEXT_QST_030_GW_CONVERSATION_GUA@		6	0x0
+0x626	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x650	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x661	012d2cf4	LITERAL	??_C@_0CG@JOKDJII@TEXT_QST_030_GW_CONVERSATION_GUA@		6	0x0
+0x66a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x69e	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x6b3	0143e8ec	BRANCH_REVIEW	?NullString@CScriptThing@@1VCCharString@@A		6	0x0
+0x6bc	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x6d1	0099e7f0	TREE	?GFCharStringToInt@@YIJABVCCharString@@@Z		20	0x0
+0x6dc	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x6ef	00d77324	LOCAL	$L8225		6	0x0
+0x71b	012d2cc8	LITERAL	??_C@_0CK@LHHHDMKB@TEXT_QST_030_BSJ_CONVERSATION_GU@		6	0x0
+0x727	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x752	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x759	012d2c98	LITERAL	??_C@_0CN@NDGONNIH@TEXT_QST_030_BSJ_CONVERSATION_PR@		6	0x0
+0x762	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x7b6	012d2c6c	LITERAL	??_C@_0CK@DFOGEEIF@TEXT_QST_030_DFO_CONVERSATION_GU@		6	0x0
+0x7c2	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x800	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x807	012d2c3c	LITERAL	??_C@_0CN@IMMEGDBF@TEXT_QST_030_DFO_CONVERSATION_PR@		6	0x0
+0x810	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x861	012d2c10	LITERAL	??_C@_0CK@BKIEBEJJ@TEXT_QST_030_DFT_CONVERSATION_GU@		6	0x0
+0x86a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x8a2	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x8a9	012d2be0	LITERAL	??_C@_0CN@IAPPGEAO@TEXT_QST_030_DFT_CONVERSATION_PR@		6	0x0
+0x8b2	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x903	012d2bb4	LITERAL	??_C@_0CJ@KLECPBNN@TEXT_QST_030_GW_CONVERSATION_GUA@		6	0x0
+0x90c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x931	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x938	012d2b8c	LITERAL	??_C@_0CI@HABAHEEJ@TEXT_QST_030_GW_CONVERSATION_PRI@		6	0x0
+0x941	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x966	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x980	012d2ed8	LITERAL	??_C@_0BB@JLCONABI@HTG_TalkingPoint?$AA@		6	0x0
+0x98c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x9d5	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x9f4	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0xa10	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0xa24	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0xa2d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xa36	00cbed00	TREE	?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z		20	0x0
+0xa45	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xa4e	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xa57	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xa60	008ac970	TREE	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ		20	0x0
+0xa76	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0xa96	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0xaaa	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0xad0	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0xae4	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0xb10	00bfea14	TREE	_free		20	0x0
+0xb24	00d76aac	LOCAL	$L6721		6	0x0
+0xb28	00d76ba6	LOCAL	$L6730		6	0x0
+0xb2c	00d76cac	LOCAL	$L6739		6	0x0
+0xb30	00d76d9a	LOCAL	$L6748		6	0x0
+0xb34	00d76ee3	LOCAL	$L6766		6	0x0
+0xb38	00d76f7e	LOCAL	$L6772		6	0x0
+0xb3c	00d77029	LOCAL	$L6778		6	0x0
+0xb40	00d770cb	LOCAL	$L6784		6	0x0

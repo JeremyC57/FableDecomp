@@ -1,0 +1,13 @@
+# Typed event options
+
+The public Ego_r LHA::CEventPlayOptions and CResourceOptions records supply the original input types and named fields. The private libpk names remain descriptive. Seven methods now use CSoundPlayParameterOverride at the head of CPKVoiceParams, the declared owner of the packed field at +8 and the mask at +0. The established SetMinDistance, SetMaxDistance and SetScale names stay on CPKVoiceParams. These three unchanged caller names also occur in 00C61D10. The voice overrides forward to the typed packed setters. Their values and receiver offsets are tested independently.
+
+## Independent setter link
+
+00c27c10/typed0 and typed1 select **26 strong methods from 26 separate production objects**, with the fixture last and first respectively. The 837 bytes and 37 fields include every call from Load, the ten flag setters, both fader operations, all twelve packed setters and the original range encoder. PHYSICAL.tsv and FIELDS.tsv check every selected body, call, scale and runtime destination. The host fixture has one external function, main. Each link exercises 4,096 option images and 81,920 checks. All 1,024 masks are covered with independent bit-zero and probability changes. The fixture supplies an aligned initial image so this link has no dependency on the grouped initializer. The debug and release game PDBs do not name the private libpk classes.
+
+## Integrated voice and ambient link
+
+00c44dc0/ambient0 and ambient1 use actual CPKVoiceParams construction, all three corrected direct voice methods, all twelve Load callees and the full ambient and volume paths. Each link checks 55 functions, 2,629 bytes, 129 fields, seven table slots and the cleanup jump. The 4,096 option images and 4,096 trigger paths pass 173,877 checks in total per order, including the enabled and disabled distance codes at Play. The earlier packed proof is retained separately. The integrated variant selects the seven-definition initializer at respell/00c44dc0/owners/00c1bc90.obj in place of all six individual packed integer and bit setters. It remains conditional under R3.3. The C3DVector constructor varies by order in OVERLAP.tsv and is outside the measured method fields. Playback, random and scene services are still controlled.
+
+Each group.cpp uses VC7.1 RTM /Od /W3 /D_USE_ANSI_CPP and the packet include tree. The ambient fixture also needs the 00c44dc0 overlay first, /DTEST_REAL_AMBIENT and /DTEST_REAL_FADERS. Link the recorded response files with /incremental:no /opt:ref /opt:noicf /map and bufferoverflowu.lib. INPUTS.tsv lists the object hashes. 00c1ba20.obj is the exact 24-byte EncodeFixed16 compiled from its existing landed source. LNK4078 is retained.

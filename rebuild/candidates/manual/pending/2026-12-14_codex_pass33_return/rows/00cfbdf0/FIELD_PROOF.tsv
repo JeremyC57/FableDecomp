@@ -1,0 +1,142 @@
+address	body	offset	status	target	symbol	landed
+00cfbdf0	00cfbdf0	0xf	binding	012c32f0	??_7CIsThingAlive@NScript@@6B@	
+00cfbdf0	00cfbdf0	0x23	binding	004abe90	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00cfbdf0	00cfbdf0	0x32	binding	00f35b10	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	
+00cfbdf0	00cfbdf0	0x45	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x54	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x66	binding	0099a2d0	??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ
+00cfbdf0	00cfbdf0	0x71	binding	01238c8c	??_7CScriptThing@@6B@	
+00cfbdf0	00cfbdf0	0xa9	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0xcb	binding	00704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	
+00cfbdf0	00cfbdf0	0xd8	literal	012c7c34	??_C@_08NAIFJCHH@GhostPos?$AA@	
+00cfbdf0	00cfbdf0	0xe1	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x104	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x10b	literal	012c7c28	??_C@_09MFBBAEME@SpotTaken?$AA@	
+00cfbdf0	00cfbdf0	0x114	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x12f	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x14a	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x151	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x162	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x170	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x1ab	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x1b3	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x1d1	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x1e0	literal	0122d70e	??_C@_00CNPNBAHC@?$AA@	
+00cfbdf0	00cfbdf0	0x1e9	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x1f0	literal	012c7c18	??_C@_0BA@JJOOEEKC@Ghost_Appear_01?$AA@	
+00cfbdf0	00cfbdf0	0x1f9	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x22f	binding	01238c8c	??_7CScriptThing@@6B@	
+00cfbdf0	00cfbdf0	0x24b	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	00cfbdf0	0x25f	binding	0099a2e0	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+00cfbdf0	00cfbdf0	0x268	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x271	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x277	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x28c	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x2ba	binding	00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	
+00cfbdf0	00cfbdf0	0x2d3	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x2e2	literal	0122d70e	??_C@_00CNPNBAHC@?$AA@	
+00cfbdf0	00cfbdf0	0x2eb	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x2f2	literal	012c7c18	??_C@_0BA@JJOOEEKC@Ghost_Appear_01?$AA@	
+00cfbdf0	00cfbdf0	0x2fb	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x331	binding	01238c8c	??_7CScriptThing@@6B@	
+00cfbdf0	00cfbdf0	0x34d	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	00cfbdf0	0x361	binding	0099a2e0	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+00cfbdf0	00cfbdf0	0x36a	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x373	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x3b1	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x3d7	binding	0099f830	?GFIntToCharString@@YI?AVCCharString@@J@Z	
+00cfbdf0	00cfbdf0	0x3dd	literal	012c7bf4	??_C@_0CD@FAPHFKEN@TEXT_QST_B03_GHOST_MALE_NEAR_GRA@	
+00cfbdf0	00cfbdf0	0x3e9	binding	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	??H@YI?AVCCharString@@PBDABV0@@Z
+00cfbdf0	00cfbdf0	0x400	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x40e	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x434	binding	0099f830	?GFIntToCharString@@YI?AVCCharString@@J@Z	
+00cfbdf0	00cfbdf0	0x43a	literal	012c7bd4	??_C@_0BO@MAEIIMFF@TEXT_QST_B03_GHOST_NEAR_GRAVE?$AA@	
+00cfbdf0	00cfbdf0	0x446	binding	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	??H@YI?AVCCharString@@PBDABV0@@Z
+00cfbdf0	00cfbdf0	0x45a	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x463	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x469	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x49d	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x4ac	literal	0122d70e	??_C@_00CNPNBAHC@?$AA@	
+00cfbdf0	00cfbdf0	0x4b5	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x4bc	literal	012c7c18	??_C@_0BA@JJOOEEKC@Ghost_Appear_01?$AA@	
+00cfbdf0	00cfbdf0	0x4c5	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x4fc	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x505	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x50e	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x539	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x573	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x58f	binding	00704580	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	
+00cfbdf0	00cfbdf0	0x596	literal	012c7c34	??_C@_08NAIFJCHH@GhostPos?$AA@	
+00cfbdf0	00cfbdf0	0x59f	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x5c3	literal	012c7c28	??_C@_09MFBBAEME@SpotTaken?$AA@	
+00cfbdf0	00cfbdf0	0x5d7	binding	0099e960	??9CCharString@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z
+00cfbdf0	00cfbdf0	0x5e2	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x5ee	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x5f7	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x5fe	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x64f	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x65e	literal	012c7c34	??_C@_08NAIFJCHH@GhostPos?$AA@	
+00cfbdf0	00cfbdf0	0x667	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x68a	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x68f	literal	012c7c28	??_C@_09MFBBAEME@SpotTaken?$AA@	
+00cfbdf0	00cfbdf0	0x69d	binding	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+00cfbdf0	00cfbdf0	0x6a4	binding	0099e960	??9CCharString@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z
+00cfbdf0	00cfbdf0	0x6af	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x6b6	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x6db	literal	012c7c28	??_C@_09MFBBAEME@SpotTaken?$AA@	
+00cfbdf0	00cfbdf0	0x6e4	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cfbdf0	00cfbdf0	0x6ff	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cfbdf0	00cfbdf0	0x729	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x74b	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x752	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x76f	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x782	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x79e	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cfbdf0	00cfbdf0	0x7b4	binding	01238c8c	??_7CScriptThing@@6B@	
+00cfbdf0	00cfbdf0	0x7d0	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	00cfbdf0	0x7e4	binding	0099a2e0	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+00cfbdf0	00cfbdf0	0x802	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x814	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x825	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x836	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x849	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x85f	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x870	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x883	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x895	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x8a6	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x8b9	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	00cfbdf0	0x8cf	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x8e3	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cfbdf0	0x8ec	respell	00cd4470	??1CTimer@@QAE@XZ	?Dtor@CTimer@@QAEXXZ
+00cfbdf0	00cfbdf0	0x8f5	respell	00cd4470	??1CTimer@@QAE@XZ	?Dtor@CTimer@@QAEXXZ
+00cfbdf0	00cfbdf0	0x8fe	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cd4470	0x4	binding	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	
+00cfbdf0	007044d0	0x28	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	00704580	0x2e	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	00cdedb0	0x10	binding	00bfea1a	??2@YAPAXI@Z	
+00cfbdf0	00cdedb0	0x26	binding	00cdee00	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	
+00cfbdf0	00ce1000	0x1f	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	004aa840	0x5	binding	01238c8c	??_7CScriptThing@@6B@	
+00cfbdf0	004aa840	0x25	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	004aa840	0x3e	binding	0099a2e0	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+00cfbdf0	00cfbce0	0xa	binding	00bfea1a	??2@YAPAXI@Z	
+00cfbdf0	00cfbce0	0x27	binding	012c3224	??_7CEntityScriptBase@@6B@	
+00cfbdf0	00cfbce0	0x2c	binding	004abe90	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00cfbdf0	00cfbce0	0x36	factory table	012c7ba4	??_7CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@6B@	
+00cfbdf0	00cfbce0	0x4d	binding	00bfea1a	??2@YAPAXI@Z	
+00cfbdf0	00cfbce0	0x63	binding	00cdee00	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	
+00cfbdf0	004ab170	0x5	binding	01238c8c	??_7CScriptThing@@6B@	
+00cfbdf0	004ab170	0x25	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	004ab170	0x3d	binding	0099a2e0	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+00cfbdf0	004ab170	0x4a	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	00cdf160	0x8	binding	012c32f0	??_7CIsThingAlive@NScript@@6B@	
+00cfbdf0	00cdf160	0xd	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cfbdf0	00cdf160	0x18	binding	012c2ff4	??_7CPredicateBase@NScript@@6B@	
+00cfbdf0	00cdf160	0x20	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	00cddb40	0xa	binding	012c2ff4	??_7CPredicateBase@NScript@@6B@	
+00cfbdf0	00cddb40	0x12	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	00cdebf0	0x4	binding	00f35b40	??1CEntityScriptBase@@UAE@XZ	
+00cfbdf0	00cdebf0	0x11	binding	00bfe9bc	??3@YAXPAX@Z	
+00cfbdf0	00cfbdd0	0x4	binding	00f35b40	??1CEntityScriptBase@@UAE@XZ	
+00cfbdf0	00cfbdd0	0x11	binding	00bfe9bc	??3@YAXPAX@Z	

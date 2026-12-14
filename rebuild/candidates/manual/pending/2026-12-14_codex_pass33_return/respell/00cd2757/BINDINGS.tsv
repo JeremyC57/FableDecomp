@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CScreenFilterSThingByPass@@QAE@ABUCScriptThingRetail@@_N@Z	??0CScreenFilterSThingByPass@@QAE@AAVCScriptThing@@_N@Z	00cd2757	00cd2757
+RESPELL	??0CScriptThingRetail@@QAE@ABU0@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00cd2757

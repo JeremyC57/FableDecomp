@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?SetPitchScale@CVoiceParams@@QAEHM@Z	?SetUserPitch@CQuadHolder@@QAEHM@Z	00c344d0	00c344d0

@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetAbilityButtonMapping_0064d5e1@@YGXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	?GetAbilityPositionMapping@CDrawAbilityButtons@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	0064d5e1	0064d5e1

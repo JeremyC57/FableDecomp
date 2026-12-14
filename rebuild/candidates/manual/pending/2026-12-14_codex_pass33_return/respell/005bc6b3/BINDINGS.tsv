@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z	?GetItemDescription@CTCInventoryBase@NInventory@@UBEXAAVCWideString@@J_N@Z	005bc6b3	005bc6b3

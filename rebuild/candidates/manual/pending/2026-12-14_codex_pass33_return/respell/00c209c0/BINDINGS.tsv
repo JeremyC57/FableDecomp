@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c209c0	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z	self
+00c26480	?Stop@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z	?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z	operand

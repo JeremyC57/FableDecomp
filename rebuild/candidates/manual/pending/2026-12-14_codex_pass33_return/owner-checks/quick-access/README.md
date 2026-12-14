@@ -1,0 +1,3 @@
+# Quick-access bar and native registration
+
+The 00657d60 test links the same primary with the 0064cc65 and 00652f0a constructors, 00485d30 handles vector, coordinate resize and erase, draw-list append, 0065625e overflow, 00405ba0 copy and 00654d0c fill. Both orders run 4,096 trials and verify the new list has exactly this object. The PE checks follow 13 production functions, 31 operands and nine slots, including the 0041c500 owner change. BOUNDARIES identifies the remaining services. The 00405ba0 object comes from rows/005ac10e/compatibility/transitive63/verified. Paths in the logs refer to navagent33/draw-list-runtime/00657d60 at build time. This joint test adds no separate production owner. Apply the individual respell manifests.

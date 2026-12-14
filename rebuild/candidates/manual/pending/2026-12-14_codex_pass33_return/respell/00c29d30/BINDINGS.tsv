@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c29d30	?VisitTwo@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX0@Z	?SetUserGain@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z	self

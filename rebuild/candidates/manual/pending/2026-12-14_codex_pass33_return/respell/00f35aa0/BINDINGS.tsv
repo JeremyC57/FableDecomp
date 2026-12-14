@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Reset@CCountedPointer_00f35a90@@QAEXPAX@Z	?Reset@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAEXPBVCPredicateBase@NScript@@@Z	00f35aa0	00f35aa0
+RESPELL	?Destroy_00f35a90@@YIXPAX@Z	?DeleteData@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@SIXPAX@Z	00f35a90	00f35aa0

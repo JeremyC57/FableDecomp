@@ -1,0 +1,5 @@
+offset	target	symbol	kind	addend
+0x1a	004c7990	?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ	20	0
+0x21	00593666	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	20	0
+0x49	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0
+0x63	005bdf08	?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z	20	0

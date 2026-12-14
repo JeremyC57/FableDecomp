@@ -1,0 +1,5 @@
+target	old_symbol	new_symbol	role
+00c11950	?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z	?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z	self
+012115e6	__ehhandler$?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z	__ehhandler$?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z	operand
+00c21ee0	?FindNext@CRegistry_00c11950@@QAEPAUCElement_00c11950@@PAX@Z	?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z	operand
+00c21a20	?Update@CElement_00c11950@@QAEXPAUCEditControlCentre_00c11950@@@Z	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	operand

@@ -1,0 +1,9 @@
+action	caller	base	old_symbol	new_symbol
+self	00f081e0	00f081e0		?BanditHireSetup@CQ_AmbushTradersScript@NScript@@QAEJABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z
+operand	00f081e0	01238c8c	??_7CScriptThingParam@@6B@	??_7CScriptThing@@6B@
+operand	00f081e0	012f7ebc	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@
+operand	00f081e0	00f07b80	?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingParam@@@Z	?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+operand	00f081e0	004abe90	??0CScriptThingStored@@QAE@ABUCScriptThingParam@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+operand	00f081e0	004aa840	??1CScriptThingParam@@UAE@XZ	??1CScriptThing@@UAE@XZ
+self	00f06370	00f06370	?Fire_CDispatcher_00f06370@CDispatcher_00f06370@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ
+operand	00f06370	01238c8c	??_7CEvent_00f06370@@6B@	??_7CScriptThing@@6B@

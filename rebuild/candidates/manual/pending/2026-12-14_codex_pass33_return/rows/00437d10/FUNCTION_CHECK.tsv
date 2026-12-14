@@ -1,0 +1,11 @@
+symbol	target	comparison	bytes	fields	different
+?GetWidth@C2DBoxF@@QBEMXZ	004371d0	REBOUND	6	0	0
+??0C2DExtentsF@@QAE@ABV0@@Z		NO_OWNER			
+?GetVStringExtents@CFontBank@@QBE?AVC2DExtentsF@@ABVCWideString@@@Z	00437210	REBOUND	76	3	0
+??0CWStringParser@@QAE@PBG@Z	00437260	REBOUND	32	3	0
+??1CWStringParser@@UAE@XZ		NO_OWNER			
+??0CWParsedItem@@QAE@XZ	0043c3f0	REBOUND	15	1	0
+??1CWParsedItem@@QAE@XZ	0043c400	REBOUND	8	1	0
+?GetVStringWidth@CFontBank@@QBEMABVCWideString@@@Z	0043e4d0	REBOUND	69	3	0
+??_GCWStringParser@@UAEPAXI@Z	0043e520	REBOUND	30	2	0
+?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	REBOUND	583	42	0

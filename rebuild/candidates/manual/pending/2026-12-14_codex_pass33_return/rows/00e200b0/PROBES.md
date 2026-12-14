@@ -1,0 +1,7 @@
+# WatchForTraderDead
+
+Ego_r 00E689B0 and FableWin 03914DF0 identify the by-value method. The handoff flagged thirteen CScriptThing slots. SLOT_RESOLUTION.tsv verifies the selected function in all 79 slots against the native addresses and the actual COFF weak external record. SCRIPT_SLOTS.tsv includes independent PDB and landed source spellings. Slot zero names the vector deleting destructor as a weak external and falls back to the 87-byte scalar deleting destructor. The object emits the matching scalar implementation itself.
+
+Apply the fifteen CScriptThing units marked port together with 00CB7940. The test invokes the public method through NScript_CQR_EscortTraderScript.h with normal by-value reference semantics. It has no linker aliases. Its 1,600 cases cover a null handle, live, dead and killed traders, cancellation at each query, final reference disposal, game calls and health bar removal. The same 1,600 cases pass in both script owner orders, excluding the fourteen independent slot stubs. MsgIsKilledBy is the fifteenth port and is itself emitted identically by the subject.
+
+Defining FABLE_TEST_WITH_THREAD_OWNER in addition to FABLE_TEST_WITH_SCRIPT_PORTS links the corrected CScriptBase owner and runs 1,540 cases in both orders. The sixty omitted cases require changing the return value between two consecutive reads with no callback. They are covered by the isolated fixture. See respell/00cb7940/CALLERS.tsv for older names in unrelated callers.

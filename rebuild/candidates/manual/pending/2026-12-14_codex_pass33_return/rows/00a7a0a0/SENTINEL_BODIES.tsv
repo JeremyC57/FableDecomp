@@ -1,0 +1,17 @@
+name	target	selection	owner	length	fields	status
+sentinel0	00405c10	??2@YAPAXIPAX@Z	00a78680.obj	5	0	PASS
+sentinel0	00a80a20	?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ	00a78680.obj	89	2	PASS
+sentinel0	00a80e90	??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABU__false_type@1@@Z	00a80e90.obj	78	1	PASS
+sentinel0	00a78680	??0CNavRegion@@QAE@JJ@Z	00a78680.obj	62	1	PASS
+sentinel0	00a83110	??0CNavRegion@@QAE@ABV0@@Z	00a83110.obj	81	2	PASS
+sentinel0	00a7a0a0	?SetUpRegions@CNavQuadTree@@AAEXJ@Z	00a7a0a0.obj	1222	26	PASS
+sentinel0	00a7d950	?MakeRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a7d950.obj	5	0	PASS
+sentinel0	00a7d960	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a7d960.obj	5	0	PASS
+sentinel1	00405c10	??2@YAPAXIPAX@Z	00a7a0a0.obj	5	0	PASS
+sentinel1	00a80a20	?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ	00a7a0a0.obj	89	2	PASS
+sentinel1	00a80e90	??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABU__false_type@1@@Z	00a7a0a0.obj	78	1	PASS
+sentinel1	00a78680	??0CNavRegion@@QAE@JJ@Z	00a7a0a0.obj	62	1	PASS
+sentinel1	00a83110	??0CNavRegion@@QAE@ABV0@@Z	00a7a0a0.obj	81	2	PASS
+sentinel1	00a7a0a0	?SetUpRegions@CNavQuadTree@@AAEXJ@Z	00a7a0a0.obj	1222	26	PASS
+sentinel1	00a7d950	?MakeRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a7d950.obj	5	0	PASS
+sentinel1	00a7d960	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a7d960.obj	5	0	PASS

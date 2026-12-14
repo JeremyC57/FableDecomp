@@ -1,0 +1,7 @@
+action	caller	base	old_symbol	new_symbol
+self	00a60510	00a60510	??0CStringOwner_00a60510@@QAE@XZ	??0CEntry@CChecksumCacheFile@@QAE@XZ
+operand	00a60510	009e9ab0	??0CMember_009e9ab0Member@@QAE@XZ	??0CDateAndTime@@QAE@XZ
+self	00a606c0	00a606c0	?GetObjectTransform@CEngineInternalPrimitive2DStaticMesh@@QBE?AUCTransform2D@@XZ	??$__default_constructed_aux@UCEntry@CChecksumCacheFile@@@std@@YI?AUCEntry@CChecksumCacheFile@@PAU12@ABU__false_type@0@@Z
+operand	00a606c0	009e9ab0	??0CTransform2D@@QAE@XZ	??0CDateAndTime@@QAE@XZ
+self	00a60860	00a60860	?GetObjectTransform@CEngineInternalPrimitive2DStaticMesh@@QBE?AUCTransform2D@@XZ	??$__default_constructed@UCEntry@CChecksumCacheFile@@@std@@YI?AUCEntry@CChecksumCacheFile@@PAU12@@Z
+self	009e9ab0	009e9ab0	?Init@T@@QAEPAU1@XZ	??0CDateAndTime@@QAE@XZ

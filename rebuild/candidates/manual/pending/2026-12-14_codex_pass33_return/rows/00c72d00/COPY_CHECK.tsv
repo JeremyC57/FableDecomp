@@ -1,0 +1,11 @@
+verdict	status	address	sources	kind	size	catalog_len	leafref	reach	symbol
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSize@CCodaBufferQueue@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsCreated@CCodaBufferQueue@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBuffer@CCodaSource@@QBEPAVCSalBuffer@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Queue@CCodaSource@@QBEABVCCodaBufferQueue@@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetOpenAL@CSalOpenALVoice@@IBEAAVCSalOpenAL@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?CreateQueue@CSalOpenALVoice@@IAEHABVCCodaBufferQueue@@@Z
+EQ	EQ	00c57640	b,c	pickany	75	75	n	n	?SourceStop@CSalOpenAL@@QAEXI@Z
+EQ	EQ	00c575a0	c	pickany	70	70	n	n	?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z
+EQ	EQ	00c57550	a,b,c	pickany	70	70	y	y	?SourceI@CSalOpenAL@@QAEXIHH@Z

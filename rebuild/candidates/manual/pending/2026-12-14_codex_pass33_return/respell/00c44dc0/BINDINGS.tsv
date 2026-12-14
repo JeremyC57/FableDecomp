@@ -1,0 +1,6 @@
+target	old_symbol	new_symbol	role
+00c44dc0	?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ	?UpdateVolume@CAmbientEmitter@@QAEXXZ	self
+0121534d	__ehhandler$?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ	__ehhandler$?UpdateVolume@CAmbientEmitter@@QAEXXZ	operand
+00c45940	?Get@CScale_00c44dc0@@QAEMXZ	?GetLevel@CAmbientCube@@QBEMXZ	operand
+00c44ab0	?GetDamage@CFireballSpell_00c44dc0@@QAEMXZ	?GetAdjustedVolume@CAmbientEmitter@@QAEMXZ	operand
+00c44d80	??0CDamageVisitor_00c44dc0@@QAE@M@Z	??0CAmbientVolumeVisitor@@QAE@M@Z	operand

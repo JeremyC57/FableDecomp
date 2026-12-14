@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?ListPushFrontWrapper_006605a1@ListWrapper_006605a1@@QAEXK@Z	?push_back@?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z	006605a1	006605a1
+RESPELL	?InsertBefore@ListWrapper_006605a1@@QAEXPAKUListIterator_006605a1@@K@Z	?insert@?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z	0065fdcd	006605a1

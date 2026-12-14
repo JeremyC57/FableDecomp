@@ -1,0 +1,16 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x10	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x21	0084d080	TREE	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ		20	0x0
+0x2d	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x39	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x55	012544ac	LITERAL	__real@3f2aaaab		6	0x0
+0x69	012544ac	LITERAL	__real@3f2aaaab		6	0x0
+0x83	01230a5c	LITERAL	__real@3c23d70a		6	0x0
+0x9b	0126f42c	LITERAL	__real@3ccccccd		6	0x0
+0xb1	01277638	LITERAL	__real@be71c71c		6	0x0
+0xcc	01277634	LITERAL	__real@3e0e38e4		6	0x0
+0x101	0124f2b8	LITERAL	__real@401921fb60000000		6	0x0
+0x11f	0122dedc	LITERAL	__real@00000000		6	0x0
+0x168	00a14440	TREE	?AccurateNormalise@C3DVector@@QAEAAV1@XZ		20	0x0
+0x20e	00a13c60	TREE	?Rotate@C3DVector@@QAEXABV1@M@Z	?Rotate@C3DVector@@QAEXABV1@M@Z	20	0x0
+0x217	00a14440	TREE	?AccurateNormalise@C3DVector@@QAEAAV1@XZ		20	0x0

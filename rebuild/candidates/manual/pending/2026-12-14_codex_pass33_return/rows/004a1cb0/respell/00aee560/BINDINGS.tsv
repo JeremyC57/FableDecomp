@@ -1,0 +1,5 @@
+kind	field	before_symbol	after_symbol
+self	00aee560	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMPBVCEnginePrimitivePrepareInfo@@@Z	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z
+operand	00aee5fa	__real@3f800000	__real@3f800000
+operand	00aee865	??0CEnginePrimitiveParticleGroup@@QAE@MPBVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z
+operand	00aee893	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMPBVCEnginePrimitivePrepareInfo@@PAVCEnginePrimitiveHandle@@@Z	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z

@@ -1,0 +1,24 @@
+offset	target	identity	object_symbol	landed_self
+0x86	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0xc1	013ca828	TREE	?GDefStringTable@@3VCDefStringTable@@A	
+0xc6	009d49b0	TREE	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	
+0xcc	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A	
+0xdc	006b93d0	TREE	?GetPFaction@CFactionManager@@QBEPAVCFaction@@ABVCCharString@@@Z	
+0xe7	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x109	0076c7f0	TREE	?IsAlliedWithFaction@CTCEnemy@@QBE_NPBVCFaction@@@Z	
+0x121	0076c7f0	TREE	?IsAlliedWithFaction@CTCEnemy@@QBE_NPBVCFaction@@@Z	
+0x153	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x186	0049d870	TREE	?GetFrame@CWorld@@SIJXZ	
+0x1c2	004538eb	TREE	??0COpinionSet@@QAE@XZ	??0COpinionSet@@QAE@XZ
+0x1e8	00701010	TREE	?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	
+0x1f4	00701840	TREE	?GetThingAttitudeToPlayer@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@@Z	
+0x217	00700ae0	TREE	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z
+0x27d	0049d870	TREE	?GetFrame@CWorld@@SIJXZ	
+0x2f2	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A	
+0x2fa	0049d9d0	TREE	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	
+0x301	00487dc0	TREE	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	
+0x3a5	006cf810	TREE	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ
+0x3d6	0122dedc	UNPROVED	__real@00000000	
+0x4c0	01230a5c	UNPROVED	__real@3c23d70a	
+0x535	006cf810	TREE	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ
+0x565	00bfea14	TREE	_free	

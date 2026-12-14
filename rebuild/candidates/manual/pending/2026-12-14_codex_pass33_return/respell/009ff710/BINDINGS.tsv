@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CompleteLoad@CFrameData@@QAEXXZ	?RemoveFromResourceList@CResource@@QAEXXZ	009fc440	009ff710
+RESPELL	?UploadFrame@CFrameData@@QAE_N_N@Z	?UploadFrame@CFrameData@CGraphicInfoFrame@@QAE_N_N@Z	009ff220	009ff710

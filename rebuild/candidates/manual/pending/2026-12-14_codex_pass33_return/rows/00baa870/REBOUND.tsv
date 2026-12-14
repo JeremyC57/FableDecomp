@@ -1,0 +1,11 @@
+address	length	fields	selection	sha256	symbol
+00415a10	7	0	2	80e39e00406905ca532801f1aac5fea7480f8ab9fc28b5c6fe1dd372ac2b4174	?fabs@@YAMM@Z
+0043ce90	23	0	2	52af66aa3019e79ddf6a585457016cf7600d6b5d88ca709a6dd3ba80eaa28bd8	?Initialise@C3DVector@@QAEXMMM@Z
+00c25970	33	0	2	7de765c91bae23f3bf44eb837806928b78cc76637b667101421546f141c3c4d4	?GetMagnitude@C3DVector@@QBEMXZ
+009d8ad0	105	10	2	57d1739794b28b15bbf8b6f6c1139e5e3db7b082d7589e6c1d9f789848105dac	??0CScopedShadersEnable@@QAE@_N0@Z
+009d8b40	66	8	2	ce155ab0514e06b95684f8d78730b65fbcd435c6361eb0948a7df4277eda712f	??1CScopedShadersEnable@@QAE@XZ
+004038c0	48	0	2	10326531db91f3b5a10ad875d2e6ea19bf6d71e1e1cb0cbdd0e648226c7e8480	??_H@YGXPAXIHP6EPAX0@Z@Z
+00baa460	112	1	2	37413e07147c03910d4105a24fb8e5b61b2bb5b70e11a668ad7c6ba95ad88127	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ
+009a0cf0	79	0	2	d542b3d7237301d76d65eb65d40b1192d507852d84a64bda6290af56e700c239	?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z
+009e1280	411	17	2	4f92cac904eaa160b78c23cef392f4beec1ac6867d3d74efc42e27f5c024bf8a	?PrepareForRender@CShaderRenderManager@@QAEXK@Z
+00baa870	4600	155	1	41f30ed91b75f811e65aeb3f006a1be0f5187a8599660d4d043433a3bc818db0	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z

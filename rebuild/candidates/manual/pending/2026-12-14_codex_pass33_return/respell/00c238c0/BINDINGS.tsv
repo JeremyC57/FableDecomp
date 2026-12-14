@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c238c0	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	?Remove@?$PKCTRList@VCUnprovenListItem_012b39f8@@@@UAEXPAVCUnprovenListItem_012b39f8@@@Z	self

@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?DrawGetEnvironment@@YIHPBE@Z	?GetDeviceNumber@CInputEvent@@QBEJXZ	00a03b60	00a03b60

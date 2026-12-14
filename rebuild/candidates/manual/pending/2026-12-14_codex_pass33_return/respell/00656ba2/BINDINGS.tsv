@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CQuestInfoElementCounter@NPlayerGui@@QAE@JJM@Z	??0CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@ABVCCounter@@JM@Z	00656ba2	00656ba2
+RESPELL	??0CQuestInfoElement@NPlayerGui@@QAE@M@Z	??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z	00656795	00656ba2
+RESPELL	??_7CQuestInfoElementCounter@NPlayerGui@@6B@	??_7CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@6B@	0125a4f0	00656ba2

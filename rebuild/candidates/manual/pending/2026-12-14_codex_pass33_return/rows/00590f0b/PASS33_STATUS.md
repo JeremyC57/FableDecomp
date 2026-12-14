@@ -1,0 +1,48 @@
+> Superseded for the grouped builds. See [the final inventory verification](../../owner-checks/inventory/README.md) for the checked replacement and exclusion list. The original standalone-owner findings below remain valid when those changes are omitted.
+
+# 00590f0b CTCInventory::GetItemsListUIComponentPC
+
+The packet records no_test as the first hold. Write a self-contained behaviour test (C++03, /Od /W3, no /EHsc, include/ only) that links the row object, with a case for every condition in the row and fixtures for its callees.
+
+| Check | Evidence |
+| --- | --- |
+| source bytes | 2907 |
+| native extent | 2907 |
+| nonrelocation differences | 0 |
+| coff fields | 185 |
+| stock counted fields | 161 |
+| strict leaf | True |
+| stock leaf extent known | True |
+| leaf operand verification | PRIOR_TU_RECEIPT=5,PROVEN_TU_STATIC=1,STRING=24,TREE=155 |
+| native aligned operand verification | aligned to matched body |
+| test mode | optimized subject + fixture |
+| run | 00590f0b_TEST PASS 8192 inventory menu cases |
+| fixture existing names | 40 |
+| fixture registry only | 18 |
+| purity | PASS source scan |
+| pk incompatible | 0 |
+| pk reached unbound | 0 |
+| extra strong | 0 |
+| leaf donor | Ego_d.pdb,Ego_r.pdb,FableWin.pdb |
+| primary split fields | 1 |
+| all matching body split fields | 6 |
+| family adjusted split fields | 5 |
+| all assigned adjusted split fields | 2 |
+| vtables | 3 tables, 3 slots, 0 findings |
+| stock errors | 0 |
+| stock warnings | 0 |
+| related units | 0 |
+| preexisting matched copy split fields | 1 |
+| full verification | HELD |
+
+The associated source, object and run logs are in this directory. FUNCTION_CHECK.tsv and ALL_OPERAND_CHECK.tsv cover separately emitted functions. VTABLE_CHECK.tsv lists the individual virtual slots. PDB_SPELLINGS.tsv records the original spelling searches. The stock checker receipts are in ../../checks/00590f0b/.
+
+The preexisting copy field is independently reproduced in compatibility/stock-crt/INCUMBENT_CRT_CALL.tsv. The adjusted columns count new post-family differences. The raw split column retains the incumbent mismatch.
+
+## Selected production bodies and remaining owners
+
+Held. The independent 005907ab definition still conflicts with the exact primary. Each order passes 8,192 inventory menu cases. The linked image checks cover 46 production functions, 348 fields and 14 virtual slots. See the [physical group](compatibility/ITEM_MENU_VERIFICATION.md) and [selection report](compatibility/owned-paths63/stream/all-slots/VERIFICATION.json).
+
+## Production stream and compressor tables
+
+The [updated group](compatibility/owned-paths63/tree-owners/full/all-slots/VERIFICATION.json) passes both orders with 77 production bodies, 395 fields and 22 virtual slots per order. All checked slots select production code. The nine earlier loader fixtures are replaced. The [stream owner notes](../00589402/compatibility/owned-paths63/stream-owners/README.md) identify the corrected names and the controlled codec boundary. The [integer-map owner pair](compatibility/owned-paths63/tree-owners/README.md) also resolves the two remaining adjusted splits under its joint replacement. The frozen warning is retained. The [external services](compatibility/owned-paths63/tree-owners/full/all-slots/EXTERNAL.tsv) record 55 fixture services per order. Separate sibling ownership still needs the coordinated decision documented in [the inventory review](../../owner-checks/inventory/SIBLINGS.tsv).

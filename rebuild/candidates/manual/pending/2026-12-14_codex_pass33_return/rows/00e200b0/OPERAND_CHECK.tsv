@@ -1,0 +1,15 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x7	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x13	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x1c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x3f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x6e	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x7f	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x91	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0xb5	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xc7	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x101	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x11d	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x131	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x13f	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x148	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0

@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Refresh@CRedefinerList@NUISystem@@QAEXXZ	?BuildKeyList@CRedefinerList@NUISystem@@IAEXXZ	00557000	00557000
+RESPELL	?GetAssignedInputsPassive@CUserProfileManager@@QAEABUCActionInputVector@@XZ	?GetAssignedInputsPassive@CUserProfileManager@@QAEABV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@XZ	004088e0	00557000
+RESPELL	?RefreshScriptThings@CRedefinerList@NUISystem@@QAEXABUCActionInputVector@@@Z	?GenerateListItems@CRedefinerList@NUISystem@@IAEXABV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z	00556a40	00557000

@@ -1,0 +1,12 @@
+owner	offset	target	verification	symbol
+00ee82d0	0xe	00cb8930	tree binding	?PostAddScriptedEntities@CScriptBase@@QAEXXZ
+00ee82d0	0x20	012d31e4	literal content	??_C@_06HLGPEMKM@OakBay?$AA@
+00ee82d0	0x29	0099ebf0	tree binding	??0CCharString@@QAE@PBDJ@Z
+00ee82d0	0x47	0099eae0	tree binding	??1CCharString@@QAE@XZ
+00ee82d0	0x5b	00cb7940	tree binding	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+00ee82d0	0x66	012d31e4	literal content	??_C@_06HLGPEMKM@OakBay?$AA@
+00ee82d0	0x6f	0099ebf0	tree binding	??0CCharString@@QAE@PBDJ@Z
+00ee82d0	0x8d	0099eae0	tree binding	??1CCharString@@QAE@XZ
+00ee82d0	0x98	00cb7940	tree binding	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+00ee82d0	0xa6	00cbe87f	tree binding	?AddLogbookStoryEntry@@YIXJ@Z
+00ee82d0	0xad	00ee8390	source leaf and PDB	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ

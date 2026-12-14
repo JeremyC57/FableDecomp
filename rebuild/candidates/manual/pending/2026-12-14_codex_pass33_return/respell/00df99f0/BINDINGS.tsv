@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CreateActiveEntityScript@CEntityScriptBinding@EntityScriptBinding_00df99f0@@QAE?AV?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@@PAVCScriptThing@@II@Z	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00df99f0	00df99f0
+REPLACE	??0CActiveEntityScriptBase@EntityScriptBinding_00df99f0@@QAE@PAVCScriptThing@@III@Z	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z	00ce1110	00df99f0
+REPLACE	??_7CActiveEntityScript@EntityScriptBinding_00df99f0@@6B@	??_7?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@6B@	012deaac	00df99f0
+REPLACE	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@Z	??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@PAVCActiveEntityScriptBase@@@Z	00ce10b0	00df99f0

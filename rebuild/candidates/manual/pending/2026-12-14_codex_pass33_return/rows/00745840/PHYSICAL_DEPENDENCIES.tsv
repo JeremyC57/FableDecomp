@@ -1,0 +1,11 @@
+referenced_symbol	source_or_registry_owner
+??0CWideString@@QAE@ABV0@@Z	0099b720
+??9CCharString@@QBE_NPBD@Z	0099e960
+??H@YI?AVCCharString@@ABV0@PBD@Z	0099f600
+??H@YI?AVCCharString@@PBDABV0@@Z	0099f690
+??YCCharString@@QAEABV0@ABV0@@Z	0099f0a0
+??YCCharString@@QAEABV0@PBD@Z	0099f100
+?DrawPerceptionDebug@CThingManager@@0_NA	
+?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	007464a0
+double,long	
+void	

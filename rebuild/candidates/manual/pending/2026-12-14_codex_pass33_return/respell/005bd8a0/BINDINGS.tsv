@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetItemDescription@CItem_Methods@@QBE?AVCWideString@@XZ	?GetItemDescription@CItem@NInventory@@QBE?AVCWideString@@XZ	005bd8a0	005bd8a0
+RESPELL	?GetInventoryItemDef@CItem_Methods@@QBE?AV?$CIVCountedPointer@UCInventoryItemDef_Retail@@@@XZ	?GetInventoryItemDef@CItem@NInventory@@ABE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@XZ	005bd82e	005bd8a0

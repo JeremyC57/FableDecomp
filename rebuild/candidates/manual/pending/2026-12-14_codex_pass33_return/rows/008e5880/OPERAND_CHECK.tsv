@@ -1,0 +1,25 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x9b	012786a8	LITERAL	__real@3e19999a		6	0x0
+0xa8	012786a8	LITERAL	__real@3e19999a		6	0x0
+0xae	0122ded8	LITERAL	__real@3f800000		6	0x0
+0xb5	00bfea70	TREE	__ftol2		20	0x0
+0xe1	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x18c	008e5750	TREE	?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z	?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z	20	0x0
+0x1a8	006b0610	TREE	?ModifyResponseForNearVerticalSlopes@CTCPhysicsBase@@IBEXAAVCPhysicsCollideResponse@@@Z		20	0x0
+0x1af	006b0170	TREE	?IsPhysicsMeshTypeCylinder@CTCPhysicsBase@@QBE_NXZ		20	0x0
+0x1d0	006afa40	TREE	?ImpulseRespondToCollisonWithCylinder@CTCPhysicsBase@@IBE_NABVCPhysicsCollideResponse@@AAVC3DVector@@@Z		20	0x0
+0x202	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x208	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x221	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x278	006afe60	BRANCH_REVIEW	?RespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z		20	0x0
+0x2c8	008e52f0	OWNER_REVIEW	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@QAEXMPAVC3DVector@@PAJJ@Z	20	0x0
+0x2d5	00723ac0	TREE	?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z	?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z	20	0x0
+0x350	00686d20	TREE	?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ		20	0x0
+0x357	004fc600	TREE	?IsPosInMap@CWorldMap@@QBE_NABVC3DVector@@@Z		20	0x0
+0x379	00686d20	TREE	?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ		20	0x0
+0x380	0063adf0	TREE	?GetStrongestEngineThemeAt@CWorldMap@@QBEJABVC3DVector@@AAJ@Z		20	0x0
+0x388	006869d0	TREE	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ		20	0x0
+0x38f	0063f3a0	TREE	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z		20	0x0
+0x3c2	006afe60	BRANCH_REVIEW	?RespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z		20	0x0
+0x412	008e52f0	OWNER_REVIEW	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@QAEXMPAVC3DVector@@PAJJ@Z	20	0x0
+0x4ad	006aff00	TREE	?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	20	0x0

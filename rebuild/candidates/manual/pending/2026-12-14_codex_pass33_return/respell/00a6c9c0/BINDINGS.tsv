@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?GetHelperPointPositionStatic@CPhysicsMesh@@QBE?AVC3DVector@@ABVCCharString@@J@Z	?GetHelperPointPositionStatic@CPhysicsMesh@@QBE?AVC3DVector@@ABVCCharString@@J@Z	00a6c9c0	00a6c9c0
+RESPELL	?LowerBound@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QBEPBV?$pair@VCCharString@@VC3DHelperPoint@@@std@@ABVCCharString@@@Z	?LowerBound@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QBEPBU?$pair@VCCharString@@VC3DHelperPoint@@@std@@ABVCCharString@@@Z	00a6f290	00a6c9c0

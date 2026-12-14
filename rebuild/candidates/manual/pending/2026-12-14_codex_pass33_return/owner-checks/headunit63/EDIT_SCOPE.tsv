@@ -1,0 +1,4 @@
+action	caller	base	old_symbol	new_symbol
+self	00751fc0	00751fc0	?IsWithinYZHeadRange@CTCLook@@QAEJM@Z	?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z
+self	00752b00	00752b00		?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z
+operand	00752b00	00751fc0		?IsWithinYZHeadRange@CTCLook@@AAE_NM@Z

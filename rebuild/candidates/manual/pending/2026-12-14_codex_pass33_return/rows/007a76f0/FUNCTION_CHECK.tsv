@@ -1,0 +1,76 @@
+symbol	target	comparison	bytes	fields	different
+??0C3DVector@@QAE@XZ		NO_OWNER			
+??0C3DVector@@QAE@MMM@Z		NO_OWNER			
+??0C3DVector@@QAE@ABV0@@Z		NO_OWNER			
+??GC3DVector@@QBE?BV0@ABV0@@Z		NO_OWNER			
+??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	00487050	REBOUND	46	0	0
+?AddRef@CIVCountedPointeeBase@@QBEXXZ		NO_OWNER			
+?__stl_throw_out_of_range@std@@YAXPBD@Z		NO_OWNER			
+?IsDead@CThing@@QBE_NXZ		NO_OWNER			
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ		NO_OWNER			
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCDParticleEmitter@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	0041c830	REBOUND	22	0	0
+?StatGetTypeName@CSpecialEffectsDef@@SI?AVCCharString@@XZ		NO_OWNER			
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	REBOUND	46	1	0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	REBOUND	54	1	0
+?Calc@CCRC@@SIKKPBXK@Z	004014a0	REBOUND	56	1	0
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ		NO_OWNER			
+?PeekData@?$CBasicString@D@@QBEPBDXZ		NO_OWNER			
+?GetLength@?$CBasicString@D@@QBEKXZ		NO_OWNER			
+??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	004a9760	REBOUND	26	2	0
+?_M_root@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@XZ		NO_OWNER			
+?_S_left@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@PAU32@@Z		NO_OWNER			
+?_S_right@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@PAU32@@Z		NO_OWNER			
+??R?$less@K@std@@QBE_NABK0@Z		NO_OWNER			
+??D?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@std@@QBEABU?$pair@$$CBKJ@1@XZ		NO_OWNER			
+??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@W4ENullDef@@@Z		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ		NO_OWNER			
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@QBEPBVCSpecialAbilitiesBattleChargeDef@@XZ		NO_OWNER			
+?_S_value@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@KIAAU?$pair@$$CBKJ@2@PAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z		NO_OWNER			
+?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QBEPBVCSpecialEffectsDef@@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAEXXZ		NO_OWNER			
+??R?$_Select1st@U?$pair@$$CBKJ@std@@@std@@QBEABKABU?$pair@$$CBKJ@1@@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@1@@Z		NO_OWNER			
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z		NO_OWNER			
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z		NO_OWNER			
+??$GFDebugDynamicCast@VCThing@@VCThingCreatureBase@@@@YIPAVCThingCreatureBase@@PAVCThing@@PAV0@@Z		NO_OWNER			
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ		NO_OWNER			
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z		NO_OWNER			
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ		NO_OWNER			
+?Assign@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@AAEXPAVCDefPointeeBase@@@Z		NO_OWNER			
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ		NO_OWNER			
+?GetLength@CCharString@@QBEJXZ	00403a00	REBOUND	11	0	0
+?GetAsCharArray@CCharString@@QBEPBDXZ	00403a10	REBOUND	15	1	0
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	REBOUND	32	3	0
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z		NO_OWNER			
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@QBEPBVCSpecialAbilitiesBattleChargeDef@@XZ		NO_OWNER			
+?_S_key@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@KIABKPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z		NO_OWNER			
+??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ		NO_OWNER			
+??1?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QBEPBVCSpecialEffectsDef@@XZ		NO_OWNER			
+?end@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@XZ		NO_OWNER			
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z		NO_OWNER			
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z		NO_OWNER			
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	REBOUND	60	0	0
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	REBOUND	36	2	0
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ		NO_OWNER			
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z		NO_OWNER			
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z		NO_OWNER			
+??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@1@ABK@Z	005d83b3	REBOUND	56	0	0
+?end@?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@XZ		NO_OWNER			
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z		NO_OWNER			
+?find@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@ABK@Z	006699c0	REBOUND	71	0	0
+??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	00669580	REBOUND	182	4	0
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	REBOUND	63	3	0
+?find@?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@ABK@Z		NO_OWNER			
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	REBOUND	58	3	0
+?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	00669d30	REBOUND	100	3	0
+??$GetTC@VCTCDParticleEmitter@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCDParticleEmitter@@@Z		NO_OWNER			
+??$GetTC@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z		NO_OWNER			
+?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	007a76f0	REBOUND	1239	80	0

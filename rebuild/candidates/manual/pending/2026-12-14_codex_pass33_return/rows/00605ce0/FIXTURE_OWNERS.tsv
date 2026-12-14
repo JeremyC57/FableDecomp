@@ -1,0 +1,13 @@
+symbol	landed_source_or_registry	selection
+??RCMessageEventFilter_OccuredBetween@@QBE_NABVCMessageEvent@@@Z	006af180	2
+??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z	006af1c0	2
+?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	2
+?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	00686a80	2
+?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	004fc190	2
+?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	004fb490	2
+?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	2
+?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	0041db1d	2
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	2
+??1CCharString@@QAE@XZ	0099eae0	2
+?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	00603000	2
+?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	00605570	2

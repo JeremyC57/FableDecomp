@@ -1,0 +1,664 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x18	012c32f0	TREE	??_7CIsThingAlive@NScript@@6B@		6	0x0
+0x2c	004abe90	TREE	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z	20	0x0
+0x43	004abe90	TREE	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z	20	0x0
+0x5f	00e24760	TREE	??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABVCIsThingAlive@1@0@Z		20	0x0
+0x6e	00f35b10	TREE	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z		20	0x0
+0x80	012e1b70	TREE	??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@		6	0x0
+0x85	00e241b0	TREE	??1CIsThingAlive@NScript@@UAE@XZ	??1CIsThingAlive@NScript@@UAE@XZ	20	0x0
+0x91	00e241b0	TREE	??1CIsThingAlive@NScript@@UAE@XZ	??1CIsThingAlive@NScript@@UAE@XZ	20	0x0
+0x96	012c2ff4	TREE	??_7CPredicateBase@NScript@@6B@		6	0x0
+0xb0	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xca	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xd9	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xea	0099a380	TREE	??0CBaseObject@@IAE@XZ		20	0x0
+0xf0	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0xfa	0127094c	TREE	??_7CScriptGameResourceObjectScriptedThingBase@@6B@		6	0x0
+0x119	0099a2d0	TREE	??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ	20	0x0
+0x11f	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x128	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x14e	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x162	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x184	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x191	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x1a5	00bfeb16	TREE	_rand		20	0x0
+0x1af	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x1c5	00415d70	TREE	?GetString@CDefString@@QBE?AVCCharString@@XZ	?GetString@CDefString@@QBE?AVCCharString@@XZ	20	0x0
+0x1d4	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1f0	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x1fe	00415d70	TREE	?GetString@CDefString@@QBE?AVCCharString@@XZ	?GetString@CDefString@@QBE?AVCCharString@@XZ	20	0x0
+0x211	0099efb0	TREE	??4CCharString@@QAEABV0@ABV0@@Z		20	0x0
+0x21d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x235	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x25c	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x266	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x29c	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2a9	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2af	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x2c1	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x2da	00e242d0	OWNER_REVIEW	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	?ExpressionEnableFollow@CQR_EscortTraderScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	20	0x0
+0x2e1	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x301	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x312	00e24090	BRANCH_REVIEW	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z		20	0x0
+0x31e	0099a380	TREE	??0CBaseObject@@IAE@XZ		20	0x0
+0x327	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x339	01260ef4	TREE	??_7CScriptGameResourceObjectMovieBase@@6B@		6	0x0
+0x34c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x373	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x3bb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3d2	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x404	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x41b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x42c	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x439	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x45c	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x47f	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x49d	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x4ad	0122dedc	LITERAL	__real@00000000		6	0x0
+0x4c6	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x4dc	012e1b54	LITERAL	??_C@_0BK@IBCHGAHD@TEXT_QST_053_TOTALLY_LOST?$AA@		6	0x0
+0x4ec	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x4f5	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x50b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x51c	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x527	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x535	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x54e	012ca510	LITERAL	??_C@_0BC@DOKPMNKA@REGION_EXIT_POINT?$AA@		6	0x0
+0x55a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x57f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x588	004ab130	TREE	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ	20	0x0
+0x597	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x5a8	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x5b3	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x5c8	0143e8e0	BRANCH_TREE	?NullCoord@CScriptThing@@1VC3DVector@@A		6	0x0
+0x5e4	007e72f0	TREE	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z		20	0x0
+0x5f4	00cbe2ff	TREE	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z		20	0x0
+0x60b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x623	00cbe2ff	TREE	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z		20	0x0
+0x62e	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x646	00cbe716	TREE	?FadeOutAndKillEntity@@YIXABVCScriptThing@@M_N1@Z		20	0x0
+0x656	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x66f	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x678	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x698	00e24260	OWNER_REVIEW	?GetTraderRandomSpeechEnabled@CQR_EscortTraderScript@NScript@@QAE_NXZ	?GetTraderRandomSpeechEnabled@CQR_EscortTraderScript@@QAE_NXZ	20	0x0
+0x6a7	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x6be	00e23f30	OWNER_REVIEW	?GetRandomSpeech@CTraderToEscort@CQR_EscortTraderScript@NScript@@AAE?AVCCharString@@XZ	?GetRandomSpeech@CTraderToEscort@@QAE?AVCCharString@@XZ	20	0x0
+0x717	00e1feb0	TREE	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ		20	0x0
+0x723	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x745	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x763	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x79e	012e1b40	LITERAL	??_C@_0BB@OJPENPBA@TEXT_QST_053_HIT?$AA@		6	0x0
+0x7aa	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x7db	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x7e7	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x7f3	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x80e	00e1feb0	TREE	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ		20	0x0
+0x826	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x841	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x862	00cbe2ff	TREE	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z		20	0x0
+0x871	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x8b6	012e1b28	LITERAL	??_C@_0BG@KNEBEEFJ@TEXT_QST_053_GREETING?$AA@		6	0x0
+0x8c2	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x8f3	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x92f	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x94c	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x95d	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x976	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x9b1	012e1b14	LITERAL	??_C@_0BE@BPHKJIEJ@TEXT_QST_053_HASTY1?$AA@		6	0x0
+0x9bd	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x9ee	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x9f7	00e24090	BRANCH_REVIEW	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z		20	0x0
+0x9fe	0125d1c8	LITERAL	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@		6	0x0
+0xa0a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xa27	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xa48	00cbe3ea	TREE	?IsDistanceBetweenThingsOver@@YI_NABVCScriptThing@@0M@Z		20	0x0
+0xa57	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xa68	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0xa75	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0xa7c	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xaa3	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xac4	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xae3	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xb00	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xb11	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0xb1e	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0xb41	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xb64	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xb78	006e7b60	TREE	??0CScriptGameResourceObjectMovieBase@@QAE@XZ		20	0x0
+0xb7f	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0xb8b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xbb2	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xbf4	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0xc04	0122dedc	LITERAL	__real@00000000		6	0x0
+0xc1d	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xc33	012e1afc	LITERAL	??_C@_0BG@NEKFCLAM@TEXT_QST_053_INTRO_01?$AA@		6	0x0
+0xc43	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0xc4c	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0xc5f	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xc70	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0xc7b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xc99	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0xca9	0122dedc	LITERAL	__real@00000000		6	0x0
+0xcc2	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xcd8	012e1ae4	LITERAL	??_C@_0BG@PPIIHIMP@TEXT_QST_053_INTRO_02?$AA@		6	0x0
+0xce8	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0xcf1	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0xd0b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xd1c	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0xd27	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xd45	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0xd55	0122dedc	LITERAL	__real@00000000		6	0x0
+0xd6e	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xd84	012e1acc	LITERAL	??_C@_0BG@OGJDEJIO@TEXT_QST_053_INTRO_03?$AA@		6	0x0
+0xd94	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0xd9d	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0xdb0	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xdc1	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0xdcc	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xdea	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0xdfa	0122dedc	LITERAL	__real@00000000		6	0x0
+0xe13	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xe29	012e1ab4	LITERAL	??_C@_0BG@KJNCNPEJ@TEXT_QST_053_INTRO_04?$AA@		6	0x0
+0xe39	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0xe42	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0xe5b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xe6c	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0xe77	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xe88	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0xe95	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0xebb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xede	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xf06	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0xf0f	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0xf1c	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0xf3f	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xf62	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xf76	00cd4450	TREE	??0CTimer@@QAE@XZ	??0CTimer@@QAE@XZ	20	0x0
+0xf7c	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0xf9d	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xfba	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xfcb	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0xfe8	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1023	012e1aa0	LITERAL	??_C@_0BE@DEFHMLIK@TEXT_QST_053_HASTY2?$AA@		6	0x0
+0x102f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1060	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1069	00e24090	BRANCH_REVIEW	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z		20	0x0
+0x1070	0125d1c8	LITERAL	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@		6	0x0
+0x107c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1099	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x10a8	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x10b7	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x10c3	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x10ca	012c216c	LITERAL	??_C@_0BL@BNHAPPCD@TEXT_OBJECT_HERO_ANSWER_NO?$AA@		6	0x0
+0x10d6	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x10dd	012c2188	LITERAL	??_C@_0BM@PDLFOFOK@TEXT_OBJECT_HERO_ANSWER_YES?$AA@		6	0x0
+0x10e9	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x10f0	012e1a80	LITERAL	??_C@_0BP@DEGNBIFO@TEXT_QST_053_QUEST_ON_QUESTION?$AA@		6	0x0
+0x10fc	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1135	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1141	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x114d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1159	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x117b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x119b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x11ae	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x11cd	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x11de	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x11ef	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x11fb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x120a	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x121e	00cd4470	OWNER_REVIEW	??1CTimer@@QAE@XZ	?Dtor@CTimer@@QAEXXZ	20	0x0
+0x1233	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1244	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x1251	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x127b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x129e	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x12b2	006e7b60	TREE	??0CScriptGameResourceObjectMovieBase@@QAE@XZ		20	0x0
+0x12b9	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x12c5	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x12ec	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1312	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x1322	0122dedc	LITERAL	__real@00000000		6	0x0
+0x133b	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x1351	012e1a68	LITERAL	??_C@_0BG@LAMJOOAI@TEXT_QST_053_INTRO_05?$AA@		6	0x0
+0x1361	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x136a	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x137d	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x138e	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x1399	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x13b7	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x13c7	0122dedc	LITERAL	__real@00000000		6	0x0
+0x13e0	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x13f6	012e1a50	LITERAL	??_C@_0BF@EHCMNGBI@TEXT_QST_053_PLAN_01?$AA@		6	0x0
+0x1406	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x140f	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x1422	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1433	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x143e	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x145c	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x146c	0122dedc	LITERAL	__real@00000000		6	0x0
+0x1485	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x149b	012e1a38	LITERAL	??_C@_0BF@GMABIFNL@TEXT_QST_053_PLAN_02?$AA@		6	0x0
+0x14ab	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x14b4	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x14cb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x14dc	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x14e7	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1505	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x1515	0122dedc	LITERAL	__real@00000000		6	0x0
+0x152e	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x1544	012e1a20	LITERAL	??_C@_0BF@HFBKLEJK@TEXT_QST_053_PLAN_03?$AA@		6	0x0
+0x1554	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x155d	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x1570	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1581	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x158c	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x15aa	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x15ba	0122dedc	LITERAL	__real@00000000		6	0x0
+0x15d3	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x15e9	012e1a08	LITERAL	??_C@_0BF@DKFLCCFN@TEXT_QST_053_PLAN_04?$AA@		6	0x0
+0x15f9	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x1602	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x161b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x162c	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x1637	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1655	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x1665	0122dedc	LITERAL	__real@00000000		6	0x0
+0x167e	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x1694	012e19f0	LITERAL	??_C@_0BF@CDEABDBM@TEXT_QST_053_PLAN_05?$AA@		6	0x0
+0x16a4	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x16ad	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x16c0	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x16d1	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x16dc	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x16ec	00e1feb0	TREE	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ		20	0x0
+0x16f1	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x1708	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x1724	012e19cc	LITERAL	??_C@_0CB@DBIAGDOF@OBJECT_QUEST_ORCHARD_FARM_ESCORT@		6	0x0
+0x1730	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1767	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1773	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x177a	012ca87c	LITERAL	??_C@_09PBJCDPGO@Greatwood?$AA@		6	0x0
+0x1786	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x178d	012c5664	LITERAL	??_C@_0M@JKCENONM@OrchardFarm?$AA@		6	0x0
+0x1799	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x17a0	012e19a0	LITERAL	??_C@_0CM@DEIBPEEP@TEXT_QUEST_ORCHARD_FARM_ESCORT_O@		6	0x0
+0x17ac	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x17f1	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x17fd	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1809	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1815	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1850	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x185d	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x1876	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x1893	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x18a2	0125d1c8	LITERAL	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@		6	0x0
+0x18ae	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x18cb	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x18da	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x18eb	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x18f8	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x191b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x193e	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1952	006e7b60	TREE	??0CScriptGameResourceObjectMovieBase@@QAE@XZ		20	0x0
+0x1959	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x1965	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x198c	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x19b2	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x19c2	0122dedc	LITERAL	__real@00000000		6	0x0
+0x19db	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x19f1	012e1988	LITERAL	??_C@_0BI@EPAFMAMB@TEXT_QST_053_WAITING_01?$AA@		6	0x0
+0x1a01	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x1a0a	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x1a1d	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1a2e	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x1a39	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1a4a	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x1a57	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x1a5f	00e1feb0	TREE	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ		20	0x0
+0x1a78	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x1a8d	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1ac8	012e1974	LITERAL	??_C@_0BE@CJFOOOKE@TEXT_QST_053_FOLLOW?$AA@		6	0x0
+0x1ad4	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1b05	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1b1a	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1b29	012df0dc	LITERAL	??_C@_0BG@GAAECNNB@HUD_QUEST_ICON_TRADER?$AA@		6	0x0
+0x1b35	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1b88	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1bbc	00e242d0	OWNER_REVIEW	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	?ExpressionEnableFollow@CQR_EscortTraderScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	20	0x0
+0x1bc4	00e1feb0	TREE	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ		20	0x0
+0x1bd9	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1bf6	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1c13	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1c22	012ca510	LITERAL	??_C@_0BC@DOKPMNKA@REGION_EXIT_POINT?$AA@		6	0x0
+0x1c2e	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1c61	008ab980	TREE	??4CScriptThing@@QAEAAV0@ABV0@@Z	??4CScriptThing@@QAEAAV0@ABV0@@Z	20	0x0
+0x1c6d	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x1c79	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1c8d	00cbe512	TREE	?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z		20	0x0
+0x1caa	00cbe512	TREE	?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z		20	0x0
+0x1cea	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x1d19	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x1d31	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1d40	012e1950	LITERAL	??_C@_0CE@MBEHKHAH@TEXT_QST_053_EXIT_PROXIMITY_WARN@		6	0x0
+0x1d4c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1d83	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x1db6	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1dc5	012e192c	LITERAL	??_C@_0CD@IPELHLOO@TEXT_QST_053_EXIT_PROXIMITY_DETA@		6	0x0
+0x1dd1	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1e02	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1e0b	00e23eb0	OWNER_REVIEW	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	?ForceEnableWait@CQR_EscortTraderScript@@QAEXABVCScriptThing@@@Z	20	0x0
+0x1e2e	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x1e4a	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1e59	012e190c	LITERAL	??_C@_0BP@DFCHKNGM@TEXT_QST_053_PROXIMITY_WARNING?$AA@		6	0x0
+0x1e65	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1e96	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1e9b	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x1ea7	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x1ec0	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x1edb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1eea	012e18ec	LITERAL	??_C@_0BO@DLPEEBPI@TEXT_QST_053_PROXIMITY_DETACH?$AA@		6	0x0
+0x1ef6	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1f27	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1f30	00e23eb0	OWNER_REVIEW	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	?ForceEnableWait@CQR_EscortTraderScript@@QAEXABVCScriptThing@@@Z	20	0x0
+0x1f3a	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1f53	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1f62	012e18d4	LITERAL	??_C@_0BF@OKDNLDIP@TEXT_QST_053_WAIT_01?$AA@		6	0x0
+0x1f6e	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x1f9f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1fad	00e24450	OWNER_REVIEW	?ExpressionEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	?ExpressionEnableWait@CQR_EscortTraderScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	20	0x0
+0x1fb5	00e1feb0	TREE	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ		20	0x0
+0x1fcd	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2016	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x202f	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x203e	012e18c0	LITERAL	??_C@_0BD@LPEJONJO@TEXT_QST_053_FOUND?$AA@		6	0x0
+0x204a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x207b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2093	00e245e0	BRANCH_REVIEW	?TravellingWrongPath@CQR_EscortTraderScript@NScript@@QAE_NXZ		20	0x0
+0x20a2	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x20bb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x20d4	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x20e3	012e18ac	LITERAL	??_C@_0BC@BGCNJDHC@TEXT_QST_053_LOST?$AA@		6	0x0
+0x20ef	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2120	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2127	012e1890	LITERAL	??_C@_0BJ@GLLGMNAB@TEXT_QST_053_LOST_DETACH?$AA@		6	0x0
+0x2133	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2164	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x216d	00e23eb0	OWNER_REVIEW	?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z	?ForceEnableWait@CQR_EscortTraderScript@@QAEXABVCScriptThing@@@Z	20	0x0
+0x2181	00e24210	OWNER_REVIEW	?InFinalRegion@CQR_EscortTraderScript@NScript@@QAE_NXZ	?InFinalRegion@CQR_EscortTraderScript@@QAE_NXZ	20	0x0
+0x2190	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x21a7	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x21bc	012db254	LITERAL	??_C@_0BB@FGGOEJPN@FarmRearEntrance?$AA@		6	0x0
+0x21c8	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x21ec	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x21f3	012e187c	LITERAL	??_C@_0BD@ODLMLKPP@OrchardFarmGoodHSP?$AA@		6	0x0
+0x21ff	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2223	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x222a	012e1868	LITERAL	??_C@_0BD@LFPGMMED@OrchardFarmEvilHSP?$AA@		6	0x0
+0x2236	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x225a	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2272	00cbe512	TREE	?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z		20	0x0
+0x228e	00cbe512	TREE	?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z		20	0x0
+0x22ab	006e7b40	TREE	??0CScriptThing@@QAE@XZ	??0CScriptThing@@QAE@XZ	20	0x0
+0x22b4	006e7b40	TREE	??0CScriptThing@@QAE@XZ	??0CScriptThing@@QAE@XZ	20	0x0
+0x22bb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x22d2	012e1854	LITERAL	??_C@_0BD@CILOMFG@M_ET_BlackGateHero?$AA@		6	0x0
+0x22de	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2303	008ab980	TREE	??4CScriptThing@@QAEAAV0@ABV0@@Z	??4CScriptThing@@QAEAAV0@ABV0@@Z	20	0x0
+0x230f	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x231b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2322	012e183c	LITERAL	??_C@_0BF@FIKEOKHP@M_ET_BlackGateTrader?$AA@		6	0x0
+0x232e	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2353	008ab980	TREE	??4CScriptThing@@QAEAAV0@ABV0@@Z	??4CScriptThing@@QAEAAV0@ABV0@@Z	20	0x0
+0x235f	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x237a	012e1828	LITERAL	??_C@_0BD@PGMLFJLL@M_ET_FrontDoorHero?$AA@		6	0x0
+0x2386	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x23ab	008ab980	TREE	??4CScriptThing@@QAEAAV0@ABV0@@Z	??4CScriptThing@@QAEAAV0@ABV0@@Z	20	0x0
+0x23b7	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x23c3	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x23ca	012e1810	LITERAL	??_C@_0BF@IHPNEJN@M_ET_FrontDoorTrader?$AA@		6	0x0
+0x23d6	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x23fb	008ab980	TREE	??4CScriptThing@@QAEAAV0@ABV0@@Z	??4CScriptThing@@QAEAAV0@ABV0@@Z	20	0x0
+0x2407	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2413	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2455	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x246c	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x249f	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x24b6	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x24e9	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2500	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2519	004ab130	TREE	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ	20	0x0
+0x2528	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2539	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x2546	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x256b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x258e	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x25a2	006e7b60	TREE	??0CScriptGameResourceObjectMovieBase@@QAE@XZ		20	0x0
+0x25a9	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x25b5	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x25dc	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2602	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x2612	0122dedc	LITERAL	__real@00000000		6	0x0
+0x262b	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2641	012e17e8	LITERAL	??_C@_0CG@MENKEKDJ@TEXT_QST_053_THE_BLACK_GATE_IS_C@		6	0x0
+0x2651	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x265a	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x266d	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x267e	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x2689	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x269a	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x26a7	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x26b5	012c5664	LITERAL	??_C@_0M@JKCENONM@OrchardFarm?$AA@		6	0x0
+0x26c1	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x26c8	012c5650	LITERAL	??_C@_0BC@JMKJDBPC@GreatwoodEntrance?$AA@		6	0x0
+0x26d4	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x26fd	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2709	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2722	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x272b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x274a	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2753	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x275c	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2765	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x276e	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2775	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2784	012e18c0	LITERAL	??_C@_0BD@LPEJONJO@TEXT_QST_053_FOUND?$AA@		6	0x0
+0x2790	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x27bd	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x27cc	00e1feb0	TREE	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ		20	0x0
+0x27dd	0125d1c8	LITERAL	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@		6	0x0
+0x27e9	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2806	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2815	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x284c	012e17d0	LITERAL	??_C@_0BG@JKJPKLEC@TEXT_QST_053_REMINDER?$AA@		6	0x0
+0x2858	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2895	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x28b2	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x28e9	012e1974	LITERAL	??_C@_0BE@CJFOOOKE@TEXT_QST_053_FOLLOW?$AA@		6	0x0
+0x28f5	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2922	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2930	00e242d0	OWNER_REVIEW	?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	?ExpressionEnableFollow@CQR_EscortTraderScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	20	0x0
+0x2938	00e1feb0	TREE	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ		20	0x0
+0x293f	0125d1c8	LITERAL	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@		6	0x0
+0x294b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2968	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2977	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x29ae	012e17b8	LITERAL	??_C@_0BF@MBBAOAEM@TEXT_QST_053_WAIT_02?$AA@		6	0x0
+0x29b7	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x29de	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x29e6	00e1feb0	TREE	?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ		20	0x0
+0x29f5	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2a0d	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x2a29	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x2a3d	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x2a43	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x2a72	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x2a89	0126008c	TREE	??_7CScriptGameResourceObjectBase@@6B@		6	0x0
+0x2a8e	0099a430	TREE	??1CBaseObject@@MAE@XZ		20	0x0
+0x2ab2	006e7ab0	TREE	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ		20	0x0
+0x2ac4	0126008c	TREE	??_7CScriptGameResourceObjectBase@@6B@		6	0x0
+0x2ac9	0099a430	TREE	??1CBaseObject@@MAE@XZ		20	0x0
+0x2ad2	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2ad8	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x2aee	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x2b10	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2b1e	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2b37	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2b45	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2b5e	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2b6c	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2b72	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x2b88	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x2bac	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2bca	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2be8	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2c06	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2c24	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2c42	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2c60	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2c71	00cd4470	OWNER_REVIEW	??1CTimer@@QAE@XZ	?Dtor@CTimer@@QAEXXZ	20	0x0
+0x2c8f	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2cad	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2cb9	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2cc8	012db528	LITERAL	??_C@_0BA@NCKJLOMC@OFFarmhouseDoor?$AA@		6	0x0
+0x2cd1	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2cef	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2d00	004ab130	TREE	?IsAlive@CScriptThing@@UBE_NXZ	?IsAlive@CScriptThing@@UBE_NXZ	20	0x0
+0x2d1f	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2d6d	00e24090	BRANCH_REVIEW	?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z		20	0x0
+0x2d82	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2d93	00e24100	BRANCH_REVIEW	?GetSuccessType@CQR_EscortTraderScript@NScript@@QAE?AW4EscortTraderSuccessType@12@ABVCScriptThing@@@Z		20	0x0
+0x2dba	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x2dc7	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x2deb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2e0e	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2e1d	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2e3a	006e7b60	TREE	??0CScriptGameResourceObjectMovieBase@@QAE@XZ		20	0x0
+0x2e41	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x2e4a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2e6b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2e90	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x2ea0	0122dedc	LITERAL	__real@00000000		6	0x0
+0x2ebd	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2edb	012e1798	LITERAL	??_C@_0CA@MKPJJHFJ@TEXT_QST_053_SUCCESS_PERFECT_01?$AA@		6	0x0
+0x2eeb	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x2ef4	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x2f0b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2f18	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x2f23	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2f3f	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2f5c	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x2f77	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x2f87	0122dedc	LITERAL	__real@00000000		6	0x0
+0x2fa4	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x2fbe	012e1778	LITERAL	??_C@_0CA@OBNEMEJK@TEXT_QST_053_SUCCESS_PERFECT_02?$AA@		6	0x0
+0x2fce	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x2fd7	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x2feb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2ffc	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x3007	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3015	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x307b	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x3084	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x3091	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x30bb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x30de	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x30fd	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x310a	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x312d	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3150	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3161	004ab000	TREE	?IsOpenDoor@CScriptThing@@UBE_NXZ	?IsOpenDoor@CScriptThing@@UBE_NXZ	20	0x0
+0x317b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x318c	004ab000	TREE	?IsOpenDoor@CScriptThing@@UBE_NXZ	?IsOpenDoor@CScriptThing@@UBE_NXZ	20	0x0
+0x3197	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x31a6	012e1768	LITERAL	??_C@_0N@MMAOJBOP@M_TraderExit?$AA@		6	0x0
+0x31af	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x31d0	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x31f5	004aa980	TREE	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	20	0x0
+0x31ff	007e72f0	TREE	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z		20	0x0
+0x3212	00cbe2ff	TREE	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z		20	0x0
+0x322b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3242	00cbe2ff	TREE	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z		20	0x0
+0x324d	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3268	00cbe716	TREE	?FadeOutAndKillEntity@@YIXABVCScriptThing@@M_N1@Z		20	0x0
+0x327a	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x329a	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x32a3	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x32ac	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x32b5	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x32be	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x32c7	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x32d0	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x32d9	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x32e2	00cd4470	OWNER_REVIEW	??1CTimer@@QAE@XZ	?Dtor@CTimer@@QAEXXZ	20	0x0
+0x32eb	007e74d0	TREE	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x330f	006e7b60	TREE	??0CScriptGameResourceObjectMovieBase@@QAE@XZ		20	0x0
+0x3316	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x331f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x3340	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x3365	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x3375	0122dedc	LITERAL	__real@00000000		6	0x0
+0x3392	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x33ac	012e1748	LITERAL	??_C@_0BN@DHOHFHMC@TEXT_QST_053_SUCCESS_HIGH_01?$AA@		6	0x0
+0x33bc	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x33c5	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x33db	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x33ec	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x33f7	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3415	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x3425	0122dedc	LITERAL	__real@00000000		6	0x0
+0x3442	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x345c	012e1728	LITERAL	??_C@_0BN@BMMKAEAB@TEXT_QST_053_SUCCESS_HIGH_02?$AA@		6	0x0
+0x346c	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x3475	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x348b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x349c	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x34a7	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x34b5	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x34fa	006e7b60	TREE	??0CScriptGameResourceObjectMovieBase@@QAE@XZ		20	0x0
+0x3501	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x350a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x352b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x3550	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x3560	0122dedc	LITERAL	__real@00000000		6	0x0
+0x3579	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x358f	012e1708	LITERAL	??_C@_0BP@LNDABHHB@TEXT_QST_053_SUCCESS_MEDIUM_01?$AA@		6	0x0
+0x359f	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x35a8	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x35bb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x35cc	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x35d7	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x35f4	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0
+0x360f	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x361f	0122dedc	LITERAL	__real@00000000		6	0x0
+0x3638	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x364e	012e16e8	LITERAL	??_C@_0BP@JGBNEELC@TEXT_QST_053_SUCCESS_MEDIUM_02?$AA@		6	0x0
+0x365e	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x3667	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x367b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x368c	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x3697	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x36a5	0143e90c	TREE	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A		6	0x0
+0x36ec	006e7b60	TREE	??0CScriptGameResourceObjectMovieBase@@QAE@XZ		20	0x0
+0x36f3	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x36fc	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x371d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x3743	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x3753	0122dedc	LITERAL	__real@00000000		6	0x0
+0x376c	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x3782	012e16cc	LITERAL	??_C@_0BM@LLBKLACH@TEXT_QST_053_SUCCESS_LOW_01?$AA@		6	0x0
+0x3792	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x379b	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x37ae	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x37bf	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x37ca	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x37e8	007e7490	TREE	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ		20	0x0
+0x37f8	0122dedc	LITERAL	__real@00000000		6	0x0
+0x3811	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x382b	012e16b0	LITERAL	??_C@_0BM@JADHODOE@TEXT_QST_053_SUCCESS_LOW_02?$AA@		6	0x0
+0x383b	007e7390	TREE	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z		20	0x0
+0x3844	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x385b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x386c	007e7450	TREE	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x3877	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3898	006e7b80	TREE	??1CScriptGameResourceObjectMovieBase@@UAE@XZ		20	0x0

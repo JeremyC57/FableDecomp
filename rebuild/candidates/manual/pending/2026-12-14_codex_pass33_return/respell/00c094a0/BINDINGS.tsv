@@ -1,0 +1,7 @@
+target	old_symbol	new_symbol	role
+00c094a0	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	self
+012b1c98	??_7CSteeringTree@@6B@	??_7CVtable_012b1c98@@6B@	operand
+00c194f0	??0CTreeHeader@@QAE@H@Z	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	operand
+00c0a6d0	??0CSteeringList@@QAE@XZ	??0CLockPair_00c10100@@QAE@XZ	operand
+00c19e40	??0CSteeringHelper68@@QAE@PAUCSoundSystem@@@Z	??0CVtable_012b2f98@@QAE@PAX@Z	operand
+00c165a0	??0CSteeringHelper6C@@QAE@PAUCSoundSystem@@@Z	??0CVtable012b2ab0@@QAE@PAX@Z	operand

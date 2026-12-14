@@ -1,0 +1,30 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x4	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0
+0x11	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0
+0x39	0099f830	TREE	?GFIntToCharString@@YI?AVCCharString@@J@Z		20	0x0
+0x55	0099e9b0	TREE	?UnassignString@CCharString@@IAEXXZ	?UnassignString@CCharString@@IAEXXZ	20	0x0
+0x79	0099f830	TREE	?GFIntToCharString@@YI?AVCCharString@@J@Z		20	0x0
+0x83	0099f0a0	TREE	??YCCharString@@QAEABV0@ABV0@@Z	??YCCharString@@QAEABV0@ABV0@@Z	20	0x0
+0x8c	0099e9b0	TREE	?UnassignString@CCharString@@IAEXXZ	?UnassignString@CCharString@@IAEXXZ	20	0x0
+0x91	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0
+0x97	012397cc	LITERAL	??_C@_02KEGNLNML@?0?5?$AA@		6	0x0
+0xa0	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0
+0xa5	0099f100	TREE	??YCCharString@@QAEABV0@PBD@Z	??YCCharString@@QAEABV0@PBD@Z	20	0x0
+0xc2	0099f830	TREE	?GFIntToCharString@@YI?AVCCharString@@J@Z		20	0x0
+0xcc	0099f0a0	TREE	??YCCharString@@QAEABV0@ABV0@@Z	??YCCharString@@QAEABV0@ABV0@@Z	20	0x0
+0xd5	0099e9b0	TREE	?UnassignString@CCharString@@IAEXXZ	?UnassignString@CCharString@@IAEXXZ	20	0x0
+0xda	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0
+0xe0	0129ab1c	LITERAL	??_C@_05OMGAMCPJ@?5and?5?$AA@		6	0x0
+0xe9	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0
+0xee	0099f100	TREE	??YCCharString@@QAEABV0@PBD@Z	??YCCharString@@QAEABV0@PBD@Z	20	0x0
+0x105	0099f830	TREE	?GFIntToCharString@@YI?AVCCharString@@J@Z		20	0x0
+0x10f	0099f0a0	TREE	??YCCharString@@QAEABV0@ABV0@@Z	??YCCharString@@QAEABV0@ABV0@@Z	20	0x0
+0x118	0099e9b0	TREE	?UnassignString@CCharString@@IAEXXZ	?UnassignString@CCharString@@IAEXXZ	20	0x0
+0x122	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0
+0x12e	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0
+0x13b	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0
+0x149	0099e9b0	TREE	?UnassignString@CCharString@@IAEXXZ	?UnassignString@CCharString@@IAEXXZ	20	0x0
+0x16f	00bfeb1c	TREE	??_V@YAXPAX@Z		20	0x0
+0x191	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x199	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0
+0x1a0	013bd800	TREE	?NoStrings@CCharString@@1JA		6	0x0

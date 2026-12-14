@@ -1,0 +1,17 @@
+link	address	file	length	fields	name
+eax0	00c64420	00c64420.obj	426	6	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z
+eax0	00c645d0	00c67ae0.obj	96	2	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z
+eax0	00c64630	00c64630.obj	169	3	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z
+eax0	00c646e0	00c646e0.obj	169	3	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z
+eax0	00c67ae0	00c67ae0.obj	288	13	?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z
+eax0	00c683c0	00c683c0.obj	328	15	?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z
+eax0	00c60410	00c60410.obj	55	1	?DeleteChangesList@CEAXListener@@QAEXXZ
+eax0	00c67f60	00c67f60.obj	1112	27	?CommitEAX3@CEAXListener@@AAEHXZ
+eax1	00c64420	00c64420.obj	426	6	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z
+eax1	00c645d0	00c67ae0.obj	96	2	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z
+eax1	00c64630	00c64630.obj	169	3	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z
+eax1	00c646e0	00c646e0.obj	169	3	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z
+eax1	00c67ae0	00c67ae0.obj	288	13	?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z
+eax1	00c683c0	00c683c0.obj	328	15	?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z
+eax1	00c60410	00c60410.obj	55	1	?DeleteChangesList@CEAXListener@@QAEXXZ
+eax1	00c67f60	00c67f60.obj	1112	27	?CommitEAX3@CEAXListener@@AAEHXZ

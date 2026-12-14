@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c24640	_Compare@8	?IsKeyEqual@CVtable_012b3ac8@@UBEHPBX0@Z	self

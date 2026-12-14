@@ -1,0 +1,10 @@
+action	caller	target	old_symbol	new_symbol
+operand	00a64e70	00a64740	?InsertFixup@CMemoryAllocatorVariableSize@@QAEXPAUCMemoryArea@@@Z	?InsertFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+operand	00a64ef0	00a64910		?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z
+operand	00a65060	00a64ef0		?RemoveFromTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+self	00a64680	00a64680		?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+self	00a646e0	00a646e0	?RotateLeft@CMemoryAllocatorVariableSize@@QAEXPAUSVarChunk_00a646e0@@@Z	?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+self	00a64740	00a64740	?InsertFixup@CMemoryAllocatorVariableSize@@QAEXPAUCMemoryArea@@@Z	?InsertFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+self	00a64910	00a64910		?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z
+self	00a64e70	00a64e70	?InsertIntoTree@CMemoryAllocatorVariableSize@@QAEXPAUCMemoryArea@@0@Z	?InsertIntoTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@0@Z
+self	00a64ef0	00a64ef0		?RemoveFromTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z

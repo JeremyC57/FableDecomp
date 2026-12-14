@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00436a80	?Vector_EraseAndMove@@YIPAXPAUVector_EraseAndMove_Overlay@@PAX11@Z	?erase@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@PAPAV34@0@Z

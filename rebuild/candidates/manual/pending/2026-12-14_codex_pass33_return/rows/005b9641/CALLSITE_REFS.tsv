@@ -1,0 +1,166 @@
+build	offset	target	kind	addend	basis	symbol	selected
+fixture	0x30	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	005b9641_test.obj
+fixture	0x48	0040f020	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	005b9641.obj
+fixture	0x60	004c2dd0	20	0x0	TREE	??0C3DAnimationBlendState@@QAE@XZ	005b9641_test.obj
+fixture	0x75	0070b460	20	0x0	TREE	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	005b9641_test.obj
+fixture	0x7c	0070e650	20	0x0	TREE	?GetInterpolatedMeshAnim@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@M@Z	005b9641_test.obj
+fixture	0x85	01230018	6	0x0	LITERAL	??_C@_0BD@HLIOEIDB@UI_MISC_THINGS_DEF?$AA@	005b9641.obj
+fixture	0x90	0099ebf0	20	0x0	TREE	??0CCharString@@QAE@PBDJ@Z	005b9641_test.obj
+fixture	0x9b	0044c6b0	20	0x0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	005b9641_test.obj
+fixture	0xa2	009ad390	20	0x0	TREE	?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z	005b9641_test.obj
+fixture	0xac	0099eae0	20	0x0	TREE	??1CCharString@@QAE@XZ	005b9641_test.obj
+fixture	0xb6	0044c6b0	20	0x0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	005b9641_test.obj
+fixture	0xbd	0042b312	20	0x0	TREE	??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z	005b9641.obj
+fixture	0xdc	0052e580	20	0x0	TREE	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	005b9641.obj
+fixture	0xe5	0041e5f2	20	0x0	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	005b9641_test.obj
+fixture	0xec	0041cf47	20	0x0	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	005b9641_test.obj
+fixture	0x104	0041e5f2	20	0x0	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	005b9641_test.obj
+fixture	0x10b	0041cf47	20	0x0	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	005b9641_test.obj
+fixture	0x119	0041e5f2	20	0x0	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	005b9641_test.obj
+fixture	0x120	0041cf47	20	0x0	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	005b9641_test.obj
+fixture	0x1e6	0122dee0	6	0x0	LITERAL	__real@bf800000	005b9641.obj
+fixture	0x1fe	00487050	20	0x0	TREE	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	005b9641_test.obj
+fixture	0x20b	005508d0	20	0x0	TREE	??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z	005b9641_test.obj
+fixture	0x22a	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	005b9641_test.obj
+fixture	0x243	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	005b9641.obj
+fixture	0x26f	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	005b9641_test.obj
+fixture	0x288	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	005b9641.obj
+fixture	0x2a4	00786870	20	0x0	selected clothing owner	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	005b9641_test.obj
+fixture	0x2ad	005ba124	20	0x0	selected clothing owner	??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z	005b9641.obj
+fixture	0x2b9	00a3c350	20	0x0	selected clothing owner	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	005b9641_test.obj
+fixture	0x2c1	005ba0cc	20	0x0	selected clothing owner	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	005b9641.obj
+fixture	0x2c9	005ba0f8	20	0x0	selected clothing owner	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	005b9641.obj
+fixture	0x2d1	004ad460	20	0x0	TREE	??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	005b9641.obj
+fixture	0x2e5	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	005b9641_test.obj
+fixture	0x2fe	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	005b9641.obj
+fixture	0x31d	00706860	20	0x0	TREE	?GetHiddenMaterialNames@CTCHeroAttachableAppearanceModifiers@@QBE_NAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	005b9641_test.obj
+fixture	0x32d	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	005b9641_test.obj
+fixture	0x346	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	005b9641.obj
+fixture	0x388	00707b10	20	0x0	selected clothing owner	?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@@Z	005b9641_test.obj
+fixture	0x3a9	005ba765	20	0x0	selected clothing owner	??$find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@@Z	005b9641.obj
+fixture	0x3ba	005ba778	20	0x0	selected clothing owner	??$find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@@Z	005b9641.obj
+fixture	0x3c7	004292c0	20	0x0	TREE	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	005b9641.obj
+fixture	0x3d5	005bbaf9	20	0x0	selected clothing owner	?erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@@Z	005b9641_test.obj
+fixture	0x3dd	004292c0	20	0x0	TREE	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	005b9641.obj
+fixture	0x449	005bc1b0	20	0x0	selected clothing owner	??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	005b9641.obj
+fixture	0x46e	005bbfd6	20	0x0	selected clothing owner	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	005b9641_test.obj
+fixture	0x486	005bc216	20	0x0	TREE	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	005b9641_test.obj
+fixture	0x509	005bc1b0	20	0x0	selected clothing owner	??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	005b9641.obj
+fixture	0x52b	005bbfd6	20	0x0	selected clothing owner	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	005b9641_test.obj
+fixture	0x540	005bc216	20	0x0	TREE	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	005b9641_test.obj
+fixture	0x566	005bc2d7	20	0x0	selected clothing owner	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ	005b9641.obj
+fixture	0x574	00bfea14	20	0x0	TREE	_free	LIBC:free.obj
+fixture	0x57d	004ac8f0	20	0x0	TREE	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	005b9641.obj
+fixture	0x585	005bc0d3	20	0x0	TREE	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ	005b9641.obj
+fixture	0x58d	0099a2e0	20	0x0	TREE	??1CBaseClass@@UAE@XZ	005b9641_test.obj
+fixture	0x5a1	004c2df0	20	0x0	TREE	??1C3DAnimationBlendState@@UAE@XZ	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x30	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0.obj
+clothing-shared-ctors/transitive63/public/native0	0x48	0040f020	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0.obj
+clothing-shared-ctors/transitive63/public/native0	0x60	004c2dd0	20	0x0	TREE	??0C3DAnimationBlendState@@QAE@XZ	004c2dd0.obj
+clothing-shared-ctors/transitive63/public/native0	0x75	0070b460	20	0x0	TREE	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	0070b460.obj
+clothing-shared-ctors/transitive63/public/native0	0x7c	0070e650	20	0x0	TREE	?GetInterpolatedMeshAnim@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@M@Z	0070e650.obj
+clothing-shared-ctors/transitive63/public/native0	0x85	01230018	6	0x0	LITERAL	??_C@_0BD@HLIOEIDB@UI_MISC_THINGS_DEF?$AA@	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x90	0099ebf0	20	0x0	TREE	??0CCharString@@QAE@PBDJ@Z	0099ebf0.obj
+clothing-shared-ctors/transitive63/public/native0	0x9b	0044c6b0	20	0x0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0.obj
+clothing-shared-ctors/transitive63/public/native0	0xa2	009ad390	20	0x0	TREE	?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z	009ad390.obj
+clothing-shared-ctors/transitive63/public/native0	0xac	0099eae0	20	0x0	TREE	??1CCharString@@QAE@XZ	0099e9b0.obj
+clothing-shared-ctors/transitive63/public/native0	0xb6	0044c6b0	20	0x0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0.obj
+clothing-shared-ctors/transitive63/public/native0	0xbd	0042b312	20	0x0	TREE	??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0xdc	0052e580	20	0x0	TREE	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0xe5	0041e5f2	20	0x0	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2.obj
+clothing-shared-ctors/transitive63/public/native0	0xec	0041cf47	20	0x0	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47.obj
+clothing-shared-ctors/transitive63/public/native0	0x104	0041e5f2	20	0x0	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2.obj
+clothing-shared-ctors/transitive63/public/native0	0x10b	0041cf47	20	0x0	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47.obj
+clothing-shared-ctors/transitive63/public/native0	0x119	0041e5f2	20	0x0	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2.obj
+clothing-shared-ctors/transitive63/public/native0	0x120	0041cf47	20	0x0	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47.obj
+clothing-shared-ctors/transitive63/public/native0	0x1e6	0122dee0	6	0x0	LITERAL	__real@bf800000	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x1fe	00487050	20	0x0	TREE	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	00487050.obj
+clothing-shared-ctors/transitive63/public/native0	0x20b	005508d0	20	0x0	TREE	??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z	005508d0.obj
+clothing-shared-ctors/transitive63/public/native0	0x22a	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0.obj
+clothing-shared-ctors/transitive63/public/native0	0x243	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0.obj
+clothing-shared-ctors/transitive63/public/native0	0x26f	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0.obj
+clothing-shared-ctors/transitive63/public/native0	0x288	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0.obj
+clothing-shared-ctors/transitive63/public/native0	0x2a4	00786870	20	0x0	selected clothing owner	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	00786870.obj
+clothing-shared-ctors/transitive63/public/native0	0x2ad	005ba124	20	0x0	selected clothing owner	??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z	005ba124.obj
+clothing-shared-ctors/transitive63/public/native0	0x2b9	00a3c350	20	0x0	selected clothing owner	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	00a3c350.obj
+clothing-shared-ctors/transitive63/public/native0	0x2c1	005ba0cc	20	0x0	selected clothing owner	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x2c9	005ba0f8	20	0x0	selected clothing owner	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x2d1	004ad460	20	0x0	TREE	??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x2e5	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0.obj
+clothing-shared-ctors/transitive63/public/native0	0x2fe	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0.obj
+clothing-shared-ctors/transitive63/public/native0	0x31d	00706860	20	0x0	TREE	?GetHiddenMaterialNames@CTCHeroAttachableAppearanceModifiers@@QBE_NAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	00706860.obj
+clothing-shared-ctors/transitive63/public/native0	0x32d	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0.obj
+clothing-shared-ctors/transitive63/public/native0	0x346	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0.obj
+clothing-shared-ctors/transitive63/public/native0	0x388	00707b10	20	0x0	selected clothing owner	?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@@Z	00707b10.obj
+clothing-shared-ctors/transitive63/public/native0	0x3a9	005ba765	20	0x0	selected clothing owner	??$find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@@Z	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x3ba	005ba778	20	0x0	selected clothing owner	??$find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@@Z	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x3c7	004292c0	20	0x0	TREE	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x3d5	005bbaf9	20	0x0	selected clothing owner	?erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@@Z	005bbaf9.obj
+clothing-shared-ctors/transitive63/public/native0	0x3dd	004292c0	20	0x0	TREE	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x449	005bc1b0	20	0x0	selected clothing owner	??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x46e	005bbfd6	20	0x0	selected clothing owner	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	005bbfd6.obj
+clothing-shared-ctors/transitive63/public/native0	0x486	005bc216	20	0x0	TREE	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	005bc216.obj
+clothing-shared-ctors/transitive63/public/native0	0x509	005bc1b0	20	0x0	selected clothing owner	??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x52b	005bbfd6	20	0x0	selected clothing owner	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	005bbfd6.obj
+clothing-shared-ctors/transitive63/public/native0	0x540	005bc216	20	0x0	TREE	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	005bc216.obj
+clothing-shared-ctors/transitive63/public/native0	0x566	005bc2d7	20	0x0	selected clothing owner	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ	005bc2d7.obj
+clothing-shared-ctors/transitive63/public/native0	0x574	00bfea14	20	0x0	TREE	_free	LIBC:free.obj
+clothing-shared-ctors/transitive63/public/native0	0x57d	004ac8f0	20	0x0	TREE	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x585	005bc0d3	20	0x0	TREE	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ	005b9641.obj
+clothing-shared-ctors/transitive63/public/native0	0x58d	0099a2e0	20	0x0	TREE	??1CBaseClass@@UAE@XZ	0099a2e0.obj
+clothing-shared-ctors/transitive63/public/native0	0x5a1	004c2df0	20	0x0	TREE	??1C3DAnimationBlendState@@UAE@XZ	005b9641.obj
+clothing-shared-ctors/transitive63/public/native1	0x30	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x48	0040f020	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020.obj
+clothing-shared-ctors/transitive63/public/native1	0x60	004c2dd0	20	0x0	TREE	??0C3DAnimationBlendState@@QAE@XZ	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x75	0070b460	20	0x0	TREE	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	0070b460.obj
+clothing-shared-ctors/transitive63/public/native1	0x7c	0070e650	20	0x0	TREE	?GetInterpolatedMeshAnim@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@M@Z	0070e650.obj
+clothing-shared-ctors/transitive63/public/native1	0x85	01230018	6	0x0	LITERAL	??_C@_0BD@HLIOEIDB@UI_MISC_THINGS_DEF?$AA@	0041d8e7.obj
+clothing-shared-ctors/transitive63/public/native1	0x90	0099ebf0	20	0x0	TREE	??0CCharString@@QAE@PBDJ@Z	0099ebf0.obj
+clothing-shared-ctors/transitive63/public/native1	0x9b	0044c6b0	20	0x0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0.obj
+clothing-shared-ctors/transitive63/public/native1	0xa2	009ad390	20	0x0	TREE	?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z	009ad390.obj
+clothing-shared-ctors/transitive63/public/native1	0xac	0099eae0	20	0x0	TREE	??1CCharString@@QAE@XZ	0099eae0.obj
+clothing-shared-ctors/transitive63/public/native1	0xb6	0044c6b0	20	0x0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0.obj
+clothing-shared-ctors/transitive63/public/native1	0xbd	0042b312	20	0x0	TREE	??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z	0041d8e7.obj
+clothing-shared-ctors/transitive63/public/native1	0xdc	0052e580	20	0x0	TREE	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	0052e580.obj
+clothing-shared-ctors/transitive63/public/native1	0xe5	0041e5f2	20	0x0	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2.obj
+clothing-shared-ctors/transitive63/public/native1	0xec	0041cf47	20	0x0	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47.obj
+clothing-shared-ctors/transitive63/public/native1	0x104	0041e5f2	20	0x0	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2.obj
+clothing-shared-ctors/transitive63/public/native1	0x10b	0041cf47	20	0x0	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47.obj
+clothing-shared-ctors/transitive63/public/native1	0x119	0041e5f2	20	0x0	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2.obj
+clothing-shared-ctors/transitive63/public/native1	0x120	0041cf47	20	0x0	TREE	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47.obj
+clothing-shared-ctors/transitive63/public/native1	0x1e6	0122dee0	6	0x0	LITERAL	__real@bf800000	005b9641_test.obj
+clothing-shared-ctors/transitive63/public/native1	0x1fe	00487050	20	0x0	TREE	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	00487050.obj
+clothing-shared-ctors/transitive63/public/native1	0x20b	005508d0	20	0x0	TREE	??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z	005508d0.obj
+clothing-shared-ctors/transitive63/public/native1	0x22a	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x243	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x26f	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x288	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x2a4	00786870	20	0x0	selected clothing owner	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	00786870.obj
+clothing-shared-ctors/transitive63/public/native1	0x2ad	005ba124	20	0x0	selected clothing owner	??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x2b9	00a3c350	20	0x0	selected clothing owner	?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	00a3c350.obj
+clothing-shared-ctors/transitive63/public/native1	0x2c1	005ba0cc	20	0x0	selected clothing owner	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x2c9	005ba0f8	20	0x0	selected clothing owner	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x2d1	004ad460	20	0x0	TREE	??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	004ac8f0.obj
+clothing-shared-ctors/transitive63/public/native1	0x2e5	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x2fe	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x31d	00706860	20	0x0	TREE	?GetHiddenMaterialNames@CTCHeroAttachableAppearanceModifiers@@QBE_NAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	00706860.obj
+clothing-shared-ctors/transitive63/public/native1	0x32d	00410de0	20	0x0	TREE	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x346	004365b0	20	0x0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0070e2a0.obj
+clothing-shared-ctors/transitive63/public/native1	0x388	00707b10	20	0x0	selected clothing owner	?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@@Z	00707b10.obj
+clothing-shared-ctors/transitive63/public/native1	0x3a9	005ba765	20	0x0	selected clothing owner	??$find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@@Z	005ba765.obj
+clothing-shared-ctors/transitive63/public/native1	0x3ba	005ba778	20	0x0	selected clothing owner	??$find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@@Z	005ba778.obj
+clothing-shared-ctors/transitive63/public/native1	0x3c7	004292c0	20	0x0	TREE	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	0041ded2.obj
+clothing-shared-ctors/transitive63/public/native1	0x3d5	005bbaf9	20	0x0	selected clothing owner	?erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@@Z	005bbaf9.obj
+clothing-shared-ctors/transitive63/public/native1	0x3dd	004292c0	20	0x0	TREE	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	0041ded2.obj
+clothing-shared-ctors/transitive63/public/native1	0x449	005bc1b0	20	0x0	selected clothing owner	??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	005bc1b0.obj
+clothing-shared-ctors/transitive63/public/native1	0x46e	005bbfd6	20	0x0	selected clothing owner	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	005bbfd6.obj
+clothing-shared-ctors/transitive63/public/native1	0x486	005bc216	20	0x0	TREE	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	005bc216.obj
+clothing-shared-ctors/transitive63/public/native1	0x509	005bc1b0	20	0x0	selected clothing owner	??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	005bc1b0.obj
+clothing-shared-ctors/transitive63/public/native1	0x52b	005bbfd6	20	0x0	selected clothing owner	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	005bbfd6.obj
+clothing-shared-ctors/transitive63/public/native1	0x540	005bc216	20	0x0	TREE	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	005bc216.obj
+clothing-shared-ctors/transitive63/public/native1	0x566	005bc2d7	20	0x0	selected clothing owner	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ	005b9641.obj
+clothing-shared-ctors/transitive63/public/native1	0x574	00bfea14	20	0x0	TREE	_free	LIBC:free.obj
+clothing-shared-ctors/transitive63/public/native1	0x57d	004ac8f0	20	0x0	TREE	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	005bc1b0.obj
+clothing-shared-ctors/transitive63/public/native1	0x585	005bc0d3	20	0x0	TREE	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ	00707b10.obj
+clothing-shared-ctors/transitive63/public/native1	0x58d	0099a2e0	20	0x0	TREE	??1CBaseClass@@UAE@XZ	0099a2e0.obj
+clothing-shared-ctors/transitive63/public/native1	0x5a1	004c2df0	20	0x0	TREE	??1C3DAnimationBlendState@@UAE@XZ	0070e2a0.obj

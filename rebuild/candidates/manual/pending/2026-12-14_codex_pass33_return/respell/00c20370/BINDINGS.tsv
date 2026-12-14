@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CTCScriptedControl_IsActive@@YIHPAVCTCScriptedControl@@0@Z	??8@YIHABUCSoundPosition@@0@Z	00c20370	00c20370
+RESPELL	?CTCScriptedControl_Compare@@YI_NPAVCTCScriptedControl@@0@Z	??8C3DVector@@QBIHABV0@@Z	00c256f0	00c20370

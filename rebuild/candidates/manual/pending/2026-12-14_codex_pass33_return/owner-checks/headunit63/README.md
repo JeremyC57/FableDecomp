@@ -1,0 +1,17 @@
+# Conditional head-look unit
+
+**Gate 5 remains open for an isolated 00752b00.** The local Option S registration passes s_unit_check.py with both explicit DEFs, no failures and nothing unchecked. Keep it separate from the standalone submission.
+
+## Selection
+
+Use the proposed new 00/75/CTCLook_SetHeadLooking_00752b00.cpp as the single production source, together with the thin replacement at the existing 00751fc0 path in CATALOG.tsv. Keep only one object in a program. Each catalog link here exercises a separate compilation of the same unit. Supersede the old 00751fc0 source only when both checked methods and the private spelling transfer together. Omit the standalone 00751fc0 respell object in that arrangement. duplicate-link.log shows LNK2005 and LNK1169 with it present.
+
+The original tracker hold recorded a public long IsWithinYZHeadRange and an additional strong definition. Both donors support private bool with one float argument. Their symbols, frame evidence and the 007530d0 +0x88 incoming field are recorded under rows/00752b00/compatibility/sibling-check63. Both ordinary functions have fInlSpec clear in FableWin stream 158. EDIT_SCOPE.tsv adds the main self and its +0xe0 call witness and corrects the helper self. There is no incoming alias at 007530d0. The two bodies exactly match their previous independently graded sections. No headers changed. Use the existing shared CTCLook overlay.
+
+## Tests and controls
+
+The primary grades as 757 bytes with 27 fields and the range method as 58 with two. GATES.tsv records the named checks. TARGETS.tsv includes every field. Each member has four EQ peers and nine unreachable NOADDR emissions. Neither emits a vftable. The official checker reports a single unit with both explicit definitions, source-ordered by address. Each catalog driver passes 2,025 range and 23,040 caller cases with the respective production object. The direct driver exercises both members, preserving each test marker. The two native orders add 007530d0 and the four angle and movement bodies. They pass 184,320 position updates and 2,025 range checks each. The driver supplies angle lookup, eye motion, lower head settings and animation constants. Literal and DELTA_NOTIONAL_ZERO values are verified. LINKS.tsv, REPLAY.tsv, LIVE_FIELDS.tsv and LITERALS.tsv cover 18 bodies and 174 fields. Input lists include paths and hashes. The only link warning is LNK4078 for mixed .rdata attributes.
+
+CONTROLS.tsv compares raw section bytes with raw addends, with separate columns for relocation equality and helper selection. Declaration-only gives 734 bytes and two direct calls. The selectable control retains an exact helper but produces a 758-byte caller. Extracting the eye limit and writing the second bound explicitly restores one +0xe0 call and 27 fields but yields 769 bytes. The compiler must keep EDX across the +0xdf call on four paths, as FIRST_TOUCH.tsv shows. No independent variant verified.
+
+Run navagent33/navheadunit.py then invoke negative(ha) from that module for the diagnostic. Run navheadstage.py 00752b00, navheadcontrols.py and navheadlive.py with PYTHONPATH=.:navagent33 and ../venv/bin/python. The first, third and fourth scripts also process the deed unit. Run allreverse() from navheadunit before navheadlive for its supplemental reverse image. Compiler settings are VC7.1 RTM /O2 /Oy /W3 /D_USE_ANSI_CPP and /Od /W3 /D_USE_ANSI_CPP on drivers. Link with /opt:ref /opt:noicf /incremental:no.

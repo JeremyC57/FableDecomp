@@ -1,0 +1,306 @@
+symbol	target	comparison	bytes	fields	different
+??8CCharString@@QBE_NPBD@Z	00419ee0	REBOUND	39	2	0
+??0C2DCoordI@@QAE@JJ@Z		NO_OWNER			
+?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z	004fab10	REBOUND	41	0	0
+?GetHeight@C2DBoxI@@QBEJXZ		NO_OWNER			
+?GetWidth@C2DBoxI@@QBEJXZ		NO_OWNER			
+??0C2DBoxI@@QAE@ABV0@@Z		NO_OWNER			
+?ClipTo@C2DBoxI@@QAEXABV1@@Z	0049c810	REBOUND	92	0	0
+??2@YAPAXIPAX@Z	00405c10	REBOUND	5	0	0
+??0__true_type@std@@QAE@XZ		NO_OWNER			
+??0__false_type@std@@QAE@XZ		NO_OWNER			
+??0forward_iterator_tag@std@@QAE@XZ		NO_OWNER			
+??0bidirectional_iterator_tag@std@@QAE@XZ		NO_OWNER			
+?__copy_trivial@std@@YIPAXPBX0PAX@Z	00405ba0	REBOUND	30	1	0
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	0041c780	REBOUND	11	0	0
+?_M_incr@_List_iterator_base@std@@QAEXXZ	0041c7a0	REBOUND	7	0	0
+??9_List_iterator_base@std@@QBE_NABU01@@Z	0041c7c0	REBOUND	22	0	0
+?__stl_throw_out_of_range@std@@YAXPBD@Z		NO_OWNER			
+??0C2DVector@@QAE@ABV0@@Z		NO_OWNER			
+??0C3DVector@@QAE@XZ		NO_OWNER			
+?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ		NO_OWNER			
+??0C2DVector@@QAE@ABVC3DVector@@@Z		NO_OWNER			
+?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	00405f40	REBOUND	37	2	0
+?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	004347d0	REBOUND	37	2	0
+?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	00c46ed0	REBOUND	37	2	0
+??$__copy@PBVC2DLineF@@PAV1@H@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z		NO_OWNER			
+??0CNavigationPosition@@QAE@ABVC2DVector@@J@Z		NO_OWNER			
+??0CNavigationTransitionPoint@@QAE@ABVC2DVector@@JJ@Z		NO_OWNER			
+?PeekThingSearchTools@CWorld@@QBEABVCThingSearchTools@@XZ		NO_OWNER			
+?GetUniqueID@CThing@@QBE_KXZ		NO_OWNER			
+?IsAlive@CThing@@QBE_NXZ		NO_OWNER			
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ		NO_OWNER			
+?GetTypeFlags@CThing@@QBEKXZ		NO_OWNER			
+?GetTCGraphicAppearance@CThing@@QBEPBVCTCGraphicAppearance@NGraphicAppearance@@XZ		NO_OWNER			
+?StatGetTypeFlags@CThingPhysical@@SIKXZ		NO_OWNER			
+?HasPhysicsMeshObject@CTCPhysicsBase@@QBE_NXZ		NO_OWNER			
+??0CThingFilter_OverlappingArea@@QAE@ABVC2DBoxI@@@Z		NO_OWNER			
+?GFFloatToLongCeil@@YIJM@Z	004fa9a0	REBOUND	58	0	0
+??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z	0050ef30	REBOUND	242	7	0
+??RCThingFilter_HasNavigationInformation@@QBE_NABVCThingPhysical@@@Z	0050eef0	REBOUND	52	0	0
+??0CThingFilter_IsInQuestOrNullQuest@@QAE@ABVCCharString@@@Z		NO_OWNER			
+?GFGetMapThingUIDFromThingUID@@YI_K_K@Z		NO_OWNER			
+??1CThingFilter_IsInQuestOrNullQuest@@QAE@XZ		NO_OWNER			
+??0CRightHandedSet@@QAE@XZ		NO_OWNER			
+?GetLength@?$CBasicString@D@@QBEKXZ		NO_OWNER			
+??8?$CBasicString@D@@QBE_NABV0@@Z	004a93c0	REBOUND	34	1	0
+?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ		NO_OWNER			
+?end@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ		NO_OWNER			
+?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ		NO_OWNER			
+??A?$vector@EV?$allocator@E@std@@@std@@QAEAAEI@Z		NO_OWNER			
+?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z		NO_OWNER			
+?begin@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAVC2DLineF@@XZ		NO_OWNER			
+?end@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAVC2DLineF@@XZ		NO_OWNER			
+??0?$allocator@VC2DLineF@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@VC2DLineF@@@std@@QAE@XZ		NO_OWNER			
+?size@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QBEIXZ		NO_OWNER			
+??A?$CArray@VCMapInfo@@@@QBEABVCMapInfo@@I@Z		NO_OWNER			
+?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ		NO_OWNER			
+?end@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ		NO_OWNER			
+??0?$allocator@VCCharString@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@VCCharString@@@std@@QAE@XZ		NO_OWNER			
+??0?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@std@@QAE@ABU01@@Z		NO_OWNER			
+??D?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@QBEABVC2DLineF@@XZ		NO_OWNER			
+??E?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@QAEAAU01@XZ		NO_OWNER			
+??0?$allocator@PBVCThingPhysical@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@PBVCThingPhysical@@@std@@QAE@XZ		NO_OWNER			
+??0?$_List_iterator@PBVCThingPhysical@@U?$_Const_traits@PBVCThingPhysical@@@std@@@std@@QAE@ABU?$_List_iterator@PBVCThingPhysical@@U?$_Nonconst_traits@PBVCThingPhysical@@@std@@@1@@Z		NO_OWNER			
+??D?$_List_iterator@PBVCThingPhysical@@U?$_Const_traits@PBVCThingPhysical@@@std@@@std@@QBEABQBVCThingPhysical@@XZ		NO_OWNER			
+??E?$_List_iterator@PBVCThingPhysical@@U?$_Const_traits@PBVCThingPhysical@@@std@@@std@@QAEAAU01@XZ		NO_OWNER			
+??0?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@QAE@XZ		NO_OWNER			
+?begin@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@XZ		NO_OWNER			
+?end@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@XZ		NO_OWNER			
+??0?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+??0?$_List_iterator@PBVCThingPhysical@@U?$_Nonconst_traits@PBVCThingPhysical@@@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+??0C2DLineF@@QAE@ABV0@@Z		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAVC2DLineF@@V1@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAE@XZ		NO_OWNER			
+?allocate@?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAEPAU?$_List_node@VC2DLineF@@@2@IPBX@Z		NO_OWNER			
+?deallocate@?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAEXPAU?$_List_node@VC2DLineF@@@2@I@Z		NO_OWNER			
+?deallocate@?$allocator@VC2DLineF@@@std@@QAEXPAVC2DLineF@@I@Z		NO_OWNER			
+?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z		NO_OWNER			
+??1?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ		NO_OWNER			
+?deallocate@?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAEXPAU?$_List_node@VCStringParserCommentBoundaries@@@2@I@Z		NO_OWNER			
+??0?$allocator@U?$_List_node@PBVCThingPhysical@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@U?$_List_node@PBVCThingPhysical@@@std@@@std@@QAE@XZ		NO_OWNER			
+?allocate@?$allocator@U?$_List_node@PBVCThingPhysical@@@std@@@std@@QAEPAU?$_List_node@PBVCThingPhysical@@@2@IPBX@Z		NO_OWNER			
+?deallocate@?$allocator@U?$_List_node@PBVCThingPhysical@@@std@@@std@@QAEXPAU?$_List_node@PBVCThingPhysical@@@2@I@Z		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@V12@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAE@ABV01@@Z		NO_OWNER			
+??0?$allocator@VC2DLineF@@@std@@QAE@ABV01@@Z		NO_OWNER			
+?deallocate@?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@QAEXPAVCSwitchableBlockage@CNavigationAreaUpdate@@I@Z		NO_OWNER			
+??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z		NO_OWNER			
+?_S_whichword@?$_Base_bitset@$08@std@@SIII@Z		NO_OWNER			
+?_S_whichbit@?$_Base_bitset@$08@std@@SIII@Z		NO_OWNER			
+??0?$allocator@U?$_List_node@PBVCThingPhysical@@@std@@@std@@QAE@ABV01@@Z		NO_OWNER			
+??0?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@QAE@ABV01@@Z		NO_OWNER			
+??0CNavigationTransitionPoint@@QAE@ABV0@@Z		NO_OWNER			
+??0CNavigationPosition@@QAE@ABV0@@Z		NO_OWNER			
+?size@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QBEIXZ		NO_OWNER			
+?_M_set@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@IAEXPAVCSwitchableBlockage@CNavigationAreaUpdate@@00@Z		NO_OWNER			
+?allocate@?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@QAEPAVCSwitchableBlockage@CNavigationAreaUpdate@@IPBX@Z		NO_OWNER			
+?size@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QBEIXZ		NO_OWNER			
+?_M_set@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@IAEXPAVCNavigationTransitionPoint@@00@Z		NO_OWNER			
+?allocate@?$allocator@VCNavigationTransitionPoint@@@std@@QAEPAVCNavigationTransitionPoint@@IPBX@Z		NO_OWNER			
+?size@?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@QBEIXZ		NO_OWNER			
+?_M_set@?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@IAEXPAVCNavigationPosition@@00@Z		NO_OWNER			
+?allocate@?$allocator@VCNavigationPosition@@@std@@QAEPAVCNavigationPosition@@IPBX@Z		NO_OWNER			
+??0?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@QAE@ABVCThingFilter_OverlappingArea@@ABVCThingFilter_HasNavigationInformation@@ABVCThingFilter_IsInQuestOrNullQuest@@@Z		NO_OWNER			
+??0?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@AAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@1@@Z		NO_OWNER			
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ	00986b20	REBOUND	6	0	0
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ	00986b30	REBOUND	9	0	0
+?_Ret@?$_BothPtrType@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@SI?AU__false_type@2@XZ		NO_OWNER			
+?get_allocator@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBE?AV?$allocator@VC2DLineF@@@2@XZ		NO_OWNER			
+?begin@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE?AU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@2@XZ		NO_OWNER			
+?get_allocator@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBE?AV?$allocator@VC2DLineF@@@2@XZ		NO_OWNER			
+?size@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBEIXZ		NO_OWNER			
+?get_allocator@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QBE?AV?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@2@XZ		NO_OWNER			
+?deallocate@?$allocator@VCNavigationTransitionPoint@@@std@@QAEXPAVCNavigationTransitionPoint@@I@Z		NO_OWNER			
+?deallocate@?$allocator@VCNavigationPosition@@@std@@QAEXPAVCNavigationPosition@@I@Z		NO_OWNER			
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+?allocate@?$allocator@VC2DLineF@@@std@@QAEPAVC2DLineF@@IPBX@Z		NO_OWNER			
+??0?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+?_M_create_node@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@IAEPAU?$_List_node@PBVCThingPhysical@@@2@ABQBVCThingPhysical@@@Z		NO_OWNER			
+??$__copy_ptrs@PAEPAE@std@@YIPAEPAE00ABU__true_type@0@@Z		NO_OWNER			
+??$max@I@std@@YIABIABI0@Z		NO_OWNER			
+??$?RVCThingPhysical@@@?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@QBE_NABVCThingPhysical@@@Z		NO_OWNER			
+?_M_set@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@IAEXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@00@Z		NO_OWNER			
+?allocate@?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@QAEPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IPBX@Z		NO_OWNER			
+?deallocate@?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@QAEXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@I@Z		NO_OWNER			
+??$__destroy_aux@PAE@std@@YIXPAE0ABU__true_type@0@@Z		NO_OWNER			
+??$_Construct@VC2DLineF@@V1@@std@@YIXPAVC2DLineF@@ABV1@@Z		NO_OWNER			
+?capacity@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBEIXZ		NO_OWNER			
+?capacity@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QBEIXZ		NO_OWNER			
+??D?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAEAAV01@XZ		NO_OWNER			
+??E?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAEAAV01@XZ		NO_OWNER			
+?end@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE?AU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@2@XZ		NO_OWNER			
+??$_Destroy@VC2DLineF@@@std@@YIXPAVC2DLineF@@@Z		NO_OWNER			
+??_GCCharString@@QAEPAXI@Z	004133a0	REBOUND	30	2	0
+??_GCCharString@@QAEPAXI@Z	004509f8	DIFFER	30	2	10
+??_GCCharString@@QAEPAXI@Z	004b75e0	REBOUND	30	2	0
+??_GCCharString@@QAEPAXI@Z	004b77e0	REBOUND	30	2	0
+??_GCCharString@@QAEPAXI@Z	006f8fa0	REBOUND	30	2	0
+??_GCCharString@@QAEPAXI@Z	0073d7a0	REBOUND	30	2	0
+??_GCCharString@@QAEPAXI@Z	0077e0a0	REBOUND	30	2	0
+??_GCCharString@@QAEPAXI@Z	009a9940	REBOUND	30	2	0
+??_GCCharString@@QAEPAXI@Z	00a3f730	REBOUND	30	2	0
+??_GCCharString@@QAEPAXI@Z	00a6e570	REBOUND	30	2	0
+??_GCCharString@@QAEPAXI@Z	00cd22a4	DIFFER	30	2	10
+??$_Destroy@VCNavigationTransitionPoint@@@std@@YIXPAVCNavigationTransitionPoint@@@Z		NO_OWNER			
+??$_Destroy@VCNavigationPosition@@@std@@YIXPAVCNavigationPosition@@@Z		NO_OWNER			
+??4CSwitchableBlockage@CNavigationAreaUpdate@@QAEAAV01@ABV01@@Z		NO_OWNER			
+??8CCharString@@QBE_NABV0@@Z		NO_OWNER			
+?GetLength@CCharString@@QBEJXZ	00403a00	REBOUND	11	0	0
+??0random_access_iterator_tag@std@@QAE@XZ		NO_OWNER			
+??$__copy_ptrs@PBVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABU__false_type@0@@Z		NO_OWNER			
+?ClipAndConvertWorldMapAreaToLocalArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z	004fc4d0	REBOUND	142	1	0
+?IsIncludedInThingScans@CThing@@QBE_NXZ	0048bc40	REBOUND	36	0	0
+??A?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEAAVCNavigationLayerUpdate@CNavigationAreaUpdate@@I@Z		NO_OWNER			
+?begin@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingPhysical@@U?$_Nonconst_traits@PBVCThingPhysical@@@std@@@2@XZ		NO_OWNER			
+?end@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingPhysical@@U?$_Nonconst_traits@PBVCThingPhysical@@@std@@@2@XZ		NO_OWNER			
+?_M_create_node@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IAEPAU?$_List_node@VC2DLineF@@@2@ABVC2DLineF@@@Z		NO_OWNER			
+??1?$_Vector_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VC2DLineF@@@std@@U12@V?$allocator@U?$_List_node@VC2DLineF@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PBVCThingPhysical@@@std@@U12@V?$allocator@U?$_List_node@PBVCThingPhysical@@@std@@@2@@std@@QAE@XZ		NO_OWNER			
+?clear@?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXXZ		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAU?$_List_node@VC2DLineF@@@std@@U12@V?$allocator@U?$_List_node@VC2DLineF@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VC2DLineF@@@std@@@1@PAU?$_List_node@VC2DLineF@@@1@@Z		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAVC2DLineF@@V1@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@PAVC2DLineF@@@Z		NO_OWNER			
+??1?$_Vector_base@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z		NO_OWNER			
+?_S_maskbit@?$_Base_bitset@$08@std@@SIKI@Z		NO_OWNER			
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z		NO_OWNER			
+?clear@?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXXZ		NO_OWNER			
+?clear@?$_List_base@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAEXXZ		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAU?$_List_node@PBVCThingPhysical@@@std@@U12@V?$allocator@U?$_List_node@PBVCThingPhysical@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PBVCThingPhysical@@@std@@@1@PAU?$_List_node@PBVCThingPhysical@@@1@@Z		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@V12@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@ABV?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@1@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@Z		NO_OWNER			
+??$copy@E@std@@YIPAEPAE00@Z		NO_OWNER			
+??$_Construct@VCNavigationTransitionPoint@@V1@@std@@YIXPAVCNavigationTransitionPoint@@ABV1@@Z		NO_OWNER			
+??$GFFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@YI?AV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@ABVCThingFilter_OverlappingArea@@ABVCThingFilter_HasNavigationInformation@@ABVCThingFilter_IsInQuestOrNullQuest@@@Z		NO_OWNER			
+??$back_inserter@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@AAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@@Z		NO_OWNER			
+??$_Construct@VCNavigationPosition@@V1@@std@@YIXPAVCNavigationPosition@@ABV1@@Z		NO_OWNER			
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ		NO_OWNER			
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ		NO_OWNER			
+?begin@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBE?AU?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@2@XZ		NO_OWNER			
+?end@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBE?AU?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@2@XZ		NO_OWNER			
+??0?$_Vector_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@IABV?$allocator@VC2DLineF@@@1@@Z		NO_OWNER			
+??0?$_Vector_base@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@IABV?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@1@@Z		NO_OWNER			
+?insert@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingPhysical@@U?$_Nonconst_traits@PBVCThingPhysical@@@std@@@2@U32@ABQBVCThingPhysical@@@Z		NO_OWNER			
+??$__destroy@PAEE@std@@YIXPAE00@Z		NO_OWNER			
+??$__uninitialized_fill_n@PAVCNavigationTransitionPoint@@IV1@@std@@YIPAVCNavigationTransitionPoint@@PAV1@IABV1@ABU__false_type@0@@Z	00510fa0	REBOUND	52	0	0
+??$__uninitialized_copy@PAVCNavigationPosition@@PAV1@@std@@YIPAVCNavigationPosition@@PAV1@00ABU__false_type@0@@Z	00510fe0	REBOUND	50	0	0
+??$__uninitialized_fill_n@PAVCNavigationPosition@@IV1@@std@@YIPAVCNavigationPosition@@PAV1@IABV1@ABU__false_type@0@@Z		NO_OWNER			
+??$__uninitialized_copy@PBVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABU__false_type@0@@Z		NO_OWNER			
+??$__destroy_aux@PAVC2DLineF@@@std@@YIXPAVC2DLineF@@0ABU__false_type@0@@Z		NO_OWNER			
+??$_Destroy@VCCharString@@@std@@YIXPAVCCharString@@@Z		NO_OWNER			
+??$__destroy_aux@PAVCNavigationTransitionPoint@@@std@@YIXPAVCNavigationTransitionPoint@@0ABU__false_type@0@@Z		NO_OWNER			
+??$__destroy_aux@PAVCNavigationPosition@@@std@@YIXPAVCNavigationPosition@@0ABU__false_type@0@@Z		NO_OWNER			
+??$_M_allocate_and_copy@PBVC2DLineF@@@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAVC2DLineF@@IPBV2@0@Z		NO_OWNER			
+??$__copy@PBVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z		NO_OWNER			
+??$__uninitialized_copy@PAVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PAV1@00ABU__false_type@0@@Z	00510f60	REBOUND	56	0	0
+?insert@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE?AU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@2@U32@ABVC2DLineF@@@Z		NO_OWNER			
+??0?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@@Z		NO_OWNER			
+??1?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ	005127a0	REBOUND	62	2	0
+??0?$_Vector_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@@Z		NO_OWNER			
+??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z		NO_OWNER			
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z		NO_OWNER			
+??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0	REBOUND	62	2	0
+??0?$_List_base@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE@ABV?$allocator@PBVCThingPhysical@@@1@@Z		NO_OWNER			
+??1?$_List_base@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$_Vector_base@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@ABV?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@1@@Z		NO_OWNER			
+??$_Destroy@PAE@std@@YIXPAE0@Z		NO_OWNER			
+??0?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV01@@Z	00514eb0	OPERAND_HOLD	87	2	0
+?push_back@?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAEXABQBVCThingPhysical@@@Z		NO_OWNER			
+??$__destroy@PAVC2DLineF@@V1@@std@@YIXPAVC2DLineF@@00@Z		NO_OWNER			
+??$__destroy_aux@PAVCCharString@@@std@@YIXPAVCCharString@@0ABU__false_type@0@@Z		NO_OWNER			
+??$__destroy@PAVCNavigationTransitionPoint@@V1@@std@@YIXPAVCNavigationTransitionPoint@@00@Z		NO_OWNER			
+??$__destroy@PAVCNavigationPosition@@V1@@std@@YIXPAVCNavigationPosition@@00@Z		NO_OWNER			
+?push_back@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXABVC2DLineF@@@Z		NO_OWNER			
+??$__copy_ptrs@PBVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PBV12@0PAV12@ABU__false_type@0@@Z		NO_OWNER			
+?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z		NO_OWNER			
+?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	00486189	OPERAND_HOLD	53	2	0
+?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	004861df	REBOUND	24	1	0
+??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z	005152c0	REBOUND	84	1	0
+??0?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@@Z		NO_OWNER			
+??1?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@@Z		NO_OWNER			
+??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	00414de0	REBOUND	15	0	0
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	REBOUND	63	3	0
+??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0	DIFFER	5	1	1
+??0?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE@ABV?$allocator@PBVCThingPhysical@@@1@@Z		NO_OWNER			
+??1?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@ABV?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@1@@Z		NO_OWNER			
+??$GetAllThings@VCThingPhysical@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z	00516200	REBOUND	423	10	0
+??$_Destroy@PAVC2DLineF@@@std@@YIXPAVC2DLineF@@0@Z		NO_OWNER			
+??$__destroy@PAVCCharString@@V1@@std@@YIXPAVCCharString@@00@Z		NO_OWNER			
+??$insert@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1@Z		NO_OWNER			
+??$_Destroy@PAVCNavigationTransitionPoint@@@std@@YIXPAVCNavigationTransitionPoint@@0@Z		NO_OWNER			
+??$_Destroy@PAVCNavigationPosition@@@std@@YIXPAVCNavigationPosition@@0@Z		NO_OWNER			
+?_M_clear@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IAEXXZ		NO_OWNER			
+??4?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAEAAV01@ABVC2DLineF@@@Z		NO_OWNER			
+??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ	005155f0	REBOUND	32	1	0
+??1CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ		NO_OWNER			
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	REBOUND	58	3	0
+??1CStringParser@@UAE@XZ	004047a0	REBOUND	35	4	0
+??1?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ		NO_OWNER			
+??$_Destroy@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	00414e00	REBOUND	33	1	0
+??0?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV01@@Z	00518d80	REBOUND	63	2	0
+?_M_clear@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@IAEXXZ		NO_OWNER			
+?_M_clear@?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@IAEXXZ		NO_OWNER			
+??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	00517480	REBOUND	122	1	0
+??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z		NO_OWNER			
+??_GCSwitchableBlockage@CNavigationAreaUpdate@@QAEPAXI@Z		NO_OWNER			
+??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	00414ea0	REBOUND	49	2	0
+?_M_insert_overflow@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@IAEXPAVCNavigationTransitionPoint@@ABV3@ABU__false_type@2@I_N@Z		NO_OWNER			
+?_M_insert_overflow@?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@IAEXPAVCNavigationPosition@@ABV3@ABU__false_type@2@I_N@Z	00517ba0	REBOUND	270	3	0
+??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z	005199e0	REBOUND	79	2	0
+??$__copy_aux@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABU__false_type@0@@Z		NO_OWNER			
+??$_Destroy@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@@Z		NO_OWNER			
+?push_back@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QAEXABVCNavigationTransitionPoint@@@Z		NO_OWNER			
+?push_back@?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@QAEXABVCNavigationPosition@@@Z		NO_OWNER			
+??$_Construct@VCSwitchableBlockage@CNavigationAreaUpdate@@V12@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@ABV12@@Z		NO_OWNER			
+??$copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@@Z		NO_OWNER			
+??$__uninitialized_fill_n@PAVCSwitchableBlockage@CNavigationAreaUpdate@@IV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z		NO_OWNER			
+??$__uninitialized_copy@PBVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PBV12@0PAV12@ABU__false_type@0@@Z	0051ac00	REBOUND	109	2	0
+??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z	00519ef0	REBOUND	92	2	0
+??$_M_allocate_and_copy@PBVCSwitchableBlockage@CNavigationAreaUpdate@@@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAEPAVCSwitchableBlockage@CNavigationAreaUpdate@@IPBV23@0@Z		NO_OWNER			
+??$__uninitialized_copy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z	0051a810	REBOUND	109	2	0
+??0?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@ABV01@@Z	0051b4c0	REBOUND	87	2	0
+??$__destroy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@V12@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@00@Z		NO_OWNER			
+??$_Destroy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0@Z		NO_OWNER			
+?_M_clear@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@IAEXXZ		NO_OWNER			
+??4?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAEAAV01@ABV01@@Z	0051bcd0	REBOUND	285	8	0
+??1?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@XZ		NO_OWNER			
+?_M_insert_overflow@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@IAEXPAVCSwitchableBlockage@CNavigationAreaUpdate@@ABV34@ABU__false_type@2@I_N@Z		NO_OWNER			
+??0CNavigationLayerUpdate@CNavigationAreaUpdate@@QAE@ABV01@@Z		NO_OWNER			
+??4CNavigationLayerUpdate@CNavigationAreaUpdate@@QAEAAV01@ABV01@@Z		NO_OWNER			
+??$_Construct@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V12@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@ABV12@@Z		NO_OWNER			
+??$__uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z	0051bba0	REBOUND	241	3	0
+??$__copy_backward@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	0051c710	OPERAND_HOLD	79	2	0
+?push_back@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAEXABVCSwitchableBlockage@CNavigationAreaUpdate@@@Z		NO_OWNER			
+??0CNavigationLayerUpdate@CNavigationAreaUpdate@@QAE@XZ		NO_OWNER			
+??1CNavigationLayerUpdate@CNavigationAreaUpdate@@QAE@XZ		NO_OWNER			
+??$__uninitialized_copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z	0051c590	REBOUND	241	3	0
+??$__copy_backward_ptrs@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z		NO_OWNER			
+??$fill@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@V12@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@0ABV12@@Z	0051caa0	OPERAND_HOLD	50	2	0
+??$uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@IABV12@@Z		NO_OWNER			
+??$__copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	0051cae0	OPERAND_HOLD	79	2	0
+??_GCNavigationLayerUpdate@CNavigationAreaUpdate@@QAEPAXI@Z		NO_OWNER			
+??$__copy_ptrs@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z		NO_OWNER			
+??$_Destroy@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@Z		NO_OWNER			
+??$__destroy_aux@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@0ABU__false_type@0@@Z	0051cd80	REBOUND	76	3	0
+??$__destroy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@V12@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@00@Z		NO_OWNER			
+??$_Destroy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@0@Z		NO_OWNER			
+?_M_clear@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@IAEXXZ		NO_OWNER			
+?erase@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV34@0@Z		NO_OWNER			
+?_M_insert_overflow@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@IAEXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@ABV34@ABU__false_type@2@I_N@Z	0051d400	REBOUND	243	8	0
+?clear@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEXXZ		NO_OWNER			
+?_M_fill_insert@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IABV34@@Z	0051d630	REBOUND	356	11	0
+?insert@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IABV34@@Z		NO_OWNER			
+?resize@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEXIABVCNavigationLayerUpdate@CNavigationAreaUpdate@@@Z	0051d800	REBOUND	105	3	0
+?resize@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEXI@Z	0051d870	REBOUND	104	4	0
+?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z	00509a20	REBOUND	3120	92	0

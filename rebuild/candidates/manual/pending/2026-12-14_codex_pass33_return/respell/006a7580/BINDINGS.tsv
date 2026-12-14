@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	_Cons_val_pair_morph_d@4	??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NABVCThing@@@Z	006a7580	006a7580
+RESPELL	@Real_Cons_val_pair_morph_d@4	?IsAbleToBeEngagedInCombat@NCreatureMode@@YI_NABVCThing@@@Z	0085fbc0	006a7580

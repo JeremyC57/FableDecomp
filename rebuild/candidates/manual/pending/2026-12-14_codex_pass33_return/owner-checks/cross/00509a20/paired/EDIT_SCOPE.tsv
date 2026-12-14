@@ -1,0 +1,19 @@
+action	caller	base	old_symbol	new_symbol
+self	00699560	00699560	?SetEarthquakeAt@CGameCameraManager@@QAEXABUCQuakeVector@@MM_N@Z	?SetEarthquakeAt@CGameCameraManager@@QAEXABVC3DVector@@MM_N@Z
+self	0088ece0	0088ece0	?CGameScriptInterface_CameraShake@@YIXPBVCGameScriptInterface@@MM@Z	?CameraShake@CGameScriptInterface@@UBEXMM@Z
+self	007f1930	007f1930	?OnInitialActivate@CTCDRumble@@QAEXXZ	?OnInitialActivate@CTCDRumble@@UAEXXZ
+generated	0069c860	0069c860	?_Construct@N0069c860@@YIXPAUCQuake@1@ABU21@@Z	??$_Construct@VCQuake@CGameCameraManager@@V12@@std@@YIXPAVCQuake@CGameCameraManager@@ABV12@@Z
+generated	0069d300	0069d300	?_M_insert_overflow@?$vector@VCQuake@CGameCameraManager@@@std@@IAEXPAVCQuake@CGameCameraManager@@ABV34@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCQuake@CGameCameraManager@@V?$allocator@VCQuake@CGameCameraManager@@@std@@@std@@IAEXPAVCQuake@CGameCameraManager@@ABV34@ABU__false_type@2@I_N@Z
+generated	007f1ee0	007f1ee0		??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z
+operand	00699560	0069c860	?ConstructQuake@@YIXPAUCQuake@@ABU1@@Z	??$_Construct@VCQuake@CGameCameraManager@@V12@@std@@YIXPAVCQuake@CGameCameraManager@@ABV12@@Z
+operand	00699560	004978a0	?FloatRandom@@YIMMPAUCQuakeRandom@@@Z	?GFFloatRandom@@YIMMPAK@Z
+operand	00699560	0049d810	?GetRandom@CQuakeWorld@@QAEAAUCQuakeRandom@@XZ	?GetWorldSeed@CWorld@@QBEPAKXZ
+operand	00699560	0069d300	?Insert@CQuakeArray@@QAEXPAUCQuake@@ABU2@ABUCQuakePodTag@@I_N@Z	?_M_insert_overflow@?$vector@VCQuake@CGameCameraManager@@V?$allocator@VCQuake@CGameCameraManager@@@std@@@std@@IAEXPAVCQuake@CGameCameraManager@@ABV34@ABU__false_type@2@I_N@Z
+operand	00699560	00a13c60	?Rotate@CQuakeVector@@QAEXABU1@M@Z	?Rotate@C3DVector@@QAEXABV1@M@Z
+operand	0088ece0	00699560	?SetEarthquakeAt@CCamObj@@QAEXPAVC3DVector@@MM_N@Z	?SetEarthquakeAt@CGameCameraManager@@QAEXABVC3DVector@@MM_N@Z
+operand	007f1b70	0099ebf0	??0CCharString@NFactory007f1b70@@QAE@PBDH@Z	??0CCharString@@QAE@PBDJ@Z
+operand	007f1b70	0099eae0	??1CCharString@NFactory007f1b70@@QAE@XZ	??1CCharString@@QAE@XZ
+operand	007f1b70	00528760	?GetDef@CGameDefinitionManager@NFactory007f1b70@@QAEXABUCCharString@2@AAPAUCThingBaseDef@2@@Z	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+operand	007f1b70	0044c6b0	?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ	?Get@CGameDefinitionManager@@SIAAV1@XZ
+operand	007f1b70	007f1ee0	?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z	??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z
+operand	007f1930	007f1ee0	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z	??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z

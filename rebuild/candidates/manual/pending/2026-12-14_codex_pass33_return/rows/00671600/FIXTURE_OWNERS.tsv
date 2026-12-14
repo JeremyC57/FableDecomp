@@ -1,0 +1,17 @@
+symbol	landed_source_or_registry	selection
+?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z	00676be0	2
+??$sort@PAW4ENavigatorType@@@std@@YIXPAW4ENavigatorType@@0@Z	006720b0	2
+??$adjacent_find@PAW4ENavigatorType@@U?$equal_to@W4ENavigatorType@@@std@@@std@@YIPAW4ENavigatorType@@PAW41@0U?$equal_to@W4ENavigatorType@@@0@@Z	00671bb0	2
+??$__unique_copy@PAW4ENavigatorType@@PAW41@U?$equal_to@W4ENavigatorType@@@std@@@std@@YIPAW4ENavigatorType@@PAW41@00U?$equal_to@W4ENavigatorType@@@0@ABUforward_iterator_tag@0@@Z	00671be0	2
+?erase@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@PAW43@0@Z	00672070	2
+??$Transfer@M@CPersistContext@@QAEXAAM@Z	00431061	2
+??$Transfer@J@CPersistContext@@QAEXAAJ@Z	00431102	2
+??$Transfer@W4ESex@@@CPersistContext@@QAEXAAW4ESex@@@Z	00671c10	2
+??$Transfer@W4ECreatureType@@@CPersistContext@@QAEXAAW4ECreatureType@@@Z	00671cf0	2
+??$Transfer@W4ECreatureInteractionType@@@CPersistContext@@QAEXAAW4ECreatureInteractionType@@@Z	00671dd0	2
+??$Transfer@W4EThingCreatureProperty@@@CPersistContext@@QAEXAAW4EThingCreatureProperty@@@Z	00671eb0	2
+??$Transfer@W4EControlledMovementType@@@CPersistContext@@QAEXAAW4EControlledMovementType@@@Z	00671f90	2
+??$Transfer@VCEngineGraphic@@@CPersistContext@@QAEXAAVCEngineGraphic@@@Z	00451e11	2
+??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	0043314a	2
+??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	004045c0	2
+??$TransferVector@W4ENavigatorType@@@CPersistContext@@QAEXAAV?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@@Z	006724b0	2

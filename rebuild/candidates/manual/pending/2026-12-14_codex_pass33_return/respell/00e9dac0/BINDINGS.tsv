@@ -1,0 +1,9 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Init@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ	?Init@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ	00e9dac0	00e9dac0
+RESPELL	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@	01238c8c	00e9dac0
+RESPELL	??_7CSpawnedFuncWatch@@6B@	??_7?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@6B@	012ed6b8	00e9dac0
+RESPELL	?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXUCScriptThingRuntime@@@Z	?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXVCScriptThing@@@Z	00e9dc80	00e9dac0
+RESPELL	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00e9dac0
+RESPELL	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	00e9dac0
+RESPELL	?Add@CV_IntroductionToTrophiesScript@NScript@@QAEXPAUCSpawnedFuncWatch@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00e9dac0
+RESPELL	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@	01238c8c	00e9dac0

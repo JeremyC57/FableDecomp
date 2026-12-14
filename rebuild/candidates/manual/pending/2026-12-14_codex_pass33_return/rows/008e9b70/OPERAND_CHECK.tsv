@@ -1,0 +1,68 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1f	008e8ff0	TREE	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVCThing@@W4EMovementType@@@Z		20	0x0
+0x2c	0099e900	TREE	??9CCharString@@QBE_NABV0@@Z		20	0x0
+0x5f	0099efb0	TREE	??4CCharString@@QAEABV0@ABV0@@Z		20	0x0
+0x74	008e9080	TREE	?GetAnimDistanceAndIndexFromAnimName@NCreatureMode@@YI_NABVCThingCreatureBase@@ABVCCharString@@AAJAAM@Z		20	0x0
+0x84	00662a00	TREE	?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z		20	0x0
+0x9e	005dc1f0	TREE	?GetDelayTime@CAnimationEntry@@QBEJXZ		20	0x0
+0xbe	005dc230	TREE	?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z	?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z	20	0x0
+0xc9	005dc390	TREE	?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ	?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ	20	0x0
+0xf0	0070c050	TREE	?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z		20	0x0
+0x106	0070d580	TREE	?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z		20	0x0
+0x137	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x14d	006a1440	TREE	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	20	0x0
+0x176	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x192	005daa40	TREE	?IsProjectileWeapon@CTCWeapon@@QBE_NXZ		20	0x0
+0x1c5	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x1e0	0072a860	TREE	?IsChargingUpAbility@CTCSpecialAbilities@@QBE_NXZ		20	0x0
+0x1f6	0070d8c0	OWNER_REVIEW	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	20	0x0
+0x1ff	0070d8c0	OWNER_REVIEW	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	20	0x0
+0x208	0070d8c0	OWNER_REVIEW	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	20	0x0
+0x211	0070c4e0	TREE	?GetFirstCombinationAnimFromType@CAnimateThing@@QAEPAVCAnimSet@@J@Z		20	0x0
+0x220	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x234	0072b870	TREE	?GetCurrentAbilityStrafeAnim@CTCSpecialAbilities@@QBE?AVCCharString@@XZ	?GetCurrentAbilityStrafeAnim@CTCSpecialAbilities@@QBE?AVCCharString@@XZ	20	0x0
+0x23b	0099e960	TREE	??9CCharString@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z	20	0x0
+0x259	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x271	0072b870	TREE	?GetCurrentAbilityStrafeAnim@CTCSpecialAbilities@@QBE?AVCCharString@@XZ	?GetCurrentAbilityStrafeAnim@CTCSpecialAbilities@@QBE?AVCCharString@@XZ	20	0x0
+0x281	00662a00	TREE	?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z		20	0x0
+0x29e	0070d8c0	OWNER_REVIEW	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	20	0x0
+0x2a5	005dc390	TREE	?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ	?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ	20	0x0
+0x2cc	0070c050	TREE	?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z		20	0x0
+0x2f3	0070d8c0	OWNER_REVIEW	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	20	0x0
+0x30a	008e9460	TREE	?GetBestFrameInAimingAnim@CModeStrafe@NCreatureMode@@ABE_NAAM@Z	?GetBestFrameInAimingAnim@CModeStrafe@NCreatureMode@@ABE_NAAM@Z	20	0x0
+0x31f	0070c4e0	TREE	?GetFirstCombinationAnimFromType@CAnimateThing@@QAEPAVCAnimSet@@J@Z		20	0x0
+0x356	0070c050	TREE	?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z		20	0x0
+0x36c	0073a690	TREE	?GetTimeToBlendIn@CAnimEntryLite@NAnimationEntryBodge@@QBEJABVCThing@@@Z	?GetTimeToBlendIn@CAnimEntryLite@NAnimationEntryBodge@@QBEJABVCThing@@@Z	20	0x0
+0x37f	0070d780	TREE	?AddCombinationAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ_N1@Z		20	0x0
+0x388	0070c4e0	TREE	?GetFirstCombinationAnimFromType@CAnimateThing@@QAEPAVCAnimSet@@J@Z		20	0x0
+0x394	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x3ad	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x3be	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x3f3	0070c4e0	TREE	?GetFirstCombinationAnimFromType@CAnimateThing@@QAEPAVCAnimSet@@J@Z		20	0x0
+0x407	0070d8e0	OWNER_REVIEW	?RemoveCombinationAnim@CAnimateThing@@QAEXPBVCAnimSet@@@Z	?RemoveCombinationAnim@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	20	0x0
+0x434	0070c050	TREE	?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z		20	0x0
+0x44a	0073a690	TREE	?GetTimeToBlendIn@CAnimEntryLite@NAnimationEntryBodge@@QBEJABVCThing@@@Z	?GetTimeToBlendIn@CAnimEntryLite@NAnimationEntryBodge@@QBEJABVCThing@@@Z	20	0x0
+0x45d	0070d780	TREE	?AddCombinationAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ_N1@Z		20	0x0
+0x466	0070c4e0	TREE	?GetFirstCombinationAnimFromType@CAnimateThing@@QAEPAVCAnimSet@@J@Z		20	0x0
+0x477	0070bfc0	TREE	?SetAlpha@CAnimSet@@QAEXM@Z	?SetAlpha@CAnimSet@@QAEXM@Z	20	0x0
+0x489	0070bfc0	TREE	?SetAlpha@CAnimSet@@QAEXM@Z	?SetAlpha@CAnimSet@@QAEXM@Z	20	0x0
+0x498	0070c280	TREE	?SetInternalAlpha@CAnimSet@@QAEXJM_N@Z	?SetInternalAlpha@CAnimSet@@QAEXJM_N@Z	20	0x0
+0x4cf	005da8f0	TREE	?IsAnalogueLoading@CTCWeapon@@QBE_NXZ		20	0x0
+0x4e0	0070c4e0	TREE	?GetFirstCombinationAnimFromType@CAnimateThing@@QAEPAVCAnimSet@@J@Z		20	0x0
+0x516	0070d8e0	OWNER_REVIEW	?RemoveCombinationAnim@CAnimateThing@@QAEXPBVCAnimSet@@@Z	?RemoveCombinationAnim@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	20	0x0
+0x522	005da980	TREE	?IsProjectileWeaponLoaded@CTCWeapon@@QBE_NXZ		20	0x0
+0x549	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x57f	005b33f4	TREE	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z		20	0x0
+0x58f	0070d780	TREE	?AddCombinationAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ_N1@Z		20	0x0
+0x598	0070c4e0	TREE	?GetFirstCombinationAnimFromType@CAnimateThing@@QAEPAVCAnimSet@@J@Z		20	0x0
+0x5b5	007f8d00	TREE	?SetCurrentAnimAsManualUpdate@CTCAnimatingObject@@QAEXXZ	?SetCurrentAnimAsManualUpdate@CTCAnimatingObject@@QAEXXZ	20	0x0
+0x5e2	007f8d60	TREE	?SetFractionComplete@CTCAnimatingObject@@QAEXM@Z	?SetFractionComplete@CTCAnimatingObject@@QAEXM@Z	20	0x0
+0x5f3	005dc230	TREE	?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z	?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z	20	0x0
+0x606	0070d780	TREE	?AddCombinationAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ_N1@Z		20	0x0
+0x60f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x62f	0070d8c0	OWNER_REVIEW	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	20	0x0
+0x659	0070c050	TREE	?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z		20	0x0
+0x670	0073a690	TREE	?GetTimeToBlendIn@CAnimEntryLite@NAnimationEntryBodge@@QBEJABVCThing@@@Z	?GetTimeToBlendIn@CAnimEntryLite@NAnimationEntryBodge@@QBEJABVCThing@@@Z	20	0x0
+0x683	0070d780	TREE	?AddCombinationAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ_N1@Z		20	0x0
+0x68e	0070d8c0	OWNER_REVIEW	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	20	0x0
+0x69b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0

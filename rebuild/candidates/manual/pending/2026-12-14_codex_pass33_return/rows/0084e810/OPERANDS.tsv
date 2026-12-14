@@ -1,0 +1,20 @@
+owner	offset	target	verification	symbol
+0084ed70	0x28	00bfe9bc	tree binding	??3@YAXPAX@Z
+0056dbf0	0x2c	00bfe9bc	tree binding	??3@YAXPAX@Z
+0084e0b0	0x14	0084f010	tree binding	??$__find_if@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@VCIsOfType@NCameraModes@@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@0VCIsOfType@NCameraModes@@ABUrandom_access_iterator_tag@0@@Z
+0084f330	0x3d	00bfe9bc	tree binding	??3@YAXPAX@Z
+0084f570	0x1b	0084f330	tree binding	??$__copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+0084f570	0x46	00bfe9bc	tree binding	??3@YAXPAX@Z
+0084fab0	0x34	00bfea0e	tree binding	_malloc
+0084fab0	0x4e	0084eb90	tree binding	??$__uninitialized_copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABU__false_type@0@@Z
+0084fab0	0x87	0084ebd0	tree binding	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@IV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@IABV1@ABU__false_type@0@@Z
+0084fab0	0xa3	0084eb90	tree binding	??$__uninitialized_copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABU__false_type@0@@Z
+0084fab0	0xb4	0056dbf0	tree binding	??$__destroy_aux@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@YIXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@0ABU__false_type@0@@Z
+0084fab0	0xc0	00bfea14	tree binding	_free
+0084e360	0x14	0084f010	tree binding	??$__find_if@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@VCIsOfType@NCameraModes@@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@0VCIsOfType@NCameraModes@@ABUrandom_access_iterator_tag@0@@Z
+0084e360	0x1c	0084f570	tree binding	?erase@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV3@@Z
+0084e810	0x34	0084f010	tree binding	??$__find_if@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@VCIsOfType@NCameraModes@@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@0VCIsOfType@NCameraModes@@ABUrandom_access_iterator_tag@0@@Z
+0084e810	0x48	0084f010	tree binding	??$__find_if@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@VCIsOfType@NCameraModes@@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@0VCIsOfType@NCameraModes@@ABUrandom_access_iterator_tag@0@@Z
+0084e810	0x50	0084f570	tree binding	?erase@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV3@@Z
+0084e810	0x8c	0084fab0	tree binding	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@ABV3@ABU__false_type@2@I_N@Z
+0084e810	0xa4	00bfe9bc	tree binding	??3@YAXPAX@Z

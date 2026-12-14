@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?MakeFreeSpace@CResourceList_Methods@@QAE_NK@Z	?MakeFreeSpace@CResourceList@@QAE_NK@Z	009fc4f0	009fc4f0
+RESPELL	?ShrinkResources@CResourceList_Methods@@QAEXK@Z	?ShrinkResources@CResourceList@@QAEXK@Z	009fc210	009fc4f0

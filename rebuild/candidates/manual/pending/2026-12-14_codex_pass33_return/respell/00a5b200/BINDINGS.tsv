@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+SELF	?CCachedFile_GetLength@@YIHPAUS@@@Z	?GetLength@CCachedFile@@UBEJXZ	00a5b200	00a5b200

@@ -1,0 +1,27 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x11	008af5f0	TREE	?IsSpeechAllowed@CombatDialogueManager@@QBE_NABVCThingCreatureBase@@@Z	?IsSpeechAllowed@CombatDialogueManager@@QBE_NABVCThingCreatureBase@@@Z	20	0x0
+0x42	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x5e	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A		6	0x0
+0x67	004167c8	TREE	?GetCurrentWorldFrame@CMainGameComponent@@QBEJXZ		20	0x0
+0x7a	008aef20	TREE	?find@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Const_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@2@ABK@Z		20	0x0
+0xa3	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0xc2	008af020	BRANCH_REVIEW	??$GetEvent@VCEventHitThing@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitThing@NEntityEvents@@ABVCEventFilter_None@2@@Z		20	0x0
+0xec	0085f010	TREE	?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z		20	0x0
+0x115	008af0a0	BRANCH_REVIEW	??$GetEvent@VCEventExpressionPerformedTo@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventExpressionPerformedTo@NEntityEvents@@ABVCEventFilter_None@2@@Z		20	0x0
+0x13f	008af1e0	BRANCH_REVIEW	?IsSpeechGroupAllowed@CombatDialogueManager@@QBE_NK@Z		20	0x0
+0x14a	00bfea0e	TREE	_malloc		20	0x0
+0x155	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A		6	0x0
+0x179	00493eab	OWNER_REVIEW	??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBE?BJABVCMessageEventFilter_IsOfType@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QAEJABVCMessageEventFilter_IsOfType@@AAUCMessagePtrList@@@Z	20	0x0
+0x18c	00493bdd	TREE	??1?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@XZ		20	0x0
+0x1a1	00493bdd	TREE	??1?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@XZ		20	0x0
+0x1b2	008af1e0	BRANCH_REVIEW	?IsSpeechGroupAllowed@CombatDialogueManager@@QBE_NK@Z		20	0x0
+0x1c0	006e9360	TREE	?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z		20	0x0
+0x1e5	0085f010	TREE	?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z		20	0x0
+0x1f2	006ef790	OWNER_REVIEW	??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEAAU01@XZ	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	20	0x0
+0x21a	006a4e40	TREE	?GetHealthPercentage@CThingPhysical@@QBEMXZ	?GetHealthPercentage@CThingPhysical@@QBEMXZ	20	0x0
+0x220	012786a8	LITERAL	__real@3e19999a		6	0x0
+0x243	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A		6	0x0
+0x24b	0049d810	TREE	?GetWorldSeed@CWorld@@QBEPAKXZ	?GetWorldSeed@CWorld@@QBEPAKXZ	20	0x0
+0x262	00497890	TREE	?GFROR13@@YIJK@Z	?GFROR13@@YIJK@Z	20	0x0
+0x278	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A		6	0x0
+0x284	00701840	TREE	?GetThingAttitudeToPlayer@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@@Z		20	0x0

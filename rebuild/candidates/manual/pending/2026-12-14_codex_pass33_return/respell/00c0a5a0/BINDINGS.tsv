@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c0a5a0	?Get@T@@QAEHXZ	?GetDebugSystem@CSoundSystem@@UAEPAVCDebugSystem@LHA@@XZ	self

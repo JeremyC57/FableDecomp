@@ -1,0 +1,44 @@
+offset	target	identity	object_symbol	landed_self
+0x5e	00662160	TREE	?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ	?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ
+0xbd	007554c0	UNPROVED	??0CEnginePrimitiveMorphedStaticMesh@@QAE@XZ	
+0xc9	013bac54	TREE	?EYE_LEFT_DUMMY_OBJECT_NAME@@3VCCharString@@B	
+0xd0	004bc410	TREE	?GetFirstPrimitiveWithDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBEPBVCPrimitive@2@ABVCCharString@@@Z	?GetFirstPrimitiveWithDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBEPBVCPrimitive@2@ABVCCharString@@@Z
+0xfc	00728830	TREE	??4?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	
+0x134	004bc180	TREE	?GetFadeDistance@CTCGraphicAppearance@NGraphicAppearance@@QBEMXZ	
+0x154	004bd040	TREE	?GetTintColour@CTCGraphicAppearance@NGraphicAppearance@@QBE?BVCRGBColour@@XZ	
+0x168	004bcf50	TREE	?GetPMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAE?AV?$CIVCountedPointer@VCEngineMeshEffect@@@@XZ	?GetPMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAE?AV?$CIVCountedPointer@VCEngineMeshEffect@@@@XZ
+0x1d6	00642390	UNPROVED	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@01@J@Z
+0x1de	004c0050	TREE	?AddPersistentPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEPAVCPrimitive@2@ABV32@@Z	?AddPersistentPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEPAVCPrimitive@2@ABV32@@Z
+0x1ea	004c4160	TREE	??1CPrimitive@NGraphicAppearance@@QAE@XZ	
+0x22d	004bbe10	TREE	?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z	?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z
+0x23f	00a55f90	TREE	?SetFromVectorAndAngle@CMatrix3x4@@QAEXABVC3DVector@@M@Z	
+0x347	0049ce00	TREE	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ
+0x354	00a55f90	TREE	?SetFromVectorAndAngle@CMatrix3x4@@QAEXABVC3DVector@@M@Z	
+0x487	0099e4b0	TREE	??0CCharString@@QAE@XZ	??0CCharString@@QAE@XZ
+0x490	0099e4b0	TREE	??0CCharString@@QAE@XZ	??0CCharString@@QAE@XZ
+0x495	013bac54	TREE	?EYE_LEFT_DUMMY_OBJECT_NAME@@3VCCharString@@B	
+0x4a6	0099efb0	TREE	??4CCharString@@QAEABV0@ABV0@@Z	
+0x4ab	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x4b8	0099efe0	TREE	??4CCharString@@QAEABV0@PBD@Z	??4CCharString@@QAEABV0@PBD@Z
+0x4fe	004bd690	UNPROVED	?SetAttachedPrimitiveGraphics@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCPrimitive@2@ABVCEnginePrimitive@@AAVCEnginePrimitiveAttachmentInfo@@PBV32@@Z	
+0x507	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x510	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x51a	013bac58	TREE	?EYE_RIGHT_DUMMY_OBJECT_NAME@@3VCCharString@@B	
+0x521	004bc410	TREE	?GetFirstPrimitiveWithDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBEPBVCPrimitive@2@ABVCCharString@@@Z	?GetFirstPrimitiveWithDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBEPBVCPrimitive@2@ABVCCharString@@@Z
+0x544	00642390	UNPROVED	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@01@J@Z
+0x54c	004c0050	TREE	?AddPersistentPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEPAVCPrimitive@2@ABV32@@Z	?AddPersistentPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEPAVCPrimitive@2@ABV32@@Z
+0x558	004c4160	TREE	??1CPrimitive@NGraphicAppearance@@QAE@XZ	
+0x59b	004bbe10	TREE	?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z	?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z
+0x5b0	00a55f90	TREE	?SetFromVectorAndAngle@CMatrix3x4@@QAEXABVC3DVector@@M@Z	
+0x6e8	0049ce00	TREE	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ
+0x6f2	00a55f90	TREE	?SetFromVectorAndAngle@CMatrix3x4@@QAEXABVC3DVector@@M@Z	
+0x7f5	0099e4b0	TREE	??0CCharString@@QAE@XZ	??0CCharString@@QAE@XZ
+0x7fe	0099e4b0	TREE	??0CCharString@@QAE@XZ	??0CCharString@@QAE@XZ
+0x803	013bac58	TREE	?EYE_RIGHT_DUMMY_OBJECT_NAME@@3VCCharString@@B	
+0x814	0099efb0	TREE	??4CCharString@@QAEABV0@ABV0@@Z	
+0x819	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x826	0099efe0	TREE	??4CCharString@@QAEABV0@PBD@Z	??4CCharString@@QAEABV0@PBD@Z
+0x86c	004bd690	UNPROVED	?SetAttachedPrimitiveGraphics@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCPrimitive@2@ABVCEnginePrimitive@@AAVCEnginePrimitiveAttachmentInfo@@PBV32@@Z	
+0x875	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x87e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x88f	00755520	UNPROVED	??1CEnginePrimitiveMorphedStaticMesh@@QAE@XZ	

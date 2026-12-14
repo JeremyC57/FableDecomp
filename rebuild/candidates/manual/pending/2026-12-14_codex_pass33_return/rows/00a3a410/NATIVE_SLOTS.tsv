@@ -1,0 +1,25 @@
+table	table_va	slot	symbol	retail_target	selected_symbol	rtti	verification	landed_self
+??_7CBankStateBlock@@6B@	0129c82c	0	??_ECBankStateBlock@@UAEPAXI@Z	009fcca0	??_GCBankStateBlock@@UAEPAXI@Z	.?AVCBankStateBlock@@	copy	
+??_7CBankStateBlock@@6B@	0129c82c	1	__purecall	00bfea08	__purecall	.?AVCBankStateBlock@@	registry	
+??_7CBankStateBlock@@6B@	0129c82c	2	__purecall	00bfea08	__purecall	.?AVCBankStateBlock@@	registry	
+??_7CBankStateBlock@@6B@	0129c82c	3	__purecall	00bfea08	__purecall	.?AVCBankStateBlock@@	registry	
+??_7CDiskFileWin32@@6B@	0122d06c	0	??_ECDiskFileWin32@@UAEPAXI@Z	004016b0	??_GCDiskFileWin32@@UAEPAXI@Z	.?AVCDiskFileWin32@@	code-review	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z
+??_7CDiskFileWin32@@6B@	0122d06c	1	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	0099a6a0	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	.?AVCDiskFileWin32@@	registry	
+??_7CDiskFileWin32@@6B@	0122d06c	2	?Close@CDiskFileWin32@@UAEXXZ	0099a920	?Close@CDiskFileWin32@@UAEXXZ	.?AVCDiskFileWin32@@	registry	?Close@CDiskFileWin32@@UAEXXZ
+??_7CDiskFileWin32@@6B@	0122d06c	3	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	0099a960	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	.?AVCDiskFileWin32@@	registry	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
+??_7CDiskFileWin32@@6B@	0122d06c	4	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	.?AVCDiskFileWin32@@	registry	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z
+??_7CDiskFileWin32@@6B@	0122d06c	5	?SetPosition@CDiskFileWin32@@UAEXJ@Z	0099abf0	?SetPosition@CDiskFileWin32@@UAEXJ@Z	.?AVCDiskFileWin32@@	registry	?SetPosition@CDiskFileWin32_Methods@@QAEXJ@Z
+??_7CDiskFileWin32@@6B@	0122d06c	6	?MovePosition@CDiskFileWin32@@UAEXJ@Z	0099ac90	?MovePosition@CDiskFileWin32@@UAEXJ@Z	.?AVCDiskFileWin32@@	registry	?MovePosition@CDiskFileWin32@@UAEXJ@Z
+??_7CDiskFileWin32@@6B@	0122d06c	7	?GetPosition@CDiskFileWin32@@UBEJXZ	0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	.?AVCDiskFileWin32@@	registry	?GetPosition@CDiskFileWin32@@UBEJXZ
+??_7CDiskFileWin32@@6B@	0122d06c	8	?SetLength@CDiskFileWin32@@UAEXJ@Z	0099a560	?SetLength@CDiskFileWin32@@UAEXJ@Z	.?AVCDiskFileWin32@@	registry	?SetLength@CDiskFileWin32@@UAEXJ@Z
+??_7CDiskFileWin32@@6B@	0122d06c	9	?GetLength@CDiskFileWin32@@UBEJXZ	00401670	?GetLength@CDiskFileWin32@@UBEJXZ	.?AVCDiskFileWin32@@	copy	?GetLength@CDiskFileWin32@@UBEJXZ
+??_7CDiskFileWin32@@6B@	0122d06c	10	?IsOpen@CDiskFileWin32@@UBE_NXZ	00401680	?IsOpen@CDiskFileWin32@@UBE_NXZ	.?AVCDiskFileWin32@@	registry	?IsOpen@CDiskFileWin32@@UBE_NXZ
+??_7CDiskFileWin32@@6B@	0122d06c	11	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	00401690	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	.?AVCDiskFileWin32@@	registry	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
+??_7CDiskFileWin32@@6B@	0122d06c	12	?IsIOFinished@CAFile@@UBE_NXZ	00401650	?IsIOFinished@CAFile@@UBE_NXZ	.?AVCDiskFileWin32@@	registry	?IsIOFinished@CAFile@@UBE_NXZ
+??_7CDiskFileWin32@@6B@	0122d06c	13	?GetAlignment@CAFile@@UBEJXZ	00401660	?GetAlignment@CAFile@@UBEJXZ	.?AVCDiskFileWin32@@	registry	?GetAlignment@CAFile@@UBEJXZ
+??_7CDiskFileWin32@@6B@	0122d06c	14	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ	0099ae00	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ	.?AVCDiskFileWin32@@	registry	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ
+??_7CDiskFileWin32@@6B@	0122d06c	15	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	0099a5a0	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	.?AVCDiskFileWin32@@	registry	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ
+??_7CWADBankStateBlock@@6B@	0129cfd0	0	??_ECWADBankStateBlock@@UAEPAXI@Z	00a3a360	??_GCWADBankStateBlock@@UAEPAXI@Z	.?AVCWADBankStateBlock@@	code-review	??_GCBankStateBlock@@UAEPAXI@Z
+??_7CWADBankStateBlock@@6B@	0129cfd0	1	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	00a3a2c0	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	.?AVCWADBankStateBlock@@	review	?CWADBankStateBlock_GetDefault@@YGXH@Z
+??_7CWADBankStateBlock@@6B@	0129cfd0	2	?CreateCRC@CWADBankStateBlock@@UAEKXZ	00a3a2d0	?CreateCRC@CWADBankStateBlock@@UAEKXZ	.?AVCWADBankStateBlock@@	review	?CWADBankStateBlock_CreateCRC@@YIHXZ
+??_7CWADBankStateBlock@@6B@	0129cfd0	3	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	00a3a2e0	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	.?AVCWADBankStateBlock@@	review	?Set@CWADBankStateBlock@@QAEXPBVCBankStateBlock@@@Z

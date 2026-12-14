@@ -1,0 +1,21 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1b	012c32f0	TREE	??_7CIsThingAlive@NScript@@6B@		6	0x0
+0x20	004abe90	TREE	??0CScriptThing@@QAE@ABV0@@Z	??0CScriptThing@@QAE@ABV0@@Z	20	0x0
+0x2c	00f35b10	TREE	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z		20	0x0
+0x35	00e241b0	TREE	??1CIsThingAlive@NScript@@UAE@XZ	??1CIsThingAlive@NScript@@UAE@XZ	20	0x0
+0x44	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x57	00cd23b9	TREE	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	20	0x0
+0x62	00cd2770	TREE	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ		20	0x0
+0x81	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xa0	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xb0	00eb03a0	TREE	?DoesAssassinTrustHero@CV_MurderTwistFinalScript@NScript@@QAE_NXZ	?DoesAssassinTrustHero@CV_MurderTwistFinalScript@NScript@@QAE_NXZ	20	0x0
+0xd0	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xdf	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xee	00eb5750	TREE	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	20	0x0
+0xf7	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x11b	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x126	00eb5d50	OWNER_REVIEW	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@@QAEXXZ	20	0x0
+0x135	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x149	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x154	00eb6200	OWNER_REVIEW	?AttackHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	?Init@CMurderTwistSheriff@@QAEXXZ	20	0x0
+0x163	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0

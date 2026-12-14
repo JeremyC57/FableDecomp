@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?NullChar@CCharString@@2DB	?NullChar@CCharString@@1DB	0129aaf4	00501d30
+RESPELL	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0	00501d30
+RESPELL	??1CBaseClassNonCopyable@@MAE@XZ	??1CAFile@@UAE@XZ	0099a300	00501d30

@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??$__copy_backward@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@PAV12@H@std@@YIPAV?$pair@VCCharString@@VC3DDummyObject@@@0@PAV10@00ABVrandom_access_iterator_tag@0@PAH@Z	??$__copy_backward@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a6e840	00a6e840

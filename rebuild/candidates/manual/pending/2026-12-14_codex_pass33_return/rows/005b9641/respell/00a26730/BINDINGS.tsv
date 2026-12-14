@@ -1,0 +1,3 @@
+kind	caller	target	old	new	basis
+self	009fc3d0	009fc3d0	?AddToLoadingQueue@CResourceBank_Retail@@QAEXAAVCResource@@@Z	?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+operand	00a26730	009d58d0	?CreateEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb

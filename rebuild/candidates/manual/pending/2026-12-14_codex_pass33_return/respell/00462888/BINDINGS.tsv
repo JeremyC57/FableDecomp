@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CPlayerDef_Copy@@YIXPAVCCardDef@@HPBVCDefClassBase@@@Z	?Copy@CPlayerDef@@UAEXPBVCDefClassBase@@@Z	00462888	00462888
+RESPELL	@BaseCopy@12	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	00431ed0	00462888

@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CScriptThing_GetCurrentStateGroupType@@YIHPAUS@@@Z	?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ	004aaa90	004aaa90

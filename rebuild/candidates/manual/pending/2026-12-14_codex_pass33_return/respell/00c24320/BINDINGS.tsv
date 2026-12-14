@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c24320	?Call_00c24320@CCaller_00c24320@@QAEXPAX@Z	?ForEach@?$PKCTRList@VCUnprovenListItem_012b3938@@@@UAEXPAX@Z	self
+01212f98	__ehhandler$?Call_00c24320@CCaller_00c24320@@QAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@VCUnprovenListItem_012b3938@@@@UAEXPAX@Z	operand

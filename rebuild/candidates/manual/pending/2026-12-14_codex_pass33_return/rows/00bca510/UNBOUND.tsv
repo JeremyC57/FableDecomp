@@ -1,0 +1,10 @@
+symbol	status
+?GetGenericObject@CEngineTreeFilerBase@@IAEPAXK@Z	NOADDR unreachable from leaf, bound code and data
+?SetGenericObject@CEngineTreeFilerBase@@IAEXKPAX@Z	NOADDR unreachable from leaf, bound code and data
+?GetKey@CEngineVertexBufferPool@@QAEXPAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	NOADDR unreachable from leaf, bound code and data
+?AddNewResource@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@IAEXPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAK@Z	NOADDR unreachable from leaf, bound code and data
+?GetEntry@?$CEngineTreeFiler@VCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@@QAEPAVCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@K@Z	NOADDR unreachable from leaf, bound code and data
+?SetEntry@?$CEngineTreeFiler@VCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@@QAEXKPAVCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@Z	NOADDR unreachable from leaf, bound code and data
+??0CListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAE@XZ	NOADDR unreachable from leaf, bound code and data
+?AddKey@CEngineTreeFilerBase@@QAEKPAK@Z	NOADDR unreachable from leaf, bound code and data
+?GetResource@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@IAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAK@Z	NOADDR unreachable from leaf, bound code and data

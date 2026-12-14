@@ -1,0 +1,8 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?SetThingAndCarriedItemsNotAffectedByScreenFilter@CGameScriptInterfaceMethods@@QBEXAAUScriptMethods@@PAX@Z	?SetThingAndCarriedItemsNotAffectedByScreenFilter@CGameScriptInterface@@UBEXAAVCScriptThing@@PAX@Z	008a99f0	008a99f0
+RESPELL	??0BaseIntelligentPointer@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	008a99f0
+RESPELL	??_7IntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	008a99f0
+RESPELL	?PushBack@PointerVector@@QAEXABUIntelligentPointer@@@Z	?push_back@?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXABUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@Z	006a3c70	008a99f0
+RESPELL	??1BaseIntelligentPointer@@UAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	008a99f0
+RESPELL	?SetBypassScreenFilter@CEnvironmentSpellEffectInterfaceMethods@@QAEXABUPointerVector@@PAX@Z	?ScreenFilterSetFlags@CEnvironmentSpellEffectInterpolator@@QAEXABV?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAX@Z	006b83e0	008a99f0
+RESPELL	??1BaseIntelligentPointer@@UAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	008a99f0

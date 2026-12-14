@@ -1,0 +1,9 @@
+action_name	control_scheme	redefiner	assertions	result
+0	0	0	1	PASS
+0	0	1	5	PASS
+0	1	0	6	PASS
+0	1	1	7	PASS
+1	0	0	6	PASS
+1	0	1	7	PASS
+1	1	0	8	PASS
+1	1	1	9	PASS

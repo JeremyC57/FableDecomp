@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c208e0	?StopWaitingForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	?StopWaitingForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	self

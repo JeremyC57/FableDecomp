@@ -1,0 +1,4 @@
+address	length	fields	selection	sha256	symbol
+00403a00	11	0	2	372616669325f0550e7128a1f1cf65b60fcf0adb59945ac4f9d8455d1d62dd12	?GetLength@CCharString@@QBEJXZ
+00403a10	15	1	2	4ba3b993225caf80df7766426201e2827153bcbefb139ff84d6801040a1236bf	?GetAsCharArray@CCharString@@QBEPBDXZ
+0099e750	152	2	1	f79b94e5b8d664a3e72088bb0150dc8c2d3a8625fc50303ba310d98f84309cfa	?GFHexCharStringToInt@@YIKABVCCharString@@@Z

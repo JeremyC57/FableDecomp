@@ -1,0 +1,21 @@
+symbol	status
+?IsDead@CThing@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+??0C3DVector@@QAE@MMM@Z	NOADDR unreachable from leaf, bound code and data
+??HC3DVector@@QBE?BV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??DC3DVector@@QBE?BV0@M@Z	NOADDR unreachable from leaf, bound code and data
+?CrossWithUp@C3DVector@@QBE?AV1@XZ	NOADDR unreachable from leaf, bound code and data
+??0C2DVector@@QAE@MM@Z	NOADDR unreachable from leaf, bound code and data
+??HC2DVector@@QBE?AV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??DC2DVector@@QBE?BV0@M@Z	NOADDR unreachable from leaf, bound code and data
+??KC2DVector@@QBE?BV0@M@Z	NOADDR unreachable from leaf, bound code and data
+?SetPosition@CBase@NCameraModes@@QAEXABVC3DVector@@@Z	NOADDR unreachable from leaf, bound code and data
+?SetObservedPos@CBase@NCameraModes@@QAEXABVC3DVector@@@Z	NOADDR unreachable from leaf, bound code and data
+?GetCameraManager@CBase@NCameraModes@@IAEAAVCGameCameraManager@@XZ	NOADDR unreachable from leaf, bound code and data
+?GetLeftStickVector@CBase@NCameraModes@@IBEABVC2DVector@@XZ	NOADDR unreachable from leaf, bound code and data
+?GFSin@@YINM@Z	NOADDR unreachable from leaf, bound code and data
+?GFCos@@YINM@Z	NOADDR unreachable from leaf, bound code and data
+?GetPointer@?$CIntelligentPointer@$$CBVCThingGameObject@@@@ABEPBVCThingGameObject@@XZ	NOADDR unreachable from leaf, bound code and data
+??$IS_THING_ALIVE@PBVCThingGameObject@@@@YI_NABQBVCThingGameObject@@@Z	NOADDR unreachable from leaf, bound code and data
+??$GetRollingAverage@VC2DVector@@@CTools@NCameraModes@@QBE?AVC2DVector@@ABV2@0M@Z	NOADDR unreachable from leaf, bound code and data
+?Get@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ	NOADDR unreachable from leaf, bound code and data
+?GetObservedThing@CGameCameraManager@@QBEPBVCThingGameObject@@XZ	NOADDR unreachable from leaf, bound code and data

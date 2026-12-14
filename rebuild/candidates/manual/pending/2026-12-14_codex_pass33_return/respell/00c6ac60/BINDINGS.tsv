@@ -1,0 +1,3 @@
+kind	field	target	old_symbol	new_symbol
+self	00c6ac60	00c6ac60	?Scale@CSampleScaler_00c6ac60@@QAEXPAXG@Z	?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z
+operand	00c6ac7d	00c6aa10	?ScaleSamplesByPackedVolume@@YAXPAXJPBXG@Z	?mmxMixUnaligned@@YAXPBFIPAHG@Z

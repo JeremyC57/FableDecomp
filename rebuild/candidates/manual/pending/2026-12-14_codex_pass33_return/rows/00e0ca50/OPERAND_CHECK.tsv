@@ -1,0 +1,58 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x21	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x38	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x49	012dff50	LITERAL	??_C@_0BC@FOJEABPP@UndeadRisingGrave?$AA@		6	0x0
+0x52	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x70	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x79	0099a2d0	TREE	??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ	20	0x0
+0x7f	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x89	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x9f	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0xc2	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0xcc	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0xe1	012dfeb4	LITERAL	??_C@_0BL@DCGOGLEL@UndeadRisingZombieAttacker?$AA@		6	0x0
+0xea	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xf1	0127d594	LITERAL	??_C@_0CB@DHBBELHM@CREATURE_OK_UNDEAD_SOLDIER_SWORD@		6	0x0
+0xfa	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x107	0143e8e0	BRANCH_TREE	?NullCoord@CScriptThing@@1VC3DVector@@A		6	0x0
+0x134	008ab980	TREE	??4CScriptThing@@QAEAAV0@ABV0@@Z	??4CScriptThing@@QAEAAV0@ABV0@@Z	20	0x0
+0x13d	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x146	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x14d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x182	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x192	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1a0	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x1cb	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x1da	012dff50	LITERAL	??_C@_0BC@FOJEABPP@UndeadRisingGrave?$AA@		6	0x0
+0x1e3	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x227	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x243	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x263	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x277	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x280	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x286	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x2ab	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2b3	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x2cd	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2e9	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x2f8	012dfeb4	LITERAL	??_C@_0BL@DCGOGLEL@UndeadRisingZombieAttacker?$AA@		6	0x0
+0x301	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x308	0127d594	LITERAL	??_C@_0CB@DHBBELHM@CREATURE_OK_UNDEAD_SOLDIER_SWORD@		6	0x0
+0x311	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x31e	0143e8e0	BRANCH_TREE	?NullCoord@CScriptThing@@1VC3DVector@@A		6	0x0
+0x370	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x38a	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x393	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x39c	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x3d1	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3db	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x3f1	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x3fb	0143e8f8	TREE	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A		6	0x0
+0x41e	00f35b30	TREE	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ		20	0x0
+0x427	00cd4470	OWNER_REVIEW	??1CTimer@@QAE@XZ	?Dtor@CTimer@@QAEXXZ	20	0x0
+0x430	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x439	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x46d	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x481	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x4a7	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x4bb	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0

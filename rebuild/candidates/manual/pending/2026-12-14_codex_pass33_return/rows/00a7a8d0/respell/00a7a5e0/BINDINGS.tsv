@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?DAT_0123095c@@3MB	__real@3e000000	0123095c	00a7a5e0
+RESPELL	?EnsureCapacity@TreeLineVectorAdapter@@QAEXH@Z	?resize@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEXI@Z	00a85240	00a7a5e0

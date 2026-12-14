@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?OpenInventory@CTCInventoryMap@@QAEXXZ	?OpenInventory@CTCInventoryMap@@UAEXXZ	006116e0	006116e0
+RESPELL	?ResetOpenState@CTCInventoryBase@@QAEXXZ	?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ	005bc6ed	006116e0
+RESPELL	?OpenInventory@CTCInventoryBase@@QAEXXZ	?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ	005bd4ea	006116e0

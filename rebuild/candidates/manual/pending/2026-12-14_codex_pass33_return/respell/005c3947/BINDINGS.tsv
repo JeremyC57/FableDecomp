@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CTCInventoryWeapons@@QAE@PAVCThing@@@Z	??0CTCInventoryWeapons@@QAE@AAVCThing@@@Z	005c3947	005c3947
+RESPELL	??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	005c3947
+RESPELL	??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	005c3947
+RESPELL	??0CEnginePrimitiveHandleVector@@QAE@K@Z	??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@I@Z	00485d30	005c3947
+RESPELL	??0CComponentItemMap@@QAE@XZ	??0?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ	004df81d	005c3947

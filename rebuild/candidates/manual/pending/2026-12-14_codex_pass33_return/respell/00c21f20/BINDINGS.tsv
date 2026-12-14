@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c21f20	?Allocate@CSoundGroupPool_00c21f20@@QAEPAVCSoundGroup_00c29ec0@@XZ	?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ	self

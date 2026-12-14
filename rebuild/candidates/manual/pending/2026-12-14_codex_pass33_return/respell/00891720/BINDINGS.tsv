@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00891720
+RESPELL	??0CCreatureAction_StabbedToDeath@@QAE@AAVCThingCreatureBase@@_N@Z	??0CCreatureAction_Die@@QAE@AAVCThingCreatureBase@@_N@Z	008ed650	00891720

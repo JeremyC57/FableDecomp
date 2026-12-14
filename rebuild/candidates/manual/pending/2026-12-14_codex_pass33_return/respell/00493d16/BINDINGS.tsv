@@ -1,0 +1,3 @@
+kind	field	target	old_symbol	new_symbol
+self	00493d16	00493d16	?ListPushFrontWrapper_00493d16@ListWrapper_00493d16@@QAEXK@Z	?push_back@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAEXABQBVCMessageEvent@@@Z
+field	0x12	00493c7d	?InsertBefore@ListWrapper_00493d16@@QAEXPAKUListIterator_00493d16@@K@Z	?insert@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@2@U32@ABQBVCMessageEvent@@@Z

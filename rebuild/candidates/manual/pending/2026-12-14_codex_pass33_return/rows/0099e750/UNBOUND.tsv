@@ -1,0 +1,4 @@
+symbol	status
+?PeekData@?$CBasicString@D@@QBEPBDXZ	NOADDR unreachable from leaf, bound code and data
+?GetLength@?$CBasicString@D@@QBEKXZ	NOADDR unreachable from leaf, bound code and data
+?GetChar@CCharString@@QBEDJ@Z	NOADDR unreachable from leaf, bound code and data

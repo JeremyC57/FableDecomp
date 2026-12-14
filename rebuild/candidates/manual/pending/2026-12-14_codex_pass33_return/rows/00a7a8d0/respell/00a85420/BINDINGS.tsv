@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?__uninitialized_copy@@YIPAUSNavLayerRecord@@PBU1@0PAU1@ABU__false_type@@@Z	??$__uninitialized_copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABU__false_type@0@@Z	00a85420	00a85420
+RESPELL	?__uninitialized_copy@@YIPAUSNavList@@PBU1@0PAU1@ABU__false_type@@@Z	??$__uninitialized_copy@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PBV10@0PAV10@ABU__false_type@0@@Z	00a82730	00a85420
+RESPELL	?__uninitialized_copy@@YIPAUSNavPair@@PBU1@0PAU1@ABU__false_type@@@Z	??$__uninitialized_copy@PBU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@PAU12@@std@@YIPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	00a83340	00a85420

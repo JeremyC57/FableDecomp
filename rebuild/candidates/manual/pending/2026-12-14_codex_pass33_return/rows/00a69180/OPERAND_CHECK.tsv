@@ -1,0 +1,17 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x86	00993ca0	TREE	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z		20	0x0
+0x94	009e3640	TREE	?Initialise@CPixelFormat@@QAEXABVCPixelFormatInit@@@Z		20	0x0
+0xbb	00a685e0	TREE	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z	20	0x0
+0xc4	009e3940	TREE	?IsCompressed@CPixelFormat@@QBE_NXZ	?IsCompressed@CPixelFormat@@QBE_NXZ	20	0x0
+0xe6	00a681f0	TREE	?GetLevelByteLength@CVolumeTexture@@QBEJJ@Z		20	0x0
+0x16a	00993ca0	TREE	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z		20	0x0
+0x188	009e3830	TREE	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	20	0x0
+0x191	009e3800	TREE	?GetByteColourDepth@CPixelFormat@@QBEKXZ		20	0x0
+0x1a4	00bfeb50	TREE	__allmul		20	0x0
+0x1db	009e3830	TREE	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	20	0x0
+0x1e4	009e3800	TREE	?GetByteColourDepth@CPixelFormat@@QBEKXZ		20	0x0
+0x202	00bfeb50	TREE	__allmul		20	0x0
+0x20c	00bfeb50	TREE	__allmul		20	0x0
+0x233	005136b0	TREE	??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z	??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z	20	0x0
+0x2b3	00993ca0	TREE	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z		20	0x0
+0x31b	00bfea14	TREE	_free		20	0x0

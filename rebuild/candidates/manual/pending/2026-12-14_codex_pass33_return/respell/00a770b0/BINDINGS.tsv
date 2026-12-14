@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REBIND	?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	013d2d2c	00a770b0

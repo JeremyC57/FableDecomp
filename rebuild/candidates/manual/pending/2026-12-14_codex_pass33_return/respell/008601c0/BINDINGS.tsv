@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CCreatureAction_GetUpFromSitting_IsPreventingLookTurning@@YI_NXZ	?IsPreventingLookTurning@CCreatureAction_GetUpFromSitting@@UBE_NXZ	008601c0	009397e0

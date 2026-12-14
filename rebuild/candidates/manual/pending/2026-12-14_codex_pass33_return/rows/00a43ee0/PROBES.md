@@ -1,0 +1,9 @@
+# Identify the 49-byte lip-sync helper at 00A43EE0
+
+The old draft chose the frame destructor. FableWin has all the candidates. The single-pointer std::_Destroy specialization is present with this exact spelling at 03116D00 in lib_lipsync_data_bank.obj. No registered self or incoming binder selects one. The name is a best-evidence attribution from emission order. It is not a direct call-site identification.
+
+In the 3077 compiler the single-element helper is the only equal body between the deleting destructor at 00A43E80 and the 75-byte range destroy at 00A43F80. Both neighbors are independently identified by matching their whole compiled functions with the CCharString destructor and deallocator rebound. 006E54D0 also already owns the vector destructor. The vector, CArray and frame destructors all precede the deleting destructor. ORDER.tsv records the sections from the shared headers under /O2 /Oy /W3 /Gr.
+
+Trials d and range instantiate the single and range forms. Sample deletes a CLipSyncSampleData, naturally requesting the chain through FrameData. Neighbors and reverse mix the data bank entry resize with the range in both declaration orders. Member and member2 do the same with the sample deleter. Plain and bracket request additional frame deletion or data bank insertion. Mixed requests all five operations. The comparison covers the frame family only. It does not establish the ordering of the unrelated bank entry functions interleaved by the original linker.
+
+The former test used linker aliases. The new two-object test declares only the chosen specialization, uses the original types and verifies phoneme destruction order, counts, guard words and empty allocated storage. All 1040 cases passed. The two additional link orders with 00A43E80 pass and their maps select the first identical specialization as expected. All test overlaps are inline. No new header or registry change.

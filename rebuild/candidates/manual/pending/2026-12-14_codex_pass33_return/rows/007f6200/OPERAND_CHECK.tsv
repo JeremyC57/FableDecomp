@@ -1,0 +1,76 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x10	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ		20	0x0
+0x25	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x33	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x42	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x56	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x5d	0085f0c0	TREE	?IsIncapacitated@NCreatureMode@@YI_NABVCThing@@@Z		20	0x0
+0x82	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x9b	007c7890	OWNER_REVIEW	?IsTurncoated@CTCTurncoat@@QBE_NXZ	?IsTurncoated@CTCTurncoat_Retail@@QAEJXZ	20	0x0
+0xa6	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0xb1	0076d2f0	TREE	?AreThingsEnemies@CTCEnemy@@SI_NABVCThing@@0@Z		20	0x0
+0xbf	00668b80	TREE	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z	20	0x0
+0xcb	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0xd5	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0x10d	007463e0	TREE	?reserve@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXI@Z		20	0x0
+0x124	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x15d	0049c370	TREE	?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z		20	0x0
+0x184	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x1a2	00744950	TREE	?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ	?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ	20	0x0
+0x1ae	00686d20	TREE	?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ		20	0x0
+0x1b5	004fc600	TREE	?IsPosInMap@CWorldMap@@QBE_NABVC3DVector@@@Z		20	0x0
+0x1c2	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A		6	0x0
+0x1ca	00449970	TREE	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ		20	0x0
+0x1d1	00487dc0	TREE	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ		20	0x0
+0x1d8	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ		20	0x0
+0x1f4	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x20a	00686a70	TREE	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ		20	0x0
+0x218	0049d870	TREE	?GetFrame@CWorld@@SIJXZ		20	0x0
+0x243	00bfea70	TREE	__ftol2		20	0x0
+0x251	01375550	TREE	?ConstantFPS@CMainGameComponent@@1JA		6	0x0
+0x263	00bfebb0	TREE	__aullrem		20	0x0
+0x2a9	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x2d4	00686d40	TREE	?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ		20	0x0
+0x2db	00449970	TREE	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ		20	0x0
+0x2e3	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x323	007f6d70	OWNER_REVIEW	??0CThingFilter_IsValidAttackTargetForCreature@?A0xd3f74f14@@QAE@ABVCThingAICreature@@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@_N@Z	??0CThingFilter_IsValidAttackTargetForCreature@@QAE@PAVCThingAICreature@@PAU?$vector@PBVCThing@@@@_N@Z	20	0x0
+0x33d	00686d90	TREE	?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ		20	0x0
+0x344	007f7040	OWNER_REVIEW	??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xd3f74f14@@@@VCThingCompare_BestCreatureToAttack@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xd3f74f14@@@@ABVCThingCompare_BestCreatureToAttack@@PAPAVCThingAICreature@@@Z	??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_In2DRange@@UCThingFilter_IsValidAttackTargetForCreature@?A0xed051d54@@@@VCThingCompare_BestCreatureToAttack@@VCThingAICreature@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_In2DRange@@UCThingFilter_IsValidAttackTargetForCreature@?A0xed051d54@@@@ABVCThingCompare_BestCreatureToAttack@@PAPAVCThingAICreature@@@Z	20	0x0
+0x38f	007f6d70	OWNER_REVIEW	??0CThingFilter_IsValidAttackTargetForCreature@?A0xd3f74f14@@QAE@ABVCThingAICreature@@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@_N@Z	??0CThingFilter_IsValidAttackTargetForCreature@@QAE@PAVCThingAICreature@@PAU?$vector@PBVCThing@@@@_N@Z	20	0x0
+0x39b	006a76b0	TREE	??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z		20	0x0
+0x3a7	007f6df0	OWNER_REVIEW	??RCThingFilter_IsValidAttackTargetForCreature@?A0xd3f74f14@@QBE_NABVCThingCreatureBase@@@Z	??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z	20	0x0
+0x3ba	007f6f20	TREE	??$?RVCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingCreatureBase@@PAV1@0@Z	??$?RVCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingCreatureBase@@PAV1@0@Z	20	0x0
+0x3d9	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x3e6	00a01b10	BRANCH_TREE	??0CBaseIntelligentPointer@@QAE@XZ		20	0x0
+0x3f3	0123e7d8	TREE	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@		6	0x0
+0x3f8	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0x401	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x409	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0x412	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ		20	0x0
+0x419	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x424	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x43e	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x452	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x46b	007f6d70	OWNER_REVIEW	??0CThingFilter_IsValidAttackTargetForCreature@?A0xd3f74f14@@QAE@ABVCThingAICreature@@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@_N@Z	??0CThingFilter_IsValidAttackTargetForCreature@@QAE@PAVCThingAICreature@@PAU?$vector@PBVCThing@@@@_N@Z	20	0x0
+0x472	007f6df0	OWNER_REVIEW	??RCThingFilter_IsValidAttackTargetForCreature@?A0xd3f74f14@@QBE_NABVCThingCreatureBase@@@Z	??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z	20	0x0
+0x47d	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x487	00668b60	TREE	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	20	0x0
+0x490	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x498	00a01b90	TREE	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z		20	0x0
+0x4a1	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ		20	0x0
+0x4a8	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x4b3	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x4c2	0122dedc	LITERAL	__real@00000000		6	0x0
+0x4d7	007446a0	TREE	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ		20	0x0
+0x505	007f6d70	OWNER_REVIEW	??0CThingFilter_IsValidAttackTargetForCreature@?A0xd3f74f14@@QAE@ABVCThingAICreature@@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@_N@Z	??0CThingFilter_IsValidAttackTargetForCreature@@QAE@PAVCThingAICreature@@PAU?$vector@PBVCThing@@@@_N@Z	20	0x0
+0x50c	007f6df0	OWNER_REVIEW	??RCThingFilter_IsValidAttackTargetForCreature@?A0xd3f74f14@@QBE_NABVCThingCreatureBase@@@Z	??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z	20	0x0
+0x51a	00668b60	TREE	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	20	0x0
+0x528	00668b80	TREE	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z	20	0x0
+0x531	00a01c10	TREE	??1CBaseIntelligentPointer@@UAE@XZ		20	0x0
+0x53f	00bfea14	TREE	_free		20	0x0
+0x54b	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x574	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x57f	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x58f	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ		20	0x0
+0x59a	013b8790	TREE	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A		6	0x0
+0x5a1	004378c0	TREE	?UpdateMiniMapMarkers@CPlayerGui@@QAEX_N@Z		20	0x0

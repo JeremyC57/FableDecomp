@@ -1,0 +1,15 @@
+symbol	landed_source_or_registry	selection
+?IsInMelee@CTCCombat@@QBE_NXZ	00733190	2
+?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	006a1440	2
+?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	006e0880	2
+?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	006e0be0	2
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	2
+??1CCharString@@QAE@XZ	0099eae0	2
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	2
+??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	2
+??0CBaseIntelligentPointer@@QAE@XZ	00c35170	2
+??_GCBaseIntelligentPointer@@UAEPAXI@Z	00a01c50	2
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	2
+??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	004a9760	2
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	2
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	004a9710	2

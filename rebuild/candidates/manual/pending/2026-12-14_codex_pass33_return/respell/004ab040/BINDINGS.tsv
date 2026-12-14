@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CScriptThing_SetAsUsable@@YIXPAVCScriptThing@@HH@Z	?SetAsUsable@CScriptThing@@UAEX_N@Z	004ab040	004ab040

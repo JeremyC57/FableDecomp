@@ -1,0 +1,7 @@
+link	table_supplier	slot	target	supplier	symbol
+fixture	00c22a00.obj	0	00c22920	00c22a00_test.obj	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z
+fixture	00c22a00.obj	1	00c23dd0	00c22a00_test.obj	?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ
+pool0	00c23c10.obj	0	00c22920	00c22920.obj	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z
+pool0	00c23c10.obj	1	00c23dd0	00c23dd0.obj	?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ
+pool1	00c22a00.obj	0	00c22920	00c22920.obj	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z
+pool1	00c22a00.obj	1	00c23dd0	00c23dd0.obj	?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ

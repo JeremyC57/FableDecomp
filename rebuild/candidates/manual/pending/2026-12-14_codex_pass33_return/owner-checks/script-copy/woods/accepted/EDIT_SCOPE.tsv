@@ -1,0 +1,8 @@
+action	caller	base	old_symbol	new_symbol
+self	00d874f0	00d874f0		?Main@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+operand	00d874f0	004abe90	??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+operand	00d874f0	004aa840	??1CScriptThingCopy@@UAE@XZ	??1CScriptThing@@UAE@XZ
+self	00d85fa0	00d85fa0		?Alloc@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+self	00d86040	00d86040		?GetParentScript@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@UBEPAVCScriptBase@@XZ
+self	00d86060	00d86060		??_GCGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z
+self	00f35b40	00f35b40		??1CEntityScriptBase@@UAE@XZ

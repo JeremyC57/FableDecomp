@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?PopSourceDef@CTCOpinionSource@@QAE_NXZ	?PopCurrentSourceDef@CTCOpinionSource@@QAE_NXZ	00771510	007008c0
+REPLACE	?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	007008c0

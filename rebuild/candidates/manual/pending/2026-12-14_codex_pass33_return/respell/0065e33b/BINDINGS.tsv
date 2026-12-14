@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CCountedPointer_0065d2df@@QAE@PAX@Z	??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@PAVCVillageTaskCarryCrate@@@Z	0065e33b	0065e33b
+RESPELL	?Destroy_0065d2df@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z	0065d2df	0065e33b

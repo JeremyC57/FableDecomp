@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CDrawMoney@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawMoney@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d2c5	0064d2c5
+RESPELL	??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	0064d2c5
+RESPELL	??_7CDrawMoney@@6B@	??_7CDrawMoney@NPlayerGui@@6B@	0125a544	0064d2c5

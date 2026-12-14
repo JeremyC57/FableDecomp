@@ -1,0 +1,4 @@
+owner	offset	target	verification	symbol
+00a01b20	0x1e	00bfe9bc	tree binding	??3@YAXPAX@Z
+00a01b50	0x24	00bfe9bc	tree binding	??3@YAXPAX@Z
+00871cb0	0x7	00a01b50	tree binding	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ

@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CQuestInfoElementBar@@QAE@MMABVCRGBColour@@0JJM@Z	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@MMABVCRGBColour@@0JJM@Z	00656b1b	00656b1b
+RESPELL	??0CQuestInfoElement@@QAE@M@Z	??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z	00656795	00656b1b
+RESPELL	??_7CQuestInfoElementBar@@6B@	??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@	0125a444	00656b1b
+RESPELL	??0CIntelligentPointer_CThingPhysical@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAE@PBVCThingPhysical@@@Z	00655145	00656b1b

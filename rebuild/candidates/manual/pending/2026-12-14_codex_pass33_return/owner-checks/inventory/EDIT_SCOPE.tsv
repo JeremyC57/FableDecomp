@@ -1,0 +1,12 @@
+action	caller	base	old_symbol	new_symbol
+self	00993c80	00993c80		?Close@CDataInputStream@@UAEXXZ
+self	00994570	00994570	?OpenMemorySource@CMemoryDataInputStream_Methods@@QAEXPBXK@Z	?OpenMemorySource@CMemoryDataInputStream@@QAEXPBXK@Z
+self	00996230	00996230	?ReadZlibCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z	?ReadZlibCompressed@CDataInputStream@@UAEXPAXJ@Z
+self	00a3acc0	00a3acc0		??1CCompressorZlib@@UAE@XZ
+operand	00996230	00a3a7d0	?GetWorkspaceSize@CCompressorZlib@@SAJXZ	?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ
+self	004db948	004db948	?Alloc_24ByteStruct_5@@YIPAPAXPAPAXPAX1@Z	??0?$_Rb_tree_base@U?$pair@$$CBJJ@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z
+self	004dd287	004dd287	?TextureFormat_Handler_06@ListNodeOwner_004dd287@@QAEPAU1@KK@Z	??0?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z
+operand	004dd287	004db948	?ListNode_AllocateNode_004dd287@@YGXK@Z	??0?$_Rb_tree_base@U?$pair@$$CBJJ@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z
+self	009ad9e0	009ad9e0	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z
+self	009ada10	009ada10	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+self	00581fa4	00581fa4	?GetQuickAccessItemGraphicIndex@CTCInventory@@QAEJJ@Z	?GetQuickAccessItemGraphicIndex@CTCInventory@@QBEJJ@Z

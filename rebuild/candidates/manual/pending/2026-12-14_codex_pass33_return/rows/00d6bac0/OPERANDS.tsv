@@ -1,0 +1,9 @@
+owner	offset	target	verification	symbol
+00d6bac0	0x25	00cbe2ff	tree binding	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z
+00d6bac0	0x3b	00f35b30	tree binding	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+00d6bac0	0x58	00cbe2ff	tree binding	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z
+00d6bac0	0x63	00f35b30	tree binding	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+00d6bac0	0x82	00d6bb80	source leaf and PDB	?SpawnEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z
+00d6bac0	0x8e	012d22d4	literal content	??_C@_0BL@DNBHCEFN@CREATURE_BS_GUARD_CROSSBOW?$AA@
+00d6bac0	0x93	0099ebf0	tree binding	??0CCharString@@QAE@PBDJ@Z
+00d6bac0	0xa3	00d6bb80	source leaf and PDB	?SpawnEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z

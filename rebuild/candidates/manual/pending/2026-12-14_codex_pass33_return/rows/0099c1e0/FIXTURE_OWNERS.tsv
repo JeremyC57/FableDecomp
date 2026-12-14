@@ -1,0 +1,6 @@
+symbol	landed_source_or_registry	selection
+?GetAsCharArray@CWideString@@QBEPBGXZ	0099af10	2
+??0CWideString@@QAE@PBG@Z	0099b6b0	2
+?UnassignString@CWideString@@IAEXXZ	0099b4d0	2
+?allocate@?$allocator@G@std@@QAEPAGIPBX@Z	0050b550	2
+?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	0099c550	2

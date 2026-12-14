@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CDrawQuickAccessIcons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawQuickAccessIcons@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	00652f0a	00652f0a
+RESPELL	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	00652f0a
+RESPELL	??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ	??0CFadeInFadeOutBase@@QAE@XZ	00436560	00652f0a
+RESPELL	?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z	00657037	00652f0a
+RESPELL	?resize@CRetailCoordVector@NPlayerGui@@QAEXKABVC2DCoordI@@@Z	?resize@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEXIABVC2DCoordI@@@Z	00656fab	00652f0a

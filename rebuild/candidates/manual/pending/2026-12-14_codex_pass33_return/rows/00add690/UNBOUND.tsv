@@ -1,0 +1,7 @@
+symbol	status
+_sqrtf	NOADDR unreferenced, no external binding or call in the object
+?sqrt@@YAMM@Z	NOADDR unreferenced, no external binding or call in the object
+?GFRoot@@YIMM@Z	NOADDR unreferenced, no external binding or call in the object
+??0C3DVector@@QAE@MMM@Z	NOADDR unreferenced, no external binding or call in the object
+??GC3DVector@@QBE?BV0@ABV0@@Z	NOADDR unreferenced, no external binding or call in the object
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	NOADDR unreferenced, no external binding or call in the object

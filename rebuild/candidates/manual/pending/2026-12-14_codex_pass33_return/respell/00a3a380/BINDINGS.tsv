@@ -1,0 +1,3 @@
+kind	field	target	old_symbol	new_symbol
+self	00a3a380	00a3a380	??0CCountedPointer_00a3a2f0@@QAE@PAX@Z	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z
+field	0x26	00a3a2f0	?Destroy_00a3a2f0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z

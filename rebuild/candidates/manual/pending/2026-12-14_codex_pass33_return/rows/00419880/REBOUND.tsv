@@ -1,0 +1,5 @@
+address	length	fields	selection	sha256	symbol
+00411570	40	0	2	3538aba2bf10b5c18df2ecfcefb32ca1ab44a96369aa4a04c68f43f2a69b047d	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004115a0	88	0	2	f2d9c98347f7a336872734fd24f86518ecb0c2bdae6a4e0306e00afc95e407b6	??8?$CBasicString@D@@QBE_NPBD@Z
+00419ee0	39	2	2	1f31a0e934a16875c7ef9fea79e67fdfc2de1f8ff6f7e3e760dec6c38a817cdc	??8CCharString@@QBE_NPBD@Z
+00419880	1051	64	1	7376cc28de26191530abd823cdb142737908c311a2ae27606818efd52740b3ad	?GetAbilityEnumFromString@NGlobalConsole@@YI?AW4EHeroAbility@@ABVCCharString@@@Z

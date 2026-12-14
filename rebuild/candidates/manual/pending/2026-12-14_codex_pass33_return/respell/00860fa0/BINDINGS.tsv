@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?IsCreatureAssignedToTask@CVillageTaskSecuritySweep@@QAE_NJ@Z	?IsCreatureAssignedToTask@CVillageTaskSecuritySweep@@UBE_NABVCThing@@@Z	00860fa0	00860fa0
+RESPELL	@FableAssignee_00860fa0@4	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00860fa0

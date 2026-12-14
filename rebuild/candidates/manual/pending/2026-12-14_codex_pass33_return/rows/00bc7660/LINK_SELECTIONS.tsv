@@ -1,0 +1,10 @@
+link	address	selected	bytes	fields	symbol
+fixture	00bc7660	00bc7660.obj	692	22	?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+owners0	00bc7660	00bc7660.obj	692	22	?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+owners0	00bc7a50	00bc7a50.obj	42	3	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
+owners0	009fbfb0	009fbfb0.obj	47	0	?ListRemove@CResource@@AAEXXZ
+owners0	009fbf90	009fbf90.obj	26	0	?ListInsert@CResource@@AAEXPAV1@0@Z
+owners1	00bc7660	00bc7660.obj	692	22	?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+owners1	00bc7a50	00bc7a50.obj	42	3	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
+owners1	009fbfb0	009fbfb0.obj	47	0	?ListRemove@CResource@@AAEXXZ
+owners1	009fbf90	009fbf90.obj	26	0	?ListInsert@CResource@@AAEXPAV1@0@Z

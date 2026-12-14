@@ -1,0 +1,19 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x2	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x68
+0xa	0143fe44	TREE	__imp__GetProcAddress@8		6	0x0
+0x1c	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x104
+0x23	012b8e64	LITERAL	??_C@_0N@MGFOKMJC@alGetSourcei?$AA@		6	0x0
+0x2a	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x0
+0x2f	00c4d740	TREE	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	20	0x0
+0x36	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x4
+0x3e	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x68
+0x65	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x7c
+0x71	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x104
+0x78	012b8e84	LITERAL	??_C@_0N@IOHKNACK@alSourceStop?$AA@		6	0x0
+0x7f	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x0
+0x84	00c4d740	TREE	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	20	0x0
+0x8c	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x4
+0x94	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x7c
+0xaf	00c72a40	OWNER_REVIEW	?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z	?SetSourceProperty@CAudioSource@@QAEJPAUCItem@@@Z	20	0x0
+0xed	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x0
+0xf2	00c57550	TREE	?SourceI@CSalOpenAL@@QAEXIHH@Z	?SourceI@CSalOpenAL@@QAEXIHH@Z	20	0x0

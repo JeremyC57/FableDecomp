@@ -1,0 +1,7 @@
+# Bandit vector destructor evidence
+
+The proposed public name at 0045019A is present in two independent public-symbol streams, Ego_r and FableWin. PUBLICS.tsv records their segment-relative locations. Ego_r has 88 public records at 0001:0015CAB0, including 72 with vector in their spelling. This includes both the public unsigned-long vector destructor and its _Tidy method. The folded address cannot identify a unique retail instance. I did not find the exact STLport _Vector_base destructor among public records in Ego_d, Ego_r or FableWin. That spelling is an inference from the compiled template.
+
+CALLERS.tsv is a fresh search for direct x86 near calls and jumps over executable sections. All four sites agree with the corresponding relocation fields in the proposed 3077 build of 00D0EE70 and 00D032F0. There are precisely two in each quest. The control at 0045BCE4 has a single caller in a separate vector assignment. It remains unchanged. This search cannot rule out indirect uses.
+
+Use the names only as a pair with both quest callers. Read rows/00d0ee70/CLEANUP.md for the typed local, competing instantiation orders and tests that distinguish the two 14-byte cleanups. The incoming calls and the second public record strengthen the proposal. They do not uniquely prove which of the identical retail bodies carried the base name. No other catalog rename follows from this search. The separate movie destructor mismatch also remains open.

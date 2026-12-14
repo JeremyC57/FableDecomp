@@ -1,0 +1,19 @@
+action	caller	base	old_symbol	new_symbol
+self	00d34d10	00d34d10	?UninitFillN_CElement12_004abe90_00d34d10@@YIPAUCElement12_004abe90@@PAU1@KABU1@@Z	??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z
+self	004aaa60	004aaa60	?GetPThing@@YIHPAVCScriptThing@@@Z	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ
+self	004aaa90	004aaa90		?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+self	004aaaa0	004aaaa0		?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ
+self	004aaab0	004aaab0		?IsSneaking@CScriptThing@@UBE_NXZ
+self	004aaac0	004aaac0		?IsAwareOfHero@CScriptThing@@UBE_NXZ
+self	004aaaf0	004aaaf0	?M@S@@QAEDH@Z	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+self	004abe60	004abe60	?MsgWhoKilledMe@CScriptThing@@QAEPAV1@PAV1@@Z	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ
+self	004aac10	004aac10		?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ
+self	004aace0	004aace0	?CScriptThing_MsgPerformedAnyAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z	?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ
+self	004aad00	004aad00	?CScriptThing_MsgPerformedAnyNonAggressiveSpecialAbility@@YI_NPAVCScriptThing@@@Z	?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ
+self	004aaf80	004aaf80	?CScriptThing_MsgIsKicked@@YI_NPAVCScriptThing@@@Z	?MsgIsKicked@CScriptThing@@UBE_NXZ
+self	004ab040	004ab040	?CScriptThing_SetAsUsable@@YIXPAVCScriptThing@@HH@Z	?SetAsUsable@CScriptThing@@UAEX_N@Z
+self	004ab0c0	004ab0c0	?SetToKillOnLevelUnload@CScriptThing@@QAEXH@Z	?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z
+self	004aa890	004aa890	?CScriptThing_IsDead@@YI_NPAVCScriptThing@@@Z	?IsDead@CScriptThing@@UBE_NXZ
+self	004aa8a0	004aa8a0	?CScriptThing_IsEqualTo@@YI_NPAXHH@Z	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z
+operand	00d34d10	004abe90	??0CElement12_004abe90@@QAE@ABU0@@Z	??0CScriptThing@@QAE@ABV0@@Z
+operand	004abe60	004abe90	?HandleNull@CScriptThing@@QAEXPAV1@@Z	??0CScriptThing@@QAE@ABV0@@Z

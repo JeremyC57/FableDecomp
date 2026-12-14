@@ -1,0 +1,7 @@
+target	old_symbol	new_symbol	role
+00c12d50	?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z	?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z	self
+0121179b	__ehhandler$?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z	__ehhandler$?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z	operand
+00c203a0	??0CMessageListOwner_00c203a0@@QAE@XZ	??0CSoundPlayParameterOverride@@QAE@XZ	operand
+00c20390	??0SEventRecord@@QAE@XZ	??0CSoundPosition@@QAE@XZ	operand
+00c27c10	?Bind@CQuery_00c12d50@@QAEXPAX@Z	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z	operand
+00c12cd0	?Resolve@CCombatGeometry_00c12d50@@QAEPAUCHit_00c12d50@@PAX0PAUCQuery_00c12d50@@J@Z	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	operand

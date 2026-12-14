@@ -1,0 +1,58 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0xd	0143fe44	TREE	__imp__GetProcAddress@8		6	0x0
+0x21	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xf8
+0x2b	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x3f	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x50
+0x4b	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x104
+0x52	012bee14	LITERAL	??_C@_09LCIFPAIE@alSourcef?$AA@		6	0x0
+0x59	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x0
+0x5e	00c4d740	TREE	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	20	0x0
+0x66	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x4
+0x6e	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x50
+0x8c	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xe0
+0x95	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x104
+0x9c	012b87e8	LITERAL	??_C@_0L@LHBFAADC@alGetError?$AA@		6	0x0
+0xa3	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x0
+0xa8	00c4d740	TREE	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	20	0x0
+0xaf	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x4
+0xb7	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xe0
+0xd6	0122dedc	LITERAL	__real@00000000		6	0x0
+0xe6	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x50
+0xf2	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x104
+0xfb	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xe8
+0x105	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x4
+0x10a	012b877c	LITERAL	??_C@_0BB@HECKLDLI@alGetProcAddress?$AA@		6	0x0
+0x113	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x104
+0x11a	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xe8
+0x121	012b877c	LITERAL	??_C@_0BB@HECKLDLI@alGetProcAddress?$AA@		6	0x0
+0x12b	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xe8
+0x130	012bee14	LITERAL	??_C@_09LCIFPAIE@alSourcef?$AA@		6	0x0
+0x13c	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x4
+0x141	012bee14	LITERAL	??_C@_09LCIFPAIE@alSourcef?$AA@		6	0x0
+0x149	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x50
+0x15b	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xe0
+0x167	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x104
+0x170	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xe8
+0x17a	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x4
+0x17f	012b877c	LITERAL	??_C@_0BB@HECKLDLI@alGetProcAddress?$AA@		6	0x0
+0x188	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x104
+0x18f	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xe8
+0x196	012b877c	LITERAL	??_C@_0BB@HECKLDLI@alGetProcAddress?$AA@		6	0x0
+0x1a0	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xe8
+0x1a5	012b87e8	LITERAL	??_C@_0L@LHBFAADC@alGetError?$AA@		6	0x0
+0x1b1	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x4
+0x1b6	012b87e8	LITERAL	??_C@_0L@LHBFAADC@alGetError?$AA@		6	0x0
+0x1be	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xe0
+0x1c8	01254da8	LITERAL	__real@3f4ccccd		6	0x0
+0x1e3	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xf0
+0x1ef	012b8b80	LITERAL	??_C@_06GEDADCOJ@EAXSet?$AA@		6	0x0
+0x1f4	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x0
+0x1f9	00c4d740	TREE	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	20	0x0
+0x1fe	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xf0
+0x213	012beea0	TREE	?SAL_EAX30_BufferProperties@@3U_GUID@@B		6	0x0
+0x222	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xf0
+0x22e	012b8b80	LITERAL	??_C@_06GEDADCOJ@EAXSet?$AA@		6	0x0
+0x233	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0x0
+0x238	00c4d740	TREE	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z	20	0x0
+0x23d	0143bdb0	TREE	?g_OpenAL@@3VCSalOpenAL@@A		6	0xf0
+0x252	012beea0	TREE	?SAL_EAX30_BufferProperties@@3U_GUID@@B		6	0x0

@@ -1,0 +1,3 @@
+role	retail_target	symbol	exact_null_terminated_spelling_in_PDB
+PROPOSED	007eac00	?GetTutorialCategory@CTCActionUseBase@@QBE?AW4ETutorialCategory@@XZ	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+LEAF	0068dd00	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb

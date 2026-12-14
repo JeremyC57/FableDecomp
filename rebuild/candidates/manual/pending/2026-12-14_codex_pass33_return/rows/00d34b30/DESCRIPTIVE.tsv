@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00d34d10	??$uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@@Z	style	STLport three-argument uninitialized_fill_n from vector<CScriptThing>::_M_fill_insert at +137h. Size type unsigned int and CScriptThing copy at 004abe90.

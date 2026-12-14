@@ -1,0 +1,8 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ	00d169e0	00d169e0
+RESPELL	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@	01238c8c	00d169e0
+RESPELL	??_7CSpawnedFuncPhase3@@6B@	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@	012ca5e0	00d169e0
+RESPELL	?WatchForDeputy2Killed@CQ_AmbushTradersScript@@QAEXUCScriptThingRuntime@@@Z	?WatchForDeputy2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16af0	00d169e0
+RESPELL	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	00d169e0
+RESPELL	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	00d169e0
+RESPELL	?Add@CQ_AmbushTradersScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00d169e0

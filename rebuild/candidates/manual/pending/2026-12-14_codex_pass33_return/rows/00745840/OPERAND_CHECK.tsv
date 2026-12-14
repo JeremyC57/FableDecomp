@@ -1,0 +1,53 @@
+offset	target	identity	object_symbol	landed_self
+0xd	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x1b	013b8a80	TREE	?DrawPerceptionDebug@CThingManager@@0_NA	
+0x22	00686ae0	TREE	?GetThingManager@CTCBase@@IAEAAVCThingManager@@XZ	
+0x5f	007464a0	TREE	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	
+0x79	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x80	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x8b	0125aadc	UNPROVED	__real@3fc00000	
+0xa2	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0xae	0125aadc	UNPROVED	__real@3fc00000	
+0xf2	0122dedc	UNPROVED	__real@00000000	
+0x11f	007464a0	TREE	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	
+0x12b	0125aadc	UNPROVED	__real@3fc00000	
+0x154	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x1ac	007467d0	UNPROVED	?push_back@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	
+0x1c7	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x1ce	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x1da	0125aadc	UNPROVED	__real@3fc00000	
+0x1f0	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x231	0125aadc	UNPROVED	__real@3fc00000	
+0x245	004c3090	TREE	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z
+0x25c	0099e4b0	TREE	??0CCharString@@QAE@XZ	??0CCharString@@QAE@XZ
+0x268	0126895c	LITERAL	??_C@_02PLMAJCKG@S?5?$AA@	
+0x271	0099f100	TREE	??YCCharString@@QAEABV0@PBD@Z	??YCCharString@@QAEABV0@PBD@Z
+0x27d	01268958	LITERAL	??_C@_02OMLKHGOL@L?5?$AA@	
+0x286	0099f100	TREE	??YCCharString@@QAEABV0@PBD@Z	??YCCharString@@QAEABV0@PBD@Z
+0x292	01268954	LITERAL	??_C@_02ODGLENGE@E?5?$AA@	
+0x29b	0099f100	TREE	??YCCharString@@QAEABV0@PBD@Z	??YCCharString@@QAEABV0@PBD@Z
+0x2a7	01268950	LITERAL	??_C@_02OCKJCHFD@D?5?$AA@	
+0x2af	0122dedc	UNPROVED	__real@00000000	
+0x2c0	0126894c	LITERAL	??_C@_03HKICJJNE@iD?5?$AA@	
+0x2c9	0099f100	TREE	??YCCharString@@QAEABV0@PBD@Z	??YCCharString@@QAEABV0@PBD@Z
+0x2dd	0122dedc	UNPROVED	__real@00000000	
+0x2f1	01268948	LITERAL	??_C@_02MDINNEEG@s?5?$AA@	
+0x305	009a08b0	TREE	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z
+0x30b	0122dcec	LITERAL	??_C@_01DGKLNCNG@R?$AA@	
+0x314	0099f690	TREE	??H@YI?AVCCharString@@PBDABV0@@Z	??H@YI?AVCCharString@@PBDABV0@@Z
+0x31f	0099f600	TREE	??H@YI?AVCCharString@@ABV0@PBD@Z	??H@YI?AVCCharString@@ABV0@PBD@Z
+0x329	0099f0a0	TREE	??YCCharString@@QAEABV0@ABV0@@Z	??YCCharString@@QAEABV0@ABV0@@Z
+0x332	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x33b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x344	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x349	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x352	0099e960	TREE	??9CCharString@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z
+0x377	007464a0	TREE	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	
+0x390	00686d60	TREE	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	
+0x39e	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x3aa	01266308	UNPROVED	__real@40900000	
+0x3e3	0099e480	TREE	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+0x3fb	004c3120	TREE	??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z	
+0x40c	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x415	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x41e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ

@@ -1,0 +1,7 @@
+order	bodies	bytes	fields	tables	slots	group_bodies	not_reached_by_matched_bodies	service_fields
+verified0	103	13588	316	8	29	33	4	29
+verified1	103	13588	316	8	29	33	0	29
+mesh0	19	1656	60	0	0	4	1	21
+mesh1	19	1656	60	0	0	4	0	21
+physics0	11	907	43	0	0	3	0	17
+physics1	11	907	43	0	0	3	0	18

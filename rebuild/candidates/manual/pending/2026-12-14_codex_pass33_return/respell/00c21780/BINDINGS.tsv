@@ -1,0 +1,7 @@
+target	old_symbol	new_symbol	role
+00c21780	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	self
+00c25c60	?GetSample@CSampleRef@@QAEPAUCSoundSample@@XZ	?GetSample@CSampleRef@@QAEPAUCSample@@XZ	operand
+00c10c90	?GetPhysicalPlayer@CSoundEventManager@@QAEPAXK@Z	?GetPhysicalPlayer@CSoundEventManager@@QAEPAUCPhysicalPlayer@@K@Z	operand
+00c1ea80	?GetSize@CSoundSample@@QAEJXZ	?GetPaddedSize@CSample@@QAEJXZ	operand
+00c262e0	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSoundSample@@JJ@Z	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSample@@JJ@Z	operand
+00c1ea60	?LoadData@CSoundSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	?LoadData@CSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	operand

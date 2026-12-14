@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?FrameUpdate@CTools@@QAEXXZ	?FrameUpdate@CTools@NCameraModes@@QAEXXZ	00877d20	0069b790
+RESPELL	?erase@CThingConstPtrVector@@QAEPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV2@0@Z	?erase@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV3@0@Z	00738d70	00877d20
+RESPELL	??$GetAllThingsInRoughArea@$$CBVCThingGameObject@@UCThingConstPtrVector@@VCThingFilter_None@@@CThingSearchTools@@QAEXABVC2DBoxI@@ABVCThingFilter_None@@AAUCThingConstPtrVector@@@Z	??$GetAllThingsInRoughArea@$$CBVCThingGameObject@@V?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@Z	008786e0	00877d20

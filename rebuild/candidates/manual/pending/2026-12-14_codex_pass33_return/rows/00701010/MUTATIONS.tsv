@@ -1,0 +1,5 @@
+mutation	return_code	first_failure
+threshold	1	trial 70 expected 36 got 0
+first_tie	1	trial 4 expected 28 got 33
+nonstop	1	trial 46 expected 20 got 62
+delay	1	trial 10 expected 33 got 0

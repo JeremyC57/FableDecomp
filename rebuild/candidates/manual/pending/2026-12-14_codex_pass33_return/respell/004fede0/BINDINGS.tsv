@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?UnloadLevel@CWorldMap@@IAEXJ@Z	?UnloadLevel@CWorldMap@@IAEXJ@Z	004fede0	004fede0
+RESPELL	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	0050e540	004fede0
+RESPELL	?Get@CEngineManager@@SIAAV1@XZ	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	00436fb0	004fede0

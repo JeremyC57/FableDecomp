@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?IsCurrentlyTurningViaAnimation@CTCLook@@QBE_NXZ	?IsCurrentlyTurningViaAnimation@CTCLook@@QBE_NXZ	00753b40	00753b40
+KEEP	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	00753b40
+RESPELL	?GetState@CTCTurnSource@@QAEPAUCTurnState@@XZ	?PeekAnimation@CTCAnimationComplex@@QBEABVCAnimateThing@@XZ	0070b470	00753b40

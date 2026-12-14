@@ -1,0 +1,12 @@
+referenced_symbol	source_or_registry_owner
+??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z	
+??4?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	00728830
+??4CCharString@@QAEABV0@ABV0@@Z	0099efb0
+??4CCharString@@QAEABV0@PBD@Z	0099efe0
+?AddPersistentPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEPAVCPrimitive@2@ABV32@@Z	004c0050
+?EYE_LEFT_DUMMY_OBJECT_NAME@@3VCCharString@@B	
+?EYE_RIGHT_DUMMY_OBJECT_NAME@@3VCCharString@@B	
+?GetFirstPrimitiveWithDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBEPBVCPrimitive@2@ABVCCharString@@@Z	004bc410
+?SetAttachedPrimitiveGraphics@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCPrimitive@2@ABVCEnginePrimitive@@AAVCEnginePrimitiveAttachmentInfo@@PBV32@@Z	004bd690
+?SetFromVectorAndAngle@CMatrix3x4@@QAEXABVC3DVector@@M@Z	00a55f90
+void	

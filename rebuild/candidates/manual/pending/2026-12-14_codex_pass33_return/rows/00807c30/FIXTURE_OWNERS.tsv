@@ -1,0 +1,6 @@
+symbol	landed_source_or_registry	selection
+??0CThingFilter_IsInFOV@@QAE@ABVC3DVector@@0MM_N@Z	006a7150	2
+??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	006a7380	2
+??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	006a7270	2
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	2
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	2

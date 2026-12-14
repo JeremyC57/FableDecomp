@@ -1,0 +1,2 @@
+target	old	new	evidence
+00786870	?GetPSkeletalMorph@CTCSkeletalMorph@@QAE?AUCCountedPointer_CSkeletalMorph@@XZ	?GetPSkeletalMorph@CTCSkeletalMorph@@QBE?BV?$CCountedPointer@VC3DSkeletalMorph@@@@XZ	Ego_r and FableWin public records. The editor calls the const getter three times. The 44-byte retail implementation checks Changed at +0C, calls 00786700, clears the flag, and returns the counted pointer at +1C.

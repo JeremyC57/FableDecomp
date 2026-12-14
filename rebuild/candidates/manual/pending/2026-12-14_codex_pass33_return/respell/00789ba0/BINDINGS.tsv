@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CTCHeroRangedAttacks_IsUsingProjectileTargetingAnalogueZoom@@YI_NPAVCTCHeroRangedAttacks@@@Z	?IsUsingProjectileTargetingAnalogueZoom@CTCHeroRangedAttacks@@QBE_NXZ	00789ba0	00879900

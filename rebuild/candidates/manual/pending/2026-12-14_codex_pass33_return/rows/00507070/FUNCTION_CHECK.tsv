@@ -1,0 +1,140 @@
+symbol	target	comparison	bytes	fields	different
+??2@YAPAXIPAX@Z	00405c10	REBOUND	5	0	0
+??0__true_type@std@@QAE@XZ		NO_OWNER			
+??0__false_type@std@@QAE@XZ		NO_OWNER			
+??0forward_iterator_tag@std@@QAE@XZ		NO_OWNER			
+??0bidirectional_iterator_tag@std@@QAE@XZ		NO_OWNER			
+?__copy_trivial@std@@YAPAXPBX0PAX@Z		NO_OWNER			
+?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	004294e2	REBOUND	57	0	0
+??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	0041c820	REBOUND	16	0	0
+?AddRef@CIVCountedPointeeBase@@QBEXXZ		NO_OWNER			
+?GetName@CRegion@@QBEABVCCharString@@XZ		NO_OWNER			
+?GetMaps@CRegion@@QBEABV?$vector@JV?$allocator@J@std@@@std@@XZ		NO_OWNER			
+?GetVisMaps@CRegion@@QAEAAV?$vector@JV?$allocator@J@std@@@std@@XZ		NO_OWNER			
+?PeekGlobalDef@CGameDefinitionManager@@QBEABVCGlobalDef@@XZ		NO_OWNER			
+??4?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z	00514210	REBOUND	19	1	0
+?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ		NO_OWNER			
+?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ		NO_OWNER			
+?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ		NO_OWNER			
+?end@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ		NO_OWNER			
+?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ		NO_OWNER			
+??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJI@Z		NO_OWNER			
+?_M_set@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJ00@Z		NO_OWNER			
+?allocate@?$allocator@J@std@@QAEPAJIPBX@Z		NO_OWNER			
+??0?$CDefPointer@$$CBVCRegionDef@@@@QAE@ABV0@@Z		NO_OWNER			
+?IsNull@?$CDefPointer@$$CBVCRegionDef@@@@QBE_NXZ		NO_OWNER			
+?size@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QBEIXZ		NO_OWNER			
+?begin@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEPAVCRegion@@XZ		NO_OWNER			
+?end@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEPAVCRegion@@XZ		NO_OWNER			
+??0?$allocator@J@std@@QAE@XZ		NO_OWNER			
+??1?$allocator@J@std@@QAE@XZ		NO_OWNER			
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ		NO_OWNER			
+?begin@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEPAVCMapInfo@@XZ		NO_OWNER			
+?begin@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@XZ		NO_OWNER			
+?end@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@XZ		NO_OWNER			
+?begin@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@XZ		NO_OWNER			
+?end@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@XZ		NO_OWNER			
+??0?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@AB_N@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@1@@Z		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$allocator@J@std@@QAE@ABV01@@Z		NO_OWNER			
+?_M_empty_initialize@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXXZ		NO_OWNER			
+??1?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ		NO_OWNER			
+?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z		NO_OWNER			
+?size@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QBEIXZ		NO_OWNER			
+??0?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ		NO_OWNER			
+?allocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEPAU?$_Rb_tree_node@J@2@IPBX@Z		NO_OWNER			
+??0?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@ABV01@@Z		NO_OWNER			
+??$max@I@std@@YAABIABI0@Z		NO_OWNER			
+??$fill_n@PAJIJ@std@@YAPAJPAJIABJ@Z		NO_OWNER			
+??$_Construct@JJ@std@@YAXPAJABJ@Z		NO_OWNER			
+??$__uninitialized_copy@J@std@@YAPAJPBJ0PAJABU__true_type@0@@Z		NO_OWNER			
+??R?$less@J@std@@QBE_NABJ0@Z		NO_OWNER			
+?_M_root@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@IBEAAPAU?$_Rb_tree_node@J@2@XZ		NO_OWNER			
+?_S_left@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIAAPAU?$_Rb_tree_node@J@2@PAU32@@Z		NO_OWNER			
+?_S_right@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIAAPAU?$_Rb_tree_node@J@2@PAU32@@Z		NO_OWNER			
+?size@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QBEIXZ		NO_OWNER			
+?_M_set@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@00@Z		NO_OWNER			
+?allocate@?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@QAEPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@IPBX@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU?$_Rb_tree_node@J@1@@Z		NO_OWNER			
+??F?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAEAAU01@XZ	0050e190	REBOUND	79	0	0
+??R?$_Identity@J@std@@QBEABJABJ@Z		NO_OWNER			
+?_S_value@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIAAJPAU?$_Rb_tree_node@J@2@@Z		NO_OWNER			
+?deallocate@?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@QAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@I@Z		NO_OWNER			
+??0?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@ABU01@@Z		NO_OWNER			
+??$_Destroy@J@std@@YAXPAJ@Z		NO_OWNER			
+??4CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAEAAU01@ABU01@@Z		NO_OWNER			
+??4?$CArray@J@@QAEAAV0@ABV0@@Z		NO_OWNER			
+??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z		NO_OWNER			
+??0random_access_iterator_tag@std@@QAE@XZ		NO_OWNER			
+??1?$CDefPointer@$$CBVCRegionDef@@@@QAE@XZ		NO_OWNER			
+??C?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ		NO_OWNER			
+??A?$CArray@VCMapInfo@@@@QAEAAVCMapInfo@@I@Z		NO_OWNER			
+??A?$CArray@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@@QAEAAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@I@Z		NO_OWNER			
+?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ		NO_OWNER			
+??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ		NO_OWNER			
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@XZ		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z		NO_OWNER			
+??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@J@std@@@1@PAU?$_Rb_tree_node@J@1@@Z		NO_OWNER			
+?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0	REBOUND	51	2	0
+?begin@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ		NO_OWNER			
+?_S_key@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIABJPAU_Rb_tree_node_base@2@@Z		NO_OWNER			
+?_S_key@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@KIABJPAU?$_Rb_tree_node@J@2@@Z		NO_OWNER			
+??0?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@1@AB_N@Z		NO_OWNER			
+??$__destroy@PAJJ@std@@YAXPAJ00@Z		NO_OWNER			
+??$__copy@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z	005171b0	REBOUND	66	1	0
+??4CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAEAAU01@ABU01@@Z		NO_OWNER			
+?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ	00419650	REBOUND	19	0	0
+??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z	0050fa40	REBOUND	56	1	0
+?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ		NO_OWNER			
+??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ		NO_OWNER			
+??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z		NO_OWNER			
+??0?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z		NO_OWNER			
+?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@_N@2@ABJ@Z	00512da0	REBOUND	180	3	0
+??$_Destroy@PAJ@std@@YAXPAJ0@Z		NO_OWNER			
+??$__copy_ptrs@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YAPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z		NO_OWNER			
+??$__copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z	00517200	REBOUND	65	2	0
+??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00514160	REBOUND	95	2	0
+??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ	00cd2d0b	REBOUND	14	1	0
+?_M_clear@?$vector@JV?$allocator@J@std@@@std@@IAEXXZ	00440080	REBOUND	14	1	0
+??1?$CArray@J@@QAE@XZ		NO_OWNER			
+?insert@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@2@ABJ@Z	00514230	REBOUND	40	1	0
+??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140	REBOUND	66	2	0
+??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z		NO_OWNER			
+??0?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@J@1@@Z		NO_OWNER			
+??$__copy_ptrs@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YAPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z		NO_OWNER			
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990	REBOUND	216	4	0
+?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	00485ff3	REBOUND	49	1	0
+??0?$CArray@J@@QAE@ABV0@@Z		NO_OWNER			
+??1CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ		NO_OWNER			
+??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	004ac8a0	REBOUND	66	2	0
+??0?$CArray@J@@QAE@XZ		NO_OWNER			
+??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	005157f0	REBOUND	54	1	0
+??0CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ		NO_OWNER			
+??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ	00517850	REBOUND	66	2	0
+??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@ABU01@@Z		NO_OWNER			
+??_GCMapDesc@CStaticMapGenerationVisibiilityInfo@@QAEPAXI@Z		NO_OWNER			
+??_GCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAEPAXI@Z		NO_OWNER			
+??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ		NO_OWNER			
+??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z		NO_OWNER			
+??$__uninitialized_fill_n@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@IU12@@std@@YAPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@IABU12@ABU__false_type@0@@Z		NO_OWNER			
+??$_Destroy@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YAXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z		NO_OWNER			
+??$_Destroy@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@Z		NO_OWNER			
+??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z	0051ac70	REBOUND	114	3	0
+??$__destroy_aux@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z	00519eb0	REBOUND	51	2	0
+??$__destroy@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@00@Z		NO_OWNER			
+??$__destroy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@00@Z		NO_OWNER			
+??$_Destroy@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YAXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0@Z		NO_OWNER			
+??$_Destroy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@0@Z		NO_OWNER			
+?_M_clear@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXXZ		NO_OWNER			
+?erase@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU34@0@Z		NO_OWNER			
+?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXIABUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z	0051d030	REBOUND	104	3	0
+?erase@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU34@0@Z		NO_OWNER			
+?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z		NO_OWNER			
+?clear@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXXZ		NO_OWNER			
+?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXI@Z	0051d240	REBOUND	144	4	0
+?push_back@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXABUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@Z		NO_OWNER			
+?clear@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXXZ		NO_OWNER			
+?BuildStaticMapGenerationVisibilityInfo@CWorldMap@@QAEXAAVCStaticMapGenerationVisibiilityInfo@@@Z	00507070	REBOUND	1432	39	0

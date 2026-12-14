@@ -1,0 +1,8 @@
+link	cases	symbols_checked	fields_resolved	fields_skipped	tables	slots	fixture_owners	strong_fixture_owners
+fixture	26	10	194	0	4	113	122	0
+script0	26	26	196	0	4	113	121	0
+script1	26	26	196	0	4	113	121	0
+cast0	13	30	205	1	4	113	120	0
+cast1	13	30	205	1	4	113	120	0
+thread0	13	27	196	0	4	113	121	0
+thread1	13	27	196	0	4	113	121	0

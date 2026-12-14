@@ -1,0 +1,65 @@
+unit	table	table_va	slot	target	coff	resolution	selected_symbol	verification
+00a3a410	??_7CBankStateBlock@@6B@	0129c82c	0	009fcca0	??_ECBankStateBlock@@UAEPAXI@Z	weak fallback	??_GCBankStateBlock@@UAEPAXI@Z	existing
+00a3a410	??_7CBankStateBlock@@6B@	0129c82c	1	00bfea08	__purecall	direct	__purecall	existing
+00a3a410	??_7CBankStateBlock@@6B@	0129c82c	2	00bfea08	__purecall	direct	__purecall	existing
+00a3a410	??_7CBankStateBlock@@6B@	0129c82c	3	00bfea08	__purecall	direct	__purecall	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	0	004016b0	??_ECDiskFileWin32@@UAEPAXI@Z	weak fallback	??_GCDiskFileWin32@@UAEPAXI@Z	verified replacement owner
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	1	0099a6a0	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	direct	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	2	0099a920	?Close@CDiskFileWin32@@UAEXXZ	direct	?Close@CDiskFileWin32@@UAEXXZ	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	3	0099a960	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	direct	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	4	0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	direct	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	5	0099abf0	?SetPosition@CDiskFileWin32@@UAEXJ@Z	direct	?SetPosition@CDiskFileWin32@@UAEXJ@Z	verified replacement owner
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	6	0099ac90	?MovePosition@CDiskFileWin32@@UAEXJ@Z	direct	?MovePosition@CDiskFileWin32@@UAEXJ@Z	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	7	0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	direct	?GetPosition@CDiskFileWin32@@UBEJXZ	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	8	0099a560	?SetLength@CDiskFileWin32@@UAEXJ@Z	direct	?SetLength@CDiskFileWin32@@UAEXJ@Z	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	9	00401670	?GetLength@CDiskFileWin32@@UBEJXZ	direct	?GetLength@CDiskFileWin32@@UBEJXZ	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	10	00401680	?IsOpen@CDiskFileWin32@@UBE_NXZ	direct	?IsOpen@CDiskFileWin32@@UBE_NXZ	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	11	00401690	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	direct	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	12	00401650	?IsIOFinished@CAFile@@UBE_NXZ	direct	?IsIOFinished@CAFile@@UBE_NXZ	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	13	00401660	?GetAlignment@CAFile@@UBEJXZ	direct	?GetAlignment@CAFile@@UBEJXZ	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	14	0099ae00	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ	direct	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ	existing
+00a3a410	??_7CDiskFileWin32@@6B@	0122d06c	15	0099a5a0	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	direct	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	existing
+00a3a410	??_7CWADBankStateBlock@@6B@	0129cfd0	0	00a3a360	??_ECWADBankStateBlock@@UAEPAXI@Z	weak fallback	??_GCWADBankStateBlock@@UAEPAXI@Z	verified replacement owner
+00a3a410	??_7CWADBankStateBlock@@6B@	0129cfd0	1	00a3a2c0	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	direct	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	verified replacement owner
+00a3a410	??_7CWADBankStateBlock@@6B@	0129cfd0	2	00a3a2d0	?CreateCRC@CWADBankStateBlock@@UAEKXZ	direct	?CreateCRC@CWADBankStateBlock@@UAEKXZ	verified replacement owner
+00a3a410	??_7CWADBankStateBlock@@6B@	0129cfd0	3	00a3a2e0	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	direct	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	verified replacement owner
+004016b0	??_7CAFile@@6B@	0122eccc	0	004192b0	??_ECAFile@@UAEPAXI@Z	weak fallback	??_GCAFile@@UAEPAXI@Z	existing
+004016b0	??_7CAFile@@6B@	0122eccc	1	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	2	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	3	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	4	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	5	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	6	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	7	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	8	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	9	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	10	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	11	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	12	00401650	?IsIOFinished@CAFile@@UBE_NXZ	direct	?IsIOFinished@CAFile@@UBE_NXZ	existing
+004016b0	??_7CAFile@@6B@	0122eccc	13	00401660	?GetAlignment@CAFile@@UBEJXZ	direct	?GetAlignment@CAFile@@UBEJXZ	existing
+004016b0	??_7CAFile@@6B@	0122eccc	14	00bfea08	__purecall	direct	__purecall	existing
+004016b0	??_7CAFile@@6B@	0122eccc	15	00412090	?GetFileInformation@CAFile@@UAE?AVCFileInformation@@XZ	direct	?GetFileInformation@CAFile@@UAE?AVCFileInformation@@XZ	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	0	004016b0	??_ECDiskFileWin32@@UAEPAXI@Z	weak fallback	??_GCDiskFileWin32@@UAEPAXI@Z	verified replacement owner
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	1	0099a6a0	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	direct	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	2	0099a920	?Close@CDiskFileWin32@@UAEXXZ	direct	?Close@CDiskFileWin32@@UAEXXZ	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	3	0099a960	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	direct	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	4	0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	direct	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	5	0099abf0	?SetPosition@CDiskFileWin32@@UAEXJ@Z	direct	?SetPosition@CDiskFileWin32@@UAEXJ@Z	verified replacement owner
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	6	0099ac90	?MovePosition@CDiskFileWin32@@UAEXJ@Z	direct	?MovePosition@CDiskFileWin32@@UAEXJ@Z	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	7	0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	direct	?GetPosition@CDiskFileWin32@@UBEJXZ	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	8	0099a560	?SetLength@CDiskFileWin32@@UAEXJ@Z	direct	?SetLength@CDiskFileWin32@@UAEXJ@Z	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	9	00401670	?GetLength@CDiskFileWin32@@UBEJXZ	direct	?GetLength@CDiskFileWin32@@UBEJXZ	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	10	00401680	?IsOpen@CDiskFileWin32@@UBE_NXZ	direct	?IsOpen@CDiskFileWin32@@UBE_NXZ	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	11	00401690	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	direct	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	12	00401650	?IsIOFinished@CAFile@@UBE_NXZ	direct	?IsIOFinished@CAFile@@UBE_NXZ	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	13	00401660	?GetAlignment@CAFile@@UBEJXZ	direct	?GetAlignment@CAFile@@UBEJXZ	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	14	0099ae00	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ	direct	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ	existing
+004016b0	??_7CDiskFileWin32@@6B@	0122d06c	15	0099a5a0	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	direct	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	existing
+00a3a360	??_7CBankStateBlock@@6B@	0129c82c	0	009fcca0	??_ECBankStateBlock@@UAEPAXI@Z	weak fallback	??_GCBankStateBlock@@UAEPAXI@Z	existing
+00a3a360	??_7CBankStateBlock@@6B@	0129c82c	1	00bfea08	__purecall	direct	__purecall	existing
+00a3a360	??_7CBankStateBlock@@6B@	0129c82c	2	00bfea08	__purecall	direct	__purecall	existing
+00a3a360	??_7CBankStateBlock@@6B@	0129c82c	3	00bfea08	__purecall	direct	__purecall	existing
+00a3a360	??_7CWADBankStateBlock@@6B@	0129cfd0	0	00a3a360	??_ECWADBankStateBlock@@UAEPAXI@Z	weak fallback	??_GCWADBankStateBlock@@UAEPAXI@Z	verified replacement owner
+00a3a360	??_7CWADBankStateBlock@@6B@	0129cfd0	1	00a3a2c0	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	direct	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	verified replacement owner
+00a3a360	??_7CWADBankStateBlock@@6B@	0129cfd0	2	00a3a2d0	?CreateCRC@CWADBankStateBlock@@UAEKXZ	direct	?CreateCRC@CWADBankStateBlock@@UAEKXZ	verified replacement owner
+00a3a360	??_7CWADBankStateBlock@@6B@	0129cfd0	3	00a3a2e0	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	direct	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	verified replacement owner

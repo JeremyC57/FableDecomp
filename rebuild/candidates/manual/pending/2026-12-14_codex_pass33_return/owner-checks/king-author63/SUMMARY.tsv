@@ -1,0 +1,12 @@
+family	attempts	compiled	same_code	same_code_and_fields	five_sizes	counted_and_five_sizes
+direct	34	34	1	0	34	0
+decl	46	46	20	0	40	0
+weight	64	64	32	0	64	0
+scopes	28	28	0	0	28	12
+ctor	24	24	0	0	24	12
+base	20	20	0	0	20	20
+ctopt	30	8	1	0	4	0
+threshold	30	30	15	0	30	0
+order	30	30	8	0	22	0
+virtual	32	32	0	0	0	0
+Total	338	316	77	0	266	44

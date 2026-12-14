@@ -1,0 +1,15 @@
+link	address	selected	bytes	fields	symbol
+fixture	00415a10	008e5880.obj	7	0	?fabs@@YAMM@Z
+fixture	008e52f0	008e5880.obj	128	5	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z
+fixture	0063f3a0	008e5880.obj	108	1	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z
+fixture	008e5880	008e5880.obj	1210	24	?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+motion0	00415a10	previous00415a10.obj	7	0	?fabs@@YAMM@Z
+motion0	008e52f0	008e52f0.obj	128	5	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z
+motion0	0063f3a0	previous0063f3a0.obj	108	1	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z
+motion0	008e5880	008e5880.obj	1210	24	?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+motion0	009ad9e0	009ad9e0.obj	44	1	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z
+motion1	00415a10	008e5880.obj	7	0	?fabs@@YAMM@Z
+motion1	008e52f0	008e5880.obj	128	5	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z
+motion1	0063f3a0	008e5880.obj	108	1	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z
+motion1	008e5880	008e5880.obj	1210	24	?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+motion1	009ad9e0	009ad9e0.obj	44	1	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z

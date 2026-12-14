@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c27620	?SetVolume@CCodaPlayback@@UAEXPAUCPanel@@M@Z	?SetVolume@CCodaPlayback@@UAEXPAUCPanel@@M@Z	self

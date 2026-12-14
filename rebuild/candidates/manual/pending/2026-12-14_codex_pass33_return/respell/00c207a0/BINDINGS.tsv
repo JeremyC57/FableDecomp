@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c207a0	?IsState5_00C207A0@CUnprovenStateObject_00C20720@@QAEHXZ	?IsPlayingVirtual@CSoundEvent@@QAEJXZ	self
+00c20720	?CheckState_00C20720@CUnprovenStateObject_00C20720@@QAEXJ@Z	?CheckState@CSoundEvent@@QAEXJ@Z	operand

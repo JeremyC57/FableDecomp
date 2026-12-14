@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?PeekThingSearchTools@CAIStateGroupBase@@QAEPAVCThingSearchTools@@XZ	??1CDriver@@QAE@XZ	00c1e260	00c1e260
+RESPELL	?s_vtbl_12b33f0@@3QBQAXB	??_7CDriver@@6B@	012b33f0	00c1e260

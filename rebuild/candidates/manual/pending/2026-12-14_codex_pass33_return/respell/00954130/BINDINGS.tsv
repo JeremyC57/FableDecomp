@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Has@C@@QAEDXZ	?HasEnemyBeenKnockedDown@CAIStateGroup_MazeBase@@IAE_NXZ	00954130	00954130
+RESPELL	@Enemy_954130_A@4	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00954130

@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c1e080	??1CVtable_012b33a4@@UAE@XZ	??1CMemorySample@@UAE@XZ	self
+012b33a4	??_7CVtable_012b33a4@@6B@	??_7CMemorySample@@6B@	operand
+00c1eb10	??1CVtable_012b3404@@UAE@XZ	??1CSample@@UAE@XZ	operand

@@ -1,0 +1,88 @@
+action	caller	base	old_symbol	new_symbol
+self	004016b0	004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	??_GCDiskFileWin32@@UAEPAXI@Z
+self	00404720	00404720		??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z
+self	004047d0	004047d0	?CStringParser_scalar_deleting_destructor@@YIPAXPAVCStringParser@@HI@Z	??_GCStringParser@@UAEPAXI@Z
+self	00405bc0	00405bc0	?CopyTrivialBackward@@YIPADPBD0PAD@Z	?__copy_trivial_backward@std@@YIPAXPBX0PAX@Z
+self	00485b18	00485b18	?SelectEntryFromData@CGuiControlListBox@@QAEKKK@Z	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z
+self	00485b6c	00485b6c	?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEABEABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@IAEXPAEABEABU__true_type@2@I_N@Z
+self	00485f3a	00485f3a	?_M_fill_insert@?$vector@E@std@@QAEXPAEIABE@Z	?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z
+self	004c46c0	004c46c0	?reserve@?$vector@VCMeshInfo@NGraphicAppearance@@U?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAEXI@Z	?reserve@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAEXI@Z
+self	00501d30	00501d30		?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+self	00510f60	00510f60	?UninitCopy_SElement16_00510f60@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z	??$__uninitialized_copy@PAVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PAV1@00ABU__false_type@0@@Z
+self	00513bb0	00513bb0	?UninitCopy_SElement16_00513bb0@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z	??$__uninitialized_copy@PBVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABU__false_type@0@@Z
+self	00515320	00515320		??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z
+self	00516200	00516200	??$GetAllThings@VCThingPhysical@@U?$CResultList@PBVCThingPhysical@@@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAU?$CResultList@PBVCThingPhysical@@@@@Z	??$GetAllThings@VCThingPhysical@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z
+self	00517480	00517480		??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z
+self	0051bba0	0051bba0	??$__uninitialized_fill_n@PAVCNavigationLayerUpdate@@IV1@@std@@YIPAVCNavigationLayerUpdate@@PAV1@IABV1@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z
+self	0051c590	0051c590	?__uninitialized_copy@std@@YIPAUPair@NCopy0051c590@@PBU23@0PAU23@ABU__false_type@@@Z	??$__uninitialized_copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z
+self	0051c710	0051c710	?CopyBackward_SVectorPair18_0051c710@@YIPAUSVectorPair18@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy_backward@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+self	0051cae0	0051cae0	?Copy_SArrayPair18_0051cae0@@YIPAUSArrayPair18_0051cae0@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+self	0051d400	0051d400	?InsertGrow@?$Vector_0051d400@UElement_0051d400@@@@QAEXPAUElement_0051d400@@ABU2@ABUTag_0051d400@@I_N@Z	?_M_insert_overflow@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@IAEXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@ABV34@ABU__false_type@2@I_N@Z
+self	006a7c60	006a7c60		??RCThingFilter_IsInQuestOrNullQuest@@QBE_NABVCThing@@@Z
+self	0081e920	0081e920	?Run@T@@QAEXXZ	?GetNavigationLayerAt@CMap@@QBEJABVC3DVector@@@Z
+self	0099f1f0	0099f1f0		?Sprintf@CCharString@@QAAXPBDZZ
+self	009b9530	009b9530	?Init@CStringParser@@QAEXPADP6IXPAX1@ZPAVCCharString@@J@Z	?Init@CStringParser@@QAEXPBDP6IXABVCCharString@@@Z1J@Z
+self	009fbf50	009fbf50	?M@S@@QAEXXZ	?SetAsUnloadable@CResource@@QAEXXZ
+self	009fc3d0	009fc3d0	?AddToLoadingQueue@CResourceBank_Retail@@QAEXAAVCResource@@@Z	?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z
+self	009fc440	009fc440	?OnKill@@YIXPAUS@@@Z	?RemoveFromResourceList@CResource@@QAEXXZ
+self	00a11820	00a11820		?GetAllHelperPointNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+self	00a24a80	00a24a80	?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z	?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z
+self	00a25530	00a25530	?GetMeshStats@C3DMeshInfo@@QAE?AV?$CCountedPointer@$$CBVC3DMeshStats@@@@XZ	?GetMeshStats@C3DMeshInfo@@QBE?AV?$CCountedPointer@$$CBVC3DMeshStats@@@@XZ
+self	00a2e960	00a2e960		?FindDummyObjectsBegin@C3DMeshStats@@QBEPBU?$pair@KVC3DDummyObject@@@std@@K@Z
+self	00a2e970	00a2e970		?FindDummyObjectsEnd@C3DMeshStats@@QBEPBU?$pair@KVC3DDummyObject@@@std@@K@Z
+self	00a2ed10	00a2ed10		?UnpackNames@C3DMeshStats@@ABEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_NABVCCharString@@1@Z
+self	00a31700	00a31700	?UpperBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPAU?$pair@KVC3DHelperPoint@@@@ABK@Z	?UpperBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z
+self	00a31790	00a31790	?LowerBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPAU?$pair@KVC3DDummyObject@@@@ABK@Z	?LowerBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z
+self	00a317e0	00a317e0	?UpperBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPAU?$pair@KVC3DDummyObject@@@@ABK@Z	?UpperBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z
+self	00a6c9c0	00a6c9c0		?GetHelperPointPositionStatic@CPhysicsMesh@@QBE?AVC3DVector@@ABVCCharString@@J@Z
+self	00a6d050	00a6d050	?GetAllHelperPointNames@CPhysicsMesh@@QBEXAAUCCharStringVector@@@Z	?GetAllHelperPointNames@CPhysicsMesh@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+self	00a72ee0	00a72ee0		??$for_each@PBU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@@std@@YI?AV?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@PBU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V1@@Z
+self	00a75430	00a75430	?IsContainingPoint@CContainmentVolume_Methods@@QBE_NABVC3DVector@@@Z	?IsContainingPoint@CContainmentVolume@@QBE_NABVC3DVector@@@Z
+self	00a75730	00a75730	??$IsContaining@VCIsContainingPoint@@@CContainmentVolume_Methods@@QBE_NABVCIsContainingPoint@@@Z	??$IsContaining@VCIsContainingPoint@@@CContainmentVolume@@ABE_NABVCIsContainingPoint@@@Z
+operand	00404720	0129aaf4	?g_emptyLiteral_0129aaf4@@3PADA	?NullChar@CCharString@@1DB
+operand	009fc440	009fc020	?M@P@@QAEXPAUS@@@Z	?RemoveResource@CResourceList@@QAEXAAVCResource@@@Z
+operand	00a2e920	00a31790	?LowerBound@CDummyObjectMap@@QBEPAUSDummyObjectEntry@@ABK@Z	?LowerBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z
+operand	00a6d050	00a72ee0	?ForEach_AddHelperPointName@@YI?AUCAddName@@PBUSHelperPoint@@0U1@@Z	??$for_each@PBU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@@std@@YI?AV?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@PBU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V1@@Z
+operand	004016b0	0099a300	?BaseDtor_0099a300@@YIXPAX@Z	??1CAFile@@UAE@XZ
+operand	004016b0	0099a920	?Member599270@@YIXPAX@Z	?Close@CDiskFileWin32@@UAEXXZ
+operand	0051d400	00514eb0	??0A_0051d400@@QAE@ABU0@@Z	??0?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV01@@Z
+operand	0051d400	0051b4c0	??0B_0051d400@@QAE@ABU0@@Z	??0?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@ABV01@@Z
+operand	0051d400	0051cd80	?DestroyRange@@YIXPAUElement_0051d400@@0ABUTag_0051d400@@@Z	??$__destroy_aux@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@0ABU__false_type@0@@Z
+operand	0051d400	0051c590	?UninitializedCopy@@YIPAUElement_0051d400@@PBU1@0PAU1@ABUTag_0051d400@@@Z	??$__uninitialized_copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z
+operand	0051d400	0051bba0	?UninitializedFill@@YIPAUElement_0051d400@@PAU1@IABU1@ABUTag_0051d400@@@Z	??$__uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z
+operand	0051c590	0051ac00	?__uninitialized_copy@std@@YIPAUB@NCopy0051c590@@PBU23@0PAU23@ABU__false_type@@@Z	??$__uninitialized_copy@PBVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PBV12@0PAV12@ABU__false_type@0@@Z
+operand	00515320	00511ff0	?__copy@FableAssign_00515320@@YIPAUC2DLineF@1@PBU21@0PAU21@ABU__false_type@1@@Z	??$__copy_ptrs@PBVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABU__false_type@0@@Z
+operand	00515320	00513bb0	?__uninitialized_copy@FableAssign_00515320@@YIPAUC2DLineF@1@PBU21@0PAU21@ABU__false_type@1@@Z	??$__uninitialized_copy@PBVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABU__false_type@0@@Z
+operand	00404720	0099a2d0	??0CBase@N_0099a2d0@@QAE@XZ	??0CBaseClass@@QAE@XZ
+operand	0051c710	00515320	??4SVector_00515320@@QAEAAU0@ABU0@@Z	??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z
+operand	0051c710	0051bcd0	??4SVector_0051bcd0@@QAEAAU0@ABU0@@Z	??4?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAEAAV01@ABV01@@Z
+operand	0051cae0	00515320	??4SArray0C_00515320@@QAEAAU0@ABU0@@Z	??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z
+operand	0051cae0	0051bcd0	??4SArray0C_0051bcd0@@QAEAAU0@ABU0@@Z	??4?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAEAAV01@ABV01@@Z
+operand	004c46c0	004c2ad0	?__uninitialized_copy@std@@YIPAVCMeshInfo@NGraphicAppearance@@PBV23@0PAV23@ABU__false_type@1@@Z	??$__uninitialized_copy@PBVCMeshInfo@NGraphicAppearance@@PAV12@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PBV12@0PAV12@ABU__false_type@0@@Z
+operand	00a6c9c0	00a6f290	?LowerBound@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QBEPBV?$pair@VCCharString@@VC3DHelperPoint@@@std@@ABVCCharString@@@Z	?LowerBound@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QBEPBU?$pair@VCCharString@@VC3DHelperPoint@@@std@@ABVCCharString@@@Z
+operand	0051bba0	0051ac00	?__uninitialized_copy@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PBV23@0PAV23@ABU__false_type@1@@Z	??$__uninitialized_copy@PBVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PBV12@0PAV12@ABU__false_type@0@@Z
+operand	0051bcd0	00519ff0	?__copy@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PBV23@0PAV23@ABUrandom_access_iterator_tag@1@PAH@Z	??$__copy@PBVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+operand	0051bcd0	00519ef0	?__destroy_aux@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@1@@Z	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z
+operand	00501d30	004046b0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+operand	00a75430	00a75730	?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingPoint@@@Z	??$IsContaining@VCIsContainingPoint@@@CContainmentVolume@@ABE_NABVCIsContainingPoint@@@Z
+operand	00501d30	0129aaf4	?NullChar@CCharString@@2DB	?NullChar@CCharString@@1DB
+operand	007f1b70	0099ebf0	??0CCharString@NFactory007f1b70@@QAE@PBDH@Z	??0CCharString@@QAE@PBDJ@Z
+operand	007f1b70	0099eae0	??1CCharString@NFactory007f1b70@@QAE@XZ	??1CCharString@@QAE@XZ
+operand	007f1b70	00528760	?GetDef@CGameDefinitionManager@NFactory007f1b70@@QAEXABUCCharString@2@AAPAUCThingBaseDef@2@@Z	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+operand	007f1b70	0044c6b0	?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ	?Get@CGameDefinitionManager@@SIAAV1@XZ
+operand	007f1b70	007f1ee0	?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z	??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z
+operand	00a24a80	01397240	?g_MeshReadPriority@@3W4EThreadedFilePriority@@A	?MeshLoadingPriority@@3JA
+operand	00a24a80	01397248	?g_NextMeshID@@3KA	?NextMeshID@CMeshDataBank@@0KA
+operand	00a256f0	0129cdd0	??_7CMeshData@@6B@	??_7CMeshData@C3DMeshInfo@@6B@
+operand	00a24a80	009d58d0	?CreateEntry@CMeshDataBank@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z
+operand	00a25530	00a24a80	?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z	?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z
+operand	00a2ed10	00a31790	?LowerBound@CDummyObjectMap@@QAEPAUSDummyObjectEntry@@ABK@Z	?LowerBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z
+operand	00a2ed10	00a316b0	?LowerBound@CHelperPointMap@@QAEPAUSHelperPointEntry@@ABK@Z	?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z
+operand	00a2ed10	00a317e0	?UpperBound@CDummyObjectMap@@QAEPAUSDummyObjectEntry@@ABK@Z	?UpperBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z
+operand	00a2ed10	00a31700	?UpperBound@CHelperPointMap@@QAEPAUSHelperPointEntry@@ABK@Z	?UpperBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z
+operand	004016b0	0122d06c	?CDiskFileWin32_vftable@@3PBXB	??_7CDiskFileWin32@@6B@
+operand	0099ebf0	013bd800	?g_CCharStringInstanceCount_013BD800@@3HA	?NoStrings@CCharString@@1JA
+operand	004bc4f0	004bbf00	?GetRenderPositionForThing@NGraphicAppearance@@YI?AVC3DVector@@ABVCThing@@M@Z	?GetRenderPositionForThing@?A0xd44237b2@@YI?AVC3DVector@@ABVCThing@@M@Z
+self	00753b40	00753b40		?IsCurrentlyTurningViaAnimation@CTCLook@@QBE_NXZ
+self	0070b470	0070b470	?DrawGetEnvironment@CWorld@@QAEPAVCIDrawEnvironment@@XZ	?PeekAnimation@CTCAnimationComplex@@QBEABVCAnimateThing@@XZ
+operand	00753b40	0070b470	?GetState@CTCTurnSource@@QAEPAUCTurnState@@XZ	?PeekAnimation@CTCAnimationComplex@@QBEABVCAnimateThing@@XZ

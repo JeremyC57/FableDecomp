@@ -1,0 +1,11 @@
+symbol	status
+_fabsf	NOADDR unreachable from leaf, bound code and data
+??0C3DVector@@QAE@MMM@Z	NOADDR unreachable from leaf, bound code and data
+??GC3DVector@@QBE?BV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??HC3DVector@@QBE?BV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??DC3DVector@@QBE?BV0@M@Z	NOADDR unreachable from leaf, bound code and data
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	NOADDR unreachable from leaf, bound code and data
+?GetSquaredMagnitude2D@C3DVector@@QBEMXZ	NOADDR unreachable from leaf, bound code and data
+?Dot@C3DVector@@QBE?BMABV1@@Z	NOADDR unreachable from leaf, bound code and data
+?begin@?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAEPAU?$pair@VC3DVector@@V1@@2@XZ	NOADDR unreachable from leaf, bound code and data
+?end@?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAEPAU?$pair@VC3DVector@@V1@@2@XZ	NOADDR unreachable from leaf, bound code and data

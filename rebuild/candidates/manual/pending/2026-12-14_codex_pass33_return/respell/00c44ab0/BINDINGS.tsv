@@ -1,0 +1,7 @@
+kind	field	before_symbol	after_symbol
+self	00c44ab0	?Initialize@CAmbientEmitter@@QAEXXZ	?GetAdjustedVolume@CAmbientEmitter@@QAEMXZ
+operand	00c44abc	??0CMessageListOwner_00c203a0@@QAE@XZ	??0CSoundPlayParameterOverride@@QAE@XZ
+operand	00c44ae3	??0SEventRecord@@QAE@XZ	??0CSoundPosition@@QAE@XZ
+operand	00c44b03	?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+operand	00c44b0d	?GetPressed@SInputSnapshot@@QAEGJ@Z	?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z
+operand	00c44b2c	?Apply@CTarget@@QAEXMG@Z	?GetGain@CAudioParamBlock@@QBEMMG@Z

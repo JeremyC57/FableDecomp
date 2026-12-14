@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetVertexShader@CShaderResourceCallView@@QBEPAVCVertexShader@@PAV2@ABVCCharString@@@Z	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	00a5d5f0	00b90270
+RESPELL	?FindIndexBySymbol@CBankFileCallView@@QBEKABVCCharString@@@Z	?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z	009ccdc0	00b90270
+RESPELL	?MeshInfoAtIndex@CMeshDataBankCallView@@QAEPAVC3DMeshInfo_PDB@@K@Z	?PeekStaticMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z	00a24280	00b90270
+RESPELL	?GetMesh@C3DMeshInfoCallView@@QBE_NAAU?$CCountedPointerRetail@$$CBVC3DMesh2@@@@KK@Z	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z	00a25e70	00b90270

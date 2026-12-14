@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?PersistTransfer_AttackOver_00daada0@CPersistable_00daada0@@UAEXPAVCPersistContext@@@Z	?OnPersist@CQ_NewOakValeIntroScript@NScript@@UAEXAAVCPersistContext@@@Z	00daada0	00daada0

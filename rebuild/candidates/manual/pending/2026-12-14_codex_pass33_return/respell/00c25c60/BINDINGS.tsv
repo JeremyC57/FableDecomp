@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c25c60	?Get@T@@QAEHXZ	?GetSample@CSampleRef@@QAEPAUCSample@@XZ	self

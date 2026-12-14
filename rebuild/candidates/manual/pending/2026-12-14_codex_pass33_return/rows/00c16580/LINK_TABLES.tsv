@@ -1,0 +1,7 @@
+link	table_supplier	slot	target	supplier	symbol
+fixture	00c16580.obj	0	00c16310	00c16580_test.obj	?Add16BitDriver@CVtable012b2ab0@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z
+fixture	00c16580.obj	1	00c164b0	00c16580_test.obj	?RemoveDriver@CVtable012b2ab0@@UAEHPAVCDriver@LHA@@@Z
+driver0	00c165a0.obj	0	00c16310	00c16310.obj	?Add16BitDriver@CVtable012b2ab0@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z
+driver0	00c165a0.obj	1	00c164b0	00c164b0.obj	?RemoveDriver@CVtable012b2ab0@@UAEHPAVCDriver@LHA@@@Z
+driver1	00c16580.obj	0	00c16310	00c16310.obj	?Add16BitDriver@CVtable012b2ab0@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z
+driver1	00c16580.obj	1	00c164b0	00c164b0.obj	?RemoveDriver@CVtable012b2ab0@@UAEHPAVCDriver@LHA@@@Z

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??RCThingFilter_HasBuildingAsHome@@QAE_NPAVCThingAICreature@@@Z	??RCThingFilter_HasBuildingAsWorkPlace@@QBE_NABVCThingAICreature@@@Z	006a7f90	006a7f90
+RESPELL	?GetId@Subobject@@QAEHXZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	006a7f90

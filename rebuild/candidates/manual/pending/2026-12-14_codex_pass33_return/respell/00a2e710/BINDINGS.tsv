@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?_Cons_val_pair_EHeroMorphType_CEntry@@YIXPAUSelfT@@@Z	?IsContainingPoint@C3DMeshVolume@@QBE_NABVC3DVector@@@Z	00a2e710	00a2e710
+RESPELL	?_target_a75430@@YIXPAX@Z	?IsContainingPoint@CContainmentVolume@@QBE_NABVC3DVector@@@Z	00a75430	00a2e710

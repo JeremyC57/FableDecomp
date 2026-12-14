@@ -1,0 +1,34 @@
+action	caller	base	old_symbol	new_symbol
+self	00403ff0	00403ff0	?TransferIn@?$CPersistTraits@_N@@QAEXPAVCPersistContext@@PAVCStringParser@@PA_N@Z	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z
+self	0041c800	0041c800	?_S_maximum@_Rb_tree_node_base@@SAPAU1@PAU1@@Z	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
+self	004bc180	004bc180		?GetFadeDistance@CTCGraphicAppearance@NGraphicAppearance@@QBEMXZ
+self	004bf9e0	004bf9e0		?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z
+self	0056d050	0056d050		??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z
+self	005baa6b	005baa6b	??0?$_Vector_base@USRecord16@@V?$allocator@USRecord16@@@std@@@std@@QAE@IABV?$allocator@USRecord16@@@1@@Z	??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z
+self	00642390	00642390	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@01@J@Z	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z
+self	0065572d	0065572d		??$fill@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0ABV1@@Z
+self	00661e80	00661e80	?get@CText_Methods@@QAIDXZ	?IsInMelee@CThingCreatureBase@@QBE_NXZ
+self	006699c0	006699c0	?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z	?find@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@ABK@Z
+self	006fecf0	006fecf0	?LogReaction@CReactionFrequencyTraits_LinearTime_Methods@@QAEXABVCThingAICreature@@_N@Z	?LogReaction@CReactionFrequencyTraits_LinearTime@@UAEXABVCThingAICreature@@_N@Z
+self	006fedb0	006fedb0		?LogReaction@CReactionFrequencyTraits_PeriodicFrequency@@UAEXABVCThingAICreature@@_N@Z
+self	006fee20	006fee20	??0CReactionFrequencyTraits_ControlledCountRetail@@QAE@KMM_N@Z	??0CReactionFrequencyTraits_ControlledCount@@QAE@KMM_N@Z
+self	006feed0	006feed0	?LogReaction@CReactionFrequencyTraits_ControlledCount_LogReaction@@QAEXPAVCThingAICreature@@_N@Z	?LogReaction@CReactionFrequencyTraits_ControlledCount@@UAEXABVCThingAICreature@@_N@Z
+self	006ff9a0	006ff9a0	??0CReactionFrequencyTraits_LinearTimeRetail@@QAE@MM@Z	??0CReactionFrequencyTraits_LinearTime@@QAE@MM@Z
+self	006ff9c0	006ff9c0	?CalculateWeight@CReactionFrequencyTraits_LinearTimeRetail@@UAEMPBVCThingAICreature@@@Z	?CalculateWeight@CReactionFrequencyTraits_LinearTime@@UAEMPBVCThingAICreature@@@Z
+self	00701a20	00701a20	?CReactionFrequencyTraits_LinearTime_GetType@@YIHXZ	?GetType@CReactionFrequencyTraits_LinearTime@@UBE?AW4EReactionFrequencyType@@XZ
+self	00701a30	00701a30	?CReactionFrequencyTraits_PeriodicFrequency_GetType@@YIHXZ	?GetType@CReactionFrequencyTraits_PeriodicFrequency@@UBE?AW4EReactionFrequencyType@@XZ
+self	00701a40	00701a40	?CReactionFrequencyTraits_ControlledCount_GetType@@YIHXZ	?GetType@CReactionFrequencyTraits_ControlledCount@@UBE?AW4EReactionFrequencyType@@XZ
+self	00728830	00728830		??4?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEAAV01@ABV01@@Z
+self	007eac00	007eac00		?GetTutorialCategory@CTCActionUseBase@@QBE?AW4ETutorialCategory@@XZ
+self	009ada10	009ada10	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+self	00a01b10	00a01b10		??0CBaseIntelligentPointer@@QAE@XZ
+self	00a01b20	00a01b20		?ClearData@CBaseIntelligentPointer@@ABEXXZ
+self	00a01b50	00a01b50		?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+operand	004bc180	01375710	?g_forcedFadeDistanceInt@@3HA	?PrimitiveFadeDistance@NGlobalConsole@@3JA
+operand	004bc180	013b86ca	?g_useForcedFadeDistance@@3EA	?ForcePrimitiveFadeDistance@NGlobalConsole@@3_NA
+operand	0056d050	0049c770	?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ
+operand	006e0be0	0065f604	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z
+operand	006e0be0	0071a940	?RemoveDependentThing@CTCDependentThings@@QAEXPAVCThing@@@Z	?SetParticleAsAttached@CTCParticleAttachmentTracker@@QAEXAAVCThing@@@Z
+operand	0065572d	004a9760	?destroy@Pair@@QAEXUAlloc@@@Z	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+operand	006fee20	01264b94	??_7CReactionFrequencyTraits_ControlledCountRetail@@6B@	??_7CReactionFrequencyTraits_ControlledCount@@6B@
+operand	006ff9a0	01264b64	??_7CReactionFrequencyTraits_LinearTimeRetail@@6B@	??_7CReactionFrequencyTraits_LinearTime@@6B@

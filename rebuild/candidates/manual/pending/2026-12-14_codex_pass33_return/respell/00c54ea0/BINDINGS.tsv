@@ -1,0 +1,6 @@
+kind	field	target	old_symbol	new_symbol
+self	00c54ea0	00c54ea0	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z
+operand	00c54ea1	0143bc2c	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+operand	00c54ee7	0143bc2c	?g_pAudioMaster@@3PAUCAudioMaster@@A	?g_pSal@@3PAVCSalPlatform@@A
+operand	00c54ef3	00c6ac90	?Ramp@CVolumeScaler@@QAEXPAXGJ@Z	?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z
+operand	00c54f19	00c6ac60	?Scale@CVolumeScaler@@QAEXPAXG@Z	?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z

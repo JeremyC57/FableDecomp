@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	??0CMemoryFile@@QAE@ABV0@@Z	??0CMemoryFile@@QAE@ABV0@@Z	009e99c0	009e99c0
+RESPELL	?__copy@@YI?AUback_insert_iterator@@PBE0U1@ABUrandom_access_iterator_tag@@PAJ@Z	??$__copy@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$CArray@E@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z	009e9900	009e99c0

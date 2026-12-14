@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness	owner	offset
+REBIND	?g_bVerticalCand@@3_NA	_g_bVerticalCand	013ac748	00cb37a0	00cb37a0	0x58
+REBIND	?g_bVerticalCand@@3_NA	_g_bVerticalCand	013ac748	00cb37a0	00cb37a0	0x67
+REBIND	?g_bVerticalCand@@3_NA	_g_bVerticalCand	013ac748	00cb37a0	00cb37a0	0x74
+REBIND	?g_bVerticalCand@@3_NA	_g_bVerticalCand	013ac748	00cb37a0	00cb37a0	0xa4

@@ -1,0 +1,93 @@
+offset	target	identity	object_symbol	landed_self
+0x1f	00bfea0e	TREE	_malloc	
+0x42	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z
+0x79	00516200	UNPROVED	??$GetAllThings@VCThingPhysical@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z	??$GetAllThings@VCThingPhysical@@U?$CResultList@PBVCThingPhysical@@@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAU?$CResultList@PBVCThingPhysical@@@@@Z
+0x82	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x9e	0051cae0	TREE	??$__copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	?Copy_SArrayPair18_0051cae0@@YIPAUSArrayPair18_0051cae0@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z
+0xaf	0051cd80	TREE	??$__destroy_aux@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@0ABU__false_type@0@@Z	
+0xd3	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0xdd	0063e590	TREE	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z
+0xe6	006a4f10	TREE	?GetNoNavCollisionLineLists@CThingPhysical@@QBEJXZ	?GetNoNavCollisionLineLists@CThingPhysical@@QBEJXZ
+0x11d	0051d870	UNPROVED	?resize@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@QAEXI@Z	
+0x159	00bfea0e	TREE	_malloc	
+0x1a5	006a4f60	TREE	?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
+0x1c8	00517480	UNPROVED	??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	
+0x20a	00bfea0e	TREE	_malloc	
+0x22f	005152c0	TREE	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z
+0x26c	00bfea0e	TREE	_malloc	
+0x292	0051a810	UNPROVED	??$__uninitialized_copy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z	
+0x2a4	005199e0	UNPROVED	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z	
+0x2c1	00519ef0	TREE	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z	
+0x2cf	00bfea14	TREE	_free	
+0x2fc	00bfea14	TREE	_free	
+0x316	00bfea14	TREE	_free	
+0x334	00bfea14	TREE	_free	
+0x376	006a4f60	TREE	?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z	?GetNavCollisionLineList@CThingPhysical@@QBEXAAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@J@Z
+0x399	004bdb40	TREE	?GetAllDummyObjectNames@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	?GetAllDummyObjectNames@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+0x3d8	0099ec70	TREE	?GetSubString@CCharString@@QBE?AV1@KK@Z	?GetSubString@CCharString@@QBE?AV1@KK@Z
+0x3e3	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x3e8	01244db8	LITERAL	??_C@_0N@BOGHLIK@ACTION_POINT?$AA@	
+0x413	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x424	013bac9c	TREE	?ACTION_POINT@@3VCCharString@@B	
+0x431	01244db8	LITERAL	??_C@_0N@BOGHLIK@ACTION_POINT?$AA@	
+0x436	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z	
+0x457	00411570	TREE	?Compare@?$CBasicString@D@@KIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+0x490	004c08c0	TREE	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z
+0x4a4	00bfea70	TREE	__ftol2	
+0x4b2	00bfea70	TREE	__ftol2	
+0x4fd	0063e590	TREE	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z
+0x546	00517ba0	TREE	?_M_insert_overflow@?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@IAEXPAVCNavigationPosition@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@IAEXPAVCNavigationPosition@@ABV3@ABU__false_type@2@I_N@Z
+0x58d	006b0850	TREE	?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ	?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ
+0x5ac	00a11820	UNPROVED	?GetAllHelperPointNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	
+0x5b5	0099e4b0	TREE	??0CCharString@@QAE@XZ	??0CCharString@@QAE@XZ
+0x5ba	013bac94	TREE	?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B	
+0x611	0099ec70	TREE	?GetSubString@CCharString@@QBE?AV1@KK@Z	?GetSubString@CCharString@@QBE?AV1@KK@Z
+0x619	013bac94	TREE	?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B	
+0x636	00411570	TREE	?Compare@?$CBasicString@D@@KIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+0x662	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x67a	0099e900	TREE	??9CCharString@@QBE_NABV0@@Z	
+0x688	0099efb0	TREE	??4CCharString@@QAEABV0@ABV0@@Z	
+0x6b0	00a11760	UNPROVED	?GetHelperPointPositionStatic@CPhysicsMeshObject@@QBE?AVC3DVector@@ABVCCharString@@J@Z	
+0x6c6	00bfea70	TREE	__ftol2	
+0x6d1	00bfea70	TREE	__ftol2	
+0x703	013bac94	TREE	?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B	
+0x72c	00411570	TREE	?Compare@?$CBasicString@D@@KIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+0x7a3	00bfea0e	TREE	_malloc	
+0x7c3	00510f60	TREE	??$__uninitialized_copy@PAVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PAV1@00ABU__false_type@0@@Z	?UninitCopy_SElement16_00510f60@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z
+0x7f4	00bfea14	TREE	_free	
+0x813	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@	
+0x81f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x833	00404720	TREE	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	
+0x83f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x844	01244db4	LITERAL	??_C@_01IDAFKMJL@_?$AA@	
+0x849	013bac94	TREE	?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B	
+0x855	0099f600	TREE	??H@YI?AVCCharString@@ABV0@PBD@Z	??H@YI?AVCCharString@@ABV0@PBD@Z
+0x862	009b9ba0	TREE	?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z	
+0x86e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x87a	009ba540	TREE	?ReadAsInteger@CStringParser@@QAEJXZ	?ReadAsInteger@CStringParser@@QAEJXZ
+0x883	01244db4	LITERAL	??_C@_01IDAFKMJL@_?$AA@	
+0x88d	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x89e	009b9ba0	TREE	?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z	
+0x8a7	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x8b3	009ba540	TREE	?ReadAsInteger@CStringParser@@QAEJXZ	?ReadAsInteger@CStringParser@@QAEJXZ
+0x91b	00bfea0e	TREE	_malloc	
+0x947	00510f60	TREE	??$__uninitialized_copy@PAVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PAV1@00ABU__false_type@0@@Z	?UninitCopy_SElement16_00510f60@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z
+0x977	00bfea14	TREE	_free	
+0x9aa	00bfea14	TREE	_free	
+0x9d1	00bfea14	TREE	_free	
+0x9e0	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x9ec	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x9f8	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ
+0xa18	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0xa2b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0xa40	00bfea14	TREE	_free	
+0xa4f	00a127d0	TREE	??1CPhysicsMeshObject@@UAE@XZ	??1CPhysicsMeshObject@@UAE@XZ
+0xa63	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0xa78	00bfea14	TREE	_free	
+0xad7	00bfeae6	TREE	_memmove	
+0xaf3	00485f3a	TREE	?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z	?_M_fill_insert@?$vector@E@std@@QAEXPAEIABE@Z
+0xb0c	004fc4d0	TREE	?ClipAndConvertWorldMapAreaToLocalArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z	?ClipAndConvertWorldMapAreaToLocalArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z
+0xb5a	0081f3d0	TREE	?IsPassableAt@CMap@@QBE_NABVC2DCoordI@@@Z	
+0xb81	0081f4b0	UNPROVED	?IsPrefNavAt@CMap@@QBE_NABVC2DCoordI@@@Z	
+0xc06	00bfea14	TREE	_free	
+0xc1c	00bfea14	TREE	_free	

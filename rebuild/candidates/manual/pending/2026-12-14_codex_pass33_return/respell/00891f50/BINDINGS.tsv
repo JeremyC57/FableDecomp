@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?MiniMapAddMarker@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	?MiniMapAddMarker@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	00891f50	00891f50
+RESPELL	?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	00891f50
+RESPELL	?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ	?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ	00437ce0	00891f50

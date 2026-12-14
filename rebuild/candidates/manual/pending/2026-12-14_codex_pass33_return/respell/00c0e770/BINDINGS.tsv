@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c0e770	?Create@CFactory_00c0e770@@QAEPAUCObject_00c0e770@@PAX00@Z	?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z	self
+01211012	__ehhandler$?Create@CFactory_00c0e770@@QAEPAUCObject_00c0e770@@PAX00@Z	__ehhandler$?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z	operand
+00c1e050	??0CObject_00c0e770@@QAE@PAUCFactory_00c0e770@@PAX11@Z	??0CMemorySample@@QAE@PAVCScriptHost@@PAXIABUCAudioFormat@@@Z	operand

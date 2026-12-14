@@ -1,0 +1,109 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x14	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x25	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x42	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0x5a	007ee540	TREE	?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ		20	0x0
+0x65	007ee540	TREE	?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ		20	0x0
+0x82	013ca828	TREE	?GDefStringTable@@3VCDefStringTable@@A		6	0x0
+0x87	009d49b0	TREE	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z		20	0x0
+0x95	0099efb0	TREE	??4CCharString@@QAEABV0@ABV0@@Z		20	0x0
+0x9e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xa5	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0xae	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xcd	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		20	0x0
+0xef	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0xfd	0099efb0	TREE	??4CCharString@@QAEABV0@ABV0@@Z		20	0x0
+0x106	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x10b	013bae44	TREE	?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A		6	0x0
+0x139	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x147	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x151	013bae2c	TREE	?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A		6	0x0
+0x156	007acc90	TREE	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@1@ABVCCharString@@@Z		20	0x0
+0x15c	013bae2c	TREE	?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A		6	0x0
+0x167	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x170	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1a4	013bae2c	TREE	?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A		6	0x0
+0x1a9	008adf10	TREE	??A?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAEAA_NABVCCharString@@@Z		20	0x0
+0x1b4	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1cb	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x1d5	013bae38	TREE	?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A		6	0x0
+0x1da	007acc90	TREE	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@1@ABVCCharString@@@Z		20	0x0
+0x1e0	013bae38	TREE	?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A		6	0x0
+0x1eb	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1f7	013bae38	TREE	?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A		6	0x0
+0x1fc	008adf10	TREE	??A?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAEAA_NABVCCharString@@@Z		20	0x0
+0x207	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x222	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x22c	013bae50	TREE	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A		6	0x0
+0x231	008ac200	TREE	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@1@ABVCCharString@@@Z		20	0x0
+0x237	013bae50	TREE	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A		6	0x0
+0x246	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x263	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x278	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x27d	008ae970	TREE	?GetGossipFactions@CTCAIScratchpad@@SIPBV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@VCCharString@@@Z	?GetGossipFactions@CTCAIScratchpad@@SIPBV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@VCCharString@@@Z	20	0x0
+0x295	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x2a2	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x2c5	00411570	TREE	?Compare@?$CBasicString@D@@KIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	20	0x0
+0x2e3	004b8ff0	TREE	??$__find@PBVCCharString@@V1@@std@@YIPBVCCharString@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	??$__find@PBVCCharString@@V1@@std@@YIPBVCCharString@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	20	0x0
+0x2fc	013bae50	TREE	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A		6	0x0
+0x301	007aebe0	TREE	??A?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAEAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@1@ABVCCharString@@@Z		20	0x0
+0x30c	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x322	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x32f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x352	00411570	TREE	?Compare@?$CBasicString@D@@KIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	20	0x0
+0x370	004b8ff0	TREE	??$__find@PBVCCharString@@V1@@std@@YIPBVCCharString@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	??$__find@PBVCCharString@@V1@@std@@YIPBVCCharString@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	20	0x0
+0x39c	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x3cc	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x3f9	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x40a	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x438	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x44d	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x452	008ae510	TREE	?GetGossip@CTCAIScratchpad@@SIPBV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@VCCharString@@@Z	?GetGossip@CTCAIScratchpad@@SIPBV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@VCCharString@@@Z	20	0x0
+0x47d	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A		6	0x0
+0x493	00404310	TREE	?GetCRC@CCharString@@QBEKXZ	?GetCRC@CCharString@@QBEKXZ	20	0x0
+0x49b	009cc410	TREE	?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z	?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z	20	0x0
+0x4bf	004faee0	OWNER_REVIEW	?GetDialogueVoice@CTCTalk@@QBE?AVCCharString@@XZ	?GetDialogueVoice@CTCTalk@@QBE?AUCRetailCharString@@XZ	20	0x0
+0x4c8	009c9280	TREE	?GetTextEntryFromGroup@CDataBank@NGameText@@QBEPBVCTextEntry@2@KABVCCharString@@AA_NPAJ_N@Z		20	0x0
+0x4d1	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x4eb	012783c8	LITERAL	??_C@_04ONIGEAH@_1_5?$AA@		6	0x0
+0x4f7	004faee0	OWNER_REVIEW	?GetDialogueVoice@CTCTalk@@QBE?AVCCharString@@XZ	?GetDialogueVoice@CTCTalk@@QBE?AUCRetailCharString@@XZ	20	0x0
+0x502	0099f600	TREE	??H@YI?AVCCharString@@ABV0@PBD@Z	??H@YI?AVCCharString@@ABV0@PBD@Z	20	0x0
+0x50b	009c9280	TREE	?GetTextEntryFromGroup@CDataBank@NGameText@@QBEPBVCTextEntry@2@KABVCCharString@@AA_NPAJ_N@Z		20	0x0
+0x514	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x51d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x540	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x54e	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x553	004115a0	TREE	??8?$CBasicString@D@@QBE_NPBD@Z		20	0x0
+0x570	0044bff0	TREE	?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z		20	0x0
+0x579	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x5a3	013bae44	TREE	?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A		6	0x0
+0x5d7	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x5ec	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x5f5	00414ea0	TREE	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ		20	0x0
+0x603	008fcfd0	TREE	?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ		20	0x0
+0x61a	00497890	TREE	?GFROR13@@YIJK@Z	?GFROR13@@YIJK@Z	20	0x0
+0x62d	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x63b	0099ec30	TREE	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	20	0x0
+0x645	013bae44	TREE	?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A		6	0x0
+0x64a	008ac200	TREE	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@1@ABVCCharString@@@Z		20	0x0
+0x650	013bae44	TREE	?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A		6	0x0
+0x65b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x664	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x679	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x68a	00bfea14	TREE	_free		20	0x0
+0x696	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x69f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x6b5	013bae44	TREE	?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A		6	0x0
+0x6ba	007aebe0	TREE	??A?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAEAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@1@ABVCCharString@@@Z		20	0x0
+0x6c5	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x6cf	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A		6	0x0
+0x6e6	008fcfd0	TREE	?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ		20	0x0
+0x6fd	00497890	TREE	?GFROR13@@YIJK@Z	?GFROR13@@YIJK@Z	20	0x0
+0x723	0129aaf4	TREE	?NullChar@CCharString@@1DB		6	0x0
+0x731	004014a0	TREE	?Calc@CCRC@@SIKKPBXK@Z	?Calc@CCRC@@SIKKPBXK@Z	20	0x0
+0x739	009cc410	TREE	?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z	?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z	20	0x0
+0x74d	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x763	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x774	00bfea14	TREE	_free		20	0x0
+0x780	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x789	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0

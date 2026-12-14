@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c29f70	?Attach@CTrailListener_00c29f70@@QAEXPAUCHost_00c29f70@@PAXJ@Z	?Initialise@CSoundEventGroup@@QAEXPAUCSoundEventManager@@JPAUCSoundEvent@@@Z	self
+00c29ec0	?Update@CTrailListener_00c29f70@@QAEXJ@Z	?AddMember@CSoundEventGroup@@QAEXPAUCSoundEvent@@@Z	operand

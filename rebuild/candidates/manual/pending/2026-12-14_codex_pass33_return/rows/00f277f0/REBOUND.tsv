@@ -1,0 +1,6 @@
+address	length	fields	selection	sha256	symbol
+0042d9a0	36	3	2	02aeef8b33a9597353f5072e40d1f1ad0e5bf044537fa0c18343fcf267a23e30	??_GCDefPointeeBase@@UAEPAXI@Z
+00f27060	57	4	2	0920991e365a9cbfeccfd2b4afb4859d758deac4800ce33d1e847d7a48e076ab	??0CHeroSoulsCreatureDef@@QAE@ABV0@@Z
+00f270b0	30	2	2	a1a50f3a4ab9baef2c988e07dc96ed00ee6e3d826837393018d3dd8c2b17d21f	??_GCHeroSoulsCreatureDef@@UAEPAXI@Z
+00f270d0	33	4	2	e3f7bf8b2b2ec4ebf9eada36abd6b1e3b3923afbdbe0fc41f09c2e9f99bb5359	??1CHeroSoulsCreatureDef@@UAE@XZ
+00f277f0	493	15	2	1f555b4d1bf5de64bae2b4e11b5d31169602086f46edbd236b91f172843d41af	?_M_fill_insert@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEXPAVCHeroSoulsCreatureDef@@IABV3@@Z

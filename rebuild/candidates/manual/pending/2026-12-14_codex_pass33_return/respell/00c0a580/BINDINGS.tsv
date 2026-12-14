@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c0a580	?Get@T@@QAEHXZ	?GetAtmosSystem@CSoundSystem@@UAEPAVCAtmosSystem@LHA@@XZ	self

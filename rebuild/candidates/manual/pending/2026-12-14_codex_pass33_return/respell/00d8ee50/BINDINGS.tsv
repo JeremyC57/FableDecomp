@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?IsActiveThreadTerminating@CQ_HobbeCaveScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00d8ee50

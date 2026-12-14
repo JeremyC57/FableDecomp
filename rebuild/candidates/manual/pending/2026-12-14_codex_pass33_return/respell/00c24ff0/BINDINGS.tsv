@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c24ff0	?LessByKeyThenAddress_00c24ff0@@YG_NPBUSKeyed@@0@Z	?IsLess@CVtable_012b3f58@@UBEHPBX0@Z	self

@@ -1,0 +1,80 @@
+symbol	target	comparison	bytes	fields	different
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	0041c780	REBOUND	11	0	0
+??0_List_iterator_base@std@@QAE@XZ		NO_OWNER			
+?_M_incr@_List_iterator_base@std@@QAEXXZ	0041c7a0	REBOUND	7	0	0
+??9_List_iterator_base@std@@QBE_NABU01@@Z	0041c7c0	REBOUND	22	0	0
+?__stl_throw_out_of_range@std@@YAXPBD@Z		NO_OWNER			
+??0C3DVector@@QAE@MMM@Z		NO_OWNER			
+??GC3DVector@@QBE?BV0@ABV0@@Z		NO_OWNER			
+??TC3DVector@@QBE?BV0@ABV0@@Z		NO_OWNER			
+?Dot@C3DVector@@QBE?BMABV1@@Z		NO_OWNER			
+??0C2DVector@@QAE@XZ		NO_OWNER			
+?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ		NO_OWNER			
+?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ	0049ce00	REBOUND	55	0	0
+?AddRef@CIVCountedPointeeBase@@QBEXXZ		NO_OWNER			
+?GetDefGlobalIndex@CThing@@QBEKXZ		NO_OWNER			
+?IsDead@CThing@@QBE_NXZ		NO_OWNER			
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ		NO_OWNER			
+?StatGetTypeName@CTavernGameCoinGolfDef@@SI?AVCCharString@@XZ		NO_OWNER			
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCThingOwner@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?GetObjectList@CTCThingOwner@@QBEABV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCPhysicsBase@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ		NO_OWNER			
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	REBOUND	46	1	0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	REBOUND	54	1	0
+??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z		NO_OWNER			
+??A?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEAAPAVCInstantiatedDefInfo@CDefinitionManager@@I@Z		NO_OWNER			
+??D?$CCountedPointer@VCGameDefinitionManager@@@@QBEAAVCGameDefinitionManager@@XZ		NO_OWNER			
+??0?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAE@W4ENullDef@@@Z		NO_OWNER			
+??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ		NO_OWNER			
+??D?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEABV?$CIntelligentPointer@VCThing@@@@XZ		NO_OWNER			
+??E?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEAAU01@XZ		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ		NO_OWNER			
+?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ		NO_OWNER			
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ		NO_OWNER			
+?Get@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QBEPBVCTavernGameCoinGolfDef@@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAEXXZ	007d4b30	REBOUND	27	0	0
+??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+?_S_whichword@?$_Base_bitset@$08@std@@SIII@Z		NO_OWNER			
+?_S_whichbit@?$_Base_bitset@$08@std@@SIII@Z		NO_OWNER			
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ		NO_OWNER			
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCThingOwner@@@@YIPBVCTCThingOwner@@PBVCTCBase@@PBV0@@Z		NO_OWNER			
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z		NO_OWNER			
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCPhysicsBase@@@@YIPAVCTCPhysicsBase@@PAVCTCBase@@PAV0@@Z		NO_OWNER			
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ		NO_OWNER			
+?Assign@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@AAEXPAVCDefPointeeBase@@@Z		NO_OWNER			
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ		NO_OWNER			
+?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	REBOUND	6	1	0
+??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ		NO_OWNER			
+??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ		NO_OWNER			
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ		NO_OWNER			
+?begin@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ		NO_OWNER			
+?end@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ		NO_OWNER			
+??1?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAE@XZ	007d4b70	REBOUND	27	0	0
+??C?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QBEPBVCTavernGameCoinGolfDef@@XZ		NO_OWNER			
+?_S_maskbit@?$_Base_bitset@$08@std@@SIKI@Z		NO_OWNER			
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z		NO_OWNER			
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	REBOUND	60	0	0
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	REBOUND	60	0	0
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	REBOUND	36	2	0
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ		NO_OWNER			
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z		NO_OWNER			
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z		NO_OWNER			
+?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ		NO_OWNER			
+?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	009ada10	REBOUND	44	1	0
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		NO_OWNER			
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		NO_OWNER			
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z		NO_OWNER			
+??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z	007d4bd0	REBOUND	182	4	0
+?GetTC@CThing@@QAEAAVCTCBase@@W4ETCInterfaceType@@@Z		NO_OWNER			
+?GetTC@CThing@@QBEABVCTCBase@@W4ETCInterfaceType@@@Z		NO_OWNER			
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	REBOUND	63	3	0
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	REBOUND	58	3	0
+??$PeekTC@$$CBVCTCThingOwner@@@CThing@@QBE_NPAPBVCTCThingOwner@@@Z		NO_OWNER			
+??$GetTC@VCTCPhysicsBase@@@CThing@@QAE_NPAPAVCTCPhysicsBase@@@Z		NO_OWNER			
+?OnInitialActivate@CTCTavernGameCoinGolf@@UAEXXZ	007d3f80	REBOUND	1153	34	0

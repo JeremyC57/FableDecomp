@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetValue@CReactionFrequency_00c1e500@@QAEMXZ	?GetApproxDurationInSecs@CDriver@@UAEMXZ	00c1e500	00c1e500
+RESPELL	?Get@CTarget_00c1e500@@QAEMXZ	?GetApproxDurationInSecs@CAudioFormat@@QAEMXZ	00c2d9a0	00c1e500

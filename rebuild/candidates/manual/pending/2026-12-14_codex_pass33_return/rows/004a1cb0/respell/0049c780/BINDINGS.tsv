@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+0049c780	?CThingSearchTools_PeekTypeList@@YIPAUTypeList@@PAVCThingSearchTools@@HH@Z	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	self

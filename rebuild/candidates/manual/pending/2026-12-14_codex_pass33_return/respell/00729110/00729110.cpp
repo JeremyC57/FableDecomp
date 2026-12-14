@@ -1,0 +1,36 @@
+// Leaf: ?Update@CExpressionState@CTCCreatureExpression@@QAEXM@Z
+// Flags: /O2 /Oy /W3
+// FableWin 0253B2E0, nested class in the expression state list.
+#define FABLE_RETAIL_CREATURE_EXPRESSION_PASS33
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "engine/CTCCreatureExpression.h"
+
+// Inline-budget: the existing owner expands the clamp at all three sites.
+static FABLE_FORCEINLINE void ClampWeight(float& weight, const float& lower, const float& upper)
+{
+    if (weight < lower) weight=lower;
+    else if (weight > upper) weight=upper;
+}
+
+void CTCCreatureExpression::CExpressionState::Update(float time)
+{
+    OldWeight=Weight;
+    if (Primary) {
+        if (Weight < MaxWeight) {
+            Weight+=time*3.0f;
+            ClampWeight(Weight,0.0f,MaxWeight);
+        } else if (Weight > MaxWeight) {
+            Weight-=time*3.0f;
+            ClampWeight(Weight,MaxWeight,1.0f);
+        }
+    } else {
+        Weight-=time*3.0f;
+    }
+    ClampWeight(Weight,0.0f,1.0f);
+}

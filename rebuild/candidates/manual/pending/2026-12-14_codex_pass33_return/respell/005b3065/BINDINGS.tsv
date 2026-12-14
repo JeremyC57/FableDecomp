@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	_Clear@8	?OnItemSelected@CTCInventoryTrade@@UAEXJAA_N@Z	005b3065	005b3065

@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?AddParticles@CTCHeroMorph@@QAEXJM@Z	?AddParticles@CTCHeroMorph@@AAEXW4EHeroMorphType@@M@Z	0071c7c0	0071c7c0
+RESPELL	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z	??$GetSubDef@VCHeroMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z	0071f930	0071c7c0
+RESPELL	?GetAllMorphsOfType@CParticleMorphs@@QBE_NJAAU?$vector@UCParticleMorphEntry@@@@@Z	?GetAllMorphsOfType@CParticleMorphs@@QBE_NW4EHeroMorphType@@AAV?$vector@VCEntry@CParticleMorphs@@V?$allocator@VCEntry@CParticleMorphs@@@std@@@std@@@Z	0081b160	0071c7c0
+RESPELL	?push_back@CIntelligentPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ba4e0	0071c7c0

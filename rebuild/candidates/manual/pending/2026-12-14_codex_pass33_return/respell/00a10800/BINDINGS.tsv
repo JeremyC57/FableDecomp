@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?WordWrap_CanBreakAt@@YI_NPBG0@Z	?WordWrap_CanBreakLineAt@@YI_NPBG0@Z	00a102b0	00a10800

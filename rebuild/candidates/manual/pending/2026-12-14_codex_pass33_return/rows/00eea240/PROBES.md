@@ -1,0 +1,7 @@
+# FollowThread
+
+Ego_r 00F635C0 and FableWin 03AD92E0 identify the public method. The handoff flags the same slot-owner problem as 00E200B0. The new /Od fixture calls the 384-byte object through its shared declaration. It constructs the return value at the game boundary and observes null, dead and live targets, both results of StartScriptingEntity, highest priority, the hero and distance, frame limits, deactivation and release. All 6,144 cases passed standalone and in each of four integrated links.
+
+SCRIPT_TABLES.tsv covers 79 CScriptThing slots, the two base resource slots and all 30 scripted-thing slots. Each table's physical end was inferred from the end of its run of pointers into executable code, with the vtable address taken from the RTTI manifest. The COL type descriptor and all three COFF fallback records were checked independently. SLOT 0 uses the scalar deleting destructor when the vector deleting destructor is absent. SCRIPT_SLOTS.tsv maps the fifteen corrected CScriptThing units to their PDB spellings. All nine mapped copies, the primary and the sixteen fields match after binding.
+
+The script0 and script1 compatibility builds omit the corrected slot doubles. The thread0 and thread1 builds additionally replace the termination double with 00CB7940. Keep the script and termination repairs with this unit. Some old callers outside this row still use the previous termination name. The old isolated model log predates this test.

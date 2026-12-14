@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?ShrinkResources@CResourceList_Methods@@QAEXK@Z	?ShrinkResources@CResourceList@@QAEXK@Z	009fc210	009fc210

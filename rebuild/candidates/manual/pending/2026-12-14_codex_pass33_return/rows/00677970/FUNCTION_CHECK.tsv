@@ -1,0 +1,22 @@
+symbol	target	comparison	bytes	fields	different
+?PeekPSymbolMap@CPersistContext@@QBEPBVCSymbolMap@@XZ		NO_OWNER			
+?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	0040f7e0	REBOUND	135	9	0
+?GetConstantFPS@CMainGameComponent@@SIJXZ		NO_OWNER			
+?TransferIn@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCStringParser@@AAK@Z	005d8167	REBOUND	30	1	0
+?PeekData@?$CBasicString@D@@QBEPBDXZ		NO_OWNER			
+??0?$CPersistTraits@_N@@QAE@XZ		NO_OWNER			
+??1?$CPersistTraits@_N@@QAE@XZ		NO_OWNER			
+??0?$CPersistTraits@M@@QAE@XZ		NO_OWNER			
+??1?$CPersistTraits@M@@QAE@XZ		NO_OWNER			
+??0?$CPersistTraits@K@@QAE@XZ		NO_OWNER			
+??1?$CPersistTraits@K@@QAE@XZ		NO_OWNER			
+??0?$CPersistTraits@W4EOpinionReactionType@@@@QAE@XZ		NO_OWNER			
+??1?$CPersistTraits@W4EOpinionReactionType@@@@QAE@XZ		NO_OWNER			
+?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	REBOUND	40	0	0
+?TransferIn@?$CPersistTraits@W4EOpinionReactionType@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAW4EOpinionReactionType@@@Z		NO_OWNER			
+?GetAsCharArray@CCharString@@QBEPBDXZ	00403a10	REBOUND	15	1	0
+??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	REBOUND	88	0	0
+?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z		NO_OWNER			
+??8CCharString@@QBE_NPBD@Z	00419ee0	REBOUND	39	2	0
+?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z	00403ff0	REBOUND	521	32	0
+?TransferIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCReactionFrequencyTraitsArray@@@Z	00677970	REBOUND	2272	162	0

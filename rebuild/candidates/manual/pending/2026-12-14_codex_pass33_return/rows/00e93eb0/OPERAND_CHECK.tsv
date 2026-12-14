@@ -1,0 +1,205 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1c	0099a2d0	TREE	??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ	20	0x0
+0x21	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x36	0099a2d0	TREE	??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ	20	0x0
+0x4b	0099a2d0	TREE	??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ	20	0x0
+0x52	012c560c	LITERAL	??_C@_0P@OEDAIOGE@Q_TraderEscort?$AA@		6	0x0
+0x73	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x94	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xab	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xc2	012e21f0	LITERAL	??_C@_0N@EEKBDEIG@HauntedHouse?$AA@		6	0x0
+0xce	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x10b	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x11a	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x129	012ecc88	LITERAL	??_C@_0P@KEMHJLJD@PreBarrierHere?$AA@		6	0x0
+0x135	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x17f	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x1a4	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x1c6	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x1e3	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x1ef	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x1f6	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x202	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x209	012ecc64	LITERAL	??_C@_0CB@OLLMDCH@NEW_RED_FORCEFIELD_IDLE_SMALL_01@		6	0x0
+0x215	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x222	0143e8e0	BRANCH_TREE	?NullCoord@CScriptThing@@1VC3DVector@@A		6	0x0
+0x27f	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x2a4	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x2c6	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x2e3	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x2ef	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x2fb	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x302	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x30b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x312	012ecc40	LITERAL	??_C@_0CB@CFJGJAOE@NEW_RED_FORCEFIELD_IDLE_SMALL_02@		6	0x0
+0x31e	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x32b	0143e8e0	BRANCH_TREE	?NullCoord@CScriptThing@@1VC3DVector@@A		6	0x0
+0x385	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x3aa	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x3cc	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x3e9	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x3f5	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x3fe	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x405	012e97a0	LITERAL	??_C@_0O@ELCNPKPE@HH_CellarDoor?$AA@		6	0x0
+0x411	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x42f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x447	012ecc34	LITERAL	??_C@_0L@KDEMEGDI@DoorToLock?$AA@		6	0x0
+0x453	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x477	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x48f	012ecc24	LITERAL	??_C@_0O@NHPENKLL@CandleToLight?$AA@		6	0x0
+0x49b	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x4bf	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x4e6	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x52a	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x53d	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x562	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x576	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x59c	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x5b0	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x5b5	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x604	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x613	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x61f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x626	012ecc64	LITERAL	??_C@_0CB@OLLMDCH@NEW_RED_FORCEFIELD_IDLE_SMALL_01@		6	0x0
+0x62f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x63c	0143e8e0	BRANCH_TREE	?NullCoord@CScriptThing@@1VC3DVector@@A		6	0x0
+0x674	008ab980	TREE	??4CScriptThing@@QAEAAV0@ABV0@@Z	??4CScriptThing@@QAEAAV0@ABV0@@Z	20	0x0
+0x680	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x689	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x690	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x697	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0x6a0	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x6a7	012ecc40	LITERAL	??_C@_0CB@CFJGJAOE@NEW_RED_FORCEFIELD_IDLE_SMALL_02@		6	0x0
+0x6b0	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x6bd	0143e8e0	BRANCH_TREE	?NullCoord@CScriptThing@@1VC3DVector@@A		6	0x0
+0x6f2	008ab980	TREE	??4CScriptThing@@QAEAAV0@ABV0@@Z	??4CScriptThing@@QAEAAV0@ABV0@@Z	20	0x0
+0x6fe	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x707	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x70e	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x71d	012e21f0	LITERAL	??_C@_0N@EEKBDEIG@HauntedHouse?$AA@		6	0x0
+0x726	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x763	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x76e	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x781	012c560c	LITERAL	??_C@_0P@OEDAIOGE@Q_TraderEscort?$AA@		6	0x0
+0x78a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0x7ab	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x7ba	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x7ea	00bfea14	TREE	_free		20	0x0
+0x813	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x827	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x84d	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x861	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x898	00bfea14	TREE	_free		20	0x0
+0x8c1	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x8d5	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x8fb	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x90f	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x96b	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x98b	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x99f	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x9c5	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x9d9	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0xa06	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0xa26	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0xa3a	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0xa60	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0xa74	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0xa9c	00bfea14	TREE	_free		20	0x0
+0xac5	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0xad9	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0xaff	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0xb13	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0xb6e	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xba3	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0xbb3	012ecc14	LITERAL	??_C@_0N@IOKGILHP@M_UndeadHere?$AA@		6	0x0
+0xbbc	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xbc6	00e95690	TREE	?Alloc@CM_UndeadHere@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CM_UndeadHere@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	6	0x0
+0xbda	00e95390	OWNER_REVIEW	??0?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCV_HauntedHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z	??0?$CEntityScriptBinding@UCQ_EndGameFocalSitesScript@NScript@@@@QAE@ABVCCharString@@PAUCQ_EndGameFocalSitesScript@NScript@@P6A?AV?$CCountedPointer@VCEntityScriptBase@@@@1PAVCScriptDataBase@@PAVCScriptThing@@@ZK@Z	20	0x0
+0xbea	00cb8230	TREE	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	20	0x0
+0xbff	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xc06	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0xc16	012ecc08	LITERAL	??_C@_08ONBJOCCE@HHUndead?$AA@		6	0x0
+0xc1f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xc25	00e95cd0	TREE	?Alloc@CHHUndead@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CHHUndead@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	6	0x0
+0xc39	00e95390	OWNER_REVIEW	??0?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCV_HauntedHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z	??0?$CEntityScriptBinding@UCQ_EndGameFocalSitesScript@NScript@@@@QAE@ABVCCharString@@PAUCQ_EndGameFocalSitesScript@NScript@@P6A?AV?$CCountedPointer@VCEntityScriptBase@@@@1PAVCScriptDataBase@@PAVCScriptThing@@@ZK@Z	20	0x0
+0xc45	00cb8230	TREE	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	20	0x0
+0xc5a	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xc61	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0xc71	012ecbf8	LITERAL	??_C@_0P@DJLEBFKM@M_QuestControl?$AA@		6	0x0
+0xc7a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xc80	00e955b0	TREE	?Alloc@CM_QuestControl@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CM_QuestControl@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	6	0x0
+0xc94	00e95390	OWNER_REVIEW	??0?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCV_HauntedHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z	??0?$CEntityScriptBinding@UCQ_EndGameFocalSitesScript@NScript@@@@QAE@ABVCCharString@@PAUCQ_EndGameFocalSitesScript@NScript@@P6A?AV?$CCountedPointer@VCEntityScriptBase@@@@1PAVCScriptDataBase@@PAVCScriptThing@@@ZK@Z	20	0x0
+0xca0	00cb8230	TREE	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	20	0x0
+0xcb5	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xcbc	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0xccc	012ecbe4	LITERAL	??_C@_0BC@HGENCPNL@M_HeroInsideHouse?$AA@		6	0x0
+0xcd5	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xcdb	00e95bf0	TREE	?Alloc@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	6	0x0
+0xcef	00e95390	OWNER_REVIEW	??0?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCV_HauntedHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z	??0?$CEntityScriptBinding@UCQ_EndGameFocalSitesScript@NScript@@@@QAE@ABVCCharString@@PAUCQ_EndGameFocalSitesScript@NScript@@P6A?AV?$CCountedPointer@VCEntityScriptBase@@@@1PAVCScriptDataBase@@PAVCScriptThing@@@ZK@Z	20	0x0
+0xcfb	00cb8230	TREE	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	20	0x0
+0xd10	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xd17	00cb8930	TREE	?PostAddScriptedEntities@CScriptBase@@QAEXXZ		20	0x0
+0xd29	00bfea1a	TREE	??2@YAPAXI@Z		20	0x0
+0xd39	012cbab0	LITERAL	??_C@_0BD@BKMBMLJI@CheckRegionLeaving?$AA@		6	0x0
+0xd42	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xd47	00e953e0	TREE	?CheckRegionLeaving@CV_HauntedHouseScript@NScript@@QAEXXZ	?CheckRegionLeaving@CV_HauntedHouseScript@NScript@@QAEXXZ	6	0x0
+0xd5c	00e95f10	TREE	??0?$CSpawnedFunc@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_HauntedHouseScript@NScript@@P823@AEXXZ@Z	??0?$CSpawnedFunc@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_HauntedHouseScript@NScript@@P823@AEXXZ@Z	20	0x0
+0xd69	0122d70e	LITERAL	??_C@_00CNPNBAHC@?$AA@		6	0x0
+0xd72	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xd7b	00cb7e50	OWNER_REVIEW	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	?Add@CGuiVarTransferStruct@@QAEXPAUCGuiVar@@ABVCCharString@@@Z	20	0x0
+0xd84	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xd99	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xdb3	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xdc2	012e21f0	LITERAL	??_C@_0N@EEKBDEIG@HauntedHouse?$AA@		6	0x0
+0xdcb	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xde9	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xdfc	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xe0b	012e21f0	LITERAL	??_C@_0N@EEKBDEIG@HauntedHouse?$AA@		6	0x0
+0xe14	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xe32	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xe3d	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xe4c	012ecc24	LITERAL	??_C@_0O@NHPENKLL@CandleToLight?$AA@		6	0x0
+0xe55	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xe73	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xe9a	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xede	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xef3	012e21f0	LITERAL	??_C@_0N@EEKBDEIG@HauntedHouse?$AA@		6	0x0
+0xefc	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z	20	0x0
+0xf46	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0xf59	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xf87	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0xfa1	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x10d6	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x1117	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x116a	00bfea14	TREE	_free		20	0x0
+0x1178	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x1198	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x11ac	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x11d2	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x11e6	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x120b	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x121d	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x122e	008ac970	TREE	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ		20	0x0
+0x125b	00bfea14	TREE	_free		20	0x0
+0x1269	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x1289	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x129d	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x12c3	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x12d7	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x12fd	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x1311	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x1343	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x135b	00cd1fb1	OWNER_REVIEW	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z	??ACSmallVector12@@QAEAAUCSmallVector12Element@@K@Z	20	0x0
+0x138b	00cb7940	OWNER_REVIEW	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x139f	00e95380	TREE	?Return@TRetVoid@@QAEXXZ	?Return@TRetVoid@@QAEXXZ	20	0x0
+0x13c8	00bfea14	TREE	_free		20	0x0
+0x13d6	01238c8c	TREE	??_7CScriptThing@@6B@		6	0x0
+0x13f6	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x140a	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x1430	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x1444	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0
+0x144d	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x149c	00bfea14	TREE	_free		20	0x0
+0x14a8	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x14b1	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x14ba	004aa840	TREE	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0

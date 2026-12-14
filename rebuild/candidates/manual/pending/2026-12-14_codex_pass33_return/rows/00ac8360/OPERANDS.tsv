@@ -1,0 +1,18 @@
+owner	offset	target	verification	symbol
+00514c10	0x54	00513940	tree binding	?_M_insert@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAE?AU?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@2@PAU_Rb_tree_node_base@2@0ABK0@Z
+00514c10	0x70	0050e130	tree binding	??F?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@std@@QAEAAU01@XZ
+00514c10	0x8c	00513940	tree binding	?_M_insert@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAE?AU?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@2@PAU_Rb_tree_node_base@2@0ABK0@Z
+00ad49c0	0xc	00bfea0e	tree binding	_malloc
+00ad4a00	0x13	004cf810	tree binding	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z
+00ad4a00	0x39	00bfea14	tree binding	_free
+00ac8360	0x10	00ac7b00	tree binding	?CleanUp@CVertexPairContraction@QuadricOptimiserInternals@@QAEXXZ
+00ac8360	0x1d	00bfea0e	tree binding	_malloc
+00ac8360	0xa3	00514c10	tree binding	?insert_unique@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@std@@_N@2@ABK@Z
+00ac8360	0xbd	00ad2790	independent owner	?find@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@2@ABK@Z
+00ac8360	0xe2	00514c10	tree binding	?insert_unique@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@std@@_N@2@ABK@Z
+00ac8360	0x10d	004cf810	tree binding	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z
+00ac8360	0x134	00bfea14	tree binding	_free
+00ac8360	0x158	004cf810	tree binding	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z
+00ac8360	0x17b	00bfea14	tree binding	_free
+00ac8360	0x19f	004cf810	tree binding	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z
+00ac8360	0x1c6	00bfea14	tree binding	_free

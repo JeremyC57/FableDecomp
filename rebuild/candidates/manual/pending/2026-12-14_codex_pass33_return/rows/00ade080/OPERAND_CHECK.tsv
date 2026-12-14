@@ -1,0 +1,15 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0xd	013d2880	TREE	?GEnableSIMD@@3_NA		6	0x0
+0x70	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x7a	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x84	0122f59c	LITERAL	__real@3f000000		6	0x0
+0xb9	0122f59c	LITERAL	__real@3f000000		6	0x0
+0xcd	0122f59c	LITERAL	__real@3f000000		6	0x0
+0xe5	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x2a5	00a5cb90	TREE	?AlignedTransformTransposedAssumeW@CMatrix4x4@@QBEXPBVC4DVector@@PAV2@KM@Z		20	0x0
+0x3ac	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x3be	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x3cb	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x566	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x570	0122f59c	LITERAL	__real@3f000000		6	0x0
+0x57a	0122f59c	LITERAL	__real@3f000000		6	0x0

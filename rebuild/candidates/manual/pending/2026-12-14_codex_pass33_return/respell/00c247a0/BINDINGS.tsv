@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c247a0	?IsKeyEqual@CUnprovenKeyedList_00c24760@@UBEHPBVCUnprovenKey_00c24760@@PAVCUnprovenItem_00c24760@@@Z	?IsKeyEqual@CVtable_012b3b10@@UBEHPBX0@Z	self

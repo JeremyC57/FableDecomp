@@ -1,0 +1,4 @@
+target	old_symbol	new_symbol	role
+00c22b40	?Push@PKCFrallocStatic@@UAEXPAX@Z	?Return@?$PKCFrallocStatic@VCSoundEventGroup@@@@UAEXPAVCSoundEventGroup@@@Z	self
+01212ad8	__ehhandler$?Push@PKCFrallocStatic@@UAEXPAX@Z	__ehhandler$?Return@?$PKCFrallocStatic@VCSoundEventGroup@@@@UAEXPAVCSoundEventGroup@@@Z	operand
+0143bb2c	?g_pfnLogSink@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA	operand

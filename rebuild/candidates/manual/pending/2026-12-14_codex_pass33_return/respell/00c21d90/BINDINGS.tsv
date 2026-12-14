@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c21d90	?Get@T@@QAEHH@Z	?HandleFailure@PKCFailedAllocationHandler@@UAEHJ@Z	self

@@ -1,0 +1,29 @@
+owner	offset	target	verification	symbol
+00c61d10	0x15	00c61c60	independent owner	?GetCount@CPKArray@@QBEKXZ
+00c61d10	0x29	01440124	tree binding	__imp__rand
+00c61d10	0x32	00c61bc0	tree binding	?GetCapacity@CPKArray@@QBEKXZ
+00c61d10	0x51	0122dcb4	literal content	__real@4f800000
+00c61d10	0x57	0129c81c	literal content	__real@38000100
+00c61d10	0x5c	00bfea70	tree binding	__ftol2
+00c61d10	0x70	00c61c60	independent owner	?GetCount@CPKArray@@QBEKXZ
+00c61d10	0x84	00c44a90	tree binding	?GetVolume@CAmbientEmitter@@QBEMXZ
+00c61d10	0x8a	0122dedc	literal content	__real@00000000
+00c61d10	0x9e	00c10a30	tree binding	??0CPKVoiceParams@@QAE@XZ
+00c61d10	0xa5	00c44a90	tree binding	?GetVolume@CAmbientEmitter@@QBEMXZ
+00c61d10	0xba	00c45940	independent owner	?GetLevel@CAmbientCube@@QBEMXZ
+00c61d10	0xea	00c1bd40	tree binding	?GetX@CFloatPair@@QBEMXZ
+00c61d10	0xf7	00c20480	tree binding	?SetMinDistance@CPKVoiceParams@@QAEXM@Z
+00c61d10	0x101	00c1bd50	tree binding	?GetY@CFloatPair@@QBEMXZ
+00c61d10	0x10e	00c204a0	tree binding	?SetMaxDistance@CPKVoiceParams@@QAEXM@Z
+00c61d10	0x11c	00c20420	tree binding	?SetScale@CPKVoiceParams@@QAEXM@Z
+00c61d10	0x12d	00c383d0	tree binding	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+00c61d10	0x134	00c61c00	tree binding	?GetRandom@CPKArray@@QAEKXZ
+00c61d10	0x13e	00c36c70	independent owner	?Lookup@CAmbientScene@@QAEPAUCSequenceItem@@K@Z
+00c61d10	0x15c	00c25790	tree binding	?GetXY@CVector3@@QBE?AVC2DVector@@XZ
+00c61d10	0x16a	00c46da0	independent owner	?Add@SPosition2D@@QAEXABUCIndexedValue@@@Z
+00c61d10	0x188	0129c81c	literal content	__real@38000100
+00c61d10	0x1b0	0129c81c	literal content	__real@38000100
+00c61d10	0x1c0	00c2a390	tree binding	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z
+00c61d10	0x1fa	0129c81c	literal content	__real@38000100
+00c61d10	0x230	00c61cf0	tree binding	?GetEventManager@CPKVoiceHandle@@QAEPAUCSoundEventManager@@PAVCAmbientEmitter@@@Z
+00c61d10	0x237	00c13140	source parent and unwind relationship	?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z

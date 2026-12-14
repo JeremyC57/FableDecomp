@@ -1,0 +1,31 @@
+# Independent allocator and mission comparisons
+
+These diagnostics do not replace selected sources or tests. Comparisons use VC 13.10.3077 and the pass 33 headers. TREE.tsv compares the allocator against the six-method unit. MOVIE.tsv compares the mission against the selected 3,890-byte object. Equality of a masked section on its own never establishes a match. CALLS.tsv also checks each target, relocation type and addend when all field positions agree.
+
+## Allocator at 00a64ef0
+
+The vis0 through vis7 controls toggle ordinary definitions for RotateRight, RotateLeft and RemoveFromTreeFixup respectively using the three bits of the control number. Selection 1 denotes an ordinary definition. Selection 2 denotes a pick-any definition. The caller remains 305 bytes and the two rotations stay exact in every build. Only builds with an ordinary RotateLeft recover the full 757-byte fixup. With it declared and both parent rotations written out (promote0) or expressed through a shared helper (promote1), the sibling call still lands at +107 but the function is 756 bytes. The changed register allocation starts in the prologue.
+
+The control named control is the independent, single-definition candidate in ../sound-order-author63/allocator-life/recordadpv_pvc.cpp. The two instruction-order differences cover 14 bytes. The experiments on the initial parent value, colour load, child transfer and a separate description of the null child do not close this gap. Use ../allocatorunit63 for review of the exact conditional group. Never combine two of that group's owner objects in one executable.
+
+## Mission at 00d109f0
+
+The baseline keeps both counted destructor calls, but emits the short complete and deleting movie destructors. In end, defining the counted cleanup after the mission recovers 53/66/87. The mission then calls the complete destructor. In wrap, a forced one-member owner expands through both deletes. With the same wrapper, nest3_0 limits the counted destructor to inline depth 3. This recovers the masked primary section plus both 66- and 87-byte bodies. Two fields at +44c and +d4b call ReleaseData instead of the counted destructor. Both have 53 bytes and a delete operand, but the retail binding requires the destructor. No alias is proposed. The mclass2 control instead limits the movie class to depth 2. Both counted calls return, along with separate calls for base and member construction and base teardown. Forcing the base and member in forced does not undo that change. These are rejected controls. The script and both original movie lifetimes are documented in ../bandit-movie and ../bandit-gates63/00d109f0.
+
+## White Balverine at 00e19560 and 00e18630
+
+Use ../white-gates63/selected and ../balv-nav63/selected as a pair. The current shared headers permit both bodies without adding a second strong definition. The 2,078-byte SpawnBalverines uses its documented class-scope declaration and an unreferenced address-taking helper. Main remains an ordinary 2,150-byte method. The binding declarations are inferred from the retail factory allocations. No name change is needed. All 104 and 128 relocation targets, types and addends agree with the earlier graded caller sections. BALVERINE.tsv and BALVERINE_OPERANDS.tsv cover the two additional standalone replays and all 232 operands.
+
+BALVERINE_LINKS.tsv and BALVERINE_COMMON_SLOTS.tsv re-read the two standalone images for each method and both joint images. The standalone comparisons bind 113 slots on Spawn and 43 on Main. The joint rows here track the 43 slots emitted by Main. See ../balv-nav63/selected/SLOTS.tsv for the full 122 per joint image including Spawn's actor table. The earlier competing 46-byte movie deletion, 25-byte complete movie cleanup and 30-byte scripted handle deletion are identified in ../balv-nav63/selected/PRIOR.tsv. Preserve the 53-byte movie counted destructor on the mission call sites. The six-byte thread reference has no live call or final provider.
+
+## Further standalone controls
+
+DESCRIBE.tsv reports 64 more allocator builds. The describe family passes a deletion description by reference or returns it by value, with different parent lifetimes. The two tree families use an ordinary or force-inlined description constructor. Five builds retained the correct 305-byte length, field and register choices but still differed at 14 byte positions in the two operation-order groups already documented above. None improves the earlier independent candidate.
+
+LIFETIME.tsv covers the mission's two movie lifetimes. The arr controls vary automatic storage, temporary lifetimes and local access. The generic controls use the normal counted destructor with the release specialization at different declaration points. All are compile-only diagnostics against the same primary reference. Four of 46 reproduce the masked primary but use R (ReleaseData) in place of P (the counted destructor) at both sites. M denotes the full movie destructor. The five helper lengths are the counted destructor, the complete and deleting movie destructors and the complete and deleting actor destructors in that order. No trial matched both body and references. None is selected for production.
+
+## Movie helper extents
+
+MOVIE_EXTENTS.tsv compares all executable sections of the provided retail image to the two selected short copies and the two full-length copies emitted by the direct/nest control. The comparison skips each COFF operand for the first pass, then checks all referenced destinations. Neither the 25-byte nor the 46-byte form appears even with those operands excluded. The 66-byte and 87-byte forms each occur twice. The second pair, 007e74d0 and 007e7520, belongs to CScriptGameResourceObjectScriptedThingBase per the existing catalog and bindings. Preserve both class names. The identical expansion of the two classes does not establish an alternate target for the short copies.
+
+A separate inline introduction and Theresa sequence trial moved the whole movie lifetime with and without the map into a function taking the script and handles by reference. All eight controls produced a 0xa8 frame and at least 4,083 bytes instead of the required 0xa4 frame and 3,890 bytes. The baseline remains selected.

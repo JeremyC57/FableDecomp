@@ -1,0 +1,2 @@
+kind	old_symbol	new_symbol	target	offset
+SELF		?Alloc@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d85fa0	-

@@ -1,0 +1,29 @@
+// Leaf: ?OnDeactivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_MODE_JACK_OF_BLADES_FLOAT_PASS33
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#include "engine/CThing.h"
+#include "engine/ThingAlive.h"
+#include "engine/NCreatureMode_CModeJackOfBladesFloat.h"
+
+void NCreatureMode::CModeJackOfBladesFloat::OnDeactivate()
+{
+    if (IS_THING_ALIVE(PEmitter))
+        PEmitter->Kill(true);
+    if (IS_THING_ALIVE(PEmitter2))
+        PEmitter2->Kill(true);
+}

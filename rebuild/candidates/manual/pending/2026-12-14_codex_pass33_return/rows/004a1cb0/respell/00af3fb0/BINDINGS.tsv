@@ -1,0 +1,2 @@
+kind	field	before_symbol	after_symbol
+self	00af3fb0	?GetBoundingSphereWorldSpace@CParticleSystem@@QAE_NPAVC3DBoundingSphere@@MPAUCParticleUpdateParameters@@@Z	?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NAAVC3DBoundingSphere@@MABV?$CParticleUpdateParameters@KK@2@@Z

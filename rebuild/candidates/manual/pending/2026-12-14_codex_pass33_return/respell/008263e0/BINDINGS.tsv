@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+SELF	?CCachedFile_GetPosition@@YIHPBE@Z	?GetPosition@CCachedFile@@UBEJXZ	008263e0	008263e0

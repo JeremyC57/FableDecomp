@@ -1,0 +1,14 @@
+action	caller	base	old_symbol	new_symbol
+self	00d6bac0	00d6bac0		?Main@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+self	00d69d50	00d69d50		?Alloc@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+self	00d69df0	00d69df0		?GetParentScript@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@UBEPAVCScriptBase@@XZ
+self	00d69e00	00d69e00		?Init@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+self	00d69e10	00d69e10		??_GCHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+self	00ee82d0	00ee82d0		?Main@CCS_OakValeRevisitedScript@NScript@@UAEXXZ
+self	00f35b30	00f35b30		?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+self	00cb7940	00cb7940	?IsActiveThreadTerminating@@YIDPAUS@@@Z	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+operand	00e1f3a0	00cb7940	?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+operand	00e1e530	00cb7940	?IsActiveThreadTerminating@CQR_EscortTraderScript@Row00e1e530@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+operand	00d8ee50	00cb7940	?IsActiveThreadTerminating@CQ_HobbeCaveScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+operand	00e3a150	00cb7940	?IsActiveThreadTerminating@CV_BordelloScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+operand	00d032f0	00cb7940	?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ

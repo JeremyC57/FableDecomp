@@ -1,0 +1,5 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?UpdateState@CScriptModuleTimer@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	?ReadIntoBuffer@CStreamedSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	00c1d8c0	00c1d8c0
+RESPELL	?GetCurrentFrame@CScriptModuleTimer@@QAEKXZ	?GetReadLength@CStreamedSample@@QAEKXZ	00c1d810	00c1d8c0
+RESPELL	?GetTotalTimeSeconds@CScriptModuleTimer@@QAEKXZ	?GetBlockCount@CStreamedSample@@QAEKXZ	00c1d850	00c1d8c0
+RESPELL	?GetRemainingTimeSeconds@CScriptModuleTimer@@QAEKXZ	?GetFirstBlock@CStreamedSample@@QAEKXZ	00c1d820	00c1d8c0

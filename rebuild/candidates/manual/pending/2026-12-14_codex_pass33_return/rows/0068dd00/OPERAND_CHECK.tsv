@@ -1,0 +1,46 @@
+offset	target	identity	object_symbol	landed_self
+0x4	0139c8a8	TREE	___security_cookie	
+0x2a	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x3e	00687cf0	TREE	?IsEventGameAction@CInputProcessGameBase@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z	
+0x4f	00687a90	TREE	?IsEventButtonPressed@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	?IsEventButtonPressed@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z
+0x5f	00687b30	TREE	?IsEventButtonHeld@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	
+0x70	00687bd0	TREE	?IsEventButtonReleased@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	
+0xa3	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0xb9	006a1440	TREE	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ
+0xfd	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x165	009f1760	TREE	?AddData@CGameEvent@@QAEXJPBX@Z	
+0x183	009f1760	TREE	?AddData@CGameEvent@@QAEXJPBX@Z	
+0x191	00a0d340	TREE	?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z	?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z
+0x19e	00bfe9f9	TREE	@__security_check_cookie@4	
+0x1c5	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x1f6	007f59f0	TREE	?IsThingVulnerableToMeleeStrikesFromThing@NTargeting@@YI_NABVCThing@@0@Z	
+0x207	007f5a70	TREE	?IsTargetedThingOfType@CTCTargetingBase@@QBE_NW4ETargetingType@@@Z	
+0x26f	00a0d340	TREE	?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z	?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z
+0x27c	00bfe9f9	TREE	@__security_check_cookie@4	
+0x29f	009f1760	TREE	?AddData@CGameEvent@@QAEXJPBX@Z	
+0x2ad	00a0d340	TREE	?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z	?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z
+0x2ba	00bfe9f9	TREE	@__security_check_cookie@4	
+0x2c9	007f5a70	TREE	?IsTargetedThingOfType@CTCTargetingBase@@QBE_NW4ETargetingType@@@Z	
+0x32f	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x351	007eac00	UNPROVED	?GetTutorialCategory@CTCActionUseBase@@QBE?AW4ETutorialCategory@@XZ	
+0x361	0049d9d0	TREE	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	
+0x368	00487dc0	TREE	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	
+0x377	0043dbd0	TREE	??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z	
+0x39a	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x3b8	007eac00	UNPROVED	?GetTutorialCategory@CTCActionUseBase@@QBE?AW4ETutorialCategory@@XZ	
+0x3c0	006c9fa0	TREE	?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z	?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z
+0x406	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0x44c	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x463	0123a0a8	LITERAL	??_C@_0BF@MCIJCCJO@CTCActionUseReadable?$AA@	
+0x46c	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x4a5	00411570	TREE	?Compare@?$CBasicString@D@@KIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+0x4ba	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x4c3	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x528	009f1760	TREE	?AddData@CGameEvent@@QAEXJPBX@Z	
+0x561	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x579	0125bf18	LITERAL	??_C@_0P@JMJDEJMN@DOOR_OPEN_FAIL?$AA@	
+0x582	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x596	0066bd00	TREE	?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z	
+0x59f	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x5a8	00a0d390	TREE	?SetAsPerformedEvent@CProcessedInput@@QAEXXZ	
+0x5b5	00bfe9f9	TREE	@__security_check_cookie@4	

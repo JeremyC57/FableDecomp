@@ -1,0 +1,5 @@
+action	caller	base	old_symbol	new_symbol
+operand	00b870a0	00a05840	?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ
+operand	00b870a0	013cb508	?g_pRenderStateManager_013cb508@@3PAUCRenderStateManagerCaptureView@@A	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A
+operand	00bad2e0	00a05840	?RestoreCaptureBlock@CRenderManagerCoreView@@QAEXXZ	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ
+operand	00bad2e0	013cb508	?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A

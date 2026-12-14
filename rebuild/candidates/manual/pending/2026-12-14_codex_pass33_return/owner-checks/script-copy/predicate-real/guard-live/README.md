@@ -1,0 +1,11 @@
+# 00eb55d0 physical predicate check
+
+The R2 trial uses the v001_named control described in ../guard-r2. It keeps Main, constructor and Alloc in the class with just the private registration address reference. The driver in fixture/ uses the same constructor and declares Alloc. Main and Alloc only execute in the production object. The early driver and incomplete fixture links are preserved separately. There are no source or identity changes to the frozen owners.
+
+Both links pass 4 × 4 × 8 × 48 = 6,144 state, flag, retry and stop cases, plus registration setup, a local construction and an actual factory allocation and release. SetPredicate is a fixture service. It checks the actor reference count from 8 to 9, evaluates the actual virtual operator, clones, checks for 10 references and verifies the result, then deletes the clone via the virtual base and checks for 9. The first continuation poll checks the return to 8. The actor query and inactive script services are test boundaries. This supplemental link excludes the separate nested dialogue and attack owners.
+
+The two production orders use the script, 004abe90, 00cdf120 and 00cdf130, with fixture last in both. REPLAY.tsv has 9 complete bodies in order0 and 10 in order1. LIVE_FIELDS.tsv covers 45 and 49 fields. The 370-byte Main has 20 fields and its +35 points to the script's 84-byte 00e241b0 in both. The live 153-byte Alloc has seven fields. SLOTS.tsv verifies the six pointers of 012c32f0 and 012c2ff4 in each executable. SELECTABLE.tsv includes the losing production copies of those methods. Slot 2 of 012c32f0 selects the 30-byte 00cdf160 from the script first, then the correct 45-byte version from 00cdf130.obj in reverse. DIFFERING.tsv gives both loaded branch targets in the failed selection. Stock reports nine EQ and 13 NOADDR, missing the deleting sibling's known address. Both links report existing LNK4078 for mixed .rdata attributes.
+
+The differing sibling and inferred entry expression keep this a diagnostic. The previous name, companion and fixture holds are unchanged. See rows/00eb55d0/PROBES.md. No staging is requested.
+
+Run agent33/pred_guard_live63.py, then pred_scripts_proof63.py and pred_scripts_evidence63.py via ../venv/bin/python from pass33. The latter two use both this and the escort directory.

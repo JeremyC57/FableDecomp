@@ -1,0 +1,93 @@
+action	caller	base	old_symbol	new_symbol
+self	004016b0	004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	??_GCDiskFileWin32@@UAEPAXI@Z
+self	00403a00	00403a00	?CCharString_GetLength@@YIJPBVCCharString@@@Z	?GetLength@CCharString@@QBEJXZ
+self	00403a10	00403a10	?CCharString_operator_char_const@@YIPBDPBVCCharString@@@Z	?GetAsCharArray@CCharString@@QBEPBDXZ
+self	00405c10	00405c10	?CFourierAnalysis_00405c10@@YAPAXPAX0@Z	??2@YAPAXIPAX@Z
+self	0045f008	0045f008	?_M_allocate_and_copy@?$vector@MV?$allocator@M@std@@@std@@IAEPAMIPBM0@Z	??$_M_allocate_and_copy@PBM@?$vector@MV?$allocator@M@std@@@std@@IAEPAMIPBM0@Z
+self	00493a40	00493a40	?Buynode@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	?_M_create_node@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@IAEPAU?$_List_node@PBVCMessageEvent@@@2@ABQBVCMessageEvent@@@Z
+self	00493c7d	00493c7d	?ListNode_Insert_AtPosition@@YGPAPAUInsertNode_00493c7d@@PAPAU1@PAU1@K@Z	?insert@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@2@U32@ABQBVCMessageEvent@@@Z
+self	00493d16	00493d16	?ListPushFrontWrapper_00493d16@ListWrapper_00493d16@@QAEXK@Z	?push_back@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAEXABQBVCMessageEvent@@@Z
+self	00493eab	00493eab	??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QAEJABVCMessageEventFilter_IsOfType@@AAUCMessagePtrList@@@Z	??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBE?BJABVCMessageEventFilter_IsOfType@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z
+self	0049c450	0049c450	?PushBack_dword_0049c450@CRetailVector_dword@@QAEXABJ@Z	?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z
+self	004faee0	004faee0	?GetDialogueVoice@CTCTalk@@QBE?AUCRetailCharString@@XZ	?GetDialogueVoice@CTCTalk@@QBE?AVCCharString@@XZ
+self	005b33f4	005b33f4		??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+self	00643b3b	00643b3b	?IsAwareOfThing@CTCPerceiveThing_Methods@@QAEJXZ	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+self	00668d90	00668d90		?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+self	00694d10	00694d10		?Initialise@CCreatureActionBase@@UAEXXZ
+self	006e97f0	006e97f0		?IsDefenderDueForAttack@CCombatManager@@QBE_NABUCCombatantInfo@@@Z
+self	006ef790	006ef790	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEAAU01@XZ
+self	0070b460	0070b460	?DrawGetEnvironment@@YIHPBE@Z	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ
+self	0070d8c0	0070d8c0	?RemoveCombinationAnimsOfType@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z
+self	0070d8e0	0070d8e0	?RemoveCombinationAnim@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	?RemoveCombinationAnim@CAnimateThing@@QAEXPBVCAnimSet@@@Z
+self	0070d900	0070d900	?AddChild@CSpellContainerList@@QAEXPAUCComponentPtr@@@Z	?RemoveAllAnimsWithTypeFlags@CAnimateThing@@QAEXK@Z
+self	00728ff0	00728ff0	?UpdateBlinking@CTCCreatureExpression@@QAEXAAVCAnimateThing@@J@Z	?UpdateBlinking@CTCCreatureExpression@@IAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z
+self	00729110	00729110	?Update@CExpressionState@@QAEXM@Z	?Update@CExpressionState@CTCCreatureExpression@@QAEXM@Z
+self	00789ba0	00789ba0		?IsUsingProjectileTargetingAnalogueZoom@CTCHeroRangedAttacks@@QBE_NXZ
+self	0084eb90	0084eb90	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABU__false_type@0@@Z
+self	0084f330	0084f330	?Move_CountedPointer_0084f330@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+self	0084f570	0084f570	?erase@?$vector@V?$CCountedPointer@UCPredicateHolderElement@@@@@@QAEPAV?$CCountedPointer@UCPredicateHolderElement@@@@PAV2@@Z	?erase@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV3@@Z
+self	00860130	00860130		?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z
+self	008601b0	008601b0	?CCreatureAction_GetUpFromSitting_IsPreventingNormalMovement@@YI_NXZ	?IsPreventingNormalMovement@CCreatureAction_GetUpFromSitting@@UBE_NXZ
+self	008601c0	008601c0	?CCreatureAction_GetUpFromSitting_IsPreventingLookTurning@@YI_NXZ	?IsPreventingLookTurning@CCreatureAction_GetUpFromSitting@@UBE_NXZ
+self	008601d0	008601d0		?IsMovementUsingPhysics@CCreatureAction_GetUpFromSitting@@UBE_NXZ
+self	008601f0	008601f0	?CCreatureAction_GetUpFromSitting_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_GetUpFromSitting@@HI@Z	??_GCCreatureAction_GetUpFromSitting@@UAEPAXI@Z
+self	00860290	00860290	?Clone@CCreatureAction_GetUpFromSitting@@QBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ
+self	0089c910	0089c910		?CanThingBe_Sensed_ByOtherThing@CGameScriptInterface@@ABE_NABVCScriptThing@@0J@Z
+self	008e52f0	008e52f0	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@QAEXMPAVC3DVector@@PAJJ@Z	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z
+self	0099abf0	0099abf0	?SetPosition@CDiskFileWin32_Methods@@QAEXJ@Z	?SetPosition@CDiskFileWin32@@UAEXJ@Z
+self	0099ae50	0099ae50	??0CNamedHandle_0099ae50@@QAE@VCCharString@@PAX@Z	??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z
+self	0099b3c0	0099b3c0		?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z
+self	0099b440	0099b440		??0CWideString@@IAE@ABVCCharString@@@Z
+self	0099bc50	0099bc50	?SetLength@CWideStringLengthView@@QAEXJ@Z	?SetLength@CWideString@@QAEXJ@Z
+self	0099c670	0099c670	?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z
+self	0099ca40	0099ca40		??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@PBGIABV?$allocator@G@1@@Z
+self	0099cb00	0099cb00		?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z
+self	0099cc40	0099cc40		??0CWideStringData@@QAE@PBGJ@Z
+self	0099cd60	0099cd60	?resize@?$basic_string@GU?$char_traits@G@std@@U?$allocator@G@2@@std@@QAEXIG@Z	?resize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXIG@Z
+self	009ad9e0	009ad9e0	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z
+self	009e9ab0	009e9ab0	?Init@T@@QAEPAU1@XZ	??0CDateAndTime@@QAE@XZ
+self	00a3a2c0	00a3a2c0	?CWADBankStateBlock_GetDefault@@YGXH@Z	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+self	00a3a2d0	00a3a2d0	?CWADBankStateBlock_CreateCRC@@YIHXZ	?CreateCRC@CWADBankStateBlock@@UAEKXZ
+self	00a3a2e0	00a3a2e0	?Set@CWADBankStateBlock@@QAEXPBVCBankStateBlock@@@Z	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+self	00a3a2f0	00a3a2f0		?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z
+self	00a3a360	00a3a360	??_GCBankStateBlock@@UAEPAXI@Z	??_GCWADBankStateBlock@@UAEPAXI@Z
+self	00a3a380	00a3a380	??0CCountedPointer_00a3a2f0@@QAE@PAX@Z	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z
+self	00a86100	00a86100		?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ
+self	00a86e20	00a86e20		?GetPossibleCollisionSet@CPhysicsFacesSegmentLeaf@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+self	00a87120	00a87120	?CPhysicsFacesSegmentLeaf_scalar_deleting_destructor@@YIPAXPAUCPhysicsFacesSegmentLeaf@@HI@Z	??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z
+self	00a87140	00a87140	??1CPhysicsFacesSegmentLeaf_Retail@@UAE@XZ	??1CPhysicsFacesSegmentLeaf@@MAE@XZ
+operand	00403a10	0129aaf4	?g_EmptyCharString_0129AAF4@@3PADA	?NullChar@CCharString@@1DB
+operand	00493c7d	00493a40	?AllocateInsertNode_00493c7d@@YGPAUInsertNode_00493c7d@@K@Z	?_M_create_node@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@IAEPAU?$_List_node@PBVCMessageEvent@@@2@ABQBVCMessageEvent@@@Z
+operand	00493d16	00493c7d	?InsertBefore@ListWrapper_00493d16@@QAEXPAKUListIterator_00493d16@@K@Z	?insert@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@2@U32@ABQBVCMessageEvent@@@Z
+operand	004faee0	0099ec30	??0CRetailCharString@@QAE@ABVCCharString@@@Z	??0CCharString@@QAE@ABV0@@Z
+operand	00694d10	0070d8c0	?DisableFlag@CControlFlags@@QAEXJ@Z	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z
+operand	00694d10	0070b460	?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ
+operand	0070d8c0	00711800	?Insert@SubList@@QAEXPAUCCountedPointer@@@Z	??$remove_if@VCIsType@CAnimSet@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXVCIsType@CAnimSet@@@Z
+operand	0070d900	007118c0	?Push@CSubList@@QAEXPAUCComponentPtr@@@Z	??$remove_if@VCHasTypeFlags@CAnimSet@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXVCHasTypeFlags@CAnimSet@@@Z
+operand	008e52f0	012786a8	?g_fStepBasedMovementStepSize@@3MA	__real@3e19999a
+operand	0099b6a0	0099b440	??0CWideString@@AAE@ABVCCharString@@@Z	??0CWideString@@IAE@ABVCCharString@@@Z
+operand	0099b8d0	0099c7e0	?_M_append@CWideBasicString@@QAEAAU1@PBG0ABUforward_iterator_tag@@@Z	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z
+operand	0099b8d0	0129a8e0	?g_FableEmptyWideString@@3PAGA	??_C@_11LOCGONAA@?$AA?$AA@
+operand	0099b940	0099c7e0	@FableWideStringAppendRange_0099C7E0@20	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z
+operand	0099bc50	0099ca70	?Initialize@CWideStringDataActions@@QAEXJGABUCWideAllocator@@@Z	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@IGABV?$allocator@G@1@@Z
+operand	0099bc50	0099b560	?MakeOwnCopyOfData@CWideStringLengthView@@QAEXXZ	?MakeOwnCopyOfData@CWideString@@IAEXXZ
+operand	0099bc50	0099cd60	?Resize@CWideStringDataActions@@QAEXJG@Z	?resize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXIG@Z
+operand	00a3a380	00a3a2f0	?Destroy_00a3a2f0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z
+operand	00a87140	0129dea4	??_7CPhysicsFacesSegmentLeaf_Retail@@6B@	??_7CPhysicsFacesSegmentLeaf@@6B@
+operand	004016b0	0099a300	?BaseDtor_0099a300@@YIXPAX@Z	??1CAFile@@UAE@XZ
+operand	004016b0	0099a920	?Member599270@@YIXPAX@Z	?Close@CDiskFileWin32@@UAEXXZ
+operand	0099abf0	01369380	__TI2?AUCBBBFileException@@	__TI2?AVCBBBFileException@@
+operand	0099cd60	0099cb00	?append@?$basic_string@GU?$char_traits@G@std@@U?$allocator@G@2@@std@@QAEAAV12@IG@Z	?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z
+operand	0099c990	0099c550	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ
+operand	0099ca40	0099c670	?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z
+operand	0084f570	0084f330	?__copy@@YIPAV?$CCountedPointer@UCPredicateHolderElement@@@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+operand	0089af30	00493eab	??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QAEJABVCMessageEventFilter_IsOfType@@AAUCMessagePtrList@@@Z	??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBE?BJABVCMessageEventFilter_IsOfType@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z
+operand	0099b3c0	0099c670	?_M_range_initialize@CBasicStringW@@QAEXPBG0ABUforward_iterator_tag@@@Z	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z
+operand	00729200	00729110	?Update@CExpressionState@@QAEXM@Z	?Update@CExpressionState@CTCCreatureExpression@@QAEXM@Z
+operand	00729200	00728ff0	?UpdateBlinking@CTCCreatureExpression@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z	?UpdateBlinking@CTCCreatureExpression@@IAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z
+operand	00493eab	00493d16	?push_back@CMessagePtrList@@QAEXABQAVCMessageEvent@@@Z	?push_back@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAEXABQBVCMessageEvent@@@Z
+operand	0099b440	0099ca70	??0CWideBasicString@@QAE@IGABUCWideAllocator@@@Z	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@IGABV?$allocator@G@1@@Z
+operand	00728ff0	0070d8e0	?RemoveCombinationAnim@CAnimateThing@@QAEXPAUCCombinationAnim@@@Z	?RemoveCombinationAnim@CAnimateThing@@QAEXPBVCAnimSet@@@Z
+operand	006e97f0	006ef790	??ECAttackerIterator@@QAEAAU0@XZ	??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEAAU01@XZ
+operand	004016b0	0122d06c	?CDiskFileWin32_vftable@@3PBXB	??_7CDiskFileWin32@@6B@
+operand	00f3d830	00a87090	??0?$CArray@G@@QAE@ABV0@@Z	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z

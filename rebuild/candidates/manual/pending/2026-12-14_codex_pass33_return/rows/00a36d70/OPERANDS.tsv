@@ -1,0 +1,6 @@
+owner	offset	target	verification	symbol
+005df9e0	0x1f	00bfe9bc	tree binding	??3@YAXPAX@Z
+00a36d70	0x31	00a242c0	tree binding	?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z
+00a36d70	0x3d	00a269c0	tree binding	?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ
+00a36d70	0x4b	00a4eac0	tree binding	?HasEvent@C3DAnimationStats@@QBE_NABVCCharString@@@Z
+00a36d70	0x70	00bfe9bc	tree binding	??3@YAXPAX@Z

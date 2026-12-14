@@ -1,0 +1,12 @@
+link	address	selected	bytes	fields	symbol
+fixture	00c22a00	00c22a00.obj	32	3	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ
+pool0	00c22a00	00c22a00.obj	32	3	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ
+pool0	00c22920	00c22920.obj	222	19	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z
+pool0	00c23dd0	00c23dd0.obj	32	1	?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ
+pool0	00c23df0	00c23df0.obj	12	0	?GetReadIndex@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QBEJXZ
+pool0	00c23c10	00c23c10.obj	436	39	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z
+pool1	00c22a00	00c22a00.obj	32	3	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ
+pool1	00c22920	00c22920.obj	222	19	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z
+pool1	00c23dd0	00c23dd0.obj	32	1	?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ
+pool1	00c23df0	00c23df0.obj	12	0	?GetReadIndex@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QBEJXZ
+pool1	00c23c10	00c23c10.obj	436	39	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z

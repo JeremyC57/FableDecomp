@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?dtor_CPersistTraits_CReactionFrequencyTraitsArray_@@YIXPAUCPersistTraits_CReactionFrequencyTraitsArray_@@@Z	?GetApproxDurationInSecs@CAudioFormat@@QAEMXZ	00c2d9a0	00c2d9a0
+RESPELL	?PersistTraitsHelper@@YGXPAX@Z	?BytesToSeconds@CAudioFormat@@QAEMK@Z	00c2d890	00c2d9a0

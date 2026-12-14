@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?GetHighlightedItem@CTCInventoryBase_Retail@@QAEJXZ	?GetHighlightedItem@CTCInventoryBase@NInventory@@IBEJXZ	005bcae3	005cbd12

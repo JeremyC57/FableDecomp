@@ -1,0 +1,22 @@
+owner	offset	target	verification	symbol
+00a04200	0x24	0129ba3c	tree binding	?DELTA_NOTIONAL_ZERO@@3MB
+00a04200	0x45	0122dedc	literal content	__real@00000000
+00a04200	0x56	0122dee0	literal content	__real@bf800000
+00a04200	0x71	0122ded8	literal content	__real@3f800000
+00a04200	0x89	00bfeba2	tree binding	__CIacos
+00a04200	0x8f	01237f08	literal content	__real@3e22f983
+00a04200	0x97	0122dedc	literal content	__real@00000000
+00a04200	0xa4	0122f59c	literal content	__real@3f000000
+00a04200	0xac	0122dedc	literal content	__real@00000000
+00a04200	0xb6	0124f2b8	literal content	__real@401921fb60000000
+00a04200	0xbe	01244480	literal content	__real@4000000000000000
+00a04200	0xc6	0122ded8	literal content	__real@3f800000
+00a04200	0xd2	0122ded8	literal content	__real@3f800000
+00a04200	0xe4	0124f2b8	literal content	__real@401921fb60000000
+00a04200	0xf4	0124f2b8	literal content	__real@401921fb60000000
+00a04200	0x104	0122dee0	literal content	__real@bf800000
+00a04200	0x11f	0122ded8	literal content	__real@3f800000
+00a04200	0x134	0122dee0	literal content	__real@bf800000
+00a04200	0x147	0122dee0	literal content	__real@bf800000
+00a04200	0x15a	0122ded8	literal content	__real@3f800000
+00a04200	0x169	0122ded8	literal content	__real@3f800000

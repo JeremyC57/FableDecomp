@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness	field
+KEEP	?MakeOwnCopyOfData@CWideString@@IAEXXZ	?MakeOwnCopyOfData@CWideString@@IAEXXZ	0099b560	0099b560	0099b560
+KEEP	??2@YAPAXI@Z	??2@YAPAXI@Z	00bfea1a	0099b560	0099b578
+REBIND	?_M_range_initialize@CBasicStringW@@QAEXPBG0ABUforward_iterator_tag@@@Z	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z	0099c670	0099b560	0099b5b5
+KEEP	?UnassignString@CWideString@@IAEXXZ	?UnassignString@CWideString@@IAEXXZ	0099b4d0	0099b560	0099b5c3
+KEEP	?UnassignString@CWideString@@IAEXXZ	?UnassignString@CWideString@@IAEXXZ	0099b4d0	0099b560	0099b5d4

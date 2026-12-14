@@ -1,0 +1,29 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x18	01238c8c	table	??_7CScriptThing@@6B@		6	0x0
+0x51	00cb7940	self	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x6c	00a394d0	self	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@K@1@@Z		20	0x0
+0x8d	00cb7940	self	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x9a	004d0740	self	??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ	??1CRetailTree_erase004cf810@@QAE@XZ	20	0x0
+0xa3	004aa840	self	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0xc1	0099a380	binding	??0CBaseObject@@IAE@XZ		20	0x0
+0xd7	0127094c	table	??_7CScriptGameResourceObjectScriptedThingBase@@6B@		6	0x0
+0xfb	00cb7940	self	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x117	0099f830	binding	?GFIntToCharString@@YI?AVCCharString@@J@Z		20	0x0
+0x12a	0099eae0	self	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x148	007e7380	self	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	20	0x0
+0x151	007e7450	binding	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x16b	00cb7940	self	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x178	007e7450	binding	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ		20	0x0
+0x183	00cb7940	self	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x18d	004292c0	self	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	20	0x0
+0x1a5	00cb7940	self	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAUS@@@Z	20	0x0
+0x1b2	007e74d0	binding	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x1bb	004cff70	self	?clear@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEXXZ	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	20	0x0
+0x1c4	004cffb0	self	??1?$_Rb_tree_base@KV?$allocator@K@std@@@std@@QAE@XZ	?ReleaseFirstMember_004cffb0@CFirstMemberOwner_004cffb0@@QAEXXZ	20	0x0
+0x1cd	004aa840	self	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ	20	0x0
+0x1ea	007e74d0	binding	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ		20	0x0
+0x1f3	004d0e20	self	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	??1CRetailTree_erase004cf810@@QAE@XZ	20	0x0
+0x21b	0099eae0	self	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ	20	0x0
+0x229	01238c8c	table	??_7CScriptThing@@6B@		6	0x0
+0x245	00bfe9bc	binding	??3@YAXPAX@Z		20	0x0
+0x259	0099a2e0	self	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ	20	0x0

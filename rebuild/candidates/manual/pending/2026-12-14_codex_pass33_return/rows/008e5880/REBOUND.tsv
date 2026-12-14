@@ -1,0 +1,6 @@
+address	length	fields	selection	sha256	symbol
+00415a10	7	0	2	80e39e00406905ca532801f1aac5fea7480f8ab9fc28b5c6fe1dd372ac2b4174	?fabs@@YAMM@Z
+00c25970	33	0	2	7de765c91bae23f3bf44eb837806928b78cc76637b667101421546f141c3c4d4	?GetMagnitude@C3DVector@@QBEMXZ
+008e52f0	128	5	2	492d47ffda63c16629d11c65cd5c0ffbaa6542d1123142759c1a58819364e285	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z
+0063f3a0	108	1	2	d3147cfafe7a90d2494c64268942afc8590483d7862937e89b84f26d13ccad1b	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z
+008e5880	1210	24	1	0856c543b152ab07354690436b7a7375886188e71324a9c6767c04e0fcb8d377	?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z

@@ -1,0 +1,131 @@
+address	body	offset	status	target	symbol	landed
+00cf0d20	00cf0d20	0x17	binding	0099a380	??0CBaseObject@@IAE@XZ	
+00cf0d20	00cf0d20	0x23	binding	0127094c	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	
+00cf0d20	00cf0d20	0x30	binding	00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+00cf0d20	00cf0d20	0x3d	binding	00cd2770	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	
+00cf0d20	00cf0d20	0x63	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x86	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x95	literal	0126c3a4	??_C@_0N@OIAJGMA@FACTION_HERO?$AA@	
+00cf0d20	00cf0d20	0x9e	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0xb8	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0xdf	binding	01231710	??_7CBaseClass@@6B@	
+00cf0d20	00cf0d20	0xe5	binding	01238c8c	??_7CScriptThing@@6B@	
+00cf0d20	00cf0d20	0x109	literal	012c624c	??_C@_0BB@HHEELKMC@GuardStareMarker?$AA@	
+00cf0d20	00cf0d20	0x116	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x14a	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cf0d20	00cf0d20	0x153	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x15a	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x169	literal	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	
+00cf0d20	00cf0d20	0x172	binding	01260ef4	??_7CScriptGameResourceObjectMovieBase@@6B@	
+00cf0d20	00cf0d20	0x177	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x190	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x1a1	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x1b0	literal	012c50a4	??_C@_07KDINJLAL@Q_Arena?$AA@	
+00cf0d20	00cf0d20	0x1bc	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x1df	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x1f0	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x201	binding	0099a380	??0CBaseObject@@IAE@XZ	
+00cf0d20	00cf0d20	0x208	literal	0122d70e	??_C@_00CNPNBAHC@?$AA@	
+00cf0d20	00cf0d20	0x220	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x244	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x26a	binding	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	
+00cf0d20	00cf0d20	0x27a	literal	0122dedc	__real@00000000	
+00cf0d20	00cf0d20	0x293	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cf0d20	00cf0d20	0x2a9	literal	012c6218	??_C@_0DB@IJJDOPJD@TEXT_QST_005_V2_ENTRANCE_GUARD2_@	
+00cf0d20	00cf0d20	0x2b9	binding	007e7390	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	
+00cf0d20	00cf0d20	0x2c2	binding	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	
+00cf0d20	00cf0d20	0x2db	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x2ec	binding	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	
+00cf0d20	00cf0d20	0x2f7	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x306	literal	012c624c	??_C@_0BB@HHEELKMC@GuardStareMarker?$AA@	
+00cf0d20	00cf0d20	0x312	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x34a	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cf0d20	00cf0d20	0x356	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x36d	binding	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	
+00cf0d20	00cf0d20	0x375	binding	0126008c	??_7CScriptGameResourceObjectBase@@6B@	
+00cf0d20	00cf0d20	0x383	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x39c	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x3ad	binding	0099a380	??0CBaseObject@@IAE@XZ	
+00cf0d20	00cf0d20	0x3b4	literal	0122d70e	??_C@_00CNPNBAHC@?$AA@	
+00cf0d20	00cf0d20	0x3cc	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x3f0	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x416	binding	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	
+00cf0d20	00cf0d20	0x426	literal	0122dedc	__real@00000000	
+00cf0d20	00cf0d20	0x43f	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cf0d20	00cf0d20	0x455	literal	012c61e8	??_C@_0CP@PPIDGDCB@TEXT_QST_005_V2_ENTRANCE_GUARD2_@	
+00cf0d20	00cf0d20	0x465	binding	007e7390	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	
+00cf0d20	00cf0d20	0x46e	binding	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	
+00cf0d20	00cf0d20	0x481	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x492	binding	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	
+00cf0d20	00cf0d20	0x49d	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x4ac	literal	012c624c	??_C@_0BB@HHEELKMC@GuardStareMarker?$AA@	
+00cf0d20	00cf0d20	0x4b8	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x4f0	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cf0d20	00cf0d20	0x4fc	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x513	binding	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	
+00cf0d20	00cf0d20	0x51b	binding	0126008c	??_7CScriptGameResourceObjectBase@@6B@	
+00cf0d20	00cf0d20	0x529	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x53a	binding	0099a380	??0CBaseObject@@IAE@XZ	
+00cf0d20	00cf0d20	0x541	literal	0122d70e	??_C@_00CNPNBAHC@?$AA@	
+00cf0d20	00cf0d20	0x559	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x577	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x59d	binding	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	
+00cf0d20	00cf0d20	0x5ad	literal	0122dedc	__real@00000000	
+00cf0d20	00cf0d20	0x5c6	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cf0d20	00cf0d20	0x5dc	literal	012c61bc	??_C@_0CJ@GFKCOBFD@TEXT_QST_005_V2_ENTRANCE_GUARD2_@	
+00cf0d20	00cf0d20	0x5ec	binding	007e7390	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	
+00cf0d20	00cf0d20	0x5f5	binding	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	
+00cf0d20	00cf0d20	0x60b	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x61c	binding	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	
+00cf0d20	00cf0d20	0x627	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x636	literal	012c624c	??_C@_0BB@HHEELKMC@GuardStareMarker?$AA@	
+00cf0d20	00cf0d20	0x642	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x67a	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cf0d20	00cf0d20	0x686	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x6a2	binding	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	
+00cf0d20	00cf0d20	0x6aa	binding	0126008c	??_7CScriptGameResourceObjectBase@@6B@	
+00cf0d20	00cf0d20	0x6ba	literal	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	
+00cf0d20	00cf0d20	0x6c6	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x6eb	literal	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	
+00cf0d20	00cf0d20	0x6f7	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x71f	literal	0125d1c8	??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	
+00cf0d20	00cf0d20	0x72b	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x771	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x78f	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x7ad	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x7be	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x7d9	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x7f1	binding	0099a380	??0CBaseObject@@IAE@XZ	
+00cf0d20	00cf0d20	0x7f8	literal	0122d70e	??_C@_00CNPNBAHC@?$AA@	
+00cf0d20	00cf0d20	0x80d	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x82b	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x851	binding	007e7490	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ	
+00cf0d20	00cf0d20	0x861	literal	0122dedc	__real@00000000	
+00cf0d20	00cf0d20	0x87a	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cf0d20	00cf0d20	0x890	literal	012c6190	??_C@_0CJ@NFFOHLAJ@TEXT_QST_005_V2_ENTRANCE_GUARD2_@	
+00cf0d20	00cf0d20	0x8a0	binding	007e7390	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	
+00cf0d20	00cf0d20	0x8a9	binding	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	
+00cf0d20	00cf0d20	0x8bc	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x8cd	binding	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	
+00cf0d20	00cf0d20	0x8d8	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x8e7	literal	012c624c	??_C@_0BB@HHEELKMC@GuardStareMarker?$AA@	
+00cf0d20	00cf0d20	0x8f0	binding	0099ebf0	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+00cf0d20	00cf0d20	0x925	binding	004aa840	??1CScriptThing@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00cf0d20	00cf0d20	0x92e	binding	0099eae0	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+00cf0d20	00cf0d20	0x968	binding	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	
+00cf0d20	00cf0d20	0x970	binding	0126008c	??_7CScriptGameResourceObjectBase@@6B@	
+00cf0d20	00cf0d20	0x979	binding	0099a430	??1CBaseObject@@MAE@XZ	
+00cf0d20	00cf0d20	0x988	binding	00f35b30	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	
+00cf0d20	00cf0d20	0x9b2	binding	00bfe9bc	??3@YAXPAX@Z	
+00cf0d20	00cf0d20	0x9c9	binding	0126008c	??_7CScriptGameResourceObjectBase@@6B@	
+00cf0d20	00cf0d20	0x9ce	binding	0099a430	??1CBaseObject@@MAE@XZ	
+00cf0d20	00cf0d20	0x9fe	binding	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	
+00cf0d20	00cf0d20	0xa06	binding	0126008c	??_7CScriptGameResourceObjectBase@@6B@	
+00cf0d20	00cf0d20	0xa34	binding	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	
+00cf0d20	00cf0d20	0xa3c	binding	0126008c	??_7CScriptGameResourceObjectBase@@6B@	
+00cf0d20	00cf0d20	0xa67	binding	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	
+00cf0d20	00cf0d20	0xa6f	binding	0126008c	??_7CScriptGameResourceObjectBase@@6B@	
+00cf0d20	00cf0d20	0xa9a	binding	006e7ab0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	
+00cf0d20	00cf0d20	0xaa2	binding	0126008c	??_7CScriptGameResourceObjectBase@@6B@	
+00cf0d20	00cf0d20	0xaab	binding	0099a430	??1CBaseObject@@MAE@XZ	
+00cf0d20	00cf0d20	0xab4	binding	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	

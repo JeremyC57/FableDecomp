@@ -1,0 +1,5 @@
+build	copies	subjects	fields	slots	movies	cases
+direct0	9	9	145	43	movie starts 32 single 16 shared 16 immediate 32 nested 0 normal 32 interrupted 0	00e18630_TEST PASS 40 parent cases and 0 linked Spawn cases
+direct1	9	9	145	43	movie starts 32 single 16 shared 16 immediate 32 nested 0 normal 32 interrupted 0	00e18630_TEST PASS 40 parent cases and 0 linked Spawn cases
+joint0	32	20	270	122	movie starts 34848 single 17424 shared 17424 immediate 34848 nested 34848 normal 31008 interrupted 3840	00e18630_TEST PASS 40 parent cases and 16640 linked Spawn cases
+joint1	32	20	270	122	movie starts 34848 single 17424 shared 17424 immediate 34848 nested 34848 normal 31008 interrupted 3840	00e18630_TEST PASS 40 parent cases and 16640 linked Spawn cases

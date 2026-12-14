@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+self	004faee0	?GetDialogueVoice@CTCTalk@@QBE?AUCRetailCharString@@XZ	?GetDialogueVoice@CTCTalk@@QBE?AVCCharString@@XZ
+operand	004faeec	??0CRetailCharString@@QAE@ABVCCharString@@@Z	??0CCharString@@QAE@ABV0@@Z

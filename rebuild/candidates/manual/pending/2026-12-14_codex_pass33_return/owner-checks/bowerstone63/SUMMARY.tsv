@@ -1,0 +1,11 @@
+image	bodies	fields	slots	literals	wrong_copies	deleting_provider
+bowerstone630	19	94	54	6	0	00d246c0.obj
+bowerstone631	19	94	54	6	0	00d246c0.obj
+movie0	19	94	54	6	0	00d246c0.obj
+movie1	19	94	54	6	0	006e7b60.obj
+cast0	21	97	54	6	0	00d246c0.obj
+cast1	21	97	54	6	0	006e7b60.obj
+family-movie0	19	94	54	6	0	00d246c0.obj
+family-movie1	19	94	54	6	0	00d24310.obj
+family-cast0	21	97	54	6	0	00d246c0.obj
+family-cast1	21	97	54	6	0	00d24310.obj

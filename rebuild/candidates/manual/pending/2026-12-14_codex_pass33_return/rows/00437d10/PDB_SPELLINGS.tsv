@@ -1,0 +1,7 @@
+role	retail_target	symbol	exact_null_terminated_spelling_in_PDB
+PROPOSED	0043c3f0	??0CWParsedItem@@QAE@XZ	Ego_d.pdb,FableWin.pdb
+PROPOSED	0043c400	??1CWParsedItem@@QAE@XZ	Ego_d.pdb,FableWin.pdb
+PROPOSED	0122d820	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+PROPOSED	01231728	??_C@_13LBAGMAIH@?$AA?6?$AA?$AA@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+LEAF	00437d10	?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+PROPOSED	004371d0	?GetWidth@C2DBoxF@@QBEMXZ	Ego_d.pdb,FableWin.pdb

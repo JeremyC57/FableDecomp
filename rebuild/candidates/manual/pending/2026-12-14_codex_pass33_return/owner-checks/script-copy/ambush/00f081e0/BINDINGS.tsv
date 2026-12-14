@@ -1,0 +1,7 @@
+kind	old_symbol	new_symbol	target	offset
+SELF		?BanditHireSetup@CQ_AmbushTradersScript@NScript@@QAEJABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z	00f081e0	-
+OPERAND	??_7CScriptThingParam@@6B@	??_7CScriptThing@@6B@	01238c8c	0x12a
+OPERAND	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@	012f7ebc	0x152
+OPERAND	?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingParam@@@Z	?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	00f07b80	0x159
+OPERAND	??0CScriptThingStored@@QAE@ABUCScriptThingParam@@@Z	??0CScriptThing@@QAE@ABV0@@Z	004abe90	0x161
+OPERAND	??1CScriptThingParam@@UAE@XZ	??1CScriptThing@@UAE@XZ	004aa840	0x16a

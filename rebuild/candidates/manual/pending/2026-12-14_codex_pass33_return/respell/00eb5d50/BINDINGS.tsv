@@ -1,0 +1,6 @@
+target	old_symbol	new_symbol	role
+00eb5d50	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@@QAEXXZ	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	self
+006e7b80	?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	operand
+006e7ab0	??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	operand
+0126008c	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@	operand
+0099a430	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ	operand

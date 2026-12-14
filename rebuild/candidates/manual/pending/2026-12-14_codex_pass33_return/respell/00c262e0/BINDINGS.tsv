@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c262e0	?Attach@CStreamBuffer@@QAEXPAUCPanel@@PAUCSoundSample@@JJ@Z	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSample@@JJ@Z	self
+00c1e9c0	?GetDataSize@CSoundSample@@QAEJXZ	?GetStreamBlockPrefix@CSample@@QAEJXZ	operand

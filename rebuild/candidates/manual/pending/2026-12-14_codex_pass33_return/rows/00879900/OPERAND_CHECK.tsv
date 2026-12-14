@@ -1,0 +1,86 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1e	0084f1b0	TREE	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ		20	0x0
+0x3d	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x77	0040d2a0	TREE	?Get@CUserProfileManager@@SIAAV1@XZ		20	0x0
+0x9c	0040d2a0	TREE	?Get@CUserProfileManager@@SIAAV1@XZ		20	0x0
+0xc1	013baf98	BRANCH_REVIEW	?InvertY@CProjectileWeapon@NCameraModes@@0_NA		6	0x0
+0xcf	0122dee0	LITERAL	__real@bf800000		6	0x0
+0xda	0084f1b0	TREE	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ		20	0x0
+0xf7	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x11e	01266308	LITERAL	__real@40900000		6	0x0
+0x152	0040d2a0	TREE	?Get@CUserProfileManager@@SIAAV1@XZ		20	0x0
+0x16a	0122dedc	LITERAL	__real@00000000		6	0x0
+0x179	0122dedc	LITERAL	__real@00000000		6	0x0
+0x181	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x190	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x198	012777f8	TREE	_HEIGHT_MIN		6	0x0
+0x1d0	0122dedc	LITERAL	__real@00000000		6	0x0
+0x203	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x227	00815420	TREE	?GetBoundingSphere@CTCHitLocations@@QBEXAAVC3DVector@@AAM_N@Z		20	0x0
+0x22e	0084f1b0	TREE	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ		20	0x0
+0x235	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ		20	0x0
+0x29a	0084f1b0	TREE	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ		20	0x0
+0x2a1	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ		20	0x0
+0x2cf	0122dedc	LITERAL	__real@00000000		6	0x0
+0x2d7	0122dedc	LITERAL	__real@00000000		6	0x0
+0x2e5	00a14440	TREE	?AccurateNormalise@C3DVector@@QAEAAV1@XZ		20	0x0
+0x320	0122dedc	LITERAL	__real@00000000		6	0x0
+0x401	00879680	TREE	?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z		20	0x0
+0x411	00879680	TREE	?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z		20	0x0
+0x429	00879070	TREE	?GetHeightParamForPostionWithPhi@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@M@Z		20	0x0
+0x43e	00879070	TREE	?GetHeightParamForPostionWithPhi@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@M@Z		20	0x0
+0x480	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x499	0122dedc	LITERAL	__real@00000000		6	0x0
+0x4c9	008798c0	TREE	?GetPhiForTargetedThing@CProjectileWeapon@NCameraModes@@ABEMABVCThing@@@Z	?GetPhiForTargetedThing@CProjectileWeapon@NCameraModes@@ABEMABVCThing@@@Z	20	0x0
+0x4da	00879560	BRANCH_REVIEW	?GetHeightParamForTargetedThingWithPhi@CProjectileWeapon@NCameraModes@@ABEMABVCThing@@M@Z		20	0x0
+0x4e6	012777f4	LITERAL	__real@40400000		6	0x0
+0x4f0	0123078c	LITERAL	__real@3e800000		6	0x0
+0x502	012777f4	LITERAL	__real@40400000		6	0x0
+0x50a	0123078c	LITERAL	__real@3e800000		6	0x0
+0x52a	012305a0	LITERAL	__real@3e4ccccd		6	0x0
+0x553	012305a0	LITERAL	__real@3e4ccccd		6	0x0
+0x567	012305a0	LITERAL	__real@3e4ccccd		6	0x0
+0x577	012305a0	LITERAL	__real@3e4ccccd		6	0x0
+0x648	00878be0	TREE	?GetPosFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z		20	0x0
+0x656	00878db0	TREE	?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z		20	0x0
+0x681	0049c450	OWNER_REVIEW	?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z	?PushBack_dword_0049c450@CRetailVector_dword@@QAEXABJ@Z	20	0x0
+0x726	0084d080	TREE	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ		20	0x0
+0x72d	00877840	TREE	?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z		20	0x0
+0x783	00bfea14	TREE	_free		20	0x0
+0x7e3	012305a0	LITERAL	__real@3e4ccccd		6	0x0
+0x80c	012305a0	LITERAL	__real@3e4ccccd		6	0x0
+0x824	012305a0	LITERAL	__real@3e4ccccd		6	0x0
+0x83c	012305a0	LITERAL	__real@3e4ccccd		6	0x0
+0x848	0122dedc	LITERAL	__real@00000000		6	0x0
+0x869	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x89a	0122dedc	LITERAL	__real@00000000		6	0x0
+0x8b5	0122ded8	LITERAL	__real@3f800000		6	0x0
+0x8da	00878be0	TREE	?GetPosFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z		20	0x0
+0x8e8	00878db0	TREE	?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z		20	0x0
+0x912	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x918	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x92a	00a14440	TREE	?AccurateNormalise@C3DVector@@QAEAAV1@XZ		20	0x0
+0x931	0084f1b0	TREE	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ		20	0x0
+0x950	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	20	0x0
+0x966	00802390	TREE	?GetMaxTargetingDistance@CTCTargetingPlayer@@QBEMXZ		20	0x0
+0xa74	00789ba0	BRANCH_REVIEW	?IsUsingProjectileTargetingAnalogueZoom@CTCHeroRangedAttacks@@QBE_NXZ		20	0x0
+0xa7f	00789a50	BRANCH_REVIEW	?GetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QBEMXZ		20	0x0
+0xa89	01277864	LITERAL	__real@3e638e39		6	0x0
+0xa93	0122dedc	LITERAL	__real@00000000		6	0x0
+0xaa8	01277864	LITERAL	__real@3e638e39		6	0x0
+0xab2	01277864	LITERAL	__real@3e638e39		6	0x0
+0xac2	012777f4	LITERAL	__real@40400000		6	0x0
+0xaee	0123078c	LITERAL	__real@3e800000		6	0x0
+0xb23	00a14440	TREE	?AccurateNormalise@C3DVector@@QAEAAV1@XZ		20	0x0
+0xb71	01246050	LITERAL	__real@c0000000		6	0x0
+0xb9d	01238010	LITERAL	__real@3fd0000000000000		6	0x0
+0xbe5	0084f1b0	TREE	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ		20	0x0
+0xbec	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ		20	0x0
+0xc28	0084f1b0	TREE	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ		20	0x0
+0xc38	00bfea70	TREE	__ftol2		20	0x0
+0xc46	00bfea70	TREE	__ftol2		20	0x0
+0xc75	0084d050	TREE	?GetWorld@CBase@NCameraModes@@IBEABVCWorld@@XZ		20	0x0
+0xc92	0087a7c0	TREE	??$GetAllThingsInRoughArea@$$CBVCThingCreatureBase@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	??$GetAllThingsInRoughArea@$$CBVCThingCreatureBase@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	20	0x0
+0xcd1	0084d080	TREE	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ		20	0x0
+0xcd8	00877840	TREE	?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z		20	0x0
+0xd49	00bfea14	TREE	_free		20	0x0

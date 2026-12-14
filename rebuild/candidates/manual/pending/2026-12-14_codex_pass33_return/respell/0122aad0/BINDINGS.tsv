@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REBIND	?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	013d2d2c	0122aad0
+RETIRE_PUBLIC_SELF	?Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs_CEntry_const@@YIXXZ	_$E2	0122aad0	012243d0

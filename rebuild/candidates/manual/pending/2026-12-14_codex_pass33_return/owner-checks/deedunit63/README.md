@@ -1,0 +1,21 @@
+# Conditional trespasser unit
+
+**Gate 5 remains open for isolated 007bb1f0.** The project checker accepts the two explicit members under the proposed Option S catalog. s_unit_check.log confirms one checked, none failed, none unchecked. There is no global edit.
+
+## Selection and names
+
+Use the proposed 00/7b/CTCTrespasser_FrameUpdate_007bb1f0.cpp as sole production source. Replace the existing 007badd0 source with the thin file in CATALOG.tsv only when the pair transfers together. Both graded objects expose exactly those two ordinary definitions. Link only one. Adding the independent 007badd0 respell reproduces LNK2005 and LNK1169 in duplicate-link.log. The primary source is unchanged and uses merged engine headers. The two /Od tests include its declaration view, selected by FABLE_TEST_TRESPASSER_DECLARATIONS.
+
+The original hold combined an extra strong helper and a method name split. Ego_r 0001:003b8b30 and FableWin 0002:00f69520 agree on private const GetDeedType(long) with EOpinionDeedType return. The earlier public long signature loses both the const qualifier and enum. Both FableWin stream 183 methods have fInlSpec clear. rows/007bb1f0/compatibility/sibling-check63 contains the PUBLICS, SOURCE_FLAGS, FIRST_TOUCH and INCOMING evidence. The two fields +0x2a1 and +0x355 are the only direct references found. The virtual FrameUpdate dispatch lies outside this census.
+
+EDIT_SCOPE.tsv retains the eight earlier changes of owner-checks/trespass and adds the FrameUpdate self and a single typed witness covering both helper calls. The real GetAllThings at 007bb660 uses the const CThingSearchTools template with an STLPort list, replacing CThingSearchToolsMethods and CResultList. The shared AttachOpinionSource, COpinionDeed and CWitnessesSearchingDeed corrections and their upstream callers are detailed in rows/007bb1f0/compatibility/owned-paths63/services/README.md. Use the typed companions from rows/007bb1f0/respell and the separate declaration-only 006c6990 with both constructor replacements. Do not add them to a combined PostDeed owner. Review the newer respell/006ca400, respell/00784260 and respell/00890a20 units before integrating the attachments. This stage does not retire their unrelated dependencies.
+
+## Tests and limits
+
+GATES.tsv and TARGETS.tsv cover 960 bytes and 39 fields, and 44 bytes with zero fields. The relocation checker inspects 38 named fields. The opinion source string is checked physically as well. Each object has 18 EQ peers and 48 unreachable NOADDR emissions. UNBOUND.tsv lists the 11-byte CThingFilter_HasBuildingAsHomeOrWork constructor selected by test-side calls. It has no bound address and neither optimized leaf reaches that copy. The full reverse driver instead supplies its own construction. This check assigns no retail identity to it.
+
+The direct 007bb1f0 fixture passes 29,310 cases. The 007badd0 fixture expands the signed index sweep to 65,538 direct cases including LONG_MIN and LONG_MAX, for 94,781 total. These fixtures supply the base pointer service. Their two production pointer tables and the fixture base slot resolve as recorded. native0 and native1 reverse the production inputs with the two existing verified-callers test objects last. reverse reverses every input including the drivers. Each passes 29,310 cases and all four slots come from production. All _E and _G addresses agree. The test supplies ConstantFPS at both direct uses and the identical string literal in reverse. It also supplies the deeper services described in the original verified-callers evidence. No end-to-end game test is claimed. The five images verify 154 bodies, 575 fields and 18 slots with LNK4078 for mixed .rdata attributes.
+
+The first GetDeedType call preserves EDX for the index and ECX for the next receiver. Declaration-only, selectable, explicit informed state, index snapshot and short-circuit controls all yield 958 bytes with +0x353 as the second field. Reading the member again yields 962 and +0x357. The 960-byte joint caller needs +0x355. CONTROLS.tsv compares raw section data including addends and separately reports relocation equality. No independent version passes.
+
+Use the script sequence in ../headunit63/README.md with negative(da), allreverse() and navheadstage.py 007bb1f0. No project ledger, source or catalog was edited.

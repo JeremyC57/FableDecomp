@@ -1,0 +1,24 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x11	01436ea0	TREE	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A		6	0x0
+0x2e	013d2880	TREE	?GEnableSIMD@@3_NA		6	0x0
+0x13b	01436ea8	TREE	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A		6	0x0
+0x18e	0139a728	TREE	?StaticMapLoadingPriority@@3JA		6	0x0
+0x1a1	009d6100	TREE	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	20	0x0
+0x1a9	009a4440	TREE	??4?$CCountedPointer@VCBankFileAsyncData@@@@QAEAAV0@ABV0@@Z		20	0x0
+0x1b2	009a4400	TREE	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ		20	0x0
+0x1ca	009d54e0	OWNER_REVIEW	?IsFinished@CBankFileAsyncData@@QBE_NXZ	?IsFinished@CBankFileAsyncData@@QAE_NXZ	20	0x0
+0x1d9	009d5530	TREE	?GetData@CBankFileAsyncData@@QAEPAXXZ	?GetData@CBankFileAsyncData@@QAEPAXXZ	20	0x0
+0x1e3	00994930	TREE	??0CMemoryDataInputStream@@QAE@PBXK@Z		20	0x0
+0x1f5	00bfeb22	TREE	??_U@YAPAXI@Z		20	0x0
+0x20b	00bf36c0	TREE	??_UCEngineLandscapePatch@@SIPAXIPAVCMovableResource@@@Z	??_UCEngineLandscapePatch@@SIPAXIPAVCMovableResource@@@Z	20	0x0
+0x214	00bf3a10	BRANCH_REVIEW	??0CEngineLandscapePatch@@QAE@XZ		6	0x0
+0x222	004038c0	OWNER_REVIEW	??_H@YGXPAXIHP6EPAX0@Z@Z	?vector_constructor_iterator@@YGXPAXHHP6IX0@Z@Z	20	0x0
+0x29a	00bf3700	OWNER_REVIEW	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	?Init@C@@QAEXHGG@Z	20	0x0
+0x2b5	00bf3a90	TREE	?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z	?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z	20	0x0
+0x2e6	00bfe9bc	TREE	??3@YAXPAX@Z		20	0x0
+0x2f8	00993b10	TREE	??1CDataStream@@UAE@XZ		20	0x0
+0x348	00bf4220	TREE	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	20	0x0
+0x37f	00993b10	TREE	??1CDataStream@@UAE@XZ		20	0x0
+0x3ac	009d68a0	OWNER_REVIEW	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	?DiscardAsyncData@@YIXPAUS@@@Z	20	0x0
+0x408	00bf4220	TREE	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	20	0x0
+0x453	00bfeb1c	TREE	??_V@YAXPAX@Z		20	0x0

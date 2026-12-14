@@ -1,0 +1,14 @@
+link	address	selected	bytes	fields	symbol
+fixture	00a685e0	00a69180.obj	167	2	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z
+fixture	005136b0	00a69180.obj	77	1	??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z
+fixture	00a69180	00a69180.obj	855	16	?LoadFromDataStreamToExistingVolume@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z
+pixel0	00a685e0	00a69180.obj	167	2	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z
+pixel0	005136b0	00a69180.obj	77	1	??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z
+pixel0	00a69180	00a69180.obj	855	16	?LoadFromDataStreamToExistingVolume@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z
+pixel0	009e3800	009e3800.obj	22	1	?GetByteColourDepth@CPixelFormat@@QBEKXZ
+pixel0	009e3940	009e3940.obj	33	1	?IsCompressed@CPixelFormat@@QBE_NXZ
+pixel1	00a685e0	00a69180.obj	167	2	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z
+pixel1	005136b0	00a69180.obj	77	1	??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z
+pixel1	00a69180	00a69180.obj	855	16	?LoadFromDataStreamToExistingVolume@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z
+pixel1	009e3800	009e3800.obj	22	1	?GetByteColourDepth@CPixelFormat@@QBEKXZ
+pixel1	009e3940	009e3940.obj	33	1	?IsCompressed@CPixelFormat@@QBE_NXZ

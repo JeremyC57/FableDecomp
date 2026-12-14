@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	004088e0	?CUserProfileManager_GetAssignedInputsPassive@@YIPAUVec@@PAVCUserProfileManager@@@Z	?GetAssignedInputsPassive@CUserProfileManager@@QAEABV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@XZ

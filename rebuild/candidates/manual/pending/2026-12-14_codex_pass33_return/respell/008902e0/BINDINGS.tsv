@@ -1,0 +1,6 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CGameScriptInterface_GiveHeroObject@@YIXPAXKHHH@Z	?GiveHeroObject@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z	008902e0	008902e0
+RESPELL	?CountObjects@ObjContainer@@QAEHH@Z	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	009ad410	008902e0
+RESPELL	?ctor@Str@@QAEXPBDH@Z	??0CCharString@@QAE@PBDJ@Z	0099ebf0	008902e0
+RESPELL	?Give@Hero@@QAEEHHHPAVCCharString@@@Z	?CreateAndAddObjectToInventory@CThingPlayerCreature@@QAEPAVCThingObject@@JJ_NABVCCharString@@@Z	006ac200	008902e0
+RESPELL	?dtor@Str@@QAEXXZ	??1CCharString@@QAE@XZ	0099eae0	008902e0

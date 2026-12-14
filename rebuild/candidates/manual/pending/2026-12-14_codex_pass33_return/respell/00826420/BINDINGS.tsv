@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+SELF	?ScalarDeletingDestructor@CCachedFile@@QAEPAXI@Z	??_GCCachedFile@@UAEPAXI@Z	00826420	00826420
+REBIND	?Dtor@CCachedFile@@QAEXXZ	??1CCachedFile@@UAE@XZ	00826380	00826420

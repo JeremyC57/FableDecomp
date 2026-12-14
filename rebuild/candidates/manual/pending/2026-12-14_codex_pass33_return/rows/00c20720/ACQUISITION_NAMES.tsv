@@ -1,0 +1,8 @@
+target	witness	old_symbol	new_symbol	source
+00c11f00	00c11f00	?OnKey@CSoundEventManager@@QAEXK@Z	?AcquireEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z	HEAD source
+00c21df0	00c21df0	?IsBusy@CSoundEventSet@@QAEJXZ	?TakeFreeEvent@CSoundEventSet@@QAEPAUCSoundEvent@@XZ	HEAD source
+00c21e60	00c11f00	?FindItem@CPanelItemSet@@QAEPAUCPanelItem@@K@Z	?FindItem@CSoundEventSet@@QAEPAUCSoundEvent@@K@Z	frozen binding
+00c21df0	00c11f00	?IsBusy@CPanelItemSet@@QAEJXZ	?TakeFreeEvent@CSoundEventSet@@QAEPAUCSoundEvent@@XZ	frozen binding
+00c11230	00c12940	?CheckExisting@CSoundEventManager@@QAEJJPAUCDriver@@JJJJ@Z	?CheckExisting@CSoundEventManager@@QAEHPAVCSoundSample@@JJJJK@Z	frozen binding
+00c12940	00c12cd0	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	frozen binding
+00c21df0	00c11f00	?IsBusy@CSoundEventSet@@QAEJXZ	?TakeFreeEvent@CSoundEventSet@@QAEPAUCSoundEvent@@XZ	frozen binding

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c	00770fa0
+RESPELL	?push_back@CThingPointerVector@@QAEXABUCIntelligentPointer@@@Z	?push_back@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	007398b0	00770fa0

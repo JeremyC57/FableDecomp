@@ -1,0 +1,26 @@
+# BanditKingMissionProcess 00d109f0 and neighboring movie callers
+
+**Keep the existing hold.** No checked single-strong primary both calls the named counted destructor in its expanded movie cleanup and emits all three correct movie bodies. The closest verified inline-thread model is White Balverine. Its assignment strategy still changes the Bandit mission's target and frame. No selected source, header, ledger, link result or formal grade changed.
+
+## Caller selection
+
+EDGES.tsv lists 458 retail direct call fields to 006e7ab0 in 199 compiled script functions between 00cb0000 and 00f60000. Each listed position is present as a REL32 with zero addend after a call in the compiled primary. The corresponding retail displacement independently resolves to 006e7ab0. CALLS.tsv is a separate check from the scripted catalog entries. This review used the script range and the available compiled functions, so it makes no claim for the whole executable. The false nested boundary 00d2988b is covered by the matched 00d29880 teleporter source. UNASSIGNED.tsv keeps eight additional call fields outside the actual extents of the nearest preceding compiled entries. They are excluded.
+
+SURVEY.tsv records the 190 available frozen FullDecomp sources rebuilt without edits on the 3077 packet lane. It also records 16 nearby row and companion controls. The primary check compares bytes after accounting for relocation fields. The all_counted column identifies the actual CCountedPointer<MovieBase> destructor name at every listed call. For the frozen sources 142 use that name, 42 use CMovieImpPointer, and six use CResourcePImp. The single_strong_leaf column requires the sole non-select-any function to be the named primary itself. An anonymous reference for an inline method is counted separately. A plus denotes the right body length and a non-relocation byte match to the indicated retail address. An exclamation mark denotes a failed comparison and a dash means absent.
+
+* P is the 53-byte counted destructor at 006e7ab0. M is the 66-byte complete movie destructor at 006e7b80. G is the 87-byte deleting destructor at 006e7bd0.
+* None of the 190 frozen units emits a matching G. Of these, 177 have one strong primary. In the 12 Boss Battle siblings, 00d04ae0, 00d067a0, 00d0a830, 00d0f640 and 00d11930 are single-strong and use the expected counted name, with P absent and M25/G46. The other seven have P53, no M and G46. The older PDB-qualified names and surrogate cases are preserved in the table.
+* SELECTED.tsv and COPIES.tsv use the selected assigned sources and their staged objects, including any change from the simpler rows directory. Both 00d0ee70 and 00d0fe80 are standalone strong owners with their counted calls, P53 and G87. Neither emits M. Their existing paired evidence uses an external M owner. The original mission calls P at +44c and +d4b and emits M25/G46.
+* The Arena, Farmer and Escort objects with P53/M66/G87 have multiple anonymous references. The nearby 00d37530 and 00dc21f0 replacements each use an anonymous factory reference for an inline Main. White Balverine 00e19560 is the comparable registered thread. The only strong function there is a six-byte private reference, and the actual thread is select-any. Its stock check reports 14 EQ and one unmapped private reference. It uses both counted and complete movie calls. The Bandit mission only has the counted pair.
+
+## Assignment comparison
+
+The White Balverine header encloses a cancellation and the following marker assignment in inline_depth(0), together with FABLE_RETAIL_CCOUNTEDPOINTER_EXPAND_ASSIGN_PASS33 in its selected source. The earlier dualwhite diagnostic had the forced release, an explicit declaration for the counted assignment and separate timer exits. I retained its two speech scopes and compared the guarded assignment without that specialization. No unrelated method, alias or synthetic call was added.
+
+ASSIGN.tsv compares the four isolated objects to the selected 3,890-byte, 216-field mission with frame 0xa4. DIFF.tsv shows the ordered differences and TRIAL_COPIES.tsv compares only the seven known helper addresses. Each control produces the correct P53 and G87, plus both actor and scripted-handle pairs. None emits M. The frame remains 0xa8.
+
+* The reference repeats dualwhite at 3,986 bytes and 218 fields. The counted assignment is present but both temporary actor releases expand through delete.
+* white_assign takes the White assignment definitions without restricting the creation statement. The counted assignment also expands, producing 4,050 bytes and 219 fields.
+* white_exit limits that statement to depth zero. Both temporary actor destructor calls return. The resulting 3,878 bytes and 216 fields retain one wrong ordered symbol. The call at +1d0 is CScriptThing::operator= in place of the counted assignment at +1d9. The two movie sites are +43d and +d45. decl_exit retains the original counted declaration at the same depth and has the same failure.
+
+These controls reproduce the previously observed assignment boundary. They do not justify another grouped test or promotion. To reproduce from pass33 run targets.py, edges.py, survey.py, selected.py and assignment.py here with PYTHONPATH=. and ../venv/bin/python. The frozen/ object cache is local to this directory.

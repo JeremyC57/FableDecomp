@@ -1,0 +1,6 @@
+role	retail_target	symbol	exact_null_terminated_spelling_in_PDB
+PROPOSED	01258b0c	??_C@_0L@MMJPDPOG@GuildDoors?$AA@	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+LEAF	00621f70	?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+PROPOSED	00621f70	?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	Ego_d.pdb,Ego_r.pdb,FableWin.pdb
+PROPOSED	0042a34e	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z	NO_EXACT_RECORD_FOUND
+PROPOSED	0041c800	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	NO_EXACT_RECORD_FOUND

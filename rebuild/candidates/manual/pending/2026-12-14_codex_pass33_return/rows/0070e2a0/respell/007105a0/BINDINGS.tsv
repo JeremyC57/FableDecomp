@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	007105a0	?SetEndState@C3DAnimationTransitionState@@QAEXABUCIVCountedPointer@@@Z	?SetEndState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z

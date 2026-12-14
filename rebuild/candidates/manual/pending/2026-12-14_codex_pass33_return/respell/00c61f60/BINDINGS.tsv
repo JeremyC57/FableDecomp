@@ -1,0 +1,3 @@
+target	old_symbol	new_symbol	role
+00c61f60	?UpdateScaledParameter@CPKVoiceHandle@@QAEXPAVCAmbientEmitter@@@Z	?UpdateScaledParameter@CPKVoiceHandle@@QAEXPAVCAmbientEmitter@@@Z	self
+00c45940	?GetScale@CPKScaleSource@@QAEMXZ	?GetLevel@CAmbientCube@@QBEMXZ	operand

@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	??$__uninitialized_copy@PBV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PBV10@0PAV10@ABU__false_type@0@@Z	??$__uninitialized_copy@PAV?$CArray@VC2DLineF@@@@PAV1@@std@@YIPAV?$CArray@VC2DLineF@@@@PAV1@00ABU__false_type@0@@Z	00a74ca0	00a74ca0

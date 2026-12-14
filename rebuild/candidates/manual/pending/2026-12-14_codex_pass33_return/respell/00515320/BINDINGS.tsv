@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REBIND	?__copy@FableAssign_00515320@@YIPAUC2DLineF@1@PBU21@0PAU21@ABU__false_type@1@@Z	??$__copy_ptrs@PBVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABU__false_type@0@@Z	00511ff0	00515320
+REBIND	?__uninitialized_copy@FableAssign_00515320@@YIPAUC2DLineF@1@PBU21@0PAU21@ABU__false_type@1@@Z	??$__uninitialized_copy@PBVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABU__false_type@0@@Z	00513bb0	00515320
+RESPELL	??4?$vector@UC2DLineF@FableAssign_00515320@@@FableAssign_00515320@@QAEAAU01@ABU01@@Z	??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z	00515320	00515320

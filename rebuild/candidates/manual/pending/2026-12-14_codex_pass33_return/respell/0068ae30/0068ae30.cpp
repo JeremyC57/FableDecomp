@@ -1,0 +1,131 @@
+// Leaf: ?ProcessInput@CInputProcessInventoryMapScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+// Flags: /GS
+#define FABLE_RETAIL_INPUTPROCESS
+#define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
+#define FABLE_RETAIL_CAINPUTPROCESS_INIT
+#define FABLE_RETAIL_INPUTPROCESS_VTABLE
+#define FABLE_RETAIL_INPUTPROCESS_ZTARGET
+#define FABLE_RETAIL_INPUTPROCESS_MOVEMENT
+#define FABLE_RETAIL_INPUTPROCESS_GETMOUSEMOVEMENT
+#define FABLE_RETAIL_INPUT_WHEEL_PASS33
+#define FABLE_RETAIL_CMANAGER
+#define FABLE_RETAIL_CMANAGER_SETMOUSEMOVEMENT
+#define FABLE_RETAIL_CMANAGER_SCROLLMENU
+#define FABLE_RETAIL_CPROCESSEDINPUT_PERFORMED
+#define FABLE_RETAIL_INPUT_PAN_MAP_PASS33
+#define FABLE_RETAIL_CGAMEEVENT_INLINE
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_ADDGAMEEVENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTCINVENTORYMAP_STATGETINTERFACETYPE
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_ASSERT_DEAD_ARM
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DVector.h"
+#include "engine/C3DVector.h"
+#include "engine/EGameAction.h"
+#include "engine/CInputEvent.h"
+#include "engine/CProcessedInput.h"
+#include "engine/NUISystem_enums.h"
+#include "engine/NUISystem_CManager.h"
+#include "engine/CInputProcessInventoryMapScreen.h"
+#include "engine/CPlayer.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CGameEvent.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CTCInventoryMap.h"
+
+float __cdecl floor(float value);
+
+void CInputProcessInventoryMapScreen::ProcessInput(const CInputEvent& event, CProcessedInput& processed)
+{
+    CTCInventoryMap* map = 0;
+    MyPlayer->GetPControlledCreature()->GetTC(&map);
+    if (IsEventButtonPressed(event)) {
+        if (IsEventGameAction(GAME_ACTION_INVENTORY_SELECT, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_LEFT_MOUSE_CLICK);
+        else if (IsEventGameAction(GAME_ACTION_INVENTORY_UNSELECT, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_BACK);
+        else if (IsEventGameAction(GAME_ACTION_SCROLL_DESCRIPTION_UP, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_RIGHT_STICK_UP);
+        else if (IsEventGameAction(GAME_ACTION_SCROLL_DESCRIPTION_DOWN, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_RIGHT_STICK_DOWN);
+        else if (IsEventGameAction(GAME_ACTION_INVENTORY_UP, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_UP);
+        else if (IsEventGameAction(GAME_ACTION_INVENTORY_DOWN, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_DOWN);
+        else if (IsEventGameAction(GAME_ACTION_INVENTORY_LEFT, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_BACK);
+        else if (IsEventGameAction(GAME_ACTION_INVENTORY_RIGHT, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SELECT);
+        else
+            return;
+    } else if (IsEventButtonReleased(event)) {
+        if (IsEventGameAction(GAME_ACTION_INVENTORY_SELECT, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_LEFT_MOUSE_RELEASE);
+        else if (IsEventGameAction(GAME_ACTION_INVENTORY_UNSELECT, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_RIGHT_MOUSE_RELEASE);
+        else if (IsEventGameAction(GAME_ACTION_TOGGLE_LIVE_GUI, event)) {
+            CGameEvent closeEvent(0x1b);
+            closeEvent.SetPlayer(CMainGameComponent::Get()->GetPlayerManager().GetMainPlayerNumber());
+            CMainGameComponent::Get()->AddGameEvent(closeEvent);
+        } else
+            return;
+    } else if (IsEventButtonHeld(event)) {
+        if (IsEventGameAction(GAME_ACTION_INVENTORY_SELECT, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_LEFT_MOUSE_HELD);
+        else if (IsEventGameAction(GAME_ACTION_INVENTORY_UNSELECT, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_RIGHT_MOUSE_HELD);
+        else if (IsEventGameAction(GAME_ACTION_SCROLL_DESCRIPTION_UP, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_RIGHT_STICK_UP);
+        else if (IsEventGameAction(GAME_ACTION_SCROLL_DESCRIPTION_DOWN, event))
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_RIGHT_STICK_DOWN);
+        else if (IsEventGameAction(GAME_ACTION_ZOOM_MAP_IN, event)) {
+            C2DVector zoom(1.0f, 1.0f);
+            NUISystem::CManager::GetInstance()->SetRightStickForce(zoom);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_ZOOM_IN);
+        } else if (IsEventGameAction(GAME_ACTION_ZOOM_MAP_OUT, event)) {
+            C2DVector zoom(-1.0f, -1.0f);
+            NUISystem::CManager::GetInstance()->SetRightStickForce(zoom);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_ZOOM_OUT);
+        } else if (IsEventGameAction(GAME_ACTION_SCROLL_MAP_UP, event)) {
+            if (map)
+                map->PanMap(C2DVector(0.0f, -1.0f));
+        } else if (IsEventGameAction(GAME_ACTION_SCROLL_MAP_DOWN, event)) {
+            if (map)
+                map->PanMap(C2DVector(0.0f, 1.0f));
+        } else if (IsEventGameAction(GAME_ACTION_SCROLL_MAP_LEFT, event)) {
+            if (map)
+                map->PanMap(C2DVector(-1.0f, 0.0f));
+        } else if (IsEventGameAction(GAME_ACTION_SCROLL_MAP_RIGHT, event)) {
+            if (map)
+                map->PanMap(C2DVector(1.0f, 0.0f));
+        } else
+            return;
+    } else if (IsEventGameAction(GAME_ACTION_MOVE_MOUSE_ON_GUI, event)) {
+        C2DVector position = GetMouseMovement(event);
+        NUISystem::CManager::GetInstance()->SetMouseMovement(position);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_MOVEMENT);
+    } else if (IsEventGameAction(GAME_ACTION_SCROLL_MENU, event))
+        NUISystem::CManager::GetInstance()->ScrollMenu((long)floor(event.GetMouseWheelMovement() * 0.008333334f));
+    else
+        return;
+    processed.SetAsPerformedEvent();
+}

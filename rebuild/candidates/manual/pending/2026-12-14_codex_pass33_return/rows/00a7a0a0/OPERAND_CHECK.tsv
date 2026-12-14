@@ -1,0 +1,27 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x14	00bfea0e	TREE	_malloc		20	0x0
+0x43	00bfea0e	TREE	_malloc		20	0x0
+0x59	00a83110	TREE	??0CNavRegion@@QAE@ABV0@@Z		20	0x0
+0x73	00a80a20	TREE	?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ		20	0x0
+0x7d	00bfea14	TREE	_free		20	0x0
+0x9e	00a770b0	TREE	?GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z		20	0x0
+0xb7	00bfea0e	TREE	_malloc		20	0x0
+0x11b	00bfea0e	TREE	_malloc		20	0x0
+0x14b	00bfea0e	TREE	_malloc		20	0x0
+0x161	00a83110	TREE	??0CNavRegion@@QAE@ABV0@@Z		20	0x0
+0x17b	00a80a20	TREE	?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ		20	0x0
+0x185	00bfea14	TREE	_free		20	0x0
+0x1a6	00bfea14	TREE	_free		20	0x0
+0x1c4	00bfea14	TREE	_free		20	0x0
+0x236	00bfea0e	TREE	_malloc		20	0x0
+0x2ab	00bfea0e	TREE	_malloc		20	0x0
+0x2d4	00bfea0e	TREE	_malloc		20	0x0
+0x2f4	00bfea0e	TREE	_malloc		20	0x0
+0x315	00a80e90	OWNER_REVIEW	??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABU__false_type@1@@Z	??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABV__false_type@1@@Z	20	0x0
+0x33a	00a80a20	TREE	?clear@?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXXZ		20	0x0
+0x340	00bfea14	TREE	_free		20	0x0
+0x357	00bfea14	TREE	_free		20	0x0
+0x3a7	00bfea14	TREE	_free		20	0x0
+0x3c5	00bfea14	TREE	_free		20	0x0
+0x466	013d2d2c	BRANCH_REVIEW	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A		6	0x0
+0x47d	013d2d2c	BRANCH_REVIEW	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A		6	0x0

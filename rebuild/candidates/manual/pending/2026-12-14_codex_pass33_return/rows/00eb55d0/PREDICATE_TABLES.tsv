@@ -1,0 +1,7 @@
+table	slot	target	coff	resolution	selected_symbol	status
+012c2ff4	0	00bfea08	__purecall	canonical	__purecall	PROVEN
+012c2ff4	1	00bfea08	__purecall	canonical	__purecall	PROVEN
+012c2ff4	2	00cddb40	??_ECPredicateBase@NScript@@UAEPAXI@Z	canonical weak fallback	??_GCPredicateBase@NScript@@UAEPAXI@Z	masked_equal
+012c32f0	0	00cdf120	??RCIsThingAlive@NScript@@UBE_NXZ	canonical	??RCIsThingAlive@NScript@@UBE_NXZ	PROVEN
+012c32f0	1	00cdf130	?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ	both PDBs and retail slot	?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ	newly proven
+012c32f0	2	00cdf160	??_ECIsThingAlive@NScript@@UAEPAXI@Z	canonical weak fallback	??_GCIsThingAlive@NScript@@UAEPAXI@Z	copy_differs

@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetEntrySymbol@CBankFile_Retail@@QBE?AVCCharString@@K@Z	?GetEntrySymbol@CBankFile@@QBE?AVCCharString@@K@Z	009cc1d0	009cc1d0

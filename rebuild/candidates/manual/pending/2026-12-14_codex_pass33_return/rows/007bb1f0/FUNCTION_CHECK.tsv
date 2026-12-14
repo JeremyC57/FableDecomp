@@ -1,0 +1,68 @@
+symbol	target	comparison	bytes	fields	different
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	0041c780	REBOUND	11	0	0
+?_M_incr@_List_iterator_base@std@@QAEXXZ	0041c7a0	REBOUND	7	0	0
+??9_List_iterator_base@std@@QBE_NABU01@@Z	0041c7c0	REBOUND	22	0	0
+?__stl_throw_out_of_range@std@@YAXPBD@Z		NO_OWNER			
+?IsDead@CThing@@QBE_NXZ		NO_OWNER			
+?IsAlive@CThing@@QBE_NXZ		NO_OWNER			
+?GetTypeFlags@CThing@@QBEKXZ		NO_OWNER			
+??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ		NO_OWNER			
+?StatGetTypeFlags@CThingAICreature@@SIKXZ		NO_OWNER			
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCVolumeContainmentTracker@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?StatGetInterfaceType@CTCTrespassable@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?GetTrespassable@CTCTrespassable@@QBE_NXZ		NO_OWNER			
+?GetIsBeingTrespassedIn@CTCTrespassable@@QBE_NXZ		NO_OWNER			
+?SetIsBeingTrespassedIn@CTCTrespassable@@IAEX_N@Z		NO_OWNER			
+?StatGetInterfaceType@CTCHeroOpinionDeedLog@@SI?AW4ETCInterfaceType@@XZ		NO_OWNER			
+?GetOpinionReactionManager@CWorld@@QAEAAVCOpinionReactionManager@@XZ		NO_OWNER			
+?GetConstantFPS@CMainGameComponent@@SIJXZ		NO_OWNER			
+?GetFramesPerSecond@CWorld@@SAJXZ		NO_OWNER			
+??0CThingFilter_HasBuildingAsHomeOrWork@@QAE@ABVCThing@@@Z		NO_OWNER			
+?GetDeedType@CTCTrespasser@@ABE?AW4EOpinionDeedType@@J@Z	007badd0	REBOUND	44	0	0
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ		NO_OWNER			
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	REBOUND	46	1	0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	REBOUND	54	1	0
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ		NO_OWNER			
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ		NO_OWNER			
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ		NO_OWNER			
+??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	004a9760	REBOUND	26	2	0
+?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ		NO_OWNER			
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z		NO_OWNER			
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z		NO_OWNER			
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z		NO_OWNER			
+??$?9VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z	005cbdd2	REBOUND	21	1	0
+??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	0040dce0	REBOUND	21	0	0
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ	00986b20	REBOUND	6	0	0
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ	00986b30	REBOUND	9	0	0
+?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z		NO_OWNER			
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCVolumeContainmentTracker@@@@YIPAVCTCVolumeContainmentTracker@@PAVCTCBase@@PAV0@@Z		NO_OWNER			
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCTrespassable@@@@YIPAVCTCTrespassable@@PAVCTCBase@@PAV0@@Z		NO_OWNER			
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCHeroOpinionDeedLog@@@@YIPAVCTCHeroOpinionDeedLog@@PAVCTCBase@@PAV0@@Z		NO_OWNER			
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z		NO_OWNER			
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	REBOUND	60	0	0
+?IsIncludedInThingScans@CThing@@QBE_NXZ	0048bc40	REBOUND	36	0	0
+?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ		NO_OWNER			
+?GetWorkBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ		NO_OWNER			
+?GetPThingInside@CTCVolumeContainmentTracker@@QBEPAVCThing@@XZ		NO_OWNER			
+??RCThingFilter_HasBuildingAsHomeOrWork@@QBE_NABVCThingAICreature@@@Z		NO_OWNER			
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z		NO_OWNER			
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	REBOUND	32	3	0
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z		NO_OWNER			
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z		NO_OWNER			
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z		NO_OWNER			
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	REBOUND	36	2	0
+??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z	0050f3f0	REBOUND	32	3	0
+??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z		NO_OWNER			
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ		NO_OWNER			
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ		NO_OWNER			
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z		NO_OWNER			
+??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VCThingFilter_HasBuildingAsHomeOrWork@@@CThingSearchTools@@QBEXABVCThingFilter_HasBuildingAsHomeOrWork@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z	007bb660	REBOUND	179	8	0
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	REBOUND	63	3	0
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	004118c0	REBOUND	58	3	0
+??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z		NO_OWNER			
+??$GetTC@VCTCTrespassable@@@CThing@@QAE_NPAPAVCTCTrespassable@@@Z		NO_OWNER			
+??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAE_NPAPAVCTCHeroOpinionDeedLog@@@Z		NO_OWNER			
+?FrameUpdate@CTCTrespasser@@UAEXXZ	007bb1f0	REBOUND	960	39	0

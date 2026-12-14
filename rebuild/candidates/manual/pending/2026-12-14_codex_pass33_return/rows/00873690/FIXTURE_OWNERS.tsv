@@ -1,0 +1,6 @@
+symbol	landed_source_or_registry	selection
+?fabs@@YAMM@Z	00415a10	2
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	2
+?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ	0084d080	2
+?AccurateNormalise@C3DVector@@QAEAAV1@XZ	00a14440	2
+?Rotate@C3DVector@@QAEXABV1@M@Z	00a13c60	2

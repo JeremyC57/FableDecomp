@@ -1,0 +1,7 @@
+address	symbol	evidence
+00c6ad10	?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z	GameCODA 2.10 SalSwReverb.obj names the operation. The retail +17C platform receiver is CSalBaseReverb per GetReverb and the direct voice calls.
+00c6ac60	?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z	GameCODA 2.10 SalSwReverb.obj names the operation. The retail +17C platform receiver is CSalBaseReverb per GetReverb and the direct voice calls.
+00c6ac90	?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z	GameCODA 2.10 SalSwReverb.obj names the operation. The retail +17C platform receiver is CSalBaseReverb per GetReverb and the direct voice calls.
+00c6acc0	?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z	GameCODA 2.10 SalSwReverb.obj names the operation. The retail +17C platform receiver is CSalBaseReverb per GetReverb and the direct voice calls.
+00c6aa10	?mmxMixUnaligned@@YAXPBFIPAHG@Z	SalSwReverb.obj internal MMX name, exact body and two cookie fields
+00c6aae0	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z	SalSwReverb.obj internal MMX name, exact body and two cookie fields

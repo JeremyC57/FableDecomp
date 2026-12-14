@@ -1,0 +1,7 @@
+# Vertex pool and deleting destructor
+
+Use the four replacements in SOURCES.tsv and the edits in EDIT_SCOPE.tsv. The evidence in rows/00bca510/PROBES.md covers the typed factory and busy dispatch. Apply CATALOG.tsv to replace the stale filter display for 00ac20c0.
+
+For 00bf3490 retire the free fastcall stand-in in compiled/00/bf/CEngineDynamic3DResourceCVertexBufferWin323_scalardeletingdestructor_00bf3490.cpp. Use the generated scalar deleting destructor emitted by 00bf3380. The human-readable label already identifies the specialization. Only its tracker self symbol needs correction. There is no registered incoming direct operand. The retail dynamic resource table at 012a81a0 selects this method in slot zero. Both production link orders select the same 30 bytes and two fields, a call to the vertex destructor and an optional operator delete. See TABLES.tsv, REPLAY.tsv, LIVE_FIELDS.tsv and the factory's ALL_SECTIONS.tsv. Do not link both implementations.
+
+The old owners1 order placed the fixture ahead of the factory. It passed behavior but selected unoptimized constructor and destructor copies. It is a negative control for ownership. production0 and production1 reverse the eleven production inputs with the same fixture last. Each executes 1,798 paths and 21,152 checks. Ten slots per image are live. The compiler emits five more slots in the base table, checked in the factory object and removed by /OPT:REF. Engine services supplied by the fixture remain test doubles. The linker reports LNK4078 for .rdata attributes.

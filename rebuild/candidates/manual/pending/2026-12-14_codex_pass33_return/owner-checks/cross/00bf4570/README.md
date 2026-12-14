@@ -1,0 +1,14 @@
+# Landscape patch FIX and capture callers
+
+Use the existing paths in FIX/INDEX.tsv and apply the updated source and test once. SOURCES.tsv, EDIT_SCOPE.tsv and CATALOG.tsv accompany the changes described in rows/00bf4570/PROBES.md. The NEngineInternal shadow pointer edit is shared with 00bdc510. DONOR.tsv includes the constructor and pointer names. The ??_H warning at 00989bf0 is the genuine VC7.1 vector constructor iterator, as verified by 00bdc510/UNDNAME.log. Use the updated 00405c10 witness. The second placement check removed the extra strong helper and verified 128 addresses in each order.
+
+Each linked shader test has eleven checked bodies and 190 physical operands. The iterator comes from 00989bf0 and 00bf4570 respectively. Local jump targets were checked relative to the function. The two private static objects of 00989bf0 are distinct writable zero-initialized regions, one for the eight C4DVector elements and one for their initialization guard. Repeated operands must agree.
+
+## Scope of the two legacy caller edits
+
+The capture directory contains narrow fixes to existing callers of 00a05840. CALLERS.diff is relative to the two frozen sources identified by address in BEFORE_AFTER.tsv. Use those changes once. Each primary retains the full previous byte sequence under rebinding, including every field position and target. Change the four caller entries in EDIT_SCOPE.tsv. The five affected operands are listed in NAME_CHANGES.tsv.
+
+* 00b870a0 now uses the shared CRenderStateCaptureBlock member at +144. Its destructor clears Open before restoring. The old two-byte holder included padding. The updated member occupies one byte and the adjacent array covers the three bytes of padding. The renderer remains 1ac bytes. Marking the four existing helper destructors inline removes four extra strong definitions with no change in the 266-byte destructor.
+* 00bad2e0 uses CRenderStateScopedCaptureBlock for the balanced pair. This replaces the local capture stand-in and its stale receiver. The existing render core for setting individual states stays in place. Both methods use the private static StateManager at 013cb508, PDB-proven in all three donors. RestoreCaptureBlock is confirmed at Ego_r 052fb05e. See DONOR.tsv.
+
+The paired fixture runs 4,096 draw and destruction pairs per order. It uses the production RestoreCaptureBlock, checks saved values, capture masks, and cleanup, and supplies shader, page and rendering services. Each order checks three bodies and 41 fields plus the five emitted slot-zero deleting methods and 13 fields in deleting/. SLOTS.tsv records the RTTI and native table extents. The frozen displacement source already described only slot zero for the renderer and three shader types. These caller edits cover the existing emitted slots. They do not reconstruct the missing virtuals or certify those legacy classes as independent new Pass 33 rows. Keep the old catalog of those additional slots.

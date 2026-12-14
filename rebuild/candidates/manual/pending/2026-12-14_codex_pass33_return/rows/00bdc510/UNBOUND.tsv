@@ -1,0 +1,25 @@
+symbol	status
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	NOADDR unreachable from leaf, bound code and data
+?GFSqr@@YIMM@Z	NOADDR unreachable from leaf, bound code and data
+??0C3DVector@@QAE@MMM@Z	NOADDR unreachable from leaf, bound code and data
+??0C3DVector@@QAE@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+??GC3DVector@@QBE?BV0@ABV0@@Z	NOADDR unreachable from leaf, bound code and data
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	NOADDR unreachable from leaf, bound code and data
+?GetSettings@CEngineLandscapeRenderer@@QAEABUCLandscapeSettings@1@XZ	NOADDR unreachable from leaf, bound code and data
+?PeekCameraPos@CEngineCamera@@QBEABVC3DVector@@XZ	NOADDR unreachable from leaf, bound code and data
+??1CDataInputStream@@UAE@XZ	NOADDR unreachable from leaf, bound code and data
+??1CMemoryDataInputStream@@UAE@XZ	NOADDR unreachable from leaf, bound code and data
+?GetLength@CBankFileAsyncData@@QBEKXZ	NOADDR unreachable from leaf, bound code and data
+?PeekBoundingBox@CLandscapeBackgroundTreeNode@@QAEABVC3DBoundingBox@@XZ	NOADDR unreachable from leaf, bound code and data
+??3CEngineLandscapePatch@@SIXPAX@Z	NOADDR unreachable from leaf, bound code and data
+??_VCEngineLandscapePatch@@SIXPAX@Z	NOADDR unreachable from leaf, bound code and data
+?GetFileHeaderSize@CEngineLandscapePatch@@SIJXZ	NOADDR unreachable from leaf, bound code and data
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ	NOADDR unreachable from leaf, bound code and data
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ	NOADDR unreachable from leaf, bound code and data
+??C?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ	NOADDR unreachable from leaf, bound code and data
+?get@?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ	NOADDR unreachable from leaf, bound code and data
+?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ	NOADDR unreachable from leaf, bound code and data
+?ShareData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@PAVCCPPointerInfo@@@Z	NOADDR unreachable from leaf, bound code and data
+?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z	NOADDR unreachable from leaf, bound code and data
+?ClearLoadingPatches@CEngineLandscapeMap@@QAEXXZ	NOADDR unreachable from leaf, bound code and data
+?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z	NOADDR unreachable from leaf, bound code and data

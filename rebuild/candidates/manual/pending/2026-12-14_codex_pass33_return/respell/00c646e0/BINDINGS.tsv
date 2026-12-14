@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c646e0	?SetHFReference@CEAXListener@@QAEJM@Z	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	self

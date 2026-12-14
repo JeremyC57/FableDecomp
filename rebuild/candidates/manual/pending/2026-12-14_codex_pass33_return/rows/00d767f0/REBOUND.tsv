@@ -1,0 +1,15 @@
+address	length	fields	selection	sha256	symbol
+00e95380	1	0	2	ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e	?Return@TRetVoid@@QAEXXZ
+006e7b40	26	2	2	a4b36bf0a1886b45b248622598422d0ae7e69f46fd37073a6e38ec1f76112379	??0CScriptThing@@QAE@XZ
+004aa840	66	3	2	5aa58f8e6b624fb6abbc2496c0f63791f6a7ae480b3e86d9e93f148d23fe4afa	??1CScriptThing@@UAE@XZ
+004ab130	28	0	2	2f058b3a91d179c5bd531a6c5a536915b23fc9e4edce96b78b2029d7d2376000	?IsAlive@CScriptThing@@UBE_NXZ
+004aa900	42	2	2	1342f3a8a27422c01c24b498a8925a5c318ac499c2e2ec9e904b79ffeae90ca6	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+00cd1fb1	15	0	2	f027bb0a25cc0c09a250ec3da423e28f34237b7288b17b11b6c6109f62235339	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+008ad5c0	13	1	2	70d0eb0ec918719b2805087b6590545a9be54083a39a60ecf170feeb7008bf6b	?clear@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ
+007044d0	67	1	2	d6e86d8e3a020f22420cdee918847f2f2ff4d32b516acc5b3cd711f7d81c3a08	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z
+004ab170	87	4	2	7598bad2f69f53de4ca1f812b9d93cf62cc459891dc0b0c18e24b95d77c36912	??_GCScriptThing@@UAEPAXI@Z
+00704580	72	1	2	e48b39982fed668d177679daf406ba1c72afd31faa5538518f0756aaea5d1b04	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+008ab980	74	1	2	eea8f5b4daeb6d005ce07f2af99585aa47e28ea567d4ec3ed1dfbfab68e0eae0	??4CScriptThing@@QAEAAV0@ABV0@@Z
+008ac5a0	15	0	2	f54a56445137f7fab7a64395dabb7b3378be87b48368583f8ca6ccc23416f2f4	??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z
+008ac970	50	1	2	804b6b863d9405337d2e256db023e9c512614766507073be77773f0d217e2a6d	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+00d767f0	2884	119	1	7a902afb4e9a26bc31e76758f8e53d03988767f6cdf6f5b765c0859455311123	?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ

@@ -1,0 +1,9 @@
+owner	offset	target	verification	symbol
+00bc9b80	0x36	00bc9b30	tree binding	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z
+00bca510	0x88	00bc9b30	tree binding	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z
+00bca510	0xc6	00bf3030	tree binding	?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z
+00bca510	0xe0	00bfea1a	tree binding	??2@YAPAXI@Z
+00bca510	0x104	00ac20c0	tree binding	?IsBusy@CVertexBufferBase@@QBE_NXZ
+00bca510	0x120	00ac20d0	tree binding	?Sizeof@CVertexBufferBase@@QBEKXZ
+00bca510	0x159	00bf3380	tree binding	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+00bca510	0x17b	00ac20d0	tree binding	?Sizeof@CVertexBufferBase@@QBEKXZ

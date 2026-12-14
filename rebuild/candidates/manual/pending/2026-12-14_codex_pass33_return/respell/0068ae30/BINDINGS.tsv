@@ -1,0 +1,7 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?ProcessInput@CInputProcessInventoryMapScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	?ProcessInput@CInputProcessInventoryMapScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068ae30	0068ae30
+RESPELL	?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z	?PanMap@CTCInventoryMap@@QAEXVC2DVector@@@Z	005fb140	0068ae30
+RESPELL	?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z	?PanMap@CTCInventoryMap@@QAEXVC2DVector@@@Z	005fb140	0068ae30
+RESPELL	?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z	?PanMap@CTCInventoryMap@@QAEXVC2DVector@@@Z	005fb140	0068ae30
+RESPELL	?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z	?PanMap@CTCInventoryMap@@QAEXVC2DVector@@@Z	005fb140	0068ae30
+RESPELL	?GetWheelDelta@CInputEvent@@QBEMXZ	?GetMouseWheelMovement@CInputEvent@@QBEMXZ	00a03bb0	0068ae30

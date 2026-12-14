@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?DrawGetEnvironment@@YIHPBE@Z	?GetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QBEJXZ	0049bb40	0049bb40

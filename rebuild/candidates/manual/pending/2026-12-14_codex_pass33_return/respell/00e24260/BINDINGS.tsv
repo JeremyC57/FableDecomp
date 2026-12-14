@@ -1,0 +1,2 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetTraderRandomSpeechEnabled@CQR_EscortTraderScript@@QAE_NXZ	?GetTraderRandomSpeechEnabled@CQR_EscortTraderScript@NScript@@QAE_NXZ	00e24260	00e24260

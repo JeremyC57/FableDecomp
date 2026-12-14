@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCQ_GuildTrainingWillScript@NScript@@UAEPAXI@Z	00d61c00	00d61c00
+RESPELL	?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	??1CScriptBase@@UAE@XZ	00cbd510	00d61c00

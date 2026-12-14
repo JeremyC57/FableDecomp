@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	??0CTCShotDefinitionSpreadShotProjectile@@QAE@PAVCThing@@@Z	??0CTCShotDefinitionSpreadShotProjectile@NThingShot@@QAE@AAVCThing@@@Z	004dca3a	004dca3a
+RESPELL	??0CTCShotDefinitionProjectile@@QAE@PAVCThing@@@Z	??0CTCShotDefinitionProjectile@NThingShot@@QAE@AAVCThing@@@Z	004dc991	004dca3a
+RESPELL	??_7CTCShotDefinitionSpreadShotProjectile@@6B@	??_7CTCShotDefinitionSpreadShotProjectile@NThingShot@@6B@	01240d84	004dca3a

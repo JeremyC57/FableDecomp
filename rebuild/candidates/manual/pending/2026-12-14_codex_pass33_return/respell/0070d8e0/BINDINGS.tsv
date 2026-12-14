@@ -1,0 +1,4 @@
+kind	field	before_symbol	after_symbol
+self	0070d8e0	?RemoveCombinationAnim@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	?RemoveCombinationAnim@CAnimateThing@@QAEXPBVCAnimSet@@@Z
+operand	0070d8ed	?RemoveCombinationAnim@CSubList@@QAEXPAUCCountedPointer@@@Z	??$remove_if@V?$CPointersEquivalent@$$CBVCAnimSet@@@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXV?$CPointersEquivalent@$$CBVCAnimSet@@@@@Z
+operand	0070d8f6	?RemoveCombinationAnim@CSubList@@QAEXPAUCCountedPointer@@@Z	??$remove_if@V?$CPointersEquivalent@$$CBVCAnimSet@@@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXV?$CPointersEquivalent@$$CBVCAnimSet@@@@@Z

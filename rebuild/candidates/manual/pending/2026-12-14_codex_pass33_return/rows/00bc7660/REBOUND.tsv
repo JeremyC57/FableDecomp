@@ -1,0 +1,7 @@
+address	length	fields	selection	sha256	symbol
+0041b9c0	54	2	2	f0fa5b8d24a864c5c0a2deaa20ca2d11139fae0019b17d569395442945520e24	?TouchResource@CResource@@QAEXXZ
+0041bc90	53	1	2	86c237476565790682aee1bb5690b339649ee854d20cf86ba9e254d045eac58b	??1?$CCountedPointer@VCTexture@@@@QAE@XZ
+0041bdb0	60	2	2	166059ad966b7d7c43b2d62ef039d485cac72582934f4c0029d9ff7f377acbcc	??1CGraphicFrameData@@QAE@XZ
+0041bdf0	85	3	2	bf61b75f0c76db7a874d657f6d67bb3cfb98101a8e6cd400fc9d92da04c7388c	??_GCGraphicFrameData@@QAEPAXI@Z
+0041c090	78	3	2	09a7473dce28501de8b0b6a8f98aa0ae49a91fd089f4856e505f7c17f07dd602	?Release@CGraphicFrameData@@QAEXXZ
+00bc7660	692	22	1	b9aec662a8431e77eb9d926009ad1602f2794ee45e007d6ba4cb81192ee17798	?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z

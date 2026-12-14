@@ -1,0 +1,5 @@
+offset	target	identity	object_symbol	landed_self	type	addend
+0x1	0137574b	TREE	?GEnableCombatWeaponTrailExtension@NGlobalConsole@@3_NA		6	0x0
+0x16	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ		20	0x0
+0x6f	0129ba3c	TREE	?DELTA_NOTIONAL_ZERO@@3MB		6	0x0
+0x84	0122dee0	LITERAL	__real@bf800000		6	0x0

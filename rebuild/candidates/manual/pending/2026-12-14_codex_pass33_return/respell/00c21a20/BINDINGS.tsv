@@ -1,0 +1,5 @@
+target	old_symbol	new_symbol	role
+00c21a20	?ActivateThemeDensityDisplay@CThemeDisplay_00c21a20@@QAEXJ@Z	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	self
+00c20720	?Dispatch@CThemeDisplay_00c21a20@@QAEXJ@Z	?CheckState@CSoundEvent@@QAEXJ@Z	operand
+00c20920	?SetStateValue_00c20920@@YGXJ@Z	?StopWaitingForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	operand
+00c21780	?Process@CThemeDisplay_00c21a20@@QAEXJ@Z	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	operand

@@ -1,0 +1,3 @@
+kind	old_symbol	new_symbol	target	offset
+SELF	??1CRetailTree_erase004cf810@@QAE@XZ	??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ	004d0740	-
+OPERAND	?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	004cf810	0x13

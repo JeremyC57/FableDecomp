@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	?SetItemAsPickedUp@CTCHeroReceiveItems@@QAEXJ@Z	?SetItemAsPickedUp@CTCHeroReceiveItems@@QAEXJ@Z	007cb850	007cb850
+RESPELL	??$find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	0050e540	007cb850

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCHeroSoulsCreatureDef@@UAEPAXI@Z	00f270b0	00f270b0
+REPLACE	?CLandscapeBackgroundPatch_dtor_00f270d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CHeroSoulsCreatureDef@@UAE@XZ	00f270d0	00f270b0

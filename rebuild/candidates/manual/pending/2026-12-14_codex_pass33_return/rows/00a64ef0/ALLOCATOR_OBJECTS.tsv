@@ -1,0 +1,10 @@
+source	address	selection	extent	fields	result	symbol
+subject	00a64680	2	84	0	EQ	?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+subject	00a646e0	2	84	0	EQ	?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+subject	00a64910	2	756	1	NEQ	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z
+subject	00a64ef0	1	305	1	EQ	?RemoveFromTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+00a64910	00a64680	1	84	0	EQ	?RotateRight@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+00a64910	00a646e0	1	84	0	EQ	?RotateLeft@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z
+00a64910	00a64910	1	757	1	EQ	?RemoveFromTreeFixup@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@PBVCDeletedNodeChildInfo@@@Z
+00a65060	00a65060	1	138	1	EQ	?RemoveAreaFromFreeList@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@2@@Z
+00a65b50	00a65b50	1	1	0	EQ	?ConsolidateFreeAreas@CMemoryAllocatorBase@@UAEXXZ

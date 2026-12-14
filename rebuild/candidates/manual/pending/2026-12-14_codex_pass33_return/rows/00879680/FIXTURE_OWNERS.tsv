@@ -1,0 +1,5 @@
+symbol	landed_source_or_registry	selection
+?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0	0
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0
+?fabs@@YAMM@Z	00415a10	2
+??$__uninitialized_copy@PBMPAM@std@@YIPAMPBM0PAMABU__true_type@0@@Z	0045efe5	2

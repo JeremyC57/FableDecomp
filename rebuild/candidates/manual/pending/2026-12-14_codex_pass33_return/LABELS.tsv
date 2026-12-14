@@ -1,0 +1,129 @@
+address	leaf	catalog_name
+00419880	?GetAbilityEnumFromString@NGlobalConsole@@YI?AW4EHeroAbility@@ABVCCharString@@@Z	NGlobalConsole::GetAbilityEnumFromString
+00437d10	?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	CPlayerGui::FormatStringForArea
+00446ef0	?SetControlScheme@CGamePlayerInterface@@QAEXJ@Z	CGamePlayerInterface::SetControlScheme
+004a1cb0	?PreparePrimitivesForEngine@CWorld@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	CWorld::PreparePrimitivesForEngine
+00507070	?BuildStaticMapGenerationVisibilityInfo@CWorldMap@@QAEXAAVCStaticMapGenerationVisibiilityInfo@@@Z	CWorldMap::BuildStaticMapGenerationVisibilityInfo
+00509a20	?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z	CWorldMap::GetMapNavigationAreaUpdateInfo
+00589402	?GetStyleCardsListUIComponentPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z	CTCInventory::GetStyleCardsListUIComponentPC
+00590f0b	?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z	CTCInventory::GetItemsListUIComponentPC
+0059fc17	?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z	CTCInventoryTrade::AlreadyHaveSpecial
+005a94bd	?OpenInventory@CTCInventoryTrade@@UAEXXZ	CTCInventoryTrade::OpenInventory
+005ac10e	?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ	CTCInventoryTrade::ConstructActualBuyInventoryPC
+005b9641	?DrawPreparePrimitivesForRendering@CTCInventoryClothing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	CTCInventoryClothing::DrawPreparePrimitivesForRendering
+005f59c7	?ConstructPCExpressionsList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z	CTCInventoryAbilities::ConstructPCExpressionsList
+00605ce0	?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	CTCInventoryMap::UpdateVisitedRegions
+00621f70	?TakeQuest@CTCInventoryQuests@@QAEXJ@Z	CTCInventoryQuests::TakeQuest
+006224c0	?OpenInventoryPC@CTCInventoryQuests@@UAEXXZ	CTCInventoryQuests::OpenInventoryPC
+00651273	?DrawAt@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::DrawAt
+00671600	?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z	CThingCreatureDef::Transfer
+00677970	?TransferIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCReactionFrequencyTraitsArray@@@Z	CPersistTraits<CReactionFrequencyTraitsArray>::TransferIn
+0068dd00	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	CInputProcessUseEnvironment::ProcessInput
+006a6840	?Update@CHealthOverTimeHelper@CThingPhysical@@QAEXAAV2@@Z	CThingPhysical::CHealthOverTimeHelper::Update
+006bb4a0	?IsVillageTimeBetween@CGameTimeManager@@QBE_NJJ@Z	CGameTimeManager::IsVillageTimeBetween
+00701010	?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z	COpinionReactionManager::GetAttitudeOrReactionType
+0070e2a0	?CalcCachedAnims@CAnimateThing@@ABEXXZ	CAnimateThing::CalcCachedAnims
+00723e50	?SetRHSetAsFlushOnNormal@CTCPhysicsStandard@@UAEXABVC3DVector@@@Z	CTCPhysicsStandard::SetRHSetAsFlushOnNormal
+00745840	?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	CTCPerceiveThing::DrawPreparePrimitivesForRendering
+00752b00	?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z	CTCLook::SetHeadLooking
+007542b0	?OnAppearanceDraw@CTCLook@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z	CTCLook::OnAppearanceDraw
+0078891d	?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z	CTCMeleeTrap::PerformPossibleTrapDamage
+007a76f0	?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	CTCBattleCharge::CreateStartUpEffect
+007bb1f0	?FrameUpdate@CTCTrespasser@@UAEXXZ	CTCTrespasser::FrameUpdate
+007c84f0	??$find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@@Z	std::find<CThingGameObject * *,CThingGameObject *>
+007d3f80	?OnInitialActivate@CTCTavernGameCoinGolf@@UAEXXZ	CTCTavernGameCoinGolf::OnInitialActivate
+007d75a0	?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z	CTCTavernGameCardPairs::GetRandomCard
+007e0f20	?FrameUpdate@CTCAICreatureWillPowerIndicator@@UAEXXZ	CTCAICreatureWillPowerIndicator::FrameUpdate
+007f6200	?UpdatePBestEnemyCreatureForAttack@CTCTargetingAI@@QAEX_N@Z	CTCTargetingAI::UpdatePBestEnemyCreatureForAttack
+007ff460	?StatGetInterfaceType@CTCDHeroSuit@@SI?AW4ETCInterfaceType@@XZ	CTCDHeroSuit::StatGetInterfaceType
+00807c30	??$__find_if@PAVCTargetPoint@NPlayerTargeting@@V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0x679bfd01@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0x679bfd01@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0x679bfd01@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0x679bfd01@@@std@@@@ABUrandom_access_iterator_tag@0@@Z	std::__find_if<NPlayerTargeting::CTargetPoint *,CFilter_Bind3<CThingFilter_IsInFOV,(anonymous namespace)::CTargetPointFilter_FurtherFromPosThan,std::unary_negate<(anonymous namespace)::CTargetPointFilter_IsLockedTarget> > >
+00807f20	??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCTargetPointIsNotEnemyOfThing@?A0x679bfd01@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCTargetPointIsNotEnemyOfThing@?A0x679bfd01@@ABUrandom_access_iterator_tag@0@@Z	std::__find_if<NPlayerTargeting::CTargetPoint *,(anonymous namespace)::CTargetPointIsNotEnemyOfThing>
+00825f10	??1?$_Rb_tree_base@_KV?$allocator@_K@std@@@std@@QAE@XZ	std::_Rb_tree_base<unsigned __int64,std::allocator<unsigned __int64> >::~_Rb_tree_base<unsigned __int64,std::allocator<unsigned __int64> >
+0084e810	?AddSubComponent@CBase@NCameraModes@@QAEXV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@_N@Z	NCameraModes::CBase::AddSubComponent
+00856310	?ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis@?A0xce4eaf62@@YIXAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABVCThing@@@Z	(anonymous namespace)::ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis
+00858e00	?GetHelperPointNamesFromStrikeEventName@?A0xfcab76fa@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z	(anonymous namespace)::GetHelperPointNamesFromStrikeEventName
+00871cb0	?GetTarget@CCombatActionBase@@QBEPBVCThing@@XZ	CCombatActionBase::GetTarget
+00873690	?Update@CFirstPerson@NCameraModes@@UAEXXZ	NCameraModes::CFirstPerson::Update
+00879680	?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z	NCameraModes::CProjectileWeapon::GetPhiForPosition
+00879900	?Update@CProjectileWeapon@NCameraModes@@UAEXXZ	NCameraModes::CProjectileWeapon::Update
+0089ce70	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	CGameScriptInterface::IsThingAwareOfOtherThingInAnyWay
+008af990	?GetBestSpeechForCreature@CombatDialogueManager@@QBEKABVCThingCreatureBase@@0ABVCCombatManager@@@Z	CombatDialogueManager::GetBestSpeechForCreature
+008e5880	?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z	CTCPhysicsStandard::PerformStepBasedMovement
+008e9b70	?AnimUpdate@CModeStrafe@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	NCreatureMode::CModeStrafe::AnimUpdate
+0092f310	?GetGossipPhrase@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NAAK@Z	CAIStateGroup_MinionReactToPlayerInteraction::GetGossipPhrase
+009397e0	?OnReplace@CAIStateGroup_SitRoundCampfire@@UAEXXZ	CAIStateGroup_SitRoundCampfire::OnReplace
+0094ab00	?Update@CAIStateGroup_GoToPub@@MAEXXZ	CAIStateGroup_GoToPub::Update
+00985d50	?ShoutAweUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	CAIStateGroup_OpinionReactionRoot::ShoutAweUpdate
+00986b10	??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@ABU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@1@@Z	std::_List_iterator<CClass *,std::_Const_traits<CClass *> >::_List_iterator<CClass *,std::_Const_traits<CClass *> >
+0099c1e0	?Replace@CWideString@@QAEXABV1@0@Z	CWideString::Replace
+0099e750	?GFHexCharStringToInt@@YIKABVCCharString@@@Z	GFHexCharStringToInt
+0099fb60	?GFIntVectorToCharString@@YI?AVCCharString@@ABV?$vector@JV?$allocator@J@std@@@std@@@Z	GFIntVectorToCharString
+009a23e0	?GFUpdateFontTextureCache@?A0x4d07cd46@@YIXXZ	(anonymous namespace)::GFUpdateFontTextureCache
+00a04200	?TransformControllerInputFromRadiallyToRectangularlyLimited@?A0x9ab0773c@@YI?AVC2DVector@@ABV2@@Z	(anonymous namespace)::TransformControllerInputFromRadiallyToRectangularlyLimited
+00a10390	?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z	WordWrap_FindNextLineW
+00a10b80	?TokenizeA@WordWrap_String@@QAEHPAPAD@Z	WordWrap_String::TokenizeA
+00a36d70	?HasEvent@C3DMeshObject@@QBE_NABVCCharString@@ABVC3DAnimationBlendState@@ABVC3DAnimationManager@@@Z	C3DMeshObject::HasEvent
+00a3a410	?AddFile@CWADBank@@QAEXABVCWideString@@@Z	CWADBank::AddFile
+00a43ee0	??$_Destroy@VCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@@Z	std::_Destroy<CLipSyncFrameData>
+00a64ef0	?RemoveFromTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@@Z	CMemoryAllocatorVariableSize::RemoveFromTree
+00a69180	?LoadFromDataStreamToExistingVolume@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z	CVolumeTexture::LoadFromDataStreamToExistingVolume
+00a74180	?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ	CPhysicsMesh::CalculateLayeredNavigationLineInfo
+00a7a0a0	?SetUpRegions@CNavQuadTree@@AAEXJ@Z	CNavQuadTree::SetUpRegions
+00a7a8d0	?Initialise@CNavQuadTree@@QAEXABVCNavigationAreaInit@@@Z	CNavQuadTree::Initialise
+00a86b10	??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z	CPhysicsFacesSegmentLeaf::CPhysicsFacesSegmentLeaf
+00ac8360	?IsIllegal@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NXZ	QuadricOptimiserInternals::CVertexPairContraction::IsIllegal
+00ac9a60	?FindAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXXZ	QuadricOptimiserInternals::COptimisedPrimitive::FindAdjacentFaces
+00add690	?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z	C3DBoundingSphere::FastBuildFromPoints
+00ade080	?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z	C3DBoundingBox::InitialiseFromOBB
+00afae50	?AddToBoundingSphere@CPSCRenderSprite@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z	NParticleEngine::CPSCRenderSprite::AddToBoundingSphere
+00baa870	?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z	CEnginePrimitiveManagerRepeatedZSprites::RenderFromSortList
+00bc7660	?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	CEnginePrimitiveManagerText::Render2DPrimitive
+00bca510	?GetBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@W4EVertexType@@JJKW4EVertexBufferPool@@@Z	CEngineVertexBufferPool::GetBuffer
+00bd3070	?RenderMeshPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveAnimatedMesh@@W4ERenderPassType@@@Z	CEnginePrimitiveManagerAnimatedMeshesBase::RenderMeshPrimitive
+00bdc510	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	CEngineLandscapeMap::UpdateForeground
+00bf4570	?RenderForeground@CEngineLandscapePatch@@QAEXXZ	CEngineLandscapePatch::RenderForeground
+00c16580	??1CVtable012b2ab0@@QAE@XZ	CVtable012b2ab0::~CVtable012b2ab0
+00c20720	?CheckState@CSoundEvent@@QAEXJ@Z	CSoundEvent::CheckState
+00c213c0	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	CSoundEvent::UpdateTrackedParameters
+00c22a00	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic<PKCTRRedblackNode>
+00c461e0	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	CAmbientCube::InterpolateLevel
+00c61d10	?Trigger@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z	CAmbientEvent::Trigger
+00c64420	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	CEAXListener::SetEAX4ContextPrimaryFXSlotID
+00c6ad10	?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z	CSalBaseReverb::MixSourceDiscreteMultichannelFade
+00c72d00	?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z	CSalOpenALVoice::SetBuffer
+00c733d0	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z	CSalOpenAL2DVoice::CalcParams
+00cb2590	?ComposeCandidateLine@@YIXPAGHPBG@Z	ComposeCandidateLine
+00cf0d20	?Main@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main
+00cf4ec0	?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ	NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Main
+00cfbdf0	?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Main
+00d0ee70	?CheckForFirstAreaMassacre@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre
+00d0fe80	?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	NScript::CQ_BanditCampBossBattleScript::ProcessHostageCutscenes
+00d109f0	?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	NScript::CQ_BanditCampBossBattleScript::BanditKingMissionProcess
+00d27d20	?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ	NScript::CQ_EndGameScript::DoTheCoolEffects
+00d34b30	?_M_fill_insert@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXPAVCScriptThing@@IABV3@@Z	std::vector<CScriptThing,std::allocator<CScriptThing> >::_M_fill_insert
+00d6bac0	?Main@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@EAEXXZ	NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::Main
+00d767f0	?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	NScript::CQ_HangingTreeGoodScript::DoConversations
+00d9c680	?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::Main
+00daadd0	?Init@CQ_NewOakValeIntroScript@NScript@@UAEXXZ	NScript::CQ_NewOakValeIntroScript::Init
+00db1f00	?Main@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Main
+00ddd430	?Main@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@EAEXXZ	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard::Main
+00e01900	?MakeTraderComment@CQ_TraderEscortScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ETraderComment@12@@Z	NScript::CQ_TraderEscortScript::MakeTraderComment
+00e0ca50	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ	NScript::CQ_UndeadRisingScript::CUndeadRisingFirefly::Main
+00e19560	?SpawnBalverines@CQ_WhiteBalverineWWScript@NScript@@QAEXXZ	NScript::CQ_WhiteBalverineWWScript::SpawnBalverines
+00e200b0	?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z	NScript::CQR_EscortTraderScript::WatchForTraderDead
+00e20600	?Main@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ	NScript::CQR_EscortTraderScript::CTraderToEscort::Main
+00e2ec30	?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThing@@XZ	NScript::CV_AmbushScamScript::GetTrickster
+00e8d2d0	?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ	NScript::CV_GhostGrannyNecklaceScript::GhostGrannyHints
+00e93eb0	?Main@CV_HauntedHouseScript@NScript@@UAEXXZ	NScript::CV_HauntedHouseScript::Main
+00eb55d0	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::Main
+00ee82d0	?Main@CCS_OakValeRevisitedScript@NScript@@UAEXXZ	NScript::CCS_OakValeRevisitedScript::Main
+00ee91e0	?Main@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ	NScript::CGlobal_DebugCycleThroughSpeechScript::Main
+00eea240	?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ	NScript::CExpression_FollowScript::FollowThread
+00ef9280	?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ	NScript::Cjoss_test_scriptsScript::Main
+00f1eed0	?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ	NScript::CQ_ArenaScript::PlayWave
+00f277f0	?_M_fill_insert@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEXPAVCHeroSoulsCreatureDef@@IABV3@@Z	std::vector<CHeroSoulsCreatureDef,std::allocator<CHeroSoulsCreatureDef> >::_M_fill_insert
+00f3c990	?FillInPolygons@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV?$CArray@J@@AAV2@_N@Z	CTriangleStripifier2::FillInPolygons
+01223cb0	_$E4	`dynamic initializer for 'POINT_CALL_FRIEND_DISTANCE''
+01223f00	_$E7	`dynamic initializer for 'g_StreamingFontCacheBufferData''
+01223f60	_$E9	`dynamic initializer for 'g_StreamingFontCacheBufferData2''
+0122a2f0	_$E2	CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice local interaction destructor

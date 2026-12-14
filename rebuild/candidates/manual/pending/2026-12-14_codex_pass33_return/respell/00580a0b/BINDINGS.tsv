@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z	??$__destroy_aux@PAV?$CDefPointer@$$CBVCTattooDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCTattooDef@@@@0ABU__false_type@0@@Z	00580a0b	00580a0b
+RESPELL	?Dtor_0057f9bf@CFlash@@QAEXH@Z	??_G?$CDefPointer@$$CBVCTattooDef@@@@QAEPAXI@Z	0057f9bf	00580a0b

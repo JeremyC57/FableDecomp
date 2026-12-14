@@ -1,0 +1,19 @@
+vftable	slot_target	offset	symbol	field_target	identity
+??_7CInputTypeBase@@6B@	004455d0	0xa	??_7CInputTypeBase@@6B@	01231784	own RTTI table
+??_7CInputTypeBase@@6B@	004455d0	0x12	??3@YAXPAX@Z	00bfe9bc	FROZEN
+??_7CInputTypeXboxPadButtonEvent@@6B@	00447ad0	0xa	??_7CInputTypeBase@@6B@	01231784	FROZEN
+??_7CInputTypeXboxPadButtonEvent@@6B@	00447ad0	0x12	??3@YAXPAX@Z	00bfe9bc	FROZEN
+??_7CInputTypeMouseMovementEvent@@6B@	00447b30	0xa	??_7CInputTypeBase@@6B@	01231784	FROZEN
+??_7CInputTypeMouseMovementEvent@@6B@	00447b30	0x12	??3@YAXPAX@Z	00bfe9bc	FROZEN
+??_7CInputTypeMouseWheelMovementEvent@@6B@	00447b50	0xa	??_7CInputTypeBase@@6B@	01231784	FROZEN
+??_7CInputTypeMouseWheelMovementEvent@@6B@	00447b50	0x12	??3@YAXPAX@Z	00bfe9bc	FROZEN
+??_7CInputTypeMouseWheelMovementUpEvent@@6B@	00447b70	0xa	??_7CInputTypeBase@@6B@	01231784	FROZEN
+??_7CInputTypeMouseWheelMovementUpEvent@@6B@	00447b70	0x12	??3@YAXPAX@Z	00bfe9bc	FROZEN
+??_7CInputTypeMouseWheelMovementDownEvent@@6B@	00447b90	0xa	??_7CInputTypeBase@@6B@	01231784	FROZEN
+??_7CInputTypeMouseWheelMovementDownEvent@@6B@	00447b90	0x12	??3@YAXPAX@Z	00bfe9bc	FROZEN
+??_7CInputTypeXboxPadLeftStickEvent@@6B@	00447af0	0xa	??_7CInputTypeBase@@6B@	01231784	FROZEN
+??_7CInputTypeXboxPadLeftStickEvent@@6B@	00447af0	0x12	??3@YAXPAX@Z	00bfe9bc	FROZEN
+??_7CInputTypeXboxPadRightStickEvent@@6B@	00447b10	0xa	??_7CInputTypeBase@@6B@	01231784	FROZEN
+??_7CInputTypeXboxPadRightStickEvent@@6B@	00447b10	0x12	??3@YAXPAX@Z	00bfe9bc	FROZEN
+??_7CInputTypeKeyboardKeyEvent@@6B@	00447a20	0xa	??_7CInputTypeBase@@6B@	01231784	FROZEN
+??_7CInputTypeKeyboardKeyEvent@@6B@	00447a20	0x12	??3@YAXPAX@Z	00bfe9bc	FROZEN

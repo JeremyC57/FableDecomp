@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?Cons_val_pair_morph_a@DummyAllocator@@QAEXPAU?$fpair_00a03bb0@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z	?GetMouseWheelMovement@CGamePlayerInterface@@QBEMABVCInputEvent@@@Z	00445920	00445920
+RESPELL	??0?$fpair_00a03bb0@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@QAE@XZ	?GetMouseWheelMovement@CInputEvent@@QBEMXZ	00a03bb0	00445920
+RETIRE	fpair_00a03bb0	?GetMouseWheelMovement@CInputEvent@@QBEMXZ	00a03bb0	00445920

@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness	offset
+REBIND	?SetPitchProperties@CAudioSource@@QAEXPBM_J@Z	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	00c71f10	00c72e00	0x14d
+REBIND	?ComputePitchScale@CAudioSource@@QAEXPBM_J@Z	?ComputePitchScale@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	00c71f80	00c72e00	0x162
+REBIND	?ApplySoftware@CAudioSource@@QAEXPAVCAudioObject@@K@Z	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z	00c733d0	00c72e00	0x1c4

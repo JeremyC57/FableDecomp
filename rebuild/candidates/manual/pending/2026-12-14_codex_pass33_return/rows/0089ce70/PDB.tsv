@@ -1,0 +1,4 @@
+source	address	symbol
+egor	008db720	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+fablewin	02a91860	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+fablewin	01f43d20	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ

@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+KEEP	??0CHeroSuitDef@@QAE@XZ	??0CHeroSuitDef@@QAE@XZ	004e0900	004e0900
+RESPELL	??0CMember_004df7ff@@QAE@XZ	??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ	004df7ff	004e0900

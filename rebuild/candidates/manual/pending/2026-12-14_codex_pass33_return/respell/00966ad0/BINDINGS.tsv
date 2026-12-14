@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	@WanderWithinTavern@4	?WanderWithinTavern@CAIStateGroup_TavernServer@@QAE?AW4EAIActionReturn@@XZ	00966ad0	00966ad0
+RESPELL	@Sub_Get@4	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00966ad0
+RESPELL	?Act@TavernServer@@QAEHHH@Z	?AIAction_MinionWander@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EMovementType@@PAVCThingBuilding@@@Z	0097f870	00966ad0

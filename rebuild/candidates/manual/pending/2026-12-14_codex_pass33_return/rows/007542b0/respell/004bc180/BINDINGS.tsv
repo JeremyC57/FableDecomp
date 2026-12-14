@@ -1,0 +1,4 @@
+kind	target	old	new
+self	004bc180	?CTCGraphicAppearance_GetFadeDistance@@YIMPAUCTCGraphicAppearance@@@Z	?GetFadeDistance@CTCGraphicAppearance@NGraphicAppearance@@QBEMXZ
+data	013b86ca	?g_useForcedFadeDistance@@3EA	?ForcePrimitiveFadeDistance@NGlobalConsole@@3_NA
+data	01375710	?g_forcedFadeDistanceInt@@3HA	?PrimitiveFadeDistance@NGlobalConsole@@3JA

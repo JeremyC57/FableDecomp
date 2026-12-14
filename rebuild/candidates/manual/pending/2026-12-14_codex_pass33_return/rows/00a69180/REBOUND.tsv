@@ -1,0 +1,4 @@
+address	length	fields	selection	sha256	symbol
+00a685e0	167	2	2	2f686268e8be10d2027ee42a707bf9a6c0035ec84337c2cdc8e4f1c41291f308	?Lock@CVolumeTexture@@QAE?AVCVolumeLockedBox@@KK@Z
+005136b0	77	1	2	00b0d94082e94841af65a587e43eff6cb09096f015de9c6f9ffbff67eed9f6d3	??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z
+00a69180	855	16	1	ca11f1eb3742a873949fff1e94b8901149b9494e0ab56ec1bae5de08d4b42469	?LoadFromDataStreamToExistingVolume@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z

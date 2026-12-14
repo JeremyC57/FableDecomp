@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c24d80	?IsKeyLess@?$CUnprovenKeyedList_00c24d80@VCUnprovenItem_00c24d80@@K$1??_9@$BA@AE@@UBEHPBKPAVCUnprovenItem_00c24d80@@@Z	?IsKeyLess@CVtable_012b3ec8@@UBEHPBX0@Z	self

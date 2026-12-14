@@ -1,0 +1,8 @@
+address	symbol	evidence
+00493a40	?_M_create_node@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@IAEPAU?$_List_node@PBVCMessageEvent@@@2@ABQBVCMessageEvent@@@Z	STLport list::_M_create_node. Called by the matching typed insert at 00493c7d, allocates the node and constructs the message pointer.
+00493c7d	?insert@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@2@U32@ABQBVCMessageEvent@@@Z	STLport list::insert. The 00493d16 call supplies end() and the appended message.
+00493d16	?push_back@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAEXABQBVCMessageEvent@@@Z	STLport list::push_back. The matched FindAllMessages specialization appends in source order.
+00493eab	??$FindAllMessages@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBE?BJABVCMessageEventFilter_IsOfType@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	Ego_r 0049cb32, FableWin 01a75e1b and CTextControl caller 00492973.
+006ef790	??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEAAU01@XZ	STLport const map iterator, unsigned 64-bit key and CThingCreatureBase*. Both PDB types and caller 008bf800.
+006e97f0	?IsDefenderDueForAttack@CCombatManager@@QBE_NABUCCombatantInfo@@@Z	FableWin 024187c0 and Ego_r. Existing const overload confirmed.
+0089af30	?RemoveAllCutSceneSkippedMessages@CGameScriptInterface@@UBEXXZ	Existing CGameScriptInterface virtual caller retains its own name.

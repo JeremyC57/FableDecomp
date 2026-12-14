@@ -1,0 +1,35 @@
+offset	target	identity	object_symbol	landed_self
+0x9	005ea650	TREE	?OnInitialActivate@CTCTavernGame@@UAEXXZ	?OnInitialActivate@CTCTavernGame@@UAEXXZ
+0x21	007d4bd0	TREE	??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z	??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z
+0x29	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x81	004c73d0	TREE	?GetPos@CThing@@QBEABVC3DVector@@XZ	
+0x9e	008efb00	TREE	?FindObstacles@CTCTavernGameCoinBase@@QAEXXZ	
+0xc3	004365b0	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0xdb	0126f478	LITERAL	??_C@_0BH@NEHNNBNK@COIN_GOLF_START_MARKER?$AA@	
+0xe8	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0xf2	0044c6b0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	?Get@CGameDefinitionManager@@SIAAV1@XZ
+0xf9	009ad410	TREE	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+0x106	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x10d	0126f460	LITERAL	??_C@_0BG@HKOKAJEF@COIN_GOLF_GOAL_MARKER?$AA@	
+0x116	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x120	0044c6b0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	?Get@CGameDefinitionManager@@SIAAV1@XZ
+0x127	009ad410	TREE	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+0x134	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x13b	0126f448	LITERAL	??_C@_0BG@IJHJBKIG@COIN_GOLF_GOAL_OBJECT?$AA@	
+0x144	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x14e	0044c6b0	TREE	?Get@CGameDefinitionManager@@SIAAV1@XZ	?Get@CGameDefinitionManager@@SIAAV1@XZ
+0x155	009ad410	TREE	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+0x162	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x18a	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x19e	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x1b7	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x1d4	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x273	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x2e4	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x2f8	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x311	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x32e	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x3cd	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x414	005ea9b0	TREE	?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z
+0x443	005eabc0	TREE	?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z	?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z
+0x464	007d2cc0	TREE	?EnableCourse@CTCTavernGameCoinGolf@@QAEXJ@Z	

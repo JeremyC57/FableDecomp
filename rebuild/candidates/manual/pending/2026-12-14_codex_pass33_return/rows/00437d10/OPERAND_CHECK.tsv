@@ -1,0 +1,43 @@
+offset	target	identity	object_symbol	landed_self
+0x1c	0099af00	TREE	??BCWideString@@QBEPBGXZ	
+0x27	0099a2d0	TREE	??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ
+0x34	01231718	TREE	??_7CWStringParser@@6B@	
+0x39	00a0c8e0	TREE	?Init@CWStringParser@@QAEXPBG@Z	?Init@CWStringParser@@QAEXPBG@Z
+0x42	0099aed0	TREE	??0CWideString@@QAE@XZ	
+0x50	00a0cd40	TREE	?ReadAsStringUntilWhitespace@CWStringParser@@QAE_NPAVCWParsedItem@@@Z	?ReadAsStringUntilWhitespace@CWStringParser@@QAE_NPAVCWParsedItem@@@Z
+0x65	00a0cb80	TREE	?GetString@CWParsedItem@@QBEABVCWideString@@XZ	?GetString@CWParsedItem@@QBEABVCWideString@@XZ
+0x70	0099af10	TREE	?GetAsCharArray@CWideString@@QBEPBGXZ	
+0x85	009e1da0	TREE	?GFAXToVX@@YIMM@Z	
+0x93	009e1dd0	TREE	?GFAYToVY@@YIMM@Z	
+0xa0	00bfea70	TREE	__ftol2	
+0xcd	00a0cb80	TREE	?GetString@CWParsedItem@@QBEABVCWideString@@XZ	?GetString@CWParsedItem@@QBEABVCWideString@@XZ
+0xd6	0099b8d0	TREE	??YCWideString@@QAEABV0@ABV0@@Z	??YCWideString@@QAEABV0@ABV0@@Z
+0xdb	0122d820	LITERAL	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	
+0xe4	0099b6b0	TREE	??0CWideString@@QAE@PBG@Z	??0CWideString@@QAE@PBG@Z
+0xf1	0099af10	TREE	?GetAsCharArray@CWideString@@QBEPBGXZ	
+0x106	009e1da0	TREE	?GFAXToVX@@YIMM@Z	
+0x114	009e1dd0	TREE	?GFAYToVY@@YIMM@Z	
+0x121	00bfea70	TREE	__ftol2	
+0x12c	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x150	0122d820	LITERAL	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	
+0x155	0099b940	TREE	??YCWideString@@QAEABV0@PBG@Z	??YCWideString@@QAEABV0@PBG@Z
+0x163	01231728	LITERAL	??_C@_13LBAGMAIH@?$AA?6?$AA?$AA@	
+0x168	0099b940	TREE	??YCWideString@@QAEABV0@PBG@Z	??YCWideString@@QAEABV0@PBG@Z
+0x17d	01231728	LITERAL	??_C@_13LBAGMAIH@?$AA?6?$AA?$AA@	
+0x182	0099b940	TREE	??YCWideString@@QAEABV0@PBG@Z	??YCWideString@@QAEABV0@PBG@Z
+0x187	0122d820	LITERAL	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	
+0x190	0099b6b0	TREE	??0CWideString@@QAE@PBG@Z	??0CWideString@@QAE@PBG@Z
+0x19d	0099af10	TREE	?GetAsCharArray@CWideString@@QBEPBGXZ	
+0x1b2	009e1da0	TREE	?GFAXToVX@@YIMM@Z	
+0x1c0	009e1dd0	TREE	?GFAYToVY@@YIMM@Z	
+0x1d1	00bfea70	TREE	__ftol2	
+0x1de	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x1e3	0122d820	LITERAL	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	
+0x1ec	00a0cb80	TREE	?GetString@CWParsedItem@@QBEABVCWideString@@XZ	?GetString@CWParsedItem@@QBEABVCWideString@@XZ
+0x1f7	0099bf30	TREE	??H@YI?AVCWideString@@ABV0@PBG@Z	??H@YI?AVCWideString@@ABV0@PBG@Z
+0x200	0099b8d0	TREE	??YCWideString@@QAEABV0@ABV0@@Z	??YCWideString@@QAEABV0@ABV0@@Z
+0x209	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x212	00a0c910	TREE	?SkipWhitespace@CWStringParser@@QAEJXZ	
+0x220	00a0cd40	TREE	?ReadAsStringUntilWhitespace@CWStringParser@@QAE_NPAVCWParsedItem@@@Z	?ReadAsStringUntilWhitespace@CWStringParser@@QAE_NPAVCWParsedItem@@@Z
+0x231	0099b510	TREE	??1CWideString@@QAE@XZ	
+0x23a	0099a2e0	TREE	??1CBaseClass@@UAE@XZ	??1CBaseClass@@UAE@XZ

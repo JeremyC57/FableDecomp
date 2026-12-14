@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c25030	_Compare@8	?IsKeyLess@CVtable_012b3f58@@UBEHPBX0@Z	self

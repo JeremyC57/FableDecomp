@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c23790	?IsNewDestinationGoingToResetNavigation@T@@QAE_NPAX@Z	?Find@?$PKCTRList@VCUnprovenListItem_012b39b8@@@@UAEPAVCUnprovenListItem_012b39b8@@PBV2@@Z	self

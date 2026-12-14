@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?sort_heap@@YIXPAUSThingPointerPair@@0UCKeyPairCompareLess@@@Z	??$sort_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	006a38c0	006a3bf0
+RESPELL	?__pop_heap@@YIXPAUSThingPointerPair@@00U1@UCKeyPairCompareLess@@PAH@Z	??$__pop_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@H@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@00U10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@PAH@Z	006a34a0	006a38c0

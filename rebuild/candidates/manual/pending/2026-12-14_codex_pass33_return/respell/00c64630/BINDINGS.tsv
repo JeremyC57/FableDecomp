@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c64630	?SetAirAbsorptionHF@CEAXListener@@QAEJM@Z	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	self

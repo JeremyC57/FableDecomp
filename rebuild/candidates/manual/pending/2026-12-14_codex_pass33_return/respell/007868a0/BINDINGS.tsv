@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?vfunc_4@CTCSkeletalMorph@@QAEXXZ	?OnCreate@CTCSkeletalMorph@@UAEXXZ	007868a0	007868a0
+RESPELL	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSkeletalMorphDef@@@@@Z	??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z	00787060	007868a0

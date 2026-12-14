@@ -1,0 +1,9 @@
+link	address	selected	bytes	fields	symbol
+fixture	0040f020	0089ce70.obj	60	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+fixture	0089ce70	0089ce70.obj	616	15	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+typed0	0040f020	0089c910.obj	60	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+typed0	0089ce70	0089ce70.obj	616	15	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+typed0	00643b3b	00643b3b.obj	25	1	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+typed1	0040f020	0089ce70.obj	60	0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+typed1	0089ce70	0089ce70.obj	616	15	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+typed1	00643b3b	00643b3b.obj	25	1	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ

@@ -1,0 +1,3 @@
+kind	target	old_name	new_name
+self	004ec0f0	?CCardDef_Copy@@YIXPAVCCardDef@@HPBVCDefClassBase@@@Z	?Copy@CCardDef@@UAEXPBVCDefClassBase@@@Z
+operand	00431ed0	@BaseCopy@12	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z

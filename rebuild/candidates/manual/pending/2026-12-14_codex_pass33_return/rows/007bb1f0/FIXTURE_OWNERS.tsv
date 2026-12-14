@@ -1,0 +1,16 @@
+symbol	landed_source_or_registry	selection
+?GetFrame@CWorld@@SIJXZ	0049d870	2
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	2
+??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	2
+??0CBaseIntelligentPointer@@QAE@XZ	00c35170	2
+??_GCBaseIntelligentPointer@@UAEPAXI@Z	00a01c50	2
+??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	2
+?SeeIfAnyOccupantsKnowAboutDeed@CTCTrespasser@@AAE_NJW4EOpinionDeedType@@@Z	007bb150	2
+?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	006c6990	2
+?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	2
+??1CCharString@@QAE@XZ	0099eae0	2
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	2
+?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	006604eb	2
+?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	2
+?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ	00686d90	2
+?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ	0049c770	2

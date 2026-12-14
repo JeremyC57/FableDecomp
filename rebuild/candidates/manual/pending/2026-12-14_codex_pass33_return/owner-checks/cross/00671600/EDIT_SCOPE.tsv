@@ -1,0 +1,8 @@
+action	caller	base	old_symbol	new_symbol
+self	00451e11	00451e11		??$Transfer@VCEngineGraphic@@@CPersistContext@@QAEXAAVCEngineGraphic@@@Z
+self	0067d7b0	0067d7b0		??0?$CPersistTraits@VCEngineGraphic@@@@QAE@XZ
+self	0067d830	0067d830	?TransferBinaryIn@?$CPersistTraits@VCEngineGraphic@@@@QAEXPAVCMemoryDataInputStream@@PAVCEngineGraphic@@@Z	?TransferBinaryIn@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCMemoryDataInputStream@@AAVCEngineGraphic@@@Z
+operand	00451e11	0067d7b0	??0LocalObj@@QAE@XZ	??0?$CPersistTraits@VCEngineGraphic@@@@QAE@XZ
+operand	00451e11	0067d830	?apply24@LocalObj@@QAEXPAXH@Z	?TransferBinaryIn@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCMemoryDataInputStream@@AAVCEngineGraphic@@@Z
+operand	00451e11	0067d7d0	?apply28@LocalObj@@QAEXPAXH@Z	?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCDataOutputStream@@ABVCEngineGraphic@@@Z
+operand	00451e11	00404500	?ProfileEnter@@YGXH@Z	?CheckCRC@CPersistContext@@IAEXPBD@Z

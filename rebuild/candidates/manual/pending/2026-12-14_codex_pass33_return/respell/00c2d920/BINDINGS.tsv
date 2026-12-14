@@ -1,0 +1,4 @@
+action	old_symbol	new_symbol	target	witness
+REPLACE	?GetPCMBufferSize@CSoundFormat@@QAEKXZ	?GetPCMBufferSize@CAudioFormat@@QAEKXZ	00c2d920	00c2d920
+RESPELL	?BytesToSamples@CSoundFormat@@QAEKK@Z	?BytesToSamples@CAudioFormat@@QAEKK@Z	00c2d800	00c2d920
+RESPELL	?SamplesToBytes@CSoundFormat@@QAEKK@Z	?SamplesToBytes@CAudioFormat@@QAEKK@Z	00c2d820	00c2d920

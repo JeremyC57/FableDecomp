@@ -1,0 +1,55 @@
+offset	target	symbol	basis	packet_landed_self
+0x15	009e1bc0	?GFGetTime@@YINXZ	packet relocation binding	?GFGetTime@@YINXZ
+0x2a	005295b0	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	packet relocation binding	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z
+0x36	00a80860	??4?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@QAEAAV01@ABV01@@Z	packet relocation binding	-
+0x42	00a81790	??4?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QAEAAV01@ABV01@@Z	packet relocation binding	-
+0x50	00a80860	??4?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@QAEAAV01@ABV01@@Z	packet relocation binding	-
+0x5c	00a81690	??4?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QAEAAV01@ABV01@@Z	packet relocation binding	-
+0x74	00a85870	??$__copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@H@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	packet relocation binding	-
+0x87	00a85930	??$__destroy_aux@PAVCNavigationLayer@CNavQuadTree@@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@0ABU__false_type@0@@Z	packet relocation binding	??$__destroy_aux@PAVCNavigationLayer@CNavQuadTree@@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@0ABU__false_type@0@@Z
+0xa2	0129dd98	__real@3d000000	same four-byte floating constant	-
+0xa7	00bfea70	__ftol2	packet relocation binding	
+0xb0	0129dd98	__real@3d000000	same four-byte floating constant	-
+0xb9	00bfea70	__ftol2	packet relocation binding	
+0xdd	00a85a60	?reserve@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXI@Z	packet relocation binding	-
+0x122	01238164	__real@41800000	same four-byte floating constant	-
+0x133	01238164	__real@41800000	same four-byte floating constant	-
+0x167	00a85e40	?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z	packet relocation binding	?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z
+0x179	00a83420	??$__destroy_aux@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0ABU__false_type@0@@Z	packet relocation binding	-
+0x187	00bfea14	_free	packet relocation binding	
+0x19c	00a827d0	??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z	packet relocation binding	??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABV__false_type@0@@Z
+0x1aa	00bfea14	_free	packet relocation binding	
+0x1bb	00bfea14	_free	packet relocation binding	
+0x1f5	00a7a5e0	?InitialiseLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@@Z	FableWin InitialiseLines and outer call order	-
+0x234	00bfea0e	_malloc	packet relocation binding	
+0x25c	005152c0	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z	packet relocation binding	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z
+0x27a	00a825d0	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABU01@@Z	packet relocation binding	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABV01@@Z
+0x2c3	00bfea0e	_malloc	packet relocation binding	
+0x2ed	00a83030	??$__uninitialized_copy@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@PAU12@@std@@YIPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAU10@00ABU__false_type@0@@Z	packet relocation binding	-
+0x2ff	00a825d0	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABU01@@Z	packet relocation binding	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABV01@@Z
+0x320	00a83420	??$__destroy_aux@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0ABU__false_type@0@@Z	packet relocation binding	-
+0x32e	00bfea14	_free	packet relocation binding	
+0x35f	00bfea14	_free	packet relocation binding	
+0x371	00bfea14	_free	packet relocation binding	
+0x3d6	00a853a0	??$sort@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z	FableWin keyed-line sort and STLport argument types	?Sort_SElement16_00a853a0@@YIXPAUSElement16@@0USCompare@@@Z
+0x418	00bfeae6	_memmove	packet relocation binding	
+0x432	00a81890	?_M_fill_insert@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXPAPAVCANavQuadTreeNode@@IABQAV3@@Z	packet relocation binding	?_M_fill_insert@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXPAPAVCANavQuadTreeNode@@IABQAV3@@Z
+0x46c	00bfea1a	??2@YAPAXI@Z	packet relocation binding	
+0x47c	0099a2f0	??0CBaseClassNonCopyable@@IAE@XZ	packet relocation binding	-
+0x4be	0129dcd4	??_7CNavQuadTreeNode@@6B@	packet relocation binding	-
+0x4c3	00a79b30	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	packet relocation binding	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+0x4ed	013d2d2c	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	Private static in Ego_r, Ego_d and FableWin. See GRID_BINDER.tsv and PDB_NAMES.tsv.	-
+0x501	00a76e00	?GetPreferabilityCostForNode@CNavQuadTree@@QBEEPBVCANavQuadTreeNode@@@Z	packet relocation binding	-
+0x51b	00bfea1a	??2@YAPAXI@Z	packet relocation binding	
+0x52b	0099a2f0	??0CBaseClassNonCopyable@@IAE@XZ	packet relocation binding	-
+0x558	0129dda4	??_7CNavNavigableLeafNode@@6B@	packet relocation binding	-
+0x582	01238164	__real@41800000	same four-byte floating constant	-
+0x590	01230894	_MAX_NODE_SIZE	packet relocation binding	-
+0x5a0	01230894	_MAX_NODE_SIZE	packet relocation binding	-
+0x5b2	00bfea14	_free	packet relocation binding	
+0x5d1	00a769a0	?CalculateNeighbours@CNavQuadTree@@ABEXAAV?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	FableWin CalculateNeighbours and same slot-independent body	?CalculateNeighbours@CNavQuadTree@@ABEXAAU?$vector@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+0x5fd	00a77480	?JoinNavigationLayers@CNavQuadTree@@AAEXXZ	packet relocation binding	-
+0x608	00a7a0a0	?SetUpRegions@CNavQuadTree@@AAEXJ@Z	pass 33 row	-
+0x61b	00a77570	?IsActionPointReachable@CNavQuadTree@@ABE_NABVCNavigationPosition@@@Z	packet relocation binding	-
+0x634	00a7d170	??$__copy@PAVCNavigationPosition@@PAV1@H@std@@YIPAVCNavigationPosition@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	same-object pick-any EQ	?Copy_SElement12_00a7d170@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+0x66c	00a77e80	?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z	packet relocation binding	?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z

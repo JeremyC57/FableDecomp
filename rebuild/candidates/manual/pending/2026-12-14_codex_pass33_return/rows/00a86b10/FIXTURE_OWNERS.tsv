@@ -1,0 +1,10 @@
+symbol	landed_source_or_registry	selection
+?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ	00a87110	2
+?GetNoFaces@CPhysicsFacesSegmentLeaf@@MBEJXZ	00a860f0	2
+?GetPossibleCollisionSet@CPhysicsFacesSegmentLeaf@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z	00a86e20	2
+?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z	009b4a20	2
+?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z	00485ff3	2
+?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	005135d0	2
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990	2
+?allocate@?$allocator@G@std@@QAEPAGIPBX@Z	0050b550	2
+?_M_clear@?$vector@JV?$allocator@J@std@@@std@@IAEXXZ	00440080	2

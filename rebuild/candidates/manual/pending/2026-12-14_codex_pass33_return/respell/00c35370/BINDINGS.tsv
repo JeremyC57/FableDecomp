@@ -1,0 +1,2 @@
+target	old_symbol	new_symbol	role
+00c35370	?GetPosition@CEnvelope_012b37dc@@UAEXPAXPAUSEnvelopePosition_012b37dc@@@Z	?GetPosition@CVirtualPlayer@@UAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z	self

@@ -1,0 +1,12 @@
+symbol	landed_source_or_registry	selection
+?IsEnvironmentRequiringWeatherMasks@CEnvironment@@QBE_NXZ	006b2c00	2
+?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z	006af640	2
+?PreparePrimitivesForEngine@CThingManager@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	0051eab0	2
+?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ	00aeaaf0	2
+?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	00443f90	2
+?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ	006b0850	2
+??_GCPhysicsMeshObject@@UAEPAXI@Z	006a6ba0	2
+??_GCBaseClass@@UAEPAXI@Z	004371f0	2
+??_GCBaseClass@@UAEPAXI@Z	0099a470	2
+??1CBaseClass@@UAE@XZ	0099a2e0	2
+??1CPhysicsMeshObject@@UAE@XZ	00a127d0	2

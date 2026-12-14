@@ -1,0 +1,3 @@
+action	old_symbol	new_symbol	target	witness
+RESPELL	?CCharString_operator_char_const@@YIPBDPBVCCharString@@@Z	?GetAsCharArray@CCharString@@QBEPBDXZ	00403a10	00403a10
+RESPELL	?g_EmptyCharString_0129AAF4@@3PADA	?NullChar@CCharString@@1DB	0129aaf4	00403a10

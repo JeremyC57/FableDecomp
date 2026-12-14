@@ -1,0 +1,67 @@
+offset	target	identity	object_symbol	landed_self
+0xa	005bc6ed	TREE	?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ	@Dest_val_pair_music@8
+0xf	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A	
+0x2b	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x32	013b86a0	TREE	?PMainGameComponent@CMainGameComponent@@1PAV1@A	
+0x3c	00449970	TREE	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	
+0x43	00487dc0	TREE	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	
+0x72	013b8394	TREE	?PSoundManager@@3PAVCASoundManager@@A	
+0x8c	013b8394	TREE	?PSoundManager@@3PAVCASoundManager@@A	
+0xa2	013b8394	TREE	?PSoundManager@@3PAVCASoundManager@@A	
+0xba	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0xca	0041d122	TREE	?OnOpenMenus@CManager@NUISystem@@SIXXZ	
+0xd0	013b8790	TREE	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	
+0xd5	00437cd0	TREE	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	
+0xdc	0066e7bd	TREE	?GetCurrentScreen@CManager@NHeroInformationScreens@@QAEPBVCBase@2@XZ	
+0xf9	013b8790	TREE	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	
+0x106	00437cd0	TREE	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	
+0x10d	0066e799	TREE	?SelectScreenOfType@CManager@NHeroInformationScreens@@QAEXW4EScreenType@2@@Z	
+0x12b	00621a20	TREE	?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ	?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ
+0x13f	005bc4b2	TREE	?GetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QBEJXZ	
+0x14b	005bc4b6	TREE	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z	
+0x152	005bd4ea	TREE	?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ	?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ
+0x166	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x173	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x17a	0124dfb4	LITERAL	??_C@_0BB@MPLNHFFA@UI_MOUSE_POINTER?$AA@	
+0x185	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x192	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x1a1	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x1b3	01258b34	LITERAL	??_C@_0BJ@GMEMBHND@PC_QUESTS_SELECTION_MENU?$AA@	
+0x1bc	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x1c9	0041db1d	TREE	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	
+0x1d4	0099eae0	TREE	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0x1e0	01237018	LITERAL	??_C@_0P@PPIELCMC@SCROLL_LIST_UP?$AA@	
+0x1e5	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x205	01237000	LITERAL	??_C@_0BG@KHIJGEDL@SCROLL_DESCRIPTION_UP?$AA@	
+0x20a	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x229	01236fec	LITERAL	??_C@_0BB@IOFADLKN@SCROLL_LIST_DOWN?$AA@	
+0x22e	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x24e	01236fd4	LITERAL	??_C@_0BI@CEJOEOLF@SCROLL_DESCRIPTION_DOWN?$AA@	
+0x253	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x272	01258578	LITERAL	??_C@_0BA@EMANCMNN@PC_UI_MAP_FRAME?$AA@	
+0x277	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x288	01258b18	LITERAL	??_C@_0BJ@LEHHEGG@PC_TITLE_QUEST_SELECTION?$AA@	
+0x28f	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x2ac	012370f4	LITERAL	??_C@_0BI@IPIPCKOD@PC_DESCRIPTION_VIEWPORT?$AA@	
+0x2b1	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x2dd	005bc4c4	TREE	?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ	
+0x313	0040f020	TREE	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	
+0x33c	0077dbc0	TREE	?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z	?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z
+0x353	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x35e	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x36e	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x375	00a01b50	TREE	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	
+0x3a6	00436ac0	TREE	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+0x3dd	00bfea14	TREE	_free	
+0x400	00623560	TREE	?_M_erase@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@Z	
+0x42e	004ac0f0	TREE	?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z	?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z
+0x43e	0061e6d0	TREE	?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@NUISystem@@ABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@3@W4QuestScreenType@@2@Z	
+0x454	0124c6d4	LITERAL	??_C@_0BC@JLBLLIGA@PC_BACK_CLICKABLE?$AA@	
+0x459	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x46a	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x488	0124c6c0	LITERAL	??_C@_0BD@EPFMMFB@PC_CLOSE_CLICKABLE?$AA@	
+0x48d	0099ebf0	TREE	??0CCharString@@QAE@PBDJ@Z	??0CCharString@@QAE@PBDJ@Z
+0x49e	0041e5f2	TREE	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	
+0x4ef	00485dbc	TREE	?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z	
+0x51d	00485dbc	TREE	?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z	
+0x52b	00bfea14	TREE	_free	

@@ -1,0 +1,37 @@
+symbol	target	comparison	bytes	fields	different
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	0041c780	REBOUND	11	0	0
+?_M_decr@_List_iterator_base@std@@QAEXXZ	0041c7b0	REBOUND	8	0	0
+??0C3DVector@@QAE@MMM@Z		NO_OWNER			
+??0C3DVector@@QAE@ABV0@@Z		NO_OWNER			
+??HC3DVector@@QBE?BV0@ABV0@@Z		NO_OWNER			
+??DC3DVector@@QBE?BV0@M@Z		NO_OWNER			
+?GetDebugRenderHandles@CThingAICreature@@QAEAAV?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@XZ		NO_OWNER			
+?IsDrawingPerceptionDebug@CThingManager@@QBE_NXZ		NO_OWNER			
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ		NO_OWNER			
+?IsThingLineOfSight@CTCPerceiveThing@@QBE_NXZ		NO_OWNER			
+?IsThingExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ		NO_OWNER			
+?IsThingSmelt@CTCPerceiveThing@@QBE_NXZ		NO_OWNER			
+?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ	00661600	REBOUND	23	0	0
+?IsAwarenessOfThingDirect@CTCPerceiveThing@@QBE_NXZ	00744430	REBOUND	4	0	0
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ		NO_OWNER			
+??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z		NO_OWNER			
+?Initialise@CRGBColour@@QAEXEEEE@Z		NO_OWNER			
+??0CRGBColour@@QAE@ABV0@@Z		NO_OWNER			
+??0CRGBColour@@QAE@EEE@Z		NO_OWNER			
+??1CEnginePrimitiveText@@QAE@XZ		NO_OWNER			
+??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z	004c3120	REBOUND	117	1	0
+??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	004c3090	REBOUND	143	0	0
+?ClearData@CBaseIntelligentPointer@@ABEXXZ	00a01b20	REBOUND	46	1	0
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	REBOUND	54	1	0
+?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ	00643b3b	REBOUND	25	1	0
+??D?$CCountedPointer@VCFontBank@@@@QBEAAVCFontBank@@XZ		NO_OWNER			
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ		NO_OWNER			
+??D?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QBEAAVCEnginePrimitiveHandle@@XZ		NO_OWNER			
+??F?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAU01@XZ		NO_OWNER			
+??0?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAE@PAU_List_node_base@1@@Z		NO_OWNER			
+?PeekDebugFont@CMainGameComponent@@QBEABVCFontBank@@XZ		NO_OWNER			
+?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	007446a0	REBOUND	8	1	0
+?end@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@XZ		NO_OWNER			
+?push_back@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	007467d0	REBOUND	20	1	0
+?back@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@XZ		NO_OWNER			
+?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00745840	REBOUND	1068	52	0

@@ -1,0 +1,2 @@
+kind	target	old_name	new_name
+self	00405ba0	?Std_Move_Backward@@YIPAXPAX00@Z	?__copy_trivial@std@@YIPAXPBX0PAX@Z

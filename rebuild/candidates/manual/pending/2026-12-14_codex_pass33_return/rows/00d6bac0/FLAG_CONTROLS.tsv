@@ -1,0 +1,7 @@
+mutant	compiled_bytes	fields	difference_score_including_size
+no-arm	174	8	148
+discard-query	187	8	0
+discard-query-end	187	8	0
+discard-lit	187	8	0
+inline-carrier	187	8	0
+after-return	187	8	0

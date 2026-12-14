@@ -1,0 +1,17 @@
+symbol	landed_source_or_registry	selection
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	2
+??1CCharString@@QAE@XZ	0099eae0	2
+?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	2
+?IsEventGameAction@CInputProcessGameBase@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z	00687cf0	2
+?IsEventButtonPressed@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	00687a90	2
+?IsEventButtonHeld@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	00687b30	2
+?IsEventButtonReleased@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	00687bd0	2
+?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	006a1440	2
+?IsThingVulnerableToMeleeStrikesFromThing@NTargeting@@YI_NABVCThing@@0@Z	007f59f0	2
+?IsTargetedThingOfType@CTCTargetingBase@@QBE_NW4ETargetingType@@@Z	007f5a70	2
+?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	0049d9d0	2
+?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	2
+?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z	006c9fa0	2
+?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z	0066bd00	2
+?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z	00a0d340	2
+?SetAsPerformedEvent@CProcessedInput@@QAEXXZ	00a0d390	2

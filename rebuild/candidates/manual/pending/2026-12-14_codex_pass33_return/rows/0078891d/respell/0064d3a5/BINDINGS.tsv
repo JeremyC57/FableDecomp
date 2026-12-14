@@ -1,0 +1,3 @@
+kind	field	before_symbol	after_symbol
+self	0064d3a5	?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXPAUCRetailThingVector@@@Z	?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+operand	0064d3c9	?push_back@CRetailThingVector@@QAEXABQBVCThing@@@Z	?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z

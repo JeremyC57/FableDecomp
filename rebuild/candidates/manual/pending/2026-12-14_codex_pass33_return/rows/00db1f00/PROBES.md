@@ -1,0 +1,23 @@
+## Pass 33 selection
+
+The packaged pair is selected from `rows/00db1f00/compatibility/conscious-joint/family/00db1f00/00db1f00.cpp` and `rows/00db1f00/compatibility/conscious-joint/family/00db1f00/00db1f00_test.cpp`. See SELECTION.tsv and the supporting records in that source directory. The earlier copies that changed are preserved in prior/00db1f00/. Earlier probes below describe the original controls.
+
+# CNOVI_AffairWoman::Main
+
+The packet gate was pk_all for the scripted handle. Its shared implicit destructor restores the 66-byte ordinary and 87-byte deleting bodies. A separate physical inspection then found that the actor predicate deleting copy was 46 bytes and called the base destructor. The native 45-byte version stores the base table inline. The previous report accidentally counted table entries as operands. Main has 132 fields in 2,714 bytes. The direct comparison keeps every original byte, ordered symbol, offset, kind and addend, including the CBaseObject call at +5d and the NullCoord vector base at 0143e8e0.
+
+## Header proposal and owner selection
+
+FableWin module 23 marks the original constructor, Alloc, Main, GetParentScript and Init inline. FRAME_FLAGS.tsv and PUBLICS.tsv preserve the debug evidence. The constructor, factory and private Main use the R1 and R2 class route in CQ_NewOakValeIntroScript.h. The factory at 00db1db0 installs 012d8c08 at +36. An opt-in scoped to CCountedPointer.h provides the shared scripted handle release. SCRIPT_RESOURCE_BASE_EXPAND_PASS31 preserves the +5d call. Without it a trial still matched the instruction bytes but called the wrong constructor. The ordinary inline CIsThingConscious destructor now produces a 45-byte deleting body at 00cddb10. It calls the 66-byte CScriptThing destructor. The abstract predicate base deleting body matches 31 bytes at 00cddb40. The optimized subject emits no standalone 00ef7ab0. Both new entity deleting copies match the 30-byte retail functions. No external spelling changed. Apply the companion under respell/00db1db0 with this row. The previous strong factory fails LNK2005 in the extra control recorded in compatibility/factory0.log. The nested port preserves its entire 145-byte body and all six fields.
+
+## Checks
+
+Stock 3077 pk_all gives ten EQ and nine unreachable NOADDR. FIELD_PROOF.tsv covers 169 original and copy fields. The fixture exercises the real factory and the two predicate slots plus dialogue, walking home, running off, hits, heal exclusion, gestures, interruption, pauses, health and final removal. Nine links each passed 24,576 cases, with 131 checked table slots per image. LINK_SELECTIONS.tsv and PREDICATE.tsv record actual subjects. In both standard script and thread orders the new subject provides the predicate deleting copy. The owners links add the ported factory and the frozen complete and deleting predicate owners. In owners0 the matching 45-byte owner is 00cddb10.obj. In owners1 it is 00db1f00.obj. Both select the frozen 84-byte complete owner. The linker reported LNK4078 for mixed .rdata attributes.
+
+## Independent frozen-owner conflict
+
+The two legacy links also reverse the order within the frozen predicate owners. In legacy0, 00ef7ab0.obj wins the slot with its existing 30-byte deleting sibling. This is a real negative result even though the behavior test passes. In legacy1 the subject wins at 45 bytes. The new subject never supplies a short deleting copy. Do not infer order independence for the frozen predicate group. OWNER_CONTROLS.tsv records 54 standalone 00ef7ab0 controls. None matched both the complete and deleting forms. No ownership or checker exceptions requested.
+
+## Predicate owner follow-up
+
+The complete owner at 00ef7ab0 still needs a compatible deleting sibling at 00cddb10. OWNER_MORE.tsv adds 417 negative controls to the first 54. The 165 new budget controls and 180 vc controls vary definitions and VC7.1 settings. In the 72 clo controls 0 denotes the CScriptThing destructor, 1 the predicate destructor, 2 its qualified call, and 3 the 00cddae0 Clone body. The four digits give source order. These tests used the shared model expanded by the stock preprocessor. No alternate declaration or new helper was carried into production. At /d2inlT63 both out-of-class inline definitions give a 45-byte deleting predicate but a 25-byte complete predicate and a 30-byte CScriptThing deleting copy. At 64 the complete returns to 84 and the predicate deleting copy goes to 30. No trial gets both 84 and 45. The order control in legacy0 still fails. The missing pair is a real owner issue even when 00db1f00 by itself has zero unequal copies.

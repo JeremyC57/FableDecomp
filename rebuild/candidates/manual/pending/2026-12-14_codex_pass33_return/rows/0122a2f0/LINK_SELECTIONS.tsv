@@ -1,0 +1,13 @@
+link	selected	name	bytes	fields	result
+fixture	0122a2f0	_$E2	10	2	OK
+fixture	0122a2f0	?PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ	1188	85	OK
+owners0	0122a2f0	_$E2	10	2	OK
+owners0	0122a2f0	?PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ	1188	85	OK
+owners0	00497890	?GFROR13@@YIJK@Z	13	0	OK
+owners0	004978a0	?GFFloatRandom@@YIMMPAK@Z	113	7	OK
+owners0	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	16	1	OK
+owners1	0122a2f0	_$E2	10	2	OK
+owners1	0122a2f0	?PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ	1188	85	OK
+owners1	00497890	?GFROR13@@YIJK@Z	13	0	OK
+owners1	004978a0	?GFFloatRandom@@YIMMPAK@Z	113	7	OK
+owners1	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	16	1	OK

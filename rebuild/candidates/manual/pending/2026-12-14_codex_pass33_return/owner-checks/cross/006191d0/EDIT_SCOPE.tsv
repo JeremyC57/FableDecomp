@@ -1,0 +1,6 @@
+action	caller	base	old_symbol	new_symbol
+self	006191d0	006191d0		??_G?$pair@$$CBJVCRegion@@@std@@QAEPAXI@Z
+self	005149b0	005149b0	?FreeTree_CTreeOwner_005149b0@CTreeOwner_005149b0@@QAEXPAUSNode@@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@2@@Z
+operand	005149b0	005149b0	?FreeTree_CTreeOwner_005149b0@CTreeOwner_005149b0@@QAEXPAUSNode@@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@2@@Z
+operand	0051a110	005149b0	?_M_erase@CExitTextOffsetMap@@QAEXPAUSExitTextNode@@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@2@@Z
+operand	006191d0	0051a110	@InnerDtor_0051a110@4	??1CRegion@@QAE@XZ

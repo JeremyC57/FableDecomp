@@ -1,0 +1,8 @@
+symbol	landed_source_or_registry	selection
+?DrawImeIndicator@@YIXXZ	00cb2f80	2
+?SetCompStringColor@@YIXXZ	00cb2d20	2
+?ImeUi_FinalizeString@@YIX_N@Z	00cb2c60	2
+?GetReadingString@@YGXPAUHWND__@@@Z	00cb4340	2
+?GetImeId@@YGKI@Z	00cb28f0	2
+?SetImeApi@@YIXXZ	00cb36e0	2
+?CheckToggleState@@YIXXZ	00cb47c0	2
