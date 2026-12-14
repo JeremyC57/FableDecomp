@@ -41,6 +41,7 @@ Its gates (regrade of ROWS.txt with includers, residual-binder census with the l
 
 $(grep -vE '^(rows:|  )' $S/land_${T}_$G.log | sed 's|^|    |' | tail -20)
 EOF
+git add -A ghidra_out   # a kit's land_check may write its own labels file there; fin.sh stages rebuild/ docs/ tools/ only
 other=$(git status --porcelain | awk '{print $NF}' | grep -E '^rebuild/candidates/manual/pending/' | grep -v "^$N/" | grep -vxF -f <(echo $BOOK | tr ' ' '\n') | head -5)
 [ -z "$other" ] || stop "uncommitted files of another agent: $other"
 bash $C/fin.sh "$SUBJ" "$BODY" || stop fin
