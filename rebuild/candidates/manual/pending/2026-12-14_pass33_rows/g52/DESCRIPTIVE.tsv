@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00c72d00	?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z	one-source:gamecoda-sdk	GameCODA 2.10 CODAApi.lib SalOpenALVoice.obj (exact symbol; vtable slot 3 of the OpenAL voice); no PDB; pass 33 kit g52

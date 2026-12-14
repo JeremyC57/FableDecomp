@@ -1,0 +1,4 @@
+address	name	evidence
+00c6ad10	CSalBaseReverb::MixSourceDiscreteMultichannelFade	Codex pass 33 row, pass 33 kit g52; leaf ?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z (GameCODA 2.10 SDK name)
+00c72d00	CSalOpenALVoice::SetBuffer	Codex pass 33 row, pass 33 kit g52; leaf ?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z (GameCODA 2.10 SDK name)
+00c733d0	CSalOpenAL2DVoice::CalcParams	Codex pass 33 row, pass 33 kit g52; leaf ?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z (GameCODA 2.10 SDK name)

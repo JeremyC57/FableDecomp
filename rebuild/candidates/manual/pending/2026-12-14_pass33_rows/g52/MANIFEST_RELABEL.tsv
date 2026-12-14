@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c6ad10	CSalBaseReverb	MixSourceDiscreteMultichannelFade	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	_global
+00c72d00	CSalOpenALVoice	SetBuffer	sub_00c72d00	_gapscan
+00c733d0	CSalOpenAL2DVoice	CalcParams	ApplySoftware	CAudioSource

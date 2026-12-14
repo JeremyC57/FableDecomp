@@ -1,0 +1,11 @@
+rc=145 LNK2005/LNK1169 lines=10
+00c72620.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceStop(unsigned int)" (?SourceStop@CSalOpenAL@@QAEXI@Z) already defined in 00c57640.obj
+00c72620.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GetSourceI(unsigned int,int,int *)" (?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z) already defined in 00c575a0.obj
+00c72620.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceI(unsigned int,int,int)" (?SourceI@CSalOpenAL@@QAEXIHH@Z) already defined in 00c57550.obj
+00c73380.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSet(struct _GUID const *,unsigned int,unsigned int,void *,unsigned int)" (?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z) already defined in 00c558a0.obj
+00c880a0.obj : error LNK2005: "public: void * __thiscall CSalOpenAL::ALGetProcAddress(unsigned char *)" (?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z) already defined in 00c4d740.obj
+00c880a0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSet(struct _GUID const *,unsigned int,unsigned int,void *,unsigned int)" (?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z) already defined in 00c558a0.obj
+00c880a0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c880a0.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceF(unsigned int,int,float)" (?SourceF@CSalOpenAL@@QAEXIHM@Z) already defined in 00c72510.obj
+00c880a0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAX3SetSource(unsigned int,unsigned int,void *,unsigned int)" (?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z) already defined in 00c73380.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p33n_g52\lnk_head\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

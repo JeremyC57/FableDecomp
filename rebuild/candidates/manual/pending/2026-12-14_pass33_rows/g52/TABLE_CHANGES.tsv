@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z	00c72a40	00c72d00	relocation identity pair of the new row 00c72d00 (SDK spelling, kit g51)
