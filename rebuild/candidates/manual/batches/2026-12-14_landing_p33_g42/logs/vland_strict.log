@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00509a20   WARN RELOC_NAME: ??$GetAllThings@VCThingPhysical@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z -> 00516200 labelled 'CThingSearchTools::GetAllThings<class_CThingPhysical,_class_std::list<class_CThingPhysical_const_*,_class_std::allocator<class_CThingPhysical_const_*>>,_class_CFilter_Bind3<class_CThingFilter_OverlappingArea,_class_CThingFilter_HasNavigationInformation,_class_CThingFilter_IsInQuestOrNullQuest>>'
+00509a20   WARN RELOC_NAME: ??$__copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z -> 0051cae0 labelled 'std::__copy<class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_int>'
+00509a20   WARN RELOC_NAME: ??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z -> 00517480 labelled 'std::__copy<class_C2DLineF_*,_class_std::back_insert_iterator<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>,_int>'
+00509a20   RELOCATION_MATCH PASS   GetMapNavigationAreaUpdateInfo
+004fc4d0   RELOCATION_MATCH PASS   ClipAndConvertWorldMapAreaToLocalArea
+005155f0   RELOCATION_MATCH PASS   CSwitchableBlockage
+
+WINS: 3
+  00509a20 RELOCATION_MATCH CWorldMap::?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z
+  004fc4d0 RELOCATION_MATCH CWorldMap::?ClipAndConvertWorldMapAreaToLocalArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z
+  005155f0 RELOCATION_MATCH CNavigationAreaUpdate::CSwitchableBlockage::??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ

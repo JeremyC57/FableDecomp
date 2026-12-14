@@ -31083,3 +31083,4 @@ address	symbol	status	leaf_given
 00a86100	?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ	RELOCATION_MATCH	?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ
 00879900	?Update@CProjectileWeapon@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?Update@CProjectileWeapon@NCameraModes@@UAEXXZ
 00a10390	?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z	RELOCATION_MATCH	?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z
+00509a20	?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z	RELOCATION_MATCH	?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z

@@ -414570,6 +414570,14 @@ $catalog = @(
         TestSource = '00/a1/global_WordWrapFindNextLineW_00a10390_test.cpp'
         PassPattern = '00a10390_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00509a20'
+        Module = 'CWorldMap'
+        Source = '00/50/CWorldMap_GetMapNavigationAreaUpdateInfo_00509a20.cpp'
+        TestSource = '00/50/CWorldMap_GetMapNavigationAreaUpdateInfo_00509a20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00509a20_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

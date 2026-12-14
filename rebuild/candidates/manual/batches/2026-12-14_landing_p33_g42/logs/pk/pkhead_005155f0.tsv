@@ -1,0 +1,7 @@
+# leaf ??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VC2DLineF@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@VC2DLineF@@@std@@V?$allocator@U?$_List_node@VC2DLineF@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VC2DLineF@@@std@@@1@PAU?$_List_node@VC2DLineF@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAEPAU?$_List_node@VC2DLineF@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@@Z

@@ -1,0 +1,5 @@
+# leaf ?ClipAndConvertWorldMapAreaToLocalArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C2DBoxI@@QAE@ABV0@@Z
+EQ	EQ	0049c810	a,b,c	pickany	92	92	y	y	?ClipTo@C2DBoxI@@QAEXABV1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCMapInfo@@@@QBEABVCMapInfo@@I@Z
+NOADDR	NOADDR	-	-	strong	8	-	n	n	?ReferenceOwner@?A0x2d4330b2@@YAP8CWorldMap@@BE?AVC2DBoxI@@JABV3@@ZXZ

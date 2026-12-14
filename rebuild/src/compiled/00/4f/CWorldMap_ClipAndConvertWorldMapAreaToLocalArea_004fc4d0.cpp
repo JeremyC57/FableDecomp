@@ -1,5 +1,5 @@
 // CWorldMap::ClipAndConvertWorldMapAreaToLocalArea(long map_number, const C2DBoxI& area) const -- clip a world-map box to one map's area and express it relative to that map's corner
-// Leaf: ClipAndConvertWorldMapAreaToLocalArea
+// Leaf: ?ClipAndConvertWorldMapAreaToLocalArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z
 // Retail: Fable.exe @ 0x004FC4D0, 142 bytes, `ret 0Ch` (hidden C2DBoxI result). PDB
 // ?ClipAndConvertWorldMapAreaToLocalArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z
 // Callee: C2DBoxI::ClipTo(const C2DBoxI&) 0x0049C810.
@@ -17,7 +17,16 @@
 // the clipped box shifted in place by the map corner (TLX, BRX, then TLY, BRY) and returned through the copy ctor.
 // Define block: the CWorldMap.cpp rows' common block (0x004FEB70 HeightAreaChanged and its TU-mate 0x004FC4D0), so that the same-TU copy
 //   compiles from the same text.
+// Coordinator fix (pass 33 rows kit g42, route R-LNK2005-HEADER, 2026-12-14): Codex pass 33 row 0x00509A20
+//   CWorldMap::GetMapNavigationAreaUpdateInfo sees engine/CWorldMap.h's inline body (FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31,
+//   the same statements as this row's) and emits its out-of-line copy as a pick-any COMDAT; this row defined it strongly, so the real
+//   VC7.1 link of the two gave LNK2005. The row now takes that header body and emits the one pick-any COMDAT through an
+//   anonymous-namespace helper that names its own leaf (GOTCHAS nf86 / nf88; EXTRA_RULES 2026-12-08 B12A 1). Measured: the same section
+//   bytes as HEAD's strong copy (c32x/work/comdat.py). The Leaf line is now the full symbol (strict leaf on an object with the helper).
+//   Was: the same body as a strong out-of-line definition (12 lines).
 #define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31
+#define FABLE_RETAIL_CWORLDMAP_NAVIGATION_CLIP_OWNER_PASS33
 #define FABLE_RETAIL_C2DBOXI
 #define FABLE_RETAIL_C2DBOXI_COPY
 #define FABLE_RETAIL_C2DBOXI_CLIPTO_BODY
@@ -37,15 +46,9 @@
 #include "engine/CNavigatorManager.h"
 #include "engine/CEngineManager.h"
 
-C2DBoxI CWorldMap::ClipAndConvertWorldMapAreaToLocalArea(long map_number, const C2DBoxI& area) const
-{
-    const CMapInfo& map = Maps[map_number];
-    C2DBoxI clipped_area(area);
-    C2DBoxI clip_area(map.Area);
-    clipped_area.ClipTo(clip_area);
-    clipped_area.TLX -= map.Area.TLX;
-    clipped_area.BRX -= map.Area.TLX;
-    clipped_area.TLY -= map.Area.TLY;
-    clipped_area.BRY -= map.Area.TLY;
-    return clipped_area;
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the shared inline body out of line as a pick-any COMDAT (retail
+// 0x004FC4D0 is that out-of-line copy). Internal to this TU; never called.
+typedef C2DBoxI (CWorldMap::*OwnerFn)(long, const C2DBoxI&) const;
+OwnerFn ReferenceOwner() { return &CWorldMap::ClipAndConvertWorldMapAreaToLocalArea; }
 }
