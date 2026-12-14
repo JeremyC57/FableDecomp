@@ -804,6 +804,7 @@ $catalog = @(
         Module = 'CTCVillage'
         Source = '00/65/CTCVillage_GetIsHeroEnemyOfGuards_00658604.cpp'
         TestSource = '00/65/CTCVillage_GetIsHeroEnemyOfGuards_00658604_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = 'CTCVILLAGE_00658604_TEST PASS'
     }
     [pscustomobject]@{
@@ -49089,6 +49090,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/5b/std_destroyaux_005bbf80.cpp'
         TestSource = '00/5b/std_destroyaux_005bbf80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = 'DESTROY_RANGE_OK'
     }
     [pscustomobject]@{
@@ -90980,6 +90982,7 @@ $catalog = @(
         Module = 'std::vector<CEngineTextureMorph>'
         Source = '00/5b/stdvector_vector_005bc0d3.cpp'
         TestSource = '00/5b/stdvector_vector_005bc0d3_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = 'PASS_005bc0d3'
     }
     [pscustomobject]@{
@@ -91359,6 +91362,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<CCharString,std::pair<const CCharString,unsigned long>,std::_Select1st<std::pair<const CCharString,unsigned long> >,std::less<CCharString>,std::allocator<std::pair<const CCharString,unsigned long> > >'
         Source = '00/57/stdRbtreeCCharStringstdpairconstCCharStringunsignedlongstdSelect1ststdpairconstC_Merase_00579435.cpp'
         TestSource = '00/57/stdRbtreeCCharStringstdpairconstCCharStringunsignedlongstdSelect1ststdpairconstC_Merase_00579435_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = 'PASS_00579435'
     }
     [pscustomobject]@{
@@ -93256,6 +93260,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<CCharString,std::pair<const CCharString,long>,std::_Select1st<std::pair<const CCharString,long> >,std::less<CCharString>,std::allocator<std::pair<const CCharString,long> > >'
         Source = '00/43/stdRbtreeCCharStringstdpairconstCCharStringlongstdSelect1ststdpairconstCCharStri_Merase_0043020a.cpp'
         TestSource = '00/43/stdRbtreeCCharStringstdpairconstCCharStringlongstdSelect1ststdpairconstCCharStri_Merase_0043020a_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = 'PASS_0043020a'
     }
     [pscustomobject]@{

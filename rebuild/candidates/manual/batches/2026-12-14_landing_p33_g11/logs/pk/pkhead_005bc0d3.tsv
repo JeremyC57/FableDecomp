@@ -1,0 +1,8 @@
+# leaf ??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 37 bytes v retail 35; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCEngineTextureMorph@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCEngineTextureMorph@@@std@@QAEXPAVCEngineTextureMorph@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCEngineTextureMorph@@V1@@std@@YAXPAVCEngineTextureMorph@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCEngineTextureMorph@@V1@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCEngineTextureMorph@@@std@@YAXPAVCEngineTextureMorph@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
