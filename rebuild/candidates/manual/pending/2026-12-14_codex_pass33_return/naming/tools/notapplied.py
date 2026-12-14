@@ -14,5 +14,9 @@ for f in sorted(glob.glob(S+'/naming/g[0-9][0-9]/DROPPED.tsv')):
         a,u,w=l.split('\t',2)
         if a in done: continue
         last[a]=f'{u}\t{a}\t{g}: {w}'
-rows=sorted(out.values())+sorted(last.values())
+byu={}
+for l in list(out.values())+list(last.values()):
+    u=l.split('\t')[0]
+    byu[u]=l if u not in byu else byu[u]+' ;; '+l.split('\t',2)[2]
+rows=sorted(byu.values())
 os.makedirs(S+'/naming/top',exist_ok=True); open(S+'/naming/top/NOT_APPLIED.tsv','w').write('unit\taddress\treason\n'+'\n'.join(rows)+'\n'); print(len(rows),'units not applied')

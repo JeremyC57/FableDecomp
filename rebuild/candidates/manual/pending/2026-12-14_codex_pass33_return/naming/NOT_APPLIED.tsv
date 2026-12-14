@@ -1,132 +1,11 @@
 unit	address	reason
+-	00c1d950	g12: NAME: NO_DESCRIPTIVE at 00c1d810: ?GetCurrentFrame@CStreamedSample@@QAEKXZ
 respell/004016b0	004016b0	NAME_REVIEW 0099a300: binds ??1CAFile@@UAE@XZ; the address keeps ??1CBaseClassNonCopyable@@MAE@XZ (both PDBs; one address, one name)
 respell/0040a740	0040a740	NAME_REVIEW 0099a300: binds ??1CAFile@@UAE@XZ; the address keeps ??1CBaseClassNonCopyable@@MAE@XZ (both PDBs; one address, one name)
 respell/00412020	00412020	NAME_REVIEW 0099a300: binds ??1CAFile@@UAE@XZ; the address keeps ??1CBaseClassNonCopyable@@MAE@XZ (both PDBs; one address, one name)
 respell/00418c3b	00418c3b	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(511v399)); the unit changes code, not only names
-respell/00497890	00497890	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade NOT_GENUINE); the unit changes code, not only names
-respell/00500230	00500230	NAME_REVIEW 0099a300: binds ??1CAFile@@UAE@XZ; the address keeps ??1CBaseClassNonCopyable@@MAE@XZ (both PDBs; one address, one name)
-respell/006463ff	006463ff	NAME_REVIEW 00655180 PDB_TO_OTHER_PDB: ??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z | ??4CIntelligentPointer@@QAEPAV0@PAV0@@Z -> ??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z
-respell/00655180	00655180	NAME_REVIEW 00655180 PDB_TO_OTHER_PDB: ??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z | ??4CIntelligentPointer@@QAEPAV0@PAV0@@Z -> ??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z
-respell/006ca400	006ca400	LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97
-respell/007004b0	007004b0	ANON_HASH: ?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc7ceb645@@3VCCharString@@A at 013babc8: 2 retail spellings of this anonymous-namespace name (PDB sets + table); the hash of a scratch compile is not a name
-respell/00784260	00784260	LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97
-respell/00784690	00784690	LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97
-respell/007874c0	007874c0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
-respell/00890a20	00890a20	LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97
-respell/00890a80	00890a80	LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97
-respell/0099b940	0099b940	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z); uncited units are applied only on PDB-proven names
-respell/0099cc40	0099cc40	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (??0CWideStringData@@QAE@PBGJ@Z); uncited units are applied only on PDB-proven names
-respell/009a25d0	009a25d0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
-respell/009e3620	009e3620	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/009e3800	009e3800	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/00a0fe80	00a0fe80	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?IsNonBeginningChar@@YA_NG@Z); uncited units are applied only on PDB-proven names
-respell/00a10170	00a10170	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?IsNonEndingChar@@YA_NG@Z); uncited units are applied only on PDB-proven names
-respell/00a10240	00a10240	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?IsEastAsianChar@@YA_NG@Z); uncited units are applied only on PDB-proven names
-respell/00a10310	00a10310	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z); uncited units are applied only on PDB-proven names
-respell/00a10350	00a10350	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?FindNonWhiteSpaceBackward@@YIPBGPBG0@Z); uncited units are applied only on PDB-proven names
-respell/00a10720	00a10720	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?WordWrap_TokenizeW@@YIHPBGPAPAG@Z); uncited units are applied only on PDB-proven names
-respell/00a10a60	00a10a60	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?TokenizeW@WordWrap_String@@QAEHPAPAG@Z); uncited units are applied only on PDB-proven names
-respell/00a3a2f0	00a3a2f0	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00a5b260	00a5b260	NAME_REVIEW 0099a300: binds ??1CAFile@@UAE@XZ; the address keeps ??1CBaseClassNonCopyable@@MAE@XZ (both PDBs; one address, one name)
-respell/00a7af60	00a7af60	NAME_REVIEW 0099a300: binds ??1CAFile@@UAE@XZ; the address keeps ??1CBaseClassNonCopyable@@MAE@XZ (both PDBs; one address, one name)
-respell/00a83fd0	00a83fd0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
-respell/00af5330	00af5330	NAME_REVIEW 00af5090 PDB_REPLACED_BY_NON_PDB: ?ClearParticle@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCParticle@NParticleEngine@@@@@Z | ?ClearParticle@CParticleSystem@NParticleE -> ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NPart
-respell/00af58a0	00af58a0	NAME_REVIEW 00af5090 PDB_REPLACED_BY_NON_PDB: ?ClearParticle@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCParticle@NParticleEngine@@@@@Z | ?ClearParticle@CParticleSystem@NParticleE -> ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NPart
-respell/00b68610	00b68610	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
-respell/00b83750	00b83750	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
-respell/00b91460	00b91460	PACKAGE_RELATIVE_INCLUDE: the unit source includes a sibling unit file by a path relative to the package (../00b90270/00b90270.cpp); it only compiles inside the package layout
-respell/00bf38f0	00bf38f0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
-respell/00c11950	00c11950	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c12940	00c12940	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
-respell/00c1bc90	00c1bc90	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(133v121)); the unit changes code, not only names
-respell/00c207a0	00c207a0	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c20850	00c20850	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c20880	00c20880	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c208e0	00c208e0	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
-respell/00c20950	00c20950	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c209c0	00c209c0	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c20a20	00c20a20	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c20c50	00c20c50	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c20c80	00c20c80	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
-respell/00c20e50	00c20e50	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c20eb0	00c20eb0	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
-respell/00c21780	00c21780	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c219f0	00c219f0	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c21a20	00c21a20	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c21ba0	00c21ba0	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c21c20	00c21c20	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c222d0	00c222d0	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
-respell/00c239b0	00c239b0	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
-respell/00c26de0	00c26de0	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
-respell/00c27620	00c27620	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?SetVolume@CCodaPlayback@@UAEXPAUCPanel@@M@Z); uncited units are applied only on PDB-proven names
-respell/00c29dc0	00c29dc0	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?GetPositionFlag@CSoundEventGroup@@UAE_NPAUCSoundEventManager@@@Z); uncited units are applied only on PDB-proven names
-respell/00c29dd0	00c29dd0	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00c29e00	00c29e00	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00c29e30	00c29e30	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00c29e60	00c29e60	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00c29e70	00c29e70	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00c29ea0	00c29ea0	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00c34320	00c34320	NAME_REVIEW 00c34320 PDB_REPLACED_BY_NON_PDB: ??0CEnginePrimitiveOcclusionManager@@QAE@XZ -> ??0CQuadHolder@@QAE@XZ
-respell/00c35470	00c35470	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00c35480	00c35480	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00c35490	00c35490	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00c621b0	00c621b0	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (??0CSoundPosition@@QAE@XZ); uncited units are applied only on PDB-proven names
-respell/00c67ae0	00c67ae0	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(290v288)); the unit changes code, not only names
-respell/00c6aae0	00c6aae0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/00c72a40	00c72a40	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z); uncited units are applied only on PDB-proven names
-respell/00cb21a0	00cb21a0	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?_strtoul@@YAKPBDPAPADH@Z); uncited units are applied only on PDB-proven names
-respell/00cb37a0	00cb37a0	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?CheckInputLocale@@YIXXZ); uncited units are applied only on PDB-proven names
-respell/00cdf130	00cdf130	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-respell/00eb5d50	00eb5d50	SUPERSEDED: README_CLAUDE "Assassin Guard dialogue": replaced by owner-checks/guard-thanks63/full/00eb5d50 (a new build, not an in-place respell)
-respell/00f27060	00f27060	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(60v57)); the unit changes code, not only names
-respell/00f270b0	00f270b0	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(33v30)); the unit changes code, not only names
-respell/01223c90	01223c90	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/01223ee0	01223ee0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/01223ef0	01223ef0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/012243d0	012243d0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/01224c50	01224c50	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/0122a490	0122a490	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/0122a600	0122a600	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/0122a660	0122a660	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/0122aad0	0122aad0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/0122ae60	0122ae60	PACKAGE_RELATIVE_INCLUDE: the unit source includes a sibling unit file by a path relative to the package (../01224c50/01224c50.cpp); it only compiles inside the package layout
-rows/00446ef0/respell/00448380	00448380	NAME_REVIEW 00448380 PDB_TO_OTHER_PDB: ??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950@@@FableHeap_00448950@@QAEAAU01@ABU01@@Z | ??4?$pair -> ??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z
-rows/00446ef0/respell/00448950	00448950	NAME_REVIEW 00448380 PDB_TO_OTHER_PDB: ??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950@@@FableHeap_00448950@@QAEAAU01@ABU01@@Z | ??4?$pair -> ??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z
-rows/00446ef0/respell/00448ab0	00448ab0	NAME_REVIEW 00448450 PDB_REPLACED_BY_NON_PDB: ??$iter_swap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@PAU12@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPoi -> ??$swap@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@YIXAAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCIn
-rows/004a1cb0/respell/009ad9e0	009ad9e0	DUPLICATE_TARGET: respell/009ad9e0 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
-rows/004a1cb0/respell/00b0c910	00b0c910	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
-rows/00507070/respell/00454961	00454961	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(42v50)); the unit changes code, not only names
-rows/00509a20/respell/00501d30	00501d30	NAME_REVIEW 004046b0 PDB_REPLACED_BY_NON_PDB: ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ -> ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
-rows/00509a20/respell/00513bb0	00513bb0	DUPLICATE_TARGET: respell/00513bb0 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
-rows/00509a20/respell/00515320	00515320	DUPLICATE_TARGET: respell/00515320 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
-rows/00509a20/respell/00a6c9c0	00a6c9c0	DUPLICATE_TARGET: respell/00a6c9c0 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
-rows/005ac10e/respell/004dd19a	004dd19a	DUPLICATE_TARGET: respell/004dd19a chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
-rows/005ac10e/respell/004df81d	004df81d	DUPLICATE_TARGET: respell/004df81d chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
-rows/005ac10e/respell/005b1dd9	005b1dd9	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(40v37)); the unit changes code, not only names
-rows/005b9641/respell/00550a70	00550a70	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(190v265)); the unit changes code, not only names
-rows/005b9641/respell/005ba23a	005ba23a	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(110v105)); the unit changes code, not only names
-rows/005b9641/respell/005ba2a3	005ba2a3	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(110v105)); the unit changes code, not only names
-rows/005b9641/respell/005bac98	005bac98	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(40v37)); the unit changes code, not only names
-rows/005b9641/respell/005bbf9d	005bbf9d	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(29v29)); the unit changes code, not only names
-rows/005b9641/respell/005bc277	005bc277	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(34v31)); the unit changes code, not only names
-rows/005b9641/respell/005bc2d7	005bc2d7	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(37v35)); the unit changes code, not only names
-rows/005b9641/respell/009fc3d0	009fc3d0	DUPLICATE_TARGET: rows/00509a20/respell/009fc3d0 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
-rows/00605ce0/respell/0099bf30	0099bf30	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (??H@YI?AVCWideString@@ABV0@PBG@Z); uncited units are applied only on PDB-proven names
-rows/0070e2a0/respell/00710540	00710540	DUPLICATE_TARGET: rows/005b9641/respell/00710540 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
-rows/0070e2a0/respell/00a25d20	00a25d20	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
-rows/0070e2a0/respell/00a262b0	00a262b0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
-rows/0078891d/respell/00788c87	00788c87	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(26v23)); the unit changes code, not only names
-rows/0078891d/respell/007896af	007896af	ANON_HASH: ??$transform@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$back_insert_iterator@V? at 007896af: 0 retail spellings of this anonymous-namespace name (PDB sets + table); the hash of a scratch compile is not a name
-rows/0078891d/respell/007896e6	007896e6	ANON_HASH: ??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PBVCThi at 007896e6: 0 retail spellings of this anonymous-namespace name (PDB sets + table); the hash of a scratch compile is not a name
-rows/0078891d/respell/007898cc	007898cc	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(37v35)); the unit changes code, not only names
-rows/00a7a8d0/respell/00a7a5e0	00a7a5e0	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
-rows/00e20600/respell/009aace0	009aace0	OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection
-rows/00e20600/respell/00cbfb7d	00cbfb7d	OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection
-rows/00e20600/respell/00cd3699	00cd3699	OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection
-rows/00e20600/respell/00e1e7a0	00e1e7a0	OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection
-rows/00e20600/respell/00e80d60	00e80d60	OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection
--	00c1d950	g12: NAME: NO_DESCRIPTIVE at 00c1d810: ?GetCurrentFrame@CStreamedSample@@QAEKXZ
 respell/0047e07f	0047e07f	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (2 BAD lines))
+respell/00497890	00497890	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade NOT_GENUINE); the unit changes code, not only names
 respell/004aa8b0	004aa8b0	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (004aa8b0) || ?NullString@CScriptThing@@2VCCharString@@A (01224c50)
 respell/004aa8d0	004aa8d0	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (004aa8b0) || ?NullString@CScriptThing@@2VCCharString@@A (01224c50)
 respell/004aa900	004aa900	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (004aa8b0) || ?NullString@CScriptThing@@2VCCharString@@A (01224c50)
@@ -143,11 +22,14 @@ respell/004df7ff	004df7ff	g08: TRACKER: NEW_SPLIT 004dd12f standin -> split_unkn
 respell/004e0900	004e0900	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (3 BAD lines))
 respell/004e76df	004e76df	g08: TRACKER: NEW_SPLIT 004dd170 standin -> split_unknown ??0?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVC (004e76df) || ?TextureFormat_Handler_01@ListNodeOwner_004dd170@@QAEPAU1@KK@Z (self)
 respell/004e7cc3	004e7cc3	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
+respell/00500230	00500230	NAME_REVIEW 0099a300: binds ??1CAFile@@UAE@XZ; the address keeps ??1CBaseClassNonCopyable@@MAE@XZ (both PDBs; one address, one name)
 respell/00502170	00502170	g02: PK: 3 gained copies not EQ and reachable
 respell/005177e0	005177e0	g29: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
 respell/005fc0c0	005fc0c0	g09: PK: 3 NEQ copies (HEAD 0)
+respell/006463ff	006463ff	NAME_REVIEW 00655180 PDB_TO_OTHER_PDB: ??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z | ??4CIntelligentPointer@@QAEPAV0@PAV0@@Z -> ??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z
 respell/0064a515	0064a515	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
 respell/00651a7e	00651a7e	g08: TRACKER: NEW_SPLIT 00651a7e agree_unverified -> split_fixable ??0CDrawAbilityButtons@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (self) || ??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z (006579b0)
+respell/00655180	00655180	NAME_REVIEW 00655180 PDB_TO_OTHER_PDB: ??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z | ??4CIntelligentPointer@@QAEPAV0@PAV0@@Z -> ??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z
 respell/00656b1b	00656b1b	g23: TRACKER: NEW_SPLIT 0125a444 agree_std -> split_fixable ??_7CQuestInfoElementBar@@6B@ (0064a450) || ??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@ (00656b1b)
 respell/00656ba2	00656ba2	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
 respell/00656bd8	00656bd8	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
@@ -164,10 +46,15 @@ respell/006a3220	006a3220	g08: PK: 4 gained copies not EQ and reachable
 respell/006a3300	006a3300	g08: PK: 4 gained copies not EQ and reachable
 respell/006a3440	006a3440	g14: PK: 4 gained copies not EQ and reachable
 respell/006ac910	006ac910	g08: PK: 1 NEQ copies (HEAD 0)
+respell/006ca400	006ca400	LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97
 respell/006e11f0	006e11f0	g08: PK: 1 gained copies not EQ and reachable
 respell/006e4bd0	006e4bd0	g08: PK: 4 gained copies not EQ and reachable
+respell/007004b0	007004b0	ANON_HASH: ?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc7ceb645@@3VCCharString@@A at 013babc8: 2 retail spellings of this anonymous-namespace name (PDB sets + table); the hash of a scratch compile is not a name
 respell/0071c7c0	0071c7c0	g08: TRACKER: NEW_SPLIT 0071c7c0 agree_unverified -> split_fixable ?AddParticles@CTCHeroMorph@@AAEXW4EHeroMorphType@@M@Z (self) || ?AddParticles@CTCHeroMorph@@QAEXJM@Z (0071de80)
+respell/00784260	00784260	LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97
+respell/00784690	00784690	LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97
 respell/007868a0	007868a0	g22: LINK: LNK2005 ??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z defined in 00787060.obj and 007868a0.obj (HEAD link has no such duplicate)
+respell/007874c0	007874c0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
 respell/007bcf67	007bcf67	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (10 BAD lines) / head: GATE2 BAD (1 BAD lines))
 respell/007bf460	007bf460	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (11 BAD lines) / head: GATE2 BAD (7 BAD lines))
 respell/007f1930	007f1930	g08: LINK: LNK2005 ??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z defined in 007f1ee0.obj and 007f1930.obj (HEAD link has no such duplicate)
@@ -178,6 +65,8 @@ respell/00809d60	00809d60	g08: LINK: LNK2005 ?GetPItem@CBaseIntelligentPointer@@
 respell/00826420	00826420	g04: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (6 BAD lines) / head: GATE2 OK (0 BAD lines))
 respell/0082c5e0	0082c5e0	g08: PK: 10 gained copies not EQ and reachable
 respell/0083b7f0	0083b7f0	g29: PK: 1 gained copies not EQ and reachable
+respell/00890a20	00890a20	LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97
+respell/00890a80	00890a80	LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97
 respell/0089ac80	0089ac80	g09: PK: 3 NEQ copies (HEAD 0)
 respell/008a80f0	008a80f0	g03: PK: 2 gained copies not EQ and reachable
 respell/008a9ae0	008a9ae0	g09: PK: 3 NEQ copies (HEAD 2)
@@ -186,13 +75,27 @@ respell/008d0e00	008d0e00	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> s
 respell/008e52f0	008e52f0	g24: TRACKER: WORSE 012786a8 agree_descriptive -> - 
 respell/008ed650	008ed650	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
 respell/00989bf0	00989bf0	g22: NAME: NO_DESCRIPTIVE at 013bc3b0: ?ps_constants@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4PAVC4DVector@@A
+respell/0099b940	0099b940	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z); uncited units are applied only on PDB-proven names
+respell/0099cc40	0099cc40	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (??0CWideStringData@@QAE@PBGJ@Z); uncited units are applied only on PDB-proven names
+respell/009a25d0	009a25d0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
+respell/009e3620	009e3620	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/009e3800	009e3800	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
 respell/009e6fa0	009e6fa0	g08: PK: 2 gained copies not EQ and reachable
 respell/009e7590	009e7590	g08: PK: 2 gained copies not EQ and reachable
 respell/009e99c0	009e99c0	g30: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
+respell/00a0fe80	00a0fe80	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?IsNonBeginningChar@@YA_NG@Z); uncited units are applied only on PDB-proven names
+respell/00a10170	00a10170	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?IsNonEndingChar@@YA_NG@Z); uncited units are applied only on PDB-proven names
+respell/00a10240	00a10240	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?IsEastAsianChar@@YA_NG@Z); uncited units are applied only on PDB-proven names
+respell/00a10310	00a10310	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z); uncited units are applied only on PDB-proven names
+respell/00a10350	00a10350	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?FindNonWhiteSpaceBackward@@YIPBGPBG0@Z); uncited units are applied only on PDB-proven names
+respell/00a10720	00a10720	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?WordWrap_TokenizeW@@YIHPBGPAPAG@Z); uncited units are applied only on PDB-proven names
 respell/00a10800	00a10800	g30: NAME: NO_DESCRIPTIVE at 00a102b0: ?WordWrap_CanBreakLineAt@@YI_NPBG0@Z
+respell/00a10a60	00a10a60	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?TokenizeW@WordWrap_String@@QAEHPAPAG@Z); uncited units are applied only on PDB-proven names
 respell/00a15140	00a15140	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+respell/00a3a2f0	00a3a2f0	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
 respell/00a3a360	00a3a360	g25: PK: 6 gained copies not EQ and reachable
 respell/00a472f0	00a472f0	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+respell/00a5b260	00a5b260	NAME_REVIEW 0099a300: binds ??1CAFile@@UAE@XZ; the address keeps ??1CBaseClassNonCopyable@@MAE@XZ (both PDBs; one address, one name)
 respell/00a5b590	00a5b590	g16: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (6 BAD lines) / head: GATE2 BAD (2 BAD lines))
 respell/00a75c20	00a75c20	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
 respell/00a75ca0	00a75ca0	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
@@ -206,12 +109,19 @@ respell/00a770b0	00a770b0	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> s
 respell/00a78b20	00a78b20	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
 respell/00a792e0	00a792e0	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
 respell/00a79b30	00a79b30	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+respell/00a7af60	00a7af60	NAME_REVIEW 0099a300: binds ??1CAFile@@UAE@XZ; the address keeps ??1CBaseClassNonCopyable@@MAE@XZ (both PDBs; one address, one name)
 respell/00a7cb50	00a7cb50	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+respell/00a83fd0	00a83fd0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
 respell/00a86100	00a86100	g25: PK: 1 NEQ copies (HEAD 0)
 respell/00a87120	00a87120	g22: PK: 1 NEQ copies (HEAD 0)
 respell/00a87140	00a87140	g22: PK: 1 NEQ copies (HEAD 0)
+respell/00af5330	00af5330	NAME_REVIEW 00af5090 PDB_REPLACED_BY_NON_PDB: ?ClearParticle@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCParticle@NParticleEngine@@@@@Z | ?ClearParticle@CParticleSystem@NParticleE -> ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NPart
+respell/00af58a0	00af58a0	NAME_REVIEW 00af5090 PDB_REPLACED_BY_NON_PDB: ?ClearParticle@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCParticle@NParticleEngine@@@@@Z | ?ClearParticle@CParticleSystem@NParticleE -> ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NPart
+respell/00b68610	00b68610	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
+respell/00b83750	00b83750	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
 respell/00b90270	00b90270	g02: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (8 BAD lines) / head: GATE2 BAD (9 BAD lines))
-respell/00b91460	00b91460	g06: PACKAGE_RELATIVE_INCLUDE: the unit includes ../00b90270/00b90270.cpp (a sibling unit by package path); the compile never finishes outside the package layout
+respell/00b91460	00b91460	PACKAGE_RELATIVE_INCLUDE: the unit source includes a sibling unit file by a path relative to the package (../00b90270/00b90270.cpp); it only compiles inside the package layout ;; g06: PACKAGE_RELATIVE_INCLUDE: the unit includes ../00b90270/00b90270.cpp (a sibling unit by package path); the compile never finishes outside the package layout
+respell/00bf38f0	00bf38f0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
 respell/00c08b80	00c08b80	g17: PK: 1 gained copies not EQ and reachable
 respell/00c08c50	00c08c50	g17: PK: 1 gained copies not EQ and reachable
 respell/00c08d40	00c08d40	g14: PK: 1 gained copies not EQ and reachable
@@ -221,6 +131,8 @@ respell/00c09380	00c09380	g26: NAME: NO_DESCRIPTIVE at 00c10320: ??1CLockPair_00
 respell/00c094a0	00c094a0	g26: NAME: NO_DESCRIPTIVE at 00c0a6d0: ??0CLockPair_00c10100@@QAE@XZ
 respell/00c097f0	00c097f0	g26: TRACKER: MORE_SPELLINGS 00c16580 split_unknown 2 -> 3 ??1CHelper_00c09380@@QAE@XZ (00c09380) || ??1CVtable012b2ab0@@QAE@XZ (00c097f0) || ?ClearAllChildPrimitives@CEnginePrimitiveRenderer@@QAEXXZ (self)
 respell/00c0e770	00c0e770	g12: PK: 1 gained copies not EQ and reachable
+respell/00c11950	00c11950	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c12940	00c12940	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
 respell/00c12cd0	00c12cd0	g30: TRACKER: NEW_SPLIT 00c12940 agree_unverified -> split_unknown ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z (self) || ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PA
 respell/00c12d50	00c12d50	g12: PK: 1 gained copies not EQ and reachable
 respell/00c131c0	00c131c0	g12: PK: 1 gained copies not EQ and reachable
@@ -231,6 +143,7 @@ respell/00c164b0	00c164b0	g11: PK: 1 gained copies not EQ and reachable
 respell/00c165a0	00c165a0	g30: NAME: NO_DESCRIPTIVE at 00c0edf0: ??0CScriptHost@@QAE@PAX@Z
 respell/00c1bb80	00c1bb80	g26: NAME: NO_DESCRIPTIVE at 00c1ba20: ?EncodeFixed16@@YGJM@Z
 respell/00c1bba0	00c1bba0	g26: NAME: NO_DESCRIPTIVE at 00c1ba20: ?EncodeFixed16@@YGJM@Z
+respell/00c1bc90	00c1bc90	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(133v121)); the unit changes code, not only names
 respell/00c1d820	00c1d820	g28: TRACKER: NEW_SPLIT 00c1d820 agree_descriptive -> split_unknown ?GetFirstBlock@CStreamedSample@@QAEKXZ (00c1d8c0,self) || ?GetRemainingTimeSeconds@CScriptModuleTimer@@QAEKXZ (00c1d950)
 respell/00c1d8c0	00c1d8c0	g28: TRACKER: NEW_SPLIT 00c1d820 agree_descriptive -> split_unknown ?GetFirstBlock@CStreamedSample@@QAEKXZ (00c1d8c0,self) || ?GetRemainingTimeSeconds@CScriptModuleTimer@@QAEKXZ (00c1d950)
 respell/00c1e280	00c1e280	g12: PK: 1 gained copies not EQ and reachable
@@ -239,7 +152,24 @@ respell/00c1e4d0	00c1e4d0	g28: NAME: NO_DESCRIPTIVE at 0143bb14: ?g_lock_0143bb1
 respell/00c1e500	00c1e500	g14: PK: 1 gained copies not EQ and reachable
 respell/00c1e570	00c1e570	g28: NAME: NO_DESCRIPTIVE at 0143bb14: ?g_lock_0143bb14@@3VPKCCriticalSection@@A
 respell/00c20370	00c20370	g30: NAME: NO_DESCRIPTIVE at 00c256f0: ??8C3DVector@@QBIHABV0@@Z
+respell/00c207a0	00c207a0	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c20850	00c20850	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c20880	00c20880	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c208e0	00c208e0	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
+respell/00c20950	00c20950	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c209c0	00c209c0	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c20a20	00c20a20	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c20c50	00c20c50	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c20c80	00c20c80	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
+respell/00c20e50	00c20e50	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c20eb0	00c20eb0	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
+respell/00c21780	00c21780	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c219f0	00c219f0	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c21a20	00c21a20	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c21ba0	00c21ba0	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
+respell/00c21c20	00c21c20	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
 respell/00c21f20	00c21f20	g30: TRACKER: NEW_SPLIT 00c21f20 standin -> split_unknown ?Allocate@CSoundGroupPool_00c21f20@@QAEPAVCSoundGroup_00c29ec0@@XZ (00c131c0) || ?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ (self)
+respell/00c222d0	00c222d0	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
 respell/00c22520	00c22520	g26: NAME: NEW_IS_STANDIN at 012b3860: ??_7CVtable_012b3860@@6B@
 respell/00c22920	00c22920	g13: PK: 1 gained copies not EQ and reachable
 respell/00c22a40	00c22a40	g13: PK: 1 gained copies not EQ and reachable
@@ -273,6 +203,7 @@ respell/00c23890	00c23890	g18: STANDIN_TO_STANDIN: the unit replaces one placeho
 respell/00c238a0	00c238a0	g18: STANDIN_TO_STANDIN: the unit replaces one placeholder spelling by another (class CVtable_<address>): the tracker status stays standin (0 moves for the whole component) and a descriptive_names line may not carry a placeholder class
 respell/00c238c0	00c238c0	g18: STANDIN_TO_STANDIN: the unit replaces one placeholder spelling by another (class CVtable_<address>): the tracker status stays standin (0 moves for the whole component) and a descriptive_names line may not carry a placeholder class
 respell/00c238e0	00c238e0	g18: STANDIN_TO_STANDIN: the unit replaces one placeholder spelling by another (class CVtable_<address>): the tracker status stays standin (0 moves for the whole component) and a descriptive_names line may not carry a placeholder class
+respell/00c239b0	00c239b0	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
 respell/00c23ba0	00c23ba0	g26: TRACKER: NEW_SPLIT 00c23ba0 standin -> split_unknown ??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ (self) || ??1CVtable_012b3a94@@QAE@XZ (00c22520)
 respell/00c23c10	00c23c10	g13: PK: 1 gained copies not EQ and reachable
 respell/00c23e00	00c23e00	g13: PK: 1 gained copies not EQ and reachable
@@ -334,11 +265,20 @@ respell/00c25030	00c25030	g19: STANDIN_TO_STANDIN: the unit replaces one placeho
 respell/00c25c60	00c25c60	g19: STANDIN_TO_STANDIN: the unit replaces one placeholder spelling by another (classes CVtable_<address> / CUnprovenListItem_<address>): the tracker status stays standin (0 moves for the whole component) and a descriptive_names line may not carry a placeholder class
 respell/00c26410	00c26410	g30: TRACKER: NEW_SPLIT 00c26410 agree_unverified -> split_unknown ?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (00c20950) || ?AddUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z (self)
 respell/00c26480	00c26480	g30: TRACKER: NEW_SPLIT 00c26480 agree_unverified -> split_unknown ?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (00c209c0) || ?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z (self)
+respell/00c26de0	00c26de0	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
+respell/00c27620	00c27620	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?SetVolume@CCodaPlayback@@UAEXPAUCPanel@@M@Z); uncited units are applied only on PDB-proven names
 respell/00c27e60	00c27e60	g30: TRACKER: MORE_SPELLINGS 00c27e60 split_unknown 2 -> 3 ?Cleanup@CStackOwner_00c287e0@@QAEXXZ (00c287e0) || ?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ (00c28240) || ?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ (self)
 respell/00c287e0	00c287e0	g13: PK: 1 gained copies not EQ and reachable
 respell/00c29d00	00c29d00	g31: NOT_SAME after the merge: objcmp NO_OBJECT
 respell/00c29d60	00c29d60	g31: NOT_SAME after the merge: objcmp NO_OBJECT
 respell/00c29d90	00c29d90	g31: NOT_SAME after the merge: objcmp NO_OBJECT
+respell/00c29dc0	00c29dc0	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?GetPositionFlag@CSoundEventGroup@@UAE_NPAUCSoundEventManager@@@Z); uncited units are applied only on PDB-proven names
+respell/00c29dd0	00c29dd0	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
+respell/00c29e00	00c29e00	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
+respell/00c29e30	00c29e30	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
+respell/00c29e60	00c29e60	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
+respell/00c29e70	00c29e70	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
+respell/00c29ea0	00c29ea0	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
 respell/00c2ad20	00c2ad20	g31: NAME: NEW_IS_STANDIN at 00c2ad20: ?MorphToArray@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEXXZ
 respell/00c2ad30	00c2ad30	g31: NAME: NEW_IS_STANDIN at 00c2ad30: ?MorphToTree@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEXXZ
 respell/00c2ad40	00c2ad40	g31: NAME: NEW_IS_STANDIN at 00c2ad40: ?Find@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@PBV2@@Z
@@ -350,6 +290,10 @@ respell/00c2c7b0	00c2c7b0	g26: TRACKER: NEW_SPLIT 00c2c7b0 standin -> split_unkn
 respell/00c2d920	00c2d920	g31: NAME: NO_DESCRIPTIVE at 00c2d800: ?BytesToSamples@CAudioFormat@@QAEKK@Z
 respell/00c2d9a0	00c2d9a0	g31: NAME: NO_DESCRIPTIVE at 00c2d890: ?BytesToSeconds@CAudioFormat@@QAEMK@Z
 respell/00c2e2b0	00c2e2b0	g26: NAME: NO_DESCRIPTIVE at 00c0e870: ?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z
+respell/00c34320	00c34320	NAME_REVIEW 00c34320 PDB_REPLACED_BY_NON_PDB: ??0CEnginePrimitiveOcclusionManager@@QAE@XZ -> ??0CQuadHolder@@QAE@XZ
+respell/00c35470	00c35470	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
+respell/00c35480	00c35480	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
+respell/00c35490	00c35490	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
 respell/00c383d0	00c383d0	g26: TRACKER: MORE_SPELLINGS 00c383d0 split_unknown 2 -> 3 ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c621b0) || ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (00c62530,self) || ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z (00c44ab0)
 respell/00c44ab0	00c44ab0	g26: NAME: NO_DESCRIPTIVE at 00c0b420: ?GetGain@CAudioParamBlock@@QBEMMG@Z
 respell/00c44dc0	00c44dc0	g12: PK: 1 gained copies not EQ and reachable
@@ -373,17 +317,24 @@ respell/00c454b0	00c454b0	g32: NAME: NEW_IS_STANDIN at 00c454b0: ?IsEqual@CVtabl
 respell/00c454d0	00c454d0	g32: NAME: NEW_IS_STANDIN at 00c454d0: ?IsLess@CVtable_012b7ce8@@UBEHPBX0@Z
 respell/00c454e0	00c454e0	g13: PK: 1 gained copies not EQ and reachable
 respell/00c45590	00c45590	g13: PK: 1 gained copies not EQ and reachable
+respell/00c621b0	00c621b0	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (??0CSoundPosition@@QAE@XZ); uncited units are applied only on PDB-proven names
 respell/00c62530	00c62530	g26: TRACKER: MORE_SPELLINGS 00c383d0 split_unknown 2 -> 3 ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c621b0) || ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (00c62530,self) || ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z (00c44ab0)
 respell/00c645d0	00c645d0	g26: TRACKER: NEW_SPLIT 00c645d0 agree_unverified -> split_unknown ?SetDistanceFactor@CEAXListener@@QAEJM@Z (00c67ae0) || ?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z (00c683c0,self)
 respell/00c64630	00c64630	g26: TRACKER: NEW_SPLIT 00c64630 agree_unverified -> split_unknown ?SetAirAbsorptionHF@CEAXListener@@QAEJM@Z (00c67ae0) || ?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z (00c683c0,self)
 respell/00c646e0	00c646e0	g26: TRACKER: NEW_SPLIT 00c646e0 agree_unverified -> split_unknown ?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z (00c683c0,self) || ?SetHFReference@CEAXListener@@QAEJM@Z (00c67ae0)
+respell/00c67ae0	00c67ae0	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(290v288)); the unit changes code, not only names
 respell/00c67f60	00c67f60	g26: TRACKER: NEW_SPLIT 00c67f60 agree_unverified -> split_unknown ?CommitDeferredSettings@CEAXListener@@QAEJXZ (00c68f90) || ?CommitEAX3@CEAXListener@@AAEHXZ (00c683c0,self)
 respell/00c683c0	00c683c0	g26: TRACKER: NEW_SPLIT 00c64420 agree_unverified -> split_unknown ?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z (00c683c0) || ?SetPrimaryFXSlotID@CEAXListener@@QAEJU_GUID@@@Z (00c67ae0)
+respell/00c6aae0	00c6aae0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
 respell/00c6ac90	00c6ac90	g26: TRACKER: NEW_SPLIT 00c6aae0 agree_descriptive -> split_unknown ?ScaleAccumulate16RampMMX@@YAXPBFKPAJFF@Z (self) || ?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z (00c6ac90)
+respell/00c72a40	00c72a40	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z); uncited units are applied only on PDB-proven names
 respell/00c72af0	00c72af0	g28: NAME: NO_DESCRIPTIVE at 00c71f10: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
 respell/00c72e00	00c72e00	g28: NAME: NO_DESCRIPTIVE at 00c71f10: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+respell/00cb21a0	00cb21a0	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?_strtoul@@YAKPBDPAPADH@Z); uncited units are applied only on PDB-proven names
+respell/00cb37a0	00cb37a0	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (?CheckInputLocale@@YIXXZ); uncited units are applied only on PDB-proven names
 respell/00cb38e0	00cb38e0	g32: TRACKER: NEW_SPLIT 013ac748 agree_unverified -> split_unknown ?g_bVerticalCand@@3_NA (00cb37a0) || _g_bVerticalCand (00cb38e0)
 respell/00cdbf70	00cdbf70	g07: PK: 2 gained copies not EQ and reachable
+respell/00cdf130	00cdf130	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
 respell/00d167c0	00d167c0	g06: PK: 2 gained copies not EQ and reachable
 respell/00d169e0	00d169e0	g06: PK: 2 gained copies not EQ and reachable
 respell/00d16bb0	00d16bb0	g22: PK: 2 gained copies not EQ and reachable
@@ -407,36 +358,71 @@ respell/00e5e5a0	00e5e5a0	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> s
 respell/00e5ebd0	00e5ebd0	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (004aa8b0) || ?NullString@CScriptThing@@2VCCharString@@A (01224c50)
 respell/00e6a0b0	00e6a0b0	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (004aa8b0) || ?NullString@CScriptThing@@2VCCharString@@A (01224c50)
 respell/00e9cb20	00e9cb20	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (004aa8b0) || ?NullString@CScriptThing@@2VCCharString@@A (01224c50)
+respell/00eb5d50	00eb5d50	SUPERSEDED: README_CLAUDE "Assassin Guard dialogue": replaced by owner-checks/guard-thanks63/full/00eb5d50 (a new build, not an in-place respell)
 respell/00edbd80	00edbd80	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (004aa8b0) || ?NullString@CScriptThing@@2VCCharString@@A (01224c50)
 respell/00eec410	00eec410	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (004aa8b0) || ?NullString@CScriptThing@@2VCCharString@@A (01224c50)
 respell/00f08590	00f08590	g27: TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (004aa8b0) || ?NullString@CScriptThing@@2VCCharString@@A (01224c50)
 respell/00f08a30	00f08a30	g06: PK: 2 gained copies not EQ and reachable
 respell/00f08c30	00f08c30	g22: PK: 2 gained copies not EQ and reachable
 respell/00f09640	00f09640	g22: PK: 2 gained copies not EQ and reachable
+respell/00f27060	00f27060	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(60v57)); the unit changes code, not only names
+respell/00f270b0	00f270b0	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(33v30)); the unit changes code, not only names
+respell/01223c90	01223c90	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/01223ee0	01223ee0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/01223ef0	01223ef0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/012243d0	012243d0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/01224c50	01224c50	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/0122a490	0122a490	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/0122a600	0122a600	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/0122a660	0122a660	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/0122aad0	0122aad0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/0122ae60	0122ae60	PACKAGE_RELATIVE_INCLUDE: the unit source includes a sibling unit file by a path relative to the package (../01224c50/01224c50.cpp); it only compiles inside the package layout
 rows/00446ef0/respell/00447a40	00447a40	g02: PK: 9 gained copies not EQ and reachable
 rows/00446ef0/respell/00447ab0	00447ab0	g28: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (2 BAD lines) / head: GATE2 BAD (2 BAD lines))
+rows/00446ef0/respell/00448380	00448380	NAME_REVIEW 00448380 PDB_TO_OTHER_PDB: ??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950@@@FableHeap_00448950@@QAEAAU01@ABU01@@Z | ??4?$pair -> ??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z
+rows/00446ef0/respell/00448950	00448950	NAME_REVIEW 00448380 PDB_TO_OTHER_PDB: ??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950@@@FableHeap_00448950@@QAEAAU01@ABU01@@Z | ??4?$pair -> ??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z
+rows/00446ef0/respell/00448ab0	00448ab0	NAME_REVIEW 00448450 PDB_REPLACED_BY_NON_PDB: ??$iter_swap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@PAU12@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPoi -> ??$swap@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@YIXAAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCIn
+rows/004a1cb0/respell/009ad9e0	009ad9e0	DUPLICATE_TARGET: respell/009ad9e0 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
 rows/004a1cb0/respell/00aeb2d0	00aeb2d0	g02: LINK: LNK2005 ?Insert@CParticleEmitterList@NParticleEngine@@AAE_NAAV?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@ABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@J@Z defined in 00aeb190.obj and 00aeb2d0.obj (HEAD link has no such duplicate)
 rows/004a1cb0/respell/00aed2f0	00aed2f0	g02: LINK: LNK2005 ?GetCurrentPos@CParticleEmitter@NParticleEngine@@QBE?AVC3DVector@@XZ defined in 00aed2f0.obj and 006e1b10.obj (HEAD link has no such duplicate)
 rows/004a1cb0/respell/00af08d0	00af08d0	g02: LINK: LNK2005 ??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z defined in 00af08d0.obj and 00aee560.obj (HEAD link has no such duplicate)
 rows/004a1cb0/respell/00af3fb0	00af3fb0	g02: LINK: LNK2005 ?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NAAVC3DBoundingSphere@@MABV?$CParticleUpdateParameters@KK@2@@Z defined in 00af3fb0.obj and 00aed2f0.obj (HEAD link has no such duplicate)
 rows/004a1cb0/respell/00af40b0	00af40b0	g02: LINK: LNK2005 ?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z defined in 00af40b0.obj and 00aee560.obj (HEAD link has no such duplicate)
+rows/004a1cb0/respell/00b0c910	00b0c910	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
+rows/00507070/respell/00454961	00454961	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(42v50)); the unit changes code, not only names
 rows/00509a20/respell/00404720	00404720	g26: PK: 1 gained copies not EQ and reachable
+rows/00509a20/respell/00501d30	00501d30	NAME_REVIEW 004046b0 PDB_REPLACED_BY_NON_PDB: ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ -> ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+rows/00509a20/respell/00513bb0	00513bb0	DUPLICATE_TARGET: respell/00513bb0 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
+rows/00509a20/respell/00515320	00515320	DUPLICATE_TARGET: respell/00515320 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
 rows/00509a20/respell/0099ebf0	0099ebf0	g16: TEST: LINK_FAIL with the landed test and with the Codex test
 rows/00509a20/respell/00a24a80	00a24a80	g02: PK: 35 gained copies not EQ and reachable
 rows/00509a20/respell/00a256f0	00a256f0	g25: PK: 35 gained copies not EQ and reachable
 rows/00509a20/respell/00a2e960	00a2e960	g25: TEST: LINK_FAIL with the landed test and with the Codex test
 rows/00509a20/respell/00a2e970	00a2e970	g30: TEST: LINK_FAIL with the landed test and with the Codex test
+rows/00509a20/respell/00a6c9c0	00a6c9c0	DUPLICATE_TARGET: respell/00a6c9c0 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
 rows/005a94bd/respell/005bc988	005bc988	g22: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
 rows/005a94bd/respell/005bcae3	005bcae3	g22: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
+rows/005ac10e/respell/004dd19a	004dd19a	DUPLICATE_TARGET: respell/004dd19a chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
+rows/005ac10e/respell/004df81d	004df81d	DUPLICATE_TARGET: respell/004df81d chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
+rows/005ac10e/respell/005b1dd9	005b1dd9	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(40v37)); the unit changes code, not only names
 rows/005ac10e/respell/005d94b0	005d94b0	g09: TRACKER: NEW_SPLIT 013b8bc8 agree_descriptive -> split_fixable ?MostRecentDefIndexCached@CTCInventoryItem@@0JA (005d94b0) || ?s_CachedDefIndex@CTCInventoryItem@@2JA (005d9320)
 rows/005ac10e/respell/005d9b50	005d9b50	g29: TRACKER: NEW_SPLIT 013b8c18 agree_descriptive -> split_fixable ?MostRecentInventoryItemDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCInventoryItemDef@@@@A (005d9b50) || ?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A (005d9320)
 rows/005ac10e/respell/0099be70	0099be70	g29: LINK: LNK2005 ?UnassignString@CWideString@@IAEXXZ defined in 0099be70.obj and 0099b8d0.obj (HEAD link has no such duplicate)
 rows/005b9641/respell/0043f450	0043f450	g22: PK: 2 gained copies not EQ and reachable
 rows/005b9641/respell/004c2130	004c2130	g22: PK: 2 gained copies not EQ and reachable
+rows/005b9641/respell/00550a70	00550a70	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(190v265)); the unit changes code, not only names
+rows/005b9641/respell/005ba23a	005ba23a	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(110v105)); the unit changes code, not only names
+rows/005b9641/respell/005ba2a3	005ba2a3	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(110v105)); the unit changes code, not only names
 rows/005b9641/respell/005ba765	005ba765	g15: TEST: LINK_FAIL with the landed test and with the Codex test
 rows/005b9641/respell/005ba778	005ba778	g15: TEST: LINK_FAIL with the landed test and with the Codex test
+rows/005b9641/respell/005bac98	005bac98	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(40v37)); the unit changes code, not only names
+rows/005b9641/respell/005bbf9d	005bbf9d	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(29v29)); the unit changes code, not only names
 rows/005b9641/respell/005bbfd6	005bbfd6	g23: TRACKER: NEW_SPLIT 005bbf9d agree_std -> split_unknown ?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U32@ABU?$pair@$$CBJVCEngin (self) || ?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVC
+rows/005b9641/respell/005bc277	005bc277	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(34v31)); the unit changes code, not only names
+rows/005b9641/respell/005bc2d7	005bc2d7	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(37v35)); the unit changes code, not only names
+rows/005b9641/respell/009fc3d0	009fc3d0	DUPLICATE_TARGET: rows/00509a20/respell/009fc3d0 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
 rows/00605ce0/respell/006178f0	006178f0	g09: PK: 3 NEQ copies (HEAD 0)
+rows/00605ce0/respell/0099bf30	0099bf30	UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (??H@YI?AVCWideString@@ABV0@PBG@Z); uncited units are applied only on PDB-proven names
 rows/006224c0/respell/006250b0	006250b0	g07: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
 rows/006224c0/respell/00630350	00630350	g07: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
 rows/00651273/respell/00438570	00438570	g08: NAME: NO_DESCRIPTIVE at 013b878c: ?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A
@@ -448,10 +434,23 @@ rows/0070e2a0/respell/005508b0	005508b0	g23: PK: 33 gained copies not EQ and rea
 rows/0070e2a0/respell/0070cad0	0070cad0	g03: PK: 35 gained copies not EQ and reachable
 rows/0070e2a0/respell/0070cc70	0070cc70	g24: PK: 34 gained copies not EQ and reachable
 rows/0070e2a0/respell/0070fe30	0070fe30	g24: PK: 34 gained copies not EQ and reachable
+rows/0070e2a0/respell/00710540	00710540	DUPLICATE_TARGET: rows/005b9641/respell/00710540 chosen for this row (top-level respell unit; the swept variant is the first listed in the census)
 rows/0070e2a0/respell/007108e0	007108e0	g24: PK: 34 gained copies not EQ and reachable
 rows/0070e2a0/respell/00710900	00710900	g04: PK: 35 gained copies not EQ and reachable
+rows/0070e2a0/respell/00a25d20	00a25d20	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
+rows/0070e2a0/respell/00a262b0	00a262b0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
 rows/0070e2a0/respell/00a3be70	00a3be70	g03: PK: 35 gained copies not EQ and reachable
 rows/0070e2a0/respell/00a3d380	00a3d380	g16: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (9 BAD lines) / head: GATE2 BAD (11 BAD lines))
 rows/00752b00/respell/00799350	00799350	g29: TRACKER: WORSE 012305a0 agree_unverified -> - 
+rows/0078891d/respell/00788c87	00788c87	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(26v23)); the unit changes code, not only names
+rows/0078891d/respell/007896af	007896af	ANON_HASH: ??$transform@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$back_insert_iterator@V? at 007896af: 0 retail spellings of this anonymous-namespace name (PDB sets + table); the hash of a scratch compile is not a name
+rows/0078891d/respell/007896e6	007896e6	ANON_HASH: ??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PBVCThi at 007896e6: 0 retail spellings of this anonymous-namespace name (PDB sets + table); the hash of a scratch compile is not a name
 rows/0078891d/respell/0078971d	0078971d	g02: PK: 3 NEQ copies (HEAD 2)
+rows/0078891d/respell/007898cc	007898cc	NOT_SAME: objcmp DIFF against HEAD's object (new grade DIFFER(37v35)); the unit changes code, not only names
 rows/007a76f0/respell/006e0be0	006e0be0	g23: LINK: LNK2005 ??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z defined in 0065f604.obj and 006e0be0.obj (HEAD link has no such duplicate)
+rows/00a7a8d0/respell/00a7a5e0	00a7a5e0	NOT_LANDED: the target row is not in the catalog (a new row, not an in-place respell)
+rows/00e20600/respell/009aace0	009aace0	OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection
+rows/00e20600/respell/00cbfb7d	00cbfb7d	OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection
+rows/00e20600/respell/00cd3699	00cd3699	OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection
+rows/00e20600/respell/00e1e7a0	00e1e7a0	OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection
+rows/00e20600/respell/00e80d60	00e80d60	OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection
