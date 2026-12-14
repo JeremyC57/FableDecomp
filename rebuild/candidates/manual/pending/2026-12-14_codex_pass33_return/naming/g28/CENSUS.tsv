@@ -1,0 +1,4 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+?Copy_MemoryStepped@@YIPAXHHPAXPBX@Z	0045493e	00454961	-	1	n
+?Destroy_005b157d@CInner@@QAEXH@Z	005b157d	005b1e23	-	0	n
+?reserve@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXK@Z	004c46c0	004bdb40	004bdd70,004bde90,004be000,004be170,004be2c0	10	n

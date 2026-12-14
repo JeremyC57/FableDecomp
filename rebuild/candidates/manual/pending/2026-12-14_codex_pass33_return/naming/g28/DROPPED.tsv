@@ -1,0 +1,9 @@
+address	unit	reason
+00c1e4d0	respell/00c1e4d0	NAME: NO_DESCRIPTIVE at 0143bb14: ?g_lock_0143bb14@@3VPKCCriticalSection@@A
+00c1e570	respell/00c1e570	NAME: NO_DESCRIPTIVE at 0143bb14: ?g_lock_0143bb14@@3VPKCCriticalSection@@A
+00c72af0	respell/00c72af0	NAME: NO_DESCRIPTIVE at 00c71f10: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+00c72e00	respell/00c72e00	NAME: NO_DESCRIPTIVE at 00c71f10: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+004b4aa0	respell/004b4aa0	TRACKER: NEW_SPLIT 004b1340 agree_unverified -> split_fixable ?IsActiveQuestBetweenQuestStartAndFinishScreensInRegion@CQuestManager@@QAE_NABVCCharString@@@Z (self) || ?IsActiveQuestBetweenQuestStartAndFinishScreensInRegion@CQuestManager@@QBE_NABVCCharString@@@Z (004b4aa0)
+00c1d820	respell/00c1d820	TRACKER: NEW_SPLIT 00c1d820 agree_descriptive -> split_unknown ?GetFirstBlock@CStreamedSample@@QAEKXZ (00c1d8c0,self) || ?GetRemainingTimeSeconds@CScriptModuleTimer@@QAEKXZ (00c1d950)
+00c1d8c0	respell/00c1d8c0	TRACKER: NEW_SPLIT 00c1d820 agree_descriptive -> split_unknown ?GetFirstBlock@CStreamedSample@@QAEKXZ (00c1d8c0,self) || ?GetRemainingTimeSeconds@CScriptModuleTimer@@QAEKXZ (00c1d950)
+00447ab0	rows/00446ef0/respell/00447ab0	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (2 BAD lines) / head: GATE2 BAD (2 BAD lines))

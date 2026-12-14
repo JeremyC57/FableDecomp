@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	004477c0	??$__uninitialized_copy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@00ABU__false_type@0@@Z	one-source:caller	The typed STLport instantiation from the shared headers matches all 50 native bytes. Callers 00449050 and the native sort integration exercise this specialization. (Codex pass 33 DESCRIPTIVE.tsv)
