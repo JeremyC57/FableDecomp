@@ -31080,3 +31080,4 @@ address	symbol	status	leaf_given
 0088edb0	?CameraCancelScreenEffect@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?CameraCancelScreenEffect@CGameScriptInterface@@UBEXXZ
 0088eda0	?CameraUseScreenEffect@CGameScriptInterface@@UBEXMMM@Z	RELOCATION_MATCH	?CameraUseScreenEffect@CGameScriptInterface@@UBEXMMM@Z
 00878a50	?StatRegisterMode@CProjectileWeapon@NCameraModes@@SIXXZ	RELOCATION_MATCH	?StatRegisterMode@CProjectileWeapon@NCameraModes@@SIXXZ
+00a86100	?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ	RELOCATION_MATCH	?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ
