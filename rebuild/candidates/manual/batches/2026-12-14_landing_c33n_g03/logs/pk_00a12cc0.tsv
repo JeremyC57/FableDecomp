@@ -1,0 +1,8 @@
+# leaf ??0CPhysicsMeshObject@@QAE@ABV?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@ABVC3DVector@@ABVCRightHandedSet@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	006a6ba0	c	pickany	30	30	n	n	??_GCPhysicsMeshObject@@UAEPAXI@Z

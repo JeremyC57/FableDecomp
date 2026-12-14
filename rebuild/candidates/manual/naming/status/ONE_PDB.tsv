@@ -1837,7 +1837,8 @@ address	set	witnessed_by_other_row	symbol
 00656bd4	fablewin	n	?GetType@CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@UBE?AW4EElementType@23@XZ
 00656c38	fablewin	n	?GetType@CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@UBE?AW4EElementType@23@XZ
 00656c73	fablewin	n	?GetType@CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@UBE?AW4EElementType@23@XZ
-00656ead	fablewin	n	??_GCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
+00656ead	fablewin	y	??_GCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
+00657016	fablewin	y	?DeleteData@?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
 00658301	fablewin	n	??0CVillageTaskBase@@QAE@XZ
 0065d258	fablewin	y	?DeleteData@?$CCountedPointer@VCVillageTaskPatrol@@@@SIXPAX@Z
 0065d2b1	fablewin	y	?DeleteData@?$CCountedPointer@VCVillageTaskSecuritySweep@@@@SIXPAX@Z
@@ -6771,6 +6772,7 @@ address	set	witnessed_by_other_row	symbol
 00f34f80	fablewin	y	??0CArenaRoundDef@@QAE@ABV0@@Z
 00f35430	fablewin	y	??0CHeroSoulsRoundDef@@QAE@XZ
 00f35780	fablewin	y	??0CHeroSoulsRoundDef@@QAE@ABV0@@Z
+00f35a90	fablewin	y	?DeleteData@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@SIXPAX@Z
 00f37970	fablewin	y	??0CResourceEntry@CGPUScratchBufferTextureManager@@QAE@ABU01@@Z
 00f386d0	fablewin	n	??1?$vector@UCResourcePage@CGPUScratchBufferTextureManager@@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@QAE@XZ
 00f38920	fablewin	y	?DeleteData@?$CCountedPointer@VCRenderTarget@@@@SIXPAX@Z

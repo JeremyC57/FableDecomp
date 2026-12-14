@@ -1,0 +1,4 @@
+# leaf ?SetAsSelected@CCategory@NInventory@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetItemType@CItem@NInventory@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAVCItem@NInventory@@I@Z

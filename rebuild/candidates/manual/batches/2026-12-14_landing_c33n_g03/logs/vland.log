@@ -1,0 +1,80 @@
+addr       parity           behav  name
+004088e0   RELOCATION_MATCH PASS   GetAssignedInputsPassive
+00451e11   RELOCATION_MATCH PASS   Transfer<CEngineGraphic>
+0049c780   MATCH            PASS   PeekTypeList
+00557000   RELOCATION_MATCH PASS   BuildKeyList
+005570f0   RELOCATION_MATCH PASS   OnActivate
+005800d6   RELOCATION_MATCH PASS   GetPFirstLeafThing<class_CFilter_Bind2<class_CThingFilter_HasDefName,_class_CThingFilter_HasScriptData>,_class_CThingMarker>
+005bc934   MATCH            PASS   SetAsSelected
+005bcea4   RELOCATION_MATCH PASS   UpdateInventoryAnimXAxis
+005bcef8   RELOCATION_MATCH PASS   UpdateInventoryAnimZAxis
+005bd699   RELOCATION_MATCH PASS   UpdateInventoryAnim
+005bd8a0   RELOCATION_MATCH PASS   GetItemDescription
+005bda1d   RELOCATION_MATCH PASS   GetHighlightedItemText
+005bdd39   RELOCATION_MATCH PASS   GlobalUpdate
+00617780   RELOCATION_MATCH PASS   allocator<CThingMarker const *>>, CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>>
+00657016   WARN RELOC_NAME: ??_GCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z -> 00656ead labelled 'NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList::`scalar deleting destructor''
+00657016   RELOCATION_MATCH PASS   DeleteData
+00657138   RELOCATION_MATCH PASS   CQuestInfoElementCounterList>
+0067d7b0   MATCH            PASS   CPersistTraits<class_CEngineGraphic>
+0067d830   RELOCATION_MATCH PASS   TransferBinaryIn
+006a7570   WARN STANDIN_LEAF ??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NABVCThingCreatureBase@@@Z (catalog CThingFilter_IsAICreatureWillingToAttack::operator; names another function)
+006a7570   RELOCATION_MATCH PASS   operator
+006a7580   WARN STANDIN_LEAF ??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NABVCThing@@@Z (catalog CThingFilter_IsThingAbleToBeEngagedInCombat::operator; names another function)
+006a7580   RELOCATION_MATCH PASS   operator
+006a7eb0   WARN STANDIN_LEAF ??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z (catalog CThingFilter_IsNotList::operator; names another function)
+006a7eb0   RELOCATION_MATCH PASS   operator
+006d5850   RELOCATION_MATCH PASS   GetFollowers
+007e30a0   RELOCATION_MATCH PASS   GetCameraPhysicsMeshObject
+007f6df0   RELOCATION_MATCH PASS   operator()
+007f7040   WARN RELOC_NAME: ??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z -> 007f6fd0 labelled 'CThingCompare_BestCreatureToAttack::operator()'
+007f7040   RELOCATION_MATCH PASS   GetPBestLeafThing
+00987670   MATCH            PASS   C4DVector
+009fc210   RELOCATION_MATCH PASS   ShrinkResources
+009fc4f0   RELOCATION_MATCH PASS   MakeFreeSpace
+009fc520   RELOCATION_MATCH PASS   SetMaximumMemory
+00a12cc0   RELOCATION_MATCH PASS   CPhysicsMeshObject
+00ac20c0   MATCH            PASS   IsBusy
+00bb6420   RELOCATION_MATCH PASS   IsBusy
+00cb7920   RELOCATION_MATCH PASS   SetPredicate
+00f35a10   RELOCATION_MATCH PASS   SetPredicate
+00f35a90   MATCH            PASS   DeleteData
+00f35aa0   RELOCATION_MATCH PASS   Reset
+
+WINS: 36
+  004088e0 RELOCATION_MATCH CUserProfileManager::?GetAssignedInputsPassive@CUserProfileManager@@QAEABV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@XZ
+  00451e11 RELOCATION_MATCH CPersistContext::??$Transfer@VCEngineGraphic@@@CPersistContext@@QAEXAAVCEngineGraphic@@@Z
+  0049c780 MATCH CThingSearchTools::?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z
+  00557000 RELOCATION_MATCH NUISystem::CRedefinerList::?BuildKeyList@CRedefinerList@NUISystem@@IAEXXZ
+  005570f0 RELOCATION_MATCH NUISystem::CRedefinerList::?OnActivate@CRedefinerList@NUISystem@@UAEXXZ
+  005800d6 RELOCATION_MATCH CThingSearchTools::??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@PAPAVCThingMarker@@@Z
+  005bc934 MATCH NInventory::CCategory::?SetAsSelected@CCategory@NInventory@@QAEX_N@Z
+  005bcea4 RELOCATION_MATCH NInventory::CTCInventoryBase::?UpdateInventoryAnimXAxis@CTCInventoryBase@NInventory@@QAEXXZ
+  005bcef8 RELOCATION_MATCH NInventory::CTCInventoryBase::?UpdateInventoryAnimZAxis@CTCInventoryBase@NInventory@@QAEXXZ
+  005bd699 RELOCATION_MATCH NInventory::CTCInventoryBase::?UpdateInventoryAnim@CTCInventoryBase@NInventory@@QAEXXZ
+  005bd8a0 RELOCATION_MATCH NInventory::CItem::?GetItemDescription@CItem@NInventory@@QBE?AVCWideString@@XZ
+  005bda1d RELOCATION_MATCH NInventory::CCategory::?GetHighlightedItemText@CCategory@NInventory@@QBE?AVCWideString@@ABVCGameDefinitionManager@@@Z
+  005bdd39 RELOCATION_MATCH NInventory::CTCInventoryBase::?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z
+  00617780 RELOCATION_MATCH CThingSearchTools::??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z
+  00657016 RELOCATION_MATCH CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>::?DeleteData@?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
+  00657138 RELOCATION_MATCH CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>::??0?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@Z
+  0067d7b0 MATCH CPersistTraits<class_CEngineGraphic>::??0?$CPersistTraits@VCEngineGraphic@@@@QAE@XZ
+  0067d830 RELOCATION_MATCH CPersistTraits<class_CEngineGraphic>::?TransferBinaryIn@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCMemoryDataInputStream@@AAVCEngineGraphic@@@Z
+  006a7570 RELOCATION_MATCH CThingFilter_IsAICreatureWillingToAttack::??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NABVCThingCreatureBase@@@Z
+  006a7580 RELOCATION_MATCH CThingFilter_IsThingAbleToBeEngagedInCombat::??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NABVCThing@@@Z
+  006a7eb0 RELOCATION_MATCH CThingFilter_IsNotList::??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z
+  006d5850 RELOCATION_MATCH CTCFollowed::?GetFollowers@CTCFollowed@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  007e30a0 RELOCATION_MATCH CTCCameraCollision::?GetCameraPhysicsMeshObject@CTCCameraCollision@@QBE?AVCPhysicsMeshObject@@XZ
+  007f6df0 RELOCATION_MATCH CThingFilter_IsValidAttackTargetForCreature::??RCThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@QBE_NABVCThingCreatureBase@@@Z
+  007f7040 RELOCATION_MATCH CThingSearchTools::??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@@@VCThingCompare_BestCreatureToAttack@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@@@ABVCThingCompare_BestCreatureToAttack@@PAPAVCThingAICreature@@@Z
+  00987670 MATCH C4DVector::??0C4DVector@@QAE@XZ
+  009fc210 RELOCATION_MATCH CResourceList::?ShrinkResources@CResourceList@@QAEXK@Z
+  009fc4f0 RELOCATION_MATCH CResourceList::?MakeFreeSpace@CResourceList@@QAE_NK@Z
+  009fc520 RELOCATION_MATCH CResourceList::?SetMaximumMemory@CResourceList@@QAEXK@Z
+  00a12cc0 RELOCATION_MATCH CPhysicsMeshObject::??0CPhysicsMeshObject@@QAE@ABV?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@ABVC3DVector@@ABVCRightHandedSet@@M@Z
+  00ac20c0 MATCH CVertexBufferBase::?IsBusy@CVertexBufferBase@@QBE_NXZ
+  00bb6420 RELOCATION_MATCH CEngineParticleSimulationRenderData::?IsBusy@CEngineParticleSimulationRenderData@@UBE_NXZ
+  00cb7920 RELOCATION_MATCH CScriptBase::?SetPredicate@CScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+  00f35a10 RELOCATION_MATCH CSpawnedFuncBase::?SetPredicate@CSpawnedFuncBase@@QAEXABVCPredicateBase@NScript@@@Z
+  00f35a90 MATCH CCountedPointer<class_NScript::CPredicateBase_const>::?DeleteData@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@SIXPAX@Z
+  00f35aa0 RELOCATION_MATCH CCountedPointer<class_NScript::CPredicateBase_const>::?Reset@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAEXPBVCPredicateBase@NScript@@@Z

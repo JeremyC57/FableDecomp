@@ -1,6 +1,5 @@
 // CTCInventoryBase::UpdateInventoryAnim() -- advances the inventory preview thing's rotation: latches last angles and set, steps each axis angle by its gain over the def's per-axis seconds, rotates the right-handed set and wraps the angles past one turn
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BD699, length 405 bytes. Frame-pointer size TU: optimize("s", on).
-// Leaf: UpdateInventoryAnim
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -11,76 +10,45 @@
 // lane hoist the dec above the fmul (405v405, one swap). The X/Z steps (gain numerator read through `this`) order the same way
 // under both spellings.
 // Layout: CTCInventoryBase retail = PDB minus 0x14 at the tail: RH sets +0xcc/+0xe4, angles +0xfc..+0x110, gains +0x114..+0x11c.
-#include "fable_compiler.h"
-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/005bd699 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?UpdateInventoryAnim@CTCInventoryBase@NInventory@@QAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_ROTATE
+#define FABLE_RETAIL_INVENTORY_ANIM_RHSETS_PASS33
+#define FABLE_RETAIL_CTCINVENTORYBASE_GETPDEF_INLINE
+#define FABLE_RETAIL_CTCINVENTORYBASE_PDEF
+#define FABLE_RETAIL_CINVENTORYDEF_FULL
+#define FABLE_RETAIL_CINVENTORYDEF_BASE_ENUMS
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#include "engine/CRightHandedSet.h"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_C2DVECTOR
+#include "engine/C2DVector.h"
+#include "engine/CDefPointer.h"
+#include "engine/NInventory_CTCInventoryBase.h"
+#include "engine/CInventoryDef.h"
+#include "engine/CMainGameComponent.h"
+extern const C3DVector g_XAxis;
+extern const C3DVector g_YAxis;
+extern const C3DVector g_ZAxis;
+
 #pragma optimize("s", on)
-
-#include "engine/C3DVector.h"
-extern const C3DVector g_XAxis;                 // 0x0137CDFC
-extern const C3DVector g_YAxis;                 // 0x0137CDF0
-extern const C3DVector g_ZAxis;                 // 0x0137CE08
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-
-class CRightHandedSet { public:
-    C3DVector Forward;
-    C3DVector Up;
-    void Rotate(const C3DVector& axis, float angle);   // 0x00A22F80
-};
-
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long m_count;                               // +0x04
-    FABLE_FORCEINLINE void ReleaseReference() { if (--m_count == 0) Destroy(); }
-};
-
-class CInventoryDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x780];
-    float InventoryAnimXRotationSeconds;        // +0x788
-    float InventoryAnimYRotationSeconds;        // +0x78c
-    float InventoryAnimZRotationSeconds;        // +0x790
-};
-
-template<class T> class CDefPointer { public:
-    T* Object;
-    FABLE_FORCEINLINE CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_count; }
-    FABLE_FORCEINLINE ~CDefPointer()
-    {
-        if (Object)
-            Object->ReleaseReference();
-    }
-    T* operator->() const { return Object; }
-};
-
-struct CTCInventoryBase {
-    unsigned char   _pad_0x00[0x68];
-    CDefPointer<CInventoryDef> PDef;            // +0x68
-    unsigned char   _pad_0x6c[0x60];
-    CRightHandedSet InventoryAnimCurrentRHSet;  // +0xcc
-    CRightHandedSet InventoryAnimLastRHSet;     // +0xe4
-    float InventoryAnimCurrentXRotationAngle;   // +0xfc
-    float InventoryAnimLastXRotationAngle;      // +0x100
-    float InventoryAnimCurrentYRotationAngle;   // +0x104
-    float InventoryAnimLastYRotationAngle;      // +0x108
-    float InventoryAnimCurrentZRotationAngle;   // +0x10c
-    float InventoryAnimLastZRotationAngle;      // +0x110
-    float InventoryAnimXRotationAngleGain;      // +0x114
-    float InventoryAnimYRotationAngleGain;      // +0x118
-    float InventoryAnimZRotationAngleGain;      // +0x11c
-
-    FABLE_FORCEINLINE CDefPointer<CInventoryDef> GetPDef() const { return PDef; }
-    void UpdateInventoryAnimXAxis();            // 0x005BCEA4
-    void UpdateInventoryAnimZAxis();            // 0x005BCEF8
-    void UpdateInventoryAnim();
-};
-
-void CTCInventoryBase::UpdateInventoryAnim()
+void NInventory::CTCInventoryBase::UpdateInventoryAnim()
 {
     UpdateInventoryAnimXAxis();
     UpdateInventoryAnimZAxis();
@@ -88,9 +56,12 @@ void CTCInventoryBase::UpdateInventoryAnim()
     InventoryAnimLastRHSet = InventoryAnimCurrentRHSet;
     InventoryAnimLastYRotationAngle = InventoryAnimCurrentYRotationAngle;
     InventoryAnimLastZRotationAngle = InventoryAnimCurrentZRotationAngle;
-    float x = InventoryAnimXRotationAngleGain / (CMainGameComponent::GetConstantFPS() * GetPDef()->InventoryAnimXRotationSeconds);
-    float y = 1.0f / (CMainGameComponent::GetConstantFPS() * GetPDef()->InventoryAnimYRotationSeconds);
-    float z = InventoryAnimZRotationAngleGain / (CMainGameComponent::GetConstantFPS() * GetPDef()->InventoryAnimZRotationSeconds);
+    float x = InventoryAnimXRotationAngleGain /
+        (CMainGameComponent::GetConstantFPS() * GetPDef()->InventoryAnimImageXRotationTime);
+    float y = 1.0f /
+        (CMainGameComponent::GetConstantFPS() * GetPDef()->InventoryAnimImageYRotationTime);
+    float z = InventoryAnimZRotationAngleGain /
+        (CMainGameComponent::GetConstantFPS() * GetPDef()->InventoryAnimImageZRotationTime);
     InventoryAnimCurrentRHSet.Rotate(g_XAxis, -x);
     InventoryAnimCurrentRHSet.Rotate(g_YAxis, -y);
     InventoryAnimCurrentRHSet.Rotate(g_ZAxis, -z);
@@ -100,10 +71,7 @@ void CTCInventoryBase::UpdateInventoryAnim()
     InventoryAnimCurrentYRotationAngle = y;
     z += InventoryAnimCurrentZRotationAngle;
     InventoryAnimCurrentZRotationAngle = z;
-    if (x > 1.0f)
-        InventoryAnimCurrentXRotationAngle = x - 1.0f;
-    if (y > 1.0f)
-        InventoryAnimCurrentYRotationAngle = y - 1.0f;
-    if (z > 1.0f)
-        InventoryAnimCurrentZRotationAngle = z - 1.0f;
+    if (x > 1.0f) InventoryAnimCurrentXRotationAngle = x - 1.0f;
+    if (y > 1.0f) InventoryAnimCurrentYRotationAngle = y - 1.0f;
+    if (z > 1.0f) InventoryAnimCurrentZRotationAngle = z - 1.0f;
 }

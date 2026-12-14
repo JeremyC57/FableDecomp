@@ -1,0 +1,8 @@
+# leaf ??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QBEPBQBVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEPBV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QBEABQBVCThing@@I@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEABV?$CIntelligentPointer@VCThing@@@@I@Z

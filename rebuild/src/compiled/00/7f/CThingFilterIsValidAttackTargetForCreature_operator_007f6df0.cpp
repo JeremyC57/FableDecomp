@@ -1,5 +1,4 @@
 // CThingFilter_IsValidAttackTargetForCreature::operator()(CThing* thing) const -- a valid attack target is perceived (when awareness is checked), an enemy, attackable by a willing creature, not excluded, not on the ignore list, engageable, and a ghost exactly when the attacker is the ghost-exclaiming kind
-// Leaf: ??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F6DF0, length 237 bytes, `ret 4`, bool in al.
 // Callees: the aware-of test @ 0x00864600 (`__fastcall` creature, thing, false; `ret 4`; the manifest label is propagated,
 //   neighbour of CanCreatureSeeCreature 0x008645E0), the member filters' operator()(CThing*): CThingFilter_EnemyCreature
@@ -16,105 +15,96 @@
 //   (null-tested only on the success exit); the ghost rule is two separate mismatch tests. GetSubDef has a same-TU
 //   out-slot-only stand-in body; the six filter tests are one `||` condition, so every early exit shares the first
 //   ghost exit's `pop edi ; xor al,al ; pop esi ; ret 4` tail.
-class CThing;
-class CThingAICreature;
-bool __fastcall IsAICreatureAwareOfMoreGenerous_00864600(CThingAICreature* creature, CThing* thing, bool flag);   // 0x00864600
-
-class CDefPointeeBase { public:
-    virtual void Destroy0();
-    virtual void Destroy();                     // slot 1 (+0x04)
-    long RefCount;                              // +0x04
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) Destroy(); }
-};
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
 //   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template <class T> class CDefPointer { public:
-    typename CDefNonConst<T>::Type* Object;
-    CDefPointer() : Object(0) { }
-};
-template <class T> struct CCountedDefPointer {  // the by-value CDefPointer<T> copy: add-ref on copy, release on destruction
-    T* Object;
-    CCountedDefPointer(T* object) : Object(object) { if (Object) Object->AddRef(); }
-    ~CCountedDefPointer() { if (Object) Object->Release(); }
-    T* operator->() const { return Object; }
-};
-class CCreatureDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0xe4 - 0x08];
-    bool AGhostIsWhatIBe;                       // +0xe4
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00485815 GetSubDef<CCreatureDef> (Ego_r.pdb member template)
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out->Object = (CCreatureDef*)def;
-    return true;
-}
-#pragma auto_inline(on)
-
-class CThing {
-public:
-    unsigned char _pad00[0x70];
-    CDefClassBase* PBaseDef;                    // +0x70 CDefPointer<CThingBaseDef const>::Object
-    CCountedDefPointer<CDefClassBase> GetBaseDef() const { return CCountedDefPointer<CDefClassBase>(PBaseDef); }
-};
-
-struct CThingFilter_IsAICreatureWillingToAttack { CThingAICreature* Creature;
-    bool operator()(CThing* thing) const; };                    // 0x006A7570
-struct CThingFilter_IsAICreatureAwareOfMoreGenerous { CThingAICreature* Creature;
-    bool operator()(CThing* thing) const { return IsAICreatureAwareOfMoreGenerous_00864600(Creature, thing, false); } };
-// Naming (NF570, 2026-12-01): two member-filter calls take their PDB spellings (engine/CThingFilter_IsNot.h and
+//   Stand-in body (the real one is out of line in retail): it writes the out slot only, so VC7.1 knows the def
+//   pointer's address does not escape the call (the landed 0x00848730 idiom).
+//   Naming (NF570, 2026-12-01): two member-filter calls take their PDB spellings (engine/CThingFilter_IsNot.h and
 //   engine/CThingFilter_EnemyCreature.h declare them; row-local respell, NF544-1): ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z
 //   0x006A76A0 (was ??RCThingFilter_IsNot@@QBE_NPBVCThing@@@Z) and ??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z 0x006A7550
 //   (was ??RCThingFilter_EnemyCreature@@QBE_NPAVCThing@@@Z): the reference passes the same pointer.
-class CThingFilter_IsNot { public: const CThing* Thing;
-    bool operator()(const CThing& thing) const; };              // 0x006A76A0
-class CThingFilter_IsThingAbleToBeEngagedInCombat { public: CThingAICreature* Creature;
-    bool operator()(CThing* thing) const; };                    // 0x006A7580
-class CThingFilter_EnemyCreature { public: CThingAICreature* Creature;
-    bool operator()(const CThing& thing) const; };                    // 0x006A7550
-class CThingFilter_IsNotList { public: void* Things[2];
-    bool operator()(CThing* thing) const; };                    // 0x006A7EB0
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/007f6df0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??RCThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@QBE_NABVCThingCreatureBase@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CTCPERCEIVETHING_AWARE_CALLED
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ISINMELEEASATTACKED
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CTHINGFILTER_ENEMYCREATURE_CTOR
+#define FABLE_RETAIL_THINGFILTER_ISNOTLIST_INLINE_CTOR
+#define FABLE_RETAIL_TARGETINGAI_FILTER_PREDICATE_PASS32
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+#define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+#define FABLE_RETAIL_CTCTARGETINGAI_ATTACK
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGAICREATURE_STATGETTYPE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTCPERCEIVETHING
+#define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_PLAYER_MANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_IS_THING_ALIVE
+#include "fable_string.h"
+#include "engine/CTargetingDef.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CPlayer.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CTCTargetingAI.h"
+#include "engine/CTCTurncoat.h"
+#include "engine/CTCPerceiveThing.h"
+#include "engine/CTCEnemy.h"
+#include "engine/NCreatureMode.h"
+#include "engine/CWorldMap.h"
+#include "engine/CWorld.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CPlayerGui.h"
+#include "engine/ThingAlive.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_In2DRange.h"
+#include "engine/CTCTargetingAI_Filters.h"
+#include "engine/CThingCompare_BestCreatureToAttack.h"
+#include "engine/CFilter_Bind2.h"
+#ifdef _MSC_VER
+#pragma intrinsic(sqrt)
+#endif
 
-struct CThingFilter_IsValidAttackTargetForCreature {
-    CThingFilter_IsAICreatureWillingToAttack FilterWilling;             // +0x00
-    CThingFilter_IsAICreatureAwareOfMoreGenerous FilterAware;           // +0x04
-    CThingFilter_IsNot FilterNot;                                       // +0x08
-    CThingFilter_IsThingAbleToBeEngagedInCombat FilterAbleToBeEngaged;  // +0x0c
-    CThingFilter_EnemyCreature FilterEnemy;                             // +0x10
-    CThingFilter_IsNotList FilterNotInList;                             // +0x14
-    bool CheckAwareness;                                                // +0x1c
-    bool IAmAGhostExclaim;                                              // +0x1d
-    bool operator()(CThing* thing) const;
-};
-
-bool CThingFilter_IsValidAttackTargetForCreature::operator()(CThing* thing) const
-{
-    if ((CheckAwareness && !FilterAware(thing)) || !FilterEnemy(*thing) || !FilterWilling(thing) || !FilterNot(*thing)
-        || !FilterNotInList(thing) || !FilterAbleToBeEngaged(thing))
-        return false;
-    CDefPointer<const CCreatureDef> creatureDef;
-    thing->GetBaseDef()->GetSubDef(&creatureDef);
-    CCreatureDef* def = const_cast<CCreatureDef*>(creatureDef.Object);
-    if (IAmAGhostExclaim && !def->AGhostIsWhatIBe) {
-        def->Release();
-        return false;
-    }
-    if (!IAmAGhostExclaim && def->AGhostIsWhatIBe) {
-        def->Release();
-        return false;
-    }
-    if (def)
-        def->Release();
-    return true;
-}

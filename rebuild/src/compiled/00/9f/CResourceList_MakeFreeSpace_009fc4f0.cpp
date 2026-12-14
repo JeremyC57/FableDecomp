@@ -12,17 +12,23 @@
 // and 0x009FC210 loops UnloadNextResource (0x009FC170) -- it was called EvictForSpace here before.
 //
 // Lane feedback: bool result needs the `?:` form (byte-wide `sbb al,al ; inc al`). RELOCATION_MATCH.
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   `sbb al,al ; inc al` (byte-wide) only comes from the `?:` form; `return a <= b;`
+//   computes the flag in eax (`sbb eax,eax ; inc eax`) and differs by one byte.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/009fc4f0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?MakeFreeSpace@CResourceList@@QAE_NK@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCELIST_MAKEFREESPACE
 #include "engine/CResourceList.h"
 
-struct CResourceList_Methods : CResourceList {
-    void ShrinkResources(unsigned long bytes);   // 0x009FC210
-    bool MakeFreeSpace(unsigned long bytes);
-};
-
-bool CResourceList_Methods::MakeFreeSpace(unsigned long bytes)
+bool CResourceList::MakeFreeSpace(unsigned long bytes)
 {
     ShrinkResources(bytes);
-    // `sbb al,al ; inc al` (byte-wide) only comes from the `?:` form; `return a <= b;`
-    // computes the flag in eax (`sbb eax,eax ; inc eax`) and differs by one byte.
-    return (this->AllocatedMemory + bytes <= this->MaximumMemory) ? true : false;
+    return AllocatedMemory + bytes <= static_cast<unsigned long>(MaximumMemory) ? true : false;
 }

@@ -1,25 +1,26 @@
-// CModeSitBase::RemoveModeWithAction  @ 0x00f35a10
+// CModeSitBase::SetPredicate  @ 0x00f35a10
 // __fastcall void(CModeSitBase* this, CCreatureActionBase* action)
-// this->field2c.RemoveMode( action->GetActionId() )
+// this->field2c.Reset( action->GetActionId() )
 // virtual slot 1 (vtable+4) returns a value; passed to a thiscall on this+0x2c.
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   subobject at this+0x2c; Reset is thiscall @ 0x00f35aa0
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00f35a10 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?SetPredicate@CSpawnedFuncBase@@QAEXABVCPredicateBase@NScript@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CPredicateBase.h"
+#include "engine/CSpawnedFuncBase.h"
+#include "engine/CScriptBase.h"
 
-class CCreatureActionBase { public:
-    virtual void slot0();
-    virtual int  slot1();   // vtable+4
-};
-
-struct ModeContainer2C {
-    // subobject at this+0x2c; RemoveMode is thiscall @ 0x00f35aa0
-    void RemoveMode(int actionId);
-};
-
-struct CModeSitBase {
-    char pad[0x2c];
-    ModeContainer2C container;   // at +0x2c
-    void RemoveModeWithAction(CCreatureActionBase* action);
-};
-
-void CModeSitBase::RemoveModeWithAction(CCreatureActionBase* action)
+void CSpawnedFuncBase::SetPredicate(const NScript::CPredicateBase& predicate)
 {
-    this->container.RemoveMode( action->slot1() );
+    PPredicate.Reset(predicate.Clone());
 }

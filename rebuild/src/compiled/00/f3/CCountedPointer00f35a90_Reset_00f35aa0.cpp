@@ -11,32 +11,17 @@
 // allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
 // instantiation is named from the manifest label when unique, else from the destroy function.
 // One of 121 bodies of this shape.
-void __fastcall Destroy_00f35a90(void* object);   // 0x00F35A90: the per-type deleter stored in the block
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00f35aa0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?Reset@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAEXPBVCPredicateBase@NScript@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CPredicateBase.h"
 
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_00f35a90), m_pObject(object) { }
-};
-
-struct CCountedPointer_00f35a90 {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    void Reset(void* object);
-};
-
-void CCountedPointer_00f35a90::Reset(void* object)
-{
-    if (m_pCount) {
-        --m_pCount->m_references;
-        if (m_pCount->m_references == 0) {
-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-            delete m_pCount;
-        }
-    }
-    m_pCount = 0;
-    m_pObject = object;
-    if (object)
-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
-}
+template void CCountedPointer<const NScript::CPredicateBase>::Reset(const NScript::CPredicateBase*);

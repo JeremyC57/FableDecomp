@@ -1,5 +1,4 @@
 // NInventory::CCategory::GetHighlightedItemText(const CGameDefinitionManager&) const -- the highlighted item's description; when that is empty, the TXT_OBJT_EMPTY game text (looked up by its tag) through the owning inventory, if the tag exists
-// Leaf: ?GetHighlightedItemText@CCategory@NInventory@@QBE?AVCWideString@@ABVCGameDefinitionManager@@@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe @ 0x005BDA1D, 168 bytes, __fastcall `ret 8` (hidden CWideString result + the unused definition
@@ -21,105 +20,45 @@
 // Label: the catalog's NParticleMorphs_GetDisplayText is this method.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: this row's object is byte-identical without it (size mode keeps the
 //   leaf's frame; T3 nf416 audit).
-#pragma optimize("s", on)
-#include "engine/CItem.h"
-typedef unsigned short wchar_t;                         // VC7.1 without /Zc:wchar_t
-extern "C" int __cdecl wcscmp(const wchar_t* a, const wchar_t* b);   // 0x00BFE94C
-unsigned long __fastcall Calc(unsigned long seed, const void* data, unsigned long length);   // 0x004014A0
-class CCharStringData { public:
-    char*         PData;                                // +0x00
-    unsigned long StringLength;                         // +0x04
-};
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-    unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
-    const char* GetString() const { return PStringData == 0 ? "" : PStringData->PData; }
-    unsigned long GetCRC() const { return Calc(0, GetString(), GetLength()); }   // out-of-line copy 0x00404310
-};
-namespace std {
-template <class _CharT> class char_traits { };       // STLport 4.6 class templates (mangle V)
-template <class _Tp> class allocator { };
-template <class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
-class basic_string {                                    // STLport basic_string<wchar_t> (the CWideString data block)
-public:
-    _CharT* _M_start;
-    _CharT* _M_finish;
-    _CharT* _M_end_of_storage;
-};
-typedef basic_string<wchar_t> wstring;
-template <class _CharT, class _Traits, class _Alloc>
-bool __cdecl operator==(const basic_string<_CharT, _Traits, _Alloc>& __s, const _CharT* __t);   // 0x00404280 (out of line)
-}
-class CWideString {
-public:
-    std::wstring* PStringData;
-    CWideString(const CWideString& other);              // 0x0099B720
-    ~CWideString();                                     // 0x0099B510
-};
-// NF47 (round 7): 0x009CC410 is Ego_r.pdb 0x00B1A5C0 / FableWin.pdb 0x02F978C0 ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z, called on the
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   NF47 (round 7): 0x009CC410 is Ego_r.pdb 0x00B1A5C0 / FableWin.pdb 0x02F978C0 ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z, called on the
 //   game text bank (NGameText::CDataBank : CBankFile); was the made-up NGameText::CDataBank::LookupValue (in neither PDB). Its CBankFile base comes from engine/CBankFile.h; the row's own CDataBank model otherwise stays.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/005bda1d (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetHighlightedItemText@CCategory@NInventory@@QBE?AVCWideString@@ABVCGameDefinitionManager@@@Z
+// Flags: /Os
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_ITEM_DESCRIPTION_PASS33
+#define FABLE_RETAIL_HIGHLIGHTED_ITEM_PASS33
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CBANKFILE_FINDINDEXBYSYMBOLCRC
-#include "engine/CBankFile.h"
-
-namespace NGameText {
-class CDataBank : public CBankFile {
-public:
-public:
-};
-}
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    unsigned char         _pad00[0x14];
-    NGameText::CDataBank* TextBank;                     // +0x14
-};
+#define FABLE_RETAIL_CWIDESTRING_TEXT_EQ
+#define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ
+#include "fable_string.h"
 class CGameDefinitionManager;
-namespace NInventory {
-class CTCInventoryBase {
-public:
-    CWideString GetInventoryText(long textId) const;    // 0x005BD273 (both PDBs QBE: const; NF302)
-};
-class CItemText : public CItem {                        // NInventory::CItem's text accessor
-public:
-    CWideString GetItemDescription() const;             // 0x005BD8A0
-};
-class CCategory {                                       // retail layout, 0x2C bytes
-public:
-    unsigned char PAssociatedThing[0x8];                // +0x00 CIntelligentPointer<CThing>
-    CItemText* ItemsInCategory_start;                   // +0x08 vector<NInventory::CItem> (retail 12 bytes)
-    CItemText* ItemsInCategory_finish;                  // +0x0C
-    CItemText* ItemsInCategory_end_of_storage;          // +0x10
-    void* PDef_Object;                                  // +0x14 CDefPointer<const CInventoryCategoryDef>
-    CTCInventoryBase* PInventory;                       // +0x18
-    long GlobalDefIndex;                                // +0x1C
-    long SelectedItemIndex;                             // +0x20
-    long HighlightedItemIndex;                          // +0x24
-    bool Selected;                                      // +0x28
-    bool DisplayItems;                                  // +0x29
-    CWideString GetHighlightedItemText(const CGameDefinitionManager& definitions) const;
-};
-CWideString CCategory::GetHighlightedItemText(const CGameDefinitionManager& definitions) const
+#include "engine/NGameText_CDataBank.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/NInventory_CTCInventoryBase.h"
+
+CWideString NInventory::CCategory::GetHighlightedItemText(const CGameDefinitionManager&) const
 {
-    CWideString text = ItemsInCategory_start[HighlightedItemIndex].GetItemDescription();
-    if (text.PStringData == 0) {
-        if (wcscmp(L"", L"") == 0)
-            goto empty;
-    } else if (*text.PStringData == L"")
-        goto empty;
-    return text;
-empty:
-    {
-        NGameText::CDataBank* bank = CMainGameComponent::Get()->TextBank;
-        long textId = bank->FindIndexBySymbolCRC(CCharString("TXT_OBJT_EMPTY").GetCRC());
-        if (textId > 0)
-            return PInventory->GetInventoryText(textId);
+    CWideString text = ItemsInCategory[HighlightedItemIndex].GetItemDescription();
+    if (text == L"") {
+        const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
+        long index = bank.FindIndexBySymbolCRC(CCharString("TXT_OBJT_EMPTY").GetCRC());
+        if (index > 0)
+            return PInventory->GetInventoryText(index);
     }
     return text;
-}
 }

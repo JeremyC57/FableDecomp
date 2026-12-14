@@ -1,0 +1,7 @@
+# leaf ?GetHighlightedItemText@CCategory@NInventory@@QBE?AVCWideString@@ABVCGameDefinitionManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??8CWideStringData@@QBE_NPBG@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??8CWideString@@QBE_NPBG@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEPBVCItem@NInventory@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEABVCItem@NInventory@@I@Z

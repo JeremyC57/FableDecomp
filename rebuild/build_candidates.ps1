@@ -2499,6 +2499,7 @@ $catalog = @(
         Module = 'CUserProfileManager'
         Source = '00/40/CUserProfileManager_GetAssignedInputsPassive_004088e0.cpp'
         TestSource = '00/40/CUserProfileManager_GetAssignedInputsPassive_004088e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'CUserProfileManager_004088e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -4254,7 +4255,8 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/45/CPersistContext_TransferCEngineGraphic_00451e11.cpp'
         TestSource = '00/45/CPersistContext_TransferCEngineGraphic_00451e11_test.cpp'
-        PassPattern = 'CEngineLightingManager_00451e11_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os /Oy-'
+        PassPattern = '00451e11_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0045212a'
@@ -32520,7 +32522,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006a7580'
-        Module = '_global'
+        Module = 'CThingFilter_IsThingAbleToBeEngagedInCombat'
         Source = '00/6a/std_Consvalpairmorphd_006a7580.cpp'
         TestSource = '00/6a/std_Consvalpairmorphd_006a7580_test.cpp'
         PassPattern = 'THUNK_FORWARD_OK'
@@ -33424,7 +33426,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006a7570'
-        Module = '_global'
+        Module = 'CThingFilter_IsAICreatureWillingToAttack'
         Source = '00/6a/global_Consval_006a7570.cpp'
         TestSource = '00/6a/global_Consval_006a7570_test.cpp'
         PassPattern = '006a7570_TEST PASS'
@@ -41605,7 +41607,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009fc520'
-        Module = 'CInputProcessGameBase'
+        Module = 'CResourceList'
         Source = '00/9f/CInputProcessGameBase_AddToInterface_009fc520.cpp'
         TestSource = '00/9f/CInputProcessGameBase_AddToInterface_009fc520_test.cpp'
         PassPattern = 'RB_9fc520_OK'
@@ -43133,7 +43135,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0067d7b0'
-        Module = 'CPlayerGui'
+        Module = 'CPersistTraits<class_CEngineGraphic>'
         Source = '00/67/CPlayerGui_ForceOpen_0067d7b0.cpp'
         TestSource = '00/67/CPlayerGui_ForceOpen_0067d7b0_test.cpp'
         PassPattern = 'OK_0067d7b0'
@@ -47034,7 +47036,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f35a10'
-        Module = 'CModeSitBase'
+        Module = 'CSpawnedFuncBase'
         Source = '00/f3/CModeSitBase_RemoveModeWithAction_00f35a10.cpp'
         TestSource = '00/f3/CModeSitBase_RemoveModeWithAction_00f35a10_test.cpp'
         PassPattern = 'SIT_REMOVE_OK'
@@ -68334,7 +68336,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00987670'
-        Module = 'ReturnParam_Identity_00987670'
+        Module = 'C4DVector'
         Source = '00/98/ReturnParamIdentity00987670_ReturnParamIdentity00987670_00987670.cpp'
         TestSource = '00/98/ReturnParamIdentity00987670_ReturnParamIdentity00987670_00987670_test.cpp'
         PassPattern = 'OK_00987670'
@@ -117982,7 +117984,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f35a90'
-        Module = '_gapscan'
+        Module = 'CCountedPointer<class_NScript::CPredicateBase_const>'
         Source = '00/f3/gapscan_sub00f35a90_00f35a90.cpp'
         TestSource = '00/f3/gapscan_sub00f35a90_00f35a90_test.cpp'
         PassPattern = 'PASS_00f35a90'
@@ -122979,7 +122981,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ac20c0'
-        Module = 'CThingFilter_IsValid'
+        Module = 'CVertexBufferBase'
         Source = '00/ac/CThingFilterIsValid_operator_00ac20c0.cpp'
         TestSource = '00/ac/CThingFilterIsValid_operator_00ac20c0_test.cpp'
         PassPattern = 'PASS_00ac20c0'
@@ -149961,7 +149963,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f35aa0'
-        Module = 'CCountedPointer_00f35a90'
+        Module = 'CCountedPointer<class_NScript::CPredicateBase_const>'
         Source = '00/f3/CCountedPointer00f35a90_Reset_00f35aa0.cpp'
         TestSource = '00/f3/CCountedPointer00f35a90_Reset_00f35aa0_test.cpp'
         PassPattern = '00f35aa0_TEST PASS'
@@ -150690,7 +150692,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00657138'
-        Module = 'CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>'
         Source = '00/65/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElementCounterList_CCountedPointer_00657138.cpp'
         TestSource = '00/65/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElementCounterList_CCountedPointer_00657138_test.cpp'
         PassPattern = '00657138_TEST PASS'
@@ -184438,7 +184440,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00657016'
-        Module = '_global'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>'
         Source = '00/65/global_CallIfNonNull00657016_00657016.cpp'
         TestSource = '00/65/global_CallIfNonNull00657016_00657016_test.cpp'
         PassPattern = '00657016_TEST PASS'
@@ -192614,7 +192616,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bc934'
-        Module = 'CCategory'
+        Module = 'NInventory::CCategory'
         Source = '00/5b/CCategory_SetAsSelected_005bc934.cpp'
         TestSource = '00/5b/CCategory_SetAsSelected_005bc934_test.cpp'
         PassPattern = '005bc934_TEST PASS'
@@ -214667,14 +214669,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bcea4'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_UpdateInventoryAnimXAxis_005bcea4.cpp'
         TestSource = '00/5b/CTCInventoryBase_UpdateInventoryAnimXAxis_005bcea4_test.cpp'
         PassPattern = '005bcea4_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005bcef8'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_UpdateInventoryAnimZAxis_005bcef8.cpp'
         TestSource = '00/5b/CTCInventoryBase_UpdateInventoryAnimZAxis_005bcef8_test.cpp'
         PassPattern = '005bcef8_TEST PASS'
@@ -227502,9 +227504,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bd8a0'
-        Module = 'CItem'
+        Module = 'NInventory::CItem'
         Source = '00/5b/CItem_GetItemDescription_005bd8a0.cpp'
         TestSource = '00/5b/CItem_GetItemDescription_005bd8a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = '005bd8a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -270104,7 +270107,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bd699'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_UpdateInventoryAnim_005bd699.cpp'
         TestSource = '00/5b/CTCInventoryBase_UpdateInventoryAnim_005bd699_test.cpp'
         PassPattern = '005bd699_TEST PASS'
@@ -290992,6 +290995,7 @@ $catalog = @(
         Module = 'NInventory::CCategory'
         Source = '00/5b/NInventoryCCategory_GetHighlightedItemText_005bda1d.cpp'
         TestSource = '00/5b/NInventoryCCategory_GetHighlightedItemText_005bda1d_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = '005bda1d_TEST PASS'
     }
     [pscustomobject]@{
@@ -314751,7 +314755,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0067d830'
-        Module = 'CPersistTraits<CEngineGraphic>'
+        Module = 'CPersistTraits<class_CEngineGraphic>'
         Source = '00/67/CPersistTraitsCEngineGraphic_TransferBinaryIn_0067d830.cpp'
         TestSource = '00/67/CPersistTraitsCEngineGraphic_TransferBinaryIn_0067d830_test.cpp'
         PassPattern = '0067d830_TEST PASS'

@@ -1,0 +1,5 @@
+# leaf ?SetPredicate@CSpawnedFuncBase@@QAEXABVCPredicateBase@NScript@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAEXXZ
+EQ	EQ	00f35a90	a2,b,c	pickany	12	12	n	y	?DeleteData@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@SIXPAX@Z
+EQ	EQ	00f35aa0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAEXPBVCPredicateBase@NScript@@@Z

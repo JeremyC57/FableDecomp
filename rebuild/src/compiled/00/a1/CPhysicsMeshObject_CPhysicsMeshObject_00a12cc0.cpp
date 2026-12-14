@@ -1,5 +1,4 @@
 // CPhysicsMeshObject::CPhysicsMeshObject(const CIVCountedPointer<const CPhysicsMesh>& mesh, const C3DVector& position, const CRightHandedSet& orientation, float scale) -- base and empty Mesh, then `Mesh = mesh` (release/add-ref) and SetPositionMatrix
-// Leaf: ??0CPhysicsMeshObject
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A12CC0, length 95 bytes.
 // Identity: Ego_r.pdb CPhysicsMeshObject (Mesh +4, PositionMatrix +8, Scale +0x38, OO_Scale +0x3C);
@@ -10,48 +9,22 @@
 // ASSIGNED in the body: its inline operator= re-reads the member, skips equal pointers, releases
 // the old pointee (kept in ecx) and clears the member, then stores the new pointer and add-refs it
 // (`inc [eax+4]`). `ret 10h` = four arguments.
-#include "engine/C3DVector.h"
-class CRightHandedSet { public: C3DVector Up, Forward; };
-
-class CPhysicsMesh { public:
-    virtual void v00();
-    virtual void DeleteThis();                     // slot 1
-    long m_refCount;                               // +0x04
-};
-
-template <class T> class CIVCountedPointer { public:
-    T* m_pObject;
-    CIVCountedPointer() : m_pObject(0) { }
-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* object = m_pObject;
-            if (object) {
-                if (--object->m_refCount == 0)
-                    object->DeleteThis();
-                m_pObject = 0;
-            }
-            m_pObject = other.m_pObject;
-            if (m_pObject)
-                ++m_pObject->m_refCount;
-        }
-        return *this;
-    }
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-class CPhysicsMeshObject : public CBaseClass { public:           // vtable 0x0125D084
-    CIVCountedPointer<CPhysicsMesh> Mesh;          // +0x04
-    float PositionMatrix[12];                      // +0x08 CMatrix3x4
-    float Scale;                                   // +0x38
-    float OO_Scale;                                // +0x3c
-    CPhysicsMeshObject(const CIVCountedPointer<CPhysicsMesh>& mesh, const C3DVector& position, const CRightHandedSet& orientation, float scale);
-    void SetPositionMatrix(const C3DVector& position, const CRightHandedSet& orientation, float scale);   // 0x00A114B0
-};
-
-CPhysicsMeshObject::CPhysicsMeshObject(const CIVCountedPointer<CPhysicsMesh>& mesh, const C3DVector& position, const CRightHandedSet& orientation, float scale)
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/004a1cb0/respell/00a12cc0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+// Flags: /O2 /Oy /W3
+// Leaf: ??0CPhysicsMeshObject@@QAE@ABV?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@ABVC3DVector@@ABVCRightHandedSet@@M@Z
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CPHYSICSMESHOBJECT
+#define FABLE_RETAIL_MESH_OBJECT_POSITION_CTOR_PASS31
+#define FABLE_RETAIL_CPHYSICSMESHOBJECT_SETPOSITIONMATRIX
+#include "engine/CPhysicsMesh.h"
+#include "engine/CPhysicsMeshObject.h"
+CPhysicsMeshObject::CPhysicsMeshObject(const CIVCountedPointer<const CPhysicsMesh>& mesh,
+                                       const C3DVector& position,const CRightHandedSet& axes,float scale)
 {
     Mesh = mesh;
-    SetPositionMatrix(position, orientation, scale);
+    SetPositionMatrix(position, axes, scale);
 }

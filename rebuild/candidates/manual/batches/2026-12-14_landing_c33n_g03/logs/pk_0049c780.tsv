@@ -1,0 +1,7 @@
+# leaf ?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEPAVCClassTypeInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEAAVCClassTypeInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?GetTypeList@CClassFactory@@IAEAAV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@K@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetTypeList@CThingManager@@QAEAAV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@E@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Address@TypeListAccess@?A0xd13bd8f0@@SAP8CThingSearchTools@@BEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@ZXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceTypeList@?A0xd13bd8f0@@YAP8CThingSearchTools@@BEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@ZXZ

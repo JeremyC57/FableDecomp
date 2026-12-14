@@ -9923,7 +9923,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00556930	FindScriptThingByUid_00556930	_global	__thiscall	bool	2	CGameScriptThingManager *,CThing *	1	yes	accepted									
 00556980	NotifyOfRedefinition	NUISystem::CRedefinerList	__thiscall	void	1	CManager *	1	yes	accepted									
 00556a40	GenerateListItems	NUISystem::CRedefinerList	unknown	undefined	0		0	yes	accepted									
-00557000	Refresh	NUISystem::CRedefinerList	unknown	undefined	0		0	yes	accepted									
+00557000	BuildKeyList	NUISystem::CRedefinerList	unknown	undefined	0		0	yes	accepted									
 00557080	Update	NUISystem::CRedefinerList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005570f0	OnActivate	NUISystem::CRedefinerList	__thiscall	void	1	CRedefinerList *	1	yes	accepted									
 00557330	ReturnArg_00557330	_unattributed	unknown	undefined	0		0			discovered	gapscan							
@@ -10796,7 +10796,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0057ff30	GetDef<CSpecialAbilitiesDrunkennessDef>	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CSpecialAbilitiesDrunkennessDef_const_> *	1	yes	accepted									
 0057ff92	GetSubDef<CAppearanceModifierDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAbilityDef_const_> *	1	yes	accepted									
 00580034	GetSubDef<CHeroDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAbilityDef_const_> *	1	yes	accepted									
-005800d6	GetPFirstLeafThing<CFilter_Bind2<CThingFilter_HasDefName,CThingFilter_HasScriptData>,CThingMarker>	CThingSearchTools	__thiscall	bool	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_HasDefName,CThingFilter_HasScriptData> *,CThingMarker * *	1	yes	accepted									
+005800d6	GetPFirstLeafThing<class_CFilter_Bind2<class_CThingFilter_HasDefName,_class_CThingFilter_HasScriptData>,_class_CThingMarker>	CThingSearchTools	__thiscall	bool	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_HasDefName,CThingFilter_HasScriptData> *,CThingMarker * *	1	yes	accepted									
 00580133	GetCellBoundingBox	CEngineSceneGrid	__thiscall	bool	4	CEngineSceneGrid *,C3DBoundingBox *,ulong,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\CEngineSceneGrid_GetCellBoundingBox_00580133.cpp
 00580159	TransferIn	CPersistContext_TransferableVector<CHeroMarriageInfo>	__thiscall	void	4	CPersistContext_TransferableVector<long> *,CPersistContext *,CCharString *,long	1	yes	accepted									
 00580194	TransferIn	CPersistTraits<CHeroMarriageInfo>	__thiscall	void	4	CPersistTraits<CHeroMarriageInfo> *,CPersistContext *,CStringParser *,CHeroMarriageInfo *	1	yes	accepted									
@@ -11742,7 +11742,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bc836	RemoveAllNonQuestPersistentItems	CCategory	__thiscall	void	1	CCategory *	1	yes	accepted									
 005bc8ac	GetUniqueItemCountInCategory	NInventory::CCategory	__thiscall	long	1	CCategory *	1	yes	accepted									
 005bc8eb	GetNumberOfSlotsBetweenIndexesInDirection	CCategory	__thiscall	long	4	CCategory *,long,long,long	1	yes	accepted									
-005bc934	SetAsSelected	CCategory	__thiscall	void	2	CCategory *,bool	1	yes	accepted									
+005bc934	SetAsSelected	NInventory::CCategory	__thiscall	void	2	CCategory *,bool	1	yes	accepted									
 005bc988	GetHighlightedItem	NInventory::CCategory	__thiscall	long	1	CCategory *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCategory_GetHighlightedItem_005bc988.cpp
 005bc99c	GetHighlightedItem	NInventory::CCategory	__thiscall	long	1	CCategory *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCategory_GetHighlightedItem_005bc99c.cpp
 005bc9b0	GetItemInSlotWithIndex	NInventory::CCategory	__thiscall	long	2	CCategory *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCategory_GetItemInSlotWithIndex_005bc9b0.cpp
@@ -11758,8 +11758,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bce2f	GetCategoryCount	NInventory::CTCInventoryBase	__thiscall	long	1	CWorldMap *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CWorldMap_DrawGetNoMaps_005bce2f.cpp
 005bce3c	GetCategoryWithIndex	NInventory::CTCInventoryBase	__thiscall	CCategory *	2	CTCInventoryBase *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CTCInventoryBase_GetCategoryWithIndex_005bce3c.cpp
 005bce49	DrawInventoryText	CTCInventoryBase	__thiscall	void	7	CTCInventoryBase *,C2DVector,CFontBank *,CWideString *,ETextLayout,CRGBColour *,bool	1	yes	accepted									
-005bcea4	UpdateInventoryAnimXAxis	CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
-005bcef8	UpdateInventoryAnimZAxis	CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
+005bcea4	UpdateInventoryAnimXAxis	NInventory::CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
+005bcef8	UpdateInventoryAnimZAxis	NInventory::CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
 005bcf4c	SetQuestPersistentFlagForItems	NInventory::CTCInventoryBase	__thiscall	void	2	CTCInventoryBase *,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CTCInventoryBase_SetQuestPersistentFlagForItems_005bcf4c.cpp
 005bcf51	IncrementQuestPersistentRefCountForNonPersistentItems	CTCInventoryBase	__fastcall	void	2	allocator<NCreatureHitNotification::CFlash> *,CFlash *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\global_Destval_005bcf51.cpp
 005bcf61	GetNextOccupiedSlot	CCategory	__thiscall	long	2	CCategory *,long	1	yes	accepted									
@@ -11784,9 +11784,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bd597	CloseInventory	NInventory::CTCInventoryBase	__thiscall	void	2	CCategory *,bool	1	yes	accepted									
 005bd5db	GetCategoryWithAssociationThing	CTCInventoryBase	__thiscall	CCategory *	2	CTCInventoryBase *,CThing *	1	yes	accepted									
 005bd630	GetCategoryWithIdentifier	CTCInventoryBase	__thiscall	CCategory *	2	CTCInventoryBase *,EInventoryCategoryIdentifier	1	yes	accepted									
-005bd699	UpdateInventoryAnim	CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
+005bd699	UpdateInventoryAnim	NInventory::CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
 005bd82e	GetInventoryItemDef	CItem	__thiscall	CDefPointer<CInventoryItemDef_const_>	1	CItem *	1	yes	accepted									
-005bd8a0	GetItemDescription	CItem	__thiscall	CWideString	1	CItem *	1	yes	accepted									
+005bd8a0	GetItemDescription	NInventory::CItem	__thiscall	CWideString	1	CItem *	1	yes	accepted									
 005bd931	GetMaximumNumberOfItems	NInventory::CItem	__thiscall	long	1	CItem *	1	yes	accepted									
 005bd96b	GetFirstEmptySlot	NInventory::CCategory	__thiscall	long	1	CCategory *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCategory_GetFirstEmptySlot_005bd96b.cpp
 005bd993	GetHighlightedItemMaxInCategory	NInventory::CCategory	__thiscall	void	1	CRenderTarget *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CRenderTarget_DetachTarget_005bd993.cpp
@@ -14136,14 +14136,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00656fab	push_back	CArray<std::pair<long,long>_>	__thiscall	void	2	CArray<std::pair<long,long>_> *,pair<long,long> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CArraystdpairlong_pushback_00656fab.cpp
 00656fe9	OnDie	CTCMapwho	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CTCMapwho_OnDie_00656fe9.cpp
 00656ffe	CallIfNonNull_00656ffe	_global	unknown	undefined	0		0			discovered	gapscan							
-00657016	CallIfNonNull_00657016	_global	unknown	undefined	0		0			discovered	gapscan							
+00657016	DeleteData	CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>	unknown	undefined	0		0			discovered	gapscan							
 00657022	OnDie	CTCMapwho	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CTCMapwho_OnDie_00657022.cpp
 00657037	resize	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
 00657069	resize	std::vector<C2DCoordI, std::allocator<C2DCoordI>>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted									
 0065707e	CCountedPointer_00656fe9	CCountedPointer_00656fe9	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
 006570bc	CCountedPointer	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer>	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
 006570fa	CCountedPointer_0065700a	CCountedPointer_0065700a	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
-00657138	CCountedPointer	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
+00657138	CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>	CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList>	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
 00657176	CCountedPointer_00657022	CCountedPointer_00657022	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
 006571b4	DrawExpressionList	NPlayerGui::CDrawAbilityButtons	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006571b7	vfunc_8	NPlayerGui::CDrawAbilityButtons	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -15211,9 +15211,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0067d5c0	_M_allocate_and_copy	std::vector<CBlurredAttitudesDef>	unknown	undefined	0		0	yes	accepted									
 0067d610	resize	std::vector<CBlurredAttitudesDef>	unknown	undefined	0		0	yes	accepted									
 0067d6b0	TransferVectorOfSubComponents<CBlurredAttitudesDef>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<CEngineLocalDetailObjectDef,std::allocator<CEngineLocalDetailObjectDef>_> *	1	yes	accepted									
-0067d7b0	ForceOpen	CPlayerGui	__thiscall	void	1	CPlayerGui *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CPlayerGui_ForceOpen_0067d7b0.cpp
+0067d7b0	CPersistTraits<class_CEngineGraphic>	CPersistTraits<class_CEngineGraphic>	__thiscall	void	1	CPlayerGui *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CPlayerGui_ForceOpen_0067d7b0.cpp
 0067d7d0	TransferBinaryOut	CPersistTraits<CEngineGraphic>	__thiscall	void	3	CPersistTraits<CEngineGraphic> *,CDataOutputStream *,CEngineGraphic *	1	yes	accepted									
-0067d830	TransferBinaryIn	CPersistTraits<CEngineGraphic>	__thiscall	void	3	CPersistTraits<CEngineGraphic> *,CMemoryDataInputStream *,CEngineGraphic *	1	yes	accepted									
+0067d830	TransferBinaryIn	CPersistTraits<class_CEngineGraphic>	__thiscall	void	3	CPersistTraits<CEngineGraphic> *,CMemoryDataInputStream *,CEngineGraphic *	1	yes	accepted									
 0067df60	TransferBinaryIn	CPersistTraits<CDegradableInfo>	__thiscall	void	2	CMemoryDataInputStream &,CDegradableInfo &	1	yes	accepted									
 0067e290	Transfer	CDegradableDef	__thiscall	void	1	CPersistContext &	1	yes	accepted									
 0067e4e0	fill<CDegradableInfo *, CDegradableInfo>	std	__fastcall	void	3	CDegradableInfo *,CDegradableInfo *,CDegradableInfo const &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\global_FillCHeroMarriageInfoCHeroMarriageInfo_0067e4e0.cpp
@@ -16233,8 +16233,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006a74f0	operator()	CThingFilter_HasAnyScriptName	__thiscall	bool	2	CThingFilter_HasAnyScriptName *,CThing *	1	yes	accepted									
 006a7530	operator()	CThingFilter_HasScriptSupervision	__thiscall	bool	2	CThingFilter_HasScriptSupervision *,CThing *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CThingFilterHasScriptSupervision_operator_006a7530.cpp
 006a7550	operator()	CThingFilter_EnemyCreature	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006a7550.cpp
-006a7570	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	std	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\global_Consval_006a7570.cpp
-006a7580	CdeclCall_IsAbleToBeEngagedInCombat_006a7580	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\std_Consvalpairmorphd_006a7580.cpp
+006a7570	operator	CThingFilter_IsAICreatureWillingToAttack	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\global_Consval_006a7570.cpp
+006a7580	operator	CThingFilter_IsThingAbleToBeEngagedInCombat	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\std_Consvalpairmorphd_006a7580.cpp
 006a7590	operator()	CThingFilter_ObjectHasProperty	__thiscall	bool	2	CThingFilter_MarkerHasProperty *,CThingMarker *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CThingFilterMarkerHasProperty_operator_006a7590.cpp
 006a75b0	operator()	CThingFilter_MarkerHasProperty	__thiscall	bool	2	CThingFilter_MarkerHasProperty *,CThingMarker *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CThingFilterMarkerHasProperty_operator_006a75b0.cpp
 006a75d0	operator()	CThingFilter_AICreatureHasProperty	__thiscall	bool	2	CThingFilter_AICreatureHasProperty *,CThingAICreature *	1	yes	accepted									
@@ -33062,7 +33062,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00987040	operator()	CThingFilter_IsAICreatureMatchingTypeAndFactionNearby	__thiscall	bool	2	CThingFilter_IsAICreatureMatchingTypeAndFactionNearby *,CThingAICreature *	1	yes	accepted									
 009871c0	GetPFirstThingInRoughArea<CFilter_Bind4<CThingFilter_IsNot,CThingFilter_IsCreatureType,CThingFilter_In2DRange,CThingFilter_In2DRange>,CThingAICreature_const_>	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,C2DBoxI *,CFilter_Bind4<CThingFilter_IsNot,CThingFilter_IsCreatureType,CThingFilter_In2DRange,CThingFilter_In2DRange> *,CThingAICreature * *	1	yes	accepted									
 00987430	GetPFirstThingInRoughArea	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,C2DBoxI *,CThingFilter_IsAICreatureMatchingTypeAndFactionNearby *,CThingAICreature * *	1	yes	accepted									
-00987670	ReturnParam_Identity_00987670	_global	unknown	undefined	0		0	unmeasured	review-high						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\98\ReturnParamIdentity00987670_ReturnParamIdentity00987670_00987670.cpp
+00987670	C4DVector	C4DVector	unknown	undefined	0		0	unmeasured	review-high						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\98\ReturnParamIdentity00987670_ReturnParamIdentity00987670_00987670.cpp
 00987700	ReturnParam_Identity_00987700	_global	unknown	undefined	0		0	unmeasured	review-high						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\98\ReturnParamIdentity00987700_ReturnParamIdentity00987700_00987700.cpp
 00987bf0	Transform	CMatrix34	__thiscall	CQuaternion	2	CQuaternion *,CQuaternion *	1	yes	accepted									
 00987cf0	GetName_Unknown	_global	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
@@ -35499,7 +35499,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009fc150	FrameEnd	CResourceList	__thiscall	void	1	CResourceList *	1	yes	accepted									
 009fc160	AddExperience	CTCCoopSpirit	__thiscall	void	2	CTCCoopSpirit *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CTCCoopSpirit_AddExperience_009fc160.cpp
 009fc170	UnloadNextResource	CResourceList	__thiscall	bool	2	CResourceList *,ulong	1	yes	accepted									
-009fc210	ShrinkResources	CResourceList_Methods	unknown	undefined	0		0	yes	accepted									
+009fc210	ShrinkResources	CResourceList	unknown	undefined	0		0	yes	accepted									
 009fc250	ProcessLoadingQueue	CResourceList	__thiscall	void	3	CResourceList *,bool,double	1	yes	accepted									
 009fc380	AddResource	CResourceBank	__thiscall	void	2	CResourceBank *,CResource *	1	yes	accepted									
 009fc3c0	RemoveResource	CResourceBank	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
@@ -35510,7 +35510,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009fc450	SetAsLRU	CResource	__thiscall	void	1	CResource *	1	yes	accepted									
 009fc4a0	SetAsMRU	CResource	__thiscall	void	1	CResource *	1	yes	accepted									
 009fc4f0	MakeFreeSpace	CResourceList	__thiscall	bool	2	CResourceList *,ulong	1	yes	accepted									
-009fc520	AddToInterface	CInputProcessGameBase	__thiscall	bool	2	CInputProcessGameBase *,CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CInputProcessGameBase_AddToInterface_009fc520.cpp
+009fc520	SetMaximumMemory	CResourceList	__thiscall	bool	2	CInputProcessGameBase *,CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CInputProcessGameBase_AddToInterface_009fc520.cpp
 009fc540	HandleFailedAllocation	CResourceList	__thiscall	bool	2	CResourceList *,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CResourceList_HandleFailedAllocation_009fc540.cpp
 009fc550	~CResource	CResource	__thiscall	void	1	CMemoryBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CMemoryBlock_CMemoryBlock_009fc550.cpp
 009fc570	CResourceList	CResourceList	__thiscall	undefined	1	CResourceList *	0	yes	accepted									
@@ -39547,7 +39547,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ac2070	`scalar deleting destructor'	CIndexBuffer	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 00ac20a0	Lock	CVertexBufferBase	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ac\CThingFilterIsValid_operator_00ac20a0.cpp
 00ac20b0	Unlock	CVertexBufferBase	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ac\CThingFilterIsValid_operator_00ac20b0.cpp
-00ac20c0	operator()	CThingFilter_IsValid	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ac\CThingFilterIsValid_operator_00ac20c0.cpp
+00ac20c0	IsBusy	CVertexBufferBase	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ac\CThingFilterIsValid_operator_00ac20c0.cpp
 00ac20d0	Sizeof	CVertexBufferBase	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
 00ac20e0	func_00ac20e0	CThingFilter_IsValid	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
 00ac20f0	func_00ac20f0	CThingFilter_IsValid	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
@@ -55463,10 +55463,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f359e0	__EH_epilog3	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\global_EHepilog3_00f359e0.cpp
 00f359f0	SetMember_byte0x28_00f359f0	_global	__thiscall	void	2	CTCPhysicsNavigator *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\EnableNavigator_EnableNavigator_00f359f0.cpp
 00f35a00	TestPredicate	CSpawnedFuncBase	__thiscall	bool	1	CSpawnedFuncBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\CSpawnedFuncBase_TestPredicate_00f35a00.cpp
-00f35a10	RemoveModeWithAction	NCreatureMode::CModeSitBase	__thiscall	void	2	CModeSitBase *,CCreatureActionBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\CModeSitBase_RemoveModeWithAction_00f35a10.cpp
+00f35a10	SetPredicate	CSpawnedFuncBase	__thiscall	void	2	CModeSitBase *,CCreatureActionBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\CModeSitBase_RemoveModeWithAction_00f35a10.cpp
 00f35a30	RemovePredicate	CSpawnedFuncBase	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted									
-00f35a90	sub_00f35a90	_global	unknown	undefined	0		0			discovered	gapscan							
-00f35aa0	Reset	CCountedPointer_00f35a90	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
+00f35a90	DeleteData	CCountedPointer<class_NScript::CPredicateBase_const>	unknown	undefined	0		0			discovered	gapscan							
+00f35aa0	Reset	CCountedPointer<class_NScript::CPredicateBase_const>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 00f35b10	SetPredicate	CEntityScriptBase	__thiscall	__uint64	2	CWorldMap *,long	1	yes	accepted									
 00f35b30	IsActiveThreadTerminating	CEntityScriptBase	__thiscall	void	1	CCreatureAction_TrollWhackGroundBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\CCreatureActionTrollWhackGroundBase_Initialise_00f35b30.cpp
 00f35b40	~CEntityScriptBase	CEntityScriptBase	__thiscall	void	1	CFrontEndScreen *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\CFrontEndScreen_dtor_00f35b40.cpp
