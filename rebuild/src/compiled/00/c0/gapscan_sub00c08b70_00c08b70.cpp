@@ -1,19 +1,14 @@
 // Null-guarded virtual call: `if (p) p->Slot14(1);` __fastcall p=ecx.
-struct Obj {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void slot12();
-    virtual void slot13();
-    virtual void Call(int flags);
-};
-extern "C" void __fastcall CallIfSet(Obj* p) { if (p) p->Call(1); }
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c08b70 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?DeleteMe@CSoundSystem@@UAEXXZ
+// Flags: /O2 /Oy /W3
+// Descriptive: libpk sound system. Slot and lifetime evidence in 00C16580.
+#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#include "libpk/CSoundSystem.h"
+
+void CSoundSystem::DeleteMe()
+{
+    delete this;
+}

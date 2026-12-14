@@ -8,28 +8,19 @@
 // from head->parent (right when node->key < key, else remember the node and go left), then the
 // result is end() (the head) when nothing was found or key < found->key. The iterator is returned
 // through the hidden pointer (`ret 8`: result pointer + key reference). One of 14 bodies.
-struct CRetailTree_ulongkey {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned long key; };
-    struct iterator { node* current; iterator(node* n) : current(n) { } };
-    node* head;
-    unsigned long size;
-    iterator find(const unsigned long& key);
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00b83520 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?find@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@ABK@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_MAP
+#include "engine/C3DVector.h"
+#include "engine/CArray.h"
+#include "stlport/fable_map.h"
 
-CRetailTree_ulongkey::iterator CRetailTree_ulongkey::find(const unsigned long& key)
-{
-    node* result = head;
-    node* n = head->parent;
-    while (n) {
-        if (!(n->key < key)) {            // Dinkumware _Lbound: `if (!comp(key(node), k))`
-            result = n;
-            n = n->left;
-        }
-        else
-            n = n->right;
-    }
-    node* found = result;
-    if (found == head || key < found->key)
-        found = head;                      // end(): a single return through one pointer keeps retail's block order
-    return iterator(found);
-}
+typedef std::pair<const unsigned long, CArray<C3DVector> > BoneEntry;
+typedef std::_Rb_tree<unsigned long, BoneEntry, std::_Select1st<BoneEntry>,
+                     std::less<unsigned long>, std::allocator<BoneEntry> > BoneTree;
+
+template BoneTree::iterator BoneTree::find(const unsigned long&);

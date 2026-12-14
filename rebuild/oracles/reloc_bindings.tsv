@@ -13955,7 +13955,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@@Z	00aed2f0	00aeb2d0
 ?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z	00aee240	00aeb4a0
 ??$FindString@PAVCCharString@@V1@USRandomAccessIteratorTag@@@@YIPAVCCharString@@PAV0@0ABV0@ABUSRandomAccessIteratorTag@@@Z	004b8e40	00aebc90
-?ClearAllParticles@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	00af58a0	00aed140
 ?ClearAllDecals@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	00af58d0	00aed1e0
 ?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NPAVC3DBoundingSphere@@MPAUCParticleUpdateParameters@2@@Z	00af3fb0	00aed2f0
 ?GetPosition@CParticleEmitter@NParticleEngine@@QBE?AVC3DVector@@XZ	006e1b10	00aed2f0
@@ -42132,3 +42131,4 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?WatchForAcolyteHit@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z	00e6af20	00e6aac0
 ??_7?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@6B@	012ed6b8	00e9dac0
 ?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXVCScriptThing@@@Z	00e9dc80	00e9dac0
+?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z	00af58a0	00aed140

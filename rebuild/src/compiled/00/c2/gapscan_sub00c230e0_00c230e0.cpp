@@ -1,11 +1,26 @@
 // Free __stdcall comparison: a->[0x0] == b->[0xc].
-#pragma pack(push,1)
-struct A {
-    int field;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c230e0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?IsKeyEqual@CVtable_012b3860@@UBEHPBX0@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: sound event list 012b3860, slot 2. Item fields are named by position.
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+#define FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
+#define FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE
+#define FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33
+#include "libpk/CSoundEventSet.h"
+
+class CUnprovenListItem_012b3a38 {
+public:
+    unsigned long Field00;
+    unsigned char Unrecovered[8];
+    unsigned long Field0c;
+    unsigned long Field10;
 };
-struct B {
-    char pad_0[0xc];
-    int field;
-};
-#pragma pack(pop)
-extern "C" bool __stdcall Compare(A* a, B* b) { return a->field == b->field; }
+
+int CVtable_012b3860::IsKeyEqual(const void* key, const void* item) const
+{
+    return *static_cast<const unsigned long*>(key) == static_cast<const CUnprovenListItem_012b3a38*>(item)->Field0c;
+}

@@ -1,4 +1,4 @@
-// CItemCollectionOwner_00c23010::TransferAllFrom(CItemSource*) -- target(+0x4)->Reserve(src->GetCount() + target->GetCount()), then detach each item from the source and Add it here
+// CVtable_012b3860::TransferAllFrom(CItemSource*) -- target(+0x4)->Reserve(src->GetCount() + target->GetCount()), then detach each item from the source and Add it here
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C23010, oracle length 100 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,60 +10,23 @@
 // re-read -- the retail TU assumes no aliasing), then every item the source hands out
 // (slot +0x2c) is detached from it (slot +0x20) and added here (slot +0x24). The
 // manifest label is propagated; the classes are named by role. One of 41 bodies.
-struct CItem;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c23010 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?TransferAllFrom@CVtable_012b3860@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: libpk list slot 16 of the sound event set at 012b3860.
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+#define FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
+#define FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE
+#define FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33
+#include "libpk/CSoundEventSet.h"
 
-struct CItemSource {
-    virtual void _slot00();
-    virtual void _slot04();
-    virtual void _slot08();
-    virtual void _slot0c();
-    virtual void _slot10();
-    virtual void _slot14();
-    virtual void _slot18();
-    virtual void _slot1c();
-    virtual void Remove(CItem* item);
-    virtual void _slot24();
-    virtual void _slot28();
-    virtual CItem* GetFirst();
-    virtual void _slot30();
-    virtual void _slot34();
-    virtual void _slot38();
-    virtual long GetCount();
-};
-
-struct CItemTarget {
-    virtual void _slot00();
-    virtual void _slot04();
-    virtual void _slot08();
-    virtual void _slot0c();
-    virtual void Reserve(long count);
-    virtual void _slot14();
-    virtual void _slot18();
-    virtual void _slot1c();
-    virtual void _slot20();
-    virtual void _slot24();
-    virtual long GetCount();
-};
-
-struct CItemCollectionOwner_00c23010 {
-    virtual void _slot00();
-    virtual void _slot04();
-    virtual void _slot08();
-    virtual void _slot0c();
-    virtual void _slot10();
-    virtual void _slot14();
-    virtual void _slot18();
-    virtual void _slot1c();
-    virtual void _slot20();
-    virtual void Add(CItem* item);
-    CItemTarget* m_pTarget;                // +0x4
-    void TransferAllFrom_CItemCollectionOwner_00c23010(CItemSource* source);
-};
-
-void CItemCollectionOwner_00c23010::TransferAllFrom_CItemCollectionOwner_00c23010(CItemSource* source)
+void CVtable_012b3860::TransferAllFrom(PKCTRList<CUnprovenListItem_012b3a38>* source)
 {
-    m_pTarget->Reserve(source->GetCount() + m_pTarget->GetCount());
-    for (CItem* item = source->GetFirst(); item; item = source->GetFirst()) {
+    m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
+    for (CUnprovenListItem_012b3a38* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }

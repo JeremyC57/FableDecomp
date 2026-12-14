@@ -3,7 +3,7 @@
 //   empty group), and when the engine exists and the handle is live: ask the engine to clear each non-negative child primitive id of
 //   that group (CParticle::GetPrimID), then clear the group's handle and id list (CParticle::ClearParentHandle; retail's PEngine/null
 //   test jumps past it, 0x00AF515B -> 0x00AF5256); finally empty both particle arrays (CParticle::ClearAll).
-// Leaf: ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@V?$_List_val@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@@std@@@Z
+// Leaf: ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF5090, 657 bytes, thiscall `ret 4`; callers DeleteParticle 0x00AF5330, ClearAllParticles 0x00AF58A0, ...
 // Callees: CBaseClass::CBaseClass 0x0099A2D0 / CBaseClass::~CBaseClass 0x0099A2E0 (the local handle's base), CIEngine slot 30
 //   ClearChildPrimitive(CEnginePrimitiveHandle&, unsigned long) (+0x78), CEnginePersistentPrimitiveBase::NotifyReleased (slot 3,

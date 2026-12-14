@@ -1,10 +1,15 @@
 // Member getter at this+0x38. __fastcall this=ecx. pack(1) keeps the field at
 // the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    char pad[0x38];
-    int field;
-    int Get();
-};
-#pragma pack(pop)
-int T::Get() { return this->field; }
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c0a590 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetEngine@CSoundSystem@@UAEPAVCEngine@LHA@@XZ
+// Flags: /O2 /Oy /W3
+// Descriptive: libpk sound system. Slot and lifetime evidence in 00C16580.
+#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#include "libpk/CSoundSystem.h"
+
+LHA::CEngine* CSoundSystem::GetEngine()
+{
+    return reinterpret_cast<LHA::CEngine*>(EventManager);
+}

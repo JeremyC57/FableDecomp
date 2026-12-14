@@ -1,0 +1,78 @@
+addr       parity           behav  name
+00a85050   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a85050   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a85050   LEAF_MISMATCH(??$__introsort_loop@PAU?$pair@_KV?$list@VC2DLineF@@V?$alloca) PASS   __introsort_loop
+00aed140   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00aed140   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aed140   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aed140   RELOCATION_MATCH PASS   ClearAllParticles
+  WARN leaf '?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@V?$_List_val@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@@std@@@Z' matches no symbol in 00af5090.obj; graded the largest function
+00af5090   LEAF_MISMATCH(?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_Li) PASS   ClearParticle
+00b83520   LEAF_MISMATCH(?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z) PASS   find
+  WARN leaf 'sub_00c089f0' matches no symbol in 00c089f0.obj; graded the largest function
+00c089f0   LEAF_MISMATCH(?Set@T@@QAEXH@Z) PASS   sub_00c089f0
+  WARN leaf 'sub_00c08b70' matches no symbol in 00c08b70.obj; graded the largest function
+00c08b70   LEAF_MISMATCH(@CallIfSet@4) PASS   sub_00c08b70
+  WARN leaf 'sub_00c0a550' matches no symbol in 00c0a550.obj; graded the largest function
+00c0a550   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c0a550
+  WARN leaf 'sub_00c0a560' matches no symbol in 00c0a560.obj; graded the largest function
+00c0a560   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c0a560
+  WARN leaf 'sub_00c0a570' matches no symbol in 00c0a570.obj; graded the largest function
+00c0a570   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c0a570
+  WARN leaf 'sub_00c0a580' matches no symbol in 00c0a580.obj; graded the largest function
+00c0a580   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c0a580
+  WARN leaf 'sub_00c0a590' matches no symbol in 00c0a590.obj; graded the largest function
+00c0a590   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c0a590
+  WARN leaf 'sub_00c0a5a0' matches no symbol in 00c0a5a0.obj; graded the largest function
+00c0a5a0   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c0a5a0
+  WARN leaf 'sub_00c0a5b0' matches no symbol in 00c0a5b0.obj; graded the largest function
+00c0a5b0   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c0a5b0
+00c1bd20   WARN GENERIC_STRUCT module=CDateAndTime (use engine/CDateAndTime.h)
+  WARN leaf '??0CDateAndTime@' matches no symbol in 00c1bd20.obj; graded the largest function
+00c1bd20   LEAF_MISMATCH(?Init@T@@QAEPAU1@HH@Z) PASS   CDateAndTime
+  WARN leaf 'sub_00c1d9a0' matches no symbol in 00c1d9a0.obj; graded the largest function
+00c1d9a0   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c1d9a0
+00c1e090   MATCH            PASS   CopyData
+  WARN leaf 'sub_00c1e0c0' matches no symbol in 00c1e0c0.obj; graded the largest function
+00c1e0c0   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c1e0c0
+  WARN leaf 'sub_00c1e0d0' matches no symbol in 00c1e0d0.obj; graded the largest function
+00c1e0d0   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c1e0d0
+  WARN leaf 'sub_00c1e0e0' matches no symbol in 00c1e0e0.obj; graded the largest function
+00c1e0e0   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   sub_00c1e0e0
+  WARN leaf 'sub_00c1ea50' matches no symbol in 00c1ea50.obj; graded the largest function
+00c1ea50   LEAF_MISMATCH(?Get@T@@QAEHHH@Z) PASS   sub_00c1ea50
+  WARN leaf 'sub_00c21d90' matches no symbol in 00c21d90.obj; graded the largest function
+00c21d90   LEAF_MISMATCH(?Get@T@@QAEHH@Z) PASS   sub_00c21d90
+00c21ee0   LEAF_MISMATCH(?Lookup@CRegistryOwner_00c21ee0@@QAEJJ@Z) PASS   Lookup
+  WARN leaf 'sub_00c22f40' matches no symbol in 00c22f40.obj; graded the largest function
+00c22f40   LEAF_MISMATCH(?Run@T@@QAEXXZ) PASS   sub_00c22f40
+  WARN leaf 'sub_00c22f50' matches no symbol in 00c22f50.obj; graded the largest function
+00c22f50   LEAF_MISMATCH(?Run@T@@QAEXXZ) PASS   sub_00c22f50
+00c22f60   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c22f60   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c22f60   LEAF_MISMATCH(?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigatio) PASS   IsNewDestinationGoingToResetNavigation
+00c22f80   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c22f80   LEAF_MISMATCH(?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigatio) PASS   IsNewDestinationGoingToResetNavigation
+00c22fa0   WARN STANDIN_LEAF ?Run@T@@QAEXH@Z (catalog CVtable_012b3860::vfunc_9; generic placeholder)
+00c22fa0   MATCH            PASS   vfunc_9
+00c23010   LEAF_MISMATCH(?TransferAllFrom_CItemCollectionOwner_00c23010@CItemCollecti) PASS   TransferAllFrom_CItemCollectionOwner_00c23010
+00c23080   WARN STANDIN_LEAF ?Run@T@@QAEXH@Z (catalog CVtable_012b3860::vfunc_17; generic placeholder)
+00c23080   MATCH            PASS   vfunc_17
+  WARN leaf 'sub_00c230a0' matches no symbol in 00c230a0.obj; graded the largest function
+00c230a0   LEAF_MISMATCH(_Compare@8) PASS   sub_00c230a0
+  WARN leaf 'sub_00c230c0' matches no symbol in 00c230c0.obj; graded the largest function
+00c230c0   LEAF_MISMATCH(_Compare@8) PASS   sub_00c230c0
+  WARN leaf 'sub_00c230e0' matches no symbol in 00c230e0.obj; graded the largest function
+00c230e0   LEAF_MISMATCH(_Compare@8) PASS   sub_00c230e0
+  WARN leaf 'sub_00c23100' matches no symbol in 00c23100.obj; graded the largest function
+00c23100   LEAF_MISMATCH(_Compare@8) PASS   sub_00c23100
+00c23170   LEAF_MISMATCH(?TransferAllFrom_CItemCollectionOwner_00c23170@CItemCollecti) PASS   TransferAllFrom_CItemCollectionOwner_00c23170
+00c231e0   WARN STANDIN_LEAF ?Run@T@@QAEXH@Z (catalog CVtable_012b38a8::vfunc_17; generic placeholder)
+00c231e0   MATCH            PASS   vfunc_17
+
+WINS: 5
+  00aed140 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+  00c1e090 MATCH CVtable_012b33a4::?CopyData@CVtable_012b33a4@@UAEJPAX@Z
+  00c22fa0 MATCH CVtable_012b3860::?Run@T@@QAEXH@Z
+  00c23080 MATCH CVtable_012b3860::?Run@T@@QAEXH@Z
+  00c231e0 MATCH CVtable_012b38a8::?Run@T@@QAEXH@Z

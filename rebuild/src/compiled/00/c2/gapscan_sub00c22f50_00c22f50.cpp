@@ -1,17 +1,18 @@
 // Forward to vtable slot 3 of the sub-object pointer at this+0x4, passing
 // `this` as the argument. __fastcall this=ecx.
-#pragma pack(push,1)
-struct T;
-struct Sub {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void Do(T* p);
-};
-struct T {
-    char pad_0[0x4];
-    Sub* sub;
-    void Run();
-};
-#pragma pack(pop)
-void T::Run() { this->sub->Do(this); }
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c22f50 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?MorphToTree@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ
+// Flags: /O2 /Oy /W3
+// Descriptive: libpk list slot 6. The item spelling follows the landed GetFirst and GetCount forwarders.
+#include "libpk/PKCTRList.h"
+
+class CUnprovenListItem_012b3a38;
+
+template<class T> void PKCTRList<T>::MorphToTree()
+{
+    m_pImpl->MorphToTree(this);
+}
+
+template void PKCTRList<CUnprovenListItem_012b3a38>::MorphToTree();

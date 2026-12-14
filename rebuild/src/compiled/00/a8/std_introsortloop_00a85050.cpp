@@ -1,5 +1,5 @@
 // std::__introsort_loop(pair<unsigned __int64, list<C2DLineF>>* first, pair<...>* last, pair<...>*, int depth_limit, CKeyPairCompareLess<unsigned __int64, list<C2DLineF>> comp) -- STLport introsort recursion over the 16-byte switchable line-list entries (unsigned 64-bit key order): partition around the median of three, recurse on the right part, loop on the left; partial-sort fallback when the depth runs out
-// Leaf: ??$__introsort_loop@
+// Leaf: ??$__introsort_loop@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@U12@HV?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@00HV?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A85050, 309 bytes, /Gr `__fastcall` (first ecx, last edx; the value-type pointer,
 //   the depth limit and the empty comparator's slot on the stack), `ret 0Ch`.
 // Identity (proven by its callees): __unguarded_partition 0x00A83CC0 and __partial_sort 0x00A84A60 are the landed
