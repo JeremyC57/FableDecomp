@@ -9,10 +9,10 @@ class CStreamSoundBank;
 class CPooledResource {
 public:
  virtual long* GetIndexSlot();
- virtual void ResetLevel(CSoundEventManager*);
+ virtual void EventStop(CSoundEventManager*);
  virtual void SetUserGain(CSoundEventManager*,float);
- virtual void SetPlaybackParameter(CSoundEventManager*,float);
- virtual void ResetPlaybackState(CSoundEventManager*);
+ virtual void SetUserPitch(CSoundEventManager*,float);
+ virtual void EventRelease(CSoundEventManager*);
  virtual void Set3DPosition(CSoundEventManager*,const CSoundPosition&);
  virtual void SetPositionParameters(CSoundEventManager*,float,float);
  virtual void ApplyPan(CSoundEventManager*,float);

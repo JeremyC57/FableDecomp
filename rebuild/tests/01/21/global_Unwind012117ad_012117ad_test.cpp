@@ -213,10 +213,10 @@ long __fastcall GetStreamBlockTail(CStreamBlockReader* stream, long position, lo
 { CHECK(stream == g_stream); CHECK(position == 0x1234); CHECK(size == 0x300); Log("t"); return g_tail; }
 
 long* CPooledResource::GetIndexSlot() { abort(); return 0; }
-void CPooledResource::ResetLevel(CSoundEventManager*) { abort(); }
+void CPooledResource::EventStop(CSoundEventManager*) { abort(); }
 void CPooledResource::SetUserGain(CSoundEventManager*, float) { abort(); }
-void CPooledResource::SetPlaybackParameter(CSoundEventManager*, float) { abort(); }
-void CPooledResource::ResetPlaybackState(CSoundEventManager*) { abort(); }
+void CPooledResource::SetUserPitch(CSoundEventManager*, float) { abort(); }
+void CPooledResource::EventRelease(CSoundEventManager*) { abort(); }
 void CPooledResource::Set3DPosition(CSoundEventManager*, const CSoundPosition&) { abort(); }
 void CPooledResource::SetPositionParameters(CSoundEventManager*, float, float) { abort(); }
 void CPooledResource::ApplyPan(CSoundEventManager*, float) { abort(); }

@@ -16,10 +16,10 @@ static const void* g_positionAt;
 CMessageListOwner_00c203a0::CMessageListOwner_00c203a0() { ++g_headCtors; g_headAt = this; }
 CSoundPosition::CSoundPosition() { ++g_positionCtors; g_positionAt = this; }
 long* CPooledResource::GetIndexSlot() { ++g_slot0; return &m_id; }
-void CPooledResource::ResetLevel(CSoundEventManager*) {}
+void CPooledResource::EventStop(CSoundEventManager*) {}
 void CPooledResource::SetUserGain(CSoundEventManager*, float) {}
-void CPooledResource::SetPlaybackParameter(CSoundEventManager*, float) {}
-void CPooledResource::ResetPlaybackState(CSoundEventManager*) {}
+void CPooledResource::SetUserPitch(CSoundEventManager*, float) {}
+void CPooledResource::EventRelease(CSoundEventManager*) {}
 void CPooledResource::Set3DPosition(CSoundEventManager*, const CSoundPosition&) {}
 void CPooledResource::SetPositionParameters(CSoundEventManager*, float, float) {}
 void CPooledResource::ApplyPan(CSoundEventManager*, float) {}

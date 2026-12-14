@@ -18,10 +18,10 @@ CPKVoiceParams::CPKVoiceParams() {}
 CSoundPosition::CSoundPosition() {}
 CPooledResource::CPooledResource() {}
 long* CPooledResource::GetIndexSlot() { return &m_id; }
-void CPooledResource::ResetLevel(CSoundEventManager*) { abort(); }
+void CPooledResource::EventStop(CSoundEventManager*) { abort(); }
 void CPooledResource::SetUserGain(CSoundEventManager*,float) { abort(); }
-void CPooledResource::SetPlaybackParameter(CSoundEventManager*,float) { abort(); }
-void CPooledResource::ResetPlaybackState(CSoundEventManager*) { abort(); }
+void CPooledResource::SetUserPitch(CSoundEventManager*,float) { abort(); }
+void CPooledResource::EventRelease(CSoundEventManager*) { abort(); }
 void CPooledResource::Set3DPosition(CSoundEventManager*,const CSoundPosition&) { abort(); }
 void CPooledResource::SetPositionParameters(CSoundEventManager*,float,float) { abort(); }
 void CPooledResource::ApplyPan(CSoundEventManager*,float) { abort(); }

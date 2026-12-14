@@ -8,10 +8,10 @@
 
 static int g_slot0;
 long* CPooledResource::GetIndexSlot() { ++g_slot0; return &m_id; }
-void CPooledResource::ResetLevel(CSoundEventManager*) {}
+void CPooledResource::EventStop(CSoundEventManager*) {}
 void CPooledResource::SetUserGain(CSoundEventManager*, float) {}
-void CPooledResource::SetPlaybackParameter(CSoundEventManager*, float) {}
-void CPooledResource::ResetPlaybackState(CSoundEventManager*) {}
+void CPooledResource::SetUserPitch(CSoundEventManager*, float) {}
+void CPooledResource::EventRelease(CSoundEventManager*) {}
 void CPooledResource::Set3DPosition(CSoundEventManager*, const CSoundPosition&) {}
 void CPooledResource::SetPositionParameters(CSoundEventManager*, float, float) {}
 void CPooledResource::ApplyPan(CSoundEventManager*, float) {}

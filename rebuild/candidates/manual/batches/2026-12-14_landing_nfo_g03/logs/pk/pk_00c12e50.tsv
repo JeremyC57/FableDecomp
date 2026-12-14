@@ -1,0 +1,5 @@
+# leaf ?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCPooledResource@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2218
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2219
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z
