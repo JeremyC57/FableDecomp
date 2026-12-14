@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a86100   MATCH            PASS   Sizeof
+
+WINS: 1
+  00a86100 MATCH CPhysicsFacesSegmentLeaf::?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ

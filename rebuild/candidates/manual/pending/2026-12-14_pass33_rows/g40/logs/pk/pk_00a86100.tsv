@@ -1,0 +1,3 @@
+# leaf ?Sizeof@CPhysicsFacesSegmentLeaf@@MBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?capacity@?$vector@GV?$allocator@G@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	strong	13	-	n	n	?Reference@SizeofOwner@?A0x6872da1d@@QBEJXZ

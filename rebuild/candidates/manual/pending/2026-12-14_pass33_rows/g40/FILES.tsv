@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/a8/CPhysicsFacesSegmentLeaf_Sizeof_00a86100.cpp	2620f724ba416fd77ae919c4d77aa9519d18209f	27	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g40/stage/rebuild/src/compiled/00/a8/CPhysicsFacesSegmentLeaf_Sizeof_00a86100.cpp	replace	6be49632e7ce9f8118db918d46038817a3553a64
+rebuild/tests/00/a8/CPhysicsFacesSegmentLeaf_Sizeof_00a86100_test.cpp	74e623cb914676a36e01e00baa4e5702ec740373	37	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g40/stage/rebuild/tests/00/a8/CPhysicsFacesSegmentLeaf_Sizeof_00a86100_test.cpp	replace	2b3991832d1c522bd05e31bb8d1b0c43332d9117
