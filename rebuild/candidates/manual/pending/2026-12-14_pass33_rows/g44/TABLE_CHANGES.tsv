@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+add	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCControlsDef@@@@@Z	004481d0	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	??$__copy@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@PAU12@H@std@@YIPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	004487c0	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z	00447a40	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	??_7CInputTypeKeyboardKeyEvent@@6B@	012318a4	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	??_7CInputTypeMouseMovementEvent@@6B@	01231814	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	??_7CInputTypeMouseWheelMovementDownEvent@@6B@	01231880	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	??_7CInputTypeMouseWheelMovementEvent@@6B@	01231838	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	??_7CInputTypeMouseWheelMovementUpEvent@@6B@	0123185c	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	??_7CInputTypeXboxPadButtonEvent@@6B@	012317a8	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	??_7CInputTypeXboxPadLeftStickEvent@@6B@	012317cc	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	??_7CInputTypeXboxPadRightStickEvent@@6B@	012317f0	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z	00447d90	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+add	?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z	00449320	00446ef0	Codex pass 33 row 0x00446EF0 SetControlScheme: relocation identity pair
+replace	?g_OnEngineSurveyLMBHeld_vtbl@@3HA -> ??_7CInputTypeMouseButtonEvent@@6B@	012318c8	00447a40	PDB respell of 0x00447A40 to the CInputTypeMouseButtonEvent constructor: the vftable it stores (RTTI .?AVCInputTypeMouseButtonEvent@@, 8 slots, slot 0 0x00447AB0 its ??_G) replaces the stand-in int global

@@ -1,0 +1,6 @@
+# leaf ??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CInputTypeBase@@UAE@XZ
+EQ	EQ	00447ab0	c	pickany	31	31	n	n	??_GCInputTypeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CInputTypeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCInputTypeMouseButtonEvent@@UAEPAXI@Z

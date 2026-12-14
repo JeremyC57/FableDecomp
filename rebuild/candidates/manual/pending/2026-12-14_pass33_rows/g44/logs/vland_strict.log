@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00446ef0   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0ABU__false_type@0@@Z -> 00448860 labelled 'std::_Destroy_range<std::allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_>_>'
+00446ef0   WARN RELOC_NAME: ??$sort@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z -> 004495d0 labelled 'std::sort<struct_std::pair<enum_EGameAction,_class_CCountedPointer<class_CInputTypeBase_const>>_*,_class_CKeyPairCompareLess<enum_EGameAction,_class_CCountedPointer<class_CInputTypeBase_const>>>'
+00446ef0   RELOCATION_MATCH PASS   SetControlScheme
+00447d90   RELOCATION_MATCH PASS   Reset
+00447a40   RELOCATION_MATCH PASS   CInputTypeMouseButtonEvent
+
+WINS: 3
+  00446ef0 RELOCATION_MATCH CGamePlayerInterface::?SetControlScheme@CGamePlayerInterface@@QAEXJ@Z
+  00447d90 RELOCATION_MATCH CCountedPointer<const CInputTypeBase>::?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z
+  00447a40 RELOCATION_MATCH CInputTypeMouseButtonEvent::??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z

@@ -1,0 +1,6 @@
+00447a40.obj ??_7CInputTypeBase@@6B@ retail 01231784 slots 8 OK notes 0
+  0 OK 004455d0 ??_ECInputTypeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00447a40.obj ??_7CInputTypeMouseButtonEvent@@6B@ retail 012318c8 slots 8 BAD notes 0
+  0 OK 00447ab0 ??_ECInputTypeMouseButtonEvent@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00730041 is in .text and not proven mid-instruction (no known entry within 0x100 below): fail
+GATE2 BAD

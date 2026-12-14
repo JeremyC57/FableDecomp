@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	00447a40	agree_unverified	->	agree_pdb	1	??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z
+MOVE	012317a8	-	->	agree_pdb	1	
+MOVE	012317cc	-	->	agree_pdb	1	
+MOVE	012317f0	-	->	agree_pdb	1	
+MOVE	01231814	-	->	agree_pdb	1	
+MOVE	01231838	-	->	agree_pdb	1	
+MOVE	0123185c	-	->	agree_pdb	1	
+MOVE	01231880	-	->	agree_pdb	1	
+MOVE	012318a4	-	->	agree_pdb	1	
+MOVE	012318c8	standin	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

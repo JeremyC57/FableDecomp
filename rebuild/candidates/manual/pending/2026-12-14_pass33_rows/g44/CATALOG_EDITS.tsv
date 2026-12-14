@@ -1,0 +1,3 @@
+address	field	old	new	evidence
+00447a40	Module	CEditControlCentre	CInputTypeMouseButtonEvent	PDB respell of the landed row (FableWin ctor)
+00447a40	PassPattern	OK_0x00447a40	00447a40_TEST PASS	the respelt row's test (Codex pass 33 unit) prints the standard pattern

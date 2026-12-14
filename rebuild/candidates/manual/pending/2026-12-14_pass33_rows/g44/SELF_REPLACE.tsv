@@ -1,0 +1,2 @@
+address	old_symbol	new_symbol	status
+00447a40	?OnEngineSurveyLMBHeld@@YIPAUObj@@PAU1@PAX1PAUPayload@@@Z	??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z	RELOCATION_MATCH

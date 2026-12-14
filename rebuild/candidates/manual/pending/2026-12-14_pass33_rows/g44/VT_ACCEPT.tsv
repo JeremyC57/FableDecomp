@@ -1,0 +1,2 @@
+address	reason
+00447a40	RETAIL_LONGER on ??_7CInputTypeMouseButtonEvent (8 slots emitted, all slots OK as far as compared): the dword after the 8th retail slot (0x012318E8 = 0x00730041) is not a 9th slot but the UTF-16 string "Assigned to Xbox pad..." that follows the table in .rdata (bytes 41 00 73 00 73 00 69 00 ...), so the retail table has 8 slots
