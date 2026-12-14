@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009397e0   RELOCATION_MATCH PASS   OnReplace
+
+WINS: 1
+  009397e0 RELOCATION_MATCH CAIStateGroup_SitRoundCampfire::?OnReplace@CAIStateGroup_SitRoundCampfire@@UAEXXZ
