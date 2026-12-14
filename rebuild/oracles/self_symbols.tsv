@@ -31069,3 +31069,8 @@ address	symbol	status	leaf_given
 00f1eed0	?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ	RELOCATION_MATCH	?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ
 00d767f0	?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
 00ade080	?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z	RELOCATION_MATCH	?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z
+00590f0b	?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z	RELOCATION_MATCH	?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+0094ab00	?Update@CAIStateGroup_GoToPub@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_GoToPub@@MAEXXZ
+00a74180	?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ	RELOCATION_MATCH	?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ
+00e01900	?MakeTraderComment@CQ_TraderEscortScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ETraderComment@12@@Z	RELOCATION_MATCH	?MakeTraderComment@CQ_TraderEscortScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ETraderComment@12@@Z
+0122a2f0	_$E2	RELOCATION_MATCH	_$E2

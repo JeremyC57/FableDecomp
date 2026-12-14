@@ -11,12 +11,22 @@
 // NF394: was the propagated label "CWorldMap::DrawGetNoMaps" over a local CWorldMap model (?DrawGetNoMaps@CWorldMap@@QAEJXZ, also defined
 //   by 0x004FB4B0; the PDB DrawGetNoMaps is the virtual ?DrawGetNoMaps@CWorldMap@@UBEJXZ). Model: the shared engine/CPhysicsMesh.h with
 //   the NF394 opt-in FABLE_RETAIL_CPHYSICSMESH_NAVIGATIONLINELEVELS (the typed member + this declaration).
+// Coordinator fix (pass 33 rows kit g13, route R-LNK2005-HEADER, 2026-12-14): a user that sees this body inline emits its out-of-line
+//   copy as a pick-any COMDAT; this row defined it strongly, so Codex pass 33 row 0x00A74180 (which needs the body: declared only it
+//   DIFFERs) gave LNK2005 in the real link. The body now lives in the shared engine/CPhysicsMeshGetNumberOfNavigationLineLevels.h (0x00A74180's text, the same
+//   statements as this row's), and this row emits the one pick-any COMDAT through an anonymous-namespace helper that names its own
+//   leaf (GOTCHAS nf86 / nf88; EXTRA_RULES 2026-11-20 / 2026-12-08 B12A 1: a self-address helper is allowed).
+//   Was: the same body as a strong out-of-line definition (4 lines).
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CPHYSICSMESH_NAVIGATIONLINELEVELS
 #include "engine/CPhysicsMesh.h"
 
-long CPhysicsMesh::GetNumberOfNavigationLineLevels() const
-{
-    return NavigationLines.size();
+#include "engine/CPhysicsMeshGetNumberOfNavigationLineLevels.h"
+
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the shared body out of line as a pick-any COMDAT (retail
+// 0x00A73CF0 is that out-of-line copy). Internal to this TU; never called.
+typedef long (CPhysicsMesh::*OwnerFn)() const;
+OwnerFn ReferenceOwner() { return &CPhysicsMesh::GetNumberOfNavigationLineLevels; }
 }

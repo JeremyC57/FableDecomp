@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0094ab00	-	->	agree_pdb	1	?Update@CAIStateGroup_GoToPub@@MAEXXZ
+MOVE	0122a2f0	-	->	standin	1	_$E2
+addresses that gain a spelling outside EXPECTED_MOVES: 0

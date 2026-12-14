@@ -1,6 +1,12 @@
 // 00a73e50 CPhysicsMesh::GenerateLineListFromBaseline
 // Flags: /Gr
 // Leaf: ?GenerateLineListFromBaseline@CPhysicsMesh@@ABEXMAAV?$CArray@VC2DLineF@@@@AAV?$CArray@J@@@Z
+// Coordinator fix (pass 33 rows kit g13, route R-LNK2005-HEADER, 2026-12-14): a user that sees this body inline emits its out-of-line
+//   copy as a pick-any COMDAT; this row defined it strongly, so Codex pass 33 row 0x00A74180 (which needs the body: declared only it
+//   DIFFERs) gave LNK2005 in the real link. The body now lives in the shared engine/CPhysicsMeshGenerateLineListFromBaseline.h (0x00A74180's text, the same
+//   statements as this row's), and this row emits the one pick-any COMDAT through an anonymous-namespace helper that names its own
+//   leaf (GOTCHAS nf86 / nf88; EXTRA_RULES 2026-11-20 / 2026-12-08 B12A 1: a self-address helper is allowed).
+//   Was: the same body as a strong out-of-line definition (47 lines).
 #define FABLE_RETAIL_PHYSICS_MESH_BASELINE_PASS30
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_C2DVECTOR
@@ -25,50 +31,16 @@
 #include "engine/CPhysicsMesh.h"
 #include "engine/GFAngles.h"
 
-void CPhysicsMesh::GenerateLineListFromBaseline(float base_line_z,
-    CArray<C2DLineF>& line_list, CArray<long>& used_face_list) const
-{
-    long no_triangles = TotalFaceIndices.size();
-    float best_diff = 1e10f;
-    float best_base_line_z = 0.0f;
-    for (long c1 = 0; c1 < no_triangles; ++c1) {
-        long index_a = TotalFaceIndices[c1].GetA();
-        long index_b = TotalFaceIndices[c1].GetB();
-        long index_c = TotalFaceIndices[c1].GetC();
-        float triangle_z = (TotalPoints[index_a].Z + TotalPoints[index_b].Z + TotalPoints[index_c].Z) * 0.3333333f;
-        float current_diff = (float)fabs(triangle_z - base_line_z);
-        if (current_diff < best_diff) {
-            best_diff = current_diff;
-            best_base_line_z = triangle_z;
-        }
-    }
-    FABLE_RETAIL_ASSERT(best_diff != 1e10f);
-    long no_lines_found = 0;
-    for (long c1 = 0; c1 < no_triangles; ++c1) {
-        long sign_za = GFGetSign(TotalPoints[TotalFaceIndices[c1].GetA()].Z - best_base_line_z);
-        long sign_zb = GFGetSign(TotalPoints[TotalFaceIndices[c1].GetB()].Z - best_base_line_z);
-        long sign_zc = GFGetSign(TotalPoints[TotalFaceIndices[c1].GetC()].Z - best_base_line_z);
-        if ((sign_za == 1 && sign_zb == 1 && sign_zc == -1) ||
-            (sign_za == 1 && sign_zb == -1 && sign_zc == 1) ||
-            (sign_za == -1 && sign_zb == 1 && sign_zc == 1) ||
-            (sign_za == -1 && sign_zb == -1 && sign_zc == 1) ||
-            (sign_za == -1 && sign_zb == 1 && sign_zc == -1) ||
-            (sign_za == 1 && sign_zb == -1 && sign_zc == -1)) {
-            C3DVector intersection1, intersection2;
-            CPlane plane(C3DVector(0.0f, 0.0f, 1.0f), best_base_line_z);
-            if (plane.GetIntersectionWithTriangle(TotalPoints[TotalFaceIndices[c1].GetA()],
-                    TotalPoints[TotalFaceIndices[c1].GetB()], TotalPoints[TotalFaceIndices[c1].GetC()],
-                    intersection1, intersection2)) {
-                used_face_list.push_back(c1);
-                ++no_lines_found;
-                line_list.push_back(C2DLineF(intersection1, intersection2));
-            } else {
-                C3DVector tri_a = TotalPoints[TotalFaceIndices[c1].GetA()];
-                C3DVector tri_b = TotalPoints[TotalFaceIndices[c1].GetB()];
-                C3DVector tri_c = TotalPoints[TotalFaceIndices[c1].GetC()];
-                FABLE_RETAIL_ASSERT(false);
-            }
-        }
-    }
-    line_list.DeallocateUnusedMemory();
+#include "engine/CPhysicsMeshGenerateLineListFromBaseline.h"
+
+namespace {
+// Fidelity: scaffolding, not retail: names the shared header's inline (private) GenerateLineListFromBaseline in an explicit
+// instantiation, where access is not checked (EXTRA_RULES 2026-11-20, the 0x00A1A170 form), so this object emits it out of line as a
+// pick-any COMDAT (retail 0x00A73E50 is that copy). Internal to this TU; nothing calls it.
+template <void (CPhysicsMesh::*Member)(float, CArray<C2DLineF>&, CArray<long>&) const>
+class CGenerateLineListReference {
+public:
+    static void (CPhysicsMesh::*Reference())(float, CArray<C2DLineF>&, CArray<long>&) const { return Member; }
+};
+template class CGenerateLineListReference<&CPhysicsMesh::GenerateLineListFromBaseline>;
 }

@@ -414492,6 +414492,42 @@ $catalog = @(
         TestSource = '00/ad/C3DBoundingBox_InitialiseFromOBB_00ade080_test.cpp'
         PassPattern = '00ade080_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00590f0b'
+        Module = 'CTCInventory'
+        Source = '00/59/CTCInventory_GetItemsListUIComponentPC_00590f0b.cpp'
+        TestSource = '00/59/CTCInventory_GetItemsListUIComponentPC_00590f0b_test.cpp'
+        PassPattern = '00590f0b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0094ab00'
+        Module = 'CAIStateGroup_GoToPub'
+        Source = '00/94/CAIStateGroupGoToPub_Update_0094ab00.cpp'
+        TestSource = '00/94/CAIStateGroupGoToPub_Update_0094ab00_test.cpp'
+        PassPattern = '0094ab00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a74180'
+        Module = 'CPhysicsMesh'
+        Source = '00/a7/CPhysicsMesh_CalculateLayeredNavigationLineInfo_00a74180.cpp'
+        TestSource = '00/a7/CPhysicsMesh_CalculateLayeredNavigationLineInfo_00a74180_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00a74180_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e01900'
+        Module = 'NScript::CQ_TraderEscortScript'
+        Source = '00/e0/NScriptCQTraderEscortScript_MakeTraderComment_00e01900.cpp'
+        TestSource = '00/e0/NScriptCQTraderEscortScript_MakeTraderComment_00e01900_test.cpp'
+        PassPattern = '00e01900_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0122a2f0'
+        Module = 'CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice'
+        Source = '01/22/CAIStateGroupApprenticeHeroPracticeAgainstApprentice_dynamicatexitdestructorforinteraction_0122a2f0.cpp'
+        TestSource = '01/22/CAIStateGroupApprenticeHeroPracticeAgainstApprentice_dynamicatexitdestructorforinteraction_0122a2f0_test.cpp'
+        PassPattern = '0122a2f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

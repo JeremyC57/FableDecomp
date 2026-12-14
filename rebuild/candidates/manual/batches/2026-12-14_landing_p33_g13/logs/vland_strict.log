@@ -1,0 +1,30 @@
+addr       parity           behav  name
+00590f0b   RELOCATION_MATCH PASS   GetItemsListUIComponentPC
+0094ab00   RELOCATION_MATCH PASS   Update
+00a74180   RELOCATION_MATCH PASS   CalculateLayeredNavigationLineInfo
+00e01900   RELOCATION_MATCH PASS   MakeTraderComment
+0122a2f0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'interaction''
+0042b040   RELOCATION_MATCH PASS   GetDef<CThingObjectDef>
+0042bed4   RELOCATION_MATCH PASS   CDeletion
+0042cd84   RELOCATION_MATCH PASS   CDeletion
+005936c2   RELOCATION_MATCH PASS   GetSubDef<CAbilityDef>
+008aae20   MATCH            PASS   operator==
+009482a0   RELOCATION_MATCH PASS   GetSeat
+00a73e50   RELOCATION_MATCH PASS   GenerateLineListFromBaseline
+00a73cf0   WARN STANDIN_LEAF ?GetNumberOfNavigationLineLevels@CPhysicsMesh@@QBEJXZ (catalog CWorldMap::DrawGetNoMaps; names another function)
+00a73cf0   MATCH            PASS   DrawGetNoMaps
+
+WINS: 13
+  00590f0b RELOCATION_MATCH CTCInventory::?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  0094ab00 RELOCATION_MATCH CAIStateGroup_GoToPub::?Update@CAIStateGroup_GoToPub@@MAEXXZ
+  00a74180 RELOCATION_MATCH CPhysicsMesh::?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ
+  00e01900 RELOCATION_MATCH NScript::CQ_TraderEscortScript::?MakeTraderComment@CQ_TraderEscortScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ETraderComment@12@@Z
+  0122a2f0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::PracticeAgainstApprentice::_$E2
+  0042b040 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+  0042bed4 RELOCATION_MATCH NUISystem::CDeletion::??0CDeletion@NUISystem@@QAE@XZ
+  0042cd84 RELOCATION_MATCH NUISystem::CDeletion::??0CDeletion@NUISystem@@QAE@ABV01@@Z
+  005936c2 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z
+  008aae20 MATCH CScriptThing::??8CScriptThing@@QBE_NABV0@@Z
+  009482a0 RELOCATION_MATCH CAIStateGroup_GoToPub::?GetSeat@CAIStateGroup_GoToPub@@IAE_NPAVCThing@@PBVCCharString@@@Z
+  00a73e50 RELOCATION_MATCH CPhysicsMesh::?GenerateLineListFromBaseline@CPhysicsMesh@@ABEXMAAV?$CArray@VC2DLineF@@@@AAV?$CArray@J@@@Z
+  00a73cf0 MATCH CWorldMap::?GetNumberOfNavigationLineLevels@CPhysicsMesh@@QBEJXZ

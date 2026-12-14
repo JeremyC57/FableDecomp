@@ -1,0 +1,9 @@
+rc=145 LNK2005/LNK1169 lines=8
+0041c8c5.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+00429c6f.obj : error LNK2005: "public: static void __fastcall CCountedPointer<class NUISystem::CComponent>::DeleteData(void *)" (?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z) already defined in 00428b10.obj
+0042bf06.obj : error LNK2005: "public: __thiscall std::_List_base<class NUISystem::CComponent *,class std::allocator<class NUISystem::CComponent *> >::_List_base<class NUISystem::CComponent *,class std::allocator<class NUISystem::CComponent *> >(class std::allocator<class NUISystem::CComponent *> co
+0047cebd.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+0092a3f0.obj : error LNK2005: "public: __thiscall CMessageEventFilter_IsOriginatedByThing::CMessageEventFilter_IsOriginatedByThing(class CThing const &)" (??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z) already defined in 006af2b0.obj
+0099a470.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+00a73e50.obj : error LNK2005: "long __fastcall GFGetSign(float)" (?GFGetSign@@YIJM@Z) already defined in 00437160.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p33_g13\lnk_head\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

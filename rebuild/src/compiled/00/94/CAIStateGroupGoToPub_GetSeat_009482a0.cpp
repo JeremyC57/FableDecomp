@@ -1,6 +1,12 @@
 // 009482a0 CAIStateGroup_GoToPub::GetSeat
 // Leaf: ?GetSeat@CAIStateGroup_GoToPub@@IAE_NPAVCThing@@PBVCCharString@@@Z
 // Flags: none
+// Coordinator fix (pass 33 rows kit g13, route R-LNK2005-HEADER, 2026-12-14): retail's Update 0x0094AB00 expands GetSeat, so per-row
+//   objects that see the body emit its out-of-line copy as a pick-any COMDAT. This row defined it strongly, so Codex pass 33 row
+//   0x0094AB00 gave LNK2005 in the real link. The body now lives in the shared engine/CAIStateGroupGoToPubGetSeat.h (0x0094AB00's text,
+//   the same statements as this row's), and this row emits the one pick-any COMDAT through an anonymous-namespace helper that takes its
+//   own address (GOTCHAS nf86 / nf88; EXTRA_RULES 2026-12-08 B12A 1: a self-address helper is allowed).
+//   Was: the same body as a strong out-of-line definition (40 lines).
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -52,43 +58,14 @@
 #include "engine/GFDebugPDynamicCast.h"
 #include "engine/GFRandom.h"
 
-bool CAIStateGroup_GoToPub::GetSeat(CThing* table,const CCharString* text)
-{
- if(table&&text){
-  PTable=CIntelligentPointer<CThingObject>(GFDebugPDynamicCast(table,(CThingObject*)0));
-  CTCTavernTable* tc_tavern_table;
-  if(PTable->GetTC(&tc_tavern_table)&&tc_tavern_table->GetSeat(GetCreature(),Pos,RHSet,ActionPointIndex,SeatIndex,text)){
-   // Fidelity: named ordinary pointer with the original temporary lifetime.
-   { CIntelligentPointer<CThing> tankard(tc_tavern_table->GetTankard(SeatIndex));PTankard=tankard; }
-   return true;
-  }
-  ActionPointIndex=-1;
-  return false;
- }
- std::list<CThingObject*> tables;
- CTCThingOwner* tc_thing_owner;
- if(IS_THING_ALIVE(PPub)&&PPub->GetTC(&tc_thing_owner)){
-  const std::list<CIntelligentPointer<CThing> >& objects=tc_thing_owner->GetObjectList();
-  for(std::list<CIntelligentPointer<CThing> >::const_iterator object_it=objects.begin();object_it!=objects.end();++object_it){
-   if(IS_THING_ALIVE(*object_it)&&(*object_it)->HasTC(TCI_TAVERN_TABLE))tables.push_back(GFDebugPDynamicCast((*object_it).Get(),(CThingObject*)0));
-  }
- }else return false;
- if(tables.empty())return false;
- PTable=CIntelligentPointer<CThingObject>((CThingObject*)0);
- while(!tables.empty()){
-  long index=GFRandom(tables.size(),GetPWorldSeed());
-  std::list<CThingObject*>::iterator table_it;
-  for(table_it=tables.begin();table_it!=tables.end();++table_it){
-   if(index==0){PTable=CIntelligentPointer<CThingObject>(*table_it);break;}
-   --index;
-  }
-  CTCTavernTable* tc_tavern_table;
-  if(PTable->GetTC(&tc_tavern_table)&&tc_tavern_table->GetSeat(GetCreature(),Pos,RHSet,ActionPointIndex,SeatIndex,0)){
-   PTankard=CIntelligentPointer<CThing>(tc_tavern_table->GetTankard(SeatIndex));
-   return true;
-  }
-  tables.erase(table_it);
- }
- ActionPointIndex=-1;
- return false;
+#include "engine/CAIStateGroupGoToPubGetSeat.h"
+
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the shared body out of line as a pick-any COMDAT (retail
+// 0x009482A0 is that out-of-line copy). Internal to this TU; never called.
+// GetSeat is protected: a derived-class helper names it (the 0x0099B560 form).
+template<class T> struct OwnerAccess : T {
+    static void ReferenceOwner() { (void)&OwnerAccess::GetSeat; }
+};
+template struct OwnerAccess<CAIStateGroup_GoToPub>;
 }
