@@ -1,0 +1,4 @@
+address	from	to	self_leaf
+0099fb60	-	agree_pdb	?GFIntVectorToCharString@@YI?AVCCharString@@ABV?$vector@JV?$allocator@J@std@@@std@@@Z
+00afae50	-	agree_pdb	?AddToBoundingSphere@CPSCRenderSprite@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
+00ef9280	-	agree_pdb	?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ

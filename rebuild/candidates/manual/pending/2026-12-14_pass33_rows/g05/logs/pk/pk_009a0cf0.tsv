@@ -1,0 +1,4 @@
+# leaf ?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceOwner@?A0xa3d9da3a@@YAP8CRenderManagerCore@@AEXJPBVCTexture@@@ZXZ

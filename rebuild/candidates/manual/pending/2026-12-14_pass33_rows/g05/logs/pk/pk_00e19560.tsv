@@ -1,0 +1,16 @@
+# leaf ?SpawnBalverines@CQ_WhiteBalverineWWScript@NScript@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?WhiteBalverineThread@?A0x9c562c9d@@YAP8CQ_WhiteBalverineWWScript@NScript@@AEXXZXZ
+EQ	EQ	006e7ab0	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	008ab980	a,b,c	pickany	74	74	y	y	??4CScriptThing@@QAEAAV0@ABV0@@Z
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004aa980	b,c	pickany	18	18	n	n	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	n	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+EQ	EQ	008abd10	a,b	pickany	80	80	y	y	??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+EQ	EQ	007e72a0	a,b	pickany	26	26	y	y	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+EQ	EQ	007e74d0	a,b	pickany	66	66	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+EQ	EQ	006e7b60	a,b,c	pickany	26	26	y	y	??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+EQ	EQ	006e7b80	a,b,c	pickany	66	66	y	y	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+EQ	EQ	007e7520	c	pickany	87	87	n	n	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+EQ	EQ	006e7bd0	c	pickany	87	87	n	n	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+EQ	EQ	00cdbf70	a,b	pickany	54	54	y	y	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ

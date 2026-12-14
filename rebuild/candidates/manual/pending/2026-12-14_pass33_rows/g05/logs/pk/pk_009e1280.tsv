@@ -1,0 +1,7 @@
+# leaf ?PrepareForRender@CShaderRenderManager@@QAEXK@Z  source_a=yes  
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@VCVertexShaderConstant@@@@AAEPAVCVertexShaderConstant@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QAEAAVCVertexShaderConstant@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetAsCArray@?$CArray@VCVertexShaderConstant@@@@QAEPAVCVertexShaderConstant@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceOwner@?A0x1d7923e8@@YAP8CShaderRenderManager@@AEXK@ZXZ

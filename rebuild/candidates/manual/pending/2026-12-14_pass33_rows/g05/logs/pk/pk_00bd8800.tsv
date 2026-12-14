@@ -1,0 +1,9 @@
+# leaf ?GetTextureDecal@CEngineInternalPrimitiveMorphInfo@@QAEPAVCEngineTextureDecal@@JJ@Z  source_a=yes  
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAEPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@JJ@std@@QAE@ABJ0@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$?MJJ@std@@YA_NABU?$pair@JJ@0@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAEPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@XZ
+EQ	EQ	00bd8480	a,b,c	pickany	106	106	y	y	?LowerBound@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@ABU?$pair@JJ@3@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?Find@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@ABU?$pair@JJ@3@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceOwner@?A0x55c342fe@@YAP8CEngineInternalPrimitiveMorphInfo@@AEPAVCEngineTextureDecal@@JJ@ZXZ

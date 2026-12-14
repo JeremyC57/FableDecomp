@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+0099fb60	_global	GFIntVectorToCharString	GFIntToCharString_JoinList	_global
+00c461e0	CAmbientCube	InterpolateLevel	CMatrix::InterpolateViewport	CMatrix

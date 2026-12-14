@@ -1,0 +1,12 @@
+address	leaf	held_row
+0043e4d0	?GetVStringWidth@CFontBank@@QBEMABVCWideString@@@Z	00437d10
+0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	0099fb60
+005cc530	?GFRoundFloatNear@@YIMMJ@Z	00afae50
+00af8f00	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	00afae50
+009a0cf0	?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z	00baa870
+009e1280	?PrepareForRender@CShaderRenderManager@@QAEXK@Z	00baa870
+0043e470	??0CRGBFloatColour@@QAE@ABVCRGBColour@@@Z	00bd3070
+00bd8800	?GetTextureDecal@CEngineInternalPrimitiveMorphInfo@@QAEPAVCEngineTextureDecal@@JJ@Z	00bd3070
+00c1bd20	??0CFloatPair@@QAE@MM@Z	00c461e0
+008abd10	??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z	00e19560
+004aab50	?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z	00ef9280
