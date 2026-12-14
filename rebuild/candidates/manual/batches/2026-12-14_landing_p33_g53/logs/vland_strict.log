@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008e52f0   RELOCATION_MATCH PASS   CalculateNoStepsForStepBasedMovement
+
+WINS: 1
+  008e52f0 RELOCATION_MATCH CTCPhysicsStandard::?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z

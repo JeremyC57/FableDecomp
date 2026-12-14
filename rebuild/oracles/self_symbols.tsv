@@ -15264,7 +15264,7 @@ address	symbol	status	leaf_given
 008e5160	?Clone@CCreatureAction_DragonStrafeOutOf@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 008e5190	?Clone@CCreatureAction_SummonerDead@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 008e5270	?UpdateIsMoving@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	UpdateIsMoving
-008e52f0	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@QAEXMPAVC3DVector@@PAJJ@Z	RELOCATION_MATCH	CalculateNoStepsForStepBasedMovement
+008e52f0	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z	RELOCATION_MATCH	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z
 008e5370	?GetPossibleCollidedWithArea@CTCPhysicsStandard@@MBE?AVC2DBoxI@@XZ	RELOCATION_MATCH	GetPossibleCollidedWithArea
 008e5480	?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z	RELOCATION_MATCH	?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z
 008e55e0	?UpdateOnSurface@CTCPhysicsStandard@@QAEXABUCThingVector@@ABVC3DVector@@@Z	RELOCATION_MATCH	UpdateOnSurface

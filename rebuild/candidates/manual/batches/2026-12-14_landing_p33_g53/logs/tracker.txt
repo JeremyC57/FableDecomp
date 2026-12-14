@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	008e52f0	agree_unverified	->	agree_pdb	1	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
