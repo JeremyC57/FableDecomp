@@ -1,0 +1,5 @@
+address	leaf
+00cb38e0	?ImeUi_RenderUI@@YIX_N0@Z
+00cb48a0	?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z
+00cb21a0	?_strtoul@@YAKPBDPAPADH@Z
+00cb37a0	?CheckInputLocale@@YIXXZ

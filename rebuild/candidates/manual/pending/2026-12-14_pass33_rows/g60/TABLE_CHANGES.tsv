@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?g_bVerticalCand@@3_NA -> _g_bVerticalCand	013ac748	00cb37a0	ImeUi.cpp file static (DXUT ImeUi.cpp `static bool g_bVerticalCand = true;`, FableWin / Ego_r S_LDATA32 local data): the C spelling VC7.1 gives a file-static, like _g_hklCurrent / _g_bCandList / _g_dwCount; four landed rows respelled (pass 33 kit g60), held Codex row 0x00CB2590 binds it

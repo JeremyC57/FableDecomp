@@ -1,0 +1,9 @@
+# leaf ?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?SendKeyMsg@@YIJPAUHWND__@@II@Z
+EQ	EQ	00cb26b0	a,a2	static	83	83	y	y	?SendControlKeys@@YIXII@Z
+EQ	EQ	00cb2710	a	static	215	215	y	y	?CancelCompString@@YIXPAUHWND__@@_NH@Z
+EQ	EQ	00cb27f0	a	static	39	39	y	y	?InitCompStringData@@YIXXZ
+EQ	EQ	00cb2590	a	static	87	-	y	y	?ComposeCandidateLine@@YIXPAGHPBG@Z
+EQ	EQ	00cb2d90	a	static	50	50	y	y	?SetSupportLevel@@YIXK@Z
+EQ	EQ	00cb2820	a2	static	50	50	n	n	?DrawCaret@@YIXKKK@Z
+EQ	EQ	00cb38e0	b	strong	2644	2644	n	n	?ImeUi_RenderUI@@YIX_N0@Z

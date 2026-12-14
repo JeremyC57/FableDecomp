@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+00cb48a0.obj : error LNK2005: "long __fastcall ImeUi_ProcessMessage(struct HWND__ *,unsigned int,unsigned int,long,bool *)" (?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z) already defined in 00cb38e0.obj
+00cb48a0.obj : error LNK2005: "void __fastcall ImeUi_RenderUI(bool,bool)" (?ImeUi_RenderUI@@YIX_N0@Z) already defined in 00cb38e0.obj
+00cb48a0.obj : error LNK2005: "bool g_bInitialized" (?g_bInitialized@@3_NA) already defined in 00cb38e0.obj
+00cb37a0.obj : error LNK2005: "void __fastcall CheckInputLocale(void)" (?CheckInputLocale@@YIXXZ) already defined in 00cb21a0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p33n_g60\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
