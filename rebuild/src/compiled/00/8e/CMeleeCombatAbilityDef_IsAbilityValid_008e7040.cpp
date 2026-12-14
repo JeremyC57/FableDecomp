@@ -2,7 +2,7 @@
 //   def's bounds (-1 = unbounded), the hero meets the stats package, the creature is flagged (bit 3 at +0x6c), carries
 //   and fights (TCs 0x46 / 0x30, and for a flourish is in melee and the second combat test holds), its primary-slot
 //   weapon class (0 without a live weapon) is one of the valid classes, and every attacker has the flourish animation
-// Leaf: IsAbilityValid
+// Leaf: ?IsAbilityValid@CMeleeCombatAbilityDef@@QAE_NPAVCThingCreatureBase@@@Z
 // Retail: Fable.exe @ 0x008E7040, 588 bytes plus 4 padding bytes, `ret 4`, no frame pointer.
 // Callees: CVectorMap LowerBound const 0x004365B0, the hero TC's combo multiplier 0x006D6570, CHeroAbilityStatPackage
 //   IsMetBy 0x00851B50, CTCCombat 0x00733190 / 0x00733180, CTCCarrying::GetThingInPrimarySlot 0x006A1440,

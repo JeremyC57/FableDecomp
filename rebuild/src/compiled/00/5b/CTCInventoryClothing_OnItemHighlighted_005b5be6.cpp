@@ -1,3 +1,4 @@
+// Leaf: ?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z
 // CTCInventoryClothing::OnItemHighlighted(long itemDefIndex) -- while the inventory is open, previews the highlighted clothing on the mannequin: a whole suit directly, otherwise the selected clothes with the highlighted piece in its suit part
 // Retail 0x005B5BE6, 274 bytes, `ret 4`. Frame-pointer size TU: optimize("s", on).
 // Callees: NInventory::CTCInventoryBase::OnItemHighlighted(long) 0x005BC4C0 (manifest "$E2"), CTCBase::GetDefinitionManager

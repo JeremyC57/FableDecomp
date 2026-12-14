@@ -1,3 +1,4 @@
+// Leaf: ??1CRetailTree_erase005149b0@@QAE@XZ
 // CRetailTree_erase005149b0::~CRetailTree_erase005149b0() -- std::map/set destructor: erase all nodes through 0x005149B0, reset the head, free it
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005192B0, oracle length 66 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK

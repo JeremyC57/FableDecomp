@@ -1,0 +1,82 @@
+addr       parity           behav  name
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0057cb7e   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057cb7e   WARN RELOC_NAME: ?g_framesPerSecond@@3JA -> 01375550 labelled 'CMainGameComponent::ConstantFPS'
+0057cb7e   RELOCATION_MATCH PASS   ProcessDrunkenness
+0048cb50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0048cb50   WARN SHARED_HEADER_AVAILABLE CThingVillage (engine/CThingVillage.h)
+0048cb50   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+0048cb50   WARN RELOC_NAME: ??$?RVCThingVillage@@@CThingCompare_Nearest@@QBEPAVCThingVillage@@PAV1@0@Z -> 0048b160 labelled 'CThingCompare_Nearest::operator()<CThingVillage>'
+0048cb50   RELOCATION_MATCH PASS   GetPBestLeafThing
+005022f0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+005022f0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+005022f0   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+005022f0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+005022f0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+005022f0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+005022f0   RELOCATION_MATCH PASS   DeleteAllLevels
+005b5be6   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005b5be6   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005b5be6   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005b5be6   WARN SHARED_HEADER_AVAILABLE CHeroSuitDef (engine/CHeroSuitDef.h)
+005b5be6   WARN SHARED_HEADER_AVAILABLE CAppearanceModifierDef (engine/CAppearanceModifierDef.h)
+005b5be6   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+005b5be6   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005b5be6   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+005b5be6   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005b5be6   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b5be6   RELOCATION_MATCH PASS   OnItemHighlighted
+005c39f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+005c39f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c39f0   WARN RELOC_NAME: ??1CClothingItemMap@@QAE@XZ -> 004dd1c4 labelled 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_long>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_long>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>::~_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_long>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_long>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>'
+005c39f0   WARN RELOC_NAME: ??1CRetailHandleVector@@QAE@XZ -> 00440c40 labelled 'std::vector<class_CEnginePrimitiveHandle,_class_std::allocator<class_CEnginePrimitiveHandle>>::~vector<class_CEnginePrimitiveHandle,_class_std::allocator<class_CEnginePrimitiveHandle>>'
+005c39f0   RELOCATION_MATCH PASS   ~CTCInventoryWeapons
+0064f885   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0064f885   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0064f885   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0064f885   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+0064f885   WARN RELOC_NAME: ??1?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@XZ -> 00654b0a labelled 'CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar>::ReleaseData'
+0064f885   RELOCATION_MATCH PASS   AddBarHealth
+007e5920   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007e5920   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e7040   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CAnimFilterNoGroup (engine/CAnimFilterNoGroup.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CAnimationSet (engine/CAnimationSet.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CCombatantInfo (engine/CCombatantInfo.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CHeroAbilityStatPackage (engine/CHeroAbilityStatPackage.h)
+008e7040   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+008e7040   WARN RELOC_NAME: ?GetComboMultiplier@CTCHeroStats@@QBEJXZ -> 006d6570 labelled 'CTCHeroExperience::GetExperiencePickUpMultiplier'
+008e7040   WARN RELOC_NAME: ?IsMetBy@CHeroAbilityStatPackage@@QBE_NPBVCTCHeroStats@@@Z -> 00851b50 labelled 'CHeroAbilityStatPackage::IsValid'
+008e7040   WARN RELOC_NAME: ?CanFlourish@CTCCombat@@QBE_NXZ -> 00733180 labelled '_global::Forward_IsCombatant_via0x24_00733180'
+008e7040   RELOCATION_MATCH PASS   IsAbilityValid
+00bdc450   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00bdc450   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00bdc450   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bdc450   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00bdc450   RELOCATION_MATCH PASS   Clear
+
+WINS: 9
+  0057cb7e RELOCATION_MATCH CTCHeroStats::?ProcessDrunkenness@CTCHeroStats@@QAEXXZ
+  0048cb50 RELOCATION_MATCH CThingSearchTools::??$GetPBestLeafThing@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@J@std@@@std@@VCThingCompare_Nearest@@VCThingVillage@@@CThingSearchToolsMethods@@QAE_NABV?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@J@std@@@std@@ABVCThingCompare_Nearest@@PAPAVCThingVillage@@@Z
+  005022f0 RELOCATION_MATCH CWorldMap::?DeleteAllLevels@CWorldMap@@UAEXXZ
+  005b5be6 RELOCATION_MATCH CTCInventoryClothing::?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z
+  005c39f0 RELOCATION_MATCH CTCInventoryWeapons::??1CTCInventoryWeapons@@UAE@XZ
+  0064f885 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z
+  007e5920 RELOCATION_MATCH CTCBetting::?CTCBetting_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  008e7040 RELOCATION_MATCH CMeleeCombatAbilityDef::?IsAbilityValid@CMeleeCombatAbilityDef@@QAE_NPAVCThingCreatureBase@@@Z
+  00bdc450 RELOCATION_MATCH CEngineLandscapeMap::?Clear@CEngineLandscapeMap@@QAEXXZ

@@ -1,7 +1,7 @@
 // CGameScriptInterface::MiniMapSetMarkerGraphic(const CScriptThing& thing, const CCharString& symbol) const -- when the script thing is valid and the symbol has a positive id (0x006E77F0), set the mini-map marker graphic of its thing to that id (CMiniMapDisplay::SetMarkerGraphic @ 0x0082A340 on the game UI's display @ 0x00437CE0)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00891FA0, length 70 bytes.
 // Callees: the script thing validated through its virtual slot 75 (+0x12c), the thing fetched through slot 11 (+0x2c), the symbol id lookup @ 0x006E77F0 (labelled LTextSystem::GetIDFromSymbol; `this` unused), CGameUI::GetMiniMapDisplay @ 0x00437CE0 (label propagated) on the singleton @ 0x013B8790, CMiniMapDisplay::SetMarkerGraphic @ 0x0082A340. Shape: the script thing in esi, the interface in edi reused for the id (`jle` on it), the thing fetched into a local before the id is pushed, `ret 8`.
-// Leaf: MiniMapSetMarkerGraphic
+// Leaf: ?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 #include "fable_compiler.h"
 struct CDisplayEngine_Retail;

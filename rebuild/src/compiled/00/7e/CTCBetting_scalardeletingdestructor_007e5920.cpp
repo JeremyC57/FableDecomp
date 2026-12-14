@@ -1,3 +1,4 @@
+// Leaf: ?CTCBetting_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 // CTCBetting::`scalar deleting destructor' @ 0x007E5920 (retail, 48 bytes) -- a scalar deleting destructor body (`??_G`, flags in the
 // stack slot, __thiscall shape modelled as __fastcall with a dead edx): destroys the members last-to-first,
 // +0x1c std::vector<CConversation,std::allocator<CConversation> > (~ @ 0x00440C40), +0x10 std::vector<CConversation,std::allocator<CConversation> > (~ @ 0x00440C40), then the base CTCBase (~ @ 0x00686830), and frees the block with operator delete

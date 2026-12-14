@@ -1,5 +1,5 @@
 // CTCInventoryWeapons::~CTCInventoryWeapons() -- releases both active-weapon pointers, then the menu list, the item map and the primitive handles, then the screen and inventory bases
-// Leaf: ??1CTCInventoryWeapons
+// Leaf: ??1CTCInventoryWeapons@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C39F0, 165 bytes; frame-pointer size TU
 // (`#pragma optimize("s", on)`). Label correction: the catalog calls this row
 // "~CTCInventoryAbilities"; the vtables it stores, 0x01253FF4 (+0) and 0x01253FE0 (+0x130), are CTCInventoryWeapons'

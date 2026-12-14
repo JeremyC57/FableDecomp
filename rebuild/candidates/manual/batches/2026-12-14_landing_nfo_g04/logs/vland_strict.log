@@ -1,0 +1,10 @@
+addr       parity           behav  name
+005192b0   RELOCATION_MATCH PASS   ~CRetailTree_erase005149b0
+00891fa0   WARN RELOC_NAME: ?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+00891fa0   RELOCATION_MATCH PASS   MiniMapSetMarkerGraphic
+009e9900   RELOCATION_MATCH PASS   __copy
+
+WINS: 3
+  005192b0 RELOCATION_MATCH CRetailTree_erase005149b0::??1CRetailTree_erase005149b0@@QAE@XZ
+  00891fa0 RELOCATION_MATCH CGameScriptInterface::?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+  009e9900 RELOCATION_MATCH std::??$__copy@PBEV?$back_insert_iterator@V?$vector@E@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@E@std@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z

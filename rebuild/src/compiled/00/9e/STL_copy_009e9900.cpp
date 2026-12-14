@@ -1,5 +1,5 @@
 // std::__copy(const unsigned char* first, const unsigned char* last, back_insert_iterator<vector<unsigned char>> result, const random_access_iterator_tag&, int*) -- STLport random-access copy of a byte range through a back inserter; returns the advanced inserter
-// Leaf: ??$__copy@
+// Leaf: ??$__copy@PBEV?$back_insert_iterator@V?$vector@E@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@E@std@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E9900, length 93 bytes (`ret 10h`: last, the inserter, the tag, the Distance*).
 // Label correction: the catalog's "Vector_AppendRange" is STLport `__copy<const unsigned char*, back_insert_iterator<vector<
 //   unsigned char> >, int>` (callers: the CMemoryFile buffer copies at 0x009E97A2 / 0x009E9976 / 0x009E99A6 / 0x009E9A22 and

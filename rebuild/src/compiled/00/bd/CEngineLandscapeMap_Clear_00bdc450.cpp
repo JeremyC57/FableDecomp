@@ -1,3 +1,4 @@
+// Leaf: ?Clear@CEngineLandscapeMap@@QAEXXZ
 // CEngineLandscapeMap::Clear() -- drops everything the map holds: the patch array and background patch tree, the map file entry (counted), any async patch loading, the base-load request on the block manager, and the header's request words
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDC450, length 149 bytes.
 // Callees: operator delete[] @ 0x00BFEB1C (empty patch array) or the patch vector-deleting destructor (slot 0 with 3), the tree's

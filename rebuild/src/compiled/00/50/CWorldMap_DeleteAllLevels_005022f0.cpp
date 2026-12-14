@@ -1,7 +1,7 @@
 // CWorldMap::DeleteAllLevels() -- delete every thing, then for each real map (from index 1) drop its navigation map
 // and its engine map and clear its info; empty the map array (keeping the null entry 0), zero the map placement grid
 // and release the loaded-map list
-// Leaf: DeleteAllLevels
+// Leaf: ?DeleteAllLevels@CWorldMap@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005022F0, 359 bytes, `ret` (virtual slot 1, PDB ?DeleteAllLevels@CWorldMap@@UAEXXZ).
 // Callees: CWorld virtual slot 3 GetThingManager (+0x0c), CThingManager::DeleteAllThings 0x0051FBA0,
 //   CNavigatorManager::RemoveNavigationMap(long) 0x00A155D0 on the world's +0x48, CTBaseSingleton<CEngineManager>::Get
