@@ -1,0 +1,2 @@
+address	leaf	module	name	codex_label	pdb	desc	manifest_now
+00bdc510	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	CEngineLandscapeMap	UpdateForeground	CEngineLandscapeMap::UpdateForeground	y (Ego_r, FableWin)	-	CEngineLandscapeMap::UpdateForeground

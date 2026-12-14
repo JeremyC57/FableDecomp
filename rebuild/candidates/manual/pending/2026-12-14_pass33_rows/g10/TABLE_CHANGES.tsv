@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?DAT_01436ea8@@3PAEA	01436ea8	00bdc510	placeholder no longer referenced by 00bdc510; the row binds ?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A there (pair already in the table)
+add	??0CEngineLandscapePatch@@QAE@XZ	00bf3a10	00bdc510	relocation identity pair of the in-place row 00bdc510 (PDB spelling)
+add	??_UCEngineLandscapePatch@@SIPAXIPAVCMovableResource@@@Z	00bf36c0	00bdc510	relocation identity pair of the in-place row 00bdc510 (PDB spelling)
+add	?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	00bf3700	00bdc510	relocation identity pair of the in-place row 00bdc510 (PDB spelling)
+add	?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z	00bf3a90	00bdc510	relocation identity pair of the in-place row 00bdc510 (PDB spelling)
+add	?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	00bf4220	00bdc510	relocation identity pair of the in-place row 00bdc510 (PDB spelling)

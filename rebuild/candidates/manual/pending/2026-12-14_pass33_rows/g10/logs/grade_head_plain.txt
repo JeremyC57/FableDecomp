@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bf4570   DIFFER(316v4880) PASS   RenderForeground
+00bdc510   DIFFER(1044v1134) PASS   UpdateForeground
+
+WINS: 0

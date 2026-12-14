@@ -1,0 +1,23 @@
+rows: 2; owners: 0
+catalog 0 manifest 0 oracle 0
+oracle lines grown 2 already grown 0
+bounds added 0
+manifest gaps added 1 of 1
+flags bad 0
+manifest bad []
+table lines 16 to apply; 0 adds already in the table
+{'add': 15, 'delete': 1} misses 0
+multi-target before 20 after 20 new []
+self_symbols lines replaced 2 added 0 already so 0
+descriptive lines added 0 (already present 0 )
+regrade 2 / 2 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+00bf4570 retail_asm expected retail_asm OK
+00bdc510 genuine expected genuine OK
+pk_all EQ 19 NOADDR 135 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0)
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+link: 2 row objects + 17 definers: rc=145 LNK2005/LNK1169 lines=4; definers alone: rc=0 LNK2005/LNK1169 lines=0; new LNK2005 symbols 3
+?ClipBoundingBox@CShadowClipVolume@@QBE_NABVC3DBoundingBox@@@Z
+?ClipPatch@CEngineLandscapePatch@@AAE_NXZ
+?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+CHAIN_STOP new LNK2005
+EXIT 1

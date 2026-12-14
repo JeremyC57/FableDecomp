@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/bd/CEngineLandscapeMap_UpdateForeground_00bdc510.cpp	79d8ced021ce7d122003b97db0409871083f347a	172	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g10/stage/rebuild/src/compiled/00/bd/CEngineLandscapeMap_UpdateForeground_00bdc510.cpp	replace	38efbf13ddb24a0e1fad8ea52aa0b9fc73cdf20b
+rebuild/tests/00/bd/CEngineLandscapeMap_UpdateForeground_00bdc510_test.cpp	97857027aea066a8519f7cf75efd0489a77f8fe6	204	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g10/stage/rebuild/tests/00/bd/CEngineLandscapeMap_UpdateForeground_00bdc510_test.cpp	replace	3ef5e91c42cf5d845906a7f8885169713cd02d40
