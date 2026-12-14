@@ -1,0 +1,11 @@
+rc=145 LNK2005/LNK1169 lines=10
+008d0c50.obj : error LNK2005: "public: virtual class CCharString const & __thiscall CScriptThing::GetName(void)const " (?GetName@CScriptThing@@UBEABVCCharString@@XZ) already defined in 004aa8b0.obj
+008d0e00.obj : error LNK2005: "public: virtual class CCharString const & __thiscall CScriptThing::GetName(void)const " (?GetName@CScriptThing@@UBEABVCCharString@@XZ) already defined in 004aa8b0.obj
+00e2e520.obj : error LNK2005: "public: virtual class CCharString const & __thiscall CScriptThing::GetName(void)const " (?GetName@CScriptThing@@UBEABVCCharString@@XZ) already defined in 004aa8b0.obj
+00e39140.obj : error LNK2005: "public: virtual class CCharString const & __thiscall CScriptThing::GetName(void)const " (?GetName@CScriptThing@@UBEABVCCharString@@XZ) already defined in 004aa8b0.obj
+00f08590.obj : error LNK2005: "public: virtual class CCharString const & __thiscall CScriptThing::GetName(void)const " (?GetName@CScriptThing@@UBEABVCCharString@@XZ) already defined in 004aa8b0.obj
+008aae20.obj : error LNK2005: "public: bool __thiscall CScriptThing::operator==(class CScriptThing const &)const " (??8CScriptThing@@QBE_NABV0@@Z) already defined in 00df6010.obj
+00d728a0.obj : error LNK2005: "public: static class CCountedPointer<class CEntityScriptBase> __fastcall NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::Alloc(class NScript::CQ_HangingTreeGoodScript &,class CScriptDataBase *,class CScriptThing const &)" (?Alloc@CHTG_Prisoner@CQ_HangingTreeGoodScrip
+00eec750.obj : error LNK2005: "public: static class CScriptBase * __fastcall NScript::CGlobal_GiveHeroItemsFromRewardChestScript::Alloc(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (?Alloc@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGam
+00eec780.obj : error LNK2005: "public: static class CScriptBase * __fastcall NScript::CGlobal_GiveHeroItemsFromRewardChestScript::Alloc(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (?Alloc@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGam
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p33_g07\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

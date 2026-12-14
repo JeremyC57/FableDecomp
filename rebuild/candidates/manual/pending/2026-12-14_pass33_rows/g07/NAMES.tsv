@@ -1,0 +1,3 @@
+address	leaf	module	name	codex_label	pdb	desc	manifest_now
+00e2ec30	?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThing@@XZ	NScript::CV_AmbushScamScript	GetTrickster	NScript::CV_AmbushScamScript::GetTrickster	y	-	CV_AmbushScamScript::GetTrickster
+00f1eed0	?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ	NScript::CQ_ArenaScript	PlayWave	NScript::CQ_ArenaScript::PlayWave	y	-	CQ_ArenaScript::PlayWave

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00d71b30   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d71b30   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d71b30   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d71b30   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d71b30   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d71b30   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d71b30 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+replace	?NullString@CScriptThing@@2VCCharString@@A -> ?NullString@CScriptThing@@1VCCharString@@A	0143e8ec	00e39140	CScriptThing::NullString is protected in Ego_r / FableWin PUB32 (and Ego_d LF_STMEMBER 0xBCD2); all 22 binders respelled in this kit
+add	?GetEndRoundQuestion@CQ_ArenaScript@NScript@@QAE?AVCCharString@@XZ	00f21590	00f1eed0	relocation identity pair of the new row 00f1eed0
+add	?GivePrizeFund@CQ_ArenaScript@NScript@@QAEXXZ	00f21300	00f1eed0	relocation identity pair of the new row 00f1eed0
