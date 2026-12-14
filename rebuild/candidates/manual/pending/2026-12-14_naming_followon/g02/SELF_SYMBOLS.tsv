@@ -1,0 +1,7 @@
+00c20fd0	?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+00c21000	?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	RELOCATION_MATCH	?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+00c21010	?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+00c20fe0	?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+00c20df0	?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c20c10	?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
+00c21380	?GetPosition@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z	RELOCATION_MATCH	?GetPosition@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z

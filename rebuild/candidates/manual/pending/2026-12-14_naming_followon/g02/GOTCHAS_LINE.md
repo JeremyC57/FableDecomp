@@ -1,0 +1,3 @@
+Line for docs/pipeline/GOTCHAS.md (the coordinator carries it in):
+
+- (2026-12-14, naming follow-on g01) VC7.1 lays the overloads of one virtual name out in REVERSE declaration order in the vftable (the group sits at the position of its first declaration). A PDB field list gives each overload's real vftable offset; declare the group last slot first. Seen on LHA::CEngine `PlayEvent` (+56 / +60 / +64) and `FindEvent` (+68 / +72): with the two `FindEvent` overloads declared in slot order, row 0x00C11AC0 called `[edx+44h]` where retail has `[edx+48h]` (DIFFER 320 v 320, same length). The `FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE` branch of libpk/CSoundEventManager.h declares them reversed; the older `STREAMED_PASS23` branch still declares `PlayEvent` in slot order.

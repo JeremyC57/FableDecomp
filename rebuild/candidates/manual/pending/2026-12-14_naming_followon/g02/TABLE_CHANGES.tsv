@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	00c20fd0	00c213c0	naming follow-on g02
+add	?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	00c20fd0	00c213c0	naming follow-on g02
+delete	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	00c21000	00c213c0	naming follow-on g02
+add	?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	00c21000	00c213c0	naming follow-on g02
+delete	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	00c20fe0	00c213c0	naming follow-on g02
+add	?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	00c20fe0	00c213c0	naming follow-on g02
+delete	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c20df0	00c11230	naming follow-on g02
+add	?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c20df0	00c11230	naming follow-on g02
+delete	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	00c20c10	00c11230	naming follow-on g02
+add	?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	00c20c10	00c11230	naming follow-on g02

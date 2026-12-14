@@ -1,0 +1,7 @@
+00c20fd0	CSoundEvent	EventStop
+00c21000	CSoundEvent	SetUserPitch
+00c21010	CSoundEvent	EventRelease
+00c20fe0	CSoundEvent	QueryPlaying
+00c20df0	CSoundEvent	StopPlayback
+00c20c10	CSoundEvent	IsPlaying
+00c21380	CSoundEvent	GetPosition

@@ -1,0 +1,8 @@
+address	old_self	new_self
+00c20fd0	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+00c21000	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+00c21010	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+00c20fe0	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+00c20df0	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+00c20c10	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
+00c21380	?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z	?GetPosition@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z

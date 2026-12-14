@@ -1,0 +1,3 @@
+# leaf ?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	34	-	n	n	?BuildViewMatrixCaller@@YIXPAVCMatrix3x4@@PBVC3DVector@@V2@2@Z
