@@ -37,7 +37,7 @@ coordinator to review: `NAME_REVIEW.md`.
 |---|---|
 | Grade + test, strict leaf; strict headers except the 3 rows of `HDR_AS_HEAD.txt` (0x00C11CB0, 0x00C20C10, 0x00C20CE0: HEAD's own text is refused by strict headers too) | 77 / 77 MATCH or RELOCATION_MATCH with test PASS; the 2 funclet rows of `KNOWN_NONMATCH.txt` (0x012114F4, 0x0121154E) read DIFFER as at HEAD (recheck cannot grade them, audits/2026-11-24_includer_baseline) and their edited tests PASS |
 | HEAD baseline | the same 79 gradings at HEAD: 77 match, the same 2 DIFFER |
-| Objects against HEAD's (`OBJCMP.tsv`) | 993 functions compared by `c32x/work/objcmp.py`: 993 SAME, 0 DIFF, every renamed relocation target is one of the seven renames (and their `CSoundEventGroup` slot twins); 41 objects change symbol names, 0 unexpected names |
+| Objects against HEAD's (`OBJCMP.tsv`) | The 79 HEAD objects define 2,216 code symbols. `c32x/work/objcmp.py` could address 993 of them: 993 SAME, 0 DIFF, and every renamed relocation target is one of the seven renames. It could not address the other 1,223 (labels, EH handlers, repeated symbol records), and for several objects it compared none. Those are covered by the whole-object symbol diff (41 objects change symbol names; 0 names appear or disappear other than the seven renames and their `CSoundEventGroup` slot twins) and by the regrade of every row against retail |
 | Census on the compiled objects, lane env on (`CENSUS.txt`) | 0 residual binders: no regraded object defines or references an old spelling, no binding line keeps one, no source outside `CPooledResource` spells an old token |
 | pk_all `--leaf` | 0 NEQ (`pk/`) |
 | s_unit_check `--objdir` | owner 0x00C213C0 with 29 members OK, DEF checked |
@@ -48,9 +48,24 @@ coordinator to review: `NAME_REVIEW.md`.
 ## Overlap to watch
 The three binders and the 13 outside tests belong to rows the Codex pass 33 naming groups may also stage (0x00C11230, 0x00C11520,
 0x00C12E50, 0x00C29DC0, the 0x00C265xx rows, four funclets). This group edits tokens only; if a naming group lands a new text for one of
-those files first, re-run `tools/mk_g02.py` on the tree (it is idempotent) instead of copying the staged file.
+those files first, the staged copy no longer applies: re-run `tools/mk_g02.py` on the tree for the token edits. The script does not
+reproduce the seven hand-written `// Name` notes or the staged SHA-1s, so the group must then be restaged. Checked at 2026-12-14 after
+g07 was staged: no file of FILES.tsv has changed since the base, and none is in a `naming/g*/FILES.tsv` of the pass 33 folder.
 
 ## Files
 `FILES.tsv` + `stage/`, `ROWS.txt`, `NAMES.tsv`, `EDITS.tsv`, `OBJCMP.tsv`, `TABLE_CHANGES.tsv`, `SELF_SYMBOLS.tsv`, `RELABEL.tsv`,
 `LABELS.tsv`, `DESCRIPTIVE.tsv`, `EXPECTED_MOVES.tsv`, `HDR_AS_HEAD.txt`, `KNOWN_NONMATCH.txt`, `NAME_REVIEW.md`, `GOTCHAS_LINE.md`,
 `tools/` (`mk_g02.py`, `vft.py`, `pe.py`), `land_check.sh`, `logs/`.
+
+## Added after the hand-back commit
+- **Landing path.** `land_check.sh` (here and in g01) does not write `LABELS.tsv` to `ghidra_out/`; the lander does. `land_naming33.sh`
+  cannot take this group unchanged: it derives its rows from FILES.tsv, and 30 of the 74 rows are in `ROWS.txt` only.
+- **`BOUNDARY_RESPELL.tsv`**: `rebuild/manifest/boundary-starts.tsv` names 0x00C20FD0, 0x00C20FE0, 0x00C21000 and 0x00C21010 by their old
+  method names, and `relabel_tab.py` does not edit that file. Four lines to respell by hand.
+- **`NAME_FIXES.tsv`**: what is left after g01 and g02 (it replaces the 16 lines of the slots folder, most of which are now applied).
+- **Include closure.** The 74 rows are the rows of the edited files plus the rows whose text `equiv_check` finds changed among 2,300
+  candidates (rows naming `libpk/`, a compiled c-range file, the fixture, or a header that includes `CSoundEventGroup.h` directly). A header
+  that reaches it through two or more includes is not in that candidate list. What covers it: no class derives from CSoundEvent or
+  CSoundEventGroup (grep, 0 hits), and a row can only bind a renamed symbol by spelling its name or by emitting one of the two vftables;
+  the whole-tree token scan finds no old name outside `CPooledResource`. Not re-run over the transitive closure.
+- g01 is landed (84abef056e). Further work on `libpk/CSoundEventManager.h` or `libpk/CSoundEventGroup.h` should start from the tree with g02 landed.

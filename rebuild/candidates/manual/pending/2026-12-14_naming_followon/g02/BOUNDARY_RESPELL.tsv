@@ -1,0 +1,5 @@
+address	module	old_name	new_name	file
+00c20fd0	CSoundEvent	ResetLevel	EventStop	rebuild/manifest/boundary-starts.tsv
+00c20fe0	CSoundEvent	QueryAudible	QueryPlaying	rebuild/manifest/boundary-starts.tsv
+00c21000	CSoundEvent	SetPlaybackParameter	SetUserPitch	rebuild/manifest/boundary-starts.tsv
+00c21010	CSoundEvent	ResetPlaybackState	EventRelease	rebuild/manifest/boundary-starts.tsv

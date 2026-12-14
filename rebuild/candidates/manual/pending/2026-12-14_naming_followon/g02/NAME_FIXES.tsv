@@ -1,0 +1,12 @@
+address	current	proposed	evidence	status
+(class CPooledResource, vftable 0x012B3FDC slot 1)	ResetLevel (libpk/CPooledResource.h, defined by the tests of 0x00C26500, 0x00C26520, 0x00C26550, 0x00C26560, 0x00C266E0)	EventStop	same slot prefix as CSoundEvent, whose slot 1 LHA::CEngine::EventStop calls; after g02 the three classes differ in name	not applied: header outside the CSoundEvent / CSoundEventManager headers
+(class CPooledResource, slot 3)	SetPlaybackParameter	SetUserPitch	as above, LHA::CEngine::EventSetPitch	not applied: same reason
+(class CPooledResource, slot 4)	ResetPlaybackState	EventRelease	as above, LHA::CEngine::EventRelease; the class has a non-virtual Release(CSoundEventManager*) already	not applied: same reason
+00c213b0	?GetPlaybackKind@CSoundEvent@@UAEJPAUCSoundEventManager@@@Z	a GetState spelling	LHA::CEngine::EventGetState (+116) returns the value of slot 10	not applied: one source; its target 0x00C206E0 GetPlaybackKind() needs a second spelling
+00c21360	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	SetPan	LHA::CEngine::EventSetPan (+96) calls slot 7	not applied: cosmetic, one source
+00c212f0	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z	Set3DPos	LHA::CEngine::EventSet3DPos (+108) calls slot 5	not applied: cosmetic, one source
+00c123b0	?Shutdown@CSoundEventManager@@QAEXXZ	?StopAllEvents@CSoundEventManager@@UAEXXZ	LHA::CEngine vftable offset 76 in Ego_r.pdb and FableWin.pdb	not applied: bound by the destructor row 0x00C13470 and declared in the OWNED_PARTS branch; base it on the tree with g01 and g02 landed
+00c12460	?StopEventsWithField10@CSoundEventManager@@UAEXPAX@Z	?StopEventsWithUserData@CSoundEventManager@@UAEXI@Z	offset 84	not applied: on the STREAMED_PASS23 branch of the shared header, whose virtual needs respelling
+00c11520	?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z	?EventSet3DPos@CSoundEventManager@@UAEXIABVCVector@LHA@@@Z	offset 108	not applied: on the shared header with a linking test
+00c125e0	?CountWaitingEvents@CSoundEventManager@@QAEKXZ	?GetWaitingEventCount@CSoundEventManager@@UAEIXZ	offset 120	not applied: landed on a local model named CSoundEventManager with local CSoundEvent views
+00c12520, 00c12680, 00c12d50, 00c133d0	(slots 20, 31, 15, 16)	StopEmitterEvents, GetPlayingEventCount, PlayEvent(LHA::CDriver*, float, const LHA::CEventPlayOptions&), PlayEvent(const LHA::CET&, const LHA::CEventPlayOptions&)	offsets 80, 124, 60, 64	not applied: the coordinator reserved them for the Codex naming work
