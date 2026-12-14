@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00cb2590	_global	ComposeCandidateLine	87	568bf29957bf0a000000f7ff8d410283c2306689118a1548c73a0184d2740866c700200083c002668b0e6685c974149066890883c60233c9668b0e83c0026685c975ed84d25f5e750866c700200083c00266c7000000c3	00/cb/global_ComposeCandidateLine_00cb2590.cpp	00/cb/global_ComposeCandidateLine_00cb2590_test.cpp	00cb2590_TEST PASS	/Gr /GS		have
