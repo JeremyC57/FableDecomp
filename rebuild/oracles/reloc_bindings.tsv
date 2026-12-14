@@ -42120,3 +42120,4 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SetupShaderSpotLight@CEngineLightingManager@@QAEXXZ	00b47310	00bd3070
 ?GetEndRoundQuestion@CQ_ArenaScript@NScript@@QAE?AVCCharString@@XZ	00f21590	00f1eed0
 ?GivePrizeFund@CQ_ArenaScript@NScript@@QAEXXZ	00f21300	00f1eed0
+?AreAllThingsInVectorAlive@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	00cbed48	00d767f0

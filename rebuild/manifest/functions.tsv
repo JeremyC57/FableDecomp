@@ -58671,3 +58671,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e200b0	NScript::CQR_EscortTraderScript::WatchForTraderDead	NScript::CQR_EscortTraderScript	unknown	undefined	0		0			discovered	function_partition							
 00e8d2d0	NScript::CV_GhostGrannyNecklaceScript::GhostGrannyHints	NScript::CV_GhostGrannyNecklaceScript	unknown	undefined	0		0			discovered	function_partition							
 00eea240	NScript::CExpression_FollowScript::FollowThread	NScript::CExpression_FollowScript	unknown	undefined	0		0			discovered	function_partition							
+00d767f0	NScript::CQ_HangingTreeGoodScript::DoConversations	NScript::CQ_HangingTreeGoodScript	unknown	undefined	0		0			discovered	function_partition							

@@ -207,7 +207,7 @@ address	name	set	length	note
 00d0fe80	NScript::CQ_BanditCampBossBattleScript::?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	T1B	2921	Codex pass 32 (owner 2026-12-10)
 00d109f0	NScript::CQ_BanditCampBossBattleScript::?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	T1B	3890	Codex pass 32 (owner 2026-12-10)
 00d27d20	NScript::CQ_EndGameScript::?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ	T1B	4683	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
-00d767f0	NScript::CQ_HangingTreeGoodScript::?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	T1B	2884	Codex pass 32 (owner 2026-12-10)
+00d767f0	NScript::CQ_HangingTreeGoodScript::?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	T1B	2884	landed 2026-12-14 batches/2026-12-14_landing_pass33_g08 (was: Codex pass 32 (owner 2026-12-10))
 00e200b0	NScript::CQR_EscortTraderScript::?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z	T1B	339	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00e8d2d0	NScript::CV_GhostGrannyNecklaceScript::?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ	T1B	3275	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00eea240	NScript::CExpression_FollowScript::?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ	T1B	384	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))

@@ -414473,6 +414473,13 @@ $catalog = @(
         TestSource = '00/f1/NScriptCQArenaScript_PlayWave_00f1eed0_test.cpp'
         PassPattern = '00f1eed0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d767f0'
+        Module = 'NScript::CQ_HangingTreeGoodScript'
+        Source = '00/d7/NScriptCQHangingTreeGoodScript_DoConversations_00d767f0.cpp'
+        TestSource = '00/d7/NScriptCQHangingTreeGoodScript_DoConversations_00d767f0_test.cpp'
+        PassPattern = '00d767f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
