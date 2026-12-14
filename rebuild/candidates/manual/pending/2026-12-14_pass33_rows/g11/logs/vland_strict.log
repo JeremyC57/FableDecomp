@@ -1,0 +1,14 @@
+addr       parity           behav  name
+0043020a   RELOCATION_MATCH PASS   _M_erase
+00579435   RELOCATION_MATCH PASS   _M_erase
+005bbf80   WARN RELOC_NAME: ??_GCEngineTextureMorph@@QAEPAXI@Z -> 005bbbce labelled 'CEngineTextureMorph::`scalar deleting destructor''
+005bbf80   RELOCATION_MATCH PASS   __destroy_aux<CEngineTextureMorph*>
+005bc0d3   RELOCATION_MATCH PASS   ~vector
+00658604   RELOCATION_MATCH PASS   GetIsHeroEnemyOfGuards
+
+WINS: 5
+  0043020a RELOCATION_MATCH std::_Rb_tree<CCharString,std::pair<const CCharString,long>,std::_Select1st<std::pair<const CCharString,long> >,std::less<CCharString>,std::allocator<std::pair<const CCharString,long> > >::?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z
+  00579435 RELOCATION_MATCH std::_Rb_tree<CCharString,std::pair<const CCharString,unsigned long>,std::_Select1st<std::pair<const CCharString,unsigned long> >,std::less<CCharString>,std::allocator<std::pair<const CCharString,unsigned long> > >::?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@@Z
+  005bbf80 RELOCATION_MATCH std::??$__destroy_aux@PAVCEngineTextureMorph@@@std@@YIXPAVCEngineTextureMorph@@0ABU__false_type@0@@Z
+  005bc0d3 RELOCATION_MATCH std::vector<CEngineTextureMorph>::??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+  00658604 RELOCATION_MATCH CTCVillage::?GetIsHeroEnemyOfGuards@CTCVillage@@QAE_NXZ

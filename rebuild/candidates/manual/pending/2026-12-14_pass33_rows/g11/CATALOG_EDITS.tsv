@@ -1,0 +1,6 @@
+address	field	old	new	evidence
+0043020a	CompilerFlags	-	/O2 /Oy /W3 /Os	census 2026-12-14 NOT_LANDED: matches only through the verify_and_land sweep with #pragma optimize("s",on); source // Flags: /Os
+00579435	CompilerFlags	-	/O2 /Oy /W3 /Os	census 2026-12-14 NOT_LANDED: matches only through the verify_and_land sweep with #pragma optimize("s",on); source // Flags: /Os
+005bbf80	CompilerFlags	-	/O2 /Oy /W3 /Os	census 2026-12-14 NOT_LANDED: matches only through the verify_and_land sweep with #pragma optimize("s",on); source // Flags: /Os
+005bc0d3	CompilerFlags	-	/O2 /Oy /W3 /Os	census 2026-12-14 NOT_LANDED: matches only through the verify_and_land sweep with #pragma optimize("s",on); source // Flags: /Os
+00658604	CompilerFlags	-	/O2 /Oy /W3 /Os	census 2026-12-14 NOT_LANDED: matches only through the verify_and_land sweep with #pragma optimize("s",on); source // Flags: /Os
