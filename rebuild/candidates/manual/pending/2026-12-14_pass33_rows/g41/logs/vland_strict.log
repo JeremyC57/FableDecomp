@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00879900   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@$$CBVCThingCreatureBase@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z -> 0087a7c0 labelled 'CThingSearchTools::GetPBestThingInRoughArea<CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature>,'
+00879900   RELOCATION_MATCH PASS   Update
+00879070   RELOCATION_MATCH PASS   GetHeightParamForPostionWithPhi
+00878db0   RELOCATION_MATCH PASS   GetLookDirectionFromParams
+
+WINS: 3
+  00879900 RELOCATION_MATCH NCameraModes::CProjectileWeapon::?Update@CProjectileWeapon@NCameraModes@@UAEXXZ
+  00879070 RELOCATION_MATCH NCameraModes::CProjectileWeapon::?GetHeightParamForPostionWithPhi@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@M@Z
+  00878db0 RELOCATION_MATCH NCameraModes::CProjectileWeapon::?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z

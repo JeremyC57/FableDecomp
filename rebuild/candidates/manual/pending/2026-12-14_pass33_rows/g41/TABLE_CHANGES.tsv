@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	??$GetAllThingsInRoughArea@$$CBVCThingCreatureBase@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	0087a7c0	00879900	Codex pass 33 row 0x00879900 Update: relocation identity pair (the target's self is this spelling)
+add	?GetHeightParamForTargetedThingWithPhi@CProjectileWeapon@NCameraModes@@ABEMABVCThing@@M@Z	00879560	00879900	Codex pass 33 row 0x00879900 Update: relocation identity pair (the target's self is this spelling)
+add	?GetPhiForTargetedThing@CProjectileWeapon@NCameraModes@@ABEMABVCThing@@@Z	008798c0	00879900	Codex pass 33 row 0x00879900 Update: relocation identity pair (the target's self is this spelling)
+add	?GetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QBEMXZ	00789a50	00879900	Codex pass 33 row 0x00879900 Update: relocation identity pair (the target's self is this spelling)
+add	?IsUsingProjectileTargetingAnalogueZoom@CTCHeroRangedAttacks@@QBE_NXZ	00789ba0	00879900	Codex pass 33 row 0x00879900 Update: relocation identity pair (the target's self is this spelling)
