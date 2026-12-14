@@ -1,0 +1,2 @@
+address	status	n_before	n_after	spellings_after
+00657037	split_fixable	3	2	?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z (00651a7e) || ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std (0064e1e4,self)

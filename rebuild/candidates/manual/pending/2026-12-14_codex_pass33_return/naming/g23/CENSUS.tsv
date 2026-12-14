@@ -1,0 +1,5 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+?IsAugmentation@@YI_NJ@Z	005d97f0	005bec92	-	7	n
+?Refresh@CRedefinerList@NUISystem@@QAEXXZ	00557000	00557080	-	51	n
+?Reserve@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	00657037	00654258	-	0	n
+?clear@CMorphPrimitiveHandleMap@@QAEXXZ	004e4108	005b6a2d	-	0	n

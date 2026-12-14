@@ -372,3 +372,13 @@ rows/00677970/respell/006ff9a0	006ff9a0	g22: VFTABLE: vtgate2 has BAD lines HEAD
 rows/005a94bd/respell/005bc988	005bc988	g22: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
 rows/005a94bd/respell/005bcae3	005bcae3	g22: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
 respell/007868a0	007868a0	g22: LINK: LNK2005 ??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z defined in 00787060.obj and 007868a0.obj (HEAD link has no such duplicate)
+rows/0070e2a0/respell/00550820	00550820	g23: PK: 33 gained copies not EQ and reachable
+rows/0070e2a0/respell/005508b0	005508b0	g23: PK: 33 gained copies not EQ and reachable
+rows/005b9641/respell/005bbfd6	005bbfd6	g23: TRACKER: NEW_SPLIT 005bbf9d agree_std -> split_unknown ?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U32@ABU?$pair@$$CBJVCEngin (self) || ?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVC
+respell/00656b1b	00656b1b	g23: TRACKER: NEW_SPLIT 0125a444 agree_std -> split_fixable ??_7CQuestInfoElementBar@@6B@ (0064a450) || ??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@ (00656b1b)
+rows/007a76f0/respell/006e0be0	006e0be0	g23: LINK: LNK2005 ??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z defined in 0065f604.obj and 006e0be0.obj (HEAD link has no such duplicate)
+rows/0070e2a0/respell/0070cc70	0070cc70	g24: PK: 34 gained copies not EQ and reachable
+rows/0070e2a0/respell/0070fe30	0070fe30	g24: PK: 34 gained copies not EQ and reachable
+rows/0070e2a0/respell/007108e0	007108e0	g24: PK: 34 gained copies not EQ and reachable
+respell/00809970	00809970	g24: PK: 4 gained copies not EQ and reachable
+respell/008e52f0	008e52f0	g24: TRACKER: WORSE 012786a8 agree_descriptive -> - 

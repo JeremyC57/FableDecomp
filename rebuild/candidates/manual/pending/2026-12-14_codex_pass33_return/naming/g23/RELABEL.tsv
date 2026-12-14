@@ -1,0 +1,9 @@
+00516200	CThingSearchTools	GetAllThings<class_CThingPhysical,_class_std::list<class_CThingPhysical_const_*,_class_std::allocator<class_CThingPhysical_const_*>>,_class_CFilter_Bind3<class_CThingFilter_OverlappingArea,_class_CThingFilter_HasNavigationInformation,_class_CThingFilter_IsInQuestOrNullQuest>>
+0052f440	NUISystem::CUIState	CUIState
+0053fd00	NUISystem::CAction	~CAction
+0059b6ed	CTCInventoryTrade	GetIsEnabled
+005ba0cc	CCountedPointer<class_C3DSkeletalMorph_const>	~CCountedPointer<class_C3DSkeletalMorph_const>
+005ba124	CCountedPointer<class_C3DSkeletalMorph_const>	CCountedPointer<class_C3DSkeletalMorph_const><class_C3DSkeletalMorph>
+0064d593	NPlayerGui::CDrawAbilityButtons	GetAbilityButtonMapping
+0064d5e1	NPlayerGui::CDrawAbilityButtons	GetAbilityPositionMapping
+006571b7	NPlayerGui::CDrawAbilityButtons	DrawExpressionButton
