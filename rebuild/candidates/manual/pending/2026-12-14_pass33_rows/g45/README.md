@@ -24,7 +24,8 @@ row whose leaf calls a NEQ copy identical to one already landed").
 - `CATALOG_EDITS.tsv`: CompilerFlags `-` -> `/O2 /Oy /W3 /EHsc` (CRLF kept).
 - `SELF_REPLACE.tsv`: same symbol, status NOT_GRADED -> RELOCATION_MATCH.
 - `LABELS.tsv`: one line.
-- `T3_ADD.tsv`: the 0x004118C0 T3 line (step 8b appends it to `naming/T3_PORT_QUEUE.tsv`).
+- `T3_ADD.tsv`: the 0x004118C0 T3 line, unit `pick-any debt (copy)` as the nf340 debt lines (step 8b appends it to
+  `naming/T3_PORT_QUEUE.tsv`, which the coordinator's landing must stage; no tracker reads that file, so 8b cannot move the tracker).
 - `PK_DEBT.tsv`: the one copy step 5 may excuse.
 - `EXPECTED_MOVES.tsv`: 0x0065A5BB unmeasured -> agree_pdb (as measured).
 
@@ -38,6 +39,9 @@ row whose leaf calls a NEQ copy identical to one already landed").
 
    Step 5 re-measures this on every run. A gained NEQ is excused only when PK_DEBT.tsv names its (row, symbol) and comdat_cmp exits 0
    against the named emitter's HEAD object. Every other gained NEQ still counts and stops the gate (`logs/PK_DEBT_used.txt`).
+   Negative checks, replaying the step 5 loop on this run's pk files and objects: a header-only PK_DEBT.tsv keeps the line (1 gained, so
+   the gate stops); an emitter object with one byte of the HasTC section flipped gives comdat_cmp `DIFFERENT` (rc 1) and keeps the line.
+   Control with the real files: 0 kept.
 2. **No fix on record.** Pass 33 g49 (commit 8c6a16af51, `FINDINGS.tsv` + `probes/`) holds the two measured probes:
    - (a) `FABLE_RETAIL_CTHING_HASTC_FORCEINLINE`: the 8-B copy is still emitted.
    - (b) `FABLE_RETAIL_TARGET_INFO_PASS30` + `..._HASTC_SPEED_OWNER_PASS27` without `FABLE_RETAIL_STLP_BITSET_TEST_DECL`: HasTC is EQ
