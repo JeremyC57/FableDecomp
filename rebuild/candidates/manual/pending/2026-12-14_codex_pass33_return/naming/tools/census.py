@@ -3,6 +3,7 @@
 # Writes CENSUS.tsv (symbol target old_witness residual_binders n_candidates capped) and TABLE_CHANGES.tsv (delete -> rewitness where a
 # residual binder exists).
 import sys,os,re,subprocess,collections,json
+assert os.environ.get('FABLE_VC71') and os.path.exists(os.environ['FABLE_VC71']), 'lane env not sourced (FABLE_VC71): the census cannot compile'
 G=sys.argv[1]; cap=int(sys.argv[2]) if len(sys.argv)>2 else 80; R='/home/user/FableDecomp'; S=os.environ['S']; LT=R+'/tools/decomp_pipeline/linux_lane/lane_tools'
 raw=[l.split('\t') for l in open(G+'/TABLE_CHANGES.raw.tsv').read().splitlines()[1:]]
 grp=set(l.split('\t')[0] for l in open(G+'/units.tsv').read().splitlines() if l.strip())
@@ -76,6 +77,8 @@ if todo:
     for l in open(G+'/PAIRS_cen.tsv').read().splitlines()[1:]:
         a,s,t=l.split('\t'); P[(s,t)].add(a); got[a].append(f'{s}\t{t}')
     noobj=set(l.split('\t')[0] for l in open(G+'/PAIRS_cen.notes').read().splitlines() if 'NO_OBJECT' in l or 'EXC' in l)
+    open(G+'/CENSUS_NOOBJ.txt','w').write('\n'.join(sorted(noobj))+('\n' if noobj else ''))
+    if len(noobj)>max(3,len(todo)//10): raise SystemExit(f'census: {len(noobj)} of {len(todo)} candidates left no object')
     for a in todo:
         if keys[a] and a not in noobj: open(f'{CACHE}/{a}.{keys[a]}.tsv','w').write('\n'.join(got[a])+('\n' if got[a] else ''))
     import shutil; shutil.rmtree(G+'/wcen',ignore_errors=True)

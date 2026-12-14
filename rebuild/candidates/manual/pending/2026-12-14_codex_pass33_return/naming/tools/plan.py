@@ -46,6 +46,9 @@ for a, rs in byaddr.items():
         if a in CSE: na.append((u, a, 'CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text')); continue
         if a in G01: na.append((u, a, 'LANDED_G01: applied (minimal-edit form) with naming group g01, commit 9ffe9bfe97')); continue
         if u in OUTSIDE: na.append((u, a, OUTSIDE[u])); continue
+        try: utxt = open(P + u + '/' + a + '.cpp', errors='replace').read()
+        except OSError: utxt = ''
+        if re.search(r'#include\s+"\.\./', utxt): na.append((u, a, 'PACKAGE_RELATIVE_INCLUDE: the unit source includes a sibling unit file by a path relative to the package (' + re.search(r'#include\s+"(\.\./[^"]*)"', utxt).group(1) + '); it only compiles inside the package layout')); continue
         if u.startswith('rows/00e20600/respell/'): na.append((u, a, 'OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection')); continue
         if refs.get(u, 0) == 0 and os.environ.get('PHASE', '1') == '1': na.append((u, a, 'UNREFERENCED_PHASE2: staged after the referenced units (coordinator 2026-12-14: include them, same gates). No selection table or note of the return cites this unit (REPLACEMENTS, CONFLICT_REVIEW, PENDING / JOINT / LIVE_PRIOR callers, DESCRIPTIVE_SOURCES, REGISTRY_*, SCRIPT_SELECTION, REQUIRES, row notes); a record does not authorise a rename')); continue
         if inwin(a) or any(inwin(x['target']) for x in renby[a]): na.append((u, a, 'CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)')); continue

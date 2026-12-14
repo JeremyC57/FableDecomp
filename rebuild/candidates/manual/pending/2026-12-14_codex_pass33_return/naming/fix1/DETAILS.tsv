@@ -1,0 +1,28 @@
+group	address	old_spelling	landed_binder	all_binders	tracker_before	tracker_after
+g03	0049c780	?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z	005163b0	005163b0,00516530,005166b0,00617a00,00617a90	agree_pdb	split_fixable
+g03	0049c780	?PeekTypeList@CThingSearchToolsMethods@@QAEPAUCThingList@@J@Z	0048cb50	0048cb50,0048cbd0,004ad780,00516830,005c0d9d,006156e0,00617860,00617970,006186f0,00618790,006698d0,00685ee0,006ae830,006d4600,007461c0,00936070,00936950,00939af0,00947780,00982450	agree_pdb	split_fixable
+g03	00557000	?Refresh@CRedefinerList@NUISystem@@QAEXXZ	00557080	00557080	agree_pdb	split_fixable
+g04	005bbbf3	??ACSuitPartMap@@QAEAAJABJ@Z	005b5be6	005b5be6	agree_pdb	split_fixable
+g04	00617780	?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	005fd1d0	005fd1d0	agree_pdb	split_fixable
+g05	0065707e	??0?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementBar@1@@Z	0064f885	0064f885	agree_pdb	split_fixable
+g05	00654b0a	??1?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@XZ	0064f885	0064f885	agree_pdb	split_fixable
+g05	00440c40	??1?$vector@VCConversation@@U?$allocator@VCConversation@@@std@@@std@@QAE@XZ	007e5920	007e5920	split_fixable (4 spellings)	split_fixable (5 spellings)
+g05	0064a3ed	?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXV?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z	0064f885	0064f885	agree_pdb	split_fixable
+g05	00654593	?DisplayMiniGameInfo@CDrawQuestInfo@@QAEXJJJ@Z	007e62d0	007e62d0	agree_pdb	split_fixable
+g05	00446720	?GetActionName@@YI_NABVCActionInputControl@@AAVCWideString@@_N@Z	0049124e	0049124e,00557a10	agree_pdb	split_fixable
+g05	00437ce0	?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ	00891fa0	00891fa0	agree_pdb	split_fixable
+g05	00438570	?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ	0048f230	0048f230,00643d8c	split_fixable (4 spellings)	split_fixable (5 spellings)
+g10	005152c0	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABV__false_type@1@@Z	00a826d0	00a826d0	split_unknown (2 spellings)	split_unknown (3 spellings)
+g10	00515320	??4CElement12_00515320@@QAEAAU0@ABU0@@Z	00a74e50	00a74e50	agree_pdb	split_fixable
+g10	009d68a0	?DiscardAsyncData@@YIXPAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	00bdc450	00bdc450	split_fixable (2 spellings)	split_fixable (3 spellings)
+g11	0050e540	??$Find@PAJJ@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	007fefe0	007fefe0	agree_std	split_unknown
+g11	0050e540	??$find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	008285d0	008285d0	agree_std	split_unknown
+g11	005149b0	?Erase@CRetailTree_erase005149b0@@QAEXPAUnode@1@@Z	005192b0	005192b0	agree_std	split_unknown
+g11	0050e540	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	004feec0	004feec0	agree_std	split_unknown
+g11	00436fb0	?Get@CEngineManager@@SIAAV1@XZ	005022f0	005022f0,00506f30	split_fixable (4 spellings)	split_fixable (5 spellings)
+g11	0099c670	?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z	0099cc40	0099cc40	agree_descriptive	split_unknown
+g11	0099c550	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ	0099cc80	0099cc80	agree_std	split_unknown
+g14	004dd1c4	??1CClothingItemMap@@QAE@XZ	005c39f0	005c39f0	agree_std	split_unknown
+g14	006ef790	??ECAttackerIterator@@QAEAAU0@XZ	008e7040	008e7040,00979910	agree_std	split_unknown
+g14	00c1ea40	?Release@CSoundSample@@QAEXXZ	00c25cb0	00c25cb0,00c26060	agree_descriptive	split_unknown
+g14	00485b6c	?_M_insert_overflow@?$vector@E@std@@QAEXPAEABEABU__true_type@2@I_N@Z	009e9900	009e9900	agree_std	split_unknown
