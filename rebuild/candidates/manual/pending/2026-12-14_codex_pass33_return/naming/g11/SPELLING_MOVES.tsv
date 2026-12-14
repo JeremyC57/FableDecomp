@@ -1,0 +1,4 @@
+address	status	n_before	n_after	spellings_after
+00436fb0	split_fixable	5	4	?FableDisplayGetSubsystem_004354c0@@YGPAUCDisplaySubsystem@@PAUCDisplayRenderTarget@@@Z (004354c0) || ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ (004354a0,self) || ?Get@CEngineManager@@SIAAU1@XZ (004feec0) || ?Get@CEngineManager@@SIPAV1@XZ (00506940)
+00c0ead0	split_unknown	3	2	?DeleteDriver@CScriptHost@@QAEXPAUCDriver@@@Z (00c0eaf0,self) || ?OnDie@CTCMapwho_00c164b0@@QAEXPAUCDeathEvent_00c164b0@@@Z (00c164b0)
+00c0ec10	split_unknown	3	2	?ClearEntry@CTCMapwho_00c164b0@@QAEXPAUCMapwhoEntry_00c164b0@@@Z (00c164b0) || ?DestroyOwner@CScriptHost@@QAEXPAUCSample@@@Z (00c0ec60,self)

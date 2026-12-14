@@ -1,0 +1,16 @@
+address	unit	reason
+00c164b0	respell/00c164b0	PK: 1 gained copies not EQ and reachable
+00c54ea0	respell/00c54ea0	NAME: NO_DESCRIPTIVE at 0143bc2c: ?g_pSal@@3PAVCSalPlatform@@A
+00c5c800	respell/00c5c800	NAME: NO_DESCRIPTIVE at 0143bc2c: ?g_pSal@@3PAVCSalPlatform@@A
+00c5c880	respell/00c5c880	NAME: NO_DESCRIPTIVE at 0143bc2c: ?g_pSal@@3PAVCSalPlatform@@A
+00c60410	respell/00c60410	NAME: NO_DESCRIPTIVE at 00c60410: ?DeleteChangesList@CEAXListener@@QAEXXZ
+00c60930	respell/00c60930	NAME: NO_DESCRIPTIVE at 00c60410: ?DeleteChangesList@CEAXListener@@QAEXXZ
+00c645d0	respell/00c645d0	NAME: NO_DESCRIPTIVE at 00c645d0: ?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z
+00c64630	respell/00c64630	NAME: NO_DESCRIPTIVE at 00c64630: ?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z
+00c646e0	respell/00c646e0	NAME: NO_DESCRIPTIVE at 00c646e0: ?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z
+00c67f60	respell/00c67f60	NAME: NO_DESCRIPTIVE at 00c67f60: ?CommitEAX3@CEAXListener@@AAEHXZ
+00c683c0	respell/00c683c0	NAME: NO_DESCRIPTIVE at 00c683c0: ?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z
+00c6aa10	respell/00c6aa10	NAME: NO_DESCRIPTIVE at 00c6aa10: ?mmxMixUnaligned@@YAXPBFIPAHG@Z
+00c6ac60	respell/00c6ac60	NAME: NO_DESCRIPTIVE_MARK at 00c6ac60: ?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z
+00c6ac90	respell/00c6ac90	NAME: NO_DESCRIPTIVE_MARK at 00c6ac90: ?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z
+00c6acc0	respell/00c6acc0	NAME: NO_DESCRIPTIVE at 00c6aa10: ?mmxMixUnaligned@@YAXPBFIPAHG@Z

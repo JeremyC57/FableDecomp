@@ -1,0 +1,9 @@
+address	unit	reason
+005b1c18	rows/005ac10e/respell/005b1c18	TRACKER: NEW_SPLIT 005b1904 standin -> split_unknown ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z (self) || ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@s (005b1c18)
+005b1c41	rows/005ac10e/respell/005b1c41	TRACKER: NEW_SPLIT 005b1931 standin -> split_unknown ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z (self) || ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@ (005b1c41)
+00656b1b	respell/00656b1b	TRACKER: NEW_SPLIT 0125a444 agree_std -> split_fixable ??_7CQuestInfoElementBar@@6B@ (0064a450) || ??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@ (00656b1b)
+0047e07f	respell/0047e07f	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (2 BAD lines))
+0064a515	respell/0064a515	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
+00656ba2	respell/00656ba2	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
+00656bd8	respell/00656bd8	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
+00656caa	respell/00656caa	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))

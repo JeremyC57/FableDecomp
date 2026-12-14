@@ -450,6 +450,29 @@ rows/0070e2a0/respell/00710900	00710900	g04: PK: 35 gained copies not EQ and rea
 rows/005b9641/respell/005bbfd6	005bbfd6	g04: TRACKER: NEW_SPLIT 005bbf9d agree_std -> split_unknown ?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U32@ABU?$pair@$$CBJVCEngin (self) || ?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVC
 respell/008e52f0	008e52f0	g04: TRACKER: WORSE 012786a8 agree_descriptive -> - 
 respell/00826420	00826420	g04: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (6 BAD lines) / head: GATE2 OK (0 BAD lines))
+rows/005ac10e/respell/005b1c18	005b1c18	g05: TRACKER: NEW_SPLIT 005b1904 standin -> split_unknown ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z (self) || ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@s (005b1c18)
+rows/005ac10e/respell/005b1c41	005b1c41	g05: TRACKER: NEW_SPLIT 005b1931 standin -> split_unknown ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z (self) || ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@ (005b1c41)
+respell/00656b1b	00656b1b	g05: TRACKER: NEW_SPLIT 0125a444 agree_std -> split_fixable ??_7CQuestInfoElementBar@@6B@ (0064a450) || ??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@ (00656b1b)
+respell/0047e07f	0047e07f	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (2 BAD lines))
+respell/0064a515	0064a515	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
+respell/00656ba2	00656ba2	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
+respell/00656bd8	00656bd8	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
+respell/00656caa	00656caa	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
 respell/00a15140	00a15140	g10: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
 respell/00a76060	00a76060	g10: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
 respell/00a792e0	00a792e0	g10: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+respell/00c164b0	00c164b0	g11: PK: 1 gained copies not EQ and reachable
+respell/00c54ea0	00c54ea0	g11: NAME: NO_DESCRIPTIVE at 0143bc2c: ?g_pSal@@3PAVCSalPlatform@@A
+respell/00c5c800	00c5c800	g11: NAME: NO_DESCRIPTIVE at 0143bc2c: ?g_pSal@@3PAVCSalPlatform@@A
+respell/00c5c880	00c5c880	g11: NAME: NO_DESCRIPTIVE at 0143bc2c: ?g_pSal@@3PAVCSalPlatform@@A
+respell/00c60410	00c60410	g11: NAME: NO_DESCRIPTIVE at 00c60410: ?DeleteChangesList@CEAXListener@@QAEXXZ
+respell/00c60930	00c60930	g11: NAME: NO_DESCRIPTIVE at 00c60410: ?DeleteChangesList@CEAXListener@@QAEXXZ
+respell/00c645d0	00c645d0	g11: NAME: NO_DESCRIPTIVE at 00c645d0: ?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z
+respell/00c64630	00c64630	g11: NAME: NO_DESCRIPTIVE at 00c64630: ?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z
+respell/00c646e0	00c646e0	g11: NAME: NO_DESCRIPTIVE at 00c646e0: ?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z
+respell/00c67f60	00c67f60	g11: NAME: NO_DESCRIPTIVE at 00c67f60: ?CommitEAX3@CEAXListener@@AAEHXZ
+respell/00c683c0	00c683c0	g11: NAME: NO_DESCRIPTIVE at 00c683c0: ?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z
+respell/00c6aa10	00c6aa10	g11: NAME: NO_DESCRIPTIVE at 00c6aa10: ?mmxMixUnaligned@@YAXPBFIPAHG@Z
+respell/00c6ac60	00c6ac60	g11: NAME: NO_DESCRIPTIVE_MARK at 00c6ac60: ?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z
+respell/00c6ac90	00c6ac90	g11: NAME: NO_DESCRIPTIVE_MARK at 00c6ac90: ?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z
+respell/00c6acc0	00c6acc0	g11: NAME: NO_DESCRIPTIVE at 00c6aa10: ?mmxMixUnaligned@@YAXPBFIPAHG@Z
