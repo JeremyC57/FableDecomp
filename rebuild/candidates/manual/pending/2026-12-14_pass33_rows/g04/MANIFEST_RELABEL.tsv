@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+0068dd00	CInputProcessUseEnvironment	ProcessInput	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	CInputProcessUseEnvironment
+01223cb0	_global	`dynamic initializer for 'POINT_CALL_FRIEND_DISTANCE''	sub_01223cb0	_gapscan

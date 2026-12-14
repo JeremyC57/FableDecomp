@@ -1,0 +1,5 @@
+address	from	to	self_leaf
+0068dd00	-	agree_pdb	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+007d3f80	-	agree_pdb	?OnInitialActivate@CTCTavernGameCoinGolf@@UAEXXZ
+01223cb0	-	standin	_$E4
+01224c00	agree_unverified	standin	_$E4

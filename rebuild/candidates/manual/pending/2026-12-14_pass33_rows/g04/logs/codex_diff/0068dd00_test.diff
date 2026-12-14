@@ -1,0 +1,14 @@
+--- /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_rows/rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/rows/0068dd00/0068dd00_test.cpp	2026-12-14 15:51:07.338895848 +0000
++++ rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g04/stage/rebuild/tests/00/68/CInputProcessUseEnvironment_ProcessInput_0068dd00_test.cpp	2026-12-14 16:54:01.914687538 +0000
+@@ -326,3 +326,11 @@
+     printf("131072 optimized interaction scenarios, %u use events, %u expressions, %u conversations, %u tutorials, %u failed-door sounds\n0068dd00_TEST PASS\n",expectedCoverage[1],expectedCoverage[2],expectedCoverage[3],expectedCoverage[4],expectedCoverage[5]);return 0;
+ }
+ 
++#include <string.h>
++// Controller: CGameEvent::AddData (?AddData@CGameEvent@@QAEXJPBX@Z, landed row 0x009F1760 (its catalog row; self_symbols spells it otherwise)) is no longer defined by the row object; the
++//   test links this plain copy of its body.
++void CGameEvent::AddData(long count, const void* bytes)
++{
++    memcpy(Data + EndPos, bytes, count);
++    EndPos += static_cast<unsigned char>(count);
++}

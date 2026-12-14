@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0068dd00   RELOCATION_MATCH PASS   ProcessInput
+007d3f80   RELOCATION_MATCH PASS   OnInitialActivate
+01223cb0   RELOCATION_MATCH PASS   `dynamic initializer for 'POINT_CALL_FRIEND_DISTANCE''
+
+WINS: 3
+  0068dd00 RELOCATION_MATCH CInputProcessUseEnvironment::?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+  007d3f80 RELOCATION_MATCH CTCTavernGameCoinGolf::?OnInitialActivate@CTCTavernGameCoinGolf@@UAEXXZ
+  01223cb0 RELOCATION_MATCH _global::_$E4

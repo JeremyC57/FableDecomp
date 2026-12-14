@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+004159b0.obj : error LNK2005: "public: __thiscall CGameEvent::CGameEvent(long)" (??0CGameEvent@@QAE@J@Z) already defined in 0068dd00.obj
+004159e0.obj : error LNK2005: "public: void __thiscall CGameEvent::AddUBYTE(unsigned char)" (?AddUBYTE@CGameEvent@@QAEXE@Z) already defined in 0068dd00.obj
+00a01b20.obj : error LNK2005: "private: void __thiscall CBaseIntelligentPointer::ClearData(void)const " (?ClearData@CBaseIntelligentPointer@@ABEXXZ) already defined in 0068dd00.obj
+00a01b50.obj : error LNK2005: "public: class CBaseObject * __thiscall CBaseIntelligentPointer::GetPItem(void)const " (?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ) already defined in 0068dd00.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p33_g04\lnk_with\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

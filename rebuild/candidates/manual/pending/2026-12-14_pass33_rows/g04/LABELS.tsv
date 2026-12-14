@@ -1,0 +1,4 @@
+address	name	evidence
+0068dd00	CInputProcessUseEnvironment::ProcessInput	Codex pass 33 row, landed 2026-12-14 kit g04; leaf ?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+007d3f80	CTCTavernGameCoinGolf::OnInitialActivate	Codex pass 33 row, landed 2026-12-14 kit g04; leaf ?OnInitialActivate@CTCTavernGameCoinGolf@@UAEXXZ
+01223cb0	_global::`dynamic initializer for 'POINT_CALL_FRIEND_DISTANCE''	Codex pass 33 row, landed 2026-12-14 kit g04; leaf _$E4

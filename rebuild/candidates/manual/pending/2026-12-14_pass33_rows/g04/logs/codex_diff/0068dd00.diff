@@ -1,0 +1,13 @@
+--- /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_rows/rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/rows/0068dd00/0068dd00.cpp	2026-12-14 15:51:07.338636472 +0000
++++ rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g04/stage/rebuild/src/compiled/00/68/CInputProcessUseEnvironment_ProcessInput_0068dd00.cpp	2026-12-14 16:54:01.913755361 +0000
+@@ -75,10 +75,6 @@
+ #include "engine/CBaseIntelligentPointerAccess.h"
+ #include <string.h>
+ #pragma intrinsic(memcpy)
+-inline __declspec(noinline) void CGameEvent::AddData(long count,const void* bytes) {
+-    memcpy(Data+EndPos,bytes,count);
+-    EndPos+=static_cast<unsigned char>(count);
+-}
+ 
+ #endif
+ void CInputProcessUseEnvironment::ProcessInput(const CInputEvent& event, CProcessedInput& processed_input)

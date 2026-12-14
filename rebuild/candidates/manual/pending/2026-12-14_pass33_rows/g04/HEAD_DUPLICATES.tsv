@@ -1,0 +1,5 @@
+address	symbol	head_emitter	evidence
+0068dd00	??0CGameEvent@@QAE@J@Z	0047e9ae	landed 0x0047E9AE defines it at HEAD (headdup.py)
+0068dd00	?AddUBYTE@CGameEvent@@QAEXE@Z	005e3df0	landed 0x005E3DF0 defines it at HEAD (headdup.py)
+0068dd00	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0064d3a5	landed 0x0064D3A5 defines it at HEAD (headdup.py)
+007d3f80	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0064d3a5	landed 0x0064D3A5 defines it at HEAD (headdup.py)

@@ -1,0 +1,17 @@
+--- /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_rows/rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/rows/007d3f80/007d3f80_test.cpp	2026-12-14 15:51:07.375490981 +0000
++++ rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g04/stage/rebuild/tests/00/7d/CTCTavernGameCoinGolf_OnInitialActivate_007d3f80_test.cpp	2026-12-14 16:54:01.939483534 +0000
+@@ -24,6 +24,14 @@
+ #define FABLE_TEST_LINK_SUBJECT
+ #define FABLE_TEST_GOLF_DECLARATIONS
+ #include "007d3f80.cpp"
++// Controllers: CGameDefinitionManager::Get (0x0044C6B0) and CDefinitionManager::GetPDefFromGlobalIndex (0x009ADA10) are landed rows; the
++//   row object no longer carries copies of them, so the test links these plain copies of their bodies.
++CGameDefinitionManager& FABLE_FASTCALL CGameDefinitionManager::Get() { return *PClass; }
++CDefPointer<CDefClassBase> CDefinitionManager::GetPDefFromGlobalIndex(long index)
++{
++    LoadDef(index);
++    return InstantiatedDefs[index]->PDef;
++}
+ #include <stdio.h>
+ #include <excpt.h>
+ #include <stdlib.h>

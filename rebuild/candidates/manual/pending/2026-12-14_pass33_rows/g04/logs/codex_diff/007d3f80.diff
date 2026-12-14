@@ -1,0 +1,17 @@
+--- /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_rows/rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/rows/007d3f80/007d3f80.cpp	2026-12-14 15:51:07.374819058 +0000
++++ rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g04/stage/rebuild/src/compiled/00/7d/CTCTavernGameCoinGolf_OnInitialActivate_007d3f80.cpp	2026-12-14 16:54:01.939236231 +0000
+@@ -112,14 +112,8 @@
+ #define COIN_FOR_EACH(it, list) if (false) {} else for ((it) = (list).begin(); (it) != (list).end(); ++(it))
+ 
+ #ifndef FABLE_TEST_GOLF_DECLARATIONS
+-inline __declspec(noinline) CGameDefinitionManager& FABLE_FASTCALL CGameDefinitionManager::Get() { return *PClass; }
+ #define FABLE_RETAIL_POINTER_ACCESS_PASS33
+ #include "engine/CBaseIntelligentPointerAccess.h"
+-inline __declspec(noinline) CDefPointer<CDefClassBase> CDefinitionManager::GetPDefFromGlobalIndex(long index)
+-{
+-    LoadDef(index);
+-    return InstantiatedDefs[index]->PDef;
+-}
+ 
+ #endif
+ #endif

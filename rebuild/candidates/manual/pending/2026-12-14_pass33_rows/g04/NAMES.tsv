@@ -1,0 +1,4 @@
+address	leaf	module	name	codex_label	pdb	desc	manifest_now
+0068dd00	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	CInputProcessUseEnvironment	ProcessInput	CInputProcessUseEnvironment::ProcessInput	y	-	CInputProcessUseEnvironment::?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+007d3f80	?OnInitialActivate@CTCTavernGameCoinGolf@@UAEXXZ	CTCTavernGameCoinGolf	OnInitialActivate	CTCTavernGameCoinGolf::OnInitialActivate	y	-	CTCTavernGameCoinGolf::OnInitialActivate
+01223cb0	_$E4	_global	`dynamic initializer for 'POINT_CALL_FRIEND_DISTANCE''	`dynamic initializer for 'POINT_CALL_FRIEND_DISTANCE''	-	-	_gapscan::sub_01223cb0
