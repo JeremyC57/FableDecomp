@@ -1,0 +1,18 @@
+address	from	to	self_leaf
+00c1d7f0	split_unknown	agree_descriptive	?GetPaddedSize@CStreamedSample@@QAEKXZ
+00c1e080	standin	agree_descriptive	??1CMemorySample@@UAE@XZ
+00c1ebf0	split_unknown	agree_descriptive	?Remove@?$CPtrArray@PAUCSample@@@@QAEXPAUCSample@@@Z
+00c203c0	split_unknown	agree_descriptive	?SetGain@CSoundPlayParameterOverride@@QAEXM@Z
+00c203e0	split_unknown	agree_descriptive	?SetPitch@CSoundPlayParameterOverride@@QAEXM@Z
+00c20400	split_unknown	agree_descriptive	?SetPitchVar@CSoundPlayParameterOverride@@QAEXM@Z
+00c20460	split_unknown	agree_descriptive	?SetInterruptable@CSoundPlayParameterOverride@@QAEX_N@Z
+00c204c0	split_unknown	agree_descriptive	?SetPriority@CSoundPlayParameterOverride@@QAEXI@Z
+00c20560	split_unknown	agree_descriptive	?SetGroup@CSoundPlayParameterOverride@@QAEXI@Z
+00c27ba0	split_unknown	agree_descriptive	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c27bf0	split_unknown	agree_descriptive	?SetPitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c27d40	split_unknown	agree_descriptive	?MergeGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c27d80	split_unknown	agree_descriptive	?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+01230a08	split_unknown	agree_unverified	
+012b33a4	split_unknown	agree_std	
+012b3404	split_unknown	agree_std	
+012b7bb4	standin	agree_std	

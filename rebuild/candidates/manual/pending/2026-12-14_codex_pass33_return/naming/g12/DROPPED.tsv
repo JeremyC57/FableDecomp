@@ -1,0 +1,22 @@
+address	unit	reason
+00c0e770	respell/00c0e770	PK: 1 gained copies not EQ and reachable
+00c12d50	respell/00c12d50	PK: 1 gained copies not EQ and reachable
+00c131c0	respell/00c131c0	PK: 1 gained copies not EQ and reachable
+00c13310	respell/00c13310	PK: 1 gained copies not EQ and reachable
+00c133d0	respell/00c133d0	PK: 1 gained copies not EQ and reachable
+00c16310	respell/00c16310	PK: 1 gained copies not EQ and reachable
+00c1e280	respell/00c1e280	PK: 1 gained copies not EQ and reachable
+00c1e300	respell/00c1e300	PK: 1 gained copies not EQ and reachable
+00c44dc0	respell/00c44dc0	PK: 1 gained copies not EQ and reachable
+00c1bb80	respell/00c1bb80	NAME: NO_DESCRIPTIVE at 00c1ba20: ?EncodeFixed16@@YGJM@Z
+00c1bba0	respell/00c1bba0	NAME: NO_DESCRIPTIVE at 00c1ba20: ?EncodeFixed16@@YGJM@Z
+00c2d920	respell/00c2d920	NAME: NO_DESCRIPTIVE at 00c2d800: ?BytesToSamples@CAudioFormat@@QAEKK@Z
+00c2e2b0	respell/00c2e2b0	NAME: NO_DESCRIPTIVE at 00c0e870: ?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z
+00c44ab0	respell/00c44ab0	NAME: NO_DESCRIPTIVE at 00c0b420: ?GetGain@CAudioParamBlock@@QBEMMG@Z
+00c21f20	respell/00c21f20	TRACKER: NEW_SPLIT 00c21f20 standin -> split_unknown ?Allocate@CSoundGroupPool_00c21f20@@QAEPAVCSoundGroup_00c29ec0@@XZ (00c131c0) || ?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ (self)
+00c1d950	-	NAME: NO_DESCRIPTIVE at 00c1d810: ?GetCurrentFrame@CStreamedSample@@QAEKXZ
+00c1d820	respell/00c1d820	TRACKER: NEW_SPLIT 00c1d820 agree_descriptive -> split_unknown ?GetFirstBlock@CStreamedSample@@QAEKXZ (00c1d8c0,self) || ?GetRemainingTimeSeconds@CStreamedSample@@QAEKXZ (00c1d950)
+00c1d8c0	respell/00c1d8c0	TRACKER: NEW_SPLIT 00c1d820 agree_descriptive -> split_unknown ?GetFirstBlock@CStreamedSample@@QAEKXZ (00c1d8c0,self) || ?GetRemainingTimeSeconds@CStreamedSample@@QAEKXZ (00c1d950)
+00c383d0	respell/00c383d0	TRACKER: MORE_SPELLINGS 00c383d0 split_unknown 2 -> 3 ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c621b0) || ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (00c62530,self) || ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z (00c44ab0)
+00c62530	respell/00c62530	TRACKER: MORE_SPELLINGS 00c383d0 split_unknown 2 -> 3 ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c621b0) || ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (00c62530,self) || ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z (00c44ab0)
+00c2c7b0	respell/00c2c7b0	TRACKER: NEW_SPLIT 00c2c7b0 standin -> split_unknown ?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c383d0) || ?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (self)

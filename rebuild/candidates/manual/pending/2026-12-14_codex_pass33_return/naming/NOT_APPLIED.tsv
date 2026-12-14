@@ -158,6 +158,27 @@ respell/00c6aa10	00c6aa10	g11: NAME: NO_DESCRIPTIVE at 00c6aa10: ?mmxMixUnaligne
 respell/00c6ac60	00c6ac60	g11: NAME: NO_DESCRIPTIVE_MARK at 00c6ac60: ?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z
 respell/00c6ac90	00c6ac90	g11: NAME: NO_DESCRIPTIVE_MARK at 00c6ac90: ?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z
 respell/00c6acc0	00c6acc0	g11: NAME: NO_DESCRIPTIVE at 00c6aa10: ?mmxMixUnaligned@@YAXPBFIPAHG@Z
+respell/00c0e770	00c0e770	g12: PK: 1 gained copies not EQ and reachable
+respell/00c12d50	00c12d50	g12: PK: 1 gained copies not EQ and reachable
+respell/00c131c0	00c131c0	g12: PK: 1 gained copies not EQ and reachable
+respell/00c13310	00c13310	g12: PK: 1 gained copies not EQ and reachable
+respell/00c133d0	00c133d0	g12: PK: 1 gained copies not EQ and reachable
+respell/00c16310	00c16310	g12: PK: 1 gained copies not EQ and reachable
+respell/00c1e280	00c1e280	g12: PK: 1 gained copies not EQ and reachable
+respell/00c1e300	00c1e300	g12: PK: 1 gained copies not EQ and reachable
+respell/00c44dc0	00c44dc0	g12: PK: 1 gained copies not EQ and reachable
+respell/00c1bb80	00c1bb80	g12: NAME: NO_DESCRIPTIVE at 00c1ba20: ?EncodeFixed16@@YGJM@Z
+respell/00c1bba0	00c1bba0	g12: NAME: NO_DESCRIPTIVE at 00c1ba20: ?EncodeFixed16@@YGJM@Z
+respell/00c2d920	00c2d920	g12: NAME: NO_DESCRIPTIVE at 00c2d800: ?BytesToSamples@CAudioFormat@@QAEKK@Z
+respell/00c2e2b0	00c2e2b0	g12: NAME: NO_DESCRIPTIVE at 00c0e870: ?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z
+respell/00c44ab0	00c44ab0	g12: NAME: NO_DESCRIPTIVE at 00c0b420: ?GetGain@CAudioParamBlock@@QBEMMG@Z
+respell/00c21f20	00c21f20	g12: TRACKER: NEW_SPLIT 00c21f20 standin -> split_unknown ?Allocate@CSoundGroupPool_00c21f20@@QAEPAVCSoundGroup_00c29ec0@@XZ (00c131c0) || ?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ (self)
+-	00c1d950	g12: NAME: NO_DESCRIPTIVE at 00c1d810: ?GetCurrentFrame@CStreamedSample@@QAEKXZ
+respell/00c1d820	00c1d820	g12: TRACKER: NEW_SPLIT 00c1d820 agree_descriptive -> split_unknown ?GetFirstBlock@CStreamedSample@@QAEKXZ (00c1d8c0,self) || ?GetRemainingTimeSeconds@CStreamedSample@@QAEKXZ (00c1d950)
+respell/00c1d8c0	00c1d8c0	g12: TRACKER: NEW_SPLIT 00c1d820 agree_descriptive -> split_unknown ?GetFirstBlock@CStreamedSample@@QAEKXZ (00c1d8c0,self) || ?GetRemainingTimeSeconds@CStreamedSample@@QAEKXZ (00c1d950)
+respell/00c383d0	00c383d0	g12: TRACKER: MORE_SPELLINGS 00c383d0 split_unknown 2 -> 3 ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c621b0) || ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (00c62530,self) || ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z (00c44ab0)
+respell/00c62530	00c62530	g12: TRACKER: MORE_SPELLINGS 00c383d0 split_unknown 2 -> 3 ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c621b0) || ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (00c62530,self) || ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z (00c44ab0)
+respell/00c2c7b0	00c2c7b0	g12: TRACKER: NEW_SPLIT 00c2c7b0 standin -> split_unknown ?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c383d0) || ?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (self)
 respell/00c22920	00c22920	g13: PK: 1 gained copies not EQ and reachable
 respell/00c22a40	00c22a40	g13: PK: 1 gained copies not EQ and reachable
 respell/00c22b40	00c22b40	g13: PK: 1 gained copies not EQ and reachable

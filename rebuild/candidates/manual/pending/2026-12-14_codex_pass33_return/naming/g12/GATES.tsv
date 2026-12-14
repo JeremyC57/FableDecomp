@@ -1,0 +1,50 @@
+address	new_grade_strict	new_test	head_grade	head_test	objcmp_vs_head	pk_all_new	head_NEQ	gained_holds	vftables	includers	old_self	new_self
+00c13140	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=2	0	0	-	-	?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z	?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z
+00c14a80	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?ApplyTo@PKCDeferredBank@@QAEAAUPKCPlaybackState@@AAU2@_N1@Z	?ApplyTo@PKCDeferredBank@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+00c1baa0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetWordC@CChickenSign@@QBEGXZ	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ
+00c1bb20	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?IsRunnable@CAIStateGroup_CreatureGoUnderground@@QAEDM@Z	?SetGain@CSoundPlayParameters@@QAEXM@Z
+00c1bb40	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?InitialiseFromFileData@C3DAnimationSequence@@QAEXM@Z	?SetPitch@CSoundPlayParameters@@QAEXM@Z
+00c1bb60	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?CTCVillage_ResetCrier@@YIXPAVCTCVillage@@HM@Z	?SetPitchVar@CSoundPlayParameters@@QAEXM@Z
+00c1bbc0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetCurrentMapNumber_a@CThing@@QAEXG@Z	?SetPriority@CSoundPlayParameters@@QAEXI@Z
+00c1bbd0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetCurrentMapNumber_b@@YIXPAVCThing@@HF@Z	?SetLoopCount@CSoundPlayParameters@@QAEXH@Z
+00c1bbe0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetFadeIn@CSoundPlayParameters@@QAEXG@Z	?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z
+00c1bbf0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetByteD@CChickenSign@@QAEXE@Z	?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z
+00c1bc00	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetCurrentMapNumber@CThing@@QAEXF@Z	?SetGroup@CSoundPlayParameters@@QAEXI@Z
+00c1bc10	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetLooped@CSoundPlayParameters@@QAEX_N@Z	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z
+00c1bc70	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?InitialiseFromFileData@C3DAnimationSequence@@QAEXM@Z	?SetProbability@CSoundPlayParameters@@QAEXM@Z
+00c1d7d0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?FramesRemaining@CFrameCounter_Retail@@QAEJXZ	?GetAlignedPosition@CStreamedSample@@QAEKXZ
+00c1d7f0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetMemoryFootprint@CMap@@QAEJXZ	?GetPaddedSize@CStreamedSample@@QAEKXZ
+00c1d810	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?IsFinished@@YIHPAUS@@@Z	?GetReadLength@CStreamedSample@@QAEKXZ
+00c1d850	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetTotalTimeSeconds@CVtable_012b32a0@@QAEKXZ	?GetBlockCount@CStreamedSample@@QAEKXZ
+00c1e050	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	new: GATE2 BAD (1 BAD lines) | head: GATE2 BAD (1 BAD lines) | BAD lines only in new: 0	-	??0CUIComponent_00c1e050@@QAE@PAUCUIOwner_00c1e050@@PAX1ABUSUIRect@@@Z	??0CMemorySample@@QAE@PAVCScriptHost@@PAXIABUCAudioFormat@@@Z
+00c1e080	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	new: GATE2 BAD (1 BAD lines) | head: GATE2 BAD (1 BAD lines) | BAD lines only in new: 0	-	??1CVtable_012b33a4@@UAE@XZ	??1CMemorySample@@UAE@XZ
+00c1e9c0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ	?GetStreamBlockPrefix@CSample@@QAEJXZ
+00c1e9f0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ	?GetStreamBlockPadding@CSample@@QAEJXZ
+00c1ea80	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetMemoryFootprint@CMap@@QAEJXZ	?GetPaddedSize@CSample@@QAEJXZ
+00c1eaa0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=2	0	0	new: GATE2 BAD (1 BAD lines) | head: GATE2 BAD (1 BAD lines) | BAD lines only in new: 0	-	??0CUIComponentBase@@QAE@PAUCUIOwner@@ABUSUIRect@@@Z	??0CSample@@QAE@PAVCScriptHost@@ABUCAudioFormat@@@Z
+00c1eb10	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	new: GATE2 BAD (1 BAD lines) | head: GATE2 OK (0 BAD lines) | BAD lines only in new: 0	-	?Op@C@@QAEXXZ	??1CSample@@UAE@XZ
+00c1eb30	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Expand@?$CUnprovenPointerArray@VCUnprovenPointerElement_00C1EB30@@@@QAEXK@Z	?Grow@?$CPtrArray@PAUCSample@@@@QAEXK@Z
+00c1ebf0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	-	-	?Remove@?$CPtrArray@PAUCDisplayElement@@@@QAEXPAUCDisplayElement@@@Z	?Remove@?$CPtrArray@PAUCSample@@@@QAEXPAUCSample@@@Z
+00c203c0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?TransferOut@@YIXPAUCPersistTraitsLong@@HPAVCPersistContext@@@Z	?SetGain@CSoundPlayParameterOverride@@QAEXM@Z
+00c203e0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?CBrainOutput_SetAsPumpCombatActions@@YIXPAVCBrainOutput@@HJ@Z	?SetPitch@CSoundPlayParameterOverride@@QAEXM@Z
+00c20400	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?TransferOut@CPersistTraits_long@@QAEXPAX@Z	?SetPitchVar@CSoundPlayParameterOverride@@QAEXM@Z
+00c20420	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetScale@CPKVoiceParams@@QAEXM@Z	?SetScale@CPKVoiceParams@@QAEXM@Z
+00c20440	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?bind2nd_greater@@YIXPAUObj@@HJ@Z	?SetLoopCount@CSoundPlayParameterOverride@@QAEXH@Z
+00c20460	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetAsPumpCombatActions@CBrainOutput@@QAEXH@Z	?SetInterruptable@CSoundPlayParameterOverride@@QAEX_N@Z
+00c20480	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetMinDistance@CPKVoiceParams@@QAEXM@Z	?SetMinDistance@CPKVoiceParams@@QAEXM@Z
+00c204a0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetMaxDistance@CPKVoiceParams@@QAEXM@Z	?SetMaxDistance@CPKVoiceParams@@QAEXM@Z
+00c204c0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetWordA@COverriddenChickenSign@@QAEXG@Z	?SetPriority@CSoundPlayParameterOverride@@QAEXI@Z
+00c20560	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Recon@@YIXPAUObj@@HJ@Z	?SetGroup@CSoundPlayParameterOverride@@QAEXI@Z
+00c262e0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Attach@CStreamBuffer@@QAEXPAUCPanel@@PAUCSoundSample@@JJ@Z	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSample@@JJ@Z
+00c27ba0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetWordC@CMaskedChickenSign@@QAEXGG@Z	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c27bc0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?GetWordC@CMaskedChickenSign@@QBEGG@Z	?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z
+00c27bf0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?SetByteD@CMaskedChickenSign@@QAEXGE@Z	?SetPitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c27c10	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z
+00c27d40	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?MergeWordC@CMaskedChickenSign@@QAEXGG@Z	?MergeGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c27d80	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?MergeByteD@CMaskedChickenSign@@QAEXGG@Z	?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+00c29ec0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?AddAgent@CSteeringGroup@@QAEXPAVCSteeringAgent@@@Z	?AddMember@CSoundEventGroup@@QAEXPAUCSoundEvent@@@Z
+00c29f70	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Attach@CTrailListener_00c29f70@@QAEXPAUCHost_00c29f70@@PAXJ@Z	?Initialise@CSoundEventGroup@@QAEXPAUCSoundEventManager@@JPAUCSoundEvent@@@Z
+00c2c670	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?ApplyTo@CFlagOverride@@QBEAAVCFlagState@@AAV2@@Z	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z
+00c35770	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?FillPlayParameters@CSoundTemplateRecord@@QBEJAAUCSoundPlayParameters@@@Z	?FillPlayParameters@CSoundTemplateRecord@@QBEJAAUCSoundPlayParameters@@@Z
+00c44d80	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=1 NEQ=0 NOADDR=5	0	0	new: GATE2 BAD (1 BAD lines) | head: GATE2 BAD (1 BAD lines) | BAD lines only in new: 0	-	??0CVtable_012b7bb4@@QAE@PAX@Z	??0CAmbientVolumeVisitor@@QAE@M@Z
+00c61f60	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?UpdateScaledParameter@CPKVoiceHandle@@QAEXPAVCAmbientEmitter@@@Z	?UpdateScaledParameter@CPKVoiceHandle@@QAEXPAVCAmbientEmitter@@@Z

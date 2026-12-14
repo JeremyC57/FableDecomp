@@ -1,0 +1,80 @@
+action	symbol	target	witness	note
+delete	??0CUIComponentBase_00c1e050@@QAE@PAUCUIOwner_00c1e050@@ABUSUIRect@@@Z	00c1eaa0	00c1e050	naming
+delete	??_7CUIComponentBase@@6B@	012b3404	00c1eaa0	naming
+delete	??_7CUIComponent_00c1e050@@6B@	012b33a4	00c1e050	naming
+delete	??_7CVtable_012b33a4@@6B@	012b33a4	00c1e080	naming
+delete	??_7CVtable_012b7bb4@@6B@	012b7bb4	00c44d80	naming
+delete	?ApplyTo@PKCFlagPatch@@QBEAAUPKCPlaybackState@@AAU2@@Z	00c2c670	00c14a80	naming
+delete	?BaseFootprintA@CMap@@QAEJXZ	00c1e9f0	00c1ea80	naming
+delete	?BaseFootprintB@CMap@@QAEJXZ	00c1e9c0	00c1ea80	naming
+delete	?DoPump@Member@@QAEXH@Z	00c1bc10	00c20460	naming
+delete	?FindEntry_00c12cd0@CSoundEventManager@@QAEPAUCSoundEventEntry_00c13140@@JJPBUCPKVoiceParams@@J@Z	00c12cd0	00c13140	naming
+delete	?GetDataSize@CSoundSample@@QAEJXZ	00c1e9c0	00c262e0	naming
+delete	?GetScale@CPKScaleSource@@QAEMXZ	00c45940	00c61f60	naming
+delete	?GetSubMemA@CMap@@QAEJXZ	00c1e9f0	00c1d7f0	naming
+delete	?GetSubMemB@CMap@@QAEJXZ	00c1e9c0	00c1d7f0	naming
+delete	?GetTotalFrames@CVtable_012b32a0@@QAEKXZ	00c1d7f0	00c1d850	naming
+delete	?GetWordC@CChickenSign@@QBEGXZ	00c1baa0	00c27bc0	naming
+rewitness	?Grow@?$CPtrArray@PAUCUIComponentBase@@@@QAEXK@Z	00c1eb30	00c1ebc0	naming: residual binder(s) 00c1ebc0
+delete	?M_00c1ebf0@Sub@@QAEXPAX@Z	00c1ebf0	00c1eb10	naming
+delete	?Method@SubObj@@QAEXPAVCPersistContext@@@Z	00c1bb20	00c203c0	naming
+delete	?Query@CFrameCounter_Retail@@QAEJXZ	00c1e9c0	00c1d7d0	naming
+delete	?Set0_00c203c0@CPKVoiceParams@@QAEXI@Z	00c203c0	00c27c10	naming
+delete	?Set1_00c203e0@CPKVoiceParams@@QAEXI@Z	00c203e0	00c27c10	naming
+delete	?Set4_00c204c0@CPKVoiceParams@@QAEXI@Z	00c204c0	00c27c10	naming
+delete	?Set6_00c20560@CPKVoiceParams@@QAEXI@Z	00c20560	00c27c10	naming
+delete	?Set7_00c20460@CPKVoiceParams@@QAEX_N@Z	00c20460	00c27c10	naming
+delete	?Set8_00c20400@CPKVoiceParams@@QAEXI@Z	00c20400	00c27c10	naming
+delete	?Set@SubObj@@QAEXJ@Z	00c1bb40	00c203e0	naming
+delete	?SetByteD@CMaskedChickenSign@@QAEXGE@Z	00c27bf0	00c27d80	naming
+delete	?SetCategory@CSoundPlayParameters@@QAEXJ@Z	00c1bc00	00c35770	naming
+delete	?SetDelay@CSoundPlayParameters@@QAEXF@Z	00c1bbd0	00c35770	naming
+rewitness	?SetFadeIn@CSoundPlayParameters@@QAEXG@Z	00c1bbe0	00c2e2b0	naming: residual binder(s) 00c2e2b0
+rewitness	?SetFilter_00c20440@CPKVoiceParams@@QAEXJ@Z	00c20440	00c37840	naming: residual binder(s) 00c37840,00c621b0
+rewitness	?SetFrequencyScale@CSoundPlayParameters@@QAEXM@Z	00c1bc70	00c2e2b0	naming: residual binder(s) 00c2e2b0
+rewitness	?SetGroup@CSoundPlayParameters@@QAEXG@Z	00c1bbf0	00c2e2b0	naming: residual binder(s) 00c2e2b0
+delete	?SetGroupA@CFlagState@@QAEXGG@Z	00c27d40	00c2c670	naming
+delete	?SetGroupB@CFlagState@@QAEXGG@Z	00c27d80	00c2c670	naming
+delete	?SetLoopEnd@CSoundPlayParameters@@QAEXJ@Z	00c1bba0	00c35770	naming
+delete	?SetLoopStart@CSoundPlayParameters@@QAEXJ@Z	00c1bb80	00c35770	naming
+rewitness	?SetLooped@CSoundPlayParameters@@QAEX_N@Z	00c1bc10	00c2e2b0	naming: residual binder(s) 00c2e2b0
+delete	?SetPair0_00c27ba0@CPKVoiceParams@@QAEXGG@Z	00c27ba0	00c27c10	naming
+delete	?SetPair1_00c27bf0@CPKVoiceParams@@QAEXGG@Z	00c27bf0	00c27c10	naming
+rewitness	?SetPan@CSoundPlayParameters@@QAEXM@Z	00c1bb60	00c2e2b0	naming: residual binder(s) 00c2e2b0
+rewitness	?SetPriority@CSoundPlayParameters@@QAEXJ@Z	00c1bbc0	00c12940	naming: residual binder(s) 00c12940
+rewitness	?SetVolume@CSoundPlayParameters@@QAEXM@Z	00c1bb20	00c2e2b0	naming: residual binder(s) 00c2e2b0
+delete	?SetWordC@CChickenSign@@QAEXG@Z	00c1bbe0	00c27ba0	naming
+delete	?SetWordC@CMaskedChickenSign@@QAEXGG@Z	00c27ba0	00c27d40	naming
+delete	?Set_00c1bb80@CPKParamSlot_00c1bb80@@QAEXM@Z	00c1bb80	00c20480	naming
+delete	?Set_00c1bba0@CPKParamSlot_00c1bb80@@QAEXM@Z	00c1bba0	00c204a0	naming
+delete	?Set_00c1bc70@CPKParamSlot_00c1bb80@@QAEXM@Z	00c1bc70	00c20420	naming
+delete	?Update@CTrailListener_00c29f70@@QAEXJ@Z	00c29ec0	00c29f70	naming
+delete	?Write@PersistWriter@@QAEXPAX@Z	00c1bb60	00c20400	naming
+delete	?g_vt_c1eb10@@3HA	012b3404	00c1eb10	naming
+delete	?isf_count@@YIHPAUS@@@Z	00c1e9c0	00c1d810	naming
+delete	_g_animScale	01230a08	00c1bb40	naming
+delete	_k_CrierScale	01230a08	00c1bb60	naming
+add	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z	00c2c670	00c14a80	naming
+add	?GetStreamBlockPrefix@CSample@@QAEJXZ	00c1e9c0	00c1d7d0	naming
+add	?GetStreamBlockPadding@CSample@@QAEJXZ	00c1e9f0	00c1d7f0	naming
+add	?GetPaddedSize@CStreamedSample@@QAEKXZ	00c1d7f0	00c1d850	naming
+add	??0CSample@@QAE@PAVCScriptHost@@ABUCAudioFormat@@@Z	00c1eaa0	00c1e050	naming
+add	??_7CMemorySample@@6B@	012b33a4	00c1e050	naming
+add	??1CSample@@UAE@XZ	00c1eb10	00c1e080	naming
+add	??_7CSample@@6B@	012b3404	00c1eaa0	naming
+add	?Grow@?$CPtrArray@PAUCSample@@@@QAEXK@Z	00c1eb30	00c1eaa0	naming
+add	?Remove@?$CPtrArray@PAUCSample@@@@QAEXPAUCSample@@@Z	00c1ebf0	00c1eb10	naming
+add	?SetGain@CSoundPlayParameterOverride@@QAEXM@Z	00c203c0	00c27c10	naming
+add	?SetGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27ba0	00c27c10	naming
+add	?SetGroup@CSoundPlayParameterOverride@@QAEXI@Z	00c20560	00c27c10	naming
+add	?SetInterruptable@CSoundPlayParameterOverride@@QAEX_N@Z	00c20460	00c27c10	naming
+add	?SetLoopCount@CSoundPlayParameterOverride@@QAEXH@Z	00c20440	00c27c10	naming
+add	?SetPitch@CSoundPlayParameterOverride@@QAEXM@Z	00c203e0	00c27c10	naming
+add	?SetPitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27bf0	00c27c10	naming
+add	?SetPitchVar@CSoundPlayParameterOverride@@QAEXM@Z	00c20400	00c27c10	naming
+add	?SetPriority@CSoundPlayParameterOverride@@QAEXI@Z	00c204c0	00c27c10	naming
+add	?AddMember@CSoundEventGroup@@QAEXPAUCSoundEvent@@@Z	00c29ec0	00c29f70	naming
+add	?MergeGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27d40	00c2c670	naming
+add	?MergePitchSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z	00c27d80	00c2c670	naming
+add	??_7CAmbientVolumeVisitor@@6B@	012b7bb4	00c44d80	naming
+add	?GetLevel@CAmbientCube@@QBEMXZ	00c45940	00c61f60	naming
