@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0139c590	-	->	agree_pdb	1	
+MOVE	0139c5a4	-	->	agree_pdb	1	
+MOVE	0139c5d8	-	->	agree_pdb	1	
+MOVE	0139c614	-	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

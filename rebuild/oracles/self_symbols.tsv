@@ -22256,7 +22256,7 @@ address	symbol	status	leaf_given
 00bf3a90	?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z
 00bf4130	?LoadTextures@CEngineLandscapePatch@@AAE_NM@Z	RELOCATION_MATCH	?LoadTextures@CEngineLandscapePatch@@AAE_NM@Z
 00bf44a0	?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	RELOCATION_MATCH	RenderForegroundWater
-00bf4570	?RenderForeground@CEngineLandscapePatch@@QAEXXZ	DIFFER(316v4431)	RenderForeground
+00bf4570	?RenderForeground@CEngineLandscapePatch@@QAEXXZ	RELOCATION_MATCH	?RenderForeground@CEngineLandscapePatch@@QAEXXZ
 00bf5d30	??_GCEngineLandscapePatch@@UAEPAXI@Z	RELOCATION_MATCH	??_G
 00bf5ea0	?PushBack_dword_00bf5ea0@CRetailVector_dword@@QAEXABJ@Z	RELOCATION_MATCH	PushBack_dword_00bf5ea0
 00bf5fe0	?PushBack_SRecord28_00bf5fe0@CRetailVector_SRecord28@@QAEXABUSRecord28@@@Z	RELOCATION_MATCH	PushBack_SRecord28_00bf5fe0

@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00b9a4a0.obj : error LNK2005: "public: class CShadowRendererSceneData const __thiscall CEngineShadowRenderer::PeekSceneData(void)" (?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ) already defined in 00b38890.obj
+00b9c2e0.obj : error LNK2005: "public: bool __thiscall CShadowClipVolume::ClipBoundingBox(class C3DBoundingBox const &)const " (?ClipBoundingBox@CShadowClipVolume@@QBE_NABVC3DBoundingBox@@@Z) already defined in 00b9a4a0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p33_g20\lnk_head\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

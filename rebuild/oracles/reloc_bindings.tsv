@@ -42133,3 +42133,13 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	00bf4220	00bdc510
 ?push_back@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	007467d0	00745840
 ?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x30923eac@@3VCCharString@@A	013bb6f0	009397e0
+?GetForegroundBumpShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5cd0	00bf4570
+?GetForegroundShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5ca0	00bf4570
+?GetForegroundSpotLightVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5c60	00bf4570
+?GetForegroundSpotShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5d00	00bf4570
+?GetForegroundVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5c20	00bf4570
+?MappingDirectionToUVLocalisationTableIndexForU@CEngineLandscapePatch@@0PAJA	0139c590	00bf4570
+?MappingDirectionToUVLocalisationTableIndexForV@CEngineLandscapePatch@@0PAJA	0139c5a4	00bf4570
+?PositionToTextureUVTransformU@CEngineLandscapePatch@@0PAVC3DVector@@A	0139c5d8	00bf4570
+?PositionToTextureUVTransformV@CEngineLandscapePatch@@0PAVC3DVector@@A	0139c614	00bf4570
+?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	00bf44a0	00bf4570
