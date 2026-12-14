@@ -1,0 +1,7 @@
+address	status	n_before	n_after	spellings_after
+004db806	split_unknown	3	2	?OnKill@@YIXPAUAutoTinyOwnedList@@@Z (self) || ?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponen (005cc292)
+004df88a	split_fixable	3	2	??1?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ (004e0ae8,self) || ?DestructMember_004df88a@@YIXPAX@Z (00771030)
+00514eb0	split_fixable	3	2	??0?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV01@@Z (00a75010,self) || ?CopyFrom@CCharString@@QAEXPAX@Z (0051bb80)
+00519ef0	split_unknown	3	2	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z (0051d630,self) || ?__destroy_aux@std@@YIXPAUCSwitchableBlockage@FableDestroy_0051cd80@@0ABU__false_type@@@Z (0051cd80)
+0051b4c0	split_fixable	3	2	??0?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@ABV01@@Z (0051d630,self) || ?CopyFrom@CArrayUL@@QAEXPAX@Z (0051bb80)
+0051cd80	split_unknown	4	3	??$__destroy_aux@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@0ABU__false_type@0@@Z (0051d800) || ?DestroyRange_0051cd80@@YIXPAUSEntry_0051d530@@0ABUSScalarTag@@@Z (0051d530) || ?__destroy_aux@std@@YIXPAUCNavigationLayerUpdate@FableDestroy_0051cd80@@0ABU__false_type@@@Z (self)
