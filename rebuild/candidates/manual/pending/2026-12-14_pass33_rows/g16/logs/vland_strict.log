@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00878a50   RELOCATION_MATCH PASS   StatRegisterMode
+
+WINS: 1
+  00878a50 RELOCATION_MATCH NCameraModes::CProjectileWeapon::?StatRegisterMode@CProjectileWeapon@NCameraModes@@SIXXZ

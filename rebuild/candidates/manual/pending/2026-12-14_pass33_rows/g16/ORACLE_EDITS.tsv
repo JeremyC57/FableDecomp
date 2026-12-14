@@ -1,0 +1,2 @@
+address	field	old	new
+00878a50	name	CameraState::ResetCameraInputFlag	NCameraModes::CProjectileWeapon::StatRegisterMode

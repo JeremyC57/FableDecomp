@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00878a50	split_fixable	->	agree_pdb	1	?StatRegisterMode@CProjectileWeapon@NCameraModes@@SIXXZ
+MOVE	013baf98	standin	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

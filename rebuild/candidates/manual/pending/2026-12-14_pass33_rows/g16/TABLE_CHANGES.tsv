@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?g_CUnprovenCameraInputFlag_013baf98@@3_NA -> ?InvertY@CProjectileWeapon@NCameraModes@@0_NA	013baf98	00878a50	PDB spelling wins (FableWin PUB32/GDATA32 + Ego_d PUB32, private static bool): landed 0x00878A50 respelled to CProjectileWeapon::StatRegisterMode, which writes it; Codex pass 33 row 0x00879900 reads it

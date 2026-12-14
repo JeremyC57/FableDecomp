@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/NCameraModes_CProjectileWeapon.h	e3f328d7cdf72cd3b305571d5bbc3cf0f0209727	52	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g16/stage/rebuild/include/engine/NCameraModes_CProjectileWeapon.h	replace	1b611651285ed2cfffd592c9b32d552e11523ee8
+rebuild/src/compiled/00/87/CameraState_ResetCameraInputFlag_00878a50.cpp	1fea5cc16d4e7f9607072f7bb08f4d5d1b37abf5	28	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g16/stage/rebuild/src/compiled/00/87/CameraState_ResetCameraInputFlag_00878a50.cpp	replace	accb6676e4bfce2bd822b39aa6dca49f836580f4
+rebuild/tests/00/87/CameraState_ResetCameraInputFlag_00878a50_test.cpp	b376c46fd7f225746cae09a3cc18a140f0cd062b	24	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g16/stage/rebuild/tests/00/87/CameraState_ResetCameraInputFlag_00878a50_test.cpp	replace	89774841325f40c6cd8db33b44751ced42014e9a

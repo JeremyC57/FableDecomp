@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+00878a50	Module	CameraState	NCameraModes::CProjectileWeapon	PDB respell of the landed row (StatRegisterMode)
