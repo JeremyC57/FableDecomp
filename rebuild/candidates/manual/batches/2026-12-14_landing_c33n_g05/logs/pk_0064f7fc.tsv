@@ -1,0 +1,3 @@
+# leaf ?AddBar@CDrawQuestInfo@NPlayerGui@@QAEJMMABVCRGBColour@@0ABVCCharString@@1M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@QBEPAVCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@XZ

@@ -18497,7 +18497,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656e53'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar'
         Source = '00/65/CLandscapeBackgroundPatch_vectordeletingdestructor_00656e53.cpp'
         TestSource = '00/65/CLandscapeBackgroundPatch_vectordeletingdestructor_00656e53_test.cpp'
         PassPattern = 'AUTO_TINY_00656e53_TEST PASS'
@@ -40543,7 +40543,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006568bb'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick'
         Source = '00/65/global_Destval_006568bb.cpp'
         TestSource = '00/65/global_Destval_006568bb_test.cpp'
         PassPattern = 'DUALDV6568_OK'
@@ -40984,14 +40984,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656e3e'
-        Module = 'CTCMapwho'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar>'
         Source = '00/65/CTCMapwho_OnDie_00656e3e.cpp'
         TestSource = '00/65/CTCMapwho_OnDie_00656e3e_test.cpp'
         PassPattern = 'OD_656e3e_OK'
     }
     [pscustomobject]@{
         Address = '00657022'
-        Module = 'CTCMapwho'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick>'
         Source = '00/65/CTCMapwho_OnDie_00657022.cpp'
         TestSource = '00/65/CTCMapwho_OnDie_00657022_test.cpp'
         PassPattern = 'OD_657022_OK'
@@ -42996,16 +42996,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b211f'
-        Module = '_global'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<long,_long>>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<long,_long>>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<long,_long>>>>'
         Source = '00/5b/CActiveFile_OnReadFinished_005b211f.cpp'
         TestSource = '00/5b/CActiveFile_OnReadFinished_005b211f_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = 'OK_005b211f'
     }
     [pscustomobject]@{
         Address = '005b2160'
-        Module = '_global'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CList_*>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CList_*>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CList_*>>>'
         Source = '00/5b/CActiveFile_OnReadFinished_005b2160.cpp'
         TestSource = '00/5b/CActiveFile_OnReadFinished_005b2160_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = 'OK_005b2160'
     }
     [pscustomobject]@{
@@ -43038,10 +43040,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b21f4'
-        Module = '_global'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>>>'
         Source = '00/5b/CActiveFile_OnReadFinished_005b21f4.cpp'
         TestSource = '00/5b/CActiveFile_OnReadFinished_005b21f4_test.cpp'
-        PassPattern = 'OK_005b21f4'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
+        PassPattern = '005b21f4_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005bb5ae'
@@ -62992,14 +62995,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656e6f'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer'
         Source = '00/65/CLandscapeBackgroundPatch_vectordeletingdestructor_00656e6f.cpp'
         TestSource = '00/65/CLandscapeBackgroundPatch_vectordeletingdestructor_00656e6f_test.cpp'
         PassPattern = 'VDD_PARITY_OK'
     }
     [pscustomobject]@{
         Address = '00656e8e'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter'
         Source = '00/65/CLandscapeBackgroundPatch_vectordeletingdestructor_00656e8e.cpp'
         TestSource = '00/65/CLandscapeBackgroundPatch_vectordeletingdestructor_00656e8e_test.cpp'
         PassPattern = 'VDD_OK'
@@ -77345,7 +77348,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065688f'
-        Module = '_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager'
+        Module = 'NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar'
         Source = '00/65/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0065688f.cpp'
         TestSource = '00/65/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0065688f_test.cpp'
         PassPattern = 'PASS_0065688f'
@@ -84297,9 +84300,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b2847'
-        Module = 'std'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<class_CWideString,_long>>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<class_CWideString,_long>>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<class_CWideString,_long>>>>'
         Source = '00/5b/std_list_T_005b2847_dtor_005b2847.cpp'
         TestSource = '00/5b/std_list_T_005b2847_dtor_005b2847_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = '005b2847_TEST PASS'
     }
     [pscustomobject]@{
@@ -91801,7 +91805,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656fe9'
-        Module = 'CTCMapwho'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar>'
         Source = '00/65/CTCMapwho_OnDie_00656fe9.cpp'
         TestSource = '00/65/CTCMapwho_OnDie_00656fe9_test.cpp'
         PassPattern = 'PASS_00656fe9'
@@ -93114,7 +93118,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00440c40'
-        Module = '~vector<CConversation,std'
+        Module = 'std::vector<class_CEnginePrimitiveHandle,_class_std::allocator<class_CEnginePrimitiveHandle>>'
         Source = '00/44/vectorCConversationstd_allocatorCConversation_00440c40.cpp'
         TestSource = '00/44/vectorCConversationstd_allocatorCConversation_00440c40_test.cpp'
         PassPattern = 'PASS_00440c40'
@@ -93177,7 +93181,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00437ce0'
-        Module = 'CVertexBufferWin32'
+        Module = 'CPlayerGui'
         Source = '00/43/CVertexBufferWin32_DoSizeof_00437ce0.cpp'
         TestSource = '00/43/CVertexBufferWin32_DoSizeof_00437ce0_test.cpp'
         PassPattern = 'PASS_00437ce0'
@@ -150665,28 +150669,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656f2f'
-        Module = 'CCountedPointer_00656e3e'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar>'
         Source = '00/65/CCountedPointer00656e3e_CCountedPointer00656e3e_00656f2f.cpp'
         TestSource = '00/65/CCountedPointer00656e3e_CCountedPointer00656e3e_00656f2f_test.cpp'
         PassPattern = '00656f2f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0065707e'
-        Module = 'CCountedPointer_00656fe9'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar>'
         Source = '00/65/CCountedPointer00656fe9_CCountedPointer00656fe9_0065707e.cpp'
         TestSource = '00/65/CCountedPointer00656fe9_CCountedPointer00656fe9_0065707e_test.cpp'
         PassPattern = '0065707e_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006570bc'
-        Module = 'CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer>'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer>'
         Source = '00/65/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElementTimer_CCountedPointer_006570bc.cpp'
         TestSource = '00/65/CCountedPointerNPlayerGuiCDrawQuestInfoCQuestInfoElementTimer_CCountedPointer_006570bc_test.cpp'
         PassPattern = '006570bc_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006570fa'
-        Module = 'CCountedPointer_0065700a'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter>'
         Source = '00/65/CCountedPointer0065700a_CCountedPointer0065700a_006570fa.cpp'
         TestSource = '00/65/CCountedPointer0065700a_CCountedPointer0065700a_006570fa_test.cpp'
         PassPattern = '006570fa_TEST PASS'
@@ -150700,7 +150704,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00657176'
-        Module = 'CCountedPointer_00657022'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick>'
         Source = '00/65/CCountedPointer00657022_CCountedPointer00657022_00657176.cpp'
         TestSource = '00/65/CCountedPointer00657022_CCountedPointer00657022_00657176_test.cpp'
         PassPattern = '00657176_TEST PASS'
@@ -184441,7 +184445,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656ffe'
-        Module = '_global'
+        Module = 'CCountedPointer<class_NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer>'
         Source = '00/65/global_CallIfNonNull00656ffe_00656ffe.cpp'
         TestSource = '00/65/global_CallIfNonNull00656ffe_00656ffe_test.cpp'
         PassPattern = '00656ffe_TEST PASS'
@@ -315187,7 +315191,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00446720'
-        Module = '_global'
+        Module = 'CGamePlayerInterface'
         Source = '00/44/global_GetActionName_00446720.cpp'
         TestSource = '00/44/global_GetActionName_00446720_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'

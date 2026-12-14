@@ -1,11 +1,20 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-// CTCMapwho::OnDie @ 0x005c281c
-class CTCMapwho;
-extern "C" void FABLE_FASTCALL FableH1_5c281c_0065688f(CTCMapwho *self);
-class CTCMapwho { public: char dummy; void OnDie(); };
-void CTCMapwho::OnDie(){
-    if (!this) return;
-    FableH1_5c281c_0065688f(this);
-    operator delete(this);
-}
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   CTCMapwho::OnDie @ 0x005c281c
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00656fe9 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?DeleteData@?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
+// Flags: /O2 /Oy /W3
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_CDRAWQUESTINFO_ELEMENTS
+#define FABLE_RETAIL_CDRAWQUESTINFO_COUNTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#include "engine/NPlayerGui_CDrawQuestInfo.h"
+
+template void __fastcall CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar>::DeleteData(void*);

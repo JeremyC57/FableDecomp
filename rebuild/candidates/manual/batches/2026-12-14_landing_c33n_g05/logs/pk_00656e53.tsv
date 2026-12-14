@@ -1,0 +1,5 @@
+# leaf ??_GCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ
+EQ	EQ	0065688f	a,a2,b,c	pickany	20	20	y	y	??1CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+EQ	EQ	00656fe9	b,c	pickany	21	21	n	n	?DeleteData@?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z

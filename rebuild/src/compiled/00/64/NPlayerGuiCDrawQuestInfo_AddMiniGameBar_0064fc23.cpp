@@ -12,161 +12,105 @@
 // Shape: frame-pointer size TU; the bar pointer read once into esi after AddElement (named local); case 6 tests the TC bit
 // with a pushed literal and the GetTC lookup. IS_THING_ALIVE has a same-TU read-only stand-in body, so the conversion
 // temporary's slot (the dead `type` argument) does not escape and VC7.1 reuses it for the lookup key, as retail.
-// Leaf: AddMiniGameBar
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pBlock->Info are the header CCountedPointer's (same offsets). Spellings unified: 00654c8f: ??$?0UCQuestInfoElementMiniGameBar@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABU?$CCountedPointer@UCQuestInfoElementMiniGameBar@NPlayerGui@@@1@@Z -> ??$?0UCQuestInfoElementMiniGameBar@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementMiniGameBar@NPlayerGui@@@1@@Z; 0064a3ed: ?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXU?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z -> ?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXV?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z; 00654bc0: ??$?0UCQuestInfoElementCounter@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABU?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@1@@Z -> ??$?0UCQuestInfoElementCounter@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@1@@Z
 // Naming wave 18: the interface-presence stand-in CTCBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
-#include "fable_compiler.h"
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   Same-TU read-only stand-in for the IS_THING_ALIVE<CThing*> instantiation (out of line in retail): the argument's
+//   address does not escape, so VC7.1 can reuse its slot.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0064fc23 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?AddMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAEJW4EMiniGameType@@J@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_ENGINEGRAPHIC
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_CTOR
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_CPLAYERGUIDEF_MINIGAME_OFFSET
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_QUEST_INFO_ADD_PASS33
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDRAWQUESTINFO_CTOR_PASS23
+#define FABLE_RETAIL_CDRAWQUESTINFO_ADDELEMENT
+#define FABLE_RETAIL_CDRAWQUESTINFO_ORACLESYMBOLPUSHBACK
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#include "engine/EGameAction.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_CDRAWQUESTINFO_ELEMENTS
+#define FABLE_RETAIL_CDRAWQUESTINFO_COUNTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#include "engine/NPlayerGui_CDrawQuestInfo.h"
+
+#include "engine/CThing.h"
+#include "engine/ThingAlive.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CPlayerGuiDef.h"
+#include "engine/CTCInventoryItem.h"
+
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class TCompare> class CVectorMap;
-typedef std::pair<ETCInterfaceType, CTCBase*> CTCEntry;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    CTCEntry* _M_start;
-    CTCEntry* _M_finish;
-    CTCEntry* _M_end_of_storage;
-    const CTCEntry* LowerBound(const ETCInterfaceType& type) const;   // 0x004365B0
-};
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CTCMap;
-namespace std {                                                       // STLport 4.6 <bitset>: _Base_bitset<9> words + bitset<274>
-template <unsigned int _Nb> class bitset { public:
-    unsigned long _M_w[(_Nb + 31) / 32];
-    bool test(unsigned int __pos) const;                            // 0x00410DE0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
-};
-}
-class CThing { public:
-    unsigned char _pad00[0x20];
-    std::bitset<274>     UsingComponents;                       // +0x20
-    CTCMap        Components;                            // +0x44
-    template<class T> FABLE_FORCEINLINE T* GetTC(long type) const
-    {
-        ETCInterfaceType key = (ETCInterfaceType)(type);
-        const CTCMap* map = &Components;
-        const CTCEntry* it = map->LowerBound(key);
-        if (it == map->_M_finish || type < it->first)
-            it = map->_M_finish;
-        return (T*)it->second;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long type) const
-    {
-        if (UsingComponents.test(type)) {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            const CTCMap* map = &Components;
-            const CTCEntry* it = map->LowerBound(key);
-            if (it == map->_M_finish || type < it->first)
-                it = map->_M_finish;
-            *out = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingPhysical : public CThing { public: };
-template<class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 (CThing*)
-bool IsThingAliveImpl(const void* thing);                // stand-in callee of the stand-in body below
-// Same-TU read-only stand-in for the IS_THING_ALIVE<CThing*> instantiation (out of line in retail): the argument's
-// address does not escape, so VC7.1 can reuse its slot.
-#pragma auto_inline(off)
-template<class T> bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return thing != 0 && IsThingAliveImpl(thing);
-}
-#pragma auto_inline(on)
-class CTCInventoryItem { public:                                // TC type 0x1a
-    const long& GetEngineGraphic() const;                // 0x005D92D0
-};
-class CPlayerGuiDef { public:
-    unsigned char _pad000[0x468];
-    long MiniGameGraphic468;                             // +0x468
-    unsigned char _pad46c[0x474 - 0x46c];
-    long MiniGameGraphic474;                             // +0x474
-    long MiniGameGraphic478;                             // +0x478
-    long MiniGameGraphic47c;                             // +0x47c
-    long MiniGameGraphic480;                             // +0x480
-    long CounterGraphic484;                              // +0x484
-};
-const CPlayerGuiDef* __fastcall PeekGuiDef();            // 0x00438570
-
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-};
-namespace std {
-template <class _Tp> class allocator;
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector;
-template <> class vector<long, allocator<long> > { public:   // STLport vector<long> (12 bytes)
-    long* _M_start; long* _M_finish; long* _M_end_of_storage;
-    void push_back(const long& value);                   // 0x00485FF3
-};
-}
-
-namespace NPlayerGui {
-#include "engine/CCountedPointer.h"
-struct CQuestInfoElement {
-    virtual void v00();
-    long  ID;                                      // +0x04
-    long  ScriptID;                                // +0x08
-    float Scale;                                   // +0x0c
-    void* PrimitiveHandles[3];                     // +0x10
-};
-enum EMiniGameType { MINI_GAME_TYPE_NONE = 0 };
-struct CQuestInfoElementMiniGameBar : CQuestInfoElement {   // retail 0x40 bytes
-    EMiniGameType Type;                            // +0x1c
-    float         Percentage;                      // +0x20
-    CRGBColour    Colour;                          // +0x24
-    CRGBColour    FadeColour;                      // +0x28
-    bool          Updatable;                       // +0x2c
-    long          Graphic;                         // +0x30
-    std::vector<long>   ExtraElements;                   // +0x34
-    CQuestInfoElementMiniGameBar(EMiniGameType type);   // 0x00656CAA
-};
-struct CQuestInfoElementCounter : CQuestInfoElement {   // retail 0x2c bytes
-    long m_count; long m_graphic; long m_displayedCount; long m_maxValue;
-    CQuestInfoElementCounter(long graphic, long maxValue, float scale);   // 0x00656BD8
-};
-class CDrawQuestInfo { public:
-    void AddElement(CCountedPointer<CQuestInfoElement> element);       // 0x0064A3ED
-    long AddMiniGameBar(EMiniGameType type, CThingPhysical* thing);
-};
-
-long CDrawQuestInfo::AddMiniGameBar(EMiniGameType type, CThingPhysical* thing)
+long NPlayerGui::CDrawQuestInfo::AddMiniGameBar(EMiniGameType type, long data)
 {
     CCountedPointer<CQuestInfoElementMiniGameBar> element(new CQuestInfoElementMiniGameBar(type));
     AddElement(element);
-    CQuestInfoElementMiniGameBar* bar = element.Data;
+    CQuestInfoElementMiniGameBar* bar = element.Get();
     bar->Colour = CRGBColour(0, 255, 0, 255);
-    const CPlayerGuiDef* def = PeekGuiDef();
+    const CPlayerGuiDef& gui = CPlayerGui::PeekGuiDef();
     switch (type) {
-    case 1:
-        bar->Graphic = def->MiniGameGraphic468;
+    case MINIGAME_FISHING:
+        bar->Graphic = gui.MiniGameFishingLeftGraphic;
         break;
-    case 2:
-        bar->Graphic = def->MiniGameGraphic474;
+    case MINIGAME_DIGGING:
+        bar->Graphic = gui.MiniGameDiggingGraphic;
         break;
-    case 3:
-        bar->Graphic = def->MiniGameGraphic478;
+    case MINIGAME_PICKPOCKET:
+        bar->Graphic = gui.MiniGamePickpocketGraphic;
         bar->FadeColour = CRGBColour(255, 0, 0, 255);
         break;
-    case 4:
-        bar->Graphic = def->MiniGameGraphic47c;
+    case MINIGAME_PICKLOCK:
+        bar->Graphic = gui.MiniGamePicklockGraphic;
         bar->FadeColour = CRGBColour(255, 0, 0, 255);
         break;
-    case 5:
-        bar->Graphic = def->MiniGameGraphic480;
+    case MINIGAME_STEAL:
+        bar->Graphic = gui.MiniGameStealGraphic;
         bar->FadeColour = CRGBColour(255, 0, 0, 255);
         break;
-    case 6: {
-        if (IS_THING_ALIVE<CThing*>(thing) && thing->UsingComponents.test(0x1a))
-            bar->Graphic = thing->GetTC<CTCInventoryItem>(0x1a)->GetEngineGraphic();
-        CCountedPointer<CQuestInfoElementCounter> counter(new CQuestInfoElementCounter(def->CounterGraphic484, 0, 1.0f));
-        AddElement(counter);
-        bar->ExtraElements.push_back(counter->ID);
+    case MINIGAME_TROPHY: {
+        // Both public records use long. FableWin passes this argument to
+        // IS_THING_ALIVE<CThing*> and retail reads its component map.
+        CThing* trophy = reinterpret_cast<CThing*>(data);
+        const CTCInventoryItem* item;
+        if (IS_THING_ALIVE(trophy) && trophy->PeekTC(TCI_INVENTORY_ITEM, &item))
+            bar->Graphic = item->GetEngineGraphic().BankIndex;
+        CCountedPointer<CQuestInfoElementCounter> count(
+            new CQuestInfoElementCounter(gui.MiniGameTrophyGotGraphic, 0, 1.0f));
+        AddElement(count);
+        bar->ExtraElements.push_back(count->ID);
         break;
     }
     }
     return bar->ID;
-}
 }

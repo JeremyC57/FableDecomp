@@ -1,5 +1,4 @@
 // CTCFishing::FinishFishing(bool caught) -- stops the reel/escape sounds on the hero, closes the fishing mini-game GUI and button prompts, scores a caught fish's weight, posts the finish message and leaves fishing mode
-// Leaf: ?FinishFishing@CTCFishing@@IAEX_N@Z
 // Name (NF120, PRIORITY q6450): Ego_r.pdb 0x007B2250 / FableWin.pdb 0x026D8E40 ?FinishFishing@CTCFishing@@IAEX_N@Z (protected); the landed
 //   FrameUpdate 0x007B0CD0 and CancelButtonPressed 0x007B0CC0 bind it. Was public (QAEX_N); local model respelled in place.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -22,157 +21,111 @@
 //        -1), so the second temporary lands in the dead `caught` slot; the zero vector and the world are named locals,
 //        which builds the vector and calls GetWorld before the message arguments are pushed.
 // Name fix (agentNF5 2026-11-10): CPlayer::RemoveMode 0x00634190 takes EPlayerMode (?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z, Ego_r.pdb / FableWin.pdb), was long.
-enum EPlayerMode;                                  // MS forward enum (CPlayer::RemoveMode 0x00634190 takes it)
-#include "fable_compiler.h"
-class CBaseObject;
-class CBaseIntelligentPointer {
-public:
-    virtual ~CBaseIntelligentPointer();
-    CBaseObject* GetPItem() const;                      // 0x00A01B50
-    CBaseObject* PItem;
-};
-class CThing;
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* Get() const { return (T*)GetPItem(); }
-};
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CCHARSTRING
-#include "engine/CThing.h"
-#include "engine/C3DVector.h"
-// agentNF16: the global stand-in CMainGameComponent::GetConstantFPS() (0x01375550) is the protected static CMainGameComponent::ConstantFPS
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   agentNF16: the global stand-in CMainGameComponent::GetConstantFPS() (0x01375550) is the protected static CMainGameComponent::ConstantFPS
 //   (?ConstantFPS@CMainGameComponent@@1JA), read through the inline public accessor GetConstantFPS() (Ego_r + FableWin
 //   ?GetConstantFPS@CMainGameComponent@@SIJXZ; shared engine/CMainGameComponent.h). Name-only: the load is the same.
-#include "engine/CMainGameComponent.h"
-class CTCBase;
-
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThingPlayerCreature;
-class CPlayer {
-public:
-    void RemoveMode(EPlayerMode mode);                         // 0x00634190
-    CThingPlayerCreature* GetPControlledCreature() const;   // 0x00487DC0
-};
-
-class CThingPlayerCreature : public CThing { };
-// Name fix (naming agent NF21, 2026-11-11): 0x00687540 is ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@
+//   Name fix (naming agent NF21, 2026-11-11): 0x00687540 is ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@
 //   W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z (Ego_r.pdb / FableWin.pdb; Ego_r CWorld +0x60 PMessageEventManager),
 //   not a CMessageManager member: shared header; the fish goes in the long data dword.
-#include "rebuild_abi.h"
-#include "engine/CMessageEventManager.h"
-class CWorld {
-public:
-    unsigned char _pad00[0x60];
-    CMessageEventManager* PMessages;                    // +0x60
-};
-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+//   CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
 //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
 //   GetMainPlayerNumber 0x00449700).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/007b0950 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?FinishFishing@CTCFishing@@IAEX_N@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_FISHING_STAGES_PASS33
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCFISHING_PASS22
+#define FABLE_RETAIL_CTCFISHING_CANCELBUTTONPRESSED
+#define FABLE_RETAIL_CFISHINGDEF_PASS22
+#define FABLE_RETAIL_CTCSOUNDPLAYER
+#define FABLE_RETAIL_CTCUNHOLYPOWER_CANCELFORCUTSCENE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_CDRAWQUESTINFO_ELEMENTS
+#define FABLE_RETAIL_CDRAWQUESTINFO_ORACLESYMBOLS
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_QUEST_DRAW
+#define FABLE_RETAIL_CPLAYERGUI_CTOR
+#define FABLE_RETAIL_CSUBTITLERENDERER
+#define FABLE_RETAIL_CSUBTITLERENDERER_CUTSCENE
+#define FABLE_RETAIL_CSUBTITLERENDERER_BUTTONOVERRIDE
+#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXTINFO
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
+#include "engine/CTCFishing.h"
+#include "engine/CTCSoundPlayer.h"
+#include "engine/CTCFish.h"
+#include "engine/CMainGameComponent.h"
 #include "engine/CPlayerManager.h"
-class CTCBase {
-public:
-    virtual void v00();
-    CThing* Thing;                                      // +0x04
-    unsigned char _pad08[4];
-protected:
-    const CPlayerManager& PeekPlayerManager() const;    // 0x00686D50
-public:
-    FABLE_FORCEINLINE void PostMessage(EMessageEventType type, const C3DVector& pos, const CThing* thing)
-    {
-        GetWorld().PMessages->AddMessage(type, CMainGameComponent::GetConstantFPS(), pos, 0, 0, 0.0f, 0.0f, (long)thing);
-    }
-protected:
-    CWorld& GetWorld() const;   // 0x00686A70 (Ego_r.pdb CTCBase, protected)
-};
-class CTCSoundEmitter : public CTCBase {
-public:
-    void StopSound(unsigned long id);                   // 0x0066ADD0
-};
-class CTCHeroOnlineScoreboard : public CTCBase {
-public:
-    enum EOnlineScoreboardActivity { };   /* NF35: nested enum, Ego_r + FableWin ?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z */
-    void UpdateScoreForActivity(EOnlineScoreboardActivity activity, float value, bool flag);   // 0x0055F3B0
-};
-class CTCFish : public CTCBase {
-public:
-    unsigned char _pad0c[0x14 - 0x0c];
-    float Weight;                                       // +0x14
-};
-class CDrawQuestInfo {
-public:
-    void DisplayMiniGameInfo(bool show, long type, long value);   // 0x00654593
-};
-class CSubtitleRenderer {
-public:
-    void SetButton1OverrideText(const CCharString& text);   // 0x0048F7C0
-    void SetButton2OverrideText(const CCharString& text);   // 0x0048F881
-};
-#include "engine/CCountedPointer.h"
-template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
-    static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
-public:
-    static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ (inline)
-};
-class CPlayerGui { public:
-    unsigned char _pad00[0x18];
-    CSubtitleRenderer Subtitles;                        // +0x18
-    unsigned char _pad19[0xf8 - 0x19];
-    bool ShowFishingMeter;                              // +0xF8
-    unsigned char _padf9[0x1c8 - 0xf9];
-    CDrawQuestInfo* PQuestInfo;                         // +0x1C8
-};
-
-
-class CTCFishing : public CTCBase {
-public:
-    CIntelligentPointer<CThing> PFish;                  // +0x0C
-    long Stage;                                         // +0x14
-    bool StageInitialised;                              // +0x18
-    unsigned char _pad19[0x54 - 0x19];
-    unsigned long ReelingInSoundID;                     // +0x54
-    unsigned long FishEscapingSoundID;                  // +0x58
-protected:
-    void FinishFishing(bool caught);
-};
+#include "engine/NPlayerGui_CDrawQuestInfo.h"
+#include "engine/CPlayerGui.h"
+#include "engine/C3DVector.h"
+#include "engine/CMessageEventManager.h"
+#define FABLE_RETAIL_PLAYER_REMOVEMODE
+#include "engine/EPlayerMode.h"
+#include "engine/CPlayer.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CWorld.h"
+#include "engine/CTCHeroOnlineScoreboard.h"
 
 void CTCFishing::FinishFishing(bool caught)
 {
     CThing* hero = PeekPlayerManager().GetMainPlayer().GetPControlledCreature();
     if (!hero || hero->IsDead())
         return;
-    unsigned long reelingInSoundID = ReelingInSoundID;
-    if (reelingInSoundID && hero->HasTC(TCI_SOUND_PLAYER)) {
-        ((CTCSoundEmitter*)((CTCSoundEmitter*)&hero->GetTC(TCI_SOUND_PLAYER)))->StopSound(reelingInSoundID);
+    CTCSoundPlayer* sound;
+    if (ReelingInSoundID && hero->GetTC(&sound)) {
+        sound->StopAttachedSound(ReelingInSoundID);
         ReelingInSoundID = 0;
     }
-    unsigned long fishEscapingSoundID = FishEscapingSoundID;
-    if (fishEscapingSoundID && hero->HasTC(TCI_SOUND_PLAYER)) {
-        ((CTCSoundEmitter*)((CTCSoundEmitter*)&hero->GetTC(TCI_SOUND_PLAYER)))->StopSound(fishEscapingSoundID);
+    if (FishEscapingSoundID && hero->GetTC(&sound)) {
+        sound->StopAttachedSound(FishEscapingSoundID);
         FishEscapingSoundID = 0;
     }
-    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().PQuestInfo->DisplayMiniGameInfo(false, 1, 0);
-    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Subtitles.SetButton2OverrideText("");
-    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().ShowFishingMeter = false;
+    CPlayerGui::Get().GetQuestInfo().DisplayMiniGameInfo(false, MINIGAME_FISHING, 0);
+    CPlayerGui::Get().GetSubtitleRenderer().SetButton2OverrideText("");
+    CPlayerGui::Get().GetSubtitleRenderer().SetCutsceneAsSkippable(false);
     CThing* fish = 0;
     if (caught) {
         fish = PFish.Get();
         CTCHeroOnlineScoreboard* scoreboard;
-        if (hero->HasTC(TCI_HERO_ONLINE_SCOREBOARD))
-            scoreboard = (CTCHeroOnlineScoreboard*)((CTCHeroOnlineScoreboard*)&hero->GetTC(TCI_HERO_ONLINE_SCOREBOARD));
+        hero->GetTC(&scoreboard);
         CTCFish* fishTC = 0;
-        CThing* fishThing = PFish.Get();
-        if (fishThing->HasTC(TCI_FISH))
-            fishTC = (CTCFish*)((CTCFish*)&fishThing->GetTC(TCI_FISH));
-        scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)7, fishTC->Weight, false);
+        PFish.Get()->GetTC(&fishTC);
+        scoreboard->UpdateScoreForActivity(CTCHeroOnlineScoreboard::OSA_BIGGEST_FISH, fishTC->GetWeight(), false);
     }
     C3DVector zero(0.0f, 0.0f, 0.0f);
     CWorld* world = &GetWorld();
-    world->PMessages->AddMessage(MESSAGE_EVENT_FISHING_GAME_FINISHED, CMainGameComponent::GetConstantFPS(), zero, 0, 0, 0.0f, 0.0f, (long)fish);
-    if (Stage) {
-        Stage = 0;
+    world->GetMessageEventManager().AddMessage(MESSAGE_EVENT_FISHING_GAME_FINISHED, CMainGameComponent::GetConstantFPS(), zero, 0, 0, 0.0f, 0.0f, (long)fish);
+    if (Stage != STAGE_NONE) {
+        Stage = STAGE_NONE;
         StageInitialised = false;
     }
-    hero->GetPlayer().RemoveMode((EPlayerMode)(0x1d));
-    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Subtitles.SetButton1OverrideText("");
+    hero->GetPlayer().RemoveMode(PLAYER_MODE_FISHING);
+    CPlayerGui::Get().GetSubtitleRenderer().SetButton1OverrideText("");
 }

@@ -2,7 +2,6 @@
 //   "stop" prompt and a random wait), hooking (a press count and a rumble window), reeling (alternating pull / rest periods
 //   with the escape / reel sounds, the line distance and strain, the escape / snap / caught checks and the hint texts) and
 //   the caught stage; the per-frame press flag is cleared after every stage
-// Leaf: ?FrameUpdate@CTCFishing@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007B0CD0, 3416 bytes, plain `ret`; five-entry stage switch table at 0x007B1A14.
 // Callees: CTCBase::GetPlayerManager 0x00686D40 / GetWorld 0x00686A70, CPlayerManager::GetMainPlayer 0x00449970,
 //   CBaseIntelligentPointer::GetPItem 0x00A01B50 (the inline FableWin CPlayer::GetPPlayerCharacter, +0x34),
@@ -20,231 +19,118 @@
 //   MaxStrain +0x34, MaxLengthMetres +0x38; CTCFish PDef +0x0C, Speed +0x18; CFishDef Base/MaxRandomPullSeconds +0x40/+0x44,
 //   Base/MaxRandomPullWaitSeconds +0x48/+0x4C; CTCHeroExperience FishingLevel +0x0C; CPlayerGui SubtitleRenderer +0x18
 //   (Button1Alpha +0x78, DisplayingText +0xE5).
-#define FABLE_RETAIL_CTHING
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/007b0cd0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?FrameUpdate@CTCFishing@@UAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_FISHING_STAGES_PASS33
+#define FABLE_RETAIL_FISHING_UPDATE_PASS33
 #define FABLE_RETAIL_CTHING_MOREACCESS
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCFISHING_DRAW_GETTERS
+#define FABLE_RETAIL_CREATEFISH_PASS29
+#define FABLE_RETAIL_CFISHDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CTCHEROEXPERIENCE
+#define FABLE_RETAIL_CINPUTMANAGER_JOYSTICKS
+#define FABLE_RETAIL_CJOYSTICK
+#define FABLE_RETAIL_CJOYSTICK_VIRTUALS
+#define FABLE_RETAIL_CJOYSTICK_INITRUMBLE_BODY_PASS26
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCFISHING_PASS22
+#define FABLE_RETAIL_CTCFISHING_CANCELBUTTONPRESSED
+#define FABLE_RETAIL_CFISHINGDEF_PASS22
+#define FABLE_RETAIL_CTCSOUNDPLAYER
+#define FABLE_RETAIL_CTCUNHOLYPOWER_CANCELFORCUTSCENE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_CDRAWQUESTINFO_ELEMENTS
+#define FABLE_RETAIL_CDRAWQUESTINFO_ORACLESYMBOLS
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_QUEST_DRAW
+#define FABLE_RETAIL_CPLAYERGUI_CTOR
+#define FABLE_RETAIL_CSUBTITLERENDERER
+#define FABLE_RETAIL_CSUBTITLERENDERER_CUTSCENE
+#define FABLE_RETAIL_CSUBTITLERENDERER_BUTTONOVERRIDE
+#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXTINFO
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
-#include "engine/CCountedPointer.h"
-#include "engine/CDefPointer.h"
-#include "stlport/fable_containers.h"
-class CTCBase;
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
+#include "engine/CTCFishing.h"
+#include "engine/CTCSoundPlayer.h"
+#include "engine/CTCFish.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CPlayerManager.h"
+#include "engine/NPlayerGui_CDrawQuestInfo.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CTCHeroExperience.h"
+#include "engine/CFishDef.h"
+#include "engine/CInputManager.h"
+extern CInputManager* GPInputManager;
+#define FABLE_RETAIL_GFRANDOM_OUTOFLINE
+#include "engine/GFRandom.h"
+#include "engine/CPlayer.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CWorld.h"
+#define FABLE_RETAIL_TUTORIAL_CATEGORIES_PASS26
+#define FABLE_RETAIL_CTCHERO_TUTORIAL
+#define FABLE_RETAIL_CTCREGIONDISPLAY
+#include "engine/ETutorialCategory.h"
+#include "engine/CTCHero.h"
+#include "engine/CTCRegionDisplay.h"
+#include "engine/NGameText_CDataBank.h"
 
-unsigned long __fastcall GFRandom(unsigned long range, unsigned long* seed);   // 0x004CDAE0 ?GFRandom@@YIKKPAK@Z
-long __fastcall GFROR13(unsigned long value);           // 0x00497890 ?GFROR13@@YIJK@Z
-
-namespace NGameText {
-class CDataBank { public:
-    const CWideString GetTextBySymbol(const CCharString& symbol) const;   // 0x009C95E0
-};
-}
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+// The generated header is quarantined. RTTI gives CSubDefClassBase
+// and the Ego_r fields start at +40 after natural float alignment.
+class CFishingRodDef : public CSubDefClassBase {
 public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-    unsigned char _pad00[0x14];
-    CCountedPointer<NGameText::CDataBank> PTextBank;    // +0x14
-    const NGameText::CDataBank& GetTextBank() const { return *PTextBank; }
+    float StrainReductionPerSecond;
+    float DistanceDecreasePerPress;
+    float PullingDistanceDecreasePerPress;
+    float MaxStrain;
+    float MaxLengthMetres;
 };
-class CJoystick {
-public:
-    class CInitRumble {
-    public:
-        CInitRumble(float maxLevel, float smoothness, float attackTime, float decayTime, bool cumulative)
-            : MaxLevel(maxLevel), Smoothness(smoothness), AttackTime(attackTime), DecayTime(decayTime), Cumulative(cumulative) { }
-        float MaxLevel;
-        float Smoothness;
-        float AttackTime;
-        float DecayTime;
-        bool  Cumulative;
-    };
-    virtual void JoystickVSlot00(); virtual void JoystickVSlot01(); virtual void JoystickVSlot02(); virtual void JoystickVSlot03();
-    virtual void JoystickVSlot04(); virtual void JoystickVSlot05(); virtual void JoystickVSlot06(); virtual void JoystickVSlot07();
-    virtual void JoystickVSlot08(); virtual void JoystickVSlot09(); virtual void JoystickVSlot10(); virtual void JoystickVSlot11();
-    virtual void JoystickVSlot12(); virtual void JoystickVSlot13(); virtual void JoystickVSlot14(); virtual void JoystickVSlot15();
-    virtual void JoystickVSlot16();
-    virtual void AddRumble(long type, const CInitRumble& rumble, bool replace) = 0;   // slot 17 (+0x44)
-};
-class CInputManager {
-public:
-    unsigned char _pad00[0x2C];
-    std::vector<CCountedPointer<CJoystick>, std::allocator<CCountedPointer<CJoystick> > > PJoysticks;   // +0x2C
-};
-extern CInputManager* GPInputManager;                   // 0x013B8388 ?GPInputManager@@3PAVCInputManager@@A
-
-class CWorld {
-public:
-    unsigned long* GetWorldSeed() const;                // 0x0049D810 ?GetWorldSeed@CWorld@@QBEPAKXZ
-    static long __fastcall GetFrame();                  // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
-};
-class CThingPlayerCreature : public CThing { };
-class CPlayer {
-public:
-    unsigned char _pad00[0x34];
-    CIntelligentPointer<CThingPlayerCreature> PlayerCharacter;   // +0x34
-    CThingPlayerCreature* GetPPlayerCharacter() const { return PlayerCharacter.Get(); }   // FableWin, inline
-};
-class CPlayerManager {
-public:
-    CPlayer& GetMainPlayer();                           // 0x00449970
-};
-class CTCBase {
-public:
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04
-    unsigned char _pad08[4];
-protected:
-    CPlayerManager& GetPlayerManager();                 // 0x00686D40
-    CWorld& GetWorld() const;                           // 0x00686A70
-};
-enum ETutorialCategory { };
-class CTCHero : public CTCBase {
-public:
-    bool GiveTutorialForCategory(ETutorialCategory category, bool force);   // 0x006C9FA0
-};
-class CTCSoundPlayer : public CTCBase {
-public:
-    unsigned long PlayAttachedCriteria(const CCharString& name, bool a, bool b, bool c, long d);   // 0x0066BD00
-    void StopAttachedSound(unsigned long id);           // 0x0066ADD0
-};
-class CTCRegionDisplay : public CTCBase {
-public:
-    void SetCurrentAreaName(const CWideString& name, float time, bool a, bool b, bool c);   // 0x00639A90
-};
-class CTCHeroExperience : public CTCBase {
-public:
-    long FishingLevel;                                  // +0x0C
-};
-class CFishDef : public CDefPointeeBase {
-public:
-    unsigned char _pad1c[0x40 - 0x1c];
-    float BasePullSeconds;                              // +0x40
-    float MaxRandomPullSeconds;                         // +0x44
-    float BasePullWaitSeconds;                          // +0x48
-    float MaxRandomPullWaitSeconds;                     // +0x4C
-};
-class CTCFish : public CTCBase {
-public:
-    CDefPointer<const CFishDef> PDef;                   // +0x0C
-    float Length;                                       // +0x10
-    float Weight;                                       // +0x14
-    float Speed;                                        // +0x18
-};
-class CFishingRodDef {
-public:
-    unsigned char _pad00[0x28];
-    float StrainReductionPerSecond;                     // +0x28
-    float DistanceDecreasePerPress;                     // +0x2C
-    float PullingDistanceDecreasePerPress;              // +0x30
-    float MaxStrain;                                    // +0x34
-    float MaxLengthMetres;                              // +0x38
-};
-class CFishingDef {
-public:
-    unsigned char _pad00[0x44];
-    long  PointsPerFishingLevel;                        // +0x44
-    float SlowFishingSpeed;                             // +0x48
-    float NormalFishingSpeed;                           // +0x4C
-    float FastFishingSpeed;                             // +0x50
-    float FastestFishingSpeed;                          // +0x54
-    unsigned char _pad58[0x64 - 0x58];
-    float BaseWaitPeriodSeconds;                        // +0x64
-    float MaxRandomWaitPeriodSeconds;                   // +0x68
-    float HookWindowSeconds;                            // +0x6C
-    long  BaseHookPresses;                              // +0x70
-    long  MaxRandomHookPresses;                         // +0x74
-};
-class CSubtitleRenderer {
-public:
-    unsigned char _pad00[0x78];
-    unsigned char Button1Alpha;                         // +0x78
-    unsigned char _pad79[0xe5 - 0x79];
-    bool DisplayingText;                                // +0xE5
-    bool IsDisplayingText() const { return DisplayingText; }
-    void SetButton1OverrideText(const CCharString& text);   // 0x0048F7C0
-    void SetButton2OverrideText(const CCharString& text);   // 0x0048F881
-};
-class CDrawQuestInfo {
-public:
-    void DisplayMiniGameInfo(long show, long type, long value);   // 0x00654593
-};
-template <class T> class CTBaseSingletonNoDefaultAlloc {
-    static CCountedPointer<T> PClass;                   // 0x013B8790
-public:
-    static T& __fastcall Get() { return *PClass; }
-};
-class CPlayerGui : public CTBaseSingletonNoDefaultAlloc<CPlayerGui> {
-public:
-    unsigned char _pad00[0x18];
-    CSubtitleRenderer SubtitleRenderer;                 // +0x18
-    unsigned char _pad[0x1c8 - 0x18 - sizeof(CSubtitleRenderer)];
-    CDrawQuestInfo* PQuestInfo;                         // +0x1C8
-    CSubtitleRenderer& GetSubtitleRenderer() { return SubtitleRenderer; }
-};
-
-enum EFishingStage { };
-
-class CTCFishing : public CTCBase {
-public:
-    CIntelligentPointer<CThing> PFish;                  // +0x0C
-    EFishingStage Stage;                                // +0x14
-    bool  StageInitialised;                             // +0x18
-    long  FrameStageFinishes;                           // +0x1C
-    long  HookPresses;                                  // +0x20
-    bool  PressedThisFrame;                             // +0x24
-    long  LastFramePressed;                             // +0x28
-    float Distance;                                     // +0x2C
-    float MaxDistance;                                  // +0x30
-    float Strain;                                       // +0x34
-    long  FrameReelFinishes;                            // +0x38
-    bool  Pulling;                                      // +0x3C
-    long  Score;                                        // +0x40
-    CCharString Text;                                   // +0x44
-    long  TextTimer;                                    // +0x48
-    bool  InstructionsShown;                            // +0x4C
-    long  FrameStarted;                                 // +0x50
-    unsigned long ReelingInSoundID;                     // +0x54
-    unsigned long FishEscapingSoundID;                  // +0x58
-    long  CurrentFishWeight;                            // +0x5C
-    const CFishingDef* PDef;                            // +0x60 CDefPointer<const CFishingDef>::Object
-    const CFishingRodDef* GetPFishingRodDef() const;    // 0x007B0880
-    virtual void FrameUpdate();
-protected:
-    void FinishFishing(bool caught);                    // 0x007B0950
-    void SetStage(EFishingStage stage) { if (Stage != stage) { Stage = stage; StageInitialised = false; } }   // Ego_r 0x007B1BE0, inline
-};
+FABLE_STATIC_ASSERT_AT(88, sizeof(CFishingRodDef) == 0x3c);
 
 void CTCFishing::FrameUpdate()
 {
     CSubtitleRenderer& subtitles = CPlayerGui::Get().GetSubtitleRenderer();
-    if (!Stage)
+    if (Stage == STAGE_NONE)
         return;
     CThingPlayerCreature* hero = GetPlayerManager().GetMainPlayer().GetPPlayerCharacter();
     switch (Stage) {
-    case 1:
+    case STAGE_INSTRUCTIONS:
         if (!StageInitialised) {
             if (!InstructionsShown) {
                 CTCHero* heroTC;
-                if (ParentThing->GetTC(TCI_HERO, &heroTC))
-                    heroTC->GiveTutorialForCategory((ETutorialCategory)0x24, false);
+                if (GetParentThing().GetTC(TCI_HERO, &heroTC))
+                    heroTC->GiveTutorialForCategory(TUTORIAL_CATEGORY_FISHING_GAME, false);
                 InstructionsShown = true;
             }
             StageInitialised = true;
         } else if (!subtitles.IsDisplayingText())
-            SetStage((EFishingStage)2);
+            SetStage(STAGE_START);
         break;
-    case 2:
+    case STAGE_START:
         if (!StageInitialised) {
-            const CFishingDef* def = PDef;
+            const CFishingDef* def = PDef.Get();
             float seconds = def->BaseWaitPeriodSeconds + GFRandom((unsigned long)def->MaxRandomWaitPeriodSeconds, GetWorld().GetWorldSeed())
                 - def->HookWindowSeconds * 0.5f;
             long fps = CMainGameComponent::GetConstantFPS();
@@ -252,36 +138,36 @@ void CTCFishing::FrameUpdate()
             StageInitialised = true;
             Strain = 0.0f;
             CPlayerGui::Get().GetSubtitleRenderer().SetButton2OverrideText("TEXT_GUI_FISHING_STOP");
-            CPlayerGui::Get().PQuestInfo->DisplayMiniGameInfo(1, 1, 0);
+            CPlayerGui::Get().GetQuestInfo().DisplayMiniGameInfo(true, MINIGAME_FISHING, 0);
         } else if (FrameStageFinishes <= CWorld::GetFrame())
-            SetStage((EFishingStage)3);
+            SetStage(STAGE_HOOK);
         break;
-    case 3:
+    case STAGE_HOOK:
         if (!StageInitialised) {
-            const CFishingDef* def = PDef;
+            const CFishingDef* def = PDef.Get();
             HookPresses = GFRandom(def->MaxRandomHookPresses, GetWorld().GetWorldSeed()) + def->BaseHookPresses;
             float hookWindow = PDef->HookWindowSeconds;
             long fps = CMainGameComponent::GetConstantFPS();
             FrameStageFinishes = (long)(CWorld::GetFrame() + fps * hookWindow);
-            GPInputManager->PJoysticks[ParentThing->GetJoystickDeviceNumber()]->AddRumble(4,
+            GPInputManager->GetJoystick(GetParentThing().GetJoystickDeviceNumber()).AddRumble(4,
                 CJoystick::CInitRumble(0.35f, 0.75f, 0.0f, hookWindow, false), false);
             StageInitialised = true;
             CPlayerGui::Get().GetSubtitleRenderer().SetButton1OverrideText("TEXT_GUI_FISHING_PRESS");
-            CPlayerGui::Get().GetSubtitleRenderer().Button1Alpha = 0xff;
+            CPlayerGui::Get().GetSubtitleRenderer().SetButton1Alpha(0xff);
             CTCSoundPlayer* sound;
-                if (hero->GetTC(TCI_SOUND_PLAYER, &sound))
-                    sound->PlayAttachedCriteria("FISHING_FISH_HOOKED", false, false, false, -1);
+            if (hero->GetTC(TCI_SOUND_PLAYER, &sound))
+                sound->PlayAttachedCriteria("FISHING_FISH_HOOKED", false, false, false, -1);
         } else if (CWorld::GetFrame() >= FrameStageFinishes || HookPresses == 0) {
             if (HookPresses == 0) {
                 FrameStarted = CWorld::GetFrame();
-                SetStage((EFishingStage)4);
+                SetStage(STAGE_REEL);
             } else {
-                SetStage((EFishingStage)2);
-                CPlayerGui::Get().GetSubtitleRenderer().Button1Alpha = 0x80;
+                SetStage(STAGE_START);
+                CPlayerGui::Get().GetSubtitleRenderer().SetButton1Alpha(0x80);
             }
         }
         break;
-    case 4:
+    case STAGE_REEL:
         if (!StageInitialised) {
             unsigned long* seed = GetWorld().GetWorldSeed();
             *seed = *seed * 0x24a1 + 0x24df;
@@ -295,7 +181,7 @@ void CTCFishing::FrameUpdate()
         } else {
             const CTCFish* fish = 0;
             PFish.Get()->PeekTC(TCI_FISH, &fish);
-            CDefPointer<const CFishDef> fishDef = fish->PDef;
+            CDefPointer<const CFishDef> fishDef = fish->GetPDef();
             const CFishingRodDef* rod = GetPFishingRodDef();
             if (CWorld::GetFrame() > FrameReelFinishes) {
                 Pulling = !Pulling;
@@ -307,7 +193,7 @@ void CTCFishing::FrameUpdate()
                         FishEscapingSoundID = sound->PlayAttachedCriteria("FISHING_FISH_ESCAPING", false, false, false, -1);
                     unsigned long reelingInSoundID = ReelingInSoundID;
                     if (reelingInSoundID && hero->HasTC(TCI_SOUND_PLAYER)) {
-                        ((CTCSoundPlayer*)&hero->GetTC(TCI_SOUND_PLAYER))->StopAttachedSound(reelingInSoundID);
+                        static_cast<CTCSoundPlayer&>(hero->GetTC(TCI_SOUND_PLAYER)).StopAttachedSound(reelingInSoundID);
                         ReelingInSoundID = 0;
                     }
                 } else {
@@ -315,7 +201,7 @@ void CTCFishing::FrameUpdate()
                     FrameReelFinishes += CMainGameComponent::GetConstantFPS() * seconds;
                     unsigned long fishEscapingSoundID = FishEscapingSoundID;
                     if (fishEscapingSoundID && hero->HasTC(TCI_SOUND_PLAYER)) {
-                        ((CTCSoundPlayer*)&hero->GetTC(TCI_SOUND_PLAYER))->StopAttachedSound(fishEscapingSoundID);
+                        static_cast<CTCSoundPlayer&>(hero->GetTC(TCI_SOUND_PLAYER)).StopAttachedSound(fishEscapingSoundID);
                         FishEscapingSoundID = 0;
                     }
                 }
@@ -326,12 +212,12 @@ void CTCFishing::FrameUpdate()
                     ReelingInSoundID = sound->PlayAttachedCriteria("FISHING_REEL_IN", false, false, false, -1);
             } else {
                 if (Pulling) {
-                    CPlayerGui::Get().GetSubtitleRenderer().Button1Alpha = 0x80;
-                    Distance += fish->Speed / CMainGameComponent::GetConstantFPS();
-                    GPInputManager->PJoysticks[ParentThing->GetJoystickDeviceNumber()]->AddRumble(4,
+                    CPlayerGui::Get().GetSubtitleRenderer().SetButton1Alpha(0x80);
+                    Distance += fish->GetSpeed() / CMainGameComponent::GetConstantFPS();
+                    GPInputManager->GetJoystick(GetParentThing().GetJoystickDeviceNumber()).AddRumble(4,
                         CJoystick::CInitRumble(0.75f, 0.25f, 0.1f, 0.1f, false), false);
                 } else {
-                    CPlayerGui::Get().GetSubtitleRenderer().Button1Alpha = 0xff;
+                    CPlayerGui::Get().GetSubtitleRenderer().SetButton1Alpha(0xff);
                     if (Strain > 0.0f) {
                         float reduction = 0.0f;
                         if (rod)
@@ -344,7 +230,7 @@ void CTCFishing::FrameUpdate()
                 if (CWorld::GetFrame() - LastFramePressed > 10) {
                     unsigned long reelingInSoundID = ReelingInSoundID;
                     if (reelingInSoundID && hero->HasTC(TCI_SOUND_PLAYER)) {
-                        ((CTCSoundPlayer*)&hero->GetTC(TCI_SOUND_PLAYER))->StopAttachedSound(reelingInSoundID);
+                        static_cast<CTCSoundPlayer&>(hero->GetTC(TCI_SOUND_PLAYER)).StopAttachedSound(reelingInSoundID);
                         ReelingInSoundID = 0;
                     }
                 }
@@ -361,8 +247,8 @@ void CTCFishing::FrameUpdate()
                 hero->GetTC(TCI_REGION_DISPLAY, &region);
                 region->SetCurrentAreaName(bank.GetTextBySymbol("TEXT_GUI_FISHING_GOT_AWAY"), -1.0f, false, false, true);
                 CTCSoundPlayer* sound;
-                    if (hero->GetTC(TCI_SOUND_PLAYER, &sound))
-                        sound->PlayAttachedCriteria("FISHING_FISH_ESCAPED", false, false, false, -1);
+                if (hero->GetTC(TCI_SOUND_PLAYER, &sound))
+                    sound->PlayAttachedCriteria("FISHING_FISH_ESCAPED", false, false, false, -1);
                 FinishFishing(false);
             } else if (Strain >= maxStrain) {
                 const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
@@ -370,8 +256,8 @@ void CTCFishing::FrameUpdate()
                 hero->GetTC(TCI_REGION_DISPLAY, &region);
                 region->SetCurrentAreaName(bank.GetTextBySymbol("TEXT_GUI_FISHING_STRAIN_HIGH"), -1.0f, false, false, true);
                 CTCSoundPlayer* sound;
-                    if (hero->GetTC(TCI_SOUND_PLAYER, &sound))
-                        sound->PlayAttachedCriteria("FISHING_LINE_SNAPPED", false, false, false, -1);
+                if (hero->GetTC(TCI_SOUND_PLAYER, &sound))
+                    sound->PlayAttachedCriteria("FISHING_LINE_SNAPPED", false, false, false, -1);
                 FinishFishing(false);
             } else if (Distance <= 0.0f) {
                 long fps = CMainGameComponent::GetConstantFPS();
@@ -387,11 +273,11 @@ void CTCFishing::FrameUpdate()
                 else
                     Score += 1;
                 CTCHeroExperience* experience;
-                if (ParentThing->GetTC(TCI_HERO_EXPERIENCE, &experience) && Score >= PDef->PointsPerFishingLevel) {
-                    ++experience->FishingLevel;
+                if (GetParentThing().GetTC(TCI_HERO_EXPERIENCE, &experience) && Score >= PDef->PointsPerFishingLevel) {
+                    experience->SetFishingLevel(experience->GetFishingLevel() + 1);
                     Score -= PDef->PointsPerFishingLevel;
                 }
-                SetStage((EFishingStage)5);
+                SetStage(STAGE_FINISH);
             } else {
                 CTCRegionDisplay* region;
                 if (hero->GetTC(TCI_REGION_DISPLAY, &region) && region && TextTimer == 0) {
@@ -414,10 +300,10 @@ void CTCFishing::FrameUpdate()
             }
         }
         break;
-    case 5: {
+    case STAGE_FINISH: {
         CTCSoundPlayer* sound;
-            if (hero->GetTC(TCI_SOUND_PLAYER, &sound))
-                sound->PlayAttachedCriteria("FISHING_FISH_CAUGHT", false, false, false, -1);
+        if (hero->GetTC(TCI_SOUND_PLAYER, &sound))
+            sound->PlayAttachedCriteria("FISHING_FISH_CAUGHT", false, false, false, -1);
         CTCRegionDisplay* region = 0;
         hero->GetTC(TCI_REGION_DISPLAY, &region);
         const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();

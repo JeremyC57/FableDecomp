@@ -1,0 +1,4 @@
+# leaf ?DeleteData@?$CCountedPointer@VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+EQ	EQ	00656e6f	a,b,c	pickany	31	31	y	y	??_GCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z

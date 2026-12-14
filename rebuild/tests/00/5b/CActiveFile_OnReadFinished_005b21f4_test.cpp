@@ -1,22 +1,75 @@
-#include <stdlib.h>
+#define FABLE_TEST_LINK_SUBJECT
+#include <assert.h>
 #include <stdio.h>
-
-struct CActiveFile {
-    void* buf;
+#include <stdlib.h>
+#include <new>
+namespace NUISystem { class CComponent;class CList; }
+namespace std {
+template<class T> class allocator {};
+template<class K,class V>struct pair {K first;V second;};
+template<class T>struct less {};
+template<class T>struct _Select1st {};
+template<class K,class V,class Selector,class Compare,class Alloc>class _Rb_tree {
+public:
+    void* header;
+    unsigned count;
+    Compare comparator;
+    void clear();
+    ~_Rb_tree();
 };
-
-static int g_pre = 0;
-extern "C" void __fastcall CActiveFile_PreRead(CActiveFile* self) { g_pre++; }
-
-void __fastcall OnReadFinished(CActiveFile* self);
-
+}
+typedef NUISystem::CComponent* Key;
+typedef std::pair<Key const,NUISystem::CComponent* > TradeEntry;
+typedef std::_Rb_tree<Key,TradeEntry,std::_Select1st<TradeEntry>,
+                       std::less<Key>,std::allocator<TradeEntry> > Tree;
+struct Node {unsigned colour;Node* parent;Node* left;Node* right;unsigned data[3];};
+#ifndef TEST_GROUP
+static Tree* expected;
+static unsigned calls;
+namespace std {
+template<> inline void Tree::clear() {
+    assert(this==expected);
+    ++calls;
+    count=0;
+}
+}
+#else
+static Node* make(Node* parent,unsigned n) {
+    if(!n) return 0;
+    Node* node=(Node*)malloc(sizeof(Node));
+    assert(node);
+    node->parent=parent;
+    node->left=make(node,(n-1)/2);
+    node->right=make(node,n/2);
+    return node;
+}
+#endif
 int main() {
-    CActiveFile a;
-    a.buf = malloc(64);
-    OnReadFinished(&a);
-    CActiveFile b;
-    b.buf = 0;
-    OnReadFinished(&b);
-    if (g_pre == 2) printf("OK_005b21f4\n");
-    return 0;
+    assert(sizeof(Tree)==12);
+    for(unsigned i=0;i<8192;++i) {
+        unsigned storage[5]={987,0,0,0,654};
+        Tree* tree=new(storage+1) Tree;
+        tree->count=i%32;
+        Node* header=(Node*)malloc(sizeof(Node));
+        assert(header);
+        tree->header=header;
+#ifdef TEST_GROUP
+        header->parent=make(header,tree->count);
+        header->left=header->right=header;
+#else
+        Tree dummy;
+        expected=&dummy;
+        dummy.header=0;dummy.count=0;
+        dummy.clear();
+        calls=0;expected=tree;
+        if(i&1) {free(header);tree->header=0;}
+#endif
+        tree->~Tree();
+        assert(storage[0]==987 && storage[2]==0 && storage[4]==654);
+#ifndef TEST_GROUP
+        assert(calls==1);
+        expected=&dummy;
+#endif
+    }
+    puts("005b21f4_TEST PASS 8192");
 }
