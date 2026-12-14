@@ -1,0 +1,5 @@
+trial	spelling	grade	note
+i1	SSE intrinsics through diag_ptr: _mm_load_ps center and diagonals, _mm_add_ps / _mm_sub_ps, first pair _mm_min_ps(p,m) / _mm_max_ps(p,m), then min/max accumulate p then m for diagonals 1..3, _mm_store_ps both results (xmmintrin.h, VC7.1 RTM 3077, row flags)	DIFFER(2745v2735) PASS	same size as Codex best intr / cpp forms (OBB_SHAPES.tsv)
+i2	i1 on the diag array directly (no pointer variable)	DIFFER(2745v2735) PASS	the pointer variable makes no difference: no frame reload of diag_ptr either way
+i3	i1 with lo = p; hi = p; then min/max with m	SRC_FAIL	redeclaration in the draft (lo / hi declared twice); not retried
+i4	i1 with __m128 dereference loads / stores in place of _mm_load_ps / _mm_store_ps	DIFFER(2739v2735) PASS	closest; kernel: VC7.1 holds center in xmm0, interleaves each copy with its add / sub (movaps xmm1,xmm0; addps; movaps xmm3,xmm0; subps), addresses diagonals through eax / ecx / edx, keeps min in xmm2; retail holds center in xmm2, emits both copies before both ops (movaps xmm4,xmm2; movaps xmm5,xmm2; addps xmm4,xmm3; subps xmm5,xmm3), min in xmm0 / max in xmm1, one pointer eax reloaded from [esp+24h] (0x00ADE334)

@@ -1,0 +1,854 @@
+   0:	55                   	push   ebp
+   1:	8b ec                	mov    ebp,esp
+   3:	83 e4 f0             	and    esp,0xfffffff0
+   6:	81 ec e4 00 00 00    	sub    esp,0xe4
+   c:	a0 00 00 00 00       	mov    al,ds:0x0
+			d: dir32	?GEnableSIMD@@3_NA
+  11:	84 c0                	test   al,al
+  13:	53                   	push   ebx
+  14:	56                   	push   esi
+  15:	57                   	push   edi
+  16:	8b f1                	mov    esi,ecx
+  18:	0f 84 76 03 00 00    	je     394 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x394>
+  1e:	8b 45 08             	mov    eax,DWORD PTR [ebp+0x8]
+  21:	d9 40 0c             	fld    DWORD PTR [eax+0xc]
+  24:	c7 44 24 4c 00 00 00 	mov    DWORD PTR [esp+0x4c],0x0
+  2b:	00 
+  2c:	d8 00                	fadd   DWORD PTR [eax]
+  2e:	c7 84 24 bc 00 00 00 	mov    DWORD PTR [esp+0xbc],0x0
+  35:	00 00 00 00 
+  39:	d9 40 10             	fld    DWORD PTR [eax+0x10]
+  3c:	c7 84 24 cc 00 00 00 	mov    DWORD PTR [esp+0xcc],0x0
+  43:	00 00 00 00 
+  47:	d8 40 04             	fadd   DWORD PTR [eax+0x4]
+  4a:	c7 84 24 dc 00 00 00 	mov    DWORD PTR [esp+0xdc],0x0
+  51:	00 00 00 00 
+  55:	c7 84 24 ec 00 00 00 	mov    DWORD PTR [esp+0xec],0x0
+  5c:	00 00 00 00 
+  60:	d9 5c 24 14          	fstp   DWORD PTR [esp+0x14]
+  64:	d9 40 14             	fld    DWORD PTR [eax+0x14]
+  67:	d8 40 08             	fadd   DWORD PTR [eax+0x8]
+  6a:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+  6e:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			70: dir32	__real@3f000000
+  74:	d9 44 24 14          	fld    DWORD PTR [esp+0x14]
+  78:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			7a: dir32	__real@3f000000
+  7e:	d9 44 24 18          	fld    DWORD PTR [esp+0x18]
+  82:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			84: dir32	__real@3f000000
+  88:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+  8c:	8b 4c 24 18          	mov    ecx,DWORD PTR [esp+0x18]
+  90:	d9 c9                	fxch   st(1)
+  92:	89 4c 24 48          	mov    DWORD PTR [esp+0x48],ecx
+  96:	d9 5c 24 40          	fstp   DWORD PTR [esp+0x40]
+  9a:	d9 5c 24 44          	fstp   DWORD PTR [esp+0x44]
+  9e:	d9 40 0c             	fld    DWORD PTR [eax+0xc]
+  a1:	d8 20                	fsub   DWORD PTR [eax]
+  a3:	d9 40 10             	fld    DWORD PTR [eax+0x10]
+  a6:	d8 60 04             	fsub   DWORD PTR [eax+0x4]
+  a9:	d9 5c 24 14          	fstp   DWORD PTR [esp+0x14]
+  ad:	d9 40 14             	fld    DWORD PTR [eax+0x14]
+  b0:	d8 60 08             	fsub   DWORD PTR [eax+0x8]
+  b3:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+  b7:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			b9: dir32	__real@3f000000
+  bd:	d9 5c 24 34          	fstp   DWORD PTR [esp+0x34]
+  c1:	8b 54 24 34          	mov    edx,DWORD PTR [esp+0x34]
+  c5:	d9 44 24 14          	fld    DWORD PTR [esp+0x14]
+  c9:	8b c2                	mov    eax,edx
+  cb:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			cd: dir32	__real@3f000000
+  d1:	89 94 24 b0 00 00 00 	mov    DWORD PTR [esp+0xb0],edx
+  d8:	d9 44 24 18          	fld    DWORD PTR [esp+0x18]
+  dc:	89 84 24 c0 00 00 00 	mov    DWORD PTR [esp+0xc0],eax
+  e3:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			e5: dir32	__real@3f000000
+  e9:	8b 45 0c             	mov    eax,DWORD PTR [ebp+0xc]
+  ec:	8b 08                	mov    ecx,DWORD PTR [eax]
+  ee:	8b 50 0c             	mov    edx,DWORD PTR [eax+0xc]
+  f1:	d9 c1                	fld    st(1)
+  f3:	89 4c 24 70          	mov    DWORD PTR [esp+0x70],ecx
+  f7:	d9 9c 24 b4 00 00 00 	fstp   DWORD PTR [esp+0xb4]
+  fe:	8b 48 18             	mov    ecx,DWORD PTR [eax+0x18]
+ 101:	89 54 24 74          	mov    DWORD PTR [esp+0x74],edx
+ 105:	d9 94 24 b8 00 00 00 	fst    DWORD PTR [esp+0xb8]
+ 10c:	8b 50 24             	mov    edx,DWORD PTR [eax+0x24]
+ 10f:	d9 c1                	fld    st(1)
+ 111:	89 4c 24 78          	mov    DWORD PTR [esp+0x78],ecx
+ 115:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+ 118:	d9 e0                	fchs
+ 11a:	d9 94 24 c4 00 00 00 	fst    DWORD PTR [esp+0xc4]
+ 121:	89 54 24 7c          	mov    DWORD PTR [esp+0x7c],edx
+ 125:	8b 50 10             	mov    edx,DWORD PTR [eax+0x10]
+ 128:	d9 c1                	fld    st(1)
+ 12a:	d9 9c 24 c8 00 00 00 	fstp   DWORD PTR [esp+0xc8]
+ 131:	89 8c 24 80 00 00 00 	mov    DWORD PTR [esp+0x80],ecx
+ 138:	d9 44 24 34          	fld    DWORD PTR [esp+0x34]
+ 13c:	8b 48 1c             	mov    ecx,DWORD PTR [eax+0x1c]
+ 13f:	d9 e0                	fchs
+ 141:	89 94 24 84 00 00 00 	mov    DWORD PTR [esp+0x84],edx
+ 148:	8b 50 28             	mov    edx,DWORD PTR [eax+0x28]
+ 14b:	d9 94 24 d0 00 00 00 	fst    DWORD PTR [esp+0xd0]
+ 152:	d9 cb                	fxch   st(3)
+ 154:	89 8c 24 88 00 00 00 	mov    DWORD PTR [esp+0x88],ecx
+ 15b:	8b 48 08             	mov    ecx,DWORD PTR [eax+0x8]
+ 15e:	d9 9c 24 d4 00 00 00 	fstp   DWORD PTR [esp+0xd4]
+ 165:	d9 c1                	fld    st(1)
+ 167:	89 94 24 8c 00 00 00 	mov    DWORD PTR [esp+0x8c],edx
+ 16e:	d9 9c 24 d8 00 00 00 	fstp   DWORD PTR [esp+0xd8]
+ 175:	d9 ca                	fxch   st(2)
+ 177:	d9 9c 24 e0 00 00 00 	fstp   DWORD PTR [esp+0xe0]
+ 17e:	d9 c9                	fxch   st(1)
+ 180:	d9 9c 24 e4 00 00 00 	fstp   DWORD PTR [esp+0xe4]
+ 187:	d9 9c 24 e8 00 00 00 	fstp   DWORD PTR [esp+0xe8]
+ 18e:	8b 50 14             	mov    edx,DWORD PTR [eax+0x14]
+ 191:	89 8c 24 90 00 00 00 	mov    DWORD PTR [esp+0x90],ecx
+ 198:	8b 48 20             	mov    ecx,DWORD PTR [eax+0x20]
+ 19b:	89 94 24 94 00 00 00 	mov    DWORD PTR [esp+0x94],edx
+ 1a2:	8b 50 2c             	mov    edx,DWORD PTR [eax+0x2c]
+ 1a5:	8b 44 24 40          	mov    eax,DWORD PTR [esp+0x40]
+ 1a9:	89 44 24 10          	mov    DWORD PTR [esp+0x10],eax
+ 1ad:	d9 44 24 10          	fld    DWORD PTR [esp+0x10]
+ 1b1:	d8 4c 24 70          	fmul   DWORD PTR [esp+0x70]
+ 1b5:	89 94 24 9c 00 00 00 	mov    DWORD PTR [esp+0x9c],edx
+ 1bc:	8b 54 24 48          	mov    edx,DWORD PTR [esp+0x48]
+ 1c0:	d9 44 24 78          	fld    DWORD PTR [esp+0x78]
+ 1c4:	89 54 24 18          	mov    DWORD PTR [esp+0x18],edx
+ 1c8:	d8 4c 24 18          	fmul   DWORD PTR [esp+0x18]
+ 1cc:	89 8c 24 98 00 00 00 	mov    DWORD PTR [esp+0x98],ecx
+ 1d3:	8b 4c 24 44          	mov    ecx,DWORD PTR [esp+0x44]
+ 1d7:	de c1                	faddp  st(1),st
+ 1d9:	89 4c 24 14          	mov    DWORD PTR [esp+0x14],ecx
+ 1dd:	d9 44 24 74          	fld    DWORD PTR [esp+0x74]
+ 1e1:	8b 44 24 4c          	mov    eax,DWORD PTR [esp+0x4c]
+ 1e5:	d8 4c 24 14          	fmul   DWORD PTR [esp+0x14]
+ 1e9:	6a 00                	push   0x0
+ 1eb:	6a 04                	push   0x4
+ 1ed:	8d 8c 24 b8 00 00 00 	lea    ecx,[esp+0xb8]
+ 1f4:	de c1                	faddp  st(1),st
+ 1f6:	51                   	push   ecx
+ 1f7:	8b d1                	mov    edx,ecx
+ 1f9:	52                   	push   edx
+ 1fa:	d8 84 24 8c 00 00 00 	fadd   DWORD PTR [esp+0x8c]
+ 201:	8d 8c 24 80 00 00 00 	lea    ecx,[esp+0x80]
+ 208:	c7 84 24 b0 00 00 00 	mov    DWORD PTR [esp+0xb0],0x0
+ 20f:	00 00 00 00 
+ 213:	c7 84 24 b4 00 00 00 	mov    DWORD PTR [esp+0xb4],0x0
+ 21a:	00 00 00 00 
+ 21e:	d9 5c 24 50          	fstp   DWORD PTR [esp+0x50]
+ 222:	c7 84 24 b8 00 00 00 	mov    DWORD PTR [esp+0xb8],0x0
+ 229:	00 00 00 00 
+ 22d:	d9 84 24 98 00 00 00 	fld    DWORD PTR [esp+0x98]
+ 234:	c7 84 24 bc 00 00 00 	mov    DWORD PTR [esp+0xbc],0x3f800000
+ 23b:	00 00 80 3f 
+ 23f:	d8 4c 24 28          	fmul   DWORD PTR [esp+0x28]
+ 243:	89 44 24 2c          	mov    DWORD PTR [esp+0x2c],eax
+ 247:	d9 84 24 94 00 00 00 	fld    DWORD PTR [esp+0x94]
+ 24e:	c7 44 24 5c 00 00 80 	mov    DWORD PTR [esp+0x5c],0x3f800000
+ 255:	3f 
+ 256:	d8 4c 24 24          	fmul   DWORD PTR [esp+0x24]
+ 25a:	de c1                	faddp  st(1),st
+ 25c:	d9 84 24 90 00 00 00 	fld    DWORD PTR [esp+0x90]
+ 263:	d8 4c 24 20          	fmul   DWORD PTR [esp+0x20]
+ 267:	de c1                	faddp  st(1),st
+ 269:	d8 84 24 9c 00 00 00 	fadd   DWORD PTR [esp+0x9c]
+ 270:	d9 5c 24 54          	fstp   DWORD PTR [esp+0x54]
+ 274:	d9 84 24 a8 00 00 00 	fld    DWORD PTR [esp+0xa8]
+ 27b:	d8 4c 24 28          	fmul   DWORD PTR [esp+0x28]
+ 27f:	d9 84 24 a4 00 00 00 	fld    DWORD PTR [esp+0xa4]
+ 286:	d8 4c 24 24          	fmul   DWORD PTR [esp+0x24]
+ 28a:	de c1                	faddp  st(1),st
+ 28c:	d9 84 24 a0 00 00 00 	fld    DWORD PTR [esp+0xa0]
+ 293:	d8 4c 24 20          	fmul   DWORD PTR [esp+0x20]
+ 297:	de c1                	faddp  st(1),st
+ 299:	d8 84 24 ac 00 00 00 	fadd   DWORD PTR [esp+0xac]
+ 2a0:	d9 5c 24 58          	fstp   DWORD PTR [esp+0x58]
+ 2a4:	e8 00 00 00 00       	call   2a9 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x2a9>
+			2a5: DISP32	?AlignedTransformTransposedAssumeW@CMatrix4x4@@QBEXPBVC4DVector@@PAV2@KM@Z
+ 2a9:	0f 28 44 24 40       	movaps xmm0,XMMWORD PTR [esp+0x40]
+ 2ae:	8d 84 24 b0 00 00 00 	lea    eax,[esp+0xb0]
+ 2b5:	0f 28 10             	movaps xmm2,XMMWORD PTR [eax]
+ 2b8:	0f 28 c8             	movaps xmm1,xmm0
+ 2bb:	0f 58 ca             	addps  xmm1,xmm2
+ 2be:	0f 28 d8             	movaps xmm3,xmm0
+ 2c1:	0f 5c da             	subps  xmm3,xmm2
+ 2c4:	0f 28 d1             	movaps xmm2,xmm1
+ 2c7:	0f 5d d3             	minps  xmm2,xmm3
+ 2ca:	0f 5f cb             	maxps  xmm1,xmm3
+ 2cd:	8d 8c 24 c0 00 00 00 	lea    ecx,[esp+0xc0]
+ 2d4:	0f 28 29             	movaps xmm5,XMMWORD PTR [ecx]
+ 2d7:	0f 28 d8             	movaps xmm3,xmm0
+ 2da:	0f 58 dd             	addps  xmm3,xmm5
+ 2dd:	0f 28 e0             	movaps xmm4,xmm0
+ 2e0:	0f 5c e5             	subps  xmm4,xmm5
+ 2e3:	0f 5d d3             	minps  xmm2,xmm3
+ 2e6:	0f 5f cb             	maxps  xmm1,xmm3
+ 2e9:	8d 94 24 d0 00 00 00 	lea    edx,[esp+0xd0]
+ 2f0:	0f 28 2a             	movaps xmm5,XMMWORD PTR [edx]
+ 2f3:	0f 5d d4             	minps  xmm2,xmm4
+ 2f6:	0f 5f cc             	maxps  xmm1,xmm4
+ 2f9:	0f 28 d8             	movaps xmm3,xmm0
+ 2fc:	0f 58 dd             	addps  xmm3,xmm5
+ 2ff:	0f 5d d3             	minps  xmm2,xmm3
+ 302:	0f 5f cb             	maxps  xmm1,xmm3
+ 305:	0f 28 e0             	movaps xmm4,xmm0
+ 308:	0f 5c e5             	subps  xmm4,xmm5
+ 30b:	0f 5d d4             	minps  xmm2,xmm4
+ 30e:	0f 5f cc             	maxps  xmm1,xmm4
+ 311:	8d 84 24 e0 00 00 00 	lea    eax,[esp+0xe0]
+ 318:	0f 28 20             	movaps xmm4,XMMWORD PTR [eax]
+ 31b:	0f 28 d8             	movaps xmm3,xmm0
+ 31e:	0f 58 dc             	addps  xmm3,xmm4
+ 321:	0f 5c c4             	subps  xmm0,xmm4
+ 324:	0f 5d d3             	minps  xmm2,xmm3
+ 327:	0f 5d d0             	minps  xmm2,xmm0
+ 32a:	0f 29 54 24 10       	movaps XMMWORD PTR [esp+0x10],xmm2
+ 32f:	8b 4c 24 10          	mov    ecx,DWORD PTR [esp+0x10]
+ 333:	8b 54 24 14          	mov    edx,DWORD PTR [esp+0x14]
+ 337:	8b 44 24 18          	mov    eax,DWORD PTR [esp+0x18]
+ 33b:	89 4c 24 34          	mov    DWORD PTR [esp+0x34],ecx
+ 33f:	89 54 24 38          	mov    DWORD PTR [esp+0x38],edx
+ 343:	8b 54 24 34          	mov    edx,DWORD PTR [esp+0x34]
+ 347:	8b ce                	mov    ecx,esi
+ 349:	89 44 24 3c          	mov    DWORD PTR [esp+0x3c],eax
+ 34d:	8b 44 24 38          	mov    eax,DWORD PTR [esp+0x38]
+ 351:	89 11                	mov    DWORD PTR [ecx],edx
+ 353:	8b 54 24 3c          	mov    edx,DWORD PTR [esp+0x3c]
+ 357:	0f 5f cb             	maxps  xmm1,xmm3
+ 35a:	89 41 04             	mov    DWORD PTR [ecx+0x4],eax
+ 35d:	0f 5f c8             	maxps  xmm1,xmm0
+ 360:	0f 29 4c 24 40       	movaps XMMWORD PTR [esp+0x40],xmm1
+ 365:	8b 44 24 40          	mov    eax,DWORD PTR [esp+0x40]
+ 369:	83 c6 0c             	add    esi,0xc
+ 36c:	89 51 08             	mov    DWORD PTR [ecx+0x8],edx
+ 36f:	8b 4c 24 44          	mov    ecx,DWORD PTR [esp+0x44]
+ 373:	8b 54 24 48          	mov    edx,DWORD PTR [esp+0x48]
+ 377:	89 06                	mov    DWORD PTR [esi],eax
+ 379:	89 4e 04             	mov    DWORD PTR [esi+0x4],ecx
+ 37c:	89 44 24 34          	mov    DWORD PTR [esp+0x34],eax
+ 380:	89 4c 24 38          	mov    DWORD PTR [esp+0x38],ecx
+ 384:	89 54 24 3c          	mov    DWORD PTR [esp+0x3c],edx
+ 388:	89 56 08             	mov    DWORD PTR [esi+0x8],edx
+ 38b:	5f                   	pop    edi
+ 38c:	5e                   	pop    esi
+ 38d:	5b                   	pop    ebx
+ 38e:	8b e5                	mov    esp,ebp
+ 390:	5d                   	pop    ebp
+ 391:	c2 08 00             	ret    0x8
+ 394:	8b 4d 08             	mov    ecx,DWORD PTR [ebp+0x8]
+ 397:	d9 41 0c             	fld    DWORD PTR [ecx+0xc]
+ 39a:	d8 21                	fsub   DWORD PTR [ecx]
+ 39c:	d9 41 10             	fld    DWORD PTR [ecx+0x10]
+ 39f:	d8 61 04             	fsub   DWORD PTR [ecx+0x4]
+ 3a2:	d9 41 14             	fld    DWORD PTR [ecx+0x14]
+ 3a5:	d8 61 08             	fsub   DWORD PTR [ecx+0x8]
+ 3a8:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+ 3ac:	d9 c9                	fxch   st(1)
+ 3ae:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			3b0: dir32	__real@3f000000
+ 3b4:	d9 5c 24 34          	fstp   DWORD PTR [esp+0x34]
+ 3b8:	8b 44 24 34          	mov    eax,DWORD PTR [esp+0x34]
+ 3bc:	89 44 24 58          	mov    DWORD PTR [esp+0x58],eax
+ 3c0:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			3c2: dir32	__real@3f000000
+ 3c6:	8b 45 0c             	mov    eax,DWORD PTR [ebp+0xc]
+ 3c9:	d9 44 24 18          	fld    DWORD PTR [esp+0x18]
+ 3cd:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			3cf: dir32	__real@3f000000
+ 3d3:	d9 c1                	fld    st(1)
+ 3d5:	d9 e0                	fchs
+ 3d7:	d9 54 24 5c          	fst    DWORD PTR [esp+0x5c]
+ 3db:	d9 c1                	fld    st(1)
+ 3dd:	d9 5c 24 60          	fstp   DWORD PTR [esp+0x60]
+ 3e1:	d9 44 24 34          	fld    DWORD PTR [esp+0x34]
+ 3e5:	d9 e0                	fchs
+ 3e7:	d9 54 24 64          	fst    DWORD PTR [esp+0x64]
+ 3eb:	d9 c3                	fld    st(3)
+ 3ed:	d9 5c 24 68          	fstp   DWORD PTR [esp+0x68]
+ 3f1:	d9 c2                	fld    st(2)
+ 3f3:	d9 5c 24 6c          	fstp   DWORD PTR [esp+0x6c]
+ 3f7:	d9 5c 24 40          	fstp   DWORD PTR [esp+0x40]
+ 3fb:	d9 5c 24 44          	fstp   DWORD PTR [esp+0x44]
+ 3ff:	d9 54 24 48          	fst    DWORD PTR [esp+0x48]
+ 403:	d9 44 24 34          	fld    DWORD PTR [esp+0x34]
+ 407:	d9 c2                	fld    st(2)
+ 409:	d9 44 24 34          	fld    DWORD PTR [esp+0x34]
+ 40d:	d8 08                	fmul   DWORD PTR [eax]
+ 40f:	d9 c4                	fld    st(4)
+ 411:	d8 48 0c             	fmul   DWORD PTR [eax+0xc]
+ 414:	de c1                	faddp  st(1),st
+ 416:	d9 c3                	fld    st(3)
+ 418:	d8 48 18             	fmul   DWORD PTR [eax+0x18]
+ 41b:	de c1                	faddp  st(1),st
+ 41d:	d9 5c 24 34          	fstp   DWORD PTR [esp+0x34]
+ 421:	d9 cb                	fxch   st(3)
+ 423:	d8 48 10             	fmul   DWORD PTR [eax+0x10]
+ 426:	d9 c2                	fld    st(2)
+ 428:	d8 48 1c             	fmul   DWORD PTR [eax+0x1c]
+ 42b:	de c1                	faddp  st(1),st
+ 42d:	d9 c1                	fld    st(1)
+ 42f:	d8 48 04             	fmul   DWORD PTR [eax+0x4]
+ 432:	de c1                	faddp  st(1),st
+ 434:	d9 5c 24 38          	fstp   DWORD PTR [esp+0x38]
+ 438:	d9 ca                	fxch   st(2)
+ 43a:	d8 48 14             	fmul   DWORD PTR [eax+0x14]
+ 43d:	d9 c9                	fxch   st(1)
+ 43f:	d8 48 20             	fmul   DWORD PTR [eax+0x20]
+ 442:	de c1                	faddp  st(1),st
+ 444:	d9 c9                	fxch   st(1)
+ 446:	d8 48 08             	fmul   DWORD PTR [eax+0x8]
+ 449:	de c1                	faddp  st(1),st
+ 44b:	d9 5c 24 3c          	fstp   DWORD PTR [esp+0x3c]
+ 44f:	d9 44 24 58          	fld    DWORD PTR [esp+0x58]
+ 453:	d9 44 24 5c          	fld    DWORD PTR [esp+0x5c]
+ 457:	d9 44 24 58          	fld    DWORD PTR [esp+0x58]
+ 45b:	d8 08                	fmul   DWORD PTR [eax]
+ 45d:	d9 44 24 60          	fld    DWORD PTR [esp+0x60]
+ 461:	d8 48 18             	fmul   DWORD PTR [eax+0x18]
+ 464:	de c1                	faddp  st(1),st
+ 466:	d9 44 24 5c          	fld    DWORD PTR [esp+0x5c]
+ 46a:	d8 48 0c             	fmul   DWORD PTR [eax+0xc]
+ 46d:	de c1                	faddp  st(1),st
+ 46f:	d9 5c 24 58          	fstp   DWORD PTR [esp+0x58]
+ 473:	d9 44 24 60          	fld    DWORD PTR [esp+0x60]
+ 477:	d8 48 1c             	fmul   DWORD PTR [eax+0x1c]
+ 47a:	d9 c2                	fld    st(2)
+ 47c:	d8 48 04             	fmul   DWORD PTR [eax+0x4]
+ 47f:	de c1                	faddp  st(1),st
+ 481:	d9 44 24 5c          	fld    DWORD PTR [esp+0x5c]
+ 485:	d8 48 10             	fmul   DWORD PTR [eax+0x10]
+ 488:	de c1                	faddp  st(1),st
+ 48a:	d9 5c 24 5c          	fstp   DWORD PTR [esp+0x5c]
+ 48e:	d8 48 14             	fmul   DWORD PTR [eax+0x14]
+ 491:	d9 44 24 60          	fld    DWORD PTR [esp+0x60]
+ 495:	d8 48 20             	fmul   DWORD PTR [eax+0x20]
+ 498:	de c1                	faddp  st(1),st
+ 49a:	d9 c9                	fxch   st(1)
+ 49c:	d8 48 08             	fmul   DWORD PTR [eax+0x8]
+ 49f:	de c1                	faddp  st(1),st
+ 4a1:	d9 5c 24 60          	fstp   DWORD PTR [esp+0x60]
+ 4a5:	d9 44 24 64          	fld    DWORD PTR [esp+0x64]
+ 4a9:	d9 44 24 68          	fld    DWORD PTR [esp+0x68]
+ 4ad:	d9 44 24 64          	fld    DWORD PTR [esp+0x64]
+ 4b1:	d8 08                	fmul   DWORD PTR [eax]
+ 4b3:	d9 44 24 6c          	fld    DWORD PTR [esp+0x6c]
+ 4b7:	d8 48 18             	fmul   DWORD PTR [eax+0x18]
+ 4ba:	de c1                	faddp  st(1),st
+ 4bc:	d9 44 24 68          	fld    DWORD PTR [esp+0x68]
+ 4c0:	d8 48 0c             	fmul   DWORD PTR [eax+0xc]
+ 4c3:	de c1                	faddp  st(1),st
+ 4c5:	d9 5c 24 64          	fstp   DWORD PTR [esp+0x64]
+ 4c9:	d9 44 24 6c          	fld    DWORD PTR [esp+0x6c]
+ 4cd:	d8 48 1c             	fmul   DWORD PTR [eax+0x1c]
+ 4d0:	d9 c2                	fld    st(2)
+ 4d2:	d8 48 04             	fmul   DWORD PTR [eax+0x4]
+ 4d5:	de c1                	faddp  st(1),st
+ 4d7:	d9 44 24 68          	fld    DWORD PTR [esp+0x68]
+ 4db:	d8 48 10             	fmul   DWORD PTR [eax+0x10]
+ 4de:	de c1                	faddp  st(1),st
+ 4e0:	d9 5c 24 68          	fstp   DWORD PTR [esp+0x68]
+ 4e4:	d8 48 14             	fmul   DWORD PTR [eax+0x14]
+ 4e7:	d9 44 24 6c          	fld    DWORD PTR [esp+0x6c]
+ 4eb:	d8 48 20             	fmul   DWORD PTR [eax+0x20]
+ 4ee:	de c1                	faddp  st(1),st
+ 4f0:	d9 c9                	fxch   st(1)
+ 4f2:	d8 48 08             	fmul   DWORD PTR [eax+0x8]
+ 4f5:	de c1                	faddp  st(1),st
+ 4f7:	d9 5c 24 6c          	fstp   DWORD PTR [esp+0x6c]
+ 4fb:	d9 44 24 40          	fld    DWORD PTR [esp+0x40]
+ 4ff:	d9 44 24 44          	fld    DWORD PTR [esp+0x44]
+ 503:	d9 44 24 40          	fld    DWORD PTR [esp+0x40]
+ 507:	d8 08                	fmul   DWORD PTR [eax]
+ 509:	d9 44 24 48          	fld    DWORD PTR [esp+0x48]
+ 50d:	d8 48 18             	fmul   DWORD PTR [eax+0x18]
+ 510:	de c1                	faddp  st(1),st
+ 512:	d9 44 24 44          	fld    DWORD PTR [esp+0x44]
+ 516:	d8 48 0c             	fmul   DWORD PTR [eax+0xc]
+ 519:	de c1                	faddp  st(1),st
+ 51b:	d9 5c 24 40          	fstp   DWORD PTR [esp+0x40]
+ 51f:	d9 44 24 48          	fld    DWORD PTR [esp+0x48]
+ 523:	d8 48 1c             	fmul   DWORD PTR [eax+0x1c]
+ 526:	d9 c2                	fld    st(2)
+ 528:	d8 48 04             	fmul   DWORD PTR [eax+0x4]
+ 52b:	de c1                	faddp  st(1),st
+ 52d:	d9 44 24 44          	fld    DWORD PTR [esp+0x44]
+ 531:	d8 48 10             	fmul   DWORD PTR [eax+0x10]
+ 534:	de c1                	faddp  st(1),st
+ 536:	d9 5c 24 44          	fstp   DWORD PTR [esp+0x44]
+ 53a:	d8 48 14             	fmul   DWORD PTR [eax+0x14]
+ 53d:	d9 44 24 48          	fld    DWORD PTR [esp+0x48]
+ 541:	d8 48 20             	fmul   DWORD PTR [eax+0x20]
+ 544:	de c1                	faddp  st(1),st
+ 546:	d9 c9                	fxch   st(1)
+ 548:	d8 48 08             	fmul   DWORD PTR [eax+0x8]
+ 54b:	de c1                	faddp  st(1),st
+ 54d:	d9 5c 24 48          	fstp   DWORD PTR [esp+0x48]
+ 551:	d9 41 0c             	fld    DWORD PTR [ecx+0xc]
+ 554:	d8 01                	fadd   DWORD PTR [ecx]
+ 556:	d9 41 10             	fld    DWORD PTR [ecx+0x10]
+ 559:	d8 41 04             	fadd   DWORD PTR [ecx+0x4]
+ 55c:	d9 41 14             	fld    DWORD PTR [ecx+0x14]
+ 55f:	d8 41 08             	fadd   DWORD PTR [ecx+0x8]
+ 562:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+ 566:	d9 c9                	fxch   st(1)
+ 568:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			56a: dir32	__real@3f000000
+ 56e:	d9 5c 24 28          	fstp   DWORD PTR [esp+0x28]
+ 572:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			574: dir32	__real@3f000000
+ 578:	d9 44 24 18          	fld    DWORD PTR [esp+0x18]
+ 57c:	d8 0d 00 00 00 00    	fmul   DWORD PTR ds:0x0
+			57e: dir32	__real@3f000000
+ 582:	d9 44 24 28          	fld    DWORD PTR [esp+0x28]
+ 586:	d9 c2                	fld    st(2)
+ 588:	d9 44 24 28          	fld    DWORD PTR [esp+0x28]
+ 58c:	d8 08                	fmul   DWORD PTR [eax]
+ 58e:	d9 c3                	fld    st(3)
+ 590:	8d 4e 0c             	lea    ecx,[esi+0xc]
+ 593:	d8 48 18             	fmul   DWORD PTR [eax+0x18]
+ 596:	8b d9                	mov    ebx,ecx
+ 598:	de c1                	faddp  st(1),st
+ 59a:	d9 c4                	fld    st(4)
+ 59c:	d8 48 0c             	fmul   DWORD PTR [eax+0xc]
+ 59f:	de c1                	faddp  st(1),st
+ 5a1:	d8 40 24             	fadd   DWORD PTR [eax+0x24]
+ 5a4:	d9 5c 24 28          	fstp   DWORD PTR [esp+0x28]
+ 5a8:	d9 c2                	fld    st(2)
+ 5aa:	d8 48 1c             	fmul   DWORD PTR [eax+0x1c]
+ 5ad:	d9 c2                	fld    st(2)
+ 5af:	d8 48 04             	fmul   DWORD PTR [eax+0x4]
+ 5b2:	de c1                	faddp  st(1),st
+ 5b4:	d9 cc                	fxch   st(4)
+ 5b6:	d8 48 10             	fmul   DWORD PTR [eax+0x10]
+ 5b9:	de c4                	faddp  st(4),st
+ 5bb:	d9 cb                	fxch   st(3)
+ 5bd:	d8 40 28             	fadd   DWORD PTR [eax+0x28]
+ 5c0:	d9 5c 24 2c          	fstp   DWORD PTR [esp+0x2c]
+ 5c4:	d9 ca                	fxch   st(2)
+ 5c6:	d8 48 14             	fmul   DWORD PTR [eax+0x14]
+ 5c9:	d9 c9                	fxch   st(1)
+ 5cb:	d8 48 20             	fmul   DWORD PTR [eax+0x20]
+ 5ce:	de c1                	faddp  st(1),st
+ 5d0:	d9 c9                	fxch   st(1)
+ 5d2:	d8 48 08             	fmul   DWORD PTR [eax+0x8]
+ 5d5:	de c1                	faddp  st(1),st
+ 5d7:	d8 40 2c             	fadd   DWORD PTR [eax+0x2c]
+ 5da:	d9 5c 24 30          	fstp   DWORD PTR [esp+0x30]
+ 5de:	d9 44 24 28          	fld    DWORD PTR [esp+0x28]
+ 5e2:	d8 44 24 34          	fadd   DWORD PTR [esp+0x34]
+ 5e6:	d9 5c 24 10          	fstp   DWORD PTR [esp+0x10]
+ 5ea:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+ 5ee:	d9 44 24 2c          	fld    DWORD PTR [esp+0x2c]
+ 5f2:	89 03                	mov    DWORD PTR [ebx],eax
+ 5f4:	d8 44 24 38          	fadd   DWORD PTR [esp+0x38]
+ 5f8:	d9 5c 24 14          	fstp   DWORD PTR [esp+0x14]
+ 5fc:	8b 54 24 14          	mov    edx,DWORD PTR [esp+0x14]
+ 600:	d9 44 24 30          	fld    DWORD PTR [esp+0x30]
+ 604:	89 53 04             	mov    DWORD PTR [ebx+0x4],edx
+ 607:	d8 44 24 3c          	fadd   DWORD PTR [esp+0x3c]
+ 60b:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+ 60f:	8b 7c 24 18          	mov    edi,DWORD PTR [esp+0x18]
+ 613:	d9 44 24 28          	fld    DWORD PTR [esp+0x28]
+ 617:	89 7b 08             	mov    DWORD PTR [ebx+0x8],edi
+ 61a:	d8 64 24 34          	fsub   DWORD PTR [esp+0x34]
+ 61e:	8b de                	mov    ebx,esi
+ 620:	89 03                	mov    DWORD PTR [ebx],eax
+ 622:	89 53 04             	mov    DWORD PTR [ebx+0x4],edx
+ 625:	d9 54 24 10          	fst    DWORD PTR [esp+0x10]
+ 629:	89 7b 08             	mov    DWORD PTR [ebx+0x8],edi
+ 62c:	d9 44 24 2c          	fld    DWORD PTR [esp+0x2c]
+ 630:	d8 64 24 38          	fsub   DWORD PTR [esp+0x38]
+ 634:	d9 c0                	fld    st(0)
+ 636:	d9 44 24 30          	fld    DWORD PTR [esp+0x30]
+ 63a:	d8 64 24 3c          	fsub   DWORD PTR [esp+0x3c]
+ 63e:	d9 54 24 24          	fst    DWORD PTR [esp+0x24]
+ 642:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+ 646:	d9 06                	fld    DWORD PTR [esi]
+ 648:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 64c:	df e0                	fnstsw ax
+ 64e:	f6 c4 41             	test   ah,0x41
+ 651:	75 06                	jne    659 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x659>
+ 653:	8b 54 24 10          	mov    edx,DWORD PTR [esp+0x10]
+ 657:	89 16                	mov    DWORD PTR [esi],edx
+ 659:	d8 56 04             	fcom   DWORD PTR [esi+0x4]
+ 65c:	df e0                	fnstsw ax
+ 65e:	f6 c4 05             	test   ah,0x5
+ 661:	7a 05                	jp     668 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x668>
+ 663:	d9 5e 04             	fstp   DWORD PTR [esi+0x4]
+ 666:	eb 02                	jmp    66a <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x66a>
+ 668:	dd d8                	fstp   st(0)
+ 66a:	d9 46 08             	fld    DWORD PTR [esi+0x8]
+ 66d:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 671:	df e0                	fnstsw ax
+ 673:	f6 c4 41             	test   ah,0x41
+ 676:	75 07                	jne    67f <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x67f>
+ 678:	8b 44 24 18          	mov    eax,DWORD PTR [esp+0x18]
+ 67c:	89 46 08             	mov    DWORD PTR [esi+0x8],eax
+ 67f:	8b 54 24 24          	mov    edx,DWORD PTR [esp+0x24]
+ 683:	d9 c9                	fxch   st(1)
+ 685:	d9 5c 24 10          	fstp   DWORD PTR [esp+0x10]
+ 689:	89 54 24 18          	mov    DWORD PTR [esp+0x18],edx
+ 68d:	d9 01                	fld    DWORD PTR [ecx]
+ 68f:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 693:	df e0                	fnstsw ax
+ 695:	f6 c4 05             	test   ah,0x5
+ 698:	7a 06                	jp     6a0 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x6a0>
+ 69a:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+ 69e:	89 01                	mov    DWORD PTR [ecx],eax
+ 6a0:	d8 51 04             	fcom   DWORD PTR [ecx+0x4]
+ 6a3:	df e0                	fnstsw ax
+ 6a5:	f6 c4 41             	test   ah,0x41
+ 6a8:	75 05                	jne    6af <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x6af>
+ 6aa:	d9 59 04             	fstp   DWORD PTR [ecx+0x4]
+ 6ad:	eb 02                	jmp    6b1 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x6b1>
+ 6af:	dd d8                	fstp   st(0)
+ 6b1:	d9 41 08             	fld    DWORD PTR [ecx+0x8]
+ 6b4:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 6b8:	df e0                	fnstsw ax
+ 6ba:	f6 c4 05             	test   ah,0x5
+ 6bd:	7a 07                	jp     6c6 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x6c6>
+ 6bf:	8b 54 24 18          	mov    edx,DWORD PTR [esp+0x18]
+ 6c3:	89 51 08             	mov    DWORD PTR [ecx+0x8],edx
+ 6c6:	d9 44 24 28          	fld    DWORD PTR [esp+0x28]
+ 6ca:	d8 44 24 58          	fadd   DWORD PTR [esp+0x58]
+ 6ce:	d9 54 24 10          	fst    DWORD PTR [esp+0x10]
+ 6d2:	d9 44 24 2c          	fld    DWORD PTR [esp+0x2c]
+ 6d6:	d8 44 24 5c          	fadd   DWORD PTR [esp+0x5c]
+ 6da:	d9 c0                	fld    st(0)
+ 6dc:	d9 44 24 30          	fld    DWORD PTR [esp+0x30]
+ 6e0:	d8 44 24 60          	fadd   DWORD PTR [esp+0x60]
+ 6e4:	d9 54 24 24          	fst    DWORD PTR [esp+0x24]
+ 6e8:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+ 6ec:	d9 06                	fld    DWORD PTR [esi]
+ 6ee:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 6f2:	df e0                	fnstsw ax
+ 6f4:	f6 c4 41             	test   ah,0x41
+ 6f7:	75 06                	jne    6ff <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x6ff>
+ 6f9:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+ 6fd:	89 06                	mov    DWORD PTR [esi],eax
+ 6ff:	d8 56 04             	fcom   DWORD PTR [esi+0x4]
+ 702:	df e0                	fnstsw ax
+ 704:	f6 c4 05             	test   ah,0x5
+ 707:	7a 05                	jp     70e <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x70e>
+ 709:	d9 5e 04             	fstp   DWORD PTR [esi+0x4]
+ 70c:	eb 02                	jmp    710 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x710>
+ 70e:	dd d8                	fstp   st(0)
+ 710:	d9 46 08             	fld    DWORD PTR [esi+0x8]
+ 713:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 717:	df e0                	fnstsw ax
+ 719:	f6 c4 41             	test   ah,0x41
+ 71c:	75 07                	jne    725 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x725>
+ 71e:	8b 54 24 18          	mov    edx,DWORD PTR [esp+0x18]
+ 722:	89 56 08             	mov    DWORD PTR [esi+0x8],edx
+ 725:	8b 44 24 24          	mov    eax,DWORD PTR [esp+0x24]
+ 729:	d9 c9                	fxch   st(1)
+ 72b:	d9 5c 24 10          	fstp   DWORD PTR [esp+0x10]
+ 72f:	89 44 24 18          	mov    DWORD PTR [esp+0x18],eax
+ 733:	d9 01                	fld    DWORD PTR [ecx]
+ 735:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 739:	df e0                	fnstsw ax
+ 73b:	f6 c4 05             	test   ah,0x5
+ 73e:	7a 06                	jp     746 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x746>
+ 740:	8b 54 24 10          	mov    edx,DWORD PTR [esp+0x10]
+ 744:	89 11                	mov    DWORD PTR [ecx],edx
+ 746:	d8 51 04             	fcom   DWORD PTR [ecx+0x4]
+ 749:	df e0                	fnstsw ax
+ 74b:	f6 c4 41             	test   ah,0x41
+ 74e:	75 05                	jne    755 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x755>
+ 750:	d9 59 04             	fstp   DWORD PTR [ecx+0x4]
+ 753:	eb 02                	jmp    757 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x757>
+ 755:	dd d8                	fstp   st(0)
+ 757:	d9 41 08             	fld    DWORD PTR [ecx+0x8]
+ 75a:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 75e:	df e0                	fnstsw ax
+ 760:	f6 c4 05             	test   ah,0x5
+ 763:	7a 07                	jp     76c <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x76c>
+ 765:	8b 44 24 18          	mov    eax,DWORD PTR [esp+0x18]
+ 769:	89 41 08             	mov    DWORD PTR [ecx+0x8],eax
+ 76c:	d9 44 24 28          	fld    DWORD PTR [esp+0x28]
+ 770:	d8 64 24 58          	fsub   DWORD PTR [esp+0x58]
+ 774:	d9 54 24 10          	fst    DWORD PTR [esp+0x10]
+ 778:	d9 44 24 2c          	fld    DWORD PTR [esp+0x2c]
+ 77c:	d8 64 24 5c          	fsub   DWORD PTR [esp+0x5c]
+ 780:	d9 c0                	fld    st(0)
+ 782:	d9 44 24 30          	fld    DWORD PTR [esp+0x30]
+ 786:	d8 64 24 60          	fsub   DWORD PTR [esp+0x60]
+ 78a:	d9 54 24 24          	fst    DWORD PTR [esp+0x24]
+ 78e:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+ 792:	d9 06                	fld    DWORD PTR [esi]
+ 794:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 798:	df e0                	fnstsw ax
+ 79a:	f6 c4 41             	test   ah,0x41
+ 79d:	75 06                	jne    7a5 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x7a5>
+ 79f:	8b 54 24 10          	mov    edx,DWORD PTR [esp+0x10]
+ 7a3:	89 16                	mov    DWORD PTR [esi],edx
+ 7a5:	d8 56 04             	fcom   DWORD PTR [esi+0x4]
+ 7a8:	df e0                	fnstsw ax
+ 7aa:	f6 c4 05             	test   ah,0x5
+ 7ad:	7a 05                	jp     7b4 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x7b4>
+ 7af:	d9 5e 04             	fstp   DWORD PTR [esi+0x4]
+ 7b2:	eb 02                	jmp    7b6 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x7b6>
+ 7b4:	dd d8                	fstp   st(0)
+ 7b6:	d9 46 08             	fld    DWORD PTR [esi+0x8]
+ 7b9:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 7bd:	df e0                	fnstsw ax
+ 7bf:	f6 c4 41             	test   ah,0x41
+ 7c2:	75 07                	jne    7cb <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x7cb>
+ 7c4:	8b 44 24 18          	mov    eax,DWORD PTR [esp+0x18]
+ 7c8:	89 46 08             	mov    DWORD PTR [esi+0x8],eax
+ 7cb:	8b 54 24 24          	mov    edx,DWORD PTR [esp+0x24]
+ 7cf:	d9 c9                	fxch   st(1)
+ 7d1:	d9 5c 24 10          	fstp   DWORD PTR [esp+0x10]
+ 7d5:	89 54 24 18          	mov    DWORD PTR [esp+0x18],edx
+ 7d9:	d9 01                	fld    DWORD PTR [ecx]
+ 7db:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 7df:	df e0                	fnstsw ax
+ 7e1:	f6 c4 05             	test   ah,0x5
+ 7e4:	7a 06                	jp     7ec <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x7ec>
+ 7e6:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+ 7ea:	89 01                	mov    DWORD PTR [ecx],eax
+ 7ec:	d8 51 04             	fcom   DWORD PTR [ecx+0x4]
+ 7ef:	df e0                	fnstsw ax
+ 7f1:	f6 c4 41             	test   ah,0x41
+ 7f4:	75 05                	jne    7fb <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x7fb>
+ 7f6:	d9 59 04             	fstp   DWORD PTR [ecx+0x4]
+ 7f9:	eb 02                	jmp    7fd <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x7fd>
+ 7fb:	dd d8                	fstp   st(0)
+ 7fd:	d9 41 08             	fld    DWORD PTR [ecx+0x8]
+ 800:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 804:	df e0                	fnstsw ax
+ 806:	f6 c4 05             	test   ah,0x5
+ 809:	7a 07                	jp     812 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x812>
+ 80b:	8b 54 24 18          	mov    edx,DWORD PTR [esp+0x18]
+ 80f:	89 51 08             	mov    DWORD PTR [ecx+0x8],edx
+ 812:	d9 44 24 28          	fld    DWORD PTR [esp+0x28]
+ 816:	d8 44 24 64          	fadd   DWORD PTR [esp+0x64]
+ 81a:	d9 54 24 10          	fst    DWORD PTR [esp+0x10]
+ 81e:	d9 44 24 2c          	fld    DWORD PTR [esp+0x2c]
+ 822:	d8 44 24 68          	fadd   DWORD PTR [esp+0x68]
+ 826:	d9 c0                	fld    st(0)
+ 828:	d9 44 24 30          	fld    DWORD PTR [esp+0x30]
+ 82c:	d8 44 24 6c          	fadd   DWORD PTR [esp+0x6c]
+ 830:	d9 54 24 24          	fst    DWORD PTR [esp+0x24]
+ 834:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+ 838:	d9 06                	fld    DWORD PTR [esi]
+ 83a:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 83e:	df e0                	fnstsw ax
+ 840:	f6 c4 41             	test   ah,0x41
+ 843:	75 06                	jne    84b <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x84b>
+ 845:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+ 849:	89 06                	mov    DWORD PTR [esi],eax
+ 84b:	d8 56 04             	fcom   DWORD PTR [esi+0x4]
+ 84e:	df e0                	fnstsw ax
+ 850:	f6 c4 05             	test   ah,0x5
+ 853:	7a 05                	jp     85a <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x85a>
+ 855:	d9 5e 04             	fstp   DWORD PTR [esi+0x4]
+ 858:	eb 02                	jmp    85c <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x85c>
+ 85a:	dd d8                	fstp   st(0)
+ 85c:	d9 46 08             	fld    DWORD PTR [esi+0x8]
+ 85f:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 863:	df e0                	fnstsw ax
+ 865:	f6 c4 41             	test   ah,0x41
+ 868:	75 07                	jne    871 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x871>
+ 86a:	8b 54 24 18          	mov    edx,DWORD PTR [esp+0x18]
+ 86e:	89 56 08             	mov    DWORD PTR [esi+0x8],edx
+ 871:	8b 44 24 24          	mov    eax,DWORD PTR [esp+0x24]
+ 875:	d9 c9                	fxch   st(1)
+ 877:	d9 5c 24 10          	fstp   DWORD PTR [esp+0x10]
+ 87b:	89 44 24 18          	mov    DWORD PTR [esp+0x18],eax
+ 87f:	d9 01                	fld    DWORD PTR [ecx]
+ 881:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 885:	df e0                	fnstsw ax
+ 887:	f6 c4 05             	test   ah,0x5
+ 88a:	7a 06                	jp     892 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x892>
+ 88c:	8b 54 24 10          	mov    edx,DWORD PTR [esp+0x10]
+ 890:	89 11                	mov    DWORD PTR [ecx],edx
+ 892:	d8 51 04             	fcom   DWORD PTR [ecx+0x4]
+ 895:	df e0                	fnstsw ax
+ 897:	f6 c4 41             	test   ah,0x41
+ 89a:	75 05                	jne    8a1 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x8a1>
+ 89c:	d9 59 04             	fstp   DWORD PTR [ecx+0x4]
+ 89f:	eb 02                	jmp    8a3 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x8a3>
+ 8a1:	dd d8                	fstp   st(0)
+ 8a3:	d9 41 08             	fld    DWORD PTR [ecx+0x8]
+ 8a6:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 8aa:	df e0                	fnstsw ax
+ 8ac:	f6 c4 05             	test   ah,0x5
+ 8af:	7a 07                	jp     8b8 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x8b8>
+ 8b1:	8b 44 24 18          	mov    eax,DWORD PTR [esp+0x18]
+ 8b5:	89 41 08             	mov    DWORD PTR [ecx+0x8],eax
+ 8b8:	d9 44 24 28          	fld    DWORD PTR [esp+0x28]
+ 8bc:	d8 64 24 64          	fsub   DWORD PTR [esp+0x64]
+ 8c0:	d9 54 24 10          	fst    DWORD PTR [esp+0x10]
+ 8c4:	d9 44 24 2c          	fld    DWORD PTR [esp+0x2c]
+ 8c8:	d8 64 24 68          	fsub   DWORD PTR [esp+0x68]
+ 8cc:	d9 c0                	fld    st(0)
+ 8ce:	d9 44 24 30          	fld    DWORD PTR [esp+0x30]
+ 8d2:	d8 64 24 6c          	fsub   DWORD PTR [esp+0x6c]
+ 8d6:	d9 54 24 24          	fst    DWORD PTR [esp+0x24]
+ 8da:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+ 8de:	d9 06                	fld    DWORD PTR [esi]
+ 8e0:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 8e4:	df e0                	fnstsw ax
+ 8e6:	f6 c4 41             	test   ah,0x41
+ 8e9:	75 06                	jne    8f1 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x8f1>
+ 8eb:	8b 54 24 10          	mov    edx,DWORD PTR [esp+0x10]
+ 8ef:	89 16                	mov    DWORD PTR [esi],edx
+ 8f1:	d8 56 04             	fcom   DWORD PTR [esi+0x4]
+ 8f4:	df e0                	fnstsw ax
+ 8f6:	f6 c4 05             	test   ah,0x5
+ 8f9:	7a 05                	jp     900 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x900>
+ 8fb:	d9 5e 04             	fstp   DWORD PTR [esi+0x4]
+ 8fe:	eb 02                	jmp    902 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x902>
+ 900:	dd d8                	fstp   st(0)
+ 902:	d9 46 08             	fld    DWORD PTR [esi+0x8]
+ 905:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 909:	df e0                	fnstsw ax
+ 90b:	f6 c4 41             	test   ah,0x41
+ 90e:	75 07                	jne    917 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x917>
+ 910:	8b 44 24 18          	mov    eax,DWORD PTR [esp+0x18]
+ 914:	89 46 08             	mov    DWORD PTR [esi+0x8],eax
+ 917:	8b 54 24 24          	mov    edx,DWORD PTR [esp+0x24]
+ 91b:	d9 c9                	fxch   st(1)
+ 91d:	d9 5c 24 10          	fstp   DWORD PTR [esp+0x10]
+ 921:	89 54 24 18          	mov    DWORD PTR [esp+0x18],edx
+ 925:	d9 01                	fld    DWORD PTR [ecx]
+ 927:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 92b:	df e0                	fnstsw ax
+ 92d:	f6 c4 05             	test   ah,0x5
+ 930:	7a 06                	jp     938 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x938>
+ 932:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+ 936:	89 01                	mov    DWORD PTR [ecx],eax
+ 938:	d8 51 04             	fcom   DWORD PTR [ecx+0x4]
+ 93b:	df e0                	fnstsw ax
+ 93d:	f6 c4 41             	test   ah,0x41
+ 940:	75 05                	jne    947 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x947>
+ 942:	d9 59 04             	fstp   DWORD PTR [ecx+0x4]
+ 945:	eb 02                	jmp    949 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x949>
+ 947:	dd d8                	fstp   st(0)
+ 949:	d9 41 08             	fld    DWORD PTR [ecx+0x8]
+ 94c:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 950:	df e0                	fnstsw ax
+ 952:	f6 c4 05             	test   ah,0x5
+ 955:	7a 07                	jp     95e <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x95e>
+ 957:	8b 54 24 18          	mov    edx,DWORD PTR [esp+0x18]
+ 95b:	89 51 08             	mov    DWORD PTR [ecx+0x8],edx
+ 95e:	d9 44 24 28          	fld    DWORD PTR [esp+0x28]
+ 962:	d8 44 24 40          	fadd   DWORD PTR [esp+0x40]
+ 966:	d9 54 24 10          	fst    DWORD PTR [esp+0x10]
+ 96a:	d9 44 24 2c          	fld    DWORD PTR [esp+0x2c]
+ 96e:	d8 44 24 44          	fadd   DWORD PTR [esp+0x44]
+ 972:	d9 c0                	fld    st(0)
+ 974:	d9 44 24 30          	fld    DWORD PTR [esp+0x30]
+ 978:	d8 44 24 48          	fadd   DWORD PTR [esp+0x48]
+ 97c:	d9 54 24 24          	fst    DWORD PTR [esp+0x24]
+ 980:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+ 984:	d9 06                	fld    DWORD PTR [esi]
+ 986:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 98a:	df e0                	fnstsw ax
+ 98c:	f6 c4 41             	test   ah,0x41
+ 98f:	75 06                	jne    997 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x997>
+ 991:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+ 995:	89 06                	mov    DWORD PTR [esi],eax
+ 997:	d8 56 04             	fcom   DWORD PTR [esi+0x4]
+ 99a:	df e0                	fnstsw ax
+ 99c:	f6 c4 05             	test   ah,0x5
+ 99f:	7a 05                	jp     9a6 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x9a6>
+ 9a1:	d9 5e 04             	fstp   DWORD PTR [esi+0x4]
+ 9a4:	eb 02                	jmp    9a8 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x9a8>
+ 9a6:	dd d8                	fstp   st(0)
+ 9a8:	d9 46 08             	fld    DWORD PTR [esi+0x8]
+ 9ab:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 9af:	df e0                	fnstsw ax
+ 9b1:	f6 c4 41             	test   ah,0x41
+ 9b4:	75 07                	jne    9bd <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x9bd>
+ 9b6:	8b 54 24 18          	mov    edx,DWORD PTR [esp+0x18]
+ 9ba:	89 56 08             	mov    DWORD PTR [esi+0x8],edx
+ 9bd:	8b 44 24 24          	mov    eax,DWORD PTR [esp+0x24]
+ 9c1:	d9 c9                	fxch   st(1)
+ 9c3:	d9 5c 24 10          	fstp   DWORD PTR [esp+0x10]
+ 9c7:	89 44 24 18          	mov    DWORD PTR [esp+0x18],eax
+ 9cb:	d9 01                	fld    DWORD PTR [ecx]
+ 9cd:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ 9d1:	df e0                	fnstsw ax
+ 9d3:	f6 c4 05             	test   ah,0x5
+ 9d6:	7a 06                	jp     9de <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x9de>
+ 9d8:	8b 54 24 10          	mov    edx,DWORD PTR [esp+0x10]
+ 9dc:	89 11                	mov    DWORD PTR [ecx],edx
+ 9de:	d8 51 04             	fcom   DWORD PTR [ecx+0x4]
+ 9e1:	df e0                	fnstsw ax
+ 9e3:	f6 c4 41             	test   ah,0x41
+ 9e6:	75 05                	jne    9ed <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x9ed>
+ 9e8:	d9 59 04             	fstp   DWORD PTR [ecx+0x4]
+ 9eb:	eb 02                	jmp    9ef <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0x9ef>
+ 9ed:	dd d8                	fstp   st(0)
+ 9ef:	d9 41 08             	fld    DWORD PTR [ecx+0x8]
+ 9f2:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ 9f6:	df e0                	fnstsw ax
+ 9f8:	f6 c4 05             	test   ah,0x5
+ 9fb:	7a 07                	jp     a04 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0xa04>
+ 9fd:	8b 44 24 18          	mov    eax,DWORD PTR [esp+0x18]
+ a01:	89 41 08             	mov    DWORD PTR [ecx+0x8],eax
+ a04:	d9 44 24 28          	fld    DWORD PTR [esp+0x28]
+ a08:	d8 64 24 40          	fsub   DWORD PTR [esp+0x40]
+ a0c:	d9 54 24 10          	fst    DWORD PTR [esp+0x10]
+ a10:	d9 44 24 2c          	fld    DWORD PTR [esp+0x2c]
+ a14:	d8 64 24 44          	fsub   DWORD PTR [esp+0x44]
+ a18:	d9 c0                	fld    st(0)
+ a1a:	d9 44 24 30          	fld    DWORD PTR [esp+0x30]
+ a1e:	d8 64 24 48          	fsub   DWORD PTR [esp+0x48]
+ a22:	d9 54 24 24          	fst    DWORD PTR [esp+0x24]
+ a26:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+ a2a:	d9 06                	fld    DWORD PTR [esi]
+ a2c:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ a30:	df e0                	fnstsw ax
+ a32:	f6 c4 41             	test   ah,0x41
+ a35:	75 06                	jne    a3d <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0xa3d>
+ a37:	8b 54 24 10          	mov    edx,DWORD PTR [esp+0x10]
+ a3b:	89 16                	mov    DWORD PTR [esi],edx
+ a3d:	d8 56 04             	fcom   DWORD PTR [esi+0x4]
+ a40:	df e0                	fnstsw ax
+ a42:	f6 c4 05             	test   ah,0x5
+ a45:	7a 05                	jp     a4c <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0xa4c>
+ a47:	d9 5e 04             	fstp   DWORD PTR [esi+0x4]
+ a4a:	eb 02                	jmp    a4e <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0xa4e>
+ a4c:	dd d8                	fstp   st(0)
+ a4e:	d9 46 08             	fld    DWORD PTR [esi+0x8]
+ a51:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ a55:	df e0                	fnstsw ax
+ a57:	f6 c4 41             	test   ah,0x41
+ a5a:	75 07                	jne    a63 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0xa63>
+ a5c:	8b 44 24 18          	mov    eax,DWORD PTR [esp+0x18]
+ a60:	89 46 08             	mov    DWORD PTR [esi+0x8],eax
+ a63:	8b 54 24 24          	mov    edx,DWORD PTR [esp+0x24]
+ a67:	d9 c9                	fxch   st(1)
+ a69:	d9 5c 24 10          	fstp   DWORD PTR [esp+0x10]
+ a6d:	89 54 24 18          	mov    DWORD PTR [esp+0x18],edx
+ a71:	d9 01                	fld    DWORD PTR [ecx]
+ a73:	d8 5c 24 10          	fcomp  DWORD PTR [esp+0x10]
+ a77:	df e0                	fnstsw ax
+ a79:	f6 c4 05             	test   ah,0x5
+ a7c:	7a 06                	jp     a84 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0xa84>
+ a7e:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+ a82:	89 01                	mov    DWORD PTR [ecx],eax
+ a84:	d8 51 04             	fcom   DWORD PTR [ecx+0x4]
+ a87:	df e0                	fnstsw ax
+ a89:	f6 c4 41             	test   ah,0x41
+ a8c:	75 05                	jne    a93 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0xa93>
+ a8e:	d9 59 04             	fstp   DWORD PTR [ecx+0x4]
+ a91:	eb 02                	jmp    a95 <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0xa95>
+ a93:	dd d8                	fstp   st(0)
+ a95:	d9 41 08             	fld    DWORD PTR [ecx+0x8]
+ a98:	d8 5c 24 18          	fcomp  DWORD PTR [esp+0x18]
+ a9c:	df e0                	fnstsw ax
+ a9e:	f6 c4 05             	test   ah,0x5
+ aa1:	7a 07                	jp     aaa <?InitialiseFromOBB@C3DBoundingBox@@QAEXABV1@ABVCMatrix3x4@@@Z+0xaaa>
+ aa3:	8b 54 24 18          	mov    edx,DWORD PTR [esp+0x18]
+ aa7:	89 51 08             	mov    DWORD PTR [ecx+0x8],edx
+ aaa:	5f                   	pop    edi
+ aab:	5e                   	pop    esi
+ aac:	5b                   	pop    ebx
+ aad:	8b e5                	mov    esp,ebp
+ aaf:	5d                   	pop    ebp
+ ab0:	c2 08 00             	ret    0x8

@@ -1,0 +1,78 @@
+1,16c1,18
+< movaps xmm2,XMMWORD PTR [esp+0x40]
+< movaps xmm3,XMMWORD PTR [eax]
+< movaps xmm4,xmm2
+< movaps xmm5,xmm2
+< addps  xmm4,xmm3
+< subps  xmm5,xmm3
+< movaps xmm0,xmm4
+< movaps xmm1,xmm4
+< minps  xmm0,xmm5
+< maxps  xmm1,xmm5
+< movaps xmm3,XMMWORD PTR [eax+0x10]
+< movaps xmm4,xmm2
+< movaps xmm5,xmm2
+< addps  xmm4,xmm3
+< subps  xmm5,xmm3
+< minps  xmm0,xmm4
+---
+> movaps xmm0,XMMWORD PTR [esp+0x40]
+> movaps xmm2,XMMWORD PTR [eax]
+> movaps xmm1,xmm0
+> addps  xmm1,xmm2
+> movaps xmm3,xmm0
+> subps  xmm3,xmm2
+> movaps xmm2,xmm1
+> minps  xmm2,xmm3
+> maxps  xmm1,xmm3
+> movaps xmm5,XMMWORD PTR [ecx]
+> movaps xmm3,xmm0
+> addps  xmm3,xmm5
+> movaps xmm4,xmm0
+> subps  xmm4,xmm5
+> minps  xmm2,xmm3
+> maxps  xmm1,xmm3
+> movaps xmm5,XMMWORD PTR [edx]
+> minps  xmm2,xmm4
+18,25c20,26
+< minps  xmm0,xmm5
+< maxps  xmm1,xmm5
+< movaps xmm3,XMMWORD PTR [eax+0x20]
+< movaps xmm4,xmm2
+< movaps xmm5,xmm2
+< addps  xmm4,xmm3
+< subps  xmm5,xmm3
+< minps  xmm0,xmm4
+---
+> movaps xmm3,xmm0
+> addps  xmm3,xmm5
+> minps  xmm2,xmm3
+> maxps  xmm1,xmm3
+> movaps xmm4,xmm0
+> subps  xmm4,xmm5
+> minps  xmm2,xmm4
+27,39c28,37
+< minps  xmm0,xmm5
+< maxps  xmm1,xmm5
+< movaps xmm3,XMMWORD PTR [eax+0x30]
+< movaps xmm4,xmm2
+< movaps xmm5,xmm2
+< addps  xmm4,xmm3
+< subps  xmm5,xmm3
+< minps  xmm0,xmm4
+< maxps  xmm1,xmm4
+< minps  xmm0,xmm5
+< maxps  xmm1,xmm5
+< movaps XMMWORD PTR [esp+0x10],xmm0
+< movaps XMMWORD PTR [esp+0x60],xmm1
+---
+> movaps xmm4,XMMWORD PTR [eax]
+> movaps xmm3,xmm0
+> addps  xmm3,xmm4
+> subps  xmm0,xmm4
+> minps  xmm2,xmm3
+> minps  xmm2,xmm0
+> movaps XMMWORD PTR [esp+0x10],xmm2
+> maxps  xmm1,xmm3
+> maxps  xmm1,xmm0
+> movaps XMMWORD PTR [esp+0x40],xmm1
