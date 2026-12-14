@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	00419880	-	->	agree_pdb	1	?GetAbilityEnumFromString@NGlobalConsole@@YI?AW4EHeroAbility@@ABVCCharString@@@Z
+MOVE	004a1cb0	-	->	agree_pdb	1	?PreparePrimitivesForEngine@CWorld@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	005a94bd	-	->	agree_pdb	1	?OpenInventory@CTCInventoryTrade@@UAEXXZ
+MOVE	006224c0	-	->	agree_pdb	1	?OpenInventoryPC@CTCInventoryQuests@@UAEXXZ
+MOVE	00671600	-	->	agree_pdb	1	?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z
+MOVE	006a6840	-	->	agree_pdb	1	?Update@CHealthOverTimeHelper@CThingPhysical@@QAEXAAV2@@Z
+MOVE	006bb4a0	-	->	agree_pdb	1	?IsVillageTimeBetween@CGameTimeManager@@QBE_NJJ@Z
+MOVE	00723e50	-	->	agree_pdb	1	?SetRHSetAsFlushOnNormal@CTCPhysicsStandard@@UAEXABVC3DVector@@@Z
+MOVE	007c84f0	-	->	agree_std	1	??$find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@@Z
+MOVE	007ff460	-	->	agree_pdb	1	?StatGetInterfaceType@CTCDHeroSuit@@SI?AW4ETCInterfaceType@@XZ
+MOVE	00825f10	-	->	agree_descriptive	1	??1?$_Rb_tree_base@_KV?$allocator@_K@std@@@std@@QAE@XZ
+MOVE	00873690	-	->	agree_pdb	1	?Update@CFirstPerson@NCameraModes@@UAEXXZ
+MOVE	00986b10	-	->	agree_std	1	??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@ABU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@1@@Z
+MOVE	0099e750	-	->	agree_pdb	1	?GFHexCharStringToInt@@YIKABVCCharString@@@Z
+MOVE	013756ec	-	->	agree_pdb	1	
+MOVE	0137574b	-	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

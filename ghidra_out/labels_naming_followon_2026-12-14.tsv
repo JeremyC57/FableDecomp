@@ -6,3 +6,27 @@ address	name	evidence
 00c20df0	CSoundEvent::StopPlayback	naming follow-on g02 2026-12-14: The body LHA::CEngine::EventStop reaches through slot 1 0x00C20FD0, also called by CheckExisting 0x00C11230 to interrupt an event of lower priority. Sets priori ...; leaf ?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
 00c20c10	CSoundEvent::IsPlaying	naming follow-on g02 2026-12-14: Reads the playback position (GetPlaybackPosition 0x00C20BE0) and returns true while loops remain or the fraction is below 1.0. No gain is tested. LHA::CEngine:: ...; leaf ?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
 00c21380	CSoundEvent::GetPosition	naming follow-on g02 2026-12-14: vftable 0x012B3674 slot 9: returns the fraction of the playback position (GetPlaybackPosition 0x00C20BE0) and stores the loops remaining through the pointer. PD ...; leaf ?GetPosition@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z
+00419880	NGlobalConsole::GetAbilityEnumFromString	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?GetAbilityEnumFromString@NGlobalConsole@@YI?AW4EHeroAbility@@ABVCCharString@@@Z
+004a1cb0	CWorld::PreparePrimitivesForEngine	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?PreparePrimitivesForEngine@CWorld@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+00589402	CTCInventory::GetStyleCardsListUIComponentPC	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?GetStyleCardsListUIComponentPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
+005a94bd	CTCInventoryTrade::OpenInventory	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?OpenInventory@CTCInventoryTrade@@UAEXXZ
+005ac10e	CTCInventoryTrade::ConstructActualBuyInventoryPC	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ
+006224c0	CTCInventoryQuests::OpenInventoryPC	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?OpenInventoryPC@CTCInventoryQuests@@UAEXXZ
+00671600	CThingCreatureDef::Transfer	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z
+006a6840	CThingPhysical::CHealthOverTimeHelper::Update	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?Update@CHealthOverTimeHelper@CThingPhysical@@QAEXAAV2@@Z
+006bb4a0	CGameTimeManager::IsVillageTimeBetween	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?IsVillageTimeBetween@CGameTimeManager@@QBE_NJJ@Z
+00701010	COpinionReactionManager::GetAttitudeOrReactionType	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z
+00723e50	CTCPhysicsStandard::SetRHSetAsFlushOnNormal	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?SetRHSetAsFlushOnNormal@CTCPhysicsStandard@@UAEXABVC3DVector@@@Z
+007c84f0	std::find<CThingGameObject **, CThingGameObject *>	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ??$find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@@Z
+007ff460	CTCDHeroSuit::StatGetInterfaceType	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?StatGetInterfaceType@CTCDHeroSuit@@SI?AW4ETCInterfaceType@@XZ
+00825f10	std::_Rb_tree_base<unsigned __int64, std::allocator<unsigned __int64>>::~_Rb_tree_base<unsigned __int64, std::allocator<unsigned __int64>>	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ??1?$_Rb_tree_base@_KV?$allocator@_K@std@@@std@@QAE@XZ
+0084e810	NCameraModes::CBase::AddSubComponent	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?AddSubComponent@CBase@NCameraModes@@QAEXV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@_N@Z
+00856310	`anonymous namespace'::ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis@?A0xb3bb2fef@@YIXAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABVCThing@@@Z
+00858e00	`anonymous namespace'::GetHelperPointNamesFromStrikeEventName	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?GetHelperPointNamesFromStrikeEventName@?A0xfcab76fa@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z
+00873690	NCameraModes::CFirstPerson::Update	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?Update@CFirstPerson@NCameraModes@@UAEXXZ
+00879680	NCameraModes::CProjectileWeapon::GetPhiForPosition	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z
+008af990	CombatDialogueManager::GetBestSpeechForCreature	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?GetBestSpeechForCreature@CombatDialogueManager@@QBEKABVCThingCreatureBase@@0ABVCCombatManager@@@Z
+0092f310	CAIStateGroup_MinionReactToPlayerInteraction::GetGossipPhrase	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?GetGossipPhrase@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NAAK@Z
+00985d50	CAIStateGroup_OpinionReactionRoot::ShoutAweUpdate	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?ShoutAweUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+00986b10	std::_List_iterator<CClass *, std::_Const_traits<CClass *>>::_List_iterator<CClass *, std::_Const_traits<CClass *>>	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@ABU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@1@@Z
+0099e750	_global::GFHexCharStringToInt	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?GFHexCharStringToInt@@YIKABVCCharString@@@Z

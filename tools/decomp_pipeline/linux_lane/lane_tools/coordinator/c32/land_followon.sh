@@ -7,11 +7,13 @@ set -u -o pipefail
 DAY=${DAY:-$(date -u +%F)}; KD=${KIT_DIR:-rebuild/candidates/manual/pending/2026-12-14_naming_followon}; T=${TAG:-nfo}   # KIT_DIR / TAG: another hand-back root (e.g. pending/2026-12-14_pass33_rows, tag p33)
 N=$KD/$G; B=rebuild/candidates/manual/batches/${DAY}_landing_${T}_$G; L=$S/land_${T}_$G
 TOUCH="rebuild/src rebuild/tests rebuild/include rebuild/oracles rebuild/manifest rebuild/build_candidates.ps1 rebuild/candidates/manual/naming/status ghidra_out"
+# booking files a row kit edits (UNMATCHED lists, the pass 32 RESERVED notes): restored on a stop, and not counted as another agent's files
+BOOK="rebuild/candidates/manual/UNMATCHED_ROWS.tsv rebuild/candidates/manual/UNMATCHED_NOW.tsv rebuild/candidates/manual/pending/2026-12-10_codex_pass32/RESERVED.tsv"
 waitlock() { for i in $(seq 1 60); do [ -e .git/index.lock ] || return 0; sleep 2; done; return 1; }
-stop() { echo "CHAIN_STOP $*"; waitlock; git reset -q -- $B ghidra_out 2>/dev/null; git checkout -q -- $TOUCH rebuild/COVERAGE.json rebuild/COVERAGE.md README.md 2>/dev/null
+stop() { echo "CHAIN_STOP $*"; waitlock; git reset -q -- $B ghidra_out 2>/dev/null; git checkout -q -- $TOUCH $BOOK rebuild/COVERAGE.json rebuild/COVERAGE.md README.md 2>/dev/null
   git clean -fdq rebuild/src rebuild/tests ghidra_out $B 2>/dev/null; [ -z "$(git status --porcelain -- $TOUCH $B)" ] || echo "RESTORE_INCOMPLETE: check git status"; exit 1; }
 [ -f $N/land_check.sh ] || { echo "no land_check.sh in $N"; exit 1; }
-[ -z "$(git status --porcelain -- $TOUCH)" ] || { echo "CHAIN_STOP dirty tree under the landing paths"; exit 1; }
+[ -z "$(git status --porcelain -- $TOUCH $BOOK)" ] || { echo "CHAIN_STOP dirty tree under the landing paths"; exit 1; }
 bash $N/land_check.sh $L > $S/land_${T}_$G.log 2>&1 || { tail -15 $S/land_${T}_$G.log; stop "land_check"; }
 grep -qE '_GATES_PASS$' $S/land_${T}_$G.log || { tail -15 $S/land_${T}_$G.log; stop "land_check did not report its gates passed"; }
 if [ -f $N/LABELS.tsv ] && [ "$(grep -vc '^address' $N/LABELS.tsv)" -gt 0 ]; then LF=ghidra_out/labels_naming_followon_$DAY.tsv
@@ -39,7 +41,7 @@ Its gates (regrade of ROWS.txt with includers, residual-binder census with the l
 
 $(grep -vE '^(rows:|  )' $S/land_${T}_$G.log | sed 's|^|    |' | tail -20)
 EOF
-other=$(git status --porcelain | awk '{print $NF}' | grep -E '^rebuild/candidates/manual/pending/' | grep -v "^$N/" | head -5)
+other=$(git status --porcelain | awk '{print $NF}' | grep -E '^rebuild/candidates/manual/pending/' | grep -v "^$N/" | grep -vxF -f <(echo $BOOK | tr ' ' '\n') | head -5)
 [ -z "$other" ] || stop "uncommitted files of another agent: $other"
 bash $C/fin.sh "$SUBJ" "$BODY" || stop fin
 rm -rf $L/lv; echo LANDED_${T}_$G

@@ -1,0 +1,54 @@
+addr       parity           behav  name
+00419880   RELOCATION_MATCH PASS   GetAbilityEnumFromString
+004a1cb0   RELOCATION_MATCH PASS   PreparePrimitivesForEngine
+00589402   RELOCATION_MATCH PASS   GetStyleCardsListUIComponentPC
+005a94bd   RELOCATION_MATCH PASS   OpenInventory
+005ac10e   RELOCATION_MATCH PASS   ConstructActualBuyInventoryPC
+006224c0   WARN RELOC_NAME: ?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z -> 005bc4b6 labelled '_global::SetMember_dword0x70_005bc4b6'
+006224c0   RELOCATION_MATCH PASS   OpenInventoryPC
+00671600   RELOCATION_MATCH PASS   Transfer
+006a6840   RELOCATION_MATCH PASS   Update
+006bb4a0   RELOCATION_MATCH PASS   IsVillageTimeBetween
+00701010   RELOCATION_MATCH PASS   GetAttitudeOrReactionType
+00723e50   RELOCATION_MATCH PASS   SetRHSetAsFlushOnNormal
+007c84f0   RELOCATION_MATCH PASS   find<CThingGameObject **, CThingGameObject *>
+007ff460   MATCH            PASS   StatGetInterfaceType
+00825f10   RELOCATION_MATCH PASS   allocator<unsigned __int64>>
+0084e810   RELOCATION_MATCH PASS   AddSubComponent
+00856310   RELOCATION_MATCH PASS   ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis
+00858e00   RELOCATION_MATCH PASS   GetHelperPointNamesFromStrikeEventName
+00873690   RELOCATION_MATCH PASS   Update
+00879680   WARN RELOC_NAME: ??$GetRootsNumerically@VCTanMethod@?A0x7fa53bbb@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCTanMethod@?A0x7fa53bbb@@JJ@Z -> 0087aa10 labelled 'NMaths::GetRootsNumerically<class `anonymous namespace'::CTanMethod>'
+00879680   WARN RELOC_NAME: ??$GetRootsNumerically@VCCotMethod@?A0x7fa53bbb@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCCotMethod@?A0x7fa53bbb@@JJ@Z -> 0087aff0 labelled 'NMaths::GetRootsNumerically<class `anonymous namespace'::CCotMethod>'
+00879680   RELOCATION_MATCH PASS   GetPhiForPosition
+008af990   RELOCATION_MATCH PASS   GetBestSpeechForCreature
+0092f310   RELOCATION_MATCH PASS   GetGossipPhrase
+00985d50   RELOCATION_MATCH PASS   ShoutAweUpdate
+00986b10   MATCH            PASS   _Const_traits<CClass *>>
+0099e750   RELOCATION_MATCH PASS   GFHexCharStringToInt
+
+WINS: 24
+  00419880 RELOCATION_MATCH NGlobalConsole::?GetAbilityEnumFromString@NGlobalConsole@@YI?AW4EHeroAbility@@ABVCCharString@@@Z
+  004a1cb0 RELOCATION_MATCH CWorld::?PreparePrimitivesForEngine@CWorld@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00589402 RELOCATION_MATCH CTCInventory::?GetStyleCardsListUIComponentPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
+  005a94bd RELOCATION_MATCH CTCInventoryTrade::?OpenInventory@CTCInventoryTrade@@UAEXXZ
+  005ac10e RELOCATION_MATCH CTCInventoryTrade::?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ
+  006224c0 RELOCATION_MATCH CTCInventoryQuests::?OpenInventoryPC@CTCInventoryQuests@@UAEXXZ
+  00671600 RELOCATION_MATCH CThingCreatureDef::?Transfer@CThingCreatureDef@@UAEXAAVCPersistContext@@@Z
+  006a6840 RELOCATION_MATCH CThingPhysical::CHealthOverTimeHelper::?Update@CHealthOverTimeHelper@CThingPhysical@@QAEXAAV2@@Z
+  006bb4a0 RELOCATION_MATCH CGameTimeManager::?IsVillageTimeBetween@CGameTimeManager@@QBE_NJJ@Z
+  00701010 RELOCATION_MATCH COpinionReactionManager::?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z
+  00723e50 RELOCATION_MATCH CTCPhysicsStandard::?SetRHSetAsFlushOnNormal@CTCPhysicsStandard@@UAEXABVC3DVector@@@Z
+  007c84f0 RELOCATION_MATCH std::??$find@PAPAVCThingGameObject@@PAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@0ABQAV1@@Z
+  007ff460 MATCH CTCDHeroSuit::?StatGetInterfaceType@CTCDHeroSuit@@SI?AW4ETCInterfaceType@@XZ
+  00825f10 RELOCATION_MATCH std::_Rb_tree_base<unsigned __int64, std::allocator<unsigned __int64>>::??1?$_Rb_tree_base@_KV?$allocator@_K@std@@@std@@QAE@XZ
+  0084e810 RELOCATION_MATCH NCameraModes::CBase::?AddSubComponent@CBase@NCameraModes@@QAEXV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@_N@Z
+  00856310 RELOCATION_MATCH `anonymous namespace::?ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis@?A0xb3bb2fef@@YIXAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABVCThing@@@Z
+  00858e00 RELOCATION_MATCH `anonymous namespace::?GetHelperPointNamesFromStrikeEventName@?A0xfcab76fa@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z
+  00873690 RELOCATION_MATCH NCameraModes::CFirstPerson::?Update@CFirstPerson@NCameraModes@@UAEXXZ
+  00879680 RELOCATION_MATCH NCameraModes::CProjectileWeapon::?GetPhiForPosition@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@@Z
+  008af990 RELOCATION_MATCH CombatDialogueManager::?GetBestSpeechForCreature@CombatDialogueManager@@QBEKABVCThingCreatureBase@@0ABVCCombatManager@@@Z
+  0092f310 RELOCATION_MATCH CAIStateGroup_MinionReactToPlayerInteraction::?GetGossipPhrase@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NAAK@Z
+  00985d50 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?ShoutAweUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986b10 MATCH std::_List_iterator<CClass *, std::_Const_traits<CClass *>>::??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@ABU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@1@@Z
+  0099e750 RELOCATION_MATCH _global::?GFHexCharStringToInt@@YIKABVCCharString@@@Z

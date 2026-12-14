@@ -413912,6 +413912,178 @@ $catalog = @(
         TestSource = '00/c2/CSoundEvent_SetPlaybackParameter_00c21000_test.cpp'
         PassPattern = '00c21000_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00419880'
+        Module = 'NGlobalConsole'
+        Source = '00/41/NGlobalConsole_GetAbilityEnumFromString_00419880.cpp'
+        TestSource = '00/41/NGlobalConsole_GetAbilityEnumFromString_00419880_test.cpp'
+        PassPattern = '00419880_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004a1cb0'
+        Module = 'CWorld'
+        Source = '00/4a/CWorld_PreparePrimitivesForEngine_004a1cb0.cpp'
+        TestSource = '00/4a/CWorld_PreparePrimitivesForEngine_004a1cb0_test.cpp'
+        PassPattern = '004a1cb0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00589402'
+        Module = 'CTCInventory'
+        Source = '00/58/CTCInventory_GetStyleCardsListUIComponentPC_00589402.cpp'
+        TestSource = '00/58/CTCInventory_GetStyleCardsListUIComponentPC_00589402_test.cpp'
+        PassPattern = '00589402_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '005a94bd'
+        Module = 'CTCInventoryTrade'
+        Source = '00/5a/CTCInventoryTrade_OpenInventory_005a94bd.cpp'
+        TestSource = '00/5a/CTCInventoryTrade_OpenInventory_005a94bd_test.cpp'
+        PassPattern = '005a94bd_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '005ac10e'
+        Module = 'CTCInventoryTrade'
+        Source = '00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp'
+        TestSource = '00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e_test.cpp'
+        PassPattern = '005ac10e_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006224c0'
+        Module = 'CTCInventoryQuests'
+        Source = '00/62/CTCInventoryQuests_OpenInventoryPC_006224c0.cpp'
+        TestSource = '00/62/CTCInventoryQuests_OpenInventoryPC_006224c0_test.cpp'
+        PassPattern = '006224c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00671600'
+        Module = 'CThingCreatureDef'
+        Source = '00/67/CThingCreatureDef_Transfer_00671600.cpp'
+        TestSource = '00/67/CThingCreatureDef_Transfer_00671600_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00671600_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006a6840'
+        Module = 'CThingPhysical::CHealthOverTimeHelper'
+        Source = '00/6a/CThingPhysicalCHealthOverTimeHelper_Update_006a6840.cpp'
+        TestSource = '00/6a/CThingPhysicalCHealthOverTimeHelper_Update_006a6840_test.cpp'
+        PassPattern = '006a6840_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006bb4a0'
+        Module = 'CGameTimeManager'
+        Source = '00/6b/CGameTimeManager_IsVillageTimeBetween_006bb4a0.cpp'
+        TestSource = '00/6b/CGameTimeManager_IsVillageTimeBetween_006bb4a0_test.cpp'
+        PassPattern = '006bb4a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00701010'
+        Module = 'COpinionReactionManager'
+        Source = '00/70/COpinionReactionManager_GetAttitudeOrReactionType_00701010.cpp'
+        TestSource = '00/70/COpinionReactionManager_GetAttitudeOrReactionType_00701010_test.cpp'
+        PassPattern = '00701010_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00723e50'
+        Module = 'CTCPhysicsStandard'
+        Source = '00/72/CTCPhysicsStandard_SetRHSetAsFlushOnNormal_00723e50.cpp'
+        TestSource = '00/72/CTCPhysicsStandard_SetRHSetAsFlushOnNormal_00723e50_test.cpp'
+        PassPattern = '00723e50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007c84f0'
+        Module = 'std'
+        Source = '00/7c/std_findCThingGameObjectCThingGameObject_007c84f0.cpp'
+        TestSource = '00/7c/std_findCThingGameObjectCThingGameObject_007c84f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '007c84f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007ff460'
+        Module = 'CTCDHeroSuit'
+        Source = '00/7f/CTCDHeroSuit_StatGetInterfaceType_007ff460.cpp'
+        TestSource = '00/7f/CTCDHeroSuit_StatGetInterfaceType_007ff460_test.cpp'
+        PassPattern = '007ff460_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00825f10'
+        Module = 'std::_Rb_tree_base<unsigned __int64, std::allocator<unsigned __int64>>'
+        Source = '00/82/stdRbtreebaseunsignedint64stdallocatorunsignedint64_Rbtreebaseunsignedint64stdallocatorunsignedint64_00825f10.cpp'
+        TestSource = '00/82/stdRbtreebaseunsignedint64stdallocatorunsignedint64_Rbtreebaseunsignedint64stdallocatorunsignedint64_00825f10_test.cpp'
+        PassPattern = '00825f10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0084e810'
+        Module = 'NCameraModes::CBase'
+        Source = '00/84/NCameraModesCBase_AddSubComponent_0084e810.cpp'
+        TestSource = '00/84/NCameraModesCBase_AddSubComponent_0084e810_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0084e810_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00856310'
+        Module = '`anonymous namespace'''
+        Source = '00/85/anonymousnamespace_ProcessWeaponTrailPointsToIncludeCylinderCloseTo_00856310.cpp'
+        TestSource = '00/85/anonymousnamespace_ProcessWeaponTrailPointsToIncludeCylinderCloseTo_00856310_test.cpp'
+        PassPattern = '00856310_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00858e00'
+        Module = '`anonymous namespace'''
+        Source = '00/85/anonymousnamespace_GetHelperPointNamesFromStrikeEventName_00858e00.cpp'
+        TestSource = '00/85/anonymousnamespace_GetHelperPointNamesFromStrikeEventName_00858e00_test.cpp'
+        PassPattern = '00858e00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00873690'
+        Module = 'NCameraModes::CFirstPerson'
+        Source = '00/87/NCameraModesCFirstPerson_Update_00873690.cpp'
+        TestSource = '00/87/NCameraModesCFirstPerson_Update_00873690_test.cpp'
+        PassPattern = '00873690_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00879680'
+        Module = 'NCameraModes::CProjectileWeapon'
+        Source = '00/87/NCameraModesCProjectileWeapon_GetPhiForPosition_00879680.cpp'
+        TestSource = '00/87/NCameraModesCProjectileWeapon_GetPhiForPosition_00879680_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00879680_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008af990'
+        Module = 'CombatDialogueManager'
+        Source = '00/8a/CombatDialogueManager_GetBestSpeechForCreature_008af990.cpp'
+        TestSource = '00/8a/CombatDialogueManager_GetBestSpeechForCreature_008af990_test.cpp'
+        PassPattern = '008af990_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0092f310'
+        Module = 'CAIStateGroup_MinionReactToPlayerInteraction'
+        Source = '00/92/CAIStateGroupMinionReactToPlayerInteraction_GetGossipPhrase_0092f310.cpp'
+        TestSource = '00/92/CAIStateGroupMinionReactToPlayerInteraction_GetGossipPhrase_0092f310_test.cpp'
+        PassPattern = '0092f310_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00985d50'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_ShoutAweUpdate_00985d50.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_ShoutAweUpdate_00985d50_test.cpp'
+        PassPattern = '00985d50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00986b10'
+        Module = 'std::_List_iterator<CClass *, std::_Const_traits<CClass *>>'
+        Source = '00/98/stdListiteratorCClassstdConsttraitsCClass_ListiteratorCClassstdConsttraitsCClass_00986b10.cpp'
+        TestSource = '00/98/stdListiteratorCClassstdConsttraitsCClass_ListiteratorCClassstdConsttraitsCClass_00986b10_test.cpp'
+        PassPattern = '00986b10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0099e750'
+        Module = '_global'
+        Source = '00/99/global_GFHexCharStringToInt_0099e750.cpp'
+        TestSource = '00/99/global_GFHexCharStringToInt_0099e750_test.cpp'
+        PassPattern = '0099e750_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

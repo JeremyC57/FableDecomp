@@ -582,7 +582,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004197a0	SetQuit	CMainGameComponent	__thiscall	void	1	CMainGameComponent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CMainGameComponent_SetQuit_004197a0.cpp
 004197b0	IsEditorActive	CMainGameComponent	__thiscall	bool	1	CMainGameComponent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CMainGameComponent_IsEditorActive_004197b0.cpp
 004197b3	`scalar_deleting_destructor'	CMainGameComponent	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CLandscapeBackgroundPatch_vectordeletingdestructor_004197b3.cpp
-00419880	HeroAbility_StringToID	_global	unknown	undefined	0		0			discovered	boundary							
+00419880	GetAbilityEnumFromString	NGlobalConsole	unknown	undefined	0		0			discovered	boundary							
 00419ca0	ConsoleSetConsoleDebugString	NGlobalConsole	unknown	undefined	0		0			discovered	boundary							
 00419d30	ConsoleSetControlScheme	NGlobalConsole	unknown	undefined	0		0			discovered	boundary							
 00419d90	Initialise	NGlobalConsole	__fastcall	void	0		1	yes	accepted									
@@ -4400,7 +4400,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004a1840	Load	CWorld	__thiscall	void	2	CWorld *,CWideString *	1	yes	accepted									
 004a1c41	Catch@004a1c41	_global	unknown	undefined	0		0	yes	accepted									
 004a1c8e	OnShowTrophyInitialise	CTCTrophy	__thiscall	void	2	CTCTrophy *,CThing *	1	yes	accepted									
-004a1cb0	CWorld::PreparePrimitivesForEngine	CWorld	__thiscall	void	2	CWorld *,CEnginePrimitivePrepareInfo const &	1	yes	accepted									
+004a1cb0	PreparePrimitivesForEngine	CWorld	__thiscall	void	2	CWorld *,CEnginePrimitivePrepareInfo const &	1	yes	accepted									
 004a21f0	LoadGameStateInternal	CWorld	__thiscall	bool	3	CWorld *,CWideString *,bool	1	yes	accepted									
 004a2d70	LoadHeroStateInternal	CWorld	__thiscall	bool	2	CWorld *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CWorld_LoadHeroStateInternal_004a2d70.cpp
 004a2e90	Uninitialise	CWorld	__thiscall	void	1	CWorld *	1	yes	accepted									
@@ -10946,7 +10946,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00587b93	OpenPCScoreboard	CTCInventory	__thiscall	void	1	CTCInventory *	1	yes	accepted									
 00587bff	OpenPCSkillsMenu	CTCInventory	__thiscall	void	1	CTCInventory *	1	yes	accepted									
 0058807d	OpenPCInventoryMenu	CTCInventory	__thiscall	void	1	CTCInventory *	1	yes	accepted									
-00589402	GetStyleCardsListUIComponent	CTCInventory	__thiscall	void	5	CTCInventory *,long,long,long,CComponent *	1	yes	accepted									
+00589402	GetStyleCardsListUIComponentPC	CTCInventory	__thiscall	void	5	CTCInventory *,long,long,long,CComponent *	1	yes	accepted									
 00589a30	OpenPCMapMenu	CTCInventory	__thiscall	void	1	CTCInventory *	1	yes	accepted									
 00589c55	~CTCInventory	CTCInventory	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
 00589d30	CloseInventory	CTCInventory	__thiscall	void	1	CTCInventory *	1	yes	accepted									
@@ -16205,7 +16205,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006a6290	ModifyHealthOverTime	CThingPhysical	unknown	undefined	0		0	yes	accepted									
 006a62e0	InternalModifyHealth	CThingPhysical	__thiscall	void	3	CThingPhysical *,float,bool	1	yes	accepted									
 006a64d0	DrawPreparePrimitivesForRendering	CThingPhysical	__thiscall	bool	2	CThingPhysical *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
-006a6840	FUN_006a6840	_global	unknown	undefined	0		0			discovered	boundary							
+006a6840	Update	CThingPhysical::CHealthOverTimeHelper	unknown	undefined	0		0			discovered	boundary							
 006a6880	WorldUpdate	CThingPhysical	__thiscall	bool	1	CThingPhysical *	1	yes	accepted									
 006a68f0	ModifyHealth	CThingPhysical	__thiscall	void	3	CThingPhysical *,float,bool	1	yes	accepted									
 006a6ab0	CIntelligentPointer	CIntelligentPointer<CThingPhysical>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CThing *	0	yes	accepted									
@@ -16700,7 +16700,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006bb2f0	SetAsUsingVillageTime	CGameTimeManager	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CXMVPlaybackInfo_CXMVPlaybackInfo_006bb2f0.cpp
 006bb300	GetTimeAs24HourClock	CGameTimeManager	unknown	undefined	0		0	yes	accepted									
 006bb390	IsTimeBetween	CGameTimeManager	unknown	undefined	0		0	yes	accepted									
-006bb4a0	FUN_006bb4a0	_global	unknown	undefined	0		0			discovered	boundary							
+006bb4a0	IsVillageTimeBetween	CGameTimeManager	unknown	undefined	0		0			discovered	boundary							
 006bb5b0	IsTimeBetween	CGameTimeManager	__thiscall	bool	4	CGameTimeManager *,float,float,float	1	yes	accepted									
 006bb720	FastForwardTimeTo	CGameTimeManager	__thiscall	void	3	CGameTimeManager *,float,float	1	yes	accepted									
 006bb790	IsNightSounds	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
@@ -18913,7 +18913,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00723c00	GetFacingVector	CTCPhysicsStandard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00723c20	GetFacingVector	CTCPhysicsStandard	__thiscall	C3DVector	2	CTCPhysicsStandard *,float	1	yes	accepted									
 00723c80	GetRHSet	CTCPhysicsStandard	__thiscall	CRightHandedSet	2	CTCPhysicsRigidBody *,float	1	yes	accepted									
-00723e50	CCharacter_UpdateOrientation	_global	unknown	undefined	0		0	yes	accepted									
+00723e50	SetRHSetAsFlushOnNormal	CTCPhysicsStandard	unknown	undefined	0		0	yes	accepted									
 00723f90	~CTCPhysicsStandard	CTCPhysicsStandard	__thiscall	void	1	CEngineInternalPrimitiveMeshBase *	1	yes	accepted									
 00723fd0	CTCPhysicsStandard	CTCPhysicsStandard	__thiscall	undefined	2	CTCActivationTrigger *,CThing *	0	yes	accepted									
 00724010	OnCreate	CTCPhysicsStandard	__thiscall	void	1	CTCPhysicsStandard *	1	yes	accepted									
@@ -22555,7 +22555,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007c81a0	OnRemove	CTCHitOnCollision	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c81b0	CTCHitOnCollision	CTCHitOnCollision	__thiscall	undefined	2	CTCCreatureFlyOnSpline *,CThing *	0	yes	accepted									
 007c81f0	OnCollision	CTCHitOnCollision	__thiscall	void	4	CTCHitOnCollision *,C3DVector *,C3DVector *,CThing *	1	yes	accepted									
-007c84f0	FUN_007c84f0	_global	unknown	undefined	0		0			discovered	boundary							
+007c84f0	find<CThingGameObject **, CThingGameObject *>	std	unknown	undefined	0		0			discovered	boundary							
 007c8510	GetInterfaceType	CTCHitOnCollision	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c8520	GetClassTypeName	CTCHitOnCollision	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\CActionDoCreatureAction_GetActionName_007c8520.cpp
 007c8540	`scalar deleting destructor'	CTCHitOnCollision	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\CLandscapeBackgroundPatch_vectordeletingdestructor_007c8540.cpp
@@ -23728,7 +23728,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007ff0c0	IsActionPointIndexBlocked	CTCNamedUserActionPoints	__thiscall	bool	5	CTCNamedUserActionPoints *,CThing *,C3DVector *,CRightHandedSet *,long	1	yes	accepted									
 007ff190	GetFreeNamedActionPoint	CTCNamedUserActionPoints	__thiscall	bool	8	CTCNamedUserActionPoints *,CThing *,C3DVector *,CRightHandedSet *,CCharString,long *,long,bool	1	yes	accepted									
 007ff2f0	OnCreate	CTCNamedUserActionPoints	unknown	undefined	0		0	yes	accepted									
-007ff460	FUN_007ff460	_global	unknown	undefined	0		0			discovered	boundary							
+007ff460	StatGetInterfaceType	CTCDHeroSuit	unknown	undefined	0		0			discovered	boundary							
 007ff5a0	__find_if<std::pair<EClothingSuitPart, bool> *, CIsSuitPartType>	std	unknown	undefined	0		0			discovered	gapscan							
 007ff7d0	Create	CTCDHeroSuit	__fastcall	CThing *	2	long,C3DVector *	1	yes	accepted									
 007ff8a0	OnCreate	CTCDHeroSuit	unknown	undefined	0		0	yes	accepted									
@@ -24460,7 +24460,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00825cf0	erase	std::vector<CMap::CScriptedMapBrushUpdateArea, std::allocator<CMap::CScriptedMapBrushUpdateArea>>	unknown	undefined	0		0	yes	accepted									
 00825d40	ConvertToThisVersion	CReplaceSerialise<CFileFormatBrush,COldFileFormatBrush>	unknown	undefined	0		0	yes	accepted									
 00825e00	ConvertPreviousUnknownVersionUp	CReplaceSerialise<class COldFileFormatHeightMapCell3, class COldFileFormatHeightMapCell2>	unknown	undefined	0		0	yes	accepted									
-00825f10	FUN_00825f10	_global	unknown	undefined	0		0			discovered	boundary							
+00825f10	~_Rb_tree_base<unsigned __int64, std::allocator<unsigned __int64>>	std::_Rb_tree_base<unsigned __int64, std::allocator<unsigned __int64>>	unknown	undefined	0		0			discovered	boundary							
 00825f20	~CRetailTree_erase00824830	CRetailTree_erase00824830	unknown	undefined	0		0	yes	accepted									
 00825f70	~CRetailTree_erase00824870	CRetailTree_erase00824870	unknown	undefined	0		0	yes	accepted									
 00826000	set	std::set	unknown	undefined	0		0	yes	accepted									
@@ -25501,7 +25501,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008562e0	IsVitalStrike	CCombatActionBase	__thiscall	bool	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\85\CCombatActionBase_IsVitalStrike_008562e0.cpp
 008562f0	IsUsingAnimationMovement	CCombatActionBase	__thiscall	bool	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\85\CCombatActionBase_IsUsingAnimationMovement_008562f0.cpp
 00856300	IsMovementUsingPhysics	CCombatActionBase	__thiscall	bool	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\85\CCombatActionBase_IsMovementUsingPhysics_00856300.cpp
-00856310	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	_global	__fastcall	void	2	vector<std::pair<C3DVector,C3DVector>,std::allocator<std::pair<C3DVector,C3DVector>_>_> *,CThing *	1	yes	accepted									
+00856310	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	`anonymous namespace'	__fastcall	void	2	vector<std::pair<C3DVector,C3DVector>,std::allocator<std::pair<C3DVector,C3DVector>_>_> *,CThing *	1	yes	accepted									
 00856570	IsThingWithHelperPoints	_global	__fastcall	bool	2	CThing *,vector<CCharString,std::allocator<CCharString>_> *	1	yes	accepted									
 008565b0	GetAnimationIndex	CCombatActionBase	__thiscall	long	1	CCombatActionBase *	1	yes	accepted									
 008565c0	IsMeleeFlourish	CCombatActionBase	__thiscall	bool	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\85\CCombatActionBase_CCombatActionBaseIsMeleeFlourish_008565c0.cpp
@@ -25546,7 +25546,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008587b0	ProcessPossibleObjectStrikeEvent	CCombatActionBase	__thiscall	void	4	float,const std::pair<C3DVector,C3DVector>&,const std::pair<C3DVector,C3DVector>&,CThingGameObject&	1	yes	accepted									
 00858a20	SetupCombatInterrupts	CCombatActionBase	__thiscall	void	1	CCombatActionBase *	1	yes	accepted									
 00858cc0	OnBlowBlocked	CCombatActionBase	__thiscall	void	2	CCombatActionBase *,bool	1	yes	accepted									
-00858e00	GetHelperPointNamesFromStrikeEventName	`anonymousnamespace'	__fastcall	void	5	CCharString *,vector<CCharString,std::allocator<CCharString>_> *,bool,bool,bool	1	yes	accepted									
+00858e00	GetHelperPointNamesFromStrikeEventName	`anonymous namespace'	__fastcall	void	5	CCharString *,vector<CCharString,std::allocator<CCharString>_> *,bool,bool,bool	1	yes	accepted									
 00859040	GetThingDoingDamageFromCreatureAndEventName	_global	__fastcall	CThing *	5	CThing *,CCharString *,bool,bool,bool	1	yes	accepted									
 008591e0	PerformPossibleDamageAction	CCombatActionBase	__thiscall	void	2	CCombatActionBase *,float	1	yes	accepted									
 00859660	ResetMeleeCombatAbilityEffects	CCombatActionBase	__thiscall	void	1	CCombatActionBase *	1	yes	accepted									
@@ -26140,7 +26140,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00873570	OnDie	NCameraModes::CSimplePointBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 008735b0	OnDie	NCameraModes::CFirstPerson	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 008735d0	OnInit	NCameraModes::CFirstPerson	__thiscall	void	1	CFirstPerson *	1	yes	accepted									
-00873690	CVertexBufferWin32_UpdateTransform	_global	unknown	undefined	0		0	yes	accepted									
+00873690	Update	NCameraModes::CFirstPerson	unknown	undefined	0		0	yes	accepted									
 008738f0	Alloc	NCameraModes::CFirstPerson::CFirstPersonInit	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00873930	Alloc	CLookAtFrontInit	__thiscall	CBase *	3	CLookAtFrontInit *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *	1	yes	accepted									
 00873a10	CSimplePointBase	NCameraModes::CSimplePointBase	__thiscall	undefined	6	CLookAtFront *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *,C3DVector *,C3DVector *,bool	0	yes	accepted									
@@ -26211,7 +26211,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00879070	GetHeightParamForPostionWithPhi	NCameraModes::CProjectileWeapon	unknown	undefined	0		0	yes	accepted									
 00879560	GetHeightParamForTargetedThingWithPhi	NCameraModes::CProjectileWeapon	__thiscall	float	3	CProjectileWeapon *,CThing *,float	1	yes	accepted									
 00879620	CProjectileWeapon	NCameraModes::CProjectileWeapon	__thiscall	undefined	5	CProjectileWeapon *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *,float,float	0	yes	accepted									
-00879680	ProjectileWeapon_CalcPhiAngle	_global	unknown	undefined	0		0	yes	accepted									
+00879680	GetPhiForPosition	NCameraModes::CProjectileWeapon	unknown	undefined	0		0	yes	accepted									
 008798c0	GetPhiForTargetedThing	NCameraModes::CProjectileWeapon	__thiscall	float	2	CProjectileWeapon *,CThing *	1	yes	accepted									
 00879900	Update	NCameraModes::CProjectileWeapon	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0087a7c0	GetPBestThingInRoughArea<CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature>,CThingCompare_Nearest,CThingCreatureBase>	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature> *,CThingCompare_Nearest *,CThingCreatureBase * *	1	yes	accepted									
@@ -33049,12 +33049,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00985440	HeroImitationPlayUpdate	CAIStateGroup_OpinionReactionRoot	__thiscall	bool	1	CAIStateGroup_OpinionReactionRoot *	1	yes	accepted									
 009857d0	HeroTitleAtHeroUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0	yes	accepted									
 009859a0	HeroTitleToSelfUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0	yes	accepted									
-00985d50	FUN_00985d50	_global	unknown	undefined	0		0			discovered	boundary							
+00985d50	ShoutAweUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	boundary							
 00985f40	WifeClothingUpdate	CAIStateGroup_OpinionReactionRoot	__thiscall	bool	2	CAIStateGroup_OpinionReactionRoot *,EOpinionAttitudeType	1	yes	accepted									
 00986210	CallingChildrenIsRunnable	CAIStateGroup_OpinionReactionRoot	__thiscall	bool	1	CAIStateGroup_OpinionReactionRoot *	1	yes	accepted									
 009863e0	CommentAboutHeroIsRunnable	CAIStateGroup_OpinionReactionRoot	__thiscall	bool	1	CAIStateGroup_OpinionReactionRoot *	1	yes	accepted									
 00986510	MarriageCommentIsRunnable	CAIStateGroup_OpinionReactionRoot	__thiscall	bool	1	CAIStateGroup_OpinionReactionRoot *	1	yes	accepted									
-00986b10	FUN_00986b10	_global	unknown	undefined	0		0			discovered	boundary							
+00986b10	_List_iterator<CClass *, std::_Const_traits<CClass *>>	std::_List_iterator<CClass *, std::_Const_traits<CClass *>>	unknown	undefined	0		0			discovered	boundary							
 00986c30	operator()<CThingAICreature const>	CThingCompare_Nearest	__thiscall	CThingMarker *	3	CThingCompare_Nearest *,CThingMarker *,CThingMarker *	1	yes	accepted									
 00986d90	GetPBestThing<CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsAlliedWithFaction >, CThingCompare_Nearest, const CThingAICreature>	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,CFilter_Bind2<CThingFilter_IsNot,CThingFilter_IsAlliedWithFaction> *,CThingCompare_Nearest *,CThingAICreature * *	1	yes	accepted									
 00986e30	GetPFirstThing<CFilter_Bind3<CThingFilter_IsNot, CThingFilter_IsCreatureType, CThingFilter_In2DRange >, const CThingAICreature>	CThingSearchTools	__thiscall	bool	3	CThingSearchTools *,CFilter_Bind3<CThingFilter_IsNot,CThingFilter_IsCreatureType,CThingFilter_In2DRange> *,CThingAICreature * *	1	yes	accepted									
@@ -33609,7 +33609,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0099e5f0	SaveToFile	CCharString	__thiscall	void	2	CCharString *,CAFile *	1	yes	accepted									
 0099e620	GFIsCharStringNumber	_global	__fastcall	bool	1	CCharString *	1	yes	accepted									
 0099e690	GFCharStringToFloat	_global	unknown	undefined	0		0	yes	accepted									
-0099e750	FUN_0099e750	_global	unknown	undefined	0		0			discovered	boundary							
+0099e750	GFHexCharStringToInt	_global	unknown	undefined	0		0			discovered	boundary							
 0099e7f0	GFCharStringToInt	_global	__fastcall	long	1	CCharString *	1	yes	accepted									
 0099e870	GFCharStringToUHUGE	_global	unknown	undefined	0		0	yes	accepted									
 0099e900	operator!=	CCharString	__thiscall	bool	3	less<CCharString> *,CCharString *,CCharString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CCharString_NotEqual_0099e900.cpp
