@@ -102,7 +102,7 @@ parity, coverage, and naming reports:
 | Reconstruction | Landed byte-matching genuine C++, all 58,668 known functions | **58,554** (99.81%) |
 | Reconstruction | Landed byte-matching genuine C++, original catalog | 49,493 (99.84%) |
 | Reconstruction | Retail function bytes reproduced by genuine C++ | 9,956,956 (98.36%) |
-| Reconstruction | — landed rows using retail inline asm (grade `retail_asm`, counted as genuine) | 354 |
+| Reconstruction | — landed rows using retail inline asm (grade `retail_asm`, counted as genuine) | 356 |
 | Reconstruction | — landed rows that are toolchain/vendor library bytes (grade `toolchain_library`, counted as genuine) | 451 |
 | Reconstruction | — landed VC7.1 compiles of vendor CRT source (`// Library:` line, counted as genuine) | 8 |
 | Reconstruction | — of the `toolchain_library` rows, third-party vendor code rebuilt from unmodified source (`// Vendor-library:`) | 9 |

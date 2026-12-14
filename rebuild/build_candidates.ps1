@@ -213447,10 +213447,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6ac60'
-        Module = 'CSampleScaler_00c6ac60'
+        Module = 'CSalBaseReverb'
         Source = '00/c6/CSampleScaler00c6ac60_Scale_00c6ac60.cpp'
         TestSource = '00/c6/CSampleScaler00c6ac60_Scale_00c6ac60_test.cpp'
         PassPattern = '00c6ac60_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
     }
     [pscustomobject]@{
         Address = '00caa080'
@@ -214154,10 +214155,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6acc0'
-        Module = 'CSoundMixer'
+        Module = 'CSalBaseReverb'
         Source = '00/c6/CSoundMixer_MixBlocks_00c6acc0.cpp'
         TestSource = '00/c6/CSoundMixer_MixBlocks_00c6acc0_test.cpp'
         PassPattern = '00c6acc0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
     }
     [pscustomobject]@{
         Address = '00c74450'

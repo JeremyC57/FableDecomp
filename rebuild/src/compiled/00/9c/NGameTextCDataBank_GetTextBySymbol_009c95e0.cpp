@@ -1,5 +1,4 @@
 // NGameText::CDataBank::GetTextBySymbol(const CCharString& symbol) const -- the wide text of a symbol: CRC the symbol, look the entry up, and when it is a plain text entry (data type 0) return a copy of its text; otherwise return the bank's empty string
-// Leaf: GetTextBySymbol
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C95E0, length 150 bytes (`ret 8`: hidden result + symbol).
 // Callees: CCRC::Calc @ 0x004014A0 (`__fastcall(0, chars, length)`, the symbol's CRC; "" @ 0x0129AAF4 for a null string),
 // CDataBank::LookupValue(unsigned long) @ 0x009CC410 (entry index, 0 = none), CDataBank::GetEntryDataType(unsigned long)
@@ -13,73 +12,92 @@
 // counted-pointer object re-reads the slot at every use.
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): 0x013BCA24 is CWideString::NullString (?NullString@CWideString@@2V1@A, public static;
 //   Ego_r.pdb + FableWin.pdb `dynamic initializer for 'CWideString::NullString'', initializer 0x01223DA0 landed by agentFAM09); was g_emptyWideString_013bca24.
-#include "fable_compiler.h"
-class CCharStringData { public:
-    const char*   m_pChars;                        // +0x00
-    unsigned long m_length;                        // +0x04
-};
-extern const char g_emptyLiteral_0129aaf4[];       // 0x0129AAF4: ""
-class CCharString { public:
-    CCharStringData* m_pStringData;
-    unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
-};
-class CCRC { public: static unsigned long __fastcall Calc(unsigned long seed, const void* data, unsigned long length); };   // 0x004014A0: CRC
-
-class CWideString { public:
-    void* PStringData;
-    CWideString(const CWideString& other);          // 0x0099B720
-public:
-    static CWideString NullString;                  // 0x013BCA24 ?NullString@CWideString@@2V1@A
-};
-
-namespace NGameText {
-class CTextEntry { public:                                // NGameText::CGroupEntry (ref-counted, polymorphic)
-    virtual void v00();
-    virtual void Destroy() const;                   // slot 1
-    mutable long  m_refCount;                       // +0x04
-    unsigned char _pad08[0x20];
-    CWideString   m_text;                           // +0x28
-};
-}
-using NGameText::CTextEntry;
-template <class T> class CIVCountedPointer { public:   // CIVCountedPointer<const NGameText::CTextEntry>
-    T* m_pObject;
-    CIVCountedPointer(const CIVCountedPointer& other);
-};
-struct CEntryReference {                            // holds the reference taken by GetPGroupEntry until the text is copied
-    const CTextEntry* m_pEntry;
-    FABLE_FORCEINLINE CEntryReference(const CTextEntry* entry) : m_pEntry(entry) { }
-    FABLE_FORCEINLINE ~CEntryReference()
-    {
-        if (--m_pEntry->m_refCount == 0)
-            m_pEntry->Destroy();
-    }
-};
-
-// NF47 (round 7): 0x009CC410 is Ego_r.pdb 0x00B1A5C0 / FableWin.pdb 0x02F978C0 ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z, the base
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   NF47 (round 7): 0x009CC410 is Ego_r.pdb 0x00B1A5C0 / FableWin.pdb 0x02F978C0 ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z, the base
 //   member this bank calls on itself (NGameText::CDataBank : CBankFile); was the made-up NGameText::CDataBank::LookupValue (in neither
 //   PDB). The local CBankFile model is replaced by engine/CBankFile.h (ENTRYQUERY: GetEntryDataType 0x009CC210; FINDINDEXBYSYMBOLCRC).
 //   The row's own NGameText::CDataBank / CTextEntry models stay (the text member +0x28 has no header opt-in yet).
-#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/005ac10e/respell/009c95e0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Find localized text by its CRC and retain the entry until the copy completes.
+// Leaf: ?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_NULLSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CBANKFILE_FINDINDEXBYSYMBOLCRC
-#include "engine/CBankFile.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_MEMBER
+#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
+#define FABLE_RETAIL_NGAMETEXT_GETPGROUPENTRY
+#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCELIST_MAKEFREESPACE
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#include "fable_string.h"
+#include "engine/NGameText_CDataBank.h"
+
 namespace NGameText {
-class CDataBank : public CBankFile { public:
-    CIVCountedPointer<const CTextEntry> GetPTextEntry(unsigned long index, bool load) const;   // 0x009C9070
-    const CWideString GetTextBySymbol(const CCharString& symbol) const;
-};
+
+inline bool CDataBankTextEntry::IsLoaded() const
+{
+    if (!PText.IsNull()) {
+        if (PText->PFileData.IsNull() || PText->PFileData->IsFinished())
+            return true;
+    }
+    return false;
+}
+
+inline const CDataBankTextEntry* CDataBank::GetTextInfo(unsigned long index) const
+{
+    if (GetEntryDataType(index) == 0)
+        return static_cast<const CDataBankTextEntry*>(Entries[index]);
+    return 0;
+}
+
+inline void CDataBank::BeginLoadingText(unsigned long entryIndex) const
+{
+    const CDataBankTextEntry* info = GetTextInfo(entryIndex);
+    if (info)
+        info->BeginLoading(entryIndex, const_cast<CDataBank&>(*this));
+}
+
+inline CIVCountedPointer<const CTextEntry> CDataBank::GetPTextEntry(unsigned long index, bool wait) const
+{
+    const CDataBankTextEntry* info = GetTextInfo(index);
+    if (info) {
+        const_cast<CDataBank*>(this)->AsyncUpdatePending();
+        if (info->IsLoaded() || wait) {
+            if (info->PText.IsNull()) {
+                BeginLoadingText(index);
+                info->BuildText();
+                const_cast<CDataBank*>(this)->ResourceList.MakeFreeSpace(0);
+            } else if (!info->PText->PFileData.IsNull()) {
+                info->BuildText();
+            }
+            info->PText->TouchResource();
+            return info->PText;
+        }
+        BeginLoadingText(index);
+    }
+    return CIVCountedPointer<const CTextEntry>();
+}
 
 const CWideString CDataBank::GetTextBySymbol(const CCharString& symbol) const
 {
-    unsigned long index = FindIndexBySymbolCRC(CCRC::Calc(0, symbol.GetChars(), symbol.GetLength()));
+    unsigned long index = FindIndexBySymbolCRC(symbol.GetCRC());
     if (index > 0 && GetEntryDataType(index) == 0) {
-        CIVCountedPointer<const CTextEntry> pointer = GetPTextEntry(index, true);
-        const CTextEntry* entry = pointer.m_pObject;
-        if (entry) {
-            CEntryReference reference(entry);
-            return entry->m_text;
-        }
+        CIVCountedPointer<const CTextEntry> entry = GetPTextEntry(index, true);
+        if (!entry.IsNull())
+            return entry->Text;
     }
     return CWideString::NullString;
 }

@@ -30890,3 +30890,13 @@ address	symbol	status	leaf_given
 009e9ab0	??0CDateAndTime@@QAE@XZ	MATCH	??0CDateAndTime@@QAE@XZ
 00a60510	??0CEntry@CChecksumCacheFile@@QAE@XZ	RELOCATION_MATCH	??0CEntry@CChecksumCacheFile@@QAE@XZ
 00a606c0	??$__default_constructed_aux@UCEntry@CChecksumCacheFile@@@std@@YI?AUCEntry@CChecksumCacheFile@@PAU12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__default_constructed_aux@UCEntry@CChecksumCacheFile@@@std@@YI?AUCEntry@CChecksumCacheFile@@PAU12@ABU__false_type@0@@Z
+00403a10	?GetAsCharArray@CCharString@@QBEPBDXZ	RELOCATION_MATCH	?GetAsCharArray@CCharString@@QBEPBDXZ
+0099abf0	?SetPosition@CDiskFileWin32@@UAEXJ@Z	RELOCATION_MATCH	?SetPosition@CDiskFileWin32@@UAEXJ@Z
+0099f1f0	?Sprintf@CCharString@@QAAXPBDZZ	RELOCATION_MATCH	?Sprintf@CCharString@@QAAXPBDZZ
+00a5afb0	?Write@CCachedFile@@UAEXPBXJPAVCASuspendableProcess@@@Z	RELOCATION_MATCH	?Write@CCachedFile@@UAEXPBXJPAVCASuspendableProcess@@@Z
+00a5b190	?SetLength@CCachedFile@@UAEXJ@Z	RELOCATION_MATCH	?SetLength@CCachedFile@@UAEXJ@Z
+00c60410	?DeleteChangesList@CEAXListener@@QAEXXZ	RELOCATION_MATCH	?DeleteChangesList@CEAXListener@@QAEXXZ
+00c60930	??1CEAXListener@@UAE@XZ	RELOCATION_MATCH	??1CEAXListener@@UAE@XZ
+00c6aa10	?mmxMixUnaligned@@YAXPBFIPAHG@Z	RELOCATION_MATCH	?mmxMixUnaligned@@YAXPBFIPAHG@Z
+00c6ac60	?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z	RELOCATION_MATCH	?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z
+00c6acc0	?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z	RELOCATION_MATCH	?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z

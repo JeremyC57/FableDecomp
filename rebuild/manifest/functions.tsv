@@ -60,7 +60,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00403790	ReleaseData	CCountedPointer<CAProgressDisplay>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00403790.cpp
 004038c0	`vector_constructor_iterator'	_global	__stdcall	void	4	void *,uint,int,_func_void_ptr_void_ptr *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\global_vectorconstructoriterator_004038c0.cpp
 00403a00	GetLength	CCharString	__thiscall	long	1	CCharString *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CCharString_GetLength_00403a00.cpp
-00403a10	operator_char_const*	CCharString	__thiscall	char *	1	CCharString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CCharString_operatorcharconst_00403a10.cpp
+00403a10	GetAsCharArray	CCharString	__thiscall	char *	1	CCharString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CCharString_operatorcharconst_00403a10.cpp
 00403b10	CSystemManagerInit	CSystemManagerInit	__thiscall	undefined	1	CSystemManagerInit *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CSystemManagerInit_CSystemManagerInit_00403b10.cpp
 00403c20	Init	CStringParser	__thiscall	void	5	CStringParser *,CCharString *,_func_void_CCharString_ptr *,CCharString *,long	1	yes	accepted									
 00403c60	compare	std::__char_traits_base<unsigned short,unsigned short>	__cdecl	int	3	ushort const *,ushort const *,ulong	1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\40\0x00403C60_global_MemCmp_Unsigned16.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\Global_MemCmpUnsigned16_00403c60.cpp
@@ -47315,7 +47315,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5ff50	CEAXBufferList	CEAXBufferList	__thiscall	undefined	1	CBase *	0	yes	accepted									
 00c5ff60	RemoveSource	CEAXListener	unknown	undefined	0		0	yes	accepted									
 00c5ffb0	AddToChangesList	CEAXListener	unknown	undefined	0		0	yes	accepted									
-00c60410	ClearEvents	CEAXListener	__thiscall	void	1	CDrawGuildSeal *	1	yes	accepted									
+00c60410	DeleteChangesList	CEAXListener	__thiscall	void	1	CDrawGuildSeal *	1	yes	accepted									
 00c60450	ClampFloatProperty	CEAXListener	unknown	undefined	0		0	yes	accepted									
 00c604e0	CEnvironmentSpellEffectInterface	CEnvironmentSpellEffectInterface	__thiscall	undefined	2	CEnvironmentSpellEffectInterface *,CEnvironment *	0	yes	accepted									
 00c60930	~CEAXListener	CEAXListener	unknown	undefined	0		0	yes	accepted									
@@ -47503,7 +47503,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c6a780	~CReverbProcessor	CReverbProcessor	__thiscall	void	1	CTCInventoryClothing *	1	yes	accepted									
 00c6a8b0	BeginScript	NScript::CQ_GuildTrainingSkillScript	unknown	undefined	0		0	yes	accepted									
 00c6a9f0	`scalar deleting destructor'	CReverbProcessor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a9f0.cpp
-00c6aa10	MixSamplesMMX	_global	unknown	undefined	0		0	yes	accepted									
+00c6aa10	mmxMixUnaligned	_global	unknown	undefined	0		0	yes	accepted									
 00c6aae0	ScaleAccumulate16RampMMX	_global	unknown	undefined	0		0	yes	accepted									
 00c6abf0	SetFlagReturnZero_00c6abf0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
 00c6ac00	sub_00c6ac00	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -47511,9 +47511,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c6ac20	SetMemberConst_00c6ac20	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CBase_CBase_00c6ac20.cpp
 00c6ac30	vfunc_0	CVtable_012b95a8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ac30.cpp
 00c6ac50	SetMemberConst_00c6ac50	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CBase_CBase_00c6ac50.cpp
-00c6ac60	Scale	CSampleScaler_00c6ac60	__thiscall	void	1	CTCCarryable *	1	yes	accepted									
+00c6ac60	MixSourceMono	CSalBaseReverb	__thiscall	void	1	CTCCarryable *	1	yes	accepted									
 00c6ac90	MixBlockRamped	CSoundMixer	__thiscall	void	2	CTCCarrying *,void *	1	yes	accepted									
-00c6acc0	MixBlocks	CSoundMixer	unknown	undefined	0		0	yes	accepted									
+00c6acc0	MixSourceDiscreteMultichannel	CSalBaseReverb	unknown	undefined	0		0	yes	accepted									
 00c6ad10	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00c6ad70	CAudioContextBase	CAudioContextBase	__thiscall	void	2	CSimpleMemoryPool *,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CSimpleMemoryPool_SetCapacity_00c6ad70.cpp
 00c6ad90	vfunc_0	CVtable_012b95c4	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp

@@ -1,7 +1,6 @@
 // CSalSw3DVoice::ProcessReverbMix(const short* psSamples) -- mixes the samples into the reverb input through the platform mixer with the
 //   environment gain; a pending gain update (m_bUpdateEnvironmentGain) is applied as a 128-step ramp from m_gainEnvironment to
 //   m_gainEnvironmentNew
-// Leaf: ?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C54EA0, length 129 bytes (+ int3 padding); `ret 4`. Only caller: ?Mix@CSalSw3DVoice
 //   0x00C54F30 (0x00C54FD2).
 // Name: best-evidence, slot-position (SDK 2.10 fork; body differs). The one call of ?Mix@CSalSw3DVoice between its two
@@ -17,6 +16,14 @@
 // Shape: the scaler is re-read for the ramp call after the flag store (the byte store may alias the global chain); the
 // signed `/ 128` is `cdq ; and edx,7Fh ; add ; sar 7`; the 16-bit volume is loaded once into cx for both the difference
 // and the push.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c54ea0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALBASEREVERB_DISCRETE_MIX
+#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
@@ -24,26 +31,18 @@
 #define FABLE_RETAIL_CSALSW3D_SLOT_OVERRIDES
 #define FABLE_RETAIL_CSALSW3D_REVERBMIX
 #include "engine/CSalSw3DVoice.h"
-struct CVolumeScaler {                             // the master object's +0x17c member
-    void Ramp(void* dest, unsigned short volume, long step);   // 0x00C6AC90
-    void Scale(void* dest, unsigned short volume);             // 0x00C6AC60 (landed CSampleScaler_00c6ac60::Scale)
-};
-
-struct CAudioMaster {                              // the global master object 0x0143BC2C (0x1d8 bytes)
-    unsigned char  _pad[0x17c];
-    CVolumeScaler* m_pScaler;                      // +0x17c
-};
-extern CAudioMaster* g_pAudioMaster;               // 0x0143BC2C
+#include "engine/CSalOpenALReverb.h"
+#include "engine/CSalPlatform.h"
 
 void CSalSw3DVoice::ProcessReverbMix(const short* psSamples)
 {
-    if (!g_pAudioMaster->m_pScaler)
+    if (!g_pSal->GetReverb())
         return;
     if (m_bUpdateEnvironmentGain) {
         m_bUpdateEnvironmentGain = false;
-        g_pAudioMaster->m_pScaler->Ramp((void*)psSamples, m_gainEnvironment, (m_gainEnvironmentNew - m_gainEnvironment) / 128);
+        g_pSal->GetReverb()->MixSourceMonoFade(psSamples, m_gainEnvironment, (m_gainEnvironmentNew - m_gainEnvironment) / 128);
         m_gainEnvironment = m_gainEnvironmentNew;
     } else {
-        g_pAudioMaster->m_pScaler->Scale((void*)psSamples, m_gainEnvironment);
+        g_pSal->GetReverb()->MixSourceMono(psSamples, m_gainEnvironment);
     }
 }

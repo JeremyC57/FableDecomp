@@ -600,3 +600,9 @@ address	name	evidence
 009e9ab0	CDateAndTime::CDateAndTime	Codex pass 33 naming: ??0CDateAndTime@@QAE@XZ (PDB sets: EF); object equal to HEAD apart from names
 00a60510	CChecksumCacheFile::CEntry::CEntry	Codex pass 33 naming: ??0CEntry@CChecksumCacheFile@@QAE@XZ (PDB sets: F); object equal to HEAD apart from names
 00a606c0	std::__default_constructed_aux<struct_CChecksumCacheFile::CEntry>	Codex pass 33 naming: ??$__default_constructed_aux@UCEntry@CChecksumCacheFile@@@std@@YI?AUCEntry@CChecksumCacheFile@@PAU12@ABU__false_type@0@@Z (PDB sets: -); object equal to HEAD apart from names
+00403a10	CCharString::GetAsCharArray	Codex pass 33 naming: ?GetAsCharArray@CCharString@@QBEPBDXZ (PDB sets: EF); object equal to HEAD apart from names
+0099abf0	CDiskFileWin32::SetPosition	Codex pass 33 naming: ?SetPosition@CDiskFileWin32@@UAEXJ@Z (PDB sets: EF); object equal to HEAD apart from names
+00c60410	CEAXListener::DeleteChangesList	Codex pass 33 naming: ?DeleteChangesList@CEAXListener@@QAEXXZ (PDB sets: -); object equal to HEAD apart from names
+00c6aa10	_global::mmxMixUnaligned	Codex pass 33 naming: ?mmxMixUnaligned@@YAXPBFIPAHG@Z (PDB sets: -); object equal to HEAD apart from names
+00c6ac60	CSalBaseReverb::MixSourceMono	Codex pass 33 naming: ?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z (PDB sets: -); object equal to HEAD apart from names
+00c6acc0	CSalBaseReverb::MixSourceDiscreteMultichannel	Codex pass 33 naming: ?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z (PDB sets: -); object equal to HEAD apart from names

@@ -1,0 +1,44 @@
+addr       parity           behav  name
+00403a10   RELOCATION_MATCH PASS   GetAsCharArray
+0099abf0   RELOCATION_MATCH PASS   SetPosition
+0099efe0   RELOCATION_MATCH PASS   operator=
+0099f1f0   RELOCATION_MATCH PASS   Sprintf
+0099f690   WARN STANDIN_LEAF ??H@YI?AVCCharString@@PBDABV0@@Z (catalog operator+(const char*, const CCharString&); names another function)
+0099f690   RELOCATION_MATCH PASS   operator+(const char*, const CCharString&)
+009c95e0   RELOCATION_MATCH PASS   GetTextBySymbol
+00a36430   RELOCATION_MATCH PASS   HasDummyObject
+00a36480   RELOCATION_MATCH PASS   GetNoDummyObjects
+00a5afb0   RELOCATION_MATCH PASS   Write
+00a5b190   RELOCATION_MATCH PASS   SetLength
+00c54ea0   WARN RELOC_NAME: ?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z -> 00c6ac90 labelled 'CSoundMixer::MixBlockRamped'
+00c54ea0   RELOCATION_MATCH PASS   ProcessReverbMix
+00c5c800   WARN RELOC_NAME: ?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z -> 00c6ac90 labelled 'CSoundMixer::MixBlockRamped'
+00c5c800   RELOCATION_MATCH PASS   ProcessReverbMixMono
+00c5c880   RELOCATION_MATCH PASS   ProcessReverbMixMultichannel
+00c60410   RELOCATION_MATCH PASS   DeleteChangesList
+00c60930   RELOCATION_MATCH PASS   ~CEAXListener
+00c6aa10   RELOCATION_MATCH PASS   mmxMixUnaligned
+00c6ac60   RELOCATION_MATCH PASS   MixSourceMono
+00c6acc0   RELOCATION_MATCH PASS   MixSourceDiscreteMultichannel
+012163d0   RELOCATION_MATCH PASS   Unwind@012163d0
+
+WINS: 19
+  00403a10 RELOCATION_MATCH CCharString::?GetAsCharArray@CCharString@@QBEPBDXZ
+  0099abf0 RELOCATION_MATCH CDiskFileWin32::?SetPosition@CDiskFileWin32@@UAEXJ@Z
+  0099efe0 RELOCATION_MATCH CCharString::??4CCharString@@QAEABV0@PBD@Z
+  0099f1f0 RELOCATION_MATCH CCharString::?Sprintf@CCharString@@QAAXPBDZZ
+  0099f690 RELOCATION_MATCH _global::??H@YI?AVCCharString@@PBDABV0@@Z
+  009c95e0 RELOCATION_MATCH NGameText::CDataBank::?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z
+  00a36430 RELOCATION_MATCH C3DMeshObject::?HasDummyObject@C3DMeshObject@@QBE_NABVCCharString@@@Z
+  00a36480 RELOCATION_MATCH C3DMeshObject::?GetNoDummyObjects@C3DMeshObject@@QBEJABVCCharString@@@Z
+  00a5afb0 RELOCATION_MATCH CCachedFile::?Write@CCachedFile@@UAEXPBXJPAVCASuspendableProcess@@@Z
+  00a5b190 RELOCATION_MATCH CCachedFile::?SetLength@CCachedFile@@UAEXJ@Z
+  00c54ea0 RELOCATION_MATCH CSalSw3DVoice::?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z
+  00c5c800 RELOCATION_MATCH CSalSw2DVoice::?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z
+  00c5c880 RELOCATION_MATCH CSalSw2DVoice::?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z
+  00c60410 RELOCATION_MATCH CEAXListener::?DeleteChangesList@CEAXListener@@QAEXXZ
+  00c60930 RELOCATION_MATCH CEAXListener::??1CEAXListener@@UAE@XZ
+  00c6aa10 RELOCATION_MATCH _global::?mmxMixUnaligned@@YAXPBFIPAHG@Z
+  00c6ac60 RELOCATION_MATCH CSalBaseReverb::?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z
+  00c6acc0 RELOCATION_MATCH CSalBaseReverb::?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z
+  012163d0 RELOCATION_MATCH _global::Unwind@012163d0

@@ -1,0 +1,26 @@
+# leaf ?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?TouchResource@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCTextEntry@NGameText@@@@QBEPAVCTextEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCDataBankEntry@NGameText@@@@QBEABQAVCDataBankEntry@NGameText@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QBEPAVCIVCountedPointeeBase@@XZ
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+EQ	EQ	009c7be0	b	pickany	30	30	n	n	?IsLoaded@CDataBankTextEntry@NGameText@@QBE_NXZ
+EQ	EQ	009c7d00	b	pickany	39	39	n	n	?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z
+EQ	EQ	009c8630	a2,b	pickany	43	43	n	y	?BeginLoadingText@CDataBank@NGameText@@QBEXK@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$?0VCTextEntry@NGameText@@@?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@ABV?$CIVCountedPointer@VCTextEntry@NGameText@@@@@Z
+EQ	EQ	00404310	b,c	pickany	46	46	n	n	?GetCRC@CCharString@@QBEKXZ
+EQ	EQ	009c9070	a,b	pickany	245	245	y	y	?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z

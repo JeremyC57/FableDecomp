@@ -1,5 +1,4 @@
 // CDiskFileWin32::SetPosition(long) -- move the logical and the Win32 file pointer; seeking past the end reports "Cannot seek past end of file" and throws CBBBFileException(11)
-// Leaf: ?SetPosition@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099ABF0, length 157 bytes (vtable slot of CDiskFileWin32, `ret 4`).
 // Callees: kernel32 SetFilePointer @ 0x0143FDE8 (held in ebx for both calls), FlushFileBuffers @ 0x0143FDA8;
 // CCharString::CCharString(const char*, long) @ 0x0099EBF0, CCharString::CCharString(const CCharString&) @ 0x0099EC30,
@@ -13,8 +12,20 @@
 // its constructor takes the message and reports it (the throw temporary is live across the copy). The new position goes
 // through a LARGE_INTEGER whose high half is stored (cdq) but never passed (NULL high pointer): the low half is read
 // through a pointer to the local, which keeps the local in memory so the dead high-half store survives.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0099abf0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?SetPosition@CDiskFileWin32@@UAEXJ@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
+#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CDISKFILEWIN32
 #include "engine/CDiskFileWin32.h"
-
+#include "engine/CBBBFileException.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* file, long distance, long* distanceHigh,
                                                                         unsigned long moveMethod);   // 0x0143FDE8
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);                     // 0x0143FDA8
@@ -29,40 +40,17 @@ union LARGE_INTEGER {
     __int64 QuadPart;
 };
 
-class CCharString { public:
-    char* m_pData;
-    CCharString(const char* text, long length);    // 0x0099EBF0
-    CCharString(const CCharString& other);         // 0x0099EC30
-    ~CCharString();                                // 0x0099EAE0
-    operator const char*() const;                  // 0x0099E4C0
-};
+// Inline-budget: the sibling Write and Read expand conversion and construction.
+FABLE_FORCEINLINE CBBBFileException::CBBBFileException(CCharString message,EFileExceptionType type)
+    : CExceptionBase(static_cast<const char*>(message)), Type(type) {}
 
-inline void ReportFileError(CCharString message)
-{
-    (const char*)message;
-}
-
-struct CExceptionBase { };
-
-struct CBBBFileException : CExceptionBase {
-    long Error;
-    CBBBFileException(long error) : Error(error) { }
-    CBBBFileException(long error, const CCharString& message) : Error(error) { ReportFileError(message); }
-};
-
-enum { BBB_FILE_ERROR_SEEK_PAST_END = 11 };
-
-struct CDiskFileWin32_Methods : CDiskFileWin32 {
-    void SetPosition(long position);
-};
-
-void CDiskFileWin32_Methods::SetPosition(long position)
+void CDiskFileWin32::SetPosition(long position)
 {
     if (Position != position) {
         SetFilePointer(WinFileHandle, 0, 0, FILE_CURRENT);
         if (position > Length) {
             CCharString message("Cannot seek past end of file", -1);
-            throw CBBBFileException(BBB_FILE_ERROR_SEEK_PAST_END, message);
+            throw CBBBFileException(message, CBBBFileException::BAD_SEEK);
         }
         Position = position;
         LARGE_INTEGER distance;

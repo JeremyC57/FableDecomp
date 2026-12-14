@@ -11,7 +11,6 @@ __imp__CrtOnExit	01440170	00401296
 ?__imp_free_01440190@@3P6AXPAX@ZA	01440190	00401356
 __controlfp	004013e4	0040135c
 @dtorB@4	0099eae0	00403510
-?g_EmptyCharString_0129AAF4@@3PADA	0129aaf4	00403a10
 ?g_emptyLiteral_0129aaf4@@3PADA	0129aaf4	00404720
 ??3@YAXPAX@Z	00bfe9bc	00403db0
 _malloc	00bfea0e	00404690
@@ -5419,8 +5418,6 @@ __imp__DeviceIoControl@32	0143fec0	00c5e050
 ??_7CArenaRoundDef_00c6a280@@6B@	012b9590	00c6a280
 ??1CReverbDiffuserStage@@UAE@XZ	00c69990	00c6a340
 ??1CSmall_00c6a340@@QAE@XZ	00c69680	00c6a340
-?ScaleSamplesByPackedVolume@@YAXPAXJPBXG@Z	00c6aa10	00c6ac60
-?MixSamplesMMX@@YAXPBEJPAJG@Z	00c6aa10	00c6acc0
 ?CSimpleMemoryPool_vtbl@@3QAXA	012b95c4	00c6ad70
 ??1CTimerList_00c6ae90@@QAE@XZ	00c6a780	00c6ae90
 ??_7CTimerSlot_00c6ae90@@6B@	012b89c4	00c6ae90
@@ -6606,7 +6603,7 @@ __imp__VirtualFree@12	0143fd40	00caa3c0
 __imp__DispatchMessageW@4	01440368	009a4f20
 __imp__PeekMessageW@20	01440370	009a4f20
 __imp__TranslateMessage@4	0144036c	009a4f20
-__TI2?AUCBBBFileException@@	01369380	0099abf0
+__TI2?AUCBBBFileException@@	01369380	0099a6a0
 __TI1?AVCBBBFileException@@	01369380	009e90c0
 ?ResetFlags@CGameCameraManager@@AAEXXZ	00699130	0069a990
 ?erase@CQuakeVector@@QAEPAUCQuake@@PAU2@0@Z	0069d180	0069a990
@@ -9576,8 +9573,6 @@ __imp__CoInitializeEx@8	0144063c	00c53260
 _salFrameIntToFloatInplace	00c6b5d0	00c546e0
 ?UpdateProgress@CStreamProgressMonitor@@QAE_NPAX_N0J@Z	00c6af50	00c546e0
 ?Write@CSampleSink@@QAEXPAM@Z	00c58520	00c546e0
-?Ramp@CVolumeScaler@@QAEXPAXGJ@Z	00c6ac90	00c54ea0
-?Scale@CVolumeScaler@@QAEXPAXG@Z	00c6ac60	00c54ea0
 ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	00c55270	00c55680
 ?Initialize@CSalRender@@QAEXXZ	00c6e660	00c55680
 _StringCopyWorkerA@12	00c55750	00c56090
@@ -9603,11 +9598,7 @@ _StringCopyWorkerA@12	00c55750	00c56090
 ?UpdateEnvelopeStages@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	00c59e20	00c5a480
 ?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z	00c59c20	00c5bd00
 ?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	00c59fc0	00c5bd00
-?MixMono@CSoftwareMixer@@QAEXPBFG@Z	00c6ac60	00c5c800
-?MixMonoRamped@CSoftwareMixer@@QAEXPBFGF@Z	00c6ac90	00c5c800
-?g_pCodaSystem@@3PAUCCodaSystem@@A	0143bc2c	00c5c800
-?Mix@CSoftwareMixer@@QAEXPBFKG@Z	00c6acc0	00c5c880
-?MixRamped@CSoftwareMixer@@QAEXPBFKGF@Z	00c6ad10	00c5c880
+?g_pCodaSystem@@3PAUCCodaSystem@@A	0143bc2c	00c5b0f0
 ?g_isWindows95@@3_NA	0143ccc2	00c5da70
 ?g_isWindows98@@3_NA	0143ccc3	00c5da70
 ?g_isWindows98SE@@3_NA	0143ccc4	00c5da70
@@ -19593,7 +19584,7 @@ _CodaMalloc	00c3c360	00c42dd0
 ?SAL_EAX30_ListenerProperties@@3U_GUID@@B	012bee90	00c56590
 ?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z	00c68f90	00c52980
 ??_7CEAXListener@@6B@	012b9340	00c60930
-?ClearEvents@CEAXListener@@QAEXXZ	00c60410	00c60930
+?ClearEvents@CEAXListener@@QAEXXZ	00c60410	00c60af0
 _EAXPROPERTYID_EAX40_FXSlot0	012b9468	00c62ff0
 _EAXPROPERTYID_EAX40_FXSlot1	012b9478	00c62ff0
 _EAXPROPERTYID_EAX40_FXSlot2	012b9488	00c62ff0
@@ -42030,3 +42021,8 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?resize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXIG@Z	0099cd60	0099bc50
 ?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	0099cb00	0099cd60
 ?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ	00a42ea0	00a42fc0
+?MixSourceMono@CSalBaseReverb@@QAEXPBFG@Z	00c6ac60	00c54ea0
+?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z	00c6ac90	00c54ea0
+?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z	00c6acc0	00c5c880
+?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z	00c6ad10	00c5c880
+?mmxMixUnaligned@@YAXPBFIPAHG@Z	00c6aa10	00c6ac60

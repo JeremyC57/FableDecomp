@@ -1,0 +1,3 @@
+# leaf ?GetAsCharArray@CCharString@@QBEPBDXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?GetAccessor@?A0xd48cd1ee@@YAP8CCharString@@BEPBDXZXZ

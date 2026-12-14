@@ -11,65 +11,44 @@
 // copy constructor (zero, count++, self test, out-of-line UnassignString, share + NoRefs++ at +0xD) and the local's
 // inline destructor calls UnassignString and decrements the count.
 // Layout (landed CCharString model): CCharStringData = packed CBasicString<char> (13 bytes) + NoRefs +0xD.
-// Leaf: ??H@YI?AVCCharString
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   NF479 (Codex pass 29 name fixes): the live-string count at 0x013BD800 is the protected static ?NoStrings@CCharString@@1JA (raw
+//   Ego_r / FableWin / Ego_d PDB publics; was the free ?g_CCharStringInstanceCount@@3JA).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00677970/respell/0099f690 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ??H@YI?AVCCharString@@PBDABV0@@Z
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
+#define FABLE_RETAIL_SHOP_STRING_DATA_CTORS26
+#include "fable_string.h"
 
-#pragma pack(push, 1)
-struct CBasicStringChar {                               // CBasicString<char>, 13 bytes
-    char*         PData;                                // +0x00
-    unsigned long StringLength;                         // +0x04
-    unsigned long DataLength    : 31;                   // +0x08
-    unsigned long m_reserved    : 1;                    // +0x08 bit 31
-    unsigned char UseFastExtend : 1;                    // +0x0c bit 0
-    CBasicStringChar(const char* text);                 // 0x009A0590
-    CBasicStringChar(const char* text, unsigned long length);   // 0x009A05E0
-};
-class CCharStringData { public:                                // 17 bytes
-    CBasicStringChar Data;                              // +0x00
-    long             NoRefs;                            // +0x0d
-    CCharStringData(const char* text) : Data(text), NoRefs(1) { }
-    CCharStringData(const char* text, unsigned long length) : Data(text, length), NoRefs(1) { }
-};
-#pragma pack(pop)
-
-class CCharString
+inline CCharStringData* CCharString::AllocStringData(const char* text,long length)
 {
-public:
-    CCharStringData* PStringData;                       // +0x00
-    CCharString(const char* text, long length = -1) : PStringData(0)
-    {
-        ++NoStrings;
-        if (text != 0 && *text != 0)
-            PStringData = AllocStringData(text, length);
+    if (length == -1) return new CCharStringData(text);
+    return new CCharStringData(text,length);
+}
+inline CCharString::CCharString(const CCharString& other) : PStringData(0)
+{
+    ++NoStrings;
+    if (&other != this) {
+        if (PStringData) UnassignString();
+        CCharStringData* data = other.PStringData;
+        if (data) { PStringData = data; ++data->NoRefs; }
     }
-    CCharString(const CCharString& other) : PStringData(0)
-    {
-        ++NoStrings;
-        if (&other != this) {
-            if (PStringData != 0)
-                UnassignString();
-            CCharStringData* data = other.PStringData;
-            if (data != 0) {
-                PStringData = data;
-                ++data->NoRefs;
-            }
-        }
-    }
-    ~CCharString() { UnassignString(); --NoStrings; }
-    CCharStringData* AllocStringData(const char* text, long length)   // 0x0099EA60 (inlined here)
-    {
-        if (length == -1)
-            return new CCharStringData(text);
-        return new CCharStringData(text, length);
-    }
-    protected: void UnassignString(); public:                              // 0x0099E9B0
-    const CCharString& operator+=(const CCharString& other);   // 0x0099F0A0
-protected:
-    // NF479 (Codex pass 29 name fixes): the live-string count at 0x013BD800 is the protected static ?NoStrings@CCharString@@1JA (raw
-    //   Ego_r / FableWin / Ego_d PDB publics; was the free ?g_CCharStringInstanceCount@@3JA).
-    static long NoStrings;                    // 0x013BD800
-};
+}
+inline CCharString::~CCharString() { UnassignString(); --NoStrings; }
 
-CCharString __fastcall operator+(const char* left, const CCharString& right)
+inline CCharString::CCharString(const char* text,long length) : PStringData(0)
+{
+    ++NoStrings;
+    if (PStringData) UnassignString();
+    if (text && *text) PStringData=AllocStringData(text,length);
+}
+
+CCharString __fastcall operator+(const char* left,const CCharString& right)
 {
     CCharString result(left);
     result += right;
