@@ -1,0 +1,12 @@
+address	module	name	manifest_name_now	manifest_module_now
+009a23e0	`anonymous namespace'	GFUpdateFontTextureCache	GFUpdateFontTextureCache	?A0x
+00a04200	`anonymous namespace'	TransformControllerInputFromRadiallyToRectangularlyLimited	Math_NormalizeVector2D	_global
+00a36d70	C3DMeshObject	HasEvent	FUN_00a36d70	_global
+00a43ee0	std	_Destroy<CLipSyncFrameData>	FUN_00a43ee0	_global
+00a69180	CVolumeTexture	LoadFromDataStreamToExistingVolume	FUN_00a69180	_global
+00bc7660	CEnginePrimitiveManagerText	Render2DPrimitive	CEnginePrimitiveManagerText::Render2DPrimitive	CEnginePrimitiveManagerText
+00d34b30	std::vector<CScriptThing, std::allocator<CScriptThing>>	_M_fill_insert	_M_fill_insert	std::vector<CScriptThing>
+00ee82d0	NScript::CCS_OakValeRevisitedScript	Main	sub_00ee82d0	_gapscan
+00f3c990	CTriangleStripifier2	FillInPolygons	CTriangleStripifier2_GenerateStrips_Part1	_global
+01223f00	_global	`dynamic initializer for 'g_StreamingFontCacheBufferData''	sub_01223f00	_gapscan
+01223f60	_global	`dynamic initializer for 'g_StreamingFontCacheBufferData2''	sub_01223f60	_gapscan

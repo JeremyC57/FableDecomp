@@ -1,0 +1,14 @@
+address	from	to	self_leaf
+0044b110	standin	agree_std	
+009a23e0	agree_unverified	agree_pdb	?GFUpdateFontTextureCache@?A0xfe46a155@@YIXXZ
+00a10b80	-	agree_pdb	?TokenizeA@WordWrap_String@@QAEHPAPAD@Z
+00a36d70	-	agree_pdb	?HasEvent@C3DMeshObject@@QBE_NABVCCharString@@ABVC3DAnimationBlendState@@ABVC3DAnimationManager@@@Z
+00a43ee0	-	agree_pdb	??$_Destroy@VCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@@Z
+00a69180	-	agree_pdb	?LoadFromDataStreamToExistingVolume@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z
+00bc7660	-	agree_pdb	?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+00d6bac0	-	agree_pdb	?Main@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+00daadd0	-	agree_pdb	?Init@CQ_NewOakValeIntroScript@NScript@@UAEXXZ
+00e0ca50	-	agree_pdb	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ
+00ee82d0	-	agree_pdb	?Main@CCS_OakValeRevisitedScript@NScript@@UAEXXZ
+01223f00	-	agree_unverified	_$E7
+01223f60	-	agree_unverified	_$E9

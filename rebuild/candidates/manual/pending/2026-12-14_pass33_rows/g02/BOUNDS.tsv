@@ -1,0 +1,5 @@
+start	length	name	evidence
+00d27d20	4683	NScript::CQ_EndGameScript::DoTheCoolEffects	Codex pass 33 row (2026-12-14): real start of ?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ; extent 4683 B (STATUS true_extent); referenced function start (function_partition REFERENCED_QUEUE)
+00e200b0	339	NScript::CQR_EscortTraderScript::WatchForTraderDead	Codex pass 33 row (2026-12-14): real start of ?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z; extent 339 B (STATUS true_extent); referenced function start (function_partition REFERENCED_QUEUE)
+00e8d2d0	3275	NScript::CV_GhostGrannyNecklaceScript::GhostGrannyHints	Codex pass 33 row (2026-12-14): real start of ?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ; extent 3275 B (STATUS true_extent); referenced function start (function_partition REFERENCED_QUEUE)
+00eea240	384	NScript::CExpression_FollowScript::FollowThread	Codex pass 33 row (2026-12-14): real start of ?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ; extent 384 B (STATUS true_extent); referenced function start (function_partition REFERENCED_QUEUE)

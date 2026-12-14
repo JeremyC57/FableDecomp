@@ -1,0 +1,3 @@
+address	reason
+00d6bac0	vtgate2 finds no retail table for ??_7CHTE_AmbushPoint (no RTTI; vtnortti: CEntityScriptBase 7 / 7 OK); landed 0x00D69D50 emits the same class vftable with the same verdict at HEAD
+00daadd0	RETAIL_LONGER on ??_7CLevelScriptBase<CQ_SunnyvaleMasterData> and ??_7CQ_NewOakValeIntroScript (header declares 5 of the retail slots); landed 0x00DBEFC0 / 0x00DAAC00 emit both vftables at HEAD with the same RETAIL_LONGER and 3 more BAD slots, this row none

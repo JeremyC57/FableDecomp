@@ -1,0 +1,50 @@
+addr       parity           behav  name
+009a23e0   RELOCATION_MATCH PASS   GFUpdateFontTextureCache
+00a04200   RELOCATION_MATCH PASS   TransformControllerInputFromRadiallyToRectangularlyLimited
+00a10b80   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00a10b80   RELOCATION_MATCH PASS   TokenizeA
+00a36d70   RELOCATION_MATCH PASS   HasEvent
+00a43ee0   RELOCATION_MATCH PASS   _Destroy<CLipSyncFrameData>
+00a69180   RELOCATION_MATCH PASS   LoadFromDataStreamToExistingVolume
+00ac8360   RELOCATION_MATCH PASS   IsIllegal
+00ac9a60   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ac9a60   RELOCATION_MATCH PASS   FindAdjacentFaces
+00add690   RELOCATION_MATCH PASS   FastBuildFromPoints
+00bc7660   RELOCATION_MATCH PASS   Render2DPrimitive
+00d27d20   RELOCATION_MATCH PASS   DoTheCoolEffects
+00d34b30   RELOCATION_MATCH PASS   _M_fill_insert
+00d6bac0   RELOCATION_MATCH PASS   Main
+00daadd0   WARN RELOC_NAME: ??$_Construct@VCCharString@@V1@@std@@YIXPAVCCharString@@ABV1@@Z -> 0044b110 labelled 'std::_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>'
+00daadd0   RELOCATION_MATCH PASS   Init
+00e0ca50   RELOCATION_MATCH PASS   Main
+00e200b0   RELOCATION_MATCH PASS   WatchForTraderDead
+00e8d2d0   RELOCATION_MATCH PASS   GhostGrannyHints
+00ee82d0   RELOCATION_MATCH PASS   Main
+00eea240   RELOCATION_MATCH PASS   FollowThread
+00f3c990   RELOCATION_MATCH PASS   FillInPolygons
+01223f00   RELOCATION_MATCH PASS   `dynamic initializer for 'g_StreamingFontCacheBufferData''
+01223f60   RELOCATION_MATCH PASS   `dynamic initializer for 'g_StreamingFontCacheBufferData2''
+
+WINS: 22
+  009a23e0 RELOCATION_MATCH `anonymous namespace::?GFUpdateFontTextureCache@?A0xfe46a155@@YIXXZ
+  00a04200 RELOCATION_MATCH `anonymous namespace::?TransformControllerInputFromRadiallyToRectangularlyLimited@?A0x9ab0773c@@YI?AVC2DVector@@ABV2@@Z
+  00a10b80 RELOCATION_MATCH WordWrap_String::?TokenizeA@WordWrap_String@@QAEHPAPAD@Z
+  00a36d70 RELOCATION_MATCH C3DMeshObject::?HasEvent@C3DMeshObject@@QBE_NABVCCharString@@ABVC3DAnimationBlendState@@ABVC3DAnimationManager@@@Z
+  00a43ee0 RELOCATION_MATCH std::??$_Destroy@VCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@@Z
+  00a69180 RELOCATION_MATCH CVolumeTexture::?LoadFromDataStreamToExistingVolume@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z
+  00ac8360 RELOCATION_MATCH QuadricOptimiserInternals::CVertexPairContraction::?IsIllegal@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NXZ
+  00ac9a60 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?FindAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXXZ
+  00add690 RELOCATION_MATCH C3DBoundingSphere::?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z
+  00bc7660 RELOCATION_MATCH CEnginePrimitiveManagerText::?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+  00d27d20 RELOCATION_MATCH NScript::CQ_EndGameScript::?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ
+  00d34b30 RELOCATION_MATCH std::vector<CScriptThing, std::allocator<CScriptThing>>::?_M_fill_insert@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXPAVCScriptThing@@IABV3@@Z
+  00d6bac0 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::?Main@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+  00daadd0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::?Init@CQ_NewOakValeIntroScript@NScript@@UAEXXZ
+  00e0ca50 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingFirefly::?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ
+  00e200b0 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+  00e8d2d0 RELOCATION_MATCH NScript::CV_GhostGrannyNecklaceScript::?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ
+  00ee82d0 RELOCATION_MATCH NScript::CCS_OakValeRevisitedScript::?Main@CCS_OakValeRevisitedScript@NScript@@UAEXXZ
+  00eea240 RELOCATION_MATCH NScript::CExpression_FollowScript::?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ
+  00f3c990 RELOCATION_MATCH CTriangleStripifier2::?FillInPolygons@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV?$CArray@J@@AAV2@_N@Z
+  01223f00 RELOCATION_MATCH _global::_$E7
+  01223f60 RELOCATION_MATCH _global::_$E9
