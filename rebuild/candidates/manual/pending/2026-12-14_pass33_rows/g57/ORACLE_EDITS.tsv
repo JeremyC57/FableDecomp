@@ -1,0 +1,2 @@
+address	field	old	new
+005d8167	name	CPersistTraits<long>::TransferIn	CPersistTraits<unsigned long>::TransferIn

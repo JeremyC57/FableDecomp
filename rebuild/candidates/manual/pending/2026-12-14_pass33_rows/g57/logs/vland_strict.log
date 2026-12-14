@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005d8167   RELOCATION_MATCH PASS   TransferIn
+009e8c10   RELOCATION_MATCH PASS   TransferIn
+
+WINS: 2
+  005d8167 RELOCATION_MATCH CPersistTraits<unsigned long>::?TransferIn@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCStringParser@@AAK@Z
+  009e8c10 RELOCATION_MATCH CPersistTraits<CRGBColour>::?TransferIn@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCRGBColour@@@Z

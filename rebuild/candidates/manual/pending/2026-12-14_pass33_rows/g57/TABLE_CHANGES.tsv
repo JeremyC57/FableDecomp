@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?TransferIn@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCStringParser@@AAJ@Z -> ?TransferIn@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCStringParser@@AAK@Z	005d8167	009e8c10	identity of 0x005D8167 by placement: it precedes CPersistTraits<unsigned long>::TransferOut 0x005D8185 as FableWin.pdb TransferIn<K> 0x0189B010 precedes TransferOut<K> 0x0189B040; the long twin is 0x005CC6A0 (before TransferOut<long> 0x005CC6C0); both names FableWin; landed 0x005D8167 and witness 0x009E8C10 respelled (pass 33 kit g57)
