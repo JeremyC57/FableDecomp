@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/8e/CTCPhysicsStandard_PerformStepBasedMovement_008e5880.cpp	ca0a7ce1013563366a9e2f4aed911bfbabd8167d	141	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g54/stage/rebuild/src/compiled/00/8e/CTCPhysicsStandard_PerformStepBasedMovement_008e5880.cpp	new row source	
+rebuild/tests/00/8e/CTCPhysicsStandard_PerformStepBasedMovement_008e5880_test.cpp	116e709ebbf6b626d15bba3740d5112a36ee9ef2	224	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g54/stage/rebuild/tests/00/8e/CTCPhysicsStandard_PerformStepBasedMovement_008e5880_test.cpp	new row test	

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008e5880   RELOCATION_MATCH PASS   PerformStepBasedMovement
+
+WINS: 1
+  008e5880 RELOCATION_MATCH CTCPhysicsStandard::?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z

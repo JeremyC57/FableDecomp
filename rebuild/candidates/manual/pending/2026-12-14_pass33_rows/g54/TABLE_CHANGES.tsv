@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z	008e52f0	008e5880	relocation identity pair of the new row 008e5880 (PDB spelling, kit g53)
+add	?RespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z	006afe60	008e5880	relocation identity pair of the new row 008e5880

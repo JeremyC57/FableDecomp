@@ -1,0 +1,2 @@
+address	name	evidence
+008e5880	CTCPhysicsStandard::PerformStepBasedMovement	Codex pass 33 row, pass 33 kit g54; leaf ?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z (Ego_r + FableWin)
