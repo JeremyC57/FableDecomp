@@ -1,0 +1,3 @@
+006ff9a0.obj ??_7CReactionFrequencyTraits@@6B@ retail 01264b4c slots 5 OK notes 0
+006ff9a0.obj ??_7CReactionFrequencyTraits_LinearTime@@6B@ retail 01264b64 slots 5 OK notes 0
+GATE2 OK

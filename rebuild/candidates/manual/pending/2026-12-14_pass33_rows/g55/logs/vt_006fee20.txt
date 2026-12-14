@@ -1,0 +1,3 @@
+006fee20.obj ??_7CReactionFrequencyTraits@@6B@ retail 01264b4c slots 5 OK notes 0
+006fee20.obj ??_7CReactionFrequencyTraits_ControlledCount@@6B@ retail 01264b94 slots 5 OK notes 0
+GATE2 OK

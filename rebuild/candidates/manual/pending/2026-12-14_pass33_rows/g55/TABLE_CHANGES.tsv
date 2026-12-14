@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??_7CReactionFrequencyTraits_ControlledCountRetail@@6B@	01264b94	006fee20	the row-local model vftable spelling goes with the respelled ctor (pass 33 kit g55); the PDB-class vftable ??_7CReactionFrequencyTraits_ControlledCount@@6B@ is already bound (witness 0x006FF930)
+delete	??_7CReactionFrequencyTraits_LinearTimeRetail@@6B@	01264b64	006ff9a0	the row-local model vftable spelling goes with the respelled ctor (pass 33 kit g55); the PDB-class vftable ??_7CReactionFrequencyTraits_LinearTime@@6B@ is already bound (witness 0x006FF930)
