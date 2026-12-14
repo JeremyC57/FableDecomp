@@ -10,39 +10,23 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
-#include "fable_compiler.h"
-struct SElement16 {
-    unsigned char _body[0x10];
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a853a0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$sort@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DLineF.h"
+#include "engine/CVectorMap.h"
 
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_00a85050(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x00A85050
-void __fastcall InsertionSort_00a848c0(SElement16* first, SElement16* last, SCompare comp);   // 0x00A848C0
-void __fastcall UnguardedInsertionSortAux_00a82960(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00A82960
-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_00a848c0(first, first + 16, comp);
-        UnguardedInsertionSortAux_00a82960(first + 16, last, (SElement16*)0, comp);
-    }
-    else
-        InsertionSort_00a848c0(first, last, comp);
-}
-void __fastcall Sort_SElement16_00a853a0(SElement16* first, SElement16* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_00a85050(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort(first, last, comp);
-    }
+typedef std::pair<unsigned __int64,std::list<C2DLineF> > LineEntry;
+typedef CKeyPairCompareLess<unsigned __int64,std::list<C2DLineF> > LineLess;
+namespace std {
+template void FABLE_FASTCALL sort(LineEntry*, LineEntry*, LineLess);
 }

@@ -15,27 +15,39 @@
 // A retail std::vector is {first, last, end} with `first` at +0. Members after such containers
 // therefore sit earlier than the generated engine header says: 4 bytes per vector/map/set/CArray
 // and 8 bytes per list that precede them.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/007c7890 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?IsTurncoated@CTCTurncoat@@QBE_NXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CTCTURNCOAT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTurncoatDef.h"
+#include "engine/CTCTurncoat.h"
 
-struct CTurncoatDefCalls {
-    unsigned char _pad_0x00[0x25];
-    bool          CanBeTurncoated;      // +0x25 (name inferred)
-};
-
-struct CTCTurncoat_Retail {
-    unsigned char     _pad_0x00[0x10];
-    float             CurrentTurncoatedness;        // +0x10 (PDB)
-    CTurncoatDefCalls* PDef_Object;                 // +0x14 (PDB)
-    unsigned char     _pad_0x18[0x14];
-    bool              TurncoatOverride;             // +0x2C (PDB)
-    unsigned char     _pad_0x2D[0x1B];
-    float             CreatureTurncoatResistance;   // +0x48 (PDB +0x4C)
-    long IsTurncoated();
-};
-
-long CTCTurncoat_Retail::IsTurncoated()
+bool CTCTurncoat::IsTurncoated() const
 {
-    if (this->TurncoatOverride && this->PDef_Object->CanBeTurncoated &&
-        this->CurrentTurncoatedness >= this->CreatureTurncoatResistance)
-        return 1;
-    return 0;
+    return TurncoatOverride && PDef->Turncoatable && CurrentTurncoatedness >= CreatureTurncoatResistance;
 }

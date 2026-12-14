@@ -1,29 +1,19 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
-
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
+// Byte-exact reconstruction of CTCVillage::Update @ 0x004bbbe0
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   __fastcall/__fastcall member on the inner object:
 //   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate(CInner* self, void* p, unsigned char flag);
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00449650 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?Update@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#include "engine/CCountedPointer.h"
+#include "engine/EGameAction.h"
+#include "engine/CVectorMap.h"
+class CInputTypeBase;
+typedef CVectorMap<EGameAction, CCountedPointer<const CInputTypeBase> > ControlMap;
 
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+template void ControlMap::Update();

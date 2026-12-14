@@ -10,90 +10,39 @@
 // +0x18..+0x40. The CCountedPointer block is {count, pointer-to-member release, object} (`mov ecx,[eax+8] ; call [eax+4]`).
 // Shape: the patch array is reset only when present (`if (Patches) { delete[] Patches; Patches = 0; }`: the store sits inside the
 // non-null arm), the tree unconditionally (`delete PatchTree; PatchTree = 0;`); the flag tests are `mov al,[..] ; test al,al`.
-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C (the lane <new> lacks it)
-class CReleaseTarget { };
-typedef void (CReleaseTarget::*CReleaseMethod)();
-
-struct SCountBlock {                               // CCountedPointer's shared block: count, release method, object
-    long           RefCount;
-    CReleaseMethod Release;
-    CReleaseTarget* Object;
-};
-
-template <class T>
-class CCountedPointer { public:
-    T*           Object;
-    SCountBlock* Block;
-    void Reset()
-    {
-        if (Block) {
-            --Block->RefCount;
-            if (Block->RefCount == 0) {
-                (Block->Object->*Block->Release)();
-                delete Block;
-            }
-        }
-        Block = 0;
-        Object = 0;
-    }
-};
-
-class CBankFileAsyncEntry;
-class CBankFileAsyncData;
-void __fastcall DiscardAsyncData(CCountedPointer<CBankFileAsyncData>* data);   // 0x009D68A0
-
-class CLandscapeBackgroundTreeNode {
-public:
-    virtual ~CLandscapeBackgroundTreeNode();
-};
-
-class CEngineLandscapePatch {
-public:
-    virtual ~CEngineLandscapePatch();
-};
-
-class CEngineStaticMapFileBlockManager {
-public:
-    void ReleaseRequest(long request);             // 0x00BE0400
-    void DeleteUnusedBlocks();                         // 0x00BE04F0 (manifest "BankFileList_RemoveFinished")
-};
-
-struct CMapFileHeader {                            // 20 bytes
-    unsigned long Words[5];
-};
-
-class CEngineLandscapeMap {                        // PDB 120 bytes; retail offsets (TexturePalette 4 bytes narrower)
-public:
-    void*                                PadVtable;          // +0x00
-    CLandscapeBackgroundTreeNode*        PatchTree;          // +0x04
-    CEngineLandscapePatch*               Patches;            // +0x08
-    long                                 PatchGridWidth;     // +0x0c
-    long                                 PatchGridHeight;    // +0x10
-    void*                                Map;                // +0x14 CEngineMap*
-    CCountedPointer<CBankFileAsyncEntry> MapFileEntry;       // +0x18
-    CEngineStaticMapFileBlockManager*    FileBlockManager;   // +0x20
-    CMapFileHeader                       MapFileHeader;      // +0x24
-    CCountedPointer<CBankFileAsyncData>  LoadingPatches;     // +0x38
-    unsigned char                        TexturePalette[0x1c];   // +0x40
-    bool                                 MemoryFreeingLocked;    // +0x5c
-    bool                                 IsDynamic;              // +0x5d
-    bool                                 PatchTreeBaseLoading;   // +0x5e
-    void Clear();
-    void OnMapVisibilityChanged(bool visible);
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00bdc3c0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?OnMapVisibilityChanged@CEngineLandscapeMap@@QAEX_N@Z
+// Flags: /O2 /Oy /W3
+#include <new>
+void __cdecl operator delete[](void*) throw();
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DBOUNDINGBOX
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
+#define FABLE_RETAIL_LANDSCAPE_PATCH_DELETE_FORWARDERS_PASS32
+#define FABLE_RETAIL_MAP_VISIBILITY_PASS33
+#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
+#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_DELETEUNUSEDBLOCKS
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
+#include "engine/CEngineLandscapeMap.h"
+#include "engine/CEngineStaticMapFileBlockManager.h"
+#include "engine/CLandscapeBackgroundTreeNode.h"
 
 void CEngineLandscapeMap::OnMapVisibilityChanged(bool visible)
 {
     if (!visible) {
-        if (LoadingPatches.Object)
-            DiscardAsyncData(&LoadingPatches);
+        ClearLoadingPatches();
         if (!IsDynamic) {
             if (Patches) {
                 delete[] Patches;
                 Patches = 0;
             }
             if (PatchTreeBaseLoading) {
-                FileBlockManager->ReleaseRequest(MapFileHeader.Words[3]);
+                FileBlockManager->ReleaseRequest(MapFileHeader.PatchTreeFileBlockPos);
                 PatchTreeBaseLoading = false;
             }
             delete PatchTree;

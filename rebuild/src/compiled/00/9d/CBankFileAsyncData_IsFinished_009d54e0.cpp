@@ -7,58 +7,24 @@
 //                F: call ~CCriticalSectionLock ; xor al,al ; pop esi ; add esp,8 ; ret
 // Under the bank's critical section: a finished read clears the completion-pending byte at +0x46
 // and answers true; the lock is destroyed on both paths.
-struct CRITICAL_SECTION_Fable {          // Win32 RTL_CRITICAL_SECTION, 24 bytes
-    unsigned char _body[0x18];
-};
-
-struct CCriticalSectionLock_Retail {            // 8 bytes on the stack
-    CRITICAL_SECTION_Fable* m_pSection;  // +0x00
-    bool                    m_locked;    // +0x04 set by a try-only acquisition
-    CCriticalSectionLock_Retail(CRITICAL_SECTION_Fable* section, bool tryOnly);   // 0x00A62920
-    ~CCriticalSectionLock_Retail();                                               // 0x00A629A0
-};
-
-struct CHandleBasedMemoryPool_Calls {
-    void Lock(long handle);              // 0x00A026F0
-    void Free(long handle);              // 0x00A62ED0
-};
-
-class CBankFileAsync { public:                  // the owning bank (+0x28); its critical section sits at +0x14c
-    unsigned char _pad[0x14c];
-    CRITICAL_SECTION_Fable m_section;    // +0x14c
-};
-
-struct CMovableResourceMemoryPool_Calls {      // the relocating pool (+0x24); its critical section sits at +0x14c
-    unsigned char _pad[0x14c];
-    CRITICAL_SECTION_Fable m_section;    // +0x14c
-};
-
-class CBankFileAsyncData { public:
-    virtual void v00();
-    void*                       m_pAllocation;    // +0x04 relocatable block base
-    void*                       m_pData;          // +0x08 relocatable data pointer handed out by GetData
-    void*                       m_pReadBuffer;    // +0x0c the buffer the file thread fills
-    unsigned char               _pad10[0x08];
-    unsigned long               m_bytesPending;   // +0x18
-    CHandleBasedMemoryPool_Calls*     m_pPool;          // +0x1c
-    long                        m_handle;         // +0x20 -1 when nothing is allocated
-    CMovableResourceMemoryPool_Calls* m_pMovablePool;   // +0x24
-    CBankFileAsync*             m_pBank;          // +0x28
-    unsigned char               _pad2c[0x14];
-    bool                        m_relocatable;    // +0x40
-    bool                        m_relocating;     // +0x41
-    unsigned char               _pad42[2];
-    bool                        m_finished;       // +0x44
-    bool                        m_dataLocked;     // +0x45
-    bool                        m_completionPending; // +0x46
-    bool IsFinished();     // 0x009D54E0
-};
-
-bool CBankFileAsyncData::IsFinished()
-{
-    CCriticalSectionLock_Retail lock(&m_pBank->m_section, false);
-    if (m_finished) {
-        m_completionPending = false;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/0070e2a0/respell/009d54e0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?IsFinished@CBankFileAsyncData@@QBE_NXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CBANK_ASYNC_FINISH_PASS33
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
+#define FABLE_RETAIL_CBANKFILEASYNC_DATA
+#define FABLE_RETAIL_CCRITICALSECTIONLOCK
+#include "engine/CBankFileAsyncData.h"
+#include "engine/CBankFileAsync.h"
+#include "engine/CCriticalSectionLock.h"
+bool CBankFileAsyncData::IsFinished() const {
+    CCriticalSectionLock lock(BankFile.CriticalSection, false);
+    if (Finished) {
+        AllowRestart=false;
         return true;
     }
     return false;

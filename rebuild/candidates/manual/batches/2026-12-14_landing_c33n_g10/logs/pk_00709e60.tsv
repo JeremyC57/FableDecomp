@@ -1,0 +1,9 @@
+# leaf ?push_back@?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAEXABU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@2@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$CArray@VCEngineTextureMorph@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CArray@VCEngineTextureMorph@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CEngineTextureMorphSet@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineTextureMorphSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Construct@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@U12@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@ABU10@@Z

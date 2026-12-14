@@ -1,19 +1,17 @@
-#include "rebuild_abi.h"
-// Leaf: TransferToGui
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00449630 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?Sort@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#include "engine/CCountedPointer.h"
+#include "engine/EGameAction.h"
+#include "engine/CVectorMap.h"
+class CInputTypeBase;
+typedef CVectorMap<EGameAction, CCountedPointer<const CInputTypeBase> > ControlMap;
 
-class CGuiVarTransferBool { public:
-    void*        field_0;   // +0x00 -> ecx for callee
-    int          field_4;   // +0x04 -> edx for callee
-    char         pad_8[4];  // +0x08
-    unsigned char value;    // +0x0c -> pushed byte arg
-    unsigned char flag;     // +0x0d -> cleared to 0
-};
-
-// Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
-extern void __fastcall CGuiVarTransferBool_Sink(void* ecx, int edx, unsigned char val);
-
-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* thisptr)
-{
-    CGuiVarTransferBool_Sink(thisptr->field_0, thisptr->field_4, (unsigned char)thisptr->value);
-    thisptr->flag = 0;
-}
+template void ControlMap::Sort();

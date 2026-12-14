@@ -1,5 +1,4 @@
 // _global::ForEach_AddHelperPointName_00a72ee0(const SHelperPoint* first, const SHelperPoint* last, CAddName f) -- for_each over CPhysicsMesh helper points: push_back each record's name into the functor's CCharString vector, return the functor
-// Leaf: ?ForEach_AddHelperPointName_00a72ee0@@YI?AUCAddName@@PBUSHelperPoint@@0U1@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A72EE0, length 96 bytes (`ret 8`).
 // Identity: catalog `_Move<std::_List_const_iterator<...CAnimSet...>*, std::_Temp_iterator<...> >` is propagated. The landed caller
 //   CPhysicsMesh::GetAllHelperPointNames 0x00A6D050 declares this SGI `for_each<const SHelperPoint*, CAddName>` (`__fastcall`: the functor
@@ -15,27 +14,36 @@
 //   binds the STLport protected spelling of 0x00433530 (?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@
 //   @std@@IAE...) instead of ?_M_insert_overflow@CCharStringVector@@... . The overflow stays declaration-only
 //   (FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY), as the matched HEAD row had it; the header-less record / functor stand-ins stay.
-#include "fable_compiler.h"
-#include "rebuild_abi.h"
-#define FABLE_RETAIL_CCHARSTRING
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/00a72ee0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$for_each@PBU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@@std@@YI?AV?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@PBU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V1@@Z
+// Flags: /Gr /O2 /Oy /W3
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
-#include "fable_string.h"
-#include "stlport/fable_containers.h"
-
-struct SHelperPoint {                           // pair<CCharString, C3DHelperPoint>, 20 bytes
-    CCharString   m_name;                       // +0x00
-    unsigned char m_point[0x10];                // C3DHelperPoint
-};
-
-struct CAddName {                               // CPhysicsMesh's name-collecting functor (landed callers' model)
-    std::vector<CCharString>* m_pNames;
-    CAddName(std::vector<CCharString>& names) : m_pNames(&names) { }
-    void operator()(const SHelperPoint& point) { m_pNames->push_back(point.m_name); }
-};
-
-CAddName FABLE_FASTCALL ForEach_AddHelperPointName_00a72ee0(const SHelperPoint* first, const SHelperPoint* last, CAddName f)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATION
+#define FABLE_RETAIL_PHYSICS_MESH_FILE_MAPS_PASS29
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
+#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_NAVIGATION_MESH_HELPER_CALLERS_PASS31
+#define FABLE_RETAIL_CPAIR_TO_SINGLE_FIRST_PASS33
+#include "engine/CPhysicsMesh.h"
+namespace std {
+template<class I,class Function> Function __fastcall for_each(I first,I last,Function function)
 {
-    for (; first != last; ++first)
-        f(*first);
-    return f;
+    for (;first != last;++first)
+        function(*first);
+    return function;
+}
+typedef const pair<CCharString,C3DHelperPoint>* HelperIterator;
+typedef CPairToSingleFirst<vector<CCharString> > NameCollector;
+template NameCollector __fastcall for_each(HelperIterator,HelperIterator,NameCollector);
 }

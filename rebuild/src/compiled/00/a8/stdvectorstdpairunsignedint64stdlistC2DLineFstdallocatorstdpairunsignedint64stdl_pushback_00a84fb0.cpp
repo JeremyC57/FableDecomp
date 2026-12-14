@@ -10,54 +10,19 @@
 //   SwitchableLineLists (CVectorMap<unsigned __int64, list<C2DLineF>, ...>, which derives from this vector); 0x00A825D0 is
 //   that pair's copy constructor with the list copy inline and 0x00A84C20 the vector's _M_insert_overflow (agent422
 //   NOTES / LESSONS). Was catalogued `_global::PushBack_CElement16_00a825d0_00a84fb0` (CRetailVector_CElement16 model).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00a7a8d0/respell/00a84fb0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
 // Leaf: ?push_back@?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEXABU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@Z
-#include <new>
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DLineF.h"
 
-class C2DVector {
-public:
-    float X, Y;
-};
-class C2DLineF {                                   // 16 bytes (Ego_r.pdb)
-public:
-    C2DVector Point1;                              // +0x00
-    C2DVector Point2;                              // +0x08
-};
-
-namespace std {
-struct __false_type { __false_type() { } };        // user ctor: no zero-byte store for the tag temporary
-
-template <class _Tp> class allocator { };
-
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class list {                                       // STLport 4.6: one word, the sentinel node pointer
-public:
-    void* _M_node;
-};
-
-template <class _T1, class _T2> struct pair {
-    _T1 first;                                     // +0x00
-    _T2 second;                                    // +0x08
-    pair(const pair& __p);                         // 0x00A825D0 (the implicit copy, out of line)
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector {
-public:
-    _Tp* _M_start;                                 // +0x00
-    _Tp* _M_finish;                                // +0x04
-    _Tp* _M_end_of_storage;                        // +0x08
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend = false);   // 0x00A84C20
-    void push_back(const _Tp& __x)
-    {
-        if (this->_M_finish != this->_M_end_of_storage) {
-            new (this->_M_finish) _Tp(__x);
-            ++this->_M_finish;
-        }
-        else
-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
-    }
-};
-
-typedef pair<unsigned __int64, list<C2DLineF> > _CSwitchableLineEntry;
-template void vector<_CSwitchableLineEntry>::push_back(const _CSwitchableLineEntry& __x);   // emit just this member
-}
+typedef std::list<C2DLineF> Lines;
+typedef std::pair<unsigned __int64, Lines> Entry;
+template void std::vector<Entry>::push_back(const Entry&);

@@ -10,23 +10,18 @@
 // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
 // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
 // is propagated; the body is SGI's. One of 25 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-void __fastcall InsertionSort_00449220(SElement12* first, SElement12* last, SCompare comp);   // 0x00449220
-void __fastcall UnguardedInsertionSortAux_00448910(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x00448910
-
-void __fastcall FinalInsertionSort_SElement12_004493b0(SElement12* first, SElement12* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_00449220(first, first + 16, comp);
-        UnguardedInsertionSortAux_00448910(first + 16, last, (SElement12*)0, comp);
-    }
-    else
-        InsertionSort_00449220(first, last, comp);
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00446ef0/respell/004493b0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$__final_insertion_sort@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z
+// Flags: /Gr
+#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
+#define FABLE_RETAIL_EXPRESSION_FRAME
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+class CEnginePrimitivePrepareInfo;
+#include "engine/CGamePlayerInterface.h"
+typedef std::pair<EGameAction,CCountedPointer<const CInputTypeBase> > Entry;
+typedef CKeyPairCompareLess<EGameAction,CCountedPointer<const CInputTypeBase> > Order;
+template void __fastcall std::__final_insertion_sort(Entry*,Entry*,Order);

@@ -285,6 +285,8 @@ address	set	witnessed_by_other_row	symbol
 00448f10	fablewin	y	??$sort_heap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z
 00449320	fablewin	n	?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z
 00449440	fablewin	n	?Insert@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QAEXABW4EGameAction@@ABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z
+00449630	fablewin	n	?Sort@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QAEXXZ
+00449650	fablewin	n	?Update@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QAEXXZ
 0044a5a0	fablewin	n	??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@XZ
 0044b620	fablewin	n	?Release@?$CDefPointer@$$CBVCPlayerDef@@@@QAEXXZ
 0044b930	fablewin	n	??1?$CDefPointer@$$CBVCPlayerDef@@@@QAE@XZ
@@ -1419,6 +1421,7 @@ address	set	witnessed_by_other_row	symbol
 00514210	fablewin	n	??4?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
 005143e0	fablewin	y	?size@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBEIXZ
 00514e20	fablewin	y	??0?$CArray@E@@QAE@I@Z
+00515320	fablewin	y	??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z
 005155f0	fablewin	n	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ
 00515620	fablewin	n	??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
 00515720	fablewin	n	??0?$vector@VCPlayerPositionInfo@CWorldMap@@V?$allocator@VCPlayerPositionInfo@CWorldMap@@@std@@@std@@QAE@I@Z
@@ -2845,6 +2848,7 @@ address	set	witnessed_by_other_row	symbol
 007f39a0	fablewin	y	?SetPParent@CTCLightningNode@@QAEXAAVCThing@@@Z
 007f3bb0	fablewin	y	??$GetDef@VCLightningDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCLightningDef@@@@@Z
 007f5730	fablewin	y	??$?RVCThingPhysical@@@CThingCompare_Nearest@@QBEPAVCThingPhysical@@PAV1@0@Z
+007f6bf0	fablewin	y	??$GetCompareValueForThing@VCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEMAAVCThingCreatureBase@@@Z
 007f6fd0	fablewin	y	??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z
 007f7e70	fablewin	y	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQBVCThing@@@Z
 007fd8d0	fablewin	y	??RCKeepOutOffSmearedOutLine@@QBEXPAVCThing@@@Z
@@ -4305,6 +4309,7 @@ address	set	witnessed_by_other_row	symbol
 009d3670	fablewin	n	??_G?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAEPAXI@Z
 009d6100	egor	y	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z
 009d6fd0	fablewin	y	??4?$CCountedPointer@VCThreadedFile@@@@QAEAAV0@ABV0@@Z
+009d7b00	fablewin	y	?push_back@?$list@V?$CCountedPointer@VCBankFileAsyncData@@@@V?$allocator@V?$CCountedPointer@VCBankFileAsyncData@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
 009d83e0	fablewin	n	??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z
 009d88d0	fablewin	y	??1MicroThreadDetails@MicroThread@@UAE@XZ
 009d8ad0	fablewin	n	??0CScopedShadersEnable@@QAE@_N0@Z
@@ -4490,6 +4495,7 @@ address	set	witnessed_by_other_row	symbol
 00a813d0	fablewin	n	??0?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@QAE@XZ
 00a81410	fablewin	n	??1?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@QAE@XZ
 00a81d60	fablewin	n	??_G?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAEPAXI@Z
+00a825d0	fablewin	y	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABU01@@Z
 00a83110	fablewin	y	??0CNavRegion@@QAE@ABV0@@Z
 00a83770	fablewin	n	?Insert@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAEXAB_KAB_N@Z
 00a837e0	fablewin	n	?Insert@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEXAB_KABQAVCANavQuadTreeNode@@@Z

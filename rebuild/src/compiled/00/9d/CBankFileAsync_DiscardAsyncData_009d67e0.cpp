@@ -1,5 +1,4 @@
 // CBankFileAsync::DiscardAsyncData(CCountedPointer<CBankFileAsyncData>& data) -- under the bank lock: a finished read just loses its restart flag; an unfinished one that cannot be aborted now is queued for disposal; the caller's pointer is released, then the disposal list is processed
-// Leaf: DiscardAsyncData
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D67E0, length 180 bytes (+12 int3), ret 4.
 // Callees: CCriticalSectionLock ctor/dtor @ 0x00A62920 / 0x00A629A0 (blocking; the inner lock is the data's own bank's),
 // CBankFileAsyncData::Abort @ 0x009D6350, list<CCountedPointer<CBankFileAsyncData>>::push_back @ 0x009D7B00 (catalog
@@ -8,118 +7,50 @@
 // destructor is emitted on both return paths and the caller's test threads into them (a bool local spills to bl); the pointer reset releases the count and zeroes Info before Data.
 // Layout: retail CBankFileAsyncData (landed OnFileReadCompletion 0x009D54A0): m_pBank +0x28, m_finished +0x44,
 // m_completionPending +0x46.
-#include "fable_compiler.h"
-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
-void __cdecl operator delete(void* p);             // 0x00BFE9BC
-struct CRITICAL_SECTION_Fable {                    // Win32 RTL_CRITICAL_SECTION, 24 bytes (dword aligned)
-    void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount;
-};
-struct CCriticalSectionLock {                      // 8 bytes on the stack
-    CRITICAL_SECTION_Fable* m_pSection;            // +0x00
-    bool                    m_locked;              // +0x04
-    CCriticalSectionLock(CRITICAL_SECTION_Fable* section, bool tryOnly);   // 0x00A62920
-    ~CCriticalSectionLock();                       // 0x00A629A0
-};
-struct SCountBlock {
-    long  m_references;                            // +0
-    void (__fastcall* m_pfnDestroy)(void*);        // +4
-    void* m_pObject;                               // +8
-};
-class CBankFileAsync;
-class CBankFileAsyncData { public:
-    virtual void v00();
-    unsigned char _pad04[0x24];                    // +0x04
-    CBankFileAsync* m_pBank;                       // +0x28
-    unsigned char _pad2c[0x18];                    // +0x2c
-    bool m_finished;                               // +0x44
-    bool m_dataLocked;                             // +0x45
-    bool m_completionPending;                      // +0x46
-    bool Abort();                                  // 0x009D6350
-    inline bool CancelIfFinished();                // under the bank lock (defined below)
-};
-struct CAsyncDataPointer {                         // CCountedPointer<CBankFileAsyncData>
-    CBankFileAsyncData* Data;                      // +0
-    SCountBlock*        Info;                      // +4
-    FABLE_FORCEINLINE void ReleaseInfo()
-    {
-        if (Info) {
-            --Info->m_references;
-            if (Info->m_references == 0) {
-                Info->m_pfnDestroy(Info->m_pObject);
-                operator delete(Info);
-            }
-        }
-    }
-    FABLE_FORCEINLINE ~CAsyncDataPointer()
-    {
-        ReleaseInfo();
-        Data = 0;
-        Info = 0;
-    }
-    FABLE_FORCEINLINE void Reset()
-    {
-        ReleaseInfo();
-        Info = 0;
-        Data = 0;
-    }
-};
-struct SDisposalNode {                             // STLport list node, 0x10 bytes
-    SDisposalNode* _M_next;
-    SDisposalNode* _M_prev;
-    CAsyncDataPointer _M_data;
-};
-struct CDisposalList {                             // list<CCountedPointer<CBankFileAsyncData>> (STLport, 4 bytes)
-    SDisposalNode* _M_node;
-    unsigned long size() const
-    {
-        unsigned long n = 0;
-        for (SDisposalNode* p = _M_node->_M_next; p != _M_node; p = p->_M_next)
-            ++n;
-        return n;
-    }
-    CAsyncDataPointer& front() { return _M_node->_M_next->_M_data; }
-    void pop_front()
-    {
-        SDisposalNode* n = _M_node->_M_next;
-        SDisposalNode* next = n->_M_next;
-        SDisposalNode* prev = n->_M_prev;
-        prev->_M_next = next;
-        next->_M_prev = prev;
-        n->_M_data.~CAsyncDataPointer();
-        free(n);
-    }
-    void push_back(const CAsyncDataPointer& value);   // 0x009D7B00
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/009d67e0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?DiscardAsyncData@CBankFileAsync@@QAEXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_FREEBUFFER
+#define FABLE_RETAIL_CCRITICALSECTIONLOCK
+#define FABLE_RETAIL_CBANK_ASYNC_FINISH_PASS33
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_ABORT
+#define FABLE_RETAIL_CBANKFILEASYNC_UPDATEPENDING_BODY
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
+#define FABLE_RETAIL_CBANKFILEASYNC_DATA
+#define FABLE_RETAIL_CBANK_DISCARD_PASS33
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
+#include "engine/CBankFileAsyncData.h"
+#include "engine/CBankFileAsync.h"
+#include "engine/CCriticalSectionLock.h"
 
-class CBankFileAsync {
-public:
-    unsigned char _pad[0x144];                     // CBankFile base + async members up to +0x143
-    CDisposalList DisposalList;                    // +0x144
-    bool NonCached;                                // +0x148
-    bool DisableAsync;                             // +0x149
-    CRITICAL_SECTION_Fable CriticalSection;        // +0x14c
-    void ProcessDisposalList();                    // 0x009D6730
-    void DiscardAsyncData(CAsyncDataPointer& data);
-};
-
-inline bool CBankFileAsyncData::CancelIfFinished()
+// Retail-volatile: Finished and AllowRestart in CBankFileAsyncData.h use Ego_r c09d and FableWin bd67.
+// Inferred: direct expansion of IsFinished, whose separate owner is strong.
+// The bank holds the outer lock while the request lock protects both flags.
+static inline bool FinishRead(_RTL_CRITICAL_SECTION& section, const volatile bool& finished,
+                              volatile bool& allowRestart)
 {
-    CCriticalSectionLock lock(&m_pBank->CriticalSection, false);
-    if (m_finished) {
-        m_completionPending = false;
+    CCriticalSectionLock lock(section, false);
+    if (finished) {
+        allowRestart = false;
         return true;
     }
     return false;
 }
 
-void CBankFileAsync::DiscardAsyncData(CAsyncDataPointer& data)
+// Ego_r 00B2A790. The list takes its reference before the caller drops its own.
+void CBankFileAsync::DiscardAsyncData(CCountedPointer<CBankFileAsyncData>& data)
 {
-    CCriticalSectionLock lock(&CriticalSection, false);
-    CBankFileAsyncData* asyncData = data.Data;
+    CCriticalSectionLock lock(CriticalSection, false);
+    CBankFileAsyncData* asyncData = data.Get();
     if (asyncData) {
-        if (!asyncData->CancelIfFinished() && !data.Data->Abort())
+        if (!FinishRead(asyncData->BankFile.CriticalSection,
+                        asyncData->Finished, asyncData->AllowRestart) && !data->Abort())
             DisposalList.push_back(data);
-        data.Reset();
+        data.ReleaseData();
     }
     ProcessDisposalList();
 }

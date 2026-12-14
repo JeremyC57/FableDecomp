@@ -1,73 +1,83 @@
 // Link test for 0x00A84FB0: the source object's vector<pair<unsigned __int64, list<C2DLineF> > >::push_back copy-
 // constructs in place while there is room and calls _M_insert_overflow(finish, x, tag, 1, true) when full; the pair copy
 // constructor (0x00A825D0) and _M_insert_overflow (0x00A84C20) are supplied here.
-#include <cstdio>
-#include <new>
-class C2DVector {
-public:
-    float X, Y;
-};
-class C2DLineF {                                   // 16 bytes (Ego_r.pdb)
-public:
-    C2DVector Point1;                              // +0x00
-    C2DVector Point2;                              // +0x08
-};
+//
+// Test taken from the Codex pass 33 unit rows/00a7a8d0/respell/00a84fb0: the landed test does not link or pass against the respelt object. The comments above are the landed test's.
+#define FABLE_TEST_LINK_SUBJECT
+#include <assert.h>
+#include <stdio.h>
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DLineF.h"
 
-namespace std {
-struct __false_type { __false_type() { } };        // user ctor: no zero-byte store for the tag temporary
+typedef std::list<C2DLineF> Lines;
+typedef std::pair<unsigned __int64, Lines> Entry;
 
-template <class _Tp> class allocator { };
+template void std::vector<Entry>::_M_insert_overflow(Entry*, const Entry&, const std::__false_type&, unsigned int, bool);
 
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class list {                                       // STLport 4.6: one word, the sentinel node pointer
-public:
-    void* _M_node;
-};
-
-template <class _T1, class _T2> struct pair {
-    _T1 first;                                     // +0x00
-    _T2 second;                                    // +0x08
-    pair(const pair& __p);                         // 0x00A825D0 (the implicit copy, out of line)
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector {
-public:
-    _Tp* _M_start;                                 // +0x00
-    _Tp* _M_finish;                                // +0x04
-    _Tp* _M_end_of_storage;                        // +0x08
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend = false);   // 0x00A84C20
-    void push_back(const _Tp& __x);                // from the source object
-};
-
-typedef pair<unsigned __int64, list<C2DLineF> > _CSwitchableLineEntry;
-static int g_copies = 0, g_overflows = 0;
-static const void* g_overflowPos = 0;
-static unsigned int g_fill = 0;
-static bool g_atend = false;
-template <> pair<unsigned __int64, list<C2DLineF> >::pair(const pair& __p) : first(__p.first), second(__p.second) { ++g_copies; }
-template <> void vector<_CSwitchableLineEntry>::_M_insert_overflow(_CSwitchableLineEntry* __position, const _CSwitchableLineEntry&, const __false_type&, unsigned int __fill_len, bool __atend)
-{ ++g_overflows; g_overflowPos = __position; g_fill = __fill_len; g_atend = __atend; }
+static void populate(Lines& lines, unsigned id)
+{
+    for (unsigned j = 0; j < id % 5; ++j) {
+        C2DLineF line;
+        line.Point1 = C2DVector((float)id, (float)j);
+        line.Point2 = C2DVector(-(float)j, -(float)id);
+        lines.push_back(line);
+    }
 }
-typedef std::_CSwitchableLineEntry Entry;
+
+static void verify(const Lines& lines, unsigned id)
+{
+    unsigned count = 0;
+    for (Lines::const_iterator it = lines.begin(); it != lines.end(); ++it, ++count) {
+        assert((*it).Point1.X == (float)id && (*it).Point1.Y == (float)count);
+        assert((*it).Point2.X == -(float)count && (*it).Point2.Y == -(float)id);
+    }
+    assert(count == id % 5);
+}
+
+static unsigned __int64 key(unsigned id)
+{
+    return (static_cast<unsigned __int64>(id + 1) << 40) + id;
+}
+
+static void fill_entry(Entry& entry, unsigned id)
+{
+    entry.first = key(id);
+    populate(entry.second, id);
+}
+
+static void check_entry(const Entry& entry, unsigned id)
+{
+    assert(entry.first == key(id));
+    verify(entry.second, id);
+}
+
 int main()
 {
-    static int nodes[2];
-    static unsigned char storage[2 * sizeof(Entry)];
-    std::vector<Entry> v;
-    v._M_start = v._M_finish = (Entry*)storage;
-    v._M_end_of_storage = v._M_start + 2;
-    unsigned char raw[sizeof(Entry)];
-    Entry* x = (Entry*)raw;
-    x->first = ((unsigned __int64)7 << 32) | 9; x->second._M_node = &nodes[0];
-    v.push_back(*x);
-    x->first = 5; x->second._M_node = &nodes[1];
-    v.push_back(*x);
-    int ok = sizeof(Entry) == 16 && std::g_copies == 2 && v._M_finish == v._M_start + 2 && std::g_overflows == 0;
-    ok = ok && v._M_start[0].first == (((unsigned __int64)7 << 32) | 9) && v._M_start[0].second._M_node == &nodes[0] && v._M_start[1].first == 5;
-    v.push_back(*x);
-    ok = ok && std::g_overflows == 1 && std::g_overflowPos == v._M_start + 2 && std::g_fill == 1 && std::g_atend && std::g_copies == 2 && v._M_finish == v._M_start + 2;
-    if (!ok) { std::printf("00a84fb0_TEST FAIL\n"); return 1; }
-    std::printf("00a84fb0_TEST PASS\n");
+    assert(sizeof(Entry) == 16 && sizeof(Lines) == 4);
+    for (unsigned seed = 0; seed < 4096; ++seed) {
+        std::vector<Entry> values;
+        unsigned n = 1 + seed % 14;
+        for (unsigned i = 0; i < n; ++i) {
+            Entry source;
+            fill_entry(source, seed + i);
+            values.push_back(source);
+            populate(source.second, 1);
+            assert(values.size() == i + 1);
+            check_entry(values.back(), seed + i);
+        }
+        unsigned source_index = (seed / 3) % n;
+        values.push_back(values[source_index]);
+        assert(values.size() == n + 1);
+        check_entry(values.back(), seed + source_index);
+        populate(values.back().second, 1);
+        for (unsigned j = 0; j < n; ++j) check_entry(values[j], seed + j);
+    }
+    puts("00a84fb0_TEST PASS 4096 cases");
     return 0;
 }

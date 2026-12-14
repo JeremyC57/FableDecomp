@@ -1,5 +1,4 @@
 // std::vector<SMeshMorphPair>::push_back(const value_type& x) -- STLport append of a (mesh info, texture morph set) pair: copy-construct in place when there is room, else grow through _M_insert_overflow
-// Leaf: push_back
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00709E60, length 89 bytes. __fastcall (this in ecx), `ret 4`.
 // Callees: CArray<CEngineTextureMorph>::CArray(const CArray&) @ 0x005BBDF1 (the morph set's vector copy),
 //          vector<pair<CMeshInfo, CEngineTextureMorphSet>>::_M_insert_overflow(pos, x, __false_type, 1, true) @ 0x00709D60.
@@ -11,58 +10,21 @@
 //   ++_M_finish; } else _M_insert_overflow(_M_finish, x, _IsPODType(), 1UL, true);` -- the pair's explicit memberwise copy
 //   constructor (CMeshInfo as three dwords, the morph array through 0x005BBDF1), `add [esi+4],18h`, and the empty
 //   __false_type temporary homed in the dead `x` argument slot for the overflow call.
-inline void* operator new(unsigned int, void* where) { return where; }
-struct __false_type { __false_type() {} };
-
-namespace NGraphicAppearance {
-class CMeshInfo { public:                              // Ego_r.pdb, 12 bytes
-    long  Index;                                // +0x00
-    float SizeX;                                // +0x04
-    unsigned char PrimaryMesh : 1;              // +0x08
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00709e60 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?push_back@?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAEXABU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@2@@Z
+// Flags: /Gr
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_STLP_VECTOR_C
+#include "engine/NGraphicAppearance_CMeshInfo.h"
+#include "engine/CEngineTextureMorph.h"
+namespace std {
+typedef pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet> MeshEntry;
+typedef vector<MeshEntry> Meshes;
+template<> vector<CEngineTextureMorph>::vector(const vector<CEngineTextureMorph>&);
+template<> void Meshes::_M_insert_overflow(MeshEntry*, const MeshEntry&, const __false_type&, unsigned, bool);
+template void Meshes::push_back(const MeshEntry&);
 }
-class CEngineTextureMorph;
-struct CEngineTextureMorphArray {               // CArray<CEngineTextureMorph> (retail STLport vector, 12 bytes)
-    CEngineTextureMorph* _M_start;
-    CEngineTextureMorph* _M_finish;
-    CEngineTextureMorph* _M_end_of_storage;
-    CEngineTextureMorphArray(const CEngineTextureMorphArray& other);   // 0x005BBDF1
-};
-class CEngineTextureMorphSet { public:                 // Ego_r.pdb: Morphs +0
-    CEngineTextureMorphArray Morphs;
-};
-
-template <class _T1, class _T2>
-struct pair {
-    _T1 first;
-    _T2 second;
-    pair(const pair& __o) : first(__o.first), second(__o.second) {}
-};
-typedef pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet> SMeshMorphPair;   // 24 bytes
-
-template <class _T1, class _T2>
-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-
-template <class _Tp> struct SAllocProxy {      // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    _Tp* _M_data;
-};
-
-template <class _Tp> struct CRetailVector {    // STLport vector (12 bytes)
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    SAllocProxy<_Tp> _M_end_of_storage;
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);   // 0x00709D60
-    void push_back(const _Tp& __x);
-};
-
-template <class _Tp> void CRetailVector<_Tp>::push_back(const _Tp& __x)
-{
-    if (this->_M_finish != this->_M_end_of_storage._M_data) {
-        _Construct(this->_M_finish, __x);
-        ++this->_M_finish;
-    }
-    else
-        _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
-}
-
-template struct CRetailVector<SMeshMorphPair>;

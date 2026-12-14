@@ -8,22 +8,17 @@
 // allocator on the stack) for 16-byte trivially-copyable elements: each element is copied in
 // place under the placement-new null test and the advanced destination is returned.
 // One of 12 bodies of this shape.
-#include <new>
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00513bb0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$__uninitialized_copy@PBVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABU__false_type@0@@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_UNINIT_OUTOFLINE
+#include "engine/C2DLineF.h"
+#include "engine/CArray.h"
 
-struct SElement16 {                        // dword members: the copy is memberwise (a byte array copies through pointer registers)
-    long m_00;
-    long m_04;
-    long m_08;
-    long m_0c;
-    SElement16(const SElement16& o) : m_00(o.m_00), m_04(o.m_04), m_08(o.m_08), m_0c(o.m_0c) { }   // memberwise copy: direct dword moves, not a block copy through pointer registers
-};
-
-struct CRetailAllocator { };
-
-SElement16* __fastcall UninitCopy_SElement16_00513bb0(SElement16* first, SElement16* last, SElement16* dest, CRetailAllocator allocator)
-{
-    SElement16* d = dest;
-    for (; first != last; ++first, ++d)
-        new (d) SElement16(*first);
-    return d;
-}
+typedef CArray<C2DLineF> Lines;
+template C2DLineF* std::__uninitialized_copy(const C2DLineF*, const C2DLineF*, C2DLineF*, const std::__false_type&);

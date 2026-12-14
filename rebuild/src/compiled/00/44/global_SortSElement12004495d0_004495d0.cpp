@@ -10,31 +10,19 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 15 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_004494d0(SElement12* first, SElement12* last, SElement12* valueType, long depthLimit, SCompare comp);   // 0x004494D0
-
-
-void __fastcall FinalInsertionSort_004493b0(SElement12* first, SElement12* last, SCompare comp);   // 0x004493B0
-
-void __fastcall Sort_SElement12_004495d0(SElement12* first, SElement12* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_004494d0(first, last, (SElement12*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort_004493b0(first, last, comp);
-    }
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00446ef0/respell/004495d0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$sort@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z
+// Flags: /Gr
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_EXPRESSION_FRAME
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+class CEnginePrimitivePrepareInfo;
+#include "engine/CGamePlayerInterface.h"
+typedef std::pair<EGameAction,CCountedPointer<const CInputTypeBase> > Entry;
+typedef CKeyPairCompareLess<EGameAction,CCountedPointer<const CInputTypeBase> > Order;
+template void __fastcall std::sort(Entry*,Entry*,Order);
