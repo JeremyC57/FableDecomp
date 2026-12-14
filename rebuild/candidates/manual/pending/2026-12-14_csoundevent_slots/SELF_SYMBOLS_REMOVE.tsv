@@ -1,0 +1,2 @@
+address	symbol	grade	name	note
+00c20df0	?ResetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	ResetLevel	stale: the row was relanded as RestartPlayback by landing c33_csoundevent (9ef4a61a93); a later line of the file carries it, and the last line per address wins

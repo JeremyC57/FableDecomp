@@ -1,0 +1,4 @@
+# leaf ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	006313a0	b,c	pickany	27	27	n	n	??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	_$E1

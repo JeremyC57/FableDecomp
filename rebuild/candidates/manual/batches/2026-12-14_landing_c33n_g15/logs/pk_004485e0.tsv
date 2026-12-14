@@ -1,0 +1,8 @@
+# leaf ??$__push_heap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@HU12@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@HHU10@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??R?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@QBE_NABU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@0@Z
+EQ	EQ	00447760	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXXZ
+EQ	EQ	00447920	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVCInputTypeBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAE@XZ
+EQ	EQ	00448380	b	pickany	78	78	n	n	??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z

@@ -1,0 +1,4 @@
+00c20fd0	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+00c20fe0	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+00c20ff0	?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	RELOCATION_MATCH	?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+00c21000	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	RELOCATION_MATCH	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z

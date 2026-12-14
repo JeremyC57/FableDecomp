@@ -1,0 +1,6 @@
+// Leaf: ?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
+// Retail: Fable.exe 0x00C20FD0, 5 bytes: vftable 0x012B3674 slot 1, `jmp` to RestartPlayback 0x00C20DF0 (a member of this unit).
+// Option S member of 00c213c0. Build and link only one production object.
+#include "../src/compiled/00/c2/CSoundEvent_UpdateTrackedParameters_00c213c0.cpp"

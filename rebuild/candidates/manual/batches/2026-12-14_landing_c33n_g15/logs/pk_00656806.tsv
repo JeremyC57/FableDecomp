@@ -1,0 +1,4 @@
+# leaf ?push_back@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEXABQAVCDrawBase@NPlayerGui@@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@PAVCDrawBase@NPlayerGui@@PAV12@@std@@YAXPAPAVCDrawBase@NPlayerGui@@ABQAV12@@Z

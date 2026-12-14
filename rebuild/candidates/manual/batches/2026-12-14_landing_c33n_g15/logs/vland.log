@@ -1,0 +1,100 @@
+addr       parity           behav  name
+00405ba0   RELOCATION_MATCH PASS   __copy_trivial
+00431ed0   RELOCATION_MATCH PASS   operator=
+00448300   RELOCATION_MATCH PASS   __copy<class_CCountedPointer<class_CInputTypeBase_const>_*,_class_CCountedPointer<class_CInputTypeBase_const>_*,_int>
+004485e0   RELOCATION_MATCH PASS   pair<enum_EGameAction,_class_CCountedPointer<class_CInputTypeBase_const>>,_class_CKeyPairCompareLess<enum_EGameAction,_class_CCountedPointer<class_CInputTypeBase_const>>>
+0044c6b0   RELOCATION_MATCH PASS   Get
+00450c72   MATCH            PASS   allocator<unsigned_long>>
+0045f008   RELOCATION_MATCH PASS   _M_allocate_and_copy<float_const_*>
+00485d30   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00485d30   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00485d30   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00485d30   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@ABU__false_type@0@@Z -> 0043f6c0 labelled 'std::_Uninit_fill_n<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,unsigned_int,std::pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>,std::pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_>_>'
+00485d30   RELOCATION_MATCH PASS   vector
+004a96f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004a96f0   RELOCATION_MATCH PASS   CIntelligentPointer
+004aaaf0   MATCH            PASS   MsgIsKilledBy
+004abe90   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+004abe90   RELOCATION_MATCH PASS   CScriptThing
+0051c920   WARN SHARED_HEADER_AVAILABLE CStaticMapGenerationVisibiilityInfo (engine/CStaticMapGenerationVisibiilityInfo.h)
+0051c920   RELOCATION_MATCH PASS   _M_fill_insert
+0056d050   RELOCATION_MATCH PASS   GetPFirstThing<CThingFilter_HasScriptName, CThing>
+005b1efc   WARN SHARED_HEADER_AVAILABLE CTattooDef (engine/CTattooDef.h)
+005b1efc   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005b1efc   RELOCATION_MATCH PASS   GetSubDef<CTattooDef>
+005b30bb   WARN RELOC_NAME: ?_M_lower_bound@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@ABEPAU_Rb_tree_node_base@2@ABJ@Z -> 005b1dd9 labelled 'RBTree_FindNode_Int'
+005b30bb   RELOCATION_MATCH PASS   operator[]
+005ba0f8   RELOCATION_MATCH PASS   ~CCountedPointer<class_C3DSkeletalMorph>
+005bbbf3   WARN RELOC_NAME: ?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@ABEPAU_Rb_tree_node_base@2@ABW4EClothingSuitPart@@@Z -> 005bac73 labelled 'RBTree_LowerBound'
+005bbbf3   RELOCATION_MATCH PASS   operator[]
+005bbdf1   WARN SHARED_HEADER_AVAILABLE CEngineTextureMorph (engine/CEngineTextureMorph.h)
+005bbdf1   RELOCATION_MATCH PASS   vector
+005bc29e   WARN RELOC_NAME: ??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z -> 005bc277 labelled 'SRecord_005bc277::`scalar deleting destructor''
+005bc29e   RELOCATION_MATCH PASS   CMeshInfo, CEngineTextureMorphSet> *>
+005bd82e   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+005bd82e   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005bd82e   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005bd82e   WARN SHARED_HEADER_AVAILABLE CInventoryItemDef (engine/CInventoryItemDef.h)
+005bd82e   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+005bd82e   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005bd82e   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005bd82e   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+005bd82e   RELOCATION_MATCH PASS   GetInventoryItemDef
+005d9aa0   RELOCATION_MATCH PASS   GetTattooCardDef
+006384b0   RELOCATION_MATCH PASS   GetAllActiveThingMapsInArea
+00655d04   RELOCATION_MATCH PASS   IS_THING_ALIVE<class_CIntelligentPointer<class_CThingPhysical_const>>
+00656806   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@IAEXPAPAVCDrawBase@NPlayerGui@@ABQAV34@ABU__true_type@2@I_N@Z -> 0065625e labelled '_global::std_vector_grow_ulong'
+00656806   RELOCATION_MATCH PASS   push_back
+0067d7d0   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+0067d7d0   RELOCATION_MATCH PASS   TransferBinaryOut
+006924b0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006924b0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+006924b0   RELOCATION_MATCH PASS   GetRandomAnimFromName
+00c23dd0   RELOCATION_MATCH PASS   Take
+00c23df0   MATCH            PASS   GetReadIndex
+00c24020   RELOCATION_MATCH PASS   Take
+00c24040   MATCH            PASS   GetReadIndex
+00c24280   RELOCATION_MATCH PASS   Take
+00c242a0   MATCH            PASS   GetReadIndex
+00c377b0   MATCH            PASS   Accumulate
+00c44bc0   RELOCATION_MATCH PASS   Visit
+00c61ce0   MATCH            PASS   GetContext
+00c61cf0   RELOCATION_MATCH PASS   GetEventManager
+
+WINS: 36
+  00405ba0 RELOCATION_MATCH std::?__copy_trivial@std@@YIPAXPBX0PAX@Z
+  00431ed0 RELOCATION_MATCH CParentDefClassBase::??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+  00448300 RELOCATION_MATCH std::??$__copy@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  004485e0 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@HU12@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@HHU10@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z
+  0044c6b0 RELOCATION_MATCH CGameDefinitionManager::?Get@CGameDefinitionManager@@SIAAV1@XZ
+  00450c72 MATCH std::vector<unsigned_long,_class_std::allocator<unsigned_long>>::??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z
+  0045f008 RELOCATION_MATCH std::vector<float,_class_std::allocator<float>>::??$_M_allocate_and_copy@PBM@?$vector@MV?$allocator@M@std@@@std@@IAEPAMIPBM0@Z
+  00485d30 RELOCATION_MATCH std::vector::??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@I@Z
+  004a96f0 RELOCATION_MATCH CIntelligentPointer<CThing>::??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+  004aaaf0 MATCH CScriptThing::?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  004abe90 RELOCATION_MATCH CScriptThing::??0CScriptThing@@QAE@ABV0@@Z
+  0051c920 RELOCATION_MATCH std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >::?_M_fill_insert@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@IABU34@@Z
+  0056d050 RELOCATION_MATCH CThingSearchTools::??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z
+  005b1efc RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z
+  005b30bb RELOCATION_MATCH std::map::??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z
+  005ba0f8 RELOCATION_MATCH CCountedPointer<class_C3DSkeletalMorph>::??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ
+  005bbbf3 RELOCATION_MATCH std::map::??A?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAEAAJABW4EClothingSuitPart@@@Z
+  005bbdf1 RELOCATION_MATCH std::vector<CEngineTextureMorph>::??0?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV01@@Z
+  005bc29e RELOCATION_MATCH std::??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0ABU__false_type@0@@Z
+  005bd82e RELOCATION_MATCH CItem::?GetInventoryItemDef@CItem@NInventory@@ABE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@XZ
+  005d9aa0 RELOCATION_MATCH CTCInventoryItem::?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z
+  006384b0 RELOCATION_MATCH NThingMap::CThingMapManager::?GetAllActiveThingMapsInArea@CThingMapManager@NThingMap@@QBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z
+  00655d04 RELOCATION_MATCH _global::??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThingPhysical@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z
+  00656806 RELOCATION_MATCH std::vector::?push_back@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEXABQAVCDrawBase@NPlayerGui@@@Z
+  0067d7d0 RELOCATION_MATCH CPersistTraits<CEngineGraphic>::?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCDataOutputStream@@ABVCEngineGraphic@@@Z
+  006924b0 RELOCATION_MATCH CCreatureActionBase::?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z
+  00c23dd0 RELOCATION_MATCH PKCFrallocStatic<struct_PKCTRRedblackNode>::?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ
+  00c23df0 MATCH PKCFrallocStatic<struct_PKCTRRedblackNode>::?GetReadIndex@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QBEJXZ
+  00c24020 RELOCATION_MATCH PKCFrallocStatic<struct_CCodaPlayback>::?Take@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@XZ
+  00c24040 MATCH PKCFrallocStatic<struct_CCodaPlayback>::?GetReadIndex@?$PKCFrallocStatic@UCCodaPlayback@@@@QBEJXZ
+  00c24280 RELOCATION_MATCH PKCFrallocStatic<class_CSoundEventGroup>::?Take@?$PKCFrallocStatic@VCSoundEventGroup@@@@UAEPAVCSoundEventGroup@@XZ
+  00c242a0 MATCH PKCFrallocStatic<class_CSoundEventGroup>::?GetReadIndex@?$PKCFrallocStatic@VCSoundEventGroup@@@@QBEJXZ
+  00c377b0 MATCH CUnprovenListItem_012b4190::?Accumulate@CUnprovenListItem_012b4190@@QAEXM@Z
+  00c44bc0 RELOCATION_MATCH CAmbientVolumeVisitor::?Visit@CAmbientVolumeVisitor@@UAEXPAVCUnprovenListItem_012b4190@@@Z
+  00c61ce0 MATCH CPKVoiceHandle::?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z
+  00c61cf0 RELOCATION_MATCH CPKVoiceHandle::?GetEventManager@CPKVoiceHandle@@QAEPAUCSoundEventManager@@PAVCAmbientEmitter@@@Z

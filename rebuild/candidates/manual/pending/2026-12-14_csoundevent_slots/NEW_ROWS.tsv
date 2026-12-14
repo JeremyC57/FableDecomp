@@ -1,0 +1,5 @@
+address	module	name	length	bytes	source	test	pass	boundary_note
+00c20fd0	CSoundEvent	ResetLevel	5	e91bfeffff	00/c2/CSoundEvent_ResetLevel_00c20fd0.cpp	00/c2/CSoundEvent_ResetLevel_00c20fd0_test.cpp	00c20fd0_TEST PASS	new start (5 B): vftable 0x012B3674 slot 1; inside the range the manifest gives 0x00C20F60 CountInto
+00c20fe0	CSoundEvent	QueryAudible	5	e92bfcffff	00/c2/CSoundEvent_QueryAudible_00c20fe0.cpp	00/c2/CSoundEvent_QueryAudible_00c20fe0_test.cpp	00c20fe0_TEST PASS	new start (5 B): vftable 0x012B3674 slot 11; inside the range the manifest gives 0x00C20F60 CountInto
+00c20ff0	CSoundEvent	SetUserGain	13	8b44240850e886fcffffc20800	00/c2/CSoundEvent_SetUserGain_00c20ff0.cpp	00/c2/CSoundEvent_SetUserGain_00c20ff0_test.cpp	00c20ff0_TEST PASS	new start (13 B): vftable 0x012B3674 slot 2; inside the range the manifest gives 0x00C20F60 CountInto
+00c21000	CSoundEvent	SetPlaybackParameter	13	8b44240850e846fcffffc20800	00/c2/CSoundEvent_SetPlaybackParameter_00c21000.cpp	00/c2/CSoundEvent_SetPlaybackParameter_00c21000_test.cpp	00c21000_TEST PASS	new start (13 B): vftable 0x012B3674 slot 3; inside the range the manifest gives 0x00C20F60 CountInto

@@ -1,0 +1,6 @@
+# leaf ??0CScriptThing@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointer_CScriptThing@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCBase@@UAEPAXI@Z
+NEQ	NEQ	004ab170	c	pickany	30	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	21	-	n	n	?ReferenceScriptThingCopy@?A0x4c1afeb3@@YA?AVCScriptThing@@ABV2@@Z

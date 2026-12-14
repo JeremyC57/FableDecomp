@@ -1,0 +1,9 @@
+manager_slot	vftable_offset	LHA::CEngine_method(Ego_r+FableWin)	retail_function	indirect_calls_through_the_found_handle(retail va: handle slot -> CSoundEvent function)
+22	88	EventStop	00c11330	c11377: slot 1 -> 00c20fd0
+23	92	EventRelease	00c114b0	c114f7: slot 4 -> 00c21010
+24	96	EventSetPan	00c115d0	c1161c: slot 7 -> 00c21360
+25	100	EventSetGain	00c113b0	c113fc: slot 2 -> 00c20ff0
+26	104	EventSetPitch	00c11430	c1147c: slot 3 -> 00c21000
+27	108	EventSet3DPos	00c11520	c11573: slot 8 -> 00c21330; c1159c: slot 5 -> 00c212f0
+28	112	EventGetPosition	00c11650	c116c7: slot 9 -> 00c21380
+29	116	EventGetState	00c11c00	c11c4a: slot 11 -> 00c20fe0; c11c56: slot 1 -> 00c20fd0; c11c82: slot 10 -> 00c213b0
