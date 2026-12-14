@@ -1,0 +1,14 @@
+# leaf ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 642 bytes v retail 21; no single object block of the retail length)
+EQ	EQ	00c33100	c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??_UCCodaObjectBase@@SAPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??_VCCodaObjectBase@@SAXPAX@Z
+EQ	EQ	00c3d090	b	pickany	35	35	n	n	?SetError@CCodaContext@@QAEXH@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1205
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1206
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1207
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1208
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??_ECCoda2DSource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??_ECCoda3DSource@@UAEPAXI@Z
+EQ	EQ	00c3d9a0	c	pickany	84	84	n	n	??_ECCodaListener@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??_ECCodaEnvironment@@UAEPAXI@Z

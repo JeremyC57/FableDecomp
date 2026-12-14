@@ -1,0 +1,6 @@
+# leaf ??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 1292 bytes v retail 18; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+NEQ	NEQ	00c3c840	c	pickany	30	31	n	n	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1192
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCEAXBuffer@@UAEPAXI@Z

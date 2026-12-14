@@ -1,0 +1,21 @@
+rc=145 LNK2005/LNK1169 lines=39
+01211df3.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 01211de8.obj
+01211df3.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 01211de8.obj
+01211dfe.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 01211de8.obj
+01211dfe.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 01211de8.obj
+01211e82.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 01211de8.obj
+01211e82.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CScriptHost *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z) already defined in 01211de8.obj
+01213ba8.obj : error LNK2005: "public: __thiscall CSegmentFile::CSegmentFile(void *,unsigned long)" (??0CSegmentFile@@QAE@PAXK@Z) already defined in 01213ba0.obj
+01213bb0.obj : error LNK2005: "public: __thiscall CSegmentFile::CSegmentFile(void *,unsigned long)" (??0CSegmentFile@@QAE@PAXK@Z) already defined in 01213ba0.obj
+0121508b.obj : error LNK2005: "public: bool __thiscall CCodaContext::Create(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 01215080.obj
+01215096.obj : error LNK2005: "public: bool __thiscall CCodaContext::Create(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 01215080.obj
+012150a1.obj : error LNK2005: "public: bool __thiscall CCodaContext::Create(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 01215080.obj
+0121524b.obj : error LNK2005: "private: bool __thiscall CSalPlatform::CreateSwVoices(void)" (?CreateSwVoices@CSalPlatform@@AAE_NXZ) already defined in 01215240.obj
+0121528e.obj : error LNK2005: "private: bool __thiscall CSalPlatform::CreateSw(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 01215280.obj
+0121529c.obj : error LNK2005: "private: bool __thiscall CSalPlatform::CreateSw(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 01215280.obj
+012152aa.obj : error LNK2005: "private: bool __thiscall CSalPlatform::CreateSw(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 01215280.obj
+012152b8.obj : error LNK2005: "private: bool __thiscall CSalPlatform::CreateSw(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 01215280.obj
+01215b88.obj : error LNK2005: "public: virtual void __thiscall CCodaFrameStreamer::SubmitFrame(class CCodaFrame *)" (?SubmitFrame@CCodaFrameStreamer@@UAEXPAVCCodaFrame@@@Z) already defined in 01215b80.obj
+0121676d.obj : error LNK2005: "long __fastcall ClassifyAudioExtension(class CString const &)" (?ClassifyAudioExtension@@YIJABVCString@@@Z) already defined in 01216762.obj
+0121676d.obj : error LNK2005: "class IAudioStream * __fastcall CreateDecoderStream(void *,unsigned short const *,struct PKCBufferedReaderParams const &)" (?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z) already defined in 01216762.obj
+0121677b.obj : error LNK2005: "long __fastcall ClassifyAudioExtension(class CString const &)" (?ClassifyAudioExtension@@YIJABVCString@@@Z) already defined in 01216762.obj
