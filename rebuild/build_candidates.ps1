@@ -892,7 +892,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0049bb50'
-        Module = 'CActiveJoystick'
+        Module = 'CGameJoystickManager'
         Source = '00/49/CTCInventoryBase_GetCanItemBeQuickAssigned_0049bb50.cpp'
         TestSource = '00/49/CTCInventoryBase_GetCanItemBeQuickAssigned_0049bb50_test.cpp'
         PassPattern = 'CTCInventoryBase_0049bb50_TEST PASS'
@@ -28916,7 +28916,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb8d10'
-        Module = '_global'
+        Module = 'CCountedPointer<class_CSpawnedFuncBase>'
         Source = '00/cb/global_DeleteData_00cb8d10.cpp'
         TestSource = '00/cb/global_DeleteData_00cb8d10_test.cpp'
         PassPattern = 'AUTO_TINY_00cb8d10_TEST PASS'
@@ -34991,7 +34991,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009fc440'
-        Module = 'CTCActivationTrigger'
+        Module = 'CResource'
         Source = '00/9f/CTCActivationTrigger_OnKill_009fc440.cpp'
         TestSource = '00/9f/CTCActivationTrigger_OnKill_009fc440_test.cpp'
         PassPattern = '009fc440_TEST PASS'
@@ -93289,7 +93289,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00445920'
-        Module = '_global'
+        Module = 'CGamePlayerInterface'
         Source = '00/44/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00445920.cpp'
         TestSource = '00/44/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00445920_test.cpp'
         PassPattern = 'PASS_00445920'
@@ -165373,7 +165373,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00d34d10'
-        Module = '_global'
+        Module = 'std'
         Source = '00/d3/global_UninitFillNCElement12004abe9000d34d10_00d34d10.cpp'
         TestSource = '00/d3/global_UninitFillNCElement12004abe9000d34d10_00d34d10_test.cpp'
         PassPattern = '00d34d10_TEST PASS'
@@ -208646,7 +208646,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e23eb0'
-        Module = 'CQR_EscortTraderScript'
+        Module = 'NScript::CQR_EscortTraderScript'
         Source = '00/e2/CQREscortTraderScript_ForceEnableWait_00e23eb0.cpp'
         TestSource = '00/e2/CQREscortTraderScript_ForceEnableWait_00e23eb0_test.cpp'
         PassPattern = '00e23eb0_TEST PASS'
@@ -209712,6 +209712,7 @@ $catalog = @(
         Source = '00/cd/CScreenFilterSThingByPass_CScreenFilterSThingByPass_00cd2757.cpp'
         TestSource = '00/cd/CScreenFilterSThingByPass_CScreenFilterSThingByPass_00cd2757_test.cpp'
         PassPattern = '00cd2757_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '00cd3f00'
@@ -229741,7 +229742,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e24090'
-        Module = 'CQR_EscortTraderScript'
+        Module = 'NScript::CQR_EscortTraderScript'
         Source = '00/e2/CQREscortTraderScript_ForceDisableFollow_00e24090.cpp'
         TestSource = '00/e2/CQREscortTraderScript_ForceDisableFollow_00e24090_test.cpp'
         PassPattern = '00e24090_TEST PASS'
@@ -229776,7 +229777,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f14270'
-        Module = 'CQ_ArenaScript'
+        Module = 'NScript::CQ_ArenaScript'
         Source = '00/f1/CQArenaScript_GetFanfareMusic_00f14270.cpp'
         TestSource = '00/f1/CQArenaScript_GetFanfareMusic_00f14270_test.cpp'
         PassPattern = '00f14270_TEST PASS'
@@ -242175,7 +242176,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00eb6200'
-        Module = 'CMurderTwistSheriff'
+        Module = 'NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard'
         Source = '00/eb/CMurderTwistSheriff_Init_00eb6200.cpp'
         TestSource = '00/eb/CMurderTwistSheriff_Init_00eb6200_test.cpp'
         PassPattern = '00eb6200_TEST PASS'
@@ -253725,14 +253726,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e242d0'
-        Module = 'CQR_EscortTraderScript'
+        Module = 'NScript::CQR_EscortTraderScript'
         Source = '00/e2/CQREscortTraderScript_ExpressionEnableFollow_00e242d0.cpp'
         TestSource = '00/e2/CQREscortTraderScript_ExpressionEnableFollow_00e242d0_test.cpp'
         PassPattern = '00e242d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00e24450'
-        Module = 'CQR_EscortTraderScript'
+        Module = 'NScript::CQR_EscortTraderScript'
         Source = '00/e2/CQREscortTraderScript_ExpressionEnableWait_00e24450.cpp'
         TestSource = '00/e2/CQREscortTraderScript_ExpressionEnableWait_00e24450_test.cpp'
         PassPattern = '00e24450_TEST PASS'
@@ -253914,14 +253915,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e24210'
-        Module = 'CQR_EscortTraderScript'
+        Module = 'NScript::CQR_EscortTraderScript'
         Source = '00/e2/CQREscortTraderScript_InFinalRegion_00e24210.cpp'
         TestSource = '00/e2/CQREscortTraderScript_InFinalRegion_00e24210_test.cpp'
         PassPattern = '00e24210_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00e24260'
-        Module = 'CQR_EscortTraderScript'
+        Module = 'NScript::CQR_EscortTraderScript'
         Source = '00/e2/CQREscortTraderScript_GetTraderRandomSpeechEnabled_00e24260.cpp'
         TestSource = '00/e2/CQREscortTraderScript_GetTraderRandomSpeechEnabled_00e24260_test.cpp'
         PassPattern = '00e24260_TEST PASS'
@@ -256451,7 +256452,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e23f30'
-        Module = 'CTraderToEscort'
+        Module = 'NScript::CQR_EscortTraderScript::CTraderToEscort'
         Source = '00/e2/CTraderToEscort_GetRandomSpeech_00e23f30.cpp'
         TestSource = '00/e2/CTraderToEscort_GetRandomSpeech_00e23f30_test.cpp'
         PassPattern = '00e23f30_TEST PASS'
@@ -265979,6 +265980,7 @@ $catalog = @(
         Source = '00/42/CNewFrontendGameComponent_Input_0042e3ee.cpp'
         TestSource = '00/42/CNewFrontendGameComponent_Input_0042e3ee_test.cpp'
         PassPattern = '0042e3ee_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os /Oy-'
     }
     [pscustomobject]@{
         Address = '004ab710'

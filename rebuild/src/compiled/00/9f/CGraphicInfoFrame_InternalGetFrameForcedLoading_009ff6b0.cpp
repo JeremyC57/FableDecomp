@@ -3,46 +3,40 @@
 // Callees: CBankFileAsyncData::IsFinished @ 0x009D54E0 and WaitUntilFinished @ 0x009D5B60, the load completion @ 0x009FC440 (labelled "CTCActivationTrigger::OnKill",
 // propagated), CFrameData::UploadFrame @ 0x009FF220 (1), CResource::SetAsUnloadable @ 0x009FBF50. Shape: the frame data re-read from +8 for every call, the flag byte tested
 // in the argument slot, `mov al,1` / `xor al,al`, `ret 4`.
-class CBankFileAsyncData { public:
-public:
-    bool WaitUntilFinished();   // 0x009D5B60
-public:
-    bool IsFinished() const;   // 0x009D54E0
-};
-class CResource
-{
-public:
-    void SetAsUnloadable();   // 0x009FBF50
-};
-class CManagedTextureOwner : public CResource
-{
-public:
-};
-
-struct CFrameData_009ff6b0 : public CManagedTextureOwner {
-    unsigned char       _pad[0x30];
-    CBankFileAsyncData* m_pAsyncRead;              // +0x30
-    void CompleteLoad();                           // 0x009FC440
-    bool UploadFrame(long flags);                  // 0x009FF220
-};
-
-class CGraphicInfoFrame { public:
-    unsigned char        _pad[8];
-    CFrameData_009ff6b0* m_pData;                  // +0x08
-private:
-    bool InternalGetFrameForcedLoading(unsigned long flags) const;   // ?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z (Ego_r.pdb, chunk 684: private const, unsigned long; naming wave 19)
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/009ff6b0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CGRAPHICINFOFRAME_FREE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CGRAPHICINFO_TEXTURETYPE
+#define FABLE_RETAIL_CFRAMEDATA_UPLOADFRAME
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_WAITUNTILFINISHED
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
+#define FABLE_RETAIL_CRESOURCE_SET_AS_UNLOADABLE_PASS33
+#include "engine/CGraphicInfo.h"
+#include "engine/CBankFileAsyncData.h"
 
 bool CGraphicInfoFrame::InternalGetFrameForcedLoading(unsigned long flags) const
 {
-    if (!m_pData->m_pAsyncRead)
+    if (Data->FileData.IsNull())
         return false;
-    if (!m_pData->m_pAsyncRead->IsFinished())
-        m_pData->m_pAsyncRead->WaitUntilFinished();
-    m_pData->CompleteLoad();
-    if (m_pData->UploadFrame(1)) {
+    if (!Data->FileData->IsFinished())
+        Data->FileData->WaitUntilFinished();
+    Data->RemoveFromResourceList();
+    if (Data->UploadFrame(true)) {
         if (flags & 8)
-            m_pData->SetAsUnloadable();
+            Data->SetAsUnloadable();
         return true;
     }
     return false;

@@ -1,29 +1,22 @@
-class CScriptThing;
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   19 dummy virtuals so the real one lands at vtable offset 0x4c (0x13*4)
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/004abe60 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_ORIGINAL_ACCESS
+#include "fable_compiler.h"
+#include "engine/CCountedPointer.h"
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CScriptThing.h"
 
-struct CInner {
-    // 19 dummy virtuals so the real one lands at vtable offset 0x4c (0x13*4)
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void OnKilled(CScriptThing* msg); // vtable +0x4c
-};
-
-class CScriptThing { public:
-    unsigned char _pad_0x0[0x4];
-    CInner* inner; // +0x4
-    CScriptThing* MsgWhoKilledMe(CScriptThing* msg);
-    void HandleNull(CScriptThing* killer);
-};
-
-CScriptThing* CScriptThing::MsgWhoKilledMe(CScriptThing* msg)
+CScriptThing CScriptThing::MsgWhoKilledMe() const
 {
-    CInner* p = this->inner;
-    if (p == 0) {
-        msg->HandleNull(this);
-        return msg;
-    }
-    p->OnKilled(msg);
-    return msg;
+    if (PImp.IsNull())
+        return *this;
+    return PImp->MsgWhoKilledMe();
 }

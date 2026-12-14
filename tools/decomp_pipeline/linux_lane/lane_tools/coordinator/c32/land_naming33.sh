@@ -10,7 +10,8 @@ set -u
 : "${S:?set S}" "${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL}"; G=$1; C=$(cd "$(dirname "$0")" && pwd); cd "$(git -C "$C" rev-parse --show-toplevel)"
 source $S/wine/env.sh >/dev/null 2>&1; DAY=${DAY:-$(date -u +%F)}
 LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator
-N=rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/naming/$G; B=rebuild/candidates/manual/batches/${DAY}_landing_c33n_$G
+# KIT_DIR / TAG point the lander at another hand-back root (e.g. pending/2026-12-14_naming_followon, tag nfo)
+N=${KIT_DIR:-rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/naming}/$G; B=rebuild/candidates/manual/batches/${DAY}_landing_${TAG:-c33n}_$G
 L=$S/landn/$G; rm -rf $L; mkdir -p $L
 # restore only what a landing touches; other agents keep uncommitted notes under rebuild/candidates/manual/pending/ (never touched here)
 TOUCH="rebuild/src rebuild/tests rebuild/include rebuild/oracles rebuild/manifest rebuild/build_candidates.ps1 rebuild/candidates/manual/naming/status ghidra_out"
@@ -154,9 +155,9 @@ cat $L/tracker.txt
 mkdir -p $B/logs; cp $N/README.md $B/AGENT_README.md; cp $L/rows.txt $B/; cp $L/vland.log $L/tracker.txt $B/logs/; [ -f $L/vland0.log ] && cp $L/vland0.log $L/grades0.txt $L/grades1.txt $L/pk_neq0.txt $L/pk_neq1.txt $B/logs/; [ -f $L/pk_neq_head.txt ] && cp $L/pk_neq_head.txt $L/pk_neq_new.txt $L/vland_head.log $B/logs/; cp $L/pk_*.tsv $B/logs/ 2>/dev/null; [ -f $L/apply_table.log ] && cp $L/apply_table.log $B/logs/
 sed -i "s|$S|\$S|g" $B/logs/* 2>/dev/null
 cat > $B/README.md <<EOF
-# Landing c33n_$G ($DAY): Codex pass 33 naming group $G
+# Landing ${TAG:-c33n}_$G ($DAY): ${TITLE:-Codex pass 33 naming group} $G
 
-Prepared and gated by the naming agent (\`pending/2026-12-14_codex_pass33_return/naming/$G/\`, copied here as AGENT_README.md); landed by the
+Prepared and gated by the agent (\`${N#rebuild/candidates/manual/}/\`, copied here as AGENT_README.md); landed by the
 coordinator (account A) with \`coordinator/c32/land_naming33.sh\`.
 
 ## Coordinator's checks

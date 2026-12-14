@@ -1,5 +1,4 @@
 // CNewFrontendGameComponent::Input() -- drain the input manager's event queue into the front-end UI manager (keys, characters, mouse move/wheel, joystick buttons and stick), then turn the gathered direction/button flags into repeating UI commands
-// Leaf: ?Input@CNewFrontendGameComponent@@AAEXXZ
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0042E3EE, 1441 bytes, frame pointer, `ret`.
 // Layout: Ego_r.pdb CNewFrontendGameComponent (336 bytes) with the two retail 12-byte STLport vectors (FileNames,
@@ -7,108 +6,49 @@
 //   m_dwDPadTriggerState +0xfc, m_attractModeTimer +0x100, m_inputDelayTimer +0x120 (running flag +0x138),
 //   LastActiveJoystickDeviceNumber +0x140. m_bAllowInputs +0x28 is before the vectors (unshifted).
 // Shape: size TU with a frame pointer (`#pragma optimize("s", on)` + ("y", off)): compare-tree switches, the flag word lives in [ebp-4], ebx/esi pushed after the early exit. The direction tests are written `a || b` so VC7.1 merges them into one `test bl,mask` and places the arms below the chain as retail does; the character arm passes an unsigned short (KeyPressed takes the UI character), which reorders the push after `mov ecx,esi`.
-#pragma optimize("s", on)
-#pragma optimize("y", off)
-class C2DVector { public:
-    float X, Y;
-    C2DVector() {}
-    C2DVector(const C2DVector& v) : X(v.X), Y(v.Y) {}
-};
-enum EInputEventType { };   // Ego_r.pdb enum (values unused here)
-enum EInputKey { };   // Ego_r.pdb enum (values unused here)
-class CInputEvent {
-public:
-    unsigned char _pad00[0x0c];
-    C2DVector     MousePosition;                   // +0x0c (inside UInputEventData)
-    unsigned char _pad14[0x34 - 0x14];
-    CInputEvent();                                 // 0x00A04410
-    ~CInputEvent();                                // 0x00A03B30
-    EInputEventType GetType() const;                          // 0x00A03B40
-    long GetDeviceNumber() const;                  // 0x00A03B60
-    EInputKey GetKey() const;                           // 0x00A03B70
-    unsigned short GetChar() const;                         // 0x00A03B80
-    long GetJoystickButton() const;                // 0x00A03B90
-    float GetMouseWheel() const;                   // 0x00A03BB0
-    C2DVector GetJoystickPosition() const;         // 0x00A043A0
-};
-class CInputEventScanInfo { public:
-    bool Started;
-    long Index;
-    CInputEventScanInfo() : Started(false) {}
-};
-class CInputManager {
-public:
-    virtual void v00();
-    virtual void v04();
-    virtual void Update();                         // slot 2
-    bool EventScanStart(CInputEventScanInfo& scan, CInputEvent& event) const;   // 0x009F4ED0
-    bool EventScanNext(CInputEventScanInfo& scan, CInputEvent& event) const;    // 0x009F4F10
-    void EventScanEnd(CInputEventScanInfo& scan) const;                         // 0x009F4AC0
-    void ClearEvents();                                                   // 0x009F5540
-};
-extern CInputManager* GPInputManager;                   // 0x013B8388 ?GPInputManager@@3PAVCInputManager@@A
-namespace NUISystem {
-class CManager {
-public:
-    virtual void SendCommand(long command);        // slot 0
-    virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void KeyPressed(unsigned short key);             // slot 12 (+0x30)
-    unsigned char _pad04[0xb0 - 4];
-    C2DVector     MousePosition;                   // +0xb0
-    static CManager* __fastcall GetInstance();                // 0x0041E5F2
-};
-}
-class CConsole {
-public:
-    void ProcessInput(const CInputEvent& event);   // 0x009EA530
-};
-template <class T> class CTBaseSingleton {
-public:
-    static T& __fastcall Get();                    // 0x00414C90 (CConsole)
-};
-class CActiveJoystick {
-public:
-    unsigned char _pad00[4];
-    long DeviceNumber;                             // +4
-    bool Locked;                                   // +8
-    long GetDeviceNumber() const;                  // 0x0049BB40
-    bool IsLocked() const;                         // 0x0049BB50
-};
-class CStopWatch {
-public:
-    float     m_fTimerPeriod;
-    long      _pad04;
-    unsigned long m_nStartTick[2];
-    unsigned long m_nPrevElapsedTicks[2];
-    bool      m_bIsRunning;                        // +0x18
-    unsigned char _pad19[7];
-    void StartZero();                              // 0x0062F800
-    void Stop();                                   // 0x0062F850
-    void Reset();                                  // 0x0062F8B0
-    float GetElapsedSeconds() const;               // 0x0062F900
-    bool IsRunning() const { return m_bIsRunning; }
-};
-extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f, the shared float epsilon)
-class CNewFrontendGameComponent {
-public:
-    virtual void v00();
-    unsigned char _pad04[0x28 - 4];
-    bool          m_bAllowInputs;                  // +0x28
-    unsigned char _pad29[0xd8 - 0x29];
-    CStopWatch    m_RepeatTimer;                   // +0xd8
-    float         m_fRepeatDelay;                  // +0xf8
-    unsigned long m_dwDPadTriggerState;            // +0xfc
-    CStopWatch    m_attractModeTimer;              // +0x100
-    CStopWatch    m_inputDelayTimer;               // +0x120
-    long          LastActiveJoystickDeviceNumber;  // +0x140
-    private: void Input(); public:
-};
-
-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x0049BB90 ?Get@CGameJoystickManager@@SIAAV1@XZ (was ?Get@CActiveJoystick@@SIAAV1@XZ)
-class CGameJoystickManager { public: static CGameJoystickManager& __fastcall Get(); };
+//   0x0049BB90 ?Get@CGameJoystickManager@@SIAAV1@XZ (was ?Get@CGameJoystickManager@@SIAAV1@XZ)
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0042e3ee (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?Input@CNewFrontendGameComponent@@AAEXXZ
+// Flags: /Os /Oy-
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_RUN
+#define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
+#define FABLE_RETAIL_CINPUTEVENT_ACCESSORS
+#define FABLE_RETAIL_CINPUTEVENT_GETCHAR
+#define FABLE_RETAIL_CINPUTMANAGER_EVENTSCANEND
+#define FABLE_RETAIL_CINPUTMANAGER_CLEAREVENTS
+#define FABLE_RETAIL_INPUT_WHEEL_PASS33
+#define FABLE_RETAIL_INPUT_EVENT_UNION_PASS29
+#define FABLE_RETAIL_CMANAGER
+#define FABLE_RETAIL_CMANAGER_SETMOUSEMOVEMENT
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CGAMEJOYSTICKMANAGER_MAINPLAYERJOYSTICK
+#define FABLE_RETAIL_FRONTEND_JOYSTICK_PASS33
+#define FABLE_RETAIL_FRONTEND_INPUT_PASS33
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DVector.h"
+#include "engine/C3DVector.h"
+#include "engine/CInputEvent.h"
+#include "engine/CInputEventScanInfo.h"
+#include "engine/CInputManager.h"
+#include "engine/CConsole.h"
+#include "engine/CGameJoystickManager.h"
+#include "engine/NUISystem_enums.h"
+#include "engine/NUISystem_CManager.h"
+#include "engine/CNewFrontendGameComponent.h"
+
+extern CInputManager* GPInputManager;
+extern const float DELTA_NOTIONAL_ZERO;
+
 void CNewFrontendGameComponent::Input()
 {
     if (m_inputDelayTimer.IsRunning()) {
@@ -131,50 +71,50 @@ void CNewFrontendGameComponent::Input()
             if (event.GetKey() == 0x1e) flags |= 0x100;
             if (event.GetKey() == 0x30) flags |= 0x200;
             if (event.GetKey() == 0x15) flags |= 0x20000;
-            NUISystem::CManager::GetInstance()->KeyPressed(event.GetKey());
-            NUISystem::CManager::GetInstance()->SendCommand(0x21);
+            NUISystem::CManager::GetInstance()->SetKeyPressed(event.GetKey());
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_KEY_DOWN);
             break;
         case 4:
-            NUISystem::CManager::GetInstance()->SendCommand(0x1a);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_LEFT_MOUSE_CLICK);
             break;
         case 6:
-            NUISystem::CManager::GetInstance()->SendCommand(0x1c);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_LEFT_MOUSE_RELEASE);
             break;
         case 7:
-            NUISystem::CManager::GetInstance()->SendCommand(0x23);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MIDDLE_MOUSE_CLICK);
             break;
         case 10:
-            NUISystem::CManager::GetInstance()->SendCommand(0x1b);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_RIGHT_MOUSE_CLICK);
             break;
         case 13: {
-            C2DVector position = event.MousePosition;
-            NUISystem::CManager::GetInstance()->MousePosition = position;
-            NUISystem::CManager::GetInstance()->SendCommand(0x19);
+            C2DVector movement(event.Data.MouseMovement.X, event.Data.MouseMovement.Y);
+            NUISystem::CManager::GetInstance()->SetMouseMovement(movement);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_MOVEMENT);
             break;
         }
         case 14:
-            if (event.GetMouseWheel() > DELTA_NOTIONAL_ZERO)
-                NUISystem::CManager::GetInstance()->SendCommand(0x24);
-            else if (event.GetMouseWheel() < -DELTA_NOTIONAL_ZERO)
-                NUISystem::CManager::GetInstance()->SendCommand(0x25);
+            if (event.GetMouseWheelMovement() > DELTA_NOTIONAL_ZERO)
+                NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_WHEEL_UP);
+            else if (event.GetMouseWheelMovement() < -DELTA_NOTIONAL_ZERO)
+                NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_WHEEL_DOWN);
             break;
         case 15:
-            NUISystem::CManager::GetInstance()->KeyPressed(event.GetChar());
-            NUISystem::CManager::GetInstance()->SendCommand(0x22);
+            NUISystem::CManager::GetInstance()->SetKeyPressed(event.GetChar());
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_CHAR_DOWN);
             break;
         case 17:
             if (m_bAllowInputs) {
                 C2DVector stick = event.GetJoystickPosition();
-                if (stick.Y > 0.5f) flags |= 2;
-                else if (stick.Y < -0.5f) flags |= 1;
-                if (stick.X > 0.5f) flags |= 8;
-                else if (stick.X < -0.5f) flags |= 4;
+                if (stick.Y > 0.25f) flags |= 2;
+                else if (stick.Y < -0.25f) flags |= 1;
+                if (stick.X > 0.25f) flags |= 8;
+                else if (stick.X < -0.25f) flags |= 4;
             }
             break;
         case 19: {
             bool activePad = true;
-            if ((*reinterpret_cast<CActiveJoystick*>(&CGameJoystickManager::Get())).IsLocked())
-                activePad = (*reinterpret_cast<CActiveJoystick*>(&CGameJoystickManager::Get())).GetDeviceNumber() == event.GetDeviceNumber();
+            if (CGameJoystickManager::Get().HasExplicitMainPlayerJoystickDeviceNumber())
+                activePad = CGameJoystickManager::Get().GetMainPlayerJoystickDeviceNumber() == event.GetDeviceNumber();
             if (m_bAllowInputs && activePad) {
                 LastActiveJoystickDeviceNumber = event.GetDeviceNumber();
                 switch (event.GetJoystickButton()) {
@@ -203,19 +143,19 @@ void CNewFrontendGameComponent::Input()
             }
             break;
         case 22:
-            NUISystem::CManager::GetInstance()->SendCommand(0x26);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_BUTTON_4_CLICK);
             break;
         case 23:
-            NUISystem::CManager::GetInstance()->SendCommand(0x27);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_BUTTON_5_CLICK);
             break;
         case 24:
-            NUISystem::CManager::GetInstance()->SendCommand(0x28);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_BUTTON_6_CLICK);
             break;
         case 25:
-            NUISystem::CManager::GetInstance()->SendCommand(0x29);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_BUTTON_7_CLICK);
             break;
         case 26:
-            NUISystem::CManager::GetInstance()->SendCommand(0x2a);
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_BUTTON_8_CLICK);
             break;
         }
     }
@@ -238,33 +178,33 @@ void CNewFrontendGameComponent::Input()
         m_RepeatTimer.Stop();
     }
     if (flags & 0x400)
-        NUISystem::CManager::GetInstance()->SendCommand(4);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SELECT);
     else if (flags & 0x800)
-        NUISystem::CManager::GetInstance()->SendCommand(5);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_BACK);
     else if (flags & 0x100)
-        NUISystem::CManager::GetInstance()->SendCommand(4);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SELECT);
     else if (flags & 0x200)
-        NUISystem::CManager::GetInstance()->SendCommand(5);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_BACK);
     else if (flags & 0x20000)
-        NUISystem::CManager::GetInstance()->SendCommand(0x16);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_DELETE);
     else if (flags & 4 || flags & 0x40) {
-        NUISystem::CManager::GetInstance()->SendCommand(2);
-        NUISystem::CManager::GetInstance()->SendCommand(0x14);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_LEFT);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SLIDER_LEFT);
     } else if (flags & 8 || flags & 0x80) {
-        NUISystem::CManager::GetInstance()->SendCommand(3);
-        NUISystem::CManager::GetInstance()->SendCommand(0x15);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_RIGHT);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SLIDER_RIGHT);
     } else if (flags & 1 || flags & 0x10)
-        NUISystem::CManager::GetInstance()->SendCommand(0);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_UP);
     else if (flags & 2 || flags & 0x20)
-        NUISystem::CManager::GetInstance()->SendCommand(1);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_DOWN);
     else if (flags & 0x1000)
-        NUISystem::CManager::GetInstance()->SendCommand(8);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_KEYBOARD_ARROWLEFT);
     else if (flags & 0x2000)
-        NUISystem::CManager::GetInstance()->SendCommand(9);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_KEYBOARD_ARROWRIGHT);
     else if (flags & 0x4000)
-        NUISystem::CManager::GetInstance()->SendCommand(0xa);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_KEYBOARD_SPACE);
     else if (flags & 0x8000)
-        NUISystem::CManager::GetInstance()->SendCommand(0xb);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_KEYBOARD_BACKSPACE);
     else if (flags & 0x10000)
-        NUISystem::CManager::GetInstance()->SendCommand(0x17);
+        NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_X);
 }

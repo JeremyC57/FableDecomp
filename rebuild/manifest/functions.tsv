@@ -1794,7 +1794,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004457f0	Update	CGamePlayerInterface	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CXMVPlaybackInfo_CXMVPlaybackInfo_004457f0.cpp
 00445800	GetButtonPressureForEvent	CGamePlayerInterface	__thiscall	float	2	CGamePlayerInterface *,CInputEvent *	1	yes	accepted									
 004458f0	GetMouseMovement	CGamePlayerInterface	__thiscall	C2DVector	2	CGamePlayerInterface *,CInputEvent *	1	yes	accepted									
-00445920	CdeclCall_DrawGetSeaLevel_00445920	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00445920.cpp
+00445920	GetMouseWheelMovement	CGamePlayerInterface	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00445920.cpp
 00445940	GetNumberOfAssignableSpecialMoveButtons	CGamePlayerInterface	__thiscall	ulong	1	CShaderPreParser *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CShaderPreParser_GetConstantCount_00445940.cpp
 00445950	GetNumberOfQuickAccessItemButtons	CGamePlayerInterface	__thiscall	ulong	1	CShaderPreParser *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CShaderPreParser_GetConstantCount_00445950.cpp
 00445960	GetNumberOfContextSensitiveItemButtons	CGamePlayerInterface	__thiscall	ulong	1	CShaderPreParser *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CShaderPreParser_GetConstantCount_00445960.cpp
@@ -4286,7 +4286,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0049bae0	clear	std::vector<float, std::allocator<float>>	__thiscall	void	2	CComponent *,CRGBColour *	1	yes	accepted									
 0049bb30	SetMainPlayerJoystickDeviceNumber	CGameJoystickManager	__thiscall	void	2	CGameJoystickManager *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\49\CGameJoystickManager_SetMainPlayerJoystickDeviceNumber_0049bb30.cpp
 0049bb40	GetMainPlayerJoystickDeviceNumber	CGameJoystickManager	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\49\global_DrawGetEnvironment_0049bb40.cpp
-0049bb50	IsLocked	CActiveJoystick	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\49\CTCInventoryBase_GetCanItemBeQuickAssigned_0049bb50.cpp
+0049bb50	HasExplicitMainPlayerJoystickDeviceNumber	CGameJoystickManager	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\49\CTCInventoryBase_GetCanItemBeQuickAssigned_0049bb50.cpp
 0049bb60	CGameJoystickManager	CGameJoystickManager	__thiscall	undefined	1	CGameJoystickManager *	0	yes	accepted									
 0049bb90	Get	CGameJoystickManager	__fastcall	CGameJoystickManager *	0		1	yes	accepted									
 0049bc20	DeleteData	CCountedPointer<CGameJoystickManager>	unknown	undefined	0		0			discovered	gapscan							
@@ -35506,7 +35506,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009fc3d0	AddResourceToLoadingQueue	CResourceBank	__thiscall	void	2	CResourceBank *,CResource *	1	yes	accepted									
 009fc410	ProcessLoadingQueue	CResourceBank	__fastcall	void	3	allocator<std::pair<unsigned_long,CAnimationEntry>_> *,pair<unsigned_long,CAnimationEntry> *,pair<unsigned_long,class_CAnimationEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_009fc410.cpp
 009fc430	FrameEnd	CResourceBank	__thiscall	void	1	CResourceBank *	1	yes	accepted									
-009fc440	OnKill	CTCActivationTrigger	__thiscall	void	1	CTCActivationTrigger *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CTCActivationTrigger_OnKill_009fc440.cpp
+009fc440	RemoveFromResourceList	CResource	__thiscall	void	1	CTCActivationTrigger *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CTCActivationTrigger_OnKill_009fc440.cpp
 009fc450	SetAsLRU	CResource	__thiscall	void	1	CResource *	1	yes	accepted									
 009fc4a0	SetAsMRU	CResource	__thiscall	void	1	CResource *	1	yes	accepted									
 009fc4f0	MakeFreeSpace	CResourceList	__thiscall	bool	2	CResourceList *,ulong	1	yes	accepted									
@@ -35707,7 +35707,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a03b80	GetChar	CInputEvent	__thiscall	wchar_t	1	CInputEvent *	1	yes	accepted									
 00a03b90	GetJoystickButton	CInputEvent	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_00a03b90.cpp
 00a03ba0	GetJoystickButtonPressureFraction	CInputEvent	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\DrawGetSeaLevel_DrawGetSeaLevel_00a03ba0.cpp
-00a03bb0	GetMouseWheel	CInputEvent	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\DrawGetSeaLevel_DrawGetSeaLevel_00a03bb0.cpp
+00a03bb0	GetMouseWheelMovement	CInputEvent	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\DrawGetSeaLevel_DrawGetSeaLevel_00a03bb0.cpp
 00a03be0	SetAsNull	CInputEvent	__thiscall	void	1	CWADFile *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\Close_Close_00a03be0.cpp
 00a03bf0	SetAsKeyboardKeyPressed	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
 00a03c20	SetAsKeyboardKeyHeld	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
@@ -48930,7 +48930,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cb88b0	OnScriptedEntityDeactivated	CScriptBase	__thiscall	void	4	CScriptBase *,__uint64,CScriptThing *,bool	1	yes	accepted									
 00cb8930	PostAddScriptedEntities	CScriptBase	__thiscall	void	1	CTCVillage *	1	yes	accepted									
 00cb8960	OnScriptedEntityActivated	CScriptBase	unknown	undefined	0		0	yes	accepted									
-00cb8d10	DeleteViaVtable0_00cb8d10	_global	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\global_DeleteData_00cb8d10.cpp
+00cb8d10	DeleteData	CCountedPointer<class_CSpawnedFuncBase>	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\global_DeleteData_00cb8d10.cpp
 00cb8d30	DeleteData	CCountedPointer<CEntityScriptBindingBase>	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\global_operatornew_00cb8d30.cpp
 00cb8fe0	CCountedPointer_Release_00cb8fe0	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00cb8fe0.cpp
 00cb9020	CCountedPointer_Release_00cb9020	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00cb9020.cpp
@@ -50125,7 +50125,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d347b0	Init	NScript::CQ_FireHeartScript	__thiscall	void	1	CQ_FireHeartScript *	1	yes	accepted									
 00d34ac0	resize	std::vector<CScriptThing, std::allocator<CScriptThing>>	__thiscall	void	2	vector<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>,std::allocator<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>_>_> *,uint	1	yes	accepted									
 00d34b30	_M_fill_insert	std::vector<CScriptThing>	unknown	undefined	0		0	yes	accepted									
-00d34d10	UninitFillN_CElement12_004abe90_00d34d10	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
+00d34d10	uninitialized_fill_n<class_CScriptThing_*,_unsigned_int,_class_CScriptThing>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00d34d40	operator=	std::vector<CFireHeartPatternDef, std::allocator<CFireHeartPatternDef>>	unknown	undefined	0		0	yes	accepted									
 00d34e80	~CRetailVector_poly0x34	CRetailVector_poly0x34	__thiscall	void	1	vector<CConversation,std::allocator<CConversation>_> *	1	yes	accepted									
 00d34ec0	Construct_DefWithByteVector_00d34ec0	_global	__fastcall	void	3	allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_> *,pair<CCharString_const_,CArray<unsigned_long>_> *,pair<class_CCharString_const_,class_CArray<unsigned_long>_> *	1	yes	accepted									
@@ -52459,16 +52459,16 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e20210	WatchForTraderHit	NScript::CQR_EscortTraderScript	__thiscall	void	2	CQR_EscortTraderScript *,CScriptThing	1	yes	accepted									
 00e205d0	OnPersist	NScript::CQR_EscortTraderScript::CM_BanditTrigger	unknown	undefined	0		0			discovered	gapscan							
 00e20600	Main	NScript::CQR_EscortTraderScript::CTraderToEscort	unknown	undefined	0		0			discovered	gapscan							
-00e23eb0	ForceEnableWait	CQR_EscortTraderScript	__thiscall	void	2	CQR_EscortTraderScript *,CScriptThing *	1	yes	accepted									
+00e23eb0	ForceEnableWait	NScript::CQR_EscortTraderScript	__thiscall	void	2	CQR_EscortTraderScript *,CScriptThing *	1	yes	accepted									
 00e23f00	operator()	NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>	__thiscall	bool	1	CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive> *	1	yes	accepted									
-00e23f30	GetRandomSpeech	CTraderToEscort	__thiscall	CCharString	1	CTraderToEscort *	1	yes	accepted									
-00e24090	ForceDisableFollow	CQR_EscortTraderScript	__thiscall	void	2	CQR_EscortTraderScript *,CScriptThing *	1	yes	accepted									
+00e23f30	GetRandomSpeech	NScript::CQR_EscortTraderScript::CTraderToEscort	__thiscall	CCharString	1	CTraderToEscort *	1	yes	accepted									
+00e24090	ForceDisableFollow	NScript::CQR_EscortTraderScript	__thiscall	void	2	CQR_EscortTraderScript *,CScriptThing *	1	yes	accepted									
 00e24100	GetSuccessType	NScript::CQR_EscortTraderScript	__thiscall	EscortTraderSuccessType	2	CQR_EscortTraderScript *,CScriptThing *	1	yes	accepted									
 00e241b0	~CIsThingAlive	NScript::CIsThingAlive	__thiscall	void	1	CIsThingAlive *	1	yes	accepted									
-00e24210	InFinalRegion	CQR_EscortTraderScript	__thiscall	bool	1	CQR_EscortTraderScript *	1	yes	accepted									
-00e24260	GetTraderRandomSpeechEnabled	CQR_EscortTraderScript	__thiscall	bool	1	CQR_EscortTraderScript *	1	yes	accepted									
-00e242d0	ExpressionEnableFollow	CQR_EscortTraderScript	__thiscall	void	3	CQR_EscortTraderScript *,CScriptThing *,CScriptGameResourceObjectScriptedThingBase *	1	yes	accepted									
-00e24450	ExpressionEnableWait	CQR_EscortTraderScript	__thiscall	void	3	CQR_EscortTraderScript *,CScriptThing *,CScriptGameResourceObjectScriptedThingBase *	1	yes	accepted									
+00e24210	InFinalRegion	NScript::CQR_EscortTraderScript	__thiscall	bool	1	CQR_EscortTraderScript *	1	yes	accepted									
+00e24260	GetTraderRandomSpeechEnabled	NScript::CQR_EscortTraderScript	__thiscall	bool	1	CQR_EscortTraderScript *	1	yes	accepted									
+00e242d0	ExpressionEnableFollow	NScript::CQR_EscortTraderScript	__thiscall	void	3	CQR_EscortTraderScript *,CScriptThing *,CScriptGameResourceObjectScriptedThingBase *	1	yes	accepted									
+00e24450	ExpressionEnableWait	NScript::CQR_EscortTraderScript	__thiscall	void	3	CQR_EscortTraderScript *,CScriptThing *,CScriptGameResourceObjectScriptedThingBase *	1	yes	accepted									
 00e245a0	`scalar deleting destructor'	NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 00e245e0	TravellingWrongPath	NScript::CQR_EscortTraderScript	unknown	undefined	0		0	yes	review-low									
 00e24760	CPredicate_And	NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>	__thiscall	undefined	3	CConsoleCommandParameters *,EGenericVarType,EGenericVarType	0	yes	accepted									
@@ -53804,7 +53804,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00eb55d0	Main	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard	unknown	undefined	0		0			discovered	gapscan							
 00eb5750	State	CMurderTwistAssassinGuard	__thiscall	void	1	CMurderTwistSheriffGuard *	1	yes	accepted									
 00eb5d50	DoSayingThankYouToHero	CMurderTwistAssassinGuard	__thiscall	void	1	CMurderTwistSheriffGuard *	1	yes	accepted									
-00eb6200	Init	CMurderTwistSheriff	__thiscall	void	1	CMurderTwistSheriff *	1	yes	accepted									
+00eb6200	AttackHero	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard	__thiscall	void	1	CMurderTwistSheriff *	1	yes	accepted									
 00eb62b0	`scalar deleting destructor'	NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\eb\CThingSwitch_vectordeletingdestructor_00eb62b0.cpp
 00eb62e0	`scalar deleting destructor'	NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\eb\CThingSwitch_vectordeletingdestructor_00eb62e0.cpp
 00eb6310	`scalar deleting destructor'	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\eb\CEngineSubPrimitiveText_scalardeletingdestructor_00eb6310.cpp
@@ -55150,7 +55150,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f0fb70	Main	NScript::CQ_ArenaScript	unknown	undefined	0		0			discovered	gapscan							
 00f14250	GetMasterData	CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f1\CWorld_DrawGetEnvironment_00f14250.cpp
 00f14260	GetEntityScriptName	CEntityScriptBinding<NScript::CQ_ArenaScript>	unknown	undefined	0		0			discovered	gapscan							
-00f14270	GetFanfareMusic	CQ_ArenaScript	__thiscall	EMusicSetType	2	CQ_ArenaScript *,int	1	yes	accepted									
+00f14270	GetFanfareMusic	NScript::CQ_ArenaScript	__thiscall	EMusicSetType	2	CQ_ArenaScript *,int	1	yes	accepted									
 00f14300	WatchForTermination	NScript::CQ_ArenaScript	unknown	undefined	0		0	yes	accepted									
 00f14560	Alloc	NScript::CQ_ArenaScript::CRoth	__thiscall	undefined	1	CTriangleList *	0	yes	accepted									
 00f14600	GetParentScript	NScript::CQ_ArenaScript::CRoth	unknown	undefined	0		0			discovered	gapscan							
@@ -55490,7 +55490,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f36d10	SHeapCounterPair	SHeapCounterPair	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
 00f36d20	NoOp_00f36d20	CDynamicObjectHeapBase	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
 00f36d30	EndShutdown	CGPUScratchBufferTextureManager	__thiscall	bool	1	CGPUScratchBufferTextureManager *	1	yes	accepted									
-00f36ee0	StartSurfaceUse	CGPUScratchBufferTextureManager	__thiscall	CSurface *	2	CGPUScratchBufferTextureManager *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\CGPUScratchBufferTextureManager_StartSurfaceUse_00f36ee0.cpp
+00f36ee0	StartTextureUse	CGPUScratchBufferTextureManager	__thiscall	CSurface *	2	CGPUScratchBufferTextureManager *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\CGPUScratchBufferTextureManager_StartSurfaceUse_00f36ee0.cpp
 00f36f00	EndTextureUse	CGPUScratchBufferTextureManager	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\E2_E2_00f36f00.cpp
 00f36f10	StartSurfaceUse	CGPUScratchBufferTextureManager	__thiscall	CSurface *	2	CGPUScratchBufferTextureManager *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\CGPUScratchBufferTextureManager_StartSurfaceUse_00f36f10.cpp
 00f36f30	EndSurfaceUse	CGPUScratchBufferTextureManager	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f3\E2_E2_00f36f30.cpp

@@ -1,0 +1,21 @@
+# leaf ?RenderNonsortedPrimitives@CEnginePrimitiveManagerRepeatedZSprites@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?SetEnableFadedShadowFactor@CEngineLightingManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	?SetCurrentEnvironmentThemeChannel@CEngineLightingManager@@QAEXABVCEnginePrimitiveThemeChannelDesc@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?SetSelfIlluminationAmbient@CEngineLightingManager@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	135	-	n	n	?RestoreDefaultPrimitiveParameters@CEngineLightingManager@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetGPUScratchBufferTextureManager@CEngineResourceManager@@QAEAAVCGPUScratchBufferTextureManager@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCEngineInternalPrimitiveRepeatedZSprite@@@@QAEAAPAVCEngineInternalPrimitiveRepeatedZSprite@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEPAPAVCEngineInternalPrimitiveRepeatedZSprite@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEPAPAVCEngineInternalPrimitiveRepeatedZSprite@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$SWAP@PAVCEngineInternalPrimitiveRepeatedZSprite@@@@YIXAAPAVCEngineInternalPrimitiveRepeatedZSprite@@0@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAPAVCEngineInternalPrimitiveRepeatedZSprite@@PAPAV1@@std@@YAPAPAVCEngineInternalPrimitiveRepeatedZSprite@@PAPAV1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@YAXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCEngineInternalPrimitiveRepeatedZSprite@@PAV1@@std@@YAXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@YAXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@0@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?erase@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEPAPAVCEngineInternalPrimitiveRepeatedZSprite@@PAPAV3@0@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	?resize@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEXIABQAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?resize@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEXI@Z

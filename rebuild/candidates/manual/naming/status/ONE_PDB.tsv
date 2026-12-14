@@ -5038,6 +5038,7 @@ address	set	witnessed_by_other_row	symbol
 00cb6e20	fablewin	n	??1?$vector@U?$pair@VCCharString@@VCScriptInfo@@@std@@V?$allocator@U?$pair@VCCharString@@VCScriptInfo@@@std@@@2@@std@@QAE@XZ
 00cb77e0	fablewin	n	?Sort@?$CVectorMap@VCCharString@@VCScriptInfo@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@@QAEXXZ
 00cb7800	fablewin	n	?Update@?$CVectorMap@VCCharString@@VCScriptInfo@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@@QAEXXZ
+00cb8d10	fablewin	y	?DeleteData@?$CCountedPointer@VCSpawnedFuncBase@@@@SIXPAX@Z
 00cb9200	fablewin	n	??_G?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@QAEPAXI@Z
 00cb9c50	fablewin	y	??0?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAE@ABU01@@Z
 00cba6c0	fablewin	n	??$_Destroy@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@@Z
@@ -6150,6 +6151,7 @@ address	set	witnessed_by_other_row	symbol
 00e6a6b0	fablewin	n	?Init@CCOE_Victim@CV_ChapelOfEvilScript@NScript@@EAEXXZ
 00e6a780	fablewin	n	?GetParentScript@CCOE_AltarEvil@CV_ChapelOfEvilScript@NScript@@UBEPAVCScriptBase@@XZ
 00e6a790	fablewin	n	?Init@CCOE_AltarEvil@CV_ChapelOfEvilScript@NScript@@EAEXXZ
+00e6ad20	fablewin	y	?WatchForAcolyteDeath@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z
 00e6b200	fablewin	n	?SuspendableProcess@?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@UAEXXZ
 00e6b350	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCV_ChapelOfEvilScript@NScript@@@@UAEXXZ
 00e6e2b0	fablewin	n	??0CV_DemonDoorsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
@@ -9443,6 +9445,7 @@ address	set	witnessed_by_other_row	symbol
 012e8080	egod	y	??_7CV_ChapelOfEvilScript@NScript@@6B@
 012e8094	egod	y	??_7?$CSpawnedFunc@VCV_ChapelOfEvilScript@NScript@@@@6B@
 012e8420	egod	y	??_7?$CEntityScriptBinding@VCV_ChapelOfEvilScript@NScript@@@@6B@
+012e84d4	egod	y	??_7?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@6B@
 012e851c	egod	y	??_7?$CActiveEntityScript@VCV_ChapelOfEvilScript@NScript@@@@6B@
 012e8b10	egod	y	??_7CV_DemonDoorsScript@NScript@@6B@
 012e8b24	egod	y	??_7?$CSpawnedFunc@VCV_DemonDoorsScript@NScript@@@@6B@
@@ -9496,6 +9499,7 @@ address	set	witnessed_by_other_row	symbol
 012ed558	egod	y	??_7CV_IntroductionToTrophiesScript@NScript@@6B@
 012ed56c	egod	y	??_7?$CSpawnedFunc@VCV_IntroductionToTrophiesScript@NScript@@@@6B@
 012ed5f4	egod	y	??_7?$CEntityScriptBinding@VCV_IntroductionToTrophiesScript@NScript@@@@6B@
+012ed6b8	egod	y	??_7?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@6B@
 012ed6d4	egod	y	??_7?$CActiveEntityScript@VCV_IntroductionToTrophiesScript@NScript@@@@6B@
 012ed7d4	egod	y	??_7?$CPersistContext_TransferableComponent@W4BriarRoseOpinion@CV_IntroductionToTrophiesScript@NScript@@@@6B@
 012ed9d4	egod	y	??_7CV_KnotholeGladeGatesScript@NScript@@6B@

@@ -3790,7 +3790,6 @@ _atexit	004012bc	009f0240
 ?Swizzle@CSurface@@QAEXK@Z	009f4330	009f9fa0
 ?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	009f9ee0	009fa230
 ?construct@ConsAlloc@@QAEXPAUAPair@@N@Z	009fc250	009fc410
-?M@P@@QAEXPAUS@@@Z	009fc020	009fc440
 _Helper_9fc540@4	009fc170	009fc540
 ??_7CResourceList@@6B@	0129c808	009fc570
 ??_7CBankStateBlock@@6B@	0129c82c	009fcca0
@@ -3816,8 +3815,6 @@ _Helper_9fc540@4	009fc170	009fc540
 ?erase@FrameArray@@QAEPAUGraphicInfoFrame@@PAU2@0@Z	00a00ed0	009febc0
 ?erase@GraphicArray@@QAEPAUGraphicInfo@@PAU2@0@Z	00a00e60	009febc0
 ?resize@FrameArray@@QAEXI@Z	00a016f0	009ff440
-?CompleteLoad@CFrameData_009ff6b0@@QAEXXZ	009fc440	009ff6b0
-?UploadFrame@CFrameData_009ff6b0@@QAE_NJ@Z	009ff220	009ff6b0
 ?Notify@Sub@@QAEXPAX@Z	00a01820	009ff8b0
 ??_7CManagedTextureOwner@@6B@	0129c848	009ffb50
 ??_7CManagedTexture@@6B@	0129c880	00a00600
@@ -3873,7 +3870,6 @@ _iswdigit	00bfede2	00a0ce90
 ?Process@CLoadingQueue_00a23b00@@QAEXPAXN@Z	009fc410	00a23b00
 ??_7C3DMeshLODInfo@@6B@	0129cda4	00a24430
 ??_7C3DMeshInfo@@6B@	0129cd3c	00a248f0
-?ConvertToMeshStats@C3DMeshLODInfo@@QAEXXZ	00a24870	00a249a0
 ??_7CPhysicsMeshInfo@@6B@	0129cd50	00a24f30
 ??Eiterator@?$CRetailMap@KV?$CCountedPointer@VC3DAnimation2@@@@@@QAEAAV01@XZ	00a29e70	00a25a70
 ?CanUnload@CAnimationData@@QAE_NXZ	00a25a70	00a25ae0
@@ -5609,7 +5605,6 @@ __imp__CoTaskMemFree@4	01440630	00cb1cc0
 @FableMemberDtor_00cb6400@4	0099eae0	00cb6400
 ?push_back@CKeyedRecordVector@@QAEXABUSKeyedRecord@@@Z	00cb7210	00cb72a0
 ?SetFuncAsPaused@CSpawnedFuncBaseRetail@@QAEX_N@Z	00f359f0	00cb7b00
-?DeleteData@@YIXPAUCGuiVar@@@Z	00cb8d10	00cb7e50
 ?LowerBound@CVectorMap@CRuntimeScriptedEntityPersist@NScript@@QAEPAUCEntry@23@AB_K@Z	00cb97b0	00cb7ee0
 ?Assign@Holder@@QAEXPAUCList@@PAUCComponent@@@Z	00cbbda0	00cb80f0
 ?Finalize@Holder@@QAEXXZ	00cbc660	00cb80f0
@@ -5636,7 +5631,6 @@ __imp__CoTaskMemFree@4	01440630	00cb1cc0
 ?SetGuiBoolValue@@YIXPAUGuiTargetObj@@PAXE@Z	00cbdf70	00cbdff0
 @Sub_notify@12	00cbdef0	00cbe010
 ??0CElement16_00905330@@QAE@ABU0@@Z	00905330	00cd25e8
-??0CScriptThingRetail@@QAE@ABU0@@Z	004abe90	00cd2757
 @FableBaseDtor_00cd27b4@4	0099eae0	00cd27b4
 ?destroy@Pair@@QAEXPAUAlloc@@@Z	008abd10	00cd2afd
 ?ListNode_AllocateNode_00cd2d37@@YGXK@Z	00cd283c	00cd2d37
@@ -5661,7 +5655,7 @@ __imp__CoTaskMemFree@4	01440630	00cb1cc0
 @FableMemberDtor_00cd4fd0@4	0099eae0	00cd4fd0
 ??_7CScriptThing_Retail@@6B@	01238c8c	00cdb360
 ?Erase@CRetailTree_erase00cd344a@@QAEXPAUnode@1@@Z	00cd344a	00cdbeb0
-??0CScriptThing@@QAE@PAX@Z	004abe90	00cdf430
+??0CScriptThing@@QAE@PAX@Z	004abe90	00ef2150
 ??_7CEntityScriptBase@@6B@	012c3224	00cdfeb0
 ??1ScriptThingCopy@@QAE@XZ	004aa840	00cdff50
 ??0CScriptProcessBase@@QAE@JJM@Z	00a44740	00ce1110
@@ -5681,7 +5675,6 @@ __imp__CoTaskMemFree@4	01440630	00cb1cc0
 ??_7CIsThingAlive@NScript@@6B@	012c32f0	00d2c530
 _rand	00bfeb16	00d2c530
 ??0CScriptThing_Calls@@QAE@ABU0@@Z	004abe90	00ead800
-??0CElement12_004abe90@@QAE@ABU0@@Z	004abe90	00d34d10
 ?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	00cd2770	00d37330
 ??_7CIsThingConscious@NScript@@6B@	012c2fe8	00d408b0
 ??_7CEvent_00d97360@@6B@	01238c8c	00d97360
@@ -6467,8 +6460,6 @@ __CIacos	00bfeba2	0084cdf0
 ??_7CEngineVSConstantLayoutLights@@6B@	012a7d24	00bdb400
 ?NotifyOfRedefinition@CRedefinerList@NUISystem@@QAEXABUCActionInputControl@2@PBVCKeyRedefiner@2@@Z	00556980	00557d20
 ?RedefineControlPassive@CUserProfileManager@NUISystem@@QAEXPAUCActionInputControl@2@0J@Z	00407cd0	00557d20
-?CompleteLoad@CFrameData@@QAEXXZ	009fc440	009ff710
-?UploadFrame@CFrameData@@QAE_N_N@Z	009ff220	009ff710
 ??1CScopedCritical@@QAE@XZ	00a03530	00a03180
 ?InternalAllocate@CHandleBasedMemoryPool@@QAE_NPAJK@Z	00a030d0	00a03180
 ?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z	00a02df0	00a03180
@@ -6657,11 +6648,6 @@ __imp__mixerGetLineControlsA@12	014404cc	00c71430
 __imp__mixerGetLineInfoA@12	014404d0	00c71430
 __imp__mixerGetNumDevs@0	014404c0	00c71430
 __imp__mixerOpen@20	0144047c	00c71430
-??_7CSpawnedFuncWatch@@6B@	012ed6b8	00e9dac0
-?Add@CV_IntroductionToTrophiesScript@NScript@@QAEXPAUCSpawnedFuncWatch@@ABVCCharString@@@Z	00cb7e50	00e9dac0
-?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00e9dc80	00e9dac0
-??_7CSpawnedFuncEnemyDeath@@6B@	012f7ebc	00f083a0
-?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncEnemyDeath@@ABVCCharString@@@Z	00cb7e50	00f083a0
 ?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z	0085f010	0072af30
 ?IsUsableBy@CTCWeapon@@QBE_NABVCThing@@@Z	005dab10	0072af30
 __imp__VirtualFree@12	0143fd40	00caa3c0
@@ -12371,7 +12357,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPathNameForFileName@CWorld@@QBE?AVCWideString@@ABV2@@Z	0049ef50	004a3200
 ??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z	004a8d80	004a9da0
 ?g_ZeroVector@@3VC3DVector@@A	0143e8e0	00d6b240
-?HandleNull@CScriptThing@@QAEXPAV1@@Z	004abe90	004abe60
 ?g_EmptyQuestName@@3VCCharString@@A	013bd804	004af3c0
 ?OnScriptedEntityActivated@CScriptBase@@QAEX_KAAVCScriptThing@@@Z	00cb8960	004afa60
 ?OnScriptedEntityDeactivated@CScriptBase@@QAEX_KAAVCScriptThing@@_N@Z	00cb88b0	004afb00
@@ -14224,7 +14209,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??_7?$CEntityScriptBinding@VCV_RandomPopulationSimScript@NScript@@@@6B@	012f136c	00ec1910
 ?KillSpawnedFunction@CScriptBase@@QAEXABVCCharString@@K@Z	00cb7aa0	00eea460
 ?Is2DDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	00cbe371	00eea7c0
-??0CAliveScriptThing@@QAE@ABVCScriptThing@@@Z	004abe90	00eed6b0
 ?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z	007e7310	00ef3aa0
 ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z	007e7300	00ef3aa0
 ??0CPredicate_And@NScript@@QAE@ABUCIsThing@1@ABVCIsThingAlive@1@@Z	00ef7b50	00ef7800
@@ -20436,7 +20420,6 @@ _mdct_butterflies@12	00c9c400	00c9c620
 ??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d68f00	00d6ed10
 ??_7CBriarRose@CQ_MinionCampScript@NScript@@6B@	012d6d0c	00d9e930
 ?PhaseMe@CFadeinSummoner@CQ_MinionCampScript@NScript@@QAEXXZ	00d9fd80	00d9f6c0
-?Add@CQ_MinionClifftopChaseScript@NScript@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	00da7d30
 ??_7CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@6B@	012db364	00dcde20
 ?DoMultiplierCutscene@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ	00dd1af0	00dd1ac0
 ??_7CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@6B@	012ddf3c	00def6a0
@@ -20494,7 +20477,6 @@ _mdct_butterflies@12	00c9c400	00c9c620
 ?Add@CV_AssassinAttacksScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	00cb7e50	00e38f80
 ?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	00e39140	00e38f80
 ?GetStatueAngle@CV_StatueMasterScript@NScript@@QAEMXZ	00ed43d0	00ed41d0
-?SetPredicate@CSignpost@CPersonalScript_alextestScript@NScript@@QAEXABVCIsThingAlive@3@@Z	00f35b10	00eed6b0
 ?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	00cb7e50	00f08a30
 ?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00f09830	00f09640
 ?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00f09950	00f09640
@@ -24308,11 +24290,7 @@ _g_LookAtTurnSpeed	0138cba8	0092ace0
 ?EventScanNext@CInputManager@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	009f4f10	0042e3ee
 ?EventScanStart@CInputManager@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	009f4ed0	0042e3ee
 ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ	00414c90	0042e3ee
-?GetDeviceNumber@CActiveJoystick@@QBEJXZ	0049bb40	0042e3ee
 ?GetElapsedSeconds@CStopWatch@@QBEMXZ	0062f900	0042e3ee
-?GetMouseWheel@CInputEvent@@QBEMXZ	00a03bb0	0042e3ee
-?IsLocked@CActiveJoystick@@QBE_NXZ	0049bb50	0042e3ee
-?ProcessInput@CConsole@@QAEXABVCInputEvent@@@Z	009ea530	0042e3ee
 ?StartZero@CStopWatch@@QAEXXZ	0062f800	0042e3ee
 ?Stop@CStopWatch@@QAEXXZ	0062f850	0042e3ee
 ?FlagEventAsProcessed@CInputManager@@QAEXABVCInputEvent@@@Z	009f55c0	00446330
@@ -29481,9 +29459,7 @@ _lzo1x_999_compress	00c08130	00a99840
 ?g_pRenderStateManager_013cb508@@3PAUCRenderStateManagerCaptureView@@A	013cb508	00b870a0
 ??_7CEngineScreenEffectOutlineGlow@@6B@	012a3b6c	00b898d0
 ?EndSurfaceUse@CGPUScratchBufferTextureManager@@QAEXJ@Z	00f36f30	00bac0f0
-?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@QAEXPAVCEngineInternalPrimitiveRepeatedZSprite@@@Z	00baa870	00bac0f0
 ?StartSurfaceUse@CGPUScratchBufferTextureManager@@QAEPAVCSurface@@J@Z	00f36f10	00bac0f0
-?_M_fill_insert@CSortList@@QAEXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@KABQAV2@@Z	00bac800	00bac0f0
 ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z	00c312c0	00c31230
 ?ReturnAllBuffers@PKCBufferedReader@@QAEXXZ	00c4b010	00c4b040
 ??$GetDef@VCConfigOptionsDefaultsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@@Z	00410890	004083e0
@@ -30442,10 +30418,8 @@ __imp__recvfrom@24	01440518	008f9320
 ?DoConversation@CV_BookCollectingScript@NScript@@QAEXJJ@Z	00e569d0	00e566f0
 ?PlayCutscene@CV_ChickenKickingScript@NScript@@QAEXVCCharString@@@Z	00e68b20	00e64fb0
 ?g_ScriptFormattedText@@3VCWideString@@A	0143e908	00e64fb0
-??_7CScriptThingArg@@6B@	01238c8c	00e6aac0
-?Add@CQ_AcolyteParentScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	00cb7e50	00e6aac0
-?WatchForAcolyteDeath@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	00e6ad20	00e6aac0
-?WatchForAcolyteHit@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	00e6af20	00e6aac0
+??_7CScriptThingArg@@6B@	01238c8c	00edc720
+?Add@CQ_AcolyteParentScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	00cb7e50	00edc720
 ?SetFightCount@CV_FisticuffsClubScript@NScript@@QAEXXZ	00e82800	00e82650
 ?SetRelevantRegion@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@AAEXXZ	00e83230	00e82950
 ??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABVCIsThingAlive@1@0@Z	00e24760	00e86e60
@@ -30693,8 +30667,8 @@ __imp__recvfrom@24	01440518	008f9320
 __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z	00a0d340	006882f0
 ?ChangeSelection@CInputProcessInventoryBase@@AAE_NW4ECurrentMovement@1@@Z	006893d0	006894c0
-?GetWheelDelta@CInputEvent@@QBEMXZ	00a03bb0	0068ae30
-?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z	005fb140	0068ae30
+?GetWheelDelta@CInputEvent@@QBEMXZ	00a03bb0	0068b2e0
+?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z	005fb140	0068b2e0
 ?ScrollMenu@CManager@NUISystem@@QAEXJ@Z	0041da2d	0068ae30
 ?floor@@YAMM@Z	00689370	0068ae30
 ?IsActive@CTCQuickAccessMenu@@QBE_NXZ	00625930	00690fd0
@@ -36423,7 +36397,6 @@ _MAX_FACING_DIFFERENCE	012817f0	008c7e50
 _nav_layer	013d277c	00a16050
 _output_nav_data	013d277d	00a16050
 ?ConvertToMeshStats@C3DMesh2@@QAEXXZ	00a8b3a0	00a24870
-?RemoveFromList@C3DMeshLODInfo_Methods@@QAEXXZ	009fc440	00a24870
 ?Sizeof@C3DMesh2@@QBEKXZ	00a893c0	00a24870
 ?InternalSuspend@CSuspendableProcessMicrothread@@KIXXZ	00a44690	00a44880
 ?InternalSwitchToProcess@CSuspendableProcessMicrothread@@KIXAAV1@@Z	00a44660	00a44880
@@ -36856,7 +36829,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ?_M_insert@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@@std@@AAE?AU?$_Rb_tree_iterator@VCWideString@@@2@PAU_Rb_tree_node_base@2@0ABVCWideString@@0@Z	009aa900	009aaeb0
 ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@2@0@Z	009aaf70	009ab020
 ??0CElement60_009de890@@QAE@ABU0@@Z	009de890	009e1870
-??0?$fpair_00a03bb0@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@QAE@XZ	00a03bb0	00445920
 ??FSIterator@N_00a20fe0@@QAEAAU01@XZ	00a20fe0	00a221b0
 ??$__copy@PBVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	00a484b0	00a4a520
 ??FSIterator@N_00a7e730@@QAEAAU01@XZ	00a7e730	00a819b0
@@ -42151,3 +42123,12 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?GetLevel@CAmbientCube@@QBEMXZ	00c45940	00c61f60
 _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z	00a3d380	00a3c310
+?ConvertToMeshStats@C3DMeshLODInfo@@AAEXXZ	00a24870	00a249a0
+?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z	00baa870	00bac0f0
+?_M_fill_insert@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@IABQAV3@@Z	00bac800	00bac0f0
+?DeleteData@?$CCountedPointer@VCSpawnedFuncBase@@@@SIXPAX@Z	00cb8d10	00cb7e50
+??_7?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@6B@	012e84d4	00e6aac0
+?WatchForAcolyteDeath@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z	00e6ad20	00e6aac0
+?WatchForAcolyteHit@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z	00e6af20	00e6aac0
+??_7?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@6B@	012ed6b8	00e9dac0
+?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXVCScriptThing@@@Z	00e9dc80	00e9dac0

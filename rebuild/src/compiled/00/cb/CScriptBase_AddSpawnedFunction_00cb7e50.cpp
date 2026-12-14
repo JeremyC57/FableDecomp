@@ -7,69 +7,28 @@
 // for a non-null object (`new`'s own null test), the list push_back is inlined (the head read before the node
 // malloc, the value placement-copied with its null test and add-ref, then linked before the head), and the
 // temporary's release calls the destroy function with the block's object in ecx before deleting the block.
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-void* __cdecl operator new(unsigned int size);       // 0x00BFEA1A
-void __cdecl operator delete(void* p);               // 0x00BFE9BC
-inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00e93eb0/respell/00cb7e50 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+// Flags: /O2 /Oy /W3
+// AssociatedRegionName is the string at +24. Threads starts at +4.
+#define FABLE_RETAIL_CSCRIPTBASE_TYPED_MEMBERS_PASS33
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "engine/CScriptBase.h"
 
-class CCharString { public:
-    void* m_pData;
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-struct CGuiVar {
-    unsigned char _pad[0x24];
-    CCharString   m_name;                          // +0x24
-};
-void __fastcall DeleteData(CGuiVar* var);          // 0x00CB8D10
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#include "engine/CSpawnedFuncBase.h"
 
-template <class T> class CCountedPointer { public:
-    struct SBlock {
-        long m_count;
-        void (__fastcall *m_destroy)(T*);
-        T*   m_object;
-        SBlock(T* object) : m_count(1), m_destroy(DeleteData), m_object(object) {}
-    };
-    T*      m_object;
-    SBlock* m_block;
-    CCountedPointer(T* object) : m_object(object) { m_block = object ? new SBlock(object) : 0; }
-    CCountedPointer(const CCountedPointer& other) : m_object(other.m_object), m_block(other.m_block)
-    {
-        if (m_block)
-            ++m_block->m_count;
-    }
-    ~CCountedPointer()
-    {
-        if (m_block && --m_block->m_count == 0) {
-            m_block->m_destroy(m_block->m_object);
-            delete m_block;
-        }
-    }
-};
-
-template <class T> struct CRetailList {            // VC6-era list: the sentinel pointer only
-    struct SNode { SNode* m_next; SNode* m_prev; T m_value; };
-    SNode* m_head;
-    void push_back(const T& value)
-    {
-        SNode* head = m_head;
-        SNode* node = (SNode*)malloc(sizeof(SNode));
-        new (&node->m_value) T(value);
-        SNode* prev = head->m_prev;
-        node->m_next = head;
-        node->m_prev = prev;
-        prev->m_next = node;
-        head->m_prev = node;
-    }
-};
-
-class CGuiVarTransferStruct { public:
-    unsigned char                          _pad00[4];
-    CRetailList<CCountedPointer<CGuiVar> > m_vars;   // +0x04
-    void Add(CGuiVar* var, const CCharString& name);
-};
-
-void CGuiVarTransferStruct::Add(CGuiVar* var, const CCharString& name)
+void CScriptBase::AddSpawnedFunction(CSpawnedFuncBase* function, const CCharString& region)
 {
-    var->m_name = name;
-    m_vars.push_back(CCountedPointer<CGuiVar>(var));
+    function->AssociatedRegionName = region;
+    Threads.push_back(CCountedPointer<CSpawnedFuncBase>(function));
 }
