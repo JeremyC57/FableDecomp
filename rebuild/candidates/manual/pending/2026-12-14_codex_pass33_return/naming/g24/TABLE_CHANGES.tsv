@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?GrowInsert@?$CRetailVector@UCCountedPointer@@@@QAEXPAUCCountedPointer@@ABU2@ABUSInsertTag@@KK@Z	00711a50	00711c50	naming
+delete	?copyCtor@CCharString@@QAEPAXPAD@Z	0099b720	00826400	naming
+add	?GetNavigationLayerAt@CCachedVolumes@@QBEJABVC3DVector@@@Z	00a5ac60	0081e920	naming

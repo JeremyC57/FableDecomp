@@ -1,0 +1,2 @@
+00711c50	std::vector<class_CIVCountedPointer<class_C3DAnimationTransitionState>,_class_std::allocator<class_CIVCountedPointer<class_C3DAnimationTransitionState>>>	push_back
+007eac00	CTCActionUseBase	GetTutorialCategory

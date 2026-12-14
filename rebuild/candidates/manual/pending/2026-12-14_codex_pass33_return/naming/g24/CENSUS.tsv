@@ -1,0 +1,3 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+?GrowInsert@?$CRetailVector@UCCountedPointer@@@@QAEXPAUCCountedPointer@@ABU2@ABUSInsertTag@@KK@Z	00711a50	00711c50	-	0	n
+?copyCtor@CCharString@@QAEPAXPAD@Z	0099b720	00826400	-	0	n
