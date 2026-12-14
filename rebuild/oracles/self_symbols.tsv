@@ -749,7 +749,7 @@ address	symbol	status	leaf_given
 00447a00	?IsInputTypeWithButton@CInputTypeKeyboardKeyEvent@@UBE_NW4EXboxControllerButton@@@Z	MATCH	?IsInputTypeWithButton@CInputTypeKeyboardKeyEvent@@UBE_NW4EXboxControllerButton@@@Z
 00447a10	?IsInputTypeWithMouseButton@CInputTypeKeyboardKeyEvent@@UBE_NW4EMouseButtonControl@@@Z	MATCH	?IsInputTypeWithMouseButton@CInputTypeKeyboardKeyEvent@@UBE_NW4EMouseButtonControl@@@Z
 00447a20	??_GCInputTypeBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00447a40	?OnEngineSurveyLMBHeld@@YIPAUObj@@PAU1@PAX1PAUPayload@@@Z	RELOCATION_MATCH	OnEngineSurveyLMBHeld
+00447a40	??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z	RELOCATION_MATCH	??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z
 00447a70	?GetType@CInputTypeMouseButtonEvent@@QAEHXZ	MATCH	GetType
 00447a80	?IsInputTypeWithButton@CInputTypeMouseButtonEvent@@QAE_NH@Z	MATCH	IsInputTypeWithButton
 00447a90	?IsInputTypeWithMouseButton@CInputTypeMouseButtonEvent@@UAE_NJ@Z	MATCH	IsInputTypeWithMouseButton
@@ -31089,3 +31089,4 @@ address	symbol	status	leaf_given
 00c72d00	?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z	RELOCATION_MATCH	?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
 00c733d0	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z	RELOCATION_MATCH	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z
 008e5880	?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z	RELOCATION_MATCH	?PerformStepBasedMovement@CTCPhysicsStandard@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+00446ef0	?SetControlScheme@CGamePlayerInterface@@QAEXJ@Z	RELOCATION_MATCH	?SetControlScheme@CGamePlayerInterface@@QAEXJ@Z

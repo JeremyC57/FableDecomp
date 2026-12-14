@@ -1,35 +1,18 @@
-// CCountedPointer::Reset(T* data) -- (CCountedPointer<const CInputTypeBase>) drop the current share (destroying the pointee on the last reference), then adopt data with a fresh count block
+// CCountedPointer<const CInputTypeBase>::Reset(const CInputTypeBase* data) -- drop the current share (destroying the pointee on the last
+//   reference), then adopt data with a fresh count block
 // Leaf: ?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00447D90, 103 bytes, thiscall, `ret 4`. Stores DeleteData 0x00447660.
-// Names (NF371, 2026-11-24; was the stand-in CCountedPointer_00447660::Reset with a local count-block model, self
-//   ?Reset@CCountedPointer_00447660@@QAEXPAX@Z, and the deleter bound as ?Destroy_00447660@@YIXPAX@Z): FableWin.pdb
-//   ?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z; the body stores CCountedPointer<const CInputTypeBase>::DeleteData
-//   0x00447660 (?DeleteData@?$CCountedPointer@$$CBVCInputTypeBase@@@@SIXPAX@Z, landed nf366) as the count block's DeleteFunc, and the Reset is
-//   called at 0x00447216 (after CGamePlayerInterface code, not a catalog row) with a fresh CInputTypeXboxPad{Button,LeftStick,RightStick}Event (RTTI
-//   0x012317A8 / 0x012317CC / 0x012317F0, each deriving CInputTypeBase).
-// Form: a strong explicit specialization of engine/CCountedPointer.h's member with the landed body (ReleaseData written out: its trailing Data store
-//   is dead; Data = data; for a non-null data the count block re-reads Data through `this`; a failed new leaves Info 0).
-//   FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL (landed opt-in: Reset declaration only) keeps the in-class body out, so the specialization is
-//   emitted, as a plain function (COMDAT selection 1) like the landed stand-in; the sibling explicit-instantiation form adds a pick-any ReleaseData
-//   COMDAT (measured, NOTES). FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (NF222) leaves the stored deleter an external reference to its owner
-//   row.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+// Names: FableWin.pdb ?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z (NF371); called at 0x00447216 with a fresh
+//   CInputTypeXboxPad{Button,LeftStick,RightStick}Event.
+// Coordinator fix (pass 33 rows kit g44, route R-LNK2005-HEADER, 2026-12-14): Codex pass 33 row 0x00446EF0 CGamePlayerInterface::SetControlScheme
+//   instantiates engine/CCountedPointer.h's in-class Reset body and emits it as a pick-any COMDAT; this row was a strong explicit
+//   specialization (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL kept the header body out), so the real VC7.1 link of the two gave LNK2005.
+//   The row is now an explicit instantiation of the header body, which VC7.1 emits as the same pick-any COMDAT (no helper needed). Its
+//   configuration is 0x00446EF0's for this class (FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA, ..._DELETEDATA_DECL_ONLY): without RELEASEDATA
+//   the object's ReleaseData copy (0x00447760) is NEQ (measured). Measured: Reset selection 2, 103 B, `e34dd84e24c8`, the same bytes as
+//   HEAD's strong copy and the row's (c32x/work/comdat.py). Was: the strong specialization with the body written out (18 lines).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 class CInputTypeBase;
-
-template <>
-void CCountedPointer<const CInputTypeBase>::Reset(const CInputTypeBase* data)
-{
-    if (Info) {
-        --Info->RefCount;
-        if (Info->RefCount == 0) {
-            Info->DeleteFunc(Info->Data);
-            delete Info;
-        }
-    }
-    Info = 0;
-    Data = data;
-    if (data)
-        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);   // re-read through `this` (retail loads [esi] for the block), not the argument
-}
+template void CCountedPointer<const CInputTypeBase>::Reset(const CInputTypeBase* data);

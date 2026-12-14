@@ -1,0 +1,3 @@
+address	name	evidence
+00446ef0	CGamePlayerInterface::SetControlScheme	Codex pass 33 row, kit g44 (Ego_r / FableWin ?SetControlScheme@CGamePlayerInterface@@QAEXJ@Z)
+00447a40	CInputTypeMouseButtonEvent::CInputTypeMouseButtonEvent	PDB respell, pass 33 kit g44 (FableWin 0x01A98580 ctor; vftable 0x012318C8); was CEditControlCentre::OnEngineSurveyLMBHeld

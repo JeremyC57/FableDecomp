@@ -30747,10 +30747,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00447a40'
-        Module = 'CEditControlCentre'
+        Module = 'CInputTypeMouseButtonEvent'
         Source = '00/44/CEditControlCentre_OnEngineSurveyLMBHeld_00447a40.cpp'
         TestSource = '00/44/CEditControlCentre_OnEngineSurveyLMBHeld_00447a40_test.cpp'
-        PassPattern = 'OK_0x00447a40'
+        PassPattern = '00447a40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0046aade'
@@ -414614,6 +414614,14 @@ $catalog = @(
         TestSource = '00/8e/CTCPhysicsStandard_PerformStepBasedMovement_008e5880_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008e5880_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00446ef0'
+        Module = 'CGamePlayerInterface'
+        Source = '00/44/CGamePlayerInterface_SetControlScheme_00446ef0.cpp'
+        TestSource = '00/44/CGamePlayerInterface_SetControlScheme_00446ef0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00446ef0_TEST PASS'
     }
 )
 

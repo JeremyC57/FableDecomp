@@ -1840,7 +1840,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00447a00	IsInputTypeWithButton	CInputTypeKeyboardKeyEvent	__thiscall	bool	2	CInputTypeKeyboardKeyEvent *,EXboxControllerButton	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CInputTypeKeyboardKeyEvent_IsInputTypeWithButton_00447a00.cpp
 00447a10	IsInputTypeWithMouseButton	CInputTypeKeyboardKeyEvent	__thiscall	bool	2	CInputTypeKeyboardKeyEvent *,EMouseButtonControl	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CInputTypeKeyboardKeyEvent_IsInputTypeWithMouseButton_00447a10.cpp
 00447a20	`scalar_deleting_destructor'	CInputTypeKeyboardKeyEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00447a40	OnEngineSurveyLMBHeld	CEditControlCentre	__thiscall	void	2	CEditControlCentre *,C3DVector *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CEditControlCentre_OnEngineSurveyLMBHeld_00447a40.cpp
+00447a40	CInputTypeMouseButtonEvent	CInputTypeMouseButtonEvent	__thiscall	void	2	CEditControlCentre *,C3DVector *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CEditControlCentre_OnEngineSurveyLMBHeld_00447a40.cpp
 00447a70	GetType	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447a80	IsInputTypeWithButton	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447a90	IsInputTypeWithMouseButton	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

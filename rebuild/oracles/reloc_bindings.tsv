@@ -153,7 +153,7 @@ fpair_00a03bb0	00a03bb0	00445920
 ?Clear@CProcessedInput@@QAEXXZ	00a0d300	00446220
 ?GetMainPlayerNumber@CPlayerManager@@QBEJXZ	00449700	00446220
 ?SetPlayer@CProcessedInput@@QAEXK@Z	00a0d3a0	00446220
-?g_OnEngineSurveyLMBHeld_vtbl@@3HA	012318c8	00447a40
+??_7CInputTypeMouseButtonEvent@@6B@	012318c8	00447a40
 ?DeleteData@?$CCountedPointer@$$CBVCInputTypeBase@@@@SIXPAX@Z	00447660	00447d90
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00449cb0
 ??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	0044a5a0
@@ -42166,3 +42166,16 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SetBuffer@CSalOpenALVoice@@IAEHAAVCSalBuffer@@@Z	00c72a40	00c72d00
 ?CalculateNoStepsForStepBasedMovement@CTCPhysicsStandard@@IBEXMAAVC3DVector@@AAJJ@Z	008e52f0	008e5880
 ?RespondToCollision@CTCPhysicsBase@@IBEXABVCPhysicsCollideResponse@@AAVC3DVector@@@Z	006afe60	008e5880
+??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCControlsDef@@@@@Z	004481d0	00446ef0
+??$__copy@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@PAU12@H@std@@YIPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	004487c0	00446ef0
+??0CInputTypeMouseButtonEvent@@QAE@W4EMouseButtonControl@@ABVC2DVector@@@Z	00447a40	00446ef0
+??_7CInputTypeKeyboardKeyEvent@@6B@	012318a4	00446ef0
+??_7CInputTypeMouseMovementEvent@@6B@	01231814	00446ef0
+??_7CInputTypeMouseWheelMovementDownEvent@@6B@	01231880	00446ef0
+??_7CInputTypeMouseWheelMovementEvent@@6B@	01231838	00446ef0
+??_7CInputTypeMouseWheelMovementUpEvent@@6B@	0123185c	00446ef0
+??_7CInputTypeXboxPadButtonEvent@@6B@	012317a8	00446ef0
+??_7CInputTypeXboxPadLeftStickEvent@@6B@	012317cc	00446ef0
+??_7CInputTypeXboxPadRightStickEvent@@6B@	012317f0	00446ef0
+?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z	00447d90	00446ef0
+?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z	00449320	00446ef0
