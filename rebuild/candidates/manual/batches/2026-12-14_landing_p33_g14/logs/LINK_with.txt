@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+004c3090.obj : error LNK2005: "public: __thiscall CEnginePrimitiveLine::CEnginePrimitiveLine(unsigned __int64,class C3DVector const &,class C3DVector const &,class CRGBColour const &,float,enum EEnginePrimitiveBlendMode,unsigned long,bool,enum EEngineInterpolationSet,enum EEnginePrimitiveBlendOp)" (
+004c3120.obj : error LNK2005: "public: __thiscall CEnginePrimitiveText::CEnginePrimitiveText(unsigned __int64,class C3DVector const &,float,class CWideString const &,class CFontBank const &,class CRGBColour const &,bool,enum EEngineInterpolationSet)" (??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MAB
+00a01b20.obj : error LNK2005: "private: void __thiscall CBaseIntelligentPointer::ClearData(void)const " (?ClearData@CBaseIntelligentPointer@@ABEXXZ) already defined in 00745840.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p33_g14\lnk_with\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

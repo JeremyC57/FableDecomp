@@ -42131,3 +42131,5 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	00bf3700	00bdc510
 ?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z	00bf3a90	00bdc510
 ?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	00bf4220	00bdc510
+?push_back@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	007467d0	00745840
+?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x30923eac@@3VCCharString@@A	013bb6f0	009397e0

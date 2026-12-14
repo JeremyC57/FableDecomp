@@ -414528,6 +414528,21 @@ $catalog = @(
         TestSource = '01/22/CAIStateGroupApprenticeHeroPracticeAgainstApprentice_dynamicatexitdestructorforinteraction_0122a2f0_test.cpp'
         PassPattern = '0122a2f0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00745840'
+        Module = 'CTCPerceiveThing'
+        Source = '00/74/CTCPerceiveThing_DrawPreparePrimitivesForRendering_00745840.cpp'
+        TestSource = '00/74/CTCPerceiveThing_DrawPreparePrimitivesForRendering_00745840_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00745840_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009397e0'
+        Module = 'CAIStateGroup_SitRoundCampfire'
+        Source = '00/93/CAIStateGroupSitRoundCampfire_OnReplace_009397e0.cpp'
+        TestSource = '00/93/CAIStateGroupSitRoundCampfire_OnReplace_009397e0_test.cpp'
+        PassPattern = '009397e0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

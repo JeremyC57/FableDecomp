@@ -19923,7 +19923,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00744fb0	UpdateHearing	CTCPerceiveThing	__thiscall	void	1	CTCPerceiveThing *	1	yes	accepted									
 00745120	UpdateLineOfSight	CTCPerceiveThing	__thiscall	void	1	CTCPerceiveThing *	1	yes	accepted									
 00745730	UpdatePerception	CTCPerceiveThing	__thiscall	void	1	CTCPerceiveThing *	1	yes	accepted									
-00745840	CTCPerceiveThing::vfunc_11	CTCPerceiveThing	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00745840	DrawPreparePrimitivesForRendering	CTCPerceiveThing	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00745c70	FrameUpdate	CTCPerceiveThing	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00745d70	Release	CDefPointer<const CPerceivedThingDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00745d70.cpp
 00745fd0	~CDefPointer	CDefPointer<const CPerceivedThingDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00745fd0.cpp
@@ -31828,7 +31828,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009395a0	InitStateGroup	CAIStateGroup_SitRoundCampfire	__thiscall	void	3	CAIStateGroup_SitRoundCampfire *,CWorld const &,CThingAICreature &	1	yes	accepted									
 009395f0	GetPNearCampfire	CAIStateGroup_SitRoundCampfire	__thiscall	CThingObject *	1	CAIStateGroup_SitRoundCampfire *	1	yes	accepted									
 00939670	IsRunnable	CAIStateGroup_SitRoundCampfire	__thiscall	bool	1	CAIStateGroup_SitRoundCampfire *	1	yes	accepted									
-009397e0	CAIStateGroup_SitRoundCampfire::OnReplace	CAIStateGroup_SitRoundCampfire	__thiscall	void	1	CAIStateGroup_SitRoundCampfire *	1	yes	accepted									
+009397e0	OnReplace	CAIStateGroup_SitRoundCampfire	__thiscall	void	1	CAIStateGroup_SitRoundCampfire *	1	yes	accepted									
 00939a50	operator	CIsNearCampfireWithSpace	__thiscall	bool	2	CIsNearCampfireWithSpace *,CThingObject *	1	yes	accepted									
 00939af0	GetPBestLeafThing<CIsNearCampfireWithSpace, CThingCompare_Nearest, CThingObject>	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,CIsFreeHopscotchBoard *,CThingCompare_Nearest *,CThingObject * *	1	yes	accepted									
 00939c60	FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_IsOriginatorAlive>>	CMessageEventManager	__thiscall	CMessageEvent *	2	CMessageEventManager *,CFilter_Bind2<CMessageEventFilter_IsOfType,CMessageEventFilter_CanBeSeenOrHeard> *	1	yes	accepted									

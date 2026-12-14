@@ -1,0 +1,3 @@
+# leaf ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceOwner@?A0x4723918f@@YAP8CTCPerceiveThing@@BEPBVCThing@@XZXZ
