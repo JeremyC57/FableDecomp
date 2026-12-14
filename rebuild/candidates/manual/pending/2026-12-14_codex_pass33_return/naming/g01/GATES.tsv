@@ -1,0 +1,6 @@
+address	new_grade_strict	new_test	head_grade	head_test	objcmp_vs_head	pk_all_new	head_NEQ	gained_holds	vftables	includers	old_self	new_self
+006ca400	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=2 NEQ=0 NOADDR=19	0	0	-	-	?SetTitle@CTCHero@@QAEXJ@Z	?SetTitle@CTCHero@@QAEXJ@Z
+00784260	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=3 NEQ=0 NOADDR=13	0	0	-	-	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z
+00890a20	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	-	-	?EntitySetAsOpinionSource@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	?EntitySetAsOpinionSource@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+00784690	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=4	0	0	-	-	?OnHeroEnterBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ	?OnHeroEnterBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ
+00890a80	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=1	0	0	-	-	?EntityUnsetAsOpinionSource@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z	?EntityUnsetAsOpinionSource@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z

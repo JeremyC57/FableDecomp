@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+rewitness	?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z	00700780	007846b0	naming: residual binder(s) 007846b0
+rewitness	?AttachOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	00700780	007849c0	naming: residual binder(s) 007849c0
+delete	?AttachOpinionSource@COpinionReactionManager_Retail@@QAE_NPAUCThing_Retail@@ABVCCharString@@PAPAUCTCOpinionSource_Retail@@@Z	00700780	00890a20	naming
+delete	?ClearOpinionSource@COpinionReactionManager_Retail@@QAEXPAUCThing_Retail@@_N@Z	007008c0	00890a80	naming
+delete	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@@@Z	00784260	00784690	naming
+add	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z	00784260	00784690	naming

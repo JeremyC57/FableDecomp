@@ -1,0 +1,6 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z	00700780	00784260	007846b0	14	n
+?AttachOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	00700780	006ca400	007849c0	14	n
+?AttachOpinionSource@COpinionReactionManager_Retail@@QAE_NPAUCThing_Retail@@ABVCCharString@@PAPAUCTCOpinionSource_Retail@@@Z	00700780	00890a20	-	14	n
+?ClearOpinionSource@COpinionReactionManager_Retail@@QAEXPAUCThing_Retail@@_N@Z	007008c0	00890a80	-	13	n
+?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@@@Z	00784260	00784690	-	6	n
