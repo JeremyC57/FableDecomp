@@ -14,6 +14,11 @@ A closed group: no renamed address of these rows is renamed by a row of another 
 - Tests: 26 landed (`landed` = the landed test file untouched, it passes against the new object;
   `codex` = Codex's test under the landed test's leading comment block, taken because the landed test did not link or pass).
 
+## Selection
+- 0 rows come from units a selection table or note of the return cites; **26 from uncited units** (`UNCITED.tsv`). An uncited unit is
+  applied only on its own evidence (Codex cannot certify them as a set): object SAME and every new spelling in a PDB name set or
+  compiler / STL generated; none of them introduces a descriptive name.
+
 ## Renames (`RENAMES.tsv`: row, target, self / callee, old, new, PDB sets of each, verdict)
 - 44 rename lines over 44 addresses; 25 rows change their own symbol (`SELF_SYMBOLS.tsv` 25 lines, `RELABEL.tsv` 14, `LABELS.tsv` 25).
 - New spellings not in any PDB set (E = Ego_r, F = FableWin, D = Ego_d): 0 lines; `DESCRIPTIVE.tsv` 1 lines (Codex's basis and note,

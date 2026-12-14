@@ -12,6 +12,9 @@ rows = tsv('ROWS.tsv'); forms = tsv('FORMS.tsv'); mv = tsv('EXPECTED_MOVES.tsv')
 ren = tsv('RENAMES.tsv'); cen = tsv('CENSUS.tsv'); dr = tsv('DROPPED.tsv'); cat = tsv('CATALOG.tsv'); desc = tsv('DESCRIPTIVE.tsv'); rel = tsv('RELABEL.tsv', 0)
 lab = tsv('LABELS.tsv'); ss = tsv('SELF_SYMBOLS.tsv', 0); pk = tsv('PK.tsv', 0); vt = tsv('VT.tsv', 0)
 hdr = open(G + '/HDR_AS_HEAD.txt').read().split() if os.path.exists(G + '/HDR_AS_HEAD.txt') else []
+refs = {l.split('\t')[0]: int(l.split('\t')[1]) for l in open(S + '/naming/data/unit_refs.tsv').read().splitlines()[1:]}
+uncl = [f for f in forms if refs.get(f[3], 1) == 0]; unc = len(uncl)
+open(N + '/UNCITED.tsv', 'w').write('address\tunit\n' + ''.join(f'{f[0]}\t{f[3]}\n' for f in uncl))
 sf = collections.Counter(f[1] for f in forms); tf = collections.Counter(f[2] for f in forms)
 gr = collections.Counter(r[4] for r in rows); hg = collections.Counter(r[2] for r in rows)
 mvc = collections.Counter((m[1], m[2]) for m in mv)
@@ -36,6 +39,10 @@ L = [f'# {g}: {len(rows)} landed rows respelt in place from Codex pass 33 units'
      '  - **minimal**: the landed file with hand rename edits (`EDITS.py`).',
      f'- Tests: ' + ', '.join(f'{v} {k}' for k, v in tf.most_common()) + ' (`landed` = the landed test file untouched, it passes against the new object;',
      '  `codex` = Codex\'s test under the landed test\'s leading comment block, taken because the landed test did not link or pass).', '',
+     '## Selection',
+     f'- {len(forms) - unc} rows come from units a selection table or note of the return cites; **{unc} from uncited units** (`UNCITED.tsv`). An uncited unit is',
+     '  applied only on its own evidence (Codex cannot certify them as a set): object SAME and every new spelling in a PDB name set or',
+     '  compiler / STL generated; none of them introduces a descriptive name.', '',
      '## Renames (`RENAMES.tsv`: row, target, self / callee, old, new, PDB sets of each, verdict)',
      f'- {len(ren)} rename lines over {tg} addresses; {selfchg} rows change their own symbol (`SELF_SYMBOLS.tsv` {len(ss)} lines, `RELABEL.tsv` {len(rel)}, `LABELS.tsv` {len(lab)}).',
      f'- New spellings not in any PDB set (E = Ego_r, F = FableWin, D = Ego_d): {npdb} lines; `DESCRIPTIVE.tsv` {len(desc)} lines (Codex\'s basis and note,',
