@@ -414585,6 +414585,28 @@ $catalog = @(
         TestSource = '00/60/CTCInventoryMap_UpdateVisitedRegions_00605ce0_test.cpp'
         PassPattern = '00605ce0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c6ad10'
+        Module = 'CSalBaseReverb'
+        Source = '00/c6/CSalBaseReverb_MixSourceDiscreteMultichannelFade_00c6ad10.cpp'
+        TestSource = '00/c6/CSalBaseReverb_MixSourceDiscreteMultichannelFade_00c6ad10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
+        PassPattern = '00c6ad10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c72d00'
+        Module = 'CSalOpenALVoice'
+        Source = '00/c7/CSalOpenALVoice_SetBuffer_00c72d00.cpp'
+        TestSource = '00/c7/CSalOpenALVoice_SetBuffer_00c72d00_test.cpp'
+        PassPattern = '00c72d00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c733d0'
+        Module = 'CSalOpenAL2DVoice'
+        Source = '00/c7/CSalOpenAL2DVoice_CalcParams_00c733d0.cpp'
+        TestSource = '00/c7/CSalOpenAL2DVoice_CalcParams_00c733d0_test.cpp'
+        PassPattern = '00c733d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

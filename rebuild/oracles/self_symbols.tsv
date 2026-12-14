@@ -31085,3 +31085,6 @@ address	symbol	status	leaf_given
 00a10390	?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z	RELOCATION_MATCH	?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z
 00509a20	?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z	RELOCATION_MATCH	?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z
 00605ce0	?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z	RELOCATION_MATCH	?UpdateVisitedRegions@CTCInventoryMap@@IAEXJJ@Z
+00c6ad10	?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z	RELOCATION_MATCH	?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z
+00c72d00	?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z	RELOCATION_MATCH	?SetBuffer@CSalOpenALVoice@@UAEHPBVCCodaSource@@@Z
+00c733d0	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z	RELOCATION_MATCH	?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z
