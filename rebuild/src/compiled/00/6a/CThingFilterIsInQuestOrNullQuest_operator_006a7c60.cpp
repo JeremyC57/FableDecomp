@@ -1,5 +1,4 @@
 // CThingFilter_IsInQuestOrNullQuest::operator()(const CThing& thing) const -- true when the thing's section is the filter's quest section, "NULL" or empty
-// Leaf: ??RCThingFilter_IsInQuestOrNullQuest@@QBE_NABVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A7C60, length 157 bytes, thiscall `ret 4`.
 // Callees: Compare(const char*, const char*) @ 0x00411570 (__fastcall, the inlined CCharString equality),
 //   CBasicString<char>::operator==(const char*) const @ 0x004115A0. Strings: "NULL" 0x012393E4, "" 0x0122D70E.
@@ -14,63 +13,21 @@
 // Shape: three inline CCharString equalities or-ed into an int-wide bool (`mov eax,1` / `xor eax,eax`): the
 //   string == string form (same block, then both non-null with equal length and Compare() == 0), then two
 //   string == literal forms whose null-block arm is the intrinsic `strcmp(text, "")` (`repe cmpsb`).
-#include "fable_compiler.h"
-extern "C" int __cdecl strcmp(const char* a, const char* b);
-#pragma intrinsic(strcmp)
-
-long __fastcall Compare(const char* a, const char* b);      // 0x00411570
-
-#pragma pack(push, 1)
-template <class T> class CBasicString { public:
-    char*         PData;                                    // +0x00
-    unsigned long StringLength;                             // +0x04
-    unsigned long DataLength : 31;
-    bool          UseFastExtend : 1;
-    bool operator==(const char* text) const;                // 0x004115A0
-};
-class CCharStringData { public:
-    CBasicString<char> Data;
-    long             NoRefs;
-};
-#pragma pack(pop)
-
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    bool operator==(const CCharString& other) const
-    {
-        if (PStringData == other.PStringData)
-            return true;
-        if (PStringData && other.PStringData && PStringData->Data.StringLength == other.PStringData->Data.StringLength)
-            return Compare(PStringData->Data.PData, other.PStringData->Data.PData) ? false : true;
-        return false;
-    }
-    FABLE_FORCEINLINE bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
-
-class CThing {
-public:
-    unsigned char _pad00[0x58];
-    CCharString   SerialisationSectionName;                 // +0x58
-};
-
-class CThingFilter_IsInQuestOrNullQuest {
-public:
-    CCharString QuestSectionName;                           // +0x00
-    bool operator()(const CThing& thing) const;
-};
-
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/006a7c60 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??RCThingFilter_IsInQuestOrNullQuest@@QBE_NABVCThing@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING_GETSERIALISATIONSECTIONNAME
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingFilter_IsInQuestOrNullQuest.h"
 bool CThingFilter_IsInQuestOrNullQuest::operator()(const CThing& thing) const
 {
-    return thing.SerialisationSectionName == QuestSectionName
-        || thing.SerialisationSectionName == "NULL"
-        || thing.SerialisationSectionName == "";
+    return thing.GetSerialisationSectionName()==QuestSectionName || thing.GetSerialisationSectionName()=="NULL" || thing.GetSerialisationSectionName()=="";
 }

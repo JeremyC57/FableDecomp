@@ -30927,3 +30927,4 @@ address	symbol	status	leaf_given
 00da77f0	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEXXZ	RELOCATION_MATCH	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEXXZ
 00eed5d0	?Alloc@CSignpost@CPersonalScript_alextestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CSignpost@CPersonalScript_alextestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 00f270a0	?GetSizeofClass@CHeroSoulsCreatureDef@@UAEKXZ	MATCH	?GetSizeofClass@CHeroSoulsCreatureDef@@UAEKXZ
+006a7c60	??RCThingFilter_IsInQuestOrNullQuest@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsInQuestOrNullQuest@@QBE_NABVCThing@@@Z

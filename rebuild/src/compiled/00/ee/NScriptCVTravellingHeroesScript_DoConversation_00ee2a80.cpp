@@ -1,5 +1,4 @@
 // CV_TravellingHeroesScript::DoConversation(long line) -- play one line of the Thunder conversation from the script def: the speaker says the dialogue to the hero, the named actor (Thunder/Whisper -> rival, Boy, Girl) plays its animation after the def's delay unless the Thunder scene has started, then wait out the conversation and remove it
-// Leaf: ?DoConversation@CV_TravellingHeroesScript@NScript@@QAEXJ@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EE2A80, 0x325 bytes, `ret 4`.
 // Callees: CCharString(const CCharString&) 0x0099EC30 / operator!=(const char*) 0x0099E960 / ~ 0x0099EAE0, Compare 0x00411570
 //   (defined here under auto_inline(off): with the body in the TU VC7.1 knows it writes no memory and keeps the actor's PData
@@ -13,109 +12,56 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+//   Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+//   NF326 one-definition respell: the body in the shape of the self row 0x004AA8D0 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+//   NF326 one-definition respell: the body in the shape of the self row 0x004AB150 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+//   CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+//   CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00ee2a80 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
+// CV_TravellingHeroesScript::DoConversation(long line) -- play one line of the Thunder conversation from the script def: the speaker says the dialogue to the hero, the named actor (Thunder/Whisper -> rival, Boy, Girl) plays its animation after the def's delay unless the Thunder scene has started, then wait out the conversation and remove it
+// Leaf: ?DoConversation@CV_TravellingHeroesScript@NScript@@QAEXJ@Z
+// Flags: /O2 /Oy /W3
+// Ego_r and FableWin give the public method name and the CScriptDef
+// vectors. The delay and four strings share a line index. Game is the
+// interface reference at +0x40. PlayAnimation uses slot 18 of a handle.
+// Inline-budget: actor inequality is out of line. Four literal
+// comparisons expand the null arm, calling CBasicString<char>::Compare.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_TRAVELLING_HEROES_CONVERSATION_PASS33
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_SCRIPT_LITERAL_EQUALITY_PASS33
 #include "fable_compiler.h"
 #include <string.h>
-#pragma intrinsic(strcmp)
-#pragma auto_inline(off)
-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
-#pragma pack(push, 1)
-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
-    char*         PData;                        // +0x00
-    unsigned long StringLength;                 // +0x04
-    unsigned long DataLength : 31;              // +0x08
-    bool          UseFastExtend : 1;            // +0x0c
-    FABLE_FORCEINLINE bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
-};
-class CCharStringData { public:                        // 17 bytes
-    CBasicStringChar Data;                      // +0x00
-    long             NoRefs;                    // +0x0d
-};
-#pragma pack(pop)
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const CCharString& other);                  // 0x0099EC30
-    ~CCharString();                                         // 0x0099EAE0
-    bool operator!=(const char* text) const;                // 0x0099E960
-    FABLE_FORCEINLINE bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
-extern CCharString g_EmptyCharString;                       // 0x0143E8EC
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-void operator delete(void* p);                              // 0x00BFE9BC (MSVCR71)
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+#define FABLE_RETAIL_AMBUSH_TRADERS_SPY_INLINES_PASS30
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::CScriptThing() { }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA8D0 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
-inline CCharString CScriptThing::GetDefName() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return g_EmptyCharString; return imp->GetDefName(); }
-inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
-// NF326 one-definition respell: the body in the shape of the self row 0x004AB150 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+inline CCharString CScriptThing::GetDefName() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return NullString; return imp->GetDefName(); }
+
 inline bool CScriptThing::IsNull() const { const CScriptThing* imp = PImp.Data; return imp == 0 || imp->IsNull(); }
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-class CScriptGameResourceObjectScriptedThingBase { public:        // 0x10 bytes, vtable 0x0127094C
-    virtual void h00(); virtual void h01(); virtual void h02(); virtual void h03(); virtual void h04(); virtual void h05();
-    virtual void h06(); virtual void h07(); virtual void h08(); virtual void h09(); virtual void h10(); virtual void h11();
-    virtual void h12(); virtual void h13(); virtual void h14(); virtual void h15(); virtual void h16(); virtual void h17();
-    virtual void PlayAnimation(const CCharString& animation, bool a, bool b, bool c, bool d, bool e, bool f, bool g);   // slot 18 (+0x48), descriptive name
-    unsigned char _body[0xc];
-};
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefPointer.h"                     // CDefPointer, CDefPointeeBase (0x1c)
-class CScriptDef : public CDefPointeeBase { public:                // retail layout (STLport 12-byte vectors; only _M_start used); a def pointee, as CDefPointer requires
-    unsigned char _pad0[0x92c - 0x1c];
-    CCharString* TH_ThunderConv_Speaker;   unsigned char _pad930[8];   // +0x92c
-    CCharString* TH_ThunderConv_Dialogue;  unsigned char _pad93c[8];   // +0x938
-    CCharString* TH_ThunderConv_Actor;     unsigned char _pad948[8];   // +0x944
-    CCharString* TH_ThunderConv_Animation; unsigned char _pad954[8];   // +0x950
-    float*       TH_ThunderConv_AnimDelay;                             // +0x95c
-};
-extern CDefPointer<const CScriptDef> pGlobalScriptDef;             // 0x0143E90C ?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A (Ego_r.pdb + FableWin.pdb; the spelling of engine/fable_script_def_global.h)
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-struct CQuestScriptBase : CScriptBase {
-    CGameScriptInterface* Game;                             // +0x40
-    void*                 Data;                             // +0x44
-};
-namespace NScript {
-class CV_TravellingHeroesScript : public CQuestScriptBase {
-public:
-    CScriptGameResourceObjectScriptedThingBase seh_Rival;   // +0x48
-    CScriptGameResourceObjectScriptedThingBase seh_Girl;    // +0x58
-    CScriptGameResourceObjectScriptedThingBase seh_Boy;     // +0x68
-    bool ThunderKidsTalking;                            // +0x78
-    bool ThunderSceneStarted;                           // +0x79
-    void DoConversation(long line);
-};
-} // namespace NScript
-using NScript::CV_TravellingHeroesScript;
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/fable_script_def_global.h"
+#include "engine/CV_TravellingHeroesScript.h"
 
 void NScript::CV_TravellingHeroesScript::DoConversation(long line)
 {
@@ -124,24 +70,24 @@ void NScript::CV_TravellingHeroesScript::DoConversation(long line)
     CCharString actor = pGlobalScriptDef->TH_ThunderConv_Actor[line];
     CCharString animation = pGlobalScriptDef->TH_ThunderConv_Animation[line];
     float delay = pGlobalScriptDef->TH_ThunderConv_AnimDelay[line];
-    CScriptThing speakerThing = Game->GetThingWithScriptName(speaker);
+    CScriptThing speakerThing = Game.GetThingWithScriptName(speaker);
     CScriptThing unused;
-    long conversation = Game->AddNewConversation(speakerThing, false, false);
-    Game->AddPersonToConversation(conversation, Game->GetHero());
-    Game->AddLineToConversation(conversation, dialogue, false, speakerThing, Game->GetHero());
+    long conversation = Game.AddNewConversation(speakerThing, false, false);
+    Game.AddPersonToConversation(conversation, Game.GetHero());
+    Game.AddLineToConversation(conversation, dialogue, false, speakerThing, Game.GetHero());
     if (actor != "NULL") {
         if (IsActiveThreadTerminating())
             return;
         CScriptGameResourceObjectScriptedThingBase* actorHandle = 0;
-        if (actor == "Thunder" || actor == "Whisper") {
+        if (ScriptTextEquals(actor, "Thunder") || ScriptTextEquals(actor, "Whisper")) {
             if (IsActiveThreadTerminating())
                 return;
             actorHandle = &seh_Rival;
-        } else if (actor == "Boy") {
+        } else if (ScriptTextEquals(actor, "Boy")) {
             if (IsActiveThreadTerminating())
                 return;
             actorHandle = &seh_Boy;
-        } else if (actor == "Girl") {
+        } else if (ScriptTextEquals(actor, "Girl")) {
             if (IsActiveThreadTerminating())
                 return;
             actorHandle = &seh_Girl;
@@ -149,7 +95,7 @@ void NScript::CV_TravellingHeroesScript::DoConversation(long line)
         if (actorHandle) {
             if (IsActiveThreadTerminating())
                 return;
-            Game->Pause(delay);
+            Game.Pause(delay);
             if (!ThunderSceneStarted) {
                 if (IsActiveThreadTerminating())
                     return;
@@ -157,12 +103,12 @@ void NScript::CV_TravellingHeroesScript::DoConversation(long line)
             }
         }
     }
-    while (Game->IsConversationActive(conversation) && !ThunderSceneStarted && !ThunderKidsTalking) {
-        Game->NewScriptFrame();
+    while (Game.IsConversationActive(conversation) && !ThunderSceneStarted && !ThunderKidsTalking) {
+        Game.NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
     }
     if (IsActiveThreadTerminating())
         return;
-    Game->RemoveConversation(conversation, false);
+    Game.RemoveConversation(conversation, false);
 }
