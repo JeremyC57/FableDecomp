@@ -7,29 +7,13 @@
 // Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
 // SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
 // destination), then the first iterator is returned. One of 12 bodies of this shape.
-struct SElement8 {
-    unsigned char _body[0x8];
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00515c20 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?erase@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEPAVC2DCoordI@@PAV3@0@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/C2DCoordI.h"
+#include "stlport/fable_containers.h"
 
-struct CRetailVector_pod8 {
-    SElement8* first;
-    SElement8* last;
-    SElement8* end;
-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
-    {
-        for (long n = l - f; n > 0; --n) {
-            *result = *f;
-            ++f;
-            ++result;
-        }
-        return result;
-    }
-    SElement8* erase(SElement8* f, SElement8* l);
-};
-
-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
-{
-    SElement8* s = Copy(l, last, f);
-    last = s;
-    return f;
-}
+template C2DCoordI* std::vector<C2DCoordI>::erase(C2DCoordI*, C2DCoordI*);

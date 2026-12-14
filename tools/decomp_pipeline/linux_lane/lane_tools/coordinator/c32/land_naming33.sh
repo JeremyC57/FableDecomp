@@ -103,7 +103,7 @@ for a in open(sys.argv[1]).read().split():
     m = re.search(r"Address = '%s'(.*?)\n    \}" % a, bc, re.S)
     if not m: bad.append((a, 'no catalog entry')); continue
     blk = m.group(1); src = 'rebuild/src/compiled/' + re.search(r"(?:^|[\s;])Source = '([^']+)'", blk, re.M).group(1)
-    f = re.search(r"^// Flags:\s*(.*?)\s*$", open(src, encoding='utf-8', errors='replace').read(), re.M)
+    f = re.search(r"^// Flags:[ \t]*(.*?)[ \t]*$", open(src, encoding='utf-8', errors='replace').read(), re.M)
     if not f: continue   # older rows state no // Flags: line; nothing to compare
     c = re.search(r"(?:^|[\s;])CompilerFlags = '([^']*)'", blk)
     fs = [] if re.match(r'\(?none\b', f.group(1), re.I) else [x for x in f.group(1).split() if x.startswith('/')]; cs = c.group(1).split() if c else []   # `// Flags: none ...` / `(none)` = no extras

@@ -273,7 +273,6 @@ _FreeThing@4	00451b82	00453630
 ??_7CAppearanceModifierDef@@6B@	012330dc	004546af
 ?g_CLandscapeBackgroundPatch_vftable@@3PAXA	01230ba0	0045470e
 ?CVillagePeopleDef_CopyImpl@@YIXPAX0@Z	0045473f	0045473a
-?Copy_MemoryStepped@@YIPAXHHPAXPBX@Z	0045493e	00454961
 ?CCombatAbilityBlockProjectileWeaponAttackDef_scalar_dtor@@YIXPAVCCombatAbilityBlockProjectileWeaponAttackDef@@@Z	00453e51	00454a96
 ?Copy@CMember@@QAEXPBU1@@Z	00453ef1	00454ab2
 ??0CThingBaseDef@@QAE@XZ	006772d0	00454b5f
@@ -12274,7 +12273,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__unguarded_linear_insert@std@@YIXPAU?$pair@VCCharString@@U?$pair@VCCharString@@V1@@std@@@1@U21@USStringTripleLess@@@Z	004b9480	004ba100
 ??RCThingFilter_HasAnyScriptName@@QBE_NABVCThing@@@Z	006a74f0	004baa50
 ?GetPositionInterpolator@CTCPhysicsBase@@QBEXAAVC3DPositionInterpolator@@@Z	006b0250	004bc0e0
-?reserve@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXK@Z	004c46c0	004bdb40
+?reserve@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXK@Z	004c46c0	004bdd70
 ?GetRenderPositionInterpolateForThing@@YI?AVC3DPositionInterpolator@@ABVCThing@@@Z	004bc0e0	004be4e0
 ?SetPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	004bd6e0	004be4e0
 ?remove@CComponentListObject@@QAEXABQAVCAGraphicAppearanceComponent@NGraphicAppearance@@@Z	004c3460	004c0000
@@ -14686,7 +14685,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Destroy_0059271d@CInner@@QAEXH@Z	0059271d	00593795
 ?Consume_00594697@@YIXPAX0PAD@Z	00594697	00594be8
 ?AutoTinyFinishRead_00594697@@YIXPAX0PAD@Z	00594697	00594c10
-?Destroy_005b157d@CInner@@QAEXH@Z	005b157d	005b1e23
 ?AutoTinyFinishRead_005b26e9@@YIXPAX0PAD@Z	005b26e9	005b31ac
 @CActiveFile_Helper_005bac05@4	005bac05	005bb090
 ?AutoTinyFinishRead_005bbdcc@@YIXPAX0PAD@Z	005bbdcc	005bc080
@@ -42026,3 +42024,9 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?MixSourceDiscreteMultichannel@CSalBaseReverb@@QAEXPBFIG@Z	00c6acc0	00c5c880
 ?MixSourceDiscreteMultichannelFade@CSalBaseReverb@@QAEXPBFIGF@Z	00c6ad10	00c5c880
 ?mmxMixUnaligned@@YAXPBFIPAHG@Z	00c6aa10	00c6ac60
+?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@Z	0042a20a	0042a20a
+?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@Z	004da225	004da225
+?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@Z	005b1904	005b1904
+?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@Z	005b1931	005b1931
+??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z	005b157d	005b1e23
+?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@Z	005b1e23	005b1e23

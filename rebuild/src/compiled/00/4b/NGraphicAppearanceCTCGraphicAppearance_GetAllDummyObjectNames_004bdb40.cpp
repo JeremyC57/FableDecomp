@@ -1,5 +1,4 @@
 // NGraphicAppearance::CTCGraphicAppearance::GetAllDummyObjectNames(vector<CCharString>& names) const -- gather every component's meshes, build each mesh's C3DMeshObject at unit scale and append its dummy-object names
-// Leaf: GetAllDummyObjectNames
 //
 // Retail 0x004BDB40, 264 bytes (`ret 4`). Ego_r.pdb `?GetAllDummyObjectNames@CTCGraphicAppearance@
 // NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@...@std@@@Z`.
@@ -15,131 +14,44 @@
 // with a non-zero index gets a block-scoped C3DMeshObject (inline default ctor: ~CBase base ctor out of line, vtable, zeroed
 // counted pointer, cleared flag; inline dtor: vtable, counted release re-reading the block, both words zeroed, ~CBase); the
 // vector's begin stays in eax for the trailing free.
-extern "C" void __cdecl free(void* p);                      // 0x00BFEA14
-void __cdecl operator delete(void* p);                      // 0x00BFE9BC
-
-class CCharString;
-// NF108 (2026-11-19, q4448): the caller's names are STLport std::vector<CCharString> (Ego_r.pdb 0x004C10E0 + FableWin.pdb 0x01D0B750
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   NF108 (2026-11-19, q4448): the caller's names are STLport std::vector<CCharString> (Ego_r.pdb 0x004C10E0 + FableWin.pdb 0x01D0B750
 //   ?GetAllDummyObjectNames@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z;
 //   C3DMeshObject's 0x00A35B30 likewise in both PDBs), from the shared stlport/fable_containers.h (was a CStdVector stand-in); the body
 //   only passes it on.
-#include "stlport/fable_containers.h"
-
-struct SCountBlock {
-    long m_references;                                      // +0
-    void (__fastcall* m_pfnDestroy)(void*);                 // +4
-    void* m_pObject;                                        // +8
-};
-
-struct CCountedPointer {
-    void* m_pObject;                                        // +0
-    SCountBlock* m_pCount;                                  // +4
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-class C3DMeshInfo;
-class C3DMeshObject : public CBaseClass { public:                              // vtable 0x01239860, 0x78 bytes
-    const C3DMeshInfo* MeshInfo;                            // +0x04
-    CCountedPointer    Mesh;                                // +0x08 CCountedPointer<const C3DMeshStats>
-    unsigned char      PositionMatrix[0x30];                // +0x10 CMatrix3x4
-    bool               InversePositionMatrixSetup;          // +0x40
-    unsigned char      InversePositionMatrix[0x30];         // +0x44 CMatrix3x4
-    float              Scale;                               // +0x74
-    C3DMeshObject() : CBaseClass(), Mesh(), InversePositionMatrixSetup(false) { }
-    virtual ~C3DMeshObject() { }
-    void GetAllDummyObjectNames(std::vector<CCharString>& names) const;   // 0x00A35B30
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/004bdb40 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetAllDummyObjectNames@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECTNAMES
+#define FABLE_RETAIL_C3DMESHOBJECT_GETNAMES
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPER_BODY
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_C3DMESHOBJECT_INLINE
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
 
 namespace NGraphicAppearance {
-
-class CMeshInfo { public:                                          // Ego_r.pdb, 0xc bytes
-    long          Index;                                    // +0x0
-    float         SizeX;                                    // +0x4
-    unsigned char PrimaryMesh : 1;                          // +0x8
-};
-
-}
-
-template <class T> struct CAllocator { CAllocator() { } };  // STLport allocator<T> (empty)
-template <class T> struct CAllocProxy : CAllocator<T> {     // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
-    T* m_data;
-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
-};
-template <class T> struct CVectorBase {                     // STLport _Vector_base<T, allocator<T> >
-    T* _M_start;
-    T* _M_finish;
-    CAllocProxy<T> _M_end_of_storage;
-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) { }
-    ~CVectorBase() { if (_M_start) free(_M_start); }
-};
-template <class T> struct CRetailVector : CVectorBase<T> {  // STLport vector<T> (12 bytes), trivially destructible T
-    CRetailVector() : CVectorBase<T>(CAllocator<T>()) { }
-    T* begin() const { return this->_M_start; }
-    T* end() const { return this->_M_finish; }
-    void reserve(unsigned long count);                      // 0x004C46C0
-};
-typedef CRetailVector<NGraphicAppearance::CMeshInfo> CMeshVector;
-
-namespace NGraphicAppearance {
-
-class CAGraphicAppearanceComponent { public:
-    virtual void v00(); virtual void v01();
-    virtual void GetAllMeshes(CMeshVector& meshes) const;   // slot 2 (+0x08)
-};
-
-}
-
-struct CComponentListNode {
-    CComponentListNode*                               m_next;   // +0x00
-    CComponentListNode*                               m_prev;   // +0x04
-    NGraphicAppearance::CAGraphicAppearanceComponent* m_value;  // +0x08
-};
-struct CComponentList {                                     // STLport list<CAGraphicAppearanceComponent*>: header-node pointer
-    CComponentListNode* m_head;
-};
-
-namespace NGraphicAppearance {
-
-class CTCGraphicAppearance { public:
-    void*          __vftable;                               // +0x00 (CTCBase)
-    void*          ParentThing;                             // +0x04
-    unsigned char  _pad08[0x3c - 0x08];
-    CComponentList Components;                              // +0x3c
-    void GetAllMeshes(CMeshVector& meshes) const            // 0x004BD420 (landed), inlined here
-    {
-        meshes.reserve(4);
-        for (CComponentListNode* node = Components.m_head->m_next; node != Components.m_head; node = node->m_next)
-            node->m_value->GetAllMeshes(meshes);
-    }
-    protected: void GetMeshObject(const CMeshInfo& info, float scale, C3DMeshObject& out) const; public:   // 0x004BC4F0
-    void GetAllDummyObjectNames(std::vector<CCharString>& names) const;
-};
-
-void CTCGraphicAppearance::GetAllDummyObjectNames(std::vector<CCharString>& names) const
+inline void CTCGraphicAppearance::GetAllMeshes(std::vector<CMeshInfo>& meshes) const
 {
-    CMeshVector meshes;
+    meshes.reserve(4);
+    for (std::list<CAGraphicAppearanceComponent*>::const_iterator it = Components.begin(); it != Components.end(); ++it)
+        (*it)->GetMeshesUsed(meshes);
+}}
+#include "engine/C3DMeshObject.h"
+
+void NGraphicAppearance::CTCGraphicAppearance::GetAllDummyObjectNames(std::vector<CCharString>& names) const
+{
+    std::vector<CMeshInfo> meshes;
     GetAllMeshes(meshes);
-    for (CMeshInfo* mesh = meshes.begin(); mesh != meshes.end(); ++mesh) {
+    for (std::vector<CMeshInfo>::iterator mesh = meshes.begin(); mesh != meshes.end(); ++mesh) {
         if (mesh->Index != 0) {
             C3DMeshObject object;
             GetMeshObject(*mesh, 1.0f, object);
             object.GetAllDummyObjectNames(names);
         }
     }
-}
-
 }

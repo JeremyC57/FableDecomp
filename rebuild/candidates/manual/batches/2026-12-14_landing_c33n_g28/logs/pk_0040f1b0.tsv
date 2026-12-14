@@ -1,0 +1,4 @@
+# leaf ?Reset@?$CCountedPointer@VCUserProfileManager@@@@QAEXPAVCUserProfileManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NEQ	NEQ	0040dca0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCUserProfileManager@@@@QAEXXZ
+NEQ	NEQ	0040d830	a,b	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VCUserProfileManager@@@@SIXPAX@Z

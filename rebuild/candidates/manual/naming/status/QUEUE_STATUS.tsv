@@ -1111,8 +1111,8 @@ line	tag	address	correct_symbol	status	other_spellings
 1122	583	004292c0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	closed	
 1123	583	004cf810	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	partial	?Erase@?$CRbTree@K@QuadricOptimiserInternals@@QAEXPAU?$CRbTreeNode@K@2@@Z || ?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z || ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z || ?_M_erase@CStringSet@@QAEXPAU_Rb_tree_node_base@@@Z
 1124	583	00a394d0	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@K@1@@Z	open	??0?$_Rb_tree@UCUnprovenKey_00a394d0@@UCUnprovenValue_00a394d0@@UCUnprovenKeyOfValue_00a394d0@@U?$less@UCUnprovenKey_00a394d0@@@std@@V?$allocator@UCUnprovenValue_00a394d0@@@5@@std@@QAE@ABU?$less@UCUnprovenKey_00a394d0@@@1@ABV?$allocator@UCUnprovenValue_00a394d0@@@1@@Z
-1125	583	004cff70	?clear@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEXXZ	open	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z
-1126	583	004cffb0	??1?$_Rb_tree_base@KV?$allocator@K@std@@@std@@QAE@XZ	open	?ReleaseFirstMember_004cffb0@CFirstMemberOwner_004cffb0@@QAEXXZ
+1125	583	004cff70	?clear@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEXXZ	closed	
+1126	583	004cffb0	??1?$_Rb_tree_base@KV?$allocator@K@std@@@std@@QAE@XZ	closed	
 1127	583	004d0740	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	no_binding	
 1129	583	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	partial	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
 1130	583	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	partial	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
@@ -3913,7 +3913,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4443	c719	006b0850	?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ	closed	
 4444	c719	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	partial	?Compare@@YIJPBD0@Z || ?Compare@N006d41f0@@YIHPBD0@Z || ?Compare_00411570@@YIJPBD0@Z
 4445	c719	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z	partial	??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z || ?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z
-4446	c719	00485f3a	?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z	partial	?_M_fill_insert@?$vector@E@std@@QAEXPAEIABE@Z
+4446	c719	00485f3a	?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z	closed	
 4447	c719	0051cd80	??$__destroy_aux@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@0ABU__false_type@0@@Z	partial	?DestroyRange_0051cd80@@YIXPAUSEntry_0051d530@@0ABUSScalarTag@@@Z || ?__destroy_aux@std@@YIXPAUCNavigationLayerUpdate@FableDestroy_0051cd80@@0ABU__false_type@@@Z
 4448	c719	00519ef0	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z	partial	?__destroy_aux@std@@YIXPAUCSwitchableBlockage@FableDestroy_0051cd80@@0ABU__false_type@@@Z
 4449	c719	0099e4b0	??0CCharString@@QAE@XZ	partial	??0CCharString@N006d41f0@@QAE@XZ || ?HelperReset@C3DAnimationBlendState@@QAEXXZ || ?Init@SubInit@@QAEXXZ

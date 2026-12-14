@@ -8,22 +8,15 @@
 // allocator on the stack) for 16-byte trivially-copyable elements: each element is copied in
 // place under the placement-new null test and the advanced destination is returned.
 // One of 12 bodies of this shape.
-#include <new>
-
-struct SElement16 {                        // dword members: the copy is memberwise (a byte array copies through pointer registers)
-    long m_00;
-    long m_04;
-    long m_08;
-    long m_0c;
-    SElement16(const SElement16& o) : m_00(o.m_00), m_04(o.m_04), m_08(o.m_08), m_0c(o.m_0c) { }   // memberwise copy: direct dword moves, not a block copy through pointer registers
-};
-
-struct CRetailAllocator { };
-
-SElement16* __fastcall UninitCopy_SElement16_00510f60(SElement16* first, SElement16* last, SElement16* dest, CRetailAllocator allocator)
-{
-    SElement16* d = dest;
-    for (; first != last; ++first, ++d)
-        new (d) SElement16(*first);
-    return d;
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/00510f60 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /Gr
+// Leaf: ??$__uninitialized_copy@PAVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PAV1@00ABU__false_type@0@@Z
+#define FABLE_RETAIL_CNAVQUADTREE
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CNAVIGATIONTRANSITIONPOINT_CTOR
+#include "stlport/fable_containers.h"
+#include "engine/CNavQuadTree.h"
+typedef CNavigationTransitionPoint Transition;
+namespace std { template Transition* __fastcall __uninitialized_copy(Transition*,Transition*,Transition*,const __false_type&); }

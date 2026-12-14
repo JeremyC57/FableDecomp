@@ -1,4 +1,5 @@
 // NUISystem::CManager::GetMiscThingsDef() -- retrieve UI definition through supplied or global manager.
+// Leaf: ?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ
 // Retail0041d8e7 length163. String ctor99EBF0/dtor99EAE0; class-array index9AD390; global44C6B0.
 // Refcount base native destructor slot0/Delete const slot1; template erases pointee to this base.
 #pragma optimize("s", on)

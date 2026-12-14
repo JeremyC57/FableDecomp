@@ -1,0 +1,9 @@
+# leaf ??$__uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CIVCountedPointer@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	NEQ	0099a470	c	pickany	30	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ	EQ	0043f450	b	pickany	28	28	n	n	??0CEnginePrimitiveHandle@@QAE@ABV0@@Z
+NEQ	NEQ	0041c500	c	pickany	30	114	n	n	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??$_Construct@VCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@ABV1@@Z

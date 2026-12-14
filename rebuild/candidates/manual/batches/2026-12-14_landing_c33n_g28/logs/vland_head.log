@@ -1,0 +1,58 @@
+addr       parity           behav  name
+00405bc0   LEAF_MISMATCH(?CopyTrivialBackward@@YIPADPBD0PAD@Z) PASS   CopyTrivialBackward
+0040f1b0   RELOCATION_MATCH PASS   Reset
+0041c800   LEAF_MISMATCH(?_S_maximum@_Rb_tree_node_base@@SAPAU1@PAU1@@Z) PASS   _S_maximum
+0041d8e7   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+0041d8e7   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0041d8e7   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0041d8e7   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0041d8e7   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0041d8e7   LEAF_MISMATCH(?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VC) PASS   GetMiscThingsDef
+0042a20a   LEAF_MISMATCH(?BuildTreeArray@Tree@@QAEXPAUNode@@@Z) PASS   BuildTreeArray
+0042bf06   RELOCATION_MATCH PASS   list
+00433df0   RELOCATION_MATCH PASS   operator=
+0043f6c0   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+0043f6c0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0043f6c0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0043f6c0   LEAF_MISMATCH(??$__uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@st) PASS   pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_>_>
+  WARN leaf 'pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>' matches no symbol in 004477c0.obj; graded the largest function
+004477c0   LEAF_MISMATCH(?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) PASS   pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
+00454961   LEAF_MISMATCH(?CActiveFile_AllocateArray@@YGPAXHHH@Z) PASS   AllocateArray
+0048514c   LEAF_MISMATCH(??$fill_n@PAKIK@std@@YIPAKPAKIABK@Z) PASS   FillN_dword_0048514c
+00485b18   LEAF_MISMATCH(?SelectEntryFromData@CGuiControlListBox@@QAEKKK@Z) PASS   SelectEntryFromData
+00485f3a   LEAF_MISMATCH(?_M_fill_insert@?$vector@E@std@@QAEXPAEIABE@Z) PASS   _M_fill_insert
+0049d000   MATCH            PASS   CEnginePrimitiveWeatherMask
+004a9730   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004a9730   LEAF_MISMATCH(??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z) PASS   CIntelligentPointer
+004ad700   RELOCATION_MATCH PASS   GetAllLeafThings
+004bdb40   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bdb40   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bdb40   LEAF_MISMATCH(?GetAllDummyObjectNames@CTCGraphicAppearance@NGraphicAppeara) PASS   GetAllDummyObjectNames
+004c2dd0   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+004c2dd0   LEAF_MISMATCH(??0C3DAnimationBlendState@@QAE@XZ) PASS   C3DAnimationBlendState
+004c73d0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+004c73d0   MATCH            PASS   GetPos
+004cff70   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+004cff70   LEAF_MISMATCH(?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) PASS   RbTree_Clear_004cff70
+004cffb0   LEAF_MISMATCH(?ReleaseFirstMember_004cffb0@CFirstMemberOwner_004cffb0@@QAE) PASS   ReleaseFirstMember_004cffb0
+004da225   LEAF_MISMATCH(?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNode) PASS   BuildTreeArray
+004db806   LEAF_MISMATCH(?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) PASS   RbTree_Clear_004db806
+004e57ac   RELOCATION_MATCH PASS   _M_insert
+  WARN leaf '__uninitialized_copy<CNavigationTransitionPoint*,CNavigationTransitionPoint*>' matches no symbol in 00510f60.obj; graded the largest function
+00510f60   LEAF_MISMATCH(?UninitCopy_SElement16_00510f60@@YIPAUSElement16@@PAU1@00UCR) PASS   __uninitialized_copy<CNavigationTransitionPoint*,CNavigationTransitionPoint*>
+00515c20   LEAF_MISMATCH(?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) PASS   erase
+005b1904   LEAF_MISMATCH(?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNode) PASS   BuildTreeArray
+005b1931   LEAF_MISMATCH(?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNode) PASS   BuildTreeArray
+005b1c18   LEAF_MISMATCH(?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) PASS   RbTree_Clear_005b1c18
+005b1c41   LEAF_MISMATCH(?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) PASS   RbTree_Clear_005b1c41
+005b1e23   LEAF_MISMATCH(?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAUCTextTreeNode@@) PASS   BuildTreeArray
+005b21a1   LEAF_MISMATCH(?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) PASS   RbTree_Clear_005b21a1
+
+WINS: 7
+  0040f1b0 RELOCATION_MATCH CCountedPointer<CUserProfileManager>::?Reset@?$CCountedPointer@VCUserProfileManager@@@@QAEXPAVCUserProfileManager@@@Z
+  0042bf06 RELOCATION_MATCH std::list<NUISystem::CComponent *,std::allocator<NUISystem::CComponent *> >::??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+  00433df0 RELOCATION_MATCH std::vector<CWideString>::??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0049d000 MATCH CEnginePrimitiveWeatherMask::??0CEnginePrimitiveWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@MKW4EEngineInterpolationSet@@@Z
+  004ad700 RELOCATION_MATCH CThingSearchTools::??$GetAllLeafThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@@Z
+  004c73d0 MATCH CThing::?GetPos@CThing@@QBEABVC3DVector@@XZ
+  004e57ac RELOCATION_MATCH std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long> >, std::less<EClothingSuitPart >, std::allocator<std::pair<EClothingSuitPart const, long> > >::?_M_insert@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4EClothingSuitPart@@J@2@0@Z

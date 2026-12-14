@@ -1,0 +1,14 @@
+# leaf ?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$__uninitialized_copy@E@std@@YIPAEPBE0PAEABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$__copy_backward_ptrs@PAEPAE@std@@YIPAEPAE00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@EV?$allocator@E@std@@@std@@IAEXPAE00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?allocate@?$allocator@E@std@@QAEPAEIPBX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@E@std@@QAEXPAEI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$max@I@std@@YIABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy_aux@PAE@std@@YIXPAE0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy@PAEE@std@@YIXPAE00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAE@std@@YIXPAE0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@EV?$allocator@E@std@@@std@@IAEXXZ
+EQ	EQ	00485b6c	a,b,c	pickany	132	132	y	y	?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@IAEXPAEABEABU__true_type@2@I_N@Z

@@ -17689,10 +17689,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db806'
-        Module = '_global'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_long>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_long>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>'
         Source = '00/4d/CTCCarryable_OnKill_004db806.cpp'
         TestSource = '00/4d/CTCCarryable_OnKill_004db806_test.cpp'
         PassPattern = 'AUTO_TINY_004db806_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '004db88a'
@@ -17866,10 +17867,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da225'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_long>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_long>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>'
         Source = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da225.cpp'
         TestSource = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da225_test.cpp'
         PassPattern = 'AUTO_TINY_004da225_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '004da252'
@@ -21061,24 +21063,27 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b1c18'
-        Module = '_global'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<long,_long>>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<long,_long>>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<long,_long>>>>'
         Source = '00/5b/CTCCarryable_OnKill_005b1c18.cpp'
         TestSource = '00/5b/CTCCarryable_OnKill_005b1c18_test.cpp'
         PassPattern = 'AUTO_TINY_005b1c18_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '005b1c41'
-        Module = '_global'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CList_*>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CList_*>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CList_*>>>'
         Source = '00/5b/CTCCarryable_OnKill_005b1c41.cpp'
         TestSource = '00/5b/CTCCarryable_OnKill_005b1c41_test.cpp'
         PassPattern = 'AUTO_TINY_005b1c41_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '005b21a1'
-        Module = '_global'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<class_CWideString,_long>>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<class_CWideString,_long>>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<class_CWideString,_long>>>>'
         Source = '00/5b/CTCCarryable_OnKill_005b21a1.cpp'
         TestSource = '00/5b/CTCCarryable_OnKill_005b21a1_test.cpp'
         PassPattern = 'AUTO_TINY_005b21a1_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '005babb8'
@@ -21110,17 +21115,19 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b1904'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<long,_long>>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<long,_long>>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<long,_long>>>>'
         Source = '00/5b/LTextTreeWalkThrough_BuildTreeArray_005b1904.cpp'
         TestSource = '00/5b/LTextTreeWalkThrough_BuildTreeArray_005b1904_test.cpp'
         PassPattern = 'AUTO_TINY_005b1904_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '005b1931'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CList_*>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CList_*>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CList_*>>>'
         Source = '00/5b/LTextTreeWalkThrough_BuildTreeArray_005b1931.cpp'
         TestSource = '00/5b/LTextTreeWalkThrough_BuildTreeArray_005b1931_test.cpp'
         PassPattern = 'AUTO_TINY_005b1931_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '005ba78b'
@@ -30498,10 +30505,11 @@ $catalog = @(
         PassPattern = 'PASS fixed float return 0x0066FAA0'
     }
     [pscustomobject]@{
-        Address = '00485f3a'; Module = 'byte-vector'
+        Address = '00485f3a'; Module = 'std::vector<unsigned_char,_class_std::allocator<unsigned_char>>'
         Source = '00/48/ByteVector_InsertFill_00485f3a.cpp'
         TestSource = '00/48/ByteVector_InsertFill_00485f3a_test.cpp'
         PassPattern = '00485f3a_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '0089a510'; Module = 'CGameScriptInterface'
@@ -61281,7 +61289,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cff70'
-        Module = '_global'
+        Module = 'std::_Rb_tree<unsigned_long,_unsigned_long,_struct_std::_Identity<unsigned_long>,_struct_std::less<unsigned_long>,_class_std::allocator<unsigned_long>>'
         Source = '00/4c/CTCCarryable_OnKill_004cff70.cpp'
         TestSource = '00/4c/CTCCarryable_OnKill_004cff70_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_004CFF70_TEST PASS'
@@ -64680,10 +64688,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b1e23'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<class_CWideString,_long>>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<class_CWideString,_long>>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_struct_std::pair<class_CWideString,_long>>>>'
         Source = '00/5b/LTextTreeWalkThrough_BuildTreeArray_005b1e23.cpp'
         TestSource = '00/5b/LTextTreeWalkThrough_BuildTreeArray_005b1e23_test.cpp'
         PassPattern = 'LTextTreeWalkThrough_005b1e23_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '004dd9fe'
@@ -69585,10 +69594,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042a20a'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_class_NUISystem::CComponent_*>>>'
         Source = '00/42/LTextTreeWalkThrough_BuildTreeArray_0042a20a.cpp'
         TestSource = '00/42/LTextTreeWalkThrough_BuildTreeArray_0042a20a_test.cpp'
         PassPattern = 'PASS_0042a20a'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '0042a237'
@@ -70026,10 +70036,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004477c0'
-        Module = '_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std'
+        Module = 'std'
         Source = '00/44/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_004477c0.cpp'
         TestSource = '00/44/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_004477c0_test.cpp'
         PassPattern = 'PASS_004477c0'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00534760'
@@ -84090,7 +84101,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cffb0'
-        Module = '_unattributed'
+        Module = 'std::_Rb_tree_base<unsigned_long,_class_std::allocator<unsigned_long>>'
         Source = '00/4c/_unattributed_ReleaseFirstMember_004cffb0_004cffb0.cpp'
         TestSource = '00/4c/_unattributed_ReleaseFirstMember_004cffb0_004cffb0_test.cpp'
         PassPattern = '004cffb0_TEST PASS'
@@ -92300,10 +92311,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00485b18'
-        Module = 'CGuiControlListBox'
+        Module = 'std::vector<unsigned_char,_class_std::allocator<unsigned_char>>'
         Source = '00/48/CGuiControlListBox_SelectEntryFromData_00485b18.cpp'
         TestSource = '00/48/CGuiControlListBox_SelectEntryFromData_00485b18_test.cpp'
         PassPattern = 'PASS_00485b18'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00755c60'
@@ -123200,10 +123212,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00454961'
-        Module = 'CActiveFile'
+        Module = 'std::vector<long,_class_std::allocator<long>>'
         Source = '00/45/CActiveFile_CActiveFileAllocateArray_00454961.cpp'
         TestSource = '00/45/CActiveFile_CActiveFileAllocateArray_00454961_test.cpp'
         PassPattern = 'CACTIVEFILE_ALLOC_ARRAY_PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os /Gr'
     }
     [pscustomobject]@{
         Address = '00c9cb60'
@@ -171950,7 +171963,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00515c20'
-        Module = 'CRetailVector_pod8'
+        Module = 'std::vector<class_C2DCoordI,_class_std::allocator<class_C2DCoordI>>'
         Source = '00/51/CRetailVectorpod8_erase_00515c20.cpp'
         TestSource = '00/51/CRetailVectorpod8_erase_00515c20_test.cpp'
         PassPattern = '00515c20_TEST PASS'
@@ -172472,10 +172485,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00510f60'
-        Module = '_global'
+        Module = 'std'
         Source = '00/51/global_UninitCopySElement1600510f60_00510f60.cpp'
         TestSource = '00/51/global_UninitCopySElement1600510f60_00510f60_test.cpp'
         PassPattern = '00510f60_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00513bb0'
@@ -260911,10 +260925,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048514c'
-        Module = '_global'
+        Module = 'std'
         Source = '00/48/std_fillnunsignedlongunsignedintunsignedlong_0048514c.cpp'
         TestSource = '00/48/std_fillnunsignedlongunsignedintunsignedlong_0048514c_test.cpp'
         PassPattern = '0048514c_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00485cd2'
@@ -287603,10 +287618,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00405bc0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/40/global_CopyTrivialBackward_00405bc0.cpp'
         TestSource = '00/40/global_CopyTrivialBackward_00405bc0_test.cpp'
         PassPattern = '00405bc0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00405d60'

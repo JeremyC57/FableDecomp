@@ -1,37 +1,21 @@
 // CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
 // __fastcall, void, modeled as __fastcall(this in ecx).
 //
 // Retail idiom:
 //   esi = this
 //   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+//       this->_M_erase( this->m0->f4 );   // __fastcall, one int arg
 //       this->m0->f8 = this->m0;        // reloads this->m0 each store
 //       this->m0->f4 = 0;
 //       this->m0->fc = this->m0;
 //       this->m4 = 0;
 //   }
-
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/004cff70 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?clear@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_STLP_SET
+#include "fable_compiler.h"
+#include "stlport/fable_map.h"
+template void std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long> >::clear();

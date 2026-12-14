@@ -1,5 +1,5 @@
 // C3DAnimationBlendState::C3DAnimationBlendState() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
-// Leaf: ??0C3DAnimationBlendState@
+// Leaf: ??0C3DAnimationBlendState@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C2DD0, oracle length 25 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
