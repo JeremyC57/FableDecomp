@@ -1,0 +1,57 @@
+action	symbol	target	witness	note
+delete	??$_Destroy_range@USConnectionPair@@@@YIXPAUSConnectionPair@@0ABU?$allocator@USConnectionPair@@@@@Z	00cbb1b0	00cbd510	naming
+delete	??$_Destroy_range@USNamedCountedPair@@@@YIXPAUSNamedCountedPair@@0ABU?$allocator@USNamedCountedPair@@@@@Z	00cbb200	00cbd510	naming
+rewitness	??0CElement124_006250b0@@QAE@ABU0@@Z	006250b0	00633340	naming: residual binder(s) 00633340
+delete	??0CUIStateDef@@QAE@XZ	00630350	00632e00	naming
+delete	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	00cbd510	00d80c00	naming
+rewitness	??1CBaseObjectDtor@@UAE@XZ	0099a430	00ce15e0	naming: residual binder(s) 00ce15e0,00d22880,00d29db0,00d2a180,00d732f0,00ddd030,00deb000,00df4be0,00e1bc70,00e292c0,00e96660,00eb10c0,00eb15c0,00eb19c0,00eb23e0,00eb3740,00eb4f80,00eb5d50,00ef3f00,00efc500,00efeb60,00f14770
+delete	??1CBase_00cbd510@@QAE@XZ	00cbd510	00d1cbd0	naming
+delete	??1CMember_00cd4470@@QAE@XZ	00cd4470	00d1cbd0	naming
+delete	??1CMember_00cdbc90@@QAE@XZ	00cdbc90	00d1cbd0	naming
+delete	??1CUIStateDef@@QAE@XZ	00624dc0	00632e00	naming
+delete	??4CCountedPointerWords@@QAEAAU0@ABU0@@Z	008ab1e0	00d246c0	naming
+rewitness	??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	00ce15e0	naming: residual binder(s) 00ce15e0,00d22880,00d29db0,00d2a180,00d732f0,00ddd030,00deb000,00df4be0,00e1bc70,00e292c0,00e96660,00eb10c0,00eb15c0,00eb19c0,00eb23e0,00eb3740,00eb4f80,00eb5d50,00ef3f00,00efc500,00efeb60,00f14770
+delete	?AddQuickAccess@CTCInventory@@QAEXPAUCItem@@JH@Z	00584157	005850df	naming
+delete	?ApplyGuiField@CTCInGameMenu@@QAEXH@Z	0047d5f2	0047d60d	naming
+rewitness	?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	00cbd510	00d7c6d0	naming: residual binder(s) 00d7c6d0,00d84b20,00d87ab0,00dc2540,00dfa080,00e00660,00ea86c0,00eae8e0
+rewitness	?Construct@CCutsceneCastMap@@QAEXXZ	00cdbf70	00ddd030	naming: residual binder(s) 00ddd030
+rewitness	?Destroy@CCutsceneCastMap@@QAEXXZ	00cdbfb0	00ddd030	naming: residual binder(s) 00ddd030
+rewitness	?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ	006e7b80	00dc8c80	naming: residual binder(s) 00dc8c80,00ddd030,00e0ad40,00e1cfd0
+rewitness	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	007e74d0	00dc8c80	naming: residual binder(s) 00dc8c80,00ddd030,00e0ad40,00e1bc70,00e1cfd0,00ef3f00,00efc500,00efeb60,00f14770
+rewitness	?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ	006e7b80	00deb000	naming: residual binder(s) 00deb000,00eb10c0,00eb15c0,00eb19c0,00eb23e0,00eb3740,00eb4f80,00eb5d50,00efc500
+delete	?Erase@CRetailTree_erase00cd344a@@QAEXPAUnode@1@@Z	00cd344a	00cdbeb0	naming
+delete	?Erase@CRetailVector_elem124@@QAEPAUSElement124@@PAU2@0@Z	00632f80	00632f10	naming
+delete	?GetDef@CGameDefinitionManager@@QBE_NJPAPAVCDefPointeeBase@@@Z	0048591c	0047d5f2	naming
+delete	?GetDef@CGameDefinitionManager@@QBE_NJPAUCInventoryDefPointer@@@Z	0048591c	005bdb4d	naming
+delete	?GetHighlightedItem@CTCInventory@@QAEPAUCItem@@XZ	005bcae3	005850df	naming
+delete	?GetHighlightedItem@CTCInventoryBase_Retail@@QAEJXZ	005bcae3	005cbd12	naming
+delete	?Insert@CRetailVector_elem124@@QAEXPAUSElement124@@KABU2@@Z	00632ff0	00632f10	naming
+delete	?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingPoint@@@Z	00a75730	00a75430	naming
+delete	?IsContaining@CContainmentVolume_a2e710@@QBE_NABVC3DVector@@@Z	00a2e710	00a73d10	naming
+delete	?LowerBound@CDummyObjectMap@@QAEPAUSDummyObjectEntry@@ABK@Z	00a31790	00a2ed10	naming
+rewitness	?LowerBound@CDummyObjectMap@@QBEPAUSDummyObjectEntry@@ABK@Z	00a31790	00a2ea60	naming: residual binder(s) 00a2ea60
+delete	?LowerBound@CHelperPointMap@@QAEPAUSHelperPointEntry@@ABK@Z	00a316b0	00a2ed10	naming
+delete	?RemoveCombinationAnim@CAnimateThing@@QAEXPAUCCombinationAnim@@@Z	0070d8e0	00728ff0	naming
+delete	?Update@CExpressionState@@QAEXM@Z	00729110	00729200	naming
+delete	?UpdateBlinking@CTCCreatureExpression@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z	00728ff0	00729200	naming
+delete	?UpperBound@CDummyObjectMap@@QAEPAUSDummyObjectEntry@@ABK@Z	00a317e0	00a2ed10	naming
+delete	?UpperBound@CHelperPointMap@@QAEPAUSHelperPointEntry@@ABK@Z	00a31700	00a2ed10	naming
+delete	?_target_a75430@@YIXPAX@Z	00a75430	00a2e710	naming
+delete	?clear@CEventList@@QAEXXZ	00cbb090	00cbd510	naming
+delete	?resize@?$vector@VCUIStateDef@@@@QAEXJABVCUIStateDef@@@Z	00632f10	00632e00	naming
+add	??$GetDef@VCInventoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryDef@@@@@Z	0048591c	0047d5f2	naming
+add	?SetPDef@CTCInGameMenu@@QAEXJ@Z	0047d5f2	0047d60d	naming
+add	??1CUIStateDef@NUISystem@@UAE@XZ	00624dc0	00632e00	naming
+add	?resize@?$vector@VCUIStateDef@NUISystem@@V?$allocator@VCUIStateDef@NUISystem@@@std@@@std@@QAEXIABVCUIStateDef@NUISystem@@@Z	00632f10	00632e00	naming
+add	?_M_fill_insert@?$vector@VCUIStateDef@NUISystem@@V?$allocator@VCUIStateDef@NUISystem@@@std@@@std@@QAEXPAVCUIStateDef@NUISystem@@IABV34@@Z	00632ff0	00632f10	naming
+add	?erase@?$vector@VCUIStateDef@NUISystem@@V?$allocator@VCUIStateDef@NUISystem@@@std@@@std@@QAEPAVCUIStateDef@NUISystem@@PAV34@0@Z	00632f80	00632f10	naming
+add	??$remove_if@V?$CPointersEquivalent@$$CBVCAnimSet@@@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXV?$CPointersEquivalent@$$CBVCAnimSet@@@@@Z	00711860	0070d8e0	naming
+add	?Update@CExpressionState@CTCCreatureExpression@@QAEXM@Z	00729110	00729200	naming
+add	?UpdateBlinking@CTCCreatureExpression@@IAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z	00728ff0	00729200	naming
+add	?LowerBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z	00a31790	00a2e920	naming
+add	?UpperBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z	00a317e0	00a2ed10	naming
+add	?UpperBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z	00a31700	00a2ed10	naming
+add	?IsContainingPoint@C3DMeshVolume@@QBE_NABVC3DVector@@@Z	00a2e710	00a73d10	naming
+add	??$IsContaining@VCIsContainingPoint@@@CContainmentVolume@@ABE_NABVCIsContainingPoint@@@Z	00a75730	00a75430	naming
+add	??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z	00cbb200	00cbd510	naming
+add	??1?$vector@UTeleportData@CQ_BountyHuntScript@NScript@@V?$allocator@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@@std@@QAE@XZ	00cdbc90	00d1cbd0	naming

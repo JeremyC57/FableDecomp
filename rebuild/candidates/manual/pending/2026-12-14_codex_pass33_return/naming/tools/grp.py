@@ -5,6 +5,7 @@ import sys, os, re, json, csv, hashlib, shutil, subprocess, collections
 R = '/home/user/FableDecomp'; S = os.environ['S']; LT = R + '/tools/decomp_pipeline/linux_lane/lane_tools'
 stage, G = sys.argv[1:3]
 ANON = re.compile(r'\?A0x[0-9a-f]{8}')
+STANDIN_RE = re.compile(r"(?:_[0-9a-fA-F]{8}(?![0-9a-fA-F])|@T@@|^\?\w+@T@@|@S@@|^\?\?_?[0-9A-Z][TS]@@|DAT_|FUN_|_vtbl|Unproven|@Native@@|ForwardTarget_|g_obj_|_Retail@@|Methods@@|\bv\d\d@|Virtual\d+@|LAB_|thunk_)")
 def rd(p): return open(p, encoding='utf-8', errors='replace').read()
 def catalog():
     ps = open(R + '/rebuild/build_candidates.ps1', encoding='utf-8-sig').read(); ent = {}
@@ -150,6 +151,7 @@ elif stage == 'derive':
                 if (t, n) not in havedesc: v.append('NO_DESCRIPTIVE')
                 elif k == 'self' and '// Descriptive:' not in np_[a]['source_cpp']: v.append('NO_DESCRIPTIVE_MARK')
             if any(u[0] == a and u[1] == t for u in unproven): v.append('ANON_HASH_UNPROVEN')
+            if STANDIN_RE.search(n): v.append('NEW_IS_STANDIN')   # a placeholder spelling (the tracker's stand-in markers) is not a name
             if tself and ANON.sub('?A0x', tself) != ANON.sub('?A0x', n) and k == 'callee': v.append('SELF_DIFFERS')
             # the new symbol already bound at another address
             others = [x for x in tab if x != t and n in tab[x]]

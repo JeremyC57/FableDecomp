@@ -1,0 +1,8 @@
+address	unit	reason
+006250b0	rows/006224c0/respell/006250b0	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
+00630350	rows/006224c0/respell/00630350	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
+00d37530	respell/00d37530	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (48 BAD lines))
+00d45060	respell/00d45060	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (4 BAD lines))
+005bc988	rows/005a94bd/respell/005bc988	MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
+005bcae3	rows/005a94bd/respell/005bcae3	MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
+00cdbf70	respell/00cdbf70	PK: 2 gained copies not EQ and reachable

@@ -53,7 +53,7 @@ for rnd in range(5):
         elif int(d.get('gained_holds','0') or 0)>0: drop.setdefault(a,f"PK: {d.get('gained_holds')} gained copies not EQ and reachable")
     ren=[l.split('\t') for l in open(G+'/RENAMES.tsv').read().splitlines()[1:]]
     for x in ren:
-        for v in ('NO_DESCRIPTIVE','NO_DESCRIPTIVE_MARK','ANON_HASH_UNPROVEN','OLD_PDB_NEW_NOT'):
+        for v in ('NO_DESCRIPTIVE','NO_DESCRIPTIVE_MARK','ANON_HASH_UNPROVEN','OLD_PDB_NEW_NOT','NEW_IS_STANDIN'):
             if v in x[-1].split(';'): drop.setdefault(x[0],f'NAME: {v} at {x[1]}: {x[4][:160]}')
     for l in open(G+'/TRACKER_BAD.txt').read().splitlines():
         t=l.split(' ',2)[1]; hit=[x[0] for x in ren if x[1]==t] or ([t] if t in rows else [])
