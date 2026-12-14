@@ -1,0 +1,2 @@
+address	correct_symbol	evidence	wrong_spellings_seen
+00a10310	?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z	Ego_r + FableWin name sets (ghidra_out/egor_pdb_names.tsv, fablewin_pdb_names.tsv); the sibling WordWrap_FindNextLineW is spelt with _W in both and landed so (g50)	?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z (landed self 0x00A10310, descriptive line; table witness 0x00A10390 from g50)

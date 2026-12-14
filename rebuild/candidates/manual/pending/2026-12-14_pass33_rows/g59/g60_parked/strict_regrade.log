@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00cb38e0   RELOCATION_MATCH PASS   ImeUi_RenderUI
+00cb48a0   WARN RELOC_NAME: ?ComposeCandidateLine@@YIXPAGHPBG@Z -> 00cb2590 labelled 'ImeUI_FormatCompStringDisplay'
+00cb48a0   RELOCATION_MATCH PASS   ImeUi_ProcessMessage
+00cb21a0   MATCH            PASS   _strtoul
+00cb37a0   RELOCATION_MATCH PASS   CheckInputLocale
+
+WINS: 4
+  00cb38e0 RELOCATION_MATCH _global::?ImeUi_RenderUI@@YIX_N0@Z
+  00cb48a0 RELOCATION_MATCH _global::?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z
+  00cb21a0 MATCH _global::?_strtoul@@YAKPBDPAPADH@Z
+  00cb37a0 RELOCATION_MATCH _global::?CheckInputLocale@@YIXXZ
