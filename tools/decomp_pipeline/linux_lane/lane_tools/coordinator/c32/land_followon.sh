@@ -7,8 +7,8 @@ set -u -o pipefail
 DAY=${DAY:-$(date -u +%F)}; KD=${KIT_DIR:-rebuild/candidates/manual/pending/2026-12-14_naming_followon}; T=${TAG:-nfo}   # KIT_DIR / TAG: another hand-back root (e.g. pending/2026-12-14_pass33_rows, tag p33)
 N=$KD/$G; B=rebuild/candidates/manual/batches/${DAY}_landing_${T}_$G; L=$S/land_${T}_$G
 TOUCH="rebuild/src rebuild/tests rebuild/include rebuild/oracles rebuild/manifest rebuild/build_candidates.ps1 rebuild/candidates/manual/naming/status ghidra_out"
-# booking files a row kit edits (UNMATCHED lists, the pass 32 RESERVED notes): restored on a stop, and not counted as another agent's files
-BOOK="rebuild/candidates/manual/UNMATCHED_ROWS.tsv rebuild/candidates/manual/UNMATCHED_NOW.tsv rebuild/candidates/manual/pending/2026-12-10_codex_pass32/RESERVED.tsv"
+# booking files a row kit edits (UNMATCHED lists, the pass 32 RESERVED notes, the hand-back root's GAPS_HELD.tsv): restored on a stop, and not counted as another agent's files
+BOOK="rebuild/candidates/manual/UNMATCHED_ROWS.tsv rebuild/candidates/manual/UNMATCHED_NOW.tsv rebuild/candidates/manual/pending/2026-12-10_codex_pass32/RESERVED.tsv $KD/GAPS_HELD.tsv"
 waitlock() { for i in $(seq 1 60); do [ -e .git/index.lock ] || return 0; sleep 2; done; return 1; }
 stop() { echo "CHAIN_STOP $*"; waitlock; git reset -q -- $B ghidra_out 2>/dev/null; git checkout -q -- $TOUCH $BOOK rebuild/COVERAGE.json rebuild/COVERAGE.md README.md 2>/dev/null
   git clean -fdq rebuild/src rebuild/tests ghidra_out $B 2>/dev/null; [ -z "$(git status --porcelain -- $TOUCH $B)" ] || echo "RESTORE_INCOMPLETE: check git status"; exit 1; }
