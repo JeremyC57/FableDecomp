@@ -3935,7 +3935,6 @@ __TI1?AUCFibreException@@	013692f8	00a44740
 ??_7CInputManagerDX@@6B@	0129d620	00a5ffd0
 ?Destroy_009f6750@@YIXPAUCJoystickPointer@@0ABUSAllocatorTag@@@Z	009f6750	00a5ffd0
 ?Move_00a5fda0@@YIPAUCJoystickPointer@@PAU1@00ABUSMoveTag@@_N@Z	00a5fda0	00a5ffd0
-??0CTransform2D@@QAE@XZ	009e9ab0	00a60860
 ?Open@CChecksumCacheFile@@QAEXABVCWideString@@@Z	00a60d40	00a61150
 ?Erase@CRetailTree_erase00a60a00@@QAEXPAUnode@1@@Z	00a60a00	00a61460
 ??_7CShaderBankStateBlock@@6B@	0129d630	00a62020
@@ -41880,7 +41879,6 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?GetActionName@@YI_NABVCActionInputControl@@AAVCWideString@@_N@Z	00446720	0049124e
 ?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ	00437ce0	00891fa0
 ?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ	00438570	0048f230
-??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABV__false_type@1@@Z	005152c0	00a826d0
 ?DiscardAsyncData@@YIXPAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	009d68a0	00bdc450
 ??$Find@PAJJ@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	0050e540	007fefe0
 ??$find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	0050e540	008285d0

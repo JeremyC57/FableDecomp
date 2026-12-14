@@ -1,0 +1,3 @@
+# leaf ??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointer@@QAE@XZ
+NEQ	NEQ	004c3250	c	pickany	30	87	n	n	??_GC3DMeshObject@@UAEPAXI@Z

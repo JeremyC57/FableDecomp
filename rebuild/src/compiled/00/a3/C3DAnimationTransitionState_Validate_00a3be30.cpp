@@ -1,4 +1,5 @@
 // C3DAnimationTransitionState::Validate() -- virtual: validates the start state then the end state (both through C3DAnimationStateBase vtable slot 5; the second call is a sibling jump)
+// Leaf: ?Validate@C3DAnimationTransitionState@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3BE30, length 20 bytes (the chunk's 64-byte span over-captures the int3 padding and the next function at 0x00A3BE50).
 // Callees: C3DAnimationStateBase::Validate (vtable slot 5, `call/jmp [vt+0x14]`).
 // Layout from engine/C3DAnimationTransitionState.h: StartState_Object +8, EndState_Object +0xc.

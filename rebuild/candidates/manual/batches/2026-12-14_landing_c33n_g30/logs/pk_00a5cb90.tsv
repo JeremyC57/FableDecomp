@@ -1,0 +1,7 @@
+# leaf ?AlignedTransformTransposedAssumeW@CMatrix4x4@@QBEXPBVC4DVector@@PAV2@KM@Z  source_a=yes  
+EQ	EQ	00987670	a,c	pickany	3	3	y	y	??0C4DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	156	-	n	n	?TransformTransposedAssumeW@CMatrix4x4@@QBEXABVC4DVector@@AAV2@M@Z
+EQ	EQ	00987700	a	pickany	3	3	y	y	??0CMatrix4x4@@QAE@XZ
+EQ	EQ	004038c0	a,b,c	pickany	48	48	y	y	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Member@?$MatrixTransform@VCMatrix4x4@@@?A0x4765731d@@SAP8CMatrix4x4@@BEXPBVC4DVector@@PAV4@KM@ZXZ

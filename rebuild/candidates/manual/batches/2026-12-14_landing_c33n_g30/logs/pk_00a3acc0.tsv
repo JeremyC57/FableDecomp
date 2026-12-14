@@ -1,0 +1,11 @@
+# leaf ??1CCompressorZlib@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	strong	34	-	n	n	?SetupStream@CCompressorZlib@@AAEXAAUz_stream_s@@PBXKPAXK@Z
+NOADDR	NOADDR	-	-	strong	28	-	n	n	?FinishCompressStream@CCompressorZlib@@QAEXXZ
+EQ	EQ	00a3abb0	b	strong	44	44	n	n	?FinishDecompressStream@CCompressorZlib@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@E@std@@QAEXPAEI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@E@std@@YAXPAE@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAE@std@@YAXPAE0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CACompressor@@UAE@XZ
+EQ	EQ	0052ae40	c	pickany	30	30	n	n	??_GCCompressorZlib@@UAEPAXI@Z

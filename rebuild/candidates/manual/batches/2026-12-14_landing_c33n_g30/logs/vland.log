@@ -1,0 +1,96 @@
+addr       parity           behav  name
+009e9760   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009e9760   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+009e9760   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009e9760   WARN SHARED_HEADER_AVAILABLE CMemoryFile (engine/CMemoryFile.h)
+009e9760   RELOCATION_MATCH PASS   Copy
+00a01b20   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+00a01b20   RELOCATION_MATCH PASS   ClearData
+00a127d0   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a127d0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a127d0   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshObject (engine/CPhysicsMeshObject.h)
+00a127d0   RELOCATION_MATCH PASS   ~CPhysicsMeshObject
+00a26730   RELOCATION_MATCH PASS   BeginLoading
+00a36e70   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+00a36e70   RELOCATION_MATCH PASS   C3DMeshObject
+00a394d0   RELOCATION_MATCH PASS   allocator<unsigned_long>>
+00a3acc0   WARN SHARED_HEADER_AVAILABLE CACompressor (engine/CACompressor.h)
+00a3acc0   WARN SHARED_HEADER_AVAILABLE CCompressorZlib (engine/CCompressorZlib.h)
+00a3acc0   RELOCATION_MATCH PASS   ~CCompressorZlib
+00a3be30   WARN SHARED_HEADER_AVAILABLE C3DAnimationTransitionState (engine/C3DAnimationTransitionState.h)
+00a3be30   MATCH            PASS   Validate
+00a5cb90   WARN RELOC_NAME: ??0CMatrix4x4@@QAE@XZ -> 00987700 labelled 'ReturnParam_Identity_00987700'
+00a5cb90   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00a5cb90   RELOCATION_MATCH PASS   AlignedTransformTransposedAssumeW
+00a60860   RELOCATION_MATCH PASS   CEntry>
+00a74a20   RELOCATION_MATCH PASS   __uninitialized_fill_n<class_CArray<class_C2DLineF>_*,_unsigned_int,_class_CArray<class_C2DLineF>>
+00a74ca0   RELOCATION_MATCH PASS   __uninitialized_copy<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>_*>
+00a74f70   RELOCATION_MATCH PASS   _M_clear
+00a78680   WARN SHARED_HEADER_AVAILABLE CNavRegion (engine/CNavRegion.h)
+00a78680   RELOCATION_MATCH PASS   CNavRegion
+00a826d0   RELOCATION_MATCH PASS   allocator<class_C2DLineF>>>
+00a84270   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a84270   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a84270   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@IABV10@ABU__false_type@0@@Z -> 00a826d0 labelled 'std::__uninitialized_fill_n<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*,_unsigned_int,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>'
+00a84270   WARN RELOC_NAME: ??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z -> 00a827d0 labelled 'std::__destroy_aux<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*>'
+00a84270   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@IAEXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z (catalog std::vector<std::list<C2DLineF, std::allocator<C2DLineF>>, std::allocator<std::list<C2DLineF, std::allocator<C2DLineF>>>>::_M_insert_overflow; names another function)
+00a84270   RELOCATION_MATCH PASS   _M_insert_overflow
+00a85560   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a85560   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a85560   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a85560   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a85560   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a85560   RELOCATION_MATCH PASS   CNavigationLayer>
+00a85b90   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a85b90   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a85b90   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a85b90   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a85b90   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a85b90   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABU__false_type@0@@Z -> 00a85420 labelled 'std::__uninitialized_copy<class_CNavQuadTree::CNavigationLayer_*,_class_CNavQuadTree::CNavigationLayer_*>'
+00a85b90   RELOCATION_MATCH PASS   _M_insert_overflow
+00a85cc0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a85cc0   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a85cc0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a85cc0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a85cc0   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a85cc0   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABU__false_type@0@@Z -> 00a85420 labelled 'std::__uninitialized_copy<class_CNavQuadTree::CNavigationLayer_*,_class_CNavQuadTree::CNavigationLayer_*>'
+00a85cc0   RELOCATION_MATCH PASS   _M_fill_insert
+00a86e20   WARN SHARED_HEADER_AVAILABLE CPhysicsFacesSegmentLeaf (engine/CPhysicsFacesSegmentLeaf.h)
+00a86e20   RELOCATION_MATCH PASS   GetPossibleCollisionSet
+00c27550   RELOCATION_MATCH PASS   SetPosition
+00c27890   WARN SHARED_HEADER_AVAILABLE CCodaPlayback (libpk/CCodaPlayback.h)
+00c27890   RELOCATION_MATCH PASS   GetPlayProgress
+00c27af0   WARN SHARED_HEADER_AVAILABLE CCodaPlayback (libpk/CCodaPlayback.h)
+00c27af0   RELOCATION_MATCH PASS   CCodaPlayback
+012133d2   RELOCATION_MATCH PASS   Unwind@012133d2
+01213429   RELOCATION_MATCH PASS   Unwind@01213429
+
+WINS: 25
+  009e9760 RELOCATION_MATCH CMemoryFile::?Copy@CMemoryFile@@AAEXABV1@@Z
+  00a01b20 RELOCATION_MATCH CBaseIntelligentPointer::?ClearData@CBaseIntelligentPointer@@ABEXXZ
+  00a127d0 RELOCATION_MATCH CPhysicsMeshObject::??1CPhysicsMeshObject@@UAE@XZ
+  00a26730 RELOCATION_MATCH C3DAnimationInfo::?BeginLoading@C3DAnimationInfo@@QBEX_N@Z
+  00a36e70 RELOCATION_MATCH C3DMeshObject::??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z
+  00a394d0 RELOCATION_MATCH std::_Rb_tree<unsigned_long,_unsigned_long,_struct_std::_Identity<unsigned_long>,_struct_std::less<unsigned_long>,_class_std::allocator<unsigned_long>>::??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@K@1@@Z
+  00a3acc0 RELOCATION_MATCH CCompressorZlib::??1CCompressorZlib@@UAE@XZ
+  00a3be30 MATCH C3DAnimationTransitionState::?Validate@C3DAnimationTransitionState@@UAEXXZ
+  00a5cb90 RELOCATION_MATCH CMatrix4x4::?AlignedTransformTransposedAssumeW@CMatrix4x4@@QBEXPBVC4DVector@@PAV2@KM@Z
+  00a60860 RELOCATION_MATCH std::??$__default_constructed@UCEntry@CChecksumCacheFile@@@std@@YI?AUCEntry@CChecksumCacheFile@@PAU12@@Z
+  00a74a20 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAV?$CArray@VC2DLineF@@@@IV1@@std@@YIPAV?$CArray@VC2DLineF@@@@PAV1@IABV1@ABU__false_type@0@@Z
+  00a74ca0 RELOCATION_MATCH std::??$__uninitialized_copy@PAV?$CArray@VC2DLineF@@@@PAV1@@std@@YIPAV?$CArray@VC2DLineF@@@@PAV1@00ABU__false_type@0@@Z
+  00a74f70 RELOCATION_MATCH std::vector<class_CArray<class_C2DLineF>,_class_std::allocator<class_CArray<class_C2DLineF>>>::?_M_clear@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@IAEXXZ
+  00a78680 RELOCATION_MATCH CNavRegion::??0CNavRegion@@QAE@JJ@Z
+  00a826d0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@IABV10@ABU__false_type@0@@Z
+  00a84270 RELOCATION_MATCH std::vector<std::list<C2DLineF>>::?_M_insert_overflow@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@IAEXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z
+  00a85560 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCNavigationLayer@CNavQuadTree@@IV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@IABV12@ABU__false_type@0@@Z
+  00a85b90 RELOCATION_MATCH std::vector<CNavQuadTree::CNavigationLayer>::?_M_insert_overflow@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@IAEXPAVCNavigationLayer@CNavQuadTree@@ABV34@ABU__false_type@2@I_N@Z
+  00a85cc0 RELOCATION_MATCH std::vector<CNavQuadTree::CNavigationLayer>::?_M_fill_insert@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXPAVCNavigationLayer@CNavQuadTree@@IABV34@@Z
+  00a86e20 RELOCATION_MATCH CPhysicsFacesSegmentLeaf::?GetPossibleCollisionSet@CPhysicsFacesSegmentLeaf@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  00c27550 RELOCATION_MATCH CCodaPlayback::?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z
+  00c27890 RELOCATION_MATCH CCodaPlayback::?GetPlayProgress@CCodaPlayback@@UAEXPAUCPanel@@PAUSPlayProgress@@@Z
+  00c27af0 RELOCATION_MATCH CCodaPlayback::??0CCodaPlayback@@QAE@XZ
+  012133d2 RELOCATION_MATCH _global::Unwind@012133d2
+  01213429 RELOCATION_MATCH _global::Unwind@01213429

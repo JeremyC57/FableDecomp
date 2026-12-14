@@ -9,26 +9,17 @@
 // null-checked), then the element array itself is freed. `last` is cached in a named local
 // because the loop body calls. The manifest label (`Vector_DeleteAllElements_Impl`) is
 // propagated; the classes are named by shape. One of 13 bodies.
-extern "C" void __cdecl free(void* block);
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a74f70 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?_M_clear@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@IAEXXZ
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_UNINIT_OUTOFLINE
+#include "engine/C2DLineF.h"
+#include "engine/CArray.h"
 
-struct SBufferEntry12 {
-    void* m_pBuffer;                       // +0
-    unsigned char _rest[0x8];
-    ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
-};
-
-struct CRetailVector_SBufferEntry12 {
-    SBufferEntry12* first;
-    SBufferEntry12* last;
-    SBufferEntry12* end;
-    ~CRetailVector_SBufferEntry12();
-};
-
-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
-{
-    SBufferEntry12* l = last;
-    for (SBufferEntry12* p = first; p != l; ++p)
-        p->~SBufferEntry12();
-    if (first)
-        free(first);
-}
+typedef CArray<C2DLineF> Lines;
+template void std::vector<Lines>::_M_clear();

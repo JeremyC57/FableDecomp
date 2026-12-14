@@ -36744,7 +36744,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a39380	uninitialized_fill_n<std::pair<unsigned long,long>*,unsigned int,std::pair<unsigned long,long> >	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00a39440	_Rb_tree_base	std::_Rb_tree_base<node0x14_00a39440>	unknown	undefined	0		0	yes	review-low									
 00a39460	copy<std::pair<unsigned long, long> const *, std::pair<unsigned long, long> *>	std	__fastcall	pair<float,EConversationAttitude> *	3	pair<float,enum_EConversationAttitude> *,pair<float,enum_EConversationAttitude> *,pair<float,enum_EConversationAttitude> *	1	yes	accepted									
-00a394d0	_Rb_tree	std::_Rb_tree<CUnprovenKey_00a394d0,CUnprovenValue_00a394d0,CUnprovenKeyOfValue_00a394d0,std::less<CUnprovenKey_00a394d0>,std::allocator<CUnprovenValue_00a394d0> >	unknown	undefined	0		0	yes	accepted									
+00a394d0	_Rb_tree<unsigned_long,_unsigned_long,_struct_std::_Identity<unsigned_long>,_struct_std::less<unsigned_long>,_class_std::allocator<unsigned_long>>	std::_Rb_tree<unsigned_long,_unsigned_long,_struct_std::_Identity<unsigned_long>,_struct_std::less<unsigned_long>,_class_std::allocator<unsigned_long>>	unknown	undefined	0		0	yes	accepted									
 00a39510	CUnprovenContainer_00a39510	CUnprovenContainer_00a39510	unknown	undefined	0		0	yes	accepted									
 00a39550	erase	CRetailVector_pod8	unknown	undefined	0		0	yes	accepted									
 00a39590	reserve	std::vector<std::pair<unsigned long, long>, std::allocator<std::pair<unsigned long, long>>>	unknown	undefined	0		0	yes	accepted									
@@ -37526,7 +37526,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a606c0	__default_constructed_aux<struct_CChecksumCacheFile::CEntry>	std	__thiscall	bool	2	CEngineInternalPrimitive2DStaticMesh *,CMatrix3x4 *	1	yes	accepted									
 00a606f0	`scalar deleting destructor'	CWideString	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0.cpp
 00a60780	operator++	std::_Rb_tree_iterator<std::pair<CWideString const, CChecksumCacheFile::CEntry>, std::_Nonconst_traits<std::pair<CWideString const, CChecksumCacheFile::CEntry>>>	unknown	undefined	0		0	yes	accepted									
-00a60860	GetObjectTransform	CEngineInternalPrimitive2DStaticMesh	__thiscall	bool	2	CEngineInternalPrimitive2DStaticMesh *,CMatrix3x4 *	1	yes	accepted									
+00a60860	__default_constructed<struct_CChecksumCacheFile::CEntry>	std	__thiscall	bool	2	CEngineInternalPrimitive2DStaticMesh *,CMatrix3x4 *	1	yes	accepted									
 00a60890	operator--	std::_Rb_tree_iterator<std::pair<CWideString const, CChecksumCacheFile::CEntry>, std::_Nonconst_traits<std::pair<CWideString const, CChecksumCacheFile::CEntry>>>	unknown	undefined	0		0	yes	accepted									
 00a608f0	_M_find	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 00a60950	Construct_PairWideStringChecksumEntry_00a60950	_global	__fastcall	void	3	allocator<std::pair<CWideString_const_,CChecksumCacheFile::CEntry>_> *,pair<CWideString_const_,CChecksumCacheFile::CEntry> *,pair<class_CWideString_const_,struct_CChecksumCacheFile::CEntry> *	1	yes	accepted									
@@ -38010,15 +38010,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a74840	copy	std	unknown	undefined	0		0	yes	accepted									
 00a748e0	erase	std::vector<C2DLineF, std::allocator<C2DLineF>>	unknown	undefined	0		0	yes	accepted									
 00a74940	reserve	std::vector	unknown	undefined	0		0	yes	accepted									
-00a74a20	__uninitialized_fill_n	std	unknown	undefined	0		0	yes	accepted									
+00a74a20	__uninitialized_fill_n<class_CArray<class_C2DLineF>_*,_unsigned_int,_class_CArray<class_C2DLineF>>	std	unknown	undefined	0		0	yes	accepted									
 00a74ac0	_M_range_insert<C2DLineF *>	std::vector<C2DLineF, std::allocator<C2DLineF>>	unknown	undefined	0		0	yes	accepted									
 00a74c60	DeallocateMemory	CArray<SElement16>	__thiscall	void	1	CArray<CArray<C2DCoordI>_> *	1	yes	accepted									
-00a74ca0	__uninitialized_copy	std	unknown	undefined	0		0	yes	accepted									
+00a74ca0	__uninitialized_copy<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>_*>	std	unknown	undefined	0		0	yes	accepted									
 00a74d90	__copy_backward<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>_*,_int>	std	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a74e20	fill<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>>	std	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
 00a74e50	__copy<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>_*,_int>	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a74ea0	DeallocateUnusedMemory	CArray<C2DLineF>	unknown	undefined	0		0	yes	accepted									
-00a74f70	~CRetailVector_SBufferEntry12	CRetailVector_SBufferEntry12	unknown	undefined	0		0	yes	accepted									
+00a74f70	_M_clear	std::vector<class_CArray<class_C2DLineF>,_class_std::allocator<class_CArray<class_C2DLineF>>>	unknown	undefined	0		0	yes	accepted									
 00a74fb0	erase	std::vector	unknown	undefined	0		0	yes	accepted									
 00a75010	_M_insert_overflow	std::vector<CArray<C2DLineF>, std::allocator<CArray<C2DLineF>>>	unknown	undefined	0		0	yes	accepted									
 00a750e0	_M_fill_insert	std::vector<CArray<C2DLineF>, std::allocator<CArray<C2DLineF>>>	unknown	undefined	0		0	yes	accepted									
@@ -38299,7 +38299,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a825d0	pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	unknown	undefined	0		0	yes	accepted									
 00a82620	fill<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	std	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
 00a82650	Copy_SListHandle04_00517720_00a82650	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00a826d0	__uninitialized_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
+00a826d0	__uninitialized_fill_n<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*,_unsigned_int,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00a82730	__uninitialized_copy<std::list<C2DLineF, std::allocator<C2DLineF>> const *, std::list<C2DLineF, std::allocator<C2DLineF>> *>	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a827d0	__destroy_aux<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*>	std	unknown	undefined	0		0	yes	accepted									
 00a82820	__insertion_sort	std	__fastcall	void	4	pair<long,long> *,pair<long,long> *,CKeyPairCompareLess<long,long>,pair<long,long> *	1	yes	accepted									

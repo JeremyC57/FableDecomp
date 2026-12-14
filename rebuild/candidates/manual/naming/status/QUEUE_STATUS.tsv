@@ -350,7 +350,7 @@ line	tag	address	correct_symbol	status	other_spellings
 352	529	00a87090	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z	partial	??0?$CArray@G@@QAE@ABV0@@Z || ??0CElement12_00a87090@@QAE@ABU0@@Z
 353	529	0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	partial	??4SymbolString@@QAEAAU0@ABU0@@Z
 354	529	00517720	??4?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z	closed	
-355	529	005152c0	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z	partial	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABV__false_type@1@@Z || ?_M_insert_dispatch@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_ite
+355	529	005152c0	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z	partial	?_M_insert_dispatch@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@@2@U?$_List_const_iterator@VC2DLineF@@@2@1ABU__false_type@2@@Z
 356	529	00af0380	??0CParticleEmitter@NParticleEngine@@QAE@XZ	partial	??0CParticleEmitter@@QAE@XZ
 357	529	00ae91d0	?DeleteData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@SIXPAX@Z	closed	
 358	529	00aea880	??$sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	closed	
@@ -1110,7 +1110,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1121	583	0099f830	?GFIntToCharString@@YI?AVCCharString@@J@Z	closed	
 1122	583	004292c0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	closed	
 1123	583	004cf810	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	partial	?Erase@?$CRbTree@K@QuadricOptimiserInternals@@QAEXPAU?$CRbTreeNode@K@2@@Z || ?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z || ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z || ?_M_erase@CStringSet@@QAEXPAU_Rb_tree_node_base@@@Z
-1124	583	00a394d0	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@K@1@@Z	open	??0?$_Rb_tree@UCUnprovenKey_00a394d0@@UCUnprovenValue_00a394d0@@UCUnprovenKeyOfValue_00a394d0@@U?$less@UCUnprovenKey_00a394d0@@@std@@V?$allocator@UCUnprovenValue_00a394d0@@@5@@std@@QAE@ABU?$less@UCUnprovenKey_00a394d0@@@1@ABV?$allocator@UCUnprovenValue_00a394d0@@@1@@Z
+1124	583	00a394d0	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@K@1@@Z	closed	
 1125	583	004cff70	?clear@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEXXZ	closed	
 1126	583	004cffb0	??1?$_Rb_tree_base@KV?$allocator@K@std@@@std@@QAE@XZ	closed	
 1127	583	004d0740	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	no_binding	
@@ -2818,7 +2818,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3211	cg10	009c4120	?PostFileReadCompletion@CFileInstaller@@IAEXPAVCActiveRead@1@@Z	closed	
 3212	cg10	009c7b70	?ConstructString@NGameText@@YI_NAAVCWideString@@J@Z	closed	
 3213	cg10	009c8990	?GetAllTextEntriesForNarrator@CDataBank@NGameText@@QBEXABVCCharString@@AAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@K@Z	partial	?GetAllTextEntriesForNarrator@CTextDataBank@@QAEXABVCCharString@@AAUCStringSet@@J@Z
-3214	cg10	009e9ab0	??0CDateAndTime@@QAE@XZ	partial	??0CTransform2D@@QAE@XZ
+3214	cg10	009e9ab0	??0CDateAndTime@@QAE@XZ	closed	
 3215	cg10	009fbf90	?ListInsert@CResource@@AAEXPAV1@0@Z	closed	
 3216	cg10	009fbfb0	?ListRemove@CResource@@AAEXXZ	closed	
 3217	cg10	009fde80	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	closed	
@@ -4914,7 +4914,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6675	land0811g	00553e60	??ACBoneMap...	open	??A?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAEAAKABK@Z
 6677	land0811h	00a825d0	??0CElement16_00a825d0@@QAE@ABU0@@Z	open	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABU01@@Z
 6678	land0811h	00a84c20	?InsertGrow@CRetailVector_CElement16_00a825d0@@QAEXPAUCElement16_00a825d0@@ABU2@ABUSScalarTag@@K_N@Z	open	?_M_insert_overflow@?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@IAEXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@ABU32@ABU__false_type@2@I_N@Z
-6679	land0811h	005152c0	?_M_insert_dispatch@list@@QAEXU_List_iterator@@U_List_const_iterator@@1ABU__false_type@@@Z	open	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z || ??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@
+6679	land0811h	005152c0	?_M_insert_dispatch@list@@QAEXU_List_iterator@@U_List_const_iterator@@1ABU__false_type@@@Z	open	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z || ?_M_insert_dispatch@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_ite
 6680	land0811h	005127a0	??1CMember_005127a0@@QAE@XZ	partial	??1?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
 6682	land0811h	0042b646	?Set@CMember@@QAEXABJ@Z	open	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
 6683	land0811h	00486024	?push_back@?$CRetailVector@PAVCComponent@NUISystem@@@@QAEXABQAVCComponent@NUISystem@@@Z	open	?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z || ?push_back@CComponentVector@NUISystem@@QAEXABQAVCComponent@2@@Z

@@ -141044,7 +141044,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a394d0'
-        Module = 'std::_Rb_tree<CUnprovenKey_00a394d0,CUnprovenValue_00a394d0,CUnprovenKeyOfValue_00a394d0,std::less<CUnprovenKey_00a394d0>,std::allocator<CUnprovenValue_00a394d0> >'
+        Module = 'std::_Rb_tree<unsigned_long,_unsigned_long,_struct_std::_Identity<unsigned_long>,_struct_std::less<unsigned_long>,_class_std::allocator<unsigned_long>>'
         Source = '00/a3/stdRbtreeCUnprovenKey00a394d0CUnprovenValue00a394d0CUnprovenKeyOfValue00a394d0st_Rbtree_00a394d0.cpp'
         TestSource = '00/a3/stdRbtreeCUnprovenKey00a394d0CUnprovenValue00a394d0CUnprovenKeyOfValue00a394d0st_Rbtree_00a394d0_test.cpp'
         PassPattern = '00a394d0_TEST PASS'
@@ -171601,10 +171601,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a74f70'
-        Module = 'CRetailVector_SBufferEntry12'
+        Module = 'std::vector<class_CArray<class_C2DLineF>,_class_std::allocator<class_CArray<class_C2DLineF>>>'
         Source = '00/a7/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00a74f70.cpp'
         TestSource = '00/a7/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00a74f70_test.cpp'
         PassPattern = '00a74f70_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00af78d0'
@@ -199714,10 +199715,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a60860'
-        Module = 'CEngineInternalPrimitive2DStaticMesh'
+        Module = 'std'
         Source = '00/a6/CEngineInternalPrimitive2DStaticMesh_GetObjectTransform_00a60860.cpp'
         TestSource = '00/a6/CEngineInternalPrimitive2DStaticMesh_GetObjectTransform_00a60860_test.cpp'
         PassPattern = '00a60860_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00ab9940'
@@ -302429,6 +302431,7 @@ $catalog = @(
         Source = '00/a7/STL_uninitializedfilln_00a74a20.cpp'
         TestSource = '00/a7/STL_uninitializedfilln_00a74a20_test.cpp'
         PassPattern = '00a74a20_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00a74ca0'
@@ -302436,6 +302439,7 @@ $catalog = @(
         Source = '00/a7/STL_uninitializedcopy_00a74ca0.cpp'
         TestSource = '00/a7/STL_uninitializedcopy_00a74ca0_test.cpp'
         PassPattern = '00a74ca0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00a74ea0'
@@ -302606,6 +302610,7 @@ $catalog = @(
         Source = '00/a8/STL_uninitializedfilln_00a826d0.cpp'
         TestSource = '00/a8/STL_uninitializedfilln_00a826d0_test.cpp'
         PassPattern = '00a826d0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00a827d0'
@@ -397481,7 +397486,7 @@ $catalog = @(
         Module = 'CMatrix4x4'
         Source = '00/a5/CMatrix4x4_AlignedTransformTransposedAssumeW_00a5cb90.cpp'
         TestSource = '00/a5/CMatrix4x4_AlignedTransformTransposedAssumeW_00a5cb90_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Zi'
+        CompilerFlags = '/O2 /Oy /W3 /Z7'
         PassPattern = '00a5cb90_TEST PASS'
     }
     [pscustomobject]@{

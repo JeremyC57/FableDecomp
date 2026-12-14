@@ -1,5 +1,5 @@
 // CPhysicsMeshObject::~CPhysicsMeshObject() -- release the counted physics mesh at +4 (count at +4 of the mesh, destroyed through its virtual slot 1) and null it, then the out-of-line CBaseClass destructor (tail jump)
-// Leaf: ??1CPhysicsMeshObject
+// Leaf: ??1CPhysicsMeshObject@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A127D0, length 41 bytes.
 // Vtables: CPhysicsMeshObject 0x0125D084 (rtti-vtables.tsv); the base destructor @ 0x0099A2E0 only
 // stores the CBaseClass vtable 0x01231710 (its constructor 0x0099A2D0 is the base of the landed
