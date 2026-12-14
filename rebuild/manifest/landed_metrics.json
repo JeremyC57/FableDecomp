@@ -17,8 +17,8 @@
   "vendor_library": 9,
   "vendor_source": 606,
   "missing_source": 0,
-  "matched_bytes": 10068333,
-  "matched_bytes_genuine": 10068272,
+  "matched_bytes": 10068336,
+  "matched_bytes_genuine": 10068275,
   "baked_string": 0,
   "landed_baked_string_known": 0,
   "landed_baked_string_original": 0,
@@ -33,7 +33,7 @@
       "known": 53163,
       "landed": 53137,
       "landed_genuine": 53137,
-      "matched_bytes_genuine": 9404808,
+      "matched_bytes_genuine": 9404811,
       "unlanded_bytes_estimate": 61393
     },
     "lionhead_library": {

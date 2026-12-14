@@ -4488,7 +4488,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7Movable@Native@@6B@	0129b860	00be6090
 ??_7Patch@Native@@6B@	012a803c	00be6090
 ?g_asyncRoot@@3PAUAsyncRoot@@A	01436ea8	00beaa30
-?DAT_01436ea8@@3PAEA	01436ea8	00bdc510
 ?FreeVirtual@CEngineLandscapeMemoryManager@@QAEXPAX@Z	00bd9b90	00beb4d0
 ??_7CEnginePrimitiveManagerMeshBase@@6B@	012a815c	00bebc30
 ??4CRetailTree_erase004aba70@@QAEAAU0@ABU0@@Z	006b9e00	00bebe90
@@ -42127,3 +42126,8 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z	00860130	0094ab00
 ?GenerateLineListFromBaseline@CPhysicsMesh@@ABEXMAAV?$CArray@VC2DLineF@@@@AAV?$CArray@J@@@Z	00a73e50	00a74180
 ?LowerBound@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QAEPAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@ABVCCharString@@@Z	00a747b0	00a74180
+??0CEngineLandscapePatch@@QAE@XZ	00bf3a10	00bdc510
+??_UCEngineLandscapePatch@@SIPAXIPAVCMovableResource@@@Z	00bf36c0	00bdc510
+?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z	00bf3700	00bdc510
+?LoadHeader@CEngineLandscapePatch@@QAEXAAVCMemoryDataInputStream@@@Z	00bf3a90	00bdc510
+?UpdateForeground@CEngineLandscapePatch@@QAE?AW4LS_LOADING_STATUS@@V?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z	00bf4220	00bdc510

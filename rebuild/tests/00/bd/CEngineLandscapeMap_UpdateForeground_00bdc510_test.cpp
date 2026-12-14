@@ -1,202 +1,204 @@
-#include <new>
+#define FABLE_TEST_LINK_SUBJECT
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-#include "candidates/landscape_map_update_foreground_compiled.h"
-
-fable_u8* DAT_01436ea0;
-fable_u8* DAT_01436ea8;
-fable_u8 DAT_013d2880;
-
-static CBankFileAsyncData g_asyncData;
-static CMapCountedReference* g_asyncReference;
-static bool g_asyncFinished;
-static fable_u8 g_asyncBytes[0x100];
-static unsigned long g_asyncSize;
-static int g_beginCalls, g_discardCalls, g_asyncReleases;
-static int g_ctorCalls, g_dtorCalls, g_initialiseCalls, g_loadHeaderCalls;
-static int g_patchUpdateCalls, g_streamCtorCalls, g_streamDtorCalls;
-static unsigned long g_lastOffset, g_lastReadSize;
-static void* g_lastStreamData;
-static unsigned long g_lastStreamSize;
-static int g_initialiseX[8], g_initialiseY[8];
-static LS_LOADING_STATUS g_patchStatuses[8];
-
-class TestReleaseTarget : public CMapCountedReleaseTarget
-{
+#include <new>
+#include "engine/CCountedPointer.h"
+#include "engine/EThreadedFilePriority.h"
+void* __cdecl operator new[](size_t) throw(std::bad_alloc);
+void __cdecl operator delete[](void*) throw();
+enum LS_LOADING_STATUS { READY=1, PENDING=2, FAILED=3 };
+class CEngineCamera { public: unsigned char pad[0x54]; float pos[3]; };
+class CEngineLandscapeRenderer { public: unsigned char pad[0x618]; float fadeEnd; };
+static CEngineCamera camera;
+static CEngineLandscapeRenderer renderer;
+namespace NEngineInternal { CEngineCamera* GPCamera=&camera; CEngineLandscapeRenderer* GPLandscapeRenderer=&renderer; }
+bool GEnableSIMD;
+long StaticMapLoadingPriority=3;
+static int errors, reads, discarded, releases, constructed, destroyed, loaded, updated, streamOpens, streamCloses;
+static int wantPatchStatus[8];
+static unsigned long wantSize;
+static bool finished;
+static unsigned char bytes[0x100];
+static void check(bool b) { if(!b) ++errors; }
+class CBankFileAsyncData;
+#ifdef FABLE_TEST_WITH_LANDSCAPE
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
+class CBankFileAsync {
 public:
-    void Release() { ++g_asyncReleases; }
+    unsigned char prefix[0x14c];
+    unsigned long lock[6];
+    void ProcessDisposalList() { ++discarded; }
 };
-
-static TestReleaseTarget g_releaseTarget;
-
-bool CBankFileAsyncData::IsFinished() { return g_asyncFinished; }
-void* CBankFileAsyncData::GetData() { return g_asyncBytes; }
-unsigned long CBankFileAsyncData::GetDataSize() { return g_asyncSize; }
-void CBankFileAsyncData::DiscardAsyncData() { ++g_discardCalls; }
-
-CMapCountedPointer<CBankFileAsyncData> CBankFileAsyncEntry::BeginReadDataAutoAlloc(
-    unsigned long offset,
-    unsigned long size)
-{
-    ++g_beginCalls;
-    g_lastOffset = offset;
-    g_lastReadSize = size;
-    g_asyncReference = static_cast<CMapCountedReference*>(operator new(sizeof(CMapCountedReference)));
-    g_asyncReference->Count = 0;
-    g_asyncReference->Release = static_cast<CMapCountedReleaseFunction>(&TestReleaseTarget::Release);
-    g_asyncReference->Owner = &g_releaseTarget;
-    return CMapCountedPointer<CBankFileAsyncData>(&g_asyncData, g_asyncReference);
+static CBankFileAsync fileBank;
+#endif
+class CBankFileAsyncData {
+public:
+    unsigned long prefix[4], length;
+#ifdef FABLE_TEST_WITH_LANDSCAPE
+    unsigned long storage[5];
+    CBankFileAsync* file;
+    unsigned long pad[6];
+    bool complete, locked, restart;
+    bool IsFinished() const;
+    bool Abort();
+#else
+    bool IsFinished() const { return finished; }
+#endif
+    void* GetData() { return bytes; }
+#ifdef FABLE_TEST_WITH_LANDSCAPE
+    static void __fastcall DiscardAsyncData(CCountedPointer<CBankFileAsyncData>&);
+#else
+    static void __fastcall DiscardAsyncData(CCountedPointer<CBankFileAsyncData>& v) { ++discarded; v.Reset(0); }
+#endif
+};
+static CBankFileAsyncData data;
+#ifdef FABLE_TEST_WITH_LANDSCAPE
+static int aborted;
+inline bool CBankFileAsyncData::Abort() { ++aborted; return false; }
+#endif
+static void __fastcall releaseData(void* p) { check(p==&data); ++releases; }
+class CBankFileAsyncEntry {
+public:
+    CCountedPointer<CBankFileAsyncData> BeginReadDataAutoAlloc(unsigned long off,unsigned long count,EThreadedFilePriority priority);
+};
+static CBankFileAsyncEntry bank;
+inline CCountedPointer<CBankFileAsyncData> CBankFileAsyncEntry::BeginReadDataAutoAlloc(unsigned long off,unsigned long count,EThreadedFilePriority priority) {
+    check(this==&bank && off==0x1234 && count==wantSize && priority==THREADED_FILE_PRIORITY_NORMAL); ++reads;
+    CCountedPointer<CBankFileAsyncData> value;
+    value.Data=&data;value.Info=new CCPPointerInfo(1,releaseData,&data);return value;
 }
-
-CMemoryDataInputStream::CMemoryDataInputStream(void* data, unsigned long size)
+class CMemoryDataInputStream {public: CMemoryDataInputStream(const void* s,unsigned long n) { check(s==bytes && n==sizeof bytes); ++streamOpens; } };
+class CDataStream {public: virtual ~CDataStream() { ++streamCloses; } };
+class CMovableResource {};
+class CEngineLandscapeMap;
+class CEngineLandscapePatch {
+public:
+    CEngineLandscapePatch();
+    virtual ~CEngineLandscapePatch();
+    CEngineLandscapeMap* map;
+    char pad[0x30];
+    unsigned short x,y;
+    char tail[12];
+    void Initialise(CEngineLandscapeMap*,long,long);
+    void LoadHeader(CMemoryDataInputStream&);
+    LS_LOADING_STATUS UpdateForeground(CCountedPointer<CBankFileAsyncEntry>);
+    static void* __fastcall operator new[](size_t bytes, CMovableResource* owner) { check(owner!=0);return ::operator new[](bytes); }
+    static void __fastcall operator delete(void* memory, CMovableResource* owner);
+    static void __fastcall operator delete[](void* memory, CMovableResource* owner);
+    static void __fastcall operator delete(void* memory) { operator delete(memory, 0); }
+    static void __fastcall operator delete[](void* memory) { operator delete[](memory, 0); }
+};
+struct Tree { unsigned char pad[0xa8]; float lower[3],upper[3]; };
+class CEngineLandscapeMap {
+public:
+    void* vtable;
+    Tree* tree;
+    CEngineLandscapePatch* patches;
+    long width,height;
+    void* engineMap;
+    CCountedPointer<CBankFileAsyncEntry> entry;
+    unsigned long pad20,pad24,pad28,fileOff,pad30,pad34;
+    CCountedPointer<CBankFileAsyncData> async;
+    unsigned char pad40[0x1c];
+    bool locked,dynamic;
+    LS_LOADING_STATUS UpdateForeground();
+};
+static CEngineLandscapeMap* state;
+static int scalarFrees, arrayFrees;
+inline void __fastcall CEngineLandscapePatch::operator delete(void* memory,CMovableResource* owner) { check(!owner); ++scalarFrees; ::operator delete(memory); }
+inline void __fastcall CEngineLandscapePatch::operator delete[](void* memory,CMovableResource* owner) { check(!owner); ++arrayFrees; ::operator delete[](memory); }
+inline CEngineLandscapePatch::CEngineLandscapePatch() { ++constructed; }
+#ifndef FABLE_TEST_WITH_LANDSCAPE
+inline void CEngineLandscapePatch::Initialise(CEngineLandscapeMap* owner, long left, long top)
 {
-    ++g_streamCtorCalls;
-    g_lastStreamData = data;
-    g_lastStreamSize = size;
+    check(owner == state && owner->locked && left >= 0 && top >= 0);
+    map = owner;
+    x = (unsigned short)left;
+    y = (unsigned short)top;
 }
-
-CMemoryDataInputStream::~CMemoryDataInputStream() { ++g_streamDtorCalls; }
-
-CEngineLandscapePatch::CEngineLandscapePatch() { ++g_ctorCalls; }
-CEngineLandscapePatch::~CEngineLandscapePatch() { ++g_dtorCalls; }
-
-void CEngineLandscapePatch::Initialise(CEngineLandscapeMap*, int x, int y)
+#endif
+inline CEngineLandscapePatch::~CEngineLandscapePatch() { ++destroyed; }
+inline void CEngineLandscapePatch::LoadHeader(CMemoryDataInputStream&) { check(state->locked && map==state && x==(loaded%state->width)*16 && y==(loaded/state->width)*16); ++loaded; }
+inline LS_LOADING_STATUS CEngineLandscapePatch::UpdateForeground(CCountedPointer<CBankFileAsyncEntry> entry) { check(state->locked && entry.Data==&bank);return (LS_LOADING_STATUS)wantPatchStatus[updated++]; }
+static void exerciseSpies()
 {
-    g_initialiseX[g_initialiseCalls] = x;
-    g_initialiseY[g_initialiseCalls] = y;
-    ++g_initialiseCalls;
+    CEngineLandscapeMap m;
+    state=&m;
+    m.locked=true;
+    m.width=1;
+    m.entry.Data=&bank;
+    CMemoryDataInputStream in(bytes,sizeof bytes);
+    CDataStream stream;
+    CEngineLandscapePatch patch;
+    patch.Initialise(&m,0,0);
+    patch.LoadHeader(in);
+    wantPatchStatus[0]=READY;
+    check(patch.UpdateForeground(m.entry)==READY);
+    check(data.GetData()==bytes);
+    void* block=CEngineLandscapePatch::operator new[](4,reinterpret_cast<CMovableResource*>(&m));
+    CEngineLandscapePatch::operator delete[](block);
+    arrayFrees=0;
+#ifdef FABLE_TEST_WITH_LANDSCAPE
+    fileBank.ProcessDisposalList();
+    check(!data.Abort()); aborted=0;
+    data.file=&fileBank;
+    data.complete=false;
+    check(!data.IsFinished());
+#else
+    check(!data.IsFinished());
+    CCountedPointer<CBankFileAsyncData> empty;
+    CBankFileAsyncData::DiscardAsyncData(empty);
+#endif
 }
-
-void CEngineLandscapePatch::LoadHeader(CMemoryDataInputStream&) { ++g_loadHeaderCalls; }
-
-LS_LOADING_STATUS CEngineLandscapePatch::UpdateForeground(
-    CMapCountedPointer<CBankFileAsyncEntry>)
-{
-    return g_patchStatuses[g_patchUpdateCalls++];
-}
-
-static CMapCountedReference* MakeBankReference()
-{
-    CMapCountedReference* reference =
-        static_cast<CMapCountedReference*>(operator new(sizeof(CMapCountedReference)));
-    reference->Count = 1;
-    reference->Release = static_cast<CMapCountedReleaseFunction>(&TestReleaseTarget::Release);
-    reference->Owner = &g_releaseTarget;
-    return reference;
-}
-
-static CEngineLandscapePatch* MakePatchArray(int count)
-{
-    int* allocation = static_cast<int*>(operator new(sizeof(int) + count * sizeof(CEngineLandscapePatch)));
-    *allocation = count;
-    CEngineLandscapePatch* patches = reinterpret_cast<CEngineLandscapePatch*>(allocation + 1);
-    for (int index = 0; index < count; ++index)
-        new (patches + index) CEngineLandscapePatch;
-    return patches;
-}
-
-static void ResetCounters()
-{
-    g_beginCalls = g_discardCalls = g_asyncReleases = 0;
-    g_ctorCalls = g_dtorCalls = g_initialiseCalls = g_loadHeaderCalls = 0;
-    g_patchUpdateCalls = g_streamCtorCalls = g_streamDtorCalls = 0;
-    g_lastOffset = g_lastReadSize = 0;
-    g_lastStreamData = 0;
-    g_lastStreamSize = 0;
-    g_asyncFinished = false;
-    g_asyncSize = sizeof(g_asyncBytes);
-    for (int index = 0; index < 8; ++index)
-    {
-        g_initialiseX[index] = g_initialiseY[index] = -1;
-        g_patchStatuses[index] = LS_LOADING_READY;
+static void __fastcall releaseBank(void* v) { check(v==&bank); }
+static void drive(bool simd,int w,int h) {
+    GEnableSIMD=simd; renderer.fadeEnd=10; camera.pos[0]=0; Tree tree; memset(&tree,0,sizeof tree);
+    for(int i=0;i<3;i++){tree.lower[i]=-1;tree.upper[i]=1;}
+    CEngineLandscapeMap m;state=&m;m.tree=&tree;m.patches=0;m.width=w;m.height=h;m.fileOff=0;m.locked=false;m.dynamic=false;
+    m.entry.Data=&bank;m.entry.Info=new CCPPointerInfo(1,releaseBank,&bank);data.length=sizeof bytes;
+    reads=discarded=releases=constructed=destroyed=loaded=updated=streamOpens=streamCloses=0;finished=false;wantSize=w*h*36;
+#ifdef FABLE_TEST_WITH_LANDSCAPE
+    data.complete=false; data.restart=true;
+#endif
+    for(int i=0;i<8;i++)wantPatchStatus[i]=READY;
+    check(m.UpdateForeground()==READY && !m.locked && !reads);
+    m.fileOff=0x1234;
+    check(m.UpdateForeground()==PENDING && !m.locked && reads==1 && m.async.Info->RefCount==1);
+    check(m.UpdateForeground()==PENDING && !m.locked && reads==1 && !constructed);
+#ifdef FABLE_TEST_WITH_LANDSCAPE
+    check(data.restart);
+    data.complete=true;
+#endif
+    finished=true;
+    check(m.UpdateForeground()==READY && !m.locked && constructed==w*h && loaded==w*h && updated==w*h);
+#ifdef FABLE_TEST_WITH_LANDSCAPE
+    check(!data.restart);
+#endif
+    check(streamOpens==1 && streamCloses==1 && releases==1 && m.entry.Info->RefCount==1);
+    if(w*h){
+        updated=0;wantPatchStatus[0]=PENDING;check(m.UpdateForeground()==PENDING && updated==w*h);
+        updated=0;wantPatchStatus[0]=FAILED;check(m.UpdateForeground()==FAILED && updated==1);
     }
+    camera.pos[0]=20;m.dynamic=true;updated=0;
+    check(m.UpdateForeground()==READY && !m.locked && !destroyed && m.patches && updated==w*h);
+    m.dynamic=false;check(m.UpdateForeground()==READY && !m.patches && destroyed==w*h);
+    m.async=m.entry->BeginReadDataAutoAlloc(m.fileOff,wantSize,THREADED_FILE_PRIORITY_NORMAL);
+    check(m.UpdateForeground()==READY && discarded==1 && releases==2 && !m.locked);
+    m.tree=0;check(m.UpdateForeground()==READY && !m.locked);
 }
-
-static void ResetMap(
-    CEngineLandscapeMap& map,
-    CBackgroundTreeBounds& bounds,
-    CBankFileAsyncEntry& bank)
-{
-    memset(&map, 0, sizeof(map));
-    memset(&bounds, 0, sizeof(bounds));
-    bounds.MinX = bounds.MinY = bounds.MinZ = -1.0f;
-    bounds.MaxX = bounds.MaxY = bounds.MaxZ = 1.0f;
-    map.BackgroundTree = &bounds;
-    map.PatchColumns = 2;
-    map.PatchRows = 1;
-    map.BankEntry = &bank;
-    map.BankEntryReference = MakeBankReference();
-    map.ForegroundBlockOffset = 0x1234;
-}
-
-int main()
-{
-    fable_u8 camera[0x60];
-    fable_u8 globals[0x620];
-    memset(camera, 0, sizeof(camera));
-    memset(globals, 0, sizeof(globals));
-    DAT_01436ea0 = camera;
-    DAT_01436ea8 = globals;
-    DAT_013d2880 = 0;
-    *reinterpret_cast<float*>(globals + 0x618) = 10.0f;
-
-    CEngineLandscapeMap map;
-    CBackgroundTreeBounds bounds;
-    CBankFileAsyncEntry bank;
-
-    ResetCounters();
-    ResetMap(map, bounds, bank);
-    map.BackgroundTree = 0;
-    if (map.UpdateForeground() != LS_LOADING_READY || map.UpdateForegroundActive) return 1;
-
-    ResetCounters();
-    ResetMap(map, bounds, bank);
-    if (map.UpdateForeground() != LS_LOADING_PENDING || map.UpdateForegroundActive) return 2;
-    if (g_beginCalls != 1 || g_lastOffset != 0x1234 || g_lastReadSize != 0x48) return 3;
-    if (map.ForegroundAsync.Pointer != &g_asyncData || g_asyncReference->Count != 1) return 4;
-    if (map.UpdateForeground() != LS_LOADING_PENDING || g_beginCalls != 1) return 5;
-
-    g_asyncFinished = true;
-    if (map.UpdateForeground() != LS_LOADING_READY || map.UpdateForegroundActive) return 6;
-    if (map.ForegroundPatches == 0 || map.ForegroundAsync.Pointer != 0) return 7;
-    if (g_ctorCalls != 2 || g_initialiseCalls != 2 || g_loadHeaderCalls != 2) return 8;
-    if (g_initialiseX[0] != 0 || g_initialiseY[0] != 0 ||
-        g_initialiseX[1] != 16 || g_initialiseY[1] != 0) return 9;
-    if (g_streamCtorCalls != 1 || g_streamDtorCalls != 1 ||
-        g_lastStreamData != g_asyncBytes || g_lastStreamSize != sizeof(g_asyncBytes)) return 10;
-    if (g_asyncReleases != 1 || g_patchUpdateCalls != 2 || map.BankEntryReference->Count != 1) return 11;
-
-    g_patchUpdateCalls = 0;
-    g_patchStatuses[0] = LS_LOADING_PENDING;
-    g_patchStatuses[1] = LS_LOADING_READY;
-    if (map.UpdateForeground() != LS_LOADING_PENDING || g_patchUpdateCalls != 2) return 12;
-    g_patchUpdateCalls = 0;
-    g_patchStatuses[0] = LS_LOADING_FAILED;
-    if (map.UpdateForeground() != LS_LOADING_FAILED || g_patchUpdateCalls != 1) return 13;
-
-    *reinterpret_cast<float*>(camera + 0x54) = 20.0f;
-    map.KeepForegroundLoaded = false;
-    if (map.UpdateForeground() != LS_LOADING_READY || map.ForegroundPatches != 0) return 14;
-    if (g_dtorCalls != 2 || map.UpdateForegroundActive) return 15;
-
-    ResetCounters();
-    ResetMap(map, bounds, bank);
-    map.ForegroundPatches = MakePatchArray(2);
-    map.KeepForegroundLoaded = true;
-    g_patchStatuses[0] = g_patchStatuses[1] = LS_LOADING_FAILED;
-    if (map.UpdateForeground() != LS_LOADING_READY || map.ForegroundPatches == 0) return 16;
-    if (g_patchUpdateCalls != 2 || g_dtorCalls != 0) return 17;
-    map.KeepForegroundLoaded = false;
-    if (map.UpdateForeground() != LS_LOADING_READY || map.ForegroundPatches != 0 || g_dtorCalls != 2) return 18;
-
-    ResetCounters();
-    ResetMap(map, bounds, bank);
-    CMapCountedPointer<CBankFileAsyncData> async = bank.BeginReadDataAutoAlloc(1, 2);
-    map.ForegroundAsync = async;
-    async.Clear();
-    if (map.UpdateForeground() != LS_LOADING_READY) return 19;
-    if (g_discardCalls != 1 || map.ForegroundAsync.Pointer != 0 || g_asyncReleases != 1) return 20;
-
-    printf("LANDSCAPE_MAP_UPDATE_FOREGROUND_TEST PASS\n");
-    return 0;
+int main() {
+#ifdef FABLE_TEST_WITH_LANDSCAPE
+    InitializeCriticalSection(fileBank.lock);
+#endif
+    exerciseSpies();
+    for(int k=0;k<2;k++)for(int w=0;w<=3;w++)for(int h=1;h<=2;h++)drive(k!=0,w,h);
+#ifdef FABLE_TEST_WITH_LANDSCAPE
+    check(!aborted);
+    DeleteCriticalSection(fileBank.lock);
+#endif
+    check(arrayFrees==12 && !scalarFrees);
+    if(errors){printf("00bdc510_TEST FAIL %d\n",errors);return 1;}
+    puts("LANDSCAPE_MAP_UPDATE_FOREGROUND_TEST PASS (16 scalar/SSE grids)"); return 0;
 }

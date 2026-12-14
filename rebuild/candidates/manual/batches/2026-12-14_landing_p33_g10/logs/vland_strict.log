@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00bdc510   WARN RELOC_NAME: ?StaticMapLoadingPriority@@3JA -> 0139a728 labelled 'g_HighLoadingPriority'
+00bdc510   WARN RELOC_NAME: ??_UCEngineLandscapePatch@@SIPAXIPAVCMovableResource@@@Z -> 00bf36c0 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+00bdc510   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00bdc510   RELOCATION_MATCH PASS   UpdateForeground
+
+WINS: 1
+  00bdc510 RELOCATION_MATCH CEngineLandscapeMap::?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ

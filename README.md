@@ -76,7 +76,7 @@ a worklist, not the intended end state.
 | Known retail functions | **58,673** |
 | Landed byte-matching C++ (genuine) | **58,639 · 99.94%** |
 | Known functions left | **34** |
-| Retail function bytes reproduced | **10,068,272 · 99.37%** |
+| Retail function bytes reproduced | **10,068,275 · 99.37%** |
 | Accepted analysis naming quality | **99.211%** |
 | Runnable milestone | **Boot movies + interactive frontend, Saved Games, and Options screens** |
 
@@ -101,7 +101,7 @@ parity, coverage, and naming reports:
 | Reconstruction | Landed rows (VC7.1 MATCH or RELOCATION_MATCH **and** behaviour-gated) | **58,606** |
 | Reconstruction | Landed byte-matching genuine C++, all 58,673 known functions | **58,639** (99.94%) |
 | Reconstruction | Landed byte-matching genuine C++, original catalog | 49,550 (99.96%) |
-| Reconstruction | Retail function bytes reproduced by genuine C++ | 10,068,272 (99.37%) |
+| Reconstruction | Retail function bytes reproduced by genuine C++ | 10,068,275 (99.37%) |
 | Reconstruction | — landed rows using retail inline asm (grade `retail_asm`, counted as genuine) | 355 |
 | Reconstruction | — landed rows that are toolchain/vendor library bytes (grade `toolchain_library`, counted as genuine) | 451 |
 | Reconstruction | — landed VC7.1 compiles of vendor CRT source (`// Library:` line, counted as genuine) | 8 |

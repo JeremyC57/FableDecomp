@@ -22072,7 +22072,7 @@ address	symbol	status	leaf_given
 00bdc3c0	?OnMapVisibilityChanged@CEngineLandscapeMap@@QAEX_N@Z	RELOCATION_MATCH	OnMapVisibilityChanged
 00bdc450	?Clear@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	Clear
 00bdc4f0	?M@S@@QAEXXZ	RELOCATION_MATCH	Clear
-00bdc510	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	DIFFER(1044v1131)	UpdateForeground
+00bdc510	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	RELOCATION_MATCH	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ
 00bdc980	?GetEdgeStrip@CEngineLandscapeMap@@QAEPAVCPatchTesselationEdgeStrip@@JJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	RELOCATION_MATCH	GetEdgeStrip
 00bdcbb0	?InvalidateEdge@CEngineLandscapeMap@@QAEXJJJJ@Z	RELOCATION_MATCH	InvalidateEdge
 00bdd0e0	?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z	RELOCATION_MATCH	?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z

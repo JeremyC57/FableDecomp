@@ -1,6 +1,6 @@
 # Full-decompilation coverage dashboard
 
-Generated: `2026-12-14T21:46:03+00:00`
+Generated: `2026-12-14T21:52:55+00:00`
 
 ## Landed reconstruction (live)
 
@@ -10,8 +10,8 @@ From `rebuild/oracles/auto-re-candidates.tsv` and `rebuild/build_candidates.ps1`
 |---|---:|---:|---:|---|
 | **All known functions landed, genuine C++** (headline) | 58,639 | 58,673 | 99.942% | The headline figure (owner 2026-12-09): every known function start, i.e. the original catalog plus the gap-scan, boundary and partition functions found later; interior rows count through their parent |
 | Original catalog functions landed, genuine C++ | 49,550 | 49,572 | 99.956% | Byte-matching C++ (no hand-written asm bake; `retail_asm` and `toolchain_library` rows included) for the original analysis catalog (a historical snapshot that misses functions found later; kept for comparison) |
-| Retail function bytes reproduced, genuine C++ | 10,068,272 | 10,131,875 | 99.372% | Landed row lengths over landed + unlanded (unlanded sized to the next function start, capped at 64 KB) |
-| Retail `.text` bytes reproduced, genuine C++ | 10,068,272 | 14,858,408 | 67.761% | Against the whole `.text` section (includes padding and inline data) |
+| Retail function bytes reproduced, genuine C++ | 10,068,275 | 10,131,878 | 99.372% | Landed row lengths over landed + unlanded (unlanded sized to the next function start, capped at 64 KB) |
+| Retail `.text` bytes reproduced, genuine C++ | 10,068,275 | 14,858,408 | 67.761% | Against the whole `.text` section (includes padding and inline data) |
 | Landed rows using retail inline asm (grade `retail_asm`) | 355 | 58,606 | — | Counted as genuine: the original used asm (docs/pipeline/ASM_RULES.md); retail itself ran the asm (owner rule 2026-10-24) |
 | Landed rows that are toolchain/vendor library bytes (grade `toolchain_library`) | 451 | 58,606 | — | Counted as genuine: the bytes are a VC7.1 library member's (msvcrt.lib CRT object or linker import thunk) and the build links that library (owner rule 2026-10-30; `docs/pipeline/LIBRARY_SIGNATURES.md`) |
 | Landed rows that are VC7.1 compiles of vendor CRT source (`// Library:` line) | 8 | 58,606 | — | Genuine compiles whose bytes equal the library object retail linked (crtexew, atonexit, initsect, fp8, ehvecdtr); vendor code, not Fable logic |
@@ -28,7 +28,7 @@ Every known function is placed by `docs/pipeline/LIBRARY_MAP.tsv` (its `category
 
 | Code origin | Landed genuine | Known functions | Coverage | Genuine bytes | Bytes coverage |
 |---|---:|---:|---:|---:|---:|
-| Fable game code | 53,137 | 53,163 | 99.951% | 9,404,808 | 99.351% |
+| Fable game code | 53,137 | 53,163 | 99.951% | 9,404,811 | 99.351% |
 | Lionhead in-house libraries | 4,242 | 4,249 | 99.835% | 472,953 | 99.582% |
 | Third-party vendor code | 817 | 818 | 99.878% | 184,137 | 99.878% |
 | VC7.1 toolchain (CRT, import thunks) | 443 | 443 | 100.000% | 6,374 | 100.000% |
