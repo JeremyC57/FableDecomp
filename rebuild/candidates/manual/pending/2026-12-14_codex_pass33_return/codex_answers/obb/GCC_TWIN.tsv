@@ -1,0 +1,4 @@
+subject	step	status	detail
+engine/C3DBoundingBoxOBBSSE.h	gxx-hdr	OK	
+test_C3DBoundingBoxOBBSSE.cpp	gxx-portable	PASS	test_C3DBoundingBoxOBBSSE portable PASS (4096 vectors, 0 errors)
+test_C3DBoundingBoxOBBSSE.cpp	gxx-m32-compile	OK	

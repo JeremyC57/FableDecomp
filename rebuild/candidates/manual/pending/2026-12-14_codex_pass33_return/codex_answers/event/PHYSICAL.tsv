@@ -1,0 +1,13 @@
+link	target	name	bytes	fields	selection	owner	pc	rebound_sha256
+whole0	00c20c10	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	60	2	1	00c20c10.obj	0x401a20	bd9c695351d3b4368e762781e059618b8dec75d55cc8fd445277abcd908370b5
+whole0	00c20fd0	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	5	1	1	00c20fd0.obj	0x401c60	52db92b0d66a3064cd038a8e8a7d3796861fed5b7a3dcb5308c0425f77712290
+whole0	00c20ff0	?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	13	1	1	00c20ff0.obj	0x401c80	957a6ef900c41bf8a9e76e9333413c93a1687af2b4ef732bceb9316289b99fb7
+whole0	00c21000	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	13	1	1	00c21000.obj	0x401c90	8e2c5f165c5bd02603eef3acd6de340f4be9fd551ac1b390c6bc4185ac8ba1b2
+whole0	00c21380	?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z	36	1	1	00c21380.obj	0x401f50	8d0237adcb87f5ce28d6e8a803bb5c066a256bbf9aa48ddd2c2fde12d3708927
+whole0	00c20fe0	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	5	1	1	00c20fe0.obj	0x401c70	68fa71166526603c98a89bb64abe64b8fb46002c8684b5582b20305c4781e083
+whole1	00c20c10	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	60	2	1	00c20c10.obj	0x402cd0	bd9c695351d3b4368e762781e059618b8dec75d55cc8fd445277abcd908370b5
+whole1	00c20fd0	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	5	1	1	00c20fd0.obj	0x402ac0	52db92b0d66a3064cd038a8e8a7d3796861fed5b7a3dcb5308c0425f77712290
+whole1	00c20ff0	?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	13	1	1	00c20ff0.obj	0x402aa0	957a6ef900c41bf8a9e76e9333413c93a1687af2b4ef732bceb9316289b99fb7
+whole1	00c21000	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	13	1	1	00c21000.obj	0x402a90	8e2c5f165c5bd02603eef3acd6de340f4be9fd551ac1b390c6bc4185ac8ba1b2
+whole1	00c21380	?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z	36	1	1	00c21380.obj	0x4027b0	8d0237adcb87f5ce28d6e8a803bb5c066a256bbf9aa48ddd2c2fde12d3708927
+whole1	00c20fe0	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	5	1	1	00c20fe0.obj	0x402ab0	68fa71166526603c98a89bb64abe64b8fb46002c8684b5582b20305c4781e083

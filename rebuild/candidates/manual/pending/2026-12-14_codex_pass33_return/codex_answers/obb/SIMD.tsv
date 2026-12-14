@@ -1,0 +1,41 @@
+address	retail_instruction	candidate_expression_family_unproven
+00ade334	mov eax, dword ptr [esp + 0x24]	C++ pointer temporary
+00ade338	movaps xmm2, xmmword ptr [esp + 0x40]	_mm_load_ps
+00ade33d	movaps xmm3, xmmword ptr [eax]	_mm_load_ps
+00ade340	movaps xmm4, xmm2	__m128 copy
+00ade343	movaps xmm5, xmm2	__m128 copy
+00ade346	addps xmm4, xmm3	_mm_add_ps
+00ade349	subps xmm5, xmm3	_mm_sub_ps
+00ade34c	movaps xmm0, xmm4	__m128 copy
+00ade34f	movaps xmm1, xmm4	__m128 copy
+00ade352	minps xmm0, xmm5	_mm_min_ps
+00ade355	maxps xmm1, xmm5	_mm_max_ps
+00ade358	movaps xmm3, xmmword ptr [eax + 0x10]	_mm_load_ps
+00ade35c	movaps xmm4, xmm2	__m128 copy
+00ade35f	movaps xmm5, xmm2	__m128 copy
+00ade362	addps xmm4, xmm3	_mm_add_ps
+00ade365	subps xmm5, xmm3	_mm_sub_ps
+00ade368	minps xmm0, xmm4	_mm_min_ps
+00ade36b	maxps xmm1, xmm4	_mm_max_ps
+00ade36e	minps xmm0, xmm5	_mm_min_ps
+00ade371	maxps xmm1, xmm5	_mm_max_ps
+00ade374	movaps xmm3, xmmword ptr [eax + 0x20]	_mm_load_ps
+00ade378	movaps xmm4, xmm2	__m128 copy
+00ade37b	movaps xmm5, xmm2	__m128 copy
+00ade37e	addps xmm4, xmm3	_mm_add_ps
+00ade381	subps xmm5, xmm3	_mm_sub_ps
+00ade384	minps xmm0, xmm4	_mm_min_ps
+00ade387	maxps xmm1, xmm4	_mm_max_ps
+00ade38a	minps xmm0, xmm5	_mm_min_ps
+00ade38d	maxps xmm1, xmm5	_mm_max_ps
+00ade390	movaps xmm3, xmmword ptr [eax + 0x30]	_mm_load_ps
+00ade394	movaps xmm4, xmm2	__m128 copy
+00ade397	movaps xmm5, xmm2	__m128 copy
+00ade39a	addps xmm4, xmm3	_mm_add_ps
+00ade39d	subps xmm5, xmm3	_mm_sub_ps
+00ade3a0	minps xmm0, xmm4	_mm_min_ps
+00ade3a3	maxps xmm1, xmm4	_mm_max_ps
+00ade3a6	minps xmm0, xmm5	_mm_min_ps
+00ade3a9	maxps xmm1, xmm5	_mm_max_ps
+00ade3ac	movaps xmmword ptr [esp + 0x10], xmm0	_mm_store_ps
+00ade3b1	movaps xmmword ptr [esp + 0x60], xmm1	_mm_store_ps

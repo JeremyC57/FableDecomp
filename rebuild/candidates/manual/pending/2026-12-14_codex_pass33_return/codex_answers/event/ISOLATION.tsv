@@ -1,0 +1,7 @@
+target	name	grouped_bytes	isolated_bytes	isolated_fields	raw_differences	changed_field_entries	result
+00c20c10	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	60	60	2	0	0	EQ
+00c20fd0	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	5	5	1	0	0	EQ
+00c20ff0	?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	13	13	1	0	0	EQ
+00c21000	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	13	13	1	0	0	EQ
+00c21380	?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z	36	36	1	0	0	EQ
+00c20fe0	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	5	5	1	0	0	EQ

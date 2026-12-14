@@ -1,0 +1,11 @@
+link	table	name	owner	slot	target	method	pc	selected
+whole0	012b3674	??_7CSoundEvent@@6B@	00c21ba0.obj	1	00c20fd0	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	0x401c60	00c20fd0.obj
+whole0	012b3674	??_7CSoundEvent@@6B@	00c21ba0.obj	2	00c20ff0	?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	0x401c80	00c20ff0.obj
+whole0	012b3674	??_7CSoundEvent@@6B@	00c21ba0.obj	3	00c21000	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	0x401c90	00c21000.obj
+whole0	012b3674	??_7CSoundEvent@@6B@	00c21ba0.obj	9	00c21380	?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z	0x401f50	00c21380.obj
+whole0	012b3674	??_7CSoundEvent@@6B@	00c21ba0.obj	11	00c20fe0	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	0x401c70	00c20fe0.obj
+whole1	012b3674	??_7CSoundEvent@@6B@	00c213c0.obj	1	00c20fd0	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	0x402ac0	00c20fd0.obj
+whole1	012b3674	??_7CSoundEvent@@6B@	00c213c0.obj	2	00c20ff0	?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	0x402aa0	00c20ff0.obj
+whole1	012b3674	??_7CSoundEvent@@6B@	00c213c0.obj	3	00c21000	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	0x402a90	00c21000.obj
+whole1	012b3674	??_7CSoundEvent@@6B@	00c213c0.obj	9	00c21380	?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z	0x4027b0	00c21380.obj
+whole1	012b3674	??_7CSoundEvent@@6B@	00c213c0.obj	11	00c20fe0	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	0x402ab0	00c20fe0.obj
