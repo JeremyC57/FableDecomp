@@ -1,0 +1,3 @@
+address	name	evidence
+00745840	CTCPerceiveThing::DrawPreparePrimitivesForRendering	Codex pass 33 row, landed 2026-12-14 kit g14; leaf ?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+009397e0	CAIStateGroup_SitRoundCampfire::OnReplace	Codex pass 33 row, landed 2026-12-14 kit g14; leaf ?OnReplace@CAIStateGroup_SitRoundCampfire@@UAEXXZ

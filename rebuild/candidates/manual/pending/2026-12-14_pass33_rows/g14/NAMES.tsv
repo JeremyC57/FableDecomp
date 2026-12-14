@@ -1,0 +1,3 @@
+address	leaf	module	name	codex_label	pdb	desc	manifest_now
+00745840	?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	CTCPerceiveThing	DrawPreparePrimitivesForRendering	CTCPerceiveThing::DrawPreparePrimitivesForRendering	y	-	CTCPerceiveThing::CTCPerceiveThing::vfunc_11
+009397e0	?OnReplace@CAIStateGroup_SitRoundCampfire@@UAEXXZ	CAIStateGroup_SitRoundCampfire	OnReplace	CAIStateGroup_SitRoundCampfire::OnReplace	y	-	CAIStateGroup_SitRoundCampfire::CAIStateGroup_SitRoundCampfire::OnReplace

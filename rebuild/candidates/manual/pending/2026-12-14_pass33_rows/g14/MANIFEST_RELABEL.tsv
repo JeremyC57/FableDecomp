@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00745840	CTCPerceiveThing	DrawPreparePrimitivesForRendering	CTCPerceiveThing::vfunc_11	CTCPerceiveThing
+009397e0	CAIStateGroup_SitRoundCampfire	OnReplace	CAIStateGroup_SitRoundCampfire::OnReplace	CAIStateGroup_SitRoundCampfire

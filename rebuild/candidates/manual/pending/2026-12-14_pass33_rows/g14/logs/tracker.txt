@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00745840	-	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	009397e0	-	->	agree_pdb	1	?OnReplace@CAIStateGroup_SitRoundCampfire@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

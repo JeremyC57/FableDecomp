@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00745840   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+009397e0   RELOCATION_MATCH PASS   OnReplace
+00643b3b   RELOCATION_MATCH PASS   IsAwareOfThing
+007446a0   RELOCATION_MATCH PASS   GetPerceivedThing
+00744430   MATCH            PASS   IsAwarenessOfThingDirect
+00a01b50   RELOCATION_MATCH PASS   GetPItem
+00497890   MATCH            PASS   GFROR13
+00860130   RELOCATION_MATCH PASS   SetAsPerformAction
+
+WINS: 8
+  00745840 RELOCATION_MATCH CTCPerceiveThing::?DrawPreparePrimitivesForRendering@CTCPerceiveThing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  009397e0 RELOCATION_MATCH CAIStateGroup_SitRoundCampfire::?OnReplace@CAIStateGroup_SitRoundCampfire@@UAEXXZ
+  00643b3b RELOCATION_MATCH CTCPerceiveThing::?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+  007446a0 RELOCATION_MATCH CTCPerceiveThing::?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+  00744430 MATCH CTCPerceiveThing::?IsAwarenessOfThingDirect@CTCPerceiveThing@@QBE_NXZ
+  00a01b50 RELOCATION_MATCH CBaseIntelligentPointer::?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  00497890 MATCH _global::?GFROR13@@YIJK@Z
+  00860130 RELOCATION_MATCH CBrainOutput::?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z

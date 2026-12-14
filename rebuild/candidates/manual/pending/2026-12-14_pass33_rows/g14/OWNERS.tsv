@@ -1,0 +1,7 @@
+address	leaf
+00643b3b	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+007446a0	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+00744430	?IsAwarenessOfThingDirect@CTCPerceiveThing@@QBE_NXZ
+00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00497890	?GFROR13@@YIJK@Z
+00860130	?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z
