@@ -153,8 +153,8 @@ $catalog = @(
         Grade = 'toolchain_library'
     },
     [pscustomobject]@{
-        Address = '00405ba0'; Module = '_global'; Source = '00/40/Global_StdMoveBackward_00405ba0.cpp'
-        TestSource = '00/40/Global_StdMoveBackward_00405ba0_test.cpp'; PassPattern = 'STD_MOVE_BACKWARD_TEST PASS'
+        Address = '00405ba0'; Module = 'std'; Source = '00/40/Global_StdMoveBackward_00405ba0.cpp'
+        TestSource = '00/40/Global_StdMoveBackward_00405ba0_test.cpp'; PassPattern = '00405ba0_TEST PASS'
     },
     [pscustomobject]@{
         Address = '00403c60'; Module = 'std::__char_traits_base<unsigned short,unsigned short>'; Source = '00/40/Global_MemCmpUnsigned16_00403c60.cpp'
@@ -32824,21 +32824,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23df0'
-        Module = 'CAIStateGroup_HoverHornetQueen'
+        Module = 'PKCFrallocStatic<struct_PKCTRRedblackNode>'
         Source = '00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointc_00c23df0.cpp'
         TestSource = '00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointc_00c23df0_test.cpp'
         PassPattern = 'CIRCLEPOINT_OK'
     }
     [pscustomobject]@{
         Address = '00c24040'
-        Module = 'CAIStateGroup_HoverHornetQueen'
+        Module = 'PKCFrallocStatic<struct_CCodaPlayback>'
         Source = '00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointd_00c24040.cpp'
         TestSource = '00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointd_00c24040_test.cpp'
         PassPattern = 'HOVERHORNET_OK'
     }
     [pscustomobject]@{
         Address = '00c242a0'
-        Module = 'CAIStateGroup_HoverHornetQueen'
+        Module = 'PKCFrallocStatic<class_CSoundEventGroup>'
         Source = '00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointe_00c242a0.cpp'
         TestSource = '00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointe_00c242a0_test.cpp'
         PassPattern = 'HORNETQUEEN_CIRCLE_OK'
@@ -64143,21 +64143,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23dd0'
-        Module = 'CVtable_012b3820'
+        Module = 'PKCFrallocStatic<struct_PKCTRRedblackNode>'
         Source = '00/c2/CWorldMap_GetNextRegionOnRouteTo_00c23dd0.cpp'
         TestSource = '00/c2/CWorldMap_GetNextRegionOnRouteTo_00c23dd0_test.cpp'
         PassPattern = 'PARITY_OK'
     }
     [pscustomobject]@{
         Address = '00c24020'
-        Module = 'CVtable_012b3a9c'
+        Module = 'PKCFrallocStatic<struct_CCodaPlayback>'
         Source = '00/c2/CWorldMap_GetNextRegionOnRouteTo_00c24020.cpp'
         TestSource = '00/c2/CWorldMap_GetNextRegionOnRouteTo_00c24020_test.cpp'
         PassPattern = 'PARITY_OK'
     }
     [pscustomobject]@{
         Address = '00c24280'
-        Module = 'CVtable_012b3aa4'
+        Module = 'PKCFrallocStatic<class_CSoundEventGroup>'
         Source = '00/c2/CWorldMap_GetNextRegionOnRouteTo_00c24280.cpp'
         TestSource = '00/c2/CWorldMap_GetNextRegionOnRouteTo_00c24280_test.cpp'
         PassPattern = 'BEHAVIOR_OK'
@@ -73851,10 +73851,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005ba0f8'
-        Module = '_global'
+        Module = 'CCountedPointer<class_C3DSkeletalMorph>'
         Source = '00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0f8.cpp'
         TestSource = '00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0f8_test.cpp'
         PassPattern = 'PASS_005ba0f8'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
     }
     [pscustomobject]@{
         Address = '005c04bf'
@@ -119005,7 +119006,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00450c72'
-        Module = 'CIndexBuffer'
+        Module = 'std::vector<unsigned_long,_class_std::allocator<unsigned_long>>'
         Source = '00/45/CIndexBuffer_CIndexBuffer_00450c72.cpp'
         TestSource = '00/45/CIndexBuffer_CIndexBuffer_00450c72_test.cpp'
         PassPattern = 'PASS_00450c72'
@@ -123414,7 +123415,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c61ce0'
-        Module = '_global'
+        Module = 'CPKVoiceHandle'
         Source = '00/c6/global_GetterTripleDeref_00c61ce0.cpp'
         TestSource = '00/c6/global_GetterTripleDeref_00c61ce0_test.cpp'
         PassPattern = 'GETTER_TRIPLE_DEREF_PASS'
@@ -168680,10 +168681,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00448300'
-        Module = '_global'
+        Module = 'std'
         Source = '00/44/global_MoveCountedPointer00448300_00448300.cpp'
         TestSource = '00/44/global_MoveCountedPointer00448300_00448300_test.cpp'
         PassPattern = '00448300_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00535000'
@@ -182700,7 +182702,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c44bc0'
-        Module = '_unattributed'
+        Module = 'CAmbientVolumeVisitor'
         Source = '00/c4/unattributed_ForwardMember00c44bc0_00c44bc0.cpp'
         TestSource = '00/c4/unattributed_ForwardMember00c44bc0_00c44bc0_test.cpp'
         PassPattern = '00c44bc0_TEST PASS'
@@ -216211,7 +216213,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c377b0'
-        Module = 'CFloatMaximum_00c377b0'
+        Module = 'CUnprovenListItem_012b4190'
         Source = '00/c3/CFloatMaximum00c377b0_Accumulate_00c377b0.cpp'
         TestSource = '00/c3/CFloatMaximum00c377b0_Accumulate_00c377b0_test.cpp'
         PassPattern = '00c377b0_TEST PASS'
@@ -275911,7 +275913,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004485e0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/44/std_Pushheap_004485e0.cpp'
         TestSource = '00/44/std_Pushheap_004485e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -334733,10 +334735,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045f008'
-        Module = 'std::vector<float>'
+        Module = 'std::vector<float,_class_std::allocator<float>>'
         Source = '00/45/stdvectorfloat_Mallocateandcopy_0045f008.cpp'
         TestSource = '00/45/stdvectorfloat_Mallocateandcopy_0045f008_test.cpp'
         PassPattern = '0045f008_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '004616d6'

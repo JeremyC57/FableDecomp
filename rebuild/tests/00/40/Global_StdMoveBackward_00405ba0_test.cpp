@@ -1,14 +1,17 @@
-#include <stdio.h>
-#include <string.h>
-void* __fastcall Std_Move_Backward(void* first, void* last, void* dest);
+#define FABLE_TEST_LINK_SUBJECT
+#include <cstdio>
+#include <cstring>
+namespace std {void* __fastcall __copy_trivial(const void*,const void*,void*);}
 int main()
 {
-    char source[8] = "abcdef"; char out[12]; memset(out,0,sizeof(out));
-    if (Std_Move_Backward(source, source, out) != out) return 1;
-    if (Std_Move_Backward(source, source + 6, out + 2) != out + 8) return 2;
-    if (memcmp(out + 2,"abcdef",6) != 0) return 3;
-    char overlap[12] = "abcdef";
-    if (Std_Move_Backward(overlap, overlap + 6, overlap + 2) != overlap + 8) return 4;
-    if (memcmp(overlap + 2,"abcdef",6) != 0) return 5;
-    printf("STD_MOVE_BACKWARD_TEST PASS\n"); return 0;
+    unsigned cases=0;
+    for(unsigned seed=0;seed<8;++seed)for(unsigned from=0;from<16;++from)
+        for(unsigned to=0;to<16;++to)for(unsigned count=0;count<=32;++count){
+            unsigned char data[64],expected[64],saved[64];
+            for(unsigned i=0;i<64;++i)data[i]=expected[i]=saved[i]=static_cast<unsigned char>(seed*27+i*11);
+            for(unsigned k=0;k<count;++k)expected[to+k]=saved[from+k];
+            if(std::__copy_trivial(data+from,data+from+count,data+to)!=data+to+count || std::memcmp(expected,data,64))return 1;
+            ++cases;
+        }
+    std::printf("00405ba0_TEST PASS %u overlapping, disjoint, and empty byte ranges\n",cases);return 0;
 }

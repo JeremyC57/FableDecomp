@@ -1,5 +1,4 @@
 // std::map::operator[](const key_type& k) -- (map<EClothingSuitPart, long>) STLport subscript: lower_bound, insert (k, T()) when absent, return the value
-// Leaf: ??A?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAEAAJABW4EClothingSuitPart@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BBBF3, 69 bytes, thiscall `ret 4`; size-optimised TU with a frame pointer
 //   (`push ebp / mov ebp,esp`, `leave`, unaligned entry).
 // Identity (proven): map<EClothingSuitPart, long>::operator[]; evidence: CTCInventoryClothing::SetUpSelectedClothes 0x005B4795 and OnItemHighlighted 0x005B5BE6 index this+0x140 through it -- Ego_r.pdb's CTCInventoryClothing::CurrentClothingSelected (+0x15C behind larger debug containers), map<EClothingSuitPart, long>; the PDB name sets hold this operator[]
@@ -10,58 +9,16 @@
 // Model: the landed map<NUISystem::CComponent*, long>::operator[] 0x0042D1B7 with a signed key (`jge` where the pointer key
 //   gives `jae`) and STLport's allocator parameter (the PDB symbol carries it): i = lower_bound(k); if (i == end() ||
 //   k < (*i).first) i = insert(i, value_type(k, T())); return (*i).second (node +0x14).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/005bbbf3 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??A?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAEAAJABW4EClothingSuitPart@@@Z
+// Flags: /O2 /Oy /W3
 #pragma optimize("s", on)
-enum EClothingSuitPart { CLOTHING_SUIT_PART_0 };
-namespace std {
-template <class T> struct less {
-    bool operator()(const T& x, const T& y) const { return x < y; }
-};
-template <class T> class allocator {
-public:
-    allocator() { }
-};
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b) : first(a), second(b) {}
-};
-struct _Rb_tree_node_base {
-    bool                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
-    V _M_value_field;                                    // +0x10
-};
-struct _Rb_tree_base_iterator {
-    _Rb_tree_node_base* _M_node;
-    bool operator==(const _Rb_tree_base_iterator& y) const { return _M_node == y._M_node; }
-};
-template <class V> struct _Rb_tree_iterator : _Rb_tree_base_iterator {
-    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
-    _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
-    V& operator*() const { return static_cast<_Rb_tree_node<V>*>(_M_node)->_M_value_field; }
-};
-template <class K, class T, class C = less<K>, class A = allocator<pair<const K, T> > > class map {
-public:
-    typedef pair<const K, T> value_type;
-    typedef _Rb_tree_iterator<value_type> iterator;
-    _Rb_tree_node_base* _M_header;                       // +0x00
-    unsigned int        _M_node_count;                   // +0x04
-    C                   _M_key_compare;                  // +0x08
-    _Rb_tree_node_base* _M_lower_bound(const K& k) const;              // 0x005BAC73
-    iterator insert(iterator position, const value_type& v);           // 0x005BBADC
-    iterator lower_bound(const K& k) { return iterator(_M_lower_bound(k)); }
-    iterator end() { return iterator(_M_header); }
-    C key_comp() const { return _M_key_compare; }
-    T& operator[](const K& k)
-    {
-        iterator i = lower_bound(k);
-        if (i == end() || key_comp()(k, (*i).first))
-            i = insert(i, value_type(k, T()));
-        return (*i).second;
-    }
-};
-}
-template long& std::map<EClothingSuitPart, long >::operator[](EClothingSuitPart const&);
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#include "engine/EClothingSuitPart.h"
+#include "stlport/fable_map.h"
+
+template long& std::map<EClothingSuitPart,long>::operator[](const EClothingSuitPart&);

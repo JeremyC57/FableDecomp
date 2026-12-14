@@ -1,4 +1,5 @@
 // CPersistTraits<CEngineGraphic>::TransferBinaryOut(CDataOutputStream*, const CEngineGraphic*) -- write Type, BankIndex, AnimStep, RenderSizeX and AdditiveAlpha
+// Leaf: ?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCDataOutputStream@@ABVCEngineGraphic@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0067D7D0, 72 bytes, `ret 8` (__fastcall, the empty traits `this` is unused).
 // Callees: CDataOutputStream::WriteLong @ 0x00993EB0 (the Type byte widened, `movzx`), WriteULong @ 0x00993EA0
 //   (BankIndex), WriteFloat @ 0x00993EE0 (AnimStep, RenderSizeX; the speed TU copies the float through a GPR),

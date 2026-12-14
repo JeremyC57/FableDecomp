@@ -1,5 +1,5 @@
 // std::vector::vector(unsigned int n) -- STLport vector<CEnginePrimitiveHandle>(size_type n) (size TU): allocate n slots, then copy a default-constructed handle into each
-// Leaf: ??0?$vector@VCEnginePrimitiveHandle@@
+// Leaf: ??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@I@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00485D30, 135 bytes, __fastcall `ret 4`, returns this; frame-pointer size TU.
 // Label correction: the catalog's map<long, CEnginePrimitiveHandle>::operator[] is wrong: the body builds a vector, not a
 //   tree lookup. Callers are member initialisers of CTCInGameMenu 0x0047DF8A, CSubtitleRenderer 0x0049166E (two),

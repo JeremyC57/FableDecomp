@@ -3,7 +3,7 @@ import sys,re
 L=[l.rstrip("\n").split("\t") for l in open(sys.argv[1]) if l.strip()]
 bc=open('rebuild/build_candidates.ps1',encoding='utf-8').read()
 for a,mod,name in L:
-    pat=re.compile(r"(Address = '%s'\r?\n\s*Module = ')[^']*(')"%a)
+    pat=re.compile(r"(Address = '%s'(?:;[ \t]*|\r?\n\s*)Module = ')[^']*(')"%a)   # two-line or one-line catalog entry
     bc,n=pat.subn(lambda m:m.group(1)+mod+m.group(2),bc); assert n==1,(a,n)
 open('rebuild/build_candidates.ps1','w',encoding='utf-8',newline='').write(bc)
 for f,fn in (('rebuild/manifest/functions.tsv',lambda q,mod,name:(q.__setitem__(1,name),q.__setitem__(2,mod))),('rebuild/oracles/auto-re-candidates.tsv',lambda q,mod,name:q.__setitem__(1,mod+'::'+name))):

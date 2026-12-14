@@ -14,7 +14,7 @@ N=rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/naming/$G; B=
 L=$S/landn/$G; rm -rf $L; mkdir -p $L
 # restore only what a landing touches; other agents keep uncommitted notes under rebuild/candidates/manual/pending/ (never touched here)
 TOUCH="rebuild/src rebuild/tests rebuild/include rebuild/oracles rebuild/manifest rebuild/build_candidates.ps1 rebuild/candidates/manual/naming/status ghidra_out"
-stop() { echo "CHAIN_STOP $*"; git checkout -q -- $TOUCH 2>/dev/null; git clean -fdq rebuild/src rebuild/tests ghidra_out $B 2>/dev/null; exit 1; }
+stop() { echo "CHAIN_STOP $*"; git worktree remove --force $L/headwt 2>/dev/null; git checkout -q -- $TOUCH 2>/dev/null; git clean -fdq rebuild/src rebuild/tests ghidra_out $B 2>/dev/null; exit 1; }
 [ -d $N ] || { echo "no group folder $N"; exit 1; }
 [ -z "$(git status --porcelain -- $TOUCH)" ] || { echo "CHAIN_STOP dirty tree under the landing paths"; exit 1; }
 pgrep -x wineserver32 >/dev/null || { (setsid wineserver -p </dev/null >/dev/null 2>&1 &); sleep 1; (setsid wine cmd /c echo boot </dev/null >/dev/null 2>&1 &); sleep 6; }
@@ -68,14 +68,17 @@ import sys, re, csv
 p = 'rebuild/build_candidates.ps1'; s = open(p, encoding='utf-8', newline='').read()
 key = {'source': 'Source', 'test': 'TestSource', 'pass': 'PassPattern', 'flags': 'CompilerFlags', 'module': 'Module'}
 for r in csv.DictReader(open(sys.argv[1]), delimiter='\t'):
-    a = r['address'].lower(); m = re.search(r"(    \[pscustomobject\]@\{\r?\n        Address = '%s'\r?\n.*?\n    \})" % a, s, re.S); assert m, a
+    # an entry is two-line (one field per line) or one-line (`Address = '..'; Module = '..'; Source = '..'`); fields match on a
+    #   non-letter boundary so Source never hits TestSource; a missing field goes on its own line before the closing brace
+    a = r['address'].lower(); m = re.search(r"(    \[pscustomobject\]@\{\r?\n        Address = '%s'[^\n]*\n(?:(?!    \}).*\n)*?    \})" % a, s); assert m, a
     blk = m.group(1)
     for c, k in key.items():
         v = (r.get(c) or '').strip()
         if not v: continue
-        if re.search(r"        %s = '[^']*'" % k, blk): blk = re.sub(r"(        %s = ')[^']*(')" % k, lambda x: x.group(1) + v + x.group(2), blk)
-        else: blk = blk.replace("        PassPattern", "        %s = '%s'\n        PassPattern" % (k, v), 1)
-    s = s.replace(m.group(1), blk)
+        f = r"((?<![A-Za-z])%s = ')[^']*(')" % k
+        if re.search(f, blk): blk = re.sub(f, lambda x: x.group(1) + v + x.group(2), blk, count=1)
+        else: blk = blk[:blk.rindex("\n    }")] + "\n        %s = '%s'" % (k, v) + blk[blk.rindex("\n    }"):]
+    s = s.replace(m.group(1), blk, 1)
 open(p, 'w', encoding='utf-8', newline='').write(s)
 PY
 fi
@@ -123,7 +126,18 @@ if [ $TONLY = 1 ]; then   # same inline copies as before the table change (old w
   for a in $rows; do grep '^NEQ' $L/pk_$a.tsv 2>/dev/null | sed "s/^/$a /"; done | sort > $L/pk_neq1.txt; rm -rf $L/lv0
   diff $L/pk_neq0.txt $L/pk_neq1.txt > $L/pk.diff || { cat $L/pk.diff; stop "witness inline copies changed"; }
   echo "witness pk NEQ identical before and after: $(wc -l < $L/pk_neq1.txt)"
-else [ $neq -eq 0 ] || stop "pk NEQ $neq"; fi
+elif [ $neq -gt 0 ]; then   # rows can carry NEQ copies from before this group: build the same rows at HEAD and allow none gained
+  W=$L/headwt; git worktree add -q --detach $W HEAD || stop "head worktree"
+  ( cd $W && mkdir -p $L/rch && python3 $LT/recheck.py $L/rch $rows > $L/recheck_head.txt 2>&1 && LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lvh timeout 6000 python3 -u $LT/vland.py $L/rch/payload.json $L/rch/oracle.tsv --recheck-landed > $L/vland_head.log 2>&1 </dev/null
+    for a in $rows; do o=$(ls $L/lvh/${a:0:2}/${a:2:2}/$a/$a.obj 2>/dev/null) || continue; f=$(ls rebuild/src/compiled/${a:0:2}/${a:2:2}/*_$a.cpp 2>/dev/null | head -1); [ -n "$f" ] || continue
+      leaf=$(grep -m1 -oP '^//\s*Leaf:\s*\K\?\S+' $f); [ -z "$leaf" ] && leaf=$(awk -F'\t' -v a=$a '$1==a{s=$2} END{print s}' rebuild/oracles/self_symbols.tsv)
+      python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv 2>&1 | grep '^NEQ' | awk -F'\t' -v a=$a '{print a"\t"$3"\t"$NF}'; done | sort -u > $L/pk_neq_head.txt )
+  git worktree remove --force $W; rm -rf $L/lvh
+  for a in $rows; do grep '^NEQ' $L/pk_$a.tsv 2>/dev/null | awk -F'\t' -v a=$a '{print a"\t"$3"\t"$NF}'; done | sort -u > $L/pk_neq_new.txt
+  comm -13 $L/pk_neq_head.txt $L/pk_neq_new.txt > $L/pk_gained.txt
+  echo "pk NEQ at HEAD $(wc -l < $L/pk_neq_head.txt), now $(wc -l < $L/pk_neq_new.txt), gained $(wc -l < $L/pk_gained.txt)"
+  [ -s $L/pk_gained.txt ] && { cat $L/pk_gained.txt; stop "pk gained NEQ copies"; }
+fi
 # 5. tracker
 timeout 1800 python3 tools/decomp_pipeline/naming_status.py --dump-rec $L/after.json >/dev/null 2>&1 || stop "tracker dump"
 python3 - $L/base.json $L/after.json $N/EXPECTED_MOVES.tsv <<'PY' > $L/tracker.txt || { cat $L/tracker.txt; stop tracker; }
@@ -137,7 +151,7 @@ print(f'moves {len(mv)} expected {len(exp)}'); print(*bad, sep='\n'); sys.exit(1
 PY
 cat $L/tracker.txt
 # 6. record + commit
-mkdir -p $B/logs; cp $N/README.md $B/AGENT_README.md; cp $L/rows.txt $B/; cp $L/vland.log $L/tracker.txt $B/logs/; [ -f $L/vland0.log ] && cp $L/vland0.log $L/grades0.txt $L/grades1.txt $L/pk_neq0.txt $L/pk_neq1.txt $B/logs/; cp $L/pk_*.tsv $B/logs/ 2>/dev/null; [ -f $L/apply_table.log ] && cp $L/apply_table.log $B/logs/
+mkdir -p $B/logs; cp $N/README.md $B/AGENT_README.md; cp $L/rows.txt $B/; cp $L/vland.log $L/tracker.txt $B/logs/; [ -f $L/vland0.log ] && cp $L/vland0.log $L/grades0.txt $L/grades1.txt $L/pk_neq0.txt $L/pk_neq1.txt $B/logs/; [ -f $L/pk_neq_head.txt ] && cp $L/pk_neq_head.txt $L/pk_neq_new.txt $L/vland_head.log $B/logs/; cp $L/pk_*.tsv $B/logs/ 2>/dev/null; [ -f $L/apply_table.log ] && cp $L/apply_table.log $B/logs/
 sed -i "s|$S|\$S|g" $B/logs/* 2>/dev/null
 cat > $B/README.md <<EOF
 # Landing c33n_$G ($DAY): Codex pass 33 naming group $G
@@ -149,7 +163,7 @@ coordinator (account A) with \`coordinator/c32/land_naming33.sh\`.
 - Files: every FILES.tsv entry copied from scratch and equal to its SHA-1 (a table-only kit has none and regrades its witness rows).
 - Tables: TABLE_CHANGES through apply_table (\`logs/apply_table.log\`, misses 0); SELF_SYMBOLS / RELABEL / DESCRIPTIVE / LABELS / CATALOG as handed back.
 - Regrade on the landed tree, rows + includers, strict leaf: $ok / $n MATCH or RELOCATION_MATCH with test PASS (\`logs/vland.log\`); for a table-only kit, the witness rows' grades before and after the change are identical (\`logs/grades0.txt\` v \`logs/grades1.txt\`).
-- pk_all --leaf: 0 NEQ (\`logs/pk_*.tsv\`); for a table-only kit, the witness rows' NEQ copies are identical before and after (\`logs/pk_neq0.txt\` v \`logs/pk_neq1.txt\`, $neq lines).
+- pk_all --leaf: $neq NEQ (\`logs/pk_*.tsv\`); for a table-only kit, the witness rows' NEQ copies are identical before and after (\`logs/pk_neq0.txt\` v \`logs/pk_neq1.txt\`, $neq lines); where rows already carried NEQ copies, the same rows built at HEAD give a superset, none gained (\`logs/pk_neq_head.txt\` v \`logs/pk_neq_new.txt\`).
 - Tracker (naming_status before v after): $(head -1 $L/tracker.txt), none unexpected (\`logs/tracker.txt\`).
 EOF
 git add -A ghidra_out $B

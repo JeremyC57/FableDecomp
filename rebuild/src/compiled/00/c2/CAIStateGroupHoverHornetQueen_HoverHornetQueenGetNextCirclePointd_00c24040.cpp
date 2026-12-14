@@ -1,17 +1,20 @@
-struct CAIStateGroup_HoverHornetQueen
-{
-    int field0;      // +0x0
-    long wrapAdjust; // +0x4
-    long circleMax;  // +0x8
-    long circleCur;  // +0xc
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c24040 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetReadIndex@?$PKCFrallocStatic@UCCodaPlayback@@@@QBEJXZ
+// Flags: /O2 /Oy /W3
+// Descriptive: CCodaPlayback array, paired allocation and teardown in CSoundEventSet. See PROOF.md.
+#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+#define FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
+#include "libpk/CCodaPlayback.h"
+#include "libpk/PKCFrallocStatic.h"
 
-    long __fastcall GetNextCirclePoint(void* /*edx unused*/);
-};
-
-long __fastcall CAIStateGroup_HoverHornetQueen::GetNextCirclePoint(void*)
+template<class T> long PKCFrallocStatic<T>::GetReadIndex() const
 {
-    long result = circleCur - circleMax;
-    if (result < 0)
-        result += wrapAdjust;
-    return result;
+    long index = static_cast<long>(WriteIndex - AvailableCount);
+    if (index < 0)
+        index += m_count;
+    return index;
 }
+template long PKCFrallocStatic<CCodaPlayback>::GetReadIndex() const;
