@@ -44452,26 +44452,26 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c1ba70	GetLoopEnd	CSoundPlayParameters	unknown	undefined	0		0	yes	accepted									
 00c1ba80	GetPriority	CSoundPlayParameters	__thiscall	wchar_t	1	CManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\GetKeyPressed_GetKeyPressed_00c1ba80.cpp
 00c1ba90	GetDelay	CSoundPlayParameters	__thiscall	wchar_t	1	CManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\GetKeyPressed_GetKeyPressed_00c1ba90.cpp
-00c1baa0	GetFadeIn	CSoundPlayParameters	__thiscall	wchar_t	1	CManager *	1	yes	accepted									
+00c1baa0	GetGainSendFaders	CSoundPlayParameters	__thiscall	wchar_t	1	CManager *	1	yes	accepted									
 00c1bab0	GetPitchSendFaders	CSoundPlayParameters	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted									
 00c1bac0	GetCategory	CSoundPlayParameters	__thiscall	wchar_t	1	CManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\GetKeyPressed_GetKeyPressed_00c1bac0.cpp
 00c1bad0	GetLooped	CSoundPlayParameters	__thiscall	bool	1	CTCPhysicsStandard *	1	yes	accepted									
 00c1bae0	GetStreamed	CSoundPlayParameters	__thiscall	bool	1	CTCPhysicsStandard *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CTCPhysicsStandard_CanCollideWithLandscape_00c1bae0.cpp
 00c1bb00	GetFrequencyScale	CSoundPlayParameters	__thiscall	float	1	CGraphicFrameData *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CGraphicFrameData_GetFloatTLX_00c1bb00.cpp
-00c1bb20	IsRunnable	CAIStateGroup_CreatureGoUnderground	__thiscall	bool	1	CAIStateGroup_CreatureGoUnderground *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CAIStateGroupCreatureGoUnderground_IsRunnable_00c1bb20.cpp
-00c1bb40	InitialiseFromFileData	C3DAnimationSequence	__thiscall	bool	4	C3DAnimationSequence *,C3DAnimFileSequenceChunk *,C3DAnimationSequenceData *,CSimpleMemoryPool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\C3DAnimationSequence_InitialiseFromFileData_00c1bb40.cpp
-00c1bb60	ResetCrier	CTCVillage	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CTCVillage_ResetCrier_00c1bb60.cpp
+00c1bb20	SetGain	CSoundPlayParameters	__thiscall	bool	1	CAIStateGroup_CreatureGoUnderground *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CAIStateGroupCreatureGoUnderground_IsRunnable_00c1bb20.cpp
+00c1bb40	SetPitch	CSoundPlayParameters	__thiscall	bool	4	C3DAnimationSequence *,C3DAnimFileSequenceChunk *,C3DAnimationSequenceData *,CSimpleMemoryPool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\C3DAnimationSequence_InitialiseFromFileData_00c1bb40.cpp
+00c1bb60	SetPitchVar	CSoundPlayParameters	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CTCVillage_ResetCrier_00c1bb60.cpp
 00c1bb80	_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>	std::vector<CCharString,std::allocator<CCharString>_>	__thiscall	void	5	vector<CCharString,std::allocator<CCharString>_> *,_Vector_const_iterator<std::_Vector_val<CCharString,std::allocator<CCharString>_>_>,_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>,_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>,forward_iterator_tag	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\InsertstdTreeconstiteratorstdTreevalstdTsettraitsCCharStringstdlessCCharStringst_allocatorCCharString0_00c1bb80.cpp
 00c1bba0	_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>	std::vector<CCharString,std::allocator<CCharString>_>	__thiscall	void	5	vector<CCharString,std::allocator<CCharString>_> *,_Vector_const_iterator<std::_Vector_val<CCharString,std::allocator<CCharString>_>_>,_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>,_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>,forward_iterator_tag	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\InsertstdTreeconstiteratorstdTreevalstdTsettraitsCCharStringstdlessCCharStringst_allocatorCCharString0_00c1bba0.cpp
 00c1bbc0	SetPriority	CSoundPlayParameters	__thiscall	void	2	CThing *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CThing_CThingSetCurrentMapNumbera_00c1bbc0.cpp
-00c1bbd0	Set18	CRecordBuilder_00c16310	__thiscall	void	2	CThing *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CThing_CThingSetCurrentMapNumberb_00c1bbd0.cpp
-00c1bbe0	SetWordC	CChickenSign	__thiscall	void	2	CThing *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CThing_CThingSetCurrentMapNumberc_00c1bbe0.cpp
-00c1bbf0	SetByteD	CChickenSign	__thiscall	void	2	CTCPhysicsNavigator *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\EnableNavigator_EnableNavigator_00c1bbf0.cpp
-00c1bc00	Set20	CRecordBuilder_00c16310	__thiscall	void	2	CThing *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CThing_CThingSetCurrentMapNumberd_00c1bc00.cpp
-00c1bc10	SetupIdentityFlag	C3DAnimationSequenceData	__thiscall	void	1	C3DAnimationSequenceData *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\C3DAnimationSequenceData_SetupIdentityFlag_00c1bc10.cpp
+00c1bbd0	SetLoopCount	CSoundPlayParameters	__thiscall	void	2	CThing *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CThing_CThingSetCurrentMapNumberb_00c1bbd0.cpp
+00c1bbe0	SetGainSendFaders	CSoundPlayParameters	__thiscall	void	2	CThing *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CThing_CThingSetCurrentMapNumberc_00c1bbe0.cpp
+00c1bbf0	SetPitchSendFaders	CSoundPlayParameters	__thiscall	void	2	CTCPhysicsNavigator *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\EnableNavigator_EnableNavigator_00c1bbf0.cpp
+00c1bc00	SetGroup	CSoundPlayParameters	__thiscall	void	2	CThing *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CThing_CThingSetCurrentMapNumberd_00c1bc00.cpp
+00c1bc10	SetInterruptable	CSoundPlayParameters	__thiscall	void	1	C3DAnimationSequenceData *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\C3DAnimationSequenceData_SetupIdentityFlag_00c1bc10.cpp
 00c1bc30	SetupIdentityFlag	C3DAnimationSequenceData	__thiscall	void	1	C3DAnimationSequenceData *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\C3DAnimationSequenceData_SetupIdentityFlag_00c1bc30.cpp
 00c1bc50	SetupIdentityFlag	C3DAnimationSequenceData	__thiscall	void	1	C3DAnimationSequenceData *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\C3DAnimationSequenceData_SetupIdentityFlag_00c1bc50.cpp
-00c1bc70	InitialiseFromFileData	C3DAnimationSequence	__thiscall	bool	4	C3DAnimationSequence *,C3DAnimFileSequenceChunk *,C3DAnimationSequenceData *,CSimpleMemoryPool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\C3DAnimationSequence_InitialiseFromFileData_00c1bc70.cpp
+00c1bc70	SetProbability	CSoundPlayParameters	__thiscall	bool	4	C3DAnimationSequence *,C3DAnimFileSequenceChunk *,C3DAnimationSequenceData *,CSimpleMemoryPool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\C3DAnimationSequence_InitialiseFromFileData_00c1bc70.cpp
 00c1bc90	Init	CChickenSign	__thiscall	void	1	CChickenSign *	1	yes	accepted									
 00c1bd10	CSoundPlayParameters	CSoundPlayParameters	__thiscall	undefined	1	list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_> *	0	yes	accepted									
 00c1bd20	CDateAndTime	CDateAndTime	__thiscall	undefined	8	CDateAndTime *,long,ulong,ulong,ulong,ulong,ulong,ulong	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CDateAndTime_CDateAndTime_00c1bd20.cpp
@@ -44521,11 +44521,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c1d4e0	_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::CSymbolInfo>_>	std	__fastcall	void	2	allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_> *,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00c1d4e0.cpp
 00c1d500	JenkinsHashBuffer	_global	unknown	undefined	0		0	yes	accepted									
 00c1d780	~CPair_00c1d780	_unattributed	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
-00c1d7d0	IsFinished	_global	__thiscall	bool	1	CScriptModuleSelfTerminateBase *	1	yes	accepted									
-00c1d7f0	GetMemoryFootprint	CMap	__thiscall	long	1	CMap *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CMap_GetMemoryFootprint_00c1d7f0.cpp
-00c1d810	IsFinished	NCameraModes::CScriptModuleSelfTerminateBase	__thiscall	bool	1	CScriptModuleSelfTerminateBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CAnimation_IsFinished_00c1d810.cpp
+00c1d7d0	GetAlignedPosition	CStreamedSample	__thiscall	bool	1	CScriptModuleSelfTerminateBase *	1	yes	accepted									
+00c1d7f0	GetPaddedSize	CStreamedSample	__thiscall	long	1	CMap *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CMap_GetMemoryFootprint_00c1d7f0.cpp
+00c1d810	GetReadLength	CStreamedSample	__thiscall	bool	1	CScriptModuleSelfTerminateBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CAnimation_IsFinished_00c1d810.cpp
 00c1d820	GetRemainingTimeSeconds	CScriptModuleTimer	unknown	undefined	0		0	yes	accepted									
-00c1d850	GetTotalTimeSeconds	CVtable_012b32a0	__thiscall	bool	2	CTCCreatureNavigation *,C3DVector *	1	yes	accepted									
+00c1d850	GetBlockCount	CStreamedSample	__thiscall	bool	2	CTCCreatureNavigation *,C3DVector *	1	yes	accepted									
 00c1d880	CDisplayElement_00c1d880	NUISystem::CDisplayElement_00c1d880	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
 00c1d8b0	~CVtable_012b32a0	CVtable_012b32a0	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
 00c1d8c0	UpdateState	CScriptModuleTimer	unknown	undefined	0		0	yes	accepted									
@@ -44547,8 +44547,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c1df40	IsFull	PKCOneShotQueue<SFileReply>	unknown	undefined	0		0			discovered	gapscan							
 00c1df50	CReplyMailbox	CReplyMailbox	unknown	undefined	0		0	yes	accepted									
 00c1df70	AIStateGroup_InitializeAndDispatch	_global	unknown	undefined	0		0	yes	accepted									
-00c1e050	CUIComponent_00c1e050	CUIComponent_00c1e050	__thiscall	undefined	9	CStringAndCage *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *,float,float,float,bool,float,float	0	yes	accepted									
-00c1e080	~CVtable_012b33a4	CVtable_012b33a4	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
+00c1e050	CMemorySample	CMemorySample	__thiscall	undefined	9	CStringAndCage *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *,float,float,float,bool,float,float	0	yes	accepted									
+00c1e080	~CMemorySample	CMemorySample	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted									
 00c1e090	CopyData	CVtable_012b33a4	unknown	undefined	0		0			discovered	gapscan							
 00c1e0c0	sub_00c1e0c0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c1e0d0	sub_00c1e0d0	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -44581,19 +44581,19 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c1e900	Remove	CPtrArray	unknown	undefined	0		0	yes	accepted									
 00c1e970	GetStreamBlockOffset	_global	__thiscall	bool	1	CCombatSequenceBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CCombatSequenceBase_IsBoastSequence_00c1e970.cpp
 00c1e990	GetStreamBlockTail	_global	unknown	undefined	0		0	yes	accepted									
-00c1e9c0	GetSequencePhase	CSequenceClient00c1e9f0	__thiscall	long	3	CWorldMap *,long,long	1	yes	accepted									
-00c1e9f0	GetAlignedDuration	CSequenceClient00c1e9f0	__thiscall	bool	2	CThingFilter_In3DRange *,CThing *	1	yes	accepted									
+00c1e9c0	GetStreamBlockPrefix	CSample	__thiscall	long	3	CWorldMap *,long,long	1	yes	accepted									
+00c1e9f0	GetStreamBlockPadding	CSample	__thiscall	bool	2	CThingFilter_In3DRange *,CThing *	1	yes	accepted									
 00c1ea20	IsUnreferenced	CSample	__thiscall	wchar_t	1	CManager *	1	yes	accepted									
 00c1ea30	IncrementLifetimer	CParticle	__thiscall	void	1	CParticle *	1	yes	accepted									
 00c1ea40	Release	CSample	__thiscall	void	1	CParticle *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CParticle_IncrementLifetimer_00c1ea40.cpp
 00c1ea50	sub_00c1ea50	_global	unknown	undefined	0		0			discovered	gapscan							
 00c1ea60	LoadData	CSoundSample	__thiscall	bool	2	CTCCreatureNavigation *,C3DVector *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CTCCreatureNavigation_IsPosNavLineOfSightTo_00c1ea60.cpp
-00c1ea80	GetSize	CSoundSample	__thiscall	long	1	CMap *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CMap_GetMemoryFootprint_00c1ea80.cpp
-00c1eaa0	CUIComponentBase	CUIComponentBase	unknown	undefined	0		0	yes	accepted									
-00c1eb10	~CVtable_012b3404	CVtable_012b3404	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\global_operatornew_00c1eb10.cpp
-00c1eb30	Expand	CUnprovenPointerArray<CUnprovenPointerElement_00C1EB30>	unknown	undefined	0		0	yes	accepted									
+00c1ea80	GetPaddedSize	CSample	__thiscall	long	1	CMap *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CMap_GetMemoryFootprint_00c1ea80.cpp
+00c1eaa0	CSample	CSample	unknown	undefined	0		0	yes	accepted									
+00c1eb10	~CSample	CSample	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\global_operatornew_00c1eb10.cpp
+00c1eb30	Grow	CPtrArray<struct_CSample_*>	unknown	undefined	0		0	yes	accepted									
 00c1ebc0	Add	CPtrArray<CUIComponentBase*>	__thiscall	vector<CActionInputControl,std::allocator<CActionInputControl>_> *	1	CUserProfileManager *	1	yes	accepted									
-00c1ebf0	Remove	CPtrArray	unknown	undefined	0		0	yes	accepted									
+00c1ebf0	Remove	CPtrArray<struct_CSample_*>	unknown	undefined	0		0	yes	accepted									
 00c1ec40	`scalar deleting destructor'	CVtable_012b3404	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ec40.cpp
 00c1ec60	sub_00c1ec60	_global	unknown	undefined	0		0			discovered	gapscan							
 00c1ec70	MatchesKey	CVisitedItem	unknown	undefined	0		0	yes	accepted									
@@ -44725,16 +44725,16 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c20370	IsActive	CTCScriptedControl	__thiscall	bool	1	CTCScriptedControl *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCScriptedControl_IsActive_00c20370.cpp
 00c20390	SEventRecord	SEventRecord	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted									
 00c203a0	CMessageListOwner_00c203a0	CMessageListOwner_00c203a0	__thiscall	undefined	1	CAtmosProcess *	0	yes	accepted									
-00c203c0	TransferOut	CPersistTraits<long>	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CPersistTraitslong_TransferOut_00c203c0.cpp
-00c203e0	SetAsPumpCombatActions	CBrainOutput	__thiscall	void	1	CBrainOutput *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBrainOutput_SetAsPumpCombatActions_00c203e0.cpp
-00c20400	TransferOut	CPersistTraits<long>	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CPersistTraitslong_TransferOut_00c20400.cpp
+00c203c0	SetGain	CSoundPlayParameterOverride	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CPersistTraitslong_TransferOut_00c203c0.cpp
+00c203e0	SetPitch	CSoundPlayParameterOverride	__thiscall	void	1	CBrainOutput *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBrainOutput_SetAsPumpCombatActions_00c203e0.cpp
+00c20400	SetPitchVar	CSoundPlayParameterOverride	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CPersistTraitslong_TransferOut_00c20400.cpp
 00c20420	SetScale	CPKVoiceParams	__thiscall	void	1	CBrainOutput *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBrainOutput_SetAsPumpCombatActions_00c20420.cpp
-00c20440	SetFilter_00c20440	CPKVoiceParams	__fastcall	binder2nd<std::greater<long>_>	2	greater<long> *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\bind2ndstd_greaterlonglong_00c20440.cpp
-00c20460	SetAsPumpCombatActions	CBrainOutput	__thiscall	void	1	CBrainOutput *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBrainOutput_SetAsPumpCombatActions_00c20460.cpp
+00c20440	SetLoopCount	CSoundPlayParameterOverride	__fastcall	binder2nd<std::greater<long>_>	2	greater<long> *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\bind2ndstd_greaterlonglong_00c20440.cpp
+00c20460	SetInterruptable	CSoundPlayParameterOverride	__thiscall	void	1	CBrainOutput *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBrainOutput_SetAsPumpCombatActions_00c20460.cpp
 00c20480	SetMinDistance	CPKVoiceParams	__thiscall	void	1	CBrainOutput *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBrainOutput_SetAsPumpCombatActions_00c20480.cpp
 00c204a0	SetMaxDistance	CPKVoiceParams	__thiscall	void	1	CBrainOutput *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBrainOutput_SetAsPumpCombatActions_00c204a0.cpp
-00c204c0	SetWordA	COverriddenChickenSign	__fastcall	binder2nd<std::greater<long>_>	2	greater<long> *,long *	1	yes	accepted									
-00c20560	bind2nd<std::greater<long>,long>	std	__fastcall	binder2nd<std::greater<long>_>	2	greater<long> *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\bind2ndstd_greaterlonglong_00c20560.cpp
+00c204c0	SetPriority	CSoundPlayParameterOverride	__fastcall	binder2nd<std::greater<long>_>	2	greater<long> *,long *	1	yes	accepted									
+00c20560	SetGroup	CSoundPlayParameterOverride	__fastcall	binder2nd<std::greater<long>_>	2	greater<long> *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\bind2ndstd_greaterlonglong_00c20560.cpp
 00c20580	ApplyTo	CSoundPlayParameterOverride	unknown	undefined	0		0	yes	accepted									
 00c206e0	GetPlaybackKind	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20720	CheckState	CSoundEvent	unknown	undefined	0		0	yes	accepted									
@@ -45139,12 +45139,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c27b70	GetTrackBit0	CPKVoiceParams	__thiscall	bool	1	CTCPhysicsStandard *	1	yes	accepted									
 00c27b80	GetTrackBit1	CPKVoiceParams	__thiscall	bool	1	CTCPhysicsStandard *	1	yes	accepted									
 00c27b90	GetTrackBit2	CPKVoiceParams	__thiscall	float	1	CGenericVertex<CTVertexLandscapeBackgroundBase> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CGenericVertexLandscapeBg_GenericVertexGetU1_00c27b90.cpp
-00c27ba0	SetWordC	CMaskedChickenSign	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\vectorEWeaponClass_UmoveEWeaponClass_00c27ba0.cpp
-00c27bc0	GetWordC	CMaskedChickenSign	unknown	undefined	0		0	yes	accepted									
-00c27bf0	SetByteD	CMaskedChickenSign	unknown	undefined	0		0	yes	accepted									
+00c27ba0	SetGainSendFaders	CSoundPlayParameterOverride	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\vectorEWeaponClass_UmoveEWeaponClass_00c27ba0.cpp
+00c27bc0	GetGainSendFaders	CSoundPlayParameterOverride	unknown	undefined	0		0	yes	accepted									
+00c27bf0	SetPitchSendFaders	CSoundPlayParameterOverride	unknown	undefined	0		0	yes	accepted									
 00c27c10	Load	CPKVoiceParams	unknown	undefined	0		0	yes	accepted									
-00c27d40	MergeWordC	CMaskedChickenSign	unknown	undefined	0		0	yes	accepted									
-00c27d80	MergeByteD	CMaskedChickenSign	unknown	undefined	0		0	yes	accepted									
+00c27d40	MergeGainSendFaders	CSoundPlayParameterOverride	unknown	undefined	0		0	yes	accepted									
+00c27d80	MergePitchSendFaders	CSoundPlayParameterOverride	unknown	undefined	0		0	yes	accepted									
 00c27e60	ReleaseBuffer	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
 00c27ea0	CreateArea	PKCHandleBasedMemoryPool	__fastcall	void	2	_func_uint_wchar_t *,_func_uint *	1	yes	accepted									
 00c27ef0	InsertFreeArea	PKCHandleBasedMemoryPool	__thiscall	void	2	CHandleBasedMemoryPool *,CHeader *	1	yes	accepted									
@@ -45209,10 +45209,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c29d90	VisitFour	NUnprovenLibraryCallbacks::CGroup	unknown	undefined	0		0			discovered	gapscan							
 00c29dc0	sub_00c29dc0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c29eb0	~CSoundEventGroup	CSoundEventGroup	unknown	undefined	0		0	unmeasured	review-low						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\global_CtorSetVtable012b40a4_00c29eb0.cpp
-00c29ec0	AddAgent	CSteeringGroup	__thiscall	void	3	CEngineInternalPrimitiveParticleSpriteTrailGroup *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CEngineInternalPrimitive_Update_00c29ec0.cpp
+00c29ec0	AddMember	CSoundEventGroup	__thiscall	void	3	CEngineInternalPrimitiveParticleSpriteTrailGroup *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CEngineInternalPrimitive_Update_00c29ec0.cpp
 00c29ee0	RemoveAgent	CSteeringGroup	unknown	undefined	0		0	yes	accepted									
 00c29f50	CSoundEventGroup	CSoundEventGroup	unknown	undefined	0		0	unmeasured	review-low									
-00c29f70	Attach	CTrailListener_00c29f70	__thiscall	float	2	CGameScriptInterface *,C3DVector *	1	yes	accepted									
+00c29f70	Initialise	CSoundEventGroup	__thiscall	float	2	CGameScriptInterface *,C3DVector *	1	yes	accepted									
 00c29fa0	sub_00c29fa0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c29fb0	~PKCSemaphore	PKCSemaphore	__thiscall	void	1	CPersistTraits<CReactionFrequencyTraitsArray> *	1	yes	accepted									
 00c29fc0	PKCSemaphore	PKCSemaphore	unknown	undefined	0		0	yes	accepted									
@@ -45420,7 +45420,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2c570	`scalar deleting destructor'	CVtable_012b45e8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c570.cpp
 00c2c590	GetLeafDataFromWindow_00c2c590	_unattributed	__thiscall	void	2	CTCCameraPointFixedPoint *,CGuiVarTransferStruct *	1	yes	accepted									
 00c2c600	GetLeafDataFromWindow_00c2c600	_unattributed	__thiscall	void	2	CTCCameraPointFixedPoint *,CGuiVarTransferStruct *	1	yes	accepted									
-00c2c670	ApplyTo	CFlagOverride	unknown	undefined	0		0	yes	accepted									
+00c2c670	ApplyTo	PKCFlagPatch	unknown	undefined	0		0	yes	accepted									
 00c2c6b0	CFlagOverride	CFlagOverride	__thiscall	void	1	CQ_GuildTrainingPreMeleeScript *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\Init_Init_00c2c6b0.cpp
 00c2c6e0	`scalar deleting destructor'	CVtable_012b4630	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c6e0.cpp
 00c2c700	~CScriptRoot	CScriptRoot	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2c700.cpp
@@ -46567,7 +46567,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c44c50	InitializeThingFilters	CAmbientEmitter	unknown	undefined	0		0	yes	accepted									
 00c44ce0	AcquireSounds	CAmbientEmitter	unknown	undefined	0		0	yes	accepted									
 00c44d30	ClearEvents	CAmbientEmitter	unknown	undefined	0		0	yes	accepted									
-00c44d80	CVtable_012b7bb4	CVtable_012b7bb4	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
+00c44d80	CAmbientVolumeVisitor	CAmbientVolumeVisitor	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
 00c44da0	CVtable_012b7bbc	CVtable_012b7bbc	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
 00c44dc0	UpdateVolume	CAmbientEmitter	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c4\0x00C44DC0_global_FireballSpell_DispatchScaledDamage.cpp				
 00c44e30	Finish	CAmbientEmitter	unknown	undefined	0		0	yes	accepted									

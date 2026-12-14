@@ -1,44 +1,39 @@
-#include <cstdio>
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameterOverride.h"
 
-class CPersistContext;
-
-struct SubObj {
-    int dummy;
-    void Method(CPersistContext* ctx);
-};
-
-struct CPersistTraitsLong {
-    int flags;
-    char pad[4];
-    SubObj sub;
-};
-
-static SubObj* g_lastSub = 0;
-static void* g_lastCtx = (void*)0;
-
-void SubObj::Method(CPersistContext* ctx)
+#include <stdio.h>
+#include <string.h>
+union Image { unsigned long align; unsigned char bytes[sizeof(CSoundPlayParameterOverride)]; };
+static CSoundPlayParameterOverride* options;
+static float expected;
+static unsigned long before;
+static unsigned calls,errors;
+inline void CSoundPlayParameters::SetGain(float value)
 {
-    g_lastSub = this;
-    g_lastCtx = (void*)ctx;
+    ++calls;
+    if (this!=&options->Params || value!=expected || options->WhichParams!=before) ++errors;
 }
-
-void __fastcall TransferOut(CPersistTraitsLong* self, int /*edx*/, CPersistContext* ctx);
-
 int main()
 {
-    CPersistTraitsLong obj;
-    obj.flags = 0;
-    obj.sub.dummy = 42;
-    void* ctx = (void*)0xDEADBEEF;
-
-    TransferOut(&obj, 0, (CPersistContext*)ctx);
-
-    bool ok = true;
-    if (g_lastSub != &obj.sub) ok = false;
-    if (g_lastCtx != ctx) ok = false;
-    if (obj.flags != 1) ok = false;
-
-    if (ok) printf("00c203c0_TEST PASS\n");
-    else printf("FAIL sub=%p ctx=%p flags=%d\n", (void*)g_lastSub, g_lastCtx, obj.flags);
+    Image source,result;
+    options=reinterpret_cast<CSoundPlayParameterOverride*>(source.bytes);
+    memset(&source,0,sizeof source);
+    options->Params.SetGain(0);
+    if (calls!=1 || errors) return 2;
+    for (long index=0; index<65536; ++index) {
+        memset(&source,index&255,sizeof source);
+        before=0xface0000UL+index;
+        options->WhichParams=before;
+        result=source;
+        unsigned long wanted=before|0x1;
+        memcpy(result.bytes,&wanted,sizeof wanted);
+        expected=(index-32768)/16.f;
+        calls=0;
+        options->SetGain(expected);
+        if (errors || calls!=1 || memcmp(&source,&result,sizeof source)) return 1;
+    }
+    puts("00c203c0_TEST PASS 65536 full records");
     return 0;
 }

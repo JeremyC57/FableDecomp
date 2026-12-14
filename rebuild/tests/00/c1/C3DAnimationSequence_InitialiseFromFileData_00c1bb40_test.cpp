@@ -1,38 +1,24 @@
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameters.h"
+
 #include <stdio.h>
+#include <string.h>
+union Image { unsigned long align; unsigned char bytes[sizeof(CSoundPlayParameters)]; };
 
-static const float g_animScale = 65535.0f / 360.0f;
-
-class C3DAnimationSequence
-{ public:
-    int   Data;
-    int   field4;
-    short m_value;
-
-    void InitialiseFromFileData(float f)
-    {
-        m_value = (short)(f * g_animScale);
+int main() {
+    Image image,expected;
+    CSoundPlayParameters* p=reinterpret_cast<CSoundPlayParameters*>(image.bytes);
+    for (long n=0; n<65536; ++n) {
+        memset(image.bytes,n^0xa5,sizeof image.bytes);
+        expected=image;
+        float input=(n-32768)/256.0f;
+        long packed=((n-32768)*100L)/256L;
+        memcpy(expected.bytes+8,&packed,2);
+        p->SetPitch(input);
+        if (memcmp(image.bytes,expected.bytes,sizeof image.bytes)) return 1;
     }
-};
-
-void InitialiseFromFileData_C3DAnimationSequence(C3DAnimationSequence* self, float f);
-
-int main()
-{
-    C3DAnimationSequence a;
-    a.Data = 0; a.field4 = 0; a.m_value = 0;
-
-    // 360 deg * (65535/360) = 65535 -> truncates to short = -1 (0xFFFF)
-    InitialiseFromFileData_C3DAnimationSequence(&a, 1.0f);
-    short expect1 = (short)(1.0f * g_animScale);
-    if (a.m_value != expect1) { printf("FAIL v1 %d\n", a.m_value); return 1; }
-
-    InitialiseFromFileData_C3DAnimationSequence(&a, 90.0f);
-    short expect2 = (short)(90.0f * g_animScale);
-    if (a.m_value != expect2) { printf("FAIL v2 %d\n", a.m_value); return 1; }
-
-    InitialiseFromFileData_C3DAnimationSequence(&a, 0.0f);
-    if (a.m_value != 0) { printf("FAIL v3 %d\n", a.m_value); return 1; }
-
-    printf("INITFROMFILEDATA_OK %d %d\n", (int)expect1, (int)expect2);
+    puts("00c1bb40_TEST PASS 65536 full records");
     return 0;
 }

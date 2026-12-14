@@ -1,5 +1,4 @@
 // PKCDeferredBank::ApplyTo(PKCPlaybackState& state, bool alternate, bool withRange) -- libpk: apply the template's base flag patch, then its normal or alternate patch, optionally copy its two range words; return the state
-// Leaf: ?ApplyTo@PKCDeferredBank@@
 // Class (naming wave 13, owner decision 2026-11-01): PKCDeferredBank, the libpk deferred-bank object whose third vtable is
 //   0x012B29F8 (built by 0x00C14E40, destroyed by 0x00C14F90); descriptive, libpk has no RTTI and no class strings.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C14A80, 76 bytes (+ int3 padding), __fastcall `ret 0Ch`, returns the state reference.
@@ -12,43 +11,33 @@
 // Callee: PKCFlagPatch::ApplyTo(PKCPlaybackState&) const @ 0x00C2C670 (three calls; results dropped).
 // Shape: an if/else of two ApplyTo calls: VC7.1 hoists the shared `push state` above the test and merges the calls
 //   (a `(alternate ? AlternatePatch : NormalPatch).ApplyTo(state)` ternary selects `this` before the push).
-struct PKCPlaybackState {
-    unsigned char _pad00[0x48];
-    long RangeStart;                        // +0x48
-    long RangeEnd;                          // +0x4C
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c14a80 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?ApplyTo@PKCDeferredBank@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: Base and alternate patch selection, then optional range stores at +48/+4c in the 80-byte voice record.
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+#define FABLE_RETAIL_AMBIENT_EVENT_PASS32
+#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#include "libpk/CAmbientEvent.h"
 
-class PKCFlagPatch {                        // vtable 0x012B4630, 12 bytes
-public:
-    void*          m_vtable;                // +0x00
-    unsigned short m_setBitsB;              // +0x04
-    unsigned short m_maskB;                 // +0x06
-    unsigned short m_setBitsA;              // +0x08
-    unsigned short m_maskA;                 // +0x0A
-    PKCPlaybackState& ApplyTo(PKCPlaybackState& state) const;   // 0x00C2C670
-};
-
-class PKCDeferredBank {
-public:
-    unsigned char _pad00[0x78];
-    PKCFlagPatch BasePatch;                 // +0x78
-    PKCFlagPatch NormalPatch;               // +0x84
-    PKCFlagPatch AlternatePatch;            // +0x90
-    long         RangeStart;                // +0x9C
-    long         RangeEnd;                  // +0xA0
-    PKCPlaybackState& ApplyTo(PKCPlaybackState& state, bool alternate, bool withRange);
-};
-
-PKCPlaybackState& PKCDeferredBank::ApplyTo(PKCPlaybackState& state, bool alternate, bool withRange)
+CPKVoiceParams& PKCDeferredBank::ApplyTo(CPKVoiceParams& params,bool alternate,bool withRange)
 {
-    BasePatch.ApplyTo(state);
+    BasePatch.ApplyTo(params);
     if (alternate)
-        AlternatePatch.ApplyTo(state);
+        AlternatePatch.ApplyTo(params);
     else
-        NormalPatch.ApplyTo(state);
+        NormalPatch.ApplyTo(params);
     if (withRange) {
-        state.RangeStart = RangeStart;
-        state.RangeEnd = RangeEnd;
+        params.Unrecovered48=RangeStart;
+        params.Unrecovered4c=RangeEnd;
     }
-    return state;
+    return params;
 }

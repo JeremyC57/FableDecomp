@@ -65,7 +65,7 @@ va	section	kind	evidence
 0x01230134	.rdata	vftable	RTTI .?AVCManager@NUISystem@@
 0x012305A0	.rdata	bound	?g_shopLikesThreshold@@3MB (witness 00799350)
 0x01230894	.rdata	bound	_MAX_NODE_SIZE (witness 00a770b0)
-0x01230A08	.rdata	bound	_g_animScale (witness 00c1bb40)
+0x01230A08	.rdata	bound	?CGSI_Rumble_Hundred@@3MB (witness 0088ed20)
 0x01230A5C	.rdata	bound	?Scale_01230a5c@@3MB (witness 00c2e2b0)
 0x01230BA0	.rdata	vftable	RTTI .?AVCDefPointeeBase@@
 0x01230BCC	.rdata	vftable	RTTI .?AVCDefClassBase@@
@@ -2902,10 +2902,10 @@ va	section	kind	evidence
 0x012B3290	.rdata	bound	??_7CAudioResources@@6B@ (witness 00c1c700)
 0x012B32A0	.rdata	bound	??_7CDisplayElement_00c1d880@@6B@ (witness 00c1d880)
 0x012B32CC	.rdata	bound	??_7CDispatch_00c1df70@@6B@ (witness 00c1df70)
-0x012B33A4	.rdata	bound	??_7CUIComponent_00c1e050@@6B@ (witness 00c1e050)
+0x012B33A4	.rdata	bound	??_7CMemorySample@@6B@ (witness 00c1e050)
 0x012B33C0	.rdata	bound	??_7CUIComponent_00c1e110@@6B@ (witness 00c1e110)
 0x012B33F0	.rdata	bound	??_7CDriver@@6B@ (witness 00c1e260)
-0x012B3404	.rdata	bound	?g_vt_c1eb10@@3HA (witness 00c1eb10)
+0x012B3404	.rdata	bound	??_7CSample@@6B@ (witness 00c1eaa0)
 0x012B3420	.rdata	bound	??_7CVtable_012b3420@@6B@ (witness 00c1ed90)
 0x012B3444	.rdata	bound	??_7CVtable_012b3444@@6B@ (witness 00c1ede0)
 0x012B3474	.rdata	bound	??_7CHashedItem@@6B@ (witness 00c20230)
@@ -3073,7 +3073,7 @@ va	section	kind	evidence
 0x012B7B60	.rdata	bound	_kMinLevel (witness 00c6bdc0)
 0x012B7B88	.rdata	bound	??_7CAIStateGroup_Derived_00c44580@@6B@ (witness 00c44580)
 0x012B7BAC	.rdata	bound	??_7CVtable_012b7bac@@6B@ (witness 00c450d0)
-0x012B7BB4	.rdata	bound	??_7CVtable_012b7bb4@@6B@ (witness 00c44d80)
+0x012B7BB4	.rdata	bound	??_7CAmbientVolumeVisitor@@6B@ (witness 00c44d80)
 0x012B7BBC	.rdata	bound	??_7CVtable_012b7bbc@@6B@ (witness 00c44da0)
 0x012B7C08	.rdata	bound	??_7CParam_012b7c08@@6B@ (witness 00c45220)
 0x012B7CA0	.rdata	bound	??_7CContainerA_00c44f80@@6B@ (witness 00c44f80)

@@ -1380,12 +1380,12 @@ line	tag	address	correct_symbol	status	other_spellings
 1431	595	00c18ad0	?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	partial	?RotateRight@PKCTRRedblackTree_00c18ad0@@QAEXPAUPKCTRRedblackNode_00c18ad0@@@Z || ?RotateRight@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z
 1432	595	00c1b200	?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	partial	?RotateLeft@PKCTRRedblackMap_00c1b200@@QAEXPAUPKCTRRedblackNode_00c1b200@@@Z || ?RotateLeft@PKCTRRedblackMap_00c1b470@@QAEXPAUPKCTRRedblackNode_00c1b470@@@Z
 1433	595	00c1b250	?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	partial	?RotateRight@PKCTRRedblackMap_00c1b250@@QAEXPAUPKCTRRedblackNode_00c1b250@@@Z || ?RotateRight@PKCTRRedblackMap_00c1b470@@QAEXPAUPKCTRRedblackNode_00c1b470@@@Z
-1434	595	00c1bb80	?SetLoopStart@CSoundPlayParameters@@QAEXM@Z	open	?SetC@CRecordBuilder_00c16310@@QAEXJ@Z || ?SetLoopStart@CSoundPlayParameters@@QAEXJ@Z || ?SetMinDist@CSoundPlayParameters@@QAEXM@Z || ?SetRangeMin@CChickenSign@@QAEXM@Z || ?Set_00c1bb80@CPKParamSlot_00c1bb80@@QAEXM@Z
-1435	595	00c1bba0	?SetLoopEnd@CSoundPlayParameters@@QAEXM@Z	open	?Set10@CRecordBuilder_00c16310@@QAEXJ@Z || ?SetLoopEnd@CSoundPlayParameters@@QAEXJ@Z || ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z || ?SetRangeMax@CChickenSign@@QAEXM@Z || ?Set_00c1bba0@CPKParamSlot_00c1bb80@@QAEXM@Z
+1434	595	00c1bb80	?SetLoopStart@CSoundPlayParameters@@QAEXM@Z	open	?SetC@CRecordBuilder_00c16310@@QAEXJ@Z || ?SetMinDist@CSoundPlayParameters@@QAEXM@Z || ?SetRangeMin@CChickenSign@@QAEXM@Z
+1435	595	00c1bba0	?SetLoopEnd@CSoundPlayParameters@@QAEXM@Z	open	?Set10@CRecordBuilder_00c16310@@QAEXJ@Z || ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z || ?SetRangeMax@CChickenSign@@QAEXM@Z
 1436	595	012bee90	?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B	open	?SAL_EAX30_ListenerProperties@@3U_GUID@@B
-1437	595	00c29f70	?Init@CSoundGroup_00c29ec0@@QAEXPAVCSoundSystem_00c131c0@@JPAUCSoundInstance_00c131c0@@@Z	closed	
-1438	595	00c29ec0	?AddMember@CSoundGroup_00c29ec0@@QAEXPAUCSoundInstance_00c131c0@@@Z	partial	?AddAgent@CSteeringGroup@@QAEXPAVCSteeringAgent@@@Z || ?Update@CTrailListener_00c29f70@@QAEXJ@Z
-1439	595	00c12cd0	?StartSound@CSoundSystem_00c131c0@@QAEPAUCSoundInstance_00c131c0@@PAX0PAUCSoundRequest_00c131c0@@J@Z	partial	?FindEntry_00c12cd0@CSoundEventManager@@QAEPAUCSoundEventEntry_00c13140@@JJPBUCPKVoiceParams@@J@Z || ?Resolve@CCombatGeometry_00c12d50@@QAEPAUCHit_00c12d50@@PAX0PAUCQuery_00c12d50@@J@Z || ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z || ?StartSound@CPooledResourceManager@@QAEXPAVCSoundDriver@@JPAJ1@Z
+1437	595	00c29f70	?Init@CSoundGroup_00c29ec0@@QAEXPAVCSoundSystem_00c131c0@@JPAUCSoundInstance_00c131c0@@@Z	partial	?Initialise@CSoundEventGroup@@QAEXPAUCSoundEventManager@@JPAUCSoundEvent@@@Z
+1438	595	00c29ec0	?AddMember@CSoundGroup_00c29ec0@@QAEXPAUCSoundInstance_00c131c0@@@Z	partial	?AddMember@CSoundEventGroup@@QAEXPAUCSoundEvent@@@Z
+1439	595	00c12cd0	?StartSound@CSoundSystem_00c131c0@@QAEPAUCSoundInstance_00c131c0@@PAX0PAUCSoundRequest_00c131c0@@J@Z	partial	?Resolve@CCombatGeometry_00c12d50@@QAEPAUCHit_00c12d50@@PAX0PAUCQuery_00c12d50@@J@Z || ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z || ?StartSound@CPooledResourceManager@@QAEXPAVCSoundDriver@@JPAJ1@Z
 1441	595	0143e8b8	?g_hklCurrent@@3PAUHKL__@@A	open	_g_hklCurrent
 1442	mig9	00cdee00	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	closed	
 1443	mig9	0042f974	??1?$CCountedPointer@VCIEngine@@@@QAE@XZ	open	?ReleaseData@?$CCountedPointer@VCIEngine@@@@QAEXXZ
@@ -1550,7 +1550,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1692	c602	0143ccdc	?s_pOps@CDspObject@@2PAUCDspOps@@A	open	?Backend_0143ccdc@@3PAUBackend@@A || ?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A || ?s_pSharedTable@CVtable_012BF050@@2PAXA || ?s_pSharedTable@CVtable_012bf050@@2PAXA
 1693	c602	00c26090	?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z	partial	?Equip@CItem_00c26de0@@QAEJPAUCOwner_00c26de0@@J@Z || ?FinishLoading@CStreamBuffer@@QAEJPAVCPooledResourceManager@@J@Z
 1694	c602	00c28380	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z	open	?GetPointerFromHandle@PKCHandleBasedMemoryPool@@QAEPAXJ@Z
-1695	c602	00c1e9c0	?GetDataSize@CSoundSample@@QAEJXZ	partial	?BaseFootprintB@CMap@@QAEJXZ || ?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ || ?GetSubMemB@CMap@@QAEJXZ || ?Query@CFrameCounter_Retail@@QAEJXZ || ?isf_count@@YIHPAUS@@@Z
+1695	c602	00c1e9c0	?GetDataSize@CSoundSample@@QAEJXZ	open	?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ || ?GetStreamBlockPrefix@CSample@@QAEJXZ
 1696	c602	00c2d920	?GetPCMBufferSize@CSoundFormat@@QAEKXZ	partial	?Count@CSub_00c1e280@@QAEJXZ
 1697	c602	0143bb14	?g_lock_0143bb14@@3VPKCCriticalSection@@A	partial	?g_AtmosProfileSection_0143bb14@@3PAEA || ?g_AudioProfileSection_0143bb14@@3PAEA || ?g_SteeringTimer@@3PADA || ?g_lock_0143bb14@@3UCGlobalLockTarget@@A || ?g_settingsLock@@3UPKCCriticalSection@@A || ?g_settingsLock@@3VPKCCriticalSection@@A
 1698	c602	00c2d7b0	?CheckPlayable@CSoundFormat@@QAEJXZ	closed	
@@ -1986,7 +1986,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2278	c634	0097e200	?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	partial	?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ || ?AIAction_DoNothing@CAIStateGroup_UsesSeat@@QAEJXZ || ?AIAction_DoNothing@DragonMethods@@QAEJXZ
 2279	c634	008fcf40	?Terminate@CAIStateGroupBase@@QAEXXZ	partial	?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ || ?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ || ?f4@@YIXPAX@Z
 2280	c634	00c19250	??1CPKListImpl@@QAE@XZ	open	??1PKCTRRedblackTree@@QAE@XZ || ??1PKCTRRedblackTree@@UAE@XZ
-2281	c634	00c2c670	?ApplyTo@CFlagOverride@@QBEAAUPKCPlaybackState@@AAU2@@Z	open	?Add@CItemList_00c2c7b0@@QAEXPAUCRegisteredItem@@@Z || ?Add@CItemList_00c383d0@@QAEXPAUCRegisteredItem@@@Z || ?ApplyTo@CFlagOverride@@QBEAAVCFlagState@@AAV2@@Z || ?ApplyTo@PKCFlagPatch@@QBEAAUPKCPlaybackState@@AAU2@@Z
+2281	c634	00c2c670	?ApplyTo@CFlagOverride@@QBEAAUPKCPlaybackState@@AAU2@@Z	open	?Add@CItemList_00c2c7b0@@QAEXPAUCRegisteredItem@@@Z || ?Add@CItemList_00c383d0@@QAEXPAUCRegisteredItem@@@Z || ?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z
 2282	c634	00c14e40	??0PKCPlaybackTemplate@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	open	??0CTCDiceGame_00c08b80@@QAE@PAUCDiceHost_00c08b80@@PAPAXPAX@Z || ??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z
 2283	c634	00c14a50	?DeleteData@PKCPlaybackTemplate@@QAEXPAVCData_00c14a50@@@Z	open	?DeleteData@PKCDeferredBank@@QAEXPAVCData_00c14a50@@@Z
 2284	c634	00c14b50	?SetOptionCC@PKCPlaybackTemplate@@UAEX_N@Z	open	?SetOptionCC@PKCDeferredBank@@UAEX_N@Z
@@ -4024,7 +4024,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4558	c723	00b44f20	?SetupShaderPointLights@CEngineLightingManager@@QAEXABVCEngineLocalLightArray@@@Z	closed	
 4559	c723	00b6cbd0	?resize@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXI@Z	closed	
 4560	c723	00b7edf0	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z	closed	
-4561	c725	00c1eb10	??1CVtable_012b3404@@UAE@XZ	partial	??1CUIComponentBase_00c1e180@@QAE@XZ || ?Op@C@@QAEXXZ
+4561	c725	00c1eb10	??1CVtable_012b3404@@UAE@XZ	partial	??1CSample@@UAE@XZ || ??1CUIComponentBase_00c1e180@@QAE@XZ
 4562	c723	00c2a890	?SendStateAndReset@CNavigatorSwitch@@QAEXXZ	closed	
 4563	c725	00c426e0	?Close@CVtable_012b4f9c@@UAEXXZ	partial	??1CBase_00c426e0@@QAE@XZ || ?Close@CWADFile_00c347b0@@QAEXXZ || ?M@C00c426e0@@QAEXXZ
 4564	c725	00c4cf40	??1CVtable_012B8778@@UAE@XZ	open	??1CAIStateGroupBase_00c3cf40@@QAE@XZ || ??1CCodaObject@@UAE@XZ
@@ -4063,7 +4063,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4597	c725	00c57310	??1CVtable_012b8df8@@UAE@XZ	open	??1CSalOutputDs@@UAE@XZ
 4598	c725	00c577b0	??1CVtable_012b8ed4@@UAE@XZ	closed	
 4599	c725	012b32a0	??_7CVtable_012b32a0@@6B@	partial	??_7CDisplayElement_00c1d880@@6B@
-4600	c725	012b33a4	??_7CVtable_012b33a4@@6B@	partial	??_7CUIComponent_00c1e050@@6B@
+4600	c725	012b33a4	??_7CVtable_012b33a4@@6B@	open	??_7CMemorySample@@6B@
 4601	cx13	0040e160	??$GetDefaultVal@J@CPersistContext@@KIJXZ	closed	
 4602	cx13	0040e250	??$GetDefaultVal@M@CPersistContext@@KIMXZ	closed	
 4603	cx13	004109a0	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@ABV1@@Z	closed	
@@ -4155,7 +4155,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4696	c728	006d4c00	??$TransferVector@U?$pair@VCCharString@@J@std@@@CPersistContext@@QAEXPBDAAV?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@@Z	closed	
 4697	c728	00c0e870	?CreateDriver@<one	open	?Apply@CEngine_00c16310@@QAEJPAXPBUCRecordBuilder_00c16310@@@Z || ?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z || ?CreateDriver@CScriptHost@@QAEPAXPAXABUCSoundPlayParameters@@@Z || ?CreateDriver@CStreamSoundBank@@QAEPAVCSoundDriver@@PAVCSoundSample@@PBVCSoundPlayParameters@@@Z
 4698	c728	00c0e7e0	?CreateSample@<bank	open	?CreateSample@CStreamSoundBank@@QAEPAVCSoundSample@@PAUSSampleFormat@@JJJ@Z
-4699	c728	00c12cd0	?StartSound@<owner	open	?FindEntry_00c12cd0@CSoundEventManager@@QAEPAUCSoundEventEntry_00c13140@@JJPBUCPKVoiceParams@@J@Z || ?Resolve@CCombatGeometry_00c12d50@@QAEPAUCHit_00c12d50@@PAX0PAUCQuery_00c12d50@@J@Z || ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z || ?StartSound@CPooledResourceManager@@QAEXPAVCSoundDriver@@JPAJ1@Z || ?StartSound@CSoundSystem_00c131c0@@QAEPAUCSoundInsta
+4699	c728	00c12cd0	?StartSound@<owner	open	?Resolve@CCombatGeometry_00c12d50@@QAEPAUCHit_00c12d50@@PAX0PAUCQuery_00c12d50@@J@Z || ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z || ?StartSound@CPooledResourceManager@@QAEXPAVCSoundDriver@@JPAJ1@Z || ?StartSound@CSoundSystem_00c131c0@@QAEPAUCSoundInstance_00c131c0@@PAX0PAUCSoundRequest_00c131c0@@J@Z
 4700	c728	00c1bd10	??0CSoundPlayParameters@@QAE@XZ	partial	??0CRecordBuilder_00c16310@@QAE@XZ
 4701	c728	00c26090	?FinishLoading@CStreamBuffer@@QAEJPA<owner>@@J@Z	open	?Equip@CItem_00c26de0@@QAEJPAUCOwner_00c26de0@@J@Z || ?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z || ?FinishLoading@CStreamBuffer@@QAEJPAVCPooledResourceManager@@J@Z
 4702	c728	00c26390	?Release@CStreamBuffer@@QAEXPA<owner>@@@Z	open	?Detach@CEntry_00c12140@@QAEXPAUCSoundEventManager@@@Z || ?Detach@CItem_00c26de0@@QAEXPAUCOwner_00c26de0@@@Z || ?Release@CStreamBuffer@@QAEXPAUCPanel@@@Z || ?Release@CStreamBuffer@@QAEXPAUCSoundEventManager@@@Z || ?Release@CStreamBuffer@@QAEXPAVCPooledResourceManager@@@Z
@@ -4296,7 +4296,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4887	land0411l	00c21780	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	closed	
 4888	land0411l	00c20a20	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z	closed	
 4889	land0411l	00c20950	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	closed	
-4890	land0411l	00c262e0	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSoundSample@@JJ@Z	partial	?Attach@CStreamBuffer@@QAEXPAUCPanel@@PAUCSoundSample@@JJ@Z || ?Attach@CStreamBuffer@@QAEXPAVCPooledResourceManager@@PAVCSoundSample@@JJ@Z
+4890	land0411l	00c262e0	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSoundSample@@JJ@Z	partial	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSample@@JJ@Z || ?Attach@CStreamBuffer@@QAEXPAVCPooledResourceManager@@PAVCSoundSample@@JJ@Z
 4891	land0411l	00c26390	?Release@CStreamBuffer@@QAEXPAUCSoundEventManager@@@Z	partial	?Detach@CEntry_00c12140@@QAEXPAUCSoundEventManager@@@Z || ?Detach@CItem_00c26de0@@QAEXPAUCOwner_00c26de0@@@Z || ?Release@CStreamBuffer@@QAEXPAUCPanel@@@Z || ?Release@CStreamBuffer@@QAEXPAVCPooledResourceManager@@@Z
 4892	land0411l	00c26090	?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z	partial	?Equip@CItem_00c26de0@@QAEJPAUCOwner_00c26de0@@J@Z || ?FinishLoading@CStreamBuffer@@QAEJPAVCPooledResourceManager@@J@Z
 4893	land0411l	00c26400	??1CStreamBuffer@@QAE@XZ	partial	??1CEntry_00c12140@@QAE@XZ || ??1CItem_00c26de0@@QAE@XZ || ?M@C00c26400@@QAEXXZ

@@ -1,46 +1,26 @@
-// CMaskedChickenSign::MergeWordC(unsigned short mask, unsigned short value) -- widen the word field's override mask by the given bits and store the record's own masked bits merged with the masked new value
-// Leaf: ?MergeWordC@CMaskedChickenSign@@
+// CSoundPlayParameterOverride::MergeGainSendFaders(unsigned short mask, unsigned short value) -- widen the word field's override mask by the given bits and store the record's own masked bits merged with the masked new value
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C27D40, 53 bytes (`ret 8`). Descriptive names (no PDB covers the libpk audio
 //   library): the manifest's "EWeaponClass_InsertWithMask" is propagated. Only caller: 0x00C2C688.
-// Callees: CChickenSign::GetWordC @ 0x00C1BAA0, CMaskedChickenSign::SetWordC @ 0x00C27BA0.
+// Callees: CSoundPlayParameters::GetGainSendFaders @ 0x00C1BAA0, CSoundPlayParameterOverride::SetGainSendFaders @ 0x00C27BA0.
 // Shape: `mask |= m_wordCMask` is done in place on the argument slot (`or word ptr [esp+8], ax`) before the getter
 //   call; the getter result is masked with the member re-read after the call (`and ax,[esi+4]`). The merge is a
 //   named `own` word with `own |= mask & value` (`or eax,edx`, pushed from eax): the one-expression argument
 //   zero-extends the getter result into ecx first, and `own | (mask & value)` ors into edx.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c27d40 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?MergeGainSendFaders@CSoundPlayParameterOverride@@QAEXGG@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: field positions from libpk shared play parameters and 00C20580.
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameterOverride.h"
 
-struct CChickenSign {                           // the packed parameter record (chunk 433 model, landed 0x00C1BC90)
-    unsigned char  m_level;                     // +0x00
-    unsigned char  m_offset;                    // +0x01
-    unsigned char  m_flags;                     // +0x02
-    unsigned char  m_byteD;                     // +0x03
-    short          m_wordB;                     // +0x04
-    unsigned short m_wordC;                     // +0x06
-    short          m_scale;                     // +0x08
-    unsigned short m_wordA;                     // +0x0a
-    unsigned short m_wordE;                     // +0x0c
-    unsigned short m_time;                      // +0x0e
-    unsigned short m_rangeMin;                  // +0x10
-    unsigned short m_rangeMax;                  // +0x12
-    unsigned short GetWordC() const;            // 0x00C1BAA0 (`mov ax,[ecx+6]`)
-    unsigned short GetByteD() const;            // 0x00C1BAB0 (`movzx ax,byte [ecx+3]`)
-    void SetWordC(unsigned short value);        // 0x00C1BBE0
-    void SetByteD(unsigned char value);         // 0x00C1BBF0
-};
-
-struct CMaskedChickenSign {                     // a CChickenSign plus per-field override masks
-    unsigned long  m_flags;                     // +0x00
-    unsigned short m_wordCMask;                 // +0x04 bits of m_wordC this record owns
-    unsigned short m_byteDMask;                 // +0x06 bits of m_byteD this record owns
-    CChickenSign   m_sign;                      // +0x08
-    void SetWordC(unsigned short mask, unsigned short value);   // 0x00C27BA0 (landed as "vector_EWeaponClass_Umove")
-    void SetByteD(unsigned short mask, unsigned char value);    // 0x00C27BF0
-    void MergeWordC(unsigned short mask, unsigned short value);
-};
-
-void CMaskedChickenSign::MergeWordC(unsigned short mask, unsigned short value)
+void CSoundPlayParameterOverride::MergeGainSendFaders(unsigned short mask,unsigned short value)
 {
-    mask |= m_wordCMask;
-    unsigned short own = m_sign.GetWordC() & m_wordCMask;
+    mask |= WhichGainSendFaders;
+    unsigned short own=Params.GetGainSendFaders() & WhichGainSendFaders;
     own |= mask & value;
-    SetWordC(mask, own);
+    SetGainSendFaders(mask,own);
 }
