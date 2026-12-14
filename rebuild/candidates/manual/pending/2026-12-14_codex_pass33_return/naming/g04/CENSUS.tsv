@@ -1,0 +1,11 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThingObject@@@Z	007eb030	007eb110	-	26	n
+??ACSuitPartMap@@QAEAAJABJ@Z	005bbbf3	005b4795	-	8	n
+?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	00617780	005fc620	-	1	n
+?GetTattooCardDef@@YI?AU?$CClearingDefPointer@UCTattooCardDef@@@@J@Z	005d9aa0	0059c983	-	15	n
+?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite_Methods@@QBE?AVCEngineFadeDistance@@XZ	00baa460	00baa4e0	-	0	n
+?ProcessNavigationLines@CPhysicsMesh@@QAEXXZ	00a74180	00a74360	-	0	n
+?TransformControllerInputFromRadiallyToRectangularlyLimited@@YI?AVC2DVector@@ABV1@@Z	00a04200	00a043a0	-	0	n
+?clear@CSuitPartMap@@QAEXXZ	004db795	005b4795	-	2	n
+?erase@CLineArray@@QAEPAVC2DLineF@@PAV2@0@Z	00a748e0	00a74360	-	2	n
+?resize@CLineArrayVector@@QAEXKABUCLineArray@@@Z	00a75230	00a74360	-	3	n

@@ -1,0 +1,8 @@
+address	source	test	pass	flags	module
+004038c0				/O2 /Oy /W3 /Ob0	
+004481d0				/O2 /Oy /W3 /Gr	
+00988110			00988110_TEST PASS		
+00988190			00988190_TEST PASS		
+00988a20			00988a20_TEST PASS		
+0098a760			0098a760_TEST PASS		
+00a74360				/O2 /Oy /W3 /Gr	

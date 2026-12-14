@@ -1,0 +1,3 @@
+address	status	n_before	n_after	spellings_after
+004db795	split_unknown	4	3	?OnKill@@YIXPAUAutoTinyOwnedList@@@Z (self) || ?clear@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitP (004e5673) || @helper_4db795@4 (004dd159)
+00a748e0	split_unknown	3	2	?Erase@?$CArray@USElement16@@@@QAEXPAUSElement16@@0@Z (00a74c60) || ?erase@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAVC2DLineF@@PAV3@0@Z (00a74ea0,self)

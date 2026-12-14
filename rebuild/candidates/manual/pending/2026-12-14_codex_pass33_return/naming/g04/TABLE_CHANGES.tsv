@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThingObject@@@Z	007eb030	007eb110	naming
+delete	??ACSuitPartMap@@QAEAAJABJ@Z	005bbbf3	005b4795	naming
+delete	?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	00617780	005fc620	naming
+delete	?GetTattooCardDef@@YI?AU?$CClearingDefPointer@UCTattooCardDef@@@@J@Z	005d9aa0	0059c983	naming
+delete	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite_Methods@@QBE?AVCEngineFadeDistance@@XZ	00baa460	00baa4e0	naming
+delete	?ProcessNavigationLines@CPhysicsMesh@@QAEXXZ	00a74180	00a74360	naming
+delete	?TransformControllerInputFromRadiallyToRectangularlyLimited@@YI?AVC2DVector@@ABV1@@Z	00a04200	00a043a0	naming
+delete	?clear@CSuitPartMap@@QAEXXZ	004db795	005b4795	naming
+delete	?erase@CLineArray@@QAEPAVC2DLineF@@PAV2@0@Z	00a748e0	00a74360	naming
+delete	?resize@CLineArrayVector@@QAEXKABUCLineArray@@@Z	00a75230	00a74360	naming
+add	??A?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAEAAJABW4EClothingSuitPart@@@Z	005bbbf3	005b4795	naming
+add	??0CCreatureAction_PickupGameObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	007eb030	007eb110	naming
+add	?TransformControllerInputFromRadiallyToRectangularlyLimited@?A0x9ab0773c@@YI?AVC2DVector@@ABV2@@Z	00a04200	00a043a0	naming
+add	?CalculateLayeredNavigationLineInfo@CPhysicsMesh@@AAEXXZ	00a74180	00a74360	naming
+add	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ	00baa460	00baa4e0	naming

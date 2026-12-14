@@ -1,0 +1,3 @@
+004481d0	CDefinitionManager	GetDef<class_CControlsDef>
+0045019a	std::vector<unsigned_long,_class_std::allocator<unsigned_long>>	~vector<unsigned_long,_class_std::allocator<unsigned_long>>
+00baa4e0	CEngineInternalPrimitiveRepeatedZSprite	IsInsideFrustum
