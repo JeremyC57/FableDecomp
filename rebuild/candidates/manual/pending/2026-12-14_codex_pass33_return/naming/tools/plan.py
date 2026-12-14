@@ -50,6 +50,12 @@ for a, rs in byaddr.items():
         except OSError: utxt = ''
         if re.search(r'#include\s+"\.\./', utxt): na.append((u, a, 'PACKAGE_RELATIVE_INCLUDE: the unit source includes a sibling unit file by a path relative to the package (' + re.search(r'#include\s+"(\.\./[^"]*)"', utxt).group(1) + '); it only compiles inside the package layout')); continue
         if u.startswith('rows/00e20600/respell/'): na.append((u, a, 'OUTSIDE_SELECTION: README_CLAUDE "Escort Trader registration": the proposals under rows/00e20600/respell are outside the selection')); continue
+        if refs.get(u, 0) == 0:
+            # Codex cannot certify the uncited units as a set (codex_answers, 2026-12-14): each stands on its own evidence only:
+            # object SAME and every new spelling in a PDB set or compiler / STL generated (coordinator-accepted rule)
+            nn = [n for x in renby[a] for n in x['new'].split(' | ') if n] + ([r['new_self']] if r['new_self'] else [])
+            weak = [n for n in nn if pdb(n) == '-' and not generated(n)]
+            if weak: na.append((u, a, 'UNCITED_NEEDS_DESCRIPTIVE: no selection table or note of the return cites this unit, and it would bind a name that is in no PDB set (' + weak[0][:120] + '); uncited units are applied only on PDB-proven names')); continue
         if refs.get(u, 0) == 0 and os.environ.get('PHASE', '1') == '1': na.append((u, a, 'UNREFERENCED_PHASE2: staged after the referenced units (coordinator 2026-12-14: include them, same gates). No selection table or note of the return cites this unit (REPLACEMENTS, CONFLICT_REVIEW, PENDING / JOINT / LIVE_PRIOR callers, DESCRIPTIVE_SOURCES, REGISTRY_*, SCRIPT_SELECTION, REQUIRES, row notes); a record does not authorise a rename')); continue
         if inwin(a) or any(inwin(x['target']) for x in renby[a]): na.append((u, a, 'CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)')); continue
         if r['objcmp'] != 'SAME': na.append((u, a, f"NOT_SAME: objcmp {r['objcmp']} against HEAD's object (new grade {r['new_grade']}); the unit changes code, not only names")); continue

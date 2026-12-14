@@ -1,0 +1,16 @@
+00405ba0	std	__copy_trivial
+00448300	std	__copy<class_CCountedPointer<class_CInputTypeBase_const>_*,_class_CCountedPointer<class_CInputTypeBase_const>_*,_int>
+004485e0	std	__push_heap<struct_std::pair<enum_EGameAction,_class_CCountedPointer<class_CInputTypeBase_const>>_*,_int,_struct_std::pair<enum_EGameAction,_class_CCountedPointer<class_CInputTypeBase_const>>,_class_CKeyPairCompareLess<enum_EGameAction,_class_CCountedPointer<class_CInputTypeBase_const>>>
+00450c72	std::vector<unsigned_long,_class_std::allocator<unsigned_long>>	vector<unsigned_long,_class_std::allocator<unsigned_long>>
+0045f008	std::vector<float,_class_std::allocator<float>>	_M_allocate_and_copy<float_const_*>
+005ba0f8	CCountedPointer<class_C3DSkeletalMorph>	~CCountedPointer<class_C3DSkeletalMorph>
+00655d04	_global	IS_THING_ALIVE<class_CIntelligentPointer<class_CThingPhysical_const>>
+00c23dd0	PKCFrallocStatic<struct_PKCTRRedblackNode>	Take
+00c23df0	PKCFrallocStatic<struct_PKCTRRedblackNode>	GetReadIndex
+00c24020	PKCFrallocStatic<struct_CCodaPlayback>	Take
+00c24040	PKCFrallocStatic<struct_CCodaPlayback>	GetReadIndex
+00c24280	PKCFrallocStatic<class_CSoundEventGroup>	Take
+00c242a0	PKCFrallocStatic<class_CSoundEventGroup>	GetReadIndex
+00c377b0	CUnprovenListItem_012b4190	Accumulate
+00c44bc0	CAmbientVolumeVisitor	Visit
+00c61ce0	CPKVoiceHandle	GetContext

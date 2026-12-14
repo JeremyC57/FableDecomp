@@ -1,0 +1,5 @@
+address	unit	reason
+005ba765	rows/005b9641/respell/005ba765	TEST: LINK_FAIL with the landed test and with the Codex test
+005ba778	rows/005b9641/respell/005ba778	TEST: LINK_FAIL with the landed test and with the Codex test
+00c72af0	respell/00c72af0	NAME: NO_DESCRIPTIVE at 00c71f10: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+00c72e00	respell/00c72e00	NAME: NO_DESCRIPTIVE at 00c71f10: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z

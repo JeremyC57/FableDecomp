@@ -1,0 +1,10 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAV01@ABV01@@Z	00431f90	00431ed0	-	20	n
+?CWorldMap_ComputeIndex@@YIJPAVCWorldMap@@@Z	00c242a0	00c24280	-	0	n
+?GetContext@CPKVoiceHandle@@QAEPAVCPKVoiceContext@@PAVCAmbientEmitter@@@Z	00c61ce0	00c61cf0	-	1	n
+?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ	0049c770	0056d050	006437d0,0074d940,00783020,007e6ec0,008e8ac0,00910740	73	n
+?_M_insert_overflow@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXPAPAVCThingMap@NThingMap@@ABQAV34@ABV__true_type@2@I_N@Z	00639170	006384b0	-	2	n
+?_M_lower_bound@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QBEPAU_Rb_tree_node_base@2@ABJ@Z	005b1dd9	005b30bb	-	0	n
+?_M_lower_bound@?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QBEPAU_Rb_tree_node_base@2@ABW4EClothingSuitPart@@@Z	005bac73	005bbbf3	-	0	n
+?insert@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@@2@U32@ABU?$pair@$$CBJJ@2@@Z	005b2ea7	005b30bb	-	1	n
+?insert@?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@J@2@@Z	005bbadc	005bbbf3	-	1	n

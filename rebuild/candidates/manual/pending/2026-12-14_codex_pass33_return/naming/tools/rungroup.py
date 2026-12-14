@@ -4,6 +4,7 @@ import os,sys,subprocess,csv,shutil,re,collections
 S=os.environ['S']; D=S+'/naming/data/'; T=S+'/naming/tools/'; g=sys.argv[1]; G=f'{S}/naming/{g}'
 P='/home/user/FableDecomp/rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/'
 if len(sys.argv)>2: rows=sys.argv[2].split(',')
+elif os.path.exists(D+f'rows_{g}.txt'): rows=open(D+f'rows_{g}.txt').read().split()
 else: rows=next(l.split('\t')[4].split(',') for l in open(D+'groups.tsv').read().splitlines() if l.split('\t')[0]==g)
 unit={l.split('\t')[1]:l.split('\t')[0] for l in open(D+'eligible.tsv').read().splitlines()}
 sw={r['address']:r for r in csv.DictReader(open(D+'sweep_rows.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE) if unit.get(r['address'])==r['unit']}
@@ -26,6 +27,10 @@ for a,subs in extra.items():
     for f,o in [(src,f'{G}/ovr/{a}.cpp')]+[(x,f'{G}/ovr/{a}_test.cpp') for x in tst]:
         t0=open(f,encoding='utf-8',newline='').read(); t1=t0
         for old_,new_ in subs: t1=re.sub(r'(?<![A-Za-z0-9_])'+re.escape(old_)+r'(?![A-Za-z0-9_])',new_,t1)
+        if f==src and '// Descriptive:' not in t1 and os.path.exists(D+'desc_manual.tsv'):
+            dm=[l.split('\t') for l in open(D+'desc_manual.tsv').read().splitlines() if l.startswith(a+'\t')]
+            ml=re.search(r'^//\s*Leaf:.*\n',t1,re.M)
+            if dm and ml: t1=t1[:ml.end()]+'// Descriptive: '+dm[0][3]+'\n'+t1[ml.end():]
         if t1!=t0 or f==src: open(o,'w',encoding='utf-8',newline='').write(t1)
 for a in rows:
     if a not in renamed and a in sw: open(f'{G}/leafonly/{a}','w').write(sw[a]['new_self'])
@@ -35,6 +40,7 @@ for rnd in range(5):
         if a not in rows: extra.pop(a)
     shutil.rmtree(G+'/stage',ignore_errors=True)
     r=subprocess.run([T+'run.sh',G,g],capture_output=True,text=True); open(f'{G}/run_{rnd}.log','w').write(r.stdout+r.stderr)
+    if 'deletes;' not in (open(G+'/census.log').read() if os.path.exists(G+'/census.log') else ''): raise SystemExit('census failed: '+open(f'{G}/run_{rnd}.log').read()[-600:])
     drop={}
     for l in open(G+'/ROWS.tsv').read().splitlines()[1:]:
         q=l.split('\t')
@@ -72,5 +78,6 @@ for rnd in range(5):
     if not drop: break
     for a,why in drop.items(): dropped.append((a,why)); rows.remove(a)
     # dropping a row can leave its closure partners inconsistent: the next round's tracker run decides
-open(G+'/DROPPED.tsv','w').write('address\tunit\treason\n'+''.join(f'{a}\t{unit[a]}\t{w}\n' for a,w in dropped))
+pre=open(D+f'predrop_{g}.tsv').read().splitlines()[1:] if os.path.exists(D+f'predrop_{g}.tsv') else []
+open(G+'/DROPPED.tsv','w').write('address\tunit\treason\n'+''.join(l+'\n' for l in pre)+''.join(f'{a}\t{unit[a]}\t{w}\n' for a,w in dropped))
 print('final',len(rows),'rows; dropped',len(dropped)); print(open(G+'/moves.log').read()[:300])

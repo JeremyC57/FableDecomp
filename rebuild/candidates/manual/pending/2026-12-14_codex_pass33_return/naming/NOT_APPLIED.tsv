@@ -29,6 +29,7 @@ respell/00af5330	00af5330	NAME_REVIEW 00af5090 PDB_REPLACED_BY_NON_PDB: ?ClearPa
 respell/00af58a0	00af58a0	NAME_REVIEW 00af5090 PDB_REPLACED_BY_NON_PDB: ?ClearParticle@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCParticle@NParticleEngine@@@@@Z | ?ClearParticle@CParticleSystem@NParticleE -> ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NPart
 respell/00b68610	00b68610	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
 respell/00b83750	00b83750	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
+respell/00b91460	00b91460	PACKAGE_RELATIVE_INCLUDE: the unit source includes a sibling unit file by a path relative to the package (../00b90270/00b90270.cpp); it only compiles inside the package layout
 respell/00bf38f0	00bf38f0	NOT_SAME: objcmp NO_OBJECT against HEAD's object (new grade HEADER_POLICY); the unit changes code, not only names
 respell/00c11950	00c11950	CSOUNDEVENT_LANDED: the row was relanded by batch 2026-12-14_landing_c33_csoundevent; the unit predates that text
 respell/00c12940	00c12940	CSOUNDEVENT_WINDOW: row or a renamed target in 0x00C20720..0x00C21D50 or one of its six callers (the CSoundEvent unit, landed by the coordinator)
@@ -78,7 +79,7 @@ respell/0122a490	0122a490	NOT_SAME: objcmp DIFF against HEAD's object (new grade
 respell/0122a600	0122a600	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
 respell/0122a660	0122a660	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
 respell/0122aad0	0122aad0	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
-respell/0122ae60	0122ae60	NOT_SAME: objcmp DIFF against HEAD's object (new grade RELOCATION_MATCH); the unit changes code, not only names
+respell/0122ae60	0122ae60	PACKAGE_RELATIVE_INCLUDE: the unit source includes a sibling unit file by a path relative to the package (../01224c50/01224c50.cpp); it only compiles inside the package layout
 rows/00446ef0/respell/00448380	00448380	NAME_REVIEW 00448380 PDB_TO_OTHER_PDB: ??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950@@@FableHeap_00448950@@QAEAAU01@ABU01@@Z | ??4?$pair -> ??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z
 rows/00446ef0/respell/00448950	00448950	NAME_REVIEW 00448380 PDB_TO_OTHER_PDB: ??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950@@@FableHeap_00448950@@QAEAAU01@ABU01@@Z | ??4?$pair -> ??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z
 rows/00446ef0/respell/00448ab0	00448ab0	NAME_REVIEW 00448450 PDB_REPLACED_BY_NON_PDB: ??$iter_swap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@PAU12@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPoi -> ??$swap@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@YIXAAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCIn
@@ -188,3 +189,7 @@ respell/00c20370	00c20370	g14: NAME: NO_DESCRIPTIVE at 00c256f0: ??8C3DVector@@Q
 respell/00c2d9a0	00c2d9a0	g14: NAME: NO_DESCRIPTIVE at 00c2d890: ?BytesToSeconds@CAudioFormat@@QAEMK@Z
 rows/005ac10e/respell/004db806	004db806	g14: TRACKER: NEW_SPLIT 004da225 standin -> split_unknown ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z (self) || ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCCompo (004db806)
 respell/006a2d40	006a2d40	g14: TRACKER: NEW_SPLIT 006a2d40 agree_std -> split_unknown ??$swap@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@YIXAAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0@Z (self) || ?iter_swap@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@0@Z (006a3440)
+rows/005b9641/respell/005ba765	005ba765	g15: TEST: LINK_FAIL with the landed test and with the Codex test
+rows/005b9641/respell/005ba778	005ba778	g15: TEST: LINK_FAIL with the landed test and with the Codex test
+respell/00c72af0	00c72af0	g15: NAME: NO_DESCRIPTIVE at 00c71f10: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+respell/00c72e00	00c72e00	g15: NAME: NO_DESCRIPTIVE at 00c71f10: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
