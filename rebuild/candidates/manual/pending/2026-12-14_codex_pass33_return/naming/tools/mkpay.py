@@ -73,7 +73,7 @@ for l in open(G+'/units.tsv').read().splitlines():
     f=re.search(r'^//\s*Flags:\s*(.*)$',src,re.M)
     if f and sf=='hybrid':
         fl=f.group(1).split(); extra=[x for x in fl if x not in BASE]
-        if fl and any(re.match(r"/O[12sxtdgib]", x) for x in fl) and "/Oy" not in fl and "/Oy-" not in extra: extra.append("/Oy-")
+        # the catalog entry will be BASE_FLAGS + exactly these extras (c32book flags rule), which is how the lander regrades
         if extra: e['flags']=extra
         else: e.pop('flags',None)
     out.append(e); forms.append(f'{a}\t{sf}\t{tf}\t{ur}')

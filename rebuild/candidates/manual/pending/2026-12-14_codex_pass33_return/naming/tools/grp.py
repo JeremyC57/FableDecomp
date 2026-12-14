@@ -218,7 +218,7 @@ if stage == 'meta':
         kv = ent[a]; h, n = hp[a], np_[a]
         hf = ' '.join(h.get('flags', [])); nf = ' '.join(n.get('flags', []))
         if h['pass_pattern'] != n['pass_pattern'] or hf != nf:
-            fl = ('/O2 /Oy /W3 ' + nf).strip() if nf else ''
+            fl = ('/O2 /Oy /W3 ' + nf).strip()
             catl.append(f"{a}\t\t\t{n['pass_pattern'] if h['pass_pattern'] != n['pass_pattern'] else ''}\t{fl if hf != nf else ''}\t")
     open(G + '/RELABEL.tsv', 'w').write(''.join(x + '\n' for x in rel)); open(G + '/LABELS.tsv', 'w').write('\n'.join(lab) + '\n')
     open(G + '/DESCRIPTIVE.tsv', 'w').write('\n'.join(dict.fromkeys(desc)) + '\n'); open(G + '/CATALOG.tsv', 'w').write('\n'.join(catl) + '\n')

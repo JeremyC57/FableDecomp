@@ -2,6 +2,9 @@
 # gates.sh <groupdir> <tag> : shadow root with the group applied; tracker sim; apply_table --dry; pk_all new (shadow) + head; gained; link
 source $S/wine/env.sh >/dev/null 2>&1; cd /home/user/FableDecomp; R=$PWD; L=tools/decomp_pipeline/linux_lane/lane_tools; T=$S/naming/tools; G=$1; TAG=$2
 export W=$R A=$S/naming/c32a; PK=$L/pk_all/pk_all.py
+# the shared tree must be clean (the coordinator lands in it); then a fresh tracker baseline for this run
+while [ -n "$(git status --porcelain --untracked-files=no | head -1)" ]; do sleep 20; done
+git rev-parse HEAD > $G/HEAD_AT_GATES.txt; FABLE_ROOT=$R python3 tools/decomp_pipeline/naming_status.py --out $G/trk_base_out --dump-rec $G/base_rec.json > /dev/null 2>&1; rm -rf $G/trk_base_out
 (cd $G/stage && find rebuild/src/compiled -name '*.cpp' | while read f; do echo "$f=$G/stage/$f"; done) > $G/respell.lst
 # 2 apply_table --dry
 FABLE_ROOT=$R python3 $L/naming_batch/apply_table.py $G/TABLE_CHANGES.tsv --dry > $G/apply_table_dry.log 2>&1
@@ -13,7 +16,7 @@ FABLE_ROOT=$SH python3 $L/naming_batch/apply_table.py $G/TABLE_CHANGES.tsv > $G/
 [ -s $G/RELABEL.tsv ] && python3 $T/relabel_shadow.py $SH $G/RELABEL.tsv
 if [ -s $G/DESCRIPTIVE.tsv ]; then rm $SH/rebuild/oracles/descriptive_names.tsv; python3 $T/desc_apply.py $R/rebuild/oracles/descriptive_names.tsv $G/DESCRIPTIVE.tsv > $SH/rebuild/oracles/descriptive_names.tsv; fi
 (cd $SH && FABLE_ROOT=$SH python3 tools/decomp_pipeline/naming_status.py --out $G/trk_out --dump-rec $G/trk_new.json > $G/trksim.log 2>&1) || echo "naming_status rc=$?"
-python3 $T/moves.py $A/trk/rec.json $G/trk_new.json $G > $G/moves.log 2>&1; rm -rf $G/trk_out
+python3 $T/moves.py $G/base_rec.json $G/trk_new.json $G > $G/moves.log 2>&1; rm -rf $G/trk_out
 # vftables
 mkdir -p $G/pk; : > $G/VT.tsv
 for a in $(cut -f1 $G/units.tsv); do no=$G/wnew/${a:0:2}/${a:2:2}/$a/$a.obj; ho=$G/whead/${a:0:2}/${a:2:2}/$a/$a.obj

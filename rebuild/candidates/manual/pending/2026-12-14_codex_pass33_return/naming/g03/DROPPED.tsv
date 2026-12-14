@@ -1,0 +1,5 @@
+address	unit	reason
+0070cad0	rows/0070e2a0/respell/0070cad0	PK: 35 gained copies not EQ and reachable
+008a80f0	respell/008a80f0	PK: 2 gained copies not EQ and reachable
+00a3be70	rows/0070e2a0/respell/00a3be70	PK: 35 gained copies not EQ and reachable
+00989bf0	respell/00989bf0	NAME: NO_DESCRIPTIVE at 013bc3b0: ?ps_constants@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4PAVC4DVector@@A
