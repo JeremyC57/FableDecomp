@@ -12114,7 +12114,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005d80f3	RbTreeIterator_PreIncrement_005d80f3	_global	__thiscall	void	3	CRegion *,CCharString *,float	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CRegion_SetMiniMapRegionExitTextOffsetX_005d80f3.cpp
 005d811a	pair	std::pair<CWideString, long>	unknown	undefined	0		0			discovered	gapscan							
 005d8135	`scalar deleting destructor'	CWideString	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135.cpp
-005d8167	TransferIn	CPersistTraits<long>	__thiscall	void	4	CPersistTraits<EInputKey> *,CPersistContext *,CStringParser *,EInputKey *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CPersistTraitsEInputKey_TransferIn_005d8167.cpp
+005d8167	TransferIn	CPersistTraits<unsigned long>	__thiscall	void	4	CPersistTraits<EInputKey> *,CPersistContext *,CStringParser *,EInputKey *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CPersistTraitsEInputKey_TransferIn_005d8167.cpp
 005d8185	TransferOut	CPersistTraits<EInputKey>	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted									
 005d81b9	RbTreeIterator_PostIncrement_005d81b9	_global	__thiscall	void	3	CRegion *,CCharString *,float	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CRegion_SetMiniMapRegionExitTextOffsetX_005d81b9.cpp
 005d8218	Distance_005d8218	_global	unknown	undefined	0		0	yes	accepted									

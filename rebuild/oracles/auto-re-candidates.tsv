@@ -8820,7 +8820,7 @@ address	name	length	bytes
 005949a5	CMemoryAllocator::operator_delete	16	6a006a00ff74240ce854fdffffc20400
 005b1710	_global::CIVCountedPointer_Release_005b1710	24	568bf18b0e85c9740dff490475058b01ff50048326005ec3
 005b4753	CTCInventoryClothing::AddClothing	30	568bf1ff7604ff74240ce840fcffffff7424088bcee8449800005ec20400
-005d8167	CPersistTraits<long>::TransferIn	30	558bec8b550c8b4d088d450c50e817a440008b45108b4d0c89085dc20c00
+005d8167	CPersistTraits<unsigned long>::TransferIn	30	558bec8b550c8b4d088d450c50e817a440008b45108b4d0c89085dc20c00
 005e9820	CPersistContext_TransferableVector<unsigned long>::Resize	30	518b5424088b49048d04245052c744240800000000e8f7b0e7ff59c20400
 00655a86	std::list<NUISystem::CList*,std::allocator<NUISystem::CList*>_>::pop_front	22	518b118b12518bc489108d44240450e836f9ffff59c3
 0065d655	operator==<CThingBuilding>	30	53568bf2e8f2443a008bce8bd8e8e9443a002bd8f7db1bdb435e8ac35bc3

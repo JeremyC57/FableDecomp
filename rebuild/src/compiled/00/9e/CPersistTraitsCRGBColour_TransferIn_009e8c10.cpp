@@ -11,7 +11,7 @@
 //   operator==(const char*) const 0x004115A0, ~CCharString 0x0099EAE0, CCharString(const char*, long) 0x0099EBF0,
 //   CPersistContext::PersistError 0x009BAA90, CPersistTraitsSLONG::TransferIn 0x009E2590 (FableWin static __fastcall),
 //   the generic CPersistTraits<T>::TransferIn out of line for unsigned char (0x009E9080) and for the 4-byte channel
-//   temporary (0x005D8167, CPersistTraits<long> -- see NOTES.md).
+//   temporary (0x005D8167, CPersistTraits<unsigned long>: pass 33 kit g57 identity, its source; was <long>).
 // Shape: engine/CStringParser.h, CPersistContext.h, CPersistTraits.h (generic inline TransferIn: SLONG read into a long, then
 //   the cast store) and CRGBColour.h. Three devices reproduce retail:
 //   - the CBasicString<T>::Compare / operator==(const T*) bodies in the TU (as landed 0x009BB110): VC7.1 then knows the
@@ -62,20 +62,20 @@ void CPersistTraits<CRGBColour>::TransferIn(CPersistContext& context, CStringPar
             return;
         CCharString name = parser.ReadAsString();
             if (name == "R") {
-                long channel;
-                CPersistTraits<long>().TransferIn(context, parser, channel);
+                unsigned long channel;
+                CPersistTraits<unsigned long>().TransferIn(context, parser, channel);
                 value.R = (unsigned char)channel;
             } else if (name == "G") {
-                long channel;
-                CPersistTraits<long>().TransferIn(context, parser, channel);
+                unsigned long channel;
+                CPersistTraits<unsigned long>().TransferIn(context, parser, channel);
                 value.G = (unsigned char)channel;
             } else if (name == "B") {
-                long channel;
-                CPersistTraits<long>().TransferIn(context, parser, channel);
+                unsigned long channel;
+                CPersistTraits<unsigned long>().TransferIn(context, parser, channel);
                 value.B = (unsigned char)channel;
             } else if (name == "A") {
-                long channel;
-                CPersistTraits<long>().TransferIn(context, parser, channel);
+                unsigned long channel;
+                CPersistTraits<unsigned long>().TransferIn(context, parser, channel);
                 value.A = (unsigned char)channel;
             } else {
                 context.PersistError(parser, "Unknown entry in CRGBColour");

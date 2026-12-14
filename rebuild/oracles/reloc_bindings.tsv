@@ -20638,7 +20638,7 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?ResetEndOfStream@CBaseRenderer@@UAEJXZ	00ca7030	00ca7030
 ?GetPinVersion@CBaseFilter@@UAEJXZ	00ca79f0	00ca79f0
 ?TransferIn@?$CPersistTraits@E@@QAEXAAVCPersistContext@@AAVCStringParser@@AAE@Z	009e9080	009e8c10
-?TransferIn@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	005d8167	009e8c10
+?TransferIn@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCStringParser@@AAK@Z	005d8167	009e8c10
 ?TransferIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVC3DVector@@@Z	009e84d0	006c9490
 ?Finish@CAmbientEmitter@@QAEXXZ	00c44e30	00c44e80
 ?ProcessEvents@CAmbientEmitter@@QAEXXZ	00c44bd0	00c44e80

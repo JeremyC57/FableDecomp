@@ -62143,7 +62143,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005d8167'
-        Module = 'CPersistTraits<long>'
+        Module = 'CPersistTraits<unsigned long>'
         Source = '00/5d/CPersistTraits_TransferIn_005d8167.cpp'
         TestSource = '00/5d/CPersistTraits_TransferIn_005d8167_test.cpp'
         PassPattern = 'PARITY_OK'
