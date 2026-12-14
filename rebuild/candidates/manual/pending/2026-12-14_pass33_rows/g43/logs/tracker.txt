@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	006178f0	split_unknown	->	split_fixable	4	??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

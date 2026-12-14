@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z	006178f0	00605ce0	Codex pass 33 row 0x00605CE0 UpdateVisitedRegions: the PDB spelling (Ego_r 0x00667A50 / FableWin 0x020BEBC0) of 0x006178F0, whose landed self this kit respells to it
