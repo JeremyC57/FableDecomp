@@ -60,7 +60,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00605ce0	CTCInventoryMap::UpdateVisitedRegions	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1232			
 00645853	NPlayerGui::CStatBar::DrawStatBox	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1160v1174)	original	1174			
 00677970	CPersistTraits<CReactionFrequencyTraitsArray>::TransferIn	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: Initializing the numeric trait locals improves instruction correspondence. Context allocation and numeric token string lifetimes still differ.	original	2272			
-0068dd00	CInputProcessUseEnvironment::?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The shared input, event and component interfaces preserve the native SpellMode and UseInfoDisplay gates. The compiler still differs in component lookups, event lifetimes and the protected input-body exits.	original	1472			SSE block = retail inline asm: retail_asm candidate (owner-gated) | frame-slot assignment: dead-argument-slot homing and
 0069a2a0	CGameCameraManager_UpdateMode	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1267v1452)	original	1456			
 006aa720	CThingPlayerCreature::SetPlayerCreatureActionForMelee	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1218v1212)	original	1216			
 006b97e0	CWorld_InitFactions	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1450v1438)	original	1456			
@@ -74,7 +73,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00795300	CTCDivineWrath::FrameUpdate	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 9268 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | RELOCATION_MATCH (leaf only)	original	9268			
 007b6b10	CTCCrateStack::FillStacks	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	336			
 007c5110	GetAllThingsInRoughArea<CThingCreatureBase,std::list<CIntelligentPointer<CThingCreatureBase>,std::GetAllThingsInRoughArea<CThingCreatureBase,std::list<CIntelligentPointer<CThingCreatureBase>,std::allocator<CIntelligentPointer<CThingCreatureBase>_>_>,CFilter_Bind2<CThingFilter_IsNot,CThingFilter_In2DRange>_>	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	704			
-007d3f80	CTCTavernGameCoinGolf::OnInitialActivate	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1168			
 007eda90	CTCCarriedActionUseFood::CTCCarriedActionUseFood::vfunc_28	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	240			dead-argument-slot homing: try the same-TU noinline stand-in for the address-taking callee (de-bake B2 / 24l real body) 
 00816410	NHitLocations::CPhysicalPrimitiveCylinder::GetClosestPointToPos2D	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1169v1174)	gapscan	1184			
 00828710	CRegionConnectionGraph::InitialiseGraph	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1225v1289)	original	1296			
@@ -186,5 +184,4 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 012139e3	Unwind@012139e3	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation	original	8			
 012139eb	Unwind@012139eb	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation	original	11			
 012139f6	Unwind@012139f6	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation	original	21			
-01223cb0	_gapscan::sub_01223cb0	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	16			
 0122a2f0	DynamicInit_013bb6a4	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	16			

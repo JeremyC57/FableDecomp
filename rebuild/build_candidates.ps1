@@ -414364,6 +414364,29 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol5'
         PassPattern = '00f277f0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0068dd00'
+        Module = 'CInputProcessUseEnvironment'
+        Source = '00/68/CInputProcessUseEnvironment_ProcessInput_0068dd00.cpp'
+        TestSource = '00/68/CInputProcessUseEnvironment_ProcessInput_0068dd00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
+        PassPattern = '0068dd00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007d3f80'
+        Module = 'CTCTavernGameCoinGolf'
+        Source = '00/7d/CTCTavernGameCoinGolf_OnInitialActivate_007d3f80.cpp'
+        TestSource = '00/7d/CTCTavernGameCoinGolf_OnInitialActivate_007d3f80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '007d3f80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '01223cb0'
+        Module = '_global'
+        Source = '01/22/global_dynamicinitializerforPOINTCALLFRIENDDISTANCE_01223cb0.cpp'
+        TestSource = '01/22/global_dynamicinitializerforPOINTCALLFRIENDDISTANCE_01223cb0_test.cpp'
+        PassPattern = '01223cb0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

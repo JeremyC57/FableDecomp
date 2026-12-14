@@ -15551,7 +15551,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0068d840	Update	CInputProcessControlCreatureRightStick	__thiscall	void	2	CInputProcessControlCreatureRightStick *,CProcessedInput &	1	yes	accepted									
 0068d890	ProcessInput	CInputProcessControlCreatureRightStick	__thiscall	void	3	CInputProcessControlCreatureRightStick *,CInputEvent *,CProcessedInput *	1	yes	accepted									
 0068dbb0	ProcessInput	CInputProcessCycleSpecialCameraModes	__thiscall	void	3	CInputProcessCycleSpecialCameraModes *,CInputEvent const &,CProcessedInput &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\68\CInputProcessCycleSpecialCameraModes_ProcessInput_0068dbb0.cpp
-0068dd00	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	CInputProcessUseEnvironment	__thiscall	void	3	CInputProcessUseEnvironment *,CInputEvent *,CProcessedInput *	1	yes	accepted									
+0068dd00	ProcessInput	CInputProcessUseEnvironment	__thiscall	void	3	CInputProcessUseEnvironment *,CInputEvent *,CProcessedInput *	1	yes	accepted									
 0068e2c0	ProcessInput	CInputProcessBlock	__thiscall	void	3	CInputProcessBlock *,CInputEvent const &,CProcessedInput &	1	yes	accepted									
 0068e330	Update	CInputProcessBlock	__thiscall	void	2	CInputProcessJumpingAndRolling *,CProcessedInput *	1	yes	accepted									
 0068e3c0	CancelQuickAccessCharge	CInputProcessQuickAccessItems	__thiscall	void	1	CInputProcessQuickAccessItems *	1	yes	accepted									
@@ -57327,7 +57327,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01223c60	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 01223c80	TIME_TO_LEAVE_SHOUT_MESSAGE	_static_init	unknown	undefined	0		0			discovered	gapscan							
 01223c90	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
-01223cb0	sub_01223cb0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+01223cb0	`dynamic initializer for 'POINT_CALL_FRIEND_DISTANCE''	_global	unknown	undefined	0		0			discovered	gapscan							
 01223cc0	CShaderStats::NoneStr	_static_init	unknown	undefined	0		0			discovered	gapscan							
 01223ce0	g_CStatic_0098dd10_013bc444	_static_init	unknown	undefined	0		0			discovered	gapscan							
 01223d00	`dynamic initializer for 'SingletonInstance''	CShaderRenderManager	unknown	undefined	0		0			discovered	gapscan							

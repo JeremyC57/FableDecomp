@@ -42110,3 +42110,4 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?UpdateEntry@CBankFile@@QAEXKAAVCDataInputStream@@K0K_N@Z	009d1320	00a3a410
 ??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z	00f279e0	00f277f0
 ?_M_insert_overflow@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXPAVCHeroSoulsCreatureDef@@ABV3@ABU__false_type@2@I_N@Z	00f27a10	00f277f0
+?GetTutorialCategory@CTCActionUseBase@@QBE?AW4ETutorialCategory@@XZ	007eac00	0068dd00

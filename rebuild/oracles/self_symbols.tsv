@@ -31052,3 +31052,6 @@ address	symbol	status	leaf_given
 00a3a410	?AddFile@CWADBank@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	?AddFile@CWADBank@@QAEXABVCWideString@@@Z
 00bca510	?GetBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@W4EVertexType@@JJKW4EVertexBufferPool@@@Z	RELOCATION_MATCH	?GetBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@W4EVertexType@@JJKW4EVertexBufferPool@@@Z
 00f277f0	?_M_fill_insert@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEXPAVCHeroSoulsCreatureDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEXPAVCHeroSoulsCreatureDef@@IABV3@@Z
+0068dd00	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+007d3f80	?OnInitialActivate@CTCTavernGameCoinGolf@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCTavernGameCoinGolf@@UAEXXZ
+01223cb0	_$E4	RELOCATION_MATCH	_$E4
