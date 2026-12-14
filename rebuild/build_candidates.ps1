@@ -414243,6 +414243,127 @@ $catalog = @(
         TestSource = '01/22/global_dynamicinitializerforgStreamingFontCacheBufferDa_01223f60_test.cpp'
         PassPattern = '01223f60_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00507070'
+        Module = 'CWorldMap'
+        Source = '00/50/CWorldMap_BuildStaticMapGenerationVisibilityInfo_00507070.cpp'
+        TestSource = '00/50/CWorldMap_BuildStaticMapGenerationVisibilityInfo_00507070_test.cpp'
+        PassPattern = '00507070_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0059fc17'
+        Module = 'CTCInventoryTrade'
+        Source = '00/59/CTCInventoryTrade_AlreadyHaveSpecial_0059fc17.cpp'
+        TestSource = '00/59/CTCInventoryTrade_AlreadyHaveSpecial_0059fc17_test.cpp'
+        PassPattern = '0059fc17_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '005f59c7'
+        Module = 'CTCInventoryAbilities'
+        Source = '00/5f/CTCInventoryAbilities_ConstructPCExpressionsList_005f59c7.cpp'
+        TestSource = '00/5f/CTCInventoryAbilities_ConstructPCExpressionsList_005f59c7_test.cpp'
+        PassPattern = '005f59c7_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00621f70'
+        Module = 'CTCInventoryQuests'
+        Source = '00/62/CTCInventoryQuests_TakeQuest_00621f70.cpp'
+        TestSource = '00/62/CTCInventoryQuests_TakeQuest_00621f70_test.cpp'
+        PassPattern = '00621f70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00651273'
+        Module = 'NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar'
+        Source = '00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementMiniGameBar_DrawAt_00651273.cpp'
+        TestSource = '00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementMiniGameBar_DrawAt_00651273_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
+        PassPattern = '00651273_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007542b0'
+        Module = 'CTCLook'
+        Source = '00/75/CTCLook_OnAppearanceDraw_007542b0.cpp'
+        TestSource = '00/75/CTCLook_OnAppearanceDraw_007542b0_test.cpp'
+        PassPattern = '007542b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007a76f0'
+        Module = 'CTCBattleCharge'
+        Source = '00/7a/CTCBattleCharge_CreateStartUpEffect_007a76f0.cpp'
+        TestSource = '00/7a/CTCBattleCharge_CreateStartUpEffect_007a76f0_test.cpp'
+        PassPattern = '007a76f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007d75a0'
+        Module = 'CTCTavernGameCardPairs'
+        Source = '00/7d/CTCTavernGameCardPairs_GetRandomCard_007d75a0.cpp'
+        TestSource = '00/7d/CTCTavernGameCardPairs_GetRandomCard_007d75a0_test.cpp'
+        PassPattern = '007d75a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007e0f20'
+        Module = 'CTCAICreatureWillPowerIndicator'
+        Source = '00/7e/CTCAICreatureWillPowerIndicator_FrameUpdate_007e0f20.cpp'
+        TestSource = '00/7e/CTCAICreatureWillPowerIndicator_FrameUpdate_007e0f20_test.cpp'
+        PassPattern = '007e0f20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007f6200'
+        Module = 'CTCTargetingAI'
+        Source = '00/7f/CTCTargetingAI_UpdatePBestEnemyCreatureForAttack_007f6200.cpp'
+        TestSource = '00/7f/CTCTargetingAI_UpdatePBestEnemyCreatureForAttack_007f6200_test.cpp'
+        PassPattern = '007f6200_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00807c30'
+        Module = 'std'
+        Source = '00/80/std_findifNPlayerTargetingCTargetPointCFilterBind3CT_00807c30.cpp'
+        TestSource = '00/80/std_findifNPlayerTargetingCTargetPointCFilterBind3CT_00807c30_test.cpp'
+        PassPattern = '00807c30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00807f20'
+        Module = 'std'
+        Source = '00/80/std_findifNPlayerTargetingCTargetPointanonymousnames_00807f20.cpp'
+        TestSource = '00/80/std_findifNPlayerTargetingCTargetPointanonymousnames_00807f20_test.cpp'
+        PassPattern = '00807f20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00871cb0'
+        Module = 'CCombatActionBase'
+        Source = '00/87/CCombatActionBase_GetTarget_00871cb0.cpp'
+        TestSource = '00/87/CCombatActionBase_GetTarget_00871cb0_test.cpp'
+        PassPattern = '00871cb0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008e9b70'
+        Module = 'NCreatureMode::CModeStrafe'
+        Source = '00/8e/NCreatureModeCModeStrafe_AnimUpdate_008e9b70.cpp'
+        TestSource = '00/8e/NCreatureModeCModeStrafe_AnimUpdate_008e9b70_test.cpp'
+        PassPattern = '008e9b70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3a410'
+        Module = 'CWADBank'
+        Source = '00/a3/CWADBank_AddFile_00a3a410.cpp'
+        TestSource = '00/a3/CWADBank_AddFile_00a3a410_test.cpp'
+        PassPattern = '00a3a410_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00bca510'
+        Module = 'CEngineVertexBufferPool'
+        Source = '00/bc/CEngineVertexBufferPool_GetBuffer_00bca510.cpp'
+        TestSource = '00/bc/CEngineVertexBufferPool_GetBuffer_00bca510_test.cpp'
+        PassPattern = '00bca510_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f277f0'
+        Module = 'std::vector<CHeroSoulsCreatureDef, std::allocator<CHeroSoulsCreatureDef>>'
+        Source = '00/f2/stdvectorCHeroSoulsCreatureDefstdallocatorCHeroSoulsCreatureDef_Mfillinsert_00f277f0.cpp'
+        TestSource = '00/f2/stdvectorCHeroSoulsCreatureDefstdallocatorCHeroSoulsCreatureDef_Mfillinsert_00f277f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol5'
+        PassPattern = '00f277f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

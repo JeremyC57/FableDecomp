@@ -1,0 +1,21 @@
+rc=145 LNK2005/LNK1169 lines=26
+0041c8c5.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+0047cebd.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+004c08c0.obj : error LNK2005: "public: void __thiscall CRightHandedSet::Init(class C3DVector const &,class C3DVector const &)" (?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z) already defined in 004bbe10.obj
+0051ac70.obj : error LNK2005: "public: __thiscall CStaticMapGenerationVisibiilityInfo::CMapDesc::~CMapDesc(void)" (??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ) already defined in 00517850.obj
+0051d240.obj : error LNK2005: "public: __thiscall CStaticMapGenerationVisibiilityInfo::CMapDesc::~CMapDesc(void)" (??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ) already defined in 00517850.obj
+005d98f0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CHeroTitleDef>(class CDefPointer<class CHeroTitleDef const> *)const " (??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z) already defined in 005b1e5a.obj
+005da240.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CExpressionSubDef>(class CDefPointer<class CExpressionSubDef const> *)const " (??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z) already defined in 005d9830.obj
+005ee3b3.obj : error LNK2005: "public: bool __thiscall CDefinitionManager::GetDef<class NUISystem::CUIMiscThingsDef>(long,class CDefPointer<class NUISystem::CUIMiscThingsDef const> *)const " (??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUI
+005f694d.obj : error LNK2005: "private: class CDefPointer<class NUISystem::CUIMiscThingsDef const> const __thiscall CTCInventoryAbilities::GetMiscThingsDef(void)const " (?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ) already defined in 005ee3b3.ob
+00649952.obj : error LNK2005: "class C2DVector __fastcall NPlayerGui::GFToScreen(class C2DVector const &)" (?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z) already defined in 00643be2.obj
+00665860.obj : error LNK2005: "public: __thiscall CAnimInit::CAnimInit(unsigned char,unsigned long,long,enum EAnimUpdateMode,bool,unsigned long,long)" (??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z) already defined in 005b33f4.obj
+007b3120.obj : error LNK2005: "public: class CBaseObject * __thiscall CBaseIntelligentPointer::GetPItem(void)const " (?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ) already defined in 0064d3a5.obj
+007b3120.obj : error LNK2005: "public: class CDefPointer<class CRegionDef const> __thiscall CRegion::GetPRegionDef(void)const " (?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ) already defined in 00419650.obj
+007d7a00.obj : error LNK2005: "public: __thiscall CCardDef::CCardDef(void)" (??0CCardDef@@QAE@XZ) already defined in 004fa0a9.obj
+0091b570.obj : error LNK2005: "public: bool __thiscall CTCPerceiveThing::IsAwareOfThing(void)const " (?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ) already defined in 00643b3b.obj
+0099a540.obj : error LNK2005: "public: __thiscall CFileInformation::CFileInformation(void)" (??0CFileInformation@@QAE@XZ) already defined in 00412090.obj
+00a00920.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+00a01b20.obj : error LNK2005: "private: void __thiscall CBaseIntelligentPointer::ClearData(void)const " (?ClearData@CBaseIntelligentPointer@@ABEXXZ) already defined in 0064d3a5.obj
+00a01b50.obj : error LNK2005: "public: class CBaseObject * __thiscall CBaseIntelligentPointer::GetPItem(void)const " (?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ) already defined in 0064d3a5.obj
+00a3a360.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj

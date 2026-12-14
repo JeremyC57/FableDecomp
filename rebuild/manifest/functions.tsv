@@ -13954,7 +13954,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006509f8	DrawAt	CQuestInfoElementCounter	__thiscall	float	3	CQuestInfoElementCounter *,C2DVector *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 00650c1d	DrawAt	CQuestInfoElementCounterList	__thiscall	float	3	CQuestInfoElementCounterList *,C2DVector *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 00650e98	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick::vfunc_0	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00651273	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::vfunc_0	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00651273	DrawAt	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00651904	CDrawGuildSeal	NPlayerGui::CDrawGuildSeal	__thiscall	undefined	3	CDrawGuildSeal *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
 0065196c	Update	NPlayerGui::CDrawGuildSeal	__thiscall	void	1	CDrawGuildSeal *	1	yes	accepted									
 00651a7e	CDrawAbilityButtons	NPlayerGui::CDrawAbilityButtons	__thiscall	undefined	3	CDrawAbilityButtons *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
@@ -20260,7 +20260,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00753e90	LookAtPos	CTCLook	__thiscall	void	3	CTCLook *,C3DVector *,long	1	yes	accepted									
 00754050	UpdateTurningAnims	CTCLook	__thiscall	void	1	CTCLook *	1	yes	accepted									
 007542a0	OnInitialActivate	CTCLook	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007542b0	CTCLook::OnAppearanceDraw	CTCLook	__thiscall	bool	3	CTCLook *,NGraphicAppearance::CTCGraphicAppearance &,NGraphicAppearance::CGraphicAppearanceDrawInfo const &	1	yes	accepted									
+007542b0	OnAppearanceDraw	CTCLook	__thiscall	bool	3	CTCLook *,NGraphicAppearance::CTCGraphicAppearance &,NGraphicAppearance::CGraphicAppearanceDrawInfo const &	1	yes	accepted									
 00754b90	_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	std	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\75\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90.cpp
 00754c80	Release	CDefPointer<const CLookDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\75\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00754c80.cpp
 00754d00	deallocate	std::allocator<CUnprovenElement_00754d00>	unknown	undefined	0		0			discovered	gapscan							
@@ -23854,8 +23854,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00807980	UninitCopy_CTargetPoint_00807980	_global	__fastcall	CTargetPoint *	4	CTargetPoint *,CTargetPoint *,CTargetPoint *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00807a90	std_copy_if_WithDistance	_global	unknown	undefined	0		0	yes	accepted									
 00807b70	remove_copy_if	std	__fastcall	CTargetPoint *	3	CTargetPoint *,CTargetPoint *,CTargetPointIsNotEnemyOfThing	1	yes	accepted									
-00807c30	std_remove_if_ByPredicate	_global	unknown	undefined	0		0	yes	accepted									
-00807f20	std_find_if_EnemyFilter	_global	unknown	undefined	0		0	yes	accepted									
+00807c30	__find_if<NPlayerTargeting::CTargetPoint *, CFilter_Bind3<CThingFilter_IsInFOV, `anonymous namespace'::CTargetPointFilter_FurtherFromPosThan, std::unary_negate<`anonymous namespace'::CTargetPointFilter_IsLockedTarget>>>	std	unknown	undefined	0		0	yes	accepted									
+00807f20	__find_if<NPlayerTargeting::CTargetPoint *, `anonymous namespace'::CTargetPointIsNotEnemyOfThing>	std	unknown	undefined	0		0	yes	accepted									
 00808120	__unguarded_insertion_sort_aux	std	__fastcall	CNavigationPosition *	3	CNavigationPosition *,CNavigationPosition *,CNavigationPosition *	1	yes	accepted									
 008081b0	__pop_heap	_global	__thiscall	void	4	CTCInventoryBase *,CWideString *,long,bool	1	yes	accepted									
 00808230	__make_heap	std	unknown	undefined	0		0	yes	accepted									
@@ -26095,7 +26095,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008718b0	Dispatch	NCreatureAction::CActionEventAddObject	__thiscall	void	2	CActionEventAddObject *,CCreatureActionBase *	1	yes	accepted									
 00871a10	Dispatch	NCreatureAction::CActionEventRemoveObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00871a80	Dispatch	NCreatureAction::CActionEventTriggerParticle	__thiscall	void	2	CActionEventTriggerParticle *,CCreatureActionBase *	1	yes	accepted									
-00871cb0	FUN_00871cb0	_global	unknown	undefined	0		0			discovered	boundary							
+00871cb0	GetTarget	CCombatActionBase	unknown	undefined	0		0			discovered	boundary							
 00871cc0	AddDependentThing	CCreatureActionBase	__thiscall	void	2	CCreatureActionBase *,CThing *	1	yes	accepted									
 00871d30	GetZCoord	NCameraModes::CStringAndCageBase	__thiscall	void	1	CTCLook *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\87\CTCLook_UpdateLookTimer_00871d30.cpp
 00871d50	UpdateCageRadius	NCameraModes::CStringAndCageBase	unknown	undefined	0		0	yes	accepted									
@@ -42790,7 +42790,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bca120	FreeMemory	CEngineDynamic3DResourceManager<class CEngineDynamic3DResource<class CVertexBufferWin32,3>>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00bca370	__uninitialized_copy<CEngineInternalPrimitiveSpriteTrail::CSpriteTrailEntry *, CEngineInternalPrimitiveSpriteTrail::CSpriteTrailEntry *>	std	__fastcall	C2DLineF *	3	C2DLineF *,C2DLineF *,C2DLineF *	1	yes	accepted									
 00bca4d0	CEngineVertexBufferPool	CEngineVertexBufferPool	__thiscall	undefined	1	pair<NParticleEngine::EPSCType,NParticleEngine::CComponentInstance> *	0	yes	accepted									
-00bca510	CEngineVertexBufferPool_AllocateBuffer	_global	unknown	undefined	0		0	yes	accepted									
+00bca510	GetBuffer	CEngineVertexBufferPool	unknown	undefined	0		0	yes	accepted									
 00bca6b0	RenderPrimitive	CEnginePrimitiveManagerSpriteTrails	__thiscall	ERendered	4	CEnginePrimitiveManagerSpriteTrails *,CEngineInternalPrimitiveBase *,EEngineRenderLayer,CEngineSubPrimitiveChain *	1	yes	accepted									
 00bca770	CEnginePrimitiveManagerSpriteTrails	CEnginePrimitiveManagerSpriteTrails	__thiscall	undefined	2	CEnginePrimitiveManagerSpriteTrails *,CArray<CEngineScene*> *	0	yes	accepted									
 00bca8b0	CreateInternalPrimitive	CEnginePrimitiveManagerSpriteTrails	__thiscall	CEngineInternalPrimitiveBase *	2	CEnginePrimitiveManagerSpriteTrails *,EEnginePrimitiveType	1	yes	accepted									
@@ -55311,7 +55311,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f276f0	Transfer	CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsCreatureDef>	unknown	undefined	0		0			discovered	gapscan							
 00f27710	resize	std::vector<CHeroSoulsCreatureDef, std::allocator<CHeroSoulsCreatureDef>>	__thiscall	void	2	vector<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>,std::allocator<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>_>_> *,uint	1	yes	accepted									
 00f27780	erase	std::vector<CHeroSoulsCreatureDef, std::allocator<CHeroSoulsCreatureDef>>	unknown	undefined	0		0	yes	accepted									
-00f277f0	_M_fill_insert	std::vector<CHeroSoulsCreatureDef>	unknown	undefined	0		0	yes	accepted									
+00f277f0	_M_fill_insert	std::vector<CHeroSoulsCreatureDef, std::allocator<CHeroSoulsCreatureDef>>	unknown	undefined	0		0	yes	accepted									
 00f279e0	UninitFillN_CElement52_00f27060_00f279e0	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00f27a10	_M_insert_overflow	std::vector<CHeroSoulsCreatureDef, std::allocator<CHeroSoulsCreatureDef>>	unknown	undefined	0		0	yes	accepted									
 00f27b60	Resize	CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsCreatureDef>	__thiscall	void	3	CPersistContext *,char *,CAnimationSet *	1	yes	accepted									

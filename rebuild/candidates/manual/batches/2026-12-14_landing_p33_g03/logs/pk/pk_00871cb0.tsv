@@ -1,0 +1,5 @@
+# leaf ?GetTarget@CCombatActionBase@@QBEPBVCThing@@XZ  source_a=yes  
+EQ	EQ	00a01b20	c	pickany	46	46	n	n	?ClearData@CBaseIntelligentPointer@@ABEXXZ
+EQ	EQ	00a01b50	a,b,c	pickany	54	54	y	y	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
