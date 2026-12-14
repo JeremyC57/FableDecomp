@@ -42143,3 +42143,5 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?PositionToTextureUVTransformU@CEngineLandscapePatch@@0PAVC3DVector@@A	0139c5d8	00bf4570
 ?PositionToTextureUVTransformV@CEngineLandscapePatch@@0PAVC3DVector@@A	0139c614	00bf4570
 ?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	00bf44a0	00bf4570
+?UpdateLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@ABVC2DBoxI@@@Z	00a781a0	00a7a5e0
+?resize@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEXI@Z	00a85240	00a7a5e0
