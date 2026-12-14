@@ -1,0 +1,11 @@
+# leaf ?Main@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	28	-	n	n	?IsThingAlive@@YA_NABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	static	34	-	n	n	?DefNameOf@@YA?AVCCharString@@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00ef7ab0	b	pickany	25	84	n	n	??1CIsThingConscious@NScript@@UAE@XZ
+NEQ	NEQ	004115a0	b	pickany	20	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??_GCIsThingConscious@NScript@@UAEPAXI@Z

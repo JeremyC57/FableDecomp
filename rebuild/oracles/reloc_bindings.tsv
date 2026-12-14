@@ -30242,7 +30242,7 @@ __imp__recvfrom@24	01440518	008f9320
 ?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThing@@XZ	00e2ec30	00e2fd30
 ?CalculateScoreForHit@CV_ArcheryCompetitionScript@NScript@@QAEXJM@Z	00e36ca0	00e369b0
 ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z	00e38290	00e39140
-?NullString@CScriptThing@@2VCCharString@@A	0143e8ec	00e39140
+?NullString@CScriptThing@@1VCCharString@@A	0143e8ec	00e39140
 ?DoConversation@CV_BookCollectingScript@NScript@@QAEXJJ@Z	00e569d0	00e566f0
 ?PlayCutscene@CV_ChickenKickingScript@NScript@@QAEXVCCharString@@@Z	00e68b20	00e64fb0
 ?g_ScriptFormattedText@@3VCWideString@@A	0143e908	00e64fb0
@@ -42118,3 +42118,5 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetOverlaidTextures@CEnginePrimitiveManagerMeshBase@@KI_NABVCEngineTextureDecal@@AAV?$CArray@PBVCTexture@@@@KPBVCGraphicDataBank@@@Z	00bec950	00bd3070
 ?SetupOverlayAlphaBlendingStates@CEnginePrimitiveRenderUtil@@QAEXKVCRGBColour@@@Z	00bf1ee0	00bd3070
 ?SetupShaderSpotLight@CEngineLightingManager@@QAEXXZ	00b47310	00bd3070
+?GetEndRoundQuestion@CQ_ArenaScript@NScript@@QAE?AVCCharString@@XZ	00f21590	00f1eed0
+?GivePrizeFund@CQ_ArenaScript@NScript@@QAEXXZ	00f21300	00f1eed0

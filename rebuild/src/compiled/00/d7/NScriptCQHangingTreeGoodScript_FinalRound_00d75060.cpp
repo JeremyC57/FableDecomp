@@ -12,6 +12,9 @@
 // Leaf: ?FinalRound@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
 // Flags: none
 // Retail: Fable.exe @ 0x00D75060, 4044 bytes (two rets: 0x00D75CB2 and the last instruction).
+// Respell (pass 33 rows, NullString unit, 2026-12-14): CScriptThing::NullString is protected in both PDBs (Ego_r / FableWin PUB32
+//   ?NullString@CScriptThing@@1VCCharString@@A, Ego_d LF_STMEMBER 0xBCD2); this row takes the header's protected spelling.
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT

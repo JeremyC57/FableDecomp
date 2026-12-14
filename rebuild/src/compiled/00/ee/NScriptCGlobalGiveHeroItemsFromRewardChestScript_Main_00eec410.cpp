@@ -24,6 +24,9 @@
 //   + FABLE_RETAIL_CBASICSTRING_TEXT_EQ_INLINE; Compare 0x00411570 is now the header's CBasicString<char>::Compare, called, no same-TU body).
 //   The target's IsAlive / GetDefName stay the row's two static inline helpers (now on the header's CScriptThing; no CScriptThingImp), so the
 //   object gains no CScriptThing::IsAlive / GetDefName pick-any copy. Same bytes.
+// Respell (pass 33 rows, NullString unit, 2026-12-14): CScriptThing::NullString is protected in both PDBs (Ego_r / FableWin PUB32
+//   ?NullString@CScriptThing@@1VCCharString@@A, Ego_d LF_STMEMBER 0xBCD2); this row takes the header's protected spelling.
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
@@ -40,10 +43,15 @@ static inline bool IsThingAlive(const CScriptThing& t)
 {
  return t.PImp.Data && t.PImp.Data->IsAlive();
 }
+// Fidelity: scaffolding, not retail: retail inlines CScriptThing::GetDefName here, a member, which reads the protected static
+//   NullString (both PDBs: protected). This derived scope names it the same way; it is never instantiated and emits nothing.
+struct CScriptThingNullStringAccess : CScriptThing {
+ static const CCharString& Get() { return NullString; }
+};
 static inline CCharString DefNameOf(const CScriptThing& t)
 {
  if (t.PImp.Data == 0)
-  return CScriptThing::NullString;
+  return CScriptThingNullStringAccess::Get();
  return t.PImp.Data->GetDefName();
 }
 inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }

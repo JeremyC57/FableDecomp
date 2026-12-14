@@ -1,150 +1,285 @@
+#define FABLE_TEST_LINK_SUBJECT
+#include <cassert>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-class CCharString { public:
-    const char* p;
-    CCharString() : p("") {}
-    CCharString(const char* t, long = -1) : p(t) {}
-    CCharString(const CCharString& o) : p(o.p) {}
-    bool is(const char* t) const { return std::strcmp(p, t) == 0; }
-    bool operator==(const char* t) const { return is(t); }
-    bool operator!=(const char* t) const { return !is(t); }
-};
-static int g_fail = 0;
-static void check(bool c, int line) { if (!c) { if (!g_fail) std::printf("check failed at line %d\n", line); g_fail = 1; } }
-#define CHECK(c) check((c), __LINE__)
-static int g_frame = 0;
-static int g_termAt = 100;
-static int g_log_n = 0;
-static char g_log[64][96];
-static void LOG(const char* a, const char* b = "")
-{
-    if (g_log_n < 64) { std::strncpy(g_log[g_log_n], a, 47); g_log[g_log_n][47] = 0; std::strncat(g_log[g_log_n], b, 47); }
-    ++g_log_n;
-}
-static int FindLog(const char* s)
-{
-    for (int i = 0; i < g_log_n && i < 64; ++i) if (std::strcmp(g_log[i], s) == 0) return i;
-    return -1;
-}
-// Script timers: SetTime(t) at frame f reads back t - (frame - f).
-static long g_timerSet[8], g_timerAt[8]; static int g_ntimers = 0;
-class CTimer { public:
-    long Index;
-    CTimer() { Index = g_ntimers++; g_timerSet[Index] = 0; g_timerAt[Index] = g_frame; }
-    void SetTime(long t) { g_timerSet[Index] = t; g_timerAt[Index] = g_frame; }
-    long GetTime() const { return g_timerSet[Index] - (g_frame - g_timerAt[Index]); }
-};
-class C3DVector { public: float X, Y, Z; };
-// Things: an id into a small world table (health > 0 means alive).
-static float g_health[64];
-static C3DVector g_pos[64];
-static int g_nextThing = 10;
-static const char* g_data[64];
-static bool (*g_isHit)(int id, int kind, const char* by) = 0;
-class CScriptThing { public:
-    int id;
-    CScriptThing() : id(0) {}
-    explicit CScriptThing(int i) : id(i) {}
-    bool IsAlive() const { return g_health[id] > 0.0f; }
-    const C3DVector& GetPos() const { return g_pos[id]; }
-    bool MsgIsHitBy(const CCharString& by) const { return g_isHit && g_isHit(id, 0, by.p); }
-    bool MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString& by) const { return g_isHit && g_isHit(id, 1, by.p); }
-    bool MsgIsUsedBy(const CCharString& by) const { return g_isHit && g_isHit(id, 2, by.p); }
-    CCharString GetDataString() const { return CCharString(g_data[id]); }
-};
-static char g_cat[8][96]; static int g_ncat = 0;
-inline CCharString operator+(const CCharString& a, const CCharString& b)
-{
-    char* buf = g_cat[g_ncat++ & 7]; std::strcpy(buf, a.p); std::strcat(buf, b.p); return CCharString(buf);
-}
-inline CCharString operator+(const CCharString& a, const char* b) { return a + CCharString(b); }
-static bool Hits(int id, int kind, const char* by)
-{
-    if (std::strcmp(by, "SCRIPT_NAME_HERO") != 0) return false;
-    if (id == 3) return kind == 0 && (g_frame == 2 || g_frame == 4 || g_frame == 6 || g_frame == 8);
-    if (id == 4) return kind == 1 && g_frame == 3;
-    if (id == 5) return kind == 0 && g_frame == 1;
-    return false;
-}
-struct GameCalls {
-    void NewScriptFrame() { ++g_frame; }
-    float GetHealth(const CScriptThing& t) { return g_health[t.id]; }
-};
-struct CV_AmbushScamScript {
-    GameCalls* Game; bool DoAmbush; bool HeroAttackOnBuddy; bool HeroAttackOnTricksterBeforeAmbush; bool HeroAttackOnTricksterAfterAmbush;
-    bool HeroAttackOnTricksterKillingBlow; bool HeroAttachOnTricksterWarning; long HitCount;
-    bool IsActiveThreadTerminating() { if (g_frame == 5) DoAmbush = true; return g_frame >= g_termAt; }
-    void WatchForHeroAttack(CScriptThing target);
-};
+#include <new>
+#include "engine/C3DVector.h"
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#include "fable_compiler.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CV_AmbushScamScript.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/TRet.h"
 
-void CV_AmbushScamScript::WatchForHeroAttack(CScriptThing target)
-{
-    for (;;) {
-        if (IsActiveThreadTerminating())
-            return;
-        if (target.MsgIsHitBy("SCRIPT_NAME_HERO") || target.MsgIsHitByAnyAggressiveSpecialAbilityFrom("SCRIPT_NAME_HERO")) {
-            if (IsActiveThreadTerminating())
-                return;
-            if (Game->GetHealth(target) > 0.0001f) {
-                if (IsActiveThreadTerminating())
-                    return;
-                ++HitCount;
-                if (target.GetDataString() == "AS_Trickster") {
-                    if (IsActiveThreadTerminating())
-                        return;
-                    if (DoAmbush) {
-                        if (IsActiveThreadTerminating())
-                            return;
-                        if (HitCount > 2) {
-                            if (IsActiveThreadTerminating())
-                                return;
-                            HeroAttackOnTricksterAfterAmbush = true;
-                            IsActiveThreadTerminating();
-                            return;
-                        }
-                        if (IsActiveThreadTerminating())
-                            return;
-                        HeroAttachOnTricksterWarning = true;
-                    } else {
-                        if (IsActiveThreadTerminating())
-                            return;
-                        HeroAttackOnTricksterBeforeAmbush = true;
-                    }
-                } else if (target.GetDataString() == "AS_Buddy") {
-                    if (IsActiveThreadTerminating())
-                        return;
-                    HeroAttackOnBuddy = true;
-                }
-            } else if (HitCount == 0) {
-                if (IsActiveThreadTerminating())
-                    return;
-                HeroAttackOnTricksterKillingBlow = true;
+inline CScriptThing::CScriptThing() {}
+inline CScriptThing::~CScriptThing() {}
+inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
+#ifndef FABLE_TEST_WITH_STRING_OWNERS
+inline CCharString CScriptThing::GetDataString() const {
+    if (PImp.IsNull()) return NullString;
+    return PImp->GetDataString();
+}
+#endif
+// Unused script slots are supplied only in the isolated test.
+#ifndef FABLE_TEST_WITH_SCRIPT_SLOTS
+inline void CScriptThing::DecrementScriptCounter() { abort(); }
+inline bool CScriptThing::GetActivationTriggerStatus() const { abort(); }
+inline float CScriptThing::GetAngleXY() const { abort(); }
+#ifndef FABLE_TEST_WITH_STRING_OWNERS
+inline CCharString CScriptThing::GetCurrentMapName() const { abort(); }
+#endif
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline EScriptAIPriority CScriptThing::GetCurrentScriptPriority() const { abort(); }
+#endif
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline EAIStateGroupType CScriptThing::GetCurrentStateGroupType() const { abort(); }
+#endif
+#ifndef FABLE_TEST_WITH_STRING_OWNERS
+inline CCharString CScriptThing::GetDefName() const { return PImp.Data ? PImp.Data->GetDefName() : NullString; }
+#endif
+inline C3DVector CScriptThing::GetFocalPos() const { abort(); }
+#ifndef FABLE_TEST_WITH_STRING_OWNERS
+inline CCharString CScriptThing::GetHomeMapName() const { abort(); }
+#endif
+inline C3DVector CScriptThing::GetHomePos() const { abort(); }
+#ifndef FABLE_TEST_WITH_STRING_OWNERS
+inline const CCharString& CScriptThing::GetName() const { return PImp.Data ? PImp.Data->GetName() : NullString; }
+#endif
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline CThing* CScriptThing::GetPThing() const { abort(); }
+#endif
+inline FableNScriptUInt64 CScriptThing::GetPThingUniqueID() const { abort(); }
+inline long CScriptThing::GetScriptCounter() { abort(); }
+inline void CScriptThing::IncrementScriptCounter() { abort(); }
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline bool CScriptThing::IsAwareOfHero() const { abort(); }
+#endif
+inline bool CScriptThing::IsBeingCarriedBy(const CCharString&) const { abort(); }
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline bool CScriptThing::IsDead() const { abort(); }
+#endif
+inline bool CScriptThing::IsNull() const { return !PImp.Data || PImp.Data->IsNull(); }
+inline bool CScriptThing::IsOpenDoor() const { abort(); }
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline bool CScriptThing::IsSneaking() const { abort(); }
+#endif
+inline bool CScriptThing::IsSummonedCreature() const { abort(); }
+inline bool CScriptThing::IsUnconscious() const { abort(); }
+inline bool CScriptThing::IsUsable() const { abort(); }
+inline bool CScriptThing::MsgAttackedWithBareHandsWithoutHittingAnything() const { abort(); }
+inline bool CScriptThing::MsgAttackedWithMeleeWeaponWithoutHittingAnything() const { abort(); }
+inline bool CScriptThing::MsgExpressionPerformedTo(CCharString&) const { abort(); }
+inline bool CScriptThing::MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >&) const { abort(); }
+inline bool CScriptThing::MsgHitEnemyWithBareHands() const { abort(); }
+inline bool CScriptThing::MsgHitEnemyWithMeleeWeapon() const { abort(); }
+inline bool CScriptThing::MsgHitEnemyWithRangedWeapon() const { abort(); }
+inline bool CScriptThing::MsgHitFriendWithBareHands() const { abort(); }
+inline bool CScriptThing::MsgHitFriendWithMeleeWeapon() const { abort(); }
+inline bool CScriptThing::MsgHitFriendWithRangedWeapon() const { abort(); }
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline long CScriptThing::MsgHowLongWasExpressionPerformed() const { abort(); }
+#endif
+inline bool CScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString&) const { abort(); }
+inline bool CScriptThing::MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharString&) const { abort(); }
+inline bool CScriptThing::MsgIsHitByWithDecapitate(const CCharString&) const { abort(); }
+inline bool CScriptThing::MsgIsHitByWithFlourish(const CCharString&) const { abort(); }
+inline bool CScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString&, float&) const { abort(); }
+inline bool CScriptThing::MsgIsHitByWithWeapon(const CCharString&, const CCharString&) const { abort(); }
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline bool CScriptThing::MsgIsKicked() const { abort(); }
+#endif
+inline bool CScriptThing::MsgIsKnockedOutBy(const CCharString&) const { abort(); }
+inline bool CScriptThing::MsgIsPresentedWithItem(CCharString&) const { abort(); }
+inline bool CScriptThing::MsgIsTriggeredBy(const CCharString&) const { abort(); }
+inline bool CScriptThing::MsgIsUsedBy(const CCharString&) const { abort(); }
+inline bool CScriptThing::MsgOnCutSceneAnimEvent(CCharString&) const { abort(); }
+inline bool CScriptThing::MsgOnMoralityChanged(long&) const { abort(); }
+inline bool CScriptThing::MsgOpenedChest() const { abort(); }
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline bool CScriptThing::MsgPerformedAnyAggressiveSpecialAbility() const { abort(); }
+#endif
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline bool CScriptThing::MsgPerformedAnyNonAggressiveSpecialAbility() const { abort(); }
+#endif
+inline bool CScriptThing::MsgPerformedAnySpecialAbility() const { abort(); }
+inline bool CScriptThing::MsgPerformedFlourish() const { abort(); }
+inline bool CScriptThing::MsgPerformedSpecialAbility(EHeroAbility) const { abort(); }
+inline bool CScriptThing::MsgPerformedSuccessfulFlourish() const { abort(); }
+inline bool CScriptThing::MsgReceivedInventoryItem() const { abort(); }
+inline bool CScriptThing::MsgReceivedMoney(long&) const { abort(); }
+inline bool CScriptThing::MsgTalkedToAnyone() const { abort(); }
+inline CScriptThing CScriptThing::MsgWhoExpressedToMe() const { abort(); }
+inline CScriptThing CScriptThing::MsgWhoHitMe() const { abort(); }
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline CScriptThing CScriptThing::MsgWhoKilledMe() const { abort(); }
+#endif
+inline CScriptThing CScriptThing::MsgWhoKnockedMeOut() const { abort(); }
+inline CScriptThing CScriptThing::MsgWhoTalkedToMe() const { abort(); }
+inline void CScriptThing::SetActivationTriggerStatus(bool) { abort(); }
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline void CScriptThing::SetAsUsable(bool) { abort(); }
+#endif
+inline void CScriptThing::SetDataString(const CCharString&) { abort(); }
+inline void CScriptThing::SetFriendsWithEverythingFlag(bool) { abort(); }
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline void CScriptThing::SetToKillOnLevelUnload(bool) { abort(); }
+#endif
+inline void CScriptThing::UpdateThingAttachment() { abort(); }
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline bool CScriptThing::IsEqualTo(const CScriptThing&) const { abort(); }
+#endif
+inline bool CScriptThing::MsgIsHitBy(const CCharString &) const { abort(); }
+inline bool CScriptThing::MsgIsHitByAnySpecialAbilityFrom(const CCharString &) const { abort(); }
+inline bool CScriptThing::MsgIsHitBySpecialAbilityFrom(EHeroAbility, const CCharString &) const { abort(); }
+inline bool CScriptThing::MsgIsTalkedToBy(const CCharString &) const { abort(); }
+
+inline const C3DVector& CScriptThing::GetPos() const { abort(); }
+#endif
+
+#ifndef FABLE_TEST_WITH_SCRIPT_PORTS
+inline bool CScriptThing::MsgIsKilledBy(const CCharString&) const { abort(); }
+#endif
+
+typedef NScript::CV_AmbushScamScript Quest;
+namespace {
+union Image { double alignment; unsigned char bytes[sizeof(Quest)]; } script;
+void* interfaceTable[920];
+void* actorTable[920];
+struct Interface { void** table; } game={interfaceTable};
+struct Actor {
+    void** table; int state; CCPPointerInfo refs;
+    Actor():table(0),state(0),refs(1,0,0) { refs.Data=this; }
+} actors[3];
+struct Text { const char* value; unsigned long length, capacity, padding[2]; };
+
+
+Text dictionary[]={{"SCRIPT_NAME_HERO",16},{"AS_Trickster",12},{"AS_Buddy",8},{"OTHER",5}};
+int strings,steps,stop,frames,ordinary,ability,healthReads,names;
+int event;
+float remaining;
+const CCharString* label;
+bool equal(const CCharString& text,int id) {
+    const void* data=0; memcpy(&data,&text,sizeof(data)); return data==&dictionary[id];
+}
+void attach(CScriptThing& handle,Actor& actor) {
+    actor.table=actorTable;
+    handle.PImp.Data=reinterpret_cast<CScriptThing*>(&actor);
+    handle.PImp.Info=&actor.refs;
+    ++actor.refs.RefCount;
+}
+
+void FABLE_FASTCALL advance(Interface* self,void*) {
+    assert(self==&game && !frames);
+    ++frames;
+}
+bool FABLE_FASTCALL direct(Actor* actor,void*,const CCharString& who) {
+    assert(actor==actors && equal(who,0) && !ordinary);
+    ++ordinary;
+    return event==1;
+}
+bool FABLE_FASTCALL special(Actor* actor,void*,const CCharString& who) {
+    assert(actor==actors && equal(who,0) && ordinary && !ability);
+    ++ability;
+    return event==2;
+}
+float FABLE_FASTCALL health(Interface* self,void*,const CScriptThing& target) {
+    assert(self==&game && (void*)target.PImp.Data==actors);
+    ++healthReads;
+    return remaining;
+}
+const CCharString& FABLE_FASTCALL getLabel(Actor* actor,void*) {
+    assert(actor==actors);
+    ++names;
+    return *label;
+}
+}
+inline CBaseClass::CBaseClass() {}
+inline CBaseClass::~CBaseClass() {}
+inline CCharString::CCharString():PStringData(0) { ++strings; }
+inline CCharString::CCharString(const CCharString& other):PStringData(other.PStringData) { ++strings; }
+inline CCharString::CCharString(const char* text,long length):PStringData(0) {
+    assert(length==-1);
+    if (!*text) { ++strings; return; }
+    for(int i=0;i<4;++i)
+        if(!strcmp(text,dictionary[i].value)) PStringData=reinterpret_cast<CCharStringData*>(&dictionary[i]);
+    assert(PStringData);
+    ++strings;
+}
+inline CCharString::~CCharString() { assert(strings>0); --strings; }
+#ifndef FABLE_TEST_WITH_STRING_OWNERS
+CCharString CScriptThing::NullString;
+#endif
+
+inline bool CScriptBase::IsActiveThreadTerminating() {
+    assert((void*)this==script.bytes && steps<32);
+    return frames || ++steps>=stop;
+}
+
+int main() {
+    actorTable[1]=(void*)getLabel;
+    actorTable[21]=(void*)direct;
+    actorTable[43]=(void*)special;
+    interfaceTable[7]=(void*)advance;
+    interfaceTable[264]=(void*)health;
+    Quest* owner=reinterpret_cast<Quest*>(script.bytes);
+    assert(owner->IsActiveThreadTerminating());
+    { CCharString test("OTHER"),copy(test); assert(equal(copy,3)); }
+    const int baseline=strings;
+    const float points[]={0.0f,0.0001f,0.0001001f,1.0f};
+    for(int n=0;n<4096;++n) {
+        memset(&script,0,sizeof(script));
+        *reinterpret_cast<void**>(script.bytes+0x40)=&game;
+        steps=frames=ordinary=ability=healthReads=names=0;
+        event=n%4;
+        const int kind=(n/4)%3+1;
+        const int initial=n/12%4;
+        owner->HitCount=initial;
+        owner->DoAmbush=(n/48%2)!=0;
+        remaining=points[n/96%4];
+        stop=n/384%9+1;
+        {
+            CScriptThing target;
+            if (event!=3) attach(target,actors[0]);
+            CCharString name(dictionary[kind].value);
+            label=&name;
+            owner->WatchForHeroAttack(target);
+            bool poll=stop>1 && event!=3;
+            bool check=poll && event && stop>2;
+            bool alive=remaining>0.0001f;
+            bool inc=check && alive && stop>3;
+            bool trick=inc && kind==1 && stop>5;
+            bool after=trick && owner->DoAmbush && stop>6;
+            assert(ordinary==int(poll) && ability==int(poll && event!=1));
+            assert(healthReads==int(check) && names==(inc ? (kind==1 ? 1 : 2) : 0));
+            assert(owner->HitCount==initial+int(inc));
+            assert(owner->HeroAttackOnBuddy==(inc && kind==2 && stop>4));
+            assert(owner->HeroAttackOnTricksterKillingBlow==(check && !alive && !initial && stop>3));
+            assert(owner->HeroAttackOnTricksterBeforeAmbush==(trick && !owner->DoAmbush));
+            assert(owner->HeroAttackOnTricksterAfterAmbush==(after && initial>=2));
+            assert(owner->HeroAttachOnTricksterWarning==(after && initial<2));
+            int last=1;
+            if (event==1 || event==2) {
+                last=alive ? (kind==1 ? (owner->DoAmbush ? 6 : 5) : kind==2 ? 4 : 3) : initial ? 2 : 3;
             }
+            assert(frames==int(stop>last && !(last==6 && initial>=2)));
         }
-        Game->NewScriptFrame();
+        assert(strings==baseline && actors[0].refs.RefCount==1);
     }
-}
-
-static void Reset(CV_AmbushScamScript& s)
-{
-    s.DoAmbush = false; s.HeroAttackOnBuddy = false; s.HeroAttackOnTricksterBeforeAmbush = false; s.HeroAttackOnTricksterAfterAmbush = false;
-    s.HeroAttackOnTricksterKillingBlow = false; s.HeroAttachOnTricksterWarning = false; s.HitCount = 0; g_frame = 0;
-}
-int main()
-{
-    g_isHit = Hits; g_data[3] = "AS_Trickster"; g_data[4] = "AS_Buddy"; g_data[5] = "AS_Trickster";
-    g_health[3] = 50.0f; g_health[4] = 50.0f; g_health[5] = 0.0f;
-    GameCalls g; CV_AmbushScamScript s; s.Game = &g; Reset(s); g_termAt = 30;
-    s.WatchForHeroAttack(CScriptThing(3));
-    // hit at 2 (before ambush), 4 (before), 6 (ambush on, count 3 -> after-ambush, return)
-    CHECK(s.HeroAttackOnTricksterBeforeAmbush && s.HeroAttackOnTricksterAfterAmbush && !s.HeroAttachOnTricksterWarning && s.HitCount == 3 && g_frame == 6);
-    Reset(s);
-    s.WatchForHeroAttack(CScriptThing(4));
-    CHECK(s.HeroAttackOnBuddy && s.HitCount == 1 && g_frame == 30);
-    Reset(s);
-    s.WatchForHeroAttack(CScriptThing(5));
-    CHECK(s.HeroAttackOnTricksterKillingBlow && s.HitCount == 0);
-    if (g_fail) { std::printf("00e2e520_TEST FAIL\n"); return 1; }
-    std::printf("00e2e520_TEST PASS\n");
+    puts("00e2e520_TEST PASS (4096 watcher cases)");
     return 0;
 }

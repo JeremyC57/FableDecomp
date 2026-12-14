@@ -9,6 +9,9 @@
 // Leaf: ?MakeHenchmanPerformIdleComment@CV_BodyGuardScript@NScript@@QAE_NXZ
 // Pick-any: debt (2026-11-21 rule): ??8?$CBasicString@D@@QBE_NPBD@Z (retail 0x004115A0) differs from retail; the leaf does not reference it
 //   and HEAD already binds it, so it is debt. All 7 leaf-referenced copies equal retail.
+// Respell (pass 33 rows, NullString unit, 2026-12-14): CScriptThing::NullString is protected in both PDBs (Ego_r / FableWin PUB32
+//   ?NullString@CScriptThing@@1VCCharString@@A, Ego_d LF_STMEMBER 0xBCD2); this row takes the header's protected spelling.
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_INLINE

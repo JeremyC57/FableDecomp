@@ -1,0 +1,13 @@
+# leaf ?GuardComment@CQ_MinionClifftopChaseScript@NScript@@QAEXVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointerImp@@QAE@ABU0@@Z
+EQ	EQ	004aa900	a,b,c	pickany	42	42	y	y	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CScriptThingVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CScriptThingVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACScriptThingVector@@QAEAAVCScriptThing@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	NEQ	0099a470	c	pickany	30	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$DestroyRange@VCScriptThing@@@@YAXPAVCScriptThing@@0@Z
+EQ	EQ	008ac970	a,b	pickany	50	50	y	y	??1CScriptThingVector@@QAE@XZ
+EQ	EQ	004abe90	b,c	pickany	33	33	n	n	??0CScriptThing@@QAE@ABV0@@Z
+NEQ	NEQ	004ab170	c	pickany	30	87	n	n	??_GCScriptThing@@UAEPAXI@Z

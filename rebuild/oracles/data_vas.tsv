@@ -5481,7 +5481,7 @@ va	section	kind	evidence
 0x0143E8E0	.data	bound	?g_ZeroVector@@3VC3DVector@@A (witness 00d6b240)
 0x0143E8E4	.data	bound	?NullCoord@CScriptThing@@1VC3DVector@@A (witness 004aa940)
 0x0143E8E8	.data	bound	?NullCoord@CScriptThing@@1VC3DVector@@A (witness 004aa940)
-0x0143E8EC	.data	bound	?NullString@CScriptThing@@2VCCharString@@A (witness 00e39140)
+0x0143E8EC	.data	bound	?NullString@CScriptThing@@1VCCharString@@A (witness 00e39140)
 0x0143E8F0	.data	bound	?g_pGameScriptInterfaceInstance@@3PAVCGameScriptInterface@@A (witness 006e7740)
 0x0143E8F4	.data	bound	?g_bSkipCutsceneWithActionButton@@3_NA (witness 00cbeb7e)
 0x0143E8F8	.data	bound	?g_pScriptTimerManager@@3PAUCTimerManager@@A (witness 00d9e9e0)

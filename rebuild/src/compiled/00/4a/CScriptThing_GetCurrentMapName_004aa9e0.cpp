@@ -7,6 +7,9 @@
 //   CCharString(const CCharString&) 0x0099EC30 (reached through the hdr opt-in FABLE_RETAIL_CSCRIPTTHING_NULLSTRING on the flattened
 //   engine/CScriptThing.h). Was kDefaultMapName (a char array) through CCharString(const char*), neither of which retail references.
 // Preamble: the landed precedent CThingSwitch_vectordeletingdestructor_00ea86c0.cpp (CCountedPointer before the NScript class model).
+// Respell (pass 33 rows, NullString unit, 2026-12-14): CScriptThing::NullString is protected in both PDBs (Ego_r / FableWin PUB32
+//   ?NullString@CScriptThing@@1VCCharString@@A, Ego_d LF_STMEMBER 0xBCD2); this row takes the header's protected spelling.
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_CSCRIPTTHING_NULLSTRING
 #define FABLE_RETAIL_NSCRIPT

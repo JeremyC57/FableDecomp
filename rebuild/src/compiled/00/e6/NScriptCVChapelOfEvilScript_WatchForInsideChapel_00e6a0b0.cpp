@@ -22,6 +22,9 @@
 //   engine/CV_ChapelOfEvilScript.h and fable_string.h (CBasicString<char>::operator==(const char*) expanded per the quest-script
 //   opt-in FABLE_RETAIL_CBASICSTRING_TEXT_EQ_INLINE). Identity: Ego_r.pdb ?WatchForInsideChapel@CV_ChapelOfEvilScript@NScript@@QAEXXZ,
 //   the thread "WatchForInsideChapel" Main 0x00E693F0 spawns (the landed Main binds this spelling; its only referencer).
+// Respell (pass 33 rows, NullString unit, 2026-12-14): CScriptThing::NullString is protected in both PDBs (Ego_r / FableWin PUB32
+//   ?NullString@CScriptThing@@1VCCharString@@A, Ego_d LF_STMEMBER 0xBCD2); this row takes the header's protected spelling.
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS

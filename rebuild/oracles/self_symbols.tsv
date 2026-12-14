@@ -31065,3 +31065,5 @@ address	symbol	status	leaf_given
 00ef9280	?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@Cjoss_test_scriptsScript@NScript@@UAEXXZ
 0089ce70	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	RELOCATION_MATCH	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
 0099c1e0	?Replace@CWideString@@QAEXABV1@0@Z	RELOCATION_MATCH	?Replace@CWideString@@QAEXABV1@0@Z
+00e2ec30	?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThing@@XZ	RELOCATION_MATCH	?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThing@@XZ
+00f1eed0	?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ	RELOCATION_MATCH	?PlayWave@CQ_ArenaScript@NScript@@QAEXXZ

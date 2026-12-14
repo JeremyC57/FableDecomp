@@ -1,3 +1,8 @@
+#define FABLE_RETAIL_SCRIPT_LITERAL_EQUALITY_PASS33
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+// Leaf: ?WatchForInsideTavern@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
 // CV_IntroductionToTrophiesScript::WatchForInsideTavern() -- every frame the hero is alive, look up the building he is standing in; on entering the slum inn set InsideTavern, on leaving it clear the flag and, if Briar Rose and an intro watcher both live, turn Briar to face the watcher over four frames
 // Inline-split: exits wrapped individually; retail's construct is unproven
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E9CB20, 0x3B9 bytes, plain `ret`.
@@ -14,88 +19,44 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
-// Name fix (agentNF26, 2026-11-12, FAM09 follow-up): 0x0143E8EC is CScriptThing::NullString (?NullString@CScriptThing@@2VCCharString@@A, the
+// Name fix (agentNF26, 2026-11-12, FAM09 follow-up): 0x0143E8EC is CScriptThing::NullString (?NullString@CScriptThing@@1VCCharString@@A, the
 //   engine/CScriptThing.h spelling; Ego_r.pdb + FableWin.pdb `dynamic initializer for 'CScriptThing::NullString'', initializer 0x01224C50 landed by agentFAM09); was g_EmptyCharString.
 #include <string.h>
 #pragma intrinsic(strcmp)
-template <class T> class CBasicString { public:                       // Ego_r.pdb: the string base of CBasicStringChar (data and inline comparisons)
-    char*         PData;
-    unsigned long StringLength;
-    unsigned long DataLength : 31;
-    bool          UseFastExtend : 1;
-protected:
-    static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
-public:
-    bool operator==(const char* text) const { return Compare(PData, text) ? false : true; }
-};
-#pragma pack(push, 1)
-struct CBasicStringChar : public CBasicString<char> {                       // CBasicString<char>, 13 bytes
-};
-class CCharStringData { public:                        // 17 bytes
-    CBasicStringChar Data;                      // +0x00
-    long             NoRefs;                    // +0x0d
-};
-#pragma pack(pop)
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const CCharString& other);                  // 0x0099EC30
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#include "fable_string.h"
 void operator delete(void* p);                              // 0x00BFE9BC (MSVCR71)
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+#define FABLE_RETAIL_AMBUSH_TRADERS_SPY_INLINES_PASS30
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::CScriptThing() { }
-inline CScriptThing::~CScriptThing() {}
+
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA8D0 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 inline CCharString CScriptThing::GetDefName() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return CScriptThing::NullString; return imp->GetDefName(); }
-inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
+
 // NF326 one-definition respell: the body in the shape of the self row 0x004AB150 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 inline bool CScriptThing::IsNull() const { const CScriptThing* imp = PImp.Data; return imp == 0 || imp->IsNull(); }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-struct CQuestScriptBase : CScriptBase {
-    CGameScriptInterface* Game;                             // +0x40
-    void*                 Data;                             // +0x44
-};
-namespace NScript {
-class CV_IntroductionToTrophiesScript : public CQuestScriptBase {
-public:
-    unsigned char _pad48[0x55 - 0x48];
-    bool InsideTavern;                                      // +0x55
-    void WatchForInsideTavern();
-};
-} // namespace NScript
-using NScript::CV_IntroductionToTrophiesScript;
+
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CV_IntroductionToTrophiesScript.h"
 
 void NScript::CV_IntroductionToTrophiesScript::WatchForInsideTavern()
 {
     CScriptThing building;
     for (;;) {
         do { if (IsActiveThreadTerminating()) return; } while (0);
-        if (Game->GetHero().IsAlive()) {
+        if (Game.GetHero().IsAlive()) {
             do { if (IsActiveThreadTerminating()) return; } while (0);
-            building = Game->EntityGetStandingInsideBuilding(Game->GetHero());
-            if (!InsideTavern && !building.IsNull() && building.GetDefName() == "BUILDING_BS_SLUM_INN_01") {
+            building = Game.EntityGetStandingInsideBuilding(Game.GetHero());
+            if (!InsideTavern && !building.IsNull() && ScriptTextEquals(building.GetDefName(), "BUILDING_BS_SLUM_INN_01")) {
                 if (IsActiveThreadTerminating())
                     return;
                 InsideTavern = true;
@@ -103,27 +64,27 @@ void NScript::CV_IntroductionToTrophiesScript::WatchForInsideTavern()
                 if (IsActiveThreadTerminating())
                     return;
                 InsideTavern = false;
-                CScriptThing briar = Game->GetThingWithScriptName("BriarRose");
-                CScriptThing watcher = Game->GetRandomThingWithScriptName("TrophiesIntroWatcher");
+                CScriptThing briar = Game.GetThingWithScriptName("BriarRose");
+                CScriptThing watcher = Game.GetRandomThingWithScriptName("TrophiesIntroWatcher");
                 if (briar.IsAlive() && watcher.IsAlive()) {
                     if (IsActiveThreadTerminating())
                         return;
-                    Game->NewScriptFrame();
+                    Game.NewScriptFrame();
                     if (IsActiveThreadTerminating())
                         return;
-                    Game->NewScriptFrame();
+                    Game.NewScriptFrame();
                     if (IsActiveThreadTerminating())
                         return;
-                    Game->EntitySetFacingAngleTowardsThing(briar, watcher, false);
-                    Game->NewScriptFrame();
+                    Game.EntitySetFacingAngleTowardsThing(briar, watcher, false);
+                    Game.NewScriptFrame();
                     if (IsActiveThreadTerminating())
                         return;
-                    Game->NewScriptFrame();
+                    Game.NewScriptFrame();
                     if (IsActiveThreadTerminating())
                         return;
                 }
             }
         }
-        Game->NewScriptFrame();
+        Game.NewScriptFrame();
     }
 }

@@ -414459,6 +414459,20 @@ $catalog = @(
         TestSource = '00/99/CWideString_Replace_0099c1e0_test.cpp'
         PassPattern = '0099c1e0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00e2ec30'
+        Module = 'NScript::CV_AmbushScamScript'
+        Source = '00/e2/NScriptCVAmbushScamScript_GetTrickster_00e2ec30.cpp'
+        TestSource = '00/e2/NScriptCVAmbushScamScript_GetTrickster_00e2ec30_test.cpp'
+        PassPattern = '00e2ec30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f1eed0'
+        Module = 'NScript::CQ_ArenaScript'
+        Source = '00/f1/NScriptCQArenaScript_PlayWave_00f1eed0.cpp'
+        TestSource = '00/f1/NScriptCQArenaScript_PlayWave_00f1eed0_test.cpp'
+        PassPattern = '00f1eed0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

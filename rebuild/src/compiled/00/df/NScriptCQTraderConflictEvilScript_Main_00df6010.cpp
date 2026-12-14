@@ -7,6 +7,9 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00DF6010, 6493 bytes, thiscall, no EH frame, ends in its `ret` at 0x00DF796C.
 // Name: slot 2 (Main) of the quest-script vtable 0x012DE6A4 (slot 1 the landed RegisterMain 0x00DF5F50); Ego_r.pdb name set
 //   ?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ (public virtual); FableWin.pdb holds the same spelling.
+// Respell (pass 33 rows, NullString unit, 2026-12-14): CScriptThing::NullString is protected in both PDBs (Ego_r / FableWin PUB32
+//   ?NullString@CScriptThing@@1VCCharString@@A, Ego_d LF_STMEMBER 0xBCD2); this row takes the header's protected spelling.
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_INLINE

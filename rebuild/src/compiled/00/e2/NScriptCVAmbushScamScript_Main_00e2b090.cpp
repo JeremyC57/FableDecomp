@@ -10,6 +10,9 @@
 //   script allocators CAS_Ambusher::Alloc 0x00E2BB60, CAS_Trickster::Alloc 0x00E2BC90, CAS_Buddy::Alloc 0x00E2BEC0; the spawned
 //   WatchForQuestFinished 0x00E2BA50 / WatchForRegionTransition 0x00E2B9D0; interface slots 7, 22, 64, 70, 81, 158, 276, 281,
 //   558, 655; pGlobalScriptDef 0x0143E90C (AmbushScamTricksterApproachProximityLow +0x280).
+// Respell (pass 33 rows, NullString unit, 2026-12-14): CScriptThing::NullString is protected in both PDBs (Ego_r / FableWin PUB32
+//   ?NullString@CScriptThing@@1VCCharString@@A, Ego_d LF_STMEMBER 0xBCD2); this row takes the header's protected spelling.
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CCHARSTRING

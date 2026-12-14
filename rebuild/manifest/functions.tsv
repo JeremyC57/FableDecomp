@@ -52627,7 +52627,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e2ea60	`scalar deleting destructor'	CSpawnedFunc1<NScript::CV_AmbushScamScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\e2\CEngineSubPrimitiveText_scalardeletingdestructor_00e2ea60.cpp
 00e2ea90	`scalar deleting destructor'	CActiveEntityScript<NScript::CV_AmbushScamScript>	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\e2\CThingSwitch_vectordeletingdestructor_00e2ea90.cpp
 00e2eac0	TricksterApproach	NScript::CV_AmbushScamScript	__thiscall	void	1	CV_AmbushScamScript *	1	yes	accepted									
-00e2ec30	GetTrickster	CV_AmbushScamScript	__thiscall	CScriptThing	1	CV_AmbushScamScript *	1	yes	accepted									
+00e2ec30	GetTrickster	NScript::CV_AmbushScamScript	__thiscall	CScriptThing	1	CV_AmbushScamScript *	1	yes	accepted									
 00e2f170	SpringAmbush	CV_AmbushScamScript	__thiscall	void	1	CV_AmbushScamScript *	1	yes	accepted									
 00e2fc50	WatchForAllAmbushersDead	NScript::CV_AmbushScamScript	__thiscall	void	1	CV_AmbushScamScript *	1	yes	accepted									
 00e2fd30	Main	NScript::CV_AmbushScamScript::CAS_Ambusher	__thiscall	void	1	CAS_Ambusher *	1	yes	accepted									
@@ -55226,7 +55226,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f1cc60	SuspendableProcess	CActiveEntityScript<NScript::CQ_ArenaScript>	__thiscall	void	1	CActiveEntityScript<NScript::CQ_HangingTreeEvilScript> *	1	yes	accepted									
 00f1ccb0	`scalar deleting destructor'	CActiveEntityScript<NScript::CQ_ArenaScript>	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f1\CThingSwitch_vectordeletingdestructor_00f1ccb0.cpp
 00f1ec70	AnimateCrowd	NScript::CQ_ArenaScript	__thiscall	void	1	CQ_ArenaScript *	1	yes	accepted									
-00f1eed0	PlayWave	CQ_ArenaScript	__thiscall	void	1	CQ_ArenaScript *	1	yes	accepted									
+00f1eed0	PlayWave	NScript::CQ_ArenaScript	__thiscall	void	1	CQ_ArenaScript *	1	yes	accepted									
 00f21300	GivePrizeFund	NScript::CQ_ArenaScript	__thiscall	void	1	CQ_ArenaScript *	1	yes	accepted									
 00f21590	GetEndRoundQuestion	NScript::CQ_ArenaScript	__thiscall	CCharString	1	CQ_ArenaScript *	1	yes	accepted									
 00f25840	InitialiseVariables	NScript::CQ_ArenaScript	__thiscall	void	1	CQ_ArenaScript *	1	yes	accepted									

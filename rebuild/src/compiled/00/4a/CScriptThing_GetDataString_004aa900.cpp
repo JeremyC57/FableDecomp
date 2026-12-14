@@ -18,6 +18,9 @@
 //   pick-any COMDAT, not a strong definition (a strong one is LNK2005 against every emitted copy: NF318 evidence/link_cs.txt, NF326 evidence/).
 //   Was the stand-in ?GetDataString@CScriptThing_Methods@@... on the flattened header (a local vtable view of the pointee).
 // Preamble: the landed precedent CThingSwitch_vectordeletingdestructor_00ea86c0.cpp (CCountedPointer before the NScript class model).
+// Respell (pass 33 rows, NullString unit, 2026-12-14): CScriptThing::NullString is protected in both PDBs (Ego_r / FableWin PUB32
+//   ?NullString@CScriptThing@@1VCCharString@@A, Ego_d LF_STMEMBER 0xBCD2); this row takes the header's protected spelling.
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_CSCRIPTTHING_NULLSTRING
 #define FABLE_RETAIL_NSCRIPT

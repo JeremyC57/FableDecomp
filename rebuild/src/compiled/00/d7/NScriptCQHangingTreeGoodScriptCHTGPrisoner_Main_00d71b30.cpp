@@ -72,7 +72,9 @@ public:
     virtual ~CScriptThing();                                    // 0x004AA840
     CScriptThing& operator=(const CScriptThing& other);   // 0x008AB980
 public:
-    static CCharString NullString;                  // 0x0143E8EC ?NullString@CScriptThing@@2VCCharString@@A
+protected: // Respell (pass 33 rows, NullString unit, 2026-12-14): protected in both PDBs (Ego_r / FableWin PUB32 ?NullString@CScriptThing@@1VCCharString@@A, Ego_d LF_STMEMBER 0xBCD2)
+    static CCharString NullString;                  // 0x0143E8EC ?NullString@CScriptThing@@1VCCharString@@A
+public:
 };
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
