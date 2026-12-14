@@ -1,0 +1,167 @@
+## HEAD 00c10cd0
+# leaf ?AssignPendingItems@CSoundEventManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	6	-	n	n	?IsEntry@@YA_NPBUCSoundEvent@@@Z
+## HEAD 00c11950
+# leaf ?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L345
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z
+## HEAD 00c12270
+# leaf ?OnEntityCreatedByScript@CTCHero_00c12270@@QAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L350
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?OnEntityCreatedByScript@CTCHero_00c12270@@QAEXPAX@Z
+## HEAD 00c12300
+# leaf ?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNumItems@CPanel@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetTotal@CPanel@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetItem@CPanel@@QAEPAUCPanelItem@@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L388
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z
+## HEAD 00c12680
+# leaf ?CountPlayingEvents@CSoundEventManager@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?IsPlaying@CSoundEvent@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNumEvents@CSoundEventManager@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L374
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CountPlayingEvents@CSoundEventManager@@QAEJXZ
+## HEAD 00c20750
+# leaf ?GetActivePlayer@CSoundEvent@@QAEPAUCSoundPlayer@@XZ  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c207a0
+# leaf ?IsState5_00C207A0@CUnprovenStateObject_00C20720@@QAEHXZ  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState_00C20720@CUnprovenStateObject_00C20720@@QAEXJ@Z
+## HEAD 00c207c0
+# leaf ?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c207f0
+# leaf ??1CSoundEvent@@QAE@XZ  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20810
+# leaf ?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20850
+# leaf ?WaitForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20880
+# leaf ?WaitForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20920
+# leaf ?StopWaitingForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20950
+# leaf ?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c209c0
+# leaf ?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20a20
+# leaf ?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@PAUCPhysicalPlayer@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0SPlayDesc@@QAE@XZ
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20b00
+# leaf ?PlayVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20b50
+# leaf ?StopPhysical@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20bb0
+# leaf ?StopVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20be0
+# leaf ?GetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSEventLevel@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,a2,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a,b,c	strong	68	68	y	y	?GetActivePlayer@CSoundEvent@@QAEPAUCSoundPlayer@@XZ
+## HEAD 00c20c10
+# leaf ?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z  source_a=yes  
+## HEAD 00c20c50
+# leaf ?SetParam70@CSoundEvent@@QAEXM@Z  source_a=yes  
+## HEAD 00c20cb0
+# leaf ?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20ce0
+# leaf ?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20df0
+# leaf ?ResetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20e50
+# leaf ?Set3DPosition@CSoundEvent@@QAEXABVCUnprovenVector_00c345b0@@@Z  source_a=yes  
+## HEAD 00c20e80
+# leaf ?MarkIfMatches@CSoundEvent@@QAEXJJ@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20ee0
+# leaf ?GetMode@CSoundEvent@@QAEJXZ  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20ef0
+# leaf ?IsWaiting@CSoundEvent@@QAEJXZ  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c20f20
+# leaf ?IsState6_00C20F20@CUnprovenStateObject_00C20720@@QAEHXZ  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState_00C20720@CUnprovenStateObject_00C20720@@QAEXJ@Z
+## HEAD 00c20f40
+# leaf ?IsState5_00C20F40@CUnprovenStateObject_00C20720@@QAEHXZ  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState_00C20720@CUnprovenStateObject_00C20720@@QAEXJ@Z
+## HEAD 00c20f60
+# leaf ?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	12	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c21040
+# leaf ?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1314
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1315
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1316
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z
+## HEAD 00c21330
+# leaf ?GetRecordFlag@CSoundEvent@@QBE_NJ@Z  source_a=yes  
+NEQ	NEQ	00c20720	a2	strong	3	-	n	y	?CheckState@CSoundEvent@@QBEXJ@Z
+EQ	EQ	00c20ee0	a,b	strong	11	11	y	y	?GetMode@CSoundEvent@@QBEJXZ
+## HEAD 00c21360
+# leaf ?ApplyPan@CSoundEvent@@QAEXPAUCSoundEventManager@@M@Z  source_a=yes  
+NEQ	NEQ	00c20720	a2,b	strong	3	-	n	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20ee0	a,b	strong	11	11	y	y	?GetMode@CSoundEvent@@QAEJXZ
+## HEAD 00c21560
+# leaf ?ReturnToIdle@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	12	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c21620
+# leaf ?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,a2,b	strong	140	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c207c0	a,b,c	strong	38	38	y	y	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207a0	a,b	strong	21	21	y	y	?IsPlayingVirtual_00c207a0@CSoundEvent@@QAEJXZ
+## HEAD 00c216d0
+# leaf ?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c21700
+# leaf ?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	12	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c21750
+# leaf ?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+## HEAD 00c21780
+# leaf ?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCStreamBuffer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L486
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+## HEAD 00c219f0
+# leaf ?ProcessEvent@CInputEventProcessor_00c219f0@@QAEJPAVCInputEvent@@@Z  source_a=yes  
+## HEAD 00c21a20
+# leaf ?ActivateThemeDensityDisplay@CThemeDisplay_00c21a20@@QAEXJ@Z  source_a=yes  
+## HEAD 00c21a50
+# leaf ?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z  source_a=yes  
+NEQ	NEQ	00c20720	a,a2,b	strong	3	-	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a,b,c	strong	68	68	y	y	?GetActivePlayer@CSoundEvent@@QAEPAUCSoundPlayer@@XZ
+EQ	EQ	00c207a0	a,b	strong	21	21	y	y	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+## HEAD 00c21ba0
+# leaf ??0CScriptModuleBase@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CListener_00c21ba0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L358
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CScriptModuleBase@@QAE@XZ
+## HEAD 00c21c20
+# leaf ?Initialize@Object@Row00c21c20@@QAEXPAUOwner@2@IIIPAVCSoundSample@@JJJIPBXPBII_N44E@Z  source_a=yes  
+## HEAD 00c239b0
+# leaf ??0CEventSubscription_00c239b0@@QAE@K@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L397
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L398
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L399
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CEventSubscription_00c239b0@@QAE@K@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??_ESEntry_00c239b0@@QAEPAXI@Z

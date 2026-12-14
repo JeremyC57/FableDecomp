@@ -1,0 +1,4 @@
+# equiv_check.py: repo include v repo include + units/eventunit63/HEADER.diff (pin_asserts: 0 asserts moved)
+rows checked: 3003 (every landed row whose source or test names libpk/ or includes a compiled c-range file)
+rows whose preprocessed text differs: 0
+control (a token planted at the top of libpk/CSoundEventGroup.h, 3 rows sampled, 1 of them a real includer): flagged 1

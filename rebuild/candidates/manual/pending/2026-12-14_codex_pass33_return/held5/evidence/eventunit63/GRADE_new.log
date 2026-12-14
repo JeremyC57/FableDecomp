@@ -1,0 +1,198 @@
+# final grade of the staged landing (sandbox root at HEAD 399620d31f + staged files + the three-header overlay)
+## strict headers + strict leaf: unit 26, the 13 edited rows whose HEAD text passes strict headers, their funclets (last line per address is the final text)
+00c213c0   WARN RELOC_NAME: ?SetUserPitch@CSoundEvent@@QAEXM@Z -> 00c20c50 labelled 'CSoundEvent::SetParam70'
+00c213c0   RELOCATION_MATCH PASS   UpdateTrackedParameters
+00c21040   WARN RELOC_NAME: ?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z -> 00c20be0 labelled 'CSoundEvent::GetLevel'
+00c21040   RELOCATION_MATCH PASS   Describe
+00c21560   RELOCATION_MATCH PASS   ReturnToIdle
+00c21380   WARN RELOC_NAME: ?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z -> 00c20be0 labelled 'CSoundEvent::GetLevel'
+00c21380   RELOCATION_MATCH PASS   GetGain
+00c20c50   WARN RELOC_NAME: ?SetFloat38@CUnprovenSoundParams_00c344d0@@QAEJM@Z -> 00c344d0 labelled 'CVoiceParams::SetPitchScale'
+00c20c50   WARN STANDIN_LEAF ?SetUserPitch@CSoundEvent@@QAEXM@Z (catalog CSoundEvent::SetParam70; names another function)
+00c20c50   RELOCATION_MATCH PASS   SetParam70
+00c20e50   WARN RELOC_NAME: ?Set3DPosition@CUnprovenSoundParams_00c344d0@@QAEJABUCSoundPosition@@@Z -> 00c345b0 labelled 'SUIStyleRecord_00c345b0::Assign'
+00c20e50   RELOCATION_MATCH PASS   Set3DPosition
+00c219f0   WARN STANDIN_LEAF ?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z (catalog CInputEventProcessor_00c219f0::ProcessEvent; names another function)
+00c219f0   RELOCATION_MATCH PASS   ProcessEvent
+00c21ba0   WARN RELOC_NAME: ??0COcclusion_00c21ba0@@QAE@XZ -> 00c34320 labelled 'CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager'
+00c21ba0   RELOCATION_MATCH PASS   CSoundEvent
+00c21c20   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20720   WARN RELOC_CONFLICT: ?CheckState@CSoundEvent@@QAEXJ@Z -> 00c20727 here, 00c20720 in landed 00c20750
+00c20720   RELOCATION_MATCH PASS   CheckState
+00c20750   RELOCATION_MATCH PASS   GetActivePlayer
+00c207a0   RELOCATION_MATCH PASS   IsState5_00C207A0
+00c207c0   RELOCATION_MATCH PASS   IsWaitingOrPlayingPhysical
+00c207f0   RELOCATION_MATCH PASS   ~CSoundEvent
+00c20810   RELOCATION_MATCH PASS   StopListening
+00c20be0   WARN STANDIN_LEAF ?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z (catalog CSoundEvent::GetLevel; names another function)
+00c20be0   RELOCATION_MATCH PASS   GetLevel
+00c20cb0   RELOCATION_MATCH PASS   HasPositiveGain
+00c20df0   WARN STANDIN_LEAF ?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z (catalog CSoundEvent::ResetLevel; names another function)
+00c20df0   RELOCATION_MATCH PASS   ResetLevel
+00c20ee0   RELOCATION_MATCH PASS   GetMode
+00c20ef0   RELOCATION_MATCH PASS   IsWaiting
+00c20f20   RELOCATION_MATCH PASS   IsState6_00C20F20
+00c20f40   RELOCATION_MATCH PASS   IsState5_00C20F40
+00c20f60   RELOCATION_MATCH PASS   CountInto
+00c21010   RELOCATION_MATCH PASS   ResetPlaybackState
+00c212f0   RELOCATION_MATCH PASS   Set3DPosition
+00c21310   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+00c21310   RELOCATION_MATCH PASS   SetPositionParameters
+00c21330   WARN STANDIN_LEAF ?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z (catalog CSoundEvent::GetRecordFlag; names another function)
+00c21330   RELOCATION_MATCH PASS   GetRecordFlag
+00c21360   RELOCATION_MATCH PASS   ApplyPan
+00c21620   WARN RELOC_NAME: ?IsPlayingVirtual@CSoundEvent@@QAEJXZ -> 00c207a0 labelled 'CUnprovenStateObject_00C20720::IsState5_00C207A0'
+00c21620   WARN RELOC_NAME: ?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAVCSoundEvent@@@Z -> 00c29ee0 labelled 'CSteeringGroup::RemoveAgent'
+00c21620   WARN RELOC_NAME: ?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z -> 00c21f30 labelled 'CTCInventoryAbilities::AddLearnedExpression'
+00c21620   RELOCATION_MATCH PASS   Stop
+00c216d0   RELOCATION_MATCH PASS   YieldPhysicalPlayer
+00c21700   RELOCATION_MATCH PASS   Restart
+00c21750   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+00c21750   RELOCATION_MATCH PASS   AssignPhysicalPlayer
+00c21a20   WARN STANDIN_LEAF ?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z (catalog CThemeDisplay_00c21a20::ActivateThemeDensityDisplay; names another function)
+00c21a20   RELOCATION_MATCH PASS   ActivateThemeDensityDisplay
+00c21a50   WARN RELOC_NAME: ?GetPan@CQuadHolder@@QBEMXZ -> 00c345f0 labelled '_global::GetMember_float0x28_00c345f0'
+00c21a50   WARN RELOC_NAME: ?IsPlayingVirtual@CSoundEvent@@QAEJXZ -> 00c207a0 labelled 'CUnprovenStateObject_00C20720::IsState5_00C207A0'
+00c21a50   RELOCATION_MATCH PASS   Update
+012115de   RELOCATION_MATCH PASS   Unwind@012115de
+012116b3   RELOCATION_MATCH PASS   Unwind@012116b3
+012116c5   RELOCATION_MATCH PASS   Unwind@012116c5
+01212a10   RELOCATION_MATCH PASS   Unwind@01212a10
+01212a18   RELOCATION_MATCH PASS   Unwind@01212a18
+01212a20   RELOCATION_MATCH PASS   Unwind@01212a20
+01212a58   RELOCATION_MATCH PASS   Unwind@01212a58
+WINS: 40
+00c21c20   RELOCATION_MATCH PASS   Initialise
+00c12270   WARN STANDIN_LEAF ?OnEntityCreatedByScript@CTCHero_00c12270@@QAEXPAX@Z (catalog _global::CTCHero_OnEntityCreatedByScript; address-only name)
+00c12270   RELOCATION_MATCH PASS   CTCHero_OnEntityCreatedByScript
+00c12300   RELOCATION_MATCH PASS   GetItemStatistics
+00c11950   WARN RELOC_NAME: ?FindNext@CRegistry_00c11950@@QAEPAUCSoundEvent@@PAX@Z -> 00c21ee0 labelled 'CRegistryOwner_00c21ee0::Lookup'
+00c11950   WARN RELOC_NAME: ?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z -> 00c21a20 labelled 'CThemeDisplay_00c21a20::ActivateThemeDensityDisplay'
+00c11950   WARN STANDIN_LEAF ?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z (catalog _global::CEditControlCentre_UpdateAllThemeElements; address-only name)
+00c11950   RELOCATION_MATCH PASS   CEditControlCentre_UpdateAllThemeElements
+012115de   RELOCATION_MATCH PASS   Unwind@012115de
+012116b3   RELOCATION_MATCH PASS   Unwind@012116b3
+012116c5   RELOCATION_MATCH PASS   Unwind@012116c5
+WINS: 7
+00c21380   RELOCATION_MATCH PASS   GetGain
+00c213b0   RELOCATION_MATCH PASS   ForwardIgnoringArgs_00c213b0
+00c21d50   MATCH            PASS   sub_00c21d50
+WINS: 3
+00c21ba0   WARN RELOC_NAME: ??0COcclusion_00c21ba0@@QAE@XZ -> 00c34320 labelled 'CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager'
+00c21ba0   RELOCATION_MATCH PASS   CSoundEvent
+01212a58   RELOCATION_MATCH PASS   Unwind@01212a58
+WINS: 2
+## strict leaf + plain headers: the 16 edited rows whose HEAD text is HEADER_POLICY under strict headers (HDR_AS_HEAD.txt), their funclets
+00c20850   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20850   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20850   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20850   RELOCATION_MATCH PASS   WaitForData
+00c20880   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20880   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20880   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20880   WARN RELOC_NAME: ?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z -> 00c351b0 labelled 'CWeaponDrawState::Initialize'
+00c20880   RELOCATION_MATCH PASS   WaitForMemory
+00c20920   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20920   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20920   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20920   RELOCATION_MATCH PASS   StopWaitingForData
+00c20950   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20950   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20950   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c20950   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20950   WARN RELOC_NAME: ?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z -> 00c351b0 labelled 'CWeaponDrawState::Initialize'
+00c20950   RELOCATION_MATCH PASS   WaitForPhysicalPlayer
+00c209c0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c209c0   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c209c0   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c209c0   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c209c0   RELOCATION_MATCH PASS   StopWaitingForPhysicalPlayer
+00c20a20   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20a20   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20a20   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c20a20   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20a20   WARN RELOC_NAME: ?GetDistance@CSoundParams@@QAEMXZ -> 00c345f0 labelled '_global::GetMember_float0x28_00c345f0'
+00c20a20   RELOCATION_MATCH PASS   PlayPhysical
+00c20b00   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20b00   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20b00   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20b00   WARN RELOC_NAME: ?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z -> 00c351b0 labelled 'CWeaponDrawState::Initialize'
+00c20b00   RELOCATION_MATCH PASS   PlayVirtual
+00c20b50   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20b50   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20b50   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c20b50   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20b50   WARN RELOC_NAME: ?Detach@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@@Z -> 00c27a60 labelled '_global::CTCInventory_ProcessItemAddHelper'
+00c20b50   RELOCATION_MATCH PASS   StopPhysical
+00c20bb0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20bb0   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20bb0   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20bb0   RELOCATION_MATCH PASS   StopVirtual
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20ce0   WARN RELOC_NAME: ?Stop@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z -> 00c26480 labelled 'CStreamBuffer::RemoveUsers'
+00c20ce0   WARN RELOC_NAME: ?Start@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z -> 00c26410 labelled 'CStreamBuffer::AddUsers'
+00c20ce0   RELOCATION_MATCH PASS   SetPriority
+00c20e80   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20e80   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20e80   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20e80   WARN STANDIN_LEAF ?SetPositionParameters@CSoundEvent@@QAEXMM@Z (catalog CSoundEvent::MarkIfMatches; names another function)
+00c20e80   RELOCATION_MATCH PASS   MarkIfMatches
+00c21780   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c21780   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c21780   WARN SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+00c21780   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c21780   RELOCATION_MATCH PASS   Play
+00c20c10   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20c10   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20c10   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20c10   WARN RELOC_NAME: ?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z -> 00c20be0 labelled 'CSoundEvent::GetLevel'
+00c20c10   RELOCATION_MATCH PASS   IsAudible
+00c12680   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c12680   WARN RELOC_NAME: ?IsPlayingPhysical@CSoundEvent@@QAEJXZ -> 00c20f20 labelled 'CUnprovenStateObject_00C20720::IsState6_00C20F20'
+00c12680   WARN RELOC_NAME: ?IsVirtualPlayback@CSoundEvent@@QAEJXZ -> 00c20f40 labelled 'CUnprovenStateObject_00C20720::IsState5_00C20F40'
+00c12680   RELOCATION_MATCH PASS   CountPlayingEvents
+00c10cd0   WARN SHARED_HEADER_AVAILABLE CSoundEventList (libpk/CSoundEventList.h)
+00c10cd0   WARN SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+00c10cd0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c10cd0   WARN RELOC_NAME: ?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z -> 00c219f0 labelled 'CInputEventProcessor_00c219f0::ProcessEvent'
+00c10cd0   RELOCATION_MATCH PASS   AssignPendingItems
+00c239b0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+0121171f   RELOCATION_MATCH PASS   Unwind@0121171f
+01212a43   RELOCATION_MATCH PASS   Unwind@01212a43
+01212ee0   RELOCATION_MATCH PASS   Unwind@01212ee0
+01212eeb   RELOCATION_MATCH PASS   Unwind@01212eeb
+01212ef3   RELOCATION_MATCH PASS   Unwind@01212ef3
+WINS: 20
+00c239b0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c239b0   WARN RELOC_NAME: ?InitEntry@CEventSubscription_00c239b0@@QAEXPAUCSoundEvent@@@Z -> 00c22840 labelled 'PKCFrallocStatic<CSoundEvent>::Return'
+00c239b0   WARN STANDIN_LEAF ??0CEventSubscription_00c239b0@@QAE@K@Z (catalog _global::NScript_CEvent_InitializeSubscriptions; address-only name)
+00c239b0   RELOCATION_MATCH PASS   NScript_CEvent_InitializeSubscriptions
+01212ee0   RELOCATION_MATCH PASS   Unwind@01212ee0
+01212eeb   RELOCATION_MATCH PASS   Unwind@01212eeb
+01212ef3   RELOCATION_MATCH PASS   Unwind@01212ef3
+WINS: 4
+00c20880   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20880   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20880   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20880   WARN RELOC_NAME: ?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z -> 00c351b0 labelled 'CWeaponDrawState::Initialize'
+00c20880   RELOCATION_MATCH PASS   WaitForMemory
+00c20950   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20950   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20950   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c20950   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20950   WARN RELOC_NAME: ?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z -> 00c351b0 labelled 'CWeaponDrawState::Initialize'
+00c20950   RELOCATION_MATCH PASS   WaitForPhysicalPlayer
+00c20b00   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20b00   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20b00   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20b00   WARN RELOC_NAME: ?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z -> 00c351b0 labelled 'CWeaponDrawState::Initialize'
+00c20b00   RELOCATION_MATCH PASS   PlayVirtual
+00c20a20   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20a20   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20a20   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c20a20   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20a20   WARN RELOC_NAME: ?GetPan@CQuadHolder@@QBEMXZ -> 00c345f0 labelled '_global::GetMember_float0x28_00c345f0'
+00c20a20   RELOCATION_MATCH PASS   PlayPhysical
+WINS: 4

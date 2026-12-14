@@ -12,7 +12,7 @@ extract and reproduces every sha1. Nothing from the Codex package was run.
 | headunit63 (tc_look.obj) | 0x00752B00 SetHeadLooking | 2 (owner 0x00752B00, thin 0x00751FC0) | **ready** | landing only |
 | deedunit63 (tc_trespasser.obj) | 0x007BB1F0 FrameUpdate | 2 (owner 0x007BB1F0, thin 0x007BADD0) + 2 companion respells (0x007BB660 required, 0x00700780 optional) | **ready** | landing only; three follow-up caller respells (NAME_FIXES.tsv) |
 | allocatorunit63 (lib_memory_allocator_variable_size.obj) | 0x00A64EF0 RemoveFromTree | 6 (owner 0x00A64EF0, thin 0x00A64680 / 0x00A646E0 / 0x00A64740 / 0x00A64910 / 0x00A64E70) | **ready, with a correction to Codex's names** | landing; one manifest line; one header line; a file rename |
-| eventunit63 (libpk, no PDB) | 0x00C20720 CheckState, 0x00C213C0 UpdateTrackedParameters | 26 (owner 0x00C213C0, 25 thin) | **not ready**: the bytes and tests pass, three things block it | an owner ruling on membership evidence, a name decision, 14 provider rows and a tool gap (below) |
+| eventunit63 (libpk, no PDB) | 0x00C20720 CheckState, 0x00C213C0 UpdateTrackedParameters | 55 (unit 26 + 23 landed window rows + 6 callers) | **ready after the owner's ruling of 2026-12-14**: see `EVENTUNIT63.md` (the section below is the state before the ruling) | the relocation-reader patch in `relocfix/`, then landing |
 
 **Correction found (allocatorunit63): Codex's two rotation names are swapped, and so is the landed row.** Retail 0x00A64680 is `RotateLeft`
 and 0x00A646E0 is `RotateRight`. The row landed today at 0x00A646E0 is named `RotateLeft`, and Codex kept that name and called the new

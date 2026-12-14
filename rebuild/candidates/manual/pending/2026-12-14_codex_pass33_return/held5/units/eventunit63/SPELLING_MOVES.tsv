@@ -1,0 +1,2 @@
+address	status	n_before	n_after	catalog	spellings_after
+00c20840	split_unknown	7	5	CSoundEvent::IsActive	?IsActive@CAction_00c12140@@QAEJXZ (00c12140) || ?IsActive@CPanelItem@@QBEJXZ (00c11cb0) || ?IsActive@CSoundEvent@@QAEJXZ (00c12720) || ?IsActive@CSoundEvent@@QBEJXZ (00c12940,self) || ?IsActive@CSoundEvent_00c123b0@@QAEJXZ (00c123b0)

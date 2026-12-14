@@ -3,6 +3,7 @@ reloc_bindings	remove	?FindNext@CRegistry_00c11950@@QAEPAUCElement_00c11950@@PAX
 reloc_bindings	remove	?Update@CElement_00c11950@@QAEXPAUCEditControlCentre_00c11950@@@Z	00c21a20	00c11950
 reloc_bindings	remove	?Get@CEntityArray_00c12270@@QAEPAUCEntity_00c12270@@K@Z	00c13620	00c12270
 reloc_bindings	remove	?OnCreated@CEntity_00c12270@@QAEXPAUCTCHero_00c12270@@@Z	00c21700	00c12270
+reloc_bindings	remove	?Method@CClass_00c213b0@@QAEXXZ	00c206e0	00c213b0
 reloc_bindings	remove	?BeginEvent@CInputEventProcessor_00c219f0@@QAEXPAVCInputEvent@@@Z	00c208e0	00c219f0
 reloc_bindings	remove	?HandleEvent@CInputEventProcessor_00c219f0@@QAEXPAVCInputEvent@@@Z	00c21780	00c219f0
 reloc_bindings	remove	?Dispatch@CThemeDisplay_00c21a20@@QAEXJ@Z	00c20720	00c21a20
@@ -14,13 +15,10 @@ reloc_bindings	remove	?Place@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z	00c219f0
 reloc_bindings	remove	?IsActive@CSoundEvent_00c12680@@QAEJXZ	00c20840	00c12680
 reloc_bindings	remove	?IsPlayingVirtual@CSoundEvent_00c12680@@QAEJXZ	00c20f40	00c12680
 reloc_bindings	remove	?GetPitch@CSoundParams@@QAEMPAUCSoundEventManager@@@Z	00c34410	00c20880
-reloc_bindings	remove	?GetSample@CSampleRef@@QAEJXZ	00c25c60	00c20880
-reloc_bindings	remove	?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z	00c351b0	00c20880
 reloc_bindings	remove	?Start@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z	00c26410	00c20950
 reloc_bindings	remove	?Stop@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z	00c26480	00c209c0
 reloc_bindings	remove	?GetDistance@CSoundParams@@QAEMXZ	00c345f0	00c20a20
 reloc_bindings	remove	?GetGain@CSoundParams@@QAEMPAUCSoundEventManager@@@Z	00c34440	00c20a20
-reloc_bindings	remove	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	00c271f0	00c20a20
 reloc_bindings	remove	?GetActivePlayer@CSoundEvent@@QAEPAUCSoundPlayer@@XZ	00c20750	00c20be0
 reloc_bindings	remove	?Matches@CSoundParams@@QAE_NJJ@Z	00c34530	00c20e80
 reloc_bindings	remove	?LeaveState2@CSoundEvent@@QAEPAXPAUCSoundEventManager@@@Z	00c20920	00c21560
@@ -33,40 +31,17 @@ reloc_bindings	remove	?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUC
 reloc_bindings	remove	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z	00c209c0	00c21750
 reloc_bindings	remove	?StopPhysical@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z	00c20b50	00c216d0
 reloc_bindings	remove	?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@@Z	00c20950	00c216d0
-reloc_bindings	remove	?SetFloat38@CUnprovenSoundParams_00c344d0@@QAEJM@Z	00c344d0	00c20c50
-reloc_bindings	remove	?SetUserGain@CUnprovenSoundParams_00c344d0@@QAEJM@Z	00c34500	00c20c80
 reloc_bindings	remove	?Set3DPosition@CUnprovenSoundParams_00c344d0@@QAEJABVCUnprovenVector_00c345b0@@@Z	00c345b0	00c20e50
-reloc_bindings	remove	?Set2DPosition@CUnprovenSoundParams_00c344d0@@QAEJM@Z	00c34580	00c20eb0
 reloc_bindings	remove	?CheckState_00C20720@CUnprovenStateObject_00C20720@@QAEXJ@Z	00c20720	00c207a0
 reloc_bindings	remove	?CountInto@CPanelItem@@QAEXPAUCPanelItemStats@@@Z	00c20f60	00c12300
 reloc_bindings	remove	?Get@CPanelItemArray@@QAEPAUCPanelItem@@K@Z	00c13620	00c12300
 reloc_bindings	remove	?IsActive@CPanelItem@@QAEJXZ	00c20840	00c12300
-reloc_bindings	remove	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSoundSample@@JJ@Z	00c262e0	00c21780
-reloc_bindings	remove	?GetPhysicalPlayer@CSoundEventManager@@QAEPAXK@Z	00c10c90	00c21780
-reloc_bindings	remove	?GetSample@CSampleRef@@QAEPAUCSoundSample@@XZ	00c25c60	00c21780
-reloc_bindings	remove	?GetSize@CSoundSample@@QAEJXZ	00c1ea80	00c21780
-reloc_bindings	remove	?LoadData@CSoundSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	00c1ea60	00c21780
-reloc_bindings	remove	?CheckExisting@CSoundEventManager@@QAEJJPAUCDriver@@JJJJ@Z	00c11230	00c12940
-reloc_bindings	remove	?GetCategory@CSoundPlayParameters@@QBEJXZ	00c1bac0	00c12940
-reloc_bindings	remove	?GetDelay@CSoundPlayParameters@@QBEJXZ	00c1ba90	00c12940
-reloc_bindings	remove	?GetFadeIn@CSoundPlayParameters@@QBEGXZ	00c1baa0	00c12940
-reloc_bindings	remove	?GetFrequencyScale@CSoundPlayParameters@@QBEMXZ	00c1bb00	00c12940
-reloc_bindings	remove	?GetLoopEnd@CSoundPlayParameters@@QBEMXZ	00c1ba70	00c12940
-reloc_bindings	remove	?GetLoopStart@CSoundPlayParameters@@QBEMXZ	00c1ba60	00c12940
-reloc_bindings	remove	?GetLooped@CSoundPlayParameters@@QBE_NXZ	00c1bad0	00c12940
-reloc_bindings	remove	?GetPan@CSoundPlayParameters@@QBEMXZ	00c1ba00	00c12940
-reloc_bindings	remove	?GetPriority@CSoundPlayParameters@@QBEJXZ	00c1ba80	00c12940
-reloc_bindings	remove	?GetVolume@CSoundPlayParameters@@QBEMXZ	00c1b9c0	00c12940
-reloc_bindings	remove	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJJPAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N555@Z	00c21c20	00c12940
 reloc_bindings	remove	??0SEntry_00c239b0@@QAE@XZ	00c21ba0	00c239b0
 reloc_bindings	remove	??1SEntry_00c239b0@@QAE@XZ	00c207f0	00c239b0
-reloc_bindings	remove	??_7CEventSubscription_00c239b0@@6B@	012b3a94	00c239b0
 reloc_bindings	remove	?InitEntry@CEventSubscription_00c239b0@@QAEXPAUSEntry_00c239b0@@@Z	00c22840	00c239b0
 reloc_bindings	remove	?Add@CSoundEventSet@@QAEXPAUCSoundEvent@@@Z	00c21f30	00c21620
 reloc_bindings	remove	?IsPlayingVirtual_00c207a0@CSoundEvent@@QAEJXZ	00c207a0	00c21620
 reloc_bindings	remove	?RemoveAgent@CSteeringGroup@@QAEXPAUCSoundEventManager@@PAUCSoundEvent@@@Z	00c29ee0	00c21620
-reloc_bindings	remove	??0COcclusion_00c21ba0@@QAE@XZ	00c34320	00c21ba0
-reloc_bindings	remove	??_7CListener_00c21ba0@@6B@	012b37dc	00c21ba0
 reloc_bindings	remove	??_7CScriptModuleBase@@6B@	012b3674	00c21ba0
 reloc_bindings	remove	?Init@CScriptModuleBase@@QAEXJ@Z	00c20720	00c21ba0
 reloc_bindings	remove	?Bind@Object@Row00c21c20@@QAEXPAUOwner@2@@Z	00c213c0	00c21c20
@@ -89,40 +64,28 @@ reloc_bindings	add	?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffe
 reloc_bindings	add	?StopWaitingForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c20920	00c21a20
 reloc_bindings	add	?GetPan@CQuadHolder@@QBEMXZ	00c345f0	00c21a50
 reloc_bindings	add	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	00c34410	00c21a50
-reloc_bindings	add	?GetSample@CSampleRef@@QAEPAUCSample@@XZ	00c25c60	00c20880
-reloc_bindings	add	?Start@CVirtualPlayer@@QAEXPAUCSample@@PAUSSamplePlaybackPosition@@M@Z	00c351b0	00c20880
-reloc_bindings	add	?AddUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z	00c26410	00c20950
-reloc_bindings	add	?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z	00c26480	00c209c0
-reloc_bindings	add	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAVCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z	00c271f0	00c20a20
+reloc_bindings	add	?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	00c26410	00c20950
+reloc_bindings	add	?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	00c26480	00c209c0
+reloc_bindings	add	?Start@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z	00c26410	00c20ce0
+reloc_bindings	add	?Stop@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z	00c26480	00c20ce0
 reloc_bindings	add	?SetPosition@CPositionHolder@@QAE_NMM@Z	00c34530	00c20e80
 reloc_bindings	add	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z	00c20be0	00c21040
 reloc_bindings	add	?StopVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c20bb0	00c21560
 reloc_bindings	add	?StopWaitingForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c208e0	00c21560
-reloc_bindings	add	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSample@@JJ@Z	00c262e0	00c21780
-reloc_bindings	add	?GetPaddedSize@CSample@@QAEJXZ	00c1ea80	00c21780
-reloc_bindings	add	?GetPhysicalPlayer@CSoundEventManager@@QAEPAUCPhysicalPlayer@@K@Z	00c10c90	00c21780
-reloc_bindings	add	?LoadData@CSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	00c1ea60	00c21780
-reloc_bindings	add	?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z	00c21ee0	00c11950
-reloc_bindings	add	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c21a20	00c11950
-reloc_bindings	add	??0CQuadHolder@@QAE@XZ	00c34320	00c21ba0
-reloc_bindings	add	??_7CVirtualPlayer@@6B@	012b37dc	00c21ba0
+reloc_bindings	add	?Set3DPosition@CUnprovenSoundParams_00c344d0@@QAEJABUCSoundPosition@@@Z	00c345b0	00c20e50
 reloc_bindings	add	?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z	00c34370	00c21c20
-reloc_bindings	add	??0CSoundEvent@@QAE@XZ	00c21ba0	00c239b0
-reloc_bindings	add	??_7?$PKCFrallocStatic@VCSoundEvent@@@@6B@	012b3a94	00c239b0
-reloc_bindings	add	?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z	00c22840	00c239b0
-reloc_bindings	add	?SetUserPitch@CQuadHolder@@QAEHM@Z	00c344d0	00c20c50
-reloc_bindings	add	?SetUserGain@CQuadHolder@@QAEHM@Z	00c34500	00c20c80
-reloc_bindings	add	?Set3DPosition@CQuadHolder@@QAEHABUCSoundPosition@@@Z	00c345b0	00c20e50
-reloc_bindings	add	?Set2DPosition@CQuadHolder@@QAEHM@Z	00c34580	00c20eb0
 reloc_bindings	add	?IsVirtualPlayback@CSoundEvent@@QAEJXZ	00c20f40	00c12680
 reloc_bindings	add	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z	00c21750	00c10cd0
 reloc_bindings	add	?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z	00c219f0	00c10cd0
-reloc_bindings	add	?CheckExisting@CSoundEventManager@@QAEHPAVCSoundSample@@JJJJK@Z	00c11230	00c12940
-reloc_bindings	add	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z	00c21c20	00c12940
 reloc_bindings	add	?Get@CEntityArray_00c12270@@QAEPAUCSoundEvent@@K@Z	00c13620	00c12270
 reloc_bindings	add	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c21700	00c12270
 reloc_bindings	add	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z	00c20f60	00c12300
 reloc_bindings	add	?Get@CPanelItemArray@@QAEPAUCSoundEvent@@K@Z	00c13620	00c12300
+reloc_bindings	add	?FindNext@CRegistry_00c11950@@QAEPAUCSoundEvent@@PAX@Z	00c21ee0	00c11950
+reloc_bindings	add	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c21a20	00c11950
+reloc_bindings	add	??0CSoundEvent@@QAE@XZ	00c21ba0	00c239b0
+reloc_bindings	add	?InitEntry@CEventSubscription_00c239b0@@QAEXPAUCSoundEvent@@@Z	00c22840	00c239b0
+reloc_bindings	add	?GetPlaybackKind@CSoundEvent@@QAEJXZ	00c206e0	00c213b0
 self_symbols	append	00c20720	?CheckState@CSoundEvent@@QAEXJ@Z	RELOCATION_MATCH	?CheckState@CSoundEvent@@QAEXJ@Z
 self_symbols	append	00c20750	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ	RELOCATION_MATCH	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
 self_symbols	append	00c207a0	?IsPlayingVirtual@CSoundEvent@@QAEJXZ	RELOCATION_MATCH	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
@@ -163,20 +126,22 @@ self_symbols	append	00c20e80	?SetPositionParameters@CSoundEvent@@QAEXMM@Z	RELOCA
 self_symbols	append	00c21040	?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z	RELOCATION_MATCH	?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z
 self_symbols	append	00c21560	?ReturnToIdle@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?ReturnToIdle@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
 self_symbols	append	00c21780	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
-self_symbols	append	00c11950	?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z	RELOCATION_MATCH	?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z
+self_symbols	append	00c20c10	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
+self_symbols	append	00c21380	?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z	RELOCATION_MATCH	?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z
+self_symbols	append	00c20c50	?SetUserPitch@CSoundEvent@@QAEXM@Z	RELOCATION_MATCH	?SetUserPitch@CSoundEvent@@QAEXM@Z
+self_symbols	append	00c20e50	?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z	RELOCATION_MATCH	?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z
+self_symbols	append	00c219f0	?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
 self_symbols	append	00c21ba0	??0CSoundEvent@@QAE@XZ	RELOCATION_MATCH	??0CSoundEvent@@QAE@XZ
 self_symbols	append	00c21c20	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z	RELOCATION_MATCH	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z
-self_symbols	append	00c239b0	??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z	RELOCATION_MATCH	??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
-self_symbols	append	00c20c50	?SetUserPitch@CSoundEvent@@QAEXM@Z	RELOCATION_MATCH	?SetUserPitch@CSoundEvent@@QAEXM@Z
-self_symbols	append	00c20c80	?SetUserGain@CSoundEvent@@QAEXM@Z	RELOCATION_MATCH	?SetUserGain@CSoundEvent@@QAEXM@Z
-self_symbols	append	00c20e50	?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z	RELOCATION_MATCH	?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z
-self_symbols	append	00c20eb0	?Set2DPosition@CSoundEvent@@QAEXM@Z	RELOCATION_MATCH	?Set2DPosition@CSoundEvent@@QAEXM@Z
-self_symbols	append	00c34410	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	RELOCATION_MATCH	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
-self_symbols	append	00c208e0	?StopWaitingForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?StopWaitingForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
-self_symbols	append	00c219f0	?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
 self_symbols	append	00c12680	?CountPlayingEvents@CSoundEventManager@@QAEJXZ	RELOCATION_MATCH	?CountPlayingEvents@CSoundEventManager@@QAEJXZ
 self_symbols	append	00c10cd0	?AssignPendingItems@CSoundEventManager@@QAEXXZ	RELOCATION_MATCH	?AssignPendingItems@CSoundEventManager@@QAEXXZ
-self_symbols	append	00c20c10	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
-self_symbols	append	00c12940	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	RELOCATION_MATCH	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z
 self_symbols	append	00c12270	?OnEntityCreatedByScript@CTCHero_00c12270@@QAEXPAX@Z	RELOCATION_MATCH	?OnEntityCreatedByScript@CTCHero_00c12270@@QAEXPAX@Z
 self_symbols	append	00c12300	?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z	RELOCATION_MATCH	?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z
+self_symbols	append	00c11950	?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z	RELOCATION_MATCH	?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z
+self_symbols	append	00c239b0	??0CEventSubscription_00c239b0@@QAE@K@Z	RELOCATION_MATCH	??0CEventSubscription_00c239b0@@QAE@K@Z
+self_symbols	append	00c213b0	?GetPlaybackKind@CSoundEvent@@UAEJPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?GetPlaybackKind@CSoundEvent@@UAEJPAUCSoundEventManager@@@Z
+self_symbols	append	00c21d50	?GetIndexSlot@CSoundEvent@@UAEPAJXZ	MATCH	?GetIndexSlot@CSoundEvent@@UAEPAJXZ
+reloc_bindings	add	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	00c20fd0	00c213c0	vftable slot 1 of 0x012B3674 (the function is not a row yet)
+reloc_bindings	add	?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	00c20ff0	00c213c0	vftable slot 2 of 0x012B3674 (the function is not a row yet)
+reloc_bindings	add	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	00c21000	00c213c0	vftable slot 3 of 0x012B3674 (the function is not a row yet)
+reloc_bindings	add	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	00c20fe0	00c213c0	vftable slot 11 of 0x012B3674 (the function is not a row yet)

@@ -1,0 +1,847 @@
+## new 00c10cd0
+# leaf ?AssignPendingItems@CSoundEventManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	6	-	n	n	?IsEntry@@YA_NPBUCSoundEvent@@@Z
+## new 00c11950
+# leaf ?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L347
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z
+## new 00c12270
+# leaf ?OnEntityCreatedByScript@CTCHero_00c12270@@QAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L352
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?OnEntityCreatedByScript@CTCHero_00c12270@@QAEXPAX@Z
+## new 00c12300
+# leaf ?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNumItems@CPanel@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetTotal@CPanel@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetItem@CPanel@@QAEPAUCSoundEvent@@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L390
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z
+## new 00c12680
+# leaf ?CountPlayingEvents@CSoundEventManager@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?IsPlaying@CSoundEvent@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNumEvents@CSoundEventManager@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L374
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CountPlayingEvents@CSoundEventManager@@QAEJXZ
+## new 00c20720
+# leaf ?CheckState@CSoundEvent@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+NEQ	NEQ	00c2072c	a	strong	68	-	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+NEQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c20750
+# leaf ?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c207a0
+# leaf ?IsPlayingVirtual@CSoundEvent@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c207c0
+# leaf ?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c207f0
+# leaf ??1CSoundEvent@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c20810
+# leaf ?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c20850
+# leaf ?WaitForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c20880
+# leaf ?WaitForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c20920
+# leaf ?StopWaitingForData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c20950
+# leaf ?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@@Z  source_a=yes  
+## new 00c209c0
+# leaf ?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c20a20
+# leaf ?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0SPlayDesc@@QAE@XZ
+## new 00c20b00
+# leaf ?PlayVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c20b50
+# leaf ?StopPhysical@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c20bb0
+# leaf ?StopVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c20be0
+# leaf ?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a,a2,b,c	strong	68	68	y	y	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c20c10
+# leaf ?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c20c50
+# leaf ?SetUserPitch@CSoundEvent@@QAEXM@Z  source_a=yes  
+## new 00c20cb0
+# leaf ?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c20ce0
+# leaf ?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z  source_a=yes  
+## new 00c20df0
+# leaf ?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a,a2,b,c	strong	68	68	y	y	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a,b,c	strong	34	34	y	y	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c20e50
+# leaf ?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z  source_a=yes  
+## new 00c20e80
+# leaf ?SetPositionParameters@CSoundEvent@@QAEXMM@Z  source_a=yes  
+## new 00c20ee0
+# leaf ?GetMode@CSoundEvent@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c20ef0
+# leaf ?IsWaiting@CSoundEvent@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c20f20
+# leaf ?IsPlayingPhysical@CSoundEvent@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c20f40
+# leaf ?IsVirtualPlayback@CSoundEvent@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c20f60
+# leaf ?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21010
+# leaf ?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a,a2,b,c	strong	68	68	y	y	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21040
+# leaf ?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1300
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1301
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1302
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z
+## new 00c212f0
+# leaf ?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a2,b,c	strong	43	43	n	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a,a2,b,c	strong	11	11	y	y	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21310
+# leaf ?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 27 bytes v retail 27; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a2,b,c	strong	43	43	n	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	y	y	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21330
+# leaf ?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a2,b,c	strong	43	43	n	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a,a2,b,c	strong	11	11	y	y	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21360
+# leaf ?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a2,b,c	strong	43	43	n	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a,a2,b,c	strong	11	11	y	y	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21380
+# leaf ?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z  source_a=yes  
+## new 00c213b0
+# leaf ?GetPlaybackKind@CSoundEvent@@UAEJPAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c213c0
+# leaf ?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a2,b,c	strong	43	43	n	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a,a2,b,c	strong	11	11	y	y	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21560
+# leaf ?ReturnToIdle@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c21620
+# leaf ?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a,a2,b,c	strong	21	21	y	y	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a,a2,b,c	strong	38	38	y	y	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c216d0
+# leaf ?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21700
+# leaf ?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21750
+# leaf ?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 40 bytes v retail 40; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21780
+# leaf ?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCStreamBuffer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L474
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+## new 00c219f0
+# leaf ?RetryAfterMemory@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z  source_a=yes  
+## new 00c21a20
+# leaf ?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+## new 00c21a50
+# leaf ?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20720	a,a2,b,c	strong	43	43	y	y	?CheckState@CSoundEvent@@QAEXJ@Z
+EQ	EQ	00c20750	a,a2,b,c	strong	68	68	y	y	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a,a2,b,c	strong	21	21	y	y	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a,a2,b,c	strong	38	38	y	y	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a,b,c	strong	46	46	y	y	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	y	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a,b,c	strong	415	415	y	y	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+## new 00c21ba0
+# leaf ??0CSoundEvent@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CListener_00c21ba0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L389
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSoundEvent@@QAE@XZ
+## new 00c21c20
+# leaf ?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z  source_a=yes  
+## new 00c21d50
+# leaf ?GetIndexSlot@CSoundEvent@@UAEPAJXZ  source_a=yes  
+## new 00c239b0
+# leaf ??0CEventSubscription_00c239b0@@QAE@K@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L397
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L398
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L399
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CEventSubscription_00c239b0@@QAE@K@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??_ECSoundEvent@@QAEPAXI@Z
+## new 00c20720 with the patched relocation reader
+# leaf ?CheckState@CSoundEvent@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector@LHA@@QAE@XZ
+EQ	EQ	00c20750	a2,b,c	strong	68	68	n	n	?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQ	EQ	00c207a0	a2,b,c	strong	21	21	n	n	?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207c0	a2,b,c	strong	38	38	n	n	?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c207f0	b,c	strong	21	21	n	n	??1CSoundEvent@@QAE@XZ
+EQ	EQ	00c20810	a2,b,c	strong	34	34	n	n	?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20be0	b,c	strong	41	41	n	n	?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z
+EQ	EQ	00c20cb0	a2,b,c	strong	46	46	n	n	?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQ	EQ	00c20df0	b,c	strong	83	83	n	n	?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c20ee0	a2,b,c	strong	11	11	n	n	?GetMode@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20ef0	b,c	strong	41	41	n	n	?IsWaiting@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f20	b,c	strong	21	21	n	n	?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f40	b,c	strong	21	21	n	n	?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQ	EQ	00c20f60	b,c	strong	100	100	n	n	?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQ	EQ	00c21010	c	strong	43	43	n	n	?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c212f0	c	strong	22	22	n	n	?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQ	EQ	00c21310	c	strong	27	27	n	n	?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQ	EQ	00c21330	c	strong	42	42	n	n	?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQ	EQ	00c21360	c	strong	22	22	n	n	?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQ	EQ	00c213c0	a2,b,c	strong	415	415	n	n	?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21620	b,c	strong	167	167	n	n	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c216d0	b,c	strong	35	35	n	n	?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21700	b,c	strong	74	74	n	n	?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21750	b,c	strong	40	40	n	n	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z
+EQ	EQ	00c21a20	b,c	strong	34	34	n	n	?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c21a50	b,c	strong	325	325	n	n	?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z

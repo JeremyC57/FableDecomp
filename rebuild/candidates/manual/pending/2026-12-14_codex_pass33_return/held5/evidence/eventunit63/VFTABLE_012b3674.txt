@@ -1,0 +1,29 @@
+# ??_7CSoundEvent@@6B@ slot by slot against the retail table at 0x012B3674 (libpk has no RTTI: vtgate2 reports "retail vftable not found")
+object 00c213c0:
+   slot  0  retail 00c21d50  OK  self               ?GetIndexSlot@CSoundEvent@@UAEPAJXZ
+   slot  1  retail 00c20fd0  OK  new binding (slot) ?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+   slot  2  retail 00c20ff0  OK  new binding (slot) ?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+   slot  3  retail 00c21000  OK  new binding (slot) ?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+   slot  4  retail 00c21010  OK  self               ?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+   slot  5  retail 00c212f0  OK  self               ?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+   slot  6  retail 00c21310  OK  self               ?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+   slot  7  retail 00c21360  OK  self               ?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+   slot  8  retail 00c21330  OK  self               ?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+   slot  9  retail 00c21380  OK  self               ?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z
+   slot 10  retail 00c213b0  OK  self               ?GetPlaybackKind@CSoundEvent@@UAEJPAUCSoundEventManager@@@Z
+   slot 11  retail 00c20fe0  OK  new binding (slot) ?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+   12 slots (retail 12), 0 differ
+object 00c21ba0:
+   slot  0  retail 00c21d50  OK  self               ?GetIndexSlot@CSoundEvent@@UAEPAJXZ
+   slot  1  retail 00c20fd0  OK  binding            ?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+   slot  2  retail 00c20ff0  OK  binding            ?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+   slot  3  retail 00c21000  OK  binding            ?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+   slot  4  retail 00c21010  OK  self               ?ResetPlaybackState@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+   slot  5  retail 00c212f0  OK  self               ?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+   slot  6  retail 00c21310  OK  self               ?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+   slot  7  retail 00c21360  OK  self               ?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+   slot  8  retail 00c21330  OK  self               ?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+   slot  9  retail 00c21380  OK  self               ?GetGain@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z
+   slot 10  retail 00c213b0  OK  self               ?GetPlaybackKind@CSoundEvent@@UAEJPAUCSoundEventManager@@@Z
+   slot 11  retail 00c20fe0  OK  binding            ?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+   12 slots (retail 12), 0 differ
