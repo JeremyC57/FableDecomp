@@ -1,0 +1,5 @@
+# leaf ?_M_create_node@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@IAEPAU?$_List_node@PBVCMessageEvent@@@2@ABQBVCMessageEvent@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@PBVCMessageEvent@@@std@@@std@@QAEPAU?$_List_node@PBVCMessageEvent@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Self@EventListAccess@?A0x60c8cd52@@SAP8?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@AEPAU?$_List_node@PBVCMessageEvent@@@4@ABQBVCMessageEvent@@@ZXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?NodeAddress@?A0x60c8cd52@@YAP8?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@AEPAU?$_List_node@PBVCMessageEvent@@@3@ABQBVCMessageEvent@@@ZXZ

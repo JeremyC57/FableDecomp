@@ -10,54 +10,17 @@
 // either the head is reset for an empty source or the source's root is cloned under the head
 // (Copy @ 0x00516F80, with a named head local across the call), the leftmost/rightmost links
 // re-derived and the count copied. The manifest label is propagated. One of 14 bodies.
-struct CRetailTree_00516f80 {
-    struct node {
-        unsigned char color;               // +0
-        unsigned char _pad[3];
-        node* parent;                      // +4
-        node* left;                        // +8
-        node* right;                       // +0xC
-    };
-    node* head;                            // +0
-    unsigned long size;                    // +4
-    void Erase(node* root);                // 0x005149B0
-    node* Copy(node* src, node* parent);   // 0x00516F80
-    void Clear()
-    {
-        if (size) {
-            Erase(head->parent);
-            head->left = head;
-            head->parent = 0;
-            head->right = head;
-            size = 0;
-        }
-    }
-    CRetailTree_00516f80& operator=(const CRetailTree_00516f80& other);
-};
-
-CRetailTree_00516f80& CRetailTree_00516f80::operator=(const CRetailTree_00516f80& other)
-{
-    if (this != &other) {
-        Clear();
-        size = 0;
-        if (other.head->parent == 0) {
-            head->parent = 0;
-            head->left = head;
-            head->right = head;
-        }
-        else {
-            node* h = head;                // named: retail keeps the head in edi across the Copy call
-            h->parent = Copy(other.head->parent, h);
-            node* n = head->parent;
-            while (n->left)
-                n = n->left;
-            head->left = n;
-            n = head->parent;
-            while (n->right)
-                n = n->right;
-            head->right = n;
-            size = other.size;
-        }
-    }
-    return *this;
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00517370 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??4?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@@std@@QAEAAV01@ABV01@@Z
+#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "fable_string.h"
+#include "engine/C2DVector.h"
+#include "stlport/fable_map.h"
+typedef std::pair<const CCharString,C2DVector> RegionExitOffset;
+typedef std::_Rb_tree<CCharString,RegionExitOffset,std::_Select1st<RegionExitOffset>,std::less<CCharString>,std::allocator<RegionExitOffset> > RegionExitTree;
+template RegionExitTree& RegionExitTree::operator=(const RegionExitTree&);

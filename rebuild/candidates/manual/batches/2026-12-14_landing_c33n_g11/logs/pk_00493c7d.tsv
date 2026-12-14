@@ -1,0 +1,4 @@
+# leaf ?insert@?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@2@U32@ABQBVCMessageEvent@@@Z  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?InsertAddress@?A0x7d0b3f37@@YAP8?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@AE?AU?$_List_iterator@PBVCMessageEvent@@U?$_Nonconst_traits@PBVCMessageEvent@@@std@@@3@U43@ABQBVCMessageEvent@@@ZXZ

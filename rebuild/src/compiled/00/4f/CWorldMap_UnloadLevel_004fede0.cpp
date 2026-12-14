@@ -1,5 +1,4 @@
 // CWorldMap::UnloadLevel(long) -- unload one map: mark it inactive, drop it from the loaded-map list, remove it from the engine, the thing manager, the map's own pointer, the thing-map manager and the navigator
-// Leaf: ?UnloadLevel@CWorldMap@@IAEXJ@Z
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe @ 0x004FEDE0, 222 bytes, `ret 4`. PDB ?UnloadLevel@CWorldMap@@IAEXJ@Z (protected)
 // Callees: SGI __find<long*>(first, last, const long&, random_access_iterator_tag) 0x0050E540 (`__fastcall`, landed
@@ -15,141 +14,61 @@
 // (user ctor): VC7.1 then places the tag at the live `map` slot and keeps `map` in edi across the call; the inline single-element erase copies
 // the tail down when `pos + 1` is not the end; the map pointer is cleared by an inline release (count re-read after
 // the decrement) followed by zero stores.
-#include <string.h>
-
-class CCPPointerInfo { public:
-    long  Count;                                             // +0
-    void (__fastcall* Destroy)(void* data);                  // +4
-    void* Data;                                              // +8
-};
-template<class T> class CCountedPointer { public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    void Clear()
-    {
-        if (Info)
-        {
-            --Info->Count;
-            if (Info->Count == 0)
-            {
-                Info->Destroy(Info->Data);
-                delete Info;
-            }
-        }
-        Info = 0;
-        Data = 0;
-    }
-};
-
-struct CIteratorTag { CIteratorTag() { } };
-
-// The landed 0x0050E540 body (same TU), defined above the caller under auto_inline(off) so VC7.1 knows it does not
-// write `value` (retail keeps `map` in edi across the call).
-#pragma auto_inline(off)
-long* __fastcall Find(long* first, long* last, const long& value, const CIteratorTag& tag)
-{
-    long count;
-    for (count = (last - first) >> 2; 0 < count; --count) {
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (*first == value) return first;
-        ++first;
-    case 2:
-        if (*first == value) return first;
-        ++first;
-    case 1:
-        if (*first == value) return first;
-    case 0:
-    default:
-        break;
-    }
-    return last;
-}
-#pragma auto_inline(on)
-
-struct CLongArray {                                          // CArray<long> (12 bytes in retail)
-    long* Start;
-    long* Finish;
-    long* EndOfStorage;
-    long* Erase(long* position)
-    {
-        long* next = position + 1;
-        if (Finish != next)
-            memmove(position, next, (char*)Finish - (char*)next);
-        --Finish;
-        return position;
-    }
-};
-
-class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
-class CMap;
-class CMapInfo { public:                                            // 0x48 bytes
-    C2DBoxI               Area;                              // +0x00
-    CCountedPointer<CMap> PMap;                              // +0x10
-    unsigned char         _pad18[0x0e];
-    bool                  Activated;                         // +0x26
-    unsigned char         _rest[0x21];                       // +0x27 .. +0x48
-};
-#include "engine/CArray.h"
-
-class CEngineManager { public:
-    static CEngineManager& __fastcall Get();                 // 0x00436FB0 CTBaseSingleton<CEngineManager>::Get
-    void SetMapAsUnloaded(long map);                                // 0x00640430
-};
-class CThingManager { public:
-    void OnLevelUnload(long map, bool b);                    // 0x00525D90
-};
-// Binder port (DEF70, run tmap): the manager is the shared NThingMap::CThingMapManager (was a row-local global struct of the same name), so the
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   The landed 0x0050E540 body (same TU), defined above the caller under auto_inline(off) so VC7.1 knows it does not
+//   write `value` (retail keeps `map` in edi across the call).
+//   Binder port (DEF70, run tmap): the manager is the shared NThingMap::CThingMapManager (was a row-local global struct of the same name), so the
 //   call binds ?RemoveGameMap@CThingMapManager@NThingMap@@QAEXJ@Z (Ego_r.pdb 0x00678F40 / FableWin.pdb 0x0221FF20). Bytes unchanged.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/004fede0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?UnloadLevel@CWorldMap@@IAEXJ@Z
+#define FABLE_RETAIL_VISITED_CENGINEMANAGER_PASS32
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_UNLOADLEVEL_DECL
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_NAVIGATORMANAGER
+#define FABLE_RETAIL_CNAVIGATORMANAGER
+#define FABLE_RETAIL_CNAVIGATORMANAGER_LEVELMAPS
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER_LEVELSUNLOAD
 #define FABLE_RETAIL_CTHINGMAPMANAGER
 #define FABLE_RETAIL_CTHINGMAPMANAGER_GAMEMAPS
-#include "engine/CThingMapManager.h"                         // RemoveGameMap 0x00638340
-using NThingMap::CThingMapManager;
-class CNavigatorManager { public:
-    bool IsNavigationMapLoaded(long map) const;              // 0x00A14E80
-    void RemoveNavigationMap(long map);                      // 0x00A155D0
-};
-class CWorld { public:
-    virtual void _slot0();
-    virtual void _slot1();
-    virtual void _slot2();
-    virtual CThingManager* GetThingManager();                // slot 3 (0x0049E1B0)
-    unsigned char      _pad04[0x44];
-    CNavigatorManager* NavigatorManager;                     // +0x48
-};
-
-class CWorldMap { public:
-    void*             _vptr;                                 // +0x00
-    long              f4;                                    // +0x04
-    CWorld*           World;                                 // +0x08
-    void*             Component;                             // +0x0C
-    CThingMapManager* PThingMapManager;                      // +0x10
-    unsigned char     _pad14[0x0c];
-    CArray<CMapInfo>  Maps;                                  // +0x20
-    unsigned char     _pad2c[0x64];
-    CLongArray        LoadedMaps;                            // +0x90 (PDB +0xAC)
-    protected:
-    void UnloadLevel(long map);
-    public:
-};
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#include "fable_string.h"
+#include "engine/CMapInfo.h"
+#include "engine/CMap.h"
+#include "engine/CWorldMap.h"
+#include "engine/CWorld.h"
+#include "engine/CThingManager.h"
+#include "engine/CThingMapManager.h"
+#include "engine/CNavigatorManager.h"
+#include "engine/CEngineManager.h"
+#include "stlport/fable_algorithm.h"
 
 void CWorldMap::UnloadLevel(long map)
 {
     Maps[map].Activated = false;
-    LoadedMaps.Erase(Find(LoadedMaps.Start, LoadedMaps.Finish, map, CIteratorTag()));
+    LoadedMaps.erase(std::find(LoadedMaps.begin(), LoadedMaps.end(), map));
     CEngineManager::Get().SetMapAsUnloaded(map);
-    World->GetThingManager()->OnLevelUnload(map, true);
-    Maps[map].PMap.Clear();
+    World.GetThingManager().OnLevelUnload(map, true);
+    Maps[map].PMap.Reset(0);
     PThingMapManager->RemoveGameMap(map);
-    if (World->NavigatorManager->IsNavigationMapLoaded(map))
-        World->NavigatorManager->RemoveNavigationMap(map);
+    if (World.GetNavigatorManager().IsNavigationMapLoaded(map))
+        World.GetNavigatorManager().RemoveNavigationMap(map);
 }

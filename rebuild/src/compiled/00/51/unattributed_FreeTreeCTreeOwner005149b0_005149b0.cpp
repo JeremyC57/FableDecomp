@@ -10,31 +10,16 @@
 // node (free @ 0x00BFEA14) and continues with the sibling. The manifest label
 // (`LTextTreeWalkThrough::BuildTreeArray`) is propagated; the owner is named descriptively.
 // One of 12 bodies of this shape.
-extern "C" void __cdecl free(void* block);
-
-class CCharString { public:
-    void* m_data;
-    ~CCharString();                             // 0x0099EAE0
-};
-
-struct SNode {
-    unsigned char _pad[0x8];
-    SNode* m_next;                       // +0x8
-    SNode* m_child;                       // +0xc
-    CCharString m_name;        // +0x10
-};
-
-struct CTreeOwner_005149b0 {
-    void FreeTree_CTreeOwner_005149b0(SNode* node);
-};
-
-void CTreeOwner_005149b0::FreeTree_CTreeOwner_005149b0(SNode* node)
-{
-    while (node) {
-        FreeTree_CTreeOwner_005149b0(node->m_child);
-        SNode* next = node->m_next;
-        node->m_name.~CCharString();
-        free(node);
-        node = next;
-    }
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/006224c0/respell/005149b0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@2@@Z
+// Flags: /Gr
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C2DVECTOR
+#include "fable_string.h"
+#include "engine/C2DVector.h"
+#include "stlport/fable_map.h"
+typedef std::pair<const CCharString,C2DVector> RegionExitOffset;
+typedef std::_Rb_tree<CCharString,RegionExitOffset,std::_Select1st<RegionExitOffset>,std::less<CCharString>,std::allocator<RegionExitOffset> > RegionExitTree;
+template void RegionExitTree::_M_erase(std::_Rb_tree_node<RegionExitOffset>*);

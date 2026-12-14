@@ -11,61 +11,42 @@
 // Shape: STLport 4.x verbatim -- `max` by reference over size() (spilled to the `push ecx` frame word) and n's own
 // argument slot; the fill reads c through its argument slot; _M_construct_null(_M_finish + n) then
 // `_Traits::assign(*end(), c)` re-read _M_finish after the fill call.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0099cb00 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
 // Leaf: ?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: STLport wide specialization with class char_traits and allocator.
+#define FABLE_RETAIL_WIDE_APPEND_LENGTH_ERROR_PASS33
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_DECL_ONLY
+#define FABLE_RETAIL_STLP_CHAR_TRAITS_LENGTH
+#define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_TOCHARSTRING_BODY
+#define FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
+#define FABLE_RETAIL_CWIDESTRING_MAKEOWNCOPYOFDATA
+#define FABLE_RETAIL_WIDE_LENGTH_PASS33
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCHAR
+#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
+#include "fable_string.h"
+
 namespace std {
-
-typedef unsigned int size_t;
-
-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
-
-template <class _ForwardIter, class _Size, class _Tp>
-_ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x);   // 0x005123A0
-
-template<class _CharT> class char_traits {
-public:
-    static void assign(_CharT& __c1, const _CharT& __c2) { __c1 = __c2; }
-};
-
-template<class _Tp> class allocator { };
-
-template<class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
-class basic_string {
-public:
-    typedef _CharT* pointer;
-    typedef _CharT* iterator;
-    typedef size_t  size_type;
-
-    pointer _M_start;            // +0x00
-    pointer _M_finish;           // +0x04
-    pointer _M_end_of_storage;   // +0x08
-
-    iterator end() { return _M_finish; }
-    size_type size() const { return _M_finish - _M_start; }
-    size_type max_size() const { return size_type(-1) / sizeof(_CharT) - 1; }
-    size_type capacity() const { return (_M_end_of_storage - _M_start) - 1; }
-    __declspec(noreturn) void _M_throw_length_error() const;   // 0x0099C550
-    void _M_construct_null(pointer __p) { *__p = 0; }
-    void reserve(size_type __res_arg);                         // 0x0099C990
-
-    basic_string& append(size_type __n, _CharT __c);
-};
-
-template<class _CharT, class _Traits, class _Alloc>
-basic_string<_CharT, _Traits, _Alloc>& basic_string<_CharT, _Traits, _Alloc>::append(size_type __n, _CharT __c)
+template<class C,class T,class A>
+basic_string<C,T,A>& basic_string<C,T,A>::append(size_type count, C value)
 {
-    if (__n > max_size() || size() > max_size() - __n)
-        _M_throw_length_error();
-    if (size() + __n > capacity())
-        reserve(size() + (max)(size(), __n));
-    if (__n > 0) {
-        uninitialized_fill_n(_M_finish + 1, __n - 1, __c);
-        _M_construct_null(_M_finish + __n);
-        _Traits::assign(*end(), __c);
-        _M_finish += __n;
+    if (count > max_size() || size() > max_size() - count)
+        this->_M_throw_length_error();
+    if (size() + count > capacity())
+        reserve(size() + (max)(size(), count));
+    if (count > 0) {
+        uninitialized_fill_n(this->_M_finish + 1, count - 1, value);
+        _M_construct_null(this->_M_finish + count);
+        T::assign(*end(), value);
+        this->_M_finish += count;
     }
     return *this;
 }
 
 template basic_string<unsigned short>& basic_string<unsigned short>::append(size_type, unsigned short);
-
 }

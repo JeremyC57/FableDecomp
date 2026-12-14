@@ -1,0 +1,12 @@
+# leaf ?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?uninitialized_copy@std@@YAPAGPBG0PAG@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?size@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?_M_construct_null@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPAG@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?allocate@?$allocator@G@std@@QAEPAGIPBX@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$_String_base@GV?$allocator@G@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@G@std@@QAEXPAGI@Z
+EQ	EQ	0099c550	a,b	pickany	18	18	y	y	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_deallocate_block@?$_String_base@GV?$allocator@G@std@@@std@@QAEXXZ

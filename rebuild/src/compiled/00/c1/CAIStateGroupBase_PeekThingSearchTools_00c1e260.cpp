@@ -1,45 +1,27 @@
 // CAIStateGroupBase::PeekThingSearchTools  @ 0x00c1e260
-// Leaf: PeekThingSearchTools
 // __fastcall, returns CThingSearchTools*
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   The callee is a subobject at (field4->field4) + 0x50. Its vptr is at its own
+//   offset 0; we call vtable slot 8 (0x20), passing the outer 'this' as the arg.
+//   vtable literal written into this->vptr
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c1e260 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??1CDriver@@QAE@XZ
+// Flags: /O2 /Oy /W3
+// Descriptive: CScriptHost and the custom driver use the same sample key and typed driver list.
+#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#include "libpk/CScriptHost.h"
+FABLE_STATIC_ASSERT_AT(311, sizeof(CSample)==32);
+FABLE_STATIC_ASSERT_AT(312, offsetof(CScriptHost,Drivers)==0x50);
+FABLE_STATIC_ASSERT_AT(313, offsetof(CScriptHost,Samples)==0x2c);
 
-class CThingSearchTools;
-
-// The callee is a subobject at (field4->field4) + 0x50. Its vptr is at its own
-// offset 0; we call vtable slot 8 (0x20), passing the outer 'this' as the arg.
-struct Sub {
-    virtual void  s0();
-    virtual void  s1();
-    virtual void  s2();
-    virtual void  s3();
-    virtual void  s4();
-    virtual void  s5();
-    virtual void  s6();
-    virtual void  s7();
-    virtual void* slot8(void* arg);  // slot at 0x20
-};
-
-struct Inner {
-    char pad50[0x50];  // +0x00 .. +0x4f
-    Sub  sub;          // +0x50
-};
-
-struct Field4 {
-    void*  pad;        // +0x00
-    Inner* inner;      // +0x04  (field4->field4)
-};
-
-// vtable literal written into this->vptr
-extern void* const s_vtbl_12b33f0[];
-
-class CAIStateGroupBase { public:
-    void** vptr;       // +0x00
-    Field4* PBrain;    // +0x04
-    CThingSearchTools* PeekThingSearchTools();
-};
-
-CThingSearchTools* CAIStateGroupBase::PeekThingSearchTools()
+CDriver::~CDriver()
 {
-    Field4* f = this->PBrain;
-    this->vptr = (void**)s_vtbl_12b33f0;
-    return (CThingSearchTools*)f->inner->sub.slot8((void*)this);
+    m_pSample->m_pHost->Drivers.Remove(this);
 }

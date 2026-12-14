@@ -2904,7 +2904,7 @@ va	section	kind	evidence
 0x012B32CC	.rdata	bound	??_7CDispatch_00c1df70@@6B@ (witness 00c1df70)
 0x012B33A4	.rdata	bound	??_7CUIComponent_00c1e050@@6B@ (witness 00c1e050)
 0x012B33C0	.rdata	bound	??_7CUIComponent_00c1e110@@6B@ (witness 00c1e110)
-0x012B33F0	.rdata	bound	?s_vtbl_12b33f0@@3QBQAXB (witness 00c1e260)
+0x012B33F0	.rdata	bound	??_7CDriver@@6B@ (witness 00c1e260)
 0x012B3404	.rdata	bound	?g_vt_c1eb10@@3HA (witness 00c1eb10)
 0x012B3420	.rdata	bound	??_7CVtable_012b3420@@6B@ (witness 00c1ed90)
 0x012B3444	.rdata	bound	??_7CVtable_012b3444@@6B@ (witness 00c1ede0)

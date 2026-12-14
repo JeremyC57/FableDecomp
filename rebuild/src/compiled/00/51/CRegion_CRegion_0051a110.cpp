@@ -17,97 +17,21 @@
 // into edi). The engine header CRegion.h carries the PDB layout with 16-byte vectors; retail vectors are 12
 // bytes (everything after them sits 8 bytes lower, sizeof 0x58 = the `add edi,58h` stride of the CWorldMap
 // region loop), so the class is modelled locally with retail offsets.
-// Leaf: ??1CRegion
-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
-
-class CCharString { public:
-    void* m_pData;
-    ~CCharString();                             // 0x0099EAE0
-};
-
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long RefCount;                              // +0x04
-};
-
-struct CDefPointer {                            // CDefPointer<CRegionDef const>
-    CDefPointeeBase* Object;
-    ~CDefPointer()
-    {
-        CDefPointeeBase* object = Object;
-        if (object != 0) {
-            if (--object->RefCount == 0)
-                object->Destroy();
-            Object = 0;
-        }
-    }
-};
-
-struct CLongVector {                            // STLport vector<long>: {start, finish, end of storage}
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-    ~CLongVector()
-    {
-        if (_M_start != 0)
-            free(_M_start);
-    }
-};
-
-class C2DVector { public:
-    float X, Y;
-};
-
-struct SExitTextNode {                          // _Rb_tree_node<pair<const CCharString, C2DVector> >
-    long _M_color;
-    SExitTextNode* _M_parent;                   // +0x04
-    SExitTextNode* _M_left;                     // +0x08
-    SExitTextNode* _M_right;                    // +0x0c
-};
-
-struct CExitTextOffsetMap {                     // STLport map<CCharString, C2DVector>: {header*, count, less}
-    SExitTextNode* _M_header;
-    unsigned long _M_node_count;
-    void _M_erase(SExitTextNode* x);            // 0x005149B0
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-    }
-    ~CExitTextOffsetMap()
-    {
-        clear();
-        if (_M_header != 0)
-            free(_M_header);
-    }
-};
-
-class CRegion {
-public:
-    CLongVector Maps;                           // +0x00
-    CLongVector VisMaps;                        // +0x0c
-    CCharString Name;                           // +0x18
-    CCharString DisplayName;                    // +0x1c
-    CCharString RegionDefName;                  // +0x20
-    CDefPointer PDef;                           // +0x24
-    CCharString MiniMapGraphic;                 // +0x28
-    float MiniMapScale;                         // +0x2c
-    C2DVector MiniMapOffset;                    // +0x30
-    CExitTextOffsetMap MiniMapRegionExitTextOffsets;   // +0x38
-    long _M_key_compare_pad;                    // +0x40 (the map's empty less<> comparator, padded)
-    C2DVector WorldMapOffset;                   // +0x44
-    C2DVector NameGraphicOffset;                // +0x4c
-    bool AppearOnWorldMap;                      // +0x54
-    bool CreatureGenerationEnabled;             // +0x55
-    bool SoundThemesEnabled;                    // +0x56
-    ~CRegion();
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0051a110 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??1CRegion@@QAE@XZ
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_CREGION_LOADBINARY
+#define FABLE_RETAIL_CREGION_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#include "engine/CRegion.h"
 
 CRegion::~CRegion()
 {

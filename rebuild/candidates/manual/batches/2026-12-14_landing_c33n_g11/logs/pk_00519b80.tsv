@@ -1,0 +1,6 @@
+# leaf ??4CRegion@@QAEAAV0@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$map@VCCharString@@VC2DVector@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@4@@std@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CDefPointer@$$CBVCRegionDef@@@@QAEAAV0@ABV0@@Z

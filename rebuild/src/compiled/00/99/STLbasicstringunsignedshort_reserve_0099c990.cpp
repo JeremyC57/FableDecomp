@@ -9,70 +9,37 @@
 // basic_string<unsigned short>::reserve, the wide sibling of the landed basic_string<char>::reserve 0x00777DB0.
 // Shape: STLport 4.x verbatim -- `max` by reference (size() spilled to the `push ecx` frame word, n stored back over
 // res_arg), the trivial copy is `last == first ? result : memmove(result, first, bytes) + bytes`.
-// Leaf: ?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0099c990 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: the unsigned-short specialization follows the STLport declaration and the wide string callers.
+#define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS24
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_TOCHARSTRING_BODY
+#define FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
+#define FABLE_RETAIL_STLP_CHAR_TRAITS_LENGTH
+#define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+#define FABLE_RETAIL_STLP_STRING_CSTR_CTOR_TAGGED
+
+#include "fable_string.h"
+
+#include "stlport/fable_string_bodies.h"
+#include <wchar.h>
+
 namespace std {
-
-typedef unsigned int size_t;
-
-extern "C" void* __cdecl malloc(size_t size);                              // 0x00BFEA0E
-extern "C" void  __cdecl free(void* p);                                    // 0x00BFEA14
-extern "C" void* __cdecl memmove(void* dst, const void* src, size_t n);    // 0x00BFEAE6
-
-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
-
-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+template<>
+void basic_string<unsigned short>::reserve(size_type count)
 {
-    return (__last == __first) ? __result :
-        ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
-        ((const char*)__last - (const char*)__first);
+    if (count > max_size()) this->_M_throw_length_error();
+    size_type n = (max)(count, size()) + 1;
+    unsigned short* new_start = this->_M_end_of_storage.allocate(n);
+    unsigned short* new_finish = uninitialized_copy(this->_M_start, this->_M_finish, new_start);
+    _M_construct_null(new_finish);
+    this->_M_deallocate_block();
+    this->_M_start = new_start;
+    this->_M_finish = new_finish;
+    this->_M_end_of_storage._M_data = new_start + n;
 }
-
-template<class _CharT> class char_traits { };
-
-template<class _Tp> class allocator {
-public:
-    _Tp* allocate(size_t __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-};
-
-template<class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
-class basic_string {
-public:
-    typedef _CharT* pointer;
-    typedef size_t  size_type;
-
-    pointer _M_start;            // +0x00
-    pointer _M_finish;           // +0x04
-    pointer _M_end_of_storage;   // +0x08
-
-    size_type size() const { return _M_finish - _M_start; }
-    size_type max_size() const { return size_type(-1) / sizeof(_CharT) - 1; }
-    __declspec(noreturn) void _M_throw_length_error() const;   // 0x0099C550
-    void _M_deallocate_block() { if (_M_start) free(_M_start); }
-    void _M_construct_null(pointer __p) { *__p = 0; }
-
-    void reserve(size_type __res_arg);
-};
-
-template<class _CharT, class _Traits, class _Alloc>
-void basic_string<_CharT, _Traits, _Alloc>::reserve(size_type __res_arg)
-{
-    if (__res_arg > max_size())
-        _M_throw_length_error();
-
-    size_type __n = (max)(__res_arg, size()) + 1;
-    _Alloc __a;
-    pointer __new_start = __a.allocate(__n);
-    pointer __new_finish = __new_start;
-
-    __new_finish = (pointer)__copy_trivial(_M_start, _M_finish, __new_start);
-    _M_construct_null(__new_finish);
-
-    _M_deallocate_block();
-    _M_start = __new_start;
-    _M_finish = __new_finish;
-    _M_end_of_storage = __new_start + __n;
-}
-
-template void basic_string<unsigned short>::reserve(size_type);
-
 }

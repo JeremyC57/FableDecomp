@@ -1,5 +1,4 @@
-// CThingSearchClient::CThingSearchClient(CThingSearchOwner* owner, const SSearchRecord& record) -- constructor: own vtable, the owner, a copy of the 20-byte search record, then registration with the owner's host registry
-// Leaf: ??0CThingSearchClient
+// CDriver::CDriver(CThingSearchOwner* owner, const SSearchRecord& record) -- constructor: own vtable, the owner, a copy of the 20-byte search record, then registration with the owner's host registry
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1E5A0, length 71 bytes.
 // Callees: virtual slot 9 (+0x24) of the registry object at owner->m_pHost + 0x50 (the register call; the
 // matching destructor 0x00C1E260, landed as "CAIStateGroupBase::PeekThingSearchTools", stores the same
@@ -10,38 +9,24 @@
 // ARGUMENT (still in eax) feeds the registration, `this` pushed.
 // The manifest label "CScriptModuleBase::SetCoordAxis" is propagated from an unrelated body; the class and
 // member names are descriptive.
-struct SSearchRecord {                         // 20-byte plain record
-    long m_a, m_b, m_c, m_d, m_e;
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c1e5a0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??0CDriver@@QAE@PAUCSample@@ABUCSoundPlayParameters@@@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: CScriptHost and the custom driver use the same sample key and typed driver list.
+#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#include "libpk/CScriptHost.h"
+FABLE_STATIC_ASSERT_AT(311, sizeof(CSample)==32);
+FABLE_STATIC_ASSERT_AT(312, offsetof(CScriptHost,Drivers)==0x50);
+FABLE_STATIC_ASSERT_AT(313, offsetof(CScriptHost,Samples)==0x2c);
 
-struct CThingSearchClient;
-
-struct CThingSearchRegistry {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void Unregister(CThingSearchClient* client);   // slot 8 (+0x20)
-    virtual void Register(CThingSearchClient* client);     // slot 9 (+0x24)
-};
-
-struct CThingSearchHost {
-    unsigned char        _pad[0x50];
-    CThingSearchRegistry m_registry;           // +0x50
-};
-
-struct CThingSearchOwner {
-    void*             _pad;
-    CThingSearchHost* m_pHost;                 // +0x04
-};
-
-struct CThingSearchClient {                    // vtable 0x012B33F0
-    virtual void v00();
-    CThingSearchOwner* m_pOwner;               // +0x04
-    SSearchRecord      m_record;               // +0x08
-    CThingSearchClient(CThingSearchOwner* owner, const SSearchRecord& record);
-};
-
-CThingSearchClient::CThingSearchClient(CThingSearchOwner* owner, const SSearchRecord& record)
-    : m_pOwner(owner), m_record(record)
+CDriver::CDriver(CSample* sample, const CSoundPlayParameters& params)
+    : m_pSample(sample), Params(params)
 {
-    owner->m_pHost->m_registry.Register(this);
+    sample->m_pHost->Drivers.Add(this);
 }

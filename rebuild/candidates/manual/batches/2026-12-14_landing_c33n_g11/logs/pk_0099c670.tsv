@@ -1,0 +1,9 @@
+# leaf ??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?uninitialized_copy@std@@YAPAGPBG0PAG@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?_M_construct_null@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPAG@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$_String_base@GV?$allocator@G@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?allocate@?$allocator@G@std@@QAEPAGIPBX@Z
+EQ	EQ	0099c550	a,b	pickany	18	18	y	y	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?_M_terminate_string@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_allocate_block@?$_String_base@GV?$allocator@G@std@@@std@@QAEXI@Z

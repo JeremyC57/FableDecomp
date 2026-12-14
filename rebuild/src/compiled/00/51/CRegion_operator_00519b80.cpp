@@ -11,61 +11,38 @@
 //   uses a local model. CDefPointer releases its pointee through virtual slot 1 when the count at +0x04 drops to 0.
 // NF48 (round 7): Maps / VisMaps are STLport 4.6.2 std::vector<long> (Ego_r.pdb CRegion) from the shared stlport/fable_containers.h
 // (was the local CRetailVector<long>); FABLE_RETAIL_STLP_VECTOR_ASSIGN declares vector<long>::operator= (0x00454886) out of line.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00519b80 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??4CRegion@@QAEAAV0@ABV0@@Z
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_CREGION_LOADBINARY
+#define FABLE_RETAIL_CREGION_ASSIGN
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
-#include "stlport/fable_containers.h"
-class CCharString { public: void* PStringData; const CCharString& operator=(const CCharString&); };   // 0x0099EFB0
-class C2DVector { public: float X, Y; };
-template<class K, class V> struct CRetailMap { void* m_header; unsigned long m_node_count; unsigned long m_compare; CRetailMap& operator=(const CRetailMap&); };   // 0x00517370
-class CDefPointeeBase { public: virtual void VFunc00(); virtual void Release(); long RefCount; };
-class CRegionDef;
-template<class T> class CDefPointer { public:
-    CDefPointeeBase* Object;
-    CDefPointer& operator=(const CDefPointer& o) {
-        if (Object != o.Object) {
-            if (Object) {
-                CDefPointeeBase* old = Object;
-                if (--old->RefCount == 0) old->Release();
-                Object = 0;
-            }
-            Object = o.Object;
-            if (Object) ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-class CRegion { public:
-    std::vector<long>   Maps;                           // +0x00
-    std::vector<long>   VisMaps;                        // +0x0c
-    CCharString Name;                                   // +0x18
-    CCharString DisplayName;                            // +0x1c
-    CCharString RegionDefName;                          // +0x20
-    CDefPointer<const CRegionDef> PDef;                 // +0x24
-    CCharString MiniMapGraphic;                         // +0x28
-    float MiniMapScale;                                 // +0x2c
-    C2DVector MiniMapOffset;                            // +0x30
-    CRetailMap<CCharString, C2DVector> MiniMapRegionExitTextOffsets; // +0x38
-    C2DVector WorldMapOffset;                           // +0x44
-    C2DVector NameGraphicOffset;                        // +0x4c
-    bool AppearOnWorldMap;                              // +0x54
-    bool CreatureGenerationEnabled;                     // +0x55
-    bool SoundThemesEnabled;                            // +0x56
-    CRegion& operator=(const CRegion&);
-};
-CRegion& CRegion::operator=(const CRegion& o) {
-    Maps = o.Maps;
-    VisMaps = o.VisMaps;
-    Name = o.Name;
-    DisplayName = o.DisplayName;
-    RegionDefName = o.RegionDefName;
-    PDef = o.PDef;
-    MiniMapGraphic = o.MiniMapGraphic;
-    MiniMapScale = o.MiniMapScale;
-    MiniMapOffset = o.MiniMapOffset;
-    MiniMapRegionExitTextOffsets = o.MiniMapRegionExitTextOffsets;
-    WorldMapOffset = o.WorldMapOffset;
-    NameGraphicOffset = o.NameGraphicOffset;
-    AppearOnWorldMap = o.AppearOnWorldMap;
-    CreatureGenerationEnabled = o.CreatureGenerationEnabled;
-    SoundThemesEnabled = o.SoundThemesEnabled;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#include "engine/CRegion.h"
+
+CRegion& CRegion::operator=(const CRegion& region)
+{
+    Maps = region.Maps;
+    VisMaps = region.VisMaps;
+    Name = region.Name;
+    DisplayName = region.DisplayName;
+    RegionDefName = region.RegionDefName;
+    PDef = region.PDef;
+    MiniMapGraphic = region.MiniMapGraphic;
+    MiniMapScale = region.MiniMapScale;
+    MiniMapOffset = region.MiniMapOffset;
+    MiniMapRegionExitTextOffsets = region.MiniMapRegionExitTextOffsets;
+    WorldMapOffset = region.WorldMapOffset;
+    NameGraphicOffset = region.NameGraphicOffset;
+    AppearOnWorldMap = region.AppearOnWorldMap;
+    CreatureGenerationEnabled = region.CreatureGenerationEnabled;
+    SoundThemesEnabled = region.SoundThemesEnabled;
     return *this;
 }

@@ -264,7 +264,7 @@ line	tag	address	correct_symbol	status	other_spellings
 266	526	009950f0	?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ	partial	?LM_Handle2@@YI?AUVec12@@PAX@Z || ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
 267	526	00995030	?Read2DVector@CDataInputStream@@QAE?AVC2DVector@@XZ	partial	?Fetch@ObjA@@QAEPAHPAUSVec2@@@Z || ?ReadC2DVector@CMemoryDataInputStream@@QAE?AVC2DVector@@XZ
 268	526	0099c7e0	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z	partial	?_M_append@CWideBasicString@@QAEAAU1@PBG0ABUforward_iterator_tag@@@Z || @FableWideStringAppendRange_0099C7E0@20
-269	526	0099c550	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	partial	?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ
+269	526	0099c550	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	closed	
 270	526	009a01c0	?ExtendData@?$CBasicString@D@@IAEXK@Z	closed	
 271	526	00947780	??$GetAllLeafThings@$$CBVCThingBuilding@@V?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z	open	??$GetAllLeafThings@VCThingBuilding@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z || ??$GetAllLeafThings@VCThingBuilding@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAV?
 272	526	0091adb0	??$GetAllThingsInRoughArea@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z	closed	
@@ -7404,7 +7404,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9487	land1113fy	00b50510	?SetupShadowFuncRenderStates@CEngineShadowRenderer@@QAEXJABUCColorBufferDepthPackParameters@1@@Z	closed	
 9488	land1113fy	00b89080	?FinishWithDynamicTextures@CEngineScreenEffectOutlineGlow@@AAEXXZ	closed	
 9489	land1113fy	005fb7e0	?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	closed	
-9490	land1113fy	0050e540	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	partial	??$Find@PAJJ@@YIPAJPAJ0ABJABUCIteratorTag@@@Z || ??$find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z || ?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z
+9490	land1113fy	0050e540	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	closed	
 9491	land1113fy	00618420	?_M_insert_overflow@?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@IAEXPAVCUIRegionInfo@CTCInventoryMap@@ABV34@ABU__false_type@2@I_N@Z	closed	
 9492	land1113fy	00833390	?GetSleepTimes@CThingAICreature@@QBEXAAJ0@Z	closed	
 9493	land1113fy	00860060	??0CCreatureAction_GetOutOfBed@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	closed	

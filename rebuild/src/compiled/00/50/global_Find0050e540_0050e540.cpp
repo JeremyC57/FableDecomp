@@ -9,33 +9,13 @@
 // of four comparisons (the value cached in a register) followed by a `switch` on the 0..3
 // remaining elements. Written out by hand because the DDK headers are a different revision.
 // One of 23 bodies of this shape.
-struct CIteratorTag { };
-
-long* __fastcall Find_0050e540(long* first, long* last, const long& value, CIteratorTag tag)
-{
-    long count;
-    for (count = (last - first) >> 2; 0 < count; --count) {
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (*first == value) return first;
-        ++first;
-    case 2:
-        if (*first == value) return first;
-        ++first;
-    case 1:
-        if (*first == value) return first;
-    case 0:
-    default:
-        break;
-    }
-    return last;
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00605ce0/respell/0050e540 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+namespace std { template long* FABLE_FASTCALL __find<long*,long>(long*,long*,const long&,const random_access_iterator_tag&); }

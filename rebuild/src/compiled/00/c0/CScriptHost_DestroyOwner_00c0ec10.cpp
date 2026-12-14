@@ -1,54 +1,33 @@
-// CScriptHost::DestroyOwner(CScriptOwnerThing* owner) -- delete every script the list at +0x50 finds for the owner (keyed lookup, virtual slot 17), then delete the owner itself (virtual destructor)
-// Leaf: DestroyOwner
+// CScriptHost::DestroyOwner(CSample* owner) -- delete every script the list at +0x50 finds for the owner (keyed lookup, virtual slot 17), then delete the owner itself (virtual destructor)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0EC10, 67 bytes (`ret 4`). Descriptive names (no PDB covers this library):
 //   the manifest's "CTCMapwho_ClearMessageQueue" is propagated. Callers: the host's purge loop 0x00C0EC90 and its
 //   destructor helper 0x00C0EC60 (both pass an element of the host's owner array at +0x2c/+0x34), 0x00C1654C.
 // Callees: the typed list's Find (virtual slot 17, +0x44: forwards to the implementation's keyed search; the key is
-//   passed by reference, so the argument slot's address is pushed), CScriptHost::DeleteScript @ 0x00C0EAD0, the owner's
+//   passed by reference, so the argument slot's address is pushed), CScriptHost::DeleteDriver @ 0x00C0EAD0, the owner's
 //   scalar deleting destructor (virtual slot 0, `push 1`).
 // Shape: `delete owner` on a polymorphic class: null test, then `call [vtbl]` with 1, after the frame pops.
-struct CScript;
-struct CScriptOwnerThing {                      // polymorphic, virtual destructor in slot 0
-    virtual ~CScriptOwnerThing();
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c0ec10 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?DestroyOwner@CScriptHost@@QAEXPAUCSample@@@Z
+// Flags: /O2 /Oy /W3
+// Descriptive: CScriptHost and the custom driver use the same sample key and typed driver list.
+#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#include "libpk/CScriptHost.h"
+FABLE_STATIC_ASSERT_AT(311, sizeof(CSample)==32);
+FABLE_STATIC_ASSERT_AT(312, offsetof(CScriptHost,Drivers)==0x50);
+FABLE_STATIC_ASSERT_AT(313, offsetof(CScriptHost,Samples)==0x2c);
 
-struct CScriptList {                            // typed list over an implementation object (vtable 0x012B2350)
-    virtual long Compare0(void* a, void* b);
-    virtual long Compare1(void* a, void* b);
-    virtual void* Key2(void* item);
-    virtual void* Key3(void* item);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Remove(CScript* item);         // slot 8 (+0x20)
-    virtual void Add(CScript* item);            // slot 9 (+0x24)
-    virtual void Slot10();
-    virtual CScript* GetFirst();                // slot 11 (+0x2c)
-    virtual CScript* GetNext();                 // slot 12 (+0x30)
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual unsigned long GetCount();           // slot 15 (+0x3c)
-    virtual void Slot16();
-    virtual CScript* Find(CScriptOwnerThing* const& key);   // slot 17 (+0x44)
-    void* m_pImpl;                              // +4
-    unsigned char m_impl[8];                    // +8
-};
-
-struct CScriptHost {
-    void* m_vtable;                             // +0x00 (0x012B25A8)
-    unsigned char _pad04[0x50 - 0x04];
-    CScriptList m_scripts;                      // +0x50
-    void DeleteScript(CScript* script);         // 0x00C0EAD0
-    void DestroyOwner(CScriptOwnerThing* owner);
-};
-
-void CScriptHost::DestroyOwner(CScriptOwnerThing* owner)
+void CScriptHost::DestroyOwner(CSample* sample)
 {
-    CScript* script = m_scripts.Find(owner);
-    while (script) {
-        DeleteScript(script);
-        script = m_scripts.Find(owner);
+    CDriver* driver = Drivers.FindByKey(sample);
+    while (driver) {
+        DeleteDriver(driver);
+        driver = Drivers.FindByKey(sample);
     }
-    delete owner;
+    delete sample;
 }
