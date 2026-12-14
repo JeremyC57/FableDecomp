@@ -58,10 +58,17 @@ operand. Retail callee names come from the catalog, PDB-build callee names from 
 | 0x007BB660 (companion) | `??$GetAllThings@VCThingAICreature@@V?$list@...@CThingSearchTools@@QBE...` | 0.66; `ret 8` | `ret 8` | the 7th callee of FrameUpdate in retail and in Ego_r |
 | 0x00700780 (companion) | `?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z` | 160 v 160 B, callees equal; `ret 0xC` | `ret 0xC` | landed caller 0x00682810 already binds this spelling |
 
-Every external symbol the three owners bind is in both PDB name sets, except three data symbols that are in the Ego_d set only
-(`evidence/NAMES_3units.tsv`, column `pdb`: E = Ego_r, F = FableWin, D = Ego_d).
+`evidence/NAMES_3units.tsv` lists every relocation of every staged row (column `pdb`: E = Ego_r, F = FableWin, D = Ego_d name set). All the
+bindings the units add or change are in both PDB sets. Of the others, three data symbols are in the Ego_d set only, the `CVectorMap`
+`LowerBound` instance is in no set under this spelling (the table already binds it this way), and the companion 0x007BB660 binds a
+`std::list::push_back` instance that is in FableWin only. `CHECK` in that file is not a failure: it marks a target where older landed
+callers bind a stand-in spelling beside the unit's one (shared targets such as `CBaseIntelligentPointer` and `CCharString`), which is
+naming debt that exists at HEAD.
 
 ## Gates run on the coordinator's tree (HEAD 4643ffbeaf, replayed header tree `$S/v33/include` as overlay)
+
+The gates ran on 4643ffbeaf. `rebuild/include`, `rebuild/src`, `rebuild/tests`, `rebuild/oracles`, `rebuild/manifest` and the catalog are
+unchanged between that commit and 12786c63e3 (`git diff --stat`, empty), so the results hold there.
 
 A symlink sandbox root (`tools/mkroot.sh`: real copies of the catalog, oracles and manifest only) holds the staged files, catalog entries,
 oracle lines and one manifest line; the repo itself is untouched. Grades use `recheck.py --with-includers` + `vland.py --recheck-landed`.
@@ -73,7 +80,7 @@ oracle lines and one manifest line; the repo itself is untouched. Grades use `re
 | HEAD baseline of the replaced rows | 0x00751FC0 RELOCATION_MATCH | 0x007BADD0 MATCH, 0x007BB660 / 0x00700780 RELOCATION_MATCH | 0x00A646E0 / 0x00A64740 MATCH, 0x00A64910 / 0x00A64E70 RELOCATION_MATCH: every row grades as before | `evidence/GRADE_head_baseline.log` (under strict headers all six replaced rows are HEADER_POLICY at HEAD, and four are LEAF_MISMATCH under strict leaf; the staged rows clear both) |
 | Purity (`crawl/purity.py`) | genuine x2 | genuine x4 | genuine x6 | no `__asm`, `naked`, `_emit`, `volatile`, `__forceinline` in any staged file |
 | pk_all, every copy of every object | 8 EQ, 18 NOADDR, 0 NEQ | 43 EQ, 129 NOADDR, 0 NEQ (HEAD's 0x007BB660 object has one NEQ copy, `IsIncludedInThingScans` 33 v 36 B; the new one has none) | 30 EQ, 6 NOADDR, 0 NEQ | `evidence/PK_ALL_3units_new.tsv`, `PK_ALL_head.tsv`; no NOADDR copy is reachable from a leaf |
-| No duplicate strong definition | each object's strong definitions are exactly the unit's members, each EQ at its own address | same | same | pk `strong` lines; a grep of `rebuild/src/compiled` finds no other definer of any member (only the rows the unit replaces) |
+| No duplicate strong definition | each object's strong definitions are exactly the unit's members, each EQ at its own address | same | same | checked by symbol inspection (pk `strong` lines) and a grep of `rebuild/src/compiled` for other definers (only the rows the unit replaces); **no full link was run** |
 | s_unit_check `--objdir` | OK, DEF checked | OK, DEF checked | OK, DEF checked | `evidence/S_UNIT_CHECK_3units.log` (322 checked; the 3 FAIL and 2 UNCHK lines are HEAD's own) |
 | `recheck.py --with-includers` on each owner | includer 0x00751FC0 graded | includer 0x007BADD0 graded | 5 includers graded | the final runs were made this way |
 | vftables (vtgate2) | none emitted | 2 template vftables, GATE2 OK (the `??_G` copies are EQ) | none emitted | run on the 0x007BB1F0 and 0x007BB660 objects |
@@ -103,9 +110,11 @@ keep one object per unit in link and census sets.
   Rename the landed files `CMemoryAllocatorVariableSize_RotateLeft_00a646e0{,_test}.cpp` to `..._RotateRight_00a646e0...` (`REMOVE.txt`;
   the catalog entry in `CATALOG.tsv` already names the new files). One header line, `units/allocatorunit63/HEADER.diff`: the PDB member
   `IsNodeBlack` replaces Codex's stand-in static `IsBlackArea`. It sits inside the existing `FABLE_RETAIL_ALLOCATOR_REMOVE_TREE_PASS32`
-  opt-in, which no landed source or test defines, and the six member bodies are byte-identical with either helper. If the line is not
-  wanted in the header batch, the owner also grades with the static helper (the run before this edit, first block of
-  `GRADE_3units.log`).
+  opt-in, which no landed source or test defines, and the six member bodies are byte-identical with either helper. `IsNodeBlack` is in
+  FableWin.pdb only (release inlines it everywhere), so it is a one-PDB name. The variant with Codex's static helper graded the same
+  (first block of `GRADE_3units.log`) but is no longer staged; leaving out the `IsNodeBlack` step of `tools/restage_edits.py` restores it.
+  Labels: 0x00A64680 has no label line yet (add `CMemoryAllocatorVariableSize::RotateLeft`), and the label, catalog name and manifest
+  name of 0x00A646E0 change from `RotateLeft` to `RotateRight`.
 
 ## eventunit63 (CSoundEvent): what the evidence says, and what blocks it
 
@@ -123,20 +132,23 @@ NOADDR (26, one `LHA::CVector` constructor per object). The owner uses `#pragma 
   the `PKC*` files, but none is referenced from 0x00C20720..0x00C21D30 (`tools/strrefs.py`). So the class name `CSoundEvent` itself is
   descriptive.
 
-**What the retail image does show (one source, structural).**
+**What the retail image does show (one source, structural). None of it proves one object; it is consistent with one.**
 1. Callee-first order with no exception. In the window 0x00C20720..0x00C21D30 (49 manifest starts) there are 115 direct call edges between
    its functions and **none goes forward** (caller address below callee address). VC7.1 /O2 emits a translation unit's functions callee
    first: the two PDB-proven objects used as controls show the same (tc_look.obj 0 forward of 25; the allocator object 1 of 35, an inline
    base constructor), and the Ego_r object order of the allocator's tree methods is callee first while FableWin's is source order. The
    first forward edges out of the window are `Stop` -> 0x00C21F30 and `Play` -> 0x00C22100, and its calls into 0x00C25xxx / 0x00C34xxx all
-   go forward, so the order is per object, not whole-program (`evidence/EVENT_CALL_DIRECTION.txt`).
+   go forward, so the order is per object, not whole-program (`evidence/EVENT_CALL_DIRECTION.txt`). Limits: this bounds the top of the
+   window only (a forward edge needs an object boundary between caller and callee; nothing marks the bottom, and 0x00C213B0 calls
+   0x00C206E0 just below it), and two adjacent callee-first objects where the later only calls the earlier would look the same.
 2. The class's vftable (12 slots at 0x012B3674, after 12 `_purecall` slots of its abstract base) is stored by the constructor
    0x00C21BA0 and the destructor 0x00C207F0, both in the window, and 11 of its slots point into the window (0x00C20FD0, 0x00C20FE0,
    0x00C20FF0, 0x00C21000, 0x00C21010, 0x00C212F0, 0x00C21310, 0x00C21330, 0x00C21360, 0x00C21380, 0x00C213B0). Slot 0 is a 4-byte
    accessor at 0x00C21D50, the first function after the window: the shape of an in-class inline, which the compiler emits after a unit's
    written functions.
-3. Register knowledge inside the window. 31 landed rows in the window already carry a same-TU `CSoundEvent::CheckState` body to
-   reproduce their bytes ("retail compiles it above its callers" in their comments), and Codex measures 0x00C213C0 at 415 B only with
+3. Register knowledge inside the window. 34 landed rows in the window already carry their own `CheckState` body to reproduce their
+   bytes (Codex's `CHECKSTATE_REPLACEMENTS.tsv`; a grep finds 31 that spell it `CSoundEvent::CheckState`, with comments such as
+   "retail compiles it above its callers"), and Codex measures 0x00C213C0 at 415 B only with
    `GetMode` and `CheckState` in its unit (419 B with declarations only) and 25 of the 26 members changing when compiled alone
    (its `DECLARATION_ONLY.tsv`; not remeasured here). The staged unit's object defines only the 26 members as strong functions (pk_all) and still
    matches all 26, so nothing in them depends on the body of a function outside the window.
@@ -147,12 +159,14 @@ NOADDR (26, one `LHA::CVector` constructor per object). The owner uses `#pragma 
    than the landed `GetLevel`.
 
 **What blocks it.**
-1. **The rule.** Condition (2) asks for two sources of same-object membership, and its fallback (retail-neighbour membership in the
-   second PDB) still needs one PDB. libpk has none, so the rule cannot be met as written. What exists is the structural evidence above,
-   all from the retail image. Whether that is enough for PDB-less libpk code is the owner's decision. One caution for that ruling:
-   EXTRA_RULES line 28 notes LTCG-style register-argument helpers elsewhere in libpk. If any of libpk was built with /GL, "one .obj"
-   stops being a meaningful claim there. In this window nothing points to it (no custom calling convention; knowledge of a callee never
-   crosses the window), but that is an absence of evidence.
+1. **The rule, and LTCG.** Condition (2) asks for two sources of same-object membership, and its fallback (retail-neighbour membership
+   in the second PDB) still needs one PDB. libpk has none, so the rule cannot be met as written. The window also lies inside the range
+   EXTRA_RULES line 28 gives for libpk (0xC08AE0..~0xC40000) with the note "LTCG static helpers with esi/edi/ebx register args", and
+   landed rows in the window say so themselves ("as in retail's LTCG build" in 0x00C20CB0 and 0x00C21750; `ltcg_grade.py` exists for that
+   gap class). If this code was built with /GL, a caller knowing what a callee preserves is whole-program knowledge and says nothing
+   about object membership, and "one .obj" is not a claim the bytes can support. The 26 members do match as one ordinary /O2 unit with no
+   /GL, and nothing in them needs a body outside the window, but that does not exclude /GL. So the question for the owner is not only
+   "is structural evidence enough" but "for PDB-less libpk code that may be an LTCG build, is a co-compiled unit an accepted model".
 2. **Names.** Codex renames or relabels 21 landed rows. Clear improvements over placeholders that CLAUDE.md does not allow in landed code:
    `CUnprovenStateObject_00C20720::IsState5_00C207A0` / `IsState6_00C20F20` / `IsState5_00C20F40`,
    `CThemeDisplay_00c21a20::ActivateThemeDensityDisplay`, `Thiscall_CreatureOpinionUpdate`, `SetParam70`, and the propagated game labels
@@ -161,21 +175,23 @@ NOADDR (26, one `LHA::CVector` constructor per object). The owner uses `#pragma 
    `ResetLevel`, `GetRecordFlag`, `MarkIfMatches`, the `CSoundChannel` -> `CStreamBuffer` and `CSoundPlayer` -> `CEventPlayer` type names)
    each need their basis checked before they replace a landed name; only `GetLevel` -> `GetPlaybackPosition` was checked here.
 3. **Fourteen more rows.** Once 0x00C20720 has a real row, every landed row that carries its own strong `CheckState` body holds a copy
-   that is not equal to it. 21 of those rows join the unit; the other 14 (0x00C20850, 0x00C20880, 0x00C20920, 0x00C20950, 0x00C209C0,
+   that is not equal to it (3-byte and 12-byte stand-ins, one 140-byte one, against the real 43 bytes). There are 34 such rows, all in
+   the window; 20 of them join the unit (its 21st landed member, 0x00C21A20, carries no copy); the other 14 (0x00C20850, 0x00C20880, 0x00C20920, 0x00C20950, 0x00C209C0,
    0x00C20A20, 0x00C20B00, 0x00C20B50, 0x00C20BB0, 0x00C20CE0, 0x00C20E80, 0x00C21040, 0x00C21560, 0x00C21780) need their body replaced by
    the declaration in the same landing. Codex's replacements are `respell/<addr>/` in its return. **Not staged or graded here.** Its
    EDIT_SCOPE also respells callers outside the window (0x00C10CD0, 0x00C11950, 0x00C12270, 0x00C12300, 0x00C12680, 0x00C239B0, ...): not
    graded here either.
-4. **A tool gap that would write wrong table lines.** `reloc_identity.function_relocs` picks the object block by length. The unit object
-   holds two 43-byte functions (`CheckState` 0x00C20720 and `ResetPlaybackState` 0x00C21010), and `CheckState` has a jump table, so the
-   exact-COFF fallback declines and the reader takes `ResetPlaybackState`'s relocations for row 0x00C20720. The grade itself is right
-   (the leaf is picked by symbol), but the row gets a false RELOC_CONFLICT warning and the lander would record a binding to a bogus
-   address (`units/eventunit63/TABLE_EDITS_EMULATED.tsv` contains it: `GetActivePlayer -> 0f390e24`, witness 00c20720). 0x00C21310 and
-   0x00C21750 read RELOC_UNCHECKED for a related reason. The reader has to select by symbol for a multi-function object before this unit
-   lands.
+4. **A reader problem that would write a wrong table line.** Symptom: row 0x00C20720 grades RELOCATION_MATCH PASS but carries a false
+   `RELOC_CONFLICT: ?CheckState@CSoundEvent@@QAEXJ@Z -> 00c20727 here, 00c20720 in landed 00c20750`, and the table step emulated on the
+   sandbox records `?GetActivePlayer@CSoundEvent@@... -> 0f390e24`, witness 00c20720 (`units/eventunit63/TABLE_EDITS_EMULATED.tsv`), an
+   address that does not exist. 0x00C21310 and 0x00C21750 read `RELOC_UNCHECKED: no object block of the retail length (multi-block TU)`.
+   Likely cause, not confirmed: the relocation reader selects the object block by length, and the unit object holds two 43-byte
+   functions (`CheckState`, which also has a jump table, and `ResetPlaybackState` 0x00C21010). Codex reports the same and worked around
+   it with `objdump --disassemble-zeroes`. The reader has to be fixed or the lines corrected by hand before this unit lands.
 
-**Cheapest path.** (a) Put one question to the owner: for libpk code with no PDB, does retail-image structure (callee-first order with
-no forward edge, vftable containment, register knowledge that stops at the window) stand in for the two-PDB same-object rule? (b) If
+**Cheapest path.** (a) Put one question to the owner: for libpk code with no PDB, which may be an LTCG build, is a co-compiled unit accepted
+on retail-image structure (callee-first order with no forward edge, vftable containment, no dependence on a body outside the window) in
+place of the two-PDB same-object rule? (b) If
 yes: fix the reader (4), take Codex's 26 files as staged, keep every landed descriptive name except the placeholders listed in (2) plus
 `GetPlaybackPosition`, regrade Codex's 14 provider replacements and its caller respells, and land them together. (c) If no: the two rows
 stay parked and nothing else changes, since the 21 landed members keep grading as they are.
