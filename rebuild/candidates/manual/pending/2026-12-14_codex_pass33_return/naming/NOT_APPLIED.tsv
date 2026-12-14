@@ -463,3 +463,9 @@ respell/00c24240	00c24240	g26: TRACKER: NEW_SPLIT 00c24240 standin -> split_unkn
 respell/00c383d0	00c383d0	g26: TRACKER: MORE_SPELLINGS 00c383d0 split_unknown 2 -> 3 ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c621b0) || ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (00c62530,self) || ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z (00c44ab0)
 respell/00c62530	00c62530	g26: TRACKER: MORE_SPELLINGS 00c383d0 split_unknown 2 -> 3 ?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c621b0) || ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (00c62530,self) || ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z (00c44ab0)
 respell/00c2c7b0	00c2c7b0	g26: TRACKER: NEW_SPLIT 00c2c7b0 standin -> split_unknown ?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z (00c383d0) || ?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z (self)
+respell/00d99e40	00d99e40	g32: PK: 1 NEQ copies (HEAD 0)
+respell/00d9e190	00d9e190	g32: PK: 1 NEQ copies (HEAD 0)
+respell/00c45440	00c45440	g32: NAME: NEW_IS_STANDIN at 00c45440: ?TransferAllFrom@CVtable_012b7ce8@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b4190@@@@@Z
+respell/00c454b0	00c454b0	g32: NAME: NEW_IS_STANDIN at 00c454b0: ?IsEqual@CVtable_012b7ce8@@UBEHPBX0@Z
+respell/00c454d0	00c454d0	g32: NAME: NEW_IS_STANDIN at 00c454d0: ?IsLess@CVtable_012b7ce8@@UBEHPBX0@Z
+respell/00cb38e0	00cb38e0	g32: TRACKER: NEW_SPLIT 013ac748 agree_unverified -> split_unknown ?g_bVerticalCand@@3_NA (00cb37a0) || _g_bVerticalCand (00cb38e0)
