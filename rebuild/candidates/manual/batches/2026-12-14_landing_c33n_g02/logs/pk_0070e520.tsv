@@ -1,0 +1,27 @@
+# leaf ?UpdateCachedAnims@CAnimateThing@@ABEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetAnimationIndex@C3DAnimationState@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetMeshBank@CWorld@@QAEPAVCMeshDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetWorld@CMainGameComponent@@QAEAAVCWorld@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??4CBaseClass@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CIVCountedPointer@VC3DAnimationStateBase@@@@QBEAAVC3DAnimationStateBase@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QBEPAVCSharedData@C3DAnimationBlendState@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEPAVC3DAnimationStateAlpha@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QBEPAVCIVCountedPointeeBase@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekStartState@C3DAnimationTransitionState@@QBEABVC3DAnimationStateBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekEndState@C3DAnimationTransitionState@@QBEABVC3DAnimationStateBase@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsInitialised@C3DAnimationBlendState@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekBaseAnimation@C3DAnimationBlendState@@QBEABVC3DAnimationStateBase@@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?GetCombinationBlendCount@C3DAnimationBlendState@@QBEKXZ
+EQ	EQ	0070bf50	a2	pickany	104	104	n	y	?IsAnimationStateBaseValid@?A0x2ead8dc2@@YI_NABVCMeshDataBank@@ABVC3DAnimationStateBase@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VC3DAnimationStateAlpha@@@@QAEAAVC3DAnimationStateAlpha@@I@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?PeekCombinationBlend@C3DAnimationBlendState@@QBEABVC3DAnimationStateAlpha@@K@Z
+EQ	EQ	0070c770	a	pickany	131	131	y	y	?IsAnimStateBlendValid@?A0x2ead8dc2@@YI_NABVCMeshDataBank@@ABVC3DAnimationBlendState@@@Z
+EQ	EQ	00710600	a,b	pickany	59	59	y	y	??4C3DAnimationBlendState@@QAEAAV0@ABV0@@Z

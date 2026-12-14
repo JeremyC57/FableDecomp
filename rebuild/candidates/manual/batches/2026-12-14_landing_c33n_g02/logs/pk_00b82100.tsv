@@ -1,0 +1,21 @@
+# leaf ?RunSimulation@CEngineClothSimulationAnimatedMesh@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetAnimationManager@CMeshDataBank@@QBEAAVC3DAnimationManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?GetAnimationManager@C3DMeshInfo@@QBEAAVC3DAnimationManager@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?HasLOD@C3DMeshInfo@@QBE_NK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@V?$CCountedPointer@VC3DClothPrimitive@@@@@@QAEAAV?$CCountedPointer@VC3DClothPrimitive@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCParticleProgram@@@@QBEPAVCParticleProgram@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEAAV?$CCountedPointer@VCParticleSimulation@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+EQ	EQ	00a36ec0	a,b	pickany	53	53	y	y	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DMesh2@@@@QBEPBVC3DMesh2@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@$$CBVC3DMesh2@@@@QBEABVC3DMesh2@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DClothPrimitive@@@@QBEPAVC3DClothPrimitive@@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?GetBestCurrentDetailLevel@C3DMeshInfo@@QBEKXZ

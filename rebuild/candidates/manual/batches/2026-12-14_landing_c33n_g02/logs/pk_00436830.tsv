@@ -1,0 +1,8 @@
+# leaf ?PeekCell@CThingMap@NThingMap@@QBEABVCThingMapCell@2@EKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEPBVCMapwhoLevelInfo@NThingMap@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QBEPBV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEPBVCThingMapCell@NThingMap@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEABVCMapwhoLevelInfo@NThingMap@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QBEABV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@1@I@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEABVCThingMapCell@NThingMap@@I@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	_$E1

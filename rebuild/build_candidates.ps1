@@ -5504,7 +5504,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00436830'
-        Module = 'CTopologySizeGrid'
+        Module = 'NThingMap::CThingMap'
         Source = '00/43/CTopologySizeGrid_Hora_00436830.cpp'
         TestSource = '00/43/CTopologySizeGrid_Hora_00436830_test.cpp'
         PassPattern = 'CTopologySizeGrid_00436830_TEST PASS'
@@ -49307,7 +49307,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009bde70'
-        Module = 'CInputProcessManager'
+        Module = 'CSubTitle'
         Source = '00/9b/CInputProcessManager_CInputProcessManager_009bde70.cpp'
         TestSource = '00/9b/CInputProcessManager_CInputProcessManager_009bde70_test.cpp'
         PassPattern = 'DTOR_PARITY_OK'
@@ -90351,7 +90351,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006191d0'
-        Module = '_global'
+        Module = 'std::pair<long_const,_class_CRegion>'
         Source = '00/61/CRegion_scalardeletingdestructor_006191d0.cpp'
         TestSource = '00/61/CRegion_scalardeletingdestructor_006191d0_test.cpp'
         PassPattern = 'PASS_006191d0'
@@ -123559,7 +123559,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00436a80'
-        Module = '_global'
+        Module = 'std::vector<class_NThingMap::CThingMap_*,_class_std::allocator<class_NThingMap::CThingMap_*>>'
         Source = '00/43/global_VectorEraseAndMove_00436a80.cpp'
         TestSource = '00/43/global_VectorEraseAndMove_00436a80_test.cpp'
         PassPattern = 'VECTOR_ERASE_MOVE_PASS'
@@ -150606,7 +150606,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a3a380'
-        Module = 'CCountedPointer_00a3a2f0'
+        Module = 'CCountedPointer<class_CWADBankStateBlock>'
         Source = '00/a3/CCountedPointer00a3a2f0_CCountedPointer00a3a2f0_00a3a380.cpp'
         TestSource = '00/a3/CCountedPointer00a3a2f0_CCountedPointer00a3a2f0_00a3a380_test.cpp'
         PassPattern = '00a3a380_TEST PASS'
@@ -172977,7 +172977,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045bdb6'
-        Module = '_unattributed'
+        Module = 'CMessageEventDef'
         Source = '00/45/unattributed_operator_0045bdb6.cpp'
         TestSource = '00/45/unattributed_operator_0045bdb6_test.cpp'
         PassPattern = '0045bdb6_TEST PASS'
@@ -199950,7 +199950,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f9bb0'
-        Module = 'CRenderHelper_006f9bb0'
+        Module = 'NAnimationEvents::CManager'
         Source = '00/6f/CRenderHelper006f9bb0_Render_006f9bb0.cpp'
         TestSource = '00/6f/CRenderHelper006f9bb0_Render_006f9bb0_test.cpp'
         PassPattern = '006f9bb0_TEST PASS'
@@ -205540,7 +205540,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f91e0'
-        Module = 'CAnimationEventQuery_006f91e0'
+        Module = 'NAnimationEvents::CManager'
         Source = '00/6f/CAnimationEventQuery006f91e0_GetEmbeddedEventNames_006f91e0.cpp'
         TestSource = '00/6f/CAnimationEventQuery006f91e0_GetEmbeddedEventNames_006f91e0_test.cpp'
         PassPattern = '006f91e0_TEST PASS'
@@ -211761,7 +211761,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e1b10'
-        Module = 'CTCCameraPointScripted'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/6e/CTCCameraPointScripted_EditSetThingForEditorSetThing_006e1b10.cpp'
         TestSource = '00/6e/CTCCameraPointScripted_EditSetThingForEditorSetThing_006e1b10_test.cpp'
         PassPattern = '006e1b10_TEST PASS'
@@ -218453,6 +218453,7 @@ $catalog = @(
         Module = 'CThingFilter_IsAffectedByTraps'
         Source = '00/78/CThingFilterIsAffectedByTraps_operator_007892ea.cpp'
         TestSource = '00/78/CThingFilterIsAffectedByTraps_operator_007892ea_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os /Oy-'
         PassPattern = '007892ea_TEST PASS'
     }
     [pscustomobject]@{
@@ -237542,6 +237543,7 @@ $catalog = @(
         Module = 'CGameCameraManager'
         Source = '00/69/CGameCameraManager_SetEarthquakeAt_00699560.cpp'
         TestSource = '00/69/CGameCameraManager_SetEarthquakeAt_00699560_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS'
     }
     [pscustomobject]@{
@@ -242304,7 +242306,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aeb550'
-        Module = 'CParticleEmitterManager'
+        Module = 'NParticleEngine::CParticleEmitterManager'
         Source = '00/ae/CParticleEmitterManager_StartFrame_00aeb550.cpp'
         TestSource = '00/ae/CParticleEmitterManager_StartFrame_00aeb550_test.cpp'
         PassPattern = '00aeb550_TEST PASS'
@@ -265801,6 +265803,7 @@ $catalog = @(
         Module = 'C3DMeshInfo'
         Source = '00/a2/C3DMeshInfo_GetMesh_00a25e70.cpp'
         TestSource = '00/a2/C3DMeshInfo_GetMesh_00a25e70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT65'
         PassPattern = '00a25e70_TEST PASS'
     }
     [pscustomobject]@{
@@ -271140,7 +271143,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aee560'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CParticleEmitter_PreparePrimitives_00aee560.cpp'
         TestSource = '00/ae/CParticleEmitter_PreparePrimitives_00aee560_test.cpp'
         PassPattern = '00aee560_TEST PASS'
@@ -273591,10 +273594,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0078954d'
-        Module = 'GetAllThingsInRoughArea<CThingCreatureBase,std::vector<CIntelligentPointer<CThing>,std'
+        Module = 'CThingSearchTools'
         Source = '00/78/GetAllThingsInRoughAreaCThingCreatureBasestdvectorCIntelligentPointerCThingstd_allocatorCIntelligentPointerCThingCFilterBind2CT_0078954d.cpp'
         TestSource = '00/78/GetAllThingsInRoughAreaCThingCreatureBasestdvectorCIntelligentPointerCThingstd_allocatorCIntelligentPointerCThingCFilterBind2CT_0078954d_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os /Oy-'
         PassPattern = '0078954d_TEST PASS'
     }
     [pscustomobject]@{

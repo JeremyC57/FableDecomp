@@ -1,0 +1,15 @@
+# leaf ??$TransferVectorOfSubComponents@VCHeroSoulsCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?resize@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEPAVCHeroSoulsCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEAAVCHeroSoulsCreatureDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@QAE@AAV?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEJXZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEXJ_N@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEXAAVCPersistContext@@J@Z

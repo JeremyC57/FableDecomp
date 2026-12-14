@@ -1,0 +1,9 @@
+# leaf ?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?TouchResource@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VC3DAnimation2@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBEPAVCAnimationData@C3DAnimationInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBE_NXZ
+EQ	EQ	005df9e0	c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVC3DAnimationStats@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0VC3DAnimation2@@@?$CCountedPointer@$$CBVC3DAnimationStats@@@@QAE@ABV?$CCountedPointer@VC3DAnimation2@@@@@Z

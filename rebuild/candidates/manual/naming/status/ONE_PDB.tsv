@@ -456,6 +456,7 @@ address	set	witnessed_by_other_row	symbol
 004599f0	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EWaterType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EWaterType@@@Z
 00459abe	fablewin	y	??1CBrainDef@@UAE@XZ
 00459b53	fablewin	n	?GetSizeofClass@CPlayerInventoryDef@@UAEKXZ
+0045bdb6	fablewin	y	??4CMessageEventDef@@QAEAAV0@ABV0@@Z
 0045c64d	fablewin	y	??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z
 0045c91d	fablewin	y	??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
 0045c95a	fablewin	y	??$GFSerialiseMapBinaryIn@JKU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
@@ -478,6 +479,7 @@ address	set	witnessed_by_other_row	symbol
 004616d6	fablewin	y	??$GFSerialiseMapBinaryIn@MW4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@@Z
 0046190a	fablewin	y	??$GFSerialiseMapBinaryIn@MW4EDamageAttribute@@U?$less@W4EDamageAttribute@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z
 00461da1	fablewin	y	??4?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAEAAV01@ABV01@@Z
+00462888	fablewin	n	?Copy@CPlayerDef@@UAEXPBVCDefClassBase@@@Z
 00462969	fablewin	n	?Copy@CSimBuildingDef@@UAEXPBVCDefClassBase@@@Z
 004629b9	fablewin	n	?Copy@CEngineThemeGroupDef@@UAEXPBVCDefClassBase@@@Z
 00463d18	fablewin	y	??$GFSerialiseMapBinaryIn@JW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@@Z
@@ -1737,6 +1739,7 @@ address	set	witnessed_by_other_row	symbol
 006174f0	fablewin	y	?DeleteData@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@SIXPAX@Z
 00618170	fablewin	n	?clear@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEXXZ
 00618be0	fablewin	y	??A?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@@7@@std@@QAEAAPAVCComponent@NUISystem@@ABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z
+006191d0	fablewin	n	??_G?$pair@$$CBJVCRegion@@@std@@QAEPAXI@Z
 00619c50	fablewin	y	??0?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAE@ABV01@@Z
 00619e30	fablewin	n	??0?$map@JVCRegion@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@3@@std@@QAE@XZ
 00619f00	fablewin	n	?GetInterfaceType@CTCInventoryMap@@UBE?AW4ETCInterfaceType@@XZ
@@ -4272,6 +4275,7 @@ address	set	witnessed_by_other_row	symbol
 009b9290	fablewin	n	?Insert@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEXABKABVCDefClassInfo@CDefinitionManager@@@Z
 009bdbe0	fablewin	n	??0CThreadedFileCallback@@QAE@XZ
 009bde00	fablewin	y	??0CSubTitle@@QAE@ABU0@@Z
+009bde70	fablewin	n	??0CSubTitle@@QAE@XZ
 009bde90	fablewin	n	??1CSubTitle@@QAE@XZ
 009bdfa0	fablewin	n	??1CSubTitle@@QAE@XZ
 009c1860	fablewin	y	??R?$less@VCDisplayModeDesc@@@std@@QBE_NABVCDisplayModeDesc@@0@Z
@@ -4393,6 +4397,7 @@ address	set	witnessed_by_other_row	symbol
 00a29d20	fablewin	y	?Reset@?$CCountedPointer@VCMeshDataBankEntry@@@@QAEXPAVCMeshDataBankEntry@@@Z
 00a29f50	fablewin	y	?Reset@?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAEXPAVC3DQuadricBasedMeshOptimiser@@@Z
 00a29fc0	fablewin	y	?Reset@?$CCountedPointer@VC3DMeshStripifier@@@@QAEXPAVC3DMeshStripifier@@@Z
+00a2acc0	fablewin	y	??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z
 00a2b3c0	fablewin	y	??4C3DMeshInfo@@QAEAAV0@ABV0@@Z
 00a2b4e0	fablewin	y	??4C3DAnimationInfo@@QAEAAV0@ABV0@@Z
 00a2cfa0	fablewin	n	??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
@@ -4408,6 +4413,7 @@ address	set	witnessed_by_other_row	symbol
 00a349b0	fablewin	n	?Insert@?$CVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QAEXABU?$pair@KVC3DDummyObject@@@std@@@Z
 00a35670	fablewin	n	?Sort@?$CVectorMap@KVC3DMeshVolume@@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@@QAEXXZ
 00a35690	fablewin	n	?Update@?$CVectorMap@KVC3DMeshVolume@@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@@QAEXXZ
+00a36ec0	fablewin	y	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
 00a37a00	fablewin	n	??0?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@ABV01@@Z
 00a37b50	fablewin	y	??0CClassTypeInfo@@QAE@ABV0@@Z
 00a39220	fablewin	y	??$fill@PAU?$pair@KJ@std@@U12@@std@@YIXPAU?$pair@KJ@0@0ABU10@@Z
@@ -4415,6 +4421,8 @@ address	set	witnessed_by_other_row	symbol
 00a39a00	fablewin	y	?DeallocateUnusedMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ
 00a39ae0	fablewin	y	?resize@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXI@Z
 00a39dd0	fablewin	n	?SetLength@CWADFile@@UAEXJ@Z
+00a3a2f0	fablewin	y	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z
+00a3a380	fablewin	n	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z
 00a3bde0	fablewin	n	??1CMovieSubtitles@@QAE@XZ
 00a3f730	fablewin	n	??_GCCharString@@QAEPAXI@Z
 00a43df0	fablewin	n	??$GFContainerSizeof@V?$CArray@VCLipSyncDataBankEntry@@@@@@YIKAAV?$CArray@VCLipSyncDataBankEntry@@@@@Z
@@ -4949,6 +4957,7 @@ address	set	witnessed_by_other_row	symbol
 00bbd600	fablewin	n	?ClearChildIterator@CEngineInternalPrimitiveParticleGroup@@QAEXK@Z
 00bc5f50	fablewin	n	??1CEngineInternalPrimitiveChanger@@UAE@XZ
 00bc7a00	fablewin	n	??1CEngineInternalPrimitive2DText@@UAE@XZ
+00bc7a50	fablewin	n	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
 00bc9a00	fablewin	n	??1CEnginePrimitiveManagerLines@@UAE@XZ
 00bc9b80	fablewin	n	?FindID@CEngineTreeFilerBase@@QAEKPAK@Z
 00bc9c30	fablewin	n	??0CEngineSubPrimitiveSpriteTrail@@QAE@PAVCEngineInternalPrimitiveSpriteTrail@@@Z
@@ -6747,6 +6756,7 @@ address	set	witnessed_by_other_row	symbol
 00f27060	fablewin	y	??0CHeroSoulsCreatureDef@@QAE@ABV0@@Z
 00f270a0	fablewin	n	?GetSizeofClass@CHeroSoulsCreatureDef@@UAEKXZ
 00f27190	fablewin	y	??4CHeroSoulsCreatureDef@@QAEAAV0@ABV0@@Z
+00f27650	fablewin	y	??0CHeroSoulsCreatureDef@@QAE@XZ
 00f280e0	fablewin	y	??0CArenaWaveDef@@QAE@XZ
 00f28850	fablewin	y	??0CHeroSoulsWaveDef@@QAE@XZ
 00f28ba0	fablewin	y	??0CHeroSoulsWaveDef@@QAE@ABV0@@Z
@@ -9668,6 +9678,7 @@ address	set	witnessed_by_other_row	symbol
 012fb430	egod	y	??_7CHeroSoulsRoundDef@@6B@
 012fb498	egod	y	??_7CHeroSoulsWaveDef@@6B@
 012fb500	egod	y	??_7CHeroSoulsCreatureDef@@6B@
+012fb570	egod	y	??_7?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@6B@
 012fb598	egod	y	??_7?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@6B@
 012fb5ac	egod	y	??_7?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@6B@
 012fb5c8	egod	y	??_7CScriptDef@@6B@
@@ -9753,6 +9764,7 @@ address	set	witnessed_by_other_row	symbol
 01396ff4	egod	y	?D3DMaterialColourSourceTable@CRenderStateManager@@0PAKA
 01397098	egod	y	?g_uCP@@3IA
 013979e8	egod	y	?BitMasks@CPackedUIntArray@@0PAKA
+0139950c	egod	y	?RenderingEnabled@NParticleEngine@@3_NA
 0139ac60	egod	y	?OcclusionGroupDelay@CEngineSceneGrid@@0KA
 0139ac64	egod	y	?OcclusionMinGroupSize@CEngineSceneGrid@@0KA
 0139c338	egod	y	?MappingDirNormals@CEngineLandscapeMeshBuilder@@0PAVC3DVector@@A
@@ -9793,6 +9805,7 @@ address	set	witnessed_by_other_row	symbol
 013b866c	egod	y	?GForceStartingHolySite@@3VCWideString@@A
 013b8670	egod	y	?GDummyObjectFilter@@3VCCharString@@A
 013b8674	egod	y	?GRunLUAScript@@3VCCharString@@A
+013b86c9	egod	y	?EnableAnimationLoadingStallReductionTechnique@NGlobalConsole@@3_NA
 013b86d9	egod	y	?DebugTalkUseEmoteIconText@NGlobalConsole@@3_NA
 013b86da	egod	y	?ForceSynchronousTextLoading@NGlobalConsole@@3_NA
 013b86dc	egod	y	?DebugExpressionsUseSpriteOverrideText@NGlobalConsole@@3_NA

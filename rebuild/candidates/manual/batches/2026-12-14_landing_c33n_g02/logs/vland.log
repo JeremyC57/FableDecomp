@@ -1,0 +1,73 @@
+addr       parity           behav  name
+00436830   MATCH            PASS   PeekCell
+00436a80   RELOCATION_MATCH PASS   erase
+0045bdb6   RELOCATION_MATCH PASS   operator=
+004611a1   RELOCATION_MATCH PASS   Copy
+00462888   RELOCATION_MATCH PASS   Copy
+005cbcea   RELOCATION_MATCH PASS   OnItemSelected
+006191d0   WARN STANDIN_LEAF ??_G?$pair@$$CBJVCRegion@@@std@@QAEPAXI@Z (catalog std::pair<long_const,_class_CRegion>::`scalar_deleting_destructor'; names another function)
+006191d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00699560   RELOCATION_MATCH PASS   SetEarthquakeAt
+006e1b10   MATCH            PASS   GetCurrentPos
+006f91e0   RELOCATION_MATCH PASS   GetEmbeddedEvents
+006f9b50   RELOCATION_MATCH PASS   GetExtraEvents
+006f9bb0   RELOCATION_MATCH PASS   GetEvents
+0070e520   RELOCATION_MATCH PASS   UpdateCachedAnims
+0070e650   RELOCATION_MATCH PASS   GetInterpolatedMeshAnim
+0070e680   RELOCATION_MATCH PASS   GetPMeshAnims
+0076ea60   RELOCATION_MATCH PASS   GetAllTrailsLastWeaponTrailPoints
+007892ea   RELOCATION_MATCH PASS   operator()
+0078954d   WARN RELOC_NAME: ??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NABVCThing@@@Z -> 006a7580 labelled '_global::CdeclCall_IsAbleToBeEngagedInCombat_006a7580'
+0078954d   WARN STANDIN_LEAF ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_IsThingAbleToBeEngagedInCombat@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_IsThingAbleToBeEngagedInCombat@@@@AAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z (catalog CThingSearchTools::GetAllThingsInRoughArea<class_CThingCreatureBase,_class_std::vector<class_CIntelligentPointer<class_CThing>,_class_std::allocator<class_CIntelligentPointer<class_CThing>>>,_class_CFilter_Bind2<class_CThingFilter_None,_class_CThingFilter_IsThingAbleToBeEngagedInCombat>>; names another function)
+0078954d   RELOCATION_MATCH PASS   allocator<class_CIntelligentPointer<class_CThing>>>,_class_CFilter_Bind2<class_CThingFilter_None,_class_CThingFilter_IsThingAbleToBeEngagedInCombat>>
+0088ece0   RELOCATION_MATCH PASS   CameraShake
+009bde70   RELOCATION_MATCH PASS   CSubTitle
+00a25530   WARN RELOC_NAME: ?RemoveFromResourceList@CResource@@QAEXXZ -> 009fc440 labelled 'CTCActivationTrigger::OnKill'
+00a25530   RELOCATION_MATCH PASS   GetMeshStats
+00a25e70   WARN RELOC_NAME: ??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z -> 00a2acc0 labelled 'CCountedPointer<const C3DMesh2>::operator=<C3DMesh2>'
+00a25e70   WARN RELOC_NAME: ?RemoveFromResourceList@CResource@@QAEXXZ -> 009fc440 labelled 'CTCActivationTrigger::OnKill'
+00a25e70   RELOCATION_MATCH PASS   GetMesh
+00a269c0   WARN RELOC_NAME: ?RemoveFromResourceList@CResource@@QAEXXZ -> 009fc440 labelled 'CTCActivationTrigger::OnKill'
+00a269c0   RELOCATION_MATCH PASS   GetAnimationStats
+00a3a380   RELOCATION_MATCH PASS   CCountedPointer<class_CWADBankStateBlock>
+00aeb550   RELOCATION_MATCH PASS   StartFrame
+00aeb990   RELOCATION_MATCH PASS   PreparePrimitives
+00aee560   RELOCATION_MATCH PASS   PreparePrimitives
+00b684f0   RELOCATION_MATCH PASS   LoadNewScene
+00b82100   WARN RELOC_NAME: ?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXI@Z -> 00b840a0 labelled 'std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>'
+00b82100   RELOCATION_MATCH PASS   RunSimulation
+00bc7a50   RELOCATION_MATCH PASS   CEngineSubPrimitiveText
+00f274d0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<class_CHeroSoulsCreatureDef>
+
+WINS: 31
+  00436830 MATCH NThingMap::CThingMap::?PeekCell@CThingMap@NThingMap@@QBEABVCThingMapCell@2@EKK@Z
+  00436a80 RELOCATION_MATCH std::vector<class_NThingMap::CThingMap_*,_class_std::allocator<class_NThingMap::CThingMap_*>>::?erase@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@PAPAV34@0@Z
+  0045bdb6 RELOCATION_MATCH CMessageEventDef::??4CMessageEventDef@@QAEAAV0@ABV0@@Z
+  004611a1 RELOCATION_MATCH CAttackPatternDef::?Copy@CAttackPatternDef@@UAEXPBVCDefClassBase@@@Z
+  00462888 RELOCATION_MATCH CPlayerDef::?Copy@CPlayerDef@@UAEXPBVCDefClassBase@@@Z
+  005cbcea RELOCATION_MATCH CTCInventoryWeapons::?OnItemSelected@CTCInventoryWeapons@@UAEXJAA_N@Z
+  006191d0 RELOCATION_MATCH std::pair<long_const,_class_CRegion>::??_G?$pair@$$CBJVCRegion@@@std@@QAEPAXI@Z
+  00699560 RELOCATION_MATCH CGameCameraManager::?SetEarthquakeAt@CGameCameraManager@@QAEXABVC3DVector@@MM_N@Z
+  006e1b10 MATCH NParticleEngine::CParticleEmitter::?GetCurrentPos@CParticleEmitter@NParticleEngine@@QBE?AVC3DVector@@XZ
+  006f91e0 RELOCATION_MATCH NAnimationEvents::CManager::?GetEmbeddedEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+  006f9b50 RELOCATION_MATCH NAnimationEvents::CManager::?GetExtraEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+  006f9bb0 RELOCATION_MATCH NAnimationEvents::CManager::?GetEvents@CManager@NAnimationEvents@@UBEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+  0070e520 RELOCATION_MATCH CAnimateThing::?UpdateCachedAnims@CAnimateThing@@ABEXXZ
+  0070e650 RELOCATION_MATCH CAnimateThing::?GetInterpolatedMeshAnim@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@M@Z
+  0070e680 RELOCATION_MATCH CAnimateThing::?GetPMeshAnims@CAnimateThing@@QBEXPAPAVC3DAnimationBlendState@@0@Z
+  0076ea60 RELOCATION_MATCH CTCWeaponTrail::?GetAllTrailsLastWeaponTrailPoints@CTCWeaponTrail@@QBEXAAV?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@@Z
+  007892ea RELOCATION_MATCH CThingFilter_IsAffectedByTraps::??RCThingFilter_IsAffectedByTraps@?A0xedf0dd2a@@QBE_NABVCThing@@@Z
+  0078954d RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_IsThingAbleToBeEngagedInCombat@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_IsThingAbleToBeEngagedInCombat@@@@AAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z
+  0088ece0 RELOCATION_MATCH CGameScriptInterface::?CameraShake@CGameScriptInterface@@UBEXMM@Z
+  009bde70 RELOCATION_MATCH CSubTitle::??0CSubTitle@@QAE@XZ
+  00a25530 RELOCATION_MATCH C3DMeshInfo::?GetMeshStats@C3DMeshInfo@@QBE?AV?$CCountedPointer@$$CBVC3DMeshStats@@@@XZ
+  00a25e70 RELOCATION_MATCH C3DMeshInfo::?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z
+  00a269c0 RELOCATION_MATCH C3DAnimationInfo::?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ
+  00a3a380 RELOCATION_MATCH CCountedPointer<class_CWADBankStateBlock>::??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z
+  00aeb550 RELOCATION_MATCH NParticleEngine::CParticleEmitterManager::?StartFrame@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00aeb990 RELOCATION_MATCH NParticleEngine::CParticleEmitterManager::?PreparePrimitives@CParticleEmitterManager@NParticleEngine@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00aee560 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z
+  00b684f0 RELOCATION_MATCH CEngineLandscapeRenderer::?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+  00b82100 RELOCATION_MATCH CEngineClothSimulationAnimatedMesh::?RunSimulation@CEngineClothSimulationAnimatedMesh@@UAEXXZ
+  00bc7a50 RELOCATION_MATCH CEngineSubPrimitiveText::??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
+  00f274d0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCHeroSoulsCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@@Z

@@ -1,19 +1,24 @@
-struct SubA { int a; __int64 Release(); };
-struct SubB { int b; __int64 Release(); };
-__declspec(noinline) __int64 SubA::Release() { a = -1; return a; }
-__declspec(noinline) __int64 SubB::Release() { b = -1; return b; }
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/009bde70 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??0CSubTitle@@QAE@XZ
+// Flags: /O2 /Oy /W3
+// FableWin identifies the default constructor. The two string members start at +4 and +8.
+#include <new>
+#define FABLE_RETAIL_MOVIE_PARSE_PASS29
+#define FABLE_RETAIL_CSUBTITLE_STRUCT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CCountedPointer.h"
+#include "engine/CMovieSubtitles.h"
 
-class CInputProcessManager { public:
-    int  m_flag;
-    SubA m_a;
-    SubB m_b;
-    CInputProcessManager* Destroy();
-};
-
-__declspec(noinline) CInputProcessManager* CInputProcessManager::Destroy()
+namespace {
+// Fidelity: scaffolding, not retail. Instantiate the existing inline default constructor without also destroying it.
+template<class T> void ConstructSubtitle(void* storage)
 {
-    m_flag = 0;
-    m_a.Release();
-    m_b.Release();
-    return this;
+    new (storage) T;
+}
+template void ConstructSubtitle<CSubTitle>(void*);
 }

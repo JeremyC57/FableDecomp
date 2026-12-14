@@ -14,74 +14,34 @@
 // touch block is the inline resource-list move-to-tail; the result is the counted pointer's copy
 // constructor into the hidden return slot (add-ref `inc [block]`), Data re-read after the calls.
 // Name fix (agentNF6 2026-11-10): CResource::RemoveFromResourceList 0x009FC440 (?RemoveFromResourceList@CResource@@QAEXXZ, Ego_r.pdb / FableWin.pdb; body: if the resource is in a list (+8), the list unlinks it, call 0x009FC020).
-class CResourceList;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a269c0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ
+// Flags: /O2 /Oy /W3
+// Ego_r 00B65F70, FableWin 0313EEE0. The member is const, Data is mutable.
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_C3DANIMATION2
+#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_compiler.h"
+#include "engine/C3DAnimationInfo.h"
+#include "engine/CResourceList.h"
+#include "engine/C3DAnimation2.h"
 
-class CResource { public:
-    virtual void v00();
-    unsigned long IVRefCount;                  // +4
-    CResourceList* ResourceList;           // +8
-    CResource* PrevResource;               // +0xc
-    CResource* NextResource;               // +0x10
-    unsigned long ResourceSize;            // +0x14
-    unsigned long LastUsedFrame;           // +0x18
-private:
-    void ListRemove();                     // 0x009FBFB0
-    void ListInsert(CResource* prev, CResource* next);   // 0x009FBF90
-public:
-    void Touch();
-    void RemoveFromResourceList();              // 0x009FC440
-};
-
-class CResourceList { public:
-    long m_pad0;                           // +0
-    CResource Head;                        // +4
-    unsigned long ResourceCount;           // +0x20
-    long AllocatedMemory;                  // +0x24
-    long MaximumMemory;                    // +0x28
-    unsigned long CurrentFrame;            // +0x2c
-};
-inline void CResource::Touch()
+CCountedPointer<const C3DAnimationStats> C3DAnimationInfo::GetAnimationStats() const
 {
-    if (ResourceList && LastUsedFrame != ResourceList->CurrentFrame) {
-        ListRemove();
-        ListInsert(ResourceList->Head.PrevResource, &ResourceList->Head);
-        LastUsedFrame = ResourceList->CurrentFrame;
-    }
-}
-
-#include "engine/CCountedPointer.h"
-
-
-class C3DAnimationStats;
-struct CAsyncLoadTask;
-
-struct CAnimationData : CResource {
-    unsigned char Animations[0xc];                     // +0x1c map (12 bytes in retail)
-    CCountedPointer<const C3DAnimationStats> Stats;    // +0x28
-    CAsyncLoadTask* LoadTask;                          // +0x30
-    void BuildSharedAnimation();                       // 0x00A24D70
-};
-
-class C3DAnimationInfo { public:                  // engine/C3DAnimationInfo.h offsets
-    virtual void v00();
-    void* Bank;                            // +4
-    unsigned long Index;                   // +8
-    CAnimationData* Data;                  // +0xc
-    bool HasStats() const { return Data && Data->Stats.Data; }
-    bool IsLoading() const { return Data && Data->LoadTask; }
-    CCountedPointer<const C3DAnimationStats> GetAnimationStats();
-public:
-    void BeginLoading(bool) const;   // 0x00A26730
-};
-
-CCountedPointer<const C3DAnimationStats> C3DAnimationInfo::GetAnimationStats()
-{
-    if (!HasStats()) {
-        if (!IsLoading())
+    if (Data.IsNull() || Data->SharedAnimation.IsNull()) {
+        if (Data.IsNull() || Data->FileData.IsNull())
             BeginLoading(true);
         Data->RemoveFromResourceList();
         Data->BuildSharedAnimation();
     }
-    Data->Touch();
-    return Data->Stats;
+    Data->TouchResource();
+    return Data->SharedAnimation;
 }

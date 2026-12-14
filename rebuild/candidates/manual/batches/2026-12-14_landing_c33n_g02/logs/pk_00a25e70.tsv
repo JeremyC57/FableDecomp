@@ -1,0 +1,12 @@
+# leaf ?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?TouchResource@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?HasLOD@C3DMeshInfo@@QBE_NK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBEPAVC3DMeshLODInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?GetLODInfo@C3DMeshInfo@@ABEPAVC3DMeshLODInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEXPBVC3DMesh2@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00a2acc0	a,b	pickany	72	72	y	y	??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z

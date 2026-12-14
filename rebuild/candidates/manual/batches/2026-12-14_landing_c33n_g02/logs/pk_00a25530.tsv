@@ -1,0 +1,11 @@
+# leaf ?GetMeshStats@C3DMeshInfo@@QBE?AV?$CCountedPointer@$$CBVC3DMeshStats@@@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?TouchResource@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?HasLOD@C3DMeshInfo@@QBE_NK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBEPAVC3DMeshLODInfo@@XZ
+EQ	EQ	004c24c0	b	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@ABV?$CCountedPointer@VC3DMesh2@@@@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?GetBestCurrentDetailLevel@C3DMeshInfo@@QBEKXZ

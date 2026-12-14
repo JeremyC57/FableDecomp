@@ -1,19 +1,11 @@
-struct CTopologySizeGrid {
-    int dummy0;
-    int* p4;    // +0x4
-    int pad8;
-    int padC;
-    int pad10;
-    int* UnitSizeVert;   // +0x14
-};
-
-float* __fastcall CTopologySizeGrid_Hora(CTopologySizeGrid* grid, int edx_unused, unsigned char i, int b, int c)
-{
-    unsigned int idx = (unsigned char)i;
-    int* rowbase = grid->p4;
-    int* ptrs = grid->UnitSizeVert;
-    int t = rowbase[idx * 5 + 1] * c;
-    int base = ptrs[idx * 3];
-    t = t + b;
-    return (float*)(base + t * 4);
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/0078891d/respell/00436830 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?PeekCell@CThingMap@NThingMap@@QBEABVCThingMapCell@2@EKK@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#include "engine/NThingMap_CThingMap.h"
+namespace {
+typedef const NThingMap::CThingMapCell& (NThingMap::CThingMap::*CellLookup)(unsigned char,unsigned long,unsigned long) const;
+static CellLookup const& lookup=&NThingMap::CThingMap::PeekCell;
 }

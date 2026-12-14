@@ -3,7 +3,6 @@
 //   (?ListRemove@CResource@@AAEXXZ / ?ListInsert@CResource@@AAEXPAV1@0@Z); the row's local CResource declares them private and the
 //   touch (FableWin.pdb's inline CResource::TouchResource body) is a public inline CResource member, the 0x00A262B0 form (was public
 //   QAE declarations and a Touch on the derived class).
-// Leaf: GetMeshStats
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount are the header CCPPointerInfo's (same offsets).
 // Retail @ 0x00A25530, 439 bytes (`ret 4`, hidden result). Callees: BeginLoadingStats(bool) 0x00A24A80, DisplayProgress
 //   0x009E9F40, CCharString 0x0099EBF0 / ~CCharString 0x0099EAE0, CBankFileAsyncData::WaitUntilFinished 0x009D5B60,
@@ -18,111 +17,58 @@
 //   RemoveLOD 0x00A249A0); engine/C3DMeshLODInfo.h is a CResource (list +8, LastUsedFrame +0x18) with Mesh +0x1c
 //   (CCountedPointer<C3DMesh2>), FileData +0x24, UsedMeshStats +0x31 -- modelled locally for the polymorphic base.
 // Name fix (agentNF6 2026-11-10): CResource::RemoveFromResourceList 0x009FC440 (?RemoveFromResourceList@CResource@@QAEXXZ, Ego_r.pdb / FableWin.pdb; body: if the resource is in a list (+8), the list unlinks it, call 0x009FC020).
-#include "fable_compiler.h"
-class CCharStringData;
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-void __fastcall DisplayProgress(const CCharString& text, bool flag, float fraction, bool flag2);   // 0x009E9F40
-
-class CResourceList;
-class CResource { public:
-    virtual void Destroy(int flags);
-    virtual void Delete();                 // slot 1 (+4)
-    virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void Build();                  // slot 5 (+0x14)
-    unsigned long IVRefCount;              // +4
-    CResourceList* ResourceList;           // +8
-    CResource* PrevResource;               // +0xc
-    CResource* NextResource;               // +0x10
-    unsigned long ResourceSize;            // +0x14
-    unsigned long LastUsedFrame;           // +0x18
-private:
-    void ListRemove();                     // 0x009FBFB0
-    void ListInsert(CResource* prev, CResource* next);   // 0x009FBF90
-public:
-    void Touch();
-    void SetAsUnloadable();                // 0x009FBF50
-    void RemoveFromResourceList();              // 0x009FC440
-};
-class CResourceList { public:
-    long m_pad0;
-    CResource Head;                        // +4
-    unsigned long ResourceCount;           // +0x20
-    long AllocatedMemory;                  // +0x24
-    long MaximumMemory;                    // +0x28
-    unsigned long CurrentFrame;            // +0x2c
-};
-FABLE_FORCEINLINE void CResource::Touch()
-{
-    if (ResourceList && LastUsedFrame != ResourceList->CurrentFrame) {
-        ListRemove();
-        ListInsert(ResourceList->Head.PrevResource, &ResourceList->Head);
-        LastUsedFrame = ResourceList->CurrentFrame;
-    }
-}
-
-#include "engine/CCountedPointer.h"
-
-class CBankFileAsyncData { public: bool WaitUntilFinished(); };   // 0x009D5B60
-class C3DMeshStats { public:};
-class C3DMesh2 : public C3DMeshStats { public:};
-
-class C3DMeshLODInfo : public CResource { public:
-    CCountedPointer<C3DMesh2> Mesh;        // +0x1c
-    CBankFileAsyncData* FileData;          // +0x24 CCountedPointer<CBankFileAsyncData>::Data
-    void* FileDataInfo;                    // +0x28
-    void* MeshInfo;                        // +0x2c
-    unsigned char LOD;                     // +0x30
-    bool UsedMeshStats;                    // +0x31
-};
-struct CMeshData {
-    virtual void Destroy(int flags);
-    unsigned long IVRefCount;              // +4
-    C3DMeshLODInfo* LODMeshes[4];          // +8 CIVCountedPointer<C3DMeshLODInfo>
-    C3DMeshLODInfo* MeshStats;             // +0x18
-};
-
-class C3DMeshInfo {
-public:
-    virtual void v00();
-    long m_04, m_08;
-    CMeshData* MeshData;                   // +0xc CIVCountedPointer<CMeshData>
-    unsigned char _10[0x40];
-    unsigned long LODDataSizes[4];         // +0x50
-    void BeginLoadingStats(bool wait);     // 0x00A24A80
-    bool IsLODPresent(unsigned long lod) const { return lod < 4 && LODDataSizes[lod] != 0; }
-    long FindLoadedLOD() const
-    {
-        if (MeshData) {
-            for (unsigned long i = 0; IsLODPresent(i); ++i)
-                if (MeshData->LODMeshes[i])
-                    return i;
-        }
-        return -1;
-    }
-    CCountedPointer<const C3DMeshStats> GetMeshStats();
-};
-
-CCountedPointer<const C3DMeshStats> C3DMeshInfo::GetMeshStats()
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/00a25530 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetMeshStats@C3DMeshInfo@@QBE?AV?$CCountedPointer@$$CBVC3DMeshStats@@@@XZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_SIZEOF
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_C3DMESHSTATS_DUMMYOBJECTS
+#define FABLE_RETAIL_C3DMESH2_HELPERPOINTS
+#define FABLE_RETAIL_C3DMESH2_BUILDMESH
+#define FABLE_RETAIL_C3DMESHLODINFO
+#define FABLE_RETAIL_C3DMESHINFO_GETMESHSTATS
+#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
+#define FABLE_RETAIL_C3DMESHINFO_LOADSTATS
+#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
+#define FABLE_RETAIL_CMESHDATABANK_GETANIMATIONMANAGER
+#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CRESOURCE_SET_AS_UNLOADABLE_PASS33
+#define FABLE_RETAIL_C3DMESHLODINFO_STATS_ACCESS_PASS33
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+#include "engine/CMeshDataBank.h"
+#include "engine/C3DMeshLODInfo.h"
+#include "engine/CResourceList.h"
+#include "engine/C3DMeshInfo.h"
+#include "fable_string.h"
+void __fastcall DisplayProgress(const CCharString&,bool,float,bool);
+CCountedPointer<const C3DMeshStats> C3DMeshInfo::GetMeshStats() const
 {
     bool load = true;
-    if (MeshData) {
-        C3DMeshLODInfo* stats = MeshData->MeshStats;
+    if (!MeshData.IsNull()) {
+        C3DMeshLODInfo* stats = MeshData->MeshStats.Get();
         if (stats) {
             if (stats->Mesh.Data) {
-                stats->Touch();
+                stats->TouchResource();
                 return stats->Mesh;
             }
             load = false;
         }
-        for (unsigned long i = 0; IsLODPresent(i); ++i) {
-            C3DMeshLODInfo* lod = MeshData->LODMeshes[i];
+        for (unsigned long i = 0; HasLOD(i); ++i) {
+            C3DMeshLODInfo* lod = MeshData->LODMeshes[i].Get();
             if (lod) {
                 if (lod->Mesh.Data) {
-                    lod->Touch();
+                    lod->TouchResource();
                     lod->UsedMeshStats = true;
                     return lod->Mesh;
                 }
@@ -132,21 +78,21 @@ CCountedPointer<const C3DMeshStats> C3DMeshInfo::GetMeshStats()
     }
     if (load)
         BeginLoadingStats(true);
-    C3DMeshLODInfo* info = MeshData->MeshStats;
+    C3DMeshLODInfo* info = MeshData->MeshStats.Get();
     if (!info)
-        info = MeshData->LODMeshes[FindLoadedLOD()];
+        info = MeshData->LODMeshes[GetBestCurrentDetailLevel()].Get();
     DisplayProgress("Asset Wait: Mesh Stats", false, -1.0f, false);
-    info->FileData->WaitUntilFinished();
+    info->FileData.Data->WaitUntilFinished();
     info->RemoveFromResourceList();
     ++info->IVRefCount;
-    info->Build();
+    info->OnResourceLoaded();
     if (--info->IVRefCount == 0) {
         info->Delete();
         BeginLoadingStats(true);
-        info = MeshData->MeshStats;
-        info->FileData->WaitUntilFinished();
+        info = MeshData->MeshStats.Get();
+        info->FileData.Data->WaitUntilFinished();
         info->RemoveFromResourceList();
-        info->Build();
+        info->OnResourceLoaded();
     }
     info->SetAsUnloadable();
     info->UsedMeshStats = true;

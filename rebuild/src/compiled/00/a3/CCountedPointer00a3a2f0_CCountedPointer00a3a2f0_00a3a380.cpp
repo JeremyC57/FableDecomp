@@ -8,26 +8,14 @@
 // then for a non-null object allocates the 12-byte block {1, destroy fn 0x00A3A2F0, object}
 // (operator new @ 0x00BFEA1A, null-checked), else leaves the block pointer null. Named like the
 // Reset family (unique manifest label, else the destroy function). One of 21 bodies.
-void __fastcall Destroy_00a3a2f0(void* object);   // 0x00A3A2F0: the per-type deleter stored in the block
-
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_00a3a2f0), m_pObject(object) { }
-};
-
-struct CCountedPointer_00a3a2f0 {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    CCountedPointer_00a3a2f0(void* object);
-};
-
-CCountedPointer_00a3a2f0::CCountedPointer_00a3a2f0(void* object)
-    : m_pObject(object)
-{
-    if (object)
-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
-    else
-        m_pCount = 0;
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a3a380 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
+#include "engine/CWADBankStateBlock.h"
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR
+#include "engine/CCountedPointer.h"
+template CCountedPointer<CWADBankStateBlock>::CCountedPointer(CWADBankStateBlock*);
