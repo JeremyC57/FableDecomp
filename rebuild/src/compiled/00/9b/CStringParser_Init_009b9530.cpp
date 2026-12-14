@@ -1,35 +1,18 @@
-class CCharString {
-public:
-    CCharString() : data(0), len(0), capacity(0) {}
-    __declspec(noinline) const CCharString& operator=(const CCharString& other) { data = other.data; len = other.len; capacity = other.capacity; return *this; }
-    void* data;
-    long len;
-    long capacity;
-};
-
-typedef void (__fastcall *ParserCallback)(void*, void*);
-
-class CStringParser {
-public:
-    void Init(char* buf, ParserCallback cb, CCharString* name, long n);
-
-    long m_unk0;             // +0x00
-    char* m_buf;             // +0x04
-    long m_n1;               // +0x08
-    CCharString m_str;       // +0x0c .. +0x17 (embedded CCharString, 12 bytes)
-    ParserCallback m_cb;     // +0x18
-    unsigned char m_flag;    // +0x1c
-    long m_zero;             // +0x20
-    long m_n2;               // +0x24
-};
-
-void CStringParser::Init(char* buf, ParserCallback cb, CCharString* name, long n)
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/009b9530 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?Init@CStringParser@@QAEXPBDP6IXABVCCharString@@@Z1J@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CCHARSTRING
+#include "engine/CStringParser.h"
+void CStringParser::Init(const char* text,void (__fastcall* callback)(const CCharString&),const CCharString& filename,long line)
 {
-    m_buf = buf;
-    m_zero = 0;
-    m_n2 = n;
-    m_n1 = n;
-    m_str = *name;
-    m_cb = cb;
-    m_flag = 0;
+    String=text;
+    CursorPos.StringPos=0;
+    CursorPos.Line=line;
+    BaseLineOffset=line;
+    Filename=filename;
+    ErrorCallback=callback;
+    CursorPos.InQuotes=false;
 }

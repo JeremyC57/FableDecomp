@@ -1,0 +1,4 @@
+# leaf ??_GCCreatureAction_GetUpFromSitting@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CCreatureAction_GetUpFromSitting@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	55	-	n	n	?CopyAction@?A0x88e4a6ac@@YAXPAXABVCCreatureAction_GetUpFromSitting@@@Z

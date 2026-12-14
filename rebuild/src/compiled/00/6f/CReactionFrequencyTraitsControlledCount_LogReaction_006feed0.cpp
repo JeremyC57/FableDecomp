@@ -10,23 +10,21 @@
 // template goes through member addresses and a by-value one spills MaxCount to the stack. `count <= 0.0f` is
 // `test ah,41h ; jp` over the 0.0f pool constant (not fldz).
 // The method is attached through a derived shell because the generated header is a plain layout struct.
-// Leaf: LogReaction
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00677970/respell/006feed0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?LogReaction@CReactionFrequencyTraits_ControlledCount@@UAEXABVCThingAICreature@@_N@Z
+#define FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24
+#define FABLE_RETAIL_OPINION_STRENGTH_PASS26
 #include "engine/CReactionFrequencyTraits_ControlledCount.h"
+#include "engine/CWorld.h"
 
-class CWorld {
-public:
-    static long __fastcall GetFrame();   // 0x0049D870
-};                    // 0x0049D870
-
-struct CReactionFrequencyTraits_ControlledCount_LogReaction : CReactionFrequencyTraits_ControlledCount {
-    void LogReaction(CThingAICreature* creature, bool started);
-};
-
-void CReactionFrequencyTraits_ControlledCount_LogReaction::LogReaction(CThingAICreature* creature, bool started)
+void CReactionFrequencyTraits_ControlledCount::LogReaction(const CThingAICreature& creature, bool started)
 {
     if (started) {
         unsigned long frame = CWorld::GetFrame();
-        PLastReactionCreature = creature;
+        PLastReactionCreature = const_cast<CThingAICreature*>(&creature);
         FrameLastStarted = frame;
         CurrentAvailableCount -= 1.0f;
         CurrentAvailableCount = CurrentAvailableCount > MaxCount ? MaxCount : CurrentAvailableCount;

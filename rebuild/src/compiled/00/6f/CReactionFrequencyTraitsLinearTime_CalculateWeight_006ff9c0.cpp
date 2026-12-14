@@ -7,15 +7,15 @@
 // (otherwise the clamp constants are stored before the call); the weight expression is passed straight
 // to an inline reference Clamp(v, lo, hi) whose result and 0.0f/1.0f temporaries live in a 12-byte frame.
 // The creature argument is unused.
-// Leaf: CalculateWeight@CReactionFrequencyTraits_LinearTime
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00677970/respell/006ff9c0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?CalculateWeight@CReactionFrequencyTraits_LinearTime@@UAEMPBVCThingAICreature@@@Z
+#define FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24
+#define FABLE_RETAIL_OPINION_STRENGTH_PASS26
 #include "engine/CReactionFrequencyTraits_LinearTime.h"
-
-class CThingAICreature;
-
-class CWorld {
-public:
-    static long __fastcall GetFrame();   // 0x0049D870
-};                                   // 0x0049D870
+#include "engine/CWorld.h"
 
 inline const float& Clamp(const float& v, const float& lo, const float& hi)
 {
@@ -26,15 +26,7 @@ inline const float& Clamp(const float& v, const float& lo, const float& hi)
     return v;
 }
 
-struct CReactionFrequencyTraits_LinearTimeRetail {
-    virtual float CalculateWeight(const CThingAICreature* creature);
-    float         MinWait;                 // +0x04
-    float         WaitRange;               // +0x08
-    unsigned long FrameHappened;           // +0x0c
-};
-FABLE_STATIC_ASSERT(sizeof(CReactionFrequencyTraits_LinearTimeRetail) == sizeof(CReactionFrequencyTraits_LinearTime));
-
-float CReactionFrequencyTraits_LinearTimeRetail::CalculateWeight(const CThingAICreature* creature)
+float CReactionFrequencyTraits_LinearTime::CalculateWeight(const CThingAICreature* creature)
 {
     float elapsed = (float)(CWorld::GetFrame() - FrameHappened);
     return Clamp((elapsed - MinWait) / WaitRange, 0.0f, 1.0f);

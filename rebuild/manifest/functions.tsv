@@ -18499,7 +18499,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00711a50	_M_insert_overflow	std::vector<CIVCountedPointer<C3DAnimationTransitionState>, std::allocator<CIVCountedPointer<C3DAnimationTransitionState>>>	unknown	undefined	0		0	yes	accepted									
 00711b80	__stable_sort_aux	std	unknown	undefined	0		0	yes	accepted									
 00711c30	list	std::list<T_0x54_00711c30>	unknown	undefined	0		0	yes	accepted									
-00711c50	push_back	CRetailVector<CCountedPointer>	unknown	undefined	0		0	yes	accepted									
+00711c50	push_back	std::vector<class_CIVCountedPointer<class_C3DAnimationTransitionState>,_class_std::allocator<class_CIVCountedPointer<class_C3DAnimationTransitionState>>>	unknown	undefined	0		0	yes	accepted									
 00711cb0	list	std::list	unknown	undefined	0		0	yes	accepted									
 00711cf0	CCompleteAnimation	CAnimateThing::CCompleteAnimation	__thiscall	undefined	1	CAnimSet *	0	yes	accepted									
 00711d50	CDelayedAnimation	CAnimateThing::CDelayedAnimation	unknown	undefined	0		0	yes	accepted									
@@ -23325,7 +23325,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007eab90	OnActionUse	CTCActionUseBase	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\E2_E2_007eab90.cpp
 007eaba0	GetActionUseAnimationGroupName	CTCActionUseBase	__thiscall	CCharString	1	CTCActionUseBase *	1	yes	accepted									
 007eabe0	GetMember_dword0xc_derefbyte0x2c_007eabe0	_global	__thiscall	bool	1	CTCShotDefinitionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CTCShotDefinitionBase_CanBeHitByMeleeStrike_007eabe0.cpp
-007eac00	GetMember_dword0xc_deref0x30_007eac00	_global	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CountReferences_CountReferences_007eac00.cpp
+007eac00	GetTutorialCategory	CTCActionUseBase	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CountReferences_CountReferences_007eac00.cpp
 007eac10	OnCreate	CTCActionUseBase	__thiscall	void	1	CTCActionUseBase *	1	yes	accepted									
 007eac70	OnInitialActivate	CTCActionUseBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007eacb0	IsThisTheft	CTCActionUseBase	__thiscall	bool	1	CTCActionUseBase *	1	yes	accepted									

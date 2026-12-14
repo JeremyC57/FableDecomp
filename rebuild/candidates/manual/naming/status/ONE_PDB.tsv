@@ -2275,6 +2275,8 @@ address	set	witnessed_by_other_row	symbol
 006fce00	fablewin	y	??$for_each@PBVCEvent@NAnimationEvents@@VCFillEvents@2@@std@@YI?AVCFillEvents@NAnimationEvents@@PBVCEvent@2@0V12@@Z
 006fd330	fablewin	n	??_GCManager@NAnimationEvents@@QAEPAXI@Z
 006fe5b0	fablewin	n	??$?RVCThingGameObject@@@?$CFilter_Bind2@VCThingFilter_MinAllowedRadius@@VCThingFilter_OverlappingSphere@@@@QBE_NABVCThingGameObject@@@Z
+00701a30	fablewin	n	?GetType@CReactionFrequencyTraits_PeriodicFrequency@@UBE?AW4EReactionFrequencyType@@XZ
+00701a40	fablewin	n	?GetType@CReactionFrequencyTraits_ControlledCount@@UBE?AW4EReactionFrequencyType@@XZ
 00701ab0	fablewin	n	??0?$CIntelligentPointer@$$CBVCThingAICreature@@@@QAE@XZ
 007029f0	fablewin	n	?GetInterfaceType@CTCQuestCard@@UBE?AW4ETCInterfaceType@@XZ
 00702a20	fablewin	n	?IsComponentSerialisable@CTCQuestCard@@UBE_NXZ
@@ -2288,8 +2290,10 @@ address	set	witnessed_by_other_row	symbol
 0070b3d0	fablewin	n	?AnimsCanBeIgnored@CTCAnimationBase@@UBE_NXZ
 0070b600	fablewin	n	?HasFrameUpdate@CTCAnimationComplex@@UBE_NXZ
 0070bd30	fablewin	n	??0CAnimFromFileInfo@@QAE@XZ
+0070fe20	fablewin	n	?GetType@C3DAnimationStateAlpha@@UBE?AW4EType@C3DAnimationStateBase@@XZ
 007101a0	fablewin	y	??0?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QAE@ABV01@@Z
 00710520	fablewin	n	?GetType@C3DAnimationTransitionState@@UBE?AW4EType@C3DAnimationStateBase@@XZ
+00711c50	fablewin	y	?push_back@?$vector@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@@std@@QAEXABV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@Z
 00711d50	fablewin	n	??0CDelayedAnimation@CAnimateThing@@QAE@XZ
 00711fa0	fablewin	n	??0CActionBase@CTCScriptedControl@@QAE@XZ
 00711fe0	fablewin	y	?OnAdd@CActionBase@CTCScriptedControl@@UAEXXZ
@@ -2904,6 +2908,7 @@ address	set	witnessed_by_other_row	symbol
 0081e240	fablewin	n	?DrawFindLastUnblockedPosition@CIDrawMap@@UBE_NPBVC3DVector@@0PAV2@@Z
 00822df0	fablewin	y	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell3@@@@SIXPAX@Z
 00825d40	fablewin	y	?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatBrush@@VCOldFileFormatBrush@@@@SIXPAX@Z
+008263e0	fablewin	n	?GetPosition@CCachedFile@@UBEJXZ
 008269a0	fablewin	y	?ReadFromFile@?$CBaseSerialise@VCFileFormatBrushHeader@@$00@@QAE_NAAVCAFile@@PAVCASuspendableProcess@@@Z
 00826e50	fablewin	y	??$sort_heap@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@Z
 00827470	fablewin	n	??_GCCachedVolumes@@QAEPAXI@Z
@@ -3013,6 +3018,9 @@ address	set	witnessed_by_other_row	symbol
 008600e0	fablewin	n	?IsUsingAnimationMovement@CCreatureAction_GetOutOfBed@@UBE_NXZ
 008600f0	fablewin	n	?GetAnimDelayTime@CCreatureAction_GetOutOfBed@@UBEJXZ
 00860130	fablewin	n	?SetAsPerformAction@CBrainOutput@@QAEXABVCCreatureActionBase@@@Z
+008601b0	fablewin	n	?IsPreventingNormalMovement@CCreatureAction_GetUpFromSitting@@UBE_NXZ
+008601c0	fablewin	n	?IsPreventingLookTurning@CCreatureAction_GetUpFromSitting@@UBE_NXZ
+008601d0	fablewin	n	?IsMovementUsingPhysics@CCreatureAction_GetUpFromSitting@@UBE_NXZ
 00860240	fablewin	n	??0CCreatureAction_GetOutOfBed@@QAE@ABV0@@Z
 00863e70	fablewin	y	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasPhysicsMesh@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasPhysicsMesh@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 00864160	fablewin	y	?GetType@CEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UBE?AW4EEventType@2@XZ

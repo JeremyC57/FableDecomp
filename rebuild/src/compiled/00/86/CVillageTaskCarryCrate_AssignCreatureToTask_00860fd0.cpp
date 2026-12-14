@@ -9,31 +9,20 @@
 // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
 // +0x8, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
 // One of 27 bodies of this shape.
-class CBaseObject;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00860fd0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?AssignCreatureToTask@CVillageTaskCarryCrate@@UAEXABVCThing@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CVILLAGETASKCARRYCRATE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CThing.h"
+#include "engine/CVillageTaskCarryCrate.h"
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
-    CBaseIntelligentPointer();             // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
-    CBaseObject* GetPItem() const;               // 0x00A01B50
-    void SetPItem(CBaseObject* item);      // 0x00A01B90
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {
-    virtual void v00();
-    CIntelligentPointer() : CBaseIntelligentPointer() { }
-};
-
-class CVillageTaskCarryCrate { public:
-    unsigned char _pad[0x8];
-    CBaseIntelligentPointer m_target;      // +0x8
-    void AssignCreatureToTask(CBaseObject* thing);
-};
-
-void CVillageTaskCarryCrate::AssignCreatureToTask(CBaseObject* thing)
+void CVillageTaskCarryCrate::AssignCreatureToTask(const CThing& creature)
 {
-    CIntelligentPointer pointer;
-    pointer.SetPItem(thing);
-    m_target.SetPItem(pointer.GetPItem());
+    CreatureAssignedToTask = &creature;
 }

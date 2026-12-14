@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CCreatureAction_GetUpFromSitting@@QAE@ABV0@@Z
+EQ	EQ	008601f0	c	pickany	30	30	n	n	??_GCCreatureAction_GetUpFromSitting@@UAEPAXI@Z

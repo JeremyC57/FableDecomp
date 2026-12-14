@@ -66775,7 +66775,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007eac00'
-        Module = '_global'
+        Module = 'CTCActionUseBase'
         Source = '00/7e/CountReferences_CountReferences_007eac00.cpp'
         TestSource = '00/7e/CountReferences_CountReferences_007eac00_test.cpp'
         PassPattern = 'OK_007eac00'
@@ -191802,7 +191802,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00711c50'
-        Module = 'CRetailVector<CCountedPointer>'
+        Module = 'std::vector<class_CIVCountedPointer<class_C3DAnimationTransitionState>,_class_std::allocator<class_CIVCountedPointer<class_C3DAnimationTransitionState>>>'
         Source = '00/71/CRetailVectorCCountedPointer_pushback_00711c50.cpp'
         TestSource = '00/71/CRetailVectorCCountedPointer_pushback_00711c50_test.cpp'
         PassPattern = '00711c50_TEST PASS'
@@ -217111,6 +217111,7 @@ $catalog = @(
         Source = '00/78/CTCSkeletalMorph_GetPSkeletalMorph_00786870.cpp'
         TestSource = '00/78/CTCSkeletalMorph_GetPSkeletalMorph_00786870_test.cpp'
         PassPattern = '00786870_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '00798d90'

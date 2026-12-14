@@ -2009,7 +2009,6 @@ __CIfmod	00bfeb28	006f99b0
 ?UpdateCachedAnims@CAnimateThing@@QAEXXZ	0070e520	0070e6a0
 ??0?$vector@FV?$allocator@F@std@@@std@@QAE@ABV01@@Z	00710700	00710b80
 ??0?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QAE@ABV01@@Z	007101a0	00710b80
-?GrowInsert@?$CRetailVector@UCCountedPointer@@@@QAEXPAUCCountedPointer@@ABU2@ABUSInsertTag@@KK@Z	00711a50	00711c50
 ??_7CActionBase@CTCScriptedControl@@6B@	01265504	00711fa0
 ??_7CActionTalkedTo@@6B@	0126580c	00712df0
 ?CameraSetupHorizontalTolerance@@3MB	012654ec	00713010
@@ -2492,7 +2491,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?FreeTree_CTreeOwner_00824870@CTreeOwner_00824870@@QAEXPAUSNode@@@Z	00824870	00824870
 ?Erase@CRetailTree_erase00824830@@QAEXPAUnode@1@@Z	00824830	00825830
 ?Erase@CRetailTree_erase00824870@@QAEXPAUnode@1@@Z	00824870	00825880
-?copyCtor@CCharString@@QAEPAXPAD@Z	0099b720	00826400
 ??0CScriptedMapCellVector@@QAE@ABU0@@Z	00824dd0	00827040
 ??0CThingIDSet@@QAE@ABU0@@Z	00826000	00827040
 ??0CThingPosMap@@QAE@ABU0@@Z	008267c0	00827040
@@ -42109,3 +42107,4 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@6B@	012ecc98	00e95390
 ??_7?$CSpawnedFunc1@VCV_TempleOfLightScript@NScript@@VCScriptThing@@@@6B@	012f3ecc	00edc720
 ?clear@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXXZ	004e4108	005b6a2d
+?GetNavigationLayerAt@CCachedVolumes@@QBEJABVC3DVector@@@Z	00a5ac60	0081e920
