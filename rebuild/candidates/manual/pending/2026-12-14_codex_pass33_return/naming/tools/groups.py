@@ -1,7 +1,7 @@
 # groups.py <first group number> : closed groups from the mega set (connected components of "row renames address"), ordered by
 # addresses reaching agree_pdb per row; components >= 20 rows stand alone, smaller ones are packed to about 40 rows. -> data/groups.tsv
 import os,sys,collections
-S=os.environ['S']; D=S+'/naming/data/'; M=S+'/naming/mega'; first=int(sys.argv[1])
+S=os.environ['S']; D=S+'/naming/data/'; M=S+'/naming/'+(sys.argv[2] if len(sys.argv)>2 else 'mega'); first=int(sys.argv[1])
 units=dict(l.split('\t') for l in open(M+'/units.tsv').read().splitlines())
 ren=[l.split('\t') for l in open(M+'/RENAMES.tsv').read().splitlines()[1:]]
 par={}

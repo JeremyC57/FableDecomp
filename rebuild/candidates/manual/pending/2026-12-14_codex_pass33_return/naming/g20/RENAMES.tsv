@@ -1,0 +1,24 @@
+row	target	kind	old	new	old_pdb	new_pdb	target_self	table_spellings	verdict
+00c25ca0	00c25ca0	self	?M@C00c25ca0@@QAEXXZ	??1CSampleRef@@QAE@XZ	-	-	??1CSampleRef@@QAE@XZ	??1CSampleRef@@QAE@XZ	NEW_NOT_PDB
+00c262a0	00c262a0	self	??0CSoundFormat_00c262a0@@QAE@XZ	??0CStreamBuffer@@QAE@XZ	-	-	??0CStreamBuffer@@QAE@XZ	??0CStreamBuffer@@QAE@XZ	NEW_NOT_PDB
+00c275e0	00c275e0	self	?SetSourceProperty20@CCodaPlayback@@QAEXM@Z	?SetSourceProperty20@CCodaPlayback@@UAEXM@Z	-	-	?SetSourceProperty20@CCodaPlayback@@UAEXM@Z		NEW_NOT_PDB
+00c27670	00c27670	self	?SetSourcePropertyFC@CCodaPlayback@@QAEXM@Z	?SetSourcePropertyFC@CCodaPlayback@@UAEXM@Z	-	-	?SetSourcePropertyFC@CCodaPlayback@@UAEXM@Z		NEW_NOT_PDB
+00c279a0	00c279a0	self	?Flush@CRenderQueue_00c279a0@@QAEXXZ	?ResetLoopCount@CCodaPlayback@@UAEXXZ	-	-	?ResetLoopCount@CCodaPlayback@@UAEXXZ		NEW_NOT_PDB
+00c279e0	00c279e0	self	?Flush@CQueueOwner_00c279e0@@QAEXXZ	?ResetPlayback@CCodaPlayback@@UAEXXZ	-	-	?ResetPlayback@CCodaPlayback@@UAEXXZ		NEW_NOT_PDB
+00c27a20	00c27a20	self	?CancelPending@CScriptMailboxClient_00c27a20@@QAEXXZ	?Finish@CCodaPlayback@@UAEXXZ	-	-	?Finish@CCodaPlayback@@UAEXXZ		NEW_NOT_PDB
+00c28220	00c28220	self	?MoveResource@PKCHandleBasedMemoryPool@@MAEXPAXJ00K@Z	?MoveResource@PKCHandleBasedMemoryPool@@UAEXPAXJ00K@Z	-	-	?MoveResource@PKCHandleBasedMemoryPool@@UAEXPAXJ00K@Z		NEW_NOT_PDB
+00c29cd0	00c29cd0	self	?Get@T@@QAEHHH@Z	?CanMoveResource@PKCHandleBasedMemoryPool@@UAEHPAXJ@Z	-	-	?CanMoveResource@PKCHandleBasedMemoryPool@@UAEHPAXJ@Z		NEW_NOT_PDB
+00c29ce0	00c29ce0	self	?Hook@T@@QAEXH@Z	?ValidateResource@PKCHandleBasedMemoryPool@@UAEXPAX@Z	-	-	?ValidateResource@PKCHandleBasedMemoryPool@@UAEXPAX@Z		NEW_NOT_PDB
+00c29d30	00c29d30	self	?VisitTwo@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX0@Z	?SetUserGain@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z	-	-	?SetUserGain@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z		NEW_NOT_PDB
+00c29fa0	00c29fa0	self	?GetAddr@T@@QAEPAUSub@@XZ	?GetIndexSlot@CSoundEventGroup@@UAEPAJXZ	-	-	?GetIndexSlot@CSoundEventGroup@@UAEPAJXZ		NEW_NOT_PDB
+00c2a390	00c2a390	self	?Evaluate@CHeightSource@@QAEMABUSPosition2D@@@Z	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z	-	-	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z	?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z	NEW_NOT_PDB
+00c34370	00c34370	self	?Set@CEnginePrimitiveOcclusionManager@@QAEXPBUSOcclusionSetup@@PBUSOcclusionFade@@@Z	?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z	-	-	?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z	?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z	NEW_NOT_PDB
+00c34410	00c34410	self	?GetPitch@CVoiceParams@@QBEMPBUCVoiceContext@@@Z	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	-	-	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z	NEW_NOT_PDB
+00c344d0	00c344d0	self	?SetPitchScale@CVoiceParams@@QAEHM@Z	?SetUserPitch@CQuadHolder@@QAEHM@Z	-	-	?SetUserPitch@CQuadHolder@@QAEHM@Z	?SetFloat38@CUnprovenSoundParams_00c344d0@@QAEJM@Z	NEW_NOT_PDB
+00c34500	00c34500	self	?SetGainScale@CVoiceParams@@QAEHM@Z	?SetUserGain@CQuadHolder@@QAEHM@Z	-	-	?SetUserGain@CQuadHolder@@QAEHM@Z	?SetUserGain@CUnprovenSoundParams_00c344d0@@QAEJM@Z	NEW_NOT_PDB
+00c34580	00c34580	self	?SetUnprovenParameter28@CVoiceParams@@QAEHM@Z	?Set2DPosition@CQuadHolder@@QAEHM@Z	-	-	?Set2DPosition@CQuadHolder@@QAEHM@Z	?Set2DPosition@CUnprovenSoundParams_00c344d0@@QAEJM@Z	NEW_NOT_PDB
+00c345f0	00c345f0	self	?M@C00c345f0@@QAEMXZ	?GetPan@CQuadHolder@@QBEMXZ	-	-	?GetPan@CQuadHolder@@QBEMXZ	?GetPan@CQuadHolder@@QBEMXZ	NEW_NOT_PDB
+00c35370	00c35370	self	?GetPosition@CEnvelope_012b37dc@@UAEXPAXPAUSEnvelopePosition_012b37dc@@@Z	?GetPosition@CVirtualPlayer@@UAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z	-	-	?GetPosition@CVirtualPlayer@@UAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z		NEW_NOT_PDB
+00c35440	00c35440	self	?Clear@T@@QAEXXZ	?Release@CVirtualPlayer@@UAEXXZ	-	-	?Release@CVirtualPlayer@@UAEXXZ		NEW_NOT_PDB
+00c35450	00c35450	self	?ResetPair_00c35450@CClass_00c35450@@QAEXXZ	?Finish@CVirtualPlayer@@UAEXXZ	-	-	?Finish@CVirtualPlayer@@UAEXXZ		NEW_NOT_PDB
+00c35460	00c35460	self	?Release@CEnvelope_012b37dc@@UAEXXZ	?Update@CVirtualPlayer@@UAEXXZ	-	-	?Update@CVirtualPlayer@@UAEXXZ		NEW_NOT_PDB

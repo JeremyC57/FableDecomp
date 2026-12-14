@@ -1,0 +1,24 @@
+address	name	evidence
+00c25ca0	CSampleRef::~CSampleRef	Codex pass 33 naming: ??1CSampleRef@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names
+00c262a0	CStreamBuffer::CStreamBuffer	Codex pass 33 naming: ??0CStreamBuffer@@QAE@XZ (PDB sets: -); object equal to HEAD apart from names
+00c275e0	CCodaPlayback::SetSourceProperty20	Codex pass 33 naming: ?SetSourceProperty20@CCodaPlayback@@UAEXM@Z (PDB sets: -); object equal to HEAD apart from names
+00c27670	CCodaPlayback::SetSourcePropertyFC	Codex pass 33 naming: ?SetSourcePropertyFC@CCodaPlayback@@UAEXM@Z (PDB sets: -); object equal to HEAD apart from names
+00c279a0	CCodaPlayback::ResetLoopCount	Codex pass 33 naming: ?ResetLoopCount@CCodaPlayback@@UAEXXZ (PDB sets: -); object equal to HEAD apart from names
+00c279e0	CCodaPlayback::ResetPlayback	Codex pass 33 naming: ?ResetPlayback@CCodaPlayback@@UAEXXZ (PDB sets: -); object equal to HEAD apart from names
+00c27a20	CCodaPlayback::Finish	Codex pass 33 naming: ?Finish@CCodaPlayback@@UAEXXZ (PDB sets: -); object equal to HEAD apart from names
+00c28220	PKCHandleBasedMemoryPool::MoveResource	Codex pass 33 naming: ?MoveResource@PKCHandleBasedMemoryPool@@UAEXPAXJ00K@Z (PDB sets: -); object equal to HEAD apart from names
+00c29cd0	PKCHandleBasedMemoryPool::CanMoveResource	Codex pass 33 naming: ?CanMoveResource@PKCHandleBasedMemoryPool@@UAEHPAXJ@Z (PDB sets: -); object equal to HEAD apart from names
+00c29ce0	PKCHandleBasedMemoryPool::ValidateResource	Codex pass 33 naming: ?ValidateResource@PKCHandleBasedMemoryPool@@UAEXPAX@Z (PDB sets: -); object equal to HEAD apart from names
+00c29d30	CSoundEventGroup::SetUserGain	Codex pass 33 naming: ?SetUserGain@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z (PDB sets: -); object equal to HEAD apart from names
+00c29fa0	CSoundEventGroup::GetIndexSlot	Codex pass 33 naming: ?GetIndexSlot@CSoundEventGroup@@UAEPAJXZ (PDB sets: -); object equal to HEAD apart from names
+00c2a390	CGridCursorWorld::GetTrackHeight	Codex pass 33 naming: ?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z (PDB sets: -); object equal to HEAD apart from names
+00c34370	CQuadHolder::Set	Codex pass 33 naming: ?Set@CQuadHolder@@QAEXPBUSPKPlaybackRequest@@PBUSVoiceLevels@@@Z (PDB sets: -); object equal to HEAD apart from names
+00c34410	CQuadHolder::GetPitch	Codex pass 33 naming: ?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z (PDB sets: -); object equal to HEAD apart from names
+00c344d0	CQuadHolder::SetUserPitch	Codex pass 33 naming: ?SetUserPitch@CQuadHolder@@QAEHM@Z (PDB sets: -); object equal to HEAD apart from names
+00c34500	CQuadHolder::SetUserGain	Codex pass 33 naming: ?SetUserGain@CQuadHolder@@QAEHM@Z (PDB sets: -); object equal to HEAD apart from names
+00c34580	CQuadHolder::Set2DPosition	Codex pass 33 naming: ?Set2DPosition@CQuadHolder@@QAEHM@Z (PDB sets: -); object equal to HEAD apart from names
+00c345f0	CQuadHolder::GetPan	Codex pass 33 naming: ?GetPan@CQuadHolder@@QBEMXZ (PDB sets: -); object equal to HEAD apart from names
+00c35370	CVirtualPlayer::GetPosition	Codex pass 33 naming: ?GetPosition@CVirtualPlayer@@UAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z (PDB sets: -); object equal to HEAD apart from names
+00c35440	CVirtualPlayer::Release	Codex pass 33 naming: ?Release@CVirtualPlayer@@UAEXXZ (PDB sets: -); object equal to HEAD apart from names
+00c35450	CVirtualPlayer::Finish	Codex pass 33 naming: ?Finish@CVirtualPlayer@@UAEXXZ (PDB sets: -); object equal to HEAD apart from names
+00c35460	CVirtualPlayer::Update	Codex pass 33 naming: ?Update@CVirtualPlayer@@UAEXXZ (PDB sets: -); object equal to HEAD apart from names
