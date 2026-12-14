@@ -1,0 +1,8 @@
+# leaf ??_GCInputTypeMouseMovementEvent@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CInputTypeBase@@UAE@XZ
+EQ	EQ	00447ab0	c	pickany	31	31	n	n	??_GCInputTypeBase@@UAEPAXI@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CInputTypeBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CInputTypeMouseMovementEvent@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	static	15	-	n	n	?CopyEvent@?A0x1dad4fc2@@YAXPAXABVCInputTypeMouseMovementEvent@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	_$E1

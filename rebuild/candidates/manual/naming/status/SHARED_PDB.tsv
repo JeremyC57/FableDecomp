@@ -119,15 +119,7 @@ symbol	target
 ??_GCIVCountedPointeeBase@@UAEPAXI@Z	00bc99c0
 ??_GCIVCountedPointeeBase@@UAEPAXI@Z	00bce340
 ??_GCInputTypeBase@@UAEPAXI@Z	004455d0
-??_GCInputTypeBase@@UAEPAXI@Z	00447a20
 ??_GCInputTypeBase@@UAEPAXI@Z	00447ab0
-??_GCInputTypeBase@@UAEPAXI@Z	00447ad0
-??_GCInputTypeBase@@UAEPAXI@Z	00447af0
-??_GCInputTypeBase@@UAEPAXI@Z	00447b10
-??_GCInputTypeBase@@UAEPAXI@Z	00447b30
-??_GCInputTypeBase@@UAEPAXI@Z	00447b50
-??_GCInputTypeBase@@UAEPAXI@Z	00447b70
-??_GCInputTypeBase@@UAEPAXI@Z	00447b90
 ??_GCMovableResource@@UAEPAXI@Z	009d5110
 ??_GCMovableResource@@UAEPAXI@Z	00bdf720
 ??_GCMovableResource@@UAEPAXI@Z	00be8d90

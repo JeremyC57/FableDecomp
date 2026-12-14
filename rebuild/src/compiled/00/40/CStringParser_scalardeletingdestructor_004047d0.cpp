@@ -14,39 +14,29 @@
 //
 // Matching: `flags` is the stack argument after the unused edx register; `flags & 1` is a `test ...,1`;
 // `operator delete` is the plain global one.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-struct CInner { void* v; };
-class CStringParserCommentBoundaries;
-// NF245 (2026-11-22, the 0x004046B0 family; nf243 ruling 2 (a)): the row-local std::allocator / std::list stand-ins replaced by the
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   NF245 (2026-11-22, the 0x004046B0 family; nf243 ruling 2 (a)): the row-local std::allocator / std::list stand-ins replaced by the
 //   shared STLport list (declaration-only _List_base ctor / dtor): the comment list's destructor call
 //   binds ??1?$_List_base@VCStringParserCommentBoundaries@@..@std@@QAE@XZ (0x004046B0; list's own ~list is the 5-byte jmp 0x00404710).
-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
-#include "stlport/fable_containers.h"
-class CCharString { public:
-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
-};
-extern void __cdecl operator_delete_stub(void* p);
-void operator delete(void* p);
-
-class CStringParser { public:
-    void* vftable;
-    CInner inner4;                  // parent tree node
-    void* f8;
-    CInner innerC;                  // owned sub-object (destroyed here)
-    unsigned char _pad_0x10[0xa8];  // further owned sub-objects at +0x10 / +0x14, edge strips
-    void* tex;                      // the patch texture (released by the class destructor)
-};
-
-void* __fastcall CStringParser_scalar_deleting_destructor(CStringParser* parser, int edx_dummy, unsigned int flags)
-{
-    // Owned sub-objects in reverse order, then the rest of the patch.
-    typedef std::list<CStringParserCommentBoundaries> CommentList;
-    ((CommentList*)((char*)parser + 0x14))->CommentList::~CommentList();
-    ((CCharString*)((char*)parser + 0x10))->~CCharString();
-    ((CCharString*)((char*)parser + 0xc))->~CCharString();
-    ((CBaseClass*)(parser))->CBaseClass::~CBaseClass();
-    // Bit 0: the caller used `delete`, so give the storage back too.
-    if (flags & 1)
-        operator delete(parser);
-    return parser;
+//   Owned sub-objects in reverse order, then the rest of the patch.
+//   Bit 0: the caller used `delete`, so give the storage back too.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/004047d0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ??_GCStringParser@@UAEPAXI@Z
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
+#define FABLE_RETAIL_CSTRINGPARSER_INLINE_DEFAULTCTOR
+#include <new>
+#include "engine/CStringParser.h"
+namespace {
+template<class T> void construct(void* storage) { new(storage) T(); }
+template void construct<CStringParser>(void*);
+template<class T> void destroy(T* p){p->T::~T();}template void destroy<CStringParser>(CStringParser*);
 }

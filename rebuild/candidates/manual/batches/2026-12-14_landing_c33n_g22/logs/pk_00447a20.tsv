@@ -1,0 +1,9 @@
+# leaf ??_GCInputTypeKeyboardKeyEvent@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CInputTypeBase@@UAE@XZ
+EQ	EQ	00447ab0	c	pickany	31	31	n	n	??_GCInputTypeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CInputTypeBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CInputTypeKeyboardKeyEvent@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	static	37	-	n	n	?CopyEvent@?A0xc8a78980@@YAXPAXABVCInputTypeKeyboardKeyEvent@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	_$E1

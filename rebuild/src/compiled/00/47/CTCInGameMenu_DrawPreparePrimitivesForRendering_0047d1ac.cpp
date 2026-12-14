@@ -1,5 +1,4 @@
 // CTCInGameMenu::DrawPreparePrimitivesForRendering(const CDrawPrepareContext&) -- while the menu is open, ticks every UI component by the real time since the last render and lets it prepare its primitives
-// Leaf: DrawPreparePrimitivesForRendering
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0047D1AC, 112 bytes; frame-pointer size TU
 // (`#pragma optimize("y", off)` + `optimize("s", on)`), `ret 4`.
 // Callees: GFGetTime() @ 0x009E1BC0 (__fastcall, double; twice), NUISystem::CComponent vtable slots 1 (+0x04,
@@ -9,52 +8,48 @@
 // `for (unsigned i = 0; i < Components.size(); ++i)` re-reads the begin pointer for each call (`*(begin() + i)`).
 // Layout: retail CTCInGameMenu with 12-byte vectors: InGameMenuOpen +0x0C, Components +0x58, LastRenderTime +0xA0
 // (PDB +0x0C/+0x68/+0xC0).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0047d1ac (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?DrawPreparePrimitivesForRendering@CTCInGameMenu@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCINGAMEMENU
+#define FABLE_RETAIL_CTCINGAMEMENU_SAVELOAD
+#define FABLE_RETAIL_CTCINGAMEMENU_VIDEODIALOGS
+#define FABLE_RETAIL_CTCINGAMEMENU_SAVEGAME
+#define FABLE_RETAIL_CTCINGAMEMENU_OPENMENU
+#define FABLE_RETAIL_CTCINGAMEMENU_VSLOTS
+#define FABLE_RETAIL_MENU_CLEANUP_PASS33
+#define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CWIDESTRING
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCInGameMenu.h"
+#include "engine/NUISystem_CManager.h"
+#include "engine/NUISystem_CList.h"
+#include "engine/CEnginePrimitivePrepareInfo.h"
+#include "engine/GFGetTime.h"
+
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-
-double __fastcall GFGetTime();                       // 0x009E1BC0
-
-struct CComponent {
-    virtual void v00();
-    virtual void Update(float seconds);              // slot 1 (+0x04)
-    virtual void DrawPreparePrimitives(void* target, long a, long b, long c, long d);   // slot 2 (+0x08)
-};
-
-struct CDrawPrepareContext {
-    unsigned char _pad_0x00[0x34];
-    void*         Target;                            // +0x34
-};
-
-template <class T> struct CRetailVector {            // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    T* begin() const { return _M_start; }
-    unsigned long size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned long n) const { return *(begin() + n); }
-};
-
-class CTCInGameMenu { public:
-    void*         __vftable;                         // +0x00
-    void*         ParentThing;                       // +0x04 CTCBase
-    unsigned char _pad_0x08[0x4];
-    bool          InGameMenuOpen;                    // +0x0C
-    unsigned char _pad_0x0d[0x4B];
-    CRetailVector<CComponent*> Components;           // +0x58
-    unsigned char _pad_0x64[0x3C];
-    double        LastRenderTime;                    // +0xA0
-
-    void DrawPreparePrimitivesForRendering(const CDrawPrepareContext& context);
-};
-
-void CTCInGameMenu::DrawPreparePrimitivesForRendering(const CDrawPrepareContext& context)
+void CTCInGameMenu::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
 {
     if (InGameMenuOpen) {
         float seconds = (float)(GFGetTime() - LastRenderTime);
         LastRenderTime = GFGetTime();
         for (unsigned long i = 0; i < Components.size(); ++i) {
             Components[i]->Update(seconds);
-            Components[i]->DrawPreparePrimitives(context.Target, 0, 0, 0, 0);
+            Components[i]->Draw(*info.Engine, 0, 0, 0, 0);
         }
     }
 }

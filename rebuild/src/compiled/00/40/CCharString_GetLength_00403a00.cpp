@@ -7,10 +7,17 @@
 //
 // Matching: the null test is written as an early return so the zero path is the fall-through.
 // Representation block: character storage and the cached length.
-struct StringRep { char* data; long len; };
-class CCharString { public: StringRep* rep; };     // null rep == empty string
-long __fastcall CCharString_GetLength(const CCharString* self) {
-    StringRep* r = self->rep;
-    if (r == 0) return 0;
-    return r->len;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00403a00 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetLength@CCharString@@QBEJXZ
+// Flags: /O2 /Oy /W3
+// FableWin stream 548, S_FRAMEPROC 0x28020. The inline member is in the shared header.
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+
+// Fidelity: scaffolding, not retail. Materialize this inline member alone.
+namespace {
+    typedef long (CCharString::*Accessor)() const;
+    Accessor GetAccessor() { return &CCharString::GetLength; }
 }

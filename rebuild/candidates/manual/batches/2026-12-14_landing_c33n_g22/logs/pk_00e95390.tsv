@@ -1,0 +1,3 @@
+# leaf ??0?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCV_HauntedHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CEntityScriptBindingBase@@QAE@XZ
+EQ	EQ	00e953d0	c	pickany	4	4	n	n	?GetEntityScriptName@?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@UBEABVCCharString@@XZ

@@ -1,0 +1,2 @@
+004047d0	004046b0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+00edc720	00cdd4c0	??1CSpawnedFuncBase@@UAE@XZ

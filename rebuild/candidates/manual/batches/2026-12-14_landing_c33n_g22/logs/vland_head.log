@@ -1,0 +1,78 @@
+addr       parity           behav  name
+00403a00   LEAF_MISMATCH(?CCharString_GetLength@@YIJPBVCCharString@@@Z) PASS   GetLength
+004047d0   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004047d0.obj; graded the largest function
+004047d0   LEAF_MISMATCH(?CStringParser_scalar_deleting_destructor@@YIPAXPAVCStringPa) PASS   `scalar_deleting_destructor'
+  WARN leaf 'operator new' matches no symbol in 00405c10.obj; graded the largest function
+00405c10   LEAF_MISMATCH(?CFourierAnalysis_00405c10@@YAPAXPAX0@Z) PASS   operator new
+004075b0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+004075b0   LEAF_MISMATCH(?CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonEx) PASS   CaptureBackBufferForUIBackgroundIfNonExistant
+00447a20   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00447a20.obj; graded the largest function
+00447a20   LEAF_MISMATCH(??_GCInputTypeBase@@UAEPAXI@Z) PASS   `scalar deleting destructor'
+00447a70   WARN SHARED_HEADER_AVAILABLE CInputTypeMouseButtonEvent (engine/CInputTypeMouseButtonEvent.h)
+00447a70   LEAF_MISMATCH(?GetType@CInputTypeMouseButtonEvent@@QAEHXZ) PASS   GetType
+00447a80   WARN SHARED_HEADER_AVAILABLE CInputTypeMouseButtonEvent (engine/CInputTypeMouseButtonEvent.h)
+00447a80   LEAF_MISMATCH(?IsInputTypeWithButton@CInputTypeMouseButtonEvent@@QAE_NH@Z) PASS   IsInputTypeWithButton
+00447a90   WARN SHARED_HEADER_AVAILABLE CInputTypeMouseButtonEvent (engine/CInputTypeMouseButtonEvent.h)
+00447a90   LEAF_MISMATCH(?IsInputTypeWithMouseButton@CInputTypeMouseButtonEvent@@UAE_) PASS   IsInputTypeWithMouseButton
+00447ad0   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00447ad0.obj; graded the largest function
+00447ad0   LEAF_MISMATCH(??_GCInputTypeBase@@UAEPAXI@Z) PASS   `scalar deleting destructor'
+00447af0   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00447af0.obj; graded the largest function
+00447af0   LEAF_MISMATCH(??_GCInputTypeBase@@UAEPAXI@Z) PASS   `scalar deleting destructor'
+00447b10   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00447b10.obj; graded the largest function
+00447b10   LEAF_MISMATCH(??_GCInputTypeBase@@UAEPAXI@Z) PASS   `scalar deleting destructor'
+00447b30   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00447b30.obj; graded the largest function
+00447b30   LEAF_MISMATCH(??_GCInputTypeBase@@UAEPAXI@Z) PASS   `scalar deleting destructor'
+00447b50   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00447b50.obj; graded the largest function
+00447b50   LEAF_MISMATCH(??_GCInputTypeBase@@UAEPAXI@Z) PASS   `scalar deleting destructor'
+00447b70   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00447b70.obj; graded the largest function
+00447b70   LEAF_MISMATCH(??_GCInputTypeBase@@UAEPAXI@Z) PASS   `scalar deleting destructor'
+00447b90   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 00447b90.obj; graded the largest function
+00447b90   LEAF_MISMATCH(??_GCInputTypeBase@@UAEPAXI@Z) PASS   `scalar deleting destructor'
+0047d1ac   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0047d1ac   LEAF_MISMATCH(?DrawPreparePrimitivesForRendering@CTCInGameMenu@@QAEXABUCDr) PASS   DrawPreparePrimitivesForRendering
+004bc180   RELOCATION_MATCH PASS   GetFadeDistance
+004bf9e0   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+004bf9e0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+004bf9e0   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004bf9e0   RELOCATION_MATCH PASS   SetAsChanged
+0065572d   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+0065572d   WARN RELOC_NAME: ?destroy@Pair@@QAEXUAlloc@@@Z -> 004a9760 labelled 'CIntelligentPointer<CThing>::operator='
+0065572d   RELOCATION_MATCH PASS   ForEachElem0x8_operator__0065572d
+  WARN leaf '??0?$CCountedPointer@' matches no symbol in 0065e33b.obj; graded the largest function
+0065e33b   LEAF_MISMATCH(??0CCountedPointer_0065d2df@@QAE@PAX@Z) PASS   CCountedPointer
+0070d900   LEAF_MISMATCH(?AddChild@CSpellContainerList@@QAEXPAUCComponentPtr@@@Z) PASS   AddChild
+00996230   WARN SHARED_HEADER_AVAILABLE CACompressor (engine/CACompressor.h)
+00996230   WARN SHARED_HEADER_AVAILABLE CCompressorZlib (engine/CCompressorZlib.h)
+00996230   LEAF_MISMATCH(?ReadZlibCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z) PASS   ReadZlibCompressed
+00bf3380   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bf3380   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00bf3380   WARN SHARED_HEADER_AVAILABLE CEngineVertexBufferPool (engine/CEngineVertexBufferPool.h)
+00bf3380   LEAF_MISMATCH(?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAUCEngineDynami) PASS   BuildNewBuffer
+00df99f0   WARN SHARED_HEADER_AVAILABLE CActiveEntityScriptBase (engine/CActiveEntityScriptBase.h)
+00df99f0   WARN SHARED_HEADER_AVAILABLE CQ_TraderConflictEvilScript (engine/CQ_TraderConflictEvilScript.h)
+00df99f0   WARN SHARED_HEADER_AVAILABLE CActiveEntityScript (engine/CActiveEntityScript.h)
+00df99f0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBinding (engine/CEntityScriptBinding.h)
+00df99f0   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00e95390   WARN SHARED_HEADER_AVAILABLE CEntityScriptBindingBase (engine/CEntityScriptBindingBase.h)
+00e95390   WARN SHARED_HEADER_AVAILABLE CEntityScriptBinding (engine/CEntityScriptBinding.h)
+00e95390   LEAF_MISMATCH(??0?$CEntityScriptBinding@UCQ_EndGameFocalSitesScript@NScrip) PASS   CEntityScriptBinding
+00edc720   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edc720   WARN RELOC_NAME: ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+00edc720   WARN RELOC_NAME: ??1CScriptThingRuntime@@UAE@XZ -> 004aa840 labelled 'CScriptThing::~CScriptThing'
+00edc720   RELOCATION_MATCH PASS   Init
+
+WINS: 5
+  004bc180 RELOCATION_MATCH CTCGraphicAppearance::?CTCGraphicAppearance_GetFadeDistance@@YIMPAUCTCGraphicAppearance@@@Z
+  004bf9e0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z
+  0065572d RELOCATION_MATCH _global::?Destroy_range_std_allocator_std_pair_unsigned_long_CAnimationEntry_____@@YIXPAUPair@@0UAlloc@@@Z
+  00df99f0 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_TraderConflictEvilScript>::?CreateActiveEntityScript@CEntityScriptBinding@EntityScriptBinding_00df99f0@@QAE?AV?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00df99f0@@@@PAVCScriptThing@@II@Z
+  00edc720 RELOCATION_MATCH NScript::CV_TempleOfLightScript::CTOL_AcolyteGood::?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXXZ

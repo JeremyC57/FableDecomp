@@ -279,6 +279,8 @@ address	set	witnessed_by_other_row	symbol
 004479f0	fablewin	n	?GetType@CInputTypeKeyboardKeyEvent@@UBE?AW4EInputType@NControlSystem@@XZ
 00447a00	fablewin	n	?IsInputTypeWithButton@CInputTypeKeyboardKeyEvent@@UBE_NW4EXboxControllerButton@@@Z
 00447a10	fablewin	n	?IsInputTypeWithMouseButton@CInputTypeKeyboardKeyEvent@@UBE_NW4EMouseButtonControl@@@Z
+00447a70	fablewin	n	?GetType@CInputTypeMouseButtonEvent@@UBE?AW4EInputType@NControlSystem@@XZ
+00447a90	fablewin	n	?IsInputTypeWithMouseButton@CInputTypeMouseButtonEvent@@UBE_NW4EMouseButtonControl@@@Z
 00447bb0	fablewin	n	??0CSavedInputEvent@@QAE@XZ
 00447d90	fablewin	n	?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z
 004481d0	fablewin	n	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCControlsDef@@@@@Z
@@ -587,6 +589,7 @@ address	set	witnessed_by_other_row	symbol
 004a8d80	fablewin	y	??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z
 004a8f50	fablewin	y	??4CTestQuest@@QAEAAV0@ABV0@@Z
 004a9730	fablewin	y	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+004a9760	fablewin	y	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
 004a9a10	fablewin	y	?Reset@?$CCountedPointer@VCQuestManager@@@@QAEXPAVCQuestManager@@@Z
 004a9a80	fablewin	y	?Reset@?$CCountedPointer@VCSkeletalMorphResourceManager@@@@QAEXPAVCSkeletalMorphResourceManager@@@Z
 004aa320	fablewin	y	?TransferIn@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
@@ -1844,6 +1847,7 @@ address	set	witnessed_by_other_row	symbol
 00654d58	fablewin	y	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
 00654e67	fablewin	y	??$fill@PAVC2DCoordI@@V1@@std@@YIXPAVC2DCoordI@@0ABV1@@Z
 0065533c	fablewin	y	??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+0065572d	fablewin	y	??$fill@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0ABV1@@Z
 006567c3	fablewin	n	?GetType@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UBE?AW4EElementType@23@XZ
 006567c7	fablewin	n	?GetType@CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@UBE?AW4EElementType@23@XZ
 00656873	fablewin	n	??_GCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
@@ -1862,6 +1866,7 @@ address	set	witnessed_by_other_row	symbol
 00658301	fablewin	n	??0CVillageTaskBase@@QAE@XZ
 0065d258	fablewin	y	?DeleteData@?$CCountedPointer@VCVillageTaskPatrol@@@@SIXPAX@Z
 0065d2b1	fablewin	y	?DeleteData@?$CCountedPointer@VCVillageTaskSecuritySweep@@@@SIXPAX@Z
+0065d2df	fablewin	y	?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z
 0065d507	fablewin	y	??1?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@XZ
 0065d533	fablewin	y	??1?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@XZ
 0065d574	fablewin	y	?ReleaseData@?$CCountedPointer@VCVillageTaskTorch@@@@QAEXXZ
@@ -1876,6 +1881,7 @@ address	set	witnessed_by_other_row	symbol
 0065db5c	fablewin	y	??$?0VCVillageTaskPickCrops@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskPickCrops@@@@@Z
 0065db75	fablewin	y	??$?0VCVillageTaskSecuritySweep@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z
 0065db8e	fablewin	y	??$?0VCVillageTaskCarryCrate@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z
+0065e33b	fablewin	y	??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@PAVCVillageTaskCarryCrate@@@Z
 0065ed3a	fablewin	n	?GetTaskType@CVillageTaskTorch@@UBE?AW4EVillageTaskType@@XZ
 0065ed59	fablewin	n	??1CVillageTaskTorch@@UAE@XZ
 0065edec	fablewin	n	?GetTaskType@CVillageTaskHorn@@UBE?AW4EVillageTaskType@@XZ
@@ -6243,6 +6249,7 @@ address	set	witnessed_by_other_row	symbol
 00e93d50	fablewin	n	??0CV_HauntedHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00e93e30	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCV_HauntedHouseScript@NScript@@@@UAEXXZ
 00e95380	fablewin	n	?Return@TRetVoid@@QAEXXZ
+00e95390	fablewin	n	??0?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCV_HauntedHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
 00e953d0	fablewin	n	?GetEntityScriptName@?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@UBEABVCCharString@@XZ
 00e95f10	fablewin	n	??0?$CSpawnedFunc@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_HauntedHouseScript@NScript@@P823@AEXXZ@Z
 00e96090	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCV_HauntedHouseScript@NScript@@@@UAEXXZ
@@ -9331,6 +9338,7 @@ address	set	witnessed_by_other_row	symbol
 012de6a4	egod	y	??_7CQ_TraderConflictEvilScript@NScript@@6B@
 012de70c	egod	y	??_7?$CSpawnedFunc@VCQ_TraderConflictEvilScript@NScript@@@@6B@
 012de878	egod	y	??_7?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@6B@
+012deaac	egod	y	??_7?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@6B@
 012deac8	egod	y	??_7CQ_TraderConflictGoodScript@NScript@@6B@
 012deb2c	egod	y	??_7?$CSpawnedFunc@VCQ_TraderConflictGoodScript@NScript@@@@6B@
 012dec50	egod	y	??_7?$CEntityScriptBinding@VCQ_TraderConflictGoodScript@NScript@@@@6B@
@@ -9489,6 +9497,7 @@ address	set	witnessed_by_other_row	symbol
 012ecb04	egod	y	??_7?$CActiveEntityScript@VCV_HiddenBootyScript@NScript@@@@6B@
 012ecb94	egod	y	??_7CV_HauntedHouseScript@NScript@@6B@
 012ecba8	egod	y	??_7?$CSpawnedFunc@VCV_HauntedHouseScript@NScript@@@@6B@
+012ecc98	egod	y	??_7?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@6B@
 012ecd58	egod	y	??_7?$CActiveEntityScript@VCV_HauntedHouseScript@NScript@@@@6B@
 012ece7c	egod	y	??_7CV_HeroDollsScript@NScript@@6B@
 012ece90	egod	y	??_7?$CSpawnedFunc@VCV_HeroDollsScript@NScript@@@@6B@
@@ -9579,6 +9588,7 @@ address	set	witnessed_by_other_row	symbol
 012f3c68	egod	y	??_7CV_TempleOfLightScript@NScript@@6B@
 012f3c7c	egod	y	??_7?$CSpawnedFunc@VCV_TempleOfLightScript@NScript@@@@6B@
 012f3e4c	egod	y	??_7?$CEntityScriptBinding@VCV_TempleOfLightScript@NScript@@@@6B@
+012f3ecc	egod	y	??_7?$CSpawnedFunc1@VCV_TempleOfLightScript@NScript@@VCScriptThing@@@@6B@
 012f3f00	egod	y	??_7?$CActiveEntityScript@VCV_TempleOfLightScript@NScript@@@@6B@
 012f407c	egod	y	??_7CV_TravellingHeroesScript@NScript@@6B@
 012f4090	egod	y	??_7?$CSpawnedFunc@VCV_TravellingHeroesScript@NScript@@@@6B@

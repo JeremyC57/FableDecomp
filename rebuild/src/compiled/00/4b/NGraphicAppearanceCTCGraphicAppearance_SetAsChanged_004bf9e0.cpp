@@ -1,5 +1,4 @@
 // NGraphicAppearance::CTCGraphicAppearance::SetAsChanged(unsigned char reasons) -- re-queue the owner for rendering; a reason-8 change drops the existing primitives once (when none was pending), then the reasons are OR-ed in
-// Leaf: ?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 31 (family c703): ClearAllPrimitives 0x004BF9A0 is protected (?ClearAllPrimitives@CTCGraphicAppearance@NGraphicAppearance@@IAEXXZ,
 //   Ego_r.pdb / FableWin.pdb); was bound as the public QAE spelling
@@ -14,109 +13,31 @@
 // (SelfIlluminating 0, ForceResendEveryRenderFrame 1, ResendPrimsEveryRenderFrame 2, DisableOcclusionTesting 3, DrawAfterWater 4,
 // CachedStaticFocalPos 5, RenderedLastFrame 6, PrimitivesDrawn 7), Alpha +0x5a, ByPassColorFilter +0x5b.
 // No engine header exists for CTCGraphicAppearance: local model.
-#include "engine/C3DVector.h"
-
-class CTCAnimationBase;
-
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/007d3f80/respell/004bf9e0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_STATIC_FOCAL
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FLARE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_LIGHTINGCHANNEL
+#define FABLE_RETAIL_CTCVOLUMECONTAINMENTTRACKER_UPDATE
+#define FABLE_RETAIL_GRAPHIC_APPEARANCE_DIRTY_PASS33
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_ORIGINAL_CURSOR_HELPERS
 #include "engine/CThing.h"
-
-namespace NGraphicAppearance {
-
-class CAGraphicAppearanceComponent;
-
-struct CEnginePersistentPrimitiveBase {                 // CIVCountedPointer<CEnginePersistentPrimitiveBase> target
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual bool WasRenderedLastFrame();                // slot 4 (+0x10)
-};
-
-struct CEnginePrimitiveHandle {                         // 8 bytes (Ego_r.pdb): a leading word, then the counted data pointer
-    long                            m_header;           // +0x00
-    CEnginePersistentPrimitiveBase* Data;               // +0x04 CIVCountedPointer<CEnginePersistentPrimitiveBase>
-};
-
-class CPrimitive { public:                                     // 16 bytes (Ego_r.pdb)
-    long                            Type;               // +0x00 EPrimitiveType
-    CEnginePrimitiveHandle          PrimitiveHandle;    // +0x04
-    long                            BankIndex;          // +0x0c
-    ~CPrimitive();                                      // 0x004C4160 (manifest "CObject::~CObject")
-};
-
-}
-
-struct CPrimitiveListNode {
-    CPrimitiveListNode*            m_next;              // +0x00
-    CPrimitiveListNode*            m_prev;              // +0x04
-    NGraphicAppearance::CPrimitive m_value;             // +0x08
-};
-
-struct CPrimitiveList {                                 // STLport list<CPrimitive>: the header-node pointer
-    CPrimitiveListNode* m_head;
-    bool empty() const { return m_head->m_next == m_head; }
-};
-
-struct CComponentListNode {
-    CComponentListNode*                              m_next;    // +0x00
-    CComponentListNode*                              m_prev;    // +0x04
-    NGraphicAppearance::CAGraphicAppearanceComponent* m_value;  // +0x08
-};
-
-struct CComponentList {                                 // STLport list<CAGraphicAppearanceComponent*>: the header-node pointer
-    CComponentListNode* m_head;
-};
-
-#pragma pack(push, 2)
-class CEngineGraphic { public:                                 // 14 bytes (PDB size 14)
-    unsigned long BankIndex;                            // +0x00
-    float         AnimStep;                             // +0x04
-    float         RenderSizeX;                          // +0x08
-    bool          AdditiveAlpha;                        // +0x0c
-    unsigned char Type;                                 // +0x0d
-};
-#pragma pack(pop)
-
-namespace NGraphicAppearance {
-
-class CTCGraphicAppearance { public:
-    void*          __vftable;                           // +0x00 (CTCBase)
-    CThing*        ParentThing;                         // +0x04
-    bool           ToBeRemoved;                         // +0x08
-    bool           IsInGlobalUpdateTCs;                 // +0x09
-    unsigned char  MeshEffects[0x0c];                   // +0x0c map<void*, CMeshEffectPriorityEntry> (STLport)
-    unsigned char  TintColours[0x0c];                   // +0x18 map<void*, CRGBColour> (STLport)
-    CTCAnimationBase* PTCAnimation;                     // +0x24
-    C3DVector      CachedStaticFocalPosOffset;          // +0x28
-    float          Scale;                               // +0x34
-    CPrimitiveList Primitives;                          // +0x38 list<CPrimitive> (header-node pointer)
-    CComponentList Components;                          // +0x3c list<CAGraphicAppearanceComponent*> (header-node pointer)
-    unsigned long  LightingChannel;                     // +0x40 CEnginePrimitiveThemeChannelDesc
-    CEngineGraphic MainGraphic;                         // +0x44
-    unsigned short ActivePersistenceFlags;              // +0x52
-    long           FrameUpdatedWasRenderedFlag;         // +0x54
-    unsigned char  UpdatePrimitiveReasons;              // +0x58
-    unsigned char  SelfIlluminating : 1;                // +0x59 bit 0
-    unsigned char  ForceResendEveryRenderFrame : 1;     //        bit 1
-    unsigned char  ResendPrimsEveryRenderFrame : 1;     //        bit 2
-    unsigned char  DisableOcclusionTesting : 1;         //        bit 3
-    unsigned char  DrawAfterWater : 1;                  //        bit 4
-    unsigned char  CachedStaticFocalPos : 1;            //        bit 5
-    unsigned char  RenderedLastFrame : 1;               //        bit 6
-    unsigned char  PrimitivesDrawn : 1;                 //        bit 7
-    unsigned char  Alpha;                               // +0x5a
-    signed char    ByPassColorFilter;                   // +0x5b
-protected:
-    void ClearAllPrimitives();                          // 0x004BF9A0 (protected: ?ClearAllPrimitives@CTCGraphicAppearance@NGraphicAppearance@@IAEXXZ)
-public:
-    void SetAsChanged(unsigned char reasons);
-};
-
-void CTCGraphicAppearance::SetAsChanged(unsigned char reasons)
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+void NGraphicAppearance::CTCGraphicAppearance::SetAsChanged(unsigned long reasons)
 {
-    ParentThing->AddToRenderList();
+    
+    GetParentThing().AddToRenderList();
     if ((reasons & 8) && !(UpdatePrimitiveReasons & 8) && !Primitives.empty())
         ClearAllPrimitives();
     UpdatePrimitiveReasons |= reasons;
-}
-
 }

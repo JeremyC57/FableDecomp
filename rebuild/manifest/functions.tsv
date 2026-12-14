@@ -120,7 +120,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00405a60	Transfer<unsigned char>	CPersistContext	__thiscall	void	4	CPersistContext *,char *,char *,char *	1	yes	accepted									
 00405ba0	__copy_trivial	std	__fastcall	void *	3	void *,void *,void *	1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\40\0x00405BA0_global_Std_Move_Backward.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\Global_StdMoveBackward_00405ba0.cpp
 00405bc0	CopyTrivialBackward	_global	__fastcall	void	3	CThing * *,CThing * *,CThingCompare_BestForTargeting2	1	yes	accepted									
-00405c10	operator new	_global	__thiscall	undefined	1	CFourierAnalysis *	0	yes	accepted									
+00405c10	new	_global	__thiscall	undefined	1	CFourierAnalysis *	0	yes	accepted									
 00405d30	IsOpen	CMemoryFile	__thiscall	bool	1	CMemoryFile *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CMemoryFile_IsOpen_00405d30.cpp
 00405d60	TransferBinaryOut	CActionInputControl	__fastcall	void	2	CVertexCompressionParams *,CDataOutputStream *	1	yes	accepted									
 00405db0	IsSameButton	CActionInputControl	unknown	undefined	0		0			discovered	gapscan							
@@ -1839,19 +1839,19 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004479f0	GetType	CInputTypeKeyboardKeyEvent	__thiscall	NControlSystem::EInputType	1	CInputTypeKeyboardKeyEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CInputTypeKeyboardKeyEvent_GetType_004479f0.cpp
 00447a00	IsInputTypeWithButton	CInputTypeKeyboardKeyEvent	__thiscall	bool	2	CInputTypeKeyboardKeyEvent *,EXboxControllerButton	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CInputTypeKeyboardKeyEvent_IsInputTypeWithButton_00447a00.cpp
 00447a10	IsInputTypeWithMouseButton	CInputTypeKeyboardKeyEvent	__thiscall	bool	2	CInputTypeKeyboardKeyEvent *,EMouseButtonControl	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CInputTypeKeyboardKeyEvent_IsInputTypeWithMouseButton_00447a10.cpp
-00447a20	`scalar deleting destructor'	CInputTypeKeyboardKeyEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00447a20	`scalar_deleting_destructor'	CInputTypeKeyboardKeyEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447a40	OnEngineSurveyLMBHeld	CEditControlCentre	__thiscall	void	2	CEditControlCentre *,C3DVector *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CEditControlCentre_OnEngineSurveyLMBHeld_00447a40.cpp
 00447a70	GetType	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447a80	IsInputTypeWithButton	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447a90	IsInputTypeWithMouseButton	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447ab0	`scalar deleting destructor'	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00447ad0	`scalar deleting destructor'	CInputTypeXboxPadButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00447af0	`scalar deleting destructor'	CInputTypeXboxPadLeftStickEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00447b10	`scalar deleting destructor'	CInputTypeXboxPadRightStickEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00447b30	`scalar deleting destructor'	CInputTypeMouseMovementEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00447b50	`scalar deleting destructor'	CInputTypeMouseWheelMovementEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00447b70	`scalar deleting destructor'	CInputTypeMouseWheelMovementUpEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00447b90	`scalar deleting destructor'	CInputTypeMouseWheelMovementDownEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00447ad0	`scalar_deleting_destructor'	CInputTypeXboxPadButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00447af0	`scalar_deleting_destructor'	CInputTypeXboxPadLeftStickEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00447b10	`scalar_deleting_destructor'	CInputTypeXboxPadRightStickEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00447b30	`scalar_deleting_destructor'	CInputTypeMouseMovementEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00447b50	`scalar_deleting_destructor'	CInputTypeMouseWheelMovementEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00447b70	`scalar_deleting_destructor'	CInputTypeMouseWheelMovementUpEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00447b90	`scalar_deleting_destructor'	CInputTypeMouseWheelMovementDownEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447bb0	CSavedInputEvent	CSavedInputEvent	__thiscall	undefined	1	CRegister *	0	yes	accepted									
 00447c80	LowerBound	CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>	__thiscall	_Vector_const_iterator<std::_Vector_val<std::pair<long,CIntelligentPointer<CThing>_>,std::allocator<std::pair<long,CIntelligentPointer<CThing>_>_>_>_>	2	CVectorMap<long,CIntelligentPointer<CThing>,CKeyPairCompareLess<long,CIntelligentPointer<CThing>_>_> *,long *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CVectorMaplong_LowerBound_00447c80.cpp
 00447ce0	UpperBound_CVectorMap_00447ce0	_unattributed	__thiscall	_Vector_const_iterator<std::_Vector_val<std::pair<EGameAction,CCountedPointer<CInputTypeBase_const_>_>,std::allocator<std::pair<EGameAction,CCountedPointer<CInputTypeBase_const_>_>_>_>_>	2	CVectorMap<EGameAction,CCountedPointer<CInputTypeBase_const_>,CKeyPairCompareLess<EGameAction,CCountedPointer<CInputTypeBase_const_>_>_> *,EGameAction *	1	yes	accepted									
@@ -14028,7 +14028,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006556f2	uninitialized_fill_n<CIntelligentPointer<NParticleEngine::CParticleEmitter>*,unsigned int,CIntelligentPointer<NParticleEngine::CParticleEmitter> >	std	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\std_Umove_006556f2.cpp
 00655705	Forward_CForwarder_00655705	_unattributed	__thiscall	undefined	2	CCombatAction_GenericResponseToDecapitation *,CThingCreatureBase *	0	yes	accepted									
 0065571a	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\std_Umove_0065571a.cpp
-0065572d	ForEachElem0x8_operator__0065572d	_global	__fastcall	void	3	pair<unsigned_long,CAnimationEntry> *,pair<unsigned_long,CAnimationEntry> *,allocator<std::pair<unsigned_long,CAnimationEntry>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_0065572d.cpp
+0065572d	fill<class_CIntelligentPointer<class_CThing>_*,_class_CIntelligentPointer<class_CThing>>	std	__fastcall	void	3	pair<unsigned_long,CAnimationEntry> *,pair<unsigned_long,CAnimationEntry> *,allocator<std::pair<unsigned_long,CAnimationEntry>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_0065572d.cpp
 0065574c	uninitialized_fill_n<CIntelligentPointer<CThing> *,unsigned int,CIntelligentPointer<CThing> >	std	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\std_Umove_0065574c.cpp
 0065575f	__find<std::_List_iterator<CIntelligentPointer<CThing const>, std::_Nonconst_traits<CIntelligentPointer<CThing const>>>, CThing *>	std	__fastcall	_List_unchecked_iterator<std::_List_val<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_>_>	3	_List_unchecked_iterator<class_std::_List_val<class_CIntelligentPointer<class_CThing_const_>,class_std::allocator<class_CIntelligentPointer<class_CThing_const_>_>_>_>,_List_unchecked_iterator<class_std::_List_val<class_CIntelligentPointer<class_CThing_const_>,class_std::allocator<class_CIntelligentPointer<class_CThing_const_>_>_>_>,CThing * *	1	yes	accepted									
 006557a0	CIVCountedPointer_Attach_006557a0	_global	__thiscall	bool	2	CEngineInternalPrimitiveMeshBase *,CIVCountedPointer<CEngineMeshEffect> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CEngineInternalPrimitiveMeshBase_GetMeshEffect_006557a0.cpp
@@ -14338,7 +14338,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0065e29d	CCountedPointer	CCountedPointer<CVillageTaskHorn>	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
 0065e2e0	CCountedPointer	CCountedPointer<class CVillageTaskSecuritySweep>	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
 0065e323	CIVCountedPointer_Release_0065e323	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0065e323.cpp
-0065e33b	CCountedPointer	CCountedPointer<CVillageTaskCarryCrate>	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
+0065e33b	CCountedPointer<class_CVillageTaskCarryCrate>	CCountedPointer<class_CVillageTaskCarryCrate>	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
 0065e37e	CIntelligentPointer	CIntelligentPointer<CVillageTaskBase>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
 0065e3a3	`scalar deleting destructor'	CIntelligentPointer<CVillageTaskBase>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CLandscapeBackgroundPatch_vectordeletingdestructor_0065e3a3.cpp
 0065e412	CVectorMap<unsigned_long::LowerBound	_global	__thiscall	_Vector_iterator<std::_Vector_val<std::pair<unsigned_long,CCountedPointer<CFaction>_>,std::allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_>_>_>	2	CVectorMap<unsigned_long,CCountedPointer<CFaction>,CKeyPairCompareLess<unsigned_long,CCountedPointer<CFaction>_>_> *,ulong *	1	yes	accepted									
@@ -18429,7 +18429,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0070d780	AddCombinationAnim	CAnimateThing	__thiscall	void	6	CAnimateThing *,CAnimInit *,long,long,bool,bool	1	yes	accepted									
 0070d8c0	RemoveCombinationAnimsOfType	CTCAnimation	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d8c0.cpp
 0070d8e0	RemoveCombinationAnim	CAnimateThing	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d8e0.cpp
-0070d900	AddChild	NUISystem::CSpellContainerList	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d900.cpp
+0070d900	RemoveAllAnimsWithTypeFlags	CAnimateThing	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d900.cpp
 0070d920	Init	CAnimateThing	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\global_operatordelete_0070d920.cpp
 0070d940	CalcInterpolatedMeshAnim	CAnimateThing	__thiscall	C3DAnimationBlendState	4	CAnimateThing *,CCompleteAnimation *,CDelayedAnimation *,float	1	yes	accepted									
 0070e2a0	CalcCachedAnims	CAnimateThing	__thiscall	void	1	CAnimateThing *	1	yes	accepted									
@@ -52013,7 +52013,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00df96e0	GetParentScript	NScript::CQ_TraderConflictEvilScript::CIsAGuard	unknown	undefined	0		0			discovered	gapscan							
 00df96f0	`scalar deleting destructor'	NScript::CQ_TraderConflictEvilScript::CIsAGuard	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\df\CLandscapeBackgroundPatch_vectordeletingdestructor_00df96f0.cpp
 00df9710	Main	NScript::CQ_TraderConflictEvilScript::CIsAGuard	__thiscall	void	1	CIsAGuard *	1	yes	accepted									
-00df99f0	CreateActiveEntityScript	CEntityScriptBinding<NScript::CQ_TraderConflictEvilScript>	unknown	undefined	0		0	yes	accepted									
+00df99f0	CreateActiveEntityScript	CEntityScriptBinding<class_NScript::CQ_TraderConflictEvilScript>	unknown	undefined	0		0	yes	accepted									
 00df9b00	SuspendableProcess	CActiveEntityScript<NScript::CQ_TraderConflictEvilScript>	__thiscall	void	1	CActiveEntityScript<NScript::CQ_HangingTreeEvilScript> *	1	yes	accepted									
 00df9b50	`scalar deleting destructor'	CActiveEntityScript<NScript::CQ_TraderConflictEvilScript>	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\df\CThingSwitch_vectordeletingdestructor_00df9b50.cpp
 00df9b80	UpdateLiveEnemies	NScript::CQ_TraderConflictEvilScript	unknown	undefined	0		0	yes	accepted									
@@ -53477,7 +53477,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e93e60	OnPersist	NScript::CV_HauntedHouseScript	unknown	undefined	0		0			discovered	gapscan							
 00e93eb0	Main	NScript::CV_HauntedHouseScript	unknown	undefined	0		0			discovered	gapscan							
 00e95380	Return	TRetVoid	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\e9\TRetVoid_Return_00e95380.cpp
-00e95390	CEntityScriptBinding	CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript>	__thiscall	undefined	5	CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript> *,CCharString *,CQ_EndGameFocalSitesScript *,_func_CCountedPointer<CEntityScriptBase>_CQ_EndGameFocalSitesScript_ptr_CScriptDataBase_ptr_CScriptThing_ptr *,ulong	0	yes	accepted									
+00e95390	CEntityScriptBinding<class_NScript::CV_HauntedHouseScript>	CEntityScriptBinding<class_NScript::CV_HauntedHouseScript>	__thiscall	undefined	5	CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript> *,CCharString *,CQ_EndGameFocalSitesScript *,_func_CCountedPointer<CEntityScriptBase>_CQ_EndGameFocalSitesScript_ptr_CScriptDataBase_ptr_CScriptThing_ptr *,ulong	0	yes	accepted									
 00e953d0	GetEntityScriptName	CEntityScriptBinding<NScript::CV_HauntedHouseScript>	unknown	undefined	0		0			discovered	gapscan							
 00e953e0	CheckRegionLeaving	NScript::CV_HauntedHouseScript	__thiscall	void	1	CV_ExposeMayorScript *	1	yes	accepted									
 00e955b0	Alloc	NScript::CV_HauntedHouseScript::CM_QuestControl	__thiscall	undefined	1	CTriangleList *	0	yes	accepted									

@@ -62989,10 +62989,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065572d'
-        Module = '_global'
+        Module = 'std'
         Source = '00/65/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_0065572d.cpp'
         TestSource = '00/65/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_0065572d_test.cpp'
         PassPattern = 'DESTROY_RANGE_OK'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '00656e6f'
@@ -63080,7 +63081,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070d900'
-        Module = 'CSpellContainerList'
+        Module = 'CAnimateThing'
         Source = '00/70/CSpellContainerList_AddChild_0070d900.cpp'
         TestSource = '00/70/CSpellContainerList_AddChild_0070d900_test.cpp'
         PassPattern = 'PARITY_OK_AddChild'
@@ -150750,7 +150751,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065e33b'
-        Module = 'CCountedPointer<CVillageTaskCarryCrate>'
+        Module = 'CCountedPointer<class_CVillageTaskCarryCrate>'
         Source = '00/65/CCountedPointerCVillageTaskCarryCrate_CCountedPointer_0065e33b.cpp'
         TestSource = '00/65/CCountedPointerCVillageTaskCarryCrate_CCountedPointer_0065e33b_test.cpp'
         PassPattern = '0065e33b_TEST PASS'
@@ -276603,10 +276604,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00df99f0'
-        Module = 'CEntityScriptBinding<NScript::CQ_TraderConflictEvilScript>'
+        Module = 'CEntityScriptBinding<class_NScript::CQ_TraderConflictEvilScript>'
         Source = '00/df/CEntityScriptBinding_CreateActiveEntityScript_00df99f0.cpp'
         TestSource = '00/df/CEntityScriptBinding_CreateActiveEntityScript_00df99f0_test.cpp'
         PassPattern = '00df99f0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
     }
     [pscustomobject]@{
         Address = '00dfc100'
@@ -277483,7 +277485,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e95390'
-        Module = 'CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript>'
+        Module = 'CEntityScriptBinding<class_NScript::CV_HauntedHouseScript>'
         Source = '00/e9/CEntityScriptBindingNScriptCQEndGameFocalSitesScript_CEntityScriptBinding_00e95390.cpp'
         TestSource = '00/e9/CEntityScriptBindingNScriptCQEndGameFocalSitesScript_CEntityScriptBinding_00e95390_test.cpp'
         PassPattern = '00e95390_TEST PASS'

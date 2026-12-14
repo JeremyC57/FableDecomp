@@ -1,0 +1,65 @@
+addr       parity           behav  name
+00403a00   MATCH            PASS   GetLength
+004047d0   WARN STANDIN_LEAF ??_GCStringParser@@UAEPAXI@Z (catalog CStringParser::`scalar_deleting_destructor'; names another function)
+004047d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00405c10   WARN STANDIN_LEAF ??2@YAPAXIPAX@Z (catalog _global::new; names another function)
+00405c10   MATCH            PASS   new
+004075b0   RELOCATION_MATCH PASS   CaptureBackBufferForUIBackgroundIfNonExistant
+00447a20   WARN STANDIN_LEAF ??_GCInputTypeKeyboardKeyEvent@@UAEPAXI@Z (catalog CInputTypeKeyboardKeyEvent::`scalar_deleting_destructor'; names another function)
+00447a20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00447a70   MATCH            PASS   GetType
+00447a80   MATCH            PASS   IsInputTypeWithButton
+00447a90   MATCH            PASS   IsInputTypeWithMouseButton
+00447ad0   WARN STANDIN_LEAF ??_GCInputTypeXboxPadButtonEvent@@UAEPAXI@Z (catalog CInputTypeXboxPadButtonEvent::`scalar_deleting_destructor'; names another function)
+00447ad0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00447af0   WARN STANDIN_LEAF ??_GCInputTypeXboxPadLeftStickEvent@@UAEPAXI@Z (catalog CInputTypeXboxPadLeftStickEvent::`scalar_deleting_destructor'; names another function)
+00447af0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00447b10   WARN STANDIN_LEAF ??_GCInputTypeXboxPadRightStickEvent@@UAEPAXI@Z (catalog CInputTypeXboxPadRightStickEvent::`scalar_deleting_destructor'; names another function)
+00447b10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00447b30   WARN STANDIN_LEAF ??_GCInputTypeMouseMovementEvent@@UAEPAXI@Z (catalog CInputTypeMouseMovementEvent::`scalar_deleting_destructor'; names another function)
+00447b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00447b50   WARN STANDIN_LEAF ??_GCInputTypeMouseWheelMovementEvent@@UAEPAXI@Z (catalog CInputTypeMouseWheelMovementEvent::`scalar_deleting_destructor'; names another function)
+00447b50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00447b70   WARN STANDIN_LEAF ??_GCInputTypeMouseWheelMovementUpEvent@@UAEPAXI@Z (catalog CInputTypeMouseWheelMovementUpEvent::`scalar_deleting_destructor'; names another function)
+00447b70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00447b90   WARN STANDIN_LEAF ??_GCInputTypeMouseWheelMovementDownEvent@@UAEPAXI@Z (catalog CInputTypeMouseWheelMovementDownEvent::`scalar_deleting_destructor'; names another function)
+00447b90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0047d1ac   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+004bc180   RELOCATION_MATCH PASS   GetFadeDistance
+004bf9e0   RELOCATION_MATCH PASS   SetAsChanged
+0065572d   RELOCATION_MATCH PASS   fill<class_CIntelligentPointer<class_CThing>_*,_class_CIntelligentPointer<class_CThing>>
+0065e33b   RELOCATION_MATCH PASS   CCountedPointer<class_CVillageTaskCarryCrate>
+0070d900   RELOCATION_MATCH PASS   RemoveAllAnimsWithTypeFlags
+00996230   RELOCATION_MATCH PASS   ReadZlibCompressed
+00bf3380   RELOCATION_MATCH PASS   BuildNewBuffer
+00df99f0   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00e95390   RELOCATION_MATCH PASS   CV_HauntedHouseScript>
+00edc720   RELOCATION_MATCH PASS   Init
+
+WINS: 26
+  00403a00 MATCH CCharString::?GetLength@CCharString@@QBEJXZ
+  004047d0 RELOCATION_MATCH CStringParser::??_GCStringParser@@UAEPAXI@Z
+  00405c10 MATCH _global::??2@YAPAXIPAX@Z
+  004075b0 RELOCATION_MATCH CUserProfileManager::?CaptureBackBufferForUIBackgroundIfNonExistant@CUserProfileManager@@QAEXXZ
+  00447a20 RELOCATION_MATCH CInputTypeKeyboardKeyEvent::??_GCInputTypeKeyboardKeyEvent@@UAEPAXI@Z
+  00447a70 MATCH CInputTypeMouseButtonEvent::?GetType@CInputTypeMouseButtonEvent@@UBE?AW4EInputType@NControlSystem@@XZ
+  00447a80 MATCH CInputTypeMouseButtonEvent::?IsInputTypeWithButton@CInputTypeMouseButtonEvent@@UBE_NW4EXboxControllerButton@@@Z
+  00447a90 MATCH CInputTypeMouseButtonEvent::?IsInputTypeWithMouseButton@CInputTypeMouseButtonEvent@@UBE_NW4EMouseButtonControl@@@Z
+  00447ad0 RELOCATION_MATCH CInputTypeXboxPadButtonEvent::??_GCInputTypeXboxPadButtonEvent@@UAEPAXI@Z
+  00447af0 RELOCATION_MATCH CInputTypeXboxPadLeftStickEvent::??_GCInputTypeXboxPadLeftStickEvent@@UAEPAXI@Z
+  00447b10 RELOCATION_MATCH CInputTypeXboxPadRightStickEvent::??_GCInputTypeXboxPadRightStickEvent@@UAEPAXI@Z
+  00447b30 RELOCATION_MATCH CInputTypeMouseMovementEvent::??_GCInputTypeMouseMovementEvent@@UAEPAXI@Z
+  00447b50 RELOCATION_MATCH CInputTypeMouseWheelMovementEvent::??_GCInputTypeMouseWheelMovementEvent@@UAEPAXI@Z
+  00447b70 RELOCATION_MATCH CInputTypeMouseWheelMovementUpEvent::??_GCInputTypeMouseWheelMovementUpEvent@@UAEPAXI@Z
+  00447b90 RELOCATION_MATCH CInputTypeMouseWheelMovementDownEvent::??_GCInputTypeMouseWheelMovementDownEvent@@UAEPAXI@Z
+  0047d1ac RELOCATION_MATCH CTCInGameMenu::?DrawPreparePrimitivesForRendering@CTCInGameMenu@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  004bc180 RELOCATION_MATCH CTCGraphicAppearance::?GetFadeDistance@CTCGraphicAppearance@NGraphicAppearance@@QBEMXZ
+  004bf9e0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z
+  0065572d RELOCATION_MATCH std::??$fill@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0ABV1@@Z
+  0065e33b RELOCATION_MATCH CCountedPointer<class_CVillageTaskCarryCrate>::??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@PAVCVillageTaskCarryCrate@@@Z
+  0070d900 RELOCATION_MATCH CAnimateThing::?RemoveAllAnimsWithTypeFlags@CAnimateThing@@QAEXK@Z
+  00996230 RELOCATION_MATCH CDataInputStream::?ReadZlibCompressed@CDataInputStream@@UAEXPAXJ@Z
+  00bf3380 RELOCATION_MATCH CEngineVertexBufferPool::?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+  00df99f0 RELOCATION_MATCH CEntityScriptBinding<class_NScript::CQ_TraderConflictEvilScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictEvilScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00e95390 RELOCATION_MATCH CEntityScriptBinding<class_NScript::CV_HauntedHouseScript>::??0?$CEntityScriptBinding@VCV_HauntedHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCV_HauntedHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
+  00edc720 RELOCATION_MATCH NScript::CV_TempleOfLightScript::CTOL_AcolyteGood::?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXXZ
