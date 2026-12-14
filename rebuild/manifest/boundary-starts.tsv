@@ -534,3 +534,7 @@ address	module	name	length	evidence
 00c21010	CSoundEvent	ResetPlaybackState	43	new start (43 B): vftable 0x012B3674 slot 4; inside the range the manifest gives 0x00C20F60 CountInto
 00c212f0	CSoundEvent	Set3DPosition	22	new start (22 B): vftable slot 5; inside the range the manifest gives 0x00C21040 Describe
 00c21310	CSoundEvent	SetPositionParameters	27	new start (27 B): vftable slot 6; inside the range the manifest gives 0x00C21040 Describe
+00c20fd0	CSoundEvent	ResetLevel	5	new start (5 B): vftable 0x012B3674 slot 1; inside the range the manifest gives 0x00C20F60 CountInto
+00c20fe0	CSoundEvent	QueryAudible	5	new start (5 B): vftable 0x012B3674 slot 11; inside the range the manifest gives 0x00C20F60 CountInto
+00c20ff0	CSoundEvent	SetUserGain	13	new start (13 B): vftable 0x012B3674 slot 2; inside the range the manifest gives 0x00C20F60 CountInto
+00c21000	CSoundEvent	SetPlaybackParameter	13	new start (13 B): vftable 0x012B3674 slot 3; inside the range the manifest gives 0x00C20F60 CountInto

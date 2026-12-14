@@ -77,7 +77,7 @@ for r in csv.DictReader(open(sys.argv[1]), delimiter='\t'):
         if not v: continue
         f = r"((?<![A-Za-z])%s = ')[^']*(')" % k
         if re.search(f, blk): blk = re.sub(f, lambda x: x.group(1) + v + x.group(2), blk, count=1)
-        else: blk = blk[:blk.rindex("\n    }")] + "\n        %s = '%s'" % (k, v) + blk[blk.rindex("\n    }"):]
+        else: nl = '\r\n' if '\r\n' in blk else '\n'; e = blk.rindex(nl + "    }"); blk = blk[:e] + nl + "        %s = '%s'" % (k, v) + blk[e:]
     s = s.replace(m.group(1), blk, 1)
 open(p, 'w', encoding='utf-8', newline='').write(s)
 PY

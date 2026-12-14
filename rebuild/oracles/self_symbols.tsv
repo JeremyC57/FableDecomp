@@ -23015,7 +23015,6 @@ address	symbol	status	leaf_given
 00c20bb0	?StopVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	StopVirtual
 00c20be0	?GetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSEventLevel@@@Z	RELOCATION_MATCH	GetLevel
 00c20ce0	?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z	RELOCATION_MATCH	?SetPriority@CSoundEvent@@
-00c20df0	?ResetLevel@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	ResetLevel
 00c20e80	?MarkIfMatches@CSoundEvent@@QAEXJJ@Z	RELOCATION_MATCH	MarkIfMatches
 00c20ef0	?IsWaiting@CSoundEvent@@QAEJXZ	RELOCATION_MATCH	IsWaiting
 00c213b0	?ForwardIgnoringArgs_00c213b0@CClass_00c213b0@@QAEXJ@Z	RELOCATION_MATCH	ForwardIgnoringArgs_00c213b0
@@ -30412,3 +30411,7 @@ address	symbol	status	leaf_given
 00c44bc0	?Visit@CAmbientVolumeVisitor@@UAEXPAVCUnprovenListItem_012b4190@@@Z	RELOCATION_MATCH	?Visit@CAmbientVolumeVisitor@@UAEXPAVCUnprovenListItem_012b4190@@@Z
 00c61ce0	?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z	MATCH	?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z
 00c61cf0	?GetEventManager@CPKVoiceHandle@@QAEPAUCSoundEventManager@@PAVCAmbientEmitter@@@Z	RELOCATION_MATCH	?GetEventManager@CPKVoiceHandle@@QAEPAUCSoundEventManager@@PAVCAmbientEmitter@@@Z
+00c20fd0	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+00c20fe0	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+00c20ff0	?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	RELOCATION_MATCH	?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+00c21000	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	RELOCATION_MATCH	?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z

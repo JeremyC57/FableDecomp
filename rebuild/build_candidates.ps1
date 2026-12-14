@@ -413809,6 +413809,34 @@ $catalog = @(
         TestSource = '00/c2/CSoundEvent_UpdateTrackedParameters_00c213c0_test.cpp'
         PassPattern = '00c213c0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c20fd0'
+        Module = 'CSoundEvent'
+        Source = '00/c2/CSoundEvent_ResetLevel_00c20fd0.cpp'
+        TestSource = '00/c2/CSoundEvent_ResetLevel_00c20fd0_test.cpp'
+        PassPattern = '00c20fd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c20fe0'
+        Module = 'CSoundEvent'
+        Source = '00/c2/CSoundEvent_QueryAudible_00c20fe0.cpp'
+        TestSource = '00/c2/CSoundEvent_QueryAudible_00c20fe0_test.cpp'
+        PassPattern = '00c20fe0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c20ff0'
+        Module = 'CSoundEvent'
+        Source = '00/c2/CSoundEvent_SetUserGain_00c20ff0.cpp'
+        TestSource = '00/c2/CSoundEvent_SetUserGain_00c20ff0_test.cpp'
+        PassPattern = '00c20ff0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c21000'
+        Module = 'CSoundEvent'
+        Source = '00/c2/CSoundEvent_SetPlaybackParameter_00c21000.cpp'
+        TestSource = '00/c2/CSoundEvent_SetPlaybackParameter_00c21000_test.cpp'
+        PassPattern = '00c21000_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

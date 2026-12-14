@@ -91,6 +91,7 @@ public:
     long IsPlayingPhysical();
     long IsVirtualPlayback();
     void RestartPlayback(CSoundEventManager*);
+    bool IsAudible(CSoundEventManager*);                                // 0x00C20C10 (window row; vftable slot 11 0x00C20FE0 forwards to it)
     void StopListening(CSoundEventManager*);
     void SetPriority(CSoundEventManager*,long);
     void SetPositionParameters(float,float);

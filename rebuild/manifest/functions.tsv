@@ -58663,3 +58663,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c21010	ResetPlaybackState	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c212f0	Set3DPosition	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c21310	SetPositionParameters	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00c20fd0	ResetLevel	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00c20fe0	QueryAudible	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00c20ff0	SetUserGain	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00c21000	SetPlaybackParameter	CSoundEvent	unknown	undefined	0		0	yes	accepted									

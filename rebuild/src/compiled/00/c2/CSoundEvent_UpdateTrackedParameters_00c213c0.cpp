@@ -22,7 +22,7 @@
 #define FABLE_RETAIL_ASSERT_DEAD_ARM
 #include "fable_assert.h"
 
-// Option S owner: 26 CSoundEvent methods of one libpk translation unit, in retail address order (0x00C20720 CheckState .. 0x00C21A50 Update).
+// Option S owner: 30 CSoundEvent methods of one libpk translation unit, in retail address order (0x00C20720 CheckState .. 0x00C21A50 Update).
 // libpk has no PDB; membership rests on the retail image (owner ruling 2026-12-14): the bytes match as one unit, no call in the window
 // 0x00C20720..0x00C21D30 goes forward, and the class vftable 0x012B3674 is stored by the in-window constructor and destructor.
 FABLE_STATIC_ASSERT(offsetof(CSoundEventSet, m_viewD8)==0xd8);
@@ -172,6 +172,28 @@ void CSoundEvent::CountInto(CSoundEventStats* stats)
     case 4: ++stats->WaitingForMemory; return;
     case 2: ++stats->WaitingForData; return;
     }
+}
+
+// Vftable 0x012B3674 slots 1, 11, 2 and 3 in retail address order (0x00C20FD0, 0x00C20FE0, 0x00C20FF0, 0x00C21000): each forwards to
+// the non-virtual member of the same event. RestartPlayback is a member of this unit; IsAudible and the two float setters are window rows.
+void CSoundEvent::ResetLevel(CSoundEventManager* manager)
+{
+    RestartPlayback(manager);
+}
+
+bool CSoundEvent::QueryAudible(CSoundEventManager* manager)
+{
+    return IsAudible(manager);
+}
+
+void CSoundEvent::SetUserGain(CSoundEventManager*,float gain)
+{
+    SetUserGain(gain);
+}
+
+void CSoundEvent::SetPlaybackParameter(CSoundEventManager*,float value)
+{
+    SetUserPitch(value);
 }
 
 void CSoundEvent::ResetPlaybackState(CSoundEventManager*)
