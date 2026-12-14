@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+0099b8d0.obj : error LNK2005: "public: unsigned short const * __thiscall CWideString::GetAsCharArray(void)const " (?GetAsCharArray@CWideString@@QBEPBGXZ) already defined in 0099af10.obj
+0099b8d0.obj : error LNK2005: "public: __thiscall CWideString::operator unsigned short const * (void)const " (??BCWideString@@QBEPBGXZ) already defined in 0099af00.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p33_g06\lnk_head\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

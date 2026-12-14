@@ -1,0 +1,3 @@
+address	name	evidence
+0089ce70	CGameScriptInterface::IsThingAwareOfOtherThingInAnyWay	Codex pass 33 row, landed 2026-12-14 kit g06; leaf ?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+0099c1e0	CWideString::Replace	Codex pass 33 row, landed 2026-12-14 kit g06; leaf ?Replace@CWideString@@QAEXABV1@0@Z

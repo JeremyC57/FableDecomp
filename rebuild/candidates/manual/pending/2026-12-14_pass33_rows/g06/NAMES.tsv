@@ -1,0 +1,3 @@
+address	leaf	module	name	codex_label	pdb	desc	manifest_now
+0089ce70	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	CGameScriptInterface	IsThingAwareOfOtherThingInAnyWay	CGameScriptInterface::IsThingAwareOfOtherThingInAnyWay	y	-	CGameScriptInterface::?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+0099c1e0	?Replace@CWideString@@QAEXABV1@0@Z	CWideString	Replace	CWideString::Replace	y	-	CWideString::Replace

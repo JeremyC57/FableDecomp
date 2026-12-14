@@ -1,0 +1,2 @@
+address	module	name	manifest_name_now	manifest_module_now
+0089ce70	CGameScriptInterface	IsThingAwareOfOtherThingInAnyWay	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	CGameScriptInterface
