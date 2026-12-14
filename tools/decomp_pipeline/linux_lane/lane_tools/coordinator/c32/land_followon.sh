@@ -16,7 +16,7 @@ stop() { echo "CHAIN_STOP $*"; waitlock; git reset -q -- $B ghidra_out 2>/dev/nu
 [ -z "$(git status --porcelain -- $TOUCH $BOOK)" ] || { echo "CHAIN_STOP dirty tree under the landing paths"; exit 1; }
 bash $N/land_check.sh $L > $S/land_${T}_$G.log 2>&1 || { tail -15 $S/land_${T}_$G.log; stop "land_check"; }
 grep -qE '_GATES_PASS$' $S/land_${T}_$G.log || { tail -15 $S/land_${T}_$G.log; stop "land_check did not report its gates passed"; }
-if [ -f $N/LABELS.tsv ] && [ "$(grep -vc '^address' $N/LABELS.tsv)" -gt 0 ]; then LF=ghidra_out/labels_naming_followon_$DAY.tsv
+if [ -f $N/LABELS.tsv ] && [ "$(grep -vc '^address' $N/LABELS.tsv)" -gt 0 ] && ! grep -q 'ghidra_out/labels' $N/land_check.sh; then   # skip when the kit writes its own labels file LF=ghidra_out/labels_naming_followon_$DAY.tsv
   [ -f $LF ] || printf 'address\tname\tevidence\n' > $LF; grep -v '^address' $N/LABELS.tsv | grep . >> $LF; git add $LF; fi
 if [ -f $N/BOUNDARY_RESPELL.tsv ]; then python3 - $N/BOUNDARY_RESPELL.tsv <<'PY' || stop boundary
 import sys, csv
