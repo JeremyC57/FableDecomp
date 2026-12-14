@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+add	0099cd60	?resize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXIG@Z	style	STLport 4.6.2 declaration and wide specialization. See 0099C1E0 PROBES.md and before/after field lists. (Codex pass 33 DESCRIPTIVE.tsv)
+add	0099cb00	?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	style	STLport wide specialization with class char_traits and allocator. (Codex pass 33 DESCRIPTIVE.tsv)

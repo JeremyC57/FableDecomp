@@ -1,0 +1,12 @@
+00429e29	NUISystem::CUIState	CUIState
+0042a944	std::pair<unsigned_long_const,_class_NUISystem::CUIState>	pair<unsigned_long_const,_class_NUISystem::CUIState>
+0042d1b7	std::map<class_NUISystem::CComponent_*,_long,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>	operator[]
+0049c450	std::vector<class_CThing_const_*,_class_std::allocator<class_CThing_const_*>>	push_back
+004c46c0	std::vector<class_NGraphicAppearance::CMeshInfo,_class_std::allocator<class_NGraphicAppearance::CMeshInfo>>	reserve
+005795c3	std::_Rb_tree<class_CCharString,_struct_std::pair<class_CCharString_const,_unsigned_long>,_struct_std::_Select1st<struct_std::pair<class_CCharString_const,_unsigned_long>>,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_unsigned_long>>>	clear
+005bc6ed	NInventory::CTCInventoryBase	CaptureBackBufferToTexture
+0070b470	CTCAnimationComplex	PeekAnimation
+0070d8c0	CAnimateThing	RemoveCombinationAnimsOfType
+0099cd60	std::basic_string<unsigned_short,_class_std::char_traits<unsigned_short>,_class_std::allocator<unsigned_short>>	resize
+00a60510	CChecksumCacheFile::CEntry	CEntry
+00a606c0	std	__default_constructed_aux<struct_CChecksumCacheFile::CEntry>

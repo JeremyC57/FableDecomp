@@ -1,0 +1,6 @@
+address	unit	reason
+005fc0c0	respell/005fc0c0	PK: 3 NEQ copies (HEAD 0)
+006178f0	rows/00605ce0/respell/006178f0	PK: 3 NEQ copies (HEAD 0)
+0089ac80	respell/0089ac80	PK: 3 NEQ copies (HEAD 0)
+008a9ae0	respell/008a9ae0	PK: 3 NEQ copies (HEAD 2)
+005d94b0	rows/005ac10e/respell/005d94b0	TRACKER: NEW_SPLIT 013b8bc8 agree_descriptive -> split_fixable ?MostRecentDefIndexCached@CTCInventoryItem@@0JA (005d94b0) || ?s_CachedDefIndex@CTCInventoryItem@@2JA (005d9320)

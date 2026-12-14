@@ -1,0 +1,7 @@
+address	source	test	pass	flags	module
+005795c3				/O2 /Oy /W3 /Gr /Os	
+0064d3a5				/O2 /Oy /W3 /Gr	
+007c7870			007c7870_TEST PASS		
+0099b6a0			0099b6a0_TEST PASS		
+00a60510				/O2 /Oy /W3 /Gr	
+00a606c0				/O2 /Oy /W3 /Gr	

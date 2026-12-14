@@ -1,0 +1,49 @@
+action	symbol	target	witness	note
+delete	??0CMember_009e9ab0Member@@QAE@XZ	009e9ab0	00a60510	naming
+delete	??0CSecond_00429e29@@QAE@ABU0@@Z	00429e29	0042a944	naming
+rewitness	??0CTransform2D@@QAE@XZ	009e9ab0	00a60860	naming: residual binder(s) 00a60860
+delete	??0CWideBasicString@@QAE@IGABUCWideAllocator@@@Z	0099ca70	0099b440	naming
+delete	??0CWideString@@AAE@ABVCCharString@@@Z	0099b440	0099b6a0	naming
+rewitness	??A?$map@PAVCComponent@NUISystem@@J@std@@QAEAAJABQAVCComponent@NUISystem@@@Z	0042d1b7	0042d41e	naming: residual binder(s) 0042d41e
+delete	?BuildLipSync@CLipSyncEntryData@@QAEXXZ	00a42ea0	00a42fc0	naming
+rewitness	?CacheDef@CTCInventoryItem@@SI_NJ@Z	005d94b0	005d98b0	naming: residual binder(s) 005d98b0
+delete	?DisableFlag@CControlFlags@@QAEXJ@Z	0070d8c0	00694d10	naming
+delete	?EntryExists@CDataBank@NGameText@@QAE_NK@Z	009cc190	007f4b60	naming
+delete	?EntryExists@CLipSyncDataBank@@QAE_NJ@Z	009cc190	00a42fc0	naming
+delete	?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ	0070b460	00694d10	naming
+rewitness	?GetState@CTCTurnSource@@QAEPAUCTurnState@@XZ	0070b470	006d5af0	naming: residual binder(s) 006d5af0,007534b0
+delete	?Initialize@CWideStringDataActions@@QAEXJGABUCWideAllocator@@@Z	0099ca70	0099bc50	naming
+delete	?Insert@SubList@@QAEXPAUCCountedPointer@@@Z	00711800	0070d8c0	naming
+delete	?IsTurncoatable@CTCTurncoat@@QAE_NXZ	007c7870	0072b160	naming
+rewitness	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers_Retail@@QAE_NJJ@Z	00706000	0089b530	naming: residual binder(s) 0089b530
+delete	?MakeOwnCopyOfData@CWideStringLengthView@@QAEXXZ	0099b560	0099bc50	naming
+delete	?OpenInventory@CTCInventoryBase@@QAEXXZ	005bd4ea	006116e0	naming
+delete	?PrepareScreen@CTCInventoryExperience@@QAEXXZ	005bc6ed	0056fad7	naming
+delete	?PrepareScreen@CTCInventoryTrade@@QAEXXZ	005bc6ed	005ae86b	naming
+delete	?ResetOpenState@CTCInventoryBase@@QAEXXZ	005bc6ed	006116e0	naming
+delete	?Resize@CWideStringDataActions@@QAEXJG@Z	0099cd60	0099bc50	naming
+delete	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@PA_N@Z	00403ff0	005dc7b0	naming
+rewitness	?TransferIn@?$CPersistTraits@_N@@QAEXPAVCPersistContext@@PAVCStringParser@@PA_N@Z	00403ff0	00580194	naming: residual binder(s) 00580194
+delete	?_M_lower_bound@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABQAVCComponent@NUISystem@@@Z	0042ad91	0042d1b7	naming
+delete	?__uninitialized_copy@std@@YIPAVCMeshInfo@NGraphicAppearance@@PBV23@0PAV23@ABU__false_type@1@@Z	004c2ad0	004c46c0	naming
+delete	?append@?$basic_string@GU?$char_traits@G@std@@U?$allocator@G@2@@std@@QAEAAV12@IG@Z	0099cb00	0099cd60	naming
+delete	?clear@CTutorialSoundHandleMap@@QAEXXZ	005795c3	0056fad7	naming
+delete	?insert@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@J@2@@Z	0042cdc3	0042d1b7	naming
+delete	?push_back@CComponentVector@@QAEXABQAVCComponent@NUISystem@@@Z	00486024	005ae86b	naming
+delete	?push_back@CRetailThingVector@@QAEXABQBVCThing@@@Z	0049c450	0064d3a5	naming
+rewitness	?reserve@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXK@Z	004c46c0	004bdb40	naming: residual binder(s) 004bdb40,004bdd70,004bde90,004be000,004be170,004be2c0
+rewitness	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	005d9830	naming: residual binder(s) 005d9830,005d9870,005d98b0,005d98f0,005d9930,005d9970
+delete	@Dest_val_music_dtor@4	00406cc0	005bc6ed	naming
+delete	@Dest_val_music_resolve@4	0040d2a0	005bc6ed	naming
+add	?insert@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@J@2@@Z	0042cdc3	0042d1b7	naming
+add	??$__uninitialized_copy@PBVCMeshInfo@NGraphicAppearance@@PAV12@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PBV12@0PAV12@ABU__false_type@0@@Z	004c2ad0	004c46c0	naming
+add	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ	005795c3	0056fad7	naming
+add	?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z	0049c450	0064d3a5	naming
+add	??$remove_if@VCIsType@CAnimSet@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXVCIsType@CAnimSet@@@Z	00711800	0070d8c0	naming
+add	?IsTurncoatable@CTCTurncoat@@QBE_NXZ	007c7870	0072b160	naming
+add	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z	00706000	0089b2b0	naming
+add	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@IGABV?$allocator@G@1@@Z	0099ca70	0099b440	naming
+add	??0CWideString@@IAE@ABVCCharString@@@Z	0099b440	0099b6a0	naming
+add	?resize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXIG@Z	0099cd60	0099bc50	naming
+add	?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	0099cb00	0099cd60	naming
+add	?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ	00a42ea0	00a42fc0	naming

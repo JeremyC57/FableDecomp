@@ -1,0 +1,11 @@
+address	status	n_before	n_after	spellings_after
+00403ff0	split_fixable	3	2	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z (007ae3d0,self) || ?TransferIn@?$CPersistTraits@_N@@QAEXPAVCPersistContext@@PAVCStringParser@@PA_N@Z (00580194)
+0040d2a0	split_fixable	3	2	?GFGetSaveGameDirectoryName@@YG?AVCWideString@@XZ (0049d4b0) || ?Get@CUserProfileManager@@SIAAV1@XZ (005963db,self)
+0042d1b7	split_fixable	3	2	??A?$map@PAVCComponent@NUISystem@@J@std@@QAEAAJABQAVCComponent@NUISystem@@@Z (0042d41e) || ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAEAAJABQAVCComponent@NU (005a5b31,self)
+00486024	split_fixable	3	2	?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z (005383dd,self) || ?push_back@CComponentVector@NUISystem@@QAEXABQAVCComponent@2@@Z (0053fcd0)
+004c2ad0	split_unknown	3	2	??$__uninitialized_copy@PAVCMeshInfo@NGraphicAppearance@@PAV12@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@00ABU__false_type@0@@Z (007091a0) || ??$__uninitialized_copy@PBVCMeshInfo@NGraphicAppearance@@PAV12@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PBV12@0PAV12@ABU__false_type@0@@Z (004c46c0,self)
+004c46c0	split_fixable	3	2	?reserve@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXK@Z (004bdb40) || ?reserve@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAEXI@Z (004be3e0,self)
+005bd4ea	split_fixable	3	2	?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ (005b6a66,self) || ?OpenInventory@CTCInventoryBase_Weapons@@QAEXXZ (005c2f27)
+0070b460	split_fixable	5	3	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ (008f4990,self) || ?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ (00732950) || ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ (00950950)
+0070b470	split_fixable	3	2	?GetState@CTCTurnSource@@QAEPAUCTurnState@@XZ (006d5af0) || ?PeekAnimation@CTCAnimationComplex@@QBEABVCAnimateThing@@XZ (004c0560,self)
+009e9ab0	split_fixable	4	2	??0CDateAndTime@@QAE@XZ (00412090,self) || ??0CTransform2D@@QAE@XZ (00a60860)
