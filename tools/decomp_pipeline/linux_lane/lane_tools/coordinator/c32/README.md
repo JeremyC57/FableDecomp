@@ -7,6 +7,6 @@ Rewritten 2026-12-12 after a container restart wiped the scratch copies; they no
   Log to `$S/c32land/RUN.log`.
 - `commit_c32.sh RUN SUBJECT`: needs `$S/c32land/rec_RUN.md` (the coordinator's README for the record); copies the record, books the rows
   (`c32book.py book`), then `fin.sh`.
-- `fin.sh SUBJECT BODY`: data_vas, dashboard, multi-target check, commit, merge FullDecomp-B, push.
+- `fin.sh SUBJECT BODY`: data_vas, dashboard, multi-target check, commit, merge FullDecomp-B, push. The commit trailer comes from `CLAUDE_SESSION_URL` (this session's link; `land_cw.sh` uses it too).
 - `c32book.py`: the bookkeeping subcommands (usage in its header).
 - In-place runs use `session_kit/run_template.sh` (claim line in COORDINATION_CLAIMS.tsv first).

@@ -32,7 +32,7 @@ grep -q "^.*	$G runs " $CL || { printf '%s\tA\t%s runs %s (C32X units, landing)\
   git add $CL && git commit -q -m "docs: claim $G for landing
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2" && { for i in 1 2 3; do git push -q origin FullDecomp && break; sleep 5; done; }; }
+Claude-Session: ${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL}" && { for i in 1 2 3; do git push -q origin FullDecomp && break; sleep 5; done; }; }
 [ -n "${PREHOOK:-}" ] && { eval "$PREHOOK" || stop prehook; }
 # POSTLAND (after every run's land step, before the tracker post): self_symbols lines, descriptive deletes, then $POSTHOOK if set
 cat > $L/postland.sh <<PL
