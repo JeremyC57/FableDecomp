@@ -1,0 +1,10 @@
+0048cb50	NEQ	NEQ	0048bc40	b	pickany	33	36	n	n	?IsIncludedInThingScans@CThing@@QBE_NXZ
+0057cb7e	NEQ	NEQ	0040f020	a,b	pickany	64	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0057cb7e	NEQ	NEQ	004118c0	b	pickany	12	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+005b5be6	NEQ	NEQ	0042af3c	a,b,c	strong	47	98	y	y	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+005b5be6	NEQ	NEQ	0057ff92	a,b	strong	47	162	y	y	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+005b5be6	NEQ	NEQ	005935c4	a,b	strong	47	162	y	y	??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z
+0064f885	NEQ	NEQ	00654b36	a,b	pickany	28	25	y	y	??$?0UCQuestInfoElementBar@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@1@@Z
+0064f885	NEQ	NEQ	0065707e	a,b	pickany	65	62	y	y	??0?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementBar@1@@Z
+008e7040	NEQ	NEQ	0040dce0	a,b	strong	28	21	y	y	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+008e7040	NEQ	NEQ	008e6fb0	a,b	strong	25	112	y	y	?find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z

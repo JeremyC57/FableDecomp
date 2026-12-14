@@ -1,0 +1,13 @@
+address	old_leaf_line	new_leaf	flags_line_added	source
+0057cb7e	ProcessDrunkenness	?ProcessDrunkenness@CTCHeroStats@@QAEXXZ	-	rebuild/src/compiled/00/57/CTCHeroStats_ProcessDrunkenness_0057cb7e.cpp
+0048cb50	GetPBestLeafThing	??$GetPBestLeafThing@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@J@std@@@std@@VCThingCompare_Nearest@@VCThingVillage@@@CThingSearchToolsMethods@@QAE_NABV?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@J@std@@@std@@ABVCThingCompare_Nearest@@PAPAVCThingVillage@@@Z	-	rebuild/src/compiled/00/48/CThingSearchTools_GetPBestLeafThing_0048cb50.cpp
+005022f0	DeleteAllLevels	?DeleteAllLevels@CWorldMap@@UAEXXZ	-	rebuild/src/compiled/00/50/CWorldMap_DeleteAllLevels_005022f0.cpp
+005192b0	(none)	??1CRetailTree_erase005149b0@@QAE@XZ	-	rebuild/src/compiled/00/51/CRetailTreeerase005149b0_CRetailTreeerase005149b0_005192b0.cpp
+005b5be6	(none)	?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z	-	rebuild/src/compiled/00/5b/CTCInventoryClothing_OnItemHighlighted_005b5be6.cpp
+005c39f0	??1CTCInventoryWeapons	??1CTCInventoryWeapons@@UAE@XZ	-	rebuild/src/compiled/00/5c/CTCInventoryWeapons_CTCInventoryWeapons_005c39f0.cpp
+0064f885	AddBarHealth	?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z	-	rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_AddBarHealth_0064f885.cpp
+007e5920	(none)	?CTCBetting_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	rebuild/src/compiled/00/7e/CTCBetting_scalardeletingdestructor_007e5920.cpp
+00891fa0	MiniMapSetMarkerGraphic	?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	-	rebuild/src/compiled/00/89/CGameScriptInterface_MiniMapSetMarkerGraphic_00891fa0.cpp
+008e7040	IsAbilityValid	?IsAbilityValid@CMeleeCombatAbilityDef@@QAE_NPAVCThingCreatureBase@@@Z	-	rebuild/src/compiled/00/8e/CMeleeCombatAbilityDef_IsAbilityValid_008e7040.cpp
+009e9900	??$__copy@	??$__copy@PBEV?$back_insert_iterator@V?$vector@E@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@E@std@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z	-	rebuild/src/compiled/00/9e/STL_copy_009e9900.cpp
+00bdc450	(none)	?Clear@CEngineLandscapeMap@@QAEXXZ	-	rebuild/src/compiled/00/bd/CEngineLandscapeMap_Clear_00bdc450.cpp
