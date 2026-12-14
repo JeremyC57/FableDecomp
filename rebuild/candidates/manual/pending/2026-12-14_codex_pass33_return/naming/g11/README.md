@@ -59,6 +59,31 @@ A closed group: no renamed address of these rows is renamed by a row of another 
 - 0x00C6AC90 (respell/00c6ac90): NAME: NO_DESCRIPTIVE_MARK at 00c6ac90: ?MixSourceMonoFade@CSalBaseReverb@@QAEXPBFGF@Z
 - 0x00C6ACC0 (respell/00c6acc0): NAME: NO_DESCRIPTIVE at 00c6aa10: ?mmxMixUnaligned@@YAXPBFIPAHG@Z
 
+## Descriptive names replaced by other descriptive names (`DESCRIPTIVE.tsv` replace lines)
+
+One address, one registry line: each of these addresses already has a best-guess name in `descriptive_names.tsv`; the group replaces it.
+Per line: the registry spelling, the new spelling with Codex's basis and note, the class tokens that change, and where the old class is
+still named after this group (table / self lines the group does not touch, landed sources outside the group).
+
+- **0x00C1EA20**: `?IsUnreferenced@CScriptOwnerThing@@QBE_NXZ` -> `?IsUnreferenced@CSample@@QBE_NXZ` (style). 00C0EC90 supplies a sample from the host array. 00C1EAA0 constructs it with the word at +0x1E zero. 00C1EA30 and 00C1EA40 increment and decrement that word. This function checks it for zero. Private libpk name, descriptive. See respell/00c0ec10/PROOF.md. (Codex pass 33 DESCRIPTIVE.tsv)
+  - old class `CScriptOwnerThing` (new: `CSample`): after the group 0 table lines, 0 self lines and 0 landed sources outside the group still name it (none: the class name moves as a whole)
+
+## Class rename CScriptOwnerThing -> CSample (descriptive to descriptive, 0x00C1EA20 and its users)
+- `descriptive_names.tsv` holds `?IsUnreferenced@CScriptOwnerThing@@QBE_NXZ` for 0x00C1EA20 (style, "libpk light descriptive name"); the
+  group **replaces** it with `?IsUnreferenced@CSample@@QBE_NXZ` (style). libpk is private: no PDB, FSE, string or GameCODA record names the class,
+  so both are best-evidence names and the question is which is the more accurate one.
+- Evidence for a sound sample, not a script owner: 0x00C0EC90 walks the host's array of these objects and destroys the unreferenced ones;
+  0x00C1EAA0 constructs one with the word at +0x1E zero; 0x00C1EA30 / 0x00C1EA40 increment / decrement that word and 0x00C1EA20 tests it for
+  zero (a use count); 0x00C0E870 allocates the 28-byte driver that receives the object's pointer together with the 20-byte
+  `CSoundPlayParameters` and links itself into the object's host list; the catalog already calls 0x00C1EA40 `CSoundSample::Release`.
+  Nothing in these bodies touches a script or a thing. (Codex: `respell/00c0ec10/PROOF.md`, DESCRIPTIVE.tsv 00c1ea20.)
+- Consistency: the only landed rows whose text names `CScriptOwnerThing` are 0x00C1EA20 (self), 0x00C0EC10 `CScriptHost::DestroyOwner`
+  (self: the parameter type), 0x00C0EC90 (binds both) and 0x00C0EAF0 (a declaration). All four are in this group and move together; the
+  table and self_symbols hold no other `CScriptOwnerThing` spelling after it (`grep` over reloc_bindings / self_symbols: the three lines
+  this group changes). Their kept landed comments are respelt (`CScriptOwnerThing` -> `CSample`).
+- Still open, not changed here: the catalog names of the neighbours 0x00C1EA30 (`CParticle::IncrementLifetimer`) and 0x00C1EAA0
+  (`CUIComponentBase::CUIComponentBase`) are older stand-in labels for the same class.
+
 ## To land
 Copy the files of `FILES.tsv`; `TABLE_CHANGES.tsv` through apply_table; append `SELF_SYMBOLS.tsv`; `RELABEL.tsv` through relabel_tab.py;
-`LABELS.tsv`; `DESCRIPTIVE.tsv` (add / remove); `CATALOG.tsv`.
+`LABELS.tsv`; `DESCRIPTIVE.tsv` (add / replace / remove; a replace is used where the address already has a registry line); `CATALOG.tsv`.

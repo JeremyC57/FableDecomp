@@ -87,7 +87,8 @@ elif stage == 'derive':
         return sym
     def generated(s): return s.startswith(('$', '__', '??_C', '_')) or '@std@@' in s or s.startswith(('??_G', '??_E', '??_7', '??_8', '??_R', '??2@', '??3@', '??_U@', '??_V@', '??_H@', '??_I@', '??_L@', '??_M@'))
     Pd = R + '/rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/'
-    havedesc = set((l.split('\t')[0].lower(), l.split('\t')[1]) for l in rd(Pd + 'DESCRIPTIVE.tsv').splitlines()[1:]) | set((l.split('\t')[0], l.split('\t')[1]) for l in rd(R + '/rebuild/oracles/descriptive_names.tsv').splitlines()[1:] if '\t' in l)
+    havedesc = set(tuple(l.split('\t')[:2]) for l in rd(S + '/naming/data/desc_extra.tsv').splitlines() if os.path.exists(S + '/naming/data/desc_extra.tsv')) if os.path.exists(S + '/naming/data/desc_extra.tsv') else set()
+    havedesc |= set((l.split('\t')[0].lower(), l.split('\t')[1]) for l in rd(Pd + 'DESCRIPTIVE.tsv').splitlines()[1:]) | set((l.split('\t')[0], l.split('\t')[1]) for l in rd(R + '/rebuild/oracles/descriptive_names.tsv').splitlines()[1:] if '\t' in l)
     # ---- self changes
     selfchg = {}; ssl = []; relabel = []; labels = []
     cat = {}
@@ -179,6 +180,7 @@ if stage == 'meta':
     cdesc = {}
     for l in rd(P + 'DESCRIPTIVE.tsv').splitlines()[1:]:
         q = l.split('\t'); cdesc[(q[0].lower(), q[1])] = q
+    xdesc = {tuple(l.split('\t')[:2]): l for l in rd(S + '/naming/data/desc_extra.tsv').splitlines()} if os.path.exists(S + '/naming/data/desc_extra.tsv') else {}
     rdesc = collections.defaultdict(list)
     for l in rd(R + '/rebuild/oracles/descriptive_names.tsv').splitlines()[1:]:
         q = l.split('\t'); rdesc[q[0]].append(q)
@@ -206,10 +208,13 @@ if stage == 'meta':
             seen.add((t, n))
             have = [x for x in rdesc.get(t, []) if x[1] == n]
             if have: continue
-            c = cdesc.get((t, n))
-            if c: desc.append(f'add\t{t}\t{n}\t{c[2]}\t{c[3]} (Codex pass 33 DESCRIPTIVE.tsv)')
-            for x in rdesc.get(t, []):
-                if x[1] != n and q[2] == 'self': desc.append('remove\t' + '\t'.join(x[:4]))
+            c = cdesc.get((t, n)); line = ''
+            if c: line = f'{t}\t{n}\t{c[2]}\t{c[3]} (Codex pass 33 DESCRIPTIVE.tsv)'
+            elif (t, n) in xdesc: line = xdesc[(t, n)]
+            # one address, one registry line: an address that already has a line for another spelling takes a replace
+            if line: desc.append(('replace\t' if rdesc.get(t) else 'add\t') + line)
+            elif q[2] == 'self':
+                for x in rdesc.get(t, []): desc.append('remove\t' + '\t'.join(x[:4]))
     for r in rows:
         a = r[0]
         if r[7] and pdb(r[7]) != '-' and r[6] != r[7]:

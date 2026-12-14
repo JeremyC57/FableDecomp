@@ -125,12 +125,30 @@ qn = {}
 for i in range(0, len(syms), 400):
     o = subprocess.run(['python3', LT + '/c32x/tools/qname.py'] + syms[i:i + 400], capture_output=True, text=True).stdout.splitlines()
     for s, l in zip(syms[i:i + 400], o): qn[s] = (l.split('\t') + [''])[:2]
+PDBCLS = set(c for k in PD for s in PD[k] for c in re.findall(r'@(\w+)@@', s))
 cm = []
 for x in ren:
     o = x['old'].split(' | '); n = x['new'].split(' | ')
     if len(o) != 1 or len(n) != 1 or o[0] not in qn or n[0] not in qn: continue
     (oc, on), (nc, nn) = qn[o[0]], qn[n[0]]
     if oc and nc and oc != nc and re.fullmatch(r'\w+', oc) and re.fullmatch(r'[\w:]+', nc) and (re.search(r'_Retail$|_[0-9a-fA-F]{8}$|Methods$', oc)): cm.append((x['row'], oc, nc))
+    elif oc and nc and oc != nc and re.fullmatch(r'\w{5,}', oc) and re.fullmatch(r'[\w:]+', nc) and oc not in PDBCLS: cm.append((x['row'], oc, nc))   # a made-up class (in no PDB name)
     if on and nn and on != nn and re.fullmatch(r'\w{6,}', on) and re.fullmatch(r'\w+', nn): cm.append((x['row'], on, nn))
 open(D + 'comment_map.tsv', 'w').write(''.join('\t'.join(c) + '\n' for c in sorted(set(cm))))
 print(len(set(cm)), 'comment-map entries')
+
+# one-source names from the GameCODA 2.10 SDK (coordinator 2026-12-14): a non-PDB new spelling with no Codex / registry descriptive line
+# whose decorated symbol is in an SDK library gets a line (basis one-source:gamecoda-sdk) and, on its own row, a // Descriptive: mark
+gc = dict(l.rstrip('\n').split('\t') for l in open(D + 'gamecoda_syms.tsv'))
+cdesc = set((l.split('\t')[0].lower(), l.split('\t')[1]) for l in open(P + 'DESCRIPTIVE.tsv').read().splitlines()[1:])
+rdesc = set((l.split('\t')[0], l.split('\t')[1]) for l in open(R + '/rebuild/oracles/descriptive_names.tsv').read().splitlines()[1:] if '\t' in l)
+ex = {}; mark = {}
+for x in ren:
+    for n in x['new'].split(' | '):
+        if not n or pdb(n) != '-' or generated(n) or '?A0x' in n or (x['target'], n) in cdesc or (x['target'], n) in rdesc: continue
+        if n in gc:
+            ex[(x['target'], n)] = f"{x['target']}\t{n}\tone-source:gamecoda-sdk\tthe decorated symbol is in the GameCODA 2.10 SDK libraries ({gc[n]}; docs/BUILDING.md GameCODA); the body reproduces HEAD's object (Codex pass 33 unit {x['row']})"
+            if x['kind'] == 'self': mark[x['row']] = f"{n.split('@')[0].lstrip('?')}: name from the GameCODA 2.10 SDK ({gc[n]}); no Fable PDB has it (one source)."
+open(D + 'desc_extra.tsv', 'w').write(''.join(v + '\n' for v in ex.values()))
+open(D + 'descmark.tsv', 'w').write(''.join(f'{a}\t{v}\n' for a, v in sorted(mark.items())))
+print(len(ex), 'GameCODA descriptive lines;', len(mark), 'marks')

@@ -11,7 +11,7 @@ os.makedirs(G+'/new',exist_ok=True); out=[]; forms=['address\tsource_form\ttest_
 BASE=["/O2","/Oy","/W3"]
 def rd(p): return open(p,encoding='utf-8',errors='strict').read()
 cmap=collections.defaultdict(list)
-for p in (S+'/naming/data/comment_map.tsv',G+'/COMMENT_MAP.tsv'):
+for p in (S+'/naming/data/comment_map.tsv',S+'/naming/data/comment_map_extra.tsv',G+'/COMMENT_MAP.tsv'):
     if os.path.exists(p):
         for l in rd(p).splitlines():
             q=l.split('\t')
@@ -20,6 +20,8 @@ amap={}
 if os.path.exists(S+'/naming/data/anon_map.tsv'):
     for l in rd(S+'/naming/data/anon_map.tsv').splitlines():
         q=l.split('\t'); amap[(q[0],q[1])]=q[2]
+dmark=dict(l.split('\t',1) for l in rd(S+'/naming/data/descmark.tsv').splitlines()) if os.path.exists(S+'/naming/data/descmark.tsv') else {}
+cdesc={(l.split('\t')[0].lower(),l.split('\t')[1]):(l.split('\t')[2],l.split('\t')[3]) for l in rd('/home/user/FableDecomp/rebuild/candidates/manual/pending/2026-12-14_codex_pass33_return/DESCRIPTIVE.tsv').splitlines()[1:] if l.count('\t')>=3}
 def lead(t):
     """the leading comment block (// lines and blank lines before the first code line), and the later full-line // comments"""
     L=t.replace('\r\n','\n').split('\n'); i=0
@@ -54,6 +56,12 @@ for l in open(G+'/units.tsv').read().splitlines():
         blk+=['//',f'// Body ported onto the shared headers from the Codex pass 33 unit {ur} (naming pass, 2026-12-14). The comments above are the landed','// row\'s; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).']
         src='\n'.join(blk)+'\n'+cx; sf='hybrid'
         if not src.endswith('\n'): src+='\n'
+    if a not in dmark and '// Descriptive:' not in src and sf=='hybrid':
+        ml0=re.search(r'^//\s*Leaf:\s*(\S+)',src,re.M)
+        if ml0 and (a,ml0.group(1)) in cdesc: dmark[a]=f"{cdesc[(a,ml0.group(1))][1]} (basis {cdesc[(a,ml0.group(1))][0]}; Codex pass 33 DESCRIPTIVE.tsv)"
+    if a in dmark and '// Descriptive:' not in src:
+        mm=re.search(r'^//\s*Leaf:.*\n',src,re.M)
+        if mm: src=src[:mm.end()]+'// Descriptive: '+dmark[a]+'\n'+src[mm.end():]
     ml=re.search(r'^//\s*Leaf:\s*(\S+)',src,re.M)
     if ml and '?A0x' in ml.group(1):
         r=amap.get((a,re.sub(r'\?A0x[0-9a-f]{8}','?A0x',ml.group(1))))

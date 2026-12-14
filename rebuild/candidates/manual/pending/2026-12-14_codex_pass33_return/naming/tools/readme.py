@@ -58,7 +58,11 @@ L += [f'- {len(sp)} addresses keep their status and lose spellings.', '',
       f'- {len(cat)} lines: a pass pattern changes where Codex\'s test prints `<addr>_TEST PASS`, flags change where the unit\'s `// Flags:` line differs from the catalog.', '']
 if dr:
     L += [f'## Rows of this component not applied ({len(dr)}, `DROPPED.tsv`)'] + [f'- 0x{d[0].upper()} ({d[1]}): {d[2][:220]}' for d in dr] + ['']
+if any(d[0] == 'replace' for d in desc):
+    subprocess.run(['python3', T + 'classcheck.py', g], stdout=subprocess.DEVNULL)
+    L += [open(G + '/CLASSCHECK.md').read().rstrip(), '']
+if os.path.exists(f'{S}/naming/extra/{g}.md'): L += [open(f'{S}/naming/extra/{g}.md').read().rstrip(), '']
 L += ['## To land', 'Copy the files of `FILES.tsv`; `TABLE_CHANGES.tsv` through apply_table; append `SELF_SYMBOLS.tsv`; `RELABEL.tsv` through relabel_tab.py;',
-      '`LABELS.tsv`; `DESCRIPTIVE.tsv` (add / remove); `CATALOG.tsv`.', '']
+      '`LABELS.tsv`; `DESCRIPTIVE.tsv` (add / replace / remove; a replace is used where the address already has a registry line); `CATALOG.tsv`.', '']
 open(N + '/README.md', 'w').write('\n'.join(L))
 print(g, len(rows), 'rows; notes at', N)
