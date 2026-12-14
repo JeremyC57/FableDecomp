@@ -1421,7 +1421,6 @@ address	set	witnessed_by_other_row	symbol
 00514210	fablewin	n	??4?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
 005143e0	fablewin	y	?size@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBEIXZ
 00514e20	fablewin	y	??0?$CArray@E@@QAE@I@Z
-00515320	fablewin	y	??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z
 005155f0	fablewin	n	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ
 00515620	fablewin	n	??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
 00515720	fablewin	n	??0?$vector@VCPlayerPositionInfo@CWorldMap@@V?$allocator@VCPlayerPositionInfo@CWorldMap@@@std@@@std@@QAE@I@Z
@@ -1651,7 +1650,6 @@ address	set	witnessed_by_other_row	symbol
 005bb9e4	fablewin	n	??0CEnginePrimitiveHandle@@QAE@XZ
 005bb9fa	fablewin	n	??0CEngineTextureMorph@@QAE@ABV0@@Z
 005bbbce	fablewin	y	??_GCEngineTextureMorph@@QAEPAXI@Z
-005bbbf3	fablewin	y	??A?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAEAAJABW4EClothingSuitPart@@@Z
 005bc0d3	fablewin	y	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
 005bc3e3	fablewin	n	?GetType@CEventReceivedItemInInventory@NEntityEvents@@UBE?AW4EEventType@2@XZ
 005c0511	fablewin	y	?ReleaseData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXXZ
@@ -1831,7 +1829,6 @@ address	set	witnessed_by_other_row	symbol
 00643970	fablewin	n	?GetTRPos@C2DBoxF@@QBE?AVC2DVector@@XZ
 00654893	fablewin	n	??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
 00654af5	fablewin	y	??$IS_THING_ALIVE@PAVCThingObject@@@@YI_NABQAVCThingObject@@@Z
-00654b0a	fablewin	y	?ReleaseData@?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ
 00654b4f	fablewin	y	?ReleaseData@?$CCountedPointer@VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ
 00654b7b	fablewin	y	??$?0VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@@@Z
 00654b94	fablewin	y	?ReleaseData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ

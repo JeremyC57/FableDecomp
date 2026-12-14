@@ -1,0 +1,16 @@
+0048cb50 NEQ	NEQ	0048bc40	b	pickany	33	36	n	n	?IsIncludedInThingScans@CThing@@QBE_NXZ
+005163b0 NEQ	NEQ	00405c10	b	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+005163b0 NEQ	NEQ	0048bc40	b	pickany	33	36	n	n	?IsIncludedInThingScans@CThing@@QBE_NXZ
+005b5be6 NEQ	NEQ	0042af3c	a,b,c	strong	47	98	y	y	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+005b5be6 NEQ	NEQ	0057ff92	a,b	strong	47	162	y	y	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+005b5be6 NEQ	NEQ	005935c4	a,b	strong	47	162	y	y	??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z
+005fd1d0 NEQ	NEQ	006153c0	b	pickany	58	62	n	n	??1?$list@PAVCThing@@@@QAE@XZ
+005fd1d0 NEQ	NEQ	00617780	a,b	strong	59	144	y	y	?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z
+0064f885 NEQ	NEQ	00654b36	a,b	pickany	28	25	y	y	??$?0UCQuestInfoElementBar@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@1@@Z
+0064f885 NEQ	NEQ	0065707e	a,b	pickany	65	62	y	y	??0?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementBar@1@@Z
+008285d0 NEQ	NEQ	00440990	a,b,c	pickany	34	216	y	y	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+008285d0 NEQ	NEQ	00485ff3	b	pickany	50	49	n	n	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+008285d0 NEQ	NEQ	0050e540	a,b	pickany	35	112	y	y	??$find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z
+008e7040 NEQ	NEQ	0040dce0	a,b	strong	28	21	y	y	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+008e7040 NEQ	NEQ	008e6fb0	a,b	strong	25	112	y	y	?find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z
+0099cc80 NEQ	NEQ	0099cb00	c	pickany	154	145	n	n	?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z

@@ -1,0 +1,11 @@
+# leaf ??0CWideStringData@@QAE@PBGJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@G@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@G@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@PAG@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_String_base@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z
+EQ	EQ	0099ca40	c	pickany	44	44	n	n	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@PBGIABV?$allocator@G@1@@Z

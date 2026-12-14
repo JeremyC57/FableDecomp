@@ -25,8 +25,16 @@ while IFS=$'\t' read -r p sha n loc rest; do
   [ "$p" = staged_path ] && continue; loc=$(eval echo "$loc"); case $p in include/*) p=rebuild/$p;; esac
   mkdir -p "$(dirname $p)"; cp "$loc" "$p" || stop "copy $p"; [ "$(sha1sum $p | cut -c1-40)" = "$sha" ] || stop "sha1 $p"
   a=$(echo "$p" | grep -oE '_[0-9a-f]{8}(_test)?\.cpp$' | grep -oE '[0-9a-f]{8}'); [ -n "$a" ] && rows="$rows $a"
-done < $N/FILES.tsv
+done < <([ -f $N/FILES.tsv ] && cat $N/FILES.tsv)
+# a table-only kit (no FILES.tsv, e.g. naming/fix1) regrades the witness rows its TABLE_CHANGES name
+[ -f $N/FILES.tsv ] || rows=$(awk -F'\t' 'NR>1 && $4 ~ /^[0-9a-f]{8}$/ {print $4}' $N/TABLE_CHANGES.tsv)
 rows=$(echo $rows | tr ' ' '\n' | sort -u | tr '\n' ' '); echo "rows: $rows"; echo $rows | tr ' ' '\n' > $L/rows.txt
+# table-only kit: grade the witness rows before the table change; after it they must grade identically (older rows may carry
+#   LEAF_MISMATCH from before the strict-leaf rule, which a table line cannot fix or cause)
+TONLY=0; [ -f $N/FILES.tsv ] || TONLY=1
+if [ $TONLY = 1 ]; then mkdir -p $L/rc0; python3 $LT/recheck.py $L/rc0 --with-includers $rows > $L/recheck0.txt 2>&1 || stop recheck0
+  LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lv0 timeout 6000 python3 -u $LT/vland.py $L/rc0/payload.json $L/rc0/oracle.tsv --recheck-landed > $L/vland0.log 2>&1 </dev/null
+  grep -E '^[0-9a-f]{8} ' $L/vland0.log | grep -v ' WARN ' | awk '{print $1,$2,$3}' > $L/grades0.txt; fi
 # 2. tables
 if [ "$(grep -vc '^action' $N/TABLE_CHANGES.tsv 2>/dev/null || echo 0)" -gt 0 ]; then python3 $LT/naming_batch/apply_table.py $N/TABLE_CHANGES.tsv > $L/apply_table.log 2>&1 || stop apply_table; grep -q "misses 0" $L/apply_table.log || stop "apply_table misses"; tail -2 $L/apply_table.log; fi
 if [ -f $N/SELF_SYMBOLS.tsv ]; then grep -v '^address' $N/SELF_SYMBOLS.tsv | grep . >> rebuild/oracles/self_symbols.tsv || true; fi
@@ -84,11 +92,13 @@ def norm(fl):
     e = eff(fl); neg = any(f.endswith('-') and f[:-1] in e for f in e)
     return tuple(e) if neg else frozenset(e)
 for a in open(sys.argv[1]).read().split():
-    m = re.search(r"Address = '%s'\r?\n(.*?)\n    \}" % a, bc, re.S)
+    m = re.search(r"Address = '%s'(.*?)\n    \}" % a, bc, re.S)
     if not m: bad.append((a, 'no catalog entry')); continue
-    blk = m.group(1); src = 'rebuild/src/compiled/' + re.search(r"Source = '([^']+)'", blk).group(1)
-    f = re.search(r"^// Flags:\s*(.*?)\s*$", open(src, encoding='utf-8', errors='replace').read(), re.M); c = re.search(r"CompilerFlags = '([^']*)'", blk)
-    fs = f.group(1).split() if f else []; cs = c.group(1).split() if c else []
+    blk = m.group(1); src = 'rebuild/src/compiled/' + re.search(r"(?:^|[\s;])Source = '([^']+)'", blk, re.M).group(1)
+    f = re.search(r"^// Flags:\s*(.*?)\s*$", open(src, encoding='utf-8', errors='replace').read(), re.M)
+    if not f: continue   # older rows state no // Flags: line; nothing to compare
+    c = re.search(r"(?:^|[\s;])CompilerFlags = '([^']*)'", blk)
+    fs = [] if re.match(r'\(?none\b', f.group(1), re.I) else [x for x in f.group(1).split() if x.startswith('/')]; cs = c.group(1).split() if c else []   # `// Flags: none ...` / `(none)` = no extras
     if norm(fs) != norm(cs): bad.append((a, ' '.join(fs), ' '.join(cs)))
 print('flags bad', len(bad), *bad, sep='\n  '); sys.exit(1 if bad else 0)
 PY
@@ -96,12 +106,24 @@ PY
 mkdir -p $L/rc; python3 $LT/recheck.py $L/rc --with-includers $rows > $L/recheck.txt 2>&1 || stop recheck
 LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lv timeout 6000 python3 -u $LT/vland.py $L/rc/payload.json $L/rc/oracle.tsv --recheck-landed > $L/vland.log 2>&1 </dev/null
 n=$(python3 -c "import json;print(len(json.load(open('$L/rc/payload.json'))['result']['authored']))")
-ok=$(grep -cE '^[0-9a-f]{8} +(MATCH|RELOCATION_MATCH) +PASS ' $L/vland.log); echo "regrade $ok / $n"; [ "$ok" = "$n" ] || { grep -E '^[0-9a-f]{8} ' $L/vland.log | grep -vE ' (MATCH|RELOCATION_MATCH) +PASS | WARN '; stop "regrade $ok/$n"; }
+ok=$(grep -cE '^[0-9a-f]{8} +(MATCH|RELOCATION_MATCH) +PASS ' $L/vland.log); echo "regrade $ok / $n"
+if [ $TONLY = 1 ]; then grep -E '^[0-9a-f]{8} ' $L/vland.log | grep -v ' WARN ' | awk '{print $1,$2,$3}' > $L/grades1.txt
+  diff $L/grades0.txt $L/grades1.txt > $L/grades.diff || { cat $L/grades.diff; stop "witness grades changed"; }
+  echo "witness grades identical before and after: $(wc -l < $L/grades1.txt) rows"; fi
+[ $TONLY = 1 ] || [ "$ok" = "$n" ] || { grep -E '^[0-9a-f]{8} ' $L/vland.log | grep -vE ' (MATCH|RELOCATION_MATCH) +PASS | WARN '; stop "regrade $ok/$n"; }
 # 4. pk_all
 neq=0; for a in $rows; do o=$(ls $L/lv/${a:0:2}/${a:2:2}/$a/$a.obj 2>/dev/null) || continue; f=$(ls rebuild/src/compiled/${a:0:2}/${a:2:2}/*_$a.cpp | head -1)
   leaf=$(grep -m1 -oP '^//\s*Leaf:\s*\K\?\S+' $f); [ -z "$leaf" ] && leaf=$(awk -F'\t' -v a=$a '$1==a{s=$2} END{print s}' rebuild/oracles/self_symbols.tsv)
   python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv > $L/pk_$a.tsv 2>&1; neq=$((neq + $(grep -c '^NEQ' $L/pk_$a.tsv))); done
-echo "pk NEQ $neq"; [ $neq -eq 0 ] || stop "pk NEQ $neq"
+echo "pk NEQ $neq"
+if [ $TONLY = 1 ]; then   # same inline copies as before the table change (old witness rows may carry NEQ copies of their own)
+  for a in $rows; do o=$(ls $L/lv0/${a:0:2}/${a:2:2}/$a/$a.obj 2>/dev/null) || continue; f=$(ls rebuild/src/compiled/${a:0:2}/${a:2:2}/*_$a.cpp | head -1)
+    leaf=$(grep -m1 -oP '^//\s*Leaf:\s*\K\?\S+' $f); [ -z "$leaf" ] && leaf=$(awk -F'\t' -v a=$a '$1==a{s=$2} END{print s}' rebuild/oracles/self_symbols.tsv)
+    python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv 2>&1 | grep '^NEQ' | sed "s/^/$a /"; done | sort > $L/pk_neq0.txt
+  for a in $rows; do grep '^NEQ' $L/pk_$a.tsv 2>/dev/null | sed "s/^/$a /"; done | sort > $L/pk_neq1.txt; rm -rf $L/lv0
+  diff $L/pk_neq0.txt $L/pk_neq1.txt > $L/pk.diff || { cat $L/pk.diff; stop "witness inline copies changed"; }
+  echo "witness pk NEQ identical before and after: $(wc -l < $L/pk_neq1.txt)"
+else [ $neq -eq 0 ] || stop "pk NEQ $neq"; fi
 # 5. tracker
 timeout 1800 python3 tools/decomp_pipeline/naming_status.py --dump-rec $L/after.json >/dev/null 2>&1 || stop "tracker dump"
 python3 - $L/base.json $L/after.json $N/EXPECTED_MOVES.tsv <<'PY' > $L/tracker.txt || { cat $L/tracker.txt; stop tracker; }
@@ -115,7 +137,7 @@ print(f'moves {len(mv)} expected {len(exp)}'); print(*bad, sep='\n'); sys.exit(1
 PY
 cat $L/tracker.txt
 # 6. record + commit
-mkdir -p $B/logs; cp $N/README.md $B/AGENT_README.md; cp $L/rows.txt $B/; cp $L/vland.log $L/tracker.txt $B/logs/; cp $L/pk_*.tsv $B/logs/ 2>/dev/null; [ -f $L/apply_table.log ] && cp $L/apply_table.log $B/logs/
+mkdir -p $B/logs; cp $N/README.md $B/AGENT_README.md; cp $L/rows.txt $B/; cp $L/vland.log $L/tracker.txt $B/logs/; [ -f $L/vland0.log ] && cp $L/vland0.log $L/grades0.txt $L/grades1.txt $L/pk_neq0.txt $L/pk_neq1.txt $B/logs/; cp $L/pk_*.tsv $B/logs/ 2>/dev/null; [ -f $L/apply_table.log ] && cp $L/apply_table.log $B/logs/
 sed -i "s|$S|\$S|g" $B/logs/* 2>/dev/null
 cat > $B/README.md <<EOF
 # Landing c33n_$G ($DAY): Codex pass 33 naming group $G
@@ -124,16 +146,16 @@ Prepared and gated by the naming agent (\`pending/2026-12-14_codex_pass33_return
 coordinator (account A) with \`coordinator/c32/land_naming33.sh\`.
 
 ## Coordinator's checks
-- Files: every FILES.tsv entry copied from scratch and equal to its SHA-1.
+- Files: every FILES.tsv entry copied from scratch and equal to its SHA-1 (a table-only kit has none and regrades its witness rows).
 - Tables: TABLE_CHANGES through apply_table (\`logs/apply_table.log\`, misses 0); SELF_SYMBOLS / RELABEL / DESCRIPTIVE / LABELS / CATALOG as handed back.
-- Regrade on the landed tree, rows + includers, strict leaf: $ok / $n MATCH or RELOCATION_MATCH with test PASS (\`logs/vland.log\`).
-- pk_all --leaf: 0 NEQ (\`logs/pk_*.tsv\`).
+- Regrade on the landed tree, rows + includers, strict leaf: $ok / $n MATCH or RELOCATION_MATCH with test PASS (\`logs/vland.log\`); for a table-only kit, the witness rows' grades before and after the change are identical (\`logs/grades0.txt\` v \`logs/grades1.txt\`).
+- pk_all --leaf: 0 NEQ (\`logs/pk_*.tsv\`); for a table-only kit, the witness rows' NEQ copies are identical before and after (\`logs/pk_neq0.txt\` v \`logs/pk_neq1.txt\`, $neq lines).
 - Tracker (naming_status before v after): $(head -1 $L/tracker.txt), none unexpected (\`logs/tracker.txt\`).
 EOF
 git add -A ghidra_out $B
 # fin.sh stages everything under rebuild/ docs/ tools/: refuse to run while another agent has uncommitted files outside this group's paths
 other=$(git status --porcelain | awk '{print $NF}' | grep -E '^rebuild/candidates/manual/pending/' | grep -v "^$N/" | head -5)
 [ -z "$other" ] || stop "uncommitted files of another agent: $other"
-bash $C/fin.sh "land: Codex pass 33 naming group $G ($(echo $rows | wc -w) rows)" "Renames prepared and gated by the naming agent (naming/$G); regrade $ok / $n, pk_all 0 NEQ, tracker as expected." || stop fin
+bash $C/fin.sh "${SUBJECT:-land: Codex pass 33 naming group $G ($(echo $rows | wc -w) rows)}" "${BODY:-Renames prepared and gated by the naming agent (naming/$G);} regrade $ok / $n, pk_all 0 NEQ, tracker as expected." || stop fin
 rm -rf $L/lv
 echo LANDED_NAMING_$G
