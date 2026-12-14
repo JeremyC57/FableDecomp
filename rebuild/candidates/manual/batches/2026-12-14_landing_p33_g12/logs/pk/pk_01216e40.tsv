@@ -1,0 +1,8 @@
+# leaf ?Run@CBaseMediaFilter@@UAGJ_J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Lock@CCritSec@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Unlock@CCritSec@@QAEXXZ
+EQ	EQ	00ca48a0	b	pickany	22	22	n	n	??0CAutoLock@@QAE@PAVCCritSec@@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??1CAutoLock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??4CRefTime@@QAEAAV0@_J@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L990
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Run@CBaseMediaFilter@@UAGJ_J@Z

@@ -1,0 +1,3 @@
+# leaf ?CheckExisting@CSoundEventManager@@QAEHPAVCSoundSample@@JJJJK@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 242 bytes v retail 18; no single object block of the retail length)
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L748
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CheckExisting@CSoundEventManager@@QAEHPAVCSoundSample@@JJJJK@Z

@@ -1,30 +1,12 @@
-// CCodaContext::Create2DSource(unsigned int) -- compiler-generated cleanup and frame handler.
-// Retail: 0x01214FE0, 21 bytes; associated EH section for parent 0x00C3DA60.
-// Leaf: .text$x
+// EH funclet @ 0x01214FE0 of CCodaContext::Create2DSource (parent @ 0x00C3DA60): VC7.1 emits the unwind funclets and the
+// __ehhandler thunk of an EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row
+// has no code of its own: it is produced by the parent's translation unit, included below.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x01214FE0, 21 bytes (11-byte cleanup + 10-byte frame handler).
+// Was (census fix 2026-12-14): a row-local copy of the parent body (written before the parent 0x00C3DA60 landed), graded whole;
+//   the copy gave the address 0x00C3DA60 a second strong definition. Now the include of the landed parent.
 // Flags: /EHsc
-// Extent: cleanup11bytes; frame handler10bytes; complete associated compiler section.
-// The parent 0x00C3DA60 CCodaContext::Create2DSource (not landed yet) follows verbatim; only its EH section is graded here.
-// 00C3DA60 CCodaContext::Create2DSource -- original parent of assigned01214FE0 EH section.
-// Parent leaf: ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
-#define FABLE_RETAIL_CCODACONTEXT_PROCESS
-#define FABLE_RETAIL_CCODACONTEXT_SETERROR
-#define FABLE_RETAIL_CCODACONTEXT_CREATE3D
-#define FABLE_RETAIL_CCODACONTEXT_CREATE2D
-#include "engine/CCodaContext.h"
-#include "engine/CCoda2DSource.h"
-FABLE_STATIC_ASSERT(sizeof(CCodaContext)==168);
-CCoda2DSource* CCodaContext::Create2DSource(unsigned int ffCaps)
-{
- CCoda2DSource* pSource;
- if(m_nMax2DSources>0){
-  CCodaObject* pObject=m_2DSources.GetFree();
-  if(!pObject){CODA.SetError(-9);pSource=0;}
-  else pSource=static_cast<CCodaSource*>(pObject)->Get2D();
- }else if(m_nMax2DSources==-1)pSource=new CCoda2DSource;
- else {CODA.SetError(-9);pSource=0;}
- if(!pSource)return pSource;
- if(!pSource->Create(ffCaps)){ReleaseSource(pSource);pSource=0;}
- if(m_nMax2DSources>0)m_2DSources.RemoveFree();
- m_2DSources.Add(pSource);
- return pSource;
-}
+// Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 21-byte `$L` block. Proof
+//        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01214FE0, +21) under a relocation mask, the block
+//        ending at the `__ehhandler$` thunk (`mov eax,FuncInfo ; jmp __CxxFrameHandler`) that follows this funclet in retail;
+//        relocations of the slice that the table binds point at retail's targets (0/0).
+#include "../src/compiled/00/c3/CCodaContext_Create2DSource_00c3da60.cpp"

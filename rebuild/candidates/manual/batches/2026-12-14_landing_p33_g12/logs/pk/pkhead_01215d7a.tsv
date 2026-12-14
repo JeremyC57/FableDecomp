@@ -1,0 +1,14 @@
+# leaf ?WaitForSlot@PKCBufferedReader@@QAE_NK@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 281 bytes v retail 18; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c16750	b	strong	13	13	y	y	??0CDebugBreak@@QAE@XZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NEQ_AMBIG	NEQ	00c4ac70	b,c	strong	564	568	y	y	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+NEQ_AMBIG	NEQ	01215d58	c	strong	564	8	y	y	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+NEQ_AMBIG	NEQ	01215d60	c	strong	564	8	y	y	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+NEQ_AMBIG	NEQ	01215d68	c	strong	564	8	y	y	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L524
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L525
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L526
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L569
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?WaitForSlot@PKCBufferedReader@@QAE_NK@Z

@@ -3,4 +3,8 @@
 // it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
 // Leaf: ?SubmitFrame@CCodaFrameStreamer@@UAEXPAVCCodaFrame@@@Z
 // Flags: /EHsc
+// Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 26-byte `$L` block. Proof
+//        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01215B80, +26) under a relocation mask, the block
+//        ending at the `__ehhandler$` thunk (`mov eax,FuncInfo ; jmp __CxxFrameHandler`) that follows this funclet in retail;
+//        relocations of the slice that the table binds point at retail's targets (1/1).
 #include "../src/compiled/00/c4/CCodaFrameStreamer_SubmitFrame_00c49470.cpp"

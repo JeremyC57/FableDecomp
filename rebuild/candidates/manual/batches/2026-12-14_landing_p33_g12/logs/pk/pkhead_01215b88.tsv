@@ -1,0 +1,6 @@
+# leaf ?SubmitFrame@CCodaFrameStreamer@@UAEXPAVCCodaFrame@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 415 bytes v retail 18; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1015
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1016
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SubmitFrame@CCodaFrameStreamer@@UAEXPAVCCodaFrame@@@Z
