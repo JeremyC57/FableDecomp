@@ -1,0 +1,5 @@
+row	target	kind	old	new	old_pdb	new_pdb	target_self	table_spellings	verdict
+00c45940	0128f604	callee		_kPi		-		?kPi@CRampedParam@@2MB | _kPi	OK
+00c45940	0128f608	callee		_kTwoPi		-		?g_TwoPi@@3MB | ?kTwoPi@CRampedParam@@2MB | _kTwoPi	OK
+00c45940	012b1eb8	callee		_kMinusPi		-		?kMinusPi@CRampedParam@@2MB | _kMinusPi	OK
+00f27650	0042d9e0	callee	??0CDefClassBase@@QAE@XZ	??0CDefClassBase@@AAE@XZ	-	F	??0CDefClassBase@@AAE@XZ	??0CDefClassBase@@AAE@XZ | ??0CPSCBase@@QAE@XZ	OK

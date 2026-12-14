@@ -1,0 +1,16 @@
+address	unit	reason
+00c45220	respell/00c45220	PK: 1 gained copies not EQ and reachable
+00c45140	respell/00c45140	NAME: NEW_IS_STANDIN at 00c45140: ?Find@?$PKCTRList@VCUnprovenListItem_012b7bc8@@@@UAEPAVCUnprovenListItem_012b7bc8@@PBV2@@Z
+00c45160	respell/00c45160	NAME: NEW_IS_STANDIN at 00c45160: ?Remove@?$PKCTRList@VCUnprovenListItem_012b7bc8@@@@UAEXPAVCUnprovenListItem_012b7bc8@@@Z
+00c45180	respell/00c45180	NAME: NEW_IS_STANDIN at 00c45180: ?Add@?$PKCTRList@VCUnprovenListItem_012b7bc8@@@@UAEXPAVCUnprovenListItem_012b7bc8@@@Z
+00c45280	respell/00c45280	NAME: NEW_IS_STANDIN at 00c45280: ?Visit@CParam_012b7c08@@UAEXPAX@Z
+00c452f0	respell/00c452f0	NAME: NEW_IS_STANDIN at 00c452f0: ?TransferAllFrom@CVtable_012b7ca0@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b7bc8@@@@@Z
+00c45360	respell/00c45360	NAME: NEW_IS_STANDIN at 00c45360: ?FindByKey@CVtable_012b7ca0@@UAEPAVCUnprovenListItem_012b7bc8@@PBX@Z
+00c45380	respell/00c45380	NAME: NEW_IS_STANDIN at 00c45380: ?IsEqual@CVtable_012b7ca0@@UBEHPBX0@Z
+00c453a0	respell/00c453a0	NAME: NEW_IS_STANDIN at 00c453a0: ?IsLess@CVtable_012b7ca0@@UBEHPBX0@Z
+00c453c0	respell/00c453c0	NAME: NEW_IS_STANDIN at 00c453c0: ?IsKeyEqual@CVtable_012b7ca0@@UBEHPBX0@Z
+00c453e0	respell/00c453e0	NAME: NEW_IS_STANDIN at 00c453e0: ?IsKeyLess@CVtable_012b7ca0@@UBEHPBX0@Z
+00c45440	respell/00c45440	NAME: NEW_IS_STANDIN at 00c45440: ?TransferAllFrom@CVtable_012b7ce8@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b4190@@@@@Z
+00c454b0	respell/00c454b0	NAME: NEW_IS_STANDIN at 00c454b0: ?IsEqual@CVtable_012b7ce8@@UBEHPBX0@Z
+00c454d0	respell/00c454d0	NAME: NEW_IS_STANDIN at 00c454d0: ?IsLess@CVtable_012b7ce8@@UBEHPBX0@Z
+00d71b30	respell/00d71b30	TRACKER: NEW_SPLIT 0143e8ec agree_unverified -> split_fixable ?NullString@CScriptThing@@1VCCharString@@A (00d71b30) || ?NullString@CScriptThing@@2VCCharString@@A (00e39140)
