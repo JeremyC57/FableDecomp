@@ -1,0 +1,4 @@
+address	unit	reason
+00a15140	respell/00a15140	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a76060	respell/00a76060	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+00a792e0	respell/00a792e0	TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)

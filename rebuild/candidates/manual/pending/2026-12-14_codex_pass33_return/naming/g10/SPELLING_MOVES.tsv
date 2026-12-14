@@ -1,0 +1,7 @@
+address	status	n_before	n_after	spellings_after
+00514400	split_fixable	4	3	??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@ABV01@@Z (005bc1b0,self) || ??0CSectionSet@@QAE@ABU0@@Z (004ff490) || ??0SStringSet@@QAE@ABU0@@Z (006bab80)
+005152c0	split_unknown	3	2	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_i (00517720,self) || ?_M_insert_dispatch@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@@2@U?$_List_const_iterator@VC2DLineF@@@2@1ABU__false_ (0051a880)
+00517720	split_fixable	3	2	??4?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z (00a81e20,self) || ??4CElement4_00517720@@QAEAAU0@ABU0@@Z (00a82620)
+005bc29e	split_unknown	3	2	??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphS (00709d60,self) || ?AutoTinyFinishRead_005bc29e@@YIXPAX0PAD@Z (005bc2d7)
+009d68a0	split_fixable	5	2	?Discard@CCountedResourcePointer@@QAEXXZ (00bf38f0) || ?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z (00be04f0,self)
+00a62920	split_fixable	3	2	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z (009c3530,009c5110,009d5f10,009d6730,self) || ??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z (009d5b60)
