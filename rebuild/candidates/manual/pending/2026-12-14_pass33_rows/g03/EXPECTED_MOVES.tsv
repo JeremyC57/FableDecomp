@@ -1,0 +1,10 @@
+address	from	to	self_leaf
+00507070	-	agree_pdb	?BuildStaticMapGenerationVisibilityInfo@CWorldMap@@QAEXAAVCStaticMapGenerationVisibiilityInfo@@@Z
+00651273	-	agree_pdb	?DrawAt@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+007542b0	-	agree_pdb	?OnAppearanceDraw@CTCLook@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z
+007d75a0	-	agree_pdb	?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z
+007e0f20	-	agree_pdb	?FrameUpdate@CTCAICreatureWillPowerIndicator@@UAEXXZ
+00871cb0	-	agree_pdb	?GetTarget@CCombatActionBase@@QBEPBVCThing@@XZ
+008e9b70	-	agree_pdb	?AnimUpdate@CModeStrafe@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+00bca510	-	agree_pdb	?GetBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@W4EVertexType@@JJKW4EVertexBufferPool@@@Z
+0129cfd0	-	agree_pdb	

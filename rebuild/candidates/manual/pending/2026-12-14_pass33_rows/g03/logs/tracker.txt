@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00507070	-	->	agree_pdb	1	?BuildStaticMapGenerationVisibilityInfo@CWorldMap@@QAEXAAVCStaticMapGenerationVisibiilityInfo@@@Z
+MOVE	00651273	-	->	agree_pdb	1	?DrawAt@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	007542b0	-	->	agree_pdb	1	?OnAppearanceDraw@CTCLook@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z
+MOVE	007d75a0	-	->	agree_pdb	1	?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z
+MOVE	007e0f20	-	->	agree_pdb	1	?FrameUpdate@CTCAICreatureWillPowerIndicator@@UAEXXZ
+MOVE	00871cb0	-	->	agree_pdb	1	?GetTarget@CCombatActionBase@@QBEPBVCThing@@XZ
+MOVE	008e9b70	-	->	agree_pdb	1	?AnimUpdate@CModeStrafe@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+MOVE	00bca510	-	->	agree_pdb	1	?GetBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@W4EVertexType@@JJKW4EVertexBufferPool@@@Z
+MOVE	0129cfd0	-	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

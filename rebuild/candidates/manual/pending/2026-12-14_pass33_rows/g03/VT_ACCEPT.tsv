@@ -1,0 +1,2 @@
+address	reason
+00f277f0	vtgate2 finds no RTTI for ??_7CHeroSoulsCreatureDef (retail vftable not found); vtnortti (retail table 0x012FB500 from the binding table) is GATE2 OK, logs/vtnortti_00f277f0.txt

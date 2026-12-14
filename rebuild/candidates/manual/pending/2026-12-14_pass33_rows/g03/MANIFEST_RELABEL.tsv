@@ -1,0 +1,8 @@
+address	module	name	manifest_name_now	manifest_module_now
+00651273	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar	DrawAt	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::vfunc_0	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar
+007542b0	CTCLook	OnAppearanceDraw	CTCLook::OnAppearanceDraw	CTCLook
+00807c30	std	__find_if<NPlayerTargeting::CTargetPoint *, CFilter_Bind3<CThingFilter_IsInFOV, `anonymous namespace'::CTargetPointFilter_FurtherFromPosThan, std::unary_negate<`anonymous namespace'::CTargetPointFilter_IsLockedTarget>>>	std_remove_if_ByPredicate	_global
+00807f20	std	__find_if<NPlayerTargeting::CTargetPoint *, `anonymous namespace'::CTargetPointIsNotEnemyOfThing>	std_find_if_EnemyFilter	_global
+00871cb0	CCombatActionBase	GetTarget	FUN_00871cb0	_global
+00bca510	CEngineVertexBufferPool	GetBuffer	CEngineVertexBufferPool_AllocateBuffer	_global
+00f277f0	std::vector<CHeroSoulsCreatureDef, std::allocator<CHeroSoulsCreatureDef>>	_M_fill_insert	_M_fill_insert	std::vector<CHeroSoulsCreatureDef>

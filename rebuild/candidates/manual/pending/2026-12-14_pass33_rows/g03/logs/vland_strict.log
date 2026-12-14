@@ -1,0 +1,38 @@
+addr       parity           behav  name
+00507070   RELOCATION_MATCH PASS   BuildStaticMapGenerationVisibilityInfo
+0059fc17   RELOCATION_MATCH PASS   AlreadyHaveSpecial
+005f59c7   RELOCATION_MATCH PASS   ConstructPCExpressionsList
+00621f70   RELOCATION_MATCH PASS   TakeQuest
+00651273   RELOCATION_MATCH PASS   DrawAt
+007542b0   RELOCATION_MATCH PASS   OnAppearanceDraw
+007a76f0   RELOCATION_MATCH PASS   CreateStartUpEffect
+007d75a0   RELOCATION_MATCH PASS   GetRandomCard
+007e0f20   RELOCATION_MATCH PASS   FrameUpdate
+007f6200   WARN RELOC_NAME: ??$?RVCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingCreatureBase@@PAV1@0@Z -> 007f6f20 labelled 'CThingCompare_BestCreatureToAttack::operator()'
+007f6200   RELOCATION_MATCH PASS   UpdatePBestEnemyCreatureForAttack
+00807c30   RELOCATION_MATCH PASS   CTargetPointFilter_IsLockedTarget>>>
+00807f20   RELOCATION_MATCH PASS   CTargetPointIsNotEnemyOfThing>
+00871cb0   RELOCATION_MATCH PASS   GetTarget
+008e9b70   RELOCATION_MATCH PASS   AnimUpdate
+00a3a410   RELOCATION_MATCH PASS   AddFile
+00bca510   RELOCATION_MATCH PASS   GetBuffer
+00f277f0   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 17
+  00507070 RELOCATION_MATCH CWorldMap::?BuildStaticMapGenerationVisibilityInfo@CWorldMap@@QAEXAAVCStaticMapGenerationVisibiilityInfo@@@Z
+  0059fc17 RELOCATION_MATCH CTCInventoryTrade::?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z
+  005f59c7 RELOCATION_MATCH CTCInventoryAbilities::?ConstructPCExpressionsList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  00621f70 RELOCATION_MATCH CTCInventoryQuests::?TakeQuest@CTCInventoryQuests@@QAEXJ@Z
+  00651273 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::?DrawAt@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+  007542b0 RELOCATION_MATCH CTCLook::?OnAppearanceDraw@CTCLook@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z
+  007a76f0 RELOCATION_MATCH CTCBattleCharge::?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ
+  007d75a0 RELOCATION_MATCH CTCTavernGameCardPairs::?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z
+  007e0f20 RELOCATION_MATCH CTCAICreatureWillPowerIndicator::?FrameUpdate@CTCAICreatureWillPowerIndicator@@UAEXXZ
+  007f6200 RELOCATION_MATCH CTCTargetingAI::?UpdatePBestEnemyCreatureForAttack@CTCTargetingAI@@QAEX_N@Z
+  00807c30 RELOCATION_MATCH std::??$__find_if@PAVCTargetPoint@NPlayerTargeting@@V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0x679bfd01@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0x679bfd01@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0x679bfd01@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0x679bfd01@@@std@@@@ABUrandom_access_iterator_tag@0@@Z
+  00807f20 RELOCATION_MATCH std::??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCTargetPointIsNotEnemyOfThing@?A0x286e887b@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCTargetPointIsNotEnemyOfThing@?A0x286e887b@@ABUrandom_access_iterator_tag@0@@Z
+  00871cb0 RELOCATION_MATCH CCombatActionBase::?GetTarget@CCombatActionBase@@QBEPBVCThing@@XZ
+  008e9b70 RELOCATION_MATCH NCreatureMode::CModeStrafe::?AnimUpdate@CModeStrafe@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+  00a3a410 RELOCATION_MATCH CWADBank::?AddFile@CWADBank@@QAEXABVCWideString@@@Z
+  00bca510 RELOCATION_MATCH CEngineVertexBufferPool::?GetBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@W4EVertexType@@JJKW4EVertexBufferPool@@@Z
+  00f277f0 RELOCATION_MATCH std::vector<CHeroSoulsCreatureDef, std::allocator<CHeroSoulsCreatureDef>>::?_M_fill_insert@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEXPAVCHeroSoulsCreatureDef@@IABV3@@Z
