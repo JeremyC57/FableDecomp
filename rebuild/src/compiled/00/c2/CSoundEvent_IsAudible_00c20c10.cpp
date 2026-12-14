@@ -1,5 +1,8 @@
-// CSoundEvent::IsAudible(CSoundEventManager* manager) -- true when the event's current level (from its active player or its own record) is muted-flagged or below full gain, else 0
-// Leaf: ?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
+// CSoundEvent::IsPlaying(CSoundEventManager* manager) -- true when the event's current level (from its active player or its own record) is muted-flagged or below full gain, else 0
+// Leaf: ?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
+// Name (naming follow-on g02, 2026-12-14; was IsAudible: true while the playback position has loops remaining or its fraction is below 1.0. No gain is tested;
+//   LHA::CEngine::EventGetState returns E_STATE_INVALID when it is false, and CheckExisting 0x00C11230 frees the event. Pairs with the landed
+//   IsPlayingVirtual / IsPlayingPhysical (E_STATE_PLAYING_VIRTUAL / _PHYSICAL in both PDBs).
 // Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C20C10, 60 bytes (`ret 4`). Descriptive names (no PDB or RTTI covers libpk): the
 //   manifest's "InputEvent_ValidateForContext" is propagated. Class: the 0xB4-byte sound event of the libpk audio library (vtable 0x012B3674,
@@ -15,7 +18,7 @@
 // Shape: no CheckState call; the 8-byte level is a frame local (`sub esp,8 ; lea eax,[esp]`), the mute word is tested
 //   as an integer first, then `fcomp ; test ah,5 ; jnp` for gain < 1.0f.
 // agentNF57 (q10493): returns bool, as the landed callers (0x00C11230 / 0x00C11CB0 / 0x00C11F50 all test al and bind the _N
-//   spelling) and libpk/CSoundEventGroup.h (`bool IsAudible(CSoundEventManager*)`) declare it. The retail `mov eax,1` / `xor eax,eax`
+//   spelling) and libpk/CSoundEventGroup.h (`bool IsPlaying(CSoundEventManager*)`) declare it. The retail `mov eax,1` / `xor eax,eax`
 //   is the materialised value of the returned `||` expression (an if/return-true form gives `mov al,1`, 57 bytes). Was `long`.
 struct CSoundEventManager;
 struct CSoundEvent;
@@ -114,11 +117,11 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     unsigned char _padb1[3];
     void CheckState(long expected);         // 0x00C20720
     void GetPlaybackPosition(CSoundEventManager* manager, SSamplePlaybackPosition* level);   // 0x00C20BE0
-    bool IsAudible(CSoundEventManager* manager);
+    bool IsPlaying(CSoundEventManager* manager);
 };
 #pragma auto_inline(on)
 
-bool CSoundEvent::IsAudible(CSoundEventManager* manager)
+bool CSoundEvent::IsPlaying(CSoundEventManager* manager)
 {
     SSamplePlaybackPosition level;
     GetPlaybackPosition(manager, &level);

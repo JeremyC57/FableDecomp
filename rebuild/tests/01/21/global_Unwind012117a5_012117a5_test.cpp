@@ -177,10 +177,10 @@ CSoundEvent* CSoundEventManager::StartEvent(CDriver* driver, long flags, const C
 }
 
 long* CSoundEvent::GetIndexSlot() { abort(); return 0; }
-void CSoundEvent::ResetLevel(CSoundEventManager*) { abort(); }
+void CSoundEvent::EventStop(CSoundEventManager*) { abort(); }
 void CSoundEvent::SetUserGain(CSoundEventManager*, float) { abort(); }
-void CSoundEvent::SetPlaybackParameter(CSoundEventManager*, float) { abort(); }
-void CSoundEvent::ResetPlaybackState(CSoundEventManager*) { abort(); }
+void CSoundEvent::SetUserPitch(CSoundEventManager*, float) { abort(); }
+void CSoundEvent::EventRelease(CSoundEventManager*) { abort(); }
 void CSoundEvent::Set3DPosition(CSoundEventManager*, const CSoundPosition&) { abort(); }
 void CSoundEvent::SetPositionParameters(CSoundEventManager*, float, float) { abort(); }
 void CSoundEvent::ApplyPan(CSoundEventManager*, float) { abort(); }

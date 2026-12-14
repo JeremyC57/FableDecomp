@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c11cb0   WARN SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+00c11cb0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c11cb0   WARN RELOC_NAME: ??ACSoundEventPool@@QAEAAUCSoundEvent@@K@Z -> 00c13620 labelled 'PKCFrallocStatic<CSoundEvent>::Get'
+00c11cb0   RELOCATION_MATCH PASS   UpdateItems
+00c20c10   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20c10   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20c10   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20c10   RELOCATION_MATCH PASS   IsPlaying
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CVirtualPlayer (libpk/CVirtualPlayer.h)
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c20ce0   WARN SHARED_HEADER_AVAILABLE CSampleRef (libpk/CSampleRef.h)
+00c20ce0   RELOCATION_MATCH PASS   SetPriority
+
+WINS: 3
+  00c11cb0 RELOCATION_MATCH CSoundEventManager::?UpdateItems@CSoundEventManager@@QAEXXZ
+  00c20c10 RELOCATION_MATCH CSoundEvent::?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
+  00c20ce0 RELOCATION_MATCH CSoundEvent::?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z

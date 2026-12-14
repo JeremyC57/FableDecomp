@@ -119,7 +119,7 @@ long CSoundEvent::HasPositiveGain(CSoundEventManager* manager)
     return PositionHolder.GetGain(manager) > 0.f ? 1 : 0;
 }
 
-void CSoundEvent::RestartPlayback(CSoundEventManager* manager)
+void CSoundEvent::StopPlayback(CSoundEventManager* manager)
 {
     CheckState(-1);
     SetPriority(manager, 1);
@@ -175,15 +175,15 @@ void CSoundEvent::CountInto(CSoundEventStats* stats)
 }
 
 // Vftable 0x012B3674 slots 1, 11, 2 and 3 in retail address order (0x00C20FD0, 0x00C20FE0, 0x00C20FF0, 0x00C21000): each forwards to
-// the non-virtual member of the same event. RestartPlayback is a member of this unit; IsAudible and the two float setters are window rows.
-void CSoundEvent::ResetLevel(CSoundEventManager* manager)
+// the non-virtual member of the same event. StopPlayback is a member of this unit; IsPlaying and the two float setters are window rows.
+void CSoundEvent::EventStop(CSoundEventManager* manager)
 {
-    RestartPlayback(manager);
+    StopPlayback(manager);
 }
 
-bool CSoundEvent::QueryAudible(CSoundEventManager* manager)
+bool CSoundEvent::QueryPlaying(CSoundEventManager* manager)
 {
-    return IsAudible(manager);
+    return IsPlaying(manager);
 }
 
 void CSoundEvent::SetUserGain(CSoundEventManager*,float gain)
@@ -191,12 +191,12 @@ void CSoundEvent::SetUserGain(CSoundEventManager*,float gain)
     SetUserGain(gain);
 }
 
-void CSoundEvent::SetPlaybackParameter(CSoundEventManager*,float value)
+void CSoundEvent::SetUserPitch(CSoundEventManager*,float value)
 {
     SetUserPitch(value);
 }
 
-void CSoundEvent::ResetPlaybackState(CSoundEventManager*)
+void CSoundEvent::EventRelease(CSoundEventManager*)
 {
     CheckState(-1);
     CEventPlayer* player = GetActivePlayer();

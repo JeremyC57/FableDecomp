@@ -8,7 +8,7 @@ struct CSoundEvent {
     bool m_handled;
     int m_activations;
     long IsActive() const { return m_state != 0; }               // stand-in for 0x00C20840
-    bool IsAudible(CSoundEventManager*) { return m_handled; }                // stand-in for 0x00C20C10
+    bool IsPlaying(CSoundEventManager*) { return m_handled; }                // stand-in for 0x00C20C10
     void Stop(CSoundEventManager*) { ++m_activations; }                  // stand-in for 0x00C21620
 };
 
@@ -32,7 +32,7 @@ void CSoundEventManager::UpdateItems()
     for (unsigned long i = 0; i < m_eventSet.m_events.m_count; ++i) {
         CSoundEvent& event = m_eventSet.m_events[i];
         if (event.IsActive()) {
-            if (!event.IsAudible(this))
+            if (!event.IsPlaying(this))
                 event.Stop(this);
         }
     }

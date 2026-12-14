@@ -4,8 +4,8 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C11F50, oracle length 167 bytes. Built under /EHsc. Previous header line: CEditControlCentre_00c11f50::ProcessThemeElements() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, every entry of the array at +0x224 (count at +0x228, accessor @ 0x00C13700) that has an element at +4 refreshes its display (@ 0x00C276B0) and, unless the element validates against `this` (@ 0x00C20C10), the element is processed with `this` (@ 0x00C21620); then the centre refreshes out of line (@ 0x00C10CD0)
 // Shape: the event pointer is re-read after the slot update (the register is reused).
 // NF63 (round 7): moved onto libpk/CSoundEventManager.h (STREAMED + LISTENER_SPACE layout: the event set at +0x2C, its Playbacks
-// PKCFrallocStatic<CPlaybackSlot> at set+0x1F8), CSoundEventGroup.h (CSoundEvent IsAudible / Stop, CHECK_EXISTING_PASS23) and
-// CPlaybackSlot.h (overlay _UPDATE); the callees bind ?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z (q10493),
+// PKCFrallocStatic<CPlaybackSlot> at set+0x1F8), CSoundEventGroup.h (CSoundEvent IsPlaying / Stop, CHECK_EXISTING_PASS23) and
+// CPlaybackSlot.h (overlay _UPDATE); the callees bind ?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z (q10493),
 // ?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z, ?Get@?$PKCFrallocStatic@UCPlaybackSlot@@@@QAEPAUCPlaybackSlot@@K@Z,
 // ?Update@CPlaybackSlot@@QAEXXZ and ?AssignPendingItems@CSoundEventManager@@QAEXXZ (were the address-named CEditControlCentre_ /
 // CElement_ / CEntry_ / CEntryArray_00c11f50 stand-ins). Self name descriptive (libpk has no PDB; the catalog's
@@ -29,7 +29,7 @@ void CSoundEventManager::UpdatePlaybacks()
         if (slot->PEvent) {
             slot->Update();
             CSoundEvent* event = slot->PEvent;
-            if (!event->IsAudible(this))
+            if (!event->IsPlaying(this))
                 event->Stop(this);
         }
     }

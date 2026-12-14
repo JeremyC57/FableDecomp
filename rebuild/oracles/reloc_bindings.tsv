@@ -28558,9 +28558,7 @@ _mult_to_stay_off_table	01383c98	007daef0
 ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCScriptHost@@PBGPBUSBankRequest@@@Z	00c174a0	00c17640
 ??0CSampleRef@@QAE@XZ	00c25c50	00c11230
 ?Bind@CSampleRef@@QAEXPAVCSoundSample@@JJJ@Z	00c25c70	00c11230
-?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	00c20c10	00c11230
 ?Release@CSampleRef@@QAEXXZ	00c25cb0	00c11230
-?RestartPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c20df0	00c11230
 ??0CSoundPosition@@QAE@XZ	00c20390	00c11520
 ?FindInChildThenSelf@CSoundEventSet@@QAEPAVCSoundEvent@@J@Z	00c21e20	00c11520
 ?ConvertLAddress2Sockaddr@LSocket@LHNetworkLib@@CI_NABULAddress@2@AAUsockaddr_in@@@Z	008f8830	008f8f50
@@ -41906,10 +41904,7 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ??0CSoundEvent@@QAE@XZ	00c21ba0	00c239b0
 ?InitEntry@CEventSubscription_00c239b0@@QAEXPAUCSoundEvent@@@Z	00c22840	00c239b0
 ?GetPlaybackKind@CSoundEvent@@QAEJXZ	00c206e0	00c213b0
-?ResetLevel@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	00c20fd0	00c213c0
 ?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	00c20ff0	00c213c0
-?SetPlaybackParameter@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	00c21000	00c213c0
-?QueryAudible@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	00c20fe0	00c213c0
 ?_M_insert_overflow@?$vector@VCQuake@CGameCameraManager@@V?$allocator@VCQuake@CGameCameraManager@@@std@@@std@@IAEXPAVCQuake@CGameCameraManager@@ABV34@ABU__false_type@2@I_N@Z	0069d300	00699560
 ?GetAllEvents@C3DAnimationStats@@QBEXAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	00a50bf0	006f91e0
 ?GetEmbeddedEvents@CManager@NAnimationEvents@@ABEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	006f91e0	006f9bb0
@@ -42118,3 +42113,8 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??$IsContaining@VCIsContainingPoint@@@CContainmentVolume@@ABE_NABVCIsContainingPoint@@@Z	00a75730	00a75430
 ??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z	00cbb200	00cbd510
 ??1?$vector@UTeleportData@CQ_BountyHuntScript@NScript@@V?$allocator@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@@std@@QAE@XZ	00cdbc90	00d1cbd0
+?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z	00c20fd0	00c213c0
+?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z	00c21000	00c213c0
+?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z	00c20fe0	00c213c0
+?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c20df0	00c11230
+?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	00c20c10	00c11230

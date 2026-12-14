@@ -1,4 +1,4 @@
-// CSoundEventManager::UpdateItems() -- walk the manager's event pool (+0x5c, count +0x60): every active event that is not audible (CSoundEvent::IsAudible 0x00C20C10) is stopped (CSoundEvent::Stop 0x00C21620)
+// CSoundEventManager::UpdateItems() -- walk the manager's event pool (+0x5c, count +0x60): every active event that is not audible (CSoundEvent::IsPlaying 0x00C20C10) is stopped (CSoundEvent::Stop 0x00C21620)
 // Leaf: ?UpdateItems@CSoundEventManager@@QAEXXZ
 // Naming (sweep1, 2026-10-25): libpk class set CSoundEventManager (vtable 0x012B2748) / CSoundEventSet (its +0x2C
 //   member) / CSoundEvent (0xB4 bytes, vtable 0x012B3674): the describer 0x00C21040 called by TraceEvents/
@@ -8,14 +8,14 @@
 //   manifest's "CTCInventory_ProcessKeyPress" is propagated. Callers: OnKey 0x00C11F00 (in this chunk) and the two
 //   lock-guarded refreshers 0x00C12720 / 0x00C127C0, which then walk the same array themselves.
 // Callees: CSoundEventPool::operator[] @ 0x00C13620 (bounds-checked; element size 0xB4), CSoundEvent::IsActive
-//   @ 0x00C20840, CSoundEvent::IsAudible @ 0x00C20C10, CSoundEvent::Stop @ 0x00C21620.
+//   @ 0x00C20840, CSoundEvent::IsPlaying @ 0x00C20C10, CSoundEvent::Stop @ 0x00C21620.
 // Shape: the count is re-read every pass (`mov eax,[edi+60h] ; inc ebx ; cmp ebx,eax ; jb`), the array address kept
 //   in ebp, the event in esi.
 struct CSoundEventManager;
 
 struct CSoundEvent {                             // 0xb4-byte element (state word at +0xac)
     long IsActive() const;                      // 0x00C20840 (`state != 0`, returned as a full register)
-    bool IsAudible(CSoundEventManager* manager);  // 0x00C20C10 (bool: retail tests al, though the callee sets eax)
+    bool IsPlaying(CSoundEventManager* manager);  // 0x00C20C10 (bool: retail tests al, though the callee sets eax)
     void Stop(CSoundEventManager* manager);               // 0x00C21620
 };
 
@@ -45,7 +45,7 @@ void CSoundEventManager::UpdateItems()
     for (unsigned long i = 0; i < m_eventSet.m_events.m_count; ++i) {
         CSoundEvent& event = m_eventSet.m_events[i];
         if (event.IsActive()) {
-            if (!event.IsAudible(this))
+            if (!event.IsPlaying(this))
                 event.Stop(this);
         }
     }

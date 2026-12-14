@@ -27,12 +27,12 @@ int CSoundEventManager::CheckExisting(CSoundSample* sample,long a,long b,long c,
  CSoundEvent* event=ListeningEvents.FindByKey(&key);
  key.Release();
  if(!event)return 1;
- if(!event->IsAudible(this)){
+ if(!event->IsPlaying(this)){
   event->Stop(this);
   return 1;
  }
  if((event->Pending||force)&&priority>=event->Priority){
-  event->RestartPlayback(this);
+  event->StopPlayback(this);
   return 1;
  }
  return 0;
@@ -53,9 +53,9 @@ CSampleRef::CSampleRef():Sample(0),Key1(0),Key2(0),Key3(0){Key=this;Step(1);}
 CSampleRef::~CSampleRef(){assert(Key==this);++Destructed;Step(8);}
 void CSampleRef::Bind(CSoundSample* p,long a,long b,long c){assert(this==Key&&!p&&a==A&&b==B&&c==C);Step(2);Sample=p;Key1=a;Key2=b;Key3=c;}
 void CSampleRef::Release(){assert(this==Key);Step(4);Sample=0;Key1=Key2=Key3=0;}
-bool CSoundEvent::IsAudible(CSoundEventManager* p){assert(this==Selected&&p==Manager);Step(5);return Audible;}
+bool CSoundEvent::IsPlaying(CSoundEventManager* p){assert(this==Selected&&p==Manager);Step(5);return Audible;}
 void CSoundEvent::Stop(CSoundEventManager*p){assert(this==Selected&&p==Manager);Step(6);}
-void CSoundEvent::RestartPlayback(CSoundEventManager*p){assert(this==Selected&&p==Manager);Step(7);}
+void CSoundEvent::StopPlayback(CSoundEventManager*p){assert(this==Selected&&p==Manager);Step(7);}
 CSoundEventList::CSoundEventList():PKCTRList<CSoundEvent>(0){}
 CSoundEvent* CSoundEventList::FindByKey(const CSampleRef* key){assert(this==&Manager->ListeningEvents&&key==Key&&key->Sample==0&&key->Key1==A&&key->Key2==B&&key->Key3==C);Step(3);return Selected;}
 int CSoundEventList::IsEqual(const void*,const void*)const{abort();}
@@ -78,10 +78,10 @@ template<class T> T* PKCTRList<T>::GetItemByIndex(long){abort();}
 template<class T> void PKCTRList<T>::Reserve(long){abort();}
 template<class T> long PKCTRList<T>::GetCount(){abort();}
 long* CSoundEvent::GetIndexSlot(){abort();}
-void CSoundEvent::ResetLevel(CSoundEventManager*){abort();}
+void CSoundEvent::EventStop(CSoundEventManager*){abort();}
 void CSoundEvent::SetUserGain(CSoundEventManager*,float){abort();}
-void CSoundEvent::SetPlaybackParameter(CSoundEventManager*,float){abort();}
-void CSoundEvent::ResetPlaybackState(CSoundEventManager*){abort();}
+void CSoundEvent::SetUserPitch(CSoundEventManager*,float){abort();}
+void CSoundEvent::EventRelease(CSoundEventManager*){abort();}
 void CSoundEvent::Set3DPosition(CSoundEventManager*,const CSoundPosition&){abort();}
 void CSoundEvent::SetPositionParameters(CSoundEventManager*,float,float){abort();}
 void CSoundEvent::ApplyPan(CSoundEventManager*,float){abort();}

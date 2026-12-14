@@ -56,18 +56,18 @@ class CSoundEvent {
 #endif
 public:
     virtual long* GetIndexSlot();
-    virtual void ResetLevel(CSoundEventManager* manager);
+    virtual void EventStop(CSoundEventManager* manager);
     virtual void SetUserGain(CSoundEventManager* manager,float gain);
-    virtual void SetPlaybackParameter(CSoundEventManager* manager,float value);
-    virtual void ResetPlaybackState(CSoundEventManager* manager);
+    virtual void SetUserPitch(CSoundEventManager* manager,float value);
+    virtual void EventRelease(CSoundEventManager* manager);
     virtual void Set3DPosition(CSoundEventManager* manager,const CSoundPosition& position);
     virtual void SetPositionParameters(CSoundEventManager* manager,float first,float second);
     virtual void ApplyPan(CSoundEventManager* manager,float pan);
     virtual bool GetPositionFlag(CSoundEventManager* manager);
 #ifdef FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
-    virtual float GetGain(CSoundEventManager* manager, long* remaining);
+    virtual float GetPosition(CSoundEventManager* manager, long* remaining);
     virtual long GetPlaybackKind(CSoundEventManager* manager);
-    virtual bool QueryAudible(CSoundEventManager* manager);
+    virtual bool QueryPlaying(CSoundEventManager* manager);
     CSoundEvent();
     ~CSoundEvent();
     void CheckState(long expected);
@@ -90,8 +90,8 @@ public:
     struct CStreamBuffer* StopPhysical(CSoundEventManager*);
     long IsPlayingPhysical();
     long IsVirtualPlayback();
-    void RestartPlayback(CSoundEventManager*);
-    bool IsAudible(CSoundEventManager*);                                // 0x00C20C10 (window row; vftable slot 11 0x00C20FE0 forwards to it)
+    void StopPlayback(CSoundEventManager*);
+    bool IsPlaying(CSoundEventManager*);                                // 0x00C20C10 (window row; vftable slot 11 0x00C20FE0 forwards to it)
     void StopListening(CSoundEventManager*);
     void SetPriority(CSoundEventManager*,long);
     void SetPositionParameters(float,float);
@@ -165,9 +165,9 @@ public:
     // NF63 (round 7): the state test at 0x00C20840 (state word +0xAC != 0), landed as ?IsActive@CSoundEvent@@QAEJXZ (0x00C123B0 binds it).
     long IsActive();                                                    // 0x00C20840
 #endif
-    bool IsAudible(CSoundEventManager*);
+    bool IsPlaying(CSoundEventManager*);
     void Stop(CSoundEventManager*);
-    void RestartPlayback(CSoundEventManager*);
+    void StopPlayback(CSoundEventManager*);
 #else
     unsigned char UnrecoveredState10[32];
 #endif
@@ -216,10 +216,10 @@ public:
     void AddMember(CSoundEvent*);
 #endif
     virtual long* GetIndexSlot();
-    virtual void ResetLevel(CSoundEventManager* manager);
+    virtual void EventStop(CSoundEventManager* manager);
     virtual void SetUserGain(CSoundEventManager* manager,float gain);
-    virtual void SetPlaybackParameter(CSoundEventManager* manager,float value);
-    virtual void ResetPlaybackState(CSoundEventManager* manager);
+    virtual void SetUserPitch(CSoundEventManager* manager,float value);
+    virtual void EventRelease(CSoundEventManager* manager);
     virtual void Set3DPosition(CSoundEventManager* manager,const CSoundPosition& position);
     virtual void SetPositionParameters(CSoundEventManager* manager,float first,float second);
     virtual void ApplyPan(CSoundEventManager* manager,float pan);
@@ -227,9 +227,9 @@ public:
 #ifdef FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
     // Slots 9 and 10 dispatch to the first member. Slot 11 visits Next
     // until one member reports true or the chain ends.
-    virtual float GetGain(CSoundEventManager* manager, long* remaining);
+    virtual float GetPosition(CSoundEventManager* manager, long* remaining);
     virtual long GetPlaybackKind(CSoundEventManager* manager);
-    virtual bool QueryAudible(CSoundEventManager* manager);
+    virtual bool QueryPlaying(CSoundEventManager* manager);
     CSoundEventGroup();
     ~CSoundEventGroup();
 #endif

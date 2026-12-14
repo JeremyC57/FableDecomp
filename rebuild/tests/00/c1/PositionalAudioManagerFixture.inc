@@ -38,10 +38,10 @@ void PKCHandleBasedMemoryPool::MoveResource(void* resource, long handle, void* f
 int PKCHandleBasedMemoryPool::CanMoveResource(void* resource, long handle){abort();}
 void PKCHandleBasedMemoryPool::ValidateResource(void* resource){abort();}
 long* CSoundEvent::GetIndexSlot(){abort();}
-void CSoundEvent::ResetLevel(CSoundEventManager* manager){abort();}
+void CSoundEvent::EventStop(CSoundEventManager* manager){abort();}
 void CSoundEvent::SetUserGain(CSoundEventManager* manager,float gain){abort();}
-void CSoundEvent::SetPlaybackParameter(CSoundEventManager* manager,float value){abort();}
-void CSoundEvent::ResetPlaybackState(CSoundEventManager* manager){abort();}
+void CSoundEvent::SetUserPitch(CSoundEventManager* manager,float value){abort();}
+void CSoundEvent::EventRelease(CSoundEventManager* manager){abort();}
 void CSoundEvent::Set3DPosition(CSoundEventManager* manager,const CSoundPosition& position){abort();}
 void CSoundEvent::SetPositionParameters(CSoundEventManager* manager,float first,float second){abort();}
 void CSoundEvent::ApplyPan(CSoundEventManager* manager,float pan){abort();}

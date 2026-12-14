@@ -1,4 +1,4 @@
-// Behaviour test for 00c20c10: CSoundEvent::IsAudible -- 1 when the current level is mute-flagged or below full gain, else 0
+// Behaviour test for 00c20c10: CSoundEvent::IsPlaying -- 1 when the current level is mute-flagged or below full gain, else 0
 #include <cstdio>
 
 struct CSoundEventManager; struct CSoundEvent;
@@ -93,7 +93,7 @@ struct CSoundEvent {
         }
         *level = m_level;
     }
-    long IsAudible(CSoundEventManager* manager)
+    long IsPlaying(CSoundEventManager* manager)
     {
         SEventLevel level;
         GetLevel(manager, &level);
@@ -110,11 +110,11 @@ int main()
 {
     CSoundEvent v; CSoundEventManager m;
     v.m_state = 1;
-    v.m_level.m_gain = 1.0f; v.m_level.m_muted = 0; CHECK(v.IsAudible(&m) == 0);
-    v.m_level.m_gain = 0.99f; CHECK(v.IsAudible(&m) == 1);
-    v.m_level.m_gain = 1.0f; v.m_level.m_muted = 1; CHECK(v.IsAudible(&m) == 1);
-    v.m_level.m_gain = 2.0f; v.m_level.m_muted = 0; CHECK(v.IsAudible(&m) == 0);
-    v.m_state = 5; v.m_virtualPlayer.m_outLevel.m_gain = 0.5f; CHECK(v.IsAudible(&m) == 1 && v.m_virtualPlayer.m_reads == 1);
+    v.m_level.m_gain = 1.0f; v.m_level.m_muted = 0; CHECK(v.IsPlaying(&m) == 0);
+    v.m_level.m_gain = 0.99f; CHECK(v.IsPlaying(&m) == 1);
+    v.m_level.m_gain = 1.0f; v.m_level.m_muted = 1; CHECK(v.IsPlaying(&m) == 1);
+    v.m_level.m_gain = 2.0f; v.m_level.m_muted = 0; CHECK(v.IsPlaying(&m) == 0);
+    v.m_state = 5; v.m_virtualPlayer.m_outLevel.m_gain = 0.5f; CHECK(v.IsPlaying(&m) == 1 && v.m_virtualPlayer.m_reads == 1);
     std::printf("00c20c10_TEST PASS\n");
     return 0;
 }

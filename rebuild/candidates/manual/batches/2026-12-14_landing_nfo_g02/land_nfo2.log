@@ -1,0 +1,11 @@
+rows: 74 (files touch 44)
+descriptive lines 7
+regrade 77 / 77 MATCH or RELOCATION_MATCH with PASS; known funclet non-matches with test PASS 2 / 2
+objects read 79 residual binders 0
+pk_all EQ 875 NOADDR 99 NEQ 0
+s units: 323 checked, 3 failed, 2 unchecked (inline members, no --objdir), 523 implicit members (0 verified)
+vftable 0x012B3674: BAD 0
+link (35 objects): rc=0 LNK2005/LNK1169 lines=0
+moves 0 expected 0
+addresses that gain a spelling: 0
+FOLLOWON_GATES_PASS

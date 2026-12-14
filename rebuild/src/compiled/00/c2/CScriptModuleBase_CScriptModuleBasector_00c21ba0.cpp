@@ -23,17 +23,17 @@ struct CListener_00c21ba0 {                // +0x78, 0x28 bytes: vtable 0x012B37
 
 struct CSoundEvent {                 // vtable 0x012B3674 (the twelve slots, as libpk/CSoundEventGroup.h declares them)
     virtual long* GetIndexSlot();
-    virtual void ResetLevel(struct CSoundEventManager* manager);
+    virtual void EventStop(struct CSoundEventManager* manager);
     virtual void SetUserGain(CSoundEventManager* manager, float gain);
-    virtual void SetPlaybackParameter(CSoundEventManager* manager, float value);
-    virtual void ResetPlaybackState(CSoundEventManager* manager);
+    virtual void SetUserPitch(CSoundEventManager* manager, float value);
+    virtual void EventRelease(CSoundEventManager* manager);
     virtual void Set3DPosition(CSoundEventManager* manager, const struct CSoundPosition& position);
     virtual void SetPositionParameters(CSoundEventManager* manager, float first, float second);
     virtual void ApplyPan(CSoundEventManager* manager, float pan);
     virtual bool GetPositionFlag(CSoundEventManager* manager);
-    virtual float GetGain(CSoundEventManager* manager, long* remaining);
+    virtual float GetPosition(CSoundEventManager* manager, long* remaining);
     virtual long GetPlaybackKind(CSoundEventManager* manager);
-    virtual bool QueryAudible(CSoundEventManager* manager);
+    virtual bool QueryPlaying(CSoundEventManager* manager);
     unsigned char _pad[0x14];
     CSampleRef m_sample;                   // +0x18
     unsigned char _pad28[8];               // +0x28

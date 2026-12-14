@@ -25,10 +25,10 @@ struct CSoundPosition;
 class CSoundEvent {
 public:
     virtual long* GetIndexSlot();
-    virtual void ResetLevel(CSoundEventManager* manager);
+    virtual void EventStop(CSoundEventManager* manager);
     virtual void SetUserGain(CSoundEventManager* manager,float gain);
-    virtual void SetPlaybackParameter(CSoundEventManager* manager,float value);
-    virtual void ResetPlaybackState(CSoundEventManager* manager);
+    virtual void SetUserPitch(CSoundEventManager* manager,float value);
+    virtual void EventRelease(CSoundEventManager* manager);
     virtual void Set3DPosition(CSoundEventManager* manager,const CSoundPosition& position);
     virtual void SetPositionParameters(CSoundEventManager* manager,float first,float second);
     virtual void ApplyPan(CSoundEventManager* manager,float pan);
@@ -45,10 +45,10 @@ public:
 class CSoundEventGroup {
 public:
     virtual long* GetIndexSlot();
-    virtual void ResetLevel(CSoundEventManager* manager);
+    virtual void EventStop(CSoundEventManager* manager);
     virtual void SetUserGain(CSoundEventManager* manager,float gain);
-    virtual void SetPlaybackParameter(CSoundEventManager* manager,float value);
-    virtual void ResetPlaybackState(CSoundEventManager* manager);
+    virtual void SetUserPitch(CSoundEventManager* manager,float value);
+    virtual void EventRelease(CSoundEventManager* manager);
     virtual void Set3DPosition(CSoundEventManager* manager,const CSoundPosition& position);
     virtual void SetPositionParameters(CSoundEventManager* manager,float first,float second);
     virtual void ApplyPan(CSoundEventManager* manager,float pan);
@@ -81,10 +81,10 @@ static unsigned Calls;
 static void Check(bool ok) { if(!ok) { fputs("dispatch fixture failure\n",stderr); exit(1); } }
 #define UNUSED_CONTROL_DEFINITIONS(C) \
 long* C::GetIndexSlot(){Check(false);return 0;} \
-void C::ResetLevel(CSoundEventManager*){Check(false);} \
+void C::EventStop(CSoundEventManager*){Check(false);} \
 void C::SetUserGain(CSoundEventManager*,float){Check(false);} \
-void C::SetPlaybackParameter(CSoundEventManager*,float){Check(false);} \
-void C::ResetPlaybackState(CSoundEventManager*){Check(false);} \
+void C::SetUserPitch(CSoundEventManager*,float){Check(false);} \
+void C::EventRelease(CSoundEventManager*){Check(false);} \
 void C::Set3DPosition(CSoundEventManager*,const CSoundPosition&){Check(false);} \
 void C::SetPositionParameters(CSoundEventManager*,float,float){Check(false);} \
 void C::ApplyPan(CSoundEventManager*,float){Check(false);}

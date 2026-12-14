@@ -2,13 +2,13 @@
 // Leaf: ?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z
 // Descriptive: libpk has no PDB record; the name and its basis are in rebuild/oracles/descriptive_names.tsv.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C20CE0, 261 bytes (thiscall, `ret 8`). The bound spelling
-//   ?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z (reloc_bindings, landed caller ResetLevel 0x00C20DF0, which calls
+//   ?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z (reloc_bindings, landed caller EventStop 0x00C20DF0, which calls
 //   it with priority 1); only caller 0x00C20E02. Descriptive names (no PDB or RTTI covers libpk); the manifest's
 //   "EquipmentState_UpdateInventory" is propagated.
 // Callees: CheckState 0x00C20720 (-1, same-TU stand-in as in the landed siblings), CStreamBuffer::Stop 0x00C26480 /
 //   CStreamBuffer::Start 0x00C26410 (thiscall: manager, priority), the manager's event lists' Remove / Add (slots 8 / 9)
 //   on +0x164 (state 3), +0x194 (state 4) and +0x1C4 (the priority list).
-// Layout: the landed CSoundEvent / CSoundEventManager model of ResetLevel 0x00C20DF0, plus the manager's list at +0x1C4.
+// Layout: the landed CSoundEvent / CSoundEventManager model of EventStop 0x00C20DF0, plus the manager's list at +0x1C4.
 // Shape: the state is re-read after the list updates; the priority test returns through the final epilogue.
 struct CSoundEventManager;
 struct CSoundEvent;
@@ -111,7 +111,7 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     void SetPriority(CSoundEventManager* manager, long priority);  // 0x00C20CE0
     void StopListening(CSoundEventManager* manager); // 0x00C20810
     CSoundPlayer* GetActivePlayer();        // 0x00C20750
-    void ResetLevel(CSoundEventManager* manager);
+    void EventStop(CSoundEventManager* manager);
 };
 
 // CheckState 0x00C20720 is a row of its own (Option S unit 0x00C213C0); this row only declares it.

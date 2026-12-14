@@ -145,12 +145,12 @@ static int states() {
 static unsigned int actions;
 static void action(unsigned int n) { actions = 16 * actions + n; }
 inline long* CSoundEvent::GetIndexSlot() { return &Index; }
-inline float CSoundEvent::GetGain(CSoundEventManager*,long*) { action(1); return 0; }
+inline float CSoundEvent::GetPosition(CSoundEventManager*,long*) { action(1); return 0; }
 inline long CSoundEvent::GetPlaybackKind(CSoundEventManager*) { action(1); return 0; }
-// IsAudible 0x00C20C10 is a window row outside the unit: slot 11 (QueryAudible 0x00C20FE0) forwards to it.
+// IsPlaying 0x00C20C10 is a window row outside the unit: slot 11 (QueryPlaying 0x00C20FE0) forwards to it.
 static bool audible;
 static CSoundEventManager* audibleManager;
-inline bool CSoundEvent::IsAudible(CSoundEventManager* manager) { check(this==current); audibleManager=manager; action(2); return audible; }
+inline bool CSoundEvent::IsPlaying(CSoundEventManager* manager) { check(this==current); audibleManager=manager; action(2); return audible; }
 inline CSampleRef::~CSampleRef() { action(1); }
 inline void CSampleRef::Release() { action(2); }
 inline void CSoundEvent::Play(CSoundEventManager*) { action(3); }
@@ -210,12 +210,12 @@ static int siblings() {
     requireMember(&CSoundEventGroup::RemoveEvent);
     requireMember(&CSampleRef::Release);
     requireMember(&CQuadHolder::GetGain);
-    requireMember(&CSoundEvent::IsAudible);
+    requireMember(&CSoundEvent::IsPlaying);
     void (CSoundEvent::*params)(float,float)=&CSoundEvent::SetPositionParameters;
     requireMember(params);
     // Make the two controlled slots (9 and 10) visible to the production vftable.
     actions=0;
-    e->CSoundEvent::GetGain(m,0);
+    e->CSoundEvent::GetPosition(m,0);
     e->CSoundEvent::GetPlaybackKind(m);
     check(actions==0x11);
     EventImage detached;
@@ -246,25 +246,25 @@ static int siblings() {
     SSamplePlaybackPosition pos;
     e->GetPlaybackPosition(m,&pos);
     check(pos.Fraction==0.25f && pos.LoopsRemaining==5);
-    e->CSoundEvent::ResetPlaybackState(m);
+    e->CSoundEvent::EventRelease(m);
     check(e->Playback.Fraction==1 && e->Playback.LoopsRemaining==0);
     e->Playback=pos;
-    actions=0; e->RestartPlayback(m);
+    actions=0; e->StopPlayback(m);
     check(actions==14 && e->Playback.Fraction==1 && e->Playback.LoopsRemaining==0);
     // The four production forwarders of vftable slots 1, 11, 2 and 3 (0x00C20FD0, 0x00C20FE0, 0x00C20FF0, 0x00C21000), called directly.
     e->Playback=pos;
-    actions=0; e->CSoundEvent::ResetLevel(m);
+    actions=0; e->CSoundEvent::EventStop(m);
     check(actions==14 && e->Playback.Fraction==1 && e->Playback.LoopsRemaining==0);
     audible=false; audibleManager=0; actions=0;
-    check(!e->CSoundEvent::QueryAudible(m) && actions==2 && audibleManager==m);
+    check(!e->CSoundEvent::QueryPlaying(m) && actions==2 && audibleManager==m);
     audible=true; audibleManager=0;
-    check(e->CSoundEvent::QueryAudible(m) && actions==0x22 && audibleManager==m);
+    check(e->CSoundEvent::QueryPlaying(m) && actions==0x22 && audibleManager==m);
     {
         const float keptGain=e->PositionHolder.m_userGain, keptPitch=e->PositionHolder.m_userPitch;
         setters=setterOrder=0;
         e->CSoundEvent::SetUserGain(m,7.5f);
         check(setters==1 && setterOrder==1 && e->PositionHolder.m_userGain==7.5f && e->PositionHolder.m_userPitch==keptPitch);
-        e->CSoundEvent::SetPlaybackParameter(m,-2.25f);
+        e->CSoundEvent::SetUserPitch(m,-2.25f);
         check(setters==2 && setterOrder==7 && e->PositionHolder.m_userPitch==-2.25f && e->PositionHolder.m_userGain==7.5f);
         e->PositionHolder.m_userGain=keptGain; e->PositionHolder.m_userPitch=keptPitch;
     }

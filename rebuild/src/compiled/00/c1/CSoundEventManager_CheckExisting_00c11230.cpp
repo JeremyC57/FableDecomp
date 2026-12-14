@@ -14,12 +14,12 @@ int CSoundEventManager::CheckExisting(CSoundSample* sample,long a,long b,long c,
  CSoundEvent* event=ListeningEvents.FindByKey(&key);
  key.Release();
  if(!event)return 1;
- if(!event->IsAudible(this)){
+ if(!event->IsPlaying(this)){
   event->Stop(this);
   return 1;
  }
  if((event->Pending||force)&&priority>=event->Priority){
-  event->RestartPlayback(this);
+  event->StopPlayback(this);
   return 1;
  }
  return 0;

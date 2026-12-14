@@ -1,0 +1,5 @@
+# leaf ?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 741 bytes v retail 21; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCPooledResource@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2219
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2220
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z
