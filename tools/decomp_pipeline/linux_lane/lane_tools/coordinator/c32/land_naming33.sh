@@ -68,7 +68,26 @@ open(p, 'w', encoding='utf-8', newline='').write(s)
 PY
 fi
 # 2b. catalog CompilerFlags must equal each source's `// Flags:` line (c32book flags rule: catalog = BASE_FLAGS + extras)
-mkdir -p $L/fl; cp $L/rows.txt $L/fl/rows.txt; python3 $C/c32book.py flags $L/fl > $L/flags.txt 2>&1 || { cat $L/flags.txt; stop "catalog flags differ from // Flags:"; }
+#     compared as flag sets with the base added (`/Gr /O2 /Oy` == `/O2 /Oy /W3 /Gr`); order counts only where a flag and its negation
+#     (`/Oy` and `/Oy-`) both appear, as cl then takes the last one.
+python3 - $L/rows.txt > $L/flags.txt 2>&1 <<'PY' || { cat $L/flags.txt; stop "catalog flags differ from // Flags:"; }
+import re, sys
+bc = open('rebuild/build_candidates.ps1', encoding='utf-8-sig').read(); bad = []
+BASE = ['/O2', '/Oy', '/W3']
+def eff(fl):   # the effective flag list the grader compiles with: BASE + the flags not in BASE, in order
+    return BASE + [f for f in fl if f not in BASE]
+def norm(fl):
+    e = eff(fl); neg = any(f.endswith('-') and f[:-1] in e for f in e)
+    return tuple(e) if neg else frozenset(e)
+for a in open(sys.argv[1]).read().split():
+    m = re.search(r"Address = '%s'\r?\n(.*?)\n    \}" % a, bc, re.S)
+    if not m: bad.append((a, 'no catalog entry')); continue
+    blk = m.group(1); src = 'rebuild/src/compiled/' + re.search(r"Source = '([^']+)'", blk).group(1)
+    f = re.search(r"^// Flags:\s*(.*?)\s*$", open(src, encoding='utf-8', errors='replace').read(), re.M); c = re.search(r"CompilerFlags = '([^']*)'", blk)
+    fs = f.group(1).split() if f else []; cs = c.group(1).split() if c else []
+    if norm(fs) != norm(cs): bad.append((a, ' '.join(fs), ' '.join(cs)))
+print('flags bad', len(bad), *bad, sep='\n  '); sys.exit(1 if bad else 0)
+PY
 # 3. regrade (strict leaf; header verdict as HEAD per the naming agent's HDR_AS_HEAD rule)
 mkdir -p $L/rc; python3 $LT/recheck.py $L/rc --with-includers $rows > $L/recheck.txt 2>&1 || stop recheck
 LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lv timeout 6000 python3 -u $LT/vland.py $L/rc/payload.json $L/rc/oracle.tsv --recheck-landed > $L/vland.log 2>&1 </dev/null
