@@ -2565,3 +2565,5 @@ address	symbol	basis	note
 00c35440	?Release@CVirtualPlayer@@UAEXXZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md. (Codex pass 33 DESCRIPTIVE.tsv)
 00c35450	?Finish@CVirtualPlayer@@UAEXXZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md. (Codex pass 33 DESCRIPTIVE.tsv)
 00c35460	?Update@CVirtualPlayer@@UAEXXZ	style	Libpk layout and native calls. See rows/00c20720/EVENT_NAMES.md. (Codex pass 33 DESCRIPTIVE.tsv)
+0099cd60	?resize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXIG@Z	style	STLport 4.6.2 declaration and wide specialization. See 0099C1E0 PROBES.md and before/after field lists. (Codex pass 33 DESCRIPTIVE.tsv)
+0099cb00	?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	style	STLport wide specialization with class char_traits and allocator. (Codex pass 33 DESCRIPTIVE.tsv)

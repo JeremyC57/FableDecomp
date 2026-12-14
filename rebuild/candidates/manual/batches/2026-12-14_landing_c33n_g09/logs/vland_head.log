@@ -1,0 +1,123 @@
+addr       parity           behav  name
+00403fc0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00403fc0   RELOCATION_MATCH PASS   TransferIn
+00403ff0   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00403ff0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00403ff0   LEAF_MISMATCH(?TransferIn@?$CPersistTraits@_N@@QAEXPAVCPersistContext@@PAV) PASS   TransferIn
+00429e29   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00429e29   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00429e29   LEAF_MISMATCH(??0CUIState@@QAE@ABU0@@Z) PASS   CUIState
+0042a944   LEAF_MISMATCH(??0SPairLongCSecond_00429e29@@QAE@ABU0@@Z) PASS   SPairLongCSecond_00429e29
+0042d1b7   LEAF_MISMATCH(??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUI) PASS   operator[]
+0042d405   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+0042d405   LEAF_MISMATCH(?SetWeaponMappingToMenuEntry@CTCInventoryWeapons@@QAEXPAVCCo) PASS   SetClothingMappingToMenuEntry
+0049c450   LEAF_MISMATCH(?PushBack_dword_0049c450@CRetailVector_dword@@QAEXABJ@Z) PASS   PushBack_dword_0049c450
+004bda30   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bda30   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bda30   LEAF_MISMATCH(?GetAllHelperPointNames@CTCGraphicAppearance@NGraphicAppeara) PASS   GetAllHelperPointNames
+004c46c0   LEAF_MISMATCH(?reserve@?$vector@VCMeshInfo@NGraphicAppearance@@U?$allocato) PASS   reserve
+0056fad7   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0056fad7   WARN RELOC_NAME: ?PrepareScreen@CTCInventoryExperience@@QAEXXZ -> 005bc6ed labelled 'NInventory::CTCInventoryBase::CaptureBackBufferToTexture'
+0056fad7   RELOCATION_MATCH PASS   OpenInventory
+  WARN leaf 'clear' matches no symbol in 005795c3.obj; graded the largest function
+005795c3   LEAF_MISMATCH(?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) PASS   clear
+005ae86b   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005ae86b   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005ae86b   WARN SHARED_HEADER_AVAILABLE CTCInventoryTrade (engine/CTCInventoryTrade.h)
+005ae86b   WARN RELOC_NAME: ?PrepareScreen@CTCInventoryTrade@@QAEXXZ -> 005bc6ed labelled 'NInventory::CTCInventoryBase::CaptureBackBufferToTexture'
+005ae86b   RELOCATION_MATCH PASS   OpenInventoryPC
+005bc6ed   WARN STANDIN_LEAF @Dest_val_pair_music@8 (catalog CTCInventoryBase::ScreenHook_5bc6ed; names another function)
+005bc6ed   RELOCATION_MATCH PASS   ScreenHook_5bc6ed
+005d97f0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005d97f0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d97f0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005d97f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d97f0   RELOCATION_MATCH PASS   IsWeapon
+005dc7b0   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+005dc7b0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+005dc7b0   WARN SHARED_HEADER_AVAILABLE CAnimComponentCombatMisc (engine/CAnimComponentCombatMisc.h)
+005dc7b0   RELOCATION_MATCH PASS   Initialise
+006116e0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+006116e0   WARN RELOC_NAME: ?ResetOpenState@CTCInventoryBase@@QAEXXZ -> 005bc6ed labelled 'NInventory::CTCInventoryBase::CaptureBackBufferToTexture'
+006116e0   RELOCATION_MATCH PASS   OpenInventory
+0064d3a5   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0064d3a5   WARN SHARED_HEADER_AVAILABLE CDrawPerceivers (engine/NPlayerGui_CDrawPerceivers.h)
+0064d3a5   LEAF_MISMATCH(?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXPAUCReta) PASS   GetPerceivedThings
+00694d10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00694d10   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00694d10   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00694d10   WARN RELOC_NAME: ?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ -> 0070b460 labelled 'CTCAnimationComplex::GetAnimation'
+00694d10   WARN RELOC_NAME: ?DisableFlag@CControlFlags@@QAEXJ@Z -> 0070d8c0 labelled 'CAnimateThing::RemoveCombinationAnimsOfType'
+00694d10   RELOCATION_MATCH PASS   Initialise
+00706000   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00706000   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+00706000   LEAF_MISMATCH(?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModi) PASS   IsWearingAppearanceModifier
+  WARN leaf 'GetAnimation' matches no symbol in 0070b460.obj; graded the largest function
+0070b460   LEAF_MISMATCH(?DrawGetEnvironment@@YIHPBE@Z) PASS   GetAnimation
+0070b470   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+  WARN leaf 'GetState' matches no symbol in 0070b470.obj; graded the largest function
+0070b470   LEAF_MISMATCH(?DrawGetEnvironment@CWorld@@QAEPAVCIDrawEnvironment@@XZ) PASS   GetState
+0070d8c0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+0070d8c0   LEAF_MISMATCH(?RemoveCombinationAnimsOfType@CTCAnimation@@QAEXPAUCCountedP) PASS   RemoveCombinationAnimsOfType
+0072b160   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0072b160   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0072b160   WARN SHARED_HEADER_AVAILABLE CTCTurncoat (engine/CTCTurncoat.h)
+0072b160   WARN SHARED_HEADER_AVAILABLE CTCTurncoatSpell (engine/CTCTurncoatSpell.h)
+0072b160   WARN SHARED_HEADER_AVAILABLE CTCSpecialAbilities (engine/CTCSpecialAbilities.h)
+0072b160   RELOCATION_MATCH PASS   SetupTurncoatSpell
+00753b40   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00753b40   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00753b40   WARN RELOC_NAME: ?GetState@CTCTurnSource@@QAEPAUCTurnState@@XZ -> 0070b470 labelled 'CTCAnimationComplex::PeekAnimation'
+00753b40   RELOCATION_MATCH PASS   IsCurrentlyTurningViaAnimation
+007c7870   WARN SHARED_HEADER_AVAILABLE CTCTurncoat (engine/CTCTurncoat.h)
+007c7870   LEAF_MISMATCH(?IsTurncoatable@CTCTurncoat@@QAEHXZ) PASS   IsTurncoatable
+007f4b60   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+007f4b60   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007f4b60   WARN SHARED_HEADER_AVAILABLE CHasNameDef (engine/CHasNameDef.h)
+007f4b60   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007f4b60   WARN SHARED_HEADER_AVAILABLE CTCHasName (engine/CTCHasName.h)
+007f4b60   LEAF_MISMATCH(?GetNPCNameAndFullTitle@CTCHasName@@QAE?AVCWideString@@XZ) PASS   GetNPCNameAndFullTitle
+0089b2b0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089b2b0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089b2b0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0089b2b0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0089b2b0   RELOCATION_MATCH PASS   IsWearingClothingItem
+0099b440   LEAF_MISMATCH(??0CWideString@@QAE@ABVCCharString@@@Z) PASS   CWideString
+0099b6a0   LEAF_MISMATCH(?CreateFromCharString@CWideString@@SI?AV1@ABVCCharString@@@Z) PASS   CreateFromCharString
+0099bc50   LEAF_MISMATCH(?SetLength@CWideStringLengthView@@QAEXJ@Z) PASS   SetLength
+0099cd60   LEAF_MISMATCH(?resize@?$basic_string@GU?$char_traits@G@std@@U?$allocator@G) PASS   resize
+009cc190   WARN SHARED_HEADER_AVAILABLE CPackedUIntArray (engine/CPackedUIntArray.h)
+009cc190   LEAF_MISMATCH(?EntryExists@CBankFile_Retail@@QBE_NK@Z) PASS   EntryExists
+009e9ab0   WARN GENERIC_STRUCT module=CDateAndTime (use engine/CDateAndTime.h)
+  WARN leaf '??0CDateAndTime@' matches no symbol in 009e9ab0.obj; graded the largest function
+009e9ab0   LEAF_MISMATCH(?Init@T@@QAEPAU1@XZ) PASS   CDateAndTime
+00a42fc0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a42fc0   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a42fc0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBankEntry (engine/CLipSyncDataBankEntry.h)
+00a42fc0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00a42fc0   RELOCATION_MATCH PASS   GetLipSyncData
+00a60510   LEAF_MISMATCH(??0CStringOwner_00a60510@@QAE@XZ) PASS   CStringOwner_00a60510
+00a606c0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DStaticMesh (engine/CEngineInternalPrimitive2DStaticMesh.h)
+00a606c0   LEAF_MISMATCH(?GetObjectTransform@CEngineInternalPrimitive2DStaticMesh@@QB) PASS   GetObjectTransform
+
+WINS: 12
+  00403fc0 RELOCATION_MATCH CPersistContext_TransferableComponent::?TransferIn@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+  0056fad7 RELOCATION_MATCH CTCInventoryExperience::?OpenInventory@CTCInventoryExperience@@UAEXXZ
+  005ae86b RELOCATION_MATCH CTCInventoryTrade::?OpenInventoryPC@CTCInventoryTrade@@QAEXXZ
+  005bc6ed RELOCATION_MATCH CTCInventoryBase::@Dest_val_pair_music@8
+  005d97f0 RELOCATION_MATCH CTCInventoryItem::?IsWeapon@CTCInventoryItem@@SI_NJ@Z
+  005dc7b0 RELOCATION_MATCH CAnimComponentCombatMisc::?Initialise@CAnimComponentCombatMisc@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+  006116e0 RELOCATION_MATCH CTCInventoryMap::?OpenInventory@CTCInventoryMap@@QAEXXZ
+  00694d10 RELOCATION_MATCH CCreatureActionBase::?Initialise@CCreatureActionBase@@UAEXXZ
+  0072b160 RELOCATION_MATCH CTCSpecialAbilities::?SetupTurncoatSpell@CTCSpecialAbilities@@AAE_NXZ
+  00753b40 RELOCATION_MATCH CTCLook::?IsCurrentlyTurningViaAnimation@CTCLook@@QBE_NXZ
+  0089b2b0 RELOCATION_MATCH CGameScriptInterface::?IsWearingClothingItem@CGameScriptInterface@@UBE_NABVCScriptThing@@ABVCCharString@@@Z
+  00a42fc0 RELOCATION_MATCH CLipSyncDataBank::?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z

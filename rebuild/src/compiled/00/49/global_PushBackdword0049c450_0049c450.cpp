@@ -9,24 +9,14 @@
 // reallocating insert @ 0x0049C370 is called for one element with `noTail` set, its third
 // argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
 // stays in ecx for the call. One of 13 bodies of this shape.
-#include <new>
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CRetailVector_dword {
-    long* first;
-    long* last;
-    long* end;
-    void InsertGrow_0049c370(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x0049C370
-    void PushBack_dword_0049c450(const long& value);
-};
-
-void CRetailVector_dword::PushBack_dword_0049c450(const long& value)
-{
-    if (last != end) {
-        new (last) long(value);
-        ++last;
-    }
-    else
-        InsertGrow_0049c370(last, value, SScalarTag(), 1, true);
-}
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/0078891d/respell/0049c450 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "stlport/fable_containers.h"
+class CThing;
+typedef std::vector<const CThing*> Things;
+template void Things::push_back(const CThing* const&);

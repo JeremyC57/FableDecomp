@@ -1,5 +1,4 @@
 // CPersistContext_TransferableComponent<bool>::TransferIn(CPersistContext&, CStringParser&) -- parses a bool into the target through a value-initialised CPersistTraits<bool> (0x00403FF0)
-// Leaf: ?TransferIn@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
 // Identity (NF385): retail vftable 0x0122D6C4 (RTTI CPersistContext_TransferableComponent<bool>) slot 1 = FableWin slot 1
 // ?TransferIn@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z; both PDB name sets (main.obj).
 // `this` is the shared engine/CPersistContext_TransferableComponent.h model ({vptr, T* Object +4}, private virtuals); the traits callee
@@ -17,20 +16,41 @@
 // traits object gives only `xor al,al ; mov byte ptr [esp],al`; a user ctor sinks the byte store below the
 // pushes. The same bytes come from a 4-byte traits ctor `{ memset(this, 0, sizeof(*this)); DefaultVal = T(); }`
 // or a `union { T DefaultVal; unsigned long Raw; }` zeroed through Raw.
-class CPersistContext;
-class CStringParser;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00403fc0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?TransferIn@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+// Flags: /O2 /Oy /W3
+// Inferred: the existing word-sized temporary is local storage. FableWin TPI
+// D54F gives the traits class itself one byte. Only its first member is active.
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE_COMPARE_ZERO
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
 
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    unsigned char Pad[3];
-    void TransferIn(CPersistContext* context, CStringParser* parser, T* value);   // 0x00403FF0 for bool
-};
+#define FABLE_RETAIL_OPINION_FILTER_PASS27
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24
+#define FABLE_RETAIL_CPERSISTCONTEXT_PEEKPSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
+#define FABLE_RETAIL_CPERSISTTRAITS_FLOAT_TRANSFERIN_BODY
+#include <string.h>
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+
 
 #include "engine/CPersistContext_TransferableComponent.h"
 
-template <> void CPersistContext_TransferableComponent<bool>::TransferIn(CPersistContext& context, CStringParser& parser)
+template<> void CPersistContext_TransferableComponent<bool>::TransferIn(CPersistContext& context, CStringParser& parser)
 {
-    CPersistTraits<bool> traits = CPersistTraits<bool>();
-    traits.DefaultVal = bool();
-    traits.TransferIn(&context, &parser, Object);
+    union { CPersistTraits<bool> value; unsigned int word; } storage = {{}};
+    storage.value.DefaultVal = bool();
+    storage.value.TransferIn(context, parser, *Object);
 }

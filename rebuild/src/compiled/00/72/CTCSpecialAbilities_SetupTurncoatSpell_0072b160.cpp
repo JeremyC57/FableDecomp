@@ -1,5 +1,4 @@
 // CTCSpecialAbilities::SetupTurncoatSpell() -- cast turncoat on the hero's current target: a live creature enemy that has a turncoat component which can be, and is not yet, turncoated gets a CTCTurncoatSpell component aimed at it; always returns false
-// Leaf: ?SetupTurncoatSpell@CTCSpecialAbilities@@AAE_NXZ
 // NF167 (2026-11-20, q4949 / q4988): callee 0x0076D2F0 respelt from the free stand-in AreThingsEnemies(CThing*, CThing*) to the PDB static
 //   ?AreThingsEnemies@CTCEnemy@@SI_NABVCThing@@0@Z (Ego_r 0x0077B430 / FableWin 0x02606310) through the shared engine/CTCEnemy.h (the call
 //   dereferences both thing pointers; same fastcall registers).
@@ -15,90 +14,59 @@
 //   creature), dead bit +0x91.
 // Shape: nested tests with every exit on the shared `xor al,al`; the lookup keys and the implicit component-name temporary
 //   share one frame word.
-#include "fable_compiler.h"
-class CTCBase;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CTCParamsBase;
-class CThing;
-struct CTCTargeter {                                    // interface 8 (named descriptively)
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32();
-    virtual CThing* GetPTarget();                       // slot 33 (+0x84)
-};
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];                     // +0x20
-    CInterfaceMap m_interfaces;                         // +0x44
-    unsigned char _pad54[0x18];
-    unsigned long ThingTypeFlags;                       // +0x6c
-    unsigned char _pad70[0x91 - 0x70];
-    unsigned char m_flags91;                            // +0x91 bit 0: dead
-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    template <class T> FABLE_FORCEINLINE T* GetTC(long type)
-    {
-        ETCInterfaceType key = (ETCInterfaceType)(type);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(key);
-        return (T*)((it == map->end() || type < it->first) ? map->end() : it)->second;
-    }
-    template <class T> FABLE_FORCEINLINE T* GetTC(long type) const
-    {
-        ETCInterfaceType key = (ETCInterfaceType)(type);
-        const CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::value_type* it = map->LowerBound(key);
-        return (T*)((it == map->end() || type < it->first) ? map->end() : it)->second;
-    }
-public:
-    CTCBase* AddTC(const CCharString&, bool, const CTCParamsBase*);   // 0x004C9D60
-};
-class CThingCreatureBase : public CThing {};
-#define FABLE_RETAIL_CTCBASE
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0072b160 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?SetupTurncoatSpell@CTCSpecialAbilities@@AAE_NXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CTCTURNCOAT
+#define FABLE_RETAIL_CTCTURNCOATSPELL
+#define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
+#define FABLE_RETAIL_CTCSPECIALABILITIES_USE
 #define FABLE_RETAIL_CTCENEMY_ARETHINGSENEMIES
-#include "engine/CTCEnemy.h"   // CTCEnemy::AreThingsEnemies 0x0076D2F0 (NF167 opt-in)
-class CTCTurncoat { public:
-    bool IsTurncoatable();                              // 0x007C7870
-    bool IsTurncoated() const;                          // 0x007C7890 Ego_r/FableWin ?IsTurncoated@CTCTurncoat@@QBE_NXZ
-};
-class CTCTurncoatSpell { public:
-    void SetPTarget(CThingCreatureBase* target);        // 0x007C6940
-};
-class CTCSpecialAbilities { public:
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04 (CTCBase)
-    unsigned char _base08[4];
-    bool AbilityMutexLock;                              // +0x0c
-    bool UsingBed;                                      // +0x0d
-    long CurrentAbility;                                // +0x10
-    void* UndeadFollowers;                              // +0x14 list (retail 4 bytes)
-    CThingCreatureBase* Creature;                       // +0x18
-    private:
-    bool SetupTurncoatSpell();
-    public:
-};
+#define FABLE_RETAIL_UPDATE_NEAREST_INTERESTING
+#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCTurncoat.h"
+#include "engine/CTCTurncoatSpell.h"
+#include "engine/CTCSpecialAbilities.h"
+#include "engine/CTCTargetingBase.h"
+#include "engine/CTCEnemy.h"
+#include "engine/ThingAlive.h"
 
 bool CTCSpecialAbilities::SetupTurncoatSpell()
 {
-    const CThing* parent = ParentThing;
-    if (parent->HasTC(8)) {
-        CThing* target = parent->GetTC<CTCTargeter>(8)->GetPTarget();
-        if (target && !(target->m_flags91 & 1) && (target->ThingTypeFlags & 8)
-            && CTCEnemy::AreThingsEnemies(*ParentThing, *target) && target->HasTC(0x9f)) {
-            CTCTurncoat* turncoat = target->GetTC<CTCTurncoat>(0x9f);
-            if (turncoat->IsTurncoatable() && !turncoat->IsTurncoated()) {
-                CTCTurncoatSpell* spell = (CTCTurncoatSpell*)Creature->AddTC("CTCTurncoatSpell", true, 0);
-                spell->SetPTarget((CThingCreatureBase*)target);
+    const CThing& parent=GetParentThing();
+    if (parent.HasTC(TCI_TARGETING)) {
+        CThing* target=static_cast<const CTCTargetingBase&>(parent.GetTC(TCI_TARGETING)).GetPTargetedThing();
+        if (IS_THING_ALIVE(target) && (target->GetTypeFlags() & 8)
+            && CTCEnemy::AreThingsEnemies(GetParentThing(), *target) && target->HasTC(TCI_TURNCOAT)) {
+            CTCTurncoat& turncoat=static_cast<CTCTurncoat&>(target->GetTC(TCI_TURNCOAT));
+            if (turncoat.IsTurncoatable() && !turncoat.IsTurncoated()) {
+                CTCTurncoatSpell* spell=static_cast<CTCTurncoatSpell*>(Creature.AddTC("CTCTurncoatSpell",true,0));
+                spell->SetPTarget(static_cast<CThingCreatureBase*>(target));
             }
         }
     }

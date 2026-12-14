@@ -1,0 +1,9 @@
+# leaf ?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?TouchResource@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QBEPAVCData@CLipSyncDataBankEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QBEPAVCData@CLipSyncDataBankEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCLipSyncSampleData@@@@QAE@ABV0@@Z
+EQ	EQ	006e46f0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCLipSyncSampleData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCLipSyncSampleData@@@@QBEPAVCLipSyncSampleData@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCLipSyncDataBankEntry@@@@QAEAAVCLipSyncDataBankEntry@@I@Z

@@ -1,0 +1,9 @@
+# leaf ?GetNPCNameAndFullTitle@CTCHasName@@QAE?AVCWideString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCHasNameDef@@@@QBEPBVCHasNameDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHasNameDef@@@@QBEPBVCHasNameDef@@XZ

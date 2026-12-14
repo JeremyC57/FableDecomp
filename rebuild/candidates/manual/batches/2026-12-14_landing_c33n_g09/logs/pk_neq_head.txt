@@ -1,0 +1,3 @@
+0056fad7	004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+005d97f0	0042b1a6	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+005dc7b0	004046b0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ

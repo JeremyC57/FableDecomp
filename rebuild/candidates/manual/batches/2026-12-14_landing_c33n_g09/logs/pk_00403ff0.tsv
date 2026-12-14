@@ -1,0 +1,4 @@
+# leaf ?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+EQ	EQ	00403a10	b	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z

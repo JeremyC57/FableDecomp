@@ -11,57 +11,25 @@
 // CArray / std::vector / map is 4 bytes smaller than in Ego_r.pdb (engine/CBankFile.h), so from +0x38
 // on each member sits 0x10 lower than the PDB offset.  The PDB member names are kept at their retail
 // offsets; the header itself cannot be included because its offsets disagree with the bytes.
-struct CDiskFileCalls;
-class CBankFileEntryUpdateData;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/005a94bd/respell/009cc190 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Check a one-based bank index before reading a packed or explicit validity flag.
+// Leaf: ?EntryExists@CBankFile@@QBE_NK@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
+#define FABLE_RETAIL_CBANKFILE_ENTRY_VALIDITY_PASS33
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "engine/CBankFile.h"
 
-struct CRuntimeData {                   // CBankFile::CRuntimeData, 12 bytes, RuntimeData[0] is unused
-    unsigned long DataOffset;           // +0x00
-    unsigned long DataSize;             // +0x04
-    unsigned char DataType;             // +0x08
-    bool          Valid;                // +0x09
-    unsigned char _pad[2];
-};
-
-struct CPackedUIntArray {               // 16 bytes; m_pData == 0 means "not packed, use RuntimeData"
-    unsigned long  m_bitsPerValue;      // +0x00
-    unsigned long* m_pData;             // +0x04
-    unsigned long  m_count;             // +0x08
-    unsigned long  m_capacity;          // +0x0c
-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
-    bool IsPacked() const { return m_pData != 0; }
-};
-
-#include "engine/CArray.h"
-
-struct CBankFile_Retail {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
-    void*                     __vftable;            // +0x00
-    unsigned long             Size;                 // +0x04 entry count (index 0 is reserved)
-    unsigned char             Symbols[0x0c];        // +0x08 CArray<CCharString>
-    unsigned char             Checksums[0x0c];      // +0x14 CArray<unsigned long>
-    CArray<CRuntimeData>      RuntimeData;          // +0x20 1-based: entry i is RuntimeData[i]
-    CArray<CBankFileEntryUpdateData*> UpdateData;   // +0x2c 0-based
-    CPackedUIntArray          PackedDataOffset;     // +0x38 0-based: entry i is [i-1]
-    CPackedUIntArray          PackedDataSize;       // +0x48
-    CPackedUIntArray          PackedDataType;       // +0x58
-    CPackedUIntArray          PackedValid;          // +0x68
-    unsigned long             OpenFlags;            // +0x78
-    CDiskFileCalls*           BankFile_Data;        // +0x7c CCountedPointer<CDiskFileWin32>::Data
-    void*                     BankFile_Info;        // +0x80
-    void*                     Filename_PStringData; // +0x84 CWideString
-    void*                     BankHandle_PStringData; // +0x88 CCharString
-    bool                      RetailMode;           // +0x8c
-    bool                      ReadOnly;             // +0x8d
-    bool                      WrittenToFile;        // +0x8e
-    bool                      Solid;                // +0x8f
-    bool EntryExists(unsigned long index) const;   // 0x009CC190
-};
-
-bool CBankFile_Retail::EntryExists(unsigned long index) const
+bool CBankFile::EntryExists(unsigned long index) const
 {
-    if (index != 0 && index < Size) {
-        if (PackedValid.IsPacked())
-            return PackedValid[index - 1] != 0;
-        return RuntimeData[index].Valid;
-    }
-    return false;
+    if (!index || index >= Size)
+        return false;
+    if (PackedValid.GetSize())
+        return PackedValid[index-1] != 0;
+    return RuntimeData[index].Valid;
 }

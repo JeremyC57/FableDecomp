@@ -3,7 +3,6 @@
 //   (?ListRemove@CResource@@AAEXXZ / ?ListInsert@CResource@@AAEXPAV1@0@Z); the row's local CResource declares them private and the
 //   touch (FableWin.pdb's inline CResource::TouchResource body) is a public inline CResource member, the 0x00A262B0 form (was public
 //   QAE declarations and a Touch on the derived class).
-// Leaf: ?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z
 // NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ?GetLipSyncData@CLipSyncDataBank@@QAE?AV?$CCountedPointer@$$CBUCLipSyncData@@@@J@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
 //   ?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z (const, unsigned long index, CCountedPointer<CLipSyncSampleData>: the row-local forward-declared
 //   CLipSyncData takes its PDB name CLipSyncSampleData, the table's ??1 / Reset / DeleteData instantiation); engine/CLipSyncDataBank.h declares it so. Old spelling bound by this row only (tracker rec).
@@ -21,83 +20,49 @@
 // the touch block is the inline resource-list move-to-tail, the result the add-ref copy constructor.
 // The re-indexed slot is a REFERENCE local inside the `if` (`mov eax,[ecx+ebx] ; add ecx,ebx ; test eax,eax`);
 // `Entries[index].Data == 0` in the condition gives `lea ecx,[ebx+eax] ; cmp [ecx],0`.
-class CResourceList;
-
-class CResource { public:
-    virtual void v00();
-    unsigned long IVRefCount;                  // +4
-    CResourceList* ResourceList;           // +8
-    CResource* PrevResource;               // +0xc
-    CResource* NextResource;               // +0x10
-    unsigned long ResourceSize;            // +0x14
-    unsigned long LastUsedFrame;           // +0x18
-private:
-    void ListRemove();                     // 0x009FBFB0
-    void ListInsert(CResource* prev, CResource* next);   // 0x009FBF90
-public:
-    void Touch();
-    void AddToResourceList();              // 0x009FC440
-};
-
-class CResourceList { public:
-    long m_pad0;                           // +0
-    CResource Head;                        // +4
-    unsigned long ResourceCount;           // +0x20
-    long AllocatedMemory;                  // +0x24
-    long MaximumMemory;                    // +0x28
-    unsigned long CurrentFrame;            // +0x2c
-};
-inline void CResource::Touch()
-{
-    if (ResourceList && LastUsedFrame != ResourceList->CurrentFrame) {
-        ListRemove();
-        ListInsert(ResourceList->Head.PrevResource, &ResourceList->Head);
-        LastUsedFrame = ResourceList->CurrentFrame;
-    }
-}
-
-#include "engine/CCountedPointer.h"
-
-
-class CLipSyncSampleData;
-class CLipSyncDataBank;
-
-struct CLipSyncEntryData : CResource {
-    CCountedPointer<CLipSyncSampleData> LipSync;       // +0x1c
-    void BuildLipSync();                               // 0x00A42EA0
-};
-
-// agentNF20 (2026-11-11): BeginLoading is Ego_r.pdb / FableWin.pdb ?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   agentNF20 (2026-11-11): BeginLoading is Ego_r.pdb / FableWin.pdb ?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z
 //   (private: the bank is the friend that calls it; unsigned long index, the bank by reference).
-class CLipSyncDataBankEntry { public:
-    CLipSyncEntryData* Data;               // +0 CIVCountedPointer<CData>
-    float Duration;                        // +4
-private:
-    friend class CLipSyncDataBank;
-    void BeginLoading(unsigned long index, CLipSyncDataBank& bank);   // 0x00A42980
-};
-
-#include "engine/CArray.h"
-
-class CLipSyncDataBank { public:
-    virtual void v00();
-    unsigned char _body[0x160];            // +0x004 .. +0x163 (CBankFile base and bank state)
-    CArray<CLipSyncDataBankEntry> Entries; // +0x164
-    bool EntryExists(long index);          // 0x009CC190 (CBankFile)
-    CCountedPointer<CLipSyncSampleData> GetLipSyncData(unsigned long index) const;
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a42fc0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
+#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
+#define FABLE_RETAIL_CBANKFILE_ENTRY_VALIDITY_PASS33
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+#define FABLE_RETAIL_CLIPSYNCDATABANK_CLASS
+#define FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES
+#define FABLE_RETAIL_CLIPSYNCDATABANK_LIPSYNCDATA
+#define FABLE_RETAIL_GFPISNULL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_SIZEOF
+#define FABLE_RETAIL_LIPSYNC_ENTRY_SIZEOF
+#define FABLE_RETAIL_LIPSYNC_GETDATA_PASS33
+#include "fable_string.h"
+#include "engine/CResourceList.h"
+#include "engine/CLipSyncDataBank.h"
 
 CCountedPointer<CLipSyncSampleData> CLipSyncDataBank::GetLipSyncData(unsigned long index) const
 {
     CLipSyncDataBank& bank = const_cast<CLipSyncDataBank&>(*this);
-    CLipSyncDataBankEntry* entry = &bank.Entries[index];
-    if (bank.EntryExists(index)) {
+    CLipSyncDataBankEntry& entry = bank.Entries[index];
+    if (EntryExists(index)) {
         CLipSyncDataBankEntry& slot = bank.Entries[index];
-        if (slot.Data == 0)
+        if (!slot.Data.Get())
             slot.BeginLoading(index, bank);
     }
-    if (entry->Data->LipSync.Data == 0)
-        entry->Data->BuildLipSync();
-    entry->Data->Touch();
-    return entry->Data->LipSync;
+    if (!entry.Data->LipSyncData.Get())
+        entry.Data->BuildLipSync();
+    entry.Data->TouchResource();
+    return entry.Data->LipSyncData;
 }

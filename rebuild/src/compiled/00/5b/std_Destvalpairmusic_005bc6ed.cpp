@@ -1,5 +1,4 @@
 // _Dest_val<allocator<pair<long,CMusicManager::CRegisteredMusicEntry>>,pair<long,CMusicManager::CRegisteredMusicEntry>>
-// Leaf: @Dest_val_pair_music@8
 // Retail bytes: e8ae0be5ff 8bc8 e9c7a5e4ff
 //   call helper(pair*) -> eax        (call rel32)
 //   mov ecx, eax                    (set up this for tailcall)
@@ -9,22 +8,28 @@
 // it forwards through a helper that resolves the actual sub-object needing
 // non-trivial destruction (CRegisteredMusicEntry's payload member) and then
 // tail-calls into that member's destructor with the resolved pointer as `this`.
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   Helper that returns (in eax) the pointer to the sub-object that actually
+//   needs destruction. Modeled as a free function taking the pair* in ecx
+//   (fastcall) so the call site matches "call rel32" with no argument setup.
+//   Real destructor for the resolved sub-object; called via `this` in ecx,
+//   tailcalled (no further work after it in our function, so codegen turns
+//   the trailing call into a jmp).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/006224c0/respell/005bc6ed (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CAPTUREBACKBUFFER
+#define FABLE_RETAIL_CUSERPROFILEMANAGER
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_SETTERS
+#include "engine/NInventory_CTCInventoryBase.h"
+#include "engine/CUserProfileManager.h"
 
-struct CRegisteredMusicEntry; // opaque - only used by pointer
-
-// Helper that returns (in eax) the pointer to the sub-object that actually
-// needs destruction. Modeled as a free function taking the pair* in ecx
-// (fastcall) so the call site matches "call rel32" with no argument setup.
-extern "C" void* __fastcall Dest_val_music_resolve(void* pairPtr);
-
-// Real destructor for the resolved sub-object; called via `this` in ecx,
-// tailcalled (no further work after it in our function, so codegen turns
-// the trailing call into a jmp).
-extern "C" void __fastcall Dest_val_music_dtor(void* self);
-
-extern "C" void __fastcall Dest_val_pair_music(void* pairPtr, void* alloc)
+void NInventory::CTCInventoryBase::CaptureBackBufferToTexture()
 {
-    (void)alloc;
-    void* target = Dest_val_music_resolve(pairPtr);
-    Dest_val_music_dtor(target);
+    CUserProfileManager::Get().CaptureBackBufferForUIBackground();
 }

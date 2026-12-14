@@ -1,5 +1,4 @@
 // CPersistTraits<bool>::TransferIn(CPersistContext* context, CStringParser* parser, bool* value) -- text persist read of a bool: the next string token matched case-insensitively against TRUE/BTRUE and FALSE/BFALSE, otherwise an "Unknown boolean value entry" error
-// Leaf: ?TransferIn@?$CPersistTraits@_N@@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00403FF0, 521 bytes, `ret 0Ch` (traits `this` unused).
 // Identity: called as CPersistTraits<bool>::TransferIn by the landed CPersistContext::TransferMap<CCharString,bool>
 //   0x007AE3D0 (which carries a YES/NO stand-in of this body) and by the bool component reader 0x00403FC0.
@@ -14,55 +13,48 @@
 //   1/2 for TRUE/BTRUE, 4/8 for FALSE/BFALSE, spilled to the frame) and destroys them after the test; the condition bool
 //   of the first test is parked in the dead `parser` slot (parser lives in esi); each accepted branch stores the value,
 //   destroys the token and returns on its own tail. No EH frame (the TU has no /EHsc). Speed-optimised (default) TU.
-#include "fable_compiler.h"
-#pragma pack(push, 1)
-struct CBasicStringChar {
-    char*         PData;
-    unsigned long StringLength;
-    unsigned long DataLength : 31;
-    bool          UseFastExtend : 1;
-};
-class CCharStringData { public:
-    CBasicStringChar Data;
-    long             NoRefs;
-};
-#pragma pack(pop)
-extern "C" int __cdecl _stricmp(const char* a, const char* b);                 // 0x00BFEBA8
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-    const char* GetString() const;
-};
-extern char EmptyString[];   // 0x0129AAF4, the CCharString header's shared ""
-FABLE_FORCEINLINE const char* CCharString::GetString() const { return PStringData == 0 ? EmptyString : PStringData->Data.PData; }
-// CCharString equality is case-insensitive (same inline as the landed CGenericVarRef::ReadFromParserAsBool 0x00A63DB0).
-FABLE_FORCEINLINE bool operator==(const CCharString& a, const CCharString& b) { return _stricmp(a.GetString(), b.GetString()) == 0; }
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   CCharString equality is case-insensitive (same inline as the landed CGenericVarRef::ReadFromParserAsBool 0x00A63DB0).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00677970/respell/00403ff0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_EMPTY_DTOR
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE_COMPARE_ZERO
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
 
-CCharString __fastcall operator+(const char* left, const CCharString& right);   // 0x0099F690
+#define FABLE_RETAIL_OPINION_FILTER_PASS27
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24
+#define FABLE_RETAIL_CPERSISTCONTEXT_PEEKPSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
+#define FABLE_RETAIL_CPERSISTTRAITS_FLOAT_TRANSFERIN_BODY
+#include <string.h>
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
 
-class CStringParser {
-public:
-    CCharString ReadAsString();                        // 0x009BA6F0
-};
-class CPersistContext {
-public:
-    void PersistError(const CStringParser& parser, const CCharString& message) const; // 0x009BAA90
-};
-
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<bool> {
-    void TransferIn(CPersistContext* context, CStringParser* parser, bool* value);
-};
-
-void CPersistTraits<bool>::TransferIn(CPersistContext* context, CStringParser* parser, bool* value)
+template<> inline void CPersistTraits<bool>::TransferIn(CPersistContext& context, CStringParser& parser, bool& value)
 {
-    CCharString token = parser->ReadAsString();
-    if (token == "TRUE" || token == "BTRUE")
-        *value = true;
-    else if (token == "FALSE" || token == "BFALSE")
-        *value = false;
+    CCharString token = parser.ReadAsString();
+    if (token.EqualsCaseInsensitive("TRUE") || token.EqualsCaseInsensitive("BTRUE"))
+        value = true;
+    else if (token.EqualsCaseInsensitive("FALSE") || token.EqualsCaseInsensitive("BFALSE"))
+        value = false;
     else
-        context->PersistError(*parser, "Unknown boolean value entry " + token);
+        context.PersistError(parser, "Unknown boolean value entry " + token);
 }
+
+
+template void CPersistTraits<bool>::TransferIn(CPersistContext&,CStringParser&,bool&);

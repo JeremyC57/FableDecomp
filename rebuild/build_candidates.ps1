@@ -2837,7 +2837,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_CreateFromCharString_0099b6a0.cpp'
         TestSource = '00/99/CWideString_CreateFromCharString_0099b6a0_test.cpp'
-        PassPattern = 'FABLETLC_WIDE_STRING_FROM_CHAR_FACTORY_BEHAVIOR PASS'
+        PassPattern = '0099b6a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0099b720'
@@ -17830,10 +17830,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005795c3'
-        Module = 'std::map<...>'
+        Module = 'std::_Rb_tree<class_CCharString,_struct_std::pair<class_CCharString_const,_unsigned_long>,_struct_std::_Select1st<struct_std::pair<class_CCharString_const,_unsigned_long>>,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_unsigned_long>>>'
         Source = '00/57/stdmap_clear_005795c3.cpp'
         TestSource = '00/57/stdmap_clear_005795c3_test.cpp'
         PassPattern = 'AUTO_TINY_005795c3_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
     }
     [pscustomobject]@{
         Address = '00579ea3'
@@ -32455,7 +32456,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bc6ed'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/std_Destvalpairmusic_005bc6ed.cpp'
         TestSource = '00/5b/std_Destvalpairmusic_005bc6ed_test.cpp'
         PassPattern = 'DEST_VAL_PAIR_MUSIC_OK'
@@ -47285,7 +47286,7 @@ $catalog = @(
         Module = 'CTCTurncoat'
         Source = '00/7c/CTCTurncoat_IsTurncoatable_007c7870.cpp'
         TestSource = '00/7c/CTCTurncoat_IsTurncoatable_007c7870_test.cpp'
-        PassPattern = 'TURNCOAT_OK'
+        PassPattern = '007c7870_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007cca60'
@@ -47934,7 +47935,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b470'
-        Module = 'CWorld'
+        Module = 'CTCAnimationComplex'
         Source = '00/70/CWorld_DrawGetEnvironment_0070b470.cpp'
         TestSource = '00/70/CWorld_DrawGetEnvironment_0070b470_test.cpp'
         PassPattern = 'ENV_GETTER_OK'
@@ -63070,7 +63071,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070d8c0'
-        Module = 'CTCAnimation'
+        Module = 'CAnimateThing'
         Source = '00/70/CTCAnimation_RemoveCombinationAnimsOfType_0070d8c0.cpp'
         TestSource = '00/70/CTCAnimation_RemoveCombinationAnimsOfType_0070d8c0_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -146251,10 +146252,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a60510'
-        Module = '_unattributed'
+        Module = 'CChecksumCacheFile::CEntry'
         Source = '00/a6/unattributed_CStringOwner00a60510_00a60510.cpp'
         TestSource = '00/a6/unattributed_CStringOwner00a60510_00a60510_test.cpp'
         PassPattern = '00a60510_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00bc9d60'
@@ -166037,7 +166039,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042a944'
-        Module = '_unattributed'
+        Module = 'std::pair<unsigned_long_const,_class_NUISystem::CUIState>'
         Source = '00/42/unattributed_SPairLongCSecond00429e29_0042a944.cpp'
         TestSource = '00/42/unattributed_SPairLongCSecond00429e29_0042a944_test.cpp'
         PassPattern = '0042a944_TEST PASS'
@@ -166343,7 +166345,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0049c450'
-        Module = '_global'
+        Module = 'std::vector<class_CThing_const_*,_class_std::allocator<class_CThing_const_*>>'
         Source = '00/49/global_PushBackdword0049c450_0049c450.cpp'
         TestSource = '00/49/global_PushBackdword0049c450_0049c450_test.cpp'
         PassPattern = '0049c450_TEST PASS'
@@ -199688,10 +199690,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a606c0'
-        Module = 'CEngineInternalPrimitive2DStaticMesh'
+        Module = 'std'
         Source = '00/a6/CEngineInternalPrimitive2DStaticMesh_GetObjectTransform_00a606c0.cpp'
         TestSource = '00/a6/CEngineInternalPrimitive2DStaticMesh_GetObjectTransform_00a606c0_test.cpp'
         PassPattern = '00a606c0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00a60860'
@@ -200246,6 +200249,7 @@ $catalog = @(
         Source = '00/64/NPlayerGuiCDrawPerceivers_GetPerceivedThings_0064d3a5.cpp'
         TestSource = '00/64/NPlayerGuiCDrawPerceivers_GetPerceivedThings_0064d3a5_test.cpp'
         PassPattern = '0064d3a5_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '0064dab4'
@@ -234523,7 +234527,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00429e29'
-        Module = 'CUIState'
+        Module = 'NUISystem::CUIState'
         Source = '00/42/CUIState_CUIState_00429e29.cpp'
         TestSource = '00/42/CUIState_CUIState_00429e29_test.cpp'
         PassPattern = '00429e29_TEST PASS'
@@ -259937,7 +259941,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042d1b7'
-        Module = 'std::map<NUISystem::CComponent*, long>'
+        Module = 'std::map<class_NUISystem::CComponent_*,_long,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>'
         Source = '00/42/stdmapNUISystemCComponentlong_operator_0042d1b7.cpp'
         TestSource = '00/42/stdmapNUISystemCComponentlong_operator_0042d1b7_test.cpp'
         PassPattern = '0042d1b7_TEST PASS'
@@ -277346,7 +277350,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0099cd60'
-        Module = 'std::basic_string<unsigned short>'
+        Module = 'std::basic_string<unsigned_short,_class_std::char_traits<unsigned_short>,_class_std::allocator<unsigned_short>>'
         Source = '00/99/STLbasicstringunsignedshort_resize_0099cd60.cpp'
         TestSource = '00/99/STLbasicstringunsignedshort_resize_0099cd60_test.cpp'
         PassPattern = '0099cd60_TEST PASS'
@@ -289483,7 +289487,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004c46c0'
-        Module = 'std::vector<NGraphicAppearance::CMeshInfo>'
+        Module = 'std::vector<class_NGraphicAppearance::CMeshInfo,_class_std::allocator<class_NGraphicAppearance::CMeshInfo>>'
         Source = '00/4c/stdvectorNGraphicAppearanceCMeshInfo_reserve_004c46c0.cpp'
         TestSource = '00/4c/stdvectorNGraphicAppearanceCMeshInfo_reserve_004c46c0_test.cpp'
         PassPattern = '004c46c0_TEST PASS'

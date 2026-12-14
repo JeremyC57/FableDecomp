@@ -2,38 +2,29 @@
 // Retail 0x0099BC50, 162 bytes. String/data layouts use fable_string.h; that header omits
 // SetLength and keeps storage_ private, so this method view preserves its one-pointer ABI.
 // MakeOwnCopyOfData0099B560, resize0099CD60, initialize0099CA70; free00BFEA14/delete00BFE9BC.
-#ifndef FABLE_WIDE_STRING_HOST_TYPES
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0099bc50 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?SetLength@CWideString@@QAEXJ@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_TOCHARSTRING_BODY
+#define FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
+#define FABLE_RETAIL_CWIDESTRING_MAKEOWNCOPYOFDATA
+#define FABLE_RETAIL_WIDE_LENGTH_PASS33
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCHAR
+#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
 #include "fable_string.h"
-#endif
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-struct CWideAllocator { CWideAllocator() {} };
-struct CWideStringDataActions : CWideStringData {
-    long RemoveReference() { return --owners; }
-    void Initialize(long length, wchar_t fill, const CWideAllocator&); // 0x0099CA70
-    void Resize(long length, wchar_t fill); // 0x0099CD60
-    CWideStringDataActions(long length, wchar_t fill, const CWideAllocator& allocator) {
-        Initialize(length, fill, allocator);
-        owners = 1;
-    }
-    ~CWideStringDataActions() { if (text) free(text); }
-};
-struct CWideStringLengthView {
-    CWideStringDataActions* storage_;
-    void MakeOwnCopyOfData(); // 0x0099B560
-    void SetLength(long);
-};
-void CWideStringLengthView::SetLength(long length)
+
+void CWideString::SetLength(long length)
 {
-    if (length == 0) {
-        if (storage_) {
-            long owners = storage_->RemoveReference();
-            if (owners <= 0) delete storage_;
-            storage_ = 0;
-        }
-    } else if (storage_) {
+    if (length == 0)
+        SetString(0);
+    else if (PStringData) {
         MakeOwnCopyOfData();
-        storage_->Resize(length, 0);
+        PStringData->Resize(length);
     } else {
-        storage_ = new CWideStringDataActions(length, L' ', CWideAllocator());
+        PStringData = AllocStringData(length);
     }
 }

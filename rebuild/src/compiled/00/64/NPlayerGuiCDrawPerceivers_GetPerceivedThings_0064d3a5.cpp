@@ -1,65 +1,45 @@
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   NPlayerGui::CDrawPerceivers::GetPerceivedThings(std::vector<const CThing*>*) -- append the item of every intelligent pointer in the perceiving list to the output vector
+//   Retail: Fable.exe (TLC, VC7.1) function @ 0x0064D3A5, length 53 bytes.
+//   Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (on each node's value at +8), vector<const CThing*>::push_back(const CThing* const&) @ 0x0049C450
+//   (the landed retail push_back for 4-byte elements; the item is a frame local whose address is passed).
+//   Layout: PDB CDrawPerceivers: Things (list) at +0x40, retail +0x3c. Shape: a frame-pointer size TU; the node is compared with the head register
+//   on entry and re-read from the member after the calls; the output vector pointer is reloaded from its argument slot for the call.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/0078891d/respell/0064d3a5 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+#define FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29
+// Leaf: ?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+// Flags: /Gr
+#define FABLE_RETAIL_TRAP_PERCEIVED_THINGS_PASS32
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/NPlayerGui_CDrawPerceivers.h"
+#define FABLE_RETAIL_POINTER_ACCESS_PASS33
+#include "engine/CBaseIntelligentPointerAccess.h"
+
+
+#pragma optimize("",on)
+
+// Fidelity: the shared list-iterator copies retain their speed-mode owner settings.
+// Inline-budget: size mode and frame pointers are limited to the 53-byte retail caller.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-// NPlayerGui::CDrawPerceivers::GetPerceivedThings(std::vector<const CThing*>*) -- append the item of every intelligent pointer in the perceiving list to the output vector
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064D3A5, length 53 bytes.
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (on each node's value at +8), vector<const CThing*>::push_back(const CThing* const&) @ 0x0049C450
-// (the landed retail push_back for 4-byte elements; the item is a frame local whose address is passed).
-// Layout: PDB CDrawPerceivers: Things (list) at +0x40, retail +0x3c. Shape: a frame-pointer size TU; the node is compared with the head register
-// on entry and re-read from the member after the calls; the output vector pointer is reloaded from its argument slot for the call.
-class CThing;
-
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-
-struct CRetailThingPointerList {                   // VC6 Dinkumware list<CIntelligentPointer<const CThing>>: one sentinel pointer
-    struct node { node* next; node* prev; CIntelligentPointer<CThing> value; };
-    struct iterator {
-        node* m_pNode;
-        explicit iterator(node* n) : m_pNode(n) { }
-        CIntelligentPointer<CThing>& operator*() const { return m_pNode->value; }
-        iterator& operator++() { m_pNode = m_pNode->next; return *this; }
-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
-    };
-    node* head;
-    iterator begin() { return iterator(head->next); }
-    iterator end() { return iterator(head); }
-};
-
-struct CRetailThingVector {                        // VC6 Dinkumware vector<const CThing*>
-    const CThing** m_pFirst;
-    const CThing** m_pLast;
-    const CThing** m_pEnd;
-    void push_back(const CThing* const& value);    // 0x0049C450
-};
-
-namespace NPlayerGui {
-
-class CDrawPerceivers { public:
-    unsigned char           _pad[0x3c];            // CDrawBase, State, Allegiance, FrameInterp, ThrobScale, ThingCount
-    CRetailThingPointerList Things;                // +0x3c
-    void GetPerceivedThings(CRetailThingVector* things);
-};
-
-void CDrawPerceivers::GetPerceivedThings(CRetailThingVector* things)
-{
-    for (CRetailThingPointerList::iterator it = Things.begin(); it != Things.end(); ++it) {
-        const CThing* thing = (*it).GetPItem();
-        things->push_back(thing);
+void NPlayerGui::CDrawPerceivers::GetPerceivedThings(std::vector<const CThing*>& things) {
+    for (std::list<CIntelligentPointer<const CThing> >::iterator it = Things.begin(); it != Things.end(); ++it) {
+        things.push_back(it->Get());
     }
 }
 
-}
+#pragma optimize("", on)

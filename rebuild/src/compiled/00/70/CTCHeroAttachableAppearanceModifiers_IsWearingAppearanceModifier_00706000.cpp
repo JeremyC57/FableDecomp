@@ -1,5 +1,4 @@
 // CTCHeroAttachableAppearanceModifiers::IsWearingAppearanceModifier(long, EHeroAttachableAppearanceModifierType) const -- true when the modifier list of the given type holds an entry with the given def index
-// Leaf: IsWearingAppearanceModifier
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00706000, length 53 bytes (+ int3 padding).
 // Shape: `AppearanceModifiers[type]` is a 12-byte element (`lea eax,[eax+eax*2] ; lea ecx,[ecx+eax*4]`), first/last loaded
 // once, a plain pointer loop over 8-byte CModifierEntry records comparing DefIndex (the argument in edx, loaded after the
@@ -12,84 +11,28 @@
 // locally; engine/CTCBase.h is a flattened POD (vptr as a data member), so the polymorphic CTCBase is local too.
 // CWorld_Calls: engine/CWorld.h holds the PDB data layout of CWorld; only its member call(s) are needed here, so the
 // callee is declared on a separate call-only struct.
-class CThing;
-struct CWorld_Calls {
-    static long __fastcall GetFrame();          // 0x0049D870
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/0059fc17/respell/00706000 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z
+// Flags: /O2 /Oy /W3
+// FableWin 01E09320, Ego_r 0055B720. The category parameter selects the inner vector.
+#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
+#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_WEARING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#include "engine/CTCHeroAttachableAppearanceModifiers.h"
 
-struct CModifierEntry {
-    long DefIndex;
-    bool Rendered;
-};
-
-template<class T> inline T* CopyRange(T* first, T* last, T* result)
+bool CTCHeroAttachableAppearanceModifiers::IsWearingAppearanceModifier(long def_index, EHeroAttachableAppearanceModifierType type) const
 {
-    for (long n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
-
-struct CModifierVector {
-    CModifierEntry* _Myfirst;
-    CModifierEntry* _Mylast;
-    CModifierEntry* _Myend;
-    CModifierEntry* begin() { return _Myfirst; }
-    CModifierEntry* end() { return _Mylast; }
-    CModifierEntry* erase(CModifierEntry* first, CModifierEntry* last)
-    {
-        CModifierEntry* kept = CopyRange(last, _Mylast, first);
-        _Mylast = kept;
-        return first;
-    }
-    void clear() { erase(begin(), end()); }
-};
-
-struct CModifierVectorVector {
-    CModifierVector* _Myfirst;
-    CModifierVector* _Mylast;
-    CModifierVector* _Myend;
-    CModifierVector& operator[](long i) { return _Myfirst[i]; }
-    const CModifierVector& operator[](long i) const { return _Myfirst[i]; }
-    CModifierVectorVector& operator=(const CModifierVectorVector& other);   // 0x00709660
-};
-
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;
-    bool ToBeRemoved;
-    bool IsInGlobalUpdateTCs;
-    CWorld_Calls& GetWorld() const;                    // 0x00686A80
-};
-
-typedef long EHeroAttachableAppearanceModifierType;
-
-class CTCHeroAttachableAppearanceModifiers : public CTCBase { public:
-    void* __vftable_0c;                          // +0x0c secondary vptr
-    unsigned long FrameLastChanged;              // +0x10
-    bool Changed : 1;                            // +0x14 bit 0
-    bool RecreatePrimitives : 1;                 // +0x14 bit 1
-    bool AppearanceModifiersLoaded : 1;          // +0x14 bit 2
-    unsigned char PrimHandles[0xc];              // +0x18
-    unsigned char HiddenMaterialNames[0xc];      // +0x24
-    CModifierVectorVector AppearanceModifiers;   // +0x30
-    unsigned char Graphics[0xc];                 // +0x3c
-
-    void SetAsChanged()
-    {
-        Changed = true;
-        FrameLastChanged = GetWorld().GetFrame();
-    }
-    bool IsWearingAppearanceModifier(long defIndex, EHeroAttachableAppearanceModifierType type) const;
-    void RemoveAllAppearanceModifiers(EHeroAttachableAppearanceModifierType type);
-};
-bool CTCHeroAttachableAppearanceModifiers::IsWearingAppearanceModifier(long defIndex, EHeroAttachableAppearanceModifierType type) const
-{
-    const CModifierVector& list = AppearanceModifiers[type];
-    for (const CModifierEntry* it = list._Myfirst; it != list._Mylast; ++it)
-        if (it->DefIndex == defIndex)
+    const std::vector<CModifierEntry>& modifiers = AppearanceModifiers[type];
+    for (std::vector<CModifierEntry>::const_iterator it = modifiers.begin(); it != modifiers.end(); ++it) {
+        if (it->DefIndex == def_index)
             return true;
+    }
     return false;
 }

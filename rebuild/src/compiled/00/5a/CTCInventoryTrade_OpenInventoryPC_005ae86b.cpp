@@ -1,12 +1,10 @@
 // CTCInventoryTrade::OpenInventoryPC() -- open the PC trade screen: base screen preparation, HUD off, fade reset, the three sound categories refreshed, front-end notifications, the top-level list built, the mouse pointer component created and registered, then the base inventory opened and the screen marked open
-// Leaf: ?OpenInventoryPC@CTCInventoryTrade@@QAEXXZ
-// Leaf: OpenInventoryPC
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005AE86B, length 263 bytes, plain `ret`. Frame-pointer size TU: optimize("y",off)
 // Sound manager (agentSND2, 2026-11-10): PSoundManager is the shared engine/CASoundManager.h one; the local CSoundSystem model is gone and its slots carry the header names (RefreshCategory -> SetGainFader slot 46).
 // + ("s",on). Vtable 0x0125318C slot (rtti abs reference); FableWin.pdb ?OpenInventoryPC@CTCInventoryTrade@@UAEXXZ.
-// Callees: CTCInventoryBase::PrepareScreen @ 0x005BC6ED, the main game component (0x013B86A0) chain +0x28 -> +0x2C slot 76
+// Callees: CTCInventoryBase::CaptureBackBufferToTexture @ 0x005BC6ED, the main game component (0x013B86A0) chain +0x28 -> +0x2C slot 76
 // (+0x130, SetEnabled(false)), the sound system (0x013B8394) slot 46 (+0xB8, SetGainFader(long, float, float)) for
 // categories 0x10 / 0x40 / 0x80 with (0.0f, 500.0f @ 0x01237584), NUISystem::CManager::GetInstance @ 0x0041E5F2 and
 // its slots 23 (+0x5C, given this; name descriptive) and 26 (+0x68, OnThingInventoryOpened(ParentThing)), CTCInventoryTrade
@@ -19,118 +17,64 @@
 // the reset call and the push_back).
 // Layout: retail CTCInventoryTrade (see ~CTCInventoryTrade 0x0059EC48): Components +0x0c (base), InventoryTradeOpen +0x218,
 // PMouse_Pointer +0x21c, AccumFadeTime +0x228.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-class CThing;
-namespace NUISystem {
-class CComponent { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
-    virtual void v42();
-    virtual void Reset();                       // slot 43 (+0xAC) (name descriptive)
-};
-class CManager { public:                               // the front-end manager's vptr is its first word
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
-    virtual void OnInventoryScreenOpened(void* screen);   // slot 23 (+0x5C) (name descriptive)
-    virtual void v24(); virtual void v25();
-    virtual void OnThingInventoryOpened(CThing* thing);   // slot 26 (+0x68)
-    CComponent* CreateComponent(const CCharString& definition, bool b);   // 0x0041DB1D
-    static CManager* __fastcall GetInstance();                      // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
-};
-}
-struct CHudOwner {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
-    virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53();
-    virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
-    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65();
-    virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
-    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
-    virtual void SetEnabled(bool enabled);      // slot 76 (+0x130)
-};
-struct CWorldPart {
-    unsigned char _pad_0x00[0x2c];
-    CHudOwner* Hud;                             // +0x2c
-};
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    unsigned char _pad_0x00[0x28];
-    CWorldPart* World;                          // +0x28
-};
-#include "engine/CASoundManager.h"
-struct CComponentVector {                       // vector<NUISystem::CComponent*>
-    NUISystem::CComponent** _M_start;
-    NUISystem::CComponent** _M_finish;
-    NUISystem::CComponent** _M_end_of_storage;
-    void push_back(NUISystem::CComponent* const& value);   // 0x00486024
-};
-
-class CTCInventoryTrade { public:
-    void*            __vftable;                 // +0x00
-    CThing*          ParentThing;               // +0x04
-    unsigned char    _pad08[0x0c - 0x08];
-    CComponentVector Components;                // +0x0c (CTCInventoryBase)
-    unsigned char    _pad18[0x218 - 0x18];
-    bool             InventoryTradeOpen;        // +0x218
-    bool             InventoryTradeInitialised; // +0x219
-    NUISystem::CComponent* PMouse_Pointer;      // +0x21c
-    NUISystem::CComponent* PTop_Level_List;     // +0x220
-    NUISystem::CComponent* PCurrentOpenTradeMenu;   // +0x224
-    float            AccumFadeTime;             // +0x228
-    void PrepareScreen();                       // 0x005BC6ED (CTCInventoryBase)
-private:
-    void ConstructActualInventoryPC();          // 0x005ACEDA FableWin.pdb ?ConstructActualInventoryPC@CTCInventoryTrade@@AAEXXZ (private; was spelled ConstructTradeScreenPC)
-public:
-    void OpenInventoryPC();
-};
-
-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x005BD4EA ?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ (was ?OpenInventory@CTCInventoryTrade@@QAEXXZ)
-namespace NInventory { class CTCInventoryBase { public: virtual void OpenInventory(); }; }
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/005ae86b (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?OpenInventoryPC@CTCInventoryTrade@@UAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCINVENTORYTRADE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CAPTUREBACKBUFFER
+#define FABLE_RETAIL_CTCINVENTORYTRADE_OPENINVENTORYPC
+#define FABLE_RETAIL_CTCINVENTORYTRADE_ACTUALINVENTORYPC
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
+#define FABLE_RETAIL_CDISPLAYENGINE
+#define FABLE_RETAIL_CDISPLAYENGINE_GET3DENGINE
+#define FABLE_RETAIL_CIENGINE
+#define FABLE_RETAIL_SCOPED_PTR
+#include "engine/CTCInventoryTrade.h"
+#include "engine/CASoundManager.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CDisplayEngine.h"
+#include "engine/CIEngine.h"
+#include "engine/NUISystem_CManager.h"
+#include "engine/NUISystem_CComponent.h"
+
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 void CTCInventoryTrade::OpenInventoryPC()
 {
-    PrepareScreen();
-    CMainGameComponent::Get()->World->Hud->SetEnabled(false);
+    CaptureBackBufferToTexture();
+    CMainGameComponent::Get()->GetDisplayEngine().Get3DEngine().Enable3DSceneRendering(false);
     AccumFadeTime = 0.0f;
     if (PSoundManager) {
         PSoundManager->SetGainFader(0x10, 0.0f, 500.0f);
         PSoundManager->SetGainFader(0x40, 0.0f, 500.0f);
         PSoundManager->SetGainFader(0x80, 0.0f, 500.0f);
     }
-    NUISystem::CManager* frontEnd = NUISystem::CManager::GetInstance();
-    frontEnd->OnInventoryScreenOpened(this);
-    frontEnd->OnThingInventoryOpened(ParentThing);
+    NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+    manager->SetInventoryTrade(this);
+    manager->SetPlayerThing(&GetParentThing());
     ConstructActualInventoryPC();
     {
         CCharString name("UI_MOUSE_POINTER");
-        PMouse_Pointer = frontEnd->CreateComponent(name, false);
+        PMouse_Pointer = manager->CreateComponent(name, false);
     }
-    PMouse_Pointer->Reset();
+    PMouse_Pointer->Initialise();
     Components.push_back(PMouse_Pointer);
-    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OpenInventory();
+    NInventory::CTCInventoryBase::OpenInventory();
     InventoryTradeOpen = true;
 }

@@ -1,5 +1,4 @@
 // CCreatureActionBase::Initialise() -- mark initialised; for an action with an animation entry that is not a combination anim, disable four creature-control flags (0x24, 0x25, 0x1f, 0x23) on the creature's interface-0x5A controller; update the action animation, optionally start at once, clear Finished
-// Leaf: ?Initialise@CCreatureActionBase@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00694D10, 181 bytes, virtual `?Initialise@CCreatureActionBase@@UAEXXZ`.
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CThingCreatureBase::IsAnimCombinationAnim 0x00662820,
@@ -11,138 +10,95 @@
 //   PAnimEntry_Data +0x74); modelled locally because the header's vptr is a plain void* and this body makes virtual calls.
 // Shape: the anim entry pointer is a named local read first (held in ebp); the creature is fetched into a named local
 //   before the entry's dword is pushed; the entry's first dword is passed by value.
-class CTCBase;
-
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThingCreatureBase : public CThing { public:   // the creature the action belongs to (Ego_r.pdb CThingCreatureBase derives from CThing)
-    bool IsAnimCombinationAnim(long animation) const;   // 0x00662820 (Ego_r.pdb, const)
-};
-class CBaseObject;
-class CBaseObjectPointer;
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00694d10 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?Initialise@CCreatureActionBase@@UAEXXZ
+// Flags: /O2 /Oy /W3
+// FableWin 01DB52B0 and CCreatureActionBase slot 12.
+#define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
+#define FABLE_RETAIL_CANIMSET_TYPE
+#define FABLE_RETAIL_CANIMSET_STRAFE_ACCESSORS_PASS24
+#define FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
+#define FABLE_RETAIL_CTHING_PEEKWORLD_FRIEND_CREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_UPDATEANIM
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PEEKWORLD
+#define FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEANIMATION
+#define FABLE_RETAIL_CANIMATETHING_SETASFINISHED
+#define FABLE_RETAIL_CANIMATETHING_REMOVE_COMBINATION_CALL_PASS24
+#define FABLE_RETAIL_LOOK_HEAD_ANIM
+#define FABLE_RETAIL_CANIMINIT_STRAFE_CALLED_PASS24
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES
+#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CWORLD_MESH_BANK
+#define FABLE_RETAIL_CWORLD_PEEKMESHBANK
+#define FABLE_RETAIL_CMESHDATABANK_PEEKANIMATION
+#define FABLE_RETAIL_C3DANIMATIONINFO_LOADING
+#define FABLE_RETAIL_CANIMATIONENTRY
+#define FABLE_RETAIL_CANIMATIONENTRY_GETFLAGS
+#define FABLE_RETAIL_CTHING_MANAGERACCESS
+#define FABLE_RETAIL_CANIMATETHING_MAINANIM
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-
-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
-inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
-{
-    if (p.Get() != 0) {
-        if (!p.Get()->IsDead())
-            return true;
-    }
-    return false;
-}
-
-struct CControlFlags {
-    void DisableFlag(long flag);                // 0x0070D8C0
-};
-
-struct CTCInterface5A {                         // interface type 0x5A
-    CControlFlags* GetControlFlags();           // 0x0070B460
-};
-
-class CAnimationEntry { public:
-    long Animation;                             // +0x00
-};
-
-class CCreatureActionBase { public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void Initialise();                  // slot 12 (+0x30): ?Initialise@CCreatureActionBase@@UAEXXZ (Ego_r / FableWin; vtmap land1122nf266)
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual bool ShouldStartImmediately();      // slot 57 (+0xe4)
-    virtual void v58();
-    virtual void v59();
-    virtual void v60();
-    virtual void StartImmediately();            // slot 61 (+0xf4)
-    unsigned char _pad04[4];                    // +0x04
-    CIntelligentPointer<CThing> PCreature;          // +0x08
-    unsigned char _pad10[0x60 - 0x10];
-    bool AddedActionAnim;                       // +0x60
-    bool Finished;                              // +0x61
-    bool PerformedAction;                       // +0x62
-    bool Initialised;                           // +0x63
-    unsigned char _pad64[0x74 - 0x64];
-    CAnimationEntry* PAnimEntry_Data;           // +0x74 CCountedPointer<CAnimationEntry>::Data
-    void UpdateActionAnimation();               // 0x00694890
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CAnimationEntry.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CWorld.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CAnimInit.h"
+#include "engine/CAnimSet.h"
+#include "engine/CAnimateThing.h"
+#include "engine/CTCAnimationComplex.h"
 
 void CCreatureActionBase::Initialise()
 {
-    CAnimationEntry* entry = PAnimEntry_Data;
-    Initialised = true;
+    CAnimationEntry* entry=PAnimEntry.Get();
+    Initialised=true;
     if (entry) {
-        CThing* creature = PCreature.Get();
-        if (!static_cast<CThingCreatureBase*>(creature)->IsAnimCombinationAnim(entry->Animation)) {
-            CTCInterface5A* controller;
-            if (PCreature.Get()->GetTC(TCI_ANIMATION, &controller)) {
-                CControlFlags* flags = controller->GetControlFlags();
-                flags->DisableFlag(0x24);
-                flags->DisableFlag(0x25);
-                flags->DisableFlag(0x1f);
-                flags->DisableFlag(0x23);
+        CThingCreatureBase* creature=PCreature.Get();
+        if (!creature->IsAnimCombinationAnim(entry->BankIndex)) {
+            CTCAnimationComplex* controller;
+            if (PCreature->GetTC(&controller)) {
+                CAnimateThing& animation=controller->GetAnimation();
+                animation.RemoveCombinationAnimsOfType(0x24);
+                animation.RemoveCombinationAnimsOfType(0x25);
+                animation.RemoveCombinationAnimsOfType(0x1f);
+                animation.RemoveCombinationAnimsOfType(0x23);
             }
         }
     }
     UpdateActionAnimation();
-    if (ShouldStartImmediately())
-        StartImmediately();
-    Finished = false;
+    if (IsUsingAnimationMovement()) InitialiseActionMovement();
+    Finished=false;
 }
