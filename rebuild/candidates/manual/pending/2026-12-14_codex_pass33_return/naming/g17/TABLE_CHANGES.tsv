@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?ClearAllParticles@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	00af58a0	00aed140	naming
+add	?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z	00af58a0	00aed140	naming

@@ -1,0 +1,6 @@
+address	unit	reason
+00c08b80	respell/00c08b80	PK: 1 gained copies not EQ and reachable
+00c08c50	respell/00c08c50	PK: 1 gained copies not EQ and reachable
+00c09110	respell/00c09110	PK: 1 gained copies not EQ and reachable
+00c09270	respell/00c09270	PK: 1 gained copies not EQ and reachable
+00c12cd0	respell/00c12cd0	TRACKER: NEW_SPLIT 00c12940 agree_unverified -> split_unknown ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z (self) || ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PA

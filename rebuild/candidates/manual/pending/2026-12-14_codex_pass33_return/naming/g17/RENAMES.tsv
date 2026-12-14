@@ -1,0 +1,34 @@
+row	target	kind	old	new	old_pdb	new_pdb	target_self	table_spellings	verdict
+00aed140	00af58a0	callee	?ClearAllParticles@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z	-	EF	?ClearAllParticles@CParticleSystem@@QAEXPAVCEnginePrimitiveHandle@@@Z	?ClearAllParticles@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	SELF_DIFFERS
+00b83520	00b83520	self	?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z	?find@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@ABK@Z	-	-	?find@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@ABK@Z	?TreeFind@CCache@@QAE?AUiterator@1@ABK@Z	OK
+00c089f0	00c089f0	self	?Set@T@@QAEXH@Z	?SetBankParsingBufferSize@CSoundSystem@@UAEXI@Z	-	-	?SetBankParsingBufferSize@CSoundSystem@@UAEXI@Z		NEW_NOT_PDB
+00c08b70	00c08b70	self	@CallIfSet@4	?DeleteMe@CSoundSystem@@UAEXXZ	-	-	?DeleteMe@CSoundSystem@@UAEXXZ		NEW_NOT_PDB
+00c0a550	00c0a550	self	?Get@T@@QAEHXZ	?GetEventTriggers@CSoundSystem@@UAEPAVCEventTriggers@LHA@@XZ	-	-	?GetEventTriggers@CSoundSystem@@UAEPAVCEventTriggers@LHA@@XZ		NEW_NOT_PDB
+00c0a560	00c0a560	self	?Get@T@@QAEHXZ	?GetCustomDrivers@CSoundSystem@@UAEPAVCCustomDrivers@LHA@@XZ	-	-	?GetCustomDrivers@CSoundSystem@@UAEPAVCCustomDrivers@LHA@@XZ		NEW_NOT_PDB
+00c0a570	00c0a570	self	?Get@T@@QAEHXZ	?GetMusicSystem@CSoundSystem@@UAEPAVCMusicSystem@LHA@@XZ	-	-	?GetMusicSystem@CSoundSystem@@UAEPAVCMusicSystem@LHA@@XZ		NEW_NOT_PDB
+00c0a580	00c0a580	self	?Get@T@@QAEHXZ	?GetAtmosSystem@CSoundSystem@@UAEPAVCAtmosSystem@LHA@@XZ	-	-	?GetAtmosSystem@CSoundSystem@@UAEPAVCAtmosSystem@LHA@@XZ		NEW_NOT_PDB
+00c0a590	00c0a590	self	?Get@T@@QAEHXZ	?GetEngine@CSoundSystem@@UAEPAVCEngine@LHA@@XZ	-	-	?GetEngine@CSoundSystem@@UAEPAVCEngine@LHA@@XZ		NEW_NOT_PDB
+00c0a5a0	00c0a5a0	self	?Get@T@@QAEHXZ	?GetDebugSystem@CSoundSystem@@UAEPAVCDebugSystem@LHA@@XZ	-	-	?GetDebugSystem@CSoundSystem@@UAEPAVCDebugSystem@LHA@@XZ		NEW_NOT_PDB
+00c0a5b0	00c0a5b0	self	?Get@T@@QAEHXZ	?GetMixer@CSoundSystem@@UAEPAVCMixer@LHA@@XZ	-	-	?GetMixer@CSoundSystem@@UAEPAVCMixer@LHA@@XZ		NEW_NOT_PDB
+00c1bd20	00c1bd20	self	?Init@T@@QAEPAU1@HH@Z	??0CFloatPair@@QAE@MM@Z	-	-	??0CFloatPair@@QAE@MM@Z	??0CPair_00c364a0@@QAE@MM@Z | ??0SFloatRange_00c1bd20@@QAE@MM@Z	NEW_NOT_PDB
+00c1d9a0	00c1d9a0	self	?Get@T@@QAEHXZ	?GetHeaderSize@CSample@@UAEJXZ	-	-	?GetHeaderSize@CSample@@UAEJXZ		NEW_NOT_PDB
+00c1e090	00c1e090	self	?CopyData@CVtable_012b33a4@@UAEJPAX@Z	?CopyData@CMemorySample@@UAEJPAX@Z	-	-	?CopyData@CMemorySample@@UAEJPAX@Z		NEW_NOT_PDB
+00c1e0c0	00c1e0c0	self	?Get@T@@QAEHXZ	?IsStreamed@CMemorySample@@UAEJXZ	-	-	?IsStreamed@CMemorySample@@UAEJXZ		NEW_NOT_PDB
+00c1e0d0	00c1e0d0	self	?Get@T@@QAEHXZ	?IsCompressed@CMemorySample@@UAEJXZ	-	-	?IsCompressed@CMemorySample@@UAEJXZ		NEW_NOT_PDB
+00c1e0e0	00c1e0e0	self	?Get@T@@QAEHXZ	?GetStreamPosition@CSample@@UAEJXZ	-	-	?GetStreamPosition@CSample@@UAEJXZ		NEW_NOT_PDB
+00c1ea50	00c1ea50	self	?Get@T@@QAEHHH@Z	?ReadIntoBuffer@CSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	-	-	?ReadIntoBuffer@CSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z		NEW_NOT_PDB
+00c21d90	00c21d90	self	?Get@T@@QAEHH@Z	?HandleFailure@PKCFailedAllocationHandler@@UAEHJ@Z	-	-	?HandleFailure@PKCFailedAllocationHandler@@UAEHJ@Z		NEW_NOT_PDB
+00c21ee0	00c21ee0	self	?Lookup@CRegistryOwner_00c21ee0@@QAEJJ@Z	?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z	-	-	?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z	?FindNext@CRegistry_00c11950@@QAEPAUCSoundEvent@@PAX@Z	NEW_NOT_PDB
+00c22f40	00c22f40	self	?Run@T@@QAEXXZ	?MorphToArray@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ	-	-	?MorphToArray@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ		NEW_NOT_PDB
+00c22f50	00c22f50	self	?Run@T@@QAEXXZ	?MorphToTree@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ	-	-	?MorphToTree@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ		NEW_NOT_PDB
+00c22f60	00c22f60	self	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	?Find@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEPAVCUnprovenListItem_012b3a38@@PBV2@@Z	-	-	?Find@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEPAVCUnprovenListItem_012b3a38@@PBV2@@Z		NEW_NOT_PDB
+00c22f80	00c22f80	self	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	?Remove@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXPAVCUnprovenListItem_012b3a38@@@Z	-	-	?Remove@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXPAVCUnprovenListItem_012b3a38@@@Z		NEW_NOT_PDB
+00c22fa0	00c22fa0	self	?Run@T@@QAEXH@Z	?Add@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXPAVCUnprovenListItem_012b3a38@@@Z	-	-	?Add@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXPAVCUnprovenListItem_012b3a38@@@Z		NEW_NOT_PDB
+00c23010	00c23010	self	?TransferAllFrom_CItemCollectionOwner_00c23010@CItemCollectionOwner_00c23010@@QAEXPAUCItemSource@@@Z	?TransferAllFrom@CVtable_012b3860@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z	-	-	?TransferAllFrom@CVtable_012b3860@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z		NEW_NOT_PDB
+00c23080	00c23080	self	?Run@T@@QAEXH@Z	?FindByKey@CVtable_012b3860@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z	-	-	?FindByKey@CVtable_012b3860@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z		NEW_NOT_PDB
+00c230a0	00c230a0	self	_Compare@8	?IsEqual@CVtable_012b3860@@UBEHPBX0@Z	-	-	?IsEqual@CVtable_012b3860@@UBEHPBX0@Z		NEW_NOT_PDB
+00c230c0	00c230c0	self	_Compare@8	?IsLess@CVtable_012b3860@@UBEHPBX0@Z	-	-	?IsLess@CVtable_012b3860@@UBEHPBX0@Z		NEW_NOT_PDB
+00c230e0	00c230e0	self	_Compare@8	?IsKeyEqual@CVtable_012b3860@@UBEHPBX0@Z	-	-	?IsKeyEqual@CVtable_012b3860@@UBEHPBX0@Z		NEW_NOT_PDB
+00c23100	00c23100	self	_Compare@8	?IsKeyLess@CVtable_012b3860@@UBEHPBX0@Z	-	-	?IsKeyLess@CVtable_012b3860@@UBEHPBX0@Z		NEW_NOT_PDB
+00c23170	00c23170	self	?TransferAllFrom_CItemCollectionOwner_00c23170@CItemCollectionOwner_00c23170@@QAEXPAUCItemSource@@@Z	?TransferAllFrom@CVtable_012b38a8@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z	-	-	?TransferAllFrom@CVtable_012b38a8@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z		NEW_NOT_PDB
+00c231e0	00c231e0	self	?Run@T@@QAEXH@Z	?FindByKey@CVtable_012b38a8@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z	-	-	?FindByKey@CVtable_012b38a8@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z		NEW_NOT_PDB

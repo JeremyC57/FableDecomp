@@ -1,0 +1,36 @@
+address	new_grade_strict	new_test	head_grade	head_test	objcmp_vs_head	pk_all_new	head_NEQ	gained_holds	vftables	includers	old_self	new_self
+00a85050	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=3 NEQ=1 NOADDR=19	1	0	-	-	??$__introsort_loop@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@U12@HV?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@00HV?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z	??$__introsort_loop@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@U12@HV?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@00HV?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z
+00aed140	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=3	0	0	-	-	?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z	?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+00af5090	RELOCATION_MATCH	PASS	RELOCATION_MATCH	PASS	SAME	EQ=5 NEQ=4 NOADDR=64	4	0	new: GATE2 BAD (3 BAD lines) | head: GATE2 BAD (3 BAD lines) | BAD lines only in new: 0	-	?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z	?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z
+00b83520	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=9	0	0	-	-	?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z	?find@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@ABK@Z
+00c089f0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Set@T@@QAEXH@Z	?SetBankParsingBufferSize@CSoundSystem@@UAEXI@Z
+00c08b70	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	@CallIfSet@4	?DeleteMe@CSoundSystem@@UAEXXZ
+00c0a550	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?GetEventTriggers@CSoundSystem@@UAEPAVCEventTriggers@LHA@@XZ
+00c0a560	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?GetCustomDrivers@CSoundSystem@@UAEPAVCCustomDrivers@LHA@@XZ
+00c0a570	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?GetMusicSystem@CSoundSystem@@UAEPAVCMusicSystem@LHA@@XZ
+00c0a580	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?GetAtmosSystem@CSoundSystem@@UAEPAVCAtmosSystem@LHA@@XZ
+00c0a590	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?GetEngine@CSoundSystem@@UAEPAVCEngine@LHA@@XZ
+00c0a5a0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?GetDebugSystem@CSoundSystem@@UAEPAVCDebugSystem@LHA@@XZ
+00c0a5b0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?GetMixer@CSoundSystem@@UAEPAVCMixer@LHA@@XZ
+00c1bd20	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Init@T@@QAEPAU1@HH@Z	??0CFloatPair@@QAE@MM@Z
+00c1d9a0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?GetHeaderSize@CSample@@UAEJXZ
+00c1e090	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?CopyData@CVtable_012b33a4@@UAEJPAX@Z	?CopyData@CMemorySample@@UAEJPAX@Z
+00c1e0c0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?IsStreamed@CMemorySample@@UAEJXZ
+00c1e0d0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?IsCompressed@CMemorySample@@UAEJXZ
+00c1e0e0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHXZ	?GetStreamPosition@CSample@@UAEJXZ
+00c1ea50	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHHH@Z	?ReadIntoBuffer@CSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
+00c21d90	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Get@T@@QAEHH@Z	?HandleFailure@PKCFailedAllocationHandler@@UAEHJ@Z
+00c21ee0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Lookup@CRegistryOwner_00c21ee0@@QAEJJ@Z	?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z
+00c22f40	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Run@T@@QAEXXZ	?MorphToArray@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ
+00c22f50	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Run@T@@QAEXXZ	?MorphToTree@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ
+00c22f60	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	?Find@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEPAVCUnprovenListItem_012b3a38@@PBV2@@Z
+00c22f80	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	?Remove@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXPAVCUnprovenListItem_012b3a38@@@Z
+00c22fa0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Run@T@@QAEXH@Z	?Add@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXPAVCUnprovenListItem_012b3a38@@@Z
+00c23010	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?TransferAllFrom_CItemCollectionOwner_00c23010@CItemCollectionOwner_00c23010@@QAEXPAUCItemSource@@@Z	?TransferAllFrom@CVtable_012b3860@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z
+00c23080	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Run@T@@QAEXH@Z	?FindByKey@CVtable_012b3860@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z
+00c230a0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	_Compare@8	?IsEqual@CVtable_012b3860@@UBEHPBX0@Z
+00c230c0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	_Compare@8	?IsLess@CVtable_012b3860@@UBEHPBX0@Z
+00c230e0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	_Compare@8	?IsKeyEqual@CVtable_012b3860@@UBEHPBX0@Z
+00c23100	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	_Compare@8	?IsKeyLess@CVtable_012b3860@@UBEHPBX0@Z
+00c23170	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?TransferAllFrom_CItemCollectionOwner_00c23170@CItemCollectionOwner_00c23170@@QAEXPAUCItemSource@@@Z	?TransferAllFrom@CVtable_012b38a8@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z
+00c231e0	MATCH	PASS	MATCH	PASS	SAME	EQ=0 NEQ=0 NOADDR=0	0	0	-	-	?Run@T@@QAEXH@Z	?FindByKey@CVtable_012b38a8@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z
