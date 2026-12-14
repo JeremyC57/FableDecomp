@@ -1,0 +1,6 @@
+00a394d0	std::_Rb_tree<unsigned_long,_unsigned_long,_struct_std::_Identity<unsigned_long>,_struct_std::less<unsigned_long>,_class_std::allocator<unsigned_long>>	_Rb_tree<unsigned_long,_unsigned_long,_struct_std::_Identity<unsigned_long>,_struct_std::less<unsigned_long>,_class_std::allocator<unsigned_long>>
+00a60860	std	__default_constructed<struct_CChecksumCacheFile::CEntry>
+00a74a20	std	__uninitialized_fill_n<class_CArray<class_C2DLineF>_*,_unsigned_int,_class_CArray<class_C2DLineF>>
+00a74ca0	std	__uninitialized_copy<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>_*>
+00a74f70	std::vector<class_CArray<class_C2DLineF>,_class_std::allocator<class_CArray<class_C2DLineF>>>	_M_clear
+00a826d0	std	__uninitialized_fill_n<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*,_unsigned_int,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>

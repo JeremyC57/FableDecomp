@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABV__false_type@1@@Z	005152c0	00a826d0	naming
+delete	??0CTransform2D@@QAE@XZ	009e9ab0	00a60860	naming

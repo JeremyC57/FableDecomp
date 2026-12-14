@@ -188,7 +188,8 @@ respell/008ed650	008ed650	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: G
 respell/00989bf0	00989bf0	g22: NAME: NO_DESCRIPTIVE at 013bc3b0: ?ps_constants@?4??UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ@4PAVC4DVector@@A
 respell/009e6fa0	009e6fa0	g08: PK: 2 gained copies not EQ and reachable
 respell/009e7590	009e7590	g08: PK: 2 gained copies not EQ and reachable
-respell/00a10800	00a10800	g16: NAME: NO_DESCRIPTIVE at 00a102b0: ?WordWrap_CanBreakLineAt@@YI_NPBG0@Z
+respell/009e99c0	009e99c0	g30: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
+respell/00a10800	00a10800	g30: NAME: NO_DESCRIPTIVE at 00a102b0: ?WordWrap_CanBreakLineAt@@YI_NPBG0@Z
 respell/00a15140	00a15140	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
 respell/00a3a360	00a3a360	g25: PK: 6 gained copies not EQ and reachable
 respell/00a472f0	00a472f0	g25: TRACKER: NEW_SPLIT 013d2d2c agree_unverified -> split_fixable ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (00a15140) || ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
@@ -220,14 +221,14 @@ respell/00c09380	00c09380	g26: NAME: NO_DESCRIPTIVE at 00c10320: ??1CLockPair_00
 respell/00c094a0	00c094a0	g26: NAME: NO_DESCRIPTIVE at 00c0a6d0: ??0CLockPair_00c10100@@QAE@XZ
 respell/00c097f0	00c097f0	g26: TRACKER: MORE_SPELLINGS 00c16580 split_unknown 2 -> 3 ??1CHelper_00c09380@@QAE@XZ (00c09380) || ??1CVtable012b2ab0@@QAE@XZ (00c097f0) || ?ClearAllChildPrimitives@CEnginePrimitiveRenderer@@QAEXXZ (self)
 respell/00c0e770	00c0e770	g12: PK: 1 gained copies not EQ and reachable
-respell/00c12cd0	00c12cd0	g17: TRACKER: NEW_SPLIT 00c12940 agree_unverified -> split_unknown ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z (self) || ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PA
+respell/00c12cd0	00c12cd0	g30: TRACKER: NEW_SPLIT 00c12940 agree_unverified -> split_unknown ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z (self) || ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PA
 respell/00c12d50	00c12d50	g12: PK: 1 gained copies not EQ and reachable
 respell/00c131c0	00c131c0	g12: PK: 1 gained copies not EQ and reachable
 respell/00c13310	00c13310	g12: PK: 1 gained copies not EQ and reachable
 respell/00c133d0	00c133d0	g12: PK: 1 gained copies not EQ and reachable
 respell/00c16310	00c16310	g12: PK: 1 gained copies not EQ and reachable
 respell/00c164b0	00c164b0	g11: PK: 1 gained copies not EQ and reachable
-respell/00c165a0	00c165a0	g14: NAME: NO_DESCRIPTIVE at 00c0edf0: ??0CScriptHost@@QAE@PAX@Z
+respell/00c165a0	00c165a0	g30: NAME: NO_DESCRIPTIVE at 00c0edf0: ??0CScriptHost@@QAE@PAX@Z
 respell/00c1bb80	00c1bb80	g26: NAME: NO_DESCRIPTIVE at 00c1ba20: ?EncodeFixed16@@YGJM@Z
 respell/00c1bba0	00c1bba0	g26: NAME: NO_DESCRIPTIVE at 00c1ba20: ?EncodeFixed16@@YGJM@Z
 respell/00c1d820	00c1d820	g28: TRACKER: NEW_SPLIT 00c1d820 agree_descriptive -> split_unknown ?GetFirstBlock@CStreamedSample@@QAEKXZ (00c1d8c0,self) || ?GetRemainingTimeSeconds@CScriptModuleTimer@@QAEKXZ (00c1d950)
@@ -237,8 +238,8 @@ respell/00c1e300	00c1e300	g12: PK: 1 gained copies not EQ and reachable
 respell/00c1e4d0	00c1e4d0	g28: NAME: NO_DESCRIPTIVE at 0143bb14: ?g_lock_0143bb14@@3VPKCCriticalSection@@A
 respell/00c1e500	00c1e500	g14: PK: 1 gained copies not EQ and reachable
 respell/00c1e570	00c1e570	g28: NAME: NO_DESCRIPTIVE at 0143bb14: ?g_lock_0143bb14@@3VPKCCriticalSection@@A
-respell/00c20370	00c20370	g14: NAME: NO_DESCRIPTIVE at 00c256f0: ??8C3DVector@@QBIHABV0@@Z
-respell/00c21f20	00c21f20	g12: TRACKER: NEW_SPLIT 00c21f20 standin -> split_unknown ?Allocate@CSoundGroupPool_00c21f20@@QAEPAVCSoundGroup_00c29ec0@@XZ (00c131c0) || ?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ (self)
+respell/00c20370	00c20370	g30: NAME: NO_DESCRIPTIVE at 00c256f0: ??8C3DVector@@QBIHABV0@@Z
+respell/00c21f20	00c21f20	g30: TRACKER: NEW_SPLIT 00c21f20 standin -> split_unknown ?Allocate@CSoundGroupPool_00c21f20@@QAEPAVCSoundGroup_00c29ec0@@XZ (00c131c0) || ?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ (self)
 respell/00c22520	00c22520	g26: NAME: NEW_IS_STANDIN at 012b3860: ??_7CVtable_012b3860@@6B@
 respell/00c22920	00c22920	g13: PK: 1 gained copies not EQ and reachable
 respell/00c22a40	00c22a40	g13: PK: 1 gained copies not EQ and reachable
@@ -331,9 +332,9 @@ respell/00c24ff0	00c24ff0	g19: STANDIN_TO_STANDIN: the unit replaces one placeho
 respell/00c25010	00c25010	g19: STANDIN_TO_STANDIN: the unit replaces one placeholder spelling by another (classes CVtable_<address> / CUnprovenListItem_<address>): the tracker status stays standin (0 moves for the whole component) and a descriptive_names line may not carry a placeholder class
 respell/00c25030	00c25030	g19: STANDIN_TO_STANDIN: the unit replaces one placeholder spelling by another (classes CVtable_<address> / CUnprovenListItem_<address>): the tracker status stays standin (0 moves for the whole component) and a descriptive_names line may not carry a placeholder class
 respell/00c25c60	00c25c60	g19: STANDIN_TO_STANDIN: the unit replaces one placeholder spelling by another (classes CVtable_<address> / CUnprovenListItem_<address>): the tracker status stays standin (0 moves for the whole component) and a descriptive_names line may not carry a placeholder class
-respell/00c26410	00c26410	g20: TRACKER: NEW_SPLIT 00c26410 agree_unverified -> split_unknown ?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (00c20950) || ?AddUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z (self)
-respell/00c26480	00c26480	g20: TRACKER: NEW_SPLIT 00c26480 agree_unverified -> split_unknown ?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (00c209c0) || ?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z (self)
-respell/00c27e60	00c27e60	g13: TRACKER: MORE_SPELLINGS 00c27e60 split_unknown 2 -> 3 ?Cleanup@CStackOwner_00c287e0@@QAEXXZ (00c287e0) || ?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ (00c28240) || ?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ (self)
+respell/00c26410	00c26410	g30: TRACKER: NEW_SPLIT 00c26410 agree_unverified -> split_unknown ?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (00c20950) || ?AddUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z (self)
+respell/00c26480	00c26480	g30: TRACKER: NEW_SPLIT 00c26480 agree_unverified -> split_unknown ?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (00c209c0) || ?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z (self)
+respell/00c27e60	00c27e60	g30: TRACKER: MORE_SPELLINGS 00c27e60 split_unknown 2 -> 3 ?Cleanup@CStackOwner_00c287e0@@QAEXXZ (00c287e0) || ?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ (00c28240) || ?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ (self)
 respell/00c287e0	00c287e0	g13: PK: 1 gained copies not EQ and reachable
 respell/00c29d00	00c29d00	g31: NOT_SAME after the merge: objcmp NO_OBJECT
 respell/00c29d60	00c29d60	g31: NOT_SAME after the merge: objcmp NO_OBJECT
@@ -424,6 +425,7 @@ rows/00509a20/respell/0099ebf0	0099ebf0	g16: TEST: LINK_FAIL with the landed tes
 rows/00509a20/respell/00a24a80	00a24a80	g02: PK: 35 gained copies not EQ and reachable
 rows/00509a20/respell/00a256f0	00a256f0	g25: PK: 35 gained copies not EQ and reachable
 rows/00509a20/respell/00a2e960	00a2e960	g25: TEST: LINK_FAIL with the landed test and with the Codex test
+rows/00509a20/respell/00a2e970	00a2e970	g30: TEST: LINK_FAIL with the landed test and with the Codex test
 rows/005a94bd/respell/005bc988	005bc988	g22: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
 rows/005a94bd/respell/005bcae3	005bcae3	g22: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
 rows/005ac10e/respell/005d94b0	005d94b0	g09: TRACKER: NEW_SPLIT 013b8bc8 agree_descriptive -> split_fixable ?MostRecentDefIndexCached@CTCInventoryItem@@0JA (005d94b0) || ?s_CachedDefIndex@CTCInventoryItem@@2JA (005d9320)

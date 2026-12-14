@@ -1,0 +1,18 @@
+address	unit	reason
+00a2e970	rows/00509a20/respell/00a2e970	TEST: LINK_FAIL with the landed test and with the Codex test
+00c25ca0	respell/00c25ca0	NO_RENAME_LEFT: on current HEAD the unit changes no symbol of the object; replacing the body would be a text port with no naming effect
+00c262a0	respell/00c262a0	NO_RENAME_LEFT: on current HEAD the unit changes no symbol of the object; replacing the body would be a text port with no naming effect
+00c275e0	respell/00c275e0	NO_RENAME_LEFT: on current HEAD the unit changes no symbol of the object; replacing the body would be a text port with no naming effect
+00c27670	respell/00c27670	NO_RENAME_LEFT: on current HEAD the unit changes no symbol of the object; replacing the body would be a text port with no naming effect
+00c279a0	respell/00c279a0	NO_RENAME_LEFT: on current HEAD the unit changes no symbol of the object; replacing the body would be a text port with no naming effect
+00c279e0	respell/00c279e0	NO_RENAME_LEFT: on current HEAD the unit changes no symbol of the object; replacing the body would be a text port with no naming effect
+00c27a20	respell/00c27a20	NO_RENAME_LEFT: on current HEAD the unit changes no symbol of the object; replacing the body would be a text port with no naming effect
+00a10800	respell/00a10800	NAME: NO_DESCRIPTIVE at 00a102b0: ?WordWrap_CanBreakLineAt@@YI_NPBG0@Z
+00c165a0	respell/00c165a0	NAME: NO_DESCRIPTIVE at 00c0edf0: ??0CScriptHost@@QAE@PAX@Z
+00c20370	respell/00c20370	NAME: NO_DESCRIPTIVE at 00c256f0: ??8C3DVector@@QBIHABV0@@Z
+00c12cd0	respell/00c12cd0	TRACKER: NEW_SPLIT 00c12940 agree_unverified -> split_unknown ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z (self) || ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PA
+00c21f20	respell/00c21f20	TRACKER: NEW_SPLIT 00c21f20 standin -> split_unknown ?Allocate@CSoundGroupPool_00c21f20@@QAEPAVCSoundGroup_00c29ec0@@XZ (00c131c0) || ?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ (self)
+00c26410	respell/00c26410	TRACKER: NEW_SPLIT 00c26410 agree_unverified -> split_unknown ?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (00c20950) || ?AddUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z (self)
+00c26480	respell/00c26480	TRACKER: NEW_SPLIT 00c26480 agree_unverified -> split_unknown ?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z (00c209c0) || ?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z (self)
+00c27e60	respell/00c27e60	TRACKER: MORE_SPELLINGS 00c27e60 split_unknown 2 -> 3 ?Cleanup@CStackOwner_00c287e0@@QAEXXZ (00c287e0) || ?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ (00c28240) || ?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ (self)
+009e99c0	respell/009e99c0	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
