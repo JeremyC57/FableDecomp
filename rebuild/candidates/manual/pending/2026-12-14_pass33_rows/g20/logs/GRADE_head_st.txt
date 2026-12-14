@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00bf4570   LEAF_MISMATCH(?RenderForeground@CEngineLandscapePatch@@QAEXXZ) PASS   RenderForeground
+00bf3860   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00bf3860   HEADER_POLICY    -      ClipPatch
+
+WINS: 0

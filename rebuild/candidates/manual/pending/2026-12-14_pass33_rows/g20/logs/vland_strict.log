@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00bf4570   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00bf4570   RELOCATION_MATCH PASS   RenderForeground
+00bf3860   RELOCATION_MATCH PASS   ClipPatch
+
+WINS: 2
+  00bf4570 RELOCATION_MATCH CEngineLandscapePatch::?RenderForeground@CEngineLandscapePatch@@QAEXXZ
+  00bf3860 RELOCATION_MATCH CEngineLandscapePatch::?ClipPatch@CEngineLandscapePatch@@AAE_NXZ

@@ -1,0 +1,2 @@
+00bf4570 retail_asm expected retail_asm OK
+00bf3860 genuine expected genuine OK

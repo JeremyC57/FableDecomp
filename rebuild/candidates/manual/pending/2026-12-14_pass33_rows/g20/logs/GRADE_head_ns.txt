@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00bf4570   DIFFER(316v4880) PASS   RenderForeground
+00bf3860   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00bf3860   RELOCATION_MATCH PASS   ClipPatch
+
+WINS: 1
+  00bf3860 RELOCATION_MATCH CEngineLandscapePatch::?ClipPatch@CEngineLandscapePatch@@AAE_NXZ

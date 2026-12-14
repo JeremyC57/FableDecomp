@@ -1,0 +1,3 @@
+address	symbol	head_emitter	evidence
+00bf4570	?ClipBoundingBox@CShadowClipVolume@@QBE_NABVC3DBoundingBox@@@Z	00b9a4a0	landed 0x00B9A4A0 emits it pick-any against the strong owner 0x00B9C2E0 at HEAD (compiled from HEAD, llvm-nm; 0x00B9A4A0 + 0x00B9C2E0 + 0x00B38890 link with LNK2005); in DEFINERS.txt, so the definers-alone link reports it (the g03 condition)
+00bf4570	?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ	00b9a4a0	landed 0x00B9A4A0 (and 0x00BA1140) emit it pick-any against the strong owner 0x00B38890 at HEAD (same measurement); in DEFINERS.txt

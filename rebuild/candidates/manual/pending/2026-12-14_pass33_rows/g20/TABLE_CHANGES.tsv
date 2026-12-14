@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+add	?GetForegroundBumpShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5cd0	00bf4570	relocation identity pair of the in-place row 00bf4570 (PDB spelling)
+add	?GetForegroundShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5ca0	00bf4570	relocation identity pair of the in-place row 00bf4570 (PDB spelling)
+add	?GetForegroundSpotLightVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5c60	00bf4570	relocation identity pair of the in-place row 00bf4570 (PDB spelling)
+add	?GetForegroundSpotShadowedVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5d00	00bf4570	relocation identity pair of the in-place row 00bf4570 (PDB spelling)
+add	?GetForegroundVertexShader@CEngineLandscapeRenderer@@QAEAAVCVertexShader@@J@Z	00bf5c20	00bf4570	relocation identity pair of the in-place row 00bf4570 (PDB spelling)
+add	?MappingDirectionToUVLocalisationTableIndexForU@CEngineLandscapePatch@@0PAJA	0139c590	00bf4570	relocation identity pair of the in-place row 00bf4570 (PDB spelling)
+add	?MappingDirectionToUVLocalisationTableIndexForV@CEngineLandscapePatch@@0PAJA	0139c5a4	00bf4570	relocation identity pair of the in-place row 00bf4570 (PDB spelling)
+add	?PositionToTextureUVTransformU@CEngineLandscapePatch@@0PAVC3DVector@@A	0139c5d8	00bf4570	relocation identity pair of the in-place row 00bf4570 (PDB spelling)
+add	?PositionToTextureUVTransformV@CEngineLandscapePatch@@0PAVC3DVector@@A	0139c614	00bf4570	relocation identity pair of the in-place row 00bf4570 (PDB spelling)
+add	?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	00bf44a0	00bf4570	relocation identity pair of the in-place row 00bf4570 (PDB spelling)
