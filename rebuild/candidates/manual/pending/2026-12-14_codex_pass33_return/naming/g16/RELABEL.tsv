@@ -1,0 +1,10 @@
+00701c90	CDefinitionManager	GetDef<class_COpinionReactionManagerDef>
+0070fa30	std	__uninitialized_copy<class_CIVCountedPointer<class_C3DAnimationTransitionState>_*,_class_CIVCountedPointer<class_C3DAnimationTransitionState>_*>
+00710310	std	merge<struct_std::_List_iterator<class_CAnimSet,_struct_std::_Const_traits<class_CAnimSet>>_*,_struct_std::_List_iterator<class_CAnimSet,_struct_std::_Const_traits<class_CAnimSet>>_*,_struct_std::_List_iterator<class_CAnimSet,_struct_std::_Const_traits<class_CAnimSet>>_*,_class_CAnimSetItPriorityLessThan>
+00710c50	std	__destroy_aux<class_CIVCountedPointer<class_C3DAnimationTransitionState>_*>
+00711190	std	__insertion_sort<struct_std::_List_iterator<class_CAnimSet,_struct_std::_Const_traits<class_CAnimSet>>_*,_class_CAnimSetItPriorityLessThan>
+0075f2b0	CCountedPointer<class_CCardinalSpline>	~CCountedPointer<class_CCardinalSpline>
+0076f8e0	std	__uninitialized_copy<struct_std::pair<class_C3DVector,_class_C3DVector>_const_*,_struct_std::pair<class_C3DVector,_class_C3DVector>_*>
+00770670	std	__destroy_aux<class_std::vector<struct_std::pair<class_C3DVector,_class_C3DVector>,_class_std::allocator<struct_std::pair<class_C3DVector,_class_C3DVector>>>_*>
+00770950	std::vector<class_std::vector<struct_std::pair<class_C3DVector,_class_C3DVector>,_class_std::allocator<struct_std::pair<class_C3DVector,_class_C3DVector>>>,_class_std::allocator<class_std::vector<struct_std::pair<class_C3DVector,_class_C3DVector>,_class_std::allocator<struct_std::pair<class_C3DVector,_class_C3DVector>>>>>	_M_clear
+00a7d170	std	__copy<class_CNavigationPosition_*,_class_CNavigationPosition_*,_int>

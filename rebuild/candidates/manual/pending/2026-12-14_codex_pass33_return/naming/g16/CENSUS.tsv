@@ -1,0 +1,4 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+?Bar@BlendSub@@QAEXPAVC3DAnimationStateAlpha@@@Z	00a3d380	00a3c310	-	15	n
+?LowerBound@CNameCRCToIndexMap@@QBEPAUSNameIndex@@ABK@Z	009b21f0	009ad410	-	2	n
+?POINT_CALL_FRIEND_DISTANCE@@3MB	013bc3ac	009866c0	-	0	n

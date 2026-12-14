@@ -214,3 +214,7 @@ rows/005b9641/respell/005ba765	005ba765	g15: TEST: LINK_FAIL with the landed tes
 rows/005b9641/respell/005ba778	005ba778	g15: TEST: LINK_FAIL with the landed test and with the Codex test
 respell/00c72af0	00c72af0	g15: NAME: NO_DESCRIPTIVE at 00c71f10: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
 respell/00c72e00	00c72e00	g15: NAME: NO_DESCRIPTIVE at 00c71f10: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+rows/00509a20/respell/0099ebf0	0099ebf0	g16: TEST: LINK_FAIL with the landed test and with the Codex test
+respell/00a10800	00a10800	g16: NAME: NO_DESCRIPTIVE at 00a102b0: ?WordWrap_CanBreakLineAt@@YI_NPBG0@Z
+rows/0070e2a0/respell/00a3d380	00a3d380	g16: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (9 BAD lines) / head: GATE2 BAD (11 BAD lines))
+respell/00a5b590	00a5b590	g16: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (6 BAD lines) / head: GATE2 BAD (2 BAD lines))

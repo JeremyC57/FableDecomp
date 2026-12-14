@@ -1,0 +1,2 @@
+address	status	n_before	n_after	spellings_after
+00a05840	split_fixable	4	3	?RestoreCaptureBlock@CRenderManagerCoreView@@QAEXXZ (00bad2e0) || ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ (00b25c00,self) || ?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z (00b870a0)

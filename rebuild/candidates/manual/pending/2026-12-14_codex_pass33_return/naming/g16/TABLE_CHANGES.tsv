@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?Bar@BlendSub@@QAEXPAVC3DAnimationStateAlpha@@@Z	00a3d380	00a3c310	naming
+delete	?LowerBound@CNameCRCToIndexMap@@QBEPAUSNameIndex@@ABK@Z	009b21f0	009ad410	naming
+delete	?POINT_CALL_FRIEND_DISTANCE@@3MB	013bc3ac	009866c0	naming
+add	_POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0	naming
+add	?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z	00a3d380	00a3c310	naming

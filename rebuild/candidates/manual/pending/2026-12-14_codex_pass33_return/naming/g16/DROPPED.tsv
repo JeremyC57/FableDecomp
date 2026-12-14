@@ -1,0 +1,5 @@
+address	unit	reason
+0099ebf0	rows/00509a20/respell/0099ebf0	TEST: LINK_FAIL with the landed test and with the Codex test
+00a10800	respell/00a10800	NAME: NO_DESCRIPTIVE at 00a102b0: ?WordWrap_CanBreakLineAt@@YI_NPBG0@Z
+00a3d380	rows/0070e2a0/respell/00a3d380	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (9 BAD lines) / head: GATE2 BAD (11 BAD lines))
+00a5b590	respell/00a5b590	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (6 BAD lines) / head: GATE2 BAD (2 BAD lines))
