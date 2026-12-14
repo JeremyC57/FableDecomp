@@ -1,0 +1,16 @@
+group	address	symbol
+g15	00c377b0	?Accumulate@CUnprovenListItem_012b4190@@QAEXM@Z
+g15	00c44bc0	?Visit@CAmbientVolumeVisitor@@UAEXPAVCUnprovenListItem_012b4190@@@Z
+g17	00c22f40	?MorphToArray@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ
+g17	00c22f50	?MorphToTree@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ
+g17	00c22f60	?Find@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEPAVCUnprovenListItem_012b3a38@@PBV2@@Z
+g17	00c22f80	?Remove@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXPAVCUnprovenListItem_012b3a38@@@Z
+g17	00c22fa0	?Add@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXPAVCUnprovenListItem_012b3a38@@@Z
+g17	00c23010	?TransferAllFrom@CVtable_012b3860@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z
+g17	00c23080	?FindByKey@CVtable_012b3860@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z
+g17	00c230a0	?IsEqual@CVtable_012b3860@@UBEHPBX0@Z
+g17	00c230c0	?IsLess@CVtable_012b3860@@UBEHPBX0@Z
+g17	00c230e0	?IsKeyEqual@CVtable_012b3860@@UBEHPBX0@Z
+g17	00c23100	?IsKeyLess@CVtable_012b3860@@UBEHPBX0@Z
+g17	00c23170	?TransferAllFrom@CVtable_012b38a8@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z
+g17	00c231e0	?FindByKey@CVtable_012b38a8@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z
