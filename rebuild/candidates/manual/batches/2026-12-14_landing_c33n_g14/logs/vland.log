@@ -1,0 +1,75 @@
+addr       parity           behav  name
+00429fe3   RELOCATION_MATCH PASS   _M_create_node
+0042ab33   RELOCATION_MATCH PASS   insert
+00433d8a   RELOCATION_MATCH PASS   __uninitialized_copy<class_CWideString_const_*,_class_CWideString_*>
+00433db5   RELOCATION_MATCH PASS   _M_allocate_and_copy<class_CWideString_const_*>
+00485b6c   WARN RELOC_NAME: ?__copy_trivial@std@@YIPAXPBX0PAX@Z -> 00405ba0 labelled 'Std_Move_Backward'
+00485b6c   RELOCATION_MATCH PASS   _M_insert_overflow
+004da5a1   MATCH            PASS   __destroy_aux<class_CIntelligentPointer<class_CThing_const>_*>
+004db948   RELOCATION_MATCH PASS   pair<long_const,_long>>>
+004dd1c4   RELOCATION_MATCH PASS   CComponent_*const,_long>>>
+004dd287   RELOCATION_MATCH PASS   pair<long_const,_long>>>
+004df88a   RELOCATION_MATCH PASS   allocator<class_CIntelligentPointer<class_CThing_const>>>
+0051bba0   RELOCATION_MATCH PASS   CNavigationLayerUpdate>
+0051bcd0   RELOCATION_MATCH PASS   operator=
+0051c590   RELOCATION_MATCH PASS   CNavigationLayerUpdate_*>
+0051d400   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z -> 0051c590 labelled 'std::__uninitialized_copy<class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_class_CNavigationAreaUpdate::CNavigationLayerUpdate_*>'
+0051d400   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z -> 0051bba0 labelled 'std::__uninitialized_fill_n<class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_unsigned_int,_class_CNavigationAreaUpdate::CNavigationLayerUpdate>'
+0051d400   RELOCATION_MATCH PASS   _M_insert_overflow
+005b7049   WARN RELOC_NAME: ??1?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@XZ -> 004e6df5 labelled '_global::StdList_Dtor_004e6df5'
+005b7049   WARN RELOC_NAME: ??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ -> 004dd159 labelled '_global::StdList_Dtor_004dd159'
+005b7049   RELOCATION_MATCH PASS   ~CTCInventoryClothing
+006e97f0   RELOCATION_MATCH PASS   IsDefenderDueForAttack
+006ef790   MATCH            PASS   operator++
+0084f330   RELOCATION_MATCH PASS   CSubComponentBase>_*,_int>
+0084f570   WARN RELOC_NAME: ??$__copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z -> 0084f330 labelled 'std::__copy<class_CCountedPointer<class_NCameraModes::CSubComponentBase>_*,_class_CCountedPointer<class_NCameraModes::CSubComponentBase>_*,_int>'
+0084f570   RELOCATION_MATCH PASS   erase
+009e98c0   RELOCATION_MATCH PASS   operator=
+00a80e90   WARN STANDIN_LEAF ??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABU__false_type@1@@Z (catalog std::list<class_CCountedPointer<class_CNavRegionConnection>,_class_std::allocator<class_CCountedPointer<class_CNavRegionConnection>>>::_M_insert_dispatch<struct_std::_List_iterator<class_CCountedPointer<class_CNavRegionConnection>,_struct_std::_Const_traits<class_CCountedPointer<class_CNavRegionConnection>>>>; names another function)
+00a80e90   RELOCATION_MATCH PASS   _Const_traits<class_CCountedPointer<class_CNavRegionConnection>>>>
+00a83110   WARN RELOC_NAME: ??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABU__false_type@1@@Z -> 00a80e90 labelled 'std::list<class_CCountedPointer<class_CNavRegionConnection>,_class_std::allocator<class_CCountedPointer<class_CNavRegionConnection>>>::_M_insert_dispatch<struct_std::_List_iterator<class_CCountedPointer<class_CNavRegionConnection>,_struct_std::_Const_traits<class_CCountedPointer<class_CNavRegionConnection>>>>'
+00a83110   RELOCATION_MATCH PASS   CNavRegion
+00a85420   RELOCATION_MATCH PASS   CNavigationLayer_*>
+00a85a60   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABU__false_type@0@@Z -> 00a85420 labelled 'std::__uninitialized_copy<class_CNavQuadTree::CNavigationLayer_*,_class_CNavQuadTree::CNavigationLayer_*>'
+00a85a60   RELOCATION_MATCH PASS   reserve
+00c11f00   RELOCATION_MATCH PASS   AcquireEvent
+00c1ea40   MATCH            PASS   Release
+00c21df0   MATCH            PASS   TakeFreeEvent
+00c23be0   RELOCATION_MATCH PASS   Take
+00c23c00   MATCH            PASS   GetReadIndex
+00c26390   RELOCATION_MATCH PASS   Release
+00c345b0   WARN RELOC_NAME: ??8@YIHABUCSoundPosition@@0@Z -> 00c20370 labelled 'CTCScriptedControl::IsActive'
+00c345b0   RELOCATION_MATCH PASS   Set3DPosition
+
+WINS: 31
+  00429fe3 RELOCATION_MATCH std::list<long,_class_std::allocator<long>>::?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+  0042ab33 RELOCATION_MATCH std::list<long,_class_std::allocator<long>>::?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+  00433d8a RELOCATION_MATCH std::??$__uninitialized_copy@PBVCWideString@@PAV1@@std@@YIPAVCWideString@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00433db5 RELOCATION_MATCH std::vector<class_CWideString,_class_std::allocator<class_CWideString>>::??$_M_allocate_and_copy@PBVCWideString@@@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEPAVCWideString@@IPBV2@0@Z
+  00485b6c RELOCATION_MATCH std::vector<unsigned_char,_class_std::allocator<unsigned_char>>::?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@IAEXPAEABEABU__true_type@2@I_N@Z
+  004da5a1 MATCH std::??$__destroy_aux@PAV?$CIntelligentPointer@$$CBVCThing@@@@@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@0ABU__false_type@0@@Z
+  004db948 RELOCATION_MATCH std::_Rb_tree_base<struct_std::pair<long_const,_long>,_class_std::allocator<struct_std::pair<long_const,_long>>>::??0?$_Rb_tree_base@U?$pair@$$CBJJ@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z
+  004dd1c4 RELOCATION_MATCH std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_long>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_long>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>::??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ
+  004dd287 RELOCATION_MATCH std::_Rb_tree<long,_struct_std::pair<long_const,_long>,_struct_std::_Select1st<struct_std::pair<long_const,_long>>,_struct_std::less<long>,_class_std::allocator<struct_std::pair<long_const,_long>>>::??0?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z
+  004df88a RELOCATION_MATCH std::vector<class_CIntelligentPointer<class_CThing_const>,_class_std::allocator<class_CIntelligentPointer<class_CThing_const>>>::??1?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
+  0051bba0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z
+  0051bcd0 RELOCATION_MATCH std::vector::??4?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0051c590 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z
+  0051d400 RELOCATION_MATCH std::vector<class_CNavigationAreaUpdate::CNavigationLayerUpdate,_class_std::allocator<class_CNavigationAreaUpdate::CNavigationLayerUpdate>>::?_M_insert_overflow@?$vector@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V?$allocator@VCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@@std@@IAEXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@ABV34@ABU__false_type@2@I_N@Z
+  005b7049 RELOCATION_MATCH CTCInventoryClothing::??1CTCInventoryClothing@@UAE@XZ
+  006e97f0 RELOCATION_MATCH CCombatManager::?IsDefenderDueForAttack@CCombatManager@@QBE_NABUCCombatantInfo@@@Z
+  006ef790 MATCH std::_Rb_tree_iterator<struct_std::pair<unsigned___int64_const,_class_CThingCreatureBase_*>,_struct_std::_Const_traits<struct_std::pair<unsigned___int64_const,_class_CThingCreatureBase_*>>>::??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEAAU01@XZ
+  0084f330 RELOCATION_MATCH std::??$__copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0084f570 RELOCATION_MATCH std::vector<class_CCountedPointer<class_NCameraModes::CSubComponentBase>,_class_std::allocator<class_CCountedPointer<class_NCameraModes::CSubComponentBase>>>::?erase@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV3@@Z
+  009e98c0 RELOCATION_MATCH std::back_insert_iterator<class_std::vector<unsigned_char,_class_std::allocator<unsigned_char>>>::??4?$back_insert_iterator@V?$vector@EV?$allocator@E@std@@@std@@@std@@QAEAAV01@ABE@Z
+  00a80e90 RELOCATION_MATCH std::list<class_CCountedPointer<class_CNavRegionConnection>,_class_std::allocator<class_CCountedPointer<class_CNavRegionConnection>>>::??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABU__false_type@1@@Z
+  00a83110 RELOCATION_MATCH CNavRegion::??0CNavRegion@@QAE@ABV0@@Z
+  00a85420 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABU__false_type@0@@Z
+  00a85a60 RELOCATION_MATCH std::vector::?reserve@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXI@Z
+  00c11f00 RELOCATION_MATCH CSoundEventManager::?AcquireEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z
+  00c1ea40 MATCH CSample::?Release@CSample@@QAEXXZ
+  00c21df0 MATCH CSoundEventSet::?TakeFreeEvent@CSoundEventSet@@QAEPAUCSoundEvent@@XZ
+  00c23be0 RELOCATION_MATCH PKCFrallocStatic<class_CSoundEvent>::?Take@?$PKCFrallocStatic@VCSoundEvent@@@@UAEPAVCSoundEvent@@XZ
+  00c23c00 MATCH PKCFrallocStatic<class_CSoundEvent>::?GetReadIndex@?$PKCFrallocStatic@VCSoundEvent@@@@QBEJXZ
+  00c26390 RELOCATION_MATCH CStreamBuffer::?Release@CStreamBuffer@@QAEXPAUCSoundEventManager@@@Z
+  00c345b0 RELOCATION_MATCH CQuadHolder::?Set3DPosition@CQuadHolder@@QAEHABUCSoundPosition@@@Z

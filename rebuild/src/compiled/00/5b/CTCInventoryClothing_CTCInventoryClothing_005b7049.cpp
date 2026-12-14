@@ -1,5 +1,4 @@
 // CTCInventoryClothing::~CTCInventoryClothing() -- kills the mannequin thing, clears the clothing menu entries, then destroys the members and both bases
-// Leaf: ??1CTCInventoryClothing
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B7049, length 111 bytes. Size TU: `#pragma optimize("s", on)` (`pop ecx` after free).
 // Callees: CThing::Kill(bool) @ 0x004C9B80, ClearClothingMenuEntries() @ 0x005B432C, the three STLport map destructors
 // @ 0x004DD1C4 (ClothingItemMap), 0x004E6DF5 (MorphPrimitiveHandles), 0x004DD159 (CurrentClothingSelected) (manifest
@@ -11,60 +10,60 @@
 // base CTCInventoryBase is 0x130 bytes and the containers are 12 bytes, so a local view carries the PDB names at:
 // CBase vptr +0x130, ClothingMenuEntries +0x134, CurrentClothingSelected +0x140, MorphPrimitiveHandles +0x14C,
 // PMannequin +0x158, UseMannequin +0x15C, LoadedFromSaveGame +0x15D, ClothingItemMap +0x160, ClothingList +0x16C.
-#include "fable_compiler.h"
-#pragma optimize("s", on)
-extern "C" void __cdecl free(void* block);                    // 0x00BFEA14
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/005b7049 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??1CTCInventoryClothing@@UAE@XZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTCINVENTORYBASE_LIFETIMES
+#define FABLE_RETAIL_CTCINVENTORYBASE_PASS22_DTOR
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW
+#define FABLE_RETAIL_CLOTHING_LIFETIME_PASS33
+#define FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE
+#define FABLE_RETAIL_CTCINVENTORYCLOTHING_SCREEN
+#define FABLE_RETAIL_CTCINVENTORYCLOTHING_MENUENTRIES
+#define FABLE_RETAIL_CTCINVENTORYCLOTHING_LISTS
+#define FABLE_RETAIL_CTCINVENTORYCLOTHING_ACTIVATE
+#define FABLE_RETAIL_CTCINVENTORYCLOTHING_SELECT
+#define FABLE_RETAIL_CTCINVENTORYCLOTHING_VSLOTS
+#define FABLE_RETAIL_CTCINVENTORYCLOTHING_HISCREEN
+#define FABLE_RETAIL_CTCINVENTORYCLOTHING_GLOBALUPDATE
+#define FABLE_RETAIL_CTCINVENTORYCLOTHING_PROCESSBUTTONARELEASED
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
+#define FABLE_RETAIL_PROJECTILE_COUNTED_RELEASE_PASS30
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
+#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29
+#define FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
+#include "fable_string.h"
 #include "engine/CThing.h"
-namespace NUISystem { class CComponent; }
-struct SClothingMenuEntry { long Part; NUISystem::CComponent* Component; };
-struct CClothingMenuEntryVector {                             // vector<pair<EClothingSuitPart, CComponent*>>
-    SClothingMenuEntry* _M_start;
-    SClothingMenuEntry* _M_finish;
-    SClothingMenuEntry* _M_end_of_storage;
-    FABLE_FORCEINLINE ~CClothingMenuEntryVector()
-    {
-        if (_M_start)
-            free(_M_start);
-    }
-};
-struct CSuitPartMap {                                         // map<EClothingSuitPart, long>
-    void* _M_header; unsigned long _M_node_count; long _M_key_compare;
-    ~CSuitPartMap();                                          // 0x004DD159
-};
-struct CMorphPrimitiveHandleMap {                             // map<long, CEnginePrimitiveHandle>
-    void* _M_header; unsigned long _M_node_count; long _M_key_compare;
-    ~CMorphPrimitiveHandleMap();                              // 0x004E6DF5
-};
-struct CClothingItemMap {                                     // map<NUISystem::CComponent*, long>
-    void* _M_header; unsigned long _M_node_count; long _M_key_compare;
-    ~CClothingItemMap();                                      // 0x004DD1C4
-};
-namespace NInventory {
-class CTCInventoryBase {                                      // vtable 0x01253DBC, retail sizeof 0x130
-public:
-    virtual ~CTCInventoryBase();                              // 0x005C00A0
-    unsigned char _body[0x12C];
-};
-}
-namespace NHeroInformationScreens {
-class CBase {                                                 // vtable 0x0123A3E0
-public:
-    virtual ~CBase() {}
-};
-}
-class CTCInventoryClothing : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
-public:
-    CClothingMenuEntryVector ClothingMenuEntries;            // +0x134
-    CSuitPartMap             CurrentClothingSelected;        // +0x140
-    CMorphPrimitiveHandleMap MorphPrimitiveHandles;          // +0x14C
-    CThing*                  PMannequin;                     // +0x158
-    bool                     UseMannequin;                   // +0x15C
-    bool                     LoadedFromSaveGame;             // +0x15D
-    CClothingItemMap         ClothingItemMap;                // +0x160
-    NUISystem::CComponent*   ClothingList;                   // +0x16C
-    void ClearClothingMenuEntries();                         // 0x005B432C
-    virtual ~CTCInventoryClothing();
-};
+#include "engine/CEnginePrimitiveHandle.h"
+#pragma optimize("s", on)
+#include "engine/CTCInventoryClothing.h"
+
+inline NHeroInformationScreens::CBase::~CBase() {}
+
 CTCInventoryClothing::~CTCInventoryClothing()
 {
     if (PMannequin)

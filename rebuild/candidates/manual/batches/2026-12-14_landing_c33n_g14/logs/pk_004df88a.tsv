@@ -1,0 +1,10 @@
+# leaf ??1?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@$$CBVCThing@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@YAXPAV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
+EQ	EQ	004da5a1	a,b,c	pickany	28	28	y	y	??$__destroy_aux@PAV?$CIntelligentPointer@$$CBVCThing@@@@@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$__destroy@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$_Destroy@PAV?$CIntelligentPointer@$$CBVCThing@@@@@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@0@Z

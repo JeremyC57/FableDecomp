@@ -9,27 +9,16 @@
 // parent's right child and steps to that parent unless it already is the node's right child (the
 // end() case). Returns `*this`. Byte-identical per instantiation; this is the copy at this
 // address. One of 48 bodies of this shape.
-struct CRetailTreeIterator {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* current;
-    CRetailTreeIterator& Increment();
-};
-
-CRetailTreeIterator& CRetailTreeIterator::Increment()
-{
-    node* p = current;
-    if (p->right) {                       // descend: leftmost node of the right subtree (one variable, no helper)
-        p = p->right;
-        while (p->left)
-            p = p->left;
-    }
-    else {
-        node* q;
-        while (p == (q = p->parent)->right)
-            p = q;
-        if (p->right != q)
-            p = q;
-    }
-    current = p;
-    return *this;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/006ef790 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Const_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEAAU01@XZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+class CThingCreatureBase;
+namespace std {
+typedef map<unsigned __int64,CThingCreatureBase*>::const_iterator AttackerIterator;
+template AttackerIterator& AttackerIterator::operator++();
 }

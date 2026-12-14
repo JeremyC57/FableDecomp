@@ -1,5 +1,4 @@
 // std::vector::erase(iterator position) [vector<CCountedPointer<T> >] -- erase one counted pointer: shift the tail down one slot, release and clear the vacated last slot, return the position
-// Leaf: erase
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members References->RefCount, Destroy->DeleteFunc, Object->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084F570, length 97 bytes (+15 int3 padding).
 // NOT CScriptBase::RemovePredicate (propagated label): an STLport vector<CCountedPointer<T> >::erase(iterator) on
@@ -10,35 +9,19 @@
 // Shape: STLport `if (pos + 1 != end()) __copy_ptrs(pos + 1, _M_finish, pos, ...); --_M_finish; _Destroy(_M_finish);`
 // with the counted pointer's inline destructor (null test, `dec [count]`, re-read, destroy + delete, then both words
 // zeroed); the empty iterator tag sits in the dead `position` argument slot in retail.
-struct CPredicateHolderElement;
-
-struct random_access_iterator_tag {
-    random_access_iterator_tag() {}
-};
-
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0084f570 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?erase@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV3@@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
 
-
-typedef CCountedPointer<CPredicateHolderElement> CElement;
-
-CElement* __fastcall __copy(CElement* first, CElement* last, CElement* result,
-                            const random_access_iterator_tag& tag, int* distance);   // 0x0084F330
-
-template <class T> struct vector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    T* end() { return _M_finish; }
-    T* erase(T* position);
-};
-
-template <class T> inline void _Destroy(T* p) { p->~T(); }
-
-template <> CElement* vector<CElement>::erase(CElement* position)
-{
-    if (position + 1 != end())
-        __copy(position + 1, _M_finish, position, random_access_iterator_tag(), (int*)0);
-    --_M_finish;
-    _Destroy(_M_finish);
-    return position;
+namespace NCameraModes { class CSubComponentBase; }
+namespace std {
+typedef CCountedPointer<NCameraModes::CSubComponentBase> CameraComponent;
+template vector<CameraComponent>::iterator vector<CameraComponent>::erase(iterator);
 }

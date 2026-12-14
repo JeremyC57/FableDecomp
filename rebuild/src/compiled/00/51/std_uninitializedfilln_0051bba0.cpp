@@ -1,5 +1,4 @@
 // std::__uninitialized_fill_n(CNavigationLayerUpdate* first, unsigned int n, const CNavigationLayerUpdate& x, const __false_type&) -- copy-construct n navigation layer update records (line list + switchable blockages) from x, returning the end
-// Leaf: ??$__uninitialized_fill_n@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0051BBA0, 241 bytes, __fastcall (ecx = first, edx = n; x and the tag on the
 //   stack), `ret 8`, returns first + n.
 // Identity: the 0x18-byte element is Ego_r.pdb CNavigationLayerUpdate {vector<C2DLineF> LineList;
@@ -15,119 +14,22 @@
 //   (`_Vector_base(x.size(), x.get_allocator())` zero stores, `n ? malloc(n * 16) : 0`, finish = start, end = start +
 //   n), the C2DLineF __uninitialized_copy inlined (null-checked placement copy of four dwords), the blockage copy
 //   called out of line with its `__false_type()` temporary homed in the dead x argument slot.
-extern "C" void* __cdecl malloc(unsigned int size);       // 0x00BFEA0E
-inline void* __cdecl operator new(unsigned int, void* where) throw() { return where; }
-
-class C2DVector {
-public:
-    float X;                                   // +0x0
-    float Y;                                   // +0x4
-    C2DVector(const C2DVector& v) : X(v.X), Y(v.Y) {}
-};
-class C2DLineF {
-public:
-    C2DVector Point1;                          // +0x0
-    C2DVector Point2;                          // +0x8
-};
-
-namespace std {
-struct __false_type { __false_type() {} };
-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
-
-template <class T> class allocator {
-public:
-    allocator() {}
-    allocator(const allocator&) {}
-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
-};
-template <class V, class T, class A> class _STLP_alloc_proxy : public A {
-public:
-    V _M_data;
-    _STLP_alloc_proxy(const A& a, V p) : A(a), _M_data(p) {}
-};
-
-template <class _InputIter, class _ForwardIter>
-inline _ForwardIter __uninitialized_copy(_InputIter first, _InputIter last, _ForwardIter result, const __false_type&)
-{
-    _ForwardIter cur = result;
-    for (; first != last; ++first, ++cur)
-        _Construct(&*cur, *first);
-    return cur;
-}
-
-template <class T, class A> class _Vector_base {
-public:
-    _Vector_base(unsigned int n, const A& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0)
-    {
-        _M_start = _M_end_of_storage.allocate(n);
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + n;
-    }
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T*, T, A> _M_end_of_storage;
-};
-
-template <class T, class A = allocator<T> > class vector : public _Vector_base<T, A> {
-public:
-    typedef const T* const_pointer;
-    A get_allocator() const { return A(); }
-    unsigned int size() const { return unsigned int(this->_M_finish - this->_M_start); }
-    vector(const vector<T, A>& x) : _Vector_base<T, A>(x.size(), x.get_allocator())
-    {
-        this->_M_finish = __uninitialized_copy((const_pointer)x._M_start, (const_pointer)x._M_finish, this->_M_start,
-                                               __false_type());
-    }
-};
-
-struct _List_node_base {
-    _List_node_base* _M_next;
-    _List_node_base* _M_prev;
-};
-template <class T> class list {
-public:
-    _List_node_base* _M_node;
-    list(const list<T>& x);                     // 0x005152C0-based copy (out of line)
-};
-}
-
-class CNavigationAreaUpdate {
-public:
-    class CSwitchableBlockage {
-    public:
-        unsigned __int64       UniqueID;        // +0x00
-        std::list<C2DLineF>   LineList;        // +0x08
-    };
-};
-typedef CNavigationAreaUpdate::CSwitchableBlockage CSwitchableBlockage;
-
-namespace std {
-__declspec(noinline) CSwitchableBlockage* __fastcall __uninitialized_copy(const CSwitchableBlockage* first,
-    const CSwitchableBlockage* last, CSwitchableBlockage* result, const __false_type&)   // 0x0051AC00
-{
-    CSwitchableBlockage* cur = result;
-    for (; first != last; ++first, ++cur)
-        _Construct(&*cur, *first);
-    return cur;
-}
-}
-
-class CNavigationLayerUpdate {
-public:
-    std::vector<C2DLineF>            LineList;              // +0x00
-    std::vector<CSwitchableBlockage> SwitchableBlockages;   // +0x0c
-};
-
-namespace std {
-template <class _ForwardIter, class _Size, class _Tp>
-_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter first, _Size n, const _Tp& x, const __false_type&)
-{
-    _ForwardIter cur = first;
-    for (; n > 0; --n, ++cur)
-        _Construct(&*cur, x);
-    return cur;
-}
-}
-
-template CNavigationLayerUpdate* __fastcall std::__uninitialized_fill_n(CNavigationLayerUpdate*, unsigned int,
-    const CNavigationLayerUpdate&, const std::__false_type&);
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/0051bba0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /Gr
+// Leaf: ??$__uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_DISPATCH_PASS22
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_C2DLINEF_NAVIGATION_COPY_PASS33
+#define FABLE_RETAIL_STLP_LIST_ASSIGN_POPBACK_DECL
+#define FABLE_RETAIL_C2DVECTOR
+#include "rebuild_abi.h"
+#include "engine/CNavigationAreaUpdate.h"
+typedef CNavigationAreaUpdate::CNavigationLayerUpdate Layer;
+typedef CNavigationAreaUpdate::CSwitchableBlockage Block;
+namespace std {template Layer* __fastcall __uninitialized_fill_n(Layer*,unsigned int,const Layer&,const __false_type&);}

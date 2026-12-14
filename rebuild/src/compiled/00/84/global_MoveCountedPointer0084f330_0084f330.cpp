@@ -11,41 +11,19 @@
 // with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
 // object and block, and bump its counter. Returns the advanced destination (the untouched dest
 // for an empty range). One of 14 bodies of this shape.
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0084f330 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$__copy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
 
-struct CCountedPointer {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    CCountedPointer& operator=(const CCountedPointer& other)
-    {
-        SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
-        void* object = other.m_pObject;
-        if (m_pCount != count) {
-            if (m_pCount) {
-                --m_pCount->m_references;
-                if (m_pCount->m_references == 0) {
-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                    delete m_pCount;
-                }
-            }
-            m_pObject = object;
-            m_pCount = count;
-            if (count)
-                ++count->m_references;
-        }
-        return *this;
-    }
-};
-
-struct SIteratorTag { SIteratorTag() { } };
-
-CCountedPointer* __fastcall Move_CountedPointer_0084f330(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
-{
-    for (long count = last - first; 0 < count; --count, ++first, ++dest)
-        *dest = *first;
-    return dest;
+namespace NCameraModes { class CSubComponentBase; }
+namespace std {
+typedef CCountedPointer<NCameraModes::CSubComponentBase> CameraComponent;
+template CameraComponent* __fastcall __copy(CameraComponent*, CameraComponent*, CameraComponent*, const random_access_iterator_tag&, int*);
 }
