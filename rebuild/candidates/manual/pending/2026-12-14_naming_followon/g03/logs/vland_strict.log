@@ -1,0 +1,33 @@
+addr       parity           behav  name
+00c12460   WARN RELOC_NAME: ?FindWithField10@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z -> 00c21ff0 labelled '_unattributed::WriteToFile_00c21ff0'
+00c12460   RELOCATION_MATCH PASS   StopEventsWithField10
+00c12520   WARN RELOC_NAME: ?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z -> 00c21fa0 labelled '_unattributed::WriteToFile_00c21fa0'
+00c12520   RELOCATION_MATCH PASS   StopEventsWithField24
+00c12e50   RELOCATION_MATCH PASS   PlayEvent
+00c26500   MATCH            PASS   GetFirstBlock
+00c26520   MATCH            PASS   GetBlockCount
+00c26550   RELOCATION_MATCH PASS   ~CPooledResource
+00c26560   MATCH            PASS   Activate
+00c26580   MATCH            PASS   Deactivate
+00c265b0   RELOCATION_MATCH PASS   Release
+00c266e0   RELOCATION_MATCH PASS   CPooledResource
+012116e9   RELOCATION_MATCH PASS   Unwind@012116e9
+012116fb   RELOCATION_MATCH PASS   Unwind@012116fb
+012117a5   RELOCATION_MATCH PASS   Unwind@012117a5
+012117ad   RELOCATION_MATCH PASS   Unwind@012117ad
+
+WINS: 14
+  00c12460 RELOCATION_MATCH CSoundEventManager::?StopEventsWithField10@CSoundEventManager@@UAEXPAX@Z
+  00c12520 RELOCATION_MATCH CSoundEventManager::?StopEventsWithField24@CSoundEventManager@@UAEXPAX@Z
+  00c12e50 RELOCATION_MATCH CSoundEventManager::?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z
+  00c26500 MATCH CPooledResource::?GetFirstBlock@CPooledResource@@QAEKXZ
+  00c26520 MATCH CPooledResource::?GetBlockCount@CPooledResource@@QAEKXZ
+  00c26550 RELOCATION_MATCH CPooledResource::??1CPooledResource@@QAE@XZ
+  00c26560 MATCH CPooledResource::?Activate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
+  00c26580 MATCH CPooledResource::?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
+  00c265b0 RELOCATION_MATCH CPooledResource::?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
+  00c266e0 RELOCATION_MATCH CPooledResource::??0CPooledResource@@QAE@XZ
+  012116e9 RELOCATION_MATCH _global::Unwind@012116e9
+  012116fb RELOCATION_MATCH _global::Unwind@012116fb
+  012117a5 RELOCATION_MATCH _global::Unwind@012117a5
+  012117ad RELOCATION_MATCH _global::Unwind@012117ad

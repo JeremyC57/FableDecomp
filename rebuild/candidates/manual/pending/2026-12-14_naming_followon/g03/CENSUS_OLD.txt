@@ -1,0 +1,3 @@
+?ResetLevel@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+?SetPlaybackParameter@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z
+?ResetPlaybackState@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
