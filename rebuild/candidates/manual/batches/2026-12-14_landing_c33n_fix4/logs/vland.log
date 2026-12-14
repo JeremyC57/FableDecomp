@@ -1,0 +1,129 @@
+addr       parity           behav  name
+00408820   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+00408820   RELOCATION_MATCH PASS   ResetAssignedInputsWASD
+00451b82   LEAF_MISMATCH(?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z) PASS   BuildTreeArray
+00463732   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00463732   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00463732   LEAF_MISMATCH(??$GFSerialiseMultiMapBinaryIn@JVCCharString@@U?$less@VCChar) PASS   GFSerialiseMultiMapBinaryIn
+004b3060   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b3060   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b3060   RELOCATION_MATCH PASS   ActivateDayQuest
+004b64e0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+004b64e0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004b64e0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b64e0   RELOCATION_MATCH PASS   SaveGameState
+00502e90   RELOCATION_MATCH PASS   PopulateRegionWithVillagers
+0052c7e0   RELOCATION_MATCH PASS   Update
+00537956   RELOCATION_MATCH PASS   ChangePosition
+005546f0   RELOCATION_MATCH PASS   ProcessChangeState
+0055aeb0   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0055aeb0   RELOCATION_MATCH PASS   OnHovered
+0055c600   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0055c600   RELOCATION_MATCH PASS   GetScaledSize
+00576c39   RELOCATION_MATCH PASS   ProcessButtonBReleased
+005c2e82   WARN RELOC_NAME: ??$?8VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z -> 005cbdfa labelled '_global::operator==<CThing>'
+005c2e82   RELOCATION_MATCH PASS   OnItemReturnedToInventory
+005c99fd   RELOCATION_MATCH PASS   ConfiscateItems
+005d8676   LEAF_MISMATCH(?equal_range@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U) PASS   equal_range
+005e0300   WARN SHARED_HEADER_AVAILABLE CAnimComponentBase (engine/CAnimComponentBase.h)
+005e0300   WARN SHARED_HEADER_AVAILABLE CAnimComponentDelayTime (engine/CAnimComponentDelayTime.h)
+005e0300   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+005e0300   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+005e0300   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+005e0300   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+005e0300   RELOCATION_MATCH PASS   GetComponent<CAnimComponentDelayTime>
+0065f152   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0065f152   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0065f152   WARN SHARED_HEADER_AVAILABLE HasGuardProperty (engine/HasGuardProperty.h)
+0065f152   LEAF_MISMATCH(??RHasGuardProperty@@QBE_NV?$CIntelligentPointer@VCThingAICr) PASS   operator()
+006a64d0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+006cd890   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CCreatureNavigationDef (engine/CCreatureNavigationDef.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CNavigatorExternalInterface (engine/CNavigatorExternalInterface.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CGroundNavigatorExternalInterface (engine/CGroundNavigatorExternalInterface.h)
+006cd890   LEAF_MISMATCH(??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureB) PASS   CGroundNavigatorExternalInterface
+006e28a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006e28a0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006e28a0   WARN RELOC_NAME: ?g_pWorld@@3PAVCWorld@@A -> 013b86a0 labelled 'CMainGameComponent::PMainGameComponent'
+006e28a0   RELOCATION_MATCH PASS   IsTalking
+0075b000   RELOCATION_MATCH PASS   InitialiseBody
+0076e6a0   RELOCATION_MATCH PASS   DrawAddWeaponTrails
+007e93c0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007e93c0   WARN SHARED_HEADER_AVAILABLE CTCAvoidRegionExit (engine/CTCAvoidRegionExit.h)
+007e93c0   RELOCATION_MATCH PASS   OnRemove
+008110a0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008110a0   LEAF_MISMATCH(??0CEventHitThing@NEntityEvents@@QAE@PAX0_N11011@Z) PASS   CEventHitThing
+00858cc0   RELOCATION_MATCH PASS   OnBlowBlocked
+00859d80   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+00859d80   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00859d80   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00859d80   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00859d80   RELOCATION_MATCH PASS   FrameUpdate
+00891490   LEAF_MISMATCH(?CGameScriptInterface_RemoveQuestCardFromGuild@@YGXH@Z) PASS   RemoveQuestCardFromGuild
+00904030   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00904030   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+00904030   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThing (engine/CScriptGameResourceObjectScriptedThing.h)
+00904030   RELOCATION_MATCH PASS   FollowThing
+009f4590   RELOCATION_MATCH PASS   SaveAsTGA
+00a86b30   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE C3DTriangle2 (engine/C3DTriangle2.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CIPhysicsFacesSegmentBase (engine/CIPhysicsFacesSegmentBase.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CPhysicsFacesSegmentLeaf (engine/CPhysicsFacesSegmentLeaf.h)
+00a86b30   WARN SHARED_HEADER_AVAILABLE CPhysicsFacesSegmentBranch (engine/CPhysicsFacesSegmentBranch.h)
+00a86b30   WARN RELOC_NAME: ??0?$CArray@G@@QAE@ABV0@@Z -> 00a87090 labelled 'std::vector<unsigned short>::vector'
+00a86b30   RELOCATION_MATCH PASS   CPhysicsFacesSegmentBranch
+00b2cb40   WARN RELOC_NAME: ?SetIsStaticMap@CBankFile@@QAEX_N@Z -> 009d5230 labelled '_global::Nop_ret4_009d5230'
+00b2cb40   RELOCATION_MATCH PASS   CEngineSurfaceCompositionManager
+00be91e0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00be91e0   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00be91e0   WARN SHARED_HEADER_AVAILABLE CEngineResourceManager (engine/CEngineResourceManager.h)
+00be91e0   WARN SHARED_HEADER_AVAILABLE CRangeCompressor (engine/CRangeCompressor.h)
+00be91e0   LEAF_MISMATCH(?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@) PASS   LoadSea
+00c28400   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c28400   RELOCATION_MATCH PASS   Defragment
+00c3d160   LEAF_MISMATCH(?Cleanup@CVtable_012B5870@@QAEXXZ) PASS   Cleanup
+00c74480   LEAF_MISMATCH(??_GCVtable_012BF050@@UAEPAXI@Z) PASS   `scalar deleting destructor'
+00c8dd30   WARN SHARED_HEADER_AVAILABLE PKCBufferedReader (libpk/PKCBufferedReader.h)
+00c8dd30   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('$S/thirdparty')]); run fetch_vendor_libs.py
+00c8dd30   RELOCATION_MATCH PASS   tagcompare
+00d00050   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d00050   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d00050   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00d00050   WARN SHARED_HEADER_AVAILABLE CQ_AwakeningTheOracleScript (engine/CQ_AwakeningTheOracleScript.h)
+00d00050   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d00050   LEAF_MISMATCH(?Main@CNecropolisGate@@QAEXXZ) PASS   Main
+
+WINS: 26
+  00408820 RELOCATION_MATCH CUserProfileManager::?ResetAssignedInputsWASD@CUserProfileManager@@QAEXXZ
+  004b3060 RELOCATION_MATCH CQuestManager::?ActivateDayQuest@CQuestManager@@QAEXXZ
+  004b64e0 RELOCATION_MATCH CQuestManager::?SaveGameState@CQuestManager@@QAEXAAVCPersistContext@@@Z
+  00502e90 RELOCATION_MATCH CWorldMap::?PopulateRegionWithVillagers@CWorldMap@@QAEXAAVCThing@@@Z
+  0052c7e0 RELOCATION_MATCH NUISystem::CChangingStateComponent::?Update@CChangingStateComponent@NUISystem@@UAEXM@Z
+  00537956 RELOCATION_MATCH NUISystem::CList::?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  005546f0 RELOCATION_MATCH NUISystem::CMorphingSprite::?ProcessChangeState@CMorphingSprite@NUISystem@@MAEXXZ
+  0055aeb0 RELOCATION_MATCH NUISystem::CClickable::?OnHovered@CClickable@NUISystem@@MAEXXZ
+  0055c600 RELOCATION_MATCH CMouseCursor::?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ
+  00576c39 RELOCATION_MATCH CTCInventoryExperience::?ProcessButtonBReleased@CTCInventoryExperience@@UAEXXZ
+  005c2e82 RELOCATION_MATCH CTCInventoryWeapons::?OnItemReturnedToInventory@CTCInventoryWeapons@@MAEXAAVCThing@@@Z
+  005c99fd RELOCATION_MATCH CTCInventoryWeapons::?ConfiscateItems@CTCInventoryWeapons@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
+  005e0300 RELOCATION_MATCH CAnimationEntry::??$GetComponent@VCAnimComponentDelayTime@@@CAnimationEntry@@QBEXPAPBVCAnimComponentDelayTime@@@Z
+  006a64d0 RELOCATION_MATCH CThingPhysical::?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  006e28a0 RELOCATION_MATCH CTCTalk::?IsTalking@CTCTalk@@QBE_NXZ
+  0075b000 RELOCATION_MATCH CTCPhysicsRigidBody::?InitialiseBody@CTCPhysicsRigidBody@@AAEXXZ
+  0076e6a0 RELOCATION_MATCH CTCWeaponTrail::?DrawAddWeaponTrails@CTCWeaponTrail@@QBEXABVCEnginePrimitivePrepareInfo@@@Z
+  007e93c0 RELOCATION_MATCH CTCAvoidRegionExit::?OnRemove@CTCAvoidRegionExit@@UAEXXZ
+  00858cc0 RELOCATION_MATCH CCombatActionBase::?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
+  00859d80 RELOCATION_MATCH CCombatActionBase::?FrameUpdate@CCombatActionBase@@UAEXXZ
+  00904030 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?FollowThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@M_N@Z
+  009f4590 RELOCATION_MATCH CSurface::?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z
+  00a86b30 RELOCATION_MATCH CPhysicsFacesSegmentBranch::??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z
+  00b2cb40 RELOCATION_MATCH CEngineSurfaceCompositionManager::??0CEngineSurfaceCompositionManager@@QAE@XZ
+  00c28400 RELOCATION_MATCH PKCHandleBasedMemoryPool::?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ
+  00c8dd30 RELOCATION_MATCH _global::_tagcompare@12

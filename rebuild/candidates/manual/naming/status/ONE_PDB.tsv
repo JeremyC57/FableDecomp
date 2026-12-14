@@ -1446,7 +1446,7 @@ address	set	witnessed_by_other_row	symbol
 00519f50	fablewin	n	??$_Destroy@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z
 00519fa0	fablewin	y	??$sort_heap@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z
 0051adf0	fablewin	n	?GetMaxSize@?$CReplaceSerialise@VCFileFormatMapHeader@@VCOldFileFormatMapHeader8@@@@SIJJJ@Z
-0051b720	fablewin	n	??1?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAE@XZ
+0051b720	fablewin	y	??1?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAE@XZ
 0051c760	fablewin	n	??_GCNavigationLayerUpdate@CNavigationAreaUpdate@@QAEPAXI@Z
 0051c800	fablewin	n	?push_back@?$CArray@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@@QAEXABUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@Z
 0051c8e0	fablewin	n	??_GCRegionConnectionGraph@@QAEPAXI@Z
@@ -2891,6 +2891,7 @@ address	set	witnessed_by_other_row	symbol
 007f6fd0	fablewin	y	??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z
 007f7e70	fablewin	y	??R?$unary_negate@VCIsTriggerActivated@@@std@@QBE_NABQBVCThing@@@Z
 007fd8d0	fablewin	y	??RCKeepOutOffSmearedOutLine@@QBEXPAVCThing@@@Z
+007ff460	fablewin	n	?StatGetInterfaceType@CTCDHeroSuit@@SI?AW4ETCInterfaceType@@XZ
 00806220	fablewin	n	??$iter_swap@PAU?$pair@VC3DVector@@J@std@@PAU12@@std@@YIXPAU?$pair@VC3DVector@@J@0@0@Z
 00807370	fablewin	n	??$swap@V?$CIntelligentPointer@VCThing@@@@@std@@YIXAAV?$CIntelligentPointer@VCThing@@@@0@Z
 00809270	fablewin	y	??RCTargetPointFilter_IsStealableStockItem@?A0x58ed6966@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
@@ -3052,6 +3053,7 @@ address	set	witnessed_by_other_row	symbol
 0086dcb0	fablewin	n	?resize@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEXI@Z
 0086fb40	fablewin	y	??$sort_heap@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z
 0086ffc0	fablewin	n	?Insert@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QAEXABW4EExpressionType@@ABVCEntry@CExpressionSet@@@Z
+00871cb0	fablewin	n	?GetTarget@CCombatActionBase@@QBEPBVCThing@@XZ
 008733a0	fablewin	n	?OnDie@CZTargetNew@NCameraModes@@UAEXXZ
 008733b0	fablewin	n	?IsShortenOnOcclusion@CZTargetNew@NCameraModes@@UBE_NXZ
 008733c0	fablewin	n	?IsAvoidLandscape@CZTargetNew@NCameraModes@@UBE_NXZ
@@ -4478,11 +4480,12 @@ address	set	witnessed_by_other_row	symbol
 00a3a2d0	fablewin	n	?CreateCRC@CWADBankStateBlock@@UAEKXZ
 00a3a2e0	fablewin	n	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
 00a3a2f0	fablewin	y	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z
-00a3a380	fablewin	n	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z
+00a3a380	fablewin	y	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z
 00a3bde0	fablewin	n	??1CMovieSubtitles@@QAE@XZ
 00a3f730	fablewin	n	??_GCCharString@@QAEPAXI@Z
 00a43df0	fablewin	n	??$GFContainerSizeof@V?$CArray@VCLipSyncDataBankEntry@@@@@@YIKAAV?$CArray@VCLipSyncDataBankEntry@@@@@Z
 00a43e80	fablewin	n	??_GCLipSyncFrameData@@QAEPAXI@Z
+00a43ee0	fablewin	n	??$_Destroy@VCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@@Z
 00a440f0	fablewin	n	??_GCLipSyncSampleData@@QAEPAXI@Z
 00a44600	fablewin	n	?SuspendableProcess@CASuspendableProcess@@UAEXXZ
 00a4a910	fablewin	y	?DeleteData@?$CCountedPointer@VCSpeechFrame@@@@SIXPAX@Z
@@ -5016,7 +5019,7 @@ address	set	witnessed_by_other_row	symbol
 00bbd600	fablewin	n	?ClearChildIterator@CEngineInternalPrimitiveParticleGroup@@QAEXK@Z
 00bc5f50	fablewin	n	??1CEngineInternalPrimitiveChanger@@UAE@XZ
 00bc7a00	fablewin	n	??1CEngineInternalPrimitive2DText@@UAE@XZ
-00bc7a50	fablewin	n	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
+00bc7a50	fablewin	y	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
 00bc9a00	fablewin	n	??1CEnginePrimitiveManagerLines@@UAE@XZ
 00bc9b80	fablewin	n	?FindID@CEngineTreeFilerBase@@QAEKPAK@Z
 00bc9c30	fablewin	n	??0CEngineSubPrimitiveSpriteTrail@@QAE@PAVCEngineInternalPrimitiveSpriteTrail@@@Z
@@ -5025,6 +5028,7 @@ address	set	witnessed_by_other_row	symbol
 00bca110	fablewin	y	?GetTotalBytesFree@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ
 00bca120	fablewin	y	?FreeMemory@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@EAEXXZ
 00bca4d0	fablewin	n	??0CEngineVertexBufferPool@@QAE@J@Z
+00bca510	fablewin	n	?GetBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@W4EVertexType@@JJKW4EVertexBufferPool@@@Z
 00bcc340	fablewin	n	??1CEngineInternalPrimitiveSpriteTrail@@UAE@XZ
 00bcc400	fablewin	n	??0CEngineSubPrimitiveWeaponTrail@@QAE@PAVCEngineInternalPrimitiveWeaponTrail@@@Z
 00bce5a0	fablewin	n	??0?$map@KV?$CCountedPointer@VCVertexBufferWin32@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@3@@std@@QAE@XZ
@@ -8795,6 +8799,7 @@ address	set	witnessed_by_other_row	symbol
 0129cf70	egod	y	??_7CClassFactory@@6B@
 0129cf84	egod	y	??_7CCRCSymbolMap@@6B@
 0129cf8c	egod	y	??_7CWADFile@@6B@
+0129cfd0	egod	y	??_7CWADBankStateBlock@@6B@
 0129d1f8	egod	y	??_7CSharedData@C3DAnimationBlendState@@6B@
 0129d3a4	egod	y	??_7CData@CLipSyncDataBankEntry@@6B@
 0129d3d4	egod	y	??_7CLipSyncDataBank@@6B@
@@ -9780,6 +9785,7 @@ address	set	witnessed_by_other_row	symbol
 01375478	egod	y	?GKickoffSize@@3JA
 01375490	egod	y	?GStaticMapQuality@@3JA
 0137549c	egod	y	?GEngineMemoryInit@@3VCEngineMemoryInit@@A
+013756ec	egod	y	?PrepareParticlePrimitives@NGlobalConsole@@3_NA
 013756f4	egod	y	?DrawProximityFadeOutMeshes@NGlobalConsole@@3_NA
 013756f5	egod	y	?CombatParticleEffects@NGlobalConsole@@3_NA
 013756f7	egod	y	?EnableCombinationAnimations@NGlobalConsole@@3_NA
@@ -9791,6 +9797,7 @@ address	set	witnessed_by_other_row	symbol
 01375741	egod	y	?GEnableRegionLockingSaveSystem@NGlobalConsole@@3_NA
 01375748	egod	y	?GDefaultToUsingPhysicsInCutsceneAnimations@NGlobalConsole@@3_NA
 0137574a	egod	y	?AllowCreatureActionRepulsion@NGlobalConsole@@3_NA
+0137574b	egod	y	?GEnableCombatWeaponTrailExtension@NGlobalConsole@@3_NA
 0137574f	egod	y	?GTargetingFugitiveMakeThingsEnemies@NGlobalConsole@@3_NA
 01375751	egod	y	?GUsePCProjectileWeaponThirdPersonAimingMode@NGlobalConsole@@3_NA
 01375753	egod	y	?GTargetingTargetPreferenceIn3D@NGlobalConsole@@3_NA

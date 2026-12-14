@@ -39,7 +39,7 @@ TONLY=0; [ -f $N/FILES.tsv ] || TONLY=1
 NOROWS=0; [ -z "$(echo $rows)" ] && NOROWS=1   # a kit that changes neither files nor table lines (e.g. a descriptive-only remove list)
 if [ $TONLY = 1 ] && [ $NOROWS = 0 ]; then mkdir -p $L/rc0; python3 $LT/recheck.py $L/rc0 --with-includers $rows > $L/recheck0.txt 2>&1 || stop recheck0
   LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lv0 timeout 6000 python3 -u $LT/vland.py $L/rc0/payload.json $L/rc0/oracle.tsv --recheck-landed > $L/vland0.log 2>&1 </dev/null
-  grep -E '^[0-9a-f]{8} ' $L/vland0.log | grep -v ' WARN ' | awk '{print $1,$2,$3}' > $L/grades0.txt; fi
+  grep -E '^[0-9a-f]{8} ' $L/vland0.log | grep -v ' WARN ' | awk '{g=$2; sub(/\[.*$/,"",g); print $1,g,$3}' > $L/grades0.txt; fi
 # 2. tables
 if [ "$(grep -vc '^action' $N/TABLE_CHANGES.tsv 2>/dev/null || echo 0)" -gt 0 ]; then python3 $LT/naming_batch/apply_table.py $N/TABLE_CHANGES.tsv > $L/apply_table.log 2>&1 || stop apply_table; grep -q "misses 0" $L/apply_table.log || stop "apply_table misses"; tail -2 $L/apply_table.log; fi
 if [ -f $N/SELF_SYMBOLS.tsv ]; then grep -v '^address' $N/SELF_SYMBOLS.tsv | grep . >> rebuild/oracles/self_symbols.tsv || true; fi
@@ -116,7 +116,7 @@ mkdir -p $L/rc; python3 $LT/recheck.py $L/rc --with-includers $rows > $L/recheck
 LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_WORK=$L/lv timeout 6000 python3 -u $LT/vland.py $L/rc/payload.json $L/rc/oracle.tsv --recheck-landed > $L/vland.log 2>&1 </dev/null
 n=$(python3 -c "import json;print(len(json.load(open('$L/rc/payload.json'))['result']['authored']))")
 ok=$(grep -cE '^[0-9a-f]{8} +(MATCH|RELOCATION_MATCH) +PASS ' $L/vland.log); echo "regrade $ok / $n"
-if [ $TONLY = 1 ]; then grep -E '^[0-9a-f]{8} ' $L/vland.log | grep -v ' WARN ' | awk '{print $1,$2,$3}' > $L/grades1.txt
+if [ $TONLY = 1 ]; then grep -E '^[0-9a-f]{8} ' $L/vland.log | grep -v ' WARN ' | awk '{g=$2; sub(/\[.*$/,"",g); print $1,g,$3}' > $L/grades1.txt
   diff $L/grades0.txt $L/grades1.txt > $L/grades.diff || { cat $L/grades.diff; stop "witness grades changed"; }
   echo "witness grades identical before and after: $(wc -l < $L/grades1.txt) rows"; fi
 [ $TONLY = 1 ] || [ "$ok" = "$n" ] || { grep -E '^[0-9a-f]{8} ' $L/vland.log | grep -vE ' (MATCH|RELOCATION_MATCH) +PASS | WARN '; stop "regrade $ok/$n"; }

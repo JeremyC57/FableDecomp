@@ -1,0 +1,17 @@
+00408820 NEQ	NEQ	00410820	a,b	pickany	112	104	y	y	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCControlsDef@@@@@Z
+00408820 NEQ	NEQ	00411b90	a,b	pickany	331	323	y	y	??4?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEAAV01@ABV01@@Z
+00463732 NEQ	ADDR_CONFLICT(NEQ)	006148a0	b	strong	18	129	y	y	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z
+00463732 NEQ	NEQ	0040fe60	a,b	strong	18	129	y	y	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z
+005e0300 NEQ	NEQ	005dfa50	a	pickany	55	60	y	y	?LowerBound@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBEPBU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@ABW4EAnimComponent@@@Z
+0065f152 NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+006cd890 NEQ	NEQ	004df532	c	pickany	31	29	n	n	??_GCNavigatorExternalInterface@@UAEPAXI@Z
+006cd890 NEQ	NEQ	006cd2f0	a,b	strong	25	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureNavigationDef@@@@@Z
+007e93c0 NEQ	NEQ	007e9250	a,b	strong	12	124	y	y	?UpdateBestDist@CTCAvoidRegionExit@@QAEXXZ
+007e93c0 NEQ	NEQ	007e99f0	a,b	strong	21	189	y	y	?Erase@CExitWeightMap@@QAEXUCExitWeightIterator@@0@Z
+007e93c0 NEQ	NEQ	007e9ae0	a,b	strong	118	83	y	y	?EqualRange@CExitWeightMap@@QAE?AUSExitWeightRange@@ABQAVCThing@@@Z
+009f4590 NEQ	NEQ	00415bd0	b	pickany	24	18	n	n	?GetWidth@CSurface@@QBEKXZ
+009f4590 NEQ	NEQ	00415bf0	b	pickany	24	19	n	n	?GetHeight@CSurface@@QBEKXZ
+009f4590 NEQ	NEQ	0041c9c0	c	pickany	58	36	n	n	??_GCSurface@@UAEPAXI@Z
+009f4590 NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+00a86b30 NEQ	NEQ	00a85f90	c	pickany	30	31	n	n	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z
+00a86b30 NEQ	NEQ	00a86f60	c	pickany	30	79	n	n	??_GCPhysicsFacesSegmentBranch@@UAEPAXI@Z
