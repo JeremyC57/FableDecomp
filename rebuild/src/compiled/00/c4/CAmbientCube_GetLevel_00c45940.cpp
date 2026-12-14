@@ -1,5 +1,4 @@
 // CAmbientCube::GetLevel() const -- read the ambient cube's ramped level parameter (member at +0xE0, after the eight apexes): its current value, wrapped once into [-pi, pi) when the parameter is an angle
-// Leaf: ?GetLevel@CAmbientCube@@QBEMXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C45940, 56 bytes (+ int3 padding), __fastcall, float result on the x87 stack.
 // Library: libpk audio (no PDB/RTTI): descriptive names. The 0x34-byte ramped parameter is the landed CRampedParam
 //   (0x00C0B510 SetImmediate: +0x00 current value, +0x30 angle flag) embedded at +0xE0, so the flag reads at +0x110;
@@ -9,36 +8,16 @@
 // Constants: pi @ 0x0128F604, 2*pi @ 0x0128F608, -pi @ 0x012B1EB8.
 // Shape: the parameter's inline GetValue() with early returns in register form (`fcom`, no reload; each return its own
 //   `ret`); `>= pi` is `test ah,1 ; jne`, `< -pi` is `test ah,5 ; jp`.
-struct CRampedParam {                           // 0x34 bytes
-    float m_value;                              // +0x00 current value
-    float m_target;                             // +0x04 target value
-    float m_rates[10];                          // +0x08 rates, time, duration, coefficients
-    bool  m_bAngle;                             // +0x30 wrap the value into [-pi, pi)
-    float GetValue() const
-    {
-        float value = m_value;
-        if (m_bAngle) {
-            if (value >= 3.14159265f)
-                return value - 6.28318531f;
-            if (value < -3.14159265f)
-                return value + 6.28318531f;
-        }
-        return value;
-    }
-};
-
-struct SAmbientApex {                           // 0x1C bytes: offset, position (two C3DVectors), minimum distance
-    float m_offset[3];                          // +0x00
-    float m_position[3];                        // +0x0c
-    float m_minDistance;                        // +0x18
-};
-
-class CAmbientCube {
-public:
-    SAmbientApex m_apexes[8];                   // +0x00
-    CRampedParam m_level;                       // +0xe0
-    float GetLevel() const;
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00c45940 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetLevel@CAmbientCube@@QBEMXZ
+// Flags: /O2 /Oy /W3
+// Descriptive: ambient volume path. See PROOF.md.
+#define FABLE_RETAIL_CRAMPEDPARAM_GETVALUE
+#define FABLE_RETAIL_AMBIENT_EVENT_PASS32
+#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+#include "engine/CAmbientCube.h"
 
 float CAmbientCube::GetLevel() const
 {

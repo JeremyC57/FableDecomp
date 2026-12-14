@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00c45940   RELOCATION_MATCH PASS   GetLevel
+00c4d740   RELOCATION_MATCH PASS   ALGetProcAddress
+00cbb1b0   RELOCATION_MATCH PASS   pair<unsigned __int64,CCountedPointer<CActiveEntityScriptBase> > *>
+00cdf120   MATCH            PASS   operator()
+00cf0c40   WARN SHARED_HEADER_AVAILABLE CQ_ArenaHoldingScriptScript (engine/CQ_ArenaHoldingScriptScript.h)
+00cf0c40   RELOCATION_MATCH PASS   Alloc
+00cfbce0   WARN SHARED_HEADER_AVAILABLE CQ_AwakeningTheOracleScript (engine/CQ_AwakeningTheOracleScript.h)
+00cfbce0   RELOCATION_MATCH PASS   Alloc
+00d71980   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d71980   RELOCATION_MATCH PASS   Alloc
+00d71a20   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d71a20   MATCH            PASS   GetParentScript
+00db1db0   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db1db0   RELOCATION_MATCH PASS   Alloc
+00dc0090   WARN SHARED_HEADER_AVAILABLE CQ_OakValeBanditRaidScript (engine/CQ_OakValeBanditRaidScript.h)
+00dc0090   RELOCATION_MATCH PASS   Alloc
+00dc0150   WARN SHARED_HEADER_AVAILABLE CQ_OakValeBanditRaidScript (engine/CQ_OakValeBanditRaidScript.h)
+00dc0150   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f27650   RELOCATION_MATCH PASS   CHeroSoulsCreatureDef
+00f35b10   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00f35b10   RELOCATION_MATCH PASS   SetPredicate
+00f35b40   RELOCATION_MATCH PASS   ~CEntityScriptBase
+
+WINS: 14
+  00c45940 RELOCATION_MATCH CAmbientCube::?GetLevel@CAmbientCube@@QBEMXZ
+  00c4d740 RELOCATION_MATCH CSalOpenAL::?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  00cbb1b0 RELOCATION_MATCH std::??$__destroy_aux@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0ABU__false_type@0@@Z
+  00cdf120 MATCH NScript::CIsThingAlive::??RCIsThingAlive@NScript@@UBE_NXZ
+  00cf0c40 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::?Alloc@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00cfbce0 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::?Alloc@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d71980 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::?Alloc@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d71a20 MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::?GetParentScript@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+  00db1db0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::?Alloc@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00dc0090 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::CM_RestartMarker::?Alloc@CM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00dc0150 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::CM_RestartMarker::??_GCM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z
+  00f27650 RELOCATION_MATCH CHeroSoulsCreatureDef::??0CHeroSoulsCreatureDef@@QAE@XZ
+  00f35b10 RELOCATION_MATCH CEntityScriptBase::?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+  00f35b40 RELOCATION_MATCH _global::??1CEntityScriptBase@@UAE@XZ

@@ -8127,7 +8127,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10239	land1116p23	00c25c50	??0CSampleRef@@QAE@XZ	closed	
 10240	land1116p23	00c25c70	?Bind@CSampleRef@@QAEXPAVCSoundSample@@JJJ@Z	closed	
 10241	land1116p23	00c25cb0	?Release@CSampleRef@@QAEXXZ	closed	
-10242	land1116p23	00c20c10	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	closed	
+10242	land1116p23	00c20c10	?IsAudible@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	open	?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
 10243	land1116p23	00c21620	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	closed	
 10244	land1116p23	012354d0	??_7CIVCountedPointeeBase@@6B@	partial	??_7T@@6B@
 10245	land1116p23	00c74030	?ScaleSamples@CReverbFns@@UAEXPAMPBMMI@Z	open	?ScaleCopy@CDspOps@@UAEXPAMPBMMI@Z

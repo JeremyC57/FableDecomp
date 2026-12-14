@@ -30635,3 +30635,16 @@ address	symbol	status	leaf_given
 00c20df0	?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
 00c20c10	?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?IsPlaying@CSoundEvent@@QAE_NPAUCSoundEventManager@@@Z
 00c21380	?GetPosition@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z	RELOCATION_MATCH	?GetPosition@CSoundEvent@@UAEMPAUCSoundEventManager@@PAJ@Z
+00c45940	?GetLevel@CAmbientCube@@QBEMXZ	RELOCATION_MATCH	?GetLevel@CAmbientCube@@QBEMXZ
+00cbb1b0	??$__destroy_aux@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0ABU__false_type@0@@Z
+00cdf120	??RCIsThingAlive@NScript@@UBE_NXZ	MATCH	??RCIsThingAlive@NScript@@UBE_NXZ
+00cf0c40	?Alloc@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00cfbce0	?Alloc@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d71980	?Alloc@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d71a20	?GetParentScript@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ	MATCH	?GetParentScript@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+00db1db0	?Alloc@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00dc0090	?Alloc@CM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00dc0150	??_GCM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z
+00f27650	??0CHeroSoulsCreatureDef@@QAE@XZ	RELOCATION_MATCH	??0CHeroSoulsCreatureDef@@QAE@XZ
+00f35b10	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	RELOCATION_MATCH	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00f35b40	??1CEntityScriptBase@@UAE@XZ	RELOCATION_MATCH	??1CEntityScriptBase@@UAE@XZ
