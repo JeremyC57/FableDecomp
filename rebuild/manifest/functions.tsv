@@ -33691,7 +33691,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009a1660	UninitializeStreamingFontTextureCache	_global	__fastcall	void	0		1	yes	accepted									
 009a1720	PrepareToRender	CStreamingFontBank	__thiscall	void	2	CStreamingFontBank *,bool	1	yes	accepted									
 009a2000	?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z	CStreamingFontBank	__thiscall	bool	3	CStreamingFontBank *,CWideString *,bool	1	yes	accepted									
-009a23e0	GFUpdateFontTextureCache	?A0x	__fastcall	void	0		1	yes	accepted									
+009a23e0	GFUpdateFontTextureCache	`anonymous namespace'	__fastcall	void	0		1	yes	accepted									
 009a25d0	Render	CStreamingFontBank	__thiscall	void	7	CStreamingFontBank *,CWideString const &,C3DVector const &,float,CRGBColour const &,ulong,CTexture const *	1	yes	accepted									
 009a3460	ReadTextFileIntoArray	`anonymous namespace'	__fastcall	unsigned long	2	CWideString const &,CArray<unsigned short> &	1	yes	accepted									
 009a3640	InitializeStreamingFontTextureCache	`anonymous namespace'	__fastcall	void	1	CStreamingFontDataBank *	1	yes	accepted									
@@ -35734,7 +35734,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a040d0	SetAsJoystickButtonHeld	CInputEvent	__thiscall	void	3	CInputEvent *,C2DVector *,double	1	yes	accepted									
 00a04110	SetAsJoystickButtonReleased	CInputEvent	__thiscall	void	3	CInputEvent *,C2DVector *,double	1	yes	accepted									
 00a04160	GetChecksum	CInputEvent	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted									
-00a04200	Math_NormalizeVector2D	_global	unknown	undefined	0		0	yes	accepted									
+00a04200	TransformControllerInputFromRadiallyToRectangularlyLimited	`anonymous namespace'	unknown	undefined	0		0	yes	accepted									
 00a04380	GetMousePos	CInputEvent	__thiscall	undefined	2	CMessageEventFilter_IsOriginatedByThing *,CThing *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CMessageEventFilterIsOriginatedByThing_CMessageEventFilterIsOriginatedByThing_00a04380.cpp
 00a043a0	GetJoystickPosition	CInputEvent	__fastcall	CEngineGraphic	0		1	yes	accepted									
 00a043d0	GetMouseMovement	CInputEvent	__thiscall	C3DVector	1	CTCPhysicsRigidBody *	1	yes	accepted									
@@ -36685,7 +36685,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a36480	GetNoDummyObjects	C3DMeshObject	unknown	undefined	0		0	yes	accepted									
 00a364e0	GetDummyObjectPositionStatic	C3DMeshObject	__thiscall	void	6	C3DMeshObject *,CCharString *,long,C3DVector *,C3DVector *,C3DVector *	1	yes	accepted									
 00a36a80	GetDummyObjectPositionAnimated	C3DMeshObject	__thiscall	void	9	C3DMeshObject *,CCharString *,long,C3DAnimationBlendState *,C3DAnimationManager *,C3DVector *,C3DVector *,C3DVector *,bool	1	yes	accepted									
-00a36d70	FUN_00a36d70	_global	unknown	undefined	0		0			discovered	boundary							
+00a36d70	HasEvent	C3DMeshObject	unknown	undefined	0		0			discovered	boundary							
 00a36df0	GetEventTime	C3DMeshObject	__thiscall	float	4	C3DMeshObject *,CCharString *,C3DAnimationBlendState *,C3DAnimationManager *	1	yes	accepted									
 00a36e70	C3DMeshObject	C3DMeshObject	__thiscall	undefined	5	C3DMeshObject *,C3DMeshInfo *,C3DVector *,CRightHandedSet *,float	0	yes	accepted									
 00a36ec0	~CCountedPointer	CCountedPointer<const C3DMesh2>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a36ec0.cpp
@@ -37032,7 +37032,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a43df0	GFContainerSizeof<CArray<CLipSyncDataBankEntry>>	_global	unknown	undefined	0		0			discovered	boundary							
 00a43e80	`scalar deleting destructor'	CLipSyncFrameData	unknown	undefined	0		0			discovered	boundary							
 00a43ed0	insert	std::vector<CLipSyncDataBankEntry,std::allocator<CLipSyncDataBankEntry>>	unknown	undefined	0		0			discovered	boundary							
-00a43ee0	FUN_00a43ee0	_global	unknown	undefined	0		0			discovered	boundary							
+00a43ee0	_Destroy<CLipSyncFrameData>	std	unknown	undefined	0		0			discovered	boundary							
 00a43f20	resize	std::vector<CLipSyncDataBankEntry, std::allocator<CLipSyncDataBankEntry>>	__thiscall	void	3	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint,uint	1	yes	accepted									
 00a43f80	Destroy_StringRecordVector_00a43f80	_global	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a43fd0	`scalar deleting destructor'	CLipSyncDataBank	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a4\CLandscapeBackgroundPatch_vectordeletingdestructor_00a43fd0.cpp
@@ -37777,7 +37777,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a68910	GetAsTextureList	CVolumeTexture	unknown	undefined	0		0	yes	accepted									
 00a68ae0	SaveToDataStream	CVolumeTexture	unknown	undefined	0		0			discovered	gapscan							
 00a68de0	LoadFromDataStream	CVolumeTexture	unknown	undefined	0		0			discovered	gapscan							
-00a69180	FUN_00a69180	_global	unknown	undefined	0		0			discovered	boundary							
+00a69180	LoadFromDataStreamToExistingVolume	CVolumeTexture	unknown	undefined	0		0			discovered	boundary							
 00a69550	Unswizzle	CVolumeTexture	__thiscall	void	4	CPaintMapDialog *,CCharString *,CGuiWindowBox *,float	1	yes	accepted									
 00a69590	`scalar deleting destructor'	CVolumeTexture	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
 00a695c0	CVolumeTexture	CVolumeTexture	__thiscall	undefined	1	CTargetPoint *	0	yes	accepted									
@@ -42754,7 +42754,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bc6930	CEnginePrimitiveManagerText::RenderPrimitive	CEnginePrimitiveManagerText	__thiscall	ERendered	4	CEnginePrimitiveManagerText *,CEngineInternalPrimitiveBase &,EEngineRenderLayer,CEngineSubPrimitiveChain &	1	yes	accepted									
 00bc6b50	CEnginePrimitiveManagerText	CEnginePrimitiveManagerText	__thiscall	undefined	2	CEnginePrimitiveManagerText *,CArray<CEngineScene*> *	0	yes	accepted									
 00bc6db0	?RenderSubPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	CEnginePrimitiveManagerText	__thiscall	void	3	CEnginePrimitiveManagerText *,CEngineSubPrimitiveBase *,ERenderPassType	1	yes	accepted									
-00bc7660	CEnginePrimitiveManagerText::Render2DPrimitive	CEnginePrimitiveManagerText	__thiscall	void	4	CEnginePrimitiveManagerText *,CEngineInternalPrimitiveBase &,CEngineSubPrimitiveChain &,ESubPrimitiveType	1	yes	accepted									
+00bc7660	Render2DPrimitive	CEnginePrimitiveManagerText	__thiscall	void	4	CEnginePrimitiveManagerText *,CEngineInternalPrimitiveBase &,CEngineSubPrimitiveChain &,ESubPrimitiveType	1	yes	accepted									
 00bc7920	GetSupportedTypes	CEnginePrimitiveManagerText	__thiscall	void	2	CEnginePrimitiveManagerText *,CEnginePrimitiveTypeList &	1	yes	accepted									
 00bc7a00	~CEngineInternalPrimitive2DText	CEngineInternalPrimitive2DText	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00bc7a50	CEngineSubPrimitiveText	CEngineSubPrimitiveText	__thiscall	undefined	2	CEngineSubPrimitive2DClockSprite *,CEngineInternalPrimitive2DClockSprite *	0	yes	accepted									
@@ -50124,7 +50124,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d34720	OnPersist	NScript::CQ_FireHeartScript	unknown	undefined	0		0			discovered	gapscan							
 00d347b0	Init	NScript::CQ_FireHeartScript	__thiscall	void	1	CQ_FireHeartScript *	1	yes	accepted									
 00d34ac0	resize	std::vector<CScriptThing, std::allocator<CScriptThing>>	__thiscall	void	2	vector<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>,std::allocator<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>_>_> *,uint	1	yes	accepted									
-00d34b30	_M_fill_insert	std::vector<CScriptThing>	unknown	undefined	0		0	yes	accepted									
+00d34b30	_M_fill_insert	std::vector<CScriptThing, std::allocator<CScriptThing>>	unknown	undefined	0		0	yes	accepted									
 00d34d10	uninitialized_fill_n<class_CScriptThing_*,_unsigned_int,_class_CScriptThing>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00d34d40	operator=	std::vector<CFireHeartPatternDef, std::allocator<CFireHeartPatternDef>>	unknown	undefined	0		0	yes	accepted									
 00d34e80	~CRetailVector_poly0x34	CRetailVector_poly0x34	__thiscall	void	1	vector<CConversation,std::allocator<CConversation>_> *	1	yes	accepted									
@@ -54388,7 +54388,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ee8210	RegisterMain	NScript::CCS_OakValeRevisitedScript	__thiscall	void	1	CGlobal_WatchForHeroDeathScript *	1	yes	accepted									
 00ee82a0	SuspendableProcess	CSpawnedFunc<NScript::CCS_OakValeRevisitedScript>	__thiscall	void	1	CSpawnedFunc<NScript::CQ_RansomVictimChiefsHouseScript> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ee\CSpawnedFuncNScriptCQRansomVictimChiefsHouseScript_SuspendableProcess_00ee82a0.cpp
 00ee82b0	`scalar deleting destructor'	CSpawnedFunc<NScript::CCS_OakValeRevisitedScript>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ee\CLandscapeBackgroundPatch_vectordeletingdestructor_00ee82b0.cpp
-00ee82d0	sub_00ee82d0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+00ee82d0	Main	NScript::CCS_OakValeRevisitedScript	unknown	undefined	0		0			discovered	gapscan							
 00ee8390	OakVale	NScript::CCS_OakValeRevisitedScript	unknown	undefined	0		0	yes	accepted									
 00ee8870	OakValeFire	NScript::CCS_OakValeRevisitedScript	__thiscall	void	1	CCS_OakValeRevisitedScript *	1	yes	accepted									
 00ee8c10	`scalar deleting destructor'	NScript::CCS_OakValeRevisitedScript	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ee\CLandscapeBackgroundPatch_vectordeletingdestructor_00ee8c10.cpp
@@ -55561,7 +55561,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f3b970	StripUnusedVerts	CTriangleStripifier2	__thiscall	void	4	CTriangleStripifier2 *,CArray<unsigned_short> *,CArray<CArray<long>_> *,CArray<bool> *	1	yes	accepted									
 00f3ba70	BuildCacheOptimizedVertexList	CTriangleStripifier2	__thiscall	void	7	CTriangleStripifier2 *,CArray<unsigned_short> *,CArray<CArray<long>_> *,CArray<CArray<unsigned_short>_> *,CArray<unsigned_short> *,CArray<CArray<unsigned_short>_> *,CArray<unsigned_short> *	1	yes	accepted									
 00f3bdd0	FillInTriStrip	CTriangleStripifier2	__thiscall	void	8	CTriangleStripifier2 *,CArray<unsigned_short> *,CArray<CArray<long>_> *,CArray<unsigned_short> *,CArray<bool> *,CArray<unsigned_short> *,bool,bool *	1	yes	accepted									
-00f3c990	CTriangleStripifier2_GenerateStrips_Part1	_global	unknown	undefined	0		0	yes	accepted									
+00f3c990	FillInPolygons	CTriangleStripifier2	unknown	undefined	0		0	yes	accepted									
 00f3cf50	CalcSectionPolyMask	CTriangleStripifier2	unknown	undefined	0		0	yes	accepted									
 00f3d200	CheckForReshadedVerts	CTriangleStripifier2	__thiscall	void	2	CTriangleStripifier2 *, CArray<unsigned short> &	2	yes	accepted									
 00f3d320	GetMeshIslandSubsection	CTriangleStripifier2	unknown	undefined	0		0	yes	accepted									
@@ -57342,8 +57342,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01223ec0	$E_NullString	CCharString	unknown	undefined	0		0			discovered	gapscan							
 01223ee0	g_CStatic_009f9f70_013c5a80	_static_init	unknown	undefined	0		0			discovered	gapscan							
 01223ef0	g_CStatic_0122a660_0122a660	_static_init	unknown	undefined	0		0			discovered	gapscan							
-01223f00	sub_01223f00	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-01223f60	sub_01223f60	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+01223f00	`dynamic initializer for 'g_StreamingFontCacheBufferData''	_global	unknown	undefined	0		0			discovered	gapscan							
+01223f60	`dynamic initializer for 'g_StreamingFontCacheBufferData2''	_global	unknown	undefined	0		0			discovered	gapscan							
 01223fc0	$E_g_PendingLoadedGlyphs	NStreamingFontBankGlobals	unknown	undefined	0		0			discovered	gapscan							
 01223ff0	_$E1 = dynamic initializer for 'GSystemManager'	_global	unknown	undefined	0		0			discovered	gapscan							
 01224010	g_CStatic_009a7ac0_013ca79c	_static_init	unknown	undefined	0		0			discovered	gapscan							
@@ -58667,3 +58667,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c20fe0	QueryPlaying	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c20ff0	SetUserGain	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c21000	SetUserPitch	CSoundEvent	unknown	undefined	0		0	yes	accepted									
+00d27d20	NScript::CQ_EndGameScript::DoTheCoolEffects	NScript::CQ_EndGameScript	unknown	undefined	0		0			discovered	function_partition							
+00e200b0	NScript::CQR_EscortTraderScript::WatchForTraderDead	NScript::CQR_EscortTraderScript	unknown	undefined	0		0			discovered	function_partition							
+00e8d2d0	NScript::CV_GhostGrannyNecklaceScript::GhostGrannyHints	NScript::CV_GhostGrannyNecklaceScript	unknown	undefined	0		0			discovered	function_partition							
+00eea240	NScript::CExpression_FollowScript::FollowThread	NScript::CExpression_FollowScript	unknown	undefined	0		0			discovered	function_partition							

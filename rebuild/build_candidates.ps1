@@ -414084,6 +414084,165 @@ $catalog = @(
         TestSource = '00/99/global_GFHexCharStringToInt_0099e750_test.cpp'
         PassPattern = '0099e750_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '009a23e0'
+        Module = '`anonymous namespace'''
+        Source = '00/9a/anonymousnamespace_GFUpdateFontTextureCache_009a23e0.cpp'
+        TestSource = '00/9a/anonymousnamespace_GFUpdateFontTextureCache_009a23e0_test.cpp'
+        PassPattern = '009a23e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a04200'
+        Module = '`anonymous namespace'''
+        Source = '00/a0/anonymousnamespace_TransformControllerInputFromRadiallyToRectangula_00a04200.cpp'
+        TestSource = '00/a0/anonymousnamespace_TransformControllerInputFromRadiallyToRectangula_00a04200_test.cpp'
+        PassPattern = '00a04200_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a10b80'
+        Module = 'WordWrap_String'
+        Source = '00/a1/WordWrapString_TokenizeA_00a10b80.cpp'
+        TestSource = '00/a1/WordWrapString_TokenizeA_00a10b80_test.cpp'
+        PassPattern = '00a10b80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a36d70'
+        Module = 'C3DMeshObject'
+        Source = '00/a3/C3DMeshObject_HasEvent_00a36d70.cpp'
+        TestSource = '00/a3/C3DMeshObject_HasEvent_00a36d70_test.cpp'
+        PassPattern = '00a36d70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a43ee0'
+        Module = 'std'
+        Source = '00/a4/std_DestroyCLipSyncFrameData_00a43ee0.cpp'
+        TestSource = '00/a4/std_DestroyCLipSyncFrameData_00a43ee0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00a43ee0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a69180'
+        Module = 'CVolumeTexture'
+        Source = '00/a6/CVolumeTexture_LoadFromDataStreamToExistingVolume_00a69180.cpp'
+        TestSource = '00/a6/CVolumeTexture_LoadFromDataStreamToExistingVolume_00a69180_test.cpp'
+        PassPattern = '00a69180_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ac8360'
+        Module = 'QuadricOptimiserInternals::CVertexPairContraction'
+        Source = '00/ac/QuadricOptimiserInternalsCVertexPairContraction_IsIllegal_00ac8360.cpp'
+        TestSource = '00/ac/QuadricOptimiserInternalsCVertexPairContraction_IsIllegal_00ac8360_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT64'
+        PassPattern = '00ac8360_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ac9a60'
+        Module = 'QuadricOptimiserInternals::COptimisedPrimitive'
+        Source = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60.cpp'
+        TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60_test.cpp'
+        PassPattern = '00ac9a60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00add690'
+        Module = 'C3DBoundingSphere'
+        Source = '00/ad/C3DBoundingSphere_FastBuildFromPoints_00add690.cpp'
+        TestSource = '00/ad/C3DBoundingSphere_FastBuildFromPoints_00add690_test.cpp'
+        PassPattern = '00add690_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00bc7660'
+        Module = 'CEnginePrimitiveManagerText'
+        Source = '00/bc/CEnginePrimitiveManagerText_Render2DPrimitive_00bc7660.cpp'
+        TestSource = '00/bc/CEnginePrimitiveManagerText_Render2DPrimitive_00bc7660_test.cpp'
+        PassPattern = '00bc7660_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d27d20'
+        Module = 'NScript::CQ_EndGameScript'
+        Source = '00/d2/NScriptCQEndGameScript_DoTheCoolEffects_00d27d20.cpp'
+        TestSource = '00/d2/NScriptCQEndGameScript_DoTheCoolEffects_00d27d20_test.cpp'
+        PassPattern = '00d27d20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d34b30'
+        Module = 'std::vector<CScriptThing, std::allocator<CScriptThing>>'
+        Source = '00/d3/stdvectorCScriptThingstdallocatorCScriptThing_Mfillinsert_00d34b30.cpp'
+        TestSource = '00/d3/stdvectorCScriptThingstdallocatorCScriptThing_Mfillinsert_00d34b30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1 /d2inlS21'
+        PassPattern = '00d34b30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d6bac0'
+        Module = 'NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint'
+        Source = '00/d6/NScriptCQHangingTreeEvilScriptCHTEAmbushPoint_Main_00d6bac0.cpp'
+        TestSource = '00/d6/NScriptCQHangingTreeEvilScriptCHTEAmbushPoint_Main_00d6bac0_test.cpp'
+        PassPattern = '00d6bac0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00daadd0'
+        Module = 'NScript::CQ_NewOakValeIntroScript'
+        Source = '00/da/NScriptCQNewOakValeIntroScript_Init_00daadd0.cpp'
+        TestSource = '00/da/NScriptCQNewOakValeIntroScript_Init_00daadd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2vol6'
+        PassPattern = '00daadd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e0ca50'
+        Module = 'NScript::CQ_UndeadRisingScript::CUndeadRisingFirefly'
+        Source = '00/e0/NScriptCQUndeadRisingScriptCUndeadRisingFirefly_Main_00e0ca50.cpp'
+        TestSource = '00/e0/NScriptCQUndeadRisingScriptCUndeadRisingFirefly_Main_00e0ca50_test.cpp'
+        PassPattern = '00e0ca50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e200b0'
+        Module = 'NScript::CQR_EscortTraderScript'
+        Source = '00/e2/NScriptCQREscortTraderScript_WatchForTraderDead_00e200b0.cpp'
+        TestSource = '00/e2/NScriptCQREscortTraderScript_WatchForTraderDead_00e200b0_test.cpp'
+        PassPattern = '00e200b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e8d2d0'
+        Module = 'NScript::CV_GhostGrannyNecklaceScript'
+        Source = '00/e8/NScriptCVGhostGrannyNecklaceScript_GhostGrannyHints_00e8d2d0.cpp'
+        TestSource = '00/e8/NScriptCVGhostGrannyNecklaceScript_GhostGrannyHints_00e8d2d0_test.cpp'
+        PassPattern = '00e8d2d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ee82d0'
+        Module = 'NScript::CCS_OakValeRevisitedScript'
+        Source = '00/ee/NScriptCCSOakValeRevisitedScript_Main_00ee82d0.cpp'
+        TestSource = '00/ee/NScriptCCSOakValeRevisitedScript_Main_00ee82d0_test.cpp'
+        PassPattern = '00ee82d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eea240'
+        Module = 'NScript::CExpression_FollowScript'
+        Source = '00/ee/NScriptCExpressionFollowScript_FollowThread_00eea240.cpp'
+        TestSource = '00/ee/NScriptCExpressionFollowScript_FollowThread_00eea240_test.cpp'
+        PassPattern = '00eea240_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f3c990'
+        Module = 'CTriangleStripifier2'
+        Source = '00/f3/CTriangleStripifier2_FillInPolygons_00f3c990.cpp'
+        TestSource = '00/f3/CTriangleStripifier2_FillInPolygons_00f3c990_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS /Gr'
+        PassPattern = '00f3c990_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '01223f00'
+        Module = '_global'
+        Source = '01/22/global_dynamicinitializerforgStreamingFontCacheBufferDa_01223f00.cpp'
+        TestSource = '01/22/global_dynamicinitializerforgStreamingFontCacheBufferDa_01223f00_test.cpp'
+        PassPattern = '01223f00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '01223f60'
+        Module = '_global'
+        Source = '01/22/global_dynamicinitializerforgStreamingFontCacheBufferDa_01223f60.cpp'
+        TestSource = '01/22/global_dynamicinitializerforgStreamingFontCacheBufferDa_01223f60_test.cpp'
+        PassPattern = '01223f60_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

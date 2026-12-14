@@ -1,0 +1,13 @@
+# leaf ?Main@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentScript@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@UBEPAVCScriptBase@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?Init@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+EQ	EQ	00ce1000	b	pickany	53	53	n	n	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ
+EQ	EQ	00cdee00	a2,b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+EQ	EQ	00cdedb0	b	pickany	78	78	n	n	??0?$CCountedPointer@VCEntityScriptBase@@@@QAE@PAVCEntityScriptBase@@@Z
+EQ	EQ	00d69d50	b	pickany	145	145	n	n	?Alloc@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceAmbushFactory@?A0x76a22518@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCQ_HangingTreeEvilScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ

@@ -538,3 +538,7 @@ address	module	name	length	evidence
 00c20fe0	CSoundEvent	QueryPlaying	5	new start (5 B): vftable 0x012B3674 slot 11; inside the range the manifest gives 0x00C20F60 CountInto
 00c20ff0	CSoundEvent	SetUserGain	13	new start (13 B): vftable 0x012B3674 slot 2; inside the range the manifest gives 0x00C20F60 CountInto
 00c21000	CSoundEvent	SetUserPitch	13	new start (13 B): vftable 0x012B3674 slot 3; inside the range the manifest gives 0x00C20F60 CountInto
+00d27d20	NScript::CQ_EndGameScript	DoTheCoolEffects	4683	Codex pass 33 row (2026-12-14): real start of ?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ; extent 4683 B (STATUS true_extent); referenced function start (function_partition REFERENCED_QUEUE)
+00e200b0	NScript::CQR_EscortTraderScript	WatchForTraderDead	339	Codex pass 33 row (2026-12-14): real start of ?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z; extent 339 B (STATUS true_extent); referenced function start (function_partition REFERENCED_QUEUE)
+00e8d2d0	NScript::CV_GhostGrannyNecklaceScript	GhostGrannyHints	3275	Codex pass 33 row (2026-12-14): real start of ?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ; extent 3275 B (STATUS true_extent); referenced function start (function_partition REFERENCED_QUEUE)
+00eea240	NScript::CExpression_FollowScript	FollowThread	384	Codex pass 33 row (2026-12-14): real start of ?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ; extent 384 B (STATUS true_extent); referenced function start (function_partition REFERENCED_QUEUE)

@@ -30,3 +30,25 @@ address	name	evidence
 00985d50	CAIStateGroup_OpinionReactionRoot::ShoutAweUpdate	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?ShoutAweUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
 00986b10	std::_List_iterator<CClass *, std::_Const_traits<CClass *>>::_List_iterator<CClass *, std::_Const_traits<CClass *>>	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@ABU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@1@@Z
 0099e750	_global::GFHexCharStringToInt	Codex pass 33 row, landed 2026-12-14 kit g01; leaf ?GFHexCharStringToInt@@YIKABVCCharString@@@Z
+009a23e0	`anonymous namespace'::GFUpdateFontTextureCache	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?GFUpdateFontTextureCache@?A0xfe46a155@@YIXXZ
+00a04200	`anonymous namespace'::TransformControllerInputFromRadiallyToRectangularlyLimited	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?TransformControllerInputFromRadiallyToRectangularlyLimited@?A0x9ab0773c@@YI?AVC2DVector@@ABV2@@Z
+00a10b80	WordWrap_String::TokenizeA	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?TokenizeA@WordWrap_String@@QAEHPAPAD@Z
+00a36d70	C3DMeshObject::HasEvent	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?HasEvent@C3DMeshObject@@QBE_NABVCCharString@@ABVC3DAnimationBlendState@@ABVC3DAnimationManager@@@Z
+00a43ee0	std::_Destroy<CLipSyncFrameData>	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ??$_Destroy@VCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@@Z
+00a69180	CVolumeTexture::LoadFromDataStreamToExistingVolume	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?LoadFromDataStreamToExistingVolume@CVolumeTexture@@QAEXAAVCDataInputStream@@@Z
+00ac8360	QuadricOptimiserInternals::CVertexPairContraction::IsIllegal	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?IsIllegal@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NXZ
+00ac9a60	QuadricOptimiserInternals::COptimisedPrimitive::FindAdjacentFaces	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?FindAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXXZ
+00add690	C3DBoundingSphere::FastBuildFromPoints	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z
+00bc7660	CEnginePrimitiveManagerText::Render2DPrimitive	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?Render2DPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+00d27d20	NScript::CQ_EndGameScript::DoTheCoolEffects	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ
+00d34b30	std::vector<CScriptThing, std::allocator<CScriptThing>>::_M_fill_insert	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?_M_fill_insert@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXPAVCScriptThing@@IABV3@@Z
+00d6bac0	NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::Main	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?Main@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+00daadd0	NScript::CQ_NewOakValeIntroScript::Init	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?Init@CQ_NewOakValeIntroScript@NScript@@UAEXXZ
+00e0ca50	NScript::CQ_UndeadRisingScript::CUndeadRisingFirefly::Main	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ
+00e200b0	NScript::CQR_EscortTraderScript::WatchForTraderDead	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+00e8d2d0	NScript::CV_GhostGrannyNecklaceScript::GhostGrannyHints	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ
+00ee82d0	NScript::CCS_OakValeRevisitedScript::Main	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?Main@CCS_OakValeRevisitedScript@NScript@@UAEXXZ
+00eea240	NScript::CExpression_FollowScript::FollowThread	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ
+00f3c990	CTriangleStripifier2::FillInPolygons	Codex pass 33 row, landed 2026-12-14 kit g02; leaf ?FillInPolygons@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV?$CArray@J@@AAV2@_N@Z
+01223f00	_global::`dynamic initializer for 'g_StreamingFontCacheBufferData''	Codex pass 33 row, landed 2026-12-14 kit g02; leaf _$E7
+01223f60	_global::`dynamic initializer for 'g_StreamingFontCacheBufferData2''	Codex pass 33 row, landed 2026-12-14 kit g02; leaf _$E9
