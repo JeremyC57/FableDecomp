@@ -1,0 +1,49 @@
+addr       parity           behav  name
+0057f9bf   WARN STANDIN_LEAF ??_G?$CDefPointer@$$CBVCTattooDef@@@@QAEPAXI@Z (catalog CDefPointer<class_CTattooDef_const>::`scalar_deleting_destructor'; names another function)
+0057f9bf   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00580a0b   WARN RELOC_NAME: ??_G?$CDefPointer@$$CBVCTattooDef@@@@QAEPAXI@Z -> 0057f9bf labelled 'CDefPointer<class_CTattooDef_const>::`scalar_deleting_destructor''
+00580a0b   RELOCATION_MATCH PASS   __destroy_aux<class_CDefPointer<class_CTattooDef_const>_*>
+00a03ba0   MATCH            PASS   GetJoystickButtonPressureFraction
+00a11820   RELOCATION_MATCH PASS   GetAllHelperPointNames
+00a23f50   RELOCATION_MATCH PASS   IsLoaded
+00a2ea60   RELOCATION_MATCH PASS   HasDummyObject
+00a3a2c0   MATCH            PASS   GetDefault
+00a3a2d0   MATCH            PASS   CreateCRC
+00a3a2e0   MATCH            PASS   Set
+00a3be20   MATCH            PASS   Validate
+00a3c350   RELOCATION_MATCH PASS   SetSkeletalMorph
+00a5b200   MATCH            PASS   GetLength
+00a74e50   RELOCATION_MATCH PASS   __copy<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>_*,_int>
+00a75a80   MATCH            PASS   GetRegion
+00a82620   RELOCATION_MATCH PASS   allocator<class_C2DLineF>>>
+00be0420   WARN RELOC_NAME: ?StaticMapLoadingPriority@@3JA -> 0139a728 labelled 'g_HighLoadingPriority'
+00be0420   RELOCATION_MATCH PASS   SetBlockToHighPriority
+00bf3700   MATCH            PASS   Initialise
+00cd1fb1   MATCH            PASS   operator[]
+00df9b50   WARN STANDIN_LEAF ??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z (catalog CActiveEntityScript<class_NScript::CQ_TraderConflictEvilScript>::`scalar_deleting_destructor'; names another function)
+00df9b50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00f27680   MATCH            PASS   Size
+00f36f10   MATCH            PASS   StartSurfaceUse
+
+WINS: 21
+  0057f9bf RELOCATION_MATCH CDefPointer<class_CTattooDef_const>::??_G?$CDefPointer@$$CBVCTattooDef@@@@QAEPAXI@Z
+  00580a0b RELOCATION_MATCH std::??$__destroy_aux@PAV?$CDefPointer@$$CBVCTattooDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCTattooDef@@@@0ABU__false_type@0@@Z
+  00a03ba0 MATCH CInputEvent::?GetJoystickButtonPressureFraction@CInputEvent@@QBEMXZ
+  00a11820 RELOCATION_MATCH _global::?GetAllHelperPointNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  00a23f50 RELOCATION_MATCH C3DAnimationInfo::?IsLoaded@C3DAnimationInfo@@QBE_NXZ
+  00a2ea60 RELOCATION_MATCH C3DMeshStats::?HasDummyObject@C3DMeshStats@@QBE_NK@Z
+  00a3a2c0 MATCH CWADBankStateBlock::?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+  00a3a2d0 MATCH CWADBankStateBlock::?CreateCRC@CWADBankStateBlock@@UAEKXZ
+  00a3a2e0 MATCH CWADBankStateBlock::?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+  00a3be20 MATCH C3DAnimationStateAlpha::?Validate@C3DAnimationStateAlpha@@UAEXXZ
+  00a3c350 RELOCATION_MATCH C3DAnimationBlendState::?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z
+  00a5b200 MATCH CCachedFile::?GetLength@CCachedFile@@UBEJXZ
+  00a74e50 RELOCATION_MATCH std::??$__copy@PAV?$CArray@VC2DLineF@@@@PAV1@H@std@@YIPAV?$CArray@VC2DLineF@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a75a80 MATCH CNavNavigableLeafNode::?GetRegion@CNavNavigableLeafNode@@UBEPBVCNavRegion@@XZ
+  00a82620 RELOCATION_MATCH std::??$fill@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V12@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABV10@@Z
+  00be0420 RELOCATION_MATCH CEngineStaticMapFileBlockManager::?SetBlockToHighPriority@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+  00bf3700 MATCH Initialise::?Initialise@CEngineLandscapePatch@@QAEXPAVCEngineLandscapeMap@@JJ@Z
+  00cd1fb1 MATCH std::vector<class_CScriptThing,_class_std::allocator<class_CScriptThing>>::??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+  00df9b50 RELOCATION_MATCH CActiveEntityScript<class_NScript::CQ_TraderConflictEvilScript>::??_G?$CActiveEntityScript@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z
+  00f27680 MATCH CPersistContext_TransferableVectorOfSubComponents<class_CHeroSoulsCreatureDef>::?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEJXZ
+  00f36f10 MATCH CGPUScratchBufferTextureManager::?StartSurfaceUse@CGPUScratchBufferTextureManager@@QAEPAVCSurface@@J@Z

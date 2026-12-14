@@ -10773,7 +10773,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0057f95e	TransferOut	CPersistContext_TransferableComponent<EHeroTrainingStatus>	__thiscall	void	3	CPersistContext_TransferableComponent<NUISystem::ETextAlignement> *,CPersistContext *,CCharString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\57\CPersistContextTransferableComponentNUISystemETextAlignement_TransferOut_0057f95e.cpp
 0057f97d	Forward_CForwarder_0057f97d	_unattributed	__thiscall	undefined	2	CCombatAction_GenericResponseToDecapitation *,CThingCreatureBase *	0	yes	accepted									
 0057f992	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\57\vectorEWeaponClass_UmoveEWeaponClass_0057f992.cpp
-0057f9bf	`scalar deleting destructor'	CDefPointer<CUnprovenDef_0057f9bf const>	__thiscall	void *	2	CDefPointer<CHeroAbilityDef_const_> *,uint	1	yes	accepted									
+0057f9bf	`scalar_deleting_destructor'	CDefPointer<class_CTattooDef_const>	__thiscall	void *	2	CDefPointer<CHeroAbilityDef_const_> *,uint	1	yes	accepted									
 0057f9e9	TransferBinaryIn	CPersistTraits<CHeroMarriageInfo>	__thiscall	void	3	CPersistTraits<CHeroMarriageInfo> *,CMemoryDataInputStream *,CHeroMarriageInfo *	1	yes	accepted									
 0057fb86	GetTypeBalancedAttractiveness	CAppearanceModifierDef	__thiscall	float	2	CAppearanceModifierDef *,vector<CAppearanceModifierScalingDef,std::allocator<CAppearanceModifierScalingDef>_> *	1	yes	accepted									
 0057fbbb	GetTypeBalancedScariness	CAppearanceModifierDef	__thiscall	float	2	CAppearanceModifierDef *,vector<CAppearanceModifierScalingDef,std::allocator<CAppearanceModifierScalingDef>_> *	1	yes	accepted									
@@ -10817,7 +10817,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005807fa	insert_unique	std::_Rb_tree<CCharString, std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>, std::_Select1st<std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>>>	unknown	undefined	0		0	yes	accepted									
 005808a0	_M_insert	std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void* >, std::allocator<std::pair<void* const, float> > >	unknown	undefined	0		0	yes	accepted									
 00580928	_M_fill_insert	std::vector<CHeroMarriageInfo>	unknown	undefined	0		0	yes	accepted									
-00580a0b	ForEachElem0x4__scalar_deleting_destruct_00580a0b	_global	__fastcall	void	4	CFlash *,CFlash *,allocator<NCreatureHitNotification::CFlash> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\DestroyrangestdallocatorNCreatureHitNotification_CFlash_00580a0b.cpp
+00580a0b	__destroy_aux<class_CDefPointer<class_CTattooDef_const>_*>	std	__fastcall	void	4	CFlash *,CFlash *,allocator<NCreatureHitNotification::CFlash> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\DestroyrangestdallocatorNCreatureHitNotification_CFlash_00580a0b.cpp
 00580a64	StdList_Dtor_00580a64	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\CActiveFile_OnReadFinished_00580a64.cpp
 00580a7b	_M_insert_overflow	std::vector<CHousePosition>	unknown	undefined	0		0	yes	accepted									
 00580b2f	equal_range	std::_Rb_tree	__thiscall	bool	3	CompareDataOffset *,ulong,ulong	1	yes	accepted									
@@ -38016,7 +38016,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a74ca0	__uninitialized_copy	std	unknown	undefined	0		0	yes	accepted									
 00a74d90	__copy_backward<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>_*,_int>	std	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a74e20	fill<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>>	std	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
-00a74e50	Copy_CElement12_00515320_00a74e50	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00a74e50	__copy<class_CArray<class_C2DLineF>_*,_class_CArray<class_C2DLineF>_*,_int>	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a74ea0	DeallocateUnusedMemory	CArray<C2DLineF>	unknown	undefined	0		0	yes	accepted									
 00a74f70	~CRetailVector_SBufferEntry12	CRetailVector_SBufferEntry12	unknown	undefined	0		0	yes	accepted									
 00a74fb0	erase	std::vector	unknown	undefined	0		0	yes	accepted									
@@ -38297,7 +38297,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a82480	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 00a82590	list	std::list	unknown	undefined	0		0	yes	accepted									
 00a825d0	pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	unknown	undefined	0		0	yes	accepted									
-00a82620	Fill_CElement4_00517720_00a82620	_global	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
+00a82620	fill<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>	std	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
 00a82650	Copy_SListHandle04_00517720_00a82650	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a826d0	__uninitialized_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00a82730	__uninitialized_copy<std::list<C2DLineF, std::allocator<C2DLineF>> const *, std::list<C2DLineF, std::allocator<C2DLineF>> *>	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
@@ -49100,7 +49100,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cbfab8	SetScriptActiveStatus	_global	__thiscall	void	3	CRegion *,CCharString *,float	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\global_SetMiniMapRegionExitTextOffsetX_00cbfab8.cpp
 00cbfaca	CSExtractParameterList	_global	__fastcall	int	2	CCharString *,vector<CCharString,std::allocator<CCharString>_> *	1	yes	accepted									
 00cbfb7d	RunCutsceneMacro	_global	unknown	undefined	0		0	yes	accepted									
-00cd1fb1	operator__	_global	__thiscall	CANavQuadTreeNode * *	2	CSmallVector<CANavQuadTreeNode_const*,8> *,ulong	1	yes	accepted									
+00cd1fb1	operator[]	std::vector<class_CScriptThing,_class_std::allocator<class_CScriptThing>>	__thiscall	CANavQuadTreeNode * *	2	CSmallVector<CANavQuadTreeNode_const*,8> *,ulong	1	yes	accepted									
 00cd202e	CIVCountedPointer_Release_00cd202e	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00cd202e.cpp
 00cd20ce	pair	std::pair<int const, CCharString>	__thiscall	undefined	3	_Pair_base<NUISystem::CComponent*_const,std::pair<CWideString,long>_> *,CComponent * *,pair<CWideString,long> *	0	yes	accepted									
 00cd20eb	CIVCountedPointer_Release_00cd20eb	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cd\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00cd20eb.cpp
@@ -52015,7 +52015,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00df9710	Main	NScript::CQ_TraderConflictEvilScript::CIsAGuard	__thiscall	void	1	CIsAGuard *	1	yes	accepted									
 00df99f0	CreateActiveEntityScript	CEntityScriptBinding<class_NScript::CQ_TraderConflictEvilScript>	unknown	undefined	0		0	yes	accepted									
 00df9b00	SuspendableProcess	CActiveEntityScript<NScript::CQ_TraderConflictEvilScript>	__thiscall	void	1	CActiveEntityScript<NScript::CQ_HangingTreeEvilScript> *	1	yes	accepted									
-00df9b50	`scalar deleting destructor'	CActiveEntityScript<NScript::CQ_TraderConflictEvilScript>	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\df\CThingSwitch_vectordeletingdestructor_00df9b50.cpp
+00df9b50	`scalar_deleting_destructor'	CActiveEntityScript<class_NScript::CQ_TraderConflictEvilScript>	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\df\CThingSwitch_vectordeletingdestructor_00df9b50.cpp
 00df9b80	UpdateLiveEnemies	NScript::CQ_TraderConflictEvilScript	unknown	undefined	0		0	yes	accepted									
 00df9e00	PlayCutscene	NScript::CQ_TraderConflictEvilScript	unknown	undefined	0		0	yes	accepted									
 00dfa020	Alloc	NScript::CQ_TraderConflictEvilScript	__fastcall	CScriptBase *	2	CScriptDataBase *,CGameScriptInterfaceBase *	1	yes	accepted									
@@ -55305,7 +55305,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f27490	Transfer	CHeroSoulsWaveDef	unknown	undefined	0		0			discovered	gapscan							
 00f274d0	TransferVectorOfSubComponents<class_CHeroSoulsCreatureDef>	CPersistContext	__thiscall	void	4	CPersistContext *,char *,char *,char *	1	yes	accepted									
 00f27650	CHeroSoulsCreatureDef	CHeroSoulsCreatureDef	__thiscall	undefined	1	CFireheartMinigameDef *	0	yes	accepted									
-00f27680	Size	CPersistContext_TransferableVector	unknown	undefined	0		0			discovered	gapscan							
+00f27680	Size	CPersistContext_TransferableVectorOfSubComponents<class_CHeroSoulsCreatureDef>	unknown	undefined	0		0			discovered	gapscan							
 00f276a0	AreDefaultValsApplied	CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsCreatureDef>	unknown	undefined	0		0			discovered	gapscan							
 00f276c0	SetDefaultValsApplied	CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsCreatureDef>	unknown	undefined	0		0			discovered	gapscan							
 00f276f0	Transfer	CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsCreatureDef>	unknown	undefined	0		0			discovered	gapscan							

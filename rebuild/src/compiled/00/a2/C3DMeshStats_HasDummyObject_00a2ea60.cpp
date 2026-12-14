@@ -12,40 +12,20 @@
 // Retail layout: CPreAllocVectorMap {Compare +0, Elements +4, Size +8, Dirty +0xC}. The map's Find() is
 // inlined (lower bound, then end() = Elements + Size when the key sorts before the element) and the result
 // is compared with a recomputed end().
-class CMatrix3x4 { public: float m[12]; };
-class C3DDummyObject { public: CMatrix3x4 Transform; long BoneIndex; };
-
-struct SDummyObjectEntry {                 // pair<unsigned long, C3DDummyObject>, 56 bytes
-    unsigned long  first;
-    C3DDummyObject second;
-};
-
-struct CDummyObjectMap {                   // CPreAllocVectorMap<unsigned long, C3DDummyObject>
-    bool               Compare;            // +0  (CKeyPairCompareLess)
-    SDummyObjectEntry* Elements;           // +4
-    unsigned long      Size;               // +8
-    bool               Dirty;              // +0xC
-    SDummyObjectEntry* LowerBound(const unsigned long& key) const;   // 0x00A31790
-    SDummyObjectEntry* End() const { return Elements + Size; }
-    SDummyObjectEntry* Find(const unsigned long& key) const
-    {
-        SDummyObjectEntry* it = LowerBound(key);
-        if (it == End() || key < it->first)
-            it = End();
-        return it;
-    }
-};
-
-class C3DMeshStats { public:
-    virtual void v00();
-    unsigned char   _pad_0x04[0x48 - 0x04];
-    CDummyObjectMap DummyObjects;          // +0x48
-    bool HasDummyObject(unsigned long key) const;   // ?HasDummyObject@C3DMeshStats@@QBE_NK@Z
-};
-
-bool C3DMeshStats::HasDummyObject(unsigned long key) const
-{
-    if (DummyObjects.Find(key) != DummyObjects.End())
-        return true;
-    return false;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00509a20/respell/00a2ea60 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?HasDummyObject@C3DMeshStats@@QBE_NK@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_C3DMESHSTATS_GENERATORS
+#define FABLE_RETAIL_C3DMESHSTATS_INITIALISEFROMFILEDATA
+#define FABLE_RETAIL_C3DMESHOBJECT_DUMMY_PAIR_PASS24
+#define FABLE_RETAIL_C3DMESHSTATS_DUMMYOBJECTS
+#include "engine/C3DMeshStats.h"
+bool C3DMeshStats::HasDummyObject(unsigned long key) const {
+    typedef std::pair<unsigned long,C3DDummyObject> Entry;
+    const Entry* it=DummyObjects.Find(key);
+    if(it!=DummyObjects.end())return true; return false;
 }

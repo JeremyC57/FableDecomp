@@ -29819,10 +29819,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00df9b50'
-        Module = 'CVtable_012deaac'
+        Module = 'CActiveEntityScript<class_NScript::CQ_TraderConflictEvilScript>'
         Source = '00/df/CThingSwitch_vectordeletingdestructor_00df9b50.cpp'
         TestSource = '00/df/CThingSwitch_vectordeletingdestructor_00df9b50_test.cpp'
         PassPattern = 'AUTO_TINY_00df9b50_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
     }
     [pscustomobject]@{
         Address = '00dfa080'
@@ -92043,10 +92044,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00580a0b'
-        Module = '_global'
+        Module = 'std'
         Source = '00/58/DestroyrangestdallocatorNCreatureHitNotification_CFlash_00580a0b.cpp'
         TestSource = '00/58/DestroyrangestdallocatorNCreatureHitNotification_CFlash_00580a0b_test.cpp'
         PassPattern = 'PASS_00580a0b'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '005f939f'
@@ -127937,7 +127939,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd1fb1'
-        Module = 'CSmallVector12'
+        Module = 'std::vector<class_CScriptThing,_class_std::allocator<class_CScriptThing>>'
         Source = '00/cd/CSmallVector12_operator_00cd1fb1.cpp'
         TestSource = '00/cd/CSmallVector12_operator_00cd1fb1_test.cpp'
         PassPattern = '00cd1fb1_TEST PASS'
@@ -171847,10 +171849,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a82620'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a8/global_FillCElement40051772000a82620_00a82620.cpp'
         TestSource = '00/a8/global_FillCElement40051772000a82620_00a82620_test.cpp'
         PassPattern = '00a82620_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00bcd8f0'
@@ -172975,10 +172978,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a74e50'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a7/global_CopyCElement120051532000a74e50_00a74e50.cpp'
         TestSource = '00/a7/global_CopyCElement120051532000a74e50_00a74e50_test.cpp'
         PassPattern = '00a74e50_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00bcd950'
@@ -338529,10 +338533,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057f9bf'
-        Module = 'CDefPointer<const CUnprovenDef_0057f9bf>'
+        Module = 'CDefPointer<class_CTattooDef_const>'
         Source = '00/57/CDefPointerconstCUnprovenDef0057f9bf_scalardeletingdestructor_0057f9bf.cpp'
         TestSource = '00/57/CDefPointerconstCUnprovenDef0057f9bf_scalardeletingdestructor_0057f9bf_test.cpp'
         PassPattern = '0057f9bf_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '0059269b'
@@ -346755,7 +346760,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f27680'
-        Module = 'CPersistContext_TransferableVector'
+        Module = 'CPersistContext_TransferableVectorOfSubComponents<class_CHeroSoulsCreatureDef>'
         Source = '00/f2/CPersistContextTransferableVector_Size_00f27680.cpp'
         TestSource = '00/f2/CPersistContextTransferableVector_Size_00f27680_test.cpp'
         PassPattern = '00f27680_TEST PASS'

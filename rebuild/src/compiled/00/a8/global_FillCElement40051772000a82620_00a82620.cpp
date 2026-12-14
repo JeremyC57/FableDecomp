@@ -7,13 +7,18 @@
 // `fill(first, last, value)` (`__fastcall`: first in ecx, last in edx, the value reference on
 // the stack) for 4-byte elements with an out-of-line copy-assignment @ 0x00517720.
 // One of 12 bodies of this shape.
-struct CElement4_00517720 {
-    unsigned char _body[0x4];
-    CElement4_00517720& operator=(const CElement4_00517720& other);   // 0x00517720
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00a7a8d0/respell/00a82620 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$fill@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V12@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABV10@@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_STLP_LIST_ASSIGN_POPBACK_DECL
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DLineF.h"
 
-void __fastcall Fill_CElement4_00517720_00a82620(CElement4_00517720* first, CElement4_00517720* last, const CElement4_00517720& value)
-{
-    for (; first != last; ++first)
-        *first = value;
-}
+typedef std::list<C2DLineF> Lines;
+template void FABLE_FASTCALL std::fill(Lines*, Lines*, const Lines&);

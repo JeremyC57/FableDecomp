@@ -9,19 +9,17 @@
 // is computed once, each element is assigned (`*result = *first`) and the advanced result is
 // returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the stack).
 // The manifest label (`_Copy_impl<...>`) is propagated from Dinkumware. One of 9 bodies.
-struct CElement12_00515320 {
-    unsigned char _body[0xc];
-    CElement12_00515320& operator=(const CElement12_00515320& other);   // 0x00515320
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a74e50 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$__copy@PAV?$CArray@VC2DLineF@@@@PAV1@H@std@@YIPAV?$CArray@VC2DLineF@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "engine/C2DLineF.h"
+#include "engine/CArray.h"
 
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-CElement12_00515320* __fastcall Copy_CElement12_00515320_00a74e50(CElement12_00515320* first, CElement12_00515320* last, CElement12_00515320* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
+typedef CArray<C2DLineF> Lines;
+template Lines* __fastcall std::__copy(Lines*, Lines*, Lines*, const std::random_access_iterator_tag&, int*);

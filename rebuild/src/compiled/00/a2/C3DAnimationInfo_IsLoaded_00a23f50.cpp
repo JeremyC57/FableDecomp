@@ -10,32 +10,29 @@
 //
 // Lane feedback: one `&&`/`||` expression reproduces the shared true/false exits; separate early returns
 // differ. RELOCATION_MATCH.
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   Call-surface view of C3DAnimationInfo::CAnimationData (counted pointee at this->Data_Object).
+//   Loaded when the data block exists and either the decoded animation is present or its
+//   async load task has finished. One expression => retail's shared `mov al,1` / `xor al,al`
+//   exits; early returns duplicate the exits (34 bytes).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/0070e2a0/respell/00a23f50 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?IsLoaded@C3DAnimationInfo@@QBE_NXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_C3DANIMATIONINFO_ISLOADED
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
 #include "engine/C3DAnimationInfo.h"
-
-class CBankFileAsyncData { public:
-public:
-    bool IsFinished() const;   // 0x009D54E0
-};
-
-// Call-surface view of C3DAnimationInfo::CAnimationData (counted pointee at this->Data_Object).
-struct CAnimationDataCalls {
-    unsigned char        _pad_0x00[0x28];
-    void*                Animation;         // +0x28 decoded animation (name inferred)
-    unsigned char        _pad_0x2C[4];
-    CBankFileAsyncData* LoadTask;          // +0x30 pending load (name inferred)
-};
-
-struct C3DAnimationInfo_Methods : C3DAnimationInfo {
-    bool IsLoaded();
-};
-
-bool C3DAnimationInfo_Methods::IsLoaded()
-{
-    // Loaded when the data block exists and either the decoded animation is present or its
-    // async load task has finished. One expression => retail's shared `mov al,1` / `xor al,al`
-    // exits; early returns duplicate the exits (34 bytes).
-    CAnimationDataCalls* data = reinterpret_cast<CAnimationDataCalls*>(this->Data_Object);
-    if (data && (data->Animation || (data->LoadTask && data->LoadTask->IsFinished())))
-        return true;
+#include "engine/CBankFileAsyncData.h"
+bool C3DAnimationInfo::IsLoaded() const {
+    if (!Data.IsNull() && (!Data->SharedAnimation.IsNull() || (!Data->FileData.IsNull() && Data->FileData->IsFinished()))) return true;
     return false;
 }

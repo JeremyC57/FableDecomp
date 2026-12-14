@@ -4317,7 +4317,7 @@ va	section	kind	evidence
 0x0139A704	.data	bound	?g_skyZBufferStart_0139a704@@3MA (witness 00b662f0)
 0x0139A70C	.data	bound	_SKY_ONE_ON_STEPS_H (witness 00b61dd0)
 0x0139A710	.data	bound	_CLOUD_V_ANGLE_FACTOR (witness 00b61dd0)
-0x0139A728	.data	bound	?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A (witness 00be0420)
+0x0139A728	.data	bound	?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A (witness 00b6dc40)
 0x0139A838	.data	bound	_mip (witness 00b70230)
 0x0139AAFC	.data	bound	?QuadIndices@?1??ApplyDisplacement@CEngineScreenEffectDisplacementRenderer@@AAEXXZ@4PAGA (witness 00b87870)
 0x0139AB08	.data	bound	?UseStencil@?1??ApplyDisplacement@CEngineScreenEffectDisplacementRenderer@@AAEXXZ@4_NA (witness 00b87870)

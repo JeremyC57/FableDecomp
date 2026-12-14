@@ -1426,6 +1426,7 @@ address	set	witnessed_by_other_row	symbol
 00514210	fablewin	n	??4?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
 005143e0	fablewin	y	?size@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBEIXZ
 00514e20	fablewin	y	??0?$CArray@E@@QAE@I@Z
+00515320	fablewin	y	??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z
 005155f0	fablewin	n	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ
 00515620	fablewin	n	??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
 00515720	fablewin	n	??0?$vector@VCPlayerPositionInfo@CWorldMap@@V?$allocator@VCPlayerPositionInfo@CWorldMap@@@std@@@std@@QAE@I@Z
@@ -1433,6 +1434,7 @@ address	set	witnessed_by_other_row	symbol
 00515930	fablewin	n	??0?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@I@Z
 00516e80	fablewin	n	??0?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE@XZ
 00517620	fablewin	n	??_GCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAEPAXI@Z
+00517720	fablewin	y	??4?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z
 005177e0	fablewin	n	??0CMemoryFile@@QAE@XZ
 00517810	fablewin	n	??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
 005178a0	fablewin	y	?push_back@?$vector@KV?$allocator@K@std@@@std@@QAEXABK@Z
@@ -1627,6 +1629,7 @@ address	set	witnessed_by_other_row	symbol
 0057f6dd	fablewin	y	?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ
 0057f6e9	fablewin	y	?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 0057f93e	fablewin	n	?TransferIn@?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+0057f9bf	fablewin	y	??_G?$CDefPointer@$$CBVCTattooDef@@@@QAEPAXI@Z
 0057fcdd	fablewin	y	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@I@Z
 00581353	fablewin	y	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ
 005814a8	fablewin	n	?GetInterfaceType@CTCHeroStats@@UBE?AW4ETCInterfaceType@@XZ
@@ -4471,6 +4474,9 @@ address	set	witnessed_by_other_row	symbol
 00a39a00	fablewin	y	?DeallocateUnusedMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ
 00a39ae0	fablewin	y	?resize@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXI@Z
 00a39dd0	fablewin	n	?SetLength@CWADFile@@UAEXJ@Z
+00a3a2c0	fablewin	n	?GetDefault@CWADBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+00a3a2d0	fablewin	n	?CreateCRC@CWADBankStateBlock@@UAEKXZ
+00a3a2e0	fablewin	n	?Set@CWADBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
 00a3a2f0	fablewin	y	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z
 00a3a380	fablewin	n	??0?$CCountedPointer@VCWADBankStateBlock@@@@QAE@PAVCWADBankStateBlock@@@Z
 00a3bde0	fablewin	n	??1CMovieSubtitles@@QAE@XZ
@@ -4520,6 +4526,7 @@ address	set	witnessed_by_other_row	symbol
 00a73c80	fablewin	n	?Update@?$CVectorMap@JVC3DMeshVolume@@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@@QAEXXZ
 00a73ca0	fablewin	n	?Update@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEXXZ
 00a74940	fablewin	y	?reserve@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXI@Z
+00a75a80	fablewin	n	?GetRegion@CNavNavigableLeafNode@@UBEPBVCNavRegion@@XZ
 00a7b930	fablewin	y	?HasNeighbours@CNavQuadTreeNode@@UBE_NXZ
 00a7b940	fablewin	y	?GetRegionID@CNavQuadTreeNode@@UBEJXZ
 00a7b950	fablewin	y	?GetNodeType@CNavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
@@ -5075,6 +5082,7 @@ address	set	witnessed_by_other_row	symbol
 00cbd4d0	fablewin	y	?Init@CScriptBase@@MAEXXZ
 00cbd4e0	fablewin	y	?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z
 00cbd5b0	fablewin	n	?Sort@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ
+00cd1fb1	fablewin	y	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
 00cd22a4	fablewin	n	??_GCCharString@@QAEPAXI@Z
 00cd23b9	fablewin	y	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
 00cd2994	fablewin	y	??$GetDef@VCScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCScriptDef@@@@@Z

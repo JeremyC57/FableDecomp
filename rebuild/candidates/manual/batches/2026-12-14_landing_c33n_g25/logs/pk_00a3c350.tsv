@@ -1,0 +1,5 @@
+# leaf ?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QBEPAVCSharedData@C3DAnimationBlendState@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAEXXZ
+EQ	EQ	00a3c840	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAEXPBVC3DSkeletalMorph@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAEAAV0@ABV0@@Z
