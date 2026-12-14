@@ -16,68 +16,26 @@
 // test and the def is kept in ecx for the virtual call. The manifest
 // label names one instantiation; the def type is opaque. One of 14 bodies of this shape.
 // Name fix (agentNF6 2026-11-10): CDefinitionManager::GetPDefFromInstantiationName 0x009ADA40 is ?GetPDefFromInstantiationName@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@@Z (Ego_r.pdb / FableWin.pdb; const, returns the class template CDefPointer<const CDefClassBase>). The row's own GetDef<T> identity (one of the 42 PDB GetDef-by-name instantiations) is still unresolved.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/00651273/respell/0043ff30 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_LIST
 #include "fable_string.h"
-
-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-};
-
-struct CDefBase : CDefVirtual, CRefCounted {
-    void Release()                         // inlined into CDefPointer::operator=
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-    void ReleaseTemporary()                // inlined into ~CDefPointer
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-
-class CDefClassBase;
-template <class T> class CDefPointer { public:   // CDefPointer<T> (Ego_r.pdb / FableWin.pdb class template)
-    CDefBase* m_p;
-    CDefPointer() { }
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->ReleaseTemporary();
-    }
-    CDefPointer& operator=(const CDefPointer& other)   // inlined by the speed TU
-    {
-        if (m_p != other.m_p) {
-            if (m_p) {
-                m_p->Release();
-                m_p = 0;
-            }
-            m_p = other.m_p;
-            if (m_p)
-                ++m_p->m_count;
-        }
-        return *this;
-    }
-};
-
-class CDefinitionManager { public:
-    CDefPointer<const CDefClassBase> GetPDefFromInstantiationName(const CCharString& name) const;   // 0x009ADA40 (hidden result pointer)
-    bool GetDef_0043ff30(const CCharString& name, CDefPointer<const CDefClassBase>& out);
-};
-
-bool CDefinitionManager::GetDef_0043ff30(const CCharString& name, CDefPointer<const CDefClassBase>& out)
-{
-    CDefPointer<const CDefClassBase> def = GetPDefFromInstantiationName(name);
-    if (def.m_p) {
-        out = def;
-        return true;
-    }
-    return false;
-}
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CDefPointer.h"
+#include "engine/CPlayerGuiDef.h"
+template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;

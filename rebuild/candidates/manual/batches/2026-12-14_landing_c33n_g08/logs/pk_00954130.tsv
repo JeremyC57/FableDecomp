@@ -1,0 +1,3 @@
+# leaf ?HasEnemyBeenKnockedDown@CAIStateGroup_MazeBase@@IAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ

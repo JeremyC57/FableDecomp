@@ -1,5 +1,4 @@
 // std::sort_heap(SThingPointerPair* first, SThingPointerPair* last, CKeyPairCompareLess comp) -- SGI sort_heap over a (long, CIntelligentPointer<CThing>) vector map: pop the root to the back until one element remains
-// Leaf: sort_heap
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A38C0, length 140 bytes (+ int3 padding), `ret 4`.
 // Identity: the catalog label `_Sort_heap<pair<unsigned long,C3DHelperPoint>*,...>` is propagated over the
 // byte-identical skeleton. The callee 0x006A34A0 is the SGI `__pop_heap` of a 12-byte pair (`ret 18h`: result,
@@ -12,53 +11,27 @@
 // __pop_heap_aux inline; the value copy is built in the argument area by the pair's implicit copy constructor:
 // the key dword, then CIntelligentPointer's user copy constructor (base ctor, derived vtable store,
 // `SetPItem(other.GetPItem())`). Pointer model as in the landed CThingSoundEmitter sources.
-class CThing;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/006a38c0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$sort_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#include "rebuild_abi.h"
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
 
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-public:
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-
-struct SThingPointerPair {                  // std::pair<long, CIntelligentPointer<CThing>> (12 bytes)
-    long                     first;         // +0x00
-    CIntelligentPointer<CThing> second;        // +0x04
-};
-struct CKeyPairCompareLess {                // empty, passed by value
-    bool operator()(const SThingPointerPair& a, const SThingPointerPair& b) const { return a.first < b.first; }
-};
-
-void __fastcall __pop_heap(SThingPointerPair* first, SThingPointerPair* last, SThingPointerPair* result,
-                           SThingPointerPair value, CKeyPairCompareLess comp, int*);   // 0x006A34A0
-
-inline void __pop_heap_aux(SThingPointerPair* first, SThingPointerPair* last, SThingPointerPair*,
-                           CKeyPairCompareLess comp)
-{
-    __pop_heap(first, last - 1, last - 1, SThingPointerPair(*(last - 1)), comp, (int*)0);
-}
-
-inline void pop_heap(SThingPointerPair* first, SThingPointerPair* last, CKeyPairCompareLess comp)
-{
-    __pop_heap_aux(first, last, (SThingPointerPair*)0, comp);
-}
-
-void __fastcall sort_heap(SThingPointerPair* first, SThingPointerPair* last, CKeyPairCompareLess comp)
-{
-    while (last - first > 1)
-        pop_heap(first, last--, comp);
-}
+typedef CIntelligentPointer<CThing> Handle;
+typedef std::pair<long, Handle> Entry;
+typedef CKeyPairCompareLess<long, Handle> Compare;
+template void __fastcall std::sort_heap(Entry*, Entry*, Compare);

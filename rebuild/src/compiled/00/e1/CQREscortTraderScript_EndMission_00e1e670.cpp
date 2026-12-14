@@ -1,5 +1,4 @@
-// CQR_EscortTraderScript::EndMission() -- close the Greatwood/Orchard Farm route, remove the quest card, then either reward the hero (renown, quest completed) or fail the quest
-// Leaf: ?EndMission@CQR_EscortTraderScript@@
+// NScript::CQR_EscortTraderScript::EndMission() -- close the Greatwood/Orchard Farm route, remove the quest card, then either reward the hero (renown, quest completed) or fail the quest
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E1E670, length 293 bytes, plain `ret`.
 // Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CWideString(const wchar_t*)
 // 0x0099B6B0 / ~CWideString 0x0099B510, CScriptBase::IsActiveThreadTerminating 0x00CB7940 (twice, one per arm);
@@ -9,48 +8,47 @@
 // +0x480, 0x00892F80), SetQuestAsFailed(const CCharString&, bool, const CWideString&, bool) (slot 289, +0x484,
 // 0x00892FD0). Literals 0x012C5664 "OrchardFarm", 0x012C5650 "GreatwoodEntrance", L"" 0x0122D70C.
 // Data: the script def @ 0x0143E90C, EscortTraderRenown at retail +0x9bc (Ego_r.pdb 0xa5c - 4 - 4 per container).
-// Layout: Ego_r.pdb CQR_EscortTraderScript - 0x14: MissionSucceeded +0x48, MissionFailed +0x49.
+// Layout: Ego_r.pdb NScript::CQR_EscortTraderScript - 0x14: MissionSucceeded +0x48, MissionFailed +0x49.
 // Shape: every string is an implicit conversion temporary (built before the interface load, right to left);
 // each arm repeats its own IsActiveThreadTerminating early return, sharing one exit block.
-typedef unsigned short wchar_t;                     // VC7.1 default: wchar_t is not a native type
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+//   CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00e1e670 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?EndMission@CQR_EscortTraderScript@NScript@@QAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
-#include "fable_string.h"                              // CWideString / CCharString (agentNF60: were local stand-ins; 0x0099B6B0 / 0x0099B510, 0x0099EBF0 / 0x0099EAE0)
-
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/NScript_CQR_EscortTraderScript.h"
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
+#include "engine/fable_script_def_global.h"
 
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-
-struct CQR_EscortTraderScript : CScriptBase {
-    CGameScriptInterface* m_pInterface;              // +0x40
-    void*                 m_pOwner;                  // +0x44
-    bool                  MissionSucceeded;          // +0x48
-    bool                  MissionFailed;             // +0x49
-    void EndMission();
-};
-
-void CQR_EscortTraderScript::EndMission()
+void NScript::CQR_EscortTraderScript::EndMission()
 {
-    m_pInterface->MiniMapAllowRouteBetweenRegions("GreatwoodEntrance", "OrchardFarm", true);
-    m_pInterface->RemoveQuestCardFromHero(m_pInterface->GetActiveQuestName());
+    Game->MiniMapAllowRouteBetweenRegions("GreatwoodEntrance", "OrchardFarm", true);
+    Game->RemoveQuestCardFromHero(Game->GetActiveQuestName());
     if (!MissionFailed) {
         if (IsActiveThreadTerminating())
             return;
-        m_pInterface->GiveHeroRenownPoints(pGlobalScriptDef->EscortTraderRenown);
+        Game->GiveHeroRenownPoints(pGlobalScriptDef->EscortTraderRenown);
         MissionSucceeded = true;
-        m_pInterface->SetQuestAsCompleted(m_pInterface->GetActiveQuestName(), false, false, false);
+        Game->SetQuestAsCompleted(Game->GetActiveQuestName(), false, false, false);
     } else {
         if (IsActiveThreadTerminating())
             return;
-        m_pInterface->SetQuestAsFailed(m_pInterface->GetActiveQuestName(), false, L"", false);
+        Game->SetQuestAsFailed(Game->GetActiveQuestName(), false, L"", false);
     }
 }

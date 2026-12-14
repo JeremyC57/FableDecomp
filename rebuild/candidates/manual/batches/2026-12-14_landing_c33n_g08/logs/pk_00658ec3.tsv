@@ -1,0 +1,17 @@
+# leaf ?BuildingContainsCorrectVillagers@CTCVillage@@AAE_NPAVCThingBuilding@@@Z  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ	EQ	0041c7c0	b	pickany	22	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@VCThingAICreature@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+EQ	EQ	0065d624	a,b	pickany	21	21	y	y	??$IS_THING_ALIVE@PAVCThingBuilding@@@@YI_NABQAVCThingBuilding@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@H@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ
+EQ	EQ	004ab8f0	a,b	pickany	36	36	y	y	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z

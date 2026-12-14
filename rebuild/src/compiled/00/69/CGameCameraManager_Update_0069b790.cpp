@@ -9,56 +9,76 @@
 //   CCountedPointer<NCameraModes::CBase> data pointer) now points at the shared engine/NCameraModes_CBase.h class, whose NF157 opt-in
 //   FABLE_RETAIL_NCAMERAMODES_CBASE_FRAMEUPDATE declares Ego_r.pdb 0x008459B0 / FableWin.pdb 0x02883CC0 ?FrameUpdate@CBase@NCameraModes@@QAEXXZ
 //   (0x0084DC10; was ?FrameUpdate@CCameraBase@@QAEXXZ). In place: the row's local CGameCameraManager model keeps its other members.
-#define CGameCameraManager CGameCameraManagerDonor
-#include "engine/CGameCameraManager.h"
-#undef CGameCameraManager
-#define CThing CThingDonor
-#include "engine/_quarantine/CThing.h"
-#undef CThing
-class CThing { public:unsigned char NativeState[0x91];unsigned char LifetimeFlags;};
-class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-struct CObservedThingPointer {void* VTable;void* PointerInfo;}; //00A01B50
-#include "engine/C3DVector.h"
-class CRightHandedSet { public:C3DVector Up,Forward;};
-class CCamera { public:C3DVector WorldPosition;CRightHandedSet RHSet;bool HeightLocked,ViewVecZLocked;unsigned int FOVFlags;float HorizontalFOV,VerticalFOV,Zoom;};
-struct CCameraTools {unsigned char NativeTools[0x20];void FrameUpdate();}; //00877D20
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   0069B6F0
+//   00699670
+//   00697760
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0069b790 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?Update@CGameCameraManager@@UAEXXZ
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_UPDATETRANSITIONS
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_SCRIPTEDCONTROL
 #define FABLE_RETAIL_NCAMERAMODES_CBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CAMERA_UPDATE_PASS33
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CAIGAMECAMERABASE
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_CONST_ACCESSORS
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_EARTHQUAKE_PASS26
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_SCAN_THINGS_PASS30
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_ROLLING_AVERAGE
+#define FABLE_RETAIL_CAMERA_TOOLS_FRAME_PASS33
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_ORIGINAL_FOUR_COORD_CTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
+#include "engine/CWorld.h"
+#include "engine/CGameCameraManager.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CThingFilter_None.h"
+#include "engine/CThingGameObject.h"
 #include "engine/NCameraModes_CBase.h"
-class CGameCameraManager { public:
- void* VTable;CCamera Camera,OldCamera;void* World;CCameraTools CamTools;
- NCameraModes::CBase* CurrentMode;void* CurrentInfo;void* PendingMode;void* PendingInfo;
- bool NewAutoMode,ObservedThingInMelee,ObservedThingInBuilding;unsigned char Align;
- void* AvailableCamPoints[1];bool SingleCut;unsigned char ControlsAndScripts[0x4f];CObservedThingPointer PObservedThing;
- private:
- void UpdatePrepareFlags();
- public:
- //0069B6F0
- private: void UpdateTransitions(); public: //0069A2A0 ?UpdateTransitions@CGameCameraManager@@AAEXXZ (Ego_r 0x006C1560 / FableWin 0x021FE250; NFB12 run cam: was the stand-in UpdateMode)
-private:
- void UpdateCleanupFlags(); //00697C60 ?UpdateCleanupFlags@CGameCameraManager@@AAEXXZ (Ego_r / FableWin, private; NF93 q11378)
-public:
- private:
- void UpdateHeightLimits();
- public:
- //00699670
- private:
- void UpdateCreatureControlAngleXY();
- public:
- //00697760
-private:
- void UpdateRightStickLookAround(); //00697CC0
-public:
- private: void UpdateEarthquake(); public: //00698540; NF296: PDB name, was UpdateEarthQuakes
- void CameraValidationCheck(); //0069AB80
- void Update();
-};
-void CGameCameraManager::Update(){
- if(((CThing*)((CBaseIntelligentPointer*)&PObservedThing)->GetPItem())&&!(((CThing*)((CBaseIntelligentPointer*)&PObservedThing)->GetPItem())->LifetimeFlags&1)) {
-  UpdatePrepareFlags();UpdateTransitions();UpdateCleanupFlags();OldCamera=Camera;
-  UpdateHeightLimits();CamTools.FrameUpdate();CurrentMode->FrameUpdate();
-  UpdateCreatureControlAngleXY();UpdateRightStickLookAround();UpdateEarthquake();CameraValidationCheck();
-  if(SingleCut){OldCamera=Camera;SingleCut=false;}
- }else OldCamera=Camera;
+
+void CGameCameraManager::Update()
+{
+    if (PObservedThing.Get() && !PObservedThing.Get()->IsDead()) {
+        UpdatePrepareFlags();
+        UpdateTransitions();
+        UpdateCleanupFlags();
+        OldCamera = Camera;
+        UpdateHeightLimits();
+        CamTools.FrameUpdate();
+        CurrentMode->FrameUpdate();
+        UpdateCreatureControlAngleXY();
+        UpdateRightStickLookAround();
+        UpdateEarthquake();
+        CameraValidationCheck();
+        if (SingleCut) {
+            OldCamera = Camera;
+            SingleCut = false;
+        }
+    } else {
+        OldCamera = Camera;
+    }
 }

@@ -1,5 +1,4 @@
 // CPhysicsMesh::GetHelperPointPositionStatic(const CCharString& name, long index) const -- the static (mesh-space) position of the index-th helper point registered under the name
-// Leaf: ?GetHelperPointPositionStatic@CPhysicsMesh@@QBE?AVC3DVector@@ABVCCharString@@J@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6C9C0, 49 bytes (+15 int3), thiscall `ret 0Ch` (hidden C3DVector
 //   result, name, index). Ego_r.pdb `?GetHelperPointPositionStatic@CPhysicsMesh@@QBE?AVC3DVector@@ABVCCharString@@J@Z`.
@@ -14,56 +13,58 @@
 //   the C3DVector copied into the hidden result word by word through its memberwise user copy constructor (stores
 //   through eax, the source re-based in ecx after the first load); the implicit copy keeps the result pointer apart
 //   (`push esi ; mov ecx,eax`, 51 v 49). C3DVector is 1-aligned in retail (pack(1)).
-class CCharString {
-public:
-    void* PData;                                        // +0x00
-};
-
-#pragma pack(push, 1)
-#include "engine/C3DVector.h"
-#pragma pack(pop)
-
-class C3DHelperPoint {                                  // 16 bytes
-public:
-    C3DVector Position;                                 // +0x00
-    long      BoneIndex;                                // +0x0C
-};
-
-namespace std {
-template <class _T1, class _T2> class pair {
-public:
-    _T1 first;
-    _T2 second;
-};
-}
-
-template <class V> class CCompareString {
-public:
-    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const;
-};
-
-template <class K, class V, class C> class CVectorMap {   // retail 16 bytes: STLport vector + Compare + Dirty
-public:
-    typedef std::pair<K, V> value_type;
-    typedef const value_type* const_iterator;
-    value_type* _M_start;                               // +0x00
-    value_type* _M_finish;                              // +0x04
-    value_type* _M_end_of_storage;                      // +0x08
-    C           Compare;                                // +0x0C
-    bool        Dirty;                                  // +0x0D
-    const_iterator LowerBound(const K& key) const;      // 0x00A6F290
-};
-
-typedef CVectorMap<CCharString, C3DHelperPoint, CCompareString<C3DHelperPoint> > THelperPointMap;
-
-class CPhysicsMesh {
-public:
-    unsigned char   _pad00[0x10];
-    THelperPointMap HelperPoints;                       // +0x10
-    C3DVector GetHelperPointPositionStatic(const CCharString& name, long index) const;
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a6c9c0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?GetHelperPointPositionStatic@CPhysicsMesh@@QBE?AVC3DVector@@ABVCCharString@@J@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_PHYSICS_HELPER_POSITION_PASS33
+#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_COUNT_FIRST
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
+#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
+#define FABLE_RETAIL_CCONTAINMENTVOLUME
+#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATION
+#define FABLE_RETAIL_PHYSICS_MESH_FILE_MAPS_PASS29
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CVECTORMAP_SORT_INLINE
+#define FABLE_RETAIL_ASSERT_DEAD_ARM
+#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATIONLINELEVELS
+#define FABLE_RETAIL_CPHYSICSMESH_INTERSECTION_PASS23
+#define FABLE_RETAIL_PHYSICS_MESH_READER_PASS30
+#define FABLE_RETAIL_C3DPRIMITIVE_CORNER_ACCESSORS
+#define FABLE_RETAIL_PHYSICS_MESH_BASELINE_PASS30
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CPLANE_NORMAL_CTOR_PASS23
+#define FABLE_RETAIL_C2DLINEF_FROM3D
+#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_STLP_LONG_OVERFLOW_PASS30
+#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26
+#define FABLE_RETAIL_C2DVECTOR_FROM3D
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#ifdef _MSC_VER
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#endif
+#include "fable_assert.h"
+#include "engine/C2DLineF.h"
+#include "engine/CPlane.h"
+#include "engine/CPhysicsMesh.h"
+#include "engine/GFAngles.h"
+#include "engine/fable_script_text.h"
 
 C3DVector CPhysicsMesh::GetHelperPointPositionStatic(const CCharString& name, long index) const
 {
-    return HelperPoints.LowerBound(name)[index].second.Position;
+    return HelperPoints.LowerBound(name)[index].second.GetPosition();
 }

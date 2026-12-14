@@ -1,55 +1,39 @@
 // NCreatureMode::CModeJackOfBladesFloat::OnDeactivate() -- kill the two live emitters behind the intelligent pointers at +0x74 / +0x7c (CThing::Kill(true) unless already dead)
-// Leaf: OnDeactivate
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D7730, 99 bytes (`ret`).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three calls per pointer), CThing::Kill(bool) @ 0x004C9B80.
 // Layout: Ego_r.pdb CModeJackOfBladesFloat: Filter +0x68, PEmitter +0x74, PEmitter2 +0x7c; the CThing dead bit is +0x91
 // bit 0 (as the landed CModeScreamerSuperAttack::OnDeactivate 0x008D79A0).
 // Shape: two copies of `if (p.GetPItem() && !p.GetPItem()->m_dead) p.GetPItem()->Kill(true);` (`this` kept in edi, the
 // member address in esi).
-namespace NCreatureMode {
-struct CModeBase;
-struct CThing {
-    unsigned char _pad00[0x10];
-    unsigned char m_type;                          // +0x10 (1 = the player creature)
-    unsigned char _pad11[0x5b];
-    unsigned char m_animSuspended : 1;             // +0x6c bit 0
-    unsigned char m_6c_1 : 7;
-    unsigned char _pad6d[0x24];
-    unsigned char m_dead : 1;                      // +0x91 bit 0
-    unsigned char m_91_1 : 7;
-    void SetSuspendAnimation(bool suspend, CModeBase* mode);   // 0x00833A10
-    void Kill(bool flag);                          // 0x004C9B80
-};
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;
-    CThing* GetPItem() const;                      // 0x00A01B50
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/008d7730 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?OnDeactivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_MODE_JACK_OF_BLADES_FLOAT_PASS33
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#include "engine/CThing.h"
+#include "engine/ThingAlive.h"
+#include "engine/NCreatureMode_CModeJackOfBladesFloat.h"
 
-struct CModeBase {                                 // CTCCreatureModeManager::CModeBase, vtable 0x012673CC
-    virtual ~CModeBase();
-    CThing*       m_pThing;                        // +0x04
-    unsigned char _pad08[0x10];
-    bool          Active;                          // +0x18
-};
-
-struct CModeStandBase : CModeBase {
-    unsigned char _pad1c[0x4c];                    // +0x1c .. +0x68
-    void OnDeactivate();                           // 0x00861D00
-};
-
-struct CModeJackOfBladesFloat : CModeStandBase {
-    unsigned char           _filter[0xc];          // +0x68 CAnimFilterOfGroup Filter
-    CBaseIntelligentPointer PEmitter;              // +0x74
-    CBaseIntelligentPointer PEmitter2;             // +0x7c
-    virtual void OnDeactivate();
-};
-
-void CModeJackOfBladesFloat::OnDeactivate()
+void NCreatureMode::CModeJackOfBladesFloat::OnDeactivate()
 {
-    if (PEmitter.GetPItem() && !PEmitter.GetPItem()->m_dead)
-        PEmitter.GetPItem()->Kill(true);
-    if (PEmitter2.GetPItem() && !PEmitter2.GetPItem()->m_dead)
-        PEmitter2.GetPItem()->Kill(true);
-}
+    if (IS_THING_ALIVE(PEmitter))
+        PEmitter->Kill(true);
+    if (IS_THING_ALIVE(PEmitter2))
+        PEmitter2->Kill(true);
 }

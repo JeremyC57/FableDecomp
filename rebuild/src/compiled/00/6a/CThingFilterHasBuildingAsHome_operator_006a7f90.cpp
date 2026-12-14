@@ -1,25 +1,27 @@
-// CThingFilter_HasBuildingAsHome::operator()  @ 006a7f90
-// return ((Subobject*)((char*)creature + 0x170))->GetId() == this->m_expected;
+// CThingFilter_HasBuildingAsWorkPlace::operator()  @ 006a7f90
+// return ((CBaseIntelligentPointer*)((char*)creature + 0x170))->GetId() == this->m_expected;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/006a7f90 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??RCThingFilter_HasBuildingAsWorkPlace@@QBE_NABVCThingAICreature@@@Z
+// Flags: /O2 /Oy /W3
+// FableWin distinguishes the two filters by the accessor they call.
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
+#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_BUILDING_GETTERS_PASS26
+#define FABLE_RETAIL_BUILDING_FILTERS_PASS33
+#include "engine/CThingAICreature.h"
+#include "engine/CThingFilter_HasBuildingAsWorkPlace.h"
 
-struct Subobject
+bool CThingFilter_HasBuildingAsWorkPlace::operator()(const CThingAICreature& creature) const
 {
-    int GetId(); // thiscall @ 0xa01b50, ecx=this, returns int
-};
-
-class CThingAICreature
-{ public:
-    char pad[0x174];
-};
-
-class CThingFilter_HasBuildingAsHome
-{ public:
-    int m_expected; // +0x00
-
-    bool operator()(CThingAICreature* creature);
-};
-
-bool CThingFilter_HasBuildingAsHome::operator()(CThingAICreature* creature)
-{
-    Subobject* s = (Subobject*)((char*)creature + 0x170);
-    return s->GetId() == m_expected;
+    return creature.GetWorkBuilding() == &WorkBuilding;
 }

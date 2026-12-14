@@ -1,5 +1,4 @@
 // CTCTargetingAI::AddThingToNotAttack(CThing* thing) -- append the thing to the "things not to attack" list unless it is already on it
-// Leaf: AddThingToNotAttack
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F61B0, length 78 bytes (caller 0x00747D3B).
 // Callees: CTCTargetingAI::IsThingValidTarget(const CThing&) const @ 0x007F6170 (landed: true unless the thing is on the list),
 // CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10, SetPItem @ 0x00A01B90,
@@ -13,41 +12,27 @@
 //   passes the reference (`IsThingValidTarget(thing)`, the same pushed address).
 // Shape: as CTCSolidToThing::AddThingNotSolidTo 0x00770FA0 -- an 8-byte stack CIntelligentPointer built by its inline
 // converting constructor, pushed by reference and destroyed through the base destructor.
-class CThing;
-class CBaseObject;
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                                   // +4
-    CBaseIntelligentPointer();                              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {      // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(CThing* thing) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)thing); }
-};
-
-struct CThingPointerList {                                  // retail std::list: one sentinel pointer
-    void* m_pHead;
-    void push_back(const CIntelligentPointer& value);       // 0x004BA4E0
-};
-
-class CTCTargetingAI { public:
-    unsigned char           _base[0x38];                    // CTCTargetingBase
-    CBaseIntelligentPointer PBestEnemyCreatureForAttack;    // +0x38
-    CBaseIntelligentPointer PScriptTargetOverride;          // +0x40
-    CThingPointerList       ThingsToNotAttack;              // +0x48
-    bool IsThingValidTarget(const CThing& thing) const;     // 0x007F6170
-    void AddThingToNotAttack(CThing& thing);
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/007f61b0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?AddThingToNotAttack@CTCTargetingAI@@QAEXAAVCThing@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
+#define FABLE_RETAIL_CTCTARGETINGAI_ATTACK
+#include "engine/CThing.h"
+#include "engine/CTargetingDef.h"
+#include "engine/CTCTargetingAI.h"
 
 void CTCTargetingAI::AddThingToNotAttack(CThing& thing)
 {
-    if (IsThingValidTarget(thing)) {
-
-        CIntelligentPointer pointer(&thing);
-        ThingsToNotAttack.push_back(pointer);
-    }
+    if (IsThingValidTarget(thing))
+        ThingsToNotAttack.push_back(&thing);
 }

@@ -1,0 +1,5 @@
+# leaf ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$scoped_ptr@VCWorld@@@boost@@QAE@PAVCWorld@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?swap@?$scoped_ptr@VCWorld@@@boost@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$checked_delete@VCWorld@@@boost@@YAXPAVCWorld@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCWorld@@@boost@@QAE@XZ

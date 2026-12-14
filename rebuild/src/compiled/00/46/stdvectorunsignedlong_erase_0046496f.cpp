@@ -1,5 +1,4 @@
 // std::vector<unsigned long>::erase(unsigned long* first, unsigned long* last) -- STLport range erase of a POD vector: memmove the tail [last, finish) down onto first, finish = first + tail, return first
-// Leaf: erase
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0046496F, length 52 bytes, `ret 8`.
 // Callees: memmove @ 0x00BFEAE6.
 // Label: the catalog "std_vector_push_copy_element" is wrong: the landed CQBanditCampScript::CheckAnyBanditsKilled
@@ -8,46 +7,17 @@
 // `(last == first) ? result : memmove(...) + n` form (inlined), the trivial _Destroy, `_M_finish = i`, `return first`.
 // Shape: frame pointer with `push dword ptr [ebp+N]` pass-through arguments = size TU with /Oy off:
 // #pragma optimize("y", off) + ("s", on).
-#include "fable_compiler.h"
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0046496f (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z
+// Flags: /O2 /Oy /W3
+// The size-optimized range erase uses a frame pointer and expands STLport's pointer-copy helper.
+#ifdef _MSC_VER
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+#endif
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27
+#include "stlport/fable_containers.h"
 
-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int n);   // 0x00BFEAE6
-
-namespace std {
-struct __true_type { };
-
-FABLE_FORCEINLINE void* __copy_trivial(const void* first, const void* last, void* result)
-{
-    return (last == first) ? result :
-        ((char*)memmove(result, first, ((const char*)last - (const char*)first))) + ((const char*)last - (const char*)first);
-}
-
-template <class T> FABLE_FORCEINLINE T* __copy_ptrs(const T* first, const T* last, T* result, const __true_type&)
-{
-    return (T*)__copy_trivial(first, last, result);
-}
-
-template <class T> FABLE_FORCEINLINE void _Destroy(T*, T*) { }
-
-template <class T> class vector {
-public:
-    typedef T* pointer;
-    typedef T* iterator;
-    typedef __true_type _TrivialAss;
-    pointer _M_start;
-    pointer _M_finish;
-    pointer _M_end_of_storage;
-    iterator erase(iterator first, iterator last);
-};
-
-template <class T> typename vector<T>::iterator vector<T>::erase(iterator first, iterator last)
-{
-    pointer i = __copy_ptrs(last, _M_finish, first, _TrivialAss());
-    _Destroy(i, _M_finish);
-    _M_finish = i;
-    return first;
-}
-
-template class vector<unsigned long>;
-}
+template unsigned long* std::vector<unsigned long>::erase(unsigned long*, unsigned long*);

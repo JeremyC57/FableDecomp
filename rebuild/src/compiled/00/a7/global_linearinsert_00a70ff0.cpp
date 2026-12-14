@@ -1,5 +1,4 @@
-// _global::__linear_insert(SNamedRecord* first, SNamedRecord* last, SNamedRecord value, SNameLess comp) -- SGI insertion-sort step over string-keyed 0x38-byte records: if `value` sorts before the first element, shift [first, last) up one slot and put it first, otherwise sink it from `last` with __unguarded_linear_insert
-// Leaf: __linear_insert
+// std::__linear_insert(SNamedRecord* first, SNamedRecord* last, SNamedRecord value, SNameLess comp) -- SGI insertion-sort step over string-keyed 0x38-byte records: if `value` sorts before the first element, shift [first, last) up one slot and put it first, otherwise sink it from `last` with __unguarded_linear_insert
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A70FF0, 140 bytes (`ret 3Ch`: the 0x38-byte value and the comparator on the stack;
 //   first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
 // Label correction: the manifest's "CEnvironmentSpellEffectInterface::SetRadialBlurParams" is propagated and wrong.
@@ -15,45 +14,22 @@
 //   const-ref temporary homed in the dead comparator slot, a null Distance*); the record's implicit assignment is the
 //   string operator= plus a block copy; on the other branch the comparator is pushed and STLport's explicit pair copy
 //   constructor rebuilds the record in the argument area.
-class CCharString { public:
-    void* m_pData;
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    bool operator<(const CCharString& other) const;     // 0x009E6530
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a70ff0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$__linear_insert@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0U10@V?$CCompareString@VC3DDummyObject@@@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
+#include "engine/C3DDummyObject.h"
 
-struct SRecordData {                              // 52 bytes, POD
-    long m_words[13];
-};
-
-struct SNamedRecord {                             // STLport std::pair<CCharString, SRecordData>, 0x38 bytes
-    CCharString first;                            // +0x00 key
-    SRecordData second;                           // +0x04
-    SNamedRecord(const SNamedRecord& o) : first(o.first), second(o.second) { }   // STLport's explicit pair copy constructor
-};
-
-struct SNameLess {
-    bool operator()(const SNamedRecord& a, const SNamedRecord& b) const { return a.first < b.first; }
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SNamedRecord* __fastcall __copy_backward(SNamedRecord* first, SNamedRecord* last, SNamedRecord* result,
-                                         const SRandomAccessIteratorTag& category, long* distance);   // 0x00A6E840
-void __fastcall __unguarded_linear_insert(SNamedRecord* last, SNamedRecord value, SNameLess comp);   // 0x00A6F070
-
-static inline SNamedRecord* copy_backward(SNamedRecord* first, SNamedRecord* last, SNamedRecord* result)
-{
-    return __copy_backward(first, last, result, SRandomAccessIteratorTag(), (long*)0);
-}
-
-void __fastcall __linear_insert(SNamedRecord* first, SNamedRecord* last, SNamedRecord value, SNameLess comp)
-{
-    if (comp(value, *first)) {
-        copy_backward(first, last, last + 1);
-        *first = value;
-    }
-    else
-        __unguarded_linear_insert(last, value, comp);
-}
+typedef std::pair<CCharString, C3DDummyObject> Entry;
+typedef CCompareString<C3DDummyObject> Compare;
+template void FABLE_FASTCALL std::__linear_insert<Entry*,Entry,Compare>(Entry*,Entry*,Entry,Compare);

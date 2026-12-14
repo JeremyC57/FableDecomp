@@ -1,5 +1,4 @@
 // std::__unguarded_linear_insert(pair<CCharString, CSymbolMap::CSymbolInfo>* last, pair<CCharString, CSymbolMap::CSymbolInfo> val, CCompareString<CSymbolMap::CSymbolInfo> comp) -- insertion-sort inner step of the symbol map: shift the entries whose name sorts after val's up one place and assign val into the gap
-// Leaf: ??$__unguarded_linear_insert@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E66F0, 173 bytes, `ret 14h` (/Gr algorithm TU: last in ecx; the 16-byte
 //   value and the empty comparator by value on the stack; the callee destroys the value).
 // Identity: callers __unguarded_insertion_sort_aux 0x009E6D10 (landed) and the __linear_insert at 0x009E7034 of the
@@ -11,57 +10,25 @@
 // Shape: STLport `next = last; --next; while (comp(val, *next)) { *last = *next; last = next; --next; } *last = val;`
 //   with the implicit pair / CSymbolInfo assignments inline (three string assignments, then the Val dword); the loop
 //   keeps a second pointer at next's Val (`lea edi,[esi+0Ch]`).
-class CCharString {
-public:
-    void* PStringData;                                  // +0x00
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    bool operator<(const CCharString& other) const;   // 0x009E6530
-};
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   The CVectorMap<CCharString, T> key order: names compared with the cheap CCharString::operator< (empty functor).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/009e66f0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
 
-class CSymbolMap {
-public:
-    class CSymbolInfo {                                 // Ego_r.pdb, 12 bytes
-    public:
-        CCharString GroupName;                          // +0x00
-        CCharString EntryName;                          // +0x04
-        long        Val;                                // +0x08
-    };
-};
-
-namespace std {
-template <class _T1, class _T2> struct pair {           // STLport 4.6 pair (a struct: mangled U)
-    _T1 first;                                          // +0x00
-    _T2 second;                                         // +0x04
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
-};
-}
-
-// The CVectorMap<CCharString, T> key order: names compared with the cheap CCharString::operator< (empty functor).
-template <class T> class CCompareString {
-public:
-    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const
-    {
-        return a.first.operator<(b.first);
-    }
-};
-typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> TSymbolEntry;
-
-namespace std {
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
-{
-    _RandomAccessIter __next = __last;
-    --__next;
-    while (__comp(__val, *__next)) {
-        *__last = *__next;
-        __last = __next;
-        --__next;
-    }
-    *__last = __val;
-}
-template void __fastcall __unguarded_linear_insert<TSymbolEntry*, TSymbolEntry, CCompareString<CSymbolMap::CSymbolInfo> >(
-    TSymbolEntry*, TSymbolEntry, CCompareString<CSymbolMap::CSymbolInfo>);
-}
+typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> Entry;
+typedef CCompareString<CSymbolMap::CSymbolInfo> Compare;
+template void FABLE_FASTCALL std::__unguarded_linear_insert<Entry*,Entry,Compare>(Entry*,Entry,Compare);

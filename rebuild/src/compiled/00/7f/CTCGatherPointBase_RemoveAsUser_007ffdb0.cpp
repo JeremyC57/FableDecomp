@@ -1,5 +1,4 @@
 // CTCGatherPointBase::RemoveAsUser(const CThing& user) -- drop a user from the gather point's user list (STLport remove of its pointer, then a single-element erase at the new end)
-// Leaf: ?RemoveAsUser@CTCGatherPointBase@@QAEXABVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FFDB0, 136 bytes (+ int3 padding to 144), __fastcall, `ret 4`.
 //   Callers: CAIStateGroup_MinionSitOnSeatBase::Cleanup 0x0090FA60 and CAIStateGroup_SitInPub::Update 0x0094B740 (on
 //   the interface-0x7B component); the landed twin CTCGatherPointBase::AddAsUser 0x007FFEB0 follows it.
@@ -20,61 +19,34 @@
 //   tag temporaries are homed in the dead `user` argument slot only when the two inline calls are separate statements
 //   (`erase(remove(...))` nests remove's scope in erase's, so the second tag gets a new frame word: `sub esp,0Ch`).
 // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/007ffdb0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?RemoveAsUser@CTCGatherPointBase@@QAEXABVCThing@@@Z
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/targeting_algorithms.h"
 class CThing;
-
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10 (slot 0)
-    const CThing* PItem;                        // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    void SetPItem(CBaseObject* item);          // 0x00A01B90
-};
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-typedef CIntelligentPointerConstThing CPtr;
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-CPtr* __fastcall find(CPtr* first, CPtr* last, const CPtr& value, const random_access_iterator_tag& tag);   // 0x007379D0
-CPtr* __fastcall remove_copy(CPtr* first, CPtr* last, CPtr* result, const CPtr& value);                  // 0x00737AD0
-CPtr* __fastcall __copy(CPtr* first, CPtr* last, CPtr* result, const random_access_iterator_tag& tag, int* dist);   // 0x00737D50
-inline CPtr* remove(CPtr* first, CPtr* last, const CPtr& value)
-{
-    first = find(first, last, value, random_access_iterator_tag());
-    if (first == last)
-        return first;
-    CPtr* next = first;
-    return remove_copy(++next, last, first, value);
-}
-
-struct CPtrVector {                             // STLport vector<CIntelligentPointer<const CThing> > (12 bytes)
-    CPtr* _M_start;
-    CPtr* _M_finish;
-    CPtr* _M_end_of_storage;
-    CPtr* begin() { return _M_start; }
-    CPtr* end() { return _M_finish; }
-    CPtr* erase(CPtr* position)
-    {
-        if (position + 1 != end())
-            __copy(position + 1, _M_finish, position, random_access_iterator_tag(), (int*)0);
-        --_M_finish;
-        _M_finish->~CPtr();
-        return position;
-    }
-};
-
-class CTCGatherPointBase { public:
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04 (CTCBase)
-    bool ToBeRemoved;                           // +0x08
-    bool IsInGlobalUpdateTCs;                   // +0x09
-    CPtrVector Users;                           // +0x0C
-    long MaxOccupation;                         // +0x18
-    void RemoveAsUser(const CThing& user);
-};
+#include "engine/CThing.h"
+#include "engine/CTCGatherPointBase.h"
 
 void CTCGatherPointBase::RemoveAsUser(const CThing& user)
 {
-    CPtr pointer(&user);
-    CPtr* it = remove(Users.begin(), Users.end(), pointer);
+    CIntelligentPointer<const CThing> pointer(&user);
+    CIntelligentPointer<const CThing>* it = std::remove(Users.begin(), Users.end(), pointer);
     Users.erase(it);
 }

@@ -1,5 +1,4 @@
 // std::__unguarded_linear_insert(pair<CCharString,C3DDummyObject>* last, pair<CCharString,C3DDummyObject> val, CCompareString<C3DDummyObject> comp) -- insertion-sort inner step over the dummy-object map entries: shift entries whose name sorts after val's up one slot, then drop val in
-// Leaf: ??$__unguarded_linear_insert@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6F070, 116 bytes (+12 int3), /Gr `__fastcall` (last in ecx; the
 //   56-byte value and the 4-byte comparator by value on the stack, `ret 3Ch`).
 // Callees: CCharString::operator<(const CCharString&) const 0x009E6530 (the CCompareString "less"),
@@ -11,56 +10,23 @@
 //   -- the comparator inlined to `val.first.operator<(next->first)`; each assignment is the pair's implicit
 //   operator= (string operator=, then C3DDummyObject's 13-dword `rep movsd` from a strength-reduced src+4 pointer in
 //   ebp); the callee destroys its by-value val before `ret 3Ch`.
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    bool operator<(const CCharString& other) const;   // 0x009E6530
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a6f070 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@U10@V?$CCompareString@VC3DDummyObject@@@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
+#include "engine/C3DDummyObject.h"
 
-class CMatrix3x4 {                                      // 48 bytes
-public:
-    float M[12];
-};
-
-class C3DDummyObject {                                  // 0x34 bytes (Ego_r.pdb)
-public:
-    CMatrix3x4 Transform;                               // +0x00
-    long       BoneIndex;                               // +0x30
-};
-
-namespace std {
-template <class _T1, class _T2> class pair {
-public:
-    _T1 first;
-    _T2 second;
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
-};
-}
-
-template <class V> class CCompareString {
-public:
-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
-};
-
-namespace std {
-
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
-{
-    _RandomAccessIter __next = __last;
-    --__next;
-    while (__comp(__val, *__next)) {
-        *__last = *__next;
-        __last = __next;
-        --__next;
-    }
-    *__last = __val;
-}
-
-typedef pair<CCharString, C3DDummyObject> TDummyEntry;
-template void __fastcall __unguarded_linear_insert<TDummyEntry*, TDummyEntry, CCompareString<C3DDummyObject> >(TDummyEntry*, TDummyEntry, CCompareString<C3DDummyObject>);
-
-}
+typedef std::pair<CCharString, C3DDummyObject> Entry;
+typedef CCompareString<C3DDummyObject> Compare;
+template void FABLE_FASTCALL std::__unguarded_linear_insert<Entry*,Entry,Compare>(Entry*,Entry,Compare);

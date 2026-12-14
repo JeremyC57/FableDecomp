@@ -10,54 +10,38 @@
 //        and `return false` in the `else` (an early `return false` places its epilogue before the push).
 // Layout: retail CTCGatherPointBase: Users +0x0C (12-byte STLport vector), MaxOccupation +0x18 (PDB +0x1C).
 // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/007ffeb0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?AddAsUser@CTCGatherPointBase@@QAE_NABVCThing@@@Z
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/targeting_algorithms.h"
 class CThing;
-
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    const CThing* PItem;                        // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    void SetPItem(CBaseObject* item);          // 0x00A01B90
-};
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
-    virtual void v00();
-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-typedef CIntelligentPointerConstThing CPtr;
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-CPtr* __fastcall find(CPtr* first, CPtr* last, const CPtr& value, const random_access_iterator_tag& tag);   // 0x007379D0
-
-struct CPtrVector {                             // STLport vector<CIntelligentPointer<const CThing> > (12 bytes)
-    CPtr* _M_start;
-    CPtr* _M_finish;
-    CPtr* _M_end_of_storage;
-    CPtr* begin() { return _M_start; }
-    CPtr* end() { return _M_finish; }
-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
-    void push_back(const CPtr& value);          // 0x007398B0
-};
-
-class CTCGatherPointBase { public:
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04 (CTCBase)
-    bool ToBeRemoved;                           // +0x08
-    bool IsInGlobalUpdateTCs;                   // +0x09
-    CPtrVector Users;                           // +0x0C
-    long MaxOccupation;                         // +0x18
-    bool AddAsUser(const CThing& user);
-};
+#include "engine/CThing.h"
+#include "engine/CTCGatherPointBase.h"
 
 bool CTCGatherPointBase::AddAsUser(const CThing& user)
 {
-    CPtr* it;
-    {
-        CPtr pointer(&user);
-        it = find(Users.begin(), Users.end(), pointer, random_access_iterator_tag());
-    }
+    typedef CIntelligentPointer<const CThing> User;
+    User* it = std::find(Users.begin(), Users.end(), User(&user));
     if (it == Users.end()) {
-        if (Users.size() <= (unsigned long)MaxOccupation)
-            Users.push_back(CPtr(&user));
+        if (Users.size() <= static_cast<unsigned long>(MaxOccupation))
+            Users.push_back(User(&user));
         else
             return false;
     }

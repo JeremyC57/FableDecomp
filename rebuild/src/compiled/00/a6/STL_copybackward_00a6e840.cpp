@@ -1,5 +1,4 @@
 // std::__copy_backward(pair<CCharString,C3DDummyObject>* first, pair<CCharString,C3DDummyObject>* last, pair<CCharString,C3DDummyObject>* result, const random_access_iterator_tag&, int*) -- copy the dummy-object map entries [first, last) backwards onto the range ending at result
-// Leaf: ??$__copy_backward@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6E840, 134 bytes, /Gr `__fastcall` (first in ecx, last in edx; result,
 //   the tag reference and the null distance pointer on the stack, `ret 0Ch`).
 // Callee: CCharString::operator=(const CCharString&) 0x0099EFB0.
@@ -11,45 +10,22 @@
 //   operator=, then the trivially assigned C3DDummyObject as a 13-dword `rep movsd` through strength-reduced src+4 /
 //   dst+4 pointers (spilled to the two frame words around the call); the count is decremented in the dead `result`
 //   argument slot; an empty range returns result from its slot.
-class CCharString {
-public:
-    void* PStringData;
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00a6e840 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$__copy_backward@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
+#include "engine/C3DDummyObject.h"
 
-class CMatrix3x4 {                                      // 48 bytes
-public:
-    float M[12];
-};
-
-class C3DDummyObject {                                  // 0x34 bytes (Ego_r.pdb)
-public:
-    CMatrix3x4 Transform;                               // +0x00
-    long       BoneIndex;                               // +0x30
-};
-
-namespace std {
-
-class random_access_iterator_tag { public: random_access_iterator_tag() { } };
-
-template <class _T1, class _T2> class pair {
-public:
-    _T1 first;
-    _T2 second;
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
-};
-
-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
-_BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
-                                              _BidirectionalIter __result, const random_access_iterator_tag&, _Distance*)
-{
-    for (_Distance __n = __last - __first; __n > 0; --__n)
-        *--__result = *--__last;
-    return __result;
-}
-
-typedef pair<CCharString, C3DDummyObject> TDummyEntry;
-template TDummyEntry* __fastcall __copy_backward<TDummyEntry*, TDummyEntry*, int>(TDummyEntry*, TDummyEntry*, TDummyEntry*,
-                                                                                 const random_access_iterator_tag&, int*);
-
-}
+typedef std::pair<CCharString, C3DDummyObject> Entry;
+typedef CCompareString<C3DDummyObject> Compare;
+template Entry* FABLE_FASTCALL std::__copy_backward<Entry*,Entry*,int>(Entry*,Entry*,Entry*,const std::random_access_iterator_tag&,int*);

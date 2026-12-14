@@ -1,0 +1,6 @@
+# leaf ??$remove_copy_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@PAU12@VCIsFirstElementEqualTo@?A0x404048c8@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@00VCIsFirstElementEqualTo@?A0x404048c8@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	004a9760	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	0065d691	b	pickany	30	30	n	n	??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??RCIsFirstElementEqualTo@?A0x404048c8@@QBE_NABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIsFirstElementEqualTo@?A0x404048c8@@QAE@XZ

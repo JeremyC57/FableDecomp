@@ -1,24 +1,18 @@
 // CTCMapwho::OnDie  0x006e26f0  __fastcall void(CTCMapwho*)
-#include <stddef.h>
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/006e26f0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?DeleteData@?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@SIXPAX@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
+#define FABLE_RETAIL_EMITTER_CAMERA_ATTACHMENT_PASS29
+#define FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE_PASS33
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCDParticleEmitter.h"
 
-struct Sub28 {
-    int pad;
-    void Cleanup();   // 0x6e2500, __fastcall
-};
-
-void operator delete(void*);   // stands in for operator delete 0xbfe9bc
-
-class CTCMapwho { public:
-    char pad0[0x28];
-    Sub28 sub;        // +0x28
-    void OnDie();
-};
-
-void CTCMapwho::OnDie()
-{
-    CTCMapwho* self = this;
-    if (self != 0) {
-        self->sub.Cleanup();
-        operator delete(self);
-    }
-}
+template void __fastcall CCountedPointer<CTCDParticleEmitter::CParticleCreationParameters>::DeleteData(void*);

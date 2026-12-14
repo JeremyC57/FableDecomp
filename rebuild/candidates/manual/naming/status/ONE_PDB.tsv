@@ -62,6 +62,7 @@ address	set	witnessed_by_other_row	symbol
 00419134	fablewin	y	?ShareData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXPAVCGraphicDataBank@@PAVCCPPointerInfo@@@Z
 004191c1	fablewin	y	??1?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@XZ
 004193c4	fablewin	y	?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z
+004193e8	fablewin	y	?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z
 00419428	fablewin	n	?Reset@?$CCountedPointer@VCLUA@@@@QAEXPAVCLUA@@@Z
 00419463	fablewin	y	??4?$CCountedPointer@VCFontBank@@@@QAEAAV0@ABV0@@Z
 004194b5	fablewin	y	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
@@ -1855,6 +1856,7 @@ address	set	witnessed_by_other_row	symbol
 006567b8	fablewin	n	?Update@CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@UAE_NXZ
 006567c3	fablewin	n	?GetType@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UBE?AW4EElementType@23@XZ
 006567c7	fablewin	n	?GetType@CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@UBE?AW4EElementType@23@XZ
+00656806	fablewin	y	?push_back@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEXABQAVCDrawBase@NPlayerGui@@@Z
 00656873	fablewin	n	??_GCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
 0065688f	fablewin	y	??1CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ
 006568bb	fablewin	y	??1CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@XZ
@@ -1890,10 +1892,13 @@ address	set	witnessed_by_other_row	symbol
 0065e33b	fablewin	y	??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@PAVCVillageTaskCarryCrate@@@Z
 0065ed3a	fablewin	n	?GetTaskType@CVillageTaskTorch@@UBE?AW4EVillageTaskType@@XZ
 0065ed59	fablewin	n	??1CVillageTaskTorch@@UAE@XZ
+0065ed7a	fablewin	n	?IsCreatureAssignedToTask@CVillageTaskTorch@@UBE_NABVCThing@@@Z
 0065edec	fablewin	n	?GetTaskType@CVillageTaskHorn@@UBE?AW4EVillageTaskType@@XZ
+0065ee2d	fablewin	n	?IsCreatureAssignedToTask@CVillageTaskHorn@@UBE_NABVCThing@@@Z
 0065ee41	fablewin	n	?IsValid@CVillageTaskHorn@@UBE_NXZ
 0065ee9c	fablewin	n	?GetTaskType@CVillageTaskPatrol@@UBE?AW4EVillageTaskType@@XZ
 0065eebc	fablewin	n	??1CVillageTaskPatrol@@UAE@XZ
+0065eedd	fablewin	n	?IsCreatureAssignedToTask@CVillageTaskPatrol@@UBE_NABVCThing@@@Z
 0065ef31	fablewin	n	?GetTaskType@CVillageTaskPickCrops@@UBE?AW4EVillageTaskType@@XZ
 0065ef51	fablewin	n	??1CVillageTaskPickCrops@@UAE@XZ
 0065efd4	fablewin	n	?GetTaskType@CVillageTaskCarryCrate@@UBE?AW4EVillageTaskType@@XZ
@@ -2073,6 +2078,7 @@ address	set	witnessed_by_other_row	symbol
 006a2f00	fablewin	n	??0CThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAE@PAVCThing@@_N@Z
 006a3060	fablewin	y	??$GetDef@VCCarrySlotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCarrySlotDef@@@@@Z
 006a3770	fablewin	y	??1?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ
+006a38c0	fablewin	y	??$sort_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
 006a4b30	fablewin	y	??0CThingDrawInformation@@QAE@XZ
 006a6ab0	fablewin	n	??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThingPhysical@@@Z
 006a6b80	fablewin	n	??0CPhysicsMeshObject@@QAE@XZ
@@ -2372,6 +2378,7 @@ address	set	witnessed_by_other_row	symbol
 00737370	fablewin	y	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z
 00738c90	fablewin	n	??RCGetMaxComboStage@@QAEXABU?$pair@KVCAnimationEntry@@@std@@@Z
 007394c0	fablewin	y	?CanBlockWithWeaponClass@CCombatAbilityBlockingData@@QBE_NW4EWeaponClass@@@Z
+007398b0	fablewin	y	?push_back@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
 00739a40	fablewin	y	?IsActionReadyForInterruption@CCreatureAction_BlockBroken@@UBE_NXZ
 00739a70	fablewin	n	??0?$multimap@W4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE@XZ
 00739d10	fablewin	n	?HasFrameUpdate@CTCCombat@@EBE_NXZ
@@ -7516,6 +7523,7 @@ address	set	witnessed_by_other_row	symbol
 0125a4e4	egod	y	??_7CStatBase@NPlayerGui@@6B@
 0125a52c	egod	y	??_7CDrawBase@NPlayerGui@@6B@
 0125a538	egod	y	??_7CDrawSpiritsHealth@NPlayerGui@@6B@
+0125a544	egod	y	??_7CDrawMoney@NPlayerGui@@6B@
 0125a574	egod	y	??_7CDrawReceivedItems@NPlayerGui@@6B@
 0125a580	egod	y	??_7CDrawFishingGame@NPlayerGui@@6B@
 0125a598	egod	y	??_7CDrawSpiritScores@NPlayerGui@@6B@

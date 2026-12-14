@@ -8,43 +8,31 @@
 // Shape: `while (!TraderDeparted) { Pump(); if (terminating) return; }` then a final
 // IsActiveThreadTerminating() whose discarded result VC7.1 turns into a tail `jmp`; the loop is
 // rotated (entry test + bottom test) with the 6-byte `lea ebx,[ebx]` alignment pad.
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   NF502 scope route: CQR_EscortTraderScript lives in NScript (the PDB spelling's scope)
+//   Naming (NF502 scope route, R499-5): CQR_EscortTraderScript moved into NScript from the PDB spelling (was ?EscortTrader@CQR_EscortTraderScript@@QAEXXZ); body unchanged
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00e1f3a0 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
 // Leaf: ?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ
-struct CGameScriptInterface_Calls {
-    virtual void v000();
-    virtual void v001();
-    virtual void v002();
-    virtual void v003();
-    virtual void v004();
-    virtual void v005();
-    virtual void v006();
-    virtual void Pump();                                    // slot 7 (+0x1c)
-};
-
-struct CScriptBase_Retail {
-    virtual void v00();
-    unsigned char _pad[0x3c];                               // +0x04 .. +0x40 (active thread at +0x2c)
-    unsigned char IsActiveThreadTerminating();              // 0x00CB7940
-};
-
-// NF502 scope route: CQR_EscortTraderScript lives in NScript (the PDB spelling's scope)
-namespace NScript { 
-struct CQR_EscortTraderScript : CScriptBase_Retail {
-    CGameScriptInterface_Calls* m_pInterface;               // +0x40
-    unsigned char _pad44[0x0d];                             // +0x44 .. +0x51 (MissionSucceeded.. at +0x48)
-    bool          TraderDeparted;                           // +0x51
-    void EscortTrader();
-};
-}
-using NScript::CQR_EscortTraderScript;
-
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/NScript_CQR_EscortTraderScript.h"
 
 void NScript::CQR_EscortTraderScript::EscortTrader()
 {
     while (!TraderDeparted) {
-        m_pInterface->Pump();
+        Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
     }
     IsActiveThreadTerminating();
 }
-// Naming (NF502 scope route, R499-5): CQR_EscortTraderScript moved into NScript from the PDB spelling (was ?EscortTrader@CQR_EscortTraderScript@@QAEXXZ); body unchanged

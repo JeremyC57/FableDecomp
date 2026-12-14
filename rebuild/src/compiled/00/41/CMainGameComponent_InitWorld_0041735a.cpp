@@ -1,4 +1,3 @@
-// Leaf: ?InitWorld@CMainGameComponent@@IAEXXZ
 // Literal (NF415, 2026-11-25): was the bare integer 0x122eea4 (the retail VA of "Init World Init"); now the literal is spelled, cast to the
 //   stand-in's existing int parameter so no callee or table line changes (the callee port is T3). Retail 0x0122EEA4: 49 6E 69 74 20 57 6F 72 6C 64 20 49 6E 69 74 00.
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): 0x013B8660 is GEventPackageFileName (CWideString; Ego_r.pdb + FableWin.pdb
@@ -6,51 +5,56 @@
 //   read through CWideString::operator const wchar_t*() const 0x0099AF00 (fable_string.h; the ??BCWideString@@QBEPBGXZ spelling the landed
 //   0x0099CF10 binds) into the protected InitEventPackageLoading / InitEventPackageSaving(const wchar_t*) (Ego_r.pdb
 //   ?InitEventPackageLoading@CMainGameComponent@@IAE_NPB_W@Z; retail builds without a native wchar_t). Was g_obj (a GObj with GetPtr).
-#include "fable_string.h"
-class CGameDefinitionManager;
-struct WorldCtx;
-class CGameDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };   // 0x0044C6B0 ?Get@CGameDefinitionManager@@SIAAV1@XZ
-struct WorldObj {
-    virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();
-    virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void vtbl9();
-    WorldObj* Construct(WorldCtx* ctx);
-};
-struct WorldCtx { void* comp; int z4; void* f1c; CGameDefinitionManager* defmgr; int z10; };
-struct CCharString2 { char buf[4]; CCharString2(int lit, int n); ~CCharString2(); };
-struct CountedPtr { WorldObj* ptr; void DeleteData(WorldObj* w); };
-// Naming (NF481 gen): 0x009E9F40 ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z (was @DisplayProgress@16, FREE)
-class CCharString;  // NF481: forward declaration
-namespace NProgressDisplay { void __fastcall DisplayProgress(CCharString const &, float, bool, bool); }  /* NF481: PDB declaration (bodiless, r3) */
-extern CWideString GEventPackageFileName;   // 0x013B8660
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   Naming (NF481 gen): 0x009E9F40 ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z (was @DisplayProgress@16, FREE)
+//   NF239 (2026-11-22, 0x0122DEE0 census): retail pushes the -1.0f literal at 0x0122DEE0 here (Fable.exe: 00 00 80 BF); the row
+//   had 0.5f (__real@3f000000), which graded only because relocation fields are masked.
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0041735a (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?InitWorld@CMainGameComponent@@IAEXXZ
+// Flags: /O2 /Oy /W3 /Os
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_INIT_PASS30
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_CTOR
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CWORLD_CTOR_PASS23
+#define FABLE_RETAIL_INIT_WORLD_PASS33
+#include "engine/CMainGameComponent.h"
+#include "engine/CWorld.h"
+#include "engine/CWorldInit.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/NProgressDisplay.h"
+
+extern CWideString GEventPackageFileName;
 extern unsigned char g_flag1, g_flag2;
-class CMainGameComponent { public:
-    char pad0[0x1c]; void* f1c; char pad20[0x24-0x20]; CountedPtr f24;
-protected:
-    bool InitEventPackageLoading(const wchar_t* fileName);   // 0x00416056
-    bool InitEventPackageSaving(const wchar_t* fileName);    // 0x004160CC
-public:
-    protected:
-    void InitWorld();
-    public:
-};
+
+inline CWorldInit::CWorldInit()
+    : Component(0), ScavengeWorld(0), PlayerManager(0), DefinitionManager(0), DisplayEngine(0)
+{
+}
+
 void CMainGameComponent::InitWorld()
 {
-    WorldCtx ctx;
-    ctx.z4 = 0; ctx.defmgr = 0; ctx.z10 = 0;
-    ctx.comp = this;
-    ctx.f1c = this->f1c;
-    ctx.defmgr = &CGameDefinitionManager::Get();
-    WorldObj* w = (WorldObj*)::operator new(0x198);
-    if (w) w = w->Construct(&ctx);
-    else w = 0;
-    this->f24.DeleteData(w);
-    if (g_flag1) this->InitEventPackageLoading(GEventPackageFileName);
-    if (g_flag2) this->InitEventPackageSaving(GEventPackageFileName);
-    {
-        CCharString2 s((int)"Init World Init", -1);
-        // NF239 (2026-11-22, 0x0122DEE0 census): retail pushes the -1.0f literal at 0x0122DEE0 here (Fable.exe: 00 00 80 BF); the row
-        //   had 0.5f (__real@3f000000), which graded only because relocation fields are masked.
-        NProgressDisplay::DisplayProgress(*reinterpret_cast<CCharString const*>(&s), -1.0f, false, false);   // NF487 hand (R485-3): arguments in the PDB order
-    }
-    this->f24.ptr->vtbl9();
+    CWorldInit init;
+    init.Component = this;
+    init.PlayerManager = PPlayerManager.get();
+    init.DefinitionManager = &CGameDefinitionManager::Get();
+    PWorld.reset(new CWorld(init));
+    if (g_flag1)
+        InitEventPackageLoading(GEventPackageFileName);
+    if (g_flag2)
+        InitEventPackageSaving(GEventPackageFileName);
+    NProgressDisplay::DisplayProgress("Init World Init", -1.0f, false, false);
+    PWorld->Init();
 }

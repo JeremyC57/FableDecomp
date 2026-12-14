@@ -1,5 +1,4 @@
 // CQ_HobbeCaveScript::WatchForHavingKey() -- each time the Hobbe cave main chamber loads, make the hexagon door usable only if the hero carries its key, then wait for the chamber to unload
-// Leaf: WatchForHavingKey
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00D8EE50, 490 bytes (496 with padding), plain `ret`.
 // Label: the manifest's "CV_TrophyDealerScript::HilightGuildTeleporter" is propagated from the byte-similar 0x00EE71A0.
 //   This body is the CSpawnedFunc target stored by CQ_HobbeCaveScript code at 0x00D8E59B (the only reference), sits
@@ -17,30 +16,26 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-class CCPPointerInfo;
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+//
+// Landed inline notes (they annotated the code this port replaced; kept for the record):
+//   CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+//   CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00d8ee50 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?WatchForHavingKey@CQ_HobbeCaveScript@NScript@@QAEXXZ
+// Flags: /O2 /Oy /W3
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-namespace NScript {
-class CQ_HobbeCaveScript {
-public:
-    unsigned char _base[0x40];                              // CScriptBase
-    CGameScriptInterface* Game;                             // +0x40
-    bool IsActiveThreadTerminating();                       // 0x00CB7940 (CScriptBase)
-    void WatchForHavingKey();
-};
-} // namespace NScript
-using NScript::CQ_HobbeCaveScript;
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_HobbeCaveScript.h"
+
 void NScript::CQ_HobbeCaveScript::WatchForHavingKey()
 {
     while (!IsActiveThreadTerminating()) {

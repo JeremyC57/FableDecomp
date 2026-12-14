@@ -1,0 +1,4 @@
+# leaf ?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAEPAXI@Z

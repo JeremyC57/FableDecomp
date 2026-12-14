@@ -2,75 +2,167 @@
 // defined) and defines its callees under the row's spellings. Checks the world construction (context, 0x198-byte allocation, counted
 // pointer reset), the two event-package flags, the progress text "Init World Init" (retail 0x0122EEA4) with length -1 and progress
 // -1.0f, the text destroyed after the call, and the final virtual slot 9 on the new world.
-#include <stdio.h>
-#include <string.h>
-
-class CWideString { public:                             // fable_string.h's out-of-line conversion, the spelling the row calls
-    void* PStringData;
-    operator const unsigned short*() const;             // ??BCWideString@@QBEPBGXZ
-};
-class CGameDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };
-struct WorldCtx;
-struct WorldObj {
-    virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();
-    virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void vtbl9();
-    WorldObj* Construct(WorldCtx* ctx);
-};
-struct WorldCtx { void* comp; int z4; void* f1c; CGameDefinitionManager* defmgr; int z10; };
-struct CCharString2 { char buf[4]; CCharString2(int lit, int n); ~CCharString2(); };
-struct CountedPtr { WorldObj* ptr; void DeleteData(WorldObj* w); };
-class CCharString;   // NF487 q2: the row now calls NProgressDisplay::DisplayProgress (PDB order: text, progress, edx bool, last bool)
-namespace NProgressDisplay { void __fastcall DisplayProgress(CCharString const& text, float progress, bool edxBool, bool flags); }
-extern CWideString GEventPackageFileName;
-extern unsigned char g_flag1, g_flag2;
-class CMainGameComponent { public:
-    char pad0[0x1c]; void* f1c; char pad20[0x24-0x20]; CountedPtr f24;
+//
+// Test taken from the Codex pass 33 unit respell/0041735a: the landed test does not link or pass against the respelt object. The comments above are the landed test's.
+#define FABLE_TEST_LINK_SUBJECT
+#include <cassert>
+#include <cstdio>
+#include <cstring>
+static int strings;
+class CCharString {
+public:
+#ifdef FABLE_TEST_STRING_GROUP
+    CCharString(const char*,long);
+    ~CCharString();
+    const char* GetAsCharArray() const;
+    static long live() { return NoStrings; }
 protected:
-    bool InitEventPackageLoading(const unsigned short* fileName);
-    bool InitEventPackageSaving(const unsigned short* fileName);
-    void InitWorld();                                   // the row (linked)
+    static long NoStrings;
+    void* data;
+#else
+    const char* text;
+    CCharString(const char* t,long n):text(t) { assert(n==-1); ++strings; }
+    ~CCharString() { --strings; }
+    const char* GetAsCharArray() const { return text; }
+    static long live() { return strings; }
+#endif
 };
-class CTestComponent : public CMainGameComponent { public: void Run() { InitWorld(); } };
-
-static int g_get, g_construct, g_del, g_load, g_save, g_ctor, g_dtor, g_prog, g_vtbl, g_bad, g_order;
-static const unsigned short g_wadName[] = { 'e', 'v', 0 };
-CWideString GEventPackageFileName;
-unsigned char g_flag1, g_flag2;
-static CGameDefinitionManager g_defs;
-static WorldObj g_world;
-static WorldCtx g_seenCtx;
-static CTestComponent* g_comp;
-CWideString::operator const unsigned short*() const { return this == &GEventPackageFileName ? g_wadName : 0; }
-CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { ++g_get; return g_defs; }
-void WorldObj::v0() {} void WorldObj::v1() {} void WorldObj::v2() {} void WorldObj::v3() {} void WorldObj::v4() {}
-void WorldObj::v5() {} void WorldObj::v6() {} void WorldObj::v7() {} void WorldObj::v8() {}
-void WorldObj::vtbl9() { ++g_vtbl; if (this != &g_world || g_dtor != 1) ++g_bad; }
-WorldObj* WorldObj::Construct(WorldCtx* ctx) { ++g_construct; g_seenCtx = *ctx; return &g_world; }
-void CountedPtr::DeleteData(WorldObj* w) { ++g_del; ptr = w; }
-bool CMainGameComponent::InitEventPackageLoading(const unsigned short* f) { ++g_load; if (f != g_wadName) ++g_bad; return true; }
-bool CMainGameComponent::InitEventPackageSaving(const unsigned short* f) { ++g_save; if (f != g_wadName) ++g_bad; return true; }
-static const char* g_text; static int g_len;
-CCharString2::CCharString2(int lit, int n) { ++g_ctor; g_text = (const char*)lit; g_len = n; }
-CCharString2::~CCharString2() { ++g_dtor; if (g_prog != 1) ++g_bad; }
-void __fastcall NProgressDisplay::DisplayProgress(CCharString const& text_, float progress, bool edxBool, bool flags)
-{
-    const CCharString2* text = reinterpret_cast<const CCharString2*>(&text_);
-    ++g_prog;
-    if (text == 0 || g_ctor != 1 || g_dtor != 0 || edxBool || progress != -1.0f || flags != 0) ++g_bad;
+static unsigned constructed, destroyed, loaded, saved, progress, initialized;
+class CPlayerManager {};
+class CGameDefinitionManager {
+public:
+    static CGameDefinitionManager& __fastcall Get() { static CGameDefinitionManager d; return d; }
+};
+class CMainGameComponent;
+struct Context {
+    CMainGameComponent* component;
+    void* scavenge;
+    CPlayerManager* players;
+    const CGameDefinitionManager* manager;
+    void* display;
+};
+class CWorldInit : public Context {};
+static CMainGameComponent* parent;
+static CPlayerManager players;
+class CWorld {
+public:
+    unsigned storage[101];
+    CWorld(const CWorldInit& init) {
+        assert(init.component==parent && !init.scavenge && !init.display);
+        assert(init.players==&players && init.manager==&CGameDefinitionManager::Get());
+        ++constructed;
+    }
+    virtual ~CWorld() { ++destroyed; }
+    virtual void PostLoadInit() { assert(false); }
+    virtual void LoadWorldFromFile() { assert(false); }
+    virtual void GetThingManager() { assert(false); }
+    virtual void PeekThingManager() { assert(false); }
+    virtual void GetCamera() { assert(false); }
+    virtual void GetCurrentRenderCamera() { assert(false); }
+    virtual void PostInit() { assert(false); }
+    virtual void GetGameLODCentre() { assert(false); }
+    virtual void Init() { assert(progress==1 && !CCharString::live()); ++initialized; }
+};
+namespace boost {
+template<class T> class scoped_ptr {
+public:
+    T* ptr;
+#if defined(FABLE_TEST_STRING_GROUP) || defined(TEST_RESET)
+    void reset(T*);
+#else
+    void reset(T* value) {
+        T* old=ptr;
+        ptr=value;
+        delete old;
+    }
+#endif
+};
 }
-
-int main()
-{
-    static CTestComponent comp; comp.f1c = (void*)0x11; comp.f24.ptr = 0; g_comp = &comp;
-    g_flag1 = 1; g_flag2 = 1;
-    comp.Run();
-    int ok = g_get == 1 && g_construct == 1 && g_del == 1 && g_load == 1 && g_save == 1 && g_ctor == 1 && g_dtor == 1 && g_prog == 1
-          && g_vtbl == 1 && comp.f24.ptr == &g_world && g_bad == 0;
-    ok = ok && g_seenCtx.comp == (void*)&comp && g_seenCtx.f1c == (void*)0x11 && g_seenCtx.defmgr == &g_defs && g_seenCtx.z4 == 0 && g_seenCtx.z10 == 0;
-    ok = ok && g_text != 0 && strcmp(g_text, "Init World Init") == 0 && g_len == -1;   // retail 0x0122EEA4
-    g_flag1 = 0; g_flag2 = 0; g_ctor = g_dtor = g_prog = g_vtbl = 0; g_text = 0;
-    comp.Run();                                         /* flags clear: no event-package calls */
-    ok = ok && g_load == 1 && g_save == 1 && g_prog == 1 && g_vtbl == 1 && g_dtor == 1 && g_bad == 0 && g_text && strcmp(g_text, "Init World Init") == 0;
-    printf(ok ? "INITWORLD_OK\n" : "FAIL\n");
-    return ok ? 0 : 1;
+#ifndef TEST_RESET
+class CWideString {
+public:
+    const wchar_t* name;
+    operator const wchar_t*() const { return name; }
+};
+CWideString GEventPackageFileName={L"record"};
+unsigned char g_flag1, g_flag2;
+namespace NProgressDisplay {
+inline void __fastcall DisplayProgress(const CCharString& text,float value,bool a,bool b) {
+    assert(!strcmp(text.GetAsCharArray(),"Init World Init") && value==-1.0f && !a && !b);
+    assert(CCharString::live()==1 && !initialized);
+    assert(loaded==unsigned(!!g_flag1) && saved==unsigned(!!g_flag2));
+    ++progress;
+}
+}
+#endif
+class CMainGameComponent {
+public:
+    unsigned prefix[7];
+    CPlayerManager* manager;
+    unsigned interfaceWord;
+    boost::scoped_ptr<CWorld> world;
+#ifndef TEST_RESET
+    void initialise() { InitWorld(); }
+    void check() {
+        assert(!InitEventPackageLoading(GEventPackageFileName));
+        assert(InitEventPackageSaving(GEventPackageFileName));
+    }
+protected:
+    bool InitEventPackageLoading(const wchar_t* name) {
+        assert(this==parent && name==GEventPackageFileName.name && !saved);
+        ++loaded;
+        return false;
+    }
+    bool InitEventPackageSaving(const wchar_t* name) {
+        assert(this==parent && name==GEventPackageFileName.name);
+        ++saved;
+        return true;
+    }
+    void InitWorld();
+#endif
+};
+int main() {
+    CMainGameComponent mainGame;
+    parent=&mainGame;
+    mainGame.world.ptr=0;
+    mainGame.manager=&players;
+    CWorldInit init;
+    init.component=parent;
+    init.scavenge=init.display=0;
+    init.manager=&CGameDefinitionManager::Get();
+    init.players=&players;
+    assert(sizeof(CWorld)==0x198 && sizeof(init)==20);
+    assert((char*)&mainGame.world-(char*)&mainGame==0x24);
+#ifndef TEST_RESET
+    g_flag1=g_flag2=1; mainGame.check();
+    { CCharString text("Init World Init",-1); NProgressDisplay::DisplayProgress(text,-1.0f,false,false); }
+    mainGame.world.reset(new CWorld(init));
+    mainGame.world.reset(0);
+#endif
+    for (unsigned i=0;i<4096;++i) {
+        CWorld* old=mainGame.world.ptr;
+        constructed=destroyed=initialized=loaded=saved=progress=0;
+#ifdef TEST_RESET
+        CWorld* next=(i&2)?new CWorld(init):0;
+        mainGame.world.reset(next);
+        assert(mainGame.world.ptr==next && constructed==unsigned(next!=0));
+#else
+        g_flag1=(i&1)?255:0;
+        g_flag2=(i&2)?2:0;
+        mainGame.initialise();
+        assert(mainGame.world.ptr && constructed==1 && initialized==1 && progress==1);
+        assert(loaded==unsigned(!!g_flag1) && saved==unsigned(!!g_flag2));
+        assert(CCharString::live()==0);
+#endif
+        assert(destroyed==unsigned(old!=0));
+#ifndef TEST_RESET
+        if(i&4) mainGame.world.reset(0);
+#endif
+    }
+    mainGame.world.reset(0);
+#ifdef TEST_RESET
+    puts("004193e8_TEST PASS 4096 empty and populated world replacements");
+#else
+    puts("0041735a_TEST PASS 4096 event flags, owner and initialization cases");
+#endif
 }

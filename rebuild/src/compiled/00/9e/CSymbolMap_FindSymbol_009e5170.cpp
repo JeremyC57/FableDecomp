@@ -1,5 +1,4 @@
 // CSymbolMap::FindSymbol(const CCharString& name, long& value) -- look the name up in the SLONGMap vector map (lower bound, then reject when the key sorts before the found entry); on a hit store the symbol's value and return true
-// Leaf: ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E5170, length 76 bytes. PDB: ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z.
 // Label correction: the catalog's "SymbolMap_Lookup" is CSymbolMap::FindSymbol(name, value&) (`ret 8`, bool in al).
 // Callees: CVectorMap<CCharString,CSymbolInfo,CCompareString>::LowerBound @ 0x009E6910 (landed), CCharString::operator<
@@ -9,49 +8,24 @@
 // Shape: the inline map Find reads end() once after LowerBound and keeps it as the default result; the caller re-reads
 //   end() from the member (`cmp esi,[ebx+8]`); the hit block stores `pair.second.Val` (+0xC) through the reference and
 //   returns `mov al,1` on the fall-through, the miss returns the separate `xor al,al` tail.
-class CCharStringData;
-class CCharString {
-public:
-    CCharStringData* m_pStringData;
-    bool operator<(const CCharString& other) const;   // 0x009E6530 (the CCompareString "less")
-};
-
-class CSymbolInfo {                                // PDB CSymbolMap::CSymbolInfo, 12 bytes
-public:
-    CCharString GroupName;                         // +0x00
-    CCharString EntryName;                         // +0x04
-    long        Val;                               // +0x08
-};
-
-struct SSymbolPair {                               // std::pair<CCharString, CSymbolInfo>, 16 bytes
-    CCharString first;                             // +0x00
-    CSymbolInfo second;                            // +0x04
-};
-
-struct CSymbolVectorMap {
-    SSymbolPair* m_pFirst;                         // +0x00
-    SSymbolPair* m_pLast;                          // +0x04
-    SSymbolPair* m_pEnd;                           // +0x08
-    SSymbolPair* LowerBound(const CCharString& key) const;   // 0x009E6910
-    SSymbolPair* end() const { return m_pLast; }
-    SSymbolPair* Find(const CCharString& key) const
-    {
-        SSymbolPair* it = LowerBound(key);
-        SSymbolPair* last = end();
-        return (it == last || key.operator<(it->first)) ? last : it;
-    }
-};
-
-class CSymbolMap {
-public:
-    void*            _padding_;                    // +0x00
-    CSymbolVectorMap SLONGMap;                     // +0x04
-    bool FindSymbol(const CCharString& name, long& value) const;
-};
-
+//
+// Body ported onto the shared headers from the Codex pass 33 unit rows/005ac10e/respell/009e5170 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Flags: /O2 /Oy /W3
+// Leaf: ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
 bool CSymbolMap::FindSymbol(const CCharString& name, long& value) const
 {
-    SSymbolPair* it = SLONGMap.Find(name);
+    CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> >::const_iterator it = SLONGMap.Find(name);
     if (it != SLONGMap.end()) {
         value = it->second.Val;
         return true;

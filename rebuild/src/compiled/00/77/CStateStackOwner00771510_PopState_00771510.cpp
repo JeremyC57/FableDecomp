@@ -1,5 +1,4 @@
-// CStateStackOwner_00771510::PopState() -- pops the top of a stack of definition pointers and re-applies the new top; false when the stack was already empty
-// Leaf: PopState
+// CTCOpinionSource::PopCurrentSourceDef() -- pops the top of a stack of definition pointers and re-applies the new top; false when the stack was already empty
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00771510, length 41 bytes.
 // Callees: the apply-definition member @ 0x007713C0 (manifest "CTCOpinionSource::SetupFromDef"; `__fastcall`,
 // one argument). Called from 0x00700904.
@@ -9,30 +8,29 @@
 // early `return false` form puts the false exit first and turns the decrement into `add dword ptr
 // [ecx+10h],-4`; this nesting keeps `last` in edx for the compare and the `add edx,-4` store, re-reads
 // first/last after the store, and places the `xor al,al` tail last.
-struct CStateDef;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/00771510 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ?PopCurrentSourceDef@CTCOpinionSource@@QAE_NXZ
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_OPINION_SOURCE_POP_PASS33
+#define FABLE_RETAIL_CTCOPINIONSOURCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_BERSERK_CLEANUP_PASS29
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCOpinionSource.h"
+#include "engine/COpinionReactionManager.h"
 
-template <class T> struct CRetailVector {           // retail std::vector: {first, last, end}
-    T* first;
-    T* last;
-    T* end_of_storage;
-    bool empty() const { return first == last; }
-    void pop_back() { --last; }
-    T& back() { return *(last - 1); }
-};
-
-struct CStateStackOwner_00771510 {
-    unsigned char             _pad[0x0c];
-    CRetailVector<CStateDef*> m_states;             // +0x0c
-    void SetupFromDef(CStateDef* def);              // 0x007713C0
-    bool PopState();
-};
-
-bool CStateStackOwner_00771510::PopState()
+bool CTCOpinionSource::PopCurrentSourceDef()
 {
-    if (!m_states.empty()) {
-        m_states.pop_back();
-        if (!m_states.empty())
-            SetupFromDef(m_states.back());
+    if (!DefStack.empty()) {
+        DefStack.pop_back();
+        if (!DefStack.empty())
+            SetupFromDef(DefStack.back());
         return true;
     }
     return false;

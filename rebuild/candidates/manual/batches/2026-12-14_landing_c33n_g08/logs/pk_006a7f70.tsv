@@ -1,0 +1,3 @@
+# leaf ??RCThingFilter_HasBuildingAsHome@@QBE_NABVCThingAICreature@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ

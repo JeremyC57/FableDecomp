@@ -1,6 +1,4 @@
 // std::remove_copy(CIntelligentPointer<CThingCreatureBase>* first, CIntelligentPointer<CThingCreatureBase>* last, CIntelligentPointer<CThingCreatureBase>* result, const CIntelligentPointer<CThingCreatureBase>& val) -- copy every intelligent thing pointer that does not point at val's thing to result; returns the new end
-// Flags: /Gr
-// Leaf: remove_copy
 // Retail: Fable.exe @ 0x0074CE40, 81 bytes (/O2), byte twin of the landed-model 0x00737AD0. Callees:
 // CBaseIntelligentPointer::GetPItem 0x00A01B50, SetPItem 0x00A01B90. Caller: CTCCreatureGenerator's
 // RemoveTriggerer (0x0074A1E0): `CreatureTriggerers.erase(remove(begin, end, CIntelligentPointer<
@@ -13,35 +11,20 @@
 // last=edx, result and the value reference on the stack (`ret 8`).
 // Label correction: the propagated `_Remove_if<pair<CIntelligentPointer<CThing>,long>*, CIsFirstElementEqualTo>`
 // is the 12-byte remove_copy_if twin (0x0080DF90); this body has an 8-byte stride and a value reference.
-namespace N0074ce40 {
-class CThing;
+//
+// Body ported onto the shared headers from the Codex pass 33 unit respell/0074ce40 (naming pass, 2026-12-14). The comments above are the landed
+// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// Leaf: ??$remove_copy@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@V1@@std@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@00ABV1@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+
+#include "rebuild_abi.h"
+#include "fable_compiler.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#include "stlport/targeting_algorithms.h"
 class CThingCreatureBase;
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    const CThing* m_pItem;                                // +0x04
-    const CThing* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(const CThing* item);                    // 0x00A01B90
-};
-template <class T> struct CIntelligentPointer : CBaseIntelligentPointer {
-    virtual void v00();
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        SetPItem(other.GetPItem());
-        return *this;
-    }
-    bool operator==(const CIntelligentPointer& other) const { return GetPItem() == other.GetPItem(); }
-};
-template <class _InputIter, class _OutputIter, class _Tp>
-_OutputIter __fastcall remove_copy(_InputIter __first, _InputIter __last, _OutputIter __result, const _Tp& __val)
-{
-    for ( ; __first != __last; ++__first)
-        if (!(*__first == __val)) {
-            *__result = *__first;
-            ++__result;
-        }
-    return __result;
-}
-typedef CIntelligentPointer<CThingCreatureBase> CPtr;
-template CPtr* __fastcall remove_copy<CPtr*, CPtr*, CPtr>(CPtr*, CPtr*, CPtr*, const CPtr&);
-}
+typedef CIntelligentPointer<CThingCreatureBase> Handle;
+template Handle* __fastcall std::remove_copy(Handle*, Handle*, Handle*, const Handle&);
