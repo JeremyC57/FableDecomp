@@ -42145,3 +42145,8 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ	00bf44a0	00bf4570
 ?UpdateLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@ABVC2DBoxI@@@Z	00a781a0	00a7a5e0
 ?resize@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEXI@Z	00a85240	00a7a5e0
+??$GetAllThingsInRoughArea@$$CBVCThingCreatureBase@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	0087a7c0	00879900
+?GetHeightParamForTargetedThingWithPhi@CProjectileWeapon@NCameraModes@@ABEMABVCThing@@M@Z	00879560	00879900
+?GetPhiForTargetedThing@CProjectileWeapon@NCameraModes@@ABEMABVCThing@@@Z	008798c0	00879900
+?GetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QBEMXZ	00789a50	00879900
+?IsUsingProjectileTargetingAnalogueZoom@CTCHeroRangedAttacks@@QBE_NXZ	00789ba0	00879900

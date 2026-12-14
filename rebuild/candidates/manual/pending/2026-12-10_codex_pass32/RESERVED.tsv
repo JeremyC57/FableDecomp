@@ -69,7 +69,7 @@ address	name	set	length	note
 008722d0	ParticleMorph_UpdatePositionWithVelocity	UNMATCHED	432	landed 2026-12-11 batches/2026-12-11_landing_c32x_tp1 (was: Codex pass 32, owner 2026-12-10)
 00873690	CVertexBufferWin32_UpdateTransform	UNMATCHED	608	landed 2026-12-14 batches/2026-12-14_landing_pass33_g01 (was: Codex pass 32 (owner 2026-12-10))
 00879680	ProjectileWeapon_CalcPhiAngle	UNMATCHED	576	landed 2026-12-14 batches/2026-12-14_landing_pass33_g01 (was: Codex pass 32 (owner 2026-12-10))
-00879900	NCameraModes::CProjectileWeapon::Update	UNMATCHED	3776	Codex pass 32 (owner 2026-12-10)
+00879900	NCameraModes::CProjectileWeapon::Update	UNMATCHED	3776	landed 2026-12-14 batches/2026-12-14_landing_pass33_g41 (was: Codex pass 32 (owner 2026-12-10))
 008818a0	CEnvironmentSpellEffectInterface_UpdateRadialBlurParams	UNMATCHED	416	landed 2026-12-11 batches/2026-12-11_landing_c32v_r2 (was: Codex pass 32, owner 2026-12-10)
 0088ac90	GFSaveSkeletalMorphTargetToFile	UNMATCHED	432	landed 2026-12-11 batches/2026-12-11_landing_c32v_r2 (was: Codex pass 32, owner 2026-12-10)
 0089ce70	CGameScriptInterface::?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	UNMATCHED	624	landed 2026-12-14 batches/2026-12-14_landing_pass33_g06 (was: Codex pass 32 (owner 2026-12-10))

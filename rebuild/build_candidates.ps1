@@ -414555,6 +414555,14 @@ $catalog = @(
         TestSource = '00/93/CAIStateGroupSitRoundCampfire_OnReplace_009397e0_test.cpp'
         PassPattern = '009397e0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00879900'
+        Module = 'NCameraModes::CProjectileWeapon'
+        Source = '00/87/NCameraModesCProjectileWeapon_Update_00879900.cpp'
+        TestSource = '00/87/NCameraModesCProjectileWeapon_Update_00879900_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00879900_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

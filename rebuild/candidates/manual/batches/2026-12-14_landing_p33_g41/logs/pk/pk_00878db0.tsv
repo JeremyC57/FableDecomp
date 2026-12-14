@@ -1,0 +1,14 @@
+# leaf ?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	_atan2f
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?atan2@@YAMMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?CrossWithUp@C3DVector@@QBE?AV1@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??GC3DVector@@QBE?BV0@XZ
+NOADDR	NOADDR	-	-	pickany	109	-	n	n	?GetAngleYZ@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetObservedPositionOnThing@?A0xa79b0498@@YI?AVC3DVector@@ABVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Reference@?$LookDirectionOwner@$1?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z@?A0xa79b0498@@SAP8CProjectileWeapon@NCameraModes@@BE?AVC3DVector@@MM@ZXZ

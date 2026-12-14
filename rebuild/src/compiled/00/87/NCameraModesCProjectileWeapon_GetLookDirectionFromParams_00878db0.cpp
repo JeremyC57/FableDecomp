@@ -1,81 +1,134 @@
-// NCameraModes::CProjectileWeapon::GetLookDirectionFromParams(float phi, float heightParam) const -- the projectile camera's look direction for an orbit angle and height: the horizontal look direction pitched (about its horizontal perpendicular) by the difference between the pitch towards the observed thing's aim point (1.6 above its position) from the camera position and the look direction's own pitch, both as wrapped fractions of a turn
+// NCameraModes::CProjectileWeapon::GetLookDirectionFromParams(float, float) const -- the camera look direction for a phi / height parameter pair, pitched onto the observed thing
 // Leaf: ?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z
-// Naming (NF157, 2026-11-20; PRIORITY q4538 / q5036 / q5037): in place in the row's own local models. CProjectileWeapon's three members
-//   are private as both PDBs spell them (Ego_r.pdb 0x00863210 / 0x00862D90 / 0x00862FA0, FableWin.pdb 0x029C8FC0 / 0x029C91F0 /
-//   0x029C90B0, all ABE): this row's own leaf ?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z (was QBE;
-//   no landed row references 0x00878DB0), 0x00878BE0 binds ?GetPosFromParams@..@@ABE?AVC3DVector@@MM@Z (its self row's leaf) and
-//   0x00878B60 ?GetLookDirectionXYFromParams@..@@ABE?AVC3DVector@@MM@Z (its self row's leaf). CBase::GetObservedThing returns
-//   const CThingGameObject* (Ego_r.pdb 0x00846960 / FableWin.pdb 0x02883590 ?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ,
-//   the self row 0x0084F1B0's leaf; was PBVCThing); CThingGameObject is only forward-declared (its header needs the retail CThing chain),
-//   so the call site converts the pointer to its CThing base (single inheritance, offset 0) for CThing::GetPos.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00878DB0, length 408 bytes (`ret 0Ch`: hidden C3DVector result, phi,
-// Fidelity: cast, not retail: GetObservedThing() returns the PDB `const CThingGameObject*`, forward-declared here because this row
-//   includes the non-retail CThing.h; the call site reaches CThing::GetPos through a C-style cast to the CThing base (offset 0, same
-//   bytes). Advisor decision (owner delegated, nf157); the port onto engine/CThingGameObject.h is queued.
-// heightParam). Ego_r.pdb `?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z` (private const);
-// the catalog label "CProjectileWeapon_CalculatePitch" is descriptive only. Callers: four sites in CProjectileWeapon's TU.
-// Callees: CProjectileWeapon::GetPosFromParams(float, float) const 0x00878BE0, NCameraModes::CBase::GetObservedThing() const
-//          0x0084F1B0, CThing::GetPos() const 0x004C73D0, CProjectileWeapon::GetLookDirectionXYFromParams(float, float)
-//          const 0x00878B60 (landed), _CIfmod 0x00BFEB28 (the fmod intrinsic), C3DVector::Rotate(const C3DVector&, float)
-//          0x00A13C60.
-// Pools: 1.6f 0x012777F0, 1/(2*pi) 0x01237F08, 0.0f 0x0122DEDC, 1.0f 0x0122DED8, 1.0 (double) 0x01237F00.
-// Shape: the target offset is `C3DVector(thing.X, thing.Y, thing.Z + 1.6f) - camera` (the Z sum parks in the heightParam
-// slot during the next call's pushes); each pitch is the landed facing-fraction shape (atan2 * 1/(2*pi) as a float, then
-// `if (f < 0 || f >= 1) { f = fmod(f, 1.0); if (f < 0) f += 1; }`) in a __forceinline helper. The horizontal length must be
-// a float local (`xy`) for retail's `fxch st(1) ; fxch st(1)` before fpatan. The rotation axis is built through a side
-// vector `(look.Y, -look.X, 0)` negated memberwise (retail's double fchs on look.X and the +0.0f Z store). The result is
-// returned by the memberwise user copy constructor (X through the x87, Y/Z as dwords).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00878DB0, 408 bytes; Ego_r.pdb / FableWin.pdb ?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z (private const).
+// Coordinator fix (pass 33 rows kit g41, route R-LNK2005-HEADER, 2026-12-14): Codex pass 33 row 0x00879900 NCameraModes::CProjectileWeapon::Update
+//   expands this body and emits its out-of-line copy as a pick-any COMDAT; this row defined it strongly, so the real VC7.1 link of the two
+//   gave LNK2005. The body now lives in the shared engine/NCameraModes_CProjectileWeaponParams.h (0x00879900's text, moved there
+//   verbatim), and this row emits the one pick-any COMDAT through an anonymous-namespace helper that names its own leaf (GOTCHAS nf86 /
+//   nf88; EXTRA_RULES 2026-12-08 B12A 1). The member is private, so the address is named in an explicit instantiation ([temp.explicit]
+//   turns off access checking there; pass 33 kit g20 form). The text above the include is 0x00879900's prelude (its configuration),
+//   so this object's copy is that row's copy. Measured: the same section bytes as HEAD's strong copy (c32x/work/comdat.py).
+//   Was: the same body as a strong out-of-line definition (79 lines).
+#define FABLE_RETAIL_CAMERA_THING_GROW_PASS33
+class CThing;
 #include "fable_compiler.h"
-extern "C" double __cdecl atan2(double y, double x);
-extern "C" double __cdecl fmod(double x, double y);
-extern "C" double __cdecl sqrt(double x);
-#pragma intrinsic(atan2, fmod, sqrt)
+#define FABLE_RETAIL_STLP_ORIGINAL_TRUE_UNINIT_COPY_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27
+#define FABLE_RETAIL_CAMERA_ROOT_ASSIGN_PASS33
+#define FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_C2DVECTOR_ORIGINAL_COPIES_PASS26
+#define FABLE_RETAIL_C3DVECTOR_GETANGLEYZ
+#define FABLE_RETAIL_C3DVECTOR_ADD_XY_GROUP
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COMPONENT_CTOR
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORMAL
+#define FABLE_RETAIL_C3DVECTOR_ACCURATE_SQUARE_GROUPS_PASS23
+#define FABLE_RETAIL_IS_THING_ALIVE
 
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() { }
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    C3DVector(const C3DVector& o) : X(o.X), Y(o.Y), Z(o.Z) { }
-    C3DVector operator-(const C3DVector& r) const { return C3DVector(X - r.X, Y - r.Y, Z - r.Z); }
-    void Rotate(const C3DVector& axis, float angle);          // 0x00A13C60
-};
+#define FABLE_RETAIL_SUMMONER_ORB_LIMIT_UPPER
+#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS_FIRST
+#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ORIGINAL_YXZ
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#define FABLE_RETAIL_C3DVECTOR_NONZERO
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_C3DVECTOR_ACCURATE_MAGNITUDE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_CROSSWITHUP
+#define FABLE_RETAIL_PROJECTILE_PRESSURE_PASS28
+#define FABLE_RETAIL_PROJECTILE_SETFOV_PASS28
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_SETPOSITION_INLINE
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER_INPUT
+#define FABLE_RETAIL_CCAMERAMODEDEF_CYLINDER
+#define FABLE_RETAIL_CPROJECTILEWEAPON_INVERTY_PASS28
+#define FABLE_RETAIL_PROJECTILE_UPDATE_PASS28
+#define FABLE_RETAIL_NCAMERAMODES_CPROJECTILEWEAPON_HEIGHT
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_ORIGINAL_TARGETING_QUERY
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_MAXDISTANCE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_NCAMERAMODES_CBASE
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_ACCESSORS
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_LEFTSTICK
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_SETTERS
+#define FABLE_RETAIL_FIRE_RANGED_WEAPON
+#define FABLE_RETAIL_CUSERPROFILEMANAGER
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEODEFAULTS
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_CAMERAINPUT
+#define FABLE_RETAIL_CTCHERORANGEDATTACKS_ZLOCKPRESSURE_INLINE
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_MAXTARGETINGDISTANCE
+#define FABLE_RETAIL_CTCHERORANGEDATTACKS
+#define FABLE_RETAIL_CTCTARGETINGPLAYER
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_C3DVECTOR_SQUARED_MAGNITUDE_ORIGINAL_EXPR_PASS23
+#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+#define FABLE_RETAIL_C3DVECTOR_SQUARE_GROUPED_PASS23
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_GROUPED_CROSS_PASS22
+#define FABLE_RETAIL_C3DVECTOR_CROSS_OPERATOR_PASS29
+#include <math.h>
+#include <float.h>
+#include "fable_assert.h"
+#include "engine/GFLimit.h"
+#include "engine/CAnimSet.h"
+#include "rebuild_abi.h"
+#include "engine/ThingAlive.h"
+#include "engine/C2DExtentsI.h"
 #include "engine/CThing.h"
-class CThingGameObject;                                       // engine/CThingGameObject.h (retail chain only); : CThingPhysical : CThing
-FABLE_FORCEINLINE float PitchFraction(const C3DVector& v)
-{
-    float xy = (float)sqrt(v.X * v.X + v.Y * v.Y);
-    float fraction = (float)atan2(v.Z, xy) * 0.15915493667125702f;
-    if (fraction < 0.0f || fraction >= 1.0f) {
-        fraction = (float)fmod(fraction, 1.0);
-        if (fraction < 0.0f)
-            fraction += 1.0f;
-    }
-    return fraction;
-}
-namespace NCameraModes {
-class CBase {
-public:
-    virtual void v00();
-    const CThingGameObject* GetObservedThing() const;         // 0x0084F1B0 (Ego_r / FableWin)
-};
-class CProjectileWeapon : public CBase {
-private:                                                      // Ego_r.pdb / FableWin.pdb: all three ABE (private const)
-    C3DVector GetPosFromParams(float phi, float heightParam) const;               // 0x00878BE0
-    C3DVector GetLookDirectionXYFromParams(float phi, float heightParam) const;   // 0x00878B60
-    C3DVector GetLookDirectionFromParams(float phi, float heightParam) const;
-};
-}
+class CTCMapwho;
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CThingFilter_IsNot.h"
 
-C3DVector NCameraModes::CProjectileWeapon::GetLookDirectionFromParams(float phi, float heightParam) const
-{
-    C3DVector camera = GetPosFromParams(phi, heightParam);
-    const C3DVector& thing = ((const CThing*)GetObservedThing())->GetPos();
-    C3DVector toTarget = C3DVector(thing.X, thing.Y, thing.Z + 1.6f) - camera;
-    C3DVector look = GetLookDirectionXYFromParams(phi, heightParam);
-    C3DVector side(look.Y, -look.X, 0.0f);
-    C3DVector axis(-side.X, -side.Y, side.Z);
-    float targetPitch = PitchFraction(toTarget);
-    float lookPitch = PitchFraction(look);
-    look.Rotate(axis, targetPitch - lookPitch);
-    return look;
+#include "engine/C2DBoxF.h"
+class CThing;
+#include "engine/NCameraModes_CProjectileWeapon.h"
+#include "engine/CCameraModeDef.h"
+#include "engine/NCameraModes_CTools.h"
+#include "engine/CThingPhysical.h"
+#include "engine/CThingGameObject.h"
+#include "engine/CTCHitLocations.h"
+#include "engine/CTCTargetingBase.h"
+#include "engine/CTCTargetingPlayer.h"
+#include "engine/CTCHeroRangedAttacks.h"
+#include "engine/C2DBoxI.h"
+#include "engine/C2DCoordI.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CWorld.h"
+#include "engine/CThingFilter_IsNot.h"
+#include "fable_user_profile.h"
+
+// The shared trigonometric functions use the same float-rounded turn constant as the root solver.
+#include "engine/NCameraModes_CProjectileWeaponParams.h"
+
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the shared inline body out of line as a pick-any COMDAT (retail
+// 0x00878DB0 is that out-of-line copy). Internal to this TU; never called.
+typedef C3DVector (NCameraModes::CProjectileWeapon::*OwnerFn)(float, float) const;
+template<OwnerFn Fn> struct LookDirectionOwner { static OwnerFn Reference() { return Fn; } };
+template struct LookDirectionOwner<&NCameraModes::CProjectileWeapon::GetLookDirectionFromParams>;
 }
