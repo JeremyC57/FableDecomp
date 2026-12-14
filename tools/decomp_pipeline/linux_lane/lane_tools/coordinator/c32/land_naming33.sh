@@ -46,6 +46,10 @@ for r in rows[1:]:
         assert q[0] in have, ('remove missing', q[0]); s[have[q[0]]] = None; rem += 1
     elif a == 'add':
         assert q[0] not in have, ('one address one name', q[0]); s.append('\t'.join(q[:4])); add += 1
+    elif a == 'replace':
+        assert q[0] in have and s[have[q[0]]] is not None, ('replace missing', q[0]); s[have[q[0]]] = '\t'.join(q[:4]); add += 1
+    elif a == 'keep':
+        assert q[0] in have, ('keep missing', q[0])
     else: sys.exit('unknown action ' + a)
 open(p, 'w').write('\n'.join(l for l in s if l is not None) + '\n'); print('descriptive add', add, 'remove', rem)
 PY
