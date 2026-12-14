@@ -144,6 +144,7 @@ respell/004e0900	004e0900	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: G
 respell/004e76df	004e76df	g08: TRACKER: NEW_SPLIT 004dd170 standin -> split_unknown ??0?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVC (004e76df) || ?TextureFormat_Handler_01@ListNodeOwner_004dd170@@QAEPAU1@KK@Z (self)
 respell/004e7cc3	004e7cc3	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
 respell/00502170	00502170	g02: PK: 3 gained copies not EQ and reachable
+respell/005177e0	005177e0	g29: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
 respell/005fc0c0	005fc0c0	g09: PK: 3 NEQ copies (HEAD 0)
 respell/0064a515	0064a515	g05: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (1 BAD lines))
 respell/00651a7e	00651a7e	g08: TRACKER: NEW_SPLIT 00651a7e agree_unverified -> split_fixable ??0CDrawAbilityButtons@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (self) || ??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z (006579b0)
@@ -155,7 +156,7 @@ respell/00656fab	00656fab	g08: TRACKER: NEW_SPLIT 00515c20 standin -> split_unkn
 respell/00659c7e	00659c7e	g08: TRACKER: NEW_SPLIT 0065ef94 agree_unverified -> split_fixable ??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z (00659c7e) || ??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z (self)
 respell/0065ef94	0065ef94	g08: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (4 BAD lines) / head: GATE2 BAD (3 BAD lines))
 respell/00693b30	00693b30	g08: PK: 2 gained copies not EQ and reachable
-respell/006a2d40	006a2d40	g14: TRACKER: NEW_SPLIT 006a2d40 agree_std -> split_unknown ??$swap@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@YIXAAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0@Z (self) || ?iter_swap@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@0@Z (006a3440)
+respell/006a2d40	006a2d40	g29: TRACKER: NEW_SPLIT 006a2d40 agree_std -> split_unknown ??$swap@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@YIXAAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0@Z (self) || ?iter_swap@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@0@Z (006a3440)
 respell/006a3130	006a3130	g08: PK: 4 gained copies not EQ and reachable
 respell/006a3180	006a3180	g08: PK: 4 gained copies not EQ and reachable
 respell/006a31d0	006a31d0	g08: PK: 4 gained copies not EQ and reachable
@@ -176,6 +177,7 @@ respell/00809970	00809970	g24: PK: 4 gained copies not EQ and reachable
 respell/00809d60	00809d60	g08: LINK: LNK2005 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ defined in 00a01b50.obj and 00809d60.obj (HEAD link has no such duplicate)
 respell/00826420	00826420	g04: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (6 BAD lines) / head: GATE2 OK (0 BAD lines))
 respell/0082c5e0	0082c5e0	g08: PK: 10 gained copies not EQ and reachable
+respell/0083b7f0	0083b7f0	g29: PK: 1 gained copies not EQ and reachable
 respell/0089ac80	0089ac80	g09: PK: 3 NEQ copies (HEAD 0)
 respell/008a80f0	008a80f0	g03: PK: 2 gained copies not EQ and reachable
 respell/008a9ae0	008a9ae0	g09: PK: 3 NEQ copies (HEAD 2)
@@ -425,6 +427,8 @@ rows/00509a20/respell/00a2e960	00a2e960	g25: TEST: LINK_FAIL with the landed tes
 rows/005a94bd/respell/005bc988	005bc988	g22: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
 rows/005a94bd/respell/005bcae3	005bcae3	g22: MULTI_TARGET: ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ would be bound at two addresses
 rows/005ac10e/respell/005d94b0	005d94b0	g09: TRACKER: NEW_SPLIT 013b8bc8 agree_descriptive -> split_fixable ?MostRecentDefIndexCached@CTCInventoryItem@@0JA (005d94b0) || ?s_CachedDefIndex@CTCInventoryItem@@2JA (005d9320)
+rows/005ac10e/respell/005d9b50	005d9b50	g29: TRACKER: NEW_SPLIT 013b8c18 agree_descriptive -> split_fixable ?MostRecentInventoryItemDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCInventoryItemDef@@@@A (005d9b50) || ?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A (005d9320)
+rows/005ac10e/respell/0099be70	0099be70	g29: LINK: LNK2005 ?UnassignString@CWideString@@IAEXXZ defined in 0099be70.obj and 0099b8d0.obj (HEAD link has no such duplicate)
 rows/005b9641/respell/0043f450	0043f450	g22: PK: 2 gained copies not EQ and reachable
 rows/005b9641/respell/004c2130	004c2130	g22: PK: 2 gained copies not EQ and reachable
 rows/005b9641/respell/005ba765	005ba765	g15: TEST: LINK_FAIL with the landed test and with the Codex test
@@ -446,5 +450,6 @@ rows/0070e2a0/respell/007108e0	007108e0	g24: PK: 34 gained copies not EQ and rea
 rows/0070e2a0/respell/00710900	00710900	g04: PK: 35 gained copies not EQ and reachable
 rows/0070e2a0/respell/00a3be70	00a3be70	g03: PK: 35 gained copies not EQ and reachable
 rows/0070e2a0/respell/00a3d380	00a3d380	g16: VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (9 BAD lines) / head: GATE2 BAD (11 BAD lines))
+rows/00752b00/respell/00799350	00799350	g29: TRACKER: WORSE 012305a0 agree_unverified -> - 
 rows/0078891d/respell/0078971d	0078971d	g02: PK: 3 NEQ copies (HEAD 2)
 rows/007a76f0/respell/006e0be0	006e0be0	g23: LINK: LNK2005 ??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z defined in 0065f604.obj and 006e0be0.obj (HEAD link has no such duplicate)

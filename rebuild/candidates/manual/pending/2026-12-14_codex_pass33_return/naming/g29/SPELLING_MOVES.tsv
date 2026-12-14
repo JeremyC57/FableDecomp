@@ -1,0 +1,4 @@
+address	status	n_before	n_after	spellings_after
+006250b0	split_fixable	3	2	??0CUIStateDef@@QAE@ABU0@@Z (self) || ??0CUIStateDef@NUISystem@@QAE@ABV01@@Z (00631590)
+0099c7e0	split_unknown	3	2	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z (0099b8d0,self) || @FableWideStringAppendRange_0099C7E0@20 (0099b940)
+0129a8e0	split_unknown	5	4	?g_EmptyCharString_0129A8E0@@3PADA (0099af00) || ?g_FableEmptyWideString_0129A8E0@@3PAGA (0099af10) || ?g_emptyWideString@@3PAGA (0099b070) || _g_emptyWideStringData (0099bdb0)

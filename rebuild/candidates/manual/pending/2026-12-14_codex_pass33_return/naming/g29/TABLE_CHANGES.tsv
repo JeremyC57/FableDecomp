@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	??0CElement124_006250b0@@QAE@ABU0@@Z	006250b0	00633340	naming
+delete	?_M_append@CWideBasicString@@QAEAAU1@PBG0ABUforward_iterator_tag@@@Z	0099c7e0	0099b8d0	naming
+delete	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCTattooDef@@@@ABV3@ABU__false_type@2@I_N@Z	00721b10	0071dd50	naming
+delete	?g_FableEmptyWideString@@3PAGA	0129a8e0	0099b8d0	naming
+add	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCTattooDef@@@@ABV3@ABU__false_type@2@I_N@Z	00721b10	0071dd50	naming
+add	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z	0099c7e0	0099b8d0	naming

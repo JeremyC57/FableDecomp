@@ -1,0 +1,5 @@
+symbol	target	old_witness	residual_binders	n_candidates	capped
+??0CElement124_006250b0@@QAE@ABU0@@Z	006250b0	00633340	-	0	n
+?_M_append@CWideBasicString@@QAEAAU1@PBG0ABUforward_iterator_tag@@@Z	0099c7e0	0099b8d0	-	7	n
+?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCTattooDef@@@@ABV3@ABU__false_type@2@I_N@Z	00721b10	0071dd50	-	3	n
+?g_FableEmptyWideString@@3PAGA	0129a8e0	0099b8d0	-	0	n

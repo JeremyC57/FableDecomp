@@ -1,0 +1,7 @@
+address	unit	reason
+0083b7f0	respell/0083b7f0	PK: 1 gained copies not EQ and reachable
+006a2d40	respell/006a2d40	TRACKER: NEW_SPLIT 006a2d40 agree_std -> split_unknown ??$swap@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@YIXAAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0@Z (self) || ?iter_swap@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@0@Z (006a3440)
+00799350	rows/00752b00/respell/00799350	TRACKER: WORSE 012305a0 agree_unverified -> - 
+005d9b50	rows/005ac10e/respell/005d9b50	TRACKER: NEW_SPLIT 013b8c18 agree_descriptive -> split_fixable ?MostRecentInventoryItemDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCInventoryItemDef@@@@A (005d9b50) || ?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A (005d9320)
+005177e0	respell/005177e0	VFTABLE: vtgate2 has BAD lines HEAD lacks (new: GATE2 BAD (3 BAD lines) / head: GATE2 BAD (3 BAD lines))
+0099be70	rows/005ac10e/respell/0099be70	LINK: LNK2005 ?UnassignString@CWideString@@IAEXXZ defined in 0099be70.obj and 0099b8d0.obj (HEAD link has no such duplicate)

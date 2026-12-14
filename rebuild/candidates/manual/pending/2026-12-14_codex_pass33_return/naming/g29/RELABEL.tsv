@@ -1,0 +1,8 @@
+00517480	std	__copy<class_C2DLineF_*,_class_std::back_insert_iterator<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>,_int>
+005baa6b	std::_Vector_base<class_CCompositeBlendDesc,_class_std::allocator<class_CCompositeBlendDesc>>	_Vector_base<class_CCompositeBlendDesc,_class_std::allocator<class_CCompositeBlendDesc>>
+006235f0	std::_Rb_tree_iterator<struct_std::pair<class_CThing_*const,_class_NUISystem::CComponent_*>,_struct_std::_Nonconst_traits<struct_std::pair<class_CThing_*const,_class_NUISystem::CComponent_*>>>	operator--
+00633340	std	uninitialized_fill_n<class_NUISystem::CUIStateDef_*,_unsigned_int,_class_NUISystem::CUIStateDef>
+00654d0c	std	fill_n<class_NPlayerGui::CDrawBase_**,_unsigned_int,_class_NPlayerGui::CDrawBase_*>
+006699c0	std::_Rb_tree<unsigned_long,_struct_std::pair<unsigned_long_const,_long>,_struct_std::_Select1st<struct_std::pair<unsigned_long_const,_long>>,_struct_std::less<unsigned_long>,_class_std::allocator<struct_std::pair<unsigned_long_const,_long>>>	find
+0074cee0	std	__find<class_CIntelligentPointer<class_CThingCreatureBase>_*,_class_CIntelligentPointer<class_CThingCreatureBase>>
+0084eb90	std	__uninitialized_copy<class_CCountedPointer<class_NCameraModes::CSubComponentBase>_*,_class_CCountedPointer<class_NCameraModes::CSubComponentBase>_*>
