@@ -22995,7 +22995,7 @@ address	symbol	status	leaf_given
 00c202b0	?GetAddr@T@@QAEPAUSub@@XZ	MATCH	sub_00c202b0
 00c202f0	??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ	RELOCATION_MATCH	??1CVtable_012b3420_Derived_00c202f0
 00c20370	?CTCScriptedControl_IsActive@@YIHPAVCTCScriptedControl@@0@Z	RELOCATION_MATCH	IsActive
-00c203a0	??0CMessageListOwner_00c203a0@@QAE@XZ	RELOCATION_MATCH	??0CMessageListOwner_00c203a0@
+00c203a0	??0CSoundPlayParameterOverride@@QAE@XZ	RELOCATION_MATCH	??0CSoundPlayParameterOverride@@QAE@XZ
 00c203c0	?TransferOut@@YIXPAUCPersistTraitsLong@@HPAVCPersistContext@@@Z	RELOCATION_MATCH	TransferOut
 00c20400	?TransferOut@CPersistTraits_long@@QAEXPAX@Z	RELOCATION_MATCH	TransferOut
 00c20440	?bind2nd_greater@@YIXPAUObj@@HJ@Z	RELOCATION_MATCH	SetFilter_00c20440

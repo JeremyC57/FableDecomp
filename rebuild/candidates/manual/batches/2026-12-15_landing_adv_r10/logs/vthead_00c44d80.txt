@@ -1,0 +1,4 @@
+??_7?$PKCTRItemVisitor@VCUnprovenListItem_012b4190@@@@6B@ retail vftable not found
+??_7CAmbientVolumeVisitor@@6B@ retail vftable not found
+??_7CVtable_012b4150@@6B@ retail vftable not found
+GATE2 BAD

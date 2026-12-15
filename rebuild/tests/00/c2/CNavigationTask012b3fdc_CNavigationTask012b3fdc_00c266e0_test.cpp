@@ -7,13 +7,14 @@
 #include <stdio.h>
 #include <string.h>
 #include <new>
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
 #define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
 #include "libpk/CPooledResource.h"
 
 static int g_headCtors, g_positionCtors, g_slot0;
 static const void* g_headAt;
 static const void* g_positionAt;
-CMessageListOwner_00c203a0::CMessageListOwner_00c203a0() { ++g_headCtors; g_headAt = this; }
+CSoundPlayParameterOverride::CSoundPlayParameterOverride() { ++g_headCtors; g_headAt = this; }
 CSoundPosition::CSoundPosition() { ++g_positionCtors; g_positionAt = this; }
 long* CPooledResource::GetIndexSlot() { ++g_slot0; return &m_id; }
 void CPooledResource::EventStop(CSoundEventManager*) {}

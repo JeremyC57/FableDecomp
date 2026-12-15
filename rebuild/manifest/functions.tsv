@@ -44724,7 +44724,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c20340	GetDistance	CSoundPosition	__thiscall	void	1	CDraw2DText *	1	yes	accepted									
 00c20370	IsActive	CTCScriptedControl	__thiscall	bool	1	CTCScriptedControl *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCScriptedControl_IsActive_00c20370.cpp
 00c20390	SEventRecord	SEventRecord	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted									
-00c203a0	CMessageListOwner_00c203a0	CMessageListOwner_00c203a0	__thiscall	undefined	1	CAtmosProcess *	0	yes	accepted									
+00c203a0	CSoundPlayParameterOverride	CSoundPlayParameterOverride	__thiscall	undefined	1	CAtmosProcess *	0	yes	accepted									
 00c203c0	SetGain	CSoundPlayParameterOverride	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CPersistTraitslong_TransferOut_00c203c0.cpp
 00c203e0	SetPitch	CSoundPlayParameterOverride	__thiscall	void	1	CBrainOutput *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBrainOutput_SetAsPumpCombatActions_00c203e0.cpp
 00c20400	SetPitchVar	CSoundPlayParameterOverride	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CPersistTraitslong_TransferOut_00c20400.cpp

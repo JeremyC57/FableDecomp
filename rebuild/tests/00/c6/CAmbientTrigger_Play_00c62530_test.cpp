@@ -33,22 +33,15 @@ struct CAmbientSoundDef_00c62530 {
     CUnprovenPackedParameterRange Range;                // +0x08
 };
 
-struct CMessageEventList { void* head; };
-struct CMessageListOwner_00c203a0 {
-    long  m_state;
-    short m_index;
-    short m_count;
-    CMessageEventList m_messages;
-    CMessageListOwner_00c203a0();                       // 0x00C203A0
-};
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#include "libpk/CSoundPlayParameterOverride.h"   // CSoundPlayParameterOverride (0x1c bytes, constructor 0x00C203A0; best-guess name)
 struct SEventRecord {
     C3DVector     m_position;
     unsigned char m_flag;
     SEventRecord();                                     // 0x00C20390
 };
 struct CPKVoiceParams {
-    CMessageListOwner_00c203a0 m_filter;
-    unsigned char _unset00c[0x10];
+    CSoundPlayParameterOverride m_filter;
     long  m_loopCount;
     long  m_delay;
     float m_volume;
@@ -130,11 +123,11 @@ float C3DVector::GetMagnitude() const { return (float)sqrt(X * X + Y * Y + Z * Z
 C3DVector __fastcall operator+(const C3DVector& a, const C3DVector& b) { return C3DVector(a.X + b.X, a.Y + b.Y, a.Z + b.Z); }
 float CUnprovenPackedParameterRange::GetMinimum() const { return MinimumWord; }
 float CUnprovenPackedParameterRange::GetMaximum() const { return MaximumWord; }
-CMessageListOwner_00c203a0::CMessageListOwner_00c203a0() : m_state(0), m_index(0), m_count(0) { m_messages.head = 0; }
+CSoundPlayParameterOverride::CSoundPlayParameterOverride() : WhichParams(0), WhichGainSendFaders(0), WhichPitchSendFaders(0) {}
 SEventRecord::SEventRecord() : m_position(-1, -1, -1), m_flag(7) { }
 static float g_set2 = -999, g_set3 = -999, g_set9 = -999;
-void CPKVoiceParams::SetMinDistance(float v) { g_set2 = v; m_filter.m_state |= 4; }
-void CPKVoiceParams::SetMaxDistance(float v) { g_set3 = v; m_filter.m_state |= 8; }
+void CPKVoiceParams::SetMinDistance(float v) { g_set2 = v; m_filter.WhichParams |= 4; }
+void CPKVoiceParams::SetMaxDistance(float v) { g_set3 = v; m_filter.WhichParams |= 8; }
 void CPKVoiceParams::SetScale(float v) { g_set9 = v; }
 static CPKVoiceParams g_played;
 static long g_playSound = 0, g_playFlags = -1;
@@ -174,7 +167,7 @@ int main()
             g_played.m_delay != 0 || g_played.m_flags != 0 || g_played.m_group != 0 || g_played.m_owner != 0 || g_played.m_user != 0) {
             std::printf("00c62530_TEST FAIL params\n"); return 1;
         }
-        if (fabs(g_set2 - (10 - d)) > 1e-3f || fabs(g_set3 - (50 - d)) > 1e-3f || g_set9 != 1.0f || (g_played.m_filter.m_state & 12) != 12) {
+        if (fabs(g_set2 - (10 - d)) > 1e-3f || fabs(g_set3 - (50 - d)) > 1e-3f || g_set9 != 1.0f || (g_played.m_filter.WhichParams & 12) != 12) {
             std::printf("00c62530_TEST FAIL range\n"); return 1;
         }
     }

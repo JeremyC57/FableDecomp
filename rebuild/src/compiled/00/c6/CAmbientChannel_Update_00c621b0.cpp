@@ -23,22 +23,15 @@
 //   params.m_links.m_position copy does). Grades: 3 (2nd: GetHandleTable as a thiscall member; 3rd: memberwise copy).
 #include "engine/C3DVector.h"
 
-struct CMessageEventList { void* head; };
-struct CMessageListOwner_00c203a0 {
-    long  m_state;
-    short m_index;
-    short m_count;
-    CMessageEventList m_messages;
-    CMessageListOwner_00c203a0();                       // 0x00C203A0
-};
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#include "libpk/CSoundPlayParameterOverride.h"   // CSoundPlayParameterOverride (0x1c bytes, constructor 0x00C203A0; best-guess name)
 struct SEventRecord {
     C3DVector     m_position;
     unsigned char m_flag;
     SEventRecord();                                     // 0x00C20390
 };
 struct CPKVoiceParams {
-    CMessageListOwner_00c203a0 m_filter;
-    unsigned char _unset00c[0x10];
+    CSoundPlayParameterOverride m_filter;               // +0x00 .. +0x1c (constructor 0x00C203A0)
     long  m_loopCount;
     long  m_delay;
     float m_volume;

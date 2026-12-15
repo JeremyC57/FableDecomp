@@ -9,17 +9,8 @@
 #define __forceinline inline
 #define __int64 long long
 #endif
-struct CMessageEventList {
-    void* head;
-};
-
-struct CMessageListOwner_00c203a0 {                     // 12 bytes
-    long  m_state;                                      // +0x00 (flag word, |= 0x20 by the filter setter)
-    short m_index;                                      // +0x04
-    short m_count;                                      // +0x06
-    CMessageEventList m_messages;                       // +0x08
-    CMessageListOwner_00c203a0();                       // 0x00C203A0
-};
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#include "libpk/CSoundPlayParameterOverride.h"   // CSoundPlayParameterOverride (0x1c bytes, constructor 0x00C203A0; best-guess name)
 
 struct CNavigationLayer {                               // 16 bytes
     void* m_pFirst;                                     // +0x00
@@ -30,8 +21,7 @@ struct CNavigationLayer {                               // 16 bytes
 };
 
 struct CPKVoiceParams {                      // 0x50 bytes
-    CMessageListOwner_00c203a0 m_filter;                // +0x00
-    unsigned char _unset00c[0x10];                      // +0x0c .. +0x1c (left unset here)
+    CSoundPlayParameterOverride m_filter;
     long  m_loopCount;                                  // +0x1c
     long  m_delay;                                      // +0x20
     float m_volume;                                     // +0x24
@@ -98,16 +88,16 @@ static int g_stops = 0, g_volumes = 0, g_plays = 0, g_drops = 0, g_filter = 0, g
 static float g_lastVolume = 0.0f, g_playVolume = 0.0f;
 static long g_playSound = 0;
 static bool g_finished = false;
-CMessageListOwner_00c203a0::CMessageListOwner_00c203a0() : m_state(0), m_index(0), m_count(0) { m_messages.head = 0; }
+CSoundPlayParameterOverride::CSoundPlayParameterOverride() : WhichParams(0), WhichGainSendFaders(0), WhichPitchSendFaders(0) {}
 CNavigationLayer::CNavigationLayer() : m_pFirst(0), m_pSecond(0), m_pThird(0), m_flag(0) {}
-void CPKVoiceParams::SetFilter_00c20440(long filter) { g_filter = (int)filter; m_filter.m_state |= 0x20; }
+void CPKVoiceParams::SetFilter_00c20440(long filter) { g_filter = (int)filter; m_filter.WhichParams |= 0x20; }
 void CSoundEventManager::StopVoice(long handle) { ++g_stops; g_lastStopped = (int)handle; }
 void CSoundEventManager::SetVoiceVolume(long handle, float volume) { ++g_volumes; g_lastVolume = volume; if (handle != 7) g_bad = 1; }
 long CSoundEventManager::Play(long soundID, long flags, const CPKVoiceParams* p)
 {
     ++g_plays; g_playSound = soundID; g_playVolume = p->m_volume;
     if (flags != 0 || p->m_loopCount != -1 || p->m_priority != 0 || p->m_pitch != 1.0f || p->m_delay != 0) g_bad = 1;
-    if (p->m_flags != 0 || p->m_group != 0 || p->m_owner != 0 || p->m_user != 0 || (p->m_filter.m_state & 0x20) == 0) g_bad = 1;
+    if (p->m_flags != 0 || p->m_group != 0 || p->m_owner != 0 || p->m_user != 0 || (p->m_filter.WhichParams & 0x20) == 0) g_bad = 1;
     if (p->m_links.m_pFirst != 0 || p->m_links.m_flag != 0) g_bad = 1;
     return 7;
 }

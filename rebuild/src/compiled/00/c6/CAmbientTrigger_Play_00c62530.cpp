@@ -10,7 +10,7 @@
 // Callees: CAmbientTrigger::RemoveHandle 0x00C62500 / GetHandleTable 0x00C62440; CAmbientSource::GetVolume 0x00C46F40;
 //   CUnprovenPackedParameterRange::GetMinimum 0x00C1BA60 / GetMaximum 0x00C1BA70 (the sound's distance range at +8);
 //   C3DVector::GetMagnitude 0x00C25970, operator+ 0x00C257E0 (__fastcall, hidden result in ecx); the 0x50-byte play
-//   parameter block of the landed CSoundLoop_00c37840::Update 0x00C37840 (member ctors CMessageListOwner_00c203a0
+//   parameter block of the landed CSoundLoop_00c37840::Update 0x00C37840 (member ctors CSoundPlayParameterOverride
 //   0x00C203A0 and SEventRecord 0x00C20390, inline scalar initialisers) and its setters 0x00C20480 / 0x00C204A0 /
 //   0x00C20420 (float arguments: `fstp [esp]`); CAmbientDef::ApplyTo 0x00C383D0 (params, true, true);
 //   CSoundEventManager::Play 0x00C13140 (sound, 0, &params) on the table GetHandleTable returns.
@@ -50,22 +50,15 @@ struct CAmbientSoundDef_00c62530 {
     CUnprovenPackedParameterRange Range;                // +0x08
 };
 
-struct CMessageEventList { void* head; };
-struct CMessageListOwner_00c203a0 {
-    long  m_state;
-    short m_index;
-    short m_count;
-    CMessageEventList m_messages;
-    CMessageListOwner_00c203a0();                       // 0x00C203A0
-};
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#include "libpk/CSoundPlayParameterOverride.h"   // CSoundPlayParameterOverride (0x1c bytes, constructor 0x00C203A0; best-guess name)
 struct SEventRecord {
     C3DVector     m_position;
     unsigned char m_flag;
     SEventRecord();                                     // 0x00C20390
 };
 struct CPKVoiceParams {
-    CMessageListOwner_00c203a0 m_filter;
-    unsigned char _unset00c[0x10];
+    CSoundPlayParameterOverride m_filter;               // +0x00 .. +0x1c (constructor 0x00C203A0)
     long  m_loopCount;
     long  m_delay;
     float m_volume;

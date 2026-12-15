@@ -5864,7 +5864,7 @@ __wcsupr	00f3fb8a	00557a10
 ?PlayerModeInfo@CPlayer@@2PAUCPlayerModeInfo@@A	013b8c88	00633bf0
 ??0CView3DThirdPerson@NDisplayView@@QAE@XZ	0069e940	00633f10
 ?SetView@CDisplayViewManager@@QAEXPAUCViewBase@@@Z	00640050	00633f10
-??0CMessageListOwner_00c203a0@@QAE@XZ	00c203a0	00c37840
+??0CSoundPlayParameterOverride@@QAE@XZ	00c203a0	00c37840
 ?AddBoastQuestInfo@CQ_BountyHuntScript@NScript@@QAEXXZ	00d17ea0	00d17da0
 ?StartRound@CQ_FireHeartScript@NScript@@QAEXXZ	00d39960	00d3ad60
 ??_7CIsThingConscious@@6B@	012c2fe8	00e16a80
@@ -6388,7 +6388,7 @@ __imp__WaitMessage@0	01440380	009a6370
 ?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	00b49010	00b480e0
 ?_M_insert_overflow@?$CPointerVector@UCManagerShadowedSpotLight@@@@QAEXPAPAUCManagerShadowedSpotLight@@ABQAU2@ABU__true_type@@I_N@Z	00b49ed0	00b480e0
 ?g_ShadowedSpotLightHeap@@3U?$CDynamicObjectHeap@$0DI@$0BA@@@A	01437450	00b480e0
-?GetPressed@SInputSnapshot@@QAEGJ@Z	00c27bc0	00c44ab0
+?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z	00c27bc0	00c44ab0
 ?resize@CFloatVector@@QAEXKABM@Z	00442770	0043a380
 ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	00802650	00635840
 ?SetBoneIndex@C3DGroup2@@QAEXJ@Z	00ac4070	00ae37d0

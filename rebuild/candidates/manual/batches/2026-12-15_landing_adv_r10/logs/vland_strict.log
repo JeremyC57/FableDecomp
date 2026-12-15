@@ -1,0 +1,74 @@
+addr       parity           behav  name
+00c203a0   RELOCATION_MATCH PASS   CSoundPlayParameterOverride
+00c10a30   RELOCATION_MATCH PASS   CPKVoiceParams
+00c12d50   WARN RELOC_NAME: ??0SEventRecord@@QAE@XZ -> 00c20390 labelled 'CSoundPosition::CSoundPosition'
+00c12d50   WARN RELOC_NAME: ?Bind@CQuery_00c12d50@@QAEXPAX@Z -> 00c27c10 labelled 'CPKVoiceParams::Load'
+00c12d50   WARN RELOC_NAME: ?Resolve@CCombatGeometry_00c12d50@@QAEPAUCHit_00c12d50@@PAX0PAUCQuery_00c12d50@@J@Z -> 00c12cd0 labelled 'CSoundEventManager::StartEvent'
+00c12d50   WARN STANDIN_LEAF ?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z (catalog _global::Combat_ResolveBlockWithGeometry; address-only name)
+00c12d50   RELOCATION_MATCH PASS   Combat_ResolveBlockWithGeometry
+00c13310   WARN RELOC_NAME: ??0SEventRecord@@QAE@XZ -> 00c20390 labelled 'CSoundPosition::CSoundPosition'
+00c13310   WARN RELOC_NAME: ?Bind@SNavigationRequest_00c13310@@QAEXPAX@Z -> 00c27c10 labelled 'CPKVoiceParams::Load'
+00c13310   WARN RELOC_NAME: ?Load@CNavigationHost_00c13310@@QAEJPAXPAUSNavigationRequest_00c13310@@@Z -> 00c131c0 labelled 'CSoundSystem_00c131c0::PlaySoundList'
+00c13310   WARN STANDIN_LEAF ?LoadLayer@CNavigationHost_00c13310@@QAEJPAX0@Z (catalog _global::CNavigationLayer_LoadAndInitialize; address-only name)
+00c13310   RELOCATION_MATCH PASS   CNavigationLayer_LoadAndInitialize
+00c266e0   RELOCATION_MATCH PASS   CPooledResource
+00c44ab0   WARN STANDIN_LEAF ?Initialize@CAmbientEmitter@@QAEXXZ (catalog CMouseCursor::Initialize; names another function)
+00c44ab0   RELOCATION_MATCH PASS   Initialize
+00c11f00   RELOCATION_MATCH PASS   AcquireEvent
+00c13140   RELOCATION_MATCH PASS   Play
+00c14a80   RELOCATION_MATCH PASS   ApplyTo
+00c20420   RELOCATION_MATCH PASS   SetScale
+00c20480   WARN RELOC_NAME: ?SetMinDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bb80 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c20480   RELOCATION_MATCH PASS   SetMinDistance
+00c204a0   WARN RELOC_NAME: ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bba0 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c204a0   RELOCATION_MATCH PASS   SetMaxDistance
+00c21df0   MATCH            PASS   TakeFreeEvent
+00c27c10   RELOCATION_MATCH PASS   Load
+00c29ec0   MATCH            PASS   AddMember
+00c29f70   RELOCATION_MATCH PASS   Initialise
+00c2a390   RELOCATION_MATCH PASS   GetTrackHeight
+00c2c670   RELOCATION_MATCH PASS   ApplyTo
+00c2c7b0   RELOCATION_MATCH PASS   ApplyTo
+00c377b0   MATCH            PASS   Accumulate
+00c383d0   RELOCATION_MATCH PASS   ApplyTo
+00c44bc0   RELOCATION_MATCH PASS   Visit
+00c44d80   RELOCATION_MATCH PASS   CAmbientVolumeVisitor
+00c61ce0   MATCH            PASS   GetContext
+00c61cf0   RELOCATION_MATCH PASS   GetEventManager
+00c61d10   RELOCATION_MATCH PASS   Trigger
+00c61f60   RELOCATION_MATCH PASS   UpdateScaledParameter
+01211793   RELOCATION_MATCH PASS   Unwind@01211793
+012117c2   RELOCATION_MATCH PASS   Unwind@012117c2
+012117e6   RELOCATION_MATCH PASS   Unwind@012117e6
+
+WINS: 30
+  00c203a0 RELOCATION_MATCH CSoundPlayParameterOverride::??0CSoundPlayParameterOverride@@QAE@XZ
+  00c10a30 RELOCATION_MATCH CPKVoiceParams::??0CPKVoiceParams@@QAE@XZ
+  00c12d50 RELOCATION_MATCH _unattributed::?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z
+  00c13310 RELOCATION_MATCH _unattributed::?LoadLayer@CNavigationHost_00c13310@@QAEJPAX0@Z
+  00c266e0 RELOCATION_MATCH CPooledResource::??0CPooledResource@@QAE@XZ
+  00c44ab0 RELOCATION_MATCH CAmbientEmitter::?Initialize@CAmbientEmitter@@QAEXXZ
+  00c11f00 RELOCATION_MATCH CSoundEventManager::?AcquireEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z
+  00c13140 RELOCATION_MATCH CSoundEventManager::?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z
+  00c14a80 RELOCATION_MATCH PKCDeferredBank::?ApplyTo@PKCDeferredBank@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+  00c20420 RELOCATION_MATCH CPKVoiceParams::?SetScale@CPKVoiceParams@@QAEXM@Z
+  00c20480 RELOCATION_MATCH CPKVoiceParams::?SetMinDistance@CPKVoiceParams@@QAEXM@Z
+  00c204a0 RELOCATION_MATCH CPKVoiceParams::?SetMaxDistance@CPKVoiceParams@@QAEXM@Z
+  00c21df0 MATCH CSoundEventSet::?TakeFreeEvent@CSoundEventSet@@QAEPAUCSoundEvent@@XZ
+  00c27c10 RELOCATION_MATCH CPKVoiceParams::?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z
+  00c29ec0 MATCH CSoundEventGroup::?AddMember@CSoundEventGroup@@QAEXPAUCSoundEvent@@@Z
+  00c29f70 RELOCATION_MATCH CSoundEventGroup::?Initialise@CSoundEventGroup@@QAEXPAUCSoundEventManager@@JPAUCSoundEvent@@@Z
+  00c2a390 RELOCATION_MATCH CGridCursorWorld::?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z
+  00c2c670 RELOCATION_MATCH PKCFlagPatch::?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z
+  00c2c7b0 RELOCATION_MATCH CAmbientBankLayer::?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+  00c377b0 MATCH CUnprovenListItem_012b4190::?Accumulate@CUnprovenListItem_012b4190@@QAEXM@Z
+  00c383d0 RELOCATION_MATCH CAmbientDef::?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+  00c44bc0 RELOCATION_MATCH CAmbientVolumeVisitor::?Visit@CAmbientVolumeVisitor@@UAEXPAVCUnprovenListItem_012b4190@@@Z
+  00c44d80 RELOCATION_MATCH CAmbientVolumeVisitor::??0CAmbientVolumeVisitor@@QAE@M@Z
+  00c61ce0 MATCH CPKVoiceHandle::?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z
+  00c61cf0 RELOCATION_MATCH CPKVoiceHandle::?GetEventManager@CPKVoiceHandle@@QAEPAUCSoundEventManager@@PAVCAmbientEmitter@@@Z
+  00c61d10 RELOCATION_MATCH CAmbientEvent::?Trigger@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z
+  00c61f60 RELOCATION_MATCH CPKVoiceHandle::?UpdateScaledParameter@CPKVoiceHandle@@QAEXPAVCAmbientEmitter@@@Z
+  01211793 RELOCATION_MATCH _global::Unwind@01211793
+  012117c2 RELOCATION_MATCH _global::Unwind@012117c2
+  012117e6 RELOCATION_MATCH _global::Unwind@012117e6

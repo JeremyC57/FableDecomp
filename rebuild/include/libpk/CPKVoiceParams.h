@@ -17,17 +17,12 @@ struct Input;
 // +0x1c/+0x20, 1.0f at +0x24/+0x28, zeroed +0x2c, the position (0x00C20390) at +0x30, zeroed +0x40/+0x44(short)/+0x48/+0x4c.
 // Load 0x00C27C10 copies an LHA::CEventPlayOptions into +0x1c..+0x44 field by field (EmitterId, UserData, Gain, Pitch, Is3D,
 // Pos -> Position, HeadRelative -> Position.Relative, Pan, WhichCallbacks), so the members carry that record's names.
-// The head object keeps its landed spelling (0x00C203A0's own row; the respell is queued: NAME_FIXES_QUEUE line 597 0x00C203A0).
+// The head object is the 0x1c-byte CSoundPlayParameterOverride (libpk/CSoundPlayParameterOverride.h; its constructor is 0x00C203A0,
+// best-guess name, descriptive_names.tsv), under both branches; CSoundPlayParameters needs FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31.
 #include "libpk/CSoundPosition.h"
 #include "rebuild_abi.h"
 #include <stddef.h>
-#ifdef FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
 #include "libpk/CSoundPlayParameterOverride.h"
-#endif
-struct CMessageListOwner_00c203a0 {
- unsigned char Unrecovered[0x1c];
- CMessageListOwner_00c203a0();                                   // 0x00C203A0
-};
 #endif
 struct CPKVoiceParams {
  CPKVoiceParams();
@@ -52,13 +47,11 @@ struct CPKVoiceParams {
  void SetPair1_00c27bf0(unsigned short, unsigned short);              // 0x00C27BF0 (WhichPitchSendFaders, Params.PitchSendFaders)
 #endif
 #ifdef FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+ CSoundPlayParameterOverride Overrides;   // +0x00 (constructor 0x00C203A0)
 #ifdef FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
- CSoundPlayParameterOverride Overrides;
  bool GetTrackBit0() const;
  bool GetTrackBit1() const;
  bool GetTrackBit2() const;
-#else
- CMessageListOwner_00c203a0 m_messages;   // +0x00
 #endif
  unsigned int EmitterId;                  // +0x1c
  unsigned int UserData;                   // +0x20

@@ -191943,9 +191943,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c203a0'
-        Module = 'CMessageListOwner_00c203a0'
-        Source = '00/c2/CMessageListOwner00c203a0_CMessageListOwner00c203a0_00c203a0.cpp'
-        TestSource = '00/c2/CMessageListOwner00c203a0_CMessageListOwner00c203a0_00c203a0_test.cpp'
+        Module = 'CSoundPlayParameterOverride'
+        Source = '00/c2/CSoundPlayParameterOverride_CSoundPlayParameterOverride_00c203a0.cpp'
+        TestSource = '00/c2/CSoundPlayParameterOverride_CSoundPlayParameterOverride_00c203a0_test.cpp'
         PassPattern = '00c203a0_TEST PASS'
     }
     [pscustomobject]@{
