@@ -1,0 +1,2 @@
+id	address	finding	evidence	next
+S2_FC6-1	006d1e30 008338d0	The by-name GetDef<CBrainDef> copies are the retail 104 B with the Get / SetDynamicCast body text plus SETDYNAMICCAST_REREAD (S2_FC5-2 applied); fixes S2_K002 0x006D3E80 (with S2_FC5) and nf346	logs/COPIES_BEFORE_AFTER.tsv	strike at landing
