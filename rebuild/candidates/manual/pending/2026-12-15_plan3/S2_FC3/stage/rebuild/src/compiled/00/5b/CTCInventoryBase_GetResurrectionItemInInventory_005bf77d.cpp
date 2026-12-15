@@ -48,7 +48,8 @@ struct CTCInterface1A {
 };
 
 // Copy fix (PLAN3 S2_FC3, family (c)): HEAD's same-TU stand-in bodies defined ??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z
-//   (home 0x005C0CFB, which this object precedes in catalog order, so the link kept the fake body) and
+//   (home 0x005C0CFB, referenced by the graded call;
+//   the home precedes this object in catalog order, so the link keeps the home's copy) and
 //   ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z (home 0x0042AF3C) with fake bytes over made-up
 //   LookUpDef / LookUpSubDef callees. The def side moves onto the shared engine/CResurrectionItemDef.h (VIRTUAL_MODEL; the inline StatGetTypeName under
 //   FABLE_RETAIL_CRESURRECTIONITEMDEF_TYPENAME_INLINE, FableWin.pdb), CThingBaseDef.h and CDefinitionManager.h: the visible noinline GETSUBDEF_BODY
