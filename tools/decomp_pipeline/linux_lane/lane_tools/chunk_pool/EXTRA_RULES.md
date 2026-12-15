@@ -782,3 +782,16 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   3. home-first pairs, where the home's copy is kept.
   Within a rank, a family that one existing opt-in fixes comes first (S2_SIZE1 pattern). An agent's cross-range claim covers only its
   family's symbols.
+- **Identity at an address: retail does not fold, and one address takes exactly one name** (advisor rulings, N1 round 2, K04-K06 and the
+  one-name-several-addresses family). N1 measured that identical bodies sit at separate retail addresses with their own call sites (all
+  176 identical two-home symbols). The one exception is vendor alias labels on one library body: msvcrt.lib's chkstk defines both
+  `__alloca_probe` and `__chkstk` at 0x00BFEA30, and the compiler picks the name, so the caller is not respelt. The name is decided per
+  address, in this order:
+  1. a census copy of each candidate defined from a shared header (never a row-local stand-in) compared with the home leaf on bytes and
+     relocation targets: exactly one match gives the name;
+  2. if the bodies tie, field offsets against the Ego_r layouts;
+  3. if they still tie, retail TU order against Ego_r proc order.
+  An order-only case (byte-identical, offsets cannot separate) needs FableWin's proc order to agree and a unique-bodied proven neighbour on
+  each side of the run. A destructor is never the target of `Release` in an unwind funclet. Before calling a binder's name wrong, read the
+  losing name's FableWin body. If it forwards to the winner, retail inlined it, so the binder is right and the fix is an inline forwarder
+  in the shared header. A wrong self is checked with its TU's whole run of selves, and every binder of the old spelling moves in the same kit.
