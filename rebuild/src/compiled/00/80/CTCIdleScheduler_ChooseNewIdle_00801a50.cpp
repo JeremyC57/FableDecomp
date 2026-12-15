@@ -1,5 +1,5 @@
 // CTCIdleScheduler::ChooseNewIdle() -- stamp the frame; credit the outgoing preferred idle with its weight from the thing's idle-scheduler def; then prefer the runnable idle state group with the lowest accumulated weight
-// Leaf: ChooseNewIdle
+// Leaf: ?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00801A50, 390 bytes (+ int3 padding), `ret`.
 //   Ego_r.pdb: `?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ`.
 // Callees: CTCBase::GetWorld() @ 0x00686A70 (result unused), CWorld::GetWorldFrame() @ 0x0049D870 (static),
@@ -26,21 +26,30 @@ class CWorld { public:
     static long __fastcall GetFrame();                     // 0x0049D870
 };
 
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                          // slot 1
-    long RefCount;                                   // +0x04
-};
-template <class T> class CDefPointer { public:
-    CDefPointeeBase* Object;                         // the pointee as its non-const base (engine/CDefPointer.h)
-    CDefPointer() { Object = 0; }
-    T* operator->() const { return static_cast<T*>(Object); }
-    ~CDefPointer()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->Destroy();
-    }
-};
+// Family (c) (PLAN3 S2_FC5): the def side comes from the shared headers (was a local CDefPointeeBase / CDefPointer / CDefClassBase /
+//   CThingBaseDef / CDefinitionManager model and two same-TU explicit-specialization stand-ins over the made-up LookUpDef / LookUpSubDef
+//   callees, which defined the PDB-named COMDATs ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+//   and ??$GetSubDef@VCIdleSchedulerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCIdleSchedulerDef@@@@@Z NODUPLICATES with fake bytes).
+//   The visible noinline GETSUBDEF_BODY gives the home 0x00801670's 182 B copy, and the GetDef<CThingBaseDef> size body with the REREAD
+//   SetDynamicCast the home 0x0042AF3C's 98 B frame-pointer copy (this TU is /O2), both pick-any.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#include "fable_string.h"
+#include "engine/CParentDefClassBase.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
 
 #define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // nfb21 (DEF64): the STLport const member-template find (0x008014F0 self, longfind1)
 #include "stlport/fable_map.h"
@@ -91,20 +100,11 @@ struct CIdleMap {                                    // map<EIdleStateGroup, CAI
     CIdleMapIterator end() { return CIdleMapIterator(_M_header); }
 };
 
-class CDefClassBase : public CDefPointeeBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00801670 GetSubDef<CIdleSchedulerDef> (pushes "CIdleSchedulerDef")
-};
-class CIdleSchedulerDef : public CDefClassBase { public:
-    unsigned char _pad08[0x3c - 0x08];
+class CIdleSchedulerDef : public CParentDefClassBase { public:                    // RTTI .?AVCIdleSchedulerDef@@ : CParentDefClassBase (the home 0x00801670's model)
+    static CCharString __fastcall StatGetTypeName() { return CCharString("CIdleSchedulerDef", -1); }   // ?StatGetTypeName@CIdleSchedulerDef@@SI?AVCCharString@@XZ (inline)
     std::map<EIdleStateGroup, long> Period;                               // +0x3c (Ego_r.pdb CIdleSchedulerDef::Period, map<EIdleStateGroup,long>; NF28: was IdleWeights)
 };
-class CThingBaseDef : public CDefClassBase { public: };
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef>
-};
-class CGameDefinitionManager : public CDefinitionManager
-{
-};
+typedef char CIdleSchedulerDef_Period_at_0x3c[(offsetof(CIdleSchedulerDef, Period) == 0x3c) ? 1 : -1];
 class CThing { public:
     unsigned char _pad00[0x8c];
     unsigned short DefGlobalIndex;                         // +0x8c
@@ -133,25 +133,6 @@ class CTCIdleScheduler : public CTCBase { public:
     void ChooseNewIdle();
 };
 
-// Same-TU stand-ins (retail 0x00801670 sits directly above this function; GetDef<T> is a COMDAT instantiation):
-// with their bodies visible VC7.1 sees that the out pointers do not escape and keeps both def objects in registers
-// (ebp / ebx) for the short `dec [reg+4] ; jne` releases, as retail's LTCG did.
-CDefClassBase* LookUpDef(long index);               // the manager's raw lookup (stand-in only)
-CDefClassBase* LookUpSubDef(const CDefClassBase* def);
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
-{
-    CDefClassBase* def = LookUpDef(index);
-    out->Object = def;
-    return def != 0;
-}
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CIdleSchedulerDef>(CDefPointer<const CIdleSchedulerDef>* out) const
-{
-    CDefClassBase* def = LookUpSubDef(this);
-    out->Object = def;
-    return def != 0;
-}
-#pragma auto_inline(on)
 
 void CTCIdleScheduler::ChooseNewIdle()
 {

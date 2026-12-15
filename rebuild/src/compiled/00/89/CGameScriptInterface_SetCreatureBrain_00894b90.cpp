@@ -12,46 +12,25 @@
 //   (the manifest's GetDef<CHeroPostcardGeneratorDef> is a propagated label: the def pointer feeds SetNewBrain), 0x00833010
 //   ?SetNewBrain@CThingAICreature@@QAEXV?$CDefPointer@$$CBVCBrainDef@@@@@Z. The thing-type byte value 1 is not named in
 //   the name sets (descriptive comparison).
-class CCharString;
-class CBrainDef {
-public:
-    virtual void v00();
-    virtual void Destroy();                              // slot 1 (+0x04)
-    long RefCount;                                       // +0x04
-};
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++const_cast<CBrainDef*>(Object)->RefCount;
-    }
-    ~CDefPointer()
-    {
-        if (Object && --const_cast<CBrainDef*>(Object)->RefCount == 0)
-            const_cast<CBrainDef*>(Object)->Destroy();
-    }
-};
-class CDefinitionManager {
-public:
-    template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const;   // 0x006D3E80 <CBrainDef>
-};
-class CGameDefinitionManager : public CDefinitionManager { };
-// Same-TU stand-in body for the out-of-line GetDef (the landed 0x008338D0 idiom): it writes the out slot only, so VC7.1
-// knows the def pointer's address does not escape and keeps brain.Object in esi across the calls, as retail does.
-const void* FindDef_SetCreatureBrain_StandIn(const CCharString& name);   // stand-in callee of the stand-in body
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
-{
-    const T* def = (const T*)FindDef_SetCreatureBrain_StandIn(name);
-    if (!def)
-        return false;
-    out->Object = def;
-    return true;
-}
-#pragma auto_inline(on)
+// Family (c) (PLAN3 S2_FC5): the def side comes from the shared headers (was a local CBrainDef / CDefPointer / CDefinitionManager model and a
+//   same-TU stand-in GetDef body over the made-up FindDef_SetCreatureBrain_StandIn callee, which defined the PDB-named pick-any COMDAT
+//   ??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCBrainDef@@@@@Z with 33 fake bytes). The visible
+//   noinline GETDEF_NAME_BODY in its ORIGINAL_PASS26 form (`def.Get()` test, SetDynamicCast on a hit) with the REREAD SetDynamicCast compiles to
+//   the home 0x006D3E80's 104 B copy (112 B without REREAD).
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+class CBrainDef : public CDefClassBase { };                     // Ego_r.pdb CBrainDef : CParentDefClassBase (no member read here)
 class CThing {
 public:
     unsigned char _pad00[0x10];

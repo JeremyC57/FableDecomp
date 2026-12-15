@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00747480   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00747480   WARN SHARED_HEADER_AVAILABLE CEngineThemeDef (engine/CEngineThemeDef.h)
+00747480   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00747480   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+00747480   RELOCATION_MATCH PASS   UpdateViewability
+00894b90   WARN SHARED_HEADER_AVAILABLE CBrainDef (engine/CBrainDef.h)
+00894b90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00894b90   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00894b90   RELOCATION_MATCH PASS   SetCreatureBrain
+00801a50   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00801a50   WARN SHARED_HEADER_AVAILABLE CTCIdleScheduler (engine/CTCIdleScheduler.h)
+00801a50   RELOCATION_MATCH PASS   ChooseNewIdle
+
+WINS: 3
+  00747480 RELOCATION_MATCH CTCStealth::?UpdateViewability@CTCStealth@@AAEXXZ
+  00894b90 RELOCATION_MATCH CGameScriptInterface::?SetCreatureBrain@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+  00801a50 RELOCATION_MATCH CTCIdleScheduler::?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ

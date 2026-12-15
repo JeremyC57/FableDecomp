@@ -6,9 +6,9 @@
 // CTCBase::GetWorldMap @ 0x00686D30, CWorldMap::GetStrongestEngineThemeAt(const C3DVector&, long&) const @ 0x0063ADF0 (Ego_r.pdb; engine/CWorldMap.h), CTCBase::GetDefinitionManager
 // @ 0x006869D0, CDefinitionManager::GetDef<CEngineThemeDef>(long, CDefPointer*) @ 0x0063F3A0 (manifest instantiation "<CThingPhysicalSwitchDef>"
 // is a byte twin), the def's virtual slot 1 (destroy). Constant 1e-4f @ 0x0129BA3C.
-// Layout: CTCStealth Viewable +0x0C, Sneaking +0x0F (retail = PDB); engine theme def float at +0x88.
+// Layout: CTCStealth Viewable +0x0C, Sneaking +0x0F (retail = PDB); engine theme def CoverValue at +0x88.
 // Shape: the position is a named reference local (GetPos runs before the pushes); the def pointer's null-safe dtor merges with the
-// `if (def.Object)` test; `value > 1e-4f` gives `fcomp ; test ah,41h ; jne`.
+// `if (def.Get())` test; `value > 1e-4f` gives `fcomp ; test ah,41h ; jne`.
 #include "engine/C3DVector.h"
 class CThing { public:
     const C3DVector& GetPos() const;       // 0x004C73D0
@@ -18,39 +18,27 @@ class CThing { public:
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_CWORLDMAP_STRONGESTTHEME
 #include "engine/CWorldMap.h"   // ?GetStrongestEngineThemeAt@CWorldMap@@QBEJABVC3DVector@@AAJ@Z, 0x0063ADF0
-class CEngineThemeDef { public:
-    virtual void v00();
-    virtual void Destroy() const;               // slot 1
-    mutable long RefCount;                      // +0x04
-    unsigned char _pad08[0x88 - 0x08];
-    float StealthFactor;                        // +0x88
+// Family (c) (PLAN3 S2_FC5): the def side comes from the shared headers (was a local CEngineThemeDef / CDefPointer / CDefinitionManager
+//   model and a same-TU stand-in GetDef body over the made-up FindDef_CDefinitionManager_GetDef_0 callee, which defined the PDB-named
+//   pick-any COMDAT ??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z with 25 fake bytes).
+//   The visible GETDEF_GLOBAL_BODY with the REREAD SetDynamicCast compiles to the home 0x0063F3A0's 108 B /O2 copy (as 0x007F0300, NF49).
+//   The def's +0x88 float is Ego_r CoverValue (Ego_r +0x8C; retail 4 below, as engine/CEngineThemeDef.h's MinimapTheme +0x90 and the
+//   landed 0x007F0300's MaterialDef +0x8C); it was the made-up StealthFactor.
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+class CEngineThemeDef : public CDefClassBase { public:            // Ego_r.pdb CEngineThemeDef (the shared header is the minimap PASS31 variant); retail offsets
+    unsigned char _pad_0x25[0x88 - 0x25];
+    float         CoverValue;                                   // +0x88
 };
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->Destroy();
-    }
-};
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // GetDef<CEngineThemeDef> 0x0063F3A0 (FableWin.pdb template)
-};
-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
-void* FindDef_CDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    void* def = FindDef_CDefinitionManager_GetDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 class CTCBase { public:
     virtual void v00();
     CThing* ParentThing;                        // +0x04
@@ -79,8 +67,8 @@ void CTCStealth::UpdateViewability()
         long theme = GetWorldMap().GetStrongestEngineThemeAt(position, weight);
         CDefPointer<const CEngineThemeDef> def;
         GetDefinitionManager().GetDef(theme, &def);
-        if (def.Object) {
-            if (def.Object->StealthFactor > 1e-4f)
+        if (def.Get()) {
+            if (def->CoverValue > 1e-4f)
                 Viewable = false;
         }
     }

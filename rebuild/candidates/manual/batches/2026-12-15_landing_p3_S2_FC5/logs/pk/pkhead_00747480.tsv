@@ -1,0 +1,4 @@
+# leaf ?UpdateViewability@CTCStealth@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCEngineThemeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCEngineThemeDef@@@@QAE@XZ
+NEQ	NEQ	0063f3a0	a,b	pickany	25	108	y	y	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z

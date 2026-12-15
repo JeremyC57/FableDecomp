@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+0042af3c.obj : error LNK2005: "public: bool __thiscall CDefinitionManager::GetDef<class CThingBaseDef>(long,class CDefPointer<class CThingBaseDef const> *)const " (??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z) already defined in 00801a50.obj
+00801670.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CIdleSchedulerDef>(class CDefPointer<class CIdleSchedulerDef const> *)const " (??$GetSubDef@VCIdleSchedulerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCIdleSchedulerDef@@@@@Z) already defined in 00801a50.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_S2_FC5\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
