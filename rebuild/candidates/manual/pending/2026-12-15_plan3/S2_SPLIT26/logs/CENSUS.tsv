@@ -1,0 +1,14 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Sub@BObj@@QAEXPAUField14@@@Z	0072ef60	0	rebuild/tests/00/72/CTCActionUseBuyHouse_OnCreate_0072e7f0_test.cpp	ok
+?Register_0077e430@CRegistry@@QAEXPAUSEntry@@@Z	0077e430	0	-	ok
+?Register_00785010@CRegistry@@QAEXPAUSEntry@@@Z	00785010	0	-	ok
+?Register_007efc50@CRegistry@@QAEXPAUSEntry@@@Z	007efc50	0	-	ok
+?Register_007f4c90@CRegistry@@QAEXPAUSEntry@@@Z	007f4c90	0	-	ok
+?Register_008148c0@CRegistry@@QAEXPAUSEntry@@@Z	008148c0	0	-	ok
+?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z	007f5560	0	rebuild/src/compiled/00/75/CTCChest_InitClosed_007502d0.cpp;rebuild/src/compiled/00/5b/CTCInventoryClothing_InitialiseMannequin_005b37f7.cpp;rebuild/src/compiled/00/7f/CTCDRumble_Create_007f1b70.cpp;rebuild/src/compiled/00/7f/CTCDRumble_OnInitialActivate_007f1930.cpp;rebuild/src/compiled/00/76/CTCObjectAugmentations_HasAugmentationOfType_007660c0.cpp;rebuild/src/compiled/00/76/CTCObjectAugmentations_GetDamageMultiplier_00766140.cpp;rebuild/src/compiled/00/76/CTCObjectAugmentations_HasCombinationOfAugmentations_00766050.cpp;rebuild/src/compiled/00/76/CTCObjectAugmentations_GetExperienceMultiplier_00766400.cpp	ok
+?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCSummonDef_Retail@@@@@Z	007fe5b0	0	-	ok
+?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCExplosiveTrailDef_Retail@@@@@Z	00810c80	0	-	ok
+?GetSubDef@CDefClassBase@@QAE_NPAUCFlammableDefPointer@@@Z	007815a0	0	rebuild/src/compiled/00/83/CThingGameObject_GetWeaponTrailGraphicIndex_00839100.cpp;rebuild/src/compiled/00/83/CThingDeadCreature_PreloadDeadAnimation_00835bd0.cpp;rebuild/src/compiled/00/83/CThingVillage_GetCurrentGraphic_0083b520.cpp;rebuild/src/compiled/00/83/CThingAICreature_AnimExists_00830f20.cpp;rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp;rebuild/src/compiled/00/83/CThingMarker_GetCurrentGraphic_0083d190.cpp;rebuild/src/compiled/00/83/CThingDeadCreature_SetupDeadAnimation_00835e30.cpp;rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_FinishAction_008c2550.cpp	ok
+?GetSubDef@CDefClassBase@@QAE_NPAPBVCParticleAttacherDef@@@Z	007f87a0	0	rebuild/src/compiled/00/83/CThingGameObject_GetWeaponTrailGraphicIndex_00839100.cpp;rebuild/src/compiled/00/83/CThingDeadCreature_PreloadDeadAnimation_00835bd0.cpp;rebuild/src/compiled/00/83/CThingVillage_GetCurrentGraphic_0083b520.cpp;rebuild/src/compiled/00/83/CThingAICreature_AnimExists_00830f20.cpp;rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp;rebuild/src/compiled/00/83/CThingMarker_GetCurrentGraphic_0083d190.cpp;rebuild/src/compiled/00/83/CThingDeadCreature_SetupDeadAnimation_00835e30.cpp;rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_FinishAction_008c2550.cpp	ok
+??$GetSubDef@VCExplodingObjectDef@@@CThingDefClass@@QBE_NPAV?$CDefPointer@$$CBVCExplodingObjectDef@@@@@Z	007510d0	0	-	ok
+# residual binders: 0

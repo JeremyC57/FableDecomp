@@ -1,0 +1,13 @@
+symbol	reason
+?Sub@BObj@@QAEXPAUField14@@@Z	its only binder 0x0072E7F0 takes the PDB name; the table line is replaced; text hits only in comments
+?Register_0077e430@CRegistry@@QAEXPAUSEntry@@@Z	its only binder 0x0077D3D0 takes the PDB name; the table line is replaced; text hits only in comments
+?Register_00785010@CRegistry@@QAEXPAUSEntry@@@Z	its only binder 0x00785150 takes the PDB name; the table line is replaced; text hits only in comments
+?Register_007efc50@CRegistry@@QAEXPAUSEntry@@@Z	its only binder 0x007EF700 takes the PDB name; the table line is replaced; text hits only in comments
+?Register_007f4c90@CRegistry@@QAEXPAUSEntry@@@Z	its only binder 0x007F4C80 takes the PDB name; the table line is replaced; text hits only in comments
+?Register_008148c0@CRegistry@@QAEXPAUSEntry@@@Z	its only binder 0x00813B70 takes the PDB name; the table line is replaced; text hits only in comments
+?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z	its only binder 0x007F53A0 takes the PDB name; the table line is replaced; text hits only in comments
+?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCSummonDef_Retail@@@@@Z	its only binder 0x007FDE70 takes the PDB name; the table line is replaced; text hits only in comments
+?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCExplosiveTrailDef_Retail@@@@@Z	its only binder 0x008100A0 takes the PDB name; the table line is replaced; text hits only in comments
+?GetSubDef@CDefClassBase@@QAE_NPAUCFlammableDefPointer@@@Z	its only binder 0x00780D20 takes the PDB name; the table line is replaced; text hits only in comments
+?GetSubDef@CDefClassBase@@QAE_NPAPBVCParticleAttacherDef@@@Z	its only binder 0x007F8890 takes the PDB name; the table line is replaced; text hits only in comments
+??$GetSubDef@VCExplodingObjectDef@@@CThingDefClass@@QBE_NPAV?$CDefPointer@$$CBVCExplodingObjectDef@@@@@Z	its only binder 0x00750BE0 takes the PDB name; the table line is replaced; text hits only in comments

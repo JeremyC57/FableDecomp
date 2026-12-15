@@ -1,0 +1,13 @@
+address	leaf
+0072e7f0	?OnCreate@CTCActionUseBuyHouse@@QAEXXZ
+0077d3d0	?OnCreate@CTCHeroCentre@@QAEXXZ
+00785150	?OnCreate@CTCVolumeContainmentTracker@@QAEXXZ
+007ef700	?OnCreate@CTCDecapitation@@QAEXXZ
+007f4c80	?OnCreate@CTCHasName@@QAEXXZ
+00813b70	?OnCreate@CTCBoastingPodium@@QAEXXZ
+007f53a0	?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ
+007fde70	?OnInitialActivate@CTCAISummon@@UAEXXZ
+008100a0	?OnInitialActivate@CTCDExplosiveTrail@@UAEXXZ
+00780d20	?OnInitialActivate@CTCFlammable@@UAEXXZ
+007f8890	?AttachParticles@CTCParticleAttacher@@QAEXXZ
+00750be0	??0CTCExplodingObject@@QAE@AAVCThing@@@Z

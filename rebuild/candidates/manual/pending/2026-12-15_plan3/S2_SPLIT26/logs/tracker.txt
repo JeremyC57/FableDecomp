@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	0072ef60	split_fixable	->	agree_pdb	1	??$GetSubDef@VCBuyHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyHouseDef@@@@@Z
+MOVE	007510d0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCExplodingObjectDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplodingObjectDef@@@@@Z
+MOVE	0077e430	split_fixable	->	agree_pdb	1	??$GetSubDef@VCHeroCentreDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroCentreDef@@@@@Z
+MOVE	007815a0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCFlammableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFlammableDef@@@@@Z
+MOVE	00785010	split_fixable	->	agree_pdb	1	??$GetSubDef@VCTCVolumeContainmentTrackerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTCVolumeContainmentTrackerDef@@@@@Z
+MOVE	007efc50	split_fixable	->	agree_pdb	1	??$GetSubDef@VCDecapitationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDecapitationDef@@@@@Z
+MOVE	007f4c90	split_fixable	->	agree_pdb	1	??$GetSubDef@VCHasNameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHasNameDef@@@@@Z
+MOVE	007f5560	split_fixable	->	agree_pdb	1	??$GetSubDef@VCSoundAtmospheresDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z
+MOVE	007f87a0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCParticleAttacherDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCParticleAttacherDef@@@@@Z
+MOVE	007fe5b0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCSummonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonDef@@@@@Z
+MOVE	00810c80	split_fixable	->	agree_pdb	1	??$GetSubDef@VCExplosiveTrailDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosiveTrailDef@@@@@Z
+MOVE	008148c0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCBoastingPodiumDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBoastingPodiumDef@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

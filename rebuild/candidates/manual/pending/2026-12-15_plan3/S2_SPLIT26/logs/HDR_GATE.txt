@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/7f/CTCSoundAtmosphere_OnInitialActivate_007f53a0_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/src/compiled/00/75/CTCExplodingObject_CTCExplodingObject_00750be0.cpp: 1 declarations added to the local model of CDefClassBase, which has a shared header
