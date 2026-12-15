@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+005ea3c0	?GetBanter@CTCTavernGame@@QBEJXZ	?GetBanter@CTCTavernGame@@QBEJXZ
+00692c30	?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ	?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ
+006c5630	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z
+006bf9e0	?OnCreate@CTCBuyableHouse@@UAEXXZ	?OnCreate@CTCBuyableHouse@@UAEXXZ

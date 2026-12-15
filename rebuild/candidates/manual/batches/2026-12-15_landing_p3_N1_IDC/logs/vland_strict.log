@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004fcfe0   MATCH            PASS   SetMapAsLoading
+
+WINS: 1
+  004fcfe0 MATCH CWorldMap::?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z

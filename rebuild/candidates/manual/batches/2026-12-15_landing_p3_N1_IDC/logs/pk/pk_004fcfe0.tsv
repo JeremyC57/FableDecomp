@@ -1,0 +1,3 @@
+# leaf ?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEPAVCMapInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCMapInfo@@@@QAEAAVCMapInfo@@I@Z

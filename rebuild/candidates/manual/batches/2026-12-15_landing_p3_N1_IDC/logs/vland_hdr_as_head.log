@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004fd000   MATCH            PASS   IsMapLoading
+006c20b0   RELOCATION_MATCH PASS   OnAdd
+0088e2a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0088e2a0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0088e2a0   RELOCATION_MATCH PASS   IsLevelLoaded
+
+WINS: 3
+  004fd000 MATCH CWorldMap::?IsMapLoading@CWorldMap@@QBE_NJ@Z
+  006c20b0 RELOCATION_MATCH CLevelLoader::CObject::?OnAdd@CObject@CLevelLoader@@QAEXABV2@@Z
+  0088e2a0 RELOCATION_MATCH CGameScriptInterface::?IsLevelLoaded@CGameScriptInterface@@UBE_NABVCCharString@@@Z

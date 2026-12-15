@@ -1,0 +1,5 @@
+# leaf ?OnAdd@CObject@CLevelLoader@@QAEXABV2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCLevelFiles@CObject@CLevelLoader@@U?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAEPAVCLevelFiles@CObject@CLevelLoader@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCLevelFiles@CObject@CLevelLoader@@U?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAEPAVCLevelFiles@CObject@CLevelLoader@@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCLevelFiles@CObject@CLevelLoader@@U?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAEIXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCLevelFiles@CObject@CLevelLoader@@U?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAEAAVCLevelFiles@CObject@CLevelLoader@@I@Z

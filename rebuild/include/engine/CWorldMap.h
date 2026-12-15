@@ -141,6 +141,11 @@ public:
     // Ego_r 004D0580. The 004FCFC0 owner returns CMapInfo::LevelScriptName.
     const CCharString& GetLevelScriptName(long map) const;
 #endif
+#ifdef FABLE_RETAIL_CWORLDMAP_ISMAPLOADING
+    // Opt-in (N1_IDC, row 0x004FD000): Ego_r.pdb / FableWin.pdb ?IsMapLoading@CWorldMap@@QBE_NJ@Z (Ego_r world_map.obj proc 78,
+    // after SetMapAsLoading 77): returns CMapInfo::Loading (+0x27). Declaration only: no layout change.
+    bool IsMapLoading(long map) const;                                   // 0x004FD000
+#endif
 #ifdef FABLE_RETAIL_STATIC_MAP_VISIBILITY_PASS32
     // Ego_r 004DAF10 and FableWin 01C91A40 agree on this public member.
     void BuildStaticMapGenerationVisibilityInfo(CStaticMapGenerationVisibiilityInfo& info);

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004fcfe0	split_pdb_multi	->	agree_pdb	1	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z
+MOVE	004fd000	split_unknown	->	agree_pdb	1	?IsMapLoading@CWorldMap@@QBE_NJ@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -35461,8 +35461,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004fd000'
         Module = 'CWorldMap'
-        Source = '00/4f/CWorldMap_IsMapLoadedOnPlayerProximity_004fd000.cpp'
-        TestSource = '00/4f/CWorldMap_IsMapLoadedOnPlayerProximity_004fd000_test.cpp'
+        Source = '00/4f/CWorldMap_IsMapLoading_004fd000.cpp'
+        TestSource = '00/4f/CWorldMap_IsMapLoading_004fd000_test.cpp'
         PassPattern = '004fd000_TEST PASS'
     }
     [pscustomobject]@{
@@ -40895,9 +40895,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004fcfe0'
-        Module = 'CEditWorldMap'
-        Source = '00/4f/CEditWorldMap_SetMapAsChanged_004fcfe0.cpp'
-        TestSource = '00/4f/CEditWorldMap_SetMapAsChanged_004fcfe0_test.cpp'
+        Module = 'CWorldMap'
+        Source = '00/4f/CWorldMap_SetMapAsLoading_004fcfe0.cpp'
+        TestSource = '00/4f/CWorldMap_SetMapAsLoading_004fcfe0_test.cpp'
         PassPattern = 'MC_4fcfe0_OK'
     }
     [pscustomobject]@{
