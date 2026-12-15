@@ -1,7 +1,7 @@
 #define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
 // Original ret/nav_route_calculated and scoped ptc_flammable locals; true shared owner/action types.
 // Leaf: ?Update@CAIStateGroup_MinionWatchFires@@UAEXXZ
-// Flags: (none)
+// Flags: /O2 /Oy
 #define FABLE_RETAIL_MINIONWATCHFIRES_UPDATE_PASS26
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE
@@ -30,7 +30,9 @@
 #include "engine/CTCFlammable.h"
 #include "engine/CAIStateGroup_MinionWatchFires.h"
 #include "engine/CAIBrain.h"
-#include "engine/CCreatureAction_AlertToPlayer.h"
+#define FABLE_RETAIL_CCREATUREACTION_SHOWFEAR_DERIVED
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_ShowFear.h"   // advisor kit t11: 0x00842270 stores vftable 0x0127344C = CCreatureAction_ShowFear (retail RTTI), not AlertToPlayer
 #include "engine/ThingAlive.h"
 void CAIStateGroup_MinionWatchFires::Update()
 {
@@ -53,7 +55,7 @@ void CAIStateGroup_MinionWatchFires::Update()
             const CTCFlammable* ptc_flammable;
             if (!PBuildingOnFire->PeekTC(&ptc_flammable) || !ptc_flammable->IsOnFire())
                 {Terminate();return;}
-            if (AIAction_PerformActionAndWait(CCreatureAction_AlertToPlayer(GetCreature()), false) != 2)
+            if (AIAction_PerformActionAndWait(CCreatureAction_ShowFear(GetCreature()), false) != 2)
                 {Terminate();return;}
             if (AIAction_DoNothing() != 4)
                 return;

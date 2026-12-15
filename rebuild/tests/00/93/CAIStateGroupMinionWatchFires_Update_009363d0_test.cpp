@@ -30,7 +30,9 @@
 #include "engine/CTCFlammable.h"
 #include "engine/CAIStateGroup_MinionWatchFires.h"
 #include "engine/CAIBrain.h"
-#include "engine/CCreatureAction_AlertToPlayer.h"
+#define FABLE_RETAIL_CCREATUREACTION_SHOWFEAR_DERIVED
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_ShowFear.h"
 #include "engine/ThingAlive.h"
 
 
@@ -51,7 +53,7 @@ struct FixtureGroup{FireState&s;FixturePointer PBuildingOnFire;FixtureGroup(Fire
 };
 #define CAIStateGroup_MinionWatchFires FixtureGroup
 #define CTCFlammable FixtureFlammable
-#define CCreatureAction_AlertToPlayer FixtureAction
+#define CCreatureAction_ShowFear FixtureAction
 void CAIStateGroup_MinionWatchFires::Update()
 {
     bool nav_route_calculated = false;
@@ -73,7 +75,7 @@ void CAIStateGroup_MinionWatchFires::Update()
             const CTCFlammable* ptc_flammable;
             if (!PBuildingOnFire->PeekTC(&ptc_flammable) || !ptc_flammable->IsOnFire())
                 {Terminate();return;}
-            if (AIAction_PerformActionAndWait(CCreatureAction_AlertToPlayer(GetCreature()), false) != 2)
+            if (AIAction_PerformActionAndWait(CCreatureAction_ShowFear(GetCreature()), false) != 2)
                 {Terminate();return;}
             if (AIAction_DoNothing() != 4)
                 return;
@@ -84,7 +86,7 @@ void CAIStateGroup_MinionWatchFires::Update()
 
 #undef CAIStateGroup_MinionWatchFires
 #undef CTCFlammable
-#undef CCreatureAction_AlertToPlayer
+#undef CCreatureAction_ShowFear
 int main(){for(int mode=0;mode<11;++mode){FireState s;FixtureBuilding building(s);FixtureGroup g(s,mode==0?0:&building);
  if(mode==1)s.alive=false;if(mode==2)s.present=false;if(mode==3)s.burning=false;
  if(mode==4)s.move_results[0]=0;
