@@ -48594,7 +48594,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cb2020	OnKill	CTCObstacle	__thiscall	void	1	CTCObstacle *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\CTCObstacle_OnKill_00cb2020.cpp
 00cb21a0	_strtoul	_global	unknown	undefined	0		0	yes	accepted									
 00cb2310	WA_GetCandidateList	_global	unknown	undefined	0		0	yes	accepted									
-00cb2590	ImeUI_FormatCompStringDisplay	_global	unknown	undefined	0		0	yes	accepted									
+00cb2590	ComposeCandidateLine	_global	unknown	undefined	0		0	yes	accepted									
 00cb2670	GetCandidateList	_global	unknown	undefined	0		0	yes	accepted									
 00cb26b0	SendControlKeys	_global	unknown	undefined	0		0	yes	accepted									
 00cb2710	CancelCompString	_global	unknown	undefined	0		0	yes	accepted									

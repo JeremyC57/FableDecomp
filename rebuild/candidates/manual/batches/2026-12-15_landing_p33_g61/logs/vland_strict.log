@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00cb2590   RELOCATION_MATCH PASS   ComposeCandidateLine
+
+WINS: 1
+  00cb2590 RELOCATION_MATCH _global::?ComposeCandidateLine@@YIXPAGHPBG@Z

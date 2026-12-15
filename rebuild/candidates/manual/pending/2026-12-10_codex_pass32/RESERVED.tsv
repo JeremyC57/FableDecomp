@@ -165,7 +165,7 @@ address	name	set	length	note
 00c72d00	_gapscan::sub_00c72d00	UNMATCHED	256	landed 2026-12-14 batches/2026-12-14_landing_pass33_g52 (was: Codex pass 32 (owner 2026-12-10))
 00c733d0	CAudioSource::ApplySoftware	UNMATCHED	610	landed 2026-12-14 batches/2026-12-14_landing_pass33_g52 (was: Codex pass 32 (owner 2026-12-10))
 00c780c0	Audio_Channel_ComputeEnvelope_Amplitude	UNMATCHED	144	landed 2026-12-11 batches/2026-12-11_landing_c32x_r1 (was: Codex pass 32, owner 2026-12-10)
-00cb2590	ImeUI_FormatCompStringDisplay	UNMATCHED	224	Codex pass 32 (owner 2026-12-10)
+00cb2590	ImeUI_FormatCompStringDisplay	UNMATCHED	224	landed 2026-12-15 batches/2026-12-15_landing_pass33_g61 (was: Codex pass 32 (owner 2026-12-10))
 00cbf7fe	PlayCutsceneSound	UNMATCHED	465	landed 2026-12-12 batches/2026-12-12_landing_c32x_k1n (was: Codex pass 32 (owner 2026-12-10))
 00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main	UNMATCHED	2768	Codex pass 32 (owner 2026-12-10)
 00cf4ec0	NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Main	UNMATCHED	6176	Codex pass 32 (owner 2026-12-10)

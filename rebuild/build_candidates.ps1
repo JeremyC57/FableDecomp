@@ -414630,6 +414630,14 @@ $catalog = @(
         TestSource = '00/67/CPersistTraitsCReactionFrequencyTraitsArray_TransferIn_00677970_test.cpp'
         PassPattern = '00677970_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00cb2590'
+        Module = '_global'
+        Source = '00/cb/global_ComposeCandidateLine_00cb2590.cpp'
+        TestSource = '00/cb/global_ComposeCandidateLine_00cb2590_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
+        PassPattern = '00cb2590_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
