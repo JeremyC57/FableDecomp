@@ -38461,7 +38461,7 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?ProcessPrimitive@CEngineScenePrimitiveStatsEnumerator@@UAEXAAVCEngineInternalPrimitiveBase@@@Z	00baca70	00baca20
 ?CreateInternalPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bacbc0	00b33b50
 ?FrameStart@CEnginePrimitiveManager@@UAEXXZ	00bacd90	00b33b50
-?FrameEnd@CEnginePrimitiveManager@@UAEXXZ	00bacda0	00b33b50
+?FrameEnd@CEnginePrimitiveManager@@UAEXXZ	00bacda0	00b47980
 ??_ECEngineSubPrimitiveSprite@@UAEPAXI@Z	00bb1740	00bace10
 ??_ECEnginePrimitiveManager2DSprites@@UAEPAXI@Z	00bb18e0	00bad040
 ?FrameStart@CEngineClothRenderer@@UAEXXZ	00bb1ef0	00bb5040
@@ -46023,7 +46023,7 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?IsLMBDown@CMouseDX@@UBE_NXZ	00ab5f70	00ab5f70
 ?IsMMBDown@CMouseDX@@UBE_NXZ	00ab5f80	00ab5f80
 ?IsRMBDown@CMouseDX@@UBE_NXZ	00ab5f90	00ab5f90
-??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z	00580371	00580371
+??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z	00580371	005806c4
 ??_7?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@6B@	0124f2f4	00580371
 ??$__copy@PAVCNavigationPosition@@PAV1@H@std@@YIPAVCNavigationPosition@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a7d170	00a7a8d0
 ??$sort@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z	00a853a0	00a7a8d0
@@ -46058,10 +46058,11 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z	00a85e40	00a7a8d0
 ?reserve@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXI@Z	00a85a60	00a7a8d0
 ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	008c67a0	008c67a0
-?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63db0	00a63db0
+?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63db0	00a63fc0
 ?ReadFromParserAsSLONG@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63cc0	00a63fc0
 ?ReadFromParserAsFloat@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63d20	00a63fc0
 ?ReadFromParserAsString@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63ee0	00a63fc0
 ??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z	00939a50	0093b640
 ?_M_insert@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QBVCANavQuadTreeNode@@J@2@0@Z	00a80c20	00a80c20
 ?RegionCreationLimit@CTCCreatureGenerator@@1JA	013824a8	0074a190
+??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	01253f18	005cc1e8
