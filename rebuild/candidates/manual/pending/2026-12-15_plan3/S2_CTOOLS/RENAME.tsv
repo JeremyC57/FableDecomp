@@ -1,0 +1,5 @@
+old	new	address	note
+?GetIntersectionWithWorldMap@CTools@@QAE_NABVC3DVector@@0PAV2@1_NP6I_NPAVCWorldMap@@PBV2@42@Z@Z	?GetIntersectionWithWorldMap@CTools@NCameraModes@@ABE_NABVC3DVector@@0AAV3@1_NP6I_NABVCWorldMap@@002@Z@Z	008751d0	PLAN3 S2_CTOOLS: the self (Ego_r 0x0085B9B0 + FableWin 0x029C25D0)
+?GetLandscapePointIntersectionFromTo@CTools@@QAE_NABVC3DVector@@0AAV2@1_N@Z	?GetLandscapePointIntersectionFromTo@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1_N@Z	00875550	PLAN3 S2_CTOOLS: the self (Ego_r 0x0085BD90 + FableWin 0x029C29F0)
+?GetIntersectionWithWorldMap@CTools@@QAE_NPBVC3DVector@@0PAV2@1_NP6I_NPAVCWorldMap@@002@Z@Z	?GetIntersectionWithWorldMap@CTools@NCameraModes@@ABE_NABVC3DVector@@0AAV3@1_NP6I_NABVCWorldMap@@002@Z@Z	00875550	PLAN3 S2_CTOOLS: the callee 0x008751D0 under its PDB self
+?IsLandscapeToBlockCameraBetween@@YI_NPAVCWorldMap@@PBVC3DVector@@1_N@Z	?IsLandscapeToBlockCameraBetween@NCameraModes@@YI_NABVCWorldMap@@ABVC3DVector@@1_N@Z	00875550	PLAN3 S2_CTOOLS: the callee 0x00874F80 under its PDB name (Ego_r 0x0085B710, its landed self)

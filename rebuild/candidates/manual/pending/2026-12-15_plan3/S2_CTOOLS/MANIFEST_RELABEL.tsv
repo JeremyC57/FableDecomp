@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+008751d0	NCameraModes::CTools	GetIntersectionWithWorldMap	GetIntersectionWithWorldMap	CTools
+00875550	NCameraModes::CTools	GetLandscapePointIntersectionFromTo	GetLandscapePointIntersectionFromTo	CTools

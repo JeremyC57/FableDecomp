@@ -1,0 +1,7 @@
+address	field	old	new
+008751d0	Module	CTools	NCameraModes::CTools
+008751d0	Source	00/87/CTools_GetIntersectionWithWorldMap_008751d0.cpp	00/87/NCameraModesCTools_GetIntersectionWithWorldMap_008751d0.cpp
+008751d0	TestSource	00/87/CTools_GetIntersectionWithWorldMap_008751d0_test.cpp	00/87/NCameraModesCTools_GetIntersectionWithWorldMap_008751d0_test.cpp
+00875550	Module	CTools	NCameraModes::CTools
+00875550	Source	00/87/CTools_GetLandscapePointIntersectionFromTo_00875550.cpp	00/87/NCameraModesCTools_GetLandscapePointIntersectionFromTo_00875550.cpp
+00875550	TestSource	00/87/CTools_GetLandscapePointIntersectionFromTo_00875550_test.cpp	00/87/NCameraModesCTools_GetLandscapePointIntersectionFromTo_00875550_test.cpp

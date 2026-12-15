@@ -1,0 +1,6 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?GetIntersectionWithWorldMap@CTools@@QAE_NPBVC3DVector@@0PAV2@1_NP6I_NPAVCWorldMap@@002@Z@Z	008751d0	0	rebuild/src/compiled/00/87/NCameraModes_IsLandscapeToBlockCameraBetween_00874f80.cpp;rebuild/src/compiled/00/87/NCameraModes_IsThemeToBlockCameraBetween_00874ee0.cpp;rebuild/tests/00/87/NCameraModesCTools_GetThemePointIntersectionFromTo_008754a0_test.cpp	ok
+?IsLandscapeToBlockCameraBetween@@YI_NPAVCWorldMap@@PBVC3DVector@@1_N@Z	00874f80	0	-	ok
+?GetIntersectionWithWorldMap@CTools@@QAE_NABVC3DVector@@0PAV2@1_NP6I_NPAVCWorldMap@@PBV2@42@Z@Z	008751d0	0	rebuild/src/compiled/00/87/NCameraModes_IsLandscapeToBlockCameraBetween_00874f80.cpp;rebuild/src/compiled/00/87/NCameraModes_IsThemeToBlockCameraBetween_00874ee0.cpp;rebuild/tests/00/87/NCameraModesCTools_GetThemePointIntersectionFromTo_008754a0_test.cpp	ok
+?GetLandscapePointIntersectionFromTo@CTools@@QAE_NABVC3DVector@@0AAV2@1_N@Z	00875550	0	rebuild/src/compiled/00/87/NCameraModes_IsLandscapeToBlockCameraBetween_00874f80.cpp;rebuild/src/compiled/00/87/NCameraModes_GetCameraHeightfieldHeightAtPos_00874f40.cpp;rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_UpdateBeam_008db810.cpp	ok
+# residual binders: 0

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?GetIntersectionWithWorldMap@CTools@@QAE_NPBVC3DVector@@0PAV2@1_NP6I_NPAVCWorldMap@@002@Z@Z	008751d0	00875550	PLAN3 S2_CTOOLS: a row-local pointer-form spelling of 0x008751D0, bound only by 0x00875550 (census), which takes the PDB name in this kit; the PDB name is bound there already (witness 0x008754A0)
+replace	?IsLandscapeToBlockCameraBetween@@YI_NPAVCWorldMap@@PBVC3DVector@@1_N@Z -> ?IsLandscapeToBlockCameraBetween@NCameraModes@@YI_NABVCWorldMap@@ABVC3DVector@@1_N@Z	00874f80	00875550	PLAN3 S2_CTOOLS: the global pointer-form spelling of NCameraModes::IsLandscapeToBlockCameraBetween (Ego_r 0x0085B710; the landed self of 0x00874F80), bound only by 0x00875550

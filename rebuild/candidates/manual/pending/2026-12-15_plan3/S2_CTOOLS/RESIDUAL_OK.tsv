@@ -1,0 +1,5 @@
+symbol	reason
+?GetIntersectionWithWorldMap@CTools@@QAE_NPBVC3DVector@@0PAV2@1_NP6I_NPAVCWorldMap@@002@Z@Z	bound only by 0x00875550 at HEAD (census), which binds the PDB name after this kit; the text hits are comments
+?IsLandscapeToBlockCameraBetween@@YI_NPAVCWorldMap@@PBVC3DVector@@1_N@Z	the same: bound only by 0x00875550 at HEAD; the remaining text hits are comments
+?GetIntersectionWithWorldMap@CTools@@QAE_NABVC3DVector@@0PAV2@1_NP6I_NPAVCWorldMap@@PBV2@42@Z@Z	the old self of 0x008751D0: no census binder; text hits are comments
+?GetLandscapePointIntersectionFromTo@CTools@@QAE_NABVC3DVector@@0AAV2@1_N@Z	the old self of 0x00875550: no census binder; text hits are comments
