@@ -1,0 +1,3 @@
+old	new
+??0CCreatureAction_AlertToPlayer@@QAE@AAVCThingAICreature@@@Z	??0CCreatureAction_ShowFear@@QAE@AAVCThingAICreature@@@Z
+??1CCreatureAction_AlertToPlayer@@UAE@XZ	??1CCreatureAction_ShowFear@@UAE@XZ
