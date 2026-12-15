@@ -1,0 +1,3 @@
+old	new	address	note
+_PersistHelper_580371@12	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z	005806c4	the call / reference to 0x00580371 (respell_batch)
+?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@@Z	005806c4	the self (respell_batch)

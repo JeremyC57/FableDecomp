@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00580371	split_fixable	->	agree_pdb	1	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z
+MOVE	005806c4	split_fixable	->	agree_pdb	1	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
