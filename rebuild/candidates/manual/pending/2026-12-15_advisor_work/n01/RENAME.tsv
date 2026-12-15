@@ -1,0 +1,4 @@
+old	new	address	note
+__aulldiv	__alldiv	00c52e40
+__aullrem	__allrem	00785b40
+$L697	$L698	00c52e40	compiler-local jump-table label (storage class 3, same value 0x408 in both objects): VC7.1 numbers one more internal label for the signed divide
