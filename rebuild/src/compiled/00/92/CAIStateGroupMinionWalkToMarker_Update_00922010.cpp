@@ -19,6 +19,13 @@
 //   not captured and schedules the Pos copy freely (loads first, stores late). The group is read into a local for the 8/9 dispatch
 //   (retail re-tests `cmp eax,8` after the loop condition), mode 8 falls through, mode 9 is placed out of line.
 // CAIStateGroup_MinionWalkToMarker has no shared header: modelled on its CAIStateGroupBase base with only the overridden slot.
+// TU (PLAN3 o09): Ego_r.pdb and FableWin.pdb list this function, CThingSearchTools::GetPBestThing<CThingFilter_HasScriptName,
+//   CThingCompare_Nearest,CThing> (0x00922320) and GetPBestThing<CFilter_Bind3<CThingFilter_IsNot,CThingFilter_IsNot,
+//   CThingFilter_HasScriptName>,CThingCompare_Nearest,CThing> (0x009223A0) in ai_state_group_follow_thing.obj (Ego_r 0x009450A0 /
+//   0x00945350 / 0x009453D0, FableWin 0x02C374C0 / 0x02C37D60 / 0x02C380D0), so the two instances are this unit's (their rows are Option S
+//   thin rows of it). The three nested opt-ins below are the ones the same-TU row 0x00921990 carries; with them the unit's pick-any
+//   copies of both GetPBestThing instances, of GetAllThings<CThing,vector<CThing*>,CThingFilter_HasScriptName> (retail 0x005ED860) and
+//   of CThing::IsIncludedInThingScans (retail 0x0048BC40) are object-identical to 0x00921990's, and this function's bytes are unchanged.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -36,6 +43,9 @@
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY_NULLTEST
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE

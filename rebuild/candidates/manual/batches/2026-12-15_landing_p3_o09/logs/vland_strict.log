@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00922010   RELOCATION_MATCH PASS   Update
+00922320   WARN RELOC_NAME: ??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z -> 004a8d80 labelled 'CThingCompare_Nearest::operator()<CThing>'
+00922320   RELOCATION_MATCH PASS   GetPBestThing<CThingFilter_HasScriptName, CThingCompare_Nearest, CThing>
+009223a0   WARN RELOC_NAME: ??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z -> 004a8d80 labelled 'CThingCompare_Nearest::operator()<CThing>'
+009223a0   RELOCATION_MATCH PASS   GetPBestThing<CFilter_Bind3<CThingFilter_HasTC, CThingFilter_InRegion, CThingFilter_IsRegionEntranceActive >, CThingCompare_Nearest, CThing>
+0093b640   WARN RELOC_NAME: ??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z -> 00916b10 labelled 'CThingCompare_Nearest::operator()<CThingObject>'
+0093b640   RELOCATION_MATCH PASS   GetPBestThing<CIsNearCampfireWithSpace, CThingCompare_Nearest, CThingObject>
+
+WINS: 4
+  00922010 RELOCATION_MATCH CAIStateGroup_MinionWalkToMarker::?Update@CAIStateGroup_MinionWalkToMarker@@MAEXXZ
+  00922320 RELOCATION_MATCH CThingSearchTools::??$GetPBestThing@VCThingFilter_HasScriptName@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
+  009223a0 RELOCATION_MATCH CThingSearchTools::??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
+  0093b640 RELOCATION_MATCH CThingSearchTools::??$GetPBestThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z

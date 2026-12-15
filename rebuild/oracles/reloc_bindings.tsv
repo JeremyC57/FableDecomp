@@ -46085,3 +46085,4 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?ReadFromParserAsSLONG@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63cc0	00a63fc0
 ?ReadFromParserAsFloat@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63d20	00a63fc0
 ?ReadFromParserAsString@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63ee0	00a63fc0
+??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z	00939a50	0093b640
