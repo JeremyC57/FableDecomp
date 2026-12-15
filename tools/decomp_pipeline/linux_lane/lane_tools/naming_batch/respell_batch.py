@@ -297,6 +297,9 @@ def build(a):
         r = sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]); proof = 'objeq'
         if r.returncode != 0:
             selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
+            hs = P_.get(o + '#self') or ''
+            if not selfm and len(calls) == 1 and hs and hs not in {x for x, _ in calls}:
+                selfm = [(hs, hs)]   # (N1_IDB) a binder whose class model changes: the unchanged self's COMDAT under the one call pair
             if len(selfm) == 1 and len(calls) <= 1:
                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
                 r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, selfm[0][0], selfm[0][1], lf])
@@ -316,6 +319,7 @@ def build(a):
             renames.append((x, p, o, ln['target'], ln.get('self') == 'y'))
         if proof == 'leafeq':
             selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
+            if not selfm: selfm = [(hl, hl)]   # (N1_IDB) binder leafeq: head_leaf = new_leaf = the unchanged self
             leafeq.append((o, selfm[0][0], selfm[0][1]) + (calls[0] if calls else ()))
         for x, p, ln in mp:
             if ln.get('self') == 'y': selfs[o] = (x, p)
