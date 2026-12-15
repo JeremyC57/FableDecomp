@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00583a92	?UseContextSensitiveItem@CTCInventory@@QAEXJ@Z	?UseContextSensitiveItem@CTCInventory@@QAEXJ@Z
+00583cd4	?RemoveItemFromInventory@CTCInventory@@UAEXJJ@Z	?RemoveItemFromInventory@CTCInventory@@UAEXJJ@Z
