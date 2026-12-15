@@ -1,0 +1,2 @@
+008c8180.obj : error LNK2005: "public: bool __thiscall CSpecialEffectsDef::GetEffectFromString(class CCharString const &,long &)const " (?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z) already defined in 008c0fb0.obj
+008ca310.obj : error LNK2005: "public: bool __thiscall CSpecialEffectsDef::GetEffectFromString(class CCharString const &,long &)const " (?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z) already defined in 008c0fb0.obj

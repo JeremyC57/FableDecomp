@@ -1,0 +1,92 @@
+[step 0] 13:28:33 +1s
+[step 0b] 13:28:42 +10s
+[step 0e] 13:28:57 +25s
+header snapshot: 40 staged sources / tests (0 new); HDR_AS_HEAD 40 rows
+[step 1] 13:28:58 +26s
+[step 1e] 13:28:59 +27s
+header policy: 40 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 13:28:59 +27s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 40
+[step 2] 13:29:00 +28s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 13:29:02 +30s
+table lines 23 to apply; 0 adds already in the table
+{'add': 23} misses 0
+multi-target before 45 after 45 new []
+self_symbols lines added 2 replaced (in-place rows) 38
+descriptive lines added/replaced 0 (already present 0 )
+[step 3b] 13:29:03 +31s
+# residual binders: 0
+[step 4] 13:29:29 +57s
+regrade 40 / 40 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 13:30:12 +100s
+[step 5] 13:30:12 +100s
+pk_all EQ 52 NOADDR 219 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 16; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 13:31:52 +200s
+vtgate2: 27 objects with a vftable, 27 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 13:32:52 +260s
+strong-definition pre-check: 40 row objects, 39 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
+[step 7] 13:32:59 +267s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 13:32:59 +267s
+rename equality 008c0620: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 008c0fb0: OBJEQ_RENAME PASS (1 map lines, 18 sections, 28 symbols)
+rename equality 008c4810: OBJEQ_RENAME PASS (1 map lines, 5 sections, 12 symbols)
+rename equality 008c4ea0: OBJEQ_RENAME PASS (1 map lines, 6 sections, 13 symbols)
+rename equality 008c6b20: OBJEQ_RENAME PASS (1 map lines, 18 sections, 30 symbols)
+rename equality 008c7fd0: OBJEQ_RENAME PASS (1 map lines, 11 sections, 24 symbols)
+rename equality 008c8180: OBJEQ_RENAME PASS (1 map lines, 21 sections, 33 symbols)
+rename equality 008ca310: OBJEQ_RENAME PASS (1 map lines, 15 sections, 24 symbols)
+rename equality 008cb500: OBJEQ_RENAME PASS (1 map lines, 9 sections, 17 symbols)
+rename equality 008e4770: OBJEQ_RENAME PASS (1 map lines, 5 sections, 10 symbols)
+rename equality 008e6880: OBJEQ_RENAME PASS (1 map lines, 5 sections, 9 symbols)
+rename equality 008e6a70: OBJEQ_RENAME PASS (1 map lines, 4 sections, 8 symbols)
+rename equality 008ec6a0: OBJEQ_RENAME PASS (1 map lines, 5 sections, 9 symbols)
+rename equality 008ed650: OBJEQ_RENAME PASS (1 map lines, 7 sections, 12 symbols)
+rename equality 008f5060: OBJEQ_RENAME PASS (1 map lines, 19 sections, 38 symbols)
+rename equality 008f5220: OBJEQ_RENAME PASS (1 map lines, 21 sections, 40 symbols)
+rename equality 00931010: OBJEQ_RENAME PASS (1 map lines, 19 sections, 38 symbols)
+rename equality 00932990: OBJEQ_RENAME PASS (1 map lines, 27 sections, 51 symbols)
+rename equality 009357f0: OBJEQ_RENAME PASS (1 map lines, 13 sections, 28 symbols)
+rename equality 0093a080: OBJEQ_RENAME PASS (1 map lines, 17 sections, 43 symbols)
+rename equality 00945410: OBJEQ_RENAME PASS (1 map lines, 5 sections, 10 symbols)
+rename equality 0094bb20: OBJEQ_RENAME PASS (1 map lines, 23 sections, 44 symbols)
+rename equality 00953120: OBJEQ_RENAME PASS (1 map lines, 8 sections, 17 symbols)
+rename equality 009531c0: OBJEQ_RENAME PASS (1 map lines, 4 sections, 8 symbols)
+rename equality 00953260: OBJEQ_RENAME PASS (1 map lines, 4 sections, 8 symbols)
+rename equality 00953300: OBJEQ_RENAME PASS (1 map lines, 4 sections, 8 symbols)
+rename equality 00953370: OBJEQ_RENAME PASS (1 map lines, 4 sections, 8 symbols)
+rename equality 00953630: OBJEQ_RENAME PASS (1 map lines, 12 sections, 25 symbols)
+rename equality 009567f0: OBJEQ_RENAME PASS (1 map lines, 4 sections, 8 symbols)
+rename equality 00956ce0: OBJEQ_RENAME PASS (1 map lines, 8 sections, 18 symbols)
+rename equality 009574d0: OBJEQ_RENAME PASS (1 map lines, 11 sections, 25 symbols)
+rename equality 00958000: OBJEQ_RENAME PASS (1 map lines, 10 sections, 24 symbols)
+rename equality 0095c1f0: OBJEQ_RENAME PASS (1 map lines, 22 sections, 52 symbols)
+rename equality 00977100: OBJEQ_RENAME PASS (1 map lines, 6 sections, 11 symbols)
+rename equality 00a65260: OBJEQ_RENAME PASS (1 map lines, 3 sections, 4 symbols)
+rename equality 00a76580: OBJEQ_RENAME PASS (1 map lines, 8 sections, 15 symbols)
+rename equality 00bc5c50: OBJEQ_RENAME PASS (1 map lines, 13 sections, 15 symbols)
+rename equality 00bc65d0: OBJEQ_RENAME PASS (1 map lines, 11 sections, 13 symbols)
+rename equality 00be2310: OBJEQ_RENAME PASS (1 map lines, 11 sections, 13 symbols)
+rename equality 00be23f0: OBJEQ_RENAME PASS (1 map lines, 11 sections, 13 symbols)
+[step 7d] 13:33:19 +287s
+[step 7b] 13:33:19 +287s
+owner link: 40 new owner objects + 0 definers: rc=145 LNK2005/LNK1169 lines=3; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=3; LNK2005 symbols gained 0
+[step 8] 13:33:21 +289s
+moves 40 expected 40
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 8
+[step 9] 13:33:34 +302s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 13:33:34 +302s
+[step end] 13:33:34 +302s
+steps (s): 0=9 0b=15 0e=1 1=1 1e=0 1b=1 2=2 3=1 3b=26 4=43 4b=0 5=100 6=60 6b=7 7=0 7c=20 7d=0 7b=2 8=13 9=0 10=0 total=302
+KIT_S2_SW1_GATES_PASS

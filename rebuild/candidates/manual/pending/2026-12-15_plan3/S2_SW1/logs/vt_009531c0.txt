@@ -1,0 +1,5 @@
+009531c0.obj ??_7CCreatureAction_SnapDragon@@6B@ retail 0129354c slots 1 BAD notes 0
+  0 BAD 009538e0 ?v00@CCreatureAction_SnapDragon@@UAEXXZ want ?CCreatureAction_SnapDragon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SnapDragon@@HI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 81, 1 emitted (our table is short)
+GATE2 BAD

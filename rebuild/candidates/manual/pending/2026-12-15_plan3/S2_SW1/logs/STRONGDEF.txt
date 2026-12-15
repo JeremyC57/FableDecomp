@@ -1,0 +1,2 @@
+HEAD	00953630 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00a76580 (pickany) v 0x00A76370 (strong): ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z

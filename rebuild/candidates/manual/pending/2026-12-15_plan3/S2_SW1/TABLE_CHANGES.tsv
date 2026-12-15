@@ -1,0 +1,24 @@
+action	symbol	target	witness	note
+add	?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ	008c0620	008c0620	respell_batch S2_SW1: the PDB spelling, bound by 008c0620
+add	?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ	008c0fb0	008c0fb0	respell_batch S2_SW1: the PDB spelling, bound by 008c0fb0
+add	?PerformAction@CCreatureAction_ScorpionTailPlunge@@UAEXXZ	008c4810	008c4810	respell_batch S2_SW1: the PDB spelling, bound by 008c4810
+add	?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ	008c6b20	008c6b20	respell_batch S2_SW1: the PDB spelling, bound by 008c6b20
+add	?PerformAction@CCreatureAction_BanditKingLunge@@UAEXXZ	008c8180	008c8180	respell_batch S2_SW1: the PDB spelling, bound by 008c8180
+add	?PerformAction@CCreatureAction_NymphGetHit@@UAEXXZ	008ca310	008ca310	respell_batch S2_SW1: the PDB spelling, bound by 008ca310
+add	?PerformAction@CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAEXXZ	008cb500	008cb500	respell_batch S2_SW1: the PDB spelling, bound by 008cb500
+add	?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ	008f5060	008f5060	respell_batch S2_SW1: the PDB spelling, bound by 008f5060
+add	?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ	008f5220	008f5220	respell_batch S2_SW1: the PDB spelling, bound by 008f5220
+add	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ	00931010	00931010	respell_batch S2_SW1: the PDB spelling, bound by 00931010
+add	?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@UAE_NXZ	00932990	00932990	respell_batch S2_SW1: the PDB spelling, bound by 00932990
+add	?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ	009357f0	009357f0	respell_batch S2_SW1: the PDB spelling, bound by 009357f0
+add	?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ	0093a080	0093a080	respell_batch S2_SW1: the PDB spelling, bound by 0093a080
+add	?Update@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ	0094bb20	0094bb20	respell_batch S2_SW1: the PDB spelling, bound by 0094bb20
+add	?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ	00956ce0	00956ce0	respell_batch S2_SW1: the PDB spelling, bound by 00956ce0
+add	?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ	009574d0	009574d0	respell_batch S2_SW1: the PDB spelling, bound by 009574d0
+add	?Update@CAIStateGroup_MinionReactToBurglary@@UAEXXZ	00958000	00958000	respell_batch S2_SW1: the PDB spelling, bound by 00958000
+add	?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ	0095c1f0	0095c1f0	respell_batch S2_SW1: the PDB spelling, bound by 0095c1f0
+add	?GetAllAllocatedAreas@CMemoryAllocatorVariableSize@@UAEKPAPAXK@Z	00a65260	00a65260	respell_batch S2_SW1: the PDB spelling, bound by 00a65260
+add	?SetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEXKABVCEnginePrimitive@@K@Z	00bc5c50	00bc5c50	respell_batch S2_SW1: the PDB spelling, bound by 00bc5c50
+add	?SetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEXKABVCEnginePrimitive@@K@Z	00bc65d0	00bc65d0	respell_batch S2_SW1: the PDB spelling, bound by 00bc65d0
+add	?AddChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEKABVCEnginePrimitive@@K@Z	00be2310	00be2310	respell_batch S2_SW1: the PDB spelling, bound by 00be2310
+add	?SetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEXKABVCEnginePrimitive@@K@Z	00be23f0	00be23f0	respell_batch S2_SW1: the PDB spelling, bound by 00be23f0

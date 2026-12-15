@@ -1,0 +1,74 @@
+address	shape	s2_kit	outcome	proof_or_reason
+008c7fd0	ptr_to_ref	S2_08	PASS	OBJEQ_RENAME PASS against HEAD (map_008c7fd0); regraded by land_check
+008e4770	ptr_to_ref	S2_10	PASS	OBJEQ_RENAME PASS against HEAD (map_008e4770); regraded by land_check
+008e6880	ptr_to_ref	S2_10	PASS	OBJEQ_RENAME PASS against HEAD (map_008e6880); regraded by land_check
+008e6a70	ptr_to_ref	S2_10	PASS	OBJEQ_RENAME PASS against HEAD (map_008e6a70); regraded by land_check
+008ec6a0	ptr_to_ref	S2_10	PASS	OBJEQ_RENAME PASS against HEAD (map_008ec6a0); regraded by land_check
+008ed650	ptr_to_ref	S2_10	PASS	OBJEQ_RENAME PASS against HEAD (map_008ed650); regraded by land_check
+0093e760	ptr_to_ref	S2_14	NOT_ATTEMPTED	the self is declared only in a shared header (CBrainOutput); no local declaration to respell in place
+00945410	ptr_to_ref	S2_15	PASS	OBJEQ_RENAME PASS against HEAD (map_00945410); regraded by land_check
+00953120	ptr_to_ref	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_00953120); regraded by land_check
+009531c0	ptr_to_ref	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_009531c0); regraded by land_check
+00953260	ptr_to_ref	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_00953260); regraded by land_check
+00953300	ptr_to_ref	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_00953300); regraded by land_check
+00953370	ptr_to_ref	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_00953370); regraded by land_check
+00953630	ptr_to_ref	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_00953630); regraded by land_check
+009567f0	ptr_to_ref	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_009567f0); regraded by land_check
+00977100	ptr_to_ref	S2_17	PASS	OBJEQ_RENAME PASS against HEAD (map_00977100); regraded by land_check
+00a76580	ptr_to_ref	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (map_00a76580); regraded by land_check
+008c0fb0	virtual_letter	S2_08	PASS	OBJEQ_RENAME PASS against HEAD (map_008c0fb0); regraded by land_check
+008c4810	virtual_letter	S2_08	PASS	OBJEQ_RENAME PASS against HEAD (map_008c4810); regraded by land_check
+008c6b20	virtual_letter	S2_08	PASS	OBJEQ_RENAME PASS against HEAD (map_008c6b20); regraded by land_check
+008c8180	virtual_letter	S2_08	PASS	OBJEQ_RENAME PASS against HEAD (map_008c8180); regraded by land_check
+008ca310	virtual_letter	S2_08	PASS	OBJEQ_RENAME PASS against HEAD (map_008ca310); regraded by land_check
+008cb500	virtual_letter	S2_08	PASS	OBJEQ_RENAME PASS against HEAD (map_008cb500); regraded by land_check
+008f2e00	virtual_letter	S2_11	HELD	OBJEQ_RENAME FAIL: the local model has no vptr (a static assert pins the layout); a virtual FrameUpdate adds one and moves every member by 4: needs the CCreatureActionBase hierarchy (Clone family)
+008f5060	virtual_letter	S2_11	PASS	OBJEQ_RENAME PASS against HEAD (map_008f5060); regraded by land_check
+008f5220	virtual_letter	S2_11	PASS	OBJEQ_RENAME PASS against HEAD (map_008f5220); regraded by land_check
+00927c80	virtual_letter	S2_13	HELD	OBJEQ_RENAME FAIL: making IsRunnable virtual changes the object beyond the rename (the local model lacks the base vptr layout)
+00931010	virtual_letter	S2_14	PASS	OBJEQ_RENAME PASS against HEAD (map_00931010); regraded by land_check
+00932990	virtual_letter	S2_14	PASS	OBJEQ_RENAME PASS against HEAD (map_00932990); regraded by land_check
+009357f0	virtual_letter	S2_14	PASS	OBJEQ_RENAME PASS against HEAD (map_009357f0); regraded by land_check
+0093a080	virtual_letter	S2_14	PASS	OBJEQ_RENAME PASS against HEAD (map_0093a080); regraded by land_check
+0094bb20	virtual_letter	S2_15	PASS	OBJEQ_RENAME PASS against HEAD (map_0094bb20); regraded by land_check
+00956ce0	virtual_letter	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_00956ce0); regraded by land_check
+009574d0	virtual_letter	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_009574d0); regraded by land_check
+00958000	virtual_letter	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_00958000); regraded by land_check
+0095c1f0	virtual_letter	S2_16	PASS	OBJEQ_RENAME PASS against HEAD (map_0095c1f0); regraded by land_check
+009e4420	virtual_letter	S2_21	HELD	OBJEQ_RENAME FAIL: a virtual destructor makes the compiler emit ??_G / ??_E for CJoystick in this object (new COMDATs, not a rename)
+00a25470	virtual_letter	S2_23	NOT_ATTEMPTED	the row model is a local struct C3DMeshLODInfo : C3DMeshLODInfoPdb over engine/C3DMeshLODInfo.h; the virtual letter belongs to the header class (header round, not an in-place respell)
+00a5b260	virtual_letter	S2_24	HELD	OBJEQ_RENAME FAIL: making Open virtual changes the object beyond the rename (the local CCachedFile model lacks the vptr layout)
+00a65260	virtual_letter	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (map_00a65260); regraded by land_check
+00a65d30	virtual_letter	S2_25	NOT_ATTEMPTED	candidate-header family: the row includes candidates/fixed_size_allocator_accessors_compiled.h (vptr kept as a data word); respell that header in place (S2_SW1-6)
+00a65d40	virtual_letter	S2_25	NOT_ATTEMPTED	candidate-header family: the row includes candidates/fixed_size_allocator_accessors_compiled.h (vptr kept as a data word); respell that header in place (S2_SW1-6)
+00a65d50	virtual_letter	S2_25	NOT_ATTEMPTED	candidate-header family: the row includes candidates/fixed_size_allocator_accessors_compiled.h (vptr kept as a data word); respell that header in place (S2_SW1-6)
+00a65d70	virtual_letter	S2_25	NOT_ATTEMPTED	candidate-header family: the row includes candidates/fixed_size_allocator_accessors_compiled.h (vptr kept as a data word); respell that header in place (S2_SW1-6)
+00a65da0	virtual_letter	S2_25	NOT_ATTEMPTED	candidate-header family: the row includes candidates/fixed_size_allocator_accessors_compiled.h (vptr kept as a data word); respell that header in place (S2_SW1-6)
+00a65de0	virtual_letter	S2_25	NOT_ATTEMPTED	candidate-header family: the row includes candidates/fixed_size_allocator_accessors_compiled.h (vptr kept as a data word); respell that header in place (S2_SW1-6)
+00a65df0	virtual_letter	S2_25	NOT_ATTEMPTED	candidate-header family: the row includes candidates/fixed_size_allocator_accessors_compiled.h (vptr kept as a data word); respell that header in place (S2_SW1-6)
+00a65e20	virtual_letter	S2_25	NOT_ATTEMPTED	candidate-header family: the row includes candidates/fixed_size_allocator_accessors_compiled.h (vptr kept as a data word); respell that header in place (S2_SW1-6)
+00a65e50	virtual_letter	S2_25	NOT_ATTEMPTED	candidate-header family: the row includes candidates/fixed_size_allocator_accessors_compiled.h (vptr kept as a data word); respell that header in place (S2_SW1-6)
+00a66550	virtual_letter	S2_25	NOT_ATTEMPTED	candidate-header family: the row includes candidates/fixed_size_allocator_accessors_compiled.h (vptr kept as a data word); respell that header in place (S2_SW1-6)
+00ab5390	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00ab5f00	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00ab5f10	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00ab5f20	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00ab5f30	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00ab5f40	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00ab5f50	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00ab5f60	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00ab5f70	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00ab5f80	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00ab5f90	virtual_letter	S2_27	NOT_ATTEMPTED	candidate-header family: the row includes candidates/mouse_dx_accessors_compiled.h (has a vptr); respell that header in place (S2_SW1-6)
+00b6ca10	virtual_letter	S2_31	NOT_ATTEMPTED	candidate-header family: the row includes candidates/landscape_shader_accessors.h; port onto engine/CEngineLandscapeRenderer.h
+00bacbd0	virtual_letter	S2_32	NOT_ATTEMPTED	the local model reaches the vtable through a data-word struct CEngineInternalPrimitiveVtable base (the donor-header case the coordinator flagged): making the method virtual means modelling the real base, not a letter change
+00bad8a0	virtual_letter	S2_32	HELD	OBJEQ_RENAME FAIL: making Update virtual changes the object beyond the rename (member offsets of the local model)
+00bc5970	virtual_letter	S2_34	HELD	OBJEQ_RENAME FAIL: making RenderPrimitive virtual changes the object beyond the rename (member offsets of the local model)
+00bc5c50	virtual_letter	S2_34	PASS	OBJEQ_RENAME PASS against HEAD (map_00bc5c50); regraded by land_check
+00bc65d0	virtual_letter	S2_34	PASS	OBJEQ_RENAME PASS against HEAD (map_00bc65d0); regraded by land_check
+00bcbc00	virtual_letter	S2_34	HELD	OBJEQ_RENAME FAIL: making Update virtual changes the object beyond the rename (member offsets of the local model)
+00be2310	virtual_letter	S2_36	PASS	OBJEQ_RENAME PASS against HEAD (map_00be2310); regraded by land_check
+00be23f0	virtual_letter	S2_36	PASS	OBJEQ_RENAME PASS against HEAD (map_00be23f0); regraded by land_check
+008c0620	virtual_letter	S2_08	PASS	OBJEQ_RENAME PASS against HEAD (map_008c0620); regraded by land_check
+008c4ea0	ptr_to_ref	S2_08	PASS	OBJEQ_RENAME PASS against HEAD (map_008c4ea0); regraded by land_check
+008e46d0	ptr_to_ref	S2_10	HELD	the PDB spelling is (CThingCreatureBase&, CThingCreatureBase&) (Ego_r + FableWin `@@0@Z`): the second argument is a creature, so the CThing* base argument needs the CThingCreatureBase -> CThing upcast the local model cannot express (as 0x008C39A0); header port
