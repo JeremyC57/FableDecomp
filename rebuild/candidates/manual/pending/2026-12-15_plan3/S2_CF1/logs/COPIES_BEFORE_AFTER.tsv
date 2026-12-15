@@ -1,0 +1,4 @@
+home	copy	symbol	before	after	size_before	size_after	link_order	note
+00430096	0042e204	??$GetDef@VCEngineDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineDef@@@@@Z	DIFFERENT	IDENTICAL	108	101	caller-first	the kit row (FABLE_RETAIL_CDEFINITIONMANAGER_ENGINE_GETDEF_PASS27)
+00430096	00435190	??$GetDef@VCEngineDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineDef@@@@@Z	IDENTICAL	IDENTICAL	101	101	home-first	unchanged (already on the opt-in)
+00430096	00b26360	??$GetDef@VCEngineDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineDef@@@@@Z	DIFFERENT	DIFFERENT	113	113	home-first	unchanged, open (CEngine::Initialise inlines the call; its own form, see FINDINGS -3)

@@ -1,0 +1,5 @@
+(2, 108, 0, '3fed79172942')	(2, 101, 0, 'fac2bd47199b')	??$GetDef@VCEngineDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineDef@@@@@Z
+(2, 47, 0, '078d9d2ff614')	(2, 47, 0, '429b884fc244')	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCEngineDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+(2, 45, 0, '9c183d02dd69')	None	?Assign@?$CDefPointer@$$CBVCEngineDef@@@@AAEXPAVCDefPointeeBase@@@Z
+None	(2, 3, 0, 'a037f0015c9d')	?Get@?$CDefPointer@$$CBVCEngineDef@@@@QBEPBVCEngineDef@@XZ
+(2, 7, 0, '456a8578780f')	None	?Release@CIVCountedPointeeBase@@QBEJXZ
