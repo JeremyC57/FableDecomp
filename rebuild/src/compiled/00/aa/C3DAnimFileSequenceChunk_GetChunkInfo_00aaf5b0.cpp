@@ -8,6 +8,9 @@
 // SamplesPerSecond +0x38, BoneType +0x3C, Matrices +0x40 (CArray<CMatrix3x4>, 48-byte elements: the
 // 0x2AAAAAAB / sar 3 divide). The name is the inline null-tested chars accessor (empty literal 0x0129AAF4);
 // the float is widened to double for the varargs; the buffer is terminated after the call.
+// Leaf: ?GetChunkInfo@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ
+// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class C3DAnimFileSequenceChunk); the local model
+//   declares it public virtual const, returning const CCharString (the class already has its vptr, so nothing moves).
 extern "C" int __cdecl _snprintf(char* buffer, unsigned int count, const char* format, ...);   // 0x00BFEB96
 extern const char g_emptyLiteral_0129aaf4[];        // 0x0129AAF4: ""
 
@@ -36,10 +39,10 @@ class C3DAnimFileSequenceChunk { public:
     float SamplesPerSecond;                         // +0x38
     unsigned char BoneType;                         // +0x3C EBoneType (written as a byte)
     CArray<CMatrix3x4> Matrices;                    // +0x40
-    CCharString GetChunkInfo() const;
+    virtual const CCharString GetChunkInfo() const;
 };
 
-CCharString C3DAnimFileSequenceChunk::GetChunkInfo() const
+const CCharString C3DAnimFileSequenceChunk::GetChunkInfo() const
 {
     char buffer[1024];
     _snprintf(buffer, 1023, "Bone Name: %s. Bone Index: %li, Frames: %lu, Framerate: %f",

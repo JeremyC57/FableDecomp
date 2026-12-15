@@ -1,0 +1,79 @@
+[step 0] 23:11:05 +1s
+[step 0b] 23:11:13 +9s
+[step 0e] 23:11:17 +13s
+header snapshot: 23 staged sources / tests (0 new); HDR_AS_HEAD 22 rows
+[step 1] 23:11:18 +14s
+[step 1e] 23:11:18 +14s
+header policy: 23 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 23:11:19 +15s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 23
+[step 2] 23:11:19 +15s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 23:11:21 +17s
+table lines 23 to apply; 0 adds already in the table
+{'add': 23} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 0 replaced (in-place rows) 23
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1028, now 1028; widened or new 0
+respelt selves 23; descriptive lines left on an old spelling 0
+[step 3b] 23:11:21 +17s
+# residual binders: 0
+[step 4] 23:11:37 +33s
+regrade 23 / 23 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 23:11:54 +50s
+[step 5] 23:11:54 +50s
+pk_all EQ 4 NOADDR 28 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 2; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 23:12:37 +93s
+vtgate2: 8 objects with a vftable, 8 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 23:12:51 +107s
+strong-definition pre-check: 23 row objects, 4 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 23 new selves (0 homes define no copy, 0 anonymous-namespace), 506 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt
+[step 7] 23:13:27 +143s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 23:13:27 +143s
+rename equality 00a42e70: OBJEQ_RENAME PASS (1 map lines, 3 sections, 4 symbols)
+rename equality 00aae190: OBJEQ_RENAME PASS (1 map lines, 4 sections, 9 symbols)
+rename equality 00aaf5b0: OBJEQ_RENAME PASS (1 map lines, 5 sections, 10 symbols)
+rename equality 00abae50: OBJEQ_RENAME PASS (1 map lines, 4 sections, 7 symbols)
+rename equality 00ac4ec0: OBJEQ_RENAME PASS (1 map lines, 4 sections, 7 symbols)
+rename equality 00ac4f50: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 00b242a0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 4 symbols)
+rename equality 00b6c9b0: OBJEQ_RENAME PASS (1 map lines, 3 sections, 2 symbols)
+rename equality 00b9bfa0: OBJEQ_RENAME PASS (1 map lines, 5 sections, 5 symbols)
+rename equality 00ba6ef0: OBJEQ_RENAME PASS (1 map lines, 6 sections, 6 symbols)
+rename equality 00baced0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00bacfd0: OBJEQ_RENAME PASS (1 map lines, 6 sections, 9 symbols)
+rename equality 00bb6a50: OBJEQ_RENAME PASS (1 map lines, 5 sections, 7 symbols)
+rename equality 00bba440: OBJEQ_RENAME PASS (1 map lines, 4 sections, 6 symbols)
+rename equality 00bbbb00: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 00bc5b70: OBJEQ_RENAME PASS (1 map lines, 5 sections, 7 symbols)
+rename equality 00bc64f0: OBJEQ_RENAME PASS (1 map lines, 5 sections, 7 symbols)
+rename equality 00bc68b0: OBJEQ_RENAME PASS (1 map lines, 6 sections, 10 symbols)
+rename equality 00bc7e50: OBJEQ_RENAME PASS (1 map lines, 4 sections, 6 symbols)
+rename equality 00bcd600: OBJEQ_RENAME PASS (1 map lines, 5 sections, 7 symbols)
+rename equality 00bd27f0: OBJEQ_RENAME PASS (1 map lines, 6 sections, 6 symbols)
+rename equality 00be1a80: OBJEQ_RENAME PASS (1 map lines, 5 sections, 5 symbols)
+rename equality 00bf6cd0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+[step 7d] 23:13:32 +148s
+[step 7b] 23:13:33 +149s
+owner link: 23 new owner objects + 0 definers: rc=145 LNK2005/LNK1169 lines=2; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=2; LNK2005 symbols or definers gained 0
+[step 8] 23:13:34 +150s
+moves 23 expected 23
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 1
+[step 9] 23:13:43 +159s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 23:13:43 +159s
+[step end] 23:13:43 +159s
+steps (s): 0=8 0b=4 0e=1 1=0 1e=1 1b=0 2=2 3=0 3b=16 4=17 4b=0 5=43 6=14 6b=36 7=0 7c=5 7d=1 7b=1 8=9 9=0 10=0 total=159
+KIT_S2_E2U_GATES_PASS

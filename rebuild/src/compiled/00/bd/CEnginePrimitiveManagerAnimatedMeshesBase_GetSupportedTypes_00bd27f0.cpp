@@ -1,5 +1,8 @@
 // CEnginePrimitiveManagerAnimatedMeshesBase::GetSupportedTypes(CArray<EEnginePrimitiveType>&) -- report the three primitive types this manager handles (9, 0xb, 0xd) by appending them to the caller's type list
-// Leaf: GetSupportedTypes
+// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveManagerAnimatedMeshesBase); the local model
+//   declares it public virtual const, taking the PDB `CEnginePrimitiveTypeList&` (forward-declared) that the body fills through the row's
+//   CRetailVector_dword view; the model has no data members, so nothing moves.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BD27F0, 176 bytes (+ int3 padding), `ret 4` (`this` unused).
 // Callees: the retail vector<long>::_M_insert_overflow / InsertGrow 0x00440990 (as the landed single-type siblings 0x00B9BFA0
 //   and 0x00BE1A80).
@@ -37,12 +40,14 @@ __declspec(noinline) void CRetailVector_dword::InsertGrow(long* where, const lon
 }
 #pragma auto_inline(on)
 
+class CEnginePrimitiveTypeList;
 struct CEnginePrimitiveManagerAnimatedMeshesBase {
-    void GetSupportedTypes(CRetailVector_dword& types);
+    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& list) const;
 };
 
-void CEnginePrimitiveManagerAnimatedMeshesBase::GetSupportedTypes(CRetailVector_dword& types)
+void CEnginePrimitiveManagerAnimatedMeshesBase::GetSupportedTypes(CEnginePrimitiveTypeList& list) const
 {
+    CRetailVector_dword& types = reinterpret_cast<CRetailVector_dword&>(list);
     {
         long type = 9;
         types.push_back(type);

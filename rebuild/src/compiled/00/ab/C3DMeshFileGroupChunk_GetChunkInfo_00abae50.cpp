@@ -6,6 +6,9 @@
 // The PDB header (engine/C3DMeshFileGroupChunk.h) sits 8 bytes high (its C3DMeshFileChunk base is 0x34,
 // retail TLC's is 0x2C, as in the landed C3DMeshFile*Chunk family), so the retail layout is modelled here
 // with the PDB names: BoneIndex +0x2C, VertexList +0x30 (CArray<C3DVertexBlend2>, 8-byte elements: `sar 3`).
+// Leaf: ?GetChunkInfo@C3DMeshFileGroupChunk@@UBE?BVCCharString@@XZ
+// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class C3DMeshFileGroupChunk); the local model
+//   declares it public virtual const, returning const CCharString (the class already has its vptr, so nothing moves).
 extern "C" int __cdecl sprintf(char* buffer, const char* format, ...);   // 0x00BFEB10
 
 class CCharString { public:
@@ -24,10 +27,10 @@ class C3DMeshFileGroupChunk { public:
     unsigned char _base_body[0x28];                 // +0x04 .. +0x2B (C3DMeshFileChunk base, retail size)
     long BoneIndex;                                 // +0x2C
     CArray<C3DVertexBlend2> VertexList;             // +0x30
-    CCharString GetChunkInfo() const;
+    virtual const CCharString GetChunkInfo() const;
 };
 
-CCharString C3DMeshFileGroupChunk::GetChunkInfo() const
+const CCharString C3DMeshFileGroupChunk::GetChunkInfo() const
 {
     char buffer[1024];
     sprintf(buffer, "Bone Index: %li, Vertex Count: %lu", BoneIndex, VertexList.Size());

@@ -1,0 +1,5 @@
+00bcd600.obj ??_7CEngineInternalPrimitiveWeaponTrail@@6B@ retail 012a6b24 slots 1 BAD notes 0
+  0 BAD 00bcde20 ?v00@CEngineInternalPrimitiveWeaponTrail@@UAEXXZ want ?CEngineInternalPrimitiveWeaponTrail_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveWeaponTrail@@HI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 5, 1 emitted (our table is short)
+GATE2 BAD

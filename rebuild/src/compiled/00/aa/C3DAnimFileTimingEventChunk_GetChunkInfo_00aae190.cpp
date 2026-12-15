@@ -7,6 +7,9 @@
 // plain CChunkedFileChunk base. The chained `+` is evaluated right to left: the formatted time first, then
 // the ", Time: " literal and &Name are pushed, then the explicit "Name: " temporary (its returned pointer
 // goes straight to edx); the four temporaries die in construction order after the result is built.
+// Leaf: ?GetChunkInfo@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ
+// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class C3DAnimFileTimingEventChunk); the local model
+//   declares it public virtual const, returning const CCharString (the class already has its vptr, so nothing moves).
 class CCharString { public:
     void* m_pStringData;
     CCharString(const char* text, long length);                          // 0x0099EBF0
@@ -22,10 +25,10 @@ class C3DAnimFileTimingEventChunk { public:
     unsigned char _base_body[0x0C];                 // +0x04 .. +0x0F (CChunkedFileChunk: type, parent)
     CCharString Name;                               // +0x10
     float Time;                                     // +0x14
-    CCharString GetChunkInfo() const;
+    virtual const CCharString GetChunkInfo() const;
 };
 
-CCharString C3DAnimFileTimingEventChunk::GetChunkInfo() const
+const CCharString C3DAnimFileTimingEventChunk::GetChunkInfo() const
 {
     return CCharString("Name: ", -1) + Name + ", Time: " + GFFloatToCharString(Time, 6);
 }

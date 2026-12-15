@@ -1,0 +1,26 @@
+moves 23 expected 23
+
+MOVE	00a42e70	rtti_identified	->	agree_pdb	1	?NotifyBankSize@CLipSyncDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+MOVE	00aae190	rtti_identified	->	agree_pdb	1	?GetChunkInfo@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ
+MOVE	00aaf5b0	rtti_identified	->	agree_pdb	1	?GetChunkInfo@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ
+MOVE	00abae50	rtti_identified	->	agree_pdb	1	?GetChunkInfo@C3DMeshFileGroupChunk@@UBE?BVCCharString@@XZ
+MOVE	00ac4ec0	rtti_identified	->	agree_pdb	1	?GetChunkInfo@CMirroredTextureHighlightsChunk@@UBE?BVCCharString@@XZ
+MOVE	00ac4f50	rtti_identified	->	agree_pdb	1	?WriteToFile@CMirroredTextureHighlightsChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+MOVE	00b242a0	rtti_identified	->	agree_pdb	1	?ClipBox@CEngine@@UBE_NABVC3DBoundingBox@@@Z
+MOVE	00b6c9b0	rtti_identified	->	agree_pdb	1	?GetBridgeVertexBufferAsCArray@CLandscapePatchTesselator@@EAEPAEXZ
+MOVE	00b9bfa0	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00ba6ef0	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00baced0	rtti_identified	->	agree_pdb	1	?Render2DPrimitive@CEnginePrimitiveManager2DSprites@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+MOVE	00bacfd0	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitiveManager2DSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bb6a50	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bba440	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitiveManagerDecal@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bbbb00	rtti_identified	->	agree_pdb	1	?RenderSubPrimitive@CEnginePrimitiveManagerDecal@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+MOVE	00bc5b70	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bc64f0	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitiveGroupManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bc68b0	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bc7e50	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bcd600	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bd27f0	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00be1a80	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bf6cd0	rtti_identified	->	agree_pdb	1	?InvalidateEdge@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

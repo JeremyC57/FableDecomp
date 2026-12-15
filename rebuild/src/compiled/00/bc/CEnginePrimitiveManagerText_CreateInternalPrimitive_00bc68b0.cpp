@@ -8,6 +8,9 @@
 // Shape: a two-case `switch` on the type (compare 5 first, its block placed after the 0x27 block); each case is the
 // inlined constructor chain: base call, the text class's vtable, the CWideString member constructor, and for the
 // 2D class its own vtable last; `this` is unused.
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveManagerText); the local model
+//   declares it public virtual, taking EEnginePrimitiveType (MS forward enum, as engine/CEnginePrimitive.h); the model has no data members, so nothing moves.
 void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
 
 class CEngineInternalPrimitiveBase { public:              // engine/CEngineInternalPrimitiveBase.h (PDB, 0x48 bytes): the base constructor takes (type, flags)
@@ -39,11 +42,12 @@ struct CEngineInternalPrimitive2DText : CEngineInternalPrimitiveText {   // vtab
     CEngineInternalPrimitive2DText() : CEngineInternalPrimitiveText(0x27, 0x80000000) { }
 };
 
+enum EEnginePrimitiveType;                         // MS forward enum (int-sized)
 class CEnginePrimitiveManagerText { public:
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
+    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
 };
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveManagerText::CreateInternalPrimitive(long type)
+CEngineInternalPrimitiveBase* CEnginePrimitiveManagerText::CreateInternalPrimitive(EEnginePrimitiveType type)
 {
     switch (type) {
     case 5:

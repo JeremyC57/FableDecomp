@@ -6,6 +6,9 @@
 // Shape: a two-case `switch` (`sub eax,22h ; je ; dec eax ; jne`) whose arms return a `new` with the inline constructor (base
 // call, derived vtable store); unknown types and failed allocations share the `xor eax,eax` tail; `this` is unused
 // (`ret 4`). Same family as the landed CEnginePrimitiveManagerSprites factory @ 0x00BACF90.
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManager2DSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveManager2DSprites); the local model
+//   declares it public virtual, taking EEnginePrimitiveType (MS forward enum, as engine/CEnginePrimitive.h); the model has no data members, so nothing moves.
 void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
 
 class CEngineInternalPrimitiveBase { public:              // engine/CEngineInternalPrimitiveBase.h (PDB, 0x48 bytes): the base constructor takes (type, flags)
@@ -26,11 +29,12 @@ class CEngineInternalPrimitive2DClockSprite : public CEngineInternalPrimitiveBas
     CEngineInternalPrimitive2DClockSprite() : CEngineInternalPrimitiveBase(0x23, 0x80000000) { }
 };
 
+enum EEnginePrimitiveType;                         // MS forward enum (int-sized)
 class CEnginePrimitiveManager2DSprites { public:
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
+    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
 };
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveManager2DSprites::CreateInternalPrimitive(long type)
+CEngineInternalPrimitiveBase* CEnginePrimitiveManager2DSprites::CreateInternalPrimitive(EEnginePrimitiveType type)
 {
     switch (type) {
     case 0x22:

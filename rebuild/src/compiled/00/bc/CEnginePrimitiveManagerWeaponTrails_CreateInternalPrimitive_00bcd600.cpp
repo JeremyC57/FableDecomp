@@ -2,6 +2,9 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCD600.
 // Callees: operator new @ 0x00BFEA1A (non-throwing), CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase @ 0x00B8FF00 (0x13, 0x200000). Vtable 0x012A6B24 =
 // CEngineInternalPrimitiveWeaponTrail (rtti-vtables.tsv). Shape: the type test `cmp [esp+4],0x13 ; je` precedes `push esi` (an early `xor eax,eax ; ret 4`); the zero register edi clears the words after the base constructor; `this` is unused.
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveManagerWeaponTrails); the local model
+//   declares it public virtual, taking EEnginePrimitiveType (MS forward enum, as engine/CEnginePrimitive.h); the model has no data members, so nothing moves.
 void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
 
 class CEngineInternalPrimitiveBase { public:              // engine/CEngineInternalPrimitiveBase.h (PDB, 0x48 bytes): the base constructor takes (type, flags)
@@ -28,11 +31,12 @@ class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase 
     CEngineInternalPrimitiveWeaponTrail() : CEngineInternalPrimitiveBase(0x13, 0x200000), m_words5c() { }
 };
 
+enum EEnginePrimitiveType;                         // MS forward enum (int-sized)
 class CEnginePrimitiveManagerWeaponTrails { public:
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
+    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
 };
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveManagerWeaponTrails::CreateInternalPrimitive(long type)
+CEngineInternalPrimitiveBase* CEnginePrimitiveManagerWeaponTrails::CreateInternalPrimitive(EEnginePrimitiveType type)
 {
     if (type != 0x13)
         return 0;

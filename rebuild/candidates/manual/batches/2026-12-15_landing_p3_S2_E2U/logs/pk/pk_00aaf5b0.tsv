@@ -1,0 +1,3 @@
+# leaf ?GetChunkInfo@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetChars@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?Size@?$CArray@VCMatrix3x4@@@@QBEKXZ

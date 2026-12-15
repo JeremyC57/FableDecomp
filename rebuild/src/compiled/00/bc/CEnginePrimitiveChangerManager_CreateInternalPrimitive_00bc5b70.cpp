@@ -4,6 +4,9 @@
 // (type 2, flags 0). Vtable 0x012A662C = CEngineInternalPrimitiveChanger (rtti-vtables.tsv). Shape: the inlined changer constructor stores the vtable, zeroes the
 // handle vector (+0x48..+0x54) and the flags (+0x60) from edi, ORs bit 3 into the byte at +0x34 (`mov al ; or al,8 ; mov`), and stores -1 into the current index
 // (+0x58) last; the argument is unused.
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveChangerManager); the local model
+//   declares it public virtual, taking EEnginePrimitiveType (MS forward enum, as engine/CEnginePrimitive.h); the model has no data members, so nothing moves.
 void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
 
 class CEngineInternalPrimitiveBase { public:              // engine/CEngineInternalPrimitiveBase.h (PDB, 0x48 bytes): the base constructor takes (type, flags)
@@ -38,11 +41,12 @@ struct CEngineInternalPrimitiveChanger : CEngineInternalPrimitiveBase {   // vta
     }
 };
 
+enum EEnginePrimitiveType;                         // MS forward enum (int-sized)
 class CEnginePrimitiveChangerManager { public:
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
+    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
 };
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveChangerManager::CreateInternalPrimitive(long type)
+CEngineInternalPrimitiveBase* CEnginePrimitiveChangerManager::CreateInternalPrimitive(EEnginePrimitiveType type)
 {
     return new CEngineInternalPrimitiveChanger;
 }
