@@ -1,0 +1,8 @@
+address	leaf
+00c57550	?SourceI@CSalOpenAL@@QAEXIHH@Z
+00c575a0	?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z
+00c57640	?SourceStop@CSalOpenAL@@QAEXI@Z
+00c4d960	?GetError@CSalOpenAL@@QAEHXZ
+00c72510	?SourceF@CSalOpenAL@@QAEXIHM@Z
+00c73380	?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z
+00c4d740	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z

@@ -1,0 +1,4 @@
+# leaf ?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z  source_a=yes  
+EQ	EQ	00c4d740	a,a2,b,c	pickany	78	78	y	y	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+EQ	EQ	00c558a0	c	pickany	67	67	n	n	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?AddressOfEAX3SetSource@?A0x46e6b51e@@YAP8CSalOpenAL@@AEHIIPAXI@ZXZ

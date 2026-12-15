@@ -1,0 +1,3 @@
+# leaf ?GetError@CSalOpenAL@@QAEHXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?AddressOfGetError@?A0xe6fb6558@@YAP8CSalOpenAL@@AEHXZXZ
