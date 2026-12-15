@@ -5733,8 +5733,8 @@ address	symbol	status	leaf_given
 005ba48a	??0CCompositeBlendDesc@@QAE@ABV0@@Z	MATCH	??0CCompositeBlendDesc@
 005ba51f	?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAUCRegion_MiniMap@@HPAHH@Z	RELOCATION_MATCH	SetMiniMapRegionExitTextOffsetX
 005ba723	?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAHH@Z	RELOCATION_MATCH	SetMiniMapRegionExitTextOffsetX
-005ba765	_FableUmove_005ba765@4	RELOCATION_MATCH	_Umove<EWeaponClass*>
-005ba778	_FableUmove_005ba778@4	RELOCATION_MATCH	_Umove<EWeaponClass*>
+005ba765	??$find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@@Z	RELOCATION_MATCH	??$find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@@Z
+005ba778	??$find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@@Z	RELOCATION_MATCH	??$find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@@Z
 005ba7cc	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	RELOCATION_MATCH	BuildTreeArray
 005ba7f9	?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z	RELOCATION_MATCH	_Umove<EWeaponClass*>
 005ba81b	?Forward_CForwarder_005ba81b@CForwarder_005ba81b@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_005ba81b
@@ -5774,12 +5774,12 @@ address	symbol	status	leaf_given
 005bbb34	?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEIABW4EClothingSuitPart@@@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@
 005bbc4e	??A?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QAEAA_NABW4EClothingSuitPart@@@Z	RELOCATION_MATCH	??A?$map
 005bbe32	?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z	RELOCATION_MATCH	?insert_unique@?$_Rb_tree@J
-005bbfd6	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	RELOCATION_MATCH	??A?$map
+005bbfd6	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	RELOCATION_MATCH	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z
 005bc080	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 005bc0a3	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 005bc216	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	RELOCATION_MATCH	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ
 005bc237	?push_back@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAEXABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@@Z	RELOCATION_MATCH	?push_back@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAEXABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@@Z
-005bc2d7	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+005bc2d7	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ
 005bc3ed	?GFGetGraphicFrame@?A0xfbddf27f@@YIKMKKK@Z	RELOCATION_MATCH	?GFGetGraphicFrame@?A
 005bc450	?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z	MATCH	IsSameItemTypeAsDefIndex
 005bc499	?RemoveItemFromInventory@CTCInventoryBase@NInventory@@IAEXAAVCThing@@@Z	MATCH	RemoveItemFromInventory@CTCInventoryBase
@@ -10724,7 +10724,7 @@ address	symbol	status	leaf_given
 00786f40	??1?$CDefPointer@$$CBVCSkeletalMorphDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCSkeletalMorphDef@@@@QAE@XZ
 00787380	?_M_insert_overflow@?$vector@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@IAEXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 007874a0	?GetClassTypeName@CTCSkeletalMorph@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCSkeletalMorph@@UBE?AVCCharString@@XZ
-007874c0	??_GCTCSkeletalMorph@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCSkeletalMorph
+007874c0	??_GCTCSkeletalMorph@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCSkeletalMorph@@UAEPAXI@Z
 00787500	?push_back@?$CArray@UCSkeletalMorph@@@@QAEXABUCSkeletalMorph@@@Z	RELOCATION_MATCH	push_back
 00787550	?OnCreate@CTCSwitchableNavigation@@UAEXXZ	RELOCATION_MATCH	OnCreate
 00787580	?SetAsBlockingNavigation@CTCSwitchableNavigation@@QAEX_N@Z	RELOCATION_MATCH	SetAsBlockingNavigation
@@ -30391,7 +30391,7 @@ address	symbol	status	leaf_given
 0056d050	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	RELOCATION_MATCH	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z
 005b1efc	??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z
 005b30bb	??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z	RELOCATION_MATCH	??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z
-005ba0f8	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ
+005ba0f8	?ReleaseData@?$CCountedPointer@VC3DSkeletalMorph@@@@QAEXXZ	RELOCATION_MATCH	?ReleaseData@?$CCountedPointer@VC3DSkeletalMorph@@@@QAEXXZ
 005bbbf3	??A?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAEAAJABW4EClothingSuitPart@@@Z	RELOCATION_MATCH	??A?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAEAAJABW4EClothingSuitPart@@@Z
 005bbdf1	??0?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV01@@Z
 005bc29e	??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0ABU__false_type@0@@Z
@@ -30711,7 +30711,7 @@ address	symbol	status	leaf_given
 0059b717	?GlobalUpdate@CTCInventoryTrade@@UAEX_N@Z	RELOCATION_MATCH	?GlobalUpdate@CTCInventoryTrade@@UAEX_N@Z
 005b3065	?OnItemSelected@CTCInventoryTrade@@UAEXJAA_N@Z	MATCH	?OnItemSelected@CTCInventoryTrade@@UAEXJAA_N@Z
 005b6a2d	?CloseInventory@CTCInventoryClothing@@UAEXXZ	RELOCATION_MATCH	?CloseInventory@CTCInventoryClothing@@UAEXXZ
-005ba0cc	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ
+005ba0cc	?ReleaseData@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAEXXZ	RELOCATION_MATCH	?ReleaseData@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAEXXZ
 005ba124	??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z	MATCH	??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z
 005bc6b3	?GetItemDescription@CTCInventoryBase@NInventory@@UBEXAAVCWideString@@J_N@Z	RELOCATION_MATCH	?GetItemDescription@CTCInventoryBase@NInventory@@UBEXAAVCWideString@@J_N@Z
 005bec92	?AddItem@CItem@NInventory@@QAEXJJJ@Z	RELOCATION_MATCH	?AddItem@CItem@NInventory@@QAEXJJJ@Z
@@ -31114,3 +31114,7 @@ address	symbol	status	leaf_given
 00a7a8d0	?Initialise@CNavQuadTree@@QAEXABVCNavigationAreaInit@@@Z	RELOCATION_MATCH	?Initialise@CNavQuadTree@@QAEXABVCNavigationAreaInit@@@Z
 00c22920	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z	RELOCATION_MATCH	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z
 00c68f90	?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z	RELOCATION_MATCH	?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z
+005ba4f1	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ
+005bbf9d	?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z	RELOCATION_MATCH	?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z
+005b9641	?DrawPreparePrimitivesForRendering@CTCInventoryClothing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCInventoryClothing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+005ba4e5	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ

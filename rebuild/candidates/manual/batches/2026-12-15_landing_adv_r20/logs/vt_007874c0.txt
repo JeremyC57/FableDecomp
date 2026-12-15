@@ -1,0 +1,6 @@
+007874c0.obj ??_7CTCSkeletalMorph@@6B@ retail 0126b6f4 slots 2 BAD notes 1
+  0 BAD 007874c0 ?v00@CTCBase@@UAEXXZ want ??_ECTCSkeletalMorph@@UAEPAXI@Z;??_GCTCSkeletalMorph@@UAEPAXI@Z
+  1 BAD 00686960 ??_ECTCSkeletalMorph@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (54; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 006867f0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 2 emitted (our table is short)
+GATE2 BAD

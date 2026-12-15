@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	005b9641	-	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCInventoryClothing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	005ba0f8	split_fixable	->	agree_pdb	1	?ReleaseData@?$CCountedPointer@VC3DSkeletalMorph@@@@QAEXXZ
+MOVE	005ba4e5	-	->	agree_pdb	1	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ
+MOVE	005ba4f1	split_unknown	->	agree_pdb	1	??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ
+MOVE	005ba765	standin	->	agree_std	1	??$find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@@Z
+MOVE	005ba778	standin	->	agree_std	1	??$find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@@Z
+MOVE	005bbe32	split_unknown	->	agree_std	1	?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z
+MOVE	005bbfd6	agree_std	->	agree_pdb	1	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z
+MOVE	005bc29e	split_unknown	->	agree_std	1	??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0ABU__false_type@0@@Z
+MOVE	005bc2d7	agree_unverified	->	agree_pdb	1	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

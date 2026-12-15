@@ -1,0 +1,36 @@
+catalog edits 27
+oracle edits 6
+rows: 2; owners: 10
+catalog 2 manifest 1 oracle 2
+bounds added 1
+relabel 7 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+table lines 20 to apply; 0 adds already in the table
+{'replace': 8, 'add': 12} misses 0
+multi-target before 45 after 45 new []
+self_symbols lines added 4 replaced (in-place rows) 8
+descriptive lines added/replaced 0 (already present 0 )
+# residual binders: 0
+regrade 12 / 12 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+pk_all EQ 97 NOADDR 365 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 1; PK_DEBT copies object-identical to the landed emitter's: 0)
+vtgate2: 4 objects with a vftable, 4 OK, 0 as recorded in VT_ACCEPT.tsv
+option S: the row link drops the parent objects 005b9641 
+link: 2 row objects + 135 definers: rc=145 LNK2005/LNK1169 lines=32; definers alone: rc=145 LNK2005/LNK1169 lines=35; LNK2005 symbols 13 v 13, new 0
+leaf equality 005ba0cc: LEAFEQ PASS (44 bytes, 1 relocations, map 1 lines)
+leaf equality 005ba0f8: LEAFEQ PASS (44 bytes, 1 relocations, map 1 lines)
+leaf equality 007874c0: LEAFEQ PASS (54 bytes, 5 relocations, map 2 lines)
+leaf equality 005ba765: LEAFEQ PASS (19 bytes, 1 relocations, map 2 lines)
+leaf equality 005ba778: LEAFEQ PASS (19 bytes, 1 relocations, map 2 lines)
+leaf equality 005bc2d7: LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines)
+leaf equality 005bbfd6: LEAFEQ PASS (170 bytes, 7 relocations, map 3 lines)
+leaf equality 005bbf9d: LEAFEQ PASS (29 bytes, 1 relocations, map 2 lines)
+leaf equality 005bc1b0: LEAFEQ PASS (102 bytes, 3 relocations, map 1 lines)
+owner link: 10 new owner objects + 91 definers: rc=145 LNK2005/LNK1169 lines=17; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=17; LNK2005 symbols gained 0
+moves 10 expected 10
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 1
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 1
+RESERVED marked 1
+ADV_R20_GATES_PASS

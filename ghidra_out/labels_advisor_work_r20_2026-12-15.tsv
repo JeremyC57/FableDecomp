@@ -1,0 +1,9 @@
+address	name	evidence
+005b9641	CTCInventoryClothing::DrawPreparePrimitivesForRendering	advisor kit r20; vftable slot 11 of CTCInventoryClothing (rtti-vtables.tsv), Ego_r + FableWin
+005ba0cc	CCountedPointer<const C3DSkeletalMorph>::ReleaseData	advisor kit r20; jump target of the destructor 0x005BA4E5, called by 0x005B9641 on its const temporary; FableWin
+005ba0f8	CCountedPointer<C3DSkeletalMorph>::ReleaseData	advisor kit r20; jump target of the destructor 0x005BA4F1; FableWin
+005ba4e5	CCountedPointer<const C3DSkeletalMorph>::~CCountedPointer	advisor kit r20; 5-byte jmp to ReleaseData 0x005BA0CC; FableWin
+005ba4f1	CCountedPointer<C3DSkeletalMorph>::~CCountedPointer	advisor kit r20; member destruction call from 0x007874C0; FableWin
+005ba765	std::find_if<NGraphicAppearance::CMeshInfo*,CIsMeshInfoWithIndex>	advisor kit r20; called by 0x005B9641, its object's copy is byte-equal
+005ba778	std::find_if<std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet>*,CIsMeshAndMorphInfoWithIndex>	advisor kit r20; called by 0x005B9641
+005bc2d7	std::vector<std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet> >::~vector	advisor kit r20; called by 0x005B9641 on its mesh_and_morphs local

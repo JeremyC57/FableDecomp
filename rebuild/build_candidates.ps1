@@ -38454,16 +38454,18 @@ $catalog = @(
     [pscustomobject]@{
         Address = '005ba765'
         Module = 'std'
-        Source = '00/5b/std_Umove_005ba765.cpp'
-        TestSource = '00/5b/std_Umove_005ba765_test.cpp'
-        PassPattern = 'UMOVE_005ba765_OK'
+        Source = '00/5b/std_find_if_005ba765.cpp'
+        TestSource = '00/5b/std_find_if_005ba765_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
+        PassPattern = '005ba765_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005ba778'
         Module = 'std'
-        Source = '00/5b/std_Umove_005ba778.cpp'
-        TestSource = '00/5b/std_Umove_005ba778_test.cpp'
-        PassPattern = 'UMOVE_005ba778_OK'
+        Source = '00/5b/std_find_if_005ba778.cpp'
+        TestSource = '00/5b/std_find_if_005ba778_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
+        PassPattern = '005ba778_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005c08c0'
@@ -49093,10 +49095,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005ba4f1'
-        Module = '_global'
-        Source = '00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba4f1.cpp'
-        TestSource = '00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba4f1_test.cpp'
-        PassPattern = 'DESTVAL_FWD_OK'
+        Module = 'CCountedPointer<class_C3DSkeletalMorph>'
+        Source = '00/5b/CCountedPointerC3DSkeletalMorph_CCountedPointer_005ba4f1.cpp'
+        TestSource = '00/5b/CCountedPointerC3DSkeletalMorph_CCountedPointer_005ba4f1_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
+        PassPattern = '005ba4f1_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005bbf80'
@@ -67634,10 +67637,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bc2d7'
-        Module = '_global'
-        Source = '00/5b/OnReadFinished_OnReadFinished_005bc2d7.cpp'
-        TestSource = '00/5b/OnReadFinished_OnReadFinished_005bc2d7_test.cpp'
-        PassPattern = 'AUTO_TINY_005bc2d7_TEST PASS'
+        Module = 'std::vector<std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet> >'
+        Source = '00/5b/stdvectorpairCMeshInfoCEngineTextureMorphSet_vector_005bc2d7.cpp'
+        TestSource = '00/5b/stdvectorpairCMeshInfoCEngineTextureMorphSet_vector_005bc2d7_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
+        PassPattern = '005bc2d7_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0122aef0'
@@ -73877,17 +73881,17 @@ $catalog = @(
     [pscustomobject]@{
         Address = '005ba0cc'
         Module = 'CCountedPointer<class_C3DSkeletalMorph_const>'
-        Source = '00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0cc.cpp'
-        TestSource = '00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0cc_test.cpp'
-        PassPattern = 'PASS_005ba0cc'
+        Source = '00/5b/CCountedPointerC3DSkeletalMorphconst_ReleaseData_005ba0cc.cpp'
+        TestSource = '00/5b/CCountedPointerC3DSkeletalMorphconst_ReleaseData_005ba0cc_test.cpp'
+        PassPattern = '005ba0cc_TEST PASS'
         CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
     }
     [pscustomobject]@{
         Address = '005ba0f8'
         Module = 'CCountedPointer<class_C3DSkeletalMorph>'
-        Source = '00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0f8.cpp'
-        TestSource = '00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0f8_test.cpp'
-        PassPattern = 'PASS_005ba0f8'
+        Source = '00/5b/CCountedPointerC3DSkeletalMorph_ReleaseData_005ba0f8.cpp'
+        TestSource = '00/5b/CCountedPointerC3DSkeletalMorph_ReleaseData_005ba0f8_test.cpp'
+        PassPattern = '005ba0f8_TEST PASS'
         CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
     }
     [pscustomobject]@{
@@ -176046,6 +176050,7 @@ $catalog = @(
         Module = 'std::map<long,CEnginePrimitiveHandle,std::less<long> >'
         Source = '00/5b/STLmaplongCEnginePrimitiveHandleSTLlesslong_insert_005bbf9d.cpp'
         TestSource = '00/5b/STLmaplongCEnginePrimitiveHandleSTLlesslong_insert_005bbf9d_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
         PassPattern = '005bbf9d_TEST PASS'
     }
     [pscustomobject]@{
@@ -310921,6 +310926,7 @@ $catalog = @(
         Module = 'std::map'
         Source = '00/5b/STLmap_operator_005bbfd6.cpp'
         TestSource = '00/5b/STLmap_operator_005bbfd6_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
         PassPattern = '005bbfd6_TEST PASS'
     }
     [pscustomobject]@{
@@ -362972,7 +362978,7 @@ $catalog = @(
         Module = 'CEnginePrimitive2DMorphedAnimatingMesh'
         Source = '00/5b/CEnginePrimitive2DMorphedAnimatingMesh_CEnginePrimitive2DMorphedAnimatingMesh_005bc1b0.cpp'
         TestSource = '00/5b/CEnginePrimitive2DMorphedAnimatingMesh_CEnginePrimitive2DMorphedAnimatingMesh_005bc1b0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os /Oy-'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
         PassPattern = '005bc1b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -414685,6 +414691,22 @@ $catalog = @(
         TestSource = '00/a7/CNavQuadTree_Initialise_00a7a8d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a7a8d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '005b9641'
+        Module = 'CTCInventoryClothing'
+        Source = '00/5b/CTCInventoryClothing_DrawPreparePrimitivesForRendering_005b9641.cpp'
+        TestSource = '00/5b/CTCInventoryClothing_DrawPreparePrimitivesForRendering_005b9641_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
+        PassPattern = '005b9641_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '005ba4e5'
+        Module = 'CCountedPointer<class_C3DSkeletalMorph_const>'
+        Source = '00/5b/CCountedPointerC3DSkeletalMorphconst_CCountedPointer_005ba4e5.cpp'
+        TestSource = '00/5b/CCountedPointerC3DSkeletalMorphconst_CCountedPointer_005ba4e5_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
+        PassPattern = '005ba4e5_TEST PASS'
     }
 )
 

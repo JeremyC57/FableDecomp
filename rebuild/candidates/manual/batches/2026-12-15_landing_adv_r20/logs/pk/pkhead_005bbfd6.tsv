@@ -1,0 +1,20 @@
+# leaf ??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?DecRef@CEnginePersistentPrimitiveBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CEnginePersistentPrimitiveBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CIVCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@CIVCountedPointer@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CIVCountedPointer@@QAE@XZ
+NEQ	NEQ	0041be50	c	pickany	22	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NEQ	NEQ	0041c500	c	pickany	85	114	n	n	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+EQ	EQ	0041c820	b	pickany	16	16	n	n	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+NEQ	NEQ	004dd728	a,b	pickany	67	90	y	y	??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?key_comp@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QBE?AU?$less@J@2@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??R?$less@J@std@@QBE_NABJ0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@std@@QBEAAU?$pair@$$CBJVCEnginePrimitiveHandle@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?lower_bound@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@XZ

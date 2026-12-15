@@ -1,0 +1,28 @@
+addr       parity           behav  name
+005b9641   WARN RELOC_NAME: ??$?0VC3DSkeletalMorph@@@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@ABV?$CCountedPointer@VC3DSkeletalMorph@@@@@Z -> 005ba124 labelled 'CCountedPointer<class_C3DSkeletalMorph_const>::CCountedPointer<class_C3DSkeletalMorph_const><class_C3DSkeletalMorph>'
+005b9641   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+005ba4e5   RELOCATION_MATCH PASS   ~CCountedPointer<class_C3DSkeletalMorph_const>
+005ba0cc   RELOCATION_MATCH PASS   ReleaseData
+005ba0f8   RELOCATION_MATCH PASS   ReleaseData
+005ba4f1   RELOCATION_MATCH PASS   ~CCountedPointer<class_C3DSkeletalMorph>
+005ba765   RELOCATION_MATCH PASS   find_if
+005ba778   RELOCATION_MATCH PASS   find_if
+005bc2d7   RELOCATION_MATCH PASS   ~vector
+005bbfd6   WARN RELOC_NAME: ?_M_lower_bound@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@ABEPAU_Rb_tree_node_base@2@ABJ@Z -> 005bac98 labelled 'RBTree_FindNode'
+005bbfd6   RELOCATION_MATCH PASS   operator[]
+005bbf9d   WARN RELOC_NAME: ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z -> 005bbe32 labelled '_global::CMemoryAllocatorVariableSize_InsertOrFind_ScriptRight'
+005bbf9d   RELOCATION_MATCH PASS   insert
+005bc1b0   RELOCATION_MATCH PASS   CEnginePrimitive2DMorphedAnimatingMesh
+
+WINS: 11
+  005b9641 RELOCATION_MATCH CTCInventoryClothing::?DrawPreparePrimitivesForRendering@CTCInventoryClothing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  005ba4e5 RELOCATION_MATCH CCountedPointer<class_C3DSkeletalMorph_const>::??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ
+  005ba0cc RELOCATION_MATCH CCountedPointer<class_C3DSkeletalMorph_const>::?ReleaseData@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAEXXZ
+  005ba0f8 RELOCATION_MATCH CCountedPointer<class_C3DSkeletalMorph>::?ReleaseData@?$CCountedPointer@VC3DSkeletalMorph@@@@QAEXXZ
+  005ba4f1 RELOCATION_MATCH CCountedPointer<class_C3DSkeletalMorph>::??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ
+  005ba765 RELOCATION_MATCH std::??$find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@@Z
+  005ba778 RELOCATION_MATCH std::??$find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@@Z
+  005bc2d7 RELOCATION_MATCH std::vector<std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet> >::??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ
+  005bbfd6 RELOCATION_MATCH std::map::??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z
+  005bbf9d RELOCATION_MATCH std::map<long,CEnginePrimitiveHandle,std::less<long> >::?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z
+  005bc1b0 RELOCATION_MATCH CEnginePrimitive2DMorphedAnimatingMesh::??0CEnginePrimitive2DMorphedAnimatingMesh@@QAE@_KKABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@2@ABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z

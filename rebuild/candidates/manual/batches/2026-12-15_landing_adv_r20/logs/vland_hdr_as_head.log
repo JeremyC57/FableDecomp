@@ -1,0 +1,9 @@
+addr       parity           behav  name
+007874c0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007874c0   WARN SHARED_HEADER_AVAILABLE CTCSkeletalMorph (engine/CTCSkeletalMorph.h)
+007874c0   WARN RELOC_NAME: ??1CSkeletalMorphArray@@QAE@XZ -> 00787340 labelled 'std::vector<CTCSkeletalMorph::CSkeletalMorph, std::allocator<CTCSkeletalMorph::CSkeletalMorph>>::~vector'
+007874c0   WARN STANDIN_LEAF ??_GCTCSkeletalMorph@@UAEPAXI@Z (catalog CTCSkeletalMorph::`scalar_deleting_destructor'; names another function)
+007874c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  007874c0 RELOCATION_MATCH CTCSkeletalMorph::??_GCTCSkeletalMorph@@UAEPAXI@Z
