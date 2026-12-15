@@ -1,0 +1,25 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?NotifyBankSize@CLipSyncDataBank@@QAEXKABUCArray_CBankFileDataTypeCount@@@Z	00a42e70	0	rebuild/src/compiled/00/a4/stdvector_resize_00a43f20.cpp;rebuild/tests/00/99/global_RegisterSoundBanks_009919c0_test.cpp	ok
+?GetChunkInfo@C3DAnimFileTimingEventChunk@@QBE?AVCCharString@@XZ	00aae190	0	rebuild/tests/00/aa/C3DAnimFileTimingEventChunk_GetChunkInfo_00aae190_test.cpp	ok
+?GetChunkInfo@C3DAnimFileSequenceChunk@@QBE?AVCCharString@@XZ	00aaf5b0	0	rebuild/tests/00/a4/C3DAnimationSequenceData_InitialiseFromFileData_00a4efc0_test.cpp;rebuild/tests/00/a4/C3DAnimation2_InitialiseSharedAnimation_00a4fe60_test.cpp;rebuild/tests/00/aa/C3DAnimFileSequenceChunk_GetChunkInfo_00aaf5b0_test.cpp	ok
+?GetChunkInfo@C3DMeshFileGroupChunk@@QBE?AVCCharString@@XZ	00abae50	0	rebuild/tests/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_CopyTo_00acc490_test.cpp;rebuild/tests/00/ab/C3DMeshFileGroupChunk_GetChunkInfo_00abae50_test.cpp	ok
+?GetChunkInfo@CMirroredTextureHighlightsChunk@@UAE?AVCCharString@@XZ	00ac4ec0	0	rebuild/tests/00/ac/CMirroredTextureHighlightsChunk_GetChunkInfo_00ac4ec0_test.cpp	ok
+?WriteToFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataOutputStream@@J@Z	00ac4f50	0	-	ok
+?ClipBox@CEngine@@QAE_NABVC3DBoundingBox@@@Z	00b242a0	0	rebuild/src/compiled/00/c5/CCountedSection00c5d700_Decrement_00c5d700.cpp;rebuild/src/compiled/00/a8/CMarkerVector00a85f30_ResizeCleared_00a85f30.cpp;rebuild/src/compiled/00/c0/CString_AppendSigned00C0DDB0_00c0ddb0.cpp;rebuild/src/compiled/00/c0/CString_AppendSigned00C0DE00_00c0de00.cpp;rebuild/src/compiled/00/c0/CString_AppendPointer00C0DE50_00c0de50.cpp;rebuild/src/compiled/00/4e/std_popheapaux_004e1db5.cpp;rebuild/tests/00/b3/CEngineCamera_ClipBox_00b30610_test.cpp;rebuild/tests/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_PreloadPrimitive_00bd2360_test.cpp	ok
+?GetBridgeVertexBufferAsCArray@CLandscapePatchTesselator@@QAEPAUSBridgeVertex_00b6c9b0@@XZ	00b6c9b0	0	rebuild/tests/00/be/CLandscapePatchTesselator_TesselateEdge_00be3970_test.cpp;rebuild/tests/00/b4/CEngineMap_PeekHasWater_00b412a0_test.cpp	ok
+?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXAAUCRetailVector_dword@@@Z	00b9bfa0	0	-	ok
+?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAUCRetailVector_dword@@@Z	00ba6ef0	0	rebuild/tests/00/ba/CEnginePrimitiveManagerStaticMeshesBase_GetSupportedTypes_00ba6ef0_test.cpp;rebuild/tests/00/ba/CEnginePrimitiveManagerStaticMeshesBase_PreloadPrimitive_00ba4c10_test.cpp	ok
+?Render2DPrimitive@CEnginePrimitiveManager2DSprites@@QAEXPAUPrim@@PAUChain@@H@Z	00baced0	0	-	ok
+?CreateInternalPrimitive@CEnginePrimitiveManager2DSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	00bacfd0	0	rebuild/tests/00/ba/CEnginePrimitiveManager2DSprites_CreateInternalPrimitive_00bacfd0_test.cpp	ok
+?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	00bb6a50	0	-	ok
+?CreateInternalPrimitive@CEnginePrimitiveManagerDecal@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	00bba440	0	-	ok
+?RenderSubPrimitive@CEnginePrimitiveManagerDecal@@QAEXAAVCEngineSubPrimitiveBase@@J@Z	00bbbb00	0	-	ok
+?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	00bc5b70	0	-	ok
+?CreateInternalPrimitive@CEnginePrimitiveGroupManager@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	00bc64f0	0	-	ok
+?CreateInternalPrimitive@CEnginePrimitiveManagerText@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	00bc68b0	0	-	ok
+?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	00bc7e50	0	-	ok
+?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	00bcd600	0	rebuild/tests/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0_test.cpp	ok
+?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAUCRetailVector_dword@@@Z	00bd27f0	0	rebuild/tests/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_PreloadPrimitive_00bd2360_test.cpp;rebuild/tests/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_GetSupportedTypes_00bd27f0_test.cpp	ok
+?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@QAEXAAUCRetailVector_dword@@@Z	00be1a80	0	-	ok
+?InvalidateEdge@CLandscapeBackgroundSubNodeSplitBranch@@QAEXJJJJ@Z	00bf6cd0	0	-	ok
+# residual binders: 0

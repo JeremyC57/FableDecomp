@@ -1,0 +1,5 @@
+00bba440.obj ??_7CEngineInternalPrimitiveDecal@@6B@ retail 012a5ae4 slots 1 BAD notes 0
+  0 BAD 00bbbb80 ?v00@CEngineInternalPrimitiveDecal@@UAEXXZ want ??_GCIVCountedPointeeBase@@UAEPAXI@Z;ScalarDeletingDestructor
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 1 emitted (our table is short)
+GATE2 BAD

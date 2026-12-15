@@ -1,0 +1,9 @@
+00bacfd0.obj ??_7CEngineInternalPrimitive2DClockSprite@@6B@ retail 012a5534 slots 1 BAD notes 0
+  0 BAD 00bb1890 ?v00@CEngineInternalPrimitive2DClockSprite@@UAEXXZ want ??_GCIVCountedPointeeBase@@UAEPAXI@Z;ScalarDeletingDestructor
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 1 emitted (our table is short)
+00bacfd0.obj ??_7CEngineInternalPrimitive2DSprite@@6B@ retail 012a54bc slots 1 BAD notes 0
+  0 BAD 00bb1870 ?v00@CEngineInternalPrimitive2DSprite@@UAEXXZ want ??_GCIVCountedPointeeBase@@UAEPAXI@Z;ScalarDeletingDestructor
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 1 emitted (our table is short)
+GATE2 BAD

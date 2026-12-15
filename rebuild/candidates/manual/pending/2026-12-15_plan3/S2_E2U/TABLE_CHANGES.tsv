@@ -1,0 +1,24 @@
+action	symbol	target	witness	note
+add	?NotifyBankSize@CLipSyncDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	00a42e70	00a42e70	respell_batch S2_E2U: the PDB spelling, bound by 00a42e70
+add	?GetChunkInfo@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ	00aae190	00aae190	respell_batch S2_E2U: the PDB spelling, bound by 00aae190
+add	?GetChunkInfo@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ	00aaf5b0	00aaf5b0	respell_batch S2_E2U: the PDB spelling, bound by 00aaf5b0
+add	?GetChunkInfo@C3DMeshFileGroupChunk@@UBE?BVCCharString@@XZ	00abae50	00abae50	respell_batch S2_E2U: the PDB spelling, bound by 00abae50
+add	?GetChunkInfo@CMirroredTextureHighlightsChunk@@UBE?BVCCharString@@XZ	00ac4ec0	00ac4ec0	respell_batch S2_E2U: the PDB spelling, bound by 00ac4ec0
+add	?WriteToFile@CMirroredTextureHighlightsChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00ac4f50	00ac4f50	respell_batch S2_E2U: the PDB spelling, bound by 00ac4f50
+add	?ClipBox@CEngine@@UBE_NABVC3DBoundingBox@@@Z	00b242a0	00b242a0	respell_batch S2_E2U: the PDB spelling, bound by 00b242a0
+add	?GetBridgeVertexBufferAsCArray@CLandscapePatchTesselator@@EAEPAEXZ	00b6c9b0	00b6c9b0	respell_batch S2_E2U: the PDB spelling, bound by 00b6c9b0
+add	?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00b9bfa0	00b9bfa0	respell_batch S2_E2U: the PDB spelling, bound by 00b9bfa0
+add	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00ba6ef0	00ba6ef0	respell_batch S2_E2U: the PDB spelling, bound by 00ba6ef0
+add	?Render2DPrimitive@CEnginePrimitiveManager2DSprites@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	00baced0	00baced0	respell_batch S2_E2U: the PDB spelling, bound by 00baced0
+add	?CreateInternalPrimitive@CEnginePrimitiveManager2DSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bacfd0	00bacfd0	respell_batch S2_E2U: the PDB spelling, bound by 00bacfd0
+add	?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bb6a50	00bb6a50	respell_batch S2_E2U: the PDB spelling, bound by 00bb6a50
+add	?CreateInternalPrimitive@CEnginePrimitiveManagerDecal@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bba440	00bba440	respell_batch S2_E2U: the PDB spelling, bound by 00bba440
+add	?RenderSubPrimitive@CEnginePrimitiveManagerDecal@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bbbb00	00bbbb00	respell_batch S2_E2U: the PDB spelling, bound by 00bbbb00
+add	?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bc5b70	00bc5b70	respell_batch S2_E2U: the PDB spelling, bound by 00bc5b70
+add	?CreateInternalPrimitive@CEnginePrimitiveGroupManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bc64f0	00bc64f0	respell_batch S2_E2U: the PDB spelling, bound by 00bc64f0
+add	?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bc68b0	00bc68b0	respell_batch S2_E2U: the PDB spelling, bound by 00bc68b0
+add	?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bc7e50	00bc7e50	respell_batch S2_E2U: the PDB spelling, bound by 00bc7e50
+add	?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bcd600	00bcd600	respell_batch S2_E2U: the PDB spelling, bound by 00bcd600
+add	?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bd27f0	00bd27f0	respell_batch S2_E2U: the PDB spelling, bound by 00bd27f0
+add	?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00be1a80	00be1a80	respell_batch S2_E2U: the PDB spelling, bound by 00be1a80
+add	?InvalidateEdge@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00bf6cd0	00bf6cd0	respell_batch S2_E2U: the PDB spelling, bound by 00bf6cd0
