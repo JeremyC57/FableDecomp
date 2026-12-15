@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/41/CMainGameComponent_InitParticleEngine_004174f1.cpp: new local class CParticleEnvironmentInteraction (no shared header)
+NOTE	rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp: new local class CEventCutSceneAnimEvent (no shared header)
+NOTE	rebuild/src/compiled/00/87/CCreatureActionInterruptableMidAttackAutoTurn_FrameUpdate_0087cb10.cpp: new local class CEventAttackedWithFlourishWithoutHittingAnything (no shared header)

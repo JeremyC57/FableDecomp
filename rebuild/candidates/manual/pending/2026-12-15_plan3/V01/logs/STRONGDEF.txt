@@ -1,0 +1,10 @@
+HEAD	00694020 (pickany) v 0x005812AE (strong): ?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z
+HEAD	00694020 (pickany) v 0x0058148D (strong): ?UnsetActionSpeedMultiplier@CTCHaste@@QAEXPAX@Z
+HEAD	0073f170 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	0073f310 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	0073f720 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	0073fa60 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	00740dd0 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	00741110 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	007414c0 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	00741660 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z

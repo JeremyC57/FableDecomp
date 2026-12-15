@@ -1,0 +1,31 @@
+# PLAN3 kit V01: ??_7 rtti_conflict vftables whose class has no shared header take their RTTI / PDB class in place (with the constructor and factory selves)
+address	family	kind	side	route	target_spelling	owner_rows	flags
+012398f8	V01_vft_namespace	vft	vftable	respell_existing_model	??_7CMessageBase@NTCMessages@@6B@	004c6fb0	
+004c6fb0	V01_vft_namespace	self	X_self	respell_existing_model	??0CMessageBase@NTCMessages@@QAE@XZ	004c6fb0	
+01267758	V01_vft_namespace	vft	vftable	respell_existing_model	??_7CModeAttracted@NCreatureMode@@6B@	0073f170	
+0073f170	V01_vft_namespace	self	X_self	respell_existing_model	??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z	0073f170,00742550	
+00742550	V01_vft_namespace	self	X_self	respell_existing_model	?Alloc@CModeAttracted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742550	
+012677cc	V01_vft_namespace	vft	vftable	respell_existing_model	??_7CModeCheering@NCreatureMode@@6B@	0073f310	
+0073f310	V01_vft_namespace	self	X_self	respell_existing_model	??0CModeCheering@NCreatureMode@@QAE@AAVCThing@@@Z	0073f310,00742590	
+00742590	V01_vft_namespace	self	X_self	respell_existing_model	?Alloc@CModeCheering@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742590	
+01267908	V01_vft_namespace	vft	vftable	respell_existing_model	??_7CModeCook@NCreatureMode@@6B@	0073f720	
+0073f720	V01_vft_namespace	self	X_self	respell_existing_model	??0CModeCook@NCreatureMode@@QAE@AAVCThing@@@Z	0073f720,00742630	
+00742630	V01_vft_namespace	self	X_self	respell_existing_model	?Alloc@CModeCook@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742630	
+01267a14	V01_vft_namespace	vft	vftable	respell_existing_model	??_7CModeUnderwater@NCreatureMode@@6B@	0073fa60	
+0073fa60	V01_vft_namespace	self	X_self	respell_existing_model	??0CModeUnderwater@NCreatureMode@@QAE@AAVCThing@@@Z	0073fa60,007426b0	
+007426b0	V01_vft_namespace	self	X_self	respell_existing_model	?Alloc@CModeUnderwater@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	007426b0	
+01268064	V01_vft_namespace	vft	vftable	respell_existing_model	??_7CModeEatingAtTable@NCreatureMode@@6B@	00740dd0	
+00740dd0	V01_vft_namespace	self	X_self	respell_existing_model	??0CModeEatingAtTable@NCreatureMode@@QAE@AAVCThing@@@Z	00740dd0,00742b20	
+00742b20	V01_vft_namespace	self	X_self	respell_existing_model	?Alloc@CModeEatingAtTable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742b20	
+0126816c	V01_vft_namespace	vft	vftable	respell_existing_model	??_7CModeDrunk@NCreatureMode@@6B@	00741110	
+00741110	V01_vft_namespace	self	X_self	respell_existing_model	??0CModeDrunk@NCreatureMode@@QAE@AAVCThing@@@Z	00741110,00742ba0	
+00742ba0	V01_vft_namespace	self	X_self	respell_existing_model	?Alloc@CModeDrunk@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742ba0	
+01268270	V01_vft_namespace	vft	vftable	respell_existing_model	??_7CModeRollAround@NCreatureMode@@6B@	007414c0	
+007414c0	V01_vft_namespace	self	X_self	respell_existing_model	??0CModeRollAround@NCreatureMode@@QAE@AAVCThing@@@Z	007414c0,00742c40	
+00742c40	V01_vft_namespace	self	X_self	respell_existing_model	?Alloc@CModeRollAround@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742c40	
+012682ec	V01_vft_namespace	vft	vftable	respell_existing_model	??_7CModeSummonerDie@NCreatureMode@@6B@	00741660	
+00741660	V01_vft_namespace	self	X_self	respell_existing_model	??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	00741660,00742c80	
+00742c80	V01_vft_namespace	self	X_self	respell_existing_model	?Alloc@CModeSummonerDie@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742c80	
+0122ed8c	V01_vft_class	vft	vftable	respell_existing_model	??_7CParticleEnvironmentInteraction@@6B@	004174f1	
+0125c1cc	V01_vft_class	vft	vftable	respell_existing_model	??_7CEventCutSceneAnimEvent@NEntityEvents@@6B@	00694020	
+01277874	V01_vft_class	vft	vftable	respell_existing_model	??_7CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@6B@	0087cb10	

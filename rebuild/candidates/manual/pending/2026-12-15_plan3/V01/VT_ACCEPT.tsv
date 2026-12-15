@@ -1,0 +1,13 @@
+address	verdict
+004174f1	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 0122ed10,0122ed8c (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+004c6fb0	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 012398f8 (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+00694020	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 0124f2c4,0125c1cc (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+0073f170	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 01267568,01267758 (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+0073f310	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 01267568,012677cc (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+0073f720	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 01267568,01267908 (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+0073fa60	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 01267568,01267a14 (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+00740dd0	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 01267568,01268064 (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+00741110	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 01267568,0126816c (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+007414c0	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 01267568,01268270 (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+00741660	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 01267568,012682ec (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)
+0087cb10	GATE2 BAD (debt): the local vftable model, now named as its RTTI class, is checked against retail 01277874,0124f2c4 (short table / placeholder v00 slots); at HEAD the stand-in name hid it (retail vftable not found)

@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+004c6fb0	??0CMessageBase@@QAE@XZ	??0CMessageBase@NTCMessages@@QAE@XZ	??_7CMessageBase@@6B@	??_7CMessageBase@NTCMessages@@6B@
+0073f170	??0CModeAttracted@@QAE@PAVCThing@@@Z	??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CModeAttracted@@6B@	??_7CModeAttracted@NCreatureMode@@6B@
+0073f310	??0CModeCheering@@QAE@PAVCThing@@@Z	??0CModeCheering@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CModeCheering@@6B@	??_7CModeCheering@NCreatureMode@@6B@
+0073f720	??0CModeCook@@QAE@PAVCThing@@@Z	??0CModeCook@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CModeCook@@6B@	??_7CModeCook@NCreatureMode@@6B@
+0073fa60	??0CModeUnderwater@@QAE@PAVCThing@@@Z	??0CModeUnderwater@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CModeUnderwater@@6B@	??_7CModeUnderwater@NCreatureMode@@6B@
+00740dd0	??0CModeEatingAtTable@@QAE@PAVCThing@@@Z	??0CModeEatingAtTable@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CModeEatingAtTable@@6B@	??_7CModeEatingAtTable@NCreatureMode@@6B@
+00741110	??0CModeDrunk@@QAE@PAVCThing@@@Z	??0CModeDrunk@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CModeDrunk@@6B@	??_7CModeDrunk@NCreatureMode@@6B@
+007414c0	??0CModeRollAround@@QAE@PAVCThing@@@Z	??0CModeRollAround@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CModeRollAround@@6B@	??_7CModeRollAround@NCreatureMode@@6B@
+00741660	??0CModeSummonerDie@@QAE@PAVCThing@@@Z	??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CModeSummonerDie@@6B@	??_7CModeSummonerDie@NCreatureMode@@6B@

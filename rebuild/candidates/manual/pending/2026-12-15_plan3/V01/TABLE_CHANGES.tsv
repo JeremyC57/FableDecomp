@@ -1,0 +1,42 @@
+action	symbol	target	witness	note
+delete	??0CModeAttracted@@QAE@PAVCThing@@@Z	0073f170	00742550	respell_batch V01: every binder of this spelling is respelt (0073f170,00742550)
+delete	??0CModeCheering@@QAE@PAVCThing@@@Z	0073f310	00742590	respell_batch V01: every binder of this spelling is respelt (0073f310,00742590)
+delete	??0CModeCook@@QAE@PAVCThing@@@Z	0073f720	00742630	respell_batch V01: every binder of this spelling is respelt (0073f720,00742630)
+delete	??0CModeDrunk@@QAE@PAVCThing@@@Z	00741110	00742ba0	respell_batch V01: every binder of this spelling is respelt (00741110,00742ba0)
+delete	??0CModeEatingAtTable@@QAE@PAVCThing@@@Z	00740dd0	00742b20	respell_batch V01: every binder of this spelling is respelt (00740dd0,00742b20)
+delete	??0CModeRollAround@@QAE@PAVCThing@@@Z	007414c0	00742c40	respell_batch V01: every binder of this spelling is respelt (007414c0,00742c40)
+delete	??0CModeSummonerDie@@QAE@PAVCThing@@@Z	00741660	00742c80	respell_batch V01: every binder of this spelling is respelt (00741660,00742c80)
+delete	??0CModeUnderwater@@QAE@PAVCThing@@@Z	0073fa60	007426b0	respell_batch V01: every binder of this spelling is respelt (0073fa60,007426b0)
+delete	??_7CEventCutScene@@6B@	0125c1cc	00694020	respell_batch V01: every binder of this spelling is respelt (00694020)
+delete	??_7CEventMissedStrike@@6B@	01277874	0087cb10	respell_batch V01: every binder of this spelling is respelt (0087cb10)
+delete	??_7CGameEnvironmentInteraction@@6B@	0122ed8c	004174f1	respell_batch V01: every binder of this spelling is respelt (004174f1)
+delete	??_7CMessageBase@@6B@	012398f8	004c6fb0	respell_batch V01: every binder of this spelling is respelt (004c6fb0)
+delete	??_7CModeAttracted@@6B@	01267758	0073f170	respell_batch V01: every binder of this spelling is respelt (0073f170)
+delete	??_7CModeCheering@@6B@	012677cc	0073f310	respell_batch V01: every binder of this spelling is respelt (0073f310)
+delete	??_7CModeCook@@6B@	01267908	0073f720	respell_batch V01: every binder of this spelling is respelt (0073f720)
+delete	??_7CModeDrunk@@6B@	0126816c	00741110	respell_batch V01: every binder of this spelling is respelt (00741110)
+delete	??_7CModeEatingAtTable@@6B@	01268064	00740dd0	respell_batch V01: every binder of this spelling is respelt (00740dd0)
+delete	??_7CModeRollAround@@6B@	01268270	007414c0	respell_batch V01: every binder of this spelling is respelt (007414c0)
+delete	??_7CModeSummonerDie@@6B@	012682ec	00741660	respell_batch V01: every binder of this spelling is respelt (00741660)
+delete	??_7CModeUnderwater@@6B@	01267a14	0073fa60	respell_batch V01: every binder of this spelling is respelt (0073fa60)
+add	??_7CParticleEnvironmentInteraction@@6B@	0122ed8c	004174f1	respell_batch V01: the PDB spelling, bound by 004174f1
+add	??_7CMessageBase@NTCMessages@@6B@	012398f8	004c6fb0	respell_batch V01: the PDB spelling, bound by 004c6fb0
+add	??0CMessageBase@NTCMessages@@QAE@XZ	004c6fb0	004c6fb0	respell_batch V01: the PDB spelling, bound by 004c6fb0
+add	??_7CEventCutSceneAnimEvent@NEntityEvents@@6B@	0125c1cc	00694020	respell_batch V01: the PDB spelling, bound by 00694020
+add	??_7CModeAttracted@NCreatureMode@@6B@	01267758	0073f170	respell_batch V01: the PDB spelling, bound by 0073f170
+add	??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z	0073f170	0073f170	respell_batch V01: the PDB spelling, bound by 0073f170
+add	??_7CModeCheering@NCreatureMode@@6B@	012677cc	0073f310	respell_batch V01: the PDB spelling, bound by 0073f310
+add	??0CModeCheering@NCreatureMode@@QAE@AAVCThing@@@Z	0073f310	0073f310	respell_batch V01: the PDB spelling, bound by 0073f310
+add	??_7CModeCook@NCreatureMode@@6B@	01267908	0073f720	respell_batch V01: the PDB spelling, bound by 0073f720
+add	??0CModeCook@NCreatureMode@@QAE@AAVCThing@@@Z	0073f720	0073f720	respell_batch V01: the PDB spelling, bound by 0073f720
+add	??_7CModeUnderwater@NCreatureMode@@6B@	01267a14	0073fa60	respell_batch V01: the PDB spelling, bound by 0073fa60
+add	??0CModeUnderwater@NCreatureMode@@QAE@AAVCThing@@@Z	0073fa60	0073fa60	respell_batch V01: the PDB spelling, bound by 0073fa60
+add	??_7CModeEatingAtTable@NCreatureMode@@6B@	01268064	00740dd0	respell_batch V01: the PDB spelling, bound by 00740dd0
+add	??0CModeEatingAtTable@NCreatureMode@@QAE@AAVCThing@@@Z	00740dd0	00740dd0	respell_batch V01: the PDB spelling, bound by 00740dd0
+add	??_7CModeDrunk@NCreatureMode@@6B@	0126816c	00741110	respell_batch V01: the PDB spelling, bound by 00741110
+add	??0CModeDrunk@NCreatureMode@@QAE@AAVCThing@@@Z	00741110	00741110	respell_batch V01: the PDB spelling, bound by 00741110
+add	??_7CModeRollAround@NCreatureMode@@6B@	01268270	007414c0	respell_batch V01: the PDB spelling, bound by 007414c0
+add	??0CModeRollAround@NCreatureMode@@QAE@AAVCThing@@@Z	007414c0	007414c0	respell_batch V01: the PDB spelling, bound by 007414c0
+add	??_7CModeSummonerDie@NCreatureMode@@6B@	012682ec	00741660	respell_batch V01: the PDB spelling, bound by 00741660
+add	??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	00741660	00741660	respell_batch V01: the PDB spelling, bound by 00741660
+add	??_7CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@6B@	01277874	0087cb10	respell_batch V01: the PDB spelling, bound by 0087cb10

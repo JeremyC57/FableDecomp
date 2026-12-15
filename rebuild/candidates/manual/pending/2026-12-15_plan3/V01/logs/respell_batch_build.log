@@ -1,0 +1,3 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names3 W=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names3 PWD=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names3 tools02h applied locally
+prep: 29 kit addresses, 20 owner rows, 37 lines (0 with no wrong spelling at HEAD), 0 left
+build: 20 rows proven, 43 renames, 9 leafeq, 17 self respells, 41 table lines, 29 predicted moves (tracker check: matches (29 moves)), 0 lines left

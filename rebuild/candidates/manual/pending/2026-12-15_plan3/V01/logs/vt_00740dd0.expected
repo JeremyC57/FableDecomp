@@ -1,0 +1,9 @@
+00740dd0.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 1 BAD notes 0
+  0 BAD 0073e940 ?v00@CAnimFilterOfGroup@@UAEXXZ want ??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z
+  RETAIL_LONGER next dword 0073e9a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 1 emitted (our table is short)
+00740dd0.obj ??_7CModeEatingAtTable@NCreatureMode@@6B@ retail 01268064 slots 1 BAD notes 0
+  0 BAD 00740e70 ?v00@CModeEatingAtTable@NCreatureMode@@UAEXXZ want ?CModeEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00740e50 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+GATE2 BAD

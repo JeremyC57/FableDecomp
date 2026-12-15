@@ -1,0 +1,7 @@
+owner	old	new	target
+004174f1	??0CGameEnvironmentInteraction@@QAE@PAVCWorld@@@Z	??0CParticleEnvironmentInteraction@@QAE@ABVCWorld@@@Z	-
+004174f1	?v00@CGameEnvironmentInteraction@@UAEXXZ	?v00@CParticleEnvironmentInteraction@@UAEXXZ	-
+00694020	??0CEventCutScene@@QAE@ABVCCharString@@@Z	??0CEventCutSceneAnimEvent@NEntityEvents@@QAE@ABVCCharString@@@Z	-
+00694020	?v00@CEventCutScene@@UAEXXZ	?v00@CEventCutSceneAnimEvent@NEntityEvents@@UAEXXZ	-
+0087cb10	??0CEventMissedStrike@@QAE@XZ	??0CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@QAE@XZ	-
+0087cb10	?v00@CEventMissedStrike@@UAEXXZ	?v00@CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEXXZ	-
