@@ -1,5 +1,7 @@
 // CCreatureAction_InterruptableMidAttackAutoTurn::FrameUpdate() -- once the strike has ended (first frame only): post the missed event when nothing was hit, and mark the melee flourish valid when the strike missed, the creature's 0x68 component's def allows it or the creature's stealth cannot flourish danger things; clear the combat component's +0x94 flag while a melee ability def is set; then the base combat frame update
 // Leaf: ?FrameUpdate@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
+// Naming (PLAN3 kit V01): the event is NEntityEvents::CEventAttackedWithFlourishWithoutHittingAnything (RTTI .?AV..@NEntityEvents@@ at vtable
+//   0x01277874; Ego_r.pdb ??_7 / ??0 ..@QAE@XZ); was the made-up global CEventMissedStrike.
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0087CB10, length 561 bytes (+ int3 padding), plain `ret` (virtual).
 // Callees: this's virtual slots 17 (+0x44) and 19 (+0x4c), CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
@@ -19,9 +21,11 @@ class CEventBase { public:
     CEventBase() : Data(0) { }
 };
 }
-struct CEventMissedStrike : NEntityEvents::CEventBase {                     // vtable 0x01277874, 8 bytes
+namespace NEntityEvents {
+class CEventAttackedWithFlourishWithoutHittingAnything : public CEventBase { public:   // RTTI (vtable 0x01277874); Ego_r.pdb, 8 bytes
     virtual void v00();
 };
+}
 class CTCEntityEvents { public:
     void AddEvent(NEntityEvents::CEventBase* event);                        // 0x008113C0
 };
@@ -138,7 +142,7 @@ void CCreatureAction_InterruptableMidAttackAutoTurn::FrameUpdate()
         if (!HitCreature) {
             CTCEntityEvents* events;
             GetCreature()->GetInterface(&events, 0x42);
-            events->AddEvent(new CEventMissedStrike);
+            events->AddEvent(new NEntityEvents::CEventAttackedWithFlourishWithoutHittingAnything);
             valid = true;
         } else {
             CTC68* tc68;

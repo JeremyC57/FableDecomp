@@ -1,0 +1,21 @@
+addr       parity           behav  name
+004c6fb0   RELOCATION_MATCH PASS   CMessageBase
+00742550   RELOCATION_MATCH PASS   Alloc
+00742590   RELOCATION_MATCH PASS   Alloc
+00742630   RELOCATION_MATCH PASS   Alloc
+007426b0   RELOCATION_MATCH PASS   Alloc
+00742b20   RELOCATION_MATCH PASS   Alloc
+00742ba0   RELOCATION_MATCH PASS   Alloc
+00742c40   RELOCATION_MATCH PASS   Alloc
+00742c80   RELOCATION_MATCH PASS   Alloc
+
+WINS: 9
+  004c6fb0 RELOCATION_MATCH CMessageBase::??0CMessageBase@NTCMessages@@QAE@XZ
+  00742550 RELOCATION_MATCH NCreatureMode::CModeAttracted::?Alloc@CModeAttracted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742590 RELOCATION_MATCH NCreatureMode::CModeCheering::?Alloc@CModeCheering@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742630 RELOCATION_MATCH NCreatureMode::CModeCook::?Alloc@CModeCook@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007426b0 RELOCATION_MATCH NCreatureMode::CModeUnderwater::?Alloc@CModeUnderwater@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742b20 RELOCATION_MATCH NCreatureMode::CModeEatingAtTable::?Alloc@CModeEatingAtTable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742ba0 RELOCATION_MATCH NCreatureMode::CModeDrunk::?Alloc@CModeDrunk@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742c40 RELOCATION_MATCH NCreatureMode::CModeRollAround::?Alloc@CModeRollAround@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742c80 RELOCATION_MATCH NCreatureMode::CModeSummonerDie::?Alloc@CModeSummonerDie@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z

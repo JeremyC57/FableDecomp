@@ -1,5 +1,7 @@
 // CCreatureActionBase::FrameUpdate() -- per-frame action tick: report progress, dispatch due action events and drop the finished ones, run the movement update at the animation end, finish at TotalTime, advance FramesRunning from the running time, release / start the haste pause, perform the action at ActionTime (with its sound), fire due cut-scene events, and clamp the frame count
 // Leaf: ?FrameUpdate@CCreatureActionBase@@MAEXXZ
+// Naming (PLAN3 kit V01): the queued event is NEntityEvents::CEventCutSceneAnimEvent (RTTI at vtable 0x0125C1CC; Ego_r.pdb ??_7 / ??0 /
+//   member EventName +0x08); was the made-up global CEventCutScene.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -44,11 +46,13 @@ public:
 namespace NEntityEvents {
 class CEventBase { public: CEventBase() : Unknown(0) { } virtual void v00(); long Unknown; };
 }
-struct CEventCutScene : NEntityEvents::CEventBase {                   // vtable 0x0125C1CC, 0x0c bytes
-    CCharString Name;
-    CEventCutScene(const CCharString& name) : Name(name) { }
+namespace NEntityEvents {
+class CEventCutSceneAnimEvent : public CEventBase { public:     // RTTI .?AVCEventCutSceneAnimEvent@NEntityEvents@@ (vtable 0x0125C1CC); Ego_r.pdb, 0x0c bytes
+    CCharString EventName;                                                // +0x08
+    CEventCutSceneAnimEvent(const CCharString& name) : EventName(name) { }   // Ego_r.pdb ??0CEventCutSceneAnimEvent@NEntityEvents@@QAE@ABVCCharString@@@Z
     virtual void v00();
 };
+}
 class CTCEntityEvents : public CTCBase { public:
     void AddEvent(NEntityEvents::CEventBase* event);                  // 0x008113C0
 };
@@ -278,7 +282,7 @@ void CCreatureActionBase::FrameUpdate()
         CThing* creature = ((CThing*)PCreature.GetPItem());
         if (creature->m_presentBits[0x42 >> 5] & (1UL << (0x42 & 31))) {
             CTCEntityEvents* events = (CTCEntityEvents*)creature->m_interfaces.FindInline(0x42);
-            events->AddEvent(new CEventCutScene(CutSceneEvents._M_header->Left->Name));
+            events->AddEvent(new NEntityEvents::CEventCutSceneAnimEvent(CutSceneEvents._M_header->Left->Name));
         }
         CutSceneEvents.erase(CutSceneEvents._M_header->Left);
     }

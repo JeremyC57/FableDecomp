@@ -1,5 +1,7 @@
 // Leaf: ?InitParticleEngine@CMainGameComponent@@IAEXXZ
 // CMainGameComponent::InitParticleEngine() -- start the particle engine: initialise it, give it the game's environment-interaction object (a new counted object holding the world), and open the "PARTICLE_MAIN" bank of its emitter database
+// Naming (PLAN3 kit V01): the environment-interaction object is CParticleEnvironmentInteraction (RTTI at vtable 0x0122ED8C; Ego_r.pdb
+//   ??_7CParticleEnvironmentInteraction@@6B@, ctor (const CWorld&), member PWorld +0x04); was the made-up CGameEnvironmentInteraction.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pInfo->Info are the header CCountedPointer's (same offsets).
 // Naming wave 35c (caller respell): calls 0x00AEAAE0 as NParticleEngine::GetParticleEmitterDatabase() (?GetParticleEmitterDatabase@NParticleEngine@@YIAAVCParticleEmitterDatabase@1@XZ, FableWin.pdb + Ego_r.pdb); the database class is NParticleEngine::CParticleEmitterDatabase, so its OpenBank is FableWin.pdb ?OpenBank@CParticleEmitterDatabase@NParticleEngine@@QAEXABVCCharString@@@Z (was GetEmitterDatabase() returning a global struct).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004174F1, length 119 bytes. Frame-pointer size TU: `#pragma optimize("y", off)` + `("s", on)`.
@@ -26,10 +28,10 @@ class CAEnvironmentInteraction { public:
     virtual void v00();
 };
 }
-struct CGameEnvironmentInteraction : NParticleEngine::CAEnvironmentInteraction {
-    CWorld*       m_pWorld;                        // +0x04
-    unsigned char _pad08[0x1c];
-    CGameEnvironmentInteraction(CWorld* world) : m_pWorld(world) { }
+struct CParticleEnvironmentInteraction : NParticleEngine::CAEnvironmentInteraction {   // RTTI .?AVCParticleEnvironmentInteraction@@ (vtable 0x0122ED8C; Ego_r.pdb, 0x24 bytes)
+    CWorld*       PWorld;                          // +0x04
+    unsigned char _pad08[0x1c];                    // +0x08 WindVelocity, WindActive, CameraPos (not touched here)
+    CParticleEnvironmentInteraction(const CWorld& world) : PWorld(const_cast<CWorld*>(&world)) { }   // Ego_r.pdb ??0CParticleEnvironmentInteraction@@QAE@ABVCWorld@@@Z (inline here)
     virtual void v00();
 };
 #include "engine/CCountedPointer.h"
@@ -51,7 +53,7 @@ class CMainGameComponent { public:
 void CMainGameComponent::InitParticleEngine()
 {
     NParticleEngine::Initialise();
-    CCountedPointer<NParticleEngine::CAEnvironmentInteraction> interaction(new CGameEnvironmentInteraction(m_pWorld));
+    CCountedPointer<NParticleEngine::CAEnvironmentInteraction> interaction(new CParticleEnvironmentInteraction(*m_pWorld));
     NParticleEngine::SetEnvironmentInteraction(interaction);
     CCharString bankName("PARTICLE_MAIN", -1);
     NParticleEngine::GetParticleEmitterDatabase().OpenBank(bankName);

@@ -1,4 +1,8 @@
 // NCreatureMode::CModeAttracted::CModeAttracted(CThing*) -- base CBase_00861e00(thing), own vtable, CAnimFilterOfGroup member at +0x68 built from CCharString(ATTRACTED, -1): string assigned, CRC of the name stored
+// Leaf: ??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z
+// Naming (PLAN3 kit V01): NCreatureMode::CModeAttracted(CThing&) (Ego_r.pdb / FableWin.pdb ??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z;
+//   RTTI .?AVCModeAttracted@NCreatureMode@@ at vtable 0x01267758, ??_7CModeAttracted@NCreatureMode@@6B@); was the global-scope stand-in CModeAttracted(CThing*).
+//   The local CBase_00861e00 is CModeStandBase (rtti_bases.tsv direct base; ctor 0x00861E00): its port onto engine/CModeStandBase.h is a T3 line.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0073F170, oracle length 116 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -60,14 +64,16 @@ struct CBase_00861e00 {
     CBase_00861e00(CThing* thing);              // 0x00861E00
 };
 
+namespace NCreatureMode {
 struct CModeAttracted : CBase_00861e00 {
     CAnimFilterOfGroup m_name;                         // +0x68
     virtual void v00();
-    CModeAttracted(CThing* thing);
+    CModeAttracted(CThing& thing);
 };
+}
 
-CModeAttracted::CModeAttracted(CThing* thing)
-    : CBase_00861e00(thing)
+NCreatureMode::CModeAttracted::CModeAttracted(CThing& thing)
+    : CBase_00861e00(&thing)
     , m_name("ATTRACTED")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
 {
 }
