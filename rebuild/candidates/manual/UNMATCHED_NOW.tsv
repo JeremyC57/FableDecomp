@@ -61,7 +61,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 0074a4e0	CTCCreatureGenerator::DoNavCheck	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The entity reference reload at 0074A512, loop scheduling, and the removal path differ. The direct array/position form is the closest retained port.	original	240			
 00762620	NShape::CShape::StatOnSerialise	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1182v1160)	original	1168			
 00775350	CTCShop::UpdateStock	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1971v1988)	original	2000			
-0078891d	CTCMeleeTrap::PerformPossibleTrapDamage	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	466			
 0078fd60	CTCDivineWrath::FrameUpdate	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 9268 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | RELOCATION_MATCH (leaf only)	original	9280			
 00795300	CTCDivineWrath::FrameUpdate	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 9268 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | RELOCATION_MATCH (leaf only)	original	9268			
 007b6b10	CTCCrateStack::FillStacks	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	336			

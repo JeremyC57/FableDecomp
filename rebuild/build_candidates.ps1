@@ -414642,6 +414642,14 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
         PassPattern = '00cb2590_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0078891d'
+        Module = 'CTCMeleeTrap'
+        Source = '00/78/CTCMeleeTrap_PerformPossibleTrapDamage_0078891d.cpp'
+        TestSource = '00/78/CTCMeleeTrap_PerformPossibleTrapDamage_0078891d_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
+        PassPattern = '0078891d_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
