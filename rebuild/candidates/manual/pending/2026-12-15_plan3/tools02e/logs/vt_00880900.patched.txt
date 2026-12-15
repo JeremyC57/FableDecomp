@@ -1,0 +1,5 @@
+00880900.obj ??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@ retail 01277ff8 slots 1 OK notes 0
+  0 OK 00880900 ??_ECDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z ??_G bytes EQ (31)
+00880900.obj ??_7CStackEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@ retail 01277ff0 slots 1 OK notes 0
+  0 OK 008808e0 ??_ECStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

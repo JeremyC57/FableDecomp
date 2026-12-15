@@ -1,0 +1,18 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
+index 7019892883..c934be1363 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
+@@ -88,7 +88,12 @@ def table_end(nx):
+     if TXT[0]<=nx<TXT[1]: return True,'END next dword %08x is in .text but no manifest function start (A4.1)%s'%(nx,' [heuristic start: after CC / C3 / C2, or a label]' if is_code(nx) else '')
+     return True,''
+ def retail_vft(mangled):
+-    td=b'.?AV'+mangled.encode()+b'\0'; out=[]; p=E.find(td)
++    # tools02e (S2_SPS-5): a struct's type descriptor is .?AU<mangled> (CStackEntry, CRadialBlurEntry, CScreenFilterEntry ...), a class's .?AV
++    out=[]
++    for pre in (b'.?AV', b'.?AU'): out+=_retail_vft(pre+mangled.encode()+b'\0')
++    return sorted(set(out))
++def _retail_vft(td):
++    out=[]; p=E.find(td)
+     while p>=0:
+         tdva=f2va(p)-8; pat=struct.pack('<I',tdva); q=E.find(pat)
+         while q>=0:

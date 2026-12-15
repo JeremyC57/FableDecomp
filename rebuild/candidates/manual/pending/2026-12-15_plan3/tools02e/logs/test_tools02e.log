@@ -1,0 +1,12 @@
+== A. vtgate2.py .?AU type descriptors (patch 01)
+ok   A unpatched: 0x008808E0 reads 2 'retail vftable not found' and GATE2 BAD
+ok   A unpatched: 0x00884BC0 reads 2 'retail vftable not found' and GATE2 BAD
+ok   A patched: 0x008808E0 finds the retail tables, GATE2 OK
+ok   A patched: 0x00884BC0 finds the retail tables, GATE2 OK
+ok   A control: a .?AV class (0x00447A40) keeps its verdict
+== B. strongdef_check.py units and anonymous namespaces (patch 02)
+ok   B1 unpatched: 0x00C645D0 v its own unit's thin row 0x00C67AE0 reads CLASH
+ok   B2 unpatched: 0x00857250 reads NOCOPY
+ok   B1 patched: no clash (one unit, one object)
+ok   B2 patched: 0x00857250 reads ANON
+TEST_TOOLS02E_OK

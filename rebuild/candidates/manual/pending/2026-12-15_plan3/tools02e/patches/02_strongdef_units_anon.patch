@@ -1,0 +1,66 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
+index dbdfbc1e53..4fec55c06b 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
+@@ -73,6 +73,20 @@ newrows = set()
+ p = os.path.join(kit, 'NEW_ROWS.tsv')
+ if os.path.exists(p): newrows = {l.split('\t')[0].lower() for l in open(p).read().splitlines()[1:] if l.strip()}
+ ent = catalog(); os.makedirs(os.path.join(out, 'sd'), exist_ok=True)
++# (tools02e) translation units from the tree: a row whose source only includes another row's source (an Option S thin row, an EH
++# funclet row) is compiled as that row's unit, and the build links one object for it; the kit's OPTION_S.tsv adds its own pairs
++THIN = re.compile(r'^\s*#\s*include\s*"\.\./src/compiled/([^"]+)"\s*$')
++bysrc = {}
++for x, kv in ent.items(): bysrc.setdefault(kv.get('Source', '-'), x)
++unitof = {}
++for x, kv in ent.items():
++    try: s = open('rebuild/src/compiled/' + kv.get('Source', '-'), encoding='utf-8', errors='replace').read()
++    except OSError: continue
++    code = [l for l in re.sub(r'/\*.*?\*/', '', s, flags=re.S).splitlines() if l.strip() and not l.strip().startswith('//')]
++    if code and len(code) == 1 and THIN.match(code[0]) and THIN.match(code[0]).group(1) in bysrc: unitof[x] = bysrc[THIN.match(code[0]).group(1)]
++for t_, p_ in par.items(): unitof[t_] = p_
++U = lambda x: unitof.get(x, x)
++AN = re.compile(r'\?A0x[0-9a-f]{8}'); NA = lambda s: AN.sub('?A0x', s)
+ cache = {}
+ def other_defs(x):
+     if x not in cache:
+@@ -88,7 +102,7 @@ for a in rows:
+     if not os.path.exists(o): print('no object', a); sys.exit(1)
+     d = defs(o); h = os.path.join(out, 'own_head', a + '.obj'); hd = defs(h) if os.path.exists(h) else {}
+     for sym, kind in sorted(d.items()):
+-        for x in sorted(selfof.get(sym, set()) - kitrows - {a, par.get(a, '')}):
++        for x in sorted(x for x in selfof.get(sym, set()) - kitrows - {a, par.get(a, '')} if U(x) != U(a)):   # (tools02e) one unit, one object
+             checked += 1; od = other_defs(x)
+             if od is None: stops.append('%s: %s is the self of 0x%s, which does not compile here' % (a, sym[:90], x.upper())); continue
+             k2 = od.get(sym)
+@@ -187,15 +201,16 @@ def refs(path, want):
+             if names.get(si) == want: hits.append((sn, k + 1)); break
+     return hits
+ order = None
+-same, sdebt, nchk, ncomp, noself, nocomp = [], [], 0, 0, [], []
++same, sdebt, nchk, ncomp, noself, nocomp, anon = [], [], 0, 0, [], [], []
+ for a, sym in newself:
+     ho = os.path.join(out, 'lv', a[:2], a[2:4], a, a + '.obj')
+     if not os.path.exists(ho):                                                # --selves: the landed home, compiled from the tree
+         if other_defs(a) is None: nocomp.append(a); continue
+         ho = os.path.join(out, 'sd', a + '.obj')
+-    hk = defs(ho).get(sym)
++    hd_ = defs(ho); hk = hd_.get(sym) or next((k for s_, k in hd_.items() if NA(s_) == NA(sym)), None)   # (tools02e) ?A0x hashes follow the compile path
+     if not hk: noself.append(a); continue                                     # the home defines no copy: nothing to collide with
+-    unit = {a, par.get(a, '')} | {t for t, pp in par.items() if pp in (a, par.get(a))}
++    if AN.search(sym): anon.append(a); continue                               # (tools02e) an anonymous-namespace name is unique to its unit
++    unit = {a, par.get(a, '')} | {t for t, pp in par.items() if pp in (a, par.get(a))} | {x for x in ent if U(x) == U(a)}
+     toks = tokens(sym); nm = set.intersection(*[namers(k) for k in toks]) if toks else None
+     land = callers.get(a, set()) | uncached | (nm if wide and nm is not None else set())
+     if nm is not None and os.environ.get('STRONGDEF_NO_FILTER') != '1': land &= nm   # a landed object that defines it names it (the test's control turns the filter off)
+@@ -226,9 +241,10 @@ with open(os.path.join(out, 'STRONGDEF.txt'), 'w') as f:
+     for s in same: f.write('SAME\t' + s + '\n')
+     for s in sdebt: f.write('DEBT\t' + s + '\n')
+     for s in noself: f.write('NOCOPY\t0x%s: the home object defines no copy of its new self\n' % s.upper())
++    for s in anon: f.write('ANON\t0x%s: an anonymous-namespace self, unique to its unit (no other unit can define it)\n' % s.upper())
+     for s in sorted(set(nocomp)): f.write('NOCOMPILE\t0x%s: no catalog entry, or it does not compile here (not read)\n' % s.upper())
+     for s in debt: f.write('HEAD\t' + s + '\n')
+     for s in inlink: f.write('LINKED\t' + s + '\n')
+ print('strong-definition pre-check: %d row objects, %d self hits compiled, %d clashes, %d HEAD debt, %d with a declared definer (judged by the link) (STRONGDEF.txt)' % (len(rows), checked, len(stops), len(debt), len(inlink)))
+-print('new-self check (S2_CST-2): %d new selves (%d homes define no copy), %d candidate objects read (%d landed compiled, %d not compilable), %d define the self: %d identical pick-any copies, %d T3 pick-any debt' % (len(newself), len(noself), nchk, ncomp, len(set(nocomp)), len(same) + len(sdebt) + sum(' new self ' in s for s in stops), len(same), len(sdebt)))
++print('new-self check (S2_CST-2): %d new selves (%d homes define no copy, %d anonymous-namespace), %d candidate objects read (%d landed compiled, %d not compilable), %d define the self: %d identical pick-any copies, %d T3 pick-any debt' % (len(newself), len(noself), len(anon), nchk, ncomp, len(set(nocomp)), len(same) + len(sdebt) + sum(' new self ' in s for s in stops), len(same), len(sdebt)))
+ if stops: print(*stops[:20], sep='\n'); sys.exit(1)
