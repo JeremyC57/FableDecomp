@@ -1,0 +1,5 @@
+# leaf ?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z  source_a=yes  
+NEQ	NEQ	006c76b0	a,b	strong	25	108	y	y	??$GetDef@VCOpinionDeedEffectsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ

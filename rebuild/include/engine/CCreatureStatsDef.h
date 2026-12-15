@@ -23,6 +23,11 @@ public:
     float         Speed;                                     // +0x3c
     float         Dexterity;                                 // +0x40
     float         StrengthDamageMultiplier;                  // +0x44
+#ifdef FABLE_RETAIL_CCREATURESTATSDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_FC1): FableWin.pdb ?StatGetTypeName@CCreatureStatsDef@@SI?AVCCharString@@XZ (public static fastcall; its 47-byte body is
+// emitted in the user object debug\creature_action_base.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body at the end.
+public: static CCharString FABLE_FASTCALL StatGetTypeName();
+#endif
 #ifdef FABLE_RETAIL_CCREATURESTATSDEF_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual
@@ -93,4 +98,9 @@ FABLE_STATIC_ASSERT_AT(50, offsetof(CCreatureStatsDef, Speed) == 0x3c);
 FABLE_STATIC_ASSERT_AT(51, offsetof(CCreatureStatsDef, Dexterity) == 0x40);
 FABLE_STATIC_ASSERT_AT(52, offsetof(CCreatureStatsDef, StrengthDamageMultiplier) == 0x44);
 
+#ifdef FABLE_RETAIL_CCREATURESTATSDEF_TYPENAME_INLINE
+// The inline body (S2_SIZE2's out-of-class form), so a TU that instantiates GetSubDef<CCreatureStatsDef> builds the "CCreatureStatsDef" literal in place
+// as the home 0x00696130 does. Needs fable_string.h (CCharString complete). Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CCreatureStatsDef::StatGetTypeName(){return CCharString("CCreatureStatsDef",-1);}
+#endif
 #endif // FABLE_ENGINE_CCREATURESTATSDEF_H

@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00696130.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCreatureStatsDef>(class CDefPointer<class CCreatureStatsDef const> *)const " (??$GetSubDef@VCCreatureStatsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureStatsDef@@@@@Z) already defined in 00692c30.obj
+006c1b00.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CBuyableHouseDef>(class CDefPointer<class CBuyableHouseDef const> *)const " (??$GetSubDef@VCBuyableHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyableHouseDef@@@@@Z) already defined in 006bf9e0.obj
+006c76b0.obj : error LNK2005: "public: bool __thiscall CDefinitionManager::GetDef<class COpinionDeedEffectsDef>(long,class CDefPointer<class COpinionDeedEffectsDef const> *)const " (??$GetDef@VCOpinionDeedEffectsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@@Z) already defined in 006c5630.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_S2_FC1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

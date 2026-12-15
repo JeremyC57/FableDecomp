@@ -14,49 +14,27 @@
 //   0x006C55E0, 0x006C5630, OnInitialActivate 0x006C5680.
 // Callees: CTCBase::GetDefinitionManager() const 0x006869D0, CDefinitionManager::GetDef<COpinionDeedEffectsDef> 0x006C76B0 (a same-TU stand-in body, see below),
 //   the def's Destroy (vtable slot 1) when the local copy's release drops the last reference.
-class CDefBase {                                       // counted def object: vptr, reference count at +4
-public:
-    virtual void v00();
-    virtual void Destroy() const;                      // slot 1
-    mutable long RefCount;                             // +0x04
-};
-class COpinionDeedEffectsDef : public CDefBase { };
-
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->RefCount;
-    }
-    ~CDefPointer()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->Destroy();
-    }
-};
-
-class CDefinitionManager {
-public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x006C76B0 (T = COpinionDeedEffectsDef)
-};
+// Copy fix (PLAN3 S2_FC1, family (c)): HEAD's same-TU stand-in explicit specialisation defined the PDB-named pick-any COMDAT
+//   ??$GetDef@VCOpinionDeedEffectsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@@Z with fake bytes (25 B, over a
+//   made-up FindDef callee), referenced by the graded call (the home 0x006C76B0 precedes this object in catalog order, so the
+//   link keeps the home's copy; an open copy defect of the 2026-12-15 ruling). The def side moves
+//   onto the shared engine/COpinionDeedEffectsDef.h, CDefPointer.h and CDefinitionManager.h, whose visible noinline
+//   FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY is the real body: the copy is object-identical to the home's.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD     // the 108-byte copy (CDefinitionManager.h NF349 note)
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/COpinionDeedEffectsDef.h"
+#include "engine/CDefinitionManager.h"
 class CGameDefinitionManager : public CDefinitionManager { };
-// Same-TU stand-in body for the out-of-line GetDef<COpinionDeedEffectsDef> (as the landed row had): it writes the out slot
-// only inline, so VC7.1 knows the local def pointer's address does not escape the call (the landed 0x00848730 idiom).
-// The stand-in is not graded; its call binds 0x006C76B0 by the explicit specialisation's symbol.
-void* FindDef_006c5630();
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<COpinionDeedEffectsDef>(long index, CDefPointer<const COpinionDeedEffectsDef>* out) const
-{
-    void* def = FindDef_006c5630();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 
 class CTCBase {
 public:

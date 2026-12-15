@@ -1,7 +1,7 @@
 // CTCBuyableHouse::OnCreate() -- take the house's buyable-house sub-def from the parent thing's def; note whether the house is scripted; for a buyable house set the top dress level from the price table, persist the house in the game state, and persist every living thing inside it that has interface 0x26
 // Retry 10b (accessor sweep, FIXES B-4/B-5): the parent thing is read through an inline accessor; the plain member read gives the parked register difference.
 //   tried: direct test, early return, a `const unsigned short&` accessor for the push, an /Os probe (frame-pointer + `and` stores; wrong) | next: an inline CThing accessor returning the index by value for the push, or the test through a bool accessor
-// Leaf: OnCreate
+// Leaf: ?OnCreate@CTCBuyableHouse@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006BF9E0, 301 bytes (+3 int3 padding), `ret`. CTCBase vtable slot 4 (the catalog's
 //   "vfunc_4"; slot 4 is OnCreate, as the landed CTCHeroSpecialMovement::OnCreate 0x007E0910).
@@ -18,60 +18,31 @@
 //   12-byte vectors, PDB offsets less 0x04 past the first vector): IsBuyable +0x25, Price +0x28, IsScripted +0x48,
 //   IsBuyableWithoutSignpost +0x49; CTCBuildingContents (0x21) VC6 list head +0x0c.
 #include "fable_compiler.h"
-class CDefPointeeBase { public:
-    virtual void Destroy();
-    virtual void Delete();                      // slot 1
-    long m_refCount;                            // +0x04
-};
-template <class T> class CDefPointer { public:
-    CDefPointeeBase* Object;
-    CDefPointer() : Object(0) {}
-    T* operator->() const { return (T*)Object; }
-};
+// Copy fix (PLAN3 S2_FC1, family (c)): HEAD's same-TU stand-in bodies defined two PDB-named pick-any COMDATs with fake bytes (25 B each, over
+//   made-up FindDef callees): ??$GetSubDef@VCBuyableHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyableHouseDef@@@@@Z (home 0x006C1B00, referenced by
+//   the graded call; the home precedes this object in catalog order, so the link keeps the home's copy) and ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+//   (home 0x0042AF3C). The def side moves onto the shared engine/CBuyableHouseDef.h (its inline StatGetTypeName; Price / Rent the STLport vectors),
+//   CThingBaseDef.h and CDefinitionManager.h: the visible noinline FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY and the home's size-mode
+//   GetDef<CThingBaseDef> body (..._GETDEF_CTHINGBASEDEF_SIZE_BODY with the REREAD SetDynamicCast) are the real bodies, both object-identical to
+//   their homes'. The thing def is held by the shared CDefPointer, whose destructor is the landed hand release.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CBuyableHouseDef.h"
+#include "engine/CDefinitionManager.h"
 #include "engine/CVectorMap.h"
-class CBuyableHouseDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x25 - 0x08];
-    bool          IsBuyable;                    // +0x25
-    bool          InitiallyEmpty;               // +0x26
-    unsigned char _pad27;
-    CArray<long>  Price;                        // +0x28
-    CArray<long>  Rent;                         // +0x34
-    long          DaysBetweenRentPayments;      // +0x40
-    long          MaxRentBags;                  // +0x44
-    bool          IsScripted;                   // +0x48
-    bool          IsBuyableWithoutSignpost;     // +0x49
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x006C1B00 GetSubDef<CBuyableHouseDef> (Ego_r / FableWin template)
-};
-class CThingBaseDef : public CDefClassBase { public: };
-void* FindDef_CDefClassBase_GetSubDef_1();   // stand-in callee of the stand-in body below
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_1();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-class CDefinitionManager {
-public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef> (FableWin.pdb template)
-};
 class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
-void* FindDef_CDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    void* def = FindDef_CDefinitionManager_GetDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
@@ -152,12 +123,11 @@ void CTCBuyableHouse::OnCreate()
     if (GetParentThing()->DefIndex == 0)
         return;
     {
-        CDefPointer<const CThingBaseDef> out;
-        GetDefinitionManager().GetDef(GetParentThing()->DefIndex, &out);
-        CThingBaseDef* def = (CThingBaseDef*)out.Object;
+        CDefPointer<const CThingBaseDef> def;
+        GetDefinitionManager().GetDef(GetParentThing()->DefIndex, &def);
         def->GetSubDef(&PDef);
-        IsScripted = PDef.Object && PDef->IsScripted ? true : false;
-        if (PDef.Object && (PDef->IsBuyable || PDef->IsBuyableWithoutSignpost)) {
+        IsScripted = PDef.Get() && PDef->IsScripted ? true : false;
+        if (PDef.Get() && (PDef->IsBuyable || PDef->IsBuyableWithoutSignpost)) {
             MaxDressLevel = PDef->Price.size() - 1;
             GetParentThing()->SetAsGameStatePersisted(true);
             CThing* parent = ParentThing;
@@ -169,7 +139,5 @@ void CTCBuyableHouse::OnCreate()
                 }
             }
         }
-        if (def && --def->m_refCount == 0)
-            def->Delete();
     }
 }

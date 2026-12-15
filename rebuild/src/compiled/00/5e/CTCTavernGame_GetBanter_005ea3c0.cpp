@@ -8,37 +8,29 @@
 //   CTCStockItem::OnCreate 0x007F4E80; the Ego_r.pdb CThing layout differs there).
 // Shape (family L018): the def pointer is zeroed after its address is pushed, the field is read before the hand-written
 //   release (load / dec / store count, Destroy at zero, no null test) -- the landed 0x007F4F40 idiom.
+// Copy fix (PLAN3 S2_FC1, family (c)): HEAD's same-TU stand-in body defined the PDB-named pick-any COMDAT
+//   ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z with fake bytes (11 B), referenced by the graded call (the home 0x005ED4A0 precedes this
+//   object in catalog order, so the link keeps the home's copy; an open copy defect of the 2026-12-15 ruling). The def side moves onto the shared engine/CTavernGameDef.h (its inline
+//   StatGetTypeName), CThingBaseDef.h and CDefinitionManager.h, whose visible noinline FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY is the real body:
+//   the copy is object-identical to the home's. The def is read through the shared CDefPointer, whose destructor is the hand release.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#include "fable_string.h"
 #include "engine/CTCBase.h"
-template <class T> class CDefPointer {
-public:
-    T* Object;                                            // +0x00
-    CDefPointer() : Object(0) { }
-};
-class CTavernGameDef {
-public:
-    virtual ~CTavernGameDef();
-    virtual void Destroy() const;                         // slot 1
-    mutable long RefCount;                                // +0x04
-    unsigned char _pad08[0x28 - 0x08];
-    long Banter;                                        // +0x28
-};
-class CDefClassBase {
-public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005ED4A0 for CTavernGameDef
-};
-// Same-TU stand-in body (not graded; the real lookup is out of line in retail): it only writes the out slot, which tells
-// VC7.1 the def pointer's address does not escape the call, so the zero store follows the argument push as in retail.
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-{
-    out->Object = (const T*)(const void*)this;
-    return true;
-}
-#pragma auto_inline(on)
+#include "engine/CThingBaseDef.h"
+#include "engine/CTavernGameDef.h"
+#include "engine/CDefinitionManager.h"
 class CThing {                                             // Layout: retail definition pointer at +0x70
 public:
     unsigned char _pad00[0x70];
-    CDefClassBase* PDef;                                  // +0x70
+    CDefPointer<const CThingBaseDef> PDef;                // +0x70 (CThing.h's PBaseDef member type)
 };
 class CTCTavernGame : public CTCBase {
 public:
@@ -48,9 +40,5 @@ long CTCTavernGame::GetBanter() const
 {
     CDefPointer<const CTavernGameDef> def;
     ParentThing->PDef->GetSubDef(&def);
-    const CTavernGameDef* object = def.Object;
-    long value = object->Banter;
-    if (--object->RefCount == 0)
-        object->Destroy();
-    return value;
+    return def->Banter;
 }

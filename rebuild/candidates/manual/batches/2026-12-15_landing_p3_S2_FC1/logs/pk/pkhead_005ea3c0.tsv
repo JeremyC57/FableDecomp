@@ -1,0 +1,3 @@
+# leaf ?GetBanter@CTCTavernGame@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ
+NEQ	NEQ	005ed4a0	a,b	pickany	11	182	y	y	??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z

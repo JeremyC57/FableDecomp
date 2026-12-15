@@ -1,0 +1,24 @@
+addr       parity           behav  name
+005ea3c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005ea3c0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005ea3c0   RELOCATION_MATCH PASS   GetBanter
+00692c30   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00692c30   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00692c30   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00692c30   RELOCATION_MATCH PASS   GetActionSpeedParameter
+006c5630   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006c5630   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006c5630   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+006c5630   RELOCATION_MATCH PASS   PeekPDeedEffectsDef
+006bf9e0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006bf9e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006bf9e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006bf9e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006bf9e0   WARN SHARED_HEADER_AVAILABLE CTCBuyableHouse (engine/CTCBuyableHouse.h)
+006bf9e0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 4
+  005ea3c0 RELOCATION_MATCH CTCTavernGame::?GetBanter@CTCTavernGame@@QBEJXZ
+  00692c30 RELOCATION_MATCH CCreatureActionBase::?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ
+  006c5630 RELOCATION_MATCH CTCHeroOpinionDeedLog::?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z
+  006bf9e0 RELOCATION_MATCH CTCBuyableHouse::?OnCreate@CTCBuyableHouse@@UAEXXZ
