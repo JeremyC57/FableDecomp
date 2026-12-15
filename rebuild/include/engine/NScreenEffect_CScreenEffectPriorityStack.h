@@ -46,6 +46,17 @@ public:
  // W4ScreenEffectPriority@2@@Z = retail 0x00881780.
  void* InsertDisplacementEntry(float,const CRGBFloatColour&,ScreenEffectPriority);
 #endif
+#ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_CURRENTPARAMS
+ // Retail opt-in (PLAN3 G07, row 0x006B8640 CEnvironmentSpellEffectInterpolator::FrameUpdate): Ego_r.pdb 0x008C2D60 / FableWin.pdb
+ // 0x02A59D20 ?Process@CScreenEffectPriorityStack@NScreenEffect@@QAEXXZ = retail 0x00880E50 (declaration only), and the four current-record
+ // accessors FableWin.pdb names (0x0246D2B0 / 0x0246D2E0 / 0x0246D310 / 0x0246D350, inline in retail: FrameUpdate copies the records
+ // straight out of the stack's +0x1C / +0x4C / +0x84 / +0xAC slots).
+ void Process();                                                                                   // 0x00880E50
+ CEnvironmentSpellEffectInterface::CRadialBlurParams GetCurrentRadialBlurParams() const {return CurrentRadialBlurParams;}
+ CEnvironmentSpellEffectInterface::CRadialBlurPositionParams GetCurrentRadialBlurPosParams() const {return CurrentRadialBlurPosParams;}
+ CRGBFloatColour GetCurrentDisplacementParams() const {return CurrentDisplacementParam;}
+ CEnvironmentSpellEffectInterface::CScreenFilterParams GetCurrentScreenFilterParam() const {return CurrentScreenFilterParam;}
+#endif
 #ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_INSERT_FILTER_PASS30
  void* InsertScreenFilterEntry(float, const CEnvironmentSpellEffectInterface::CScreenFilterParams&, const ThingGraphicArgPassers&, ScreenEffectPriority);
 #endif

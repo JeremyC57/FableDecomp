@@ -79,6 +79,17 @@ public:
  void SetRadialBlurParams(const C3DVector& strength, float a, const C3DVector& radius, float b, float c, float d, bool e);   // 0x00885070
  void SetRadialBlurParams(float strength, float a, float radius, float b, float c, float d, bool e);                       // 0x008853A0
 #endif
+#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_SETTERS
+ // Retail opt-in (PLAN3 G07, rows 0x00884E90 / 0x00884F60 / 0x00884F90 / 0x00884FE0 and their caller 0x006B8640
+ // CEnvironmentSpellEffectInterpolator::FrameUpdate): the four record setters, Ego_r.pdb 0x008C48F0 / 0x008C49C0 / 0x008C49F0 / 0x008C4A40
+ // and FableWin.pdb 0x02A56D40 / 0x02A56FF0 / 0x02A57040 / 0x02A57120 (records nested: `ABUCRadialBlurParams@1@`; the displacement
+ // setter takes the colour itself, ABVCRGBFloatColour@@). Each copies the record into the current slot and, unless `interpolate`, into
+ // the PrevFrame slot as well. Declarations only.
+ void SetRadialBlurParams(const CRadialBlurParams& params, bool interpolate);                       // 0x00884E90
+ void SetRadialBlurPositionParams(const CRadialBlurPositionParams& params, bool interpolate);       // 0x00884F60
+ void SetDisplacementMonochromeEffectColour(const CRGBFloatColour& colour, bool interpolate);       // 0x00884F90
+ void SetScreenFilterParams(const CScreenFilterParams& params, bool interpolate);                   // 0x00884FE0
+#endif
 #ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_SETRADIALBLURCENTERWORLDPOS
  // Retail opt-in (NF201, 2026-11-20, row 0x0079C750 CTCBulletTime::PlayCreatureOnHitEffect): Ego_r.pdb 0x008C4B60 + FableWin.pdb 0x02A56CC0
  // ?SetRadialBlurCenterWorldPos@CEnvironmentSpellEffectInterface@@QAEXABVC3DVector@@_N@Z = retail 0x00885110 (called on

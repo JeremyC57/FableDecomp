@@ -1796,11 +1796,11 @@ _JR_Helper@8	00687d50	006a40b0
 ?build@Inner@@QAEPAUCIsThingAlive@@PAU2@0@Z	00880f60	006b8350
 ??0CScreenEffectPriorityStack@NScreenEffect@@QAE@XZ	00881370	006b84b0
 ?InsertRadialBlurEntry@CScreenEffectPriorityStack@@QAEXMPBUCRadialBlurParams@@PBUCRadialBlurPositionParams@@W4ScreenEffectPriority@@@Z	00881690	006b84e0
-?FrameUpdate@CScreenEffectPriorityStack@@QAEXXZ	00880e50	006b8640
-?SetDisplacementParams@CEnvironmentSpellEffectInterface@@QAEXABUCDisplacementParams@@_N@Z	00884f90	006b8640
-?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurParams@@_N@Z	00884e90	006b8640
-?SetRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurPositionParams@@_N@Z	00884f60	006b8640
-?SetScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXABUCScreenFilterParams@@_N@Z	00884fe0	006b8640
+?Process@CScreenEffectPriorityStack@NScreenEffect@@QAEXXZ	00880e50	006b8640
+?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABVCRGBFloatColour@@_N@Z	00884f90	006b8640
+?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurParams@1@_N@Z	00884e90	006b8640
+?SetRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurPositionParams@1@_N@Z	00884f60	006b8640
+?SetScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXABUCScreenFilterParams@1@_N@Z	00884fe0	006b8640
 ?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEXJJABUC3DVector_006b8730@@J0JJJ@Z	006b8550	006b8730
 ??0CMember_006ba420Member@@QAE@XZ	006ba420	006baa40
 ??0SStringSet@@QAE@ABU0@@Z	00514400	006bab80

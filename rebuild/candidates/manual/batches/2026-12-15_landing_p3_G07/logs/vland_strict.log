@@ -1,0 +1,13 @@
+addr       parity           behav  name
+006b8640   RELOCATION_MATCH PASS   FrameUpdate
+00884e90   MATCH            PASS   SetRadialBlurParams
+00884f60   MATCH            PASS   SetRadialBlurPositionParams
+00884f90   MATCH            PASS   SetDisplacementMonochromeEffectColour
+00884fe0   MATCH            PASS   SetScreenFilterParams
+
+WINS: 5
+  006b8640 RELOCATION_MATCH CEnvironmentSpellEffectInterpolator::?FrameUpdate@CEnvironmentSpellEffectInterpolator@@QAEXXZ
+  00884e90 MATCH CEnvironmentSpellEffectInterface::?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurParams@1@_N@Z
+  00884f60 MATCH CEnvironmentSpellEffectInterface::?SetRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurPositionParams@1@_N@Z
+  00884f90 MATCH CEnvironmentSpellEffectInterface::?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABVCRGBFloatColour@@_N@Z
+  00884fe0 MATCH CEnvironmentSpellEffectInterface::?SetScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXABUCScreenFilterParams@1@_N@Z

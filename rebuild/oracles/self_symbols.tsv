@@ -12982,7 +12982,7 @@ address	symbol	status	leaf_given
 00884bc0	??_GCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	RELOCATION_MATCH	??_GCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
 00884be0	?ScalarDeletingDestructor@CScreenEffectPriorityStack@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00884c70	??A?$map@PAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@7@@std@@QAEAAVCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@ABQAVCThing@@@Z	RELOCATION_MATCH	??A?$map@
-00884f90	?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABUSColourF_00884f90@@_N@Z	MATCH	SetDisplacementMonochromeEffectColour
+00884f90	?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABVCRGBFloatColour@@_N@Z	MATCH	SetDisplacementMonochromeEffectColour
 00885010	?FrameUpdate@CEnvironmentSpellEffectInterface@@QAEXXZ	MATCH	FrameUpdate
 00885070	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABVC3DVector@@M0MMM_N@Z	MATCH	SetRadialBlurParams
 00885110	?SetRadialBlurCenterWorldPos@CEnvironmentSpellEffectInterface@@QAEXABVC3DVector@@_N@Z	MATCH	SetRadialBlurCenterWorldPos

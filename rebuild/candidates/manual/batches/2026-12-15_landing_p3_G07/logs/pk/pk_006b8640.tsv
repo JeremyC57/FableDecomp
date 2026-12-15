@@ -1,0 +1,7 @@
+# leaf ?FrameUpdate@CEnvironmentSpellEffectInterpolator@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?GetCurrentRadialBlurParams@CScreenEffectPriorityStack@NScreenEffect@@QBE?AUCRadialBlurParams@CEnvironmentSpellEffectInterface@@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?GetCurrentDisplacementParams@CScreenEffectPriorityStack@NScreenEffect@@QBE?AVCRGBFloatColour@@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?GetCurrentScreenFilterParam@CScreenEffectPriorityStack@NScreenEffect@@QBE?AUCScreenFilterParams@CEnvironmentSpellEffectInterface@@XZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0CRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?GetCurrentRadialBlurPosParams@CScreenEffectPriorityStack@NScreenEffect@@QBE?AUCRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@XZ
