@@ -1,7 +1,9 @@
-// std::_Rb_tree::find<_KT>(const _KT& k) -- map<long, CANavQuadTreeNode*> lookup (STLport 4.6.1 _tree.h 458-459: `template <class _KT> iterator find(const _KT& __x) { return iterator(_M_find(__x)); }`)
-// Leaf: ??$find@J@?$_Rb_tree@JU?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@1@ABJ@Z
+// std::_Rb_tree::find<_KT>(const _KT& k) const -- map<long, CANavQuadTreeNode*> lookup (STLport 4.6.1 _tree.h: `template <class _KT> const_iterator find(const _KT& __x) const { return const_iterator(_M_find(__x)); }`)
+// Leaf: ??$find@J@?$_Rb_tree@JU?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Const_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@1@ABJ@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A7F880, thiscall, `ret 8` (hidden iterator result + key reference).
 // Identity (owner decision 2026-11-03, D1: STLport find / _M_find are member templates): Binders: 0x00A77CA0 and 0x00A80500 (landed) call it as the non-const find of map<long, CANavQuadTreeNode*>; keys compare signed (`jl` / `jge`).
+//   Constness (advisor kit r12): the const instance. Its binder CNavQuadTreeNode::ConvertIndexesToPointers 0x00A77CA0 takes the table by const
+//   reference (Ego_r / FableWin ...@@MAEXABV?$map@J..., two PDB sets), so its find is the const member template; was the non-const spelling.
 //   Was the generated stand-in "CRetailTree_*::find"; retail has no identical-code folding, so this
 //   address is one instantiation (value type and constness from the binders above).
 // Shape: `iterator(_M_find(__x))` with _M_find inlined: walk keeping the last node not less than k, then the header when nothing was
@@ -83,5 +85,5 @@ private:
 };
 
 typedef _Rb_tree<long, pair<const long, CANavQuadTreeNode* >, _Select1st<pair<const long, CANavQuadTreeNode* > >, less<long >, allocator<pair<const long, CANavQuadTreeNode* > > > _Tree;
-template _Tree::iterator _Tree::find<long >(const long&);
+template _Tree::const_iterator _Tree::find<long >(const long&) const;
 }

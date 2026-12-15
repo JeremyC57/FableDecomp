@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00a77a10   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00a77a10   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a77a10   WARN SHARED_HEADER_AVAILABLE CSmallVector (engine/CSmallVector.h)
+00a77a10   WARN SHARED_HEADER_AVAILABLE CNavRegion (engine/CNavRegion.h)
+00a77a10   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a77a10   WARN SHARED_HEADER_AVAILABLE CNavNavigableLeafNode (engine/CNavNavigableLeafNode.h)
+00a77a10   RELOCATION_MATCH PASS   SaveToFile
+00a77c30   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00a77c30   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a77c30   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a77c30   WARN SHARED_HEADER_AVAILABLE CNavNavigableLeafNode (engine/CNavNavigableLeafNode.h)
+00a77c30   WARN SHARED_HEADER_AVAILABLE CNavSwitchableLeafNode (engine/CNavSwitchableLeafNode.h)
+00a77c30   RELOCATION_MATCH PASS   SaveToFile
+
+WINS: 2
+  00a77a10 RELOCATION_MATCH CNavNavigableLeafNode::?SaveToFile@CNavNavigableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z
+  00a77c30 RELOCATION_MATCH CNavSwitchableLeafNode::?SaveToFile@CNavSwitchableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z

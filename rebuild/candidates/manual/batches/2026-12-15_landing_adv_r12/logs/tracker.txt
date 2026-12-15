@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00a76490	rtti_conflict	->	agree_pdb	1	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+MOVE	00a76b90	rtti_identified	->	agree_pdb	1	?SetUpNeighboursWithLeaf@CNavNavigableLeafNode@@MAEXW4ENavQuadTreeNeighbours@@PAVCANavQuadTreeNode@@@Z
+MOVE	00a778d0	split_unknown	->	split_fixable	3	?SaveToFile@CANavQuadTreeNode@@QAEXPAVCDataOutputStream@@AAUCNodeIndexMap@@EABVC2DVector@@@Z
+MOVE	00a77a10	rtti_identified	->	agree_pdb	1	?SaveToFile@CNavNavigableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z
+MOVE	00a77b00	rtti_conflict	->	agree_pdb	1	?MakeRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+MOVE	00a77c30	rtti_conflict	->	agree_pdb	1	?SaveToFile@CNavSwitchableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z
+MOVE	00a77ca0	rtti_conflict	->	agree_pdb	1	?ConvertIndexesToPointers@CNavQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z
+MOVE	00a789f0	rtti_conflict	->	agree_pdb	1	?AddToIndexTable@CNavQuadTreeNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

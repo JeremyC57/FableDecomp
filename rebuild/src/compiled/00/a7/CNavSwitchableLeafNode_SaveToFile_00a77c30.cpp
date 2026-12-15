@@ -1,5 +1,8 @@
 // CNavSwitchableLeafNode::SaveToFile(CAFile&, const map<const CANavQuadTreeNode*, long>&, bool, const C2DVector&) const -- save the navigable-leaf part, then the count and the 64-bit keys of the switchable IDs this node is open for
-// Leaf: ?SaveToFile@CNavSwitchableLeafNode
+// Leaf: ?SaveToFile@CNavSwitchableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z
+// Name (advisor kit r12): FableWin.pdb ?SaveToFile@CNavSwitchableLeafNode@@MBEXAAVCAFile@@ABV?$map@...@std@@_NABVC2DVector@@@Z (protected virtual,
+//   STLport `class map` / `class allocator`; one PDB name set), and the base call binds 0x00A77A10 by its PDB name. Was the QBE / U?$map spelling
+//   of this row-local model; the model now declares the two overrides protected virtual (the vptr replaces the __vftable member). Bytes unchanged.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A77C30, 99 bytes (+ int3 padding; `ret 10h`). Vtable 0x0129DE04 slot 21.
 // Callees: CNavNavigableLeafNode::SaveToFile @ 0x00A77A10 (qualified base call), CAFile::Write(const void*, long, long) (virtual slot 4, +0x10).
 // Layout: UniqueIDsOpen at +0x20 (CVectorMap<unsigned __int64, bool>: its STLport vector of 16-byte pairs first, start +0x20,
@@ -15,10 +18,10 @@ class CAFile { public:
 class C2DVector { public: float X, Y; };
 class CANavQuadTreeNode;
 namespace std {
-template <class T> struct allocator { };
+template <class T> class allocator { };
 template <class T> struct less { };
 template <class T1, class T2> struct pair { T1 first; T2 second; };
-template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > struct map;
+template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map;
 template <class T, class A = allocator<T> > struct vector {
     T* _M_start;
     T* _M_finish;
@@ -39,13 +42,14 @@ template <class K, class V, class C> class CVectorMap { public:
 };
 typedef std::map<const CANavQuadTreeNode*, long> CNodeIndexTable;
 class CNavNavigableLeafNode { public:
-    void*         __vftable;                       // +0x00
-    unsigned char _pad04[0x1c];
-    void SaveToFile(CAFile& file, const CNodeIndexTable& table, bool saveNeighbours, const C2DVector& origin) const;   // 0x00A77A10
+    unsigned char _pad04[0x1c];                    // +0x04 (the vptr is +0x00)
+protected:
+    virtual void SaveToFile(CAFile& file, const CNodeIndexTable& table, bool saveNeighbours, const C2DVector& origin) const;   // 0x00A77A10, slot 21
 };
 class CNavSwitchableLeafNode : public CNavNavigableLeafNode { public:
     CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool> > UniqueIDsOpen;   // +0x20
-    void SaveToFile(CAFile& file, const CNodeIndexTable& table, bool saveNeighbours, const C2DVector& origin) const;
+protected:
+    virtual void SaveToFile(CAFile& file, const CNodeIndexTable& table, bool saveNeighbours, const C2DVector& origin) const;
 };
 
 void CNavSwitchableLeafNode::SaveToFile(CAFile& file, const CNodeIndexTable& table, bool saveNeighbours, const C2DVector& origin) const

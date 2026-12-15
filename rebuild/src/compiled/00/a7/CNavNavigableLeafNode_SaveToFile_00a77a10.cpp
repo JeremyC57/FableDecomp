@@ -1,6 +1,10 @@
 // CNavNavigableLeafNode::SaveToFile(CAFile&, const map<const CANavQuadTreeNode*, long>&, bool, const C2DVector&) const -- save the base node, then the region ID (low 16 bits, 0 without a region), the preferability cost byte, the neighbour count and each neighbour's index from the node table
 // Grade: RELOCATION_MATCH -- the count and every neighbour index are written through an inline by-value `WriteLong(file, v)` helper: its parameter is what VC homes in the dead bool slot, leaving the dead origin slot to regionID (one shared `value` local took the other slot)
-// Leaf: ?SaveToFile@CNavNavigableLeafNode
+// Leaf: ?SaveToFile@CNavNavigableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z
+// Name (advisor kit r12): Ego_r.pdb and FableWin.pdb spell the STLport containers `class map` / `class allocator` (V) with `struct less` /
+//   `struct pair` (U); the row-local model now declares them so (was U?$map / U?$allocator). Bytes unchanged. A port onto the shared headers was
+//   tried twice (logs/PORT_ATTEMPTS.tsv): the shared CSmallVector has no const begin() / end(), and spelling the walk on Start / Size gives a
+//   register-copy residue (224 v 226 B); the row keeps its local model (HEADER_POLICY, as at HEAD).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A77A10, 226 bytes (+ int3 padding; `ret 10h`). Protected virtual (MBE) slot 21.
 // Callees: CANavQuadTreeNode::SaveToFile @ 0x00A778D0 (qualified base call), CAFile::Write(const void*, long, long) (virtual slot 4,
 //   +0x10).
@@ -20,7 +24,7 @@ class CAFile { public:
 class C2DVector { public: float X, Y; };
 class CANavQuadTreeNode;
 namespace std {
-template <class T> struct allocator { };
+template <class T> class allocator { };
 template <class T> struct less { bool operator()(const T& a, const T& b) const { return a < b; } };
 template <class T1, class T2> struct pair { T1 first; T2 second; };
 struct _Rb_tree_node_base {
@@ -32,7 +36,8 @@ struct _Rb_tree_node_base {
 template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
     V _M_value_field;                              // +0x10
 };
-template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > struct map {
+template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map {
+public:
     typedef pair<const K, V> value_type;
     typedef _Rb_tree_node<value_type> _Node;
     _Rb_tree_node_base* _M_header;                 // +0x00

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00a77b00   RELOCATION_MATCH PASS   MakeRegion
+00a76490   MATCH            PASS   AddNavigableNodeNeighbouringSwitchableNodeToRegion
+00a76b90   RELOCATION_MATCH PASS   SetUpNeighboursWithLeaf
+00a789f0   RELOCATION_MATCH PASS   AddToIndexTable
+00a77ca0   RELOCATION_MATCH PASS   ConvertIndexesToPointers
+00a7f880   MATCH            PASS   find<long>
+00a80500   RELOCATION_MATCH PASS   find
+
+WINS: 7
+  00a77b00 RELOCATION_MATCH CNavNavigableLeafNode::?MakeRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  00a76490 MATCH CNavNavigableLeafNode::?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  00a76b90 RELOCATION_MATCH CNavNavigableLeafNode::?SetUpNeighboursWithLeaf@CNavNavigableLeafNode@@MAEXW4ENavQuadTreeNeighbours@@PAVCANavQuadTreeNode@@@Z
+  00a789f0 RELOCATION_MATCH CNavQuadTreeNode::?AddToIndexTable@CNavQuadTreeNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z
+  00a77ca0 RELOCATION_MATCH CNavQuadTreeNode::?ConvertIndexesToPointers@CNavQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z
+  00a7f880 MATCH std::_Rb_tree<long, std::pair<long const, CANavQuadTreeNode *>, std::_Select1st<std::pair<long const, CANavQuadTreeNode *>>, std::less<long>, std::allocator<std::pair<long const, CANavQuadTreeNode *>>>::??$find@J@?$_Rb_tree@JU?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Const_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@1@ABJ@Z
+  00a80500 RELOCATION_MATCH std::map<long,CANavQuadTreeNode*>::?find@?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Const_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@2@ABJ@Z
