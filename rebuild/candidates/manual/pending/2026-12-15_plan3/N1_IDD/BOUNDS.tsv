@@ -1,0 +1,3 @@
+start	length	name	evidence
+00a696b0	5	CPreallocTexturePool::FrameEnd	PLAN3 N1_IDD: inside the manifest gap of 0x00A695C0 (host CVolumeTexture ctor, gap 0x00A695E0 + 228): int3 padding, then E9 9B2AF9FF (jmp 0x009FC150) and int3 padding; Ego_r.pdb / FableWin.pdb ?FrameEnd@CPreallocTexturePool@@QAEXXZ (Ego_r lib_texture_manager_2.obj proc 1, the same 5-byte jmp)
+00a696c0	4	CPreallocTexturePool::GetTextureCount	PLAN3 N1_IDD: the same gap: 8B413C C3 (mov eax,[ecx+3Ch] ; ret) after padding, before CTextureManager::Uninitialise 0x00A696D0; Ego_r / FableWin ?GetTextureCount@CPreallocTexturePool@@QBEKXZ (Ego_r proc 2, the same 4 bytes)

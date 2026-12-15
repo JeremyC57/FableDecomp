@@ -1,0 +1,6 @@
+00a696b0   RELOCATION_MATCH PASS   FrameEnd
+00a696c0   MATCH            PASS   GetTextureCount
+00a698b0   WARN SHARED_HEADER_AVAILABLE CTextureManager (engine/CTextureManager.h)
+00a698b0   RELOCATION_MATCH PASS   FrameEnd
+00a696b0   RELOCATION_MATCH PASS   FrameEnd
+00a696c0   MATCH            PASS   GetTextureCount

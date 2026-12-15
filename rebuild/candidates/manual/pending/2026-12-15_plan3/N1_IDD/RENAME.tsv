@@ -1,0 +1,2 @@
+old	new	address	note
+?FrameEnd@CPreallocTexturePool@@QAEXXZ	?FrameEnd@CResourceList@@QAEXXZ	00a698b0	the call to 0x009FC150 (the inlined CPreallocTexturePool::FrameEnd forwarder; N1_IDD)
