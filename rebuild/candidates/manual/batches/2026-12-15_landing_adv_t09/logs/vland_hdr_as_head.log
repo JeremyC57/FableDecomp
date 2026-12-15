@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00602e30   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00602e30   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 1
+  00602e30 RELOCATION_MATCH CTCInventoryMap::?OnCreate@CTCInventoryMap@@UAEXXZ

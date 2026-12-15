@@ -6,8 +6,9 @@
 // NHeroInformationScreens::CManager::RegisterScreen(const CBase*) 0x0066EB11, CDefClassBase::GetSubDef<T>
 // 0x00485815, CTCInventoryBase::SetPDef(long) 0x005BDB4D, CTCInventoryBase::OnCreate 0x005C0121,
 // vector<CEnginePrimitiveHandle>::Resize(long) 0x00443F90 and erase(first, last) 0x00440D70, CTCBase::PeekWorld
-// 0x00686A80, CWorld slot 13 (+0x34, PeekWorldMap), CWorldMap::GetNoMaps 0x004FB470 (manifest
-// "CWorldMap::DrawGetNoMaps"; the result minus one is the last region index), the defs' slot 1 on release.
+// 0x00686A80, CWorld slot 13 (+0x34, PeekWorldMap), CWorldMap::GetRegionCount 0x004FB470 (advisor kit t09:
+// was GetNoMaps; retail 0x004FB470 is (end - begin) / 0x58 over +0x2C/+0x30, sizeof(CRegion) = 0x58, the stride GetRegion 0x004FC180
+// indexes, as engine/CWorldMap.h declares; the result minus one is the last region index), the defs' slot 1 on release.
 // Shape: the def dance of the landed CTCInventoryWeapons::OnCreate 0x005C3057 (owner def read into a local, the
 // sub-def out pointer zeroed between the load and the null test, hand add-ref/release around GetSubDef, the sub-def
 // released by hand at the end without a null test); the three handle vectors are cleared through an inline
@@ -71,7 +72,7 @@ class CPlayerGui { public:
 
 class CEnginePrimitiveHandle;
 class CWorldMap { public:
-    long GetNoMaps() const;                     // 0x004FB470 (PDB ?GetNoMaps@CWorldMap@@QBEJXZ)
+    long GetRegionCount() const;                // 0x004FB470 (Ego_r / FableWin ?GetRegionCount@CWorldMap@@QBEJXZ)
 };
 class CWorld { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -128,7 +129,7 @@ void CTCInventoryMap::OnCreate()
     MapScreenQuestPrimitiveHandles.clear();
     MapScreenTeleportPrimitiveHandles.clear();
     MapScreenHousePrimitiveHandles.clear();
-    NumRegions = PeekWorld().PeekWorldMap()->GetNoMaps() - 1;
+    NumRegions = PeekWorld().PeekWorldMap()->GetRegionCount() - 1;
     if (--mapDef->m_refCount == 0)
         mapDef->Destroy();
 }
