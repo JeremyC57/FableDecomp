@@ -1,0 +1,4 @@
+source	address	unit	reason
+adv_n02	0x00923B60	pick-any debt (copy)	??_GCCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z emitted by 0x00923BB0 (naming kit n02) is not retail 0x00923B60 (which inlines ~CCreatureAction_PickUpThingAtTable: PThingToPickUp +0xA8 dtor 0x00A01C10, then ~CCreatureActionBase 0x00693EF0); pk_all reads it NOADDR only because 0x00923B60 is landed under the stand-in self ?CCreatureAction_RemoveFoodFromTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z; respell that row and fix the copy together (two base-model shapes tried in n02, VT_ACCEPT.tsv)
+adv_n02	0x0094B350	pick-any debt (copy)	as 0x00923B60: ??_GCCreatureAction_PickUpTankard@@UAEPAXI@Z emitted by 0x0094B6A0 (naming kit n02)
+adv_n02	0x0096D480	pick-any debt (copy)	as 0x00923B60: ??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z emitted by 0x0096D4D0 (naming kit n02)

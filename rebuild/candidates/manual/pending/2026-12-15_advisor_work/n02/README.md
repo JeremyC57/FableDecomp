@@ -64,3 +64,5 @@ table, BAD on slot 0. Slot 0 is a NOTE: the deleting destructor this TU emits is
   ~CCreatureAction_PickUpThingAtTable out of line; with an explicit inline one, it re-stores the vptr. Neither is retail's.
 - **Kept:** the landed sibling's member-less model. It is a pick-any COMDAT; pk_all reads it NOADDR because those three addresses are
   landed under stand-in selves (`?..._CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z`), a follow-on in `FINDINGS.tsv`.
+
+`T3_ADD.tsv` (added on review): the three non-retail `??_G` copies are booked as "pick-any debt (copy)" lines in `T3_PORT_QUEUE.tsv`. They read NOADDR today only because their addresses carry stand-in selves.

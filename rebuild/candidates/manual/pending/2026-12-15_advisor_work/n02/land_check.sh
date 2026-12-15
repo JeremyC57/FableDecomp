@@ -290,7 +290,8 @@ else echo "link: no new row objects (in-place kit; the owner link 7b covers the 
 #     RULINGS A4.3 / GOTCHAS R11). A respell that changes any byte or any relocation other than the mapped names stops here.
 #     (naming kits n01+) RENAME.tsv column 3, when set, is the owner address a line applies to (objeq_rename requires every map line used).
 if [ -s $NR/RENAME.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_new; plan $L/owners.txt > $L/own_new/plan.tsv
-  while IFS=$'\t' read a src fl; do python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_new/$a.obj $fl > $L/own_new/$a.log 2>&1 || stop "new owner $a does not compile"
+  while IFS=$'\t' read a src fl; do grep -qP "^$a\t" $NR/LEAFEQ.tsv 2>/dev/null && continue   # (n03+) a LEAFEQ.tsv owner is proven by 7d instead
+    python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_new/$a.obj $fl > $L/own_new/$a.log 2>&1 || stop "new owner $a does not compile"
     awk -F'\t' -v a=$a 'NR==1 || $3=="" || $3==a' $NR/RENAME.tsv > $L/own_new/RENAME_$a.tsv; python3 $NR/tools/objeq_rename.py $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv > $L/OBJEQ_$a.txt 2>&1 || { cat $L/OBJEQ_$a.txt; stop "objeq_rename $a"; }
     echo "rename equality $a: $(tail -1 $L/OBJEQ_$a.txt)"; done < $L/own_new/plan.tsv; rm -rf $L/own_new; fi
 # 7d. (naming kits n02+) LEAFEQ.tsv (address head_leaf new_leaf [map_old map_new]): for a port whose class model changes (so 7c's whole-object
