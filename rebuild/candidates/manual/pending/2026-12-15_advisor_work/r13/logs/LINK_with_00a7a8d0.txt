@@ -1,0 +1,7 @@
+# the Codex 0x00A7A8D0 object (/Gr) linked with HEAD's two owner objects, then with r13's (lnk.py, real VC7.1 link)
+## HEAD owners
+rc=145 LNK2005/LNK1169 lines=3
+00a76a30.obj : error LNK2005: "public: __thiscall CNavNavigableLeafNode::CNavNavigableLeafNode(class C2DVector const &,unsigned char,unsigned char,unsigned char)" (??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEE@Z) already defined in n3.obj
+h75a90.obj : error LNK2005: "public: virtual unsigned char __thiscall CNavNavigableLeafNode::GetPreferabilityCost(void)const " (?GetPreferabilityCost@CNavNavigableLeafNode@@UBEEXZ) already defined in n3.obj
+## r13 owners
+rc=0 LNK2005/LNK1169 lines=0

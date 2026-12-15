@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a75a90   MATCH            PASS   GetPreferabilityCost
+00a76a30   RELOCATION_MATCH PASS   CNavNavigableLeafNode
+
+WINS: 2
+  00a75a90 MATCH CNavNavigableLeafNode::?GetPreferabilityCost@CNavNavigableLeafNode@@UBEEXZ
+  00a76a30 RELOCATION_MATCH CNavNavigableLeafNode::??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEE@Z
