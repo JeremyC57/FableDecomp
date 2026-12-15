@@ -1,115 +1,201 @@
-#include <assert.h>
+#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameterOverride.h"
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#include "libpk/CBankProcessor.h"
+
+// Names and signatures from the 00C3B160 and 00C3AB50 owners.
+struct CIndexMap_00c3b160 { void* Get(unsigned long index); };
+struct CIndexMap_00c3ab50 { void Add(CLoadLog*,void*,unsigned long); };
+
+extern const float Scale_01230a5c, AngleScale_0129f780;
+
+
 #include <stdio.h>
 #include <string.h>
-struct CSoundPlayParameters {                   // the packed 0x14-byte play-parameter block
-    unsigned data[5];
-    CSoundPlayParameters();                     // 0x00C1BD10
-    void SetLooped(bool);                       // 0x00C1BC10 (bit 0 of +2)
-    void SetCategory(unsigned);                 // 0x00C1BC00 (+0x0c)
-    void SetDelay(unsigned);                    // 0x00C1BBD0 (+0x04)
-    void SetLoopEnd(unsigned);                  // 0x00C1BBA0 (+0x12)
-    void SetLoopStart(unsigned);                // 0x00C1BB80 (+0x10)
-    void SetPitch(float);                       // 0x00C1BB40 (+0x08)
-    void SetPan(float);                         // 0x00C1BB60 (+0x01)
-    void SetPriority(unsigned);                 // 0x00C1BBC0 (+0x0a)
-    void SetFrequencyScale(float);              // 0x00C1BC70 (+0x0e)
-    void SetVolume(float);                      // 0x00C1BB20 (+0x00)
-    void SetFadeIn(unsigned short);             // 0x00C1BBE0 (+0x06)
-    void SetGroup(unsigned short);              // 0x00C1BBF0 (+0x03)
-    void SetStreamed(bool);                     // 0x00C1BC30 (bit 1 of +2)
-    void SetPositional(bool);                   // 0x00C1BC50 (bit 2 of +2)
+static unsigned errors;
+static void check(bool ok){if(!ok) ++errors;}
+template<class T> void require(T t){check(t!=0);}
+template<class T> union Image {
+    double align;
+    unsigned char raw[sizeof(T)];
+    T* reset() {memset(raw,0,sizeof(raw));return reinterpret_cast<T*>(raw);}
 };
 
-class CString {
-public:
-    char* m_pchData;
-    CString& __fastcall operator<<(const char* text);       // 0x00C0DEC0
-    CString& __fastcall operator<<(unsigned long value);    // 0x00C0DF10
-};
-
-struct CLoadLog { CString& AddMessage(); };                  // 0x00C307E0
-struct CScriptHost { void* CreateDriver(void* sample, const CSoundPlayParameters& params); };     // 0x00C0E870
-struct CSampleMap { void* Get(unsigned index); };           // 0x00C3B160
-struct CDriverMap { void Add(CLoadLog* log, void* driver, unsigned index); };   // 0x00C3AB50
-
-struct SDriverRecord {                          // one driver record of the bank data
-    unsigned index, sample, unused;             // +0x00 / +0x04 / +0x08
-    unsigned short driverGroup, category;       // +0x0c (read by CBankProcessor::ProcessAllDrivers) / +0x0e
-    unsigned priority, delay;                   // +0x10 / +0x14
-    unsigned short group, fadeIn, volume, pitch;   // +0x18 / +0x1a / +0x1c / +0x1e
-    unsigned char flags, pad21;                 // +0x20: 1 streamed, 2 positional, 4 has parameters, 8 looped, 0x10 loop start, 0x20 loop end
-    unsigned short pan;                         // +0x22
-    unsigned loopStart, loopEnd;                // +0x24 / +0x28
-    int frequencyDivisor;                       // +0x2c (-1: none)
-};
-
-extern const float Scale_01230a5c, AngleScale_0129f780;   // 0.01f, 1/127
-
-struct CBankProcessor {
-    unsigned pad0;                              // +0x00 the bank data
-    CScriptHost* manager;                       // +0x04 (the sound bank host, agent431's CScriptHost)
-    CLoadLog* log;                              // +0x08
-    char drivers[48];                           // +0x0c the driver map
-    char samples[56];                           // +0x3c the sample map
-    bool applyFadeIn, applyGroup, pad76, allowStreamed, allowPositional;   // +0x74..+0x78
-    void AddDriver(const SDriverRecord* record);
-};
-
-void CBankProcessor::AddDriver(const SDriverRecord* record)
-{
-    void* sample = ((CSampleMap*)samples)->Get(record->sample);
-    if (!sample) { log->AddMessage() << "Could not find resource number " << record->sample; return; }
-    if (record->flags & 4) {
-        CSoundPlayParameters p;
-        p.SetLooped((record->flags >> 3) & 1);
-        p.SetCategory(record->category);
-        p.SetDelay(record->delay);
-        if (record->flags & 32) p.SetLoopEnd(record->loopEnd);
-        if (record->flags & 16) p.SetLoopStart(record->loopStart);
-        p.SetPitch(record->pitch * Scale_01230a5c);
-        p.SetPan(record->pan * Scale_01230a5c);
-        if (record->priority) p.SetPriority(record->priority);
-        if (record->frequencyDivisor != -1) p.SetFrequencyScale(1.0f / record->frequencyDivisor);
-        p.SetVolume(record->volume * AngleScale_0129f780);
-        if (applyFadeIn) p.SetFadeIn(record->fadeIn);
-        if (applyGroup) p.SetGroup(record->group);
-        if (allowStreamed && (record->flags & 1)) p.SetStreamed(true);
-        if (allowPositional && (record->flags & 2)) p.SetPositional(true);
-        void* driver = manager->CreateDriver(sample, p);
-        ((CDriverMap*)drivers)->Add(log, driver, record->index);
-    }
+static unsigned seen;
+static double values[14];
+static const CSoundPlayParameters* current;
+inline CSoundPlayParameters::CSoundPlayParameters(){
+    current=this;
+}
+static void nearValue(unsigned index,double v){
+    double diff=values[index]-v;
+    check(diff<0.00001 && diff> -0.00001);
+}
+inline void CSoundPlayParameters::SetGain(float v){
+    check(current==this && !(seen & (1u<<0)));
+    seen|=1u<<0;
+    values[0]=v;
+}
+inline void CSoundPlayParameters::SetPitch(float v){
+    check(current==this && !(seen & (1u<<1)));
+    seen|=1u<<1;
+    values[1]=v;
+}
+inline void CSoundPlayParameters::SetPitchVar(float v){
+    check(current==this && !(seen & (1u<<2)));
+    seen|=1u<<2;
+    values[2]=v;
+}
+inline void CSoundPlayParameters::SetMinDist(float v){
+    check(current==this && !(seen & (1u<<3)));
+    seen|=1u<<3;
+    values[3]=v;
+}
+inline void CSoundPlayParameters::SetMaxDist(float v){
+    check(current==this && !(seen & (1u<<4)));
+    seen|=1u<<4;
+    values[4]=v;
+}
+inline void CSoundPlayParameters::SetPriority(unsigned v){
+    check(current==this && !(seen & (1u<<5)));
+    seen|=1u<<5;
+    values[5]=v;
+}
+inline void CSoundPlayParameters::SetLoopCount(int v){
+    check(current==this && !(seen & (1u<<6)));
+    seen|=1u<<6;
+    values[6]=v;
+}
+inline void CSoundPlayParameters::SetGainSendFaders(unsigned short v){
+    check(current==this && !(seen & (1u<<7)));
+    seen|=1u<<7;
+    values[7]=v;
+}
+inline void CSoundPlayParameters::SetPitchSendFaders(unsigned short v){
+    check(current==this && !(seen & (1u<<8)));
+    seen|=1u<<8;
+    values[8]=v;
+}
+inline void CSoundPlayParameters::SetGroup(unsigned v){
+    check(current==this && !(seen & (1u<<9)));
+    seen|=1u<<9;
+    values[9]=v;
+}
+inline void CSoundPlayParameters::SetProbability(float v){
+    check(current==this && !(seen & (1u<<10)));
+    seen|=1u<<10;
+    values[10]=v;
+}
+inline void CSoundPlayParameters::SetInterruptable(bool v){
+    check(current==this && !(seen & (1u<<11)));
+    seen|=1u<<11;
+    values[11]=v;
+}
+inline void CSoundPlayParameters::SetStreamed(bool v){
+    check(current==this && !(seen & (1u<<12)));
+    seen|=1u<<12;
+    values[12]=v;
+}
+inline void CSoundPlayParameters::SetPositional(bool v){
+    check(current==this && !(seen & (1u<<13)));
+    seen|=1u<<13;
+    values[13]=v;
+}
+static void retainSetters(){
+    require(&CSoundPlayParameters::SetGain);
+    require(&CSoundPlayParameters::SetPitch);
+    require(&CSoundPlayParameters::SetPitchVar);
+    require(&CSoundPlayParameters::SetMinDist);
+    require(&CSoundPlayParameters::SetMaxDist);
+    require(&CSoundPlayParameters::SetPriority);
+    require(&CSoundPlayParameters::SetLoopCount);
+    require(&CSoundPlayParameters::SetGainSendFaders);
+    require(&CSoundPlayParameters::SetPitchSendFaders);
+    require(&CSoundPlayParameters::SetGroup);
+    require(&CSoundPlayParameters::SetProbability);
+    require(&CSoundPlayParameters::SetInterruptable);
+    require(&CSoundPlayParameters::SetStreamed);
+    require(&CSoundPlayParameters::SetPositional);
 }
 
-const float Scale_01230a5c=0.00999999977648258209228515625f,AngleScale_0129f780=0.0078740157186985015869140625f;
-static float pitchSeen,panSeen,freqSeen,volumeSeen;static unsigned mask;static int creates,adds,errors;static bool found=true;static CString logText;
-CSoundPlayParameters::CSoundPlayParameters(){memset(data,0,sizeof(data));}
-void CSoundPlayParameters::SetLooped(bool v){mask|=1U<<0;data[0]=(unsigned)v;}
-void CSoundPlayParameters::SetCategory(unsigned v){mask|=1U<<1;data[0]=v;}
-void CSoundPlayParameters::SetDelay(unsigned v){mask|=1U<<2;data[0]=v;}
-void CSoundPlayParameters::SetLoopEnd(unsigned v){mask|=1U<<3;data[0]=v;}
-void CSoundPlayParameters::SetLoopStart(unsigned v){mask|=1U<<4;data[0]=v;}
-void CSoundPlayParameters::SetPitch(float v){pitchSeen=v;mask|=1U<<5;}
-void CSoundPlayParameters::SetPan(float v){panSeen=v;mask|=1U<<6;}
-void CSoundPlayParameters::SetPriority(unsigned v){mask|=1U<<7;data[0]=v;}
-void CSoundPlayParameters::SetFrequencyScale(float v){freqSeen=v;mask|=1U<<8;}
-void CSoundPlayParameters::SetVolume(float v){volumeSeen=v;mask|=1U<<9;}
-void CSoundPlayParameters::SetFadeIn(unsigned short v){mask|=1U<<10;data[0]=v;}
-void CSoundPlayParameters::SetGroup(unsigned short v){mask|=1U<<11;data[0]=v;}
-void CSoundPlayParameters::SetStreamed(bool v){mask|=1U<<12;data[0]=(unsigned)v;}
-void CSoundPlayParameters::SetPositional(bool v){mask|=1U<<13;data[0]=(unsigned)v;}
-CString& CLoadLog::AddMessage(){++errors;return logText;}
-CString& __fastcall CString::operator<<(const char* s){assert(s && *s);return *this;}
-CString& __fastcall CString::operator<<(unsigned long n){assert(n==17);return *this;}
-void* CSampleMap::Get(unsigned){return found?this:0;}
-void* CScriptHost::CreateDriver(void* p,const CSoundPlayParameters&){++creates;return p;}
-void CDriverMap::Add(CLoadLog*,void* p,unsigned id){assert(p && id==9);++adds;}
-static bool Near(float a,float b){float d=a-b;return d<0.0001f && d>-0.0001f;}
+const float Scale_01230a5c=0.01f, AngleScale_0129f780=1.0f/127.0f;
+static CBankProcessor* owner;
+static Image<CString> message;
+static int sample,driver;
+static bool found;
+static unsigned stage;
+inline void* CIndexMap_00c3b160::Get(unsigned long n){
+    check((void*)this==&owner->m_samples && n==27 && !stage);
+    stage=1;
+    return found?&sample:0;
+}
+inline CString& CLoadLog::AddMessage(){
+    check(!found && this==owner->m_pLog && stage==1);stage=2;
+    return *message.reset();
+}
+inline CString& __fastcall CString::operator<<(const char* text){
+    check(stage==2 && !strcmp(text,"Could not find resource number "));stage=3;
+    return *this;
+}
+inline CString& __fastcall CString::operator<<(unsigned long v){
+    check(v==27 && stage==3); stage=4; return *this;
+}
+inline CDriver* CScriptHost::CreateDriver(CSample* s,const CSoundPlayParameters& p){
+    check((void*)this==owner->m_pManager && (void*)s==&sample && &p==current && stage==1);
+    stage=5;return (CDriver*)&driver;
+}
+inline void CIndexMap_00c3ab50::Add(CLoadLog* log,void* p,unsigned long id){
+    check((void*)this==&owner->m_drivers && p==&driver && id==29 && log==owner->m_pLog && stage==5);
+    stage=6;
+}
 int main(){
- CBankProcessor self;memset(&self,0,sizeof(self));CScriptHost manager;CLoadLog log;self.manager=&manager;self.log=&log;
- SDriverRecord r;memset(&r,0,sizeof(r));r.sample=17;r.index=9;r.frequencyDivisor=-1;
- self.AddDriver(&r);if(creates!=0){puts("00c2e2b0_TEST FAIL");return 1;}
- found=false;self.AddDriver(&r);if(errors!=1){puts("00c2e2b0_TEST FAIL");return 1;}
- found=true;r.pitch=100;r.pan=200;r.volume=127;r.flags=63;r.priority=1;r.frequencyDivisor=2;
- self.applyFadeIn=self.applyGroup=self.allowStreamed=self.allowPositional=true;self.AddDriver(&r);
- if(!(creates==1 && adds==1 && mask==16383 && Near(pitchSeen,1.0f) && Near(panSeen,2.0f) && Near(freqSeen,0.5f) && Near(volumeSeen,1.0f))){puts("00c2e2b0_TEST FAIL");return 1;}
- puts("00c2e2b0_TEST PASS");return 0;}
+    retainSetters();
+    require(&CIndexMap_00c3b160::Get); require(&CIndexMap_00c3ab50::Add);
+    require(&CLoadLog::AddMessage); require(&CScriptHost::CreateDriver);
+    CString& (__fastcall CString::*text)(const char*)=&CString::operator<<;
+    CString& (__fastcall CString::*number)(unsigned long)=&CString::operator<<;
+    require(text); require(number);
+    Image<CBankProcessor> proc; Image<CLoadLog> log; Image<CScriptHost> host;
+    owner=proc.reset(); owner->m_pLog=log.reset(); owner->m_pManager=host.reset();
+    CSoundPlayParameters force;
+    for(unsigned n=0;n<16384;++n){
+        SDriverRecord r;
+        r.m_number=29; r.m_sample=27;
+        r.flags=(unsigned char)(n&63); r.group=441;
+        r.priority=n&64; r.loopCount=-4;
+        r.pitchSendFaders=0xbaad; r.gainSendFaders=0xc012;
+        r.minDist=1.25f; r.maxDist=19.5f;
+        r.pitch=140; r.gain=62; r.pitchVar=80;
+        r.frequencyDivisor=n&128 ? -1 : 5;
+        owner->m_option74=(n&256)!=0; owner->m_option75=(n&512)!=0;
+        owner->m_option77=(n&1024)!=0; owner->m_option78=(n&2048)!=0;
+        found=(n&4096)!=0;
+        seen=stage=0;
+        owner->AddDriver(&r);
+        if(!found || !(n&4)){
+            check(!seen && stage==(found?1:4));
+            continue;
+        }
+        check(stage==6);
+        unsigned expected=0xa47;
+        if(n&16){expected|=8;nearValue(3,1.25);}
+        if(n&32){expected|=16;nearValue(4,19.5);}
+        if(n&64){expected|=32;check(values[5]==64);}
+        if(owner->m_option74){expected|=128;check(values[7]==0xc012);}
+        if(owner->m_option75){expected|=256;check(values[8]==0xbaad);}
+        if(!(n&128)){expected|=1024;nearValue(10,0.2);}
+        if((n&1025)==1025){expected|=4096;check(values[12]==1);}
+        if((n&2050)==2050){expected|=8192;check(values[13]==1);}
+        check(expected==seen && values[6]==-4 && values[9]==441 && values[11]==((n>>3)&1));
+        nearValue(0,62.0/127);nearValue(1,1.4);nearValue(2,0.8);
+    }
+
+    if(errors){printf("%u errors\n",errors);return 1;}
+    puts("00c2e2b0_TEST PASS");
+    return 0;
+}

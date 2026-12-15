@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c2e2b0   WARN RELOC_NAME: ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bba0 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c2e2b0   WARN RELOC_NAME: ?SetMinDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bb80 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c2e2b0   WARN RELOC_NAME: ?SetStreamed@CSoundPlayParameters@@QAEX_N@Z -> 00c1bc30 labelled 'C3DAnimationSequenceData::SetupIdentityFlag'
+00c2e2b0   WARN RELOC_NAME: ?SetPositional@CSoundPlayParameters@@QAEX_N@Z -> 00c1bc50 labelled 'C3DAnimationSequenceData::SetupIdentityFlag'
+00c2e2b0   RELOCATION_MATCH PASS   AddDriver
+
+WINS: 1
+  00c2e2b0 RELOCATION_MATCH CBankProcessor::?AddDriver@CBankProcessor@@QAEXPBUSDriverRecord@@@Z
