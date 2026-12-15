@@ -1,0 +1,2 @@
+source	address	unit	reason
+plan3_N1_IDC	0x0088E2A0	header port	CGameScriptInterface::IsLevelLoaded keeps local CWorld / CWorldMap models where engine/CWorld.h and engine/CWorldMap.h exist (SHARED_HEADER_AVAILABLE at HEAD); N1_IDC added IsMapLoading to its bodiless CWorldMap model (NF438 form); the port includes the shared headers

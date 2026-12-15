@@ -1,0 +1,6 @@
+address	leaf
+0073af60	?SetupDefaultMode@CTCCreatureModeManager@@AAEXXZ
+0073afc0	?SetupInitialMode@CTCCreatureModeManager@@AAEXXZ
+007786f0	?FrameUpdate@CTCTimeAppearanceFade@@UAEXXZ
+007e0e70	?Reset@CTCAICreatureWillPowerIndicator@@QAEXM@Z
+007f08b0	?OnInitialActivate@CTCKrakenTentacle@@UAEXXZ

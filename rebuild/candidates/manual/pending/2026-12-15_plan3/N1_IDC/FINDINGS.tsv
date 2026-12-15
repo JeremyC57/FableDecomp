@@ -1,0 +1,3 @@
+id	address	finding
+N1_IDC-1	006c20b0	the first gate stopped at regrade: the row object now binds the shared ?SetMapAsLoading@CWorldMap@@ but the test still defined CEditWorldMap::SetMapAsLoading (LINK_FAIL); the test now defines the shared member on a layout model without a local std::vector
+N1_IDC-2	004fcf60,004fcf80,004fcfa0	not in the manifest (gap after AllocateMapUID); labelled IsMapLoadedOnPlayerProximity / SetMapAsLoadedOnPlayerProximity / SetLevelScriptName (LABELS.tsv)

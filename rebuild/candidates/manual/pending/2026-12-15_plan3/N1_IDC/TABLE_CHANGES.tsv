@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?IsMapLoadedOnPlayerProximity@CWorldMap_Retail@@QAE_NJ@Z	004fd000	0088e2a0	respell_batch N1_IDC: every binder of this spelling is respelt (0088e2a0)
+delete	?SetMapAsChanged@CEditWorldMap@@QAEXJ_N@Z	004fcfe0	006c20b0	respell_batch N1_IDC: every binder of this spelling is respelt (006c20b0)
+add	?IsMapLoading@CWorldMap@@QBE_NJ@Z	004fd000	004fd000	respell_batch N1_IDC: the PDB spelling, bound by 004fd000

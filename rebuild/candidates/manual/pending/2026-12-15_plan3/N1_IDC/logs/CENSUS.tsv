@@ -1,0 +1,6 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?IsMapLoadedOnPlayerProximity@CWorldMap_Retail@@QAE_NJ@Z	004fd000	0	-	ok
+?SetMapAsChanged@CEditWorldMap@@QAEXJ_N@Z	004fcfe0	0	-	ok
+?SetMapAsChanged@CEditWorldMap_Methods@@QAEXHD@Z	004fcfe0	0	-	ok
+?IsMapLoadedOnPlayerProximity@S@@QAEDH@Z	004fd000	0	-	ok
+# residual binders: 0

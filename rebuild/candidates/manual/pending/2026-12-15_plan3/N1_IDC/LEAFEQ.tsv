@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+004fcfe0	?SetMapAsChanged@CEditWorldMap_Methods@@QAEXHD@Z	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z
+004fd000	?IsMapLoadedOnPlayerProximity@S@@QAEDH@Z	?IsMapLoading@CWorldMap@@QBE_NJ@Z
+006c20b0	?OnAdd@CObject@CLevelLoader@@QAEXABV2@@Z	?OnAdd@CObject@CLevelLoader@@QAEXABV2@@Z	?SetMapAsChanged@CEditWorldMap@@QAEXJ_N@Z	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z

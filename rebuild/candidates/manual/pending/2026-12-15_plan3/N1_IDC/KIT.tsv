@@ -1,0 +1,4 @@
+# PLAN3 N1 round 3 kit N1_IDC: the world_map run 0x004FCFE0 / 0x004FD000 takes SetMapAsLoading / IsMapLoading (K06 wrong self)
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004fcfe0	K06_identity	self	X_self	self_port_shared_header	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z	004fcfe0,006c20b0	
+004fd000	K06_identity	self	X_self	self_port_shared_header	?IsMapLoading@CWorldMap@@QBE_NJ@Z	004fd000,0088e2a0	
