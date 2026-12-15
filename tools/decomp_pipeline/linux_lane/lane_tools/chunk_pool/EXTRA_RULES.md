@@ -805,3 +805,15 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   A forwarder that FableWin emits as a header inline instead takes its body in the shared header, with any kept retail thunk as its
   pick-any home. Retail keeps such unreferenced bodies (the six `~CLevelScriptBase<T>` thunks), so an image scan for unlisted 5-byte jumps to
   landed targets is part of each forwarder check.
+- **Forwarder placement and the unlisted jmp bodies** (advisor ruling, 2026-12-15, on N1_FWD_SCAN `pending/2026-12-15_plan3/N1_FWD_SCAN`).
+  A binder that calls a forwarder retail inlined is fixed in the shared header (proved by LEAFEQ, the N1_TOOLS1 path) and needs no placement
+  of the forwarder's own body. Check first, per class, whether the destructor is implicit (a bare `jmp` is the implicit shape; a user-written
+  one keeps its vtable store) and probe what the unit compiles; placement matters only if a row's object starts emitting an out-of-line
+  `??1X` copy with no home. Placing a byte-identical forwarder body (e.g. the 35 `jmp 0x0099A300` bodies) at an address needs all three:
+  FableWin's proc order matches the retail run; a unique-bodied proven row on each side; the VC7.1 unit compile emits the copies in that
+  order. That compile is the second witness where Ego_r has no proc; mark such names one-PDB. Otherwise hold: no label, no row.
+  Where the inlined forwarder's body is a landed strong row of the same unit (0x00993B10 `~CDataStream` inside 0x00995DF0), the row that
+  needs the body visible holds the unit and defines it ahead of itself, and the landed row becomes its thin row (the N1_IDD shape), after a
+  census of every landed row of that unit with the body inlined, and with LEAFEQ on both rows, the strong binder still resolving, and 7b 0 gained.
+  The ~1,060 unlisted aligned 5-byte jmp bodies (JMP_BODIES.tsv) are coverage, not PLAN3 naming: booked in ROADMAP, used meanwhile as evidence
+  (a jmp between X's ctor and its `??_G` says `~X` is an inline forwarder); the 3 referenced ones are checked against their binders now.
