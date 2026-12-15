@@ -28,8 +28,18 @@ class's own `??1` and the home calls `??1CEntityScriptBase@@UAE@XZ`: the same sh
 | different retail addresses (a real body difference) | 10 | 0 |
 | same retail address (one address, two names: a respell) | 2 | 3 |
 
-Only 5 of the 669 are respells; they are listed with the address join in the coordinator message. The PDB sets cannot name the retail
+Only 5 of the 669 are respells (table below). The PDB sets cannot name the retail
 addresses directly: Ego_r / FableWin / Ego_d are other builds, whose `obj_functions` addresses are their own images.
 
 **In catalog order the group nearly vanishes.** A catalog-ordered link (the linkorder gate's and N2's order) keeps the home's copy for all
 but 18 stand-in-body symbols (CAUSES_NONHOME_CATALOG.tsv), because the `??_G` homes precede their constructor rows in the catalog.
+
+**The 5 same-address respells** (the two differing callee names bind one retail address):
+
+| symbol | rows | kept-copy callee | home callee | the one address |
+|---|---|---|---|---|
+| `??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@ABV1@@Z` | 0x00800B90 (home) / 0x008008B0 (kept) | kept `?Read2DVector@CDataInputStream@@QAE?AVC2DVector@@XZ` | home `?ReadC2DVector@CMemoryDataInputStream@@QAE?AVC2DVector@@XZ` | 0x00995030 |
+| `??1CSurfaceCompositor@@UAE@XZ` | 0x00B2E6C0 (home) / 0x00B2B180 (kept) | kept `?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A` | home `?g_pRenderStateManager@@3PAVCRenderStateManager@@A` | 0x013CB508 |
+| `??_GCGameMap@@UAEPAXI@Z` | 0x006B81A0 (home) / 0x006B7570 (kept) | kept `??1CBaseClassNonCopyable@@MAE@XZ` | home `??1CBaseClass@N_0099a300@@QAE@XZ` | 0x0099A300 |
+| `??_GCHeightMap@@UAEPAXI@Z` | 0x008F6DE0 (home) / 0x008F6170 (kept) | kept `??1CBaseClassNonCopyable@@MAE@XZ` | home `??1CBaseClass@N_0099a300@@UAE@XZ` | 0x0099A300 |
+| `?GetChecked@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ` | 0x00C09920 (home) / 0x00C08D40 (kept) | kept `?g_pfnAssertHook@@3P6IXPBD@ZA` | home `?g_pfnErrorReport@@3P6IXPBD@ZA` | 0x0143BB2C |

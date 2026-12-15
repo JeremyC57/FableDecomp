@@ -111,13 +111,18 @@ now carry `kept_catalog_order` and `home_kept_catalog_order`. The lists stay gro
 different retail addresses: the `??_G` calls `~CScriptBase` 0x00CBD510 directly, and the implicit `~CLevelScriptBase<T>` are separate jmp
 thunks at 0x00CDD100..0x00CDD150. Of the 669 callee-name lines, only 5 are one address with two names.
 
-**The 5,811 with no landed home (item 3): `NOHOME_LEAF_MATCH.tsv`.** `scan2.py` hashes each copy as bytes plus relocation names, with its
-own name and the `$L` / `?A0x` tokens neutralised, and matches it against every landed row's own leaf. The filters: size 16 or more, and
-the leaf hash shared by at most 3 landed rows.
-- **810 symbols** have a copy equal to a landed leaf under another name: 424 have 1 candidate row, 243 have 2, 143 have 3 (1,530 lines).
-  5,001 have none.
-- A hit is a lead, not proof. Retail folds identical template bodies (e.g. `CDefPointer<T>` copy constructors equal
-  `CIVCountedPointer`'s, 0x0083CE60), so a name needs PDB / caller evidence per address.
+**The 5,811 with no landed home (item 3): `NOHOME_NAMING_ITEMS.tsv`, `lists/NOHOME_LEAF_MATCH_0[12].tsv`.**
+`scan2.py` hashes each copy as bytes plus relocation targets. A relocation name that reloc_bindings binds at exactly one retail address is
+replaced by that address, and the copy's own name and the `$L` / `?A0x` tokens are neutralised. `nohome_match.py` matches the copies
+against every landed row's own leaf, keeping copies of size 16 or more whose leaf hash is shared by at most 3 rows.
+- **914 symbols** have a copy equal to a landed leaf under another name: 477 with 1 candidate row, 284 with 2, 153 with 3. 4,897 have none.
+  Because a callee spelt differently in a name that is in no table still blocks a match, 914 is a lower bound.
+- **reloc_bindings join** of the 477 single-candidate symbols:
+  - **55** bind the candidate row's address. That address has a landed self under another name, so these are naming items: one address,
+    two names.
+  - 9 bind elsewhere.
+  - 413 are bound nowhere: folding leads, closed by list.
+  The 64 bound ones are in `NOHOME_NAMING_ITEMS.tsv`.
 
 **The 1,860 strong-only LNK2005 symbols (item 6): `STRONG_ONLY_CAUSES.tsv`.** Each is split by how many landed rows have the symbol as
 their own leaf, and whether the bytes agree:
@@ -135,6 +140,50 @@ their own leaf, and whether the bytes agree:
 The 382 two-home symbols are the naming yield. Example: `??0C3DAnimationUtil@@QAE@XZ` is the leaf of 0x00C3D970, 0x00C3F660,
 0x00C3F7B0 and 0x00C573E0.
 
+## Follow-on 2 (coordinator items 2, 3, 5, 6; the census objects at 69940c3a88)
+**The 382 two-home symbols (`TWO_HOMES_TRIAGE.tsv`).** Columns: name class, verdict, address ranges, manifest modules, tracker status per
+home, and binders per home.
+
+| name class | object bytes differ (distinct functions) | identical, retail relocation targets agree | identical, retail targets differ (distinct functions under one label) |
+|---|---|---|---|
+| decorated external | 190 | 168 | 7 |
+| C symbol | 9 | 8 | 0 |
+
+- Retail targets come from each home's own object, which gives the relocation offsets, and the Fable.exe bytes at the home address
+  (rel32 resolved, dir32 read).
+- Ranges: 284 are wholly in the engine / game code below 0x00C09000. 62 touch the audio / codec library range (0x00C09xxx to
+  0x00C9Fxxx), like `??0C3DAnimationUtil@@QAE@XZ`.
+- Tracker: 343 symbols have no home at agree_*. 32 have some, and 7 have all homes at agree_*; those 39 are the tracker's blind spot.
+- One symbol is excluded and noted: `?OnCreate@CTCActionUseBuyHouse@@QAEXXZ`, whose homes include N2's S2_SPLIT26S addresses
+  0x004DC83E / 0x0072E7F0 / 0x007B2A90.
+- **The one-name-one-address check does not reach self leaves (item 3).**
+  - Only 2 of the 382 are among the 45 multi-target symbols reloc_bindings allows.
+  - self_symbols.tsv holds **1,032 symbols at 2 or more addresses** (4,093 addresses; 1,015 decorated). That is the baseline for the tools item.
+
+**Device split of the 1,099 identical strong copies (`STRONG_COPY_DEVICES.tsv`):**
+
+| device (most of the symbol's caller rows) | symbols |
+|---|---|
+| out-of-line member definition of a local model (`Class::Member(..) { }` in the caller) | 979 |
+| in-class / free body that is not inline | 22 |
+| explicit `template<>` specialisation | 6 |
+| the caller includes another row's source | 9 |
+| other / name not parsed | 83 |
+
+The 979 are scriptable as a class.
+
+**K04 to K06 evidence sheet (`K04_K06_EVIDENCE.tsv`; the 39 split_pdb_multi addresses at 3d3ab88ad4).** Per address: every bound
+spelling with its binders, its Ego_r / FableWin address and size, Ego_d presence, and the retail length.
+- 35 addresses: the names are **two functions in the PDB build** (distinct addresses, e.g. FableWin `CArray<CMapInfo>::CArray` 28 bytes
+  and `vector<CMapInfo>::vector` 94 bytes for 0x00515AD0).
+- 1 address is folded in the PDB build (0x00BFEA30).
+- 3 have only one name with a PDB address.
+- PDB sizes rarely equal the retail length (exact for 4 addresses, 2 names each for 2). Size alone does not rule; each address needs the
+  caller-type ruling.
+
+**E1 to E3 figures** given to the coordinator (763 / 256 / 537 at planning, 1,482 rtti_identified still open at 3d3ab88ad4) are
+planning-time counts, not respell_batch predictions.
+
 ## Files
 | file | content |
 |---|---|
@@ -147,7 +196,7 @@ The 382 two-home symbols are the naming yield. Example: `??0C3DAnimationUtil@@QA
 | `N2_JOIN.tsv` | the 137-line join |
 | `T3_ADD.tsv` | 9 lines: the 3 Process<list> homes' local list models (header port), the 4 V01 owners' vftable shape debt, and 2 naming items (V01-1 0x00419300, and 0x0087DD70) |
 | `LNK2005_FAMILIES.txt`, `tail_link.out.txt`, `tail_link_log_tail.txt` | LNK2005 families; the subset link's object counts and its last lines |
-| `CAUSES_NONHOME_CATALOG.tsv`, `CAUSES_RANKING_CATALOG.txt`, `ORDER_TEST.txt`, `STANDIN_IDENTITY.md`, `NOHOME_LEAF_MATCH.tsv`, `STRONG_ONLY_CAUSES.tsv` | the follow-on (above) |
-| `scripts/` | fw.py, run.sh / run2.sh, link_all.py, memscan.py, salvage.sh, tail_link.py, lnk_parse.py, catorder.py, scan2.py, order_test.py, regroup.py, pickany.py, annotate.py, causes.py, rank.py, join2.py |
+| `CAUSES_NONHOME_CATALOG.tsv`, `CAUSES_RANKING_CATALOG.txt`, `ORDER_TEST.txt`, `STANDIN_IDENTITY.md`, `NOHOME_NAMING_ITEMS.tsv`, `lists/NOHOME_LEAF_MATCH_0[12].tsv`, `STRONG_ONLY_CAUSES.tsv`, `TWO_HOMES_TRIAGE.tsv`, `STRONG_COPY_DEVICES.tsv`, `K04_K06_EVIDENCE.tsv` | the follow-ons (above) |
+| `scripts/` | fw.py, run.sh / run2.sh, link_all.py, memscan.py, salvage.sh, tail_link.py, lnk_parse.py, catorder.py, scan2.py, nohome_match.py, triage382.py, order_test.py, regroup.py, pickany.py, annotate.py, causes.py, rank.py, join2.py |
 
 The objects (about 340 MB) are not committed; they are under `$S/names3/flink/obj` until the run folder is cleaned.

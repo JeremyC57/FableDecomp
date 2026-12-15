@@ -1,0 +1,1100 @@
+symbol	device (most callers)	n_callers
+??$GetSubDef@VCCombatAbilityBlockCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockCounterAttackDef@@@@@Z	explicit specialization (template<>)	1
+??$GetSubDef@VCCombatAbilityFlourishCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityFlourishCounterAttackDef@@@@@Z	explicit specialization (template<>)	1
+??$GetSubDef@VCCombatAbilityGetHitCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityGetHitCounterAttackDef@@@@@Z	explicit specialization (template<>)	1
+??$GetSubDef@VCDoorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDoorDef@@@@@Z	explicit specialization (template<>)	1
+??$GetSubDef@VCSmokeGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSmokeGeneratorDef@@@@@Z	explicit specialization (template<>)	1
+??$GetSubDef@VCTavernTableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernTableDef@@@@@Z	explicit specialization (template<>)	1
+??$__uninitialized_copy@PAVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@PAV123@@std@@YIPAVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@PAV123@00ABU__false_type@0@@Z	in-class / free body definition (inline missing or static)	2
+??0C3DAnimationManager@@QAE@XZ	out-of-line member definition (local model)	1
+??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z	out-of-line member definition (local model)	1
+??0CArenaRoundDef@@QAE@ABV0@@Z	out-of-line member definition (local model)	2
+??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	out-of-line member definition (local model)	1
+??0CComponent@NUISystem@@QAE@J@Z	out-of-line member definition (local model)	2
+??0CComponentContainer@NUISystem@@QAE@J@Z	out-of-line member definition (local model)	2
+??0CCreatureAction_DragonBurninateInto@@QAE@AAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@MM22@Z	out-of-line member definition (local model)	1
+??0CCreatureAction_GetInBed@@QAE@ABV0@@Z	other	2
+??0CCreatureAction_SendMessage@@QAE@AAVCThingCreatureBase@@ABV?$CDefPointer@$$CBVCMessageEventDef@@@@PAV1@ABVC3DVector@@J@Z	out-of-line member definition (local model)	1
+??0CDebugBreak@@QAE@XZ	out-of-line member definition (local model)	2
+??0CEngineLocalLightElement@@QAE@ABVC3DVector@@MMABVCRGBFloatColour@@K@Z	out-of-line member definition (local model)	1
+??0CEngineParticleSimulationRenderData@@QAE@XZ	out-of-line member definition (local model)	1
+??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	out-of-line member definition (local model)	1
+??0CEnginePrimitive2DText@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@W4EEngineInterpolationSet@@@Z	out-of-line member definition (local model)	2
+??0CEnginePrimitiveParticleDecal@@QAE@JABVC3DVector@@ABVC2DVector@@ABVCRGBColour@@ABVCRightHandedSet@@@Z	out-of-line member definition (local model)	1
+??0CEnginePrimitiveSprite@@QAE@ABVC3DVector@@KKGMMMW4EEnginePrimitiveBlendMode@@EEEEMW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	out-of-line member definition (local model)	1
+??0CEnginePrimitiveTypeInfo@@QAE@XZ	out-of-line member definition (local model)	2
+??0CEnvironmentThemeDaySetDef@@QAE@XZ	out-of-line member definition (local model)	1
+??0CFireheartMinigameDef@@QAE@XZ	out-of-line member definition (local model)	1
+??0CFisticuffsMember@CV_FisticuffsClubScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+??0CFrontEndList@NUISystem@@QAE@J@Z	out-of-line member definition (local model)	2
+??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z	out-of-line member definition (local model)	1
+??0CHeroSoulsRoundDef@@QAE@ABV0@@Z	out-of-line member definition (local model)	2
+??0CHeroSoulsWaveDef@@QAE@ABV0@@Z	out-of-line member definition (local model)	2
+??0CIconText@NUISystem@@QAE@J@Z	out-of-line member definition (local model)	3
+??0CLHFile@@QAE@PAVCLHFileManager@@PBD@Z	out-of-line member definition (local model)	1
+??0CLHFile@@QAE@PAVCLHFileManager@@PBG@Z	out-of-line member definition (local model)	1
+??0CList@NUISystem@@QAE@J@Z	out-of-line member definition (local model)	6
+??0CListArrow@NUISystem@@QAE@J@Z	out-of-line member definition (local model)	2
+??0CMaxValueVisitor@@QAE@XZ	out-of-line member definition (local model)	1
+??0CMenuEntry@NUISystem@@QAE@J@Z	out-of-line member definition (local model)	3
+??0CNavigatorStateMessage@@QAE@E@Z	out-of-line member definition (local model)	1
+??0COpinionDeed@@QAE@W4EOpinionDeedType@@JABVC3DVector@@PBVCThing@@_N3J@Z	out-of-line member definition (local model)	1
+??0CQ_AwakeningTheOracleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	out-of-line member definition (local model)	1
+??0CQ_EndGameBossBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	out-of-line member definition (local model)	1
+??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	out-of-line member definition (local model)	1
+??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	out-of-line member definition (local model)	2
+??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	out-of-line member definition (local model)	1
+??0CSalOutputDs@@QAE@XZ	includes another row source	1
+??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z	out-of-line member definition (local model)	1
+??0CScrollingComponent@NUISystem@@QAE@J@Z	out-of-line member definition (local model)	2
+??0CTCAIScratchpad@@QAE@AAVCThing@@@Z	out-of-line member definition (local model)	1
+??0CTCCameraCollision@@QAE@AAVCThing@@@Z	out-of-line member definition (local model)	1
+??0CTCFamilyMember@@QAE@AAVCThing@@@Z	out-of-line member definition (local model)	1
+??0CTCHeroExperience@@QAE@AAVCThing@@@Z	out-of-line member definition (local model)	1
+??0CTCHeroPodium@@QAE@AAVCThing@@@Z	out-of-line member definition (local model)	1
+??0CThingNoise@@QAE@XZ	includes another row source	1
+??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	out-of-line member definition (local model)	1
+??0CV_AmbushScamScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	out-of-line member definition (local model)	2
+??0CV_AssassinAttacksScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	out-of-line member definition (local model)	2
+??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	out-of-line member definition (local model)	1
+??0CV_SickChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	out-of-line member definition (local model)	1
+??0CV_SingingStonesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	out-of-line member definition (local model)	2
+??0CVtable_012b3858@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CVtable_012b4180@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CVtable_012b4188@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CVtable_012b44b8@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CVtable_012b44c0@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CVtable_012b50e4@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CVtable_012b51d0@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CVtable_012b7bbc@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CVtable_012b7e50@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CVtable_012b7e58@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CVtable_012b7e60@@QAE@PAX@Z	out-of-line member definition (local model)	1
+??0CWitnessesSearchingDeed@@QAE@JW4EOpinionDeedType@@PAVCThingAICreature@@W4EOpinionPostDeedType@@PBVCFaction@@_N@Z	out-of-line member definition (local model)	1
+??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z	out-of-line member definition (local model)	1
+??0MirroredCriminalStatus@CTCHeroStats@@QAE@XZ	out-of-line member definition (local model)	1
+??1C3DMeshFileTrianglesChunk@@UAE@XZ	out-of-line member definition (local model)	1
+??1C3DMeshFileVerticesChunk@@UAE@XZ	out-of-line member definition (local model)	1
+??1CChunkedFileRawDataChunk@@UAE@XZ	out-of-line member definition (local model)	1
+??1CCombatSequenceBase@@UAE@XZ	out-of-line member definition (local model)	2
+??1CDataBank@NGameText@@UAE@XZ	out-of-line member definition (local model)	1
+??1CDraggableInto@NUISystem@@UAE@XZ	out-of-line member definition (local model)	3
+??1CEditBox@NUISystem@@UAE@XZ	out-of-line member definition (local model)	4
+??1CEngineSimulationManager@@UAE@XZ	out-of-line member definition (local model)	1
+??1CEngineSurfaceCompositionManager@@UAE@XZ	out-of-line member definition (local model)	1
+??1CFloatAllpassSection@@UAE@XZ	out-of-line member definition (local model)	1
+??1CGraphicDataBank@@UAE@XZ	out-of-line member definition (local model)	1
+??1CParticleDataBank@NParticleEngine@@UAE@XZ	out-of-line member definition (local model)	1
+??1CSalSw3DVoice@@UAE@XZ	includes another row source	1
+??1CScrollBar@NUISystem@@UAE@XZ	out-of-line member definition (local model)	3
+??1CScrollBarOutside@NUISystem@@UAE@XZ	out-of-line member definition (local model)	2
+??1CScrollingViewport@NUISystem@@UAE@XZ	out-of-line member definition (local model)	3
+??1CThingTrackNode@@UAE@XZ	includes another row source	1
+??1CVtable_012bf0c8@@UAE@XZ	out-of-line member definition (local model)	1
+??1CWaterPatchMesh@@UAE@XZ	includes another row source	1
+??1CWorld@@UAE@XZ	out-of-line member definition (local model)	1
+??1CZoomingComponent@NUISystem@@UAE@XZ	out-of-line member definition (local model)	3
+??3CThing@@KIXPAX@Z	unparsed name	2
+??4CEnginePrimitive2DText@@QAEAAV0@ABV0@@Z	unparsed name	2
+??4CFeatDef@@QAEAAV0@ABV0@@Z	unparsed name	2
+??4CHeroSoulsCreatureDef@@QAEAAV0@ABV0@@Z	unparsed name	1
+??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z	unparsed name	3
+??XCQuadric@QuadricOptimiserInternals@@QAEXN@Z	unparsed name	1
+??YCQuadric@QuadricOptimiserInternals@@QAEXABV01@@Z	unparsed name	4
+?Activate@CTCQuickAccessMenu@@QAEXXZ	out-of-line member definition (local model)	1
+?ActivateThings@CThingManager@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	out-of-line member definition (local model)	1
+?AddChunkType@C3DMeshFileLoader@@AAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@PAVCChunkedFileSuperChunk@@@Z	out-of-line member definition (local model)	2
+?AddHeader@LHHttpHeaders@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	other	2
+?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	out-of-line member definition (local model)	1
+?Alloc@CAC_DummyMoving@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CAC_DummyStatic@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CAC_Owner@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CAS_Ambusher@CV_AmbushScamScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CAS_Buddy@CV_AmbushScamScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CAS_Trickster@CV_AmbushScamScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CAT_Phase1Guard@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CAT_Phase3Archer@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CAT_Sentry@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CAppleGirl@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CArcherMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CArenaCellExitGuard@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CArenaEnemy@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CArenaHeroGate@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CArenaSpawn@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CArtefact@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CAssassin1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CAssassinChest@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CBB_BeardyBaldyMan@CV_BeardyBaldyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CBCGameMaster@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBCMTrader@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBCP_Bandit@CV_BanditCampPathScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CBH_GangLeader@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CBH_Hostage1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CBH_Hostage2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CBRIAR_ROSE_IMPOSTER@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBSGateGuard@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBS_Teacher@CV_BookCollectingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBS_Teacher@CV_HeroDollsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBalvMarker@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBanditAttacker@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CBanditCronies@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CBanditExtra@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBanditFirstWave@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CBanditInRoomSample@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBanditKing@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBanditLeader@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CBanditSacrifice@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CBeggar@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBirdKiller@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CBlockedEntrance@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CBlockingBandit@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CBordelloClient@CV_BordelloScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CBordelloEntrance@CV_BordelloScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CBordelloGuard@CV_BordelloScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CBordelloLady@CV_BordelloScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBowerstoneFan@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CBowerstoneTeleportPointMarker@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CBriarRose@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CBurningPerson@CPersonalScript_alextestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CCOE_AltarEvil@CV_ChapelOfEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCOE_Victim@CV_ChapelOfEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCagedBalverine@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCampHostageDoor@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCampHostageDoor@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCellDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCellDoorHero@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCellWhisper@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CCeremonialEffect@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CCham@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CChasingScreamer@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CChatter1@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CChatter2@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CCheckTheSilverKeyChest@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CChestHidingAssassin@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CChickenMaster@CV_ChickenKickingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CChunkCollectionIndicator@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CClickableDoor@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCombatApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCrate1@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCrate2@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCrateDeathMarker@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDBMinion@CQ_DragonBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDBSummoner@CQ_DragonBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDF_BeEvil@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_CombatMult@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_DoDamage@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_Dragon@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_DressAsBandit@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_EatPies@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_Fireheart@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CDF_GiveGift@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_KeyHoarder@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_MarryLadyGrey@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_SexMad@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_ShineLight@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDF_ThunderHelmet@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDW5_Balv@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDW5_Bandit@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDarkwoodBalverineTrader@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CDemonDoorFace@CV_TrophyDealerScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDisplacedTrader@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDoNotTarget@CQ_PrisonWardenGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDoor@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDoorToMothersTortureChamber@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDragon@CQ_DragonBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDrinkersReactMarker@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDrinkingHobbe@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDummy@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDummy@CQ_CinemaTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CDummy@CTonyTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CDyingVillager@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEM_Rhodri@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEM_Sheriff@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CEM_SuspiciousVillager@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CEmptyGrave@CV_MazeResearchScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndBriarRose@CQ_HeroSoulsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndGameBarrier@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndGameFocalSite@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndGameJackOfBladesBoss@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndGameScarletRobe@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndGameThunder@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndScythe@CQ_HeroSoulsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEndTrader@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CEntranceGuard@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CExitWardensOffice@CQ_PrisonWardenGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CExtraBooty@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFH_BriarRose@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFH_GuildMaster@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFH_MemorialCutsceneMarker@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFH_Prisoner@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CFH_Scythe@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFH_Villager@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFadeinSummoner@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFader@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFarmRearEntrance@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CFinalSummoner@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFireHeart@CQ_SummoningTheShipScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CFireHeartHolder@CQ_SummoningTheShipScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CFishCompCompetitor@CV_FishingCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFisherman@CV_FishermanScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFishermanBulletinBoard@CV_FishermanScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFishermanWasp@CV_FishermanScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFishermansWife@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFleeingWoman@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CFleshEatingBalverine@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CFlick@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CFollower@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CGUARD1@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGUARD2@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGamesmasterOracleMarker@COracleMinigameTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CGate1GuardInner@CQ_BanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGatewayUndead@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CGhostDude@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CGhostGrannyNecklace@CV_GhostGrannyNecklaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CGhostGrannySon@CV_GhostGrannyNecklaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CGift@CMarkTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGoalChest@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGranny@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGratefulVillagerSpawn@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGraveyardDemon@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGuardMotherEscape@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CGuardNearGraveyardPath@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGuardNotThisWay@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGuardToHelpDefend@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CGuildMasterGameFlow@CV_GuildMasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGuildSealTrigger@CGuildSealTriggerTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CGuildSealWarning@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CHERO_GUILD_TELEPORT_MARKER@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CHHUndead@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CHH_CellarDoor@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHKC_Maze@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CHKC_ScreamerPoint@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CHKC_VillagerScreamer@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CHOHGuard@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CHSA_ScreamingVillager@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CHSB_MagicBarrier@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHSG_DistanceChecker@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTE_Audience@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTE_Executioner@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTE_FreedomFighter@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTG_AmbushPoint@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTG_AmbushPointCond@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTG_AmbushPointRear@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTG_Boss@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTG_FreedomFighter@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHeroBed@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CHeroThunder@CQ_HeroSoulsThunderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CHistoryBookcase@CV_MazeResearchScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHitSwitch@CHitSwitchTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHobbeBarrel@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHobbeLarder@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHobbeLeader@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHobbeRoaming@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHobbeSpawn@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CHookCoastFan@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CHookCoastTeleporter@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CHornetDrone@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CImprisonedBanditLeader@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CInfectedBalverine@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CIngredientOwner@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CInventoryChest@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CInvisibleBarrier@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CInvisibleCage@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CInvisibleCage@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CIsAGuard@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CJames@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CKG_Chief@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CKG_Chief@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CKG_Gate@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CKG_Sheriff@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CKickedChicken@CV_ChickenKickingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CKillBird@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CKillMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CKrakenMinion@CQ_TentacleKrakenBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CLadyGrey@CV_MayorsInvitationScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CLadyGreysBed@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CLeader@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CLookoutPointBeggar@CV_BeggarAndChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CLostBayCutsceneTrigger@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CLostTraderBanditSpawn@CV_LostTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CLostTraderTrader@CV_LostTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMC_Minion@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMC_MinionGuard@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMC_SpawnPoint@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMK_HS2_SOUL@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMK_HS3_SOUL@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMK_HSE_SOUL@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMK_OFI_GWLL_WHIS2@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CM_AC_DummyMoving@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_AC_DummyStatic@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_ActivateLighthouse@CQ_SummoningTheShipScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_AssassinTrigger@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_BanditLeader@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CM_BodyGuardRespawn@CV_BodyGuardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CM_Experience@CQ_TentacleKrakenBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CM_Guard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CM_HeroDownstairs@CV_BordelloScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_HiddenBooty@CV_HiddenBootyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_Minion@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CM_NotThisWay@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CM_QuestControl@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CM_TauntingBandit@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_TollBandit@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_UndeadHere@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_UndeadSpawn@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CM_WhisperFarmRaidIntro@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMadame@CV_BordelloScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMagicBarrier@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMagicBarrier@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMagicman@CV_BordelloScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CManInLove@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMansLover@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMapKeeper@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMazeAtTavern@CQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMazeAtTavern@CQS_GuardianSisterInfoScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMazeJournal@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMeanBandit@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMeetSisterMessenger@CQS_MeetSisterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMeetSisterSister@CQS_MeetSisterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMeleeApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMeleeThunder@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMinionAttackingGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMinionEscort@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CMinionEscortEnd@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMinionSpawner@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMinionTrollSummoner@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMinionWarningGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CMotherTorture@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CMurderTwistBrother@CV_MurderTwistScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMurderTwistBrotherFriend@CV_MurderTwistScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMurderTwistBrotherOlder@CV_MurderTwistScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMurderTwistBrotherOlderFriend@CV_MurderTwistScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMurderTwistBrotherYounger@CV_MurderTwistScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMurderTwistBuriedGem@CV_MurderTwistScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMurderTwistLeader@CV_MurderTwistScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CMuteGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_AffairMan@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_BarrelThug@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_BookTrader@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_LiveFather@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_TeddyGirl@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_Victim@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNOVI_Villager@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNPCComment@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CNeedle@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CNostro@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CNotForODG@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CNotForODG@CQ_HeroSoulsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CNymph@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@COVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@COpinionMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@COracleGamesmaster@COracleMinigameTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@COracleSpectator@COracleMinigameTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@COracleTablet@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@COrchardFarmWhisper@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPAAWB_Guard@CV_PicnicAreaAfterWaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPAAWB_Villager@CV_PicnicAreaAfterWaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPW_NecklaceDiggingSpot@CV_ParanoidWhispersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CPreMeleeDummy@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CPretendGuard@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPrisonEscapeGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPrisonGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CPrisonKeyDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPrisonRaceGuard@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPrisonRaceWinningPostGuard@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPrisonRacer@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPrisonWarden@CQ_PrisonWardenGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPrisoner@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CPrisonerAccomplice@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CProphetCage@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CProximityPodium@CProximityPodiumTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPuzzleBlockMoon@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CPuzzleBlockSun@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CQ_HobbeToothHobbe@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CQueenHornet@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CRTFE_RockTroll@CV_RockTrollFirstEncounterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CRaceMarker@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CRandomAttacker@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CRansomHelper@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CRansomRevenge@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CRansommer@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ	out-of-line member definition (local model)	1
+?Alloc@CReluctantTrader@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CRingFighter@CV_FisticuffsClubScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CRockTroll@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CRockTrollTrigger@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CRoth@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSP_AmbushGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CSP_DeskGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CSP_InvestigatingGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CSP_NymphTrigger@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CSP_SecretPassageGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSUMMONED_CREATURE@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CSafeTrader@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CScytheBeforeGettingTablets@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CScytheMarker@CQS_ScytheInfoScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CScytheNearOracle@CQS_ScytheInfoScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CSecretBook@CQ_PrisonWardenGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CSecretPassageFirstGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSecretPassageGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSecretPassageGraveyardKeeper@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSecretPassageKeeperFriend@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSecretPassageMan@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSecretPassageSarcophagos@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSecretPassageWoman@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSecretWhisperingFriend@CV_ParanoidWhispersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CShadow@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CShopKeeper@CMarkTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSickChild@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSickChildFishingSpot@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSickChildsMother@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSickChildsSister@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSingingStone@CV_SingingStonesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CSkillApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CSkillTarget@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CSoulInfoAcolyte@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CSpawnNewHobbe@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CSpeakingMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSpectator@CV_ChickenKickingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSpectator@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CStartGravekeeperCutsceneMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CStatueMasterCellarDoors@CV_StatueMasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CStatueMasterChest@CV_StatueMasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CStatueMasterStatue@CV_StatueMasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CStealthGuard@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CStopDrawing@CPersonalScript_alextestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSummoner1@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSummoner2@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSummonerAttacker@CQ_SummoningTheShipScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSummonerMinion@CQ_SummoningTheShipScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CSwordChest@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CSwordCrowd@CV_SwordInTheStoneScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CSwordOfStrength@CV_SwordInTheStoneScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTB_BardSpawnPoint@CV_TalentlessBardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTC_BanditFighter@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTC_BanditGuard@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTC_BanditHostageKeeper@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTC_GuardSpawnPoint@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTC_Villager@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTE_BanditLeader@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTH_Maze@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTH_Thunder@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTH_Trigger_Bowerstone@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTH_Trigger_Guild_Maze@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTH_Trigger_Guild_Rose@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTH_Trigger_Oakvale_Gossip@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTH_Whisper@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CTOL_AltarGood@CV_TempleOfLightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTalkingTrader1@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTauntingBandit@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTeleportPoint@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTest@CQ_RansomVictimChiefsHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTestGateSwitch@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTestMan@CMarkTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTestPerson@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTestPos@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CTheRealGuildmaster@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CThunder@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CTollBandit@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTortureDoorCourtyard@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTortureDoorCourtyard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTortureDoorPassage@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTourGuideFollower@CV_TourGuideScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTourGuideGuide@CV_TourGuideScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CTraderComment@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CTraderToEscort@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTrappedMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTriggerCrate@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTrophiesBriarTrophy@CV_IntroductionToTrophiesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CTrophiesIntroTable@CV_IntroductionToTrophiesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTrophiesIntroWatcher@CV_IntroductionToTrophiesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CTyler@CV_FisticuffsClubScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CUIMiscThingsDef@NUISystem@@SIPAVCDefClassBase@@XZ	out-of-line member definition (local model)	2
+?Alloc@CUndeadDude@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CUndeadLieutenant@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CUndeadRisingBoss@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CUndeadRisingCentre@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CUndeadSoldier@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CUndeadSpawnCutscene@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CVO_OracleMarker@CV_OracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CVO_Woman@CV_OracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CVictim@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CVictimsBrother@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CVictimsBrotherHelper@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CVictimsFather@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CVictimsFatherGuard@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CVillager@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWBWW_SoldierBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CWBWW_WhiteBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	4
+?Alloc@CWB_ScaredVillager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CWB_WhiteBalverine@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CWaitingGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWalker@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWaspAttacker@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWaspChaseWoman@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWaspChaser@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWaspHelper@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CWaspVictim@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWaypointSpeedCheck@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWhisperAlly@CQ_ArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CWhispie@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWillApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWillDummy@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	3
+?Alloc@CWiseVillager@CV_MayorsInvitationScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@CWitch@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@CWomanToAttract@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	1
+?Alloc@Chenchmen@Cguy_scriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?Alloc@Cwelcome_guy@Cbandit_level_cutsceneScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	out-of-line member definition (local model)	2
+?ApplyImpulse@Mass@@QAEXVC2DVector@@0@Z	out-of-line member definition (local model)	1
+?BackplaneFriction@Mass@@QAEXMM@Z	out-of-line member definition (local model)	1
+?BeginLoadingGroup@CDataBank@NGameText@@QBEXK@Z	out-of-line member definition (local model)	1
+?BuildBoxPositionMatrix@CEngineWeatherRenderer@@AAEXXZ	out-of-line member definition (local model)	1
+?BuildHWStipplePatterns@CEngineResourceManager@@AAEXABV?$CArray@E@@@Z	out-of-line member definition (local model)	1
+?CTCBase_FindInterfaceType_0x10d@CTC10d@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0x12@CTC12@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0x13@CTC13@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0x14@CTC14@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0x6f@CTC6f@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0xd0@CTCd0@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0xe8@CTCInterfaceE8@@QAE_NPAH@Z	out-of-line member definition (local model)	1
+?CTCBase_FindInterfaceType_0xf6@CTCf6@@QAE_NPAH@Z	other	13
+?CTCBase_FindInterfaceType_0xfc@CTCfc@@QAE_NPAH@Z	other	13
+?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	other	13
+?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	other	13
+?CTC_FindInterface_4@CTCInterface4@@QAE_NPAH@Z	out-of-line member definition (local model)	1
+?CalcConeGain@CCoda3DSource@@ABEMXZ	out-of-line member definition (local model)	1
+?CalcDirectionAndDistance@CCoda3DSource@@AAEMAAVCCodaVector@@ABV2@@Z	out-of-line member definition (local model)	1
+?CalcDistanceGain@CCoda3DSource@@ABEMXZ	out-of-line member definition (local model)	1
+?CalcDoppler@CCoda3DSource@@ABEMXZ	out-of-line member definition (local model)	1
+?CalcEnvFxGain@CCoda3DSource@@ABEMM@Z	out-of-line member definition (local model)	1
+?CalcForegroundFadeFactors@CEngineLandscapeRenderer@@QAEXXZ	out-of-line member definition (local model)	1
+?CalcMemoryNeededBitCompressed@CRangeCompressor@@AAEJABV?$CArray@K@@@Z	out-of-line member definition (local model)	1
+?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z	out-of-line member definition (local model)	1
+?CalculateFogTransformMatrix@CEngineLightingManager@@AAE?AVC4DVector@@MM@Z	out-of-line member definition (local model)	1
+?CalculateMapFlags@C3DMeshFileEngineMaterialChunk@@AAEXXZ	out-of-line member definition (local model)	1
+?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ	out-of-line member definition (local model)	1
+?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z	out-of-line member definition (local model)	1
+?CheckConnect@CBasePin@@UAEJPAUIPin@@@Z	out-of-line member definition (local model)	1
+?CheckInputLocale@@YIXXZ	in-class / free body definition (inline missing or static)	1
+?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z	out-of-line member definition (local model)	3
+?CleanupAllActions@CTCScriptedControl@@QAEXXZ	out-of-line member definition (local model)	1
+?Clear@CCRCSymbolMap@@QAEXXZ	out-of-line member definition (local model)	1
+?Clear@CQuadric@QuadricOptimiserInternals@@QAEXXZ	out-of-line member definition (local model)	2
+?ClearString@CFrontendGameComponent@@AAEXXZ	out-of-line member definition (local model)	1
+?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z	out-of-line member definition (local model)	2
+?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	out-of-line member definition (local model)	2
+?ClipTo@C2DBoxF@@QAEXABV1@@Z	out-of-line member definition (local model)	1
+?Clone@CCreatureAction_GetInBed@@UBEPAVCCreatureActionBase@@XZ	other	2
+?Close@CGraphicDataBank@@UAEXXZ	out-of-line member definition (local model)	1
+?CloseGraphics@CGraphicDataBank@@AAEXXZ	out-of-line member definition (local model)	1
+?ConstructExpressionCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@@Z	out-of-line member definition (local model)	2
+?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	out-of-line member definition (local model)	1
+?ConstructQuestList@CTCInventoryQuests@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@NUISystem@@W4QuestScreenType@@1@Z	out-of-line member definition (local model)	1
+?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	out-of-line member definition (local model)	2
+?ConvertFloatToVideoOptionQuality@CUserProfileManager@@AAE?AW4EEngineVideoOptionQuality@@M@Z	out-of-line member definition (local model)	1
+?Copy@CAbilityTrackLevelDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CAppearanceModifierScalingDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CBalverineBattleDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CCutsceneDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CDoorDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CHasNameDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CLightningDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@COverheadDisplayDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CPhysicsDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CPlayerGuiDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CShipDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CSimBuildingDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CSpotLightDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CStockItemDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CTavernGameCoinBaseDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CTeleporterDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CUIDef@NUISystem@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CUIMiscThingsDef@NUISystem@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?Copy@CWallMountEffectsDef@@UAEXPBVCDefClassBase@@@Z	out-of-line member definition (local model)	1
+?CopyHeroToHero@CThingManager@@AAEXAAVCThing@@0AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	out-of-line member definition (local model)	1
+?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	includes another row source	1
+?Create@CFloatDiffuser@@QAEXIAAPAXPAH@Z	out-of-line member definition (local model)	1
+?CreateRelevantPersonAndUpdateStats@@YIPAVCThingAICreature@@MMJJAAJ0ABVC3DVector@@ABVCThingAICreatureInit@@PAVCTCVillage@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@4_N@Z	in-class / free body definition (inline missing or static)	1
+?CutsceneMacro_ReadLightScene@@YIXAAVCCharString@@0PAE11@Z	in-class / free body definition (inline missing or static)	1
+?DecalCollides@CPSCDecalRenderer@NParticleEngine@@IAE_NAAVCParticleSystem@2@ABU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@MAAU45@AAM@Z	out-of-line member definition (local model)	1
+?DrawButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJ_NW4EEngine2DLayer@@@Z	out-of-line member definition (local model)	2
+?DrawLight@CTCLight@@IAEXJABVC3DVector@@AAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@4@@Z	out-of-line member definition (local model)	1
+?EndScreenFadeOut@CDisplayEngine@@QAEXXZ	out-of-line member definition (local model)	1
+?EvaluateError@CQuadric@QuadricOptimiserInternals@@QBENABVC3DVector@@@Z	out-of-line member definition (local model)	2
+?FadeRainToTarget@CEngineWeatherRenderer@@AAEXM@Z	out-of-line member definition (local model)	1
+?FadeSnowToTarget@CEngineWeatherRenderer@@AAEXM@Z	out-of-line member definition (local model)	1
+?FinalCleanup@CTCTurncoatSpell@@AAEXXZ	out-of-line member definition (local model)	1
+?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	out-of-line member definition (local model)	4
+?FindChildIndex@CBoneInfo@C3DAnimationBuilder@@QBEJABVCCharString@@@Z	out-of-line member definition (local model)	1
+?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z	out-of-line member definition (local model)	1
+?FindYellForHelpEvent@CAIStateGroup_MinionGuardHeardYellForHelp@@QAEPAVCMessageEvent@@XZ	out-of-line member definition (local model)	1
+?FinishCompressStream@CCompressorZlib@@QAEXXZ	out-of-line member definition (local model)	1
+?FinishDecompressStream@CCompressorZlib@@QAEXXZ	out-of-line member definition (local model)	1
+?Flush@CBufferedFileDataOutputStream@@QAEXXZ	out-of-line member definition (local model)	1
+?ForceRegionTo@CNavNavigableLeafNode@@IAEXPBVCNavRegion@@@Z	out-of-line member definition (local model)	1
+?ForceToVel@Mass@@QAE?AVC2DVector@@V2@0@Z	out-of-line member definition (local model)	1
+?FreeServingPoint@CAIStateGroup_TavernServer@@QAEXXZ	out-of-line member definition (local model)	1
+?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	out-of-line member definition (local model)	2
+?GFGetAngleYZTo@@YIMABVC3DVector@@0@Z	in-class / free body definition (inline missing or static)	2
+?GFGetHermiteSplinePosition@@YIXAAVC3DVector@@ABV1@111M@Z	in-class / free body definition (inline missing or static)	1
+?GFProcessBreath@@YIXAAVCASuspendableProcess@@AAN@Z	in-class / free body definition (inline missing or static)	1
+?GFToScreenScaled@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z	in-class / free body definition (inline missing or static)	1
+?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	out-of-line member definition (local model)	2
+?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z	out-of-line member definition (local model)	3
+?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z	out-of-line member definition (local model)	1
+?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	out-of-line member definition (local model)	1
+?GetAnimFilter@CModeDragonBase@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	out-of-line member definition (local model)	1
+?GetAnimationFromCreature@NCreatureMode@@YIPBVCAnimationEntry@@ABVCCharString@@ABVCThingCreatureBase@@@Z	out-of-line member definition (local model)	1
+?GetAttackerProngVector@CCombatRing@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z	out-of-line member definition (local model)	2
+?GetAutoSaveCheckPointFileName@CUserProfileManager@@QBE?AVCWideString@@XZ	out-of-line member definition (local model)	1
+?GetAutoSaveQuestStartFileName@CUserProfileManager@@QBE?AVCWideString@@XZ	out-of-line member definition (local model)	1
+?GetAutoSaveRegionLeavingFileName@CUserProfileManager@@QBE?AVCWideString@@XZ	out-of-line member definition (local model)	1
+?GetBlockAlign@CAudioFormat@@QAEKXZ	out-of-line member definition (local model)	5
+?GetCamPosOffsetXY@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@M@Z	out-of-line member definition (local model)	1
+?GetCamera@CTCTavernGameCoinGolf@@QAEXAAVC3DVector@@0@Z	out-of-line member definition (local model)	1
+?GetCameraSetupPositions@CActionTalkBase@NTCScriptedControl@@ABEXABVCCameraTag@CSubtitledMessage@@AAPBVCThing@@AAVC3DVector@@12@Z	out-of-line member definition (local model)	1
+?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z	out-of-line member definition (local model)	2
+?GetChildInverseTransform@CEngineInternalAttachedPrimitive@@QAE_NXZ	out-of-line member definition (local model)	1
+?GetCombatAbilityData@CTCCombat@@AAE_NAAU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@W4ECombatAbilityInterfaceType@@@Z	out-of-line member definition (local model)	1
+?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	out-of-line member definition (local model)	10
+?GetCurrentGraphic@CThingMarker@@IBE?AVCEngineGraphic@@XZ	out-of-line member definition (local model)	1
+?GetCurrentInstance@CInstanceManager@@QAEPAVCInstance@@XZ	out-of-line member definition (local model)	1
+?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z	includes another row source	1
+?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	out-of-line member definition (local model)	2
+?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z	out-of-line member definition (local model)	2
+?GetDuration@CPosPassThru@@UAGJPA_J@Z	out-of-line member definition (local model)	3
+?GetElementByIndex@CDrawQuestInfo@NPlayerGui@@QBEPAVCQuestInfoElement@12@J@Z	out-of-line member definition (local model)	1
+?GetEventDispatchTableEntry@CWorld@@IBEPBVCGameEventDispatch@@J@Z	out-of-line member definition (local model)	4
+?GetExperienceOrbsToCreateForTotalExperience@CTCDExperienceOrb@@ABEXJAAV?$vector@JV?$allocator@J@std@@@std@@@Z	out-of-line member definition (local model)	1
+?GetExperienceStatColour@CTCInventoryExperience@@QAE?AVCRGBFloatColour@@W4EHeroTrainableStatType@@@Z	out-of-line member definition (local model)	2
+?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z	out-of-line member definition (local model)	1
+?GetFOVToBeInToBeTargetable@CTCTargetingPlayer@@IBEMXZ	out-of-line member definition (local model)	1
+?GetFontNameAndScale@CIMEFont@NUISystem@@ABEXAAVCCharString@@AAM@Z	out-of-line member definition (local model)	1
+?GetFrame@CWorld@@SIJXZ	out-of-line member definition (local model)	1
+?GetFreeSaleItemPlaces@CTCShop@@QAE?AV?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@_N@Z	out-of-line member definition (local model)	2
+?GetFreeSlot@CTCObjectAugmentations@@QBEJXZ	out-of-line member definition (local model)	1
+?GetFrequencyTableEntry@@YAKMM@Z	in-class / free body definition (inline missing or static)	1
+?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z	out-of-line member definition (local model)	1
+?GetMaxEffectsDetail@CUserProfileManager@@QBEMXZ	out-of-line member definition (local model)	3
+?GetMaxMeshDetail@CUserProfileManager@@QBEMXZ	out-of-line member definition (local model)	3
+?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ	out-of-line member definition (local model)	3
+?GetMaxTextureDetail@CUserProfileManager@@QBEMXZ	out-of-line member definition (local model)	3
+?GetMaxVisibleProfileNumber@CFrontendGameComponent@@ABEJXZ	out-of-line member definition (local model)	1
+?GetMaxVisibleSaveNumber@CFrontendGameComponent@@ABEJXZ	out-of-line member definition (local model)	1
+?GetMaxVisibleWorldNumber@CFrontendGameComponent@@ABEJXZ	out-of-line member definition (local model)	1
+?GetMenuBranchFromDefIndexPC@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	out-of-line member definition (local model)	1
+?GetNearestNode@CVillageTaskPatrol@@QBEPBVCThingTrackNode@@ABVC3DVector@@@Z	out-of-line member definition (local model)	1
+?GetNextNeighbour@CNavigatorManager@@QAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@PA_N@Z	out-of-line member definition (local model)	1
+?GetNumberOfAttackersOverMaximum@CTCStealth@@ABEJPAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	out-of-line member definition (local model)	1
+?GetOriginalExperience@CTCInventoryExperience@@QAEJJ@Z	out-of-line member definition (local model)	2
+?GetOutput@CFader@@QBEMXZ	out-of-line member definition (local model)	1
+?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	out-of-line member definition (local model)	1
+?GetPDefFromInstantiationName@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@ABVCCharString@@@Z	out-of-line member definition (local model)	1
+?GetPackPosition@CTCTavernGameCardBase@@QAE?AVC3DVector@@XZ	out-of-line member definition (local model)	3
+?GetParentScript@CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ	out-of-line member definition (local model)	1
+?GetParentScript@CScytheBeforeGettingTablets@CQ_AwakeningTheOracleScript@NScript@@UBEPAVCScriptBase@@XZ	out-of-line member definition (local model)	1
+?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ	out-of-line member definition (local model)	1
+?GetParentScript@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ	out-of-line member definition (local model)	1
+?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	out-of-line member definition (local model)	11
+?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	out-of-line member definition (local model)	20
+?GetPointOnCurve@CBezierCurve@@QBE?AVC3DVector@@M@Z	out-of-line member definition (local model)	1
+?GetPreroll@CPosPassThru@@UAGJPA_J@Z	out-of-line member definition (local model)	3
+?GetPriceForNextDressLevel@CTCBuyableHouse@@QBEJXZ	out-of-line member definition (local model)	1
+?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z	out-of-line member definition (local model)	1
+?GetProngSeparationHalfAngle@CCombatRing@CDefendingCombatantInfo@@QBEMXZ	out-of-line member definition (local model)	1
+?GetProperty@CThingCreatureBase@@QBEKXZ	out-of-line member definition (local model)	1
+?GetRainStrength@CEnvironment@@QBEMXZ	out-of-line member definition (local model)	2
+?GetRelativePosOnMiniMap@CTCInventoryMap@@IBEXAAVCRegion@@ABVC3DVector@@AAVC2DVector@@@Z	out-of-line member definition (local model)	2
+?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ	out-of-line member definition (local model)	1
+?GetRentsDue@CTCBuyableHouse@@QBEJXZ	out-of-line member definition (local model)	1
+?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z	out-of-line member definition (local model)	4
+?GetRotationAngle@CGameCameraBase@@AAEMABVC3DVector@@0@Z	out-of-line member definition (local model)	1
+?GetSaleItemsToPlace@CTCShop@@QBE?AV?$vector@JV?$allocator@J@std@@@std@@XZ	out-of-line member definition (local model)	1
+?GetSamplesPerBlock@CAudioFormat@@QAEKXZ	out-of-line member definition (local model)	5
+?GetSaveDirWithoutTrailingBlackslash@NResourceDirectoryNames@@YI?AVCWideString@@XZ	in-class / free body definition (inline missing or static)	1
+?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ	out-of-line member definition (local model)	1
+?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	out-of-line member definition (local model)	1
+?GetStopPosition@CPosPassThru@@UAGJPA_J@Z	out-of-line member definition (local model)	3
+?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z	out-of-line member definition (local model)	1
+?GetTargetPoint@CTCTargeted@@QBE?AVC3DVector@@JM@Z	out-of-line member definition (local model)	1
+?GetTargetingPositionOnThing@NTargeting@@YI?AVC3DVector@@ABVCWorld@@ABVCThing@@M@Z	out-of-line member definition (local model)	1
+?GetText@CTCBetting@@QAE?AVCWideString@@K@Z	out-of-line member definition (local model)	1
+?GetText@CTCFireheartMinigame@@QAE?AVCWideString@@K@Z	out-of-line member definition (local model)	1
+?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	out-of-line member definition (local model)	1
+?GetText@CTextEntry@NGameText@@QBE?AVCWideString@@XZ	out-of-line member definition (local model)	1
+?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z	out-of-line member definition (local model)	2
+?GetTextWithNarrator@CTCOracleMinigame@@QAE?AVCWideString@@K@Z	out-of-line member definition (local model)	1
+?GetTotalStatLevel@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z	out-of-line member definition (local model)	1
+?GetTotalStatMaxLevel@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z	out-of-line member definition (local model)	1
+?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z	out-of-line member definition (local model)	3
+?GetUsedBones@CParticleProgram@@CIXAAV?$CArray@_N@@ABV?$CArray@VC3DGroup2@@@@@Z	out-of-line member definition (local model)	1
+?GetUserDataDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	in-class / free body definition (inline missing or static)	5
+?GetVel@Mass@@QBE?AVC2DVector@@V2@@Z	out-of-line member definition (local model)	1
+?HasBoundingBoxIntersectedFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0@Z	out-of-line member definition (local model)	2
+?IgnoreEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z	out-of-line member definition (local model)	1
+?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z	in-class / free body definition (inline missing or static)	1
+?Init@CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	out-of-line member definition (local model)	1
+?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ	out-of-line member definition (local model)	1
+?Init@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ	out-of-line member definition (local model)	1
+?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z	out-of-line member definition (local model)	1
+?Insert@PKCTRRedblackMap_00c1b720@@QAEJPBKPBQAX@Z	out-of-line member definition (local model)	1
+?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	out-of-line member definition (local model)	1
+?IsActive@CPooledResource@@QAEJXZ	out-of-line member definition (local model)	1
+?IsCurrentNavigabilityBetter@CSteeringAgent@@QAE_NXZ	out-of-line member definition (local model)	1
+?IsCurrentOrUpcomingState@CTCTavernGame@@QAE_NW4ETavernGameStates@1@@Z	out-of-line member definition (local model)	1
+?IsCutsceneSkipped@@YI_NXZ	in-class / free body definition (inline missing or static)	1
+?IsEveryUniqueIDOpen@CNavSwitchableLeafNode@@ABE_NXZ	out-of-line member definition (local model)	2
+?IsHeroCriminal@CTCVillage@@QAE_NXZ	out-of-line member definition (local model)	1
+?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ	out-of-line member definition (local model)	1
+?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	in-class / free body definition (inline missing or static)	2
+?IsNeighbourOf@CNavNavigableLeafNode@@UBE_NPBVCANavQuadTreeNode@@@Z	out-of-line member definition (local model)	1
+?IsOverriddenByParent@CTCLook@@QBE_NXZ	out-of-line member definition (local model)	1
+?IsPointInsideTriangleInThePlane@NBBBMaths@@YI_NABV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@ABVC2DVector@@@Z	in-class / free body definition (inline missing or static)	2
+?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z	out-of-line member definition (local model)	2
+?IsProperSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z	out-of-line member definition (local model)	1
+?IsStillRunnable@CAIStateGroup_MazeDefensiveMeleeCombat@@IAE_NXZ	out-of-line member definition (local model)	1
+?IsSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z	out-of-line member definition (local model)	1
+?IsTextReadyForClickPast@CSubtitleRenderer@@QBE_NXZ	out-of-line member definition (local model)	1
+?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z	out-of-line member definition (local model)	2
+?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z	in-class / free body definition (inline missing or static)	2
+?IsTurncoatable@CTCTurncoat@@QBE_NXZ	out-of-line member definition (local model)	1
+?IsTurncoated@CTCTurncoat@@QBE_NXZ	out-of-line member definition (local model)	1
+?IsValid@CCombatAbility@@QBE_NABVCCombatAbilityData@@PAK@Z	out-of-line member definition (local model)	1
+?IsWindows9x@@YA_NXZ	in-class / free body definition (inline missing or static)	1
+?KeepHistoryInRange@CEngineSkyRenderer@@ABEXPAVC2DVector@@M@Z	out-of-line member definition (local model)	1
+?KeepHistoryInRange@CEngineWaterSettings@@QBEXPAVC2DVector@@M@Z	out-of-line member definition (local model)	1
+?KillIdleParticles@CTCHeroMorph@@QAEXXZ	out-of-line member definition (local model)	1
+?LocalizedDialogBoxByLanguage@@YIHPAUHINSTANCE__@@PBDPAUHWND__@@P6GH2IIJ@ZG@Z	in-class / free body definition (inline missing or static)	1
+?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z	out-of-line member definition (local model)	1
+?MillibelsToAmplitude_00c42c90@@YAMJ@Z	in-class / free body definition (inline missing or static)	1
+?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z	in-class / free body definition (inline missing or static)	1
+?MixDelayTapRampDown@@YAXPBFPBUSDelayTap@@PAJ@Z	in-class / free body definition (inline missing or static)	1
+?MixDelayTapRampUp@@YAXPBFPBUSDelayTap@@PAJ@Z	in-class / free body definition (inline missing or static)	1
+?Move@CCard@@QAEXABVC3DVector@@_N@Z	out-of-line member definition (local model)	3
+?NotifyEvent@CBaseFilter@@QAEJJJJ@Z	out-of-line member definition (local model)	1
+?OnActivate@CModeDragonBase@NCreatureMode@@UAEXXZ	out-of-line member definition (local model)	1
+?OnCreate@CCombatSequenceBase@@UAEXXZ	out-of-line member definition (local model)	1
+?OnDeactivate@CModeGuildmasterPowerUpShield@NCreatureMode@@UAEXXZ	out-of-line member definition (local model)	1
+?OnDeactivate@CModeGuildmasterPowerUpSpeed@NCreatureMode@@UAEXXZ	out-of-line member definition (local model)	1
+?OnKill@CCategory@@QAEXXZ	out-of-line member definition (local model)	1
+?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	out-of-line member definition (local model)	2
+?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ	out-of-line member definition (local model)	1
+?OnPredicateFail@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ	out-of-line member definition (local model)	1
+?OnReplace@CAIStateGroup_CreatureIdleUnderground@@UAEXXZ	out-of-line member definition (local model)	1
+?OnWriteFinished@CActiveFile@CFileInstaller@@QAEXXZ	out-of-line member definition (local model)	1
+?PackBoneNames@C3DMesh2@@AAE_NABV?$CArray@VCCharString@@@@@Z	out-of-line member definition (local model)	1
+?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	out-of-line member definition (local model)	2
+?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z	out-of-line member definition (local model)	1
+?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	out-of-line member definition (local model)	2
+?ProcessEvent@CWorld@@IAEXPBVCGameEvent@@@Z	out-of-line member definition (local model)	1
+?ProcessFileReadCompletion@CFileInstaller@@IAEXXZ	out-of-line member definition (local model)	1
+?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z	out-of-line member definition (local model)	1
+?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ	out-of-line member definition (local model)	1
+?RedoMatrixConversion@CEngineInternalAttachedPrimitive@@QBEXAAVCMatrix3x4@@@Z	out-of-line member definition (local model)	1
+?Refresh@CEnumPins@@AAGJXZ	out-of-line member definition (local model)	1
+?RefreshPrimitivePos@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCPrimitive@2@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	includes another row source	1
+?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z	out-of-line member definition (local model)	1
+?Release@CSalOutputDs@@UAEXXZ	includes another row source	1
+?ReleaseBlock@CVtable_012bf0c8@@QAEXXZ	out-of-line member definition (local model)	1
+?ReleaseSeaBuffers@CEngineWaterRenderer@@QAEXXZ	out-of-line member definition (local model)	1
+?RemapIndex@COptimisedFace@QuadricOptimiserInternals@@QAEXKK@Z	out-of-line member definition (local model)	1
+?RemoveAllModes@CTCCreatureModeManager@@QAEXXZ	out-of-line member definition (local model)	2
+?RemoveFromMapwho@CTCMapwho@@QAEXXZ	out-of-line member definition (local model)	1
+?RemoveItem@CTCContainer@@QAEXJ@Z	out-of-line member definition (local model)	1
+?RenderMeshPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAVCEngineSubPrimitiveStaticMesh@@W4ERenderPassType@@@Z	out-of-line member definition (local model)	1
+?RenderMeshPrimitiveBlocksDegenerateTriangles@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DTextureStages@@@Z	out-of-line member definition (local model)	2
+?RenderMeshPrimitiveBlocksIndexBuffer@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DTextureStages@@@Z	out-of-line member definition (local model)	3
+?RenderToTexture@CEngineSurfaceCompositionManager@@AAEXAAVCTexture@@ABVC2DExtentsI@@_N2ABVCEngineTextureMorph@@ABV?$CArray@VCGraphicFrame@@@@J@Z	out-of-line member definition (local model)	1
+?ReportAllPendingCrimes@CTCGuard@@QAEXPAVCTCVillage@@@Z	out-of-line member definition (local model)	1
+?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	out-of-line member definition (local model)	1
+?ResolveHost@LSocket@LHNetworkLib@@SI_NAAULAddress@2@AAK@Z	out-of-line member definition (local model)	1
+?ResolveMovementBandType@CThingPlayerCreature@@IAEXXZ	out-of-line member definition (local model)	1
+?RunSimulation@CEnginePrimitiveSimulationInfo@@QAEXXZ	out-of-line member definition (local model)	1
+?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAK@Z	out-of-line member definition (local model)	1
+?SetAirAbsorptionFactor@CEAXBuffer@@QAEJM@Z	out-of-line member definition (local model)	1
+?SetAsActive@CCombatAbility@@QAEXABVCCombatAbilityData@@@Z	out-of-line member definition (local model)	1
+?SetAsWeightedBlendOfThemes@CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEXABV?$CArray@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@@ABV?$CArray@M@@@Z	other	2
+?SetCameraState@CEngineCamera@@QAEXABUCEngineCameraDesc@@_N1@Z	out-of-line member definition (local model)	1
+?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z	out-of-line member definition (local model)	2
+?SetDecayHFLimit@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	2
+?SetDecayHFRatio@CEAXListener@@QAEJKM@Z	out-of-line member definition (local model)	2
+?SetDecayLFRatio@CEAXListener@@QAEJKM@Z	out-of-line member definition (local model)	2
+?SetDecayTime@CEAXListener@@QAEJKM_N0@Z	out-of-line member definition (local model)	1
+?SetDecayTimeScale@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	2
+?SetDirect@CEAXBuffer@@QAEJJ@Z	out-of-line member definition (local model)	1
+?SetDirectHF@CEAXBuffer@@QAEJJ@Z	out-of-line member definition (local model)	1
+?SetDopplerFactor@CEAXBuffer@@QAEJM@Z	out-of-line member definition (local model)	1
+?SetEchoDepth@CEAXListener@@QAEJKM@Z	out-of-line member definition (local model)	2
+?SetEchoTime@CEAXListener@@QAEJKM_N0@Z	out-of-line member definition (local model)	1
+?SetEchoTimeScale@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	2
+?SetEnvironmentDiffusion@CEAXListener@@QAEJKM@Z	out-of-line member definition (local model)	2
+?SetEnvironmentSize@CEAXListener@@QAEJKM@Z	out-of-line member definition (local model)	1
+?SetExclusion@CEAXBuffer@@QAEJJ@Z	out-of-line member definition (local model)	1
+?SetExclusionLFRatio@CEAXBuffer@@QAEJM@Z	out-of-line member definition (local model)	1
+?SetFaction@CTCEnemy@@QAEXABVCCharString@@@Z	out-of-line member definition (local model)	1
+?SetFadeInTime@CFader@@QAEXM@Z	out-of-line member definition (local model)	1
+?SetFadeOutTime@CFader@@QAEXM@Z	out-of-line member definition (local model)	1
+?SetFlags@CEAXBuffer@@QAEJK@Z	out-of-line member definition (local model)	1
+?SetFrequency@CSalSwFilter@@AAEXIM@Z	out-of-line member definition (local model)	2
+?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z	out-of-line member definition (local model)	1
+?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z	out-of-line member definition (local model)	1
+?SetLFReference@CEAXListener@@QAEJKM@Z	out-of-line member definition (local model)	1
+?SetLungedThisFrame@@YAMXZ	other	2
+?SetMaxRate@CFader@@QAEXM@Z	out-of-line member definition (local model)	1
+?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z	out-of-line member definition (local model)	2
+?SetModulationDepth@CEAXListener@@QAEJKM@Z	out-of-line member definition (local model)	1
+?SetModulationTime@CEAXListener@@QAEJKM_N0@Z	out-of-line member definition (local model)	1
+?SetModulationTimeScale@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	2
+?SetObstruction@CEAXBuffer@@QAEJJ@Z	out-of-line member definition (local model)	1
+?SetObstructionLFRatio@CEAXBuffer@@QAEJM@Z	out-of-line member definition (local model)	1
+?SetOcclusion@CEAXBuffer@@QAEJJ@Z	out-of-line member definition (local model)	1
+?SetOcclusionDirectRatio@CEAXBuffer@@QAEJM@Z	out-of-line member definition (local model)	1
+?SetOcclusionLFRatio@CEAXBuffer@@QAEJM@Z	out-of-line member definition (local model)	1
+?SetOcclusionRoomRatio@CEAXBuffer@@QAEJM@Z	out-of-line member definition (local model)	1
+?SetOutsideVolumeHF@CEAXBuffer@@QAEJJ@Z	out-of-line member definition (local model)	1
+?SetReflections@CEAXListener@@QAEJKJ_N0@Z	out-of-line member definition (local model)	1
+?SetReflectionsDelay@CEAXListener@@QAEJKM_N0@Z	out-of-line member definition (local model)	1
+?SetReflectionsDelayScale@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	2
+?SetReflectionsPan@CEAXListener@@QAEJKU_EAXVECTOR@@@Z	out-of-line member definition (local model)	1
+?SetReflectionsScale@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	2
+?SetReverb@CEAXListener@@QAEJKJ_N0@Z	out-of-line member definition (local model)	1
+?SetReverbDelay@CEAXListener@@QAEJKM_N0@Z	out-of-line member definition (local model)	1
+?SetReverbDelayScale@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	2
+?SetReverbFlags@CEAXListener@@QAEJKK@Z	out-of-line member definition (local model)	1
+?SetReverbPan@CEAXListener@@QAEJKU_EAXVECTOR@@@Z	out-of-line member definition (local model)	1
+?SetReverbScale@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	2
+?SetRolloffFactor@CEAXBuffer@@QAEJM@Z	out-of-line member definition (local model)	1
+?SetRoom@CEAXBuffer@@QAEJJ@Z	out-of-line member definition (local model)	1
+?SetRoom@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	1
+?SetRoomHF@CEAXBuffer@@QAEJJ@Z	out-of-line member definition (local model)	1
+?SetRoomHF@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	2
+?SetRoomLF@CEAXListener@@QAEJKJ@Z	out-of-line member definition (local model)	2
+?SetRoomRolloffFactor@CEAXBuffer@@QAEJM@Z	out-of-line member definition (local model)	1
+?SetRoomRolloffFactor@CEAXListener@@QAEJKM@Z	out-of-line member definition (local model)	2
+?SetSeatState@CTCTavernTable@@QAEXJ_N@Z	out-of-line member definition (local model)	1
+?SetSlotAirAbsorptionHF@CEAXListener@@QAEJKM@Z	out-of-line member definition (local model)	2
+?SetSlotHFReference@CEAXListener@@QAEJKM@Z	out-of-line member definition (local model)	2
+?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z	out-of-line member definition (local model)	2
+?SetTargetVertexNormal@CLandscapeBackgroundPatch@@SIXAAVCTVertexLandscapeBackground@@K@Z	out-of-line member definition (local model)	1
+?SetUpCombatAnimationNotes@CCombatActionBase@@IAEXXZ	out-of-line member definition (local model)	1
+?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	out-of-line member definition (local model)	3
+?SetupFacingDirection@CTCAssassinRush@@AAEXAAVC3DVector@@@Z	out-of-line member definition (local model)	1
+?SetupFacingDirection@CTCBattleCharge@@AAEXAAVC3DVector@@@Z	out-of-line member definition (local model)	1
+?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z	out-of-line member definition (local model)	3
+?SetupRenderModeShadersAndConstants@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NW4ERenderPassType@@PBVC3DMeshMaterial@@AAVCEngineSubPrimitiveStaticMesh@@AAVC3DTextureStages@@JPAKPA_N@Z	out-of-line member definition (local model)	1
+?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@JPA_N@Z	out-of-line member definition (local model)	3
+?SpendExperience@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	out-of-line member definition (local model)	1
+?SplitPath@CAFile@@SIXABVCCharString@@PAV2@111@Z	out-of-line member definition (local model)	1
+?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	out-of-line member definition (local model)	1
+?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	out-of-line member definition (local model)	1
+?Unload@CFontDataBankEntry@@UAEXXZ	out-of-line member definition (local model)	1
+?Unload@CStreamingFontDataBankEntry@@UAEXXZ	out-of-line member definition (local model)	1
+?Unload_00a0b6c0@CSoundBankLH@@UAEXXZ	out-of-line member definition (local model)	1
+?Update@CAIStateGroup_RecoverStealableItem@@UAEXXZ	out-of-line member definition (local model)	1
+?Update@CHealthOverTimeHelper@CThingPhysical@@QAEXAAV2@@Z	out-of-line member definition (local model)	1
+?UpdateAvailableMemory@CGraphicDataBank@@AAEXXZ	out-of-line member definition (local model)	1
+?UpdateBoxPositions@CEngineWeatherRenderer@@AAEXXZ	out-of-line member definition (local model)	1
+?UpdateCameraStretchAroundHero@CBase@NCameraModes@@IBEXAAVC3DVector@@0@Z	out-of-line member definition (local model)	1
+?UpdateFixLookDirection@CBase@NCameraModes@@IBEXABVC3DVector@@0AAV3@M@Z	out-of-line member definition (local model)	1
+?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ	out-of-line member definition (local model)	1
+?UpdateLookTimer@CTCLook@@AAEXXZ	out-of-line member definition (local model)	1
+?UpdateMiniGame@CDrawQuestInfo@NPlayerGui@@QAEXABVCRGBColour@@@Z	out-of-line member definition (local model)	1
+?WanderWithinTavern@CAIStateGroup_TavernServer@@QAE?AW4EAIActionReturn@@XZ	out-of-line member definition (local model)	1
+?ZeroAllUnusedThemePaletteEntries@CMap@@IAEXXZ	out-of-line member definition (local model)	1
+@RetrieveString@16	unparsed name	1
+@_best@12	unparsed name	2
+@_encodepart@20	unparsed name	1
+@_ilog@4	unparsed name	1
+@_ve_envelope_search@4	unparsed name	1
+@_vp_noisemask@12	unparsed name	1
+@_vp_psy_init@20	unparsed name	1
+@_vp_tonemask@20	unparsed name	2
+@dipole_hypot@8	unparsed name	1
+@drft_backward@8	unparsed name	9
+@drft_forward@8	unparsed name	10
+@drft_init@8	unparsed name	12
+@floor1_inverse2@16	unparsed name	1
+@icount@4	unparsed name	2
+@md5_append@12	unparsed name	1
+@mdct_backward@12	unparsed name	1
+@mdct_forward@12	unparsed name	1
+@ogg_page_bos@4	unparsed name	1
+@ogg_page_continued@4	unparsed name	1
+@ogg_page_eos@4	unparsed name	1
+@ogg_page_granulepos@4	unparsed name	1
+@ogg_page_pageno@4	unparsed name	1
+@ogg_page_serialno@4	unparsed name	1
+@ogg_page_version@4	unparsed name	1
+@ogg_stream_reset@4	unparsed name	1
+@ov_crosslap@8	unparsed name	1
+@ov_halfrate@8	unparsed name	23
+@ov_info@8	unparsed name	4
+@ov_open_callbacks@16	unparsed name	23
+@ov_pcm_seek@12	unparsed name	4
+@ov_pcm_seek_page@12	unparsed name	4
+@ov_raw_seek@12	unparsed name	4
+@ov_read@28	unparsed name	1
+@ov_read_float@16	unparsed name	1
+@ov_test_callbacks@16	unparsed name	23
+@ov_time_total@8	unparsed name	3
+@res1_forward@28	unparsed name	1
+@res2_class@20	unparsed name	1
+@unitnorm@4	unparsed name	1
+@vorbis_analysis_init@8	unparsed name	2
+@vorbis_analysis_wrote@8	unparsed name	1
+@vorbis_bitrate_addblock@4	unparsed name	2
+@vorbis_bitrate_flushpacket@8	unparsed name	2
+@vorbis_book_codelen@8	unparsed name	2
+@vorbis_book_codeword@8	unparsed name	2
+@vorbis_book_decodevs_add@16	unparsed name	1
+@vorbis_comment_query@12	unparsed name	2
+@vorbis_comment_query_count@8	unparsed name	2
+@vorbis_synthesis_headerin@12	unparsed name	1
+@vorbis_synthesis_init@8	unparsed name	2
+_FtoL	unparsed name	1
+_GetInterface@8	unparsed name	1
+__tr_init	unparsed name	16
+__tr_stored_block	unparsed name	14
+_fill_window	unparsed name	1
+_z_crc32	unparsed name	2
+_z_deflateReset	unparsed name	1

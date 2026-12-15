@@ -1,0 +1,155 @@
+kit	address	status_3d3ab88ad4	retail_length	self_leaf	name	bound_at	Ego_r va(size)	FableWin va(size)	in Ego_d	verdict	size_ruling
+K04	00515ad0	split_pdb_multi	213	??0?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAE@I@Z	??0?$CArray@VCMapInfo@@@@QAE@I@Z	005066e0	-	01ca11a0(28)	n		
+K04	00515ad0	split_pdb_multi	213	??0?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAE@I@Z	??0?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAE@I@Z	self	-	01cabf10(94)	n		
+K04	00515ad0		213		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K04	005295b0	split_pdb_multi	218	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	??4?$CArray@E@@QAEAAV0@ABV0@@Z	0052bca0	-	01d5d5d0(28)	n		
+K04	005295b0	split_pdb_multi	218	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	0052b5e0,self	00531f10(237)	01d5d600(374)	n		
+K04	005295b0	split_pdb_multi	218	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	??4SVector_005295b0@@QAEAAU0@ABU0@@Z	0052b640	-	-	n		
+K04	005295b0		218		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K04	00675230	split_pdb_multi	104	??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@A	??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z	006758b0	-	01fd2440(28)	n		
+K04	00675230	split_pdb_multi	104	??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@A	??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV01@@Z	self	006a7360(211)	01fd2d00(247)	n		
+K04	00675230	split_pdb_multi	104	??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@A	??0CElement12_00675230@@QAE@ABU0@@Z	00675820	-	-	n		
+K04	00675230		104		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K04	006755a0	split_pdb_multi	58	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@X	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ	0086c4d0	006a70c0(68)	01fd0e70(19)	n		
+K04	006755a0	split_pdb_multi	58	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@X	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ	self	-	01fd0e90(72)	n		
+K04	006755a0	split_pdb_multi	58	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@X	??1CRecordVector_0086ee50@@QAE@XZ	0086ee50	-	-	n		
+K04	006755a0	split_pdb_multi	58	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@X	?CLandscapeBackgroundPatch_dtor_006755a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00675770	-	-	n		
+K04	006755a0		58		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K04	006f0810	split_pdb_multi	137	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z	00bd8b30	-	01d14ec0(28)	n		
+K04	006f0810	split_pdb_multi	137	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	??0?$CRetailVector@UC3DVector@NShape@@@@QAE@ABU0@@Z	00762440	-	-	n		
+K04	006f0810	split_pdb_multi	137	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	??0?$CRetailVector@VC3DVector@@@@QAE@ABU0@@Z	009533e0	-	-	n		
+K04	006f0810	split_pdb_multi	137	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	00765b70,self	004c7630(202)	01d17d90(247)	n		
+K04	006f0810	split_pdb_multi	137	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	??0CPointVector@@QAE@ABU0@@Z	00762e10	-	-	n		
+K04	006f0810	split_pdb_multi	137	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	??0CVectorC3DVector@@QAE@ABU0@@Z	00953df0	-	-	n		
+K04	006f0810		137		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K04	0075b8d0	split_pdb_multi	276	??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z	00b21dd0	-	02ebd0e0(28)	n		
+K04	0075b8d0	split_pdb_multi	276	??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z	self	-	-	n		
+K04	0075b8d0	split_pdb_multi	276	??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	00b149d0	006e01e0(332)	02056bd0(391)	n		
+K04	0075b8d0	split_pdb_multi	276	??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z	??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z	00764e90	-	-	n		
+K04	0075b8d0	split_pdb_multi	276	??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z	??4CPointVector@@QAEAAU0@ABU0@@Z	00762e10	-	-	n		
+K04	0075b8d0		276		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K04	00a3cdd0	split_pdb_multi	104	??0?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VC3DAnimationStateAlpha@@@@QAE@ABV0@@Z	00a3d330	-	031fffe0(28)	n		
+K04	00a3cdd0	split_pdb_multi	104	??0?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAE@ABV01@@Z	self	00b97a10(203)	03200980(247)	n		
+K04	00a3cdd0		104		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K04	00a46790	split_pdb_multi	311	??4?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$CArray@VC3DSkeletalBoneMorph@@@@QAEAAV0@ABV0@@Z	00a455a0	-	0321d5b0(28)	n		
+K04	00a46790	split_pdb_multi	311	??4?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	self	00ba1640(364)	0321e5e0(391)	n		
+K04	00a46790	split_pdb_multi	311	??4?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	??4CBoneMorphArray@@QAEAAU0@ABU0@@Z	00a454f0	-	-	n		
+K04	00a46790		311		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K04	00a5e0a0	split_pdb_multi	118	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z	00ab3b40	-	032f1240(28)	n		
+K04	00a5e0a0	split_pdb_multi	118	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z	self	00c17900(?)	032f1270(247)	n		
+K04	00a5e0a0		118		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K04	00a5e2e0	split_pdb_multi	198	??4?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$CArray@U_D3DVERTEXELEMENT9@@@@QAEAAV0@ABV0@@Z	00a5d8b0	-	032eb6c0(28)	n		
+K04	00a5e2e0	split_pdb_multi	198	??4?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEAAV01@ABV01@@Z	self	00bcf380(?)	032ebb20(383)	n		
+K04	00a5e2e0		198		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K04	00ae5d80	split_pdb_multi	118	??0?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VC3DVertexBlend2@@@@QAE@ABV0@@Z	00ae81f0	-	0334f350(28)	n		
+K04	00ae5d80	split_pdb_multi	118	??0?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@ABV01@@Z	00ae82c0,self	00c17900(183)	03352350(247)	n		
+K04	00ae5d80		118		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K05	0043e1c0	split_pdb_multi	53	?ReleaseData@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	00655eea	-	01a96600(19)	n		
+K05	0043e1c0	split_pdb_multi	53	?ReleaseData@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	?ReleaseData@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	self	-	01a96c50(265)	n		
+K05	0043e1c0		53		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K05	005c04bf	split_pdb_multi	44	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	005c2831,self	-	01f92800(19)	n		
+K05	005c04bf	split_pdb_multi	44	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseCur_005c04bf@CCPtr@@QAEXXZ	005c04eb	-	-	n		
+K05	005c04bf	split_pdb_multi	44	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	005c1946	-	01f922d0(265)	n		
+K05	005c04bf		44		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K05	00905fd0	split_pdb_multi	103	?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z	?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z	009068a0,self	-	02b3f900(221)	n		
+K05	00905fd0	split_pdb_multi	103	?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	009061e0	-	01d79c60(221)	n		
+K05	00905fd0	split_pdb_multi	103	?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z	?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z	00906050	-	-	n		
+K05	00905fd0		103		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K05	00af0710	split_pdb_multi	11	?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCGuiVarTransferBase@@@@SIXPAX@Z	00aeef40	004cdd20(34)	01cfc860(53)	n		
+K05	00af0710	split_pdb_multi	11	?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z	00aef1f0,self	-	02f0ef40(57)	n		
+K05	00af0710		11		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K05	00448380	split_pdb_multi	78	??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z	??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950@@@FableHeap_00448950@@QAEAAU01@ABU01@@Z	00448950	-	-	n		
+K05	00448380	split_pdb_multi	78	??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z	??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z	self	-	027dff00(44)	n		
+K05	00448380	split_pdb_multi	78	??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z	??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z	00448e90	-	01aa3910(44)	n		
+K05	00448380		78		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K05	006b6840	split_pdb_multi	106	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@A	006b6e10,self	-	-	n		
+K05	006b6840	split_pdb_multi	106	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry	??0CElement12_006b6840@@QAE@ABU0@@Z	006b6e40	-	-	n		
+K05	006b6840	split_pdb_multi	106	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry	??0CEnvironmentThemePriorityStack@@QAE@ABU0@@Z	006b4900	-	-	n		
+K05	006b6840	split_pdb_multi	106	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry	??0CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@ABV01@@Z	006b7130	-	02457420(28)	n		
+K05	006b6840		106		=> verdict		Ego_r: None	FableWin: None		one or no PDB name has an address	no PDB size equals the retail length
+K05	009f6a70	split_pdb_multi	49	??1?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ	??1?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ	self	-	030d0e40(72)	n		
+K05	009f6a70	split_pdb_multi	49	??1?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ	??1CInputEventPackage@@QAE@XZ	009f5d70	-	030d02c0(19)	n		
+K05	009f6a70		49		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K05	00a49c60	split_pdb_multi	103	??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV01@@Z	00a4af00,self	00c17d60(202)	033f4600(247)	n		
+K05	00a49c60	split_pdb_multi	103	??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV01@@Z	??0CLipSyncFrameData@@QAE@ABV0@@Z	00a4aa10	-	033f3050(28)	n		
+K05	00a49c60		103		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K05	00a55500	split_pdb_multi	151	?reserve@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z	?reserve@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z	self	007095d0(233)	0248ef20(329)	n		
+K05	00a55500	split_pdb_multi	151	?reserve@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z	?reserve@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXI@Z	00a50bf0	007211a0(233)	024003a0(329)	n		
+K05	00a55500		151		=> verdict		Ego_r: distinct vas	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	00bfea30	split_pdb_multi	61	__chkstk	__alloca_probe	00c8dc90	00c96040(43)	035832e0(43)	n		
+K06	00bfea30	split_pdb_multi	61	__chkstk	__chkstk	00ab6060,self	00c96040(?)	-	n		
+K06	00bfea30		61		=> verdict		Ego_r: one va	FableWin: None		folded in the PDB build (one body, several names)	no PDB size equals the retail length
+K06	007c2930	split_pdb_multi	37	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z	00955c90	-	02706a30(95)	n		
+K06	007c2930	split_pdb_multi	37	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	self	-	01da42f0(95)	n		
+K06	007c2930	split_pdb_multi	37	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??0CIntelligentPointerConstThing@@QAE@ABUCIntelligentPointerThing@@@Z	0096fcd0	-	-	n		
+K06	007c2930		37		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	00930d20	split_pdb_multi	37	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	00932b50	-	02b59cf0(95)	n		
+K06	00930d20	split_pdb_multi	37	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	0092fab0	-	-	n		
+K06	00930d20	split_pdb_multi	37	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	self	-	01da42f0(95)	n		
+K06	00930d20	split_pdb_multi	37	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??0CIntelligentPointerThing@@QAE@ABUCBaseIntelligentPointer@@@Z	0093a080	-	-	n		
+K06	00930d20		37		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	??1CBaseClass@NFactory006ac910@@UAE@XZ	006ac910	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	??1CBaseClass@N_0099a300@@QAE@XZ	006b81a0	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	??1CBaseClass@N_0099a300@@UAE@XZ	008f6de0	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	0049dd50,00561980,00719120,self	00b01f50(7)	030447b0(28)	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	??1CBaseClassNonCopyable@@QAE@XZ	00a8e040	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	??1CBaseClassNonCopyable@@UAE@XZ	009e5c90	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ	006e11f0	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	??1CTCParamsPhysicsBase@@UAE@XZ	0083b7f0	-	01d63970(19)	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	?BaseDtor_0099a300@@YIXPAX@Z	004016b0	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	?BaseDtor_588240@@YIXPAX@Z	004120c0	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	?C3DAnimationBuilder_Destruct@@YIXPAX@Z	00ab3550	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z	00a46420	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	?CActionBase_dtor@@YIXPAUCActionBase@@@Z	007185b0	-	-	n		
+K06	0099a300	split_pdb_multi	7	??1CBaseClassNonCopyable@@MAE@XZ	?CActionDoCreatureAction_Destruc		-	-	n		
+K06	0099a300		7		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	size matches exactly one PDB name: ??1CBaseClassNonCopyable@@MAE@XZ
+K06	0046fece	split_pdb_multi	13	??0CIndexBuffer@@QAE@XZ	??0CAppearanceModifierGraphics@@QAE@XZ	0046fe40	-	01937898(20)	n		
+K06	0046fece	split_pdb_multi	13	??0CIndexBuffer@@QAE@XZ	??0CIndexBuffer@@QAE@XZ	self	00bcec00(17)	032f1fb0(51)	n		
+K06	0046fece		13		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	00a0beb0	split_pdb_multi	4	?GetFOV@CCamera@@QBEMXZ	?GetFOV@CCamera@@QBEMXZ	006978d0,self	00b4c9a0(4)	030f5ec0(336)	n		
+K06	00a0beb0	split_pdb_multi	4	?GetFOV@CCamera@@QBEMXZ	?GetHorizontalFOV@CCamera@@QBEMXZ	0087bbf0	00b4c980(4)	030f5b60(336)	n		
+K06	00a0beb0		4		=> verdict		Ego_r: distinct vas	FableWin: distinct vas		two functions in the PDB build	size matches 2 names
+K06	009e6530	split_pdb_multi	108	?FastCompare@CCharString@@QBE_NABV1@@Z	??MCCharString@@QBE_NABV0@@Z	009e5120	-	018f25b0(69)	n		
+K06	009e6530	split_pdb_multi	108	?FastCompare@CCharString@@QBE_NABV1@@Z	??MSymbolString@@QBE_NABU0@@Z	009e6fa0	-	-	n		
+K06	009e6530	split_pdb_multi	108	?FastCompare@CCharString@@QBE_NABV1@@Z	?FastCompare@CCharString@@QBE_NABV1@@Z	00cbb4d0,self	00b37a70(108)	0309c8a0(69)	n		
+K06	009e6530		108		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	size matches exactly one PDB name: ?FastCompare@CCharString@@QBE_NABV1@@Z
+K06	00a62960	split_pdb_multi	25	??1CCriticalSectionLock@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	self	00c01530(24)	033b7210(19)	n		
+K06	00a62960	split_pdb_multi	25	??1CCriticalSectionLock@@QAE@XZ	?Release@CCriticalSectionLock@@QAEXXZ	009c4230	00c014f0(24)	033b7230(41)	n		
+K06	00a62960	split_pdb_multi	25	??1CCriticalSectionLock@@QAE@XZ	?Unlock@CCriticalSectionLock_Retail@@QAEXXZ	009d5b60	-	-	n		
+K06	00a62960		25		=> verdict		Ego_r: distinct vas	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	009d5060	split_pdb_multi	24	?SetString@CDefString@@QAEXABVCCharString@@@Z	??0CDefString@@QAE@ABVCCharString@@@Z	0086bb60	-	019a6c90(28)	n		
+K06	009d5060	split_pdb_multi	24	?SetString@CDefString@@QAEXABVCCharString@@@Z	?SetString@CDefString@@QAEXABVCCharString@@@Z	004670f5,self	00b291e0(24)	02fce3c0(32)	n		
+K06	009d5060		24		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	size matches exactly one PDB name: ?SetString@CDefString@@QAEXABVCCharString@@@Z
+K06	0082cac0	split_pdb_multi	79	??0CEditPrimitiveStats@@QAE@ABV0@@Z	??0CEditPrimitiveStats@@QAE@ABV0@@Z	self	00887f10(97)	028db3e0(211)	n		
+K06	0082cac0	split_pdb_multi	79	??0CEditPrimitiveStats@@QAE@ABV0@@Z	??0CElement60_0082cac0@@QAE@ABU0@@Z	0082cea0	-	-	n		
+K06	0082cac0	split_pdb_multi	79	??0CEditPrimitiveStats@@QAE@ABV0@@Z	??0CMinimapData@@QAE@ABV0@@Z	0082cd80	-	027d8650(165)	n		
+K06	0082cac0		79		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	004fcfe0	split_pdb_multi	21	?SetMapAsChanged@CEditWorldMap_Methods@@QAEXHD@Z	?SetMapAsChanged@CEditWorldMap@@QAEXJ_N@Z	006c20b0	00889280(21)	0296f4a0(267)	n		
+K06	004fcfe0	split_pdb_multi	21	?SetMapAsChanged@CEditWorldMap_Methods@@QAEXHD@Z	?SetMapAsChanged@CEditWorldMap_Methods@@QAEXHD@Z	self	-	-	n		
+K06	004fcfe0	split_pdb_multi	21	?SetMapAsChanged@CEditWorldMap_Methods@@QAEXHD@Z	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z	006c2170	004d05a0(21)	01c95cb0(384)	n		
+K06	004fcfe0		21		=> verdict		Ego_r: distinct vas	FableWin: distinct vas		two functions in the PDB build	size matches 2 names
+K06	004ea2ae	split_pdb_multi	13	??0CIndexBuffer@@QAE@XZ	??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ	004ea21e	-	01c125ff(20)	n		
+K06	004ea2ae	split_pdb_multi	13	??0CIndexBuffer@@QAE@XZ	??0CIndexBuffer@@QAE@XZ	self	00bcec00(17)	032f1fb0(51)	n		
+K06	004ea2ae		13		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	004382c0	split_pdb_multi	30	?PrepareForLoad@CPlayerGui@@QAEXXZ	?ForceClearGui@CPlayerGui@@QAEXXZ	0056ad40	0044b0f0(35)	01a7cac0(140)	n		
+K06	004382c0	split_pdb_multi	30	?PrepareForLoad@CPlayerGui@@QAEXXZ	?PrepareForLoad@CPlayerGui@@QAEXXZ	self	0044b120(138)	01a7cb70(182)	n		
+K06	004382c0		30		=> verdict		Ego_r: distinct vas	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	009fc150	split_pdb_multi	11	?FrameEnd@CResourceList@@QAEXXZ	?FrameEnd@CPreallocTexturePool@@QAEXXZ	00a698b0	00b7ce20(5)	03186620(19)	n		
+K06	009fc150	split_pdb_multi	11	?FrameEnd@CResourceList@@QAEXXZ	?FrameEnd@CResourceList@@QAEXXZ	009ad6e0,self	00b6c000(11)	03177dc0(36)	n		
+K06	009fc150		11		=> verdict		Ego_r: distinct vas	FableWin: distinct vas		two functions in the PDB build	size matches exactly one PDB name: ?FrameEnd@CResourceList@@QAEXXZ
+K06	0076d7b0	split_pdb_multi	87	?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIn	?remove@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	0076cc00	-	-	n		
+K06	0076d7b0	split_pdb_multi	87	?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIn	?remove@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@	0076c850	-	-	n		
+K06	0076d7b0	split_pdb_multi	87	?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIn	?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	self	006a06d6(101)	0216bb64(212)	n		
+K06	0076d7b0		87		=> verdict		Ego_r: None	FableWin: None		one or no PDB name has an address	no PDB size equals the retail length
+K06	00744830	split_pdb_multi	51	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	0090f290	00757330(49)	0258cf80(79)	n		
+K06	00744830	split_pdb_multi	51	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ	00939ed0,self	007572f0(49)	0258cf10(79)	n		
+K06	00744830		51		=> verdict		Ego_r: distinct vas	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	00533cc0	split_pdb_multi	98	?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	self	005aeac0(11)	02299c30(31)	n		
+K06	00533cc0	split_pdb_multi	98	?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0052cab0	005aebd0(50)	0229f530(91)	n		
+K06	00533cc0		98		=> verdict		Ego_r: distinct vas	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	006f15e0	split_pdb_multi	199	??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z	??$iter_swap@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z	006f2b30	-	0243e180(27)	n		
+K06	006f15e0	split_pdb_multi	199	??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z	??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z	self	007180c0(192)	0243fd60(120)	n		
+K06	006f15e0		199		=> verdict		Ego_r: None	FableWin: distinct vas		two functions in the PDB build	no PDB size equals the retail length
+K06	0051b6e0	split_pdb_multi	54	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	self	-	01bc37d2(34)	n		
+K06	0051b6e0	split_pdb_multi	54	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	??0?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCTh	00502e90	-	-	n		
+K06	0051b6e0		54		=> verdict		Ego_r: None	FableWin: None		one or no PDB name has an address	no PDB size equals the retail length
