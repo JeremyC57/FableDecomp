@@ -1,0 +1,73 @@
+# test_tools02.sh, full run (all parts) on a worktree, 2026-12-15; origin/FullDecomp moved during the run (replays use each kit's landing parent)
+PASS G1 n12 at 71d8be0a09^: gates as committed (7 lines), total=34s, 21 step marks
+PASS G1 n07 at ef5053efba^: gates as committed (15 lines), total=58s, 21 step marks
+PASS G1 n03 at f069365685^: gates as committed (14 lines), total=71s, 21 step marks
+PASS G1 n11 at 88ef04724c^: gates as committed (10 lines), total=38s, 21 step marks
+PASS G1 n10 at 19842bb386^: gates as committed (10 lines), total=64s, 21 step marks
+PASS G1 n06 at a8d908992b^: gates as committed (44 lines), total=184s, 21 step marks
+PASS G1 r20 at 2479e4f671^: gates as committed (17 lines), total=281s, 21 step marks
+PASS G1 n10 with stale $L lines: passes, map regenerated (kit 3, regenerated 3)
+PASS G1 n13 stops at 1e: 6 gained warnings (SHARED_HEADER_AVAILABLE CGraphicBankStateBlock (engine/CGraphicBankStateBlock.h))
+PASS G1 new row in HDR_AS_HEAD stops at 0e (HDR_AS_HEAD.txt (a new row has no HEAD header state to keep): 005b9641)
+PASS G1 planted function stops at 7c (OBJEQ_RENAME FAIL (1 map lines, 2 sections, 4 symbols))
+PASS G1 planted LNK2005 stops at 7b (full link.log symbol sets)
+PASS G1 size guard stops at step 10 with the limit at 0 KB (12 words of file list)
+PASS land_followon accepts the stub land_check.sh
+PASS land_followon accepts the copy land_check.sh
+PASS land_followon accepts the legacy land_check.sh
+PASS land_followon stops a new fork: CHAIN_STOP /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb
+PASS ALLOW_KIT_FORK=1 lets the coordinator through
+FAIL 4 kit land_check.sh files not in LEGACY_FORKS.txt
+PASS G2 n06 replay: 36 owners, table deletes and EXPECTED_MOVES equal n06's; build: 36 rows proven, 45 renames, 0 leafeq, 0 self respells, 44 table lines, 30 predicted moves (tracker check: matches (30 moves)), 31 lines left
+PASS G2 kit n06r passes kit/land_check.sh (36 rename equalities, moves 30 expected 30)
+PASS G2 negative: a planted function reverts 0x0069B610 (objeq_rename fails)
+PASS G2 negative: a planted local CThing model reverts 0x0090F9C0 (header policy)
+PASS G2 negative: both rows restored to HEAD
+PASS G2 negative: neither row is in the kit
+PASS G6 t04 swap: both lines respell_swap, PDB order egor:agree,fablewin:agree; the planted pair reads unbound
+PASS G6 n10: identity_ruling, X is also the self of 0x006D7490 (duplicate self)
+PASS G6 PLAN3 I-list at origin/FullDecomp: identity screen: 543 lines; both_referenced 6, identity_ruling 431, respell 100, respell_xhome 6
+PASS naming_status ??_7 by class: moves 210 (all on addresses with a ??_7 spelling: yes); agree_std 5599 -> 5400; single-spelling vftable bases {'': 3511, 'rtti_other': 53, 'rtti': 25, 'standin': 146, 'unverified': 66, 'std': 2, 'descriptive': 64}; 0x012B4E08: agree_std -> agree_unverified (unverified)
+PASS vft_basis unit cases: 11 of 11
+TEST_TOOLS02_FAIL 1
+
+# The one FAIL above: four kit land_check.sh forks committed by other agents during the run were not yet in LEGACY_FORKS.txt.
+# LEGACY_FORKS.txt regenerated at a6a9ebeede, then part lf rerun:
+PASS land_followon accepts the stub land_check.sh
+PASS land_followon accepts the copy land_check.sh
+PASS land_followon accepts the legacy land_check.sh
+PASS land_followon stops a new fork: CHAIN_STOP /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb
+PASS ALLOW_KIT_FORK=1 lets the coordinator through
+PASS every kit land_check.sh in this checkout is a listed legacy fork (91 files)
+TEST_TOOLS02_OK
+
+# After the review of logs/VFT_SHIFT.tsv (a vftable whose class or multiple-inheritance base is a stand-in now reads standin, not agree_unverified), part ns rerun:
+PASS naming_status ??_7 by class: moves 210 (all on addresses with a ??_7 spelling: yes); agree_std 5599 -> 5400; single-spelling vftable bases {'': 3511, 'rtti_other': 53, 'rtti': 25, 'standin': 146, 'unverified': 66, 'std': 2, 'descriptive': 64}; 0x012B4E08: agree_std -> agree_unverified (unverified)
+PASS vft_basis unit cases: 11 of 11
+TEST_TOOLS02_OK
+
+# Step 6b (strong-definition pre-check, coordinator request) added after the full run. G1 positives and negatives rerun with it:
+PASS G1 n12 at 71d8be0a09^: gates as committed (7 lines), total=30s, 22 step marks
+PASS G1 n07 at ef5053efba^: gates as committed (15 lines), total=57s, 22 step marks
+PASS G1 n03 at f069365685^: gates as committed (14 lines), total=63s, 22 step marks
+FAIL G1 n11 (rc 1)
+PASS G1 n10 at 19842bb386^: gates as committed (10 lines), total=69s, 22 step marks
+PASS G1 n06 at a8d908992b^: gates as committed (44 lines), total=201s, 22 step marks
+FAIL G1 r20 (rc 1)
+PASS G1 n10 with stale $L lines: passes, map regenerated (kit 3, regenerated 3)
+TEST_TOOLS02_FAIL 2
+# n11 and r20 stopped at 6b on clashes that are known debt (n11: its Option S parent's own pick-any CANavQuadTreeNode ctor v the strong owner
+# 0x00A76370; r20: PLAN3 section 8's ConvertVector 0x0052E580 / C3DAnimationInterpolator 0x00550A20, both declared definers). 6b now lists those
+# (HEAD debt / judged by the link) and stops only on an undeclared landed owner; rerun:
+PASS G1 n11 at 88ef04724c^: gates as committed (10 lines), total=40s, 22 step marks
+PASS G1 r20 at 2479e4f671^: gates as committed (17 lines), total=291s, 22 step marks
+PASS G1 n10 with stale $L lines: passes, map regenerated (kit 3, regenerated 3)
+PASS G1 6b direct, clean object: strong-definition pre-check: 1 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared de
+PASS G1 6b direct, planted definition: 006a0cc0 (strong) v 0x00557840 (strong): ?ResetButtonCounts@@YAXXZ
+TEST_TOOLS02_OK
+# (the earlier g1neg run with 6b in place: every negative stopped at its own step; 6b only relaxes since)
+PASS G1 n13 stops at 1e: 6 gained warnings (SHARED_HEADER_AVAILABLE CGraphicBankStateBlock (engine/CGraphicBankStateBlock.h))
+PASS G1 new row in HDR_AS_HEAD stops at 0e (HDR_AS_HEAD.txt (a new row has no HEAD header state to keep): 005b9641)
+PASS G1 planted function stops at 7c (OBJEQ_RENAME FAIL (1 map lines, 2 sections, 4 symbols))
+PASS G1 planted LNK2005 stops at 7b (full link.log symbol sets)
+PASS G1 size guard stops at step 10 with the limit at 0 KB (12 words of file list)

@@ -1,0 +1,149 @@
+--- a/tools/decomp_pipeline/naming_status.py	2026-12-15 11:38:32.636292357 +0000
++++ b/tools/decomp_pipeline/naming_status.py	2026-12-15 11:38:32.644319870 +0000
+@@ -298,6 +298,8 @@
+     # are the compiler's placeholder for a dynamic initializer whose PDB name is `dynamic initializer for 'X'`: open.
+     if not sym.startswith("?"):
+         return sym in lib_symbols() or sym.startswith("__imp_") or re.match(r"_(GUID|IID|CLSID|DIID|LIBID)_\w+$", sym) is not None
++    if sym.startswith("??_7"):   # owner 2026-12-15 (PLAN3 decision 4): a vftable is named by its class, so it is std only when the class is
++        return "@std@@" in sym or "@_STL@@" in sym
+     return "@std@@" in sym or "@_STL@@" in sym or sym.startswith("??_")
+ 
+ 
+@@ -377,6 +379,96 @@
+     return aliases
+ 
+ 
++_VFT = re.compile(r"^\?\?_7(.+?)@@6B")
++_VFT_BASE = re.compile(r"^\?\?_7(.+?)@@6B(.+)@$")   # `6BCBase@@@`, or `6BCBase@1@@` with a back-referenced scope
++_AN0 = re.compile(r"\?A0x[0-9a-f]{8}")
++
++
++def vft_scope(sym):
++    """the mangled class scope of a ??_7 vftable name (`??_7CFoo@NScript@@6B@` -> `CFoo@NScript`; a multiple-inheritance table's
++    `6B<base>@@@` tail is not part of the class); None for any other name"""
++    m = _VFT.match(sym)
++    return m.group(1) if m else None
++
++
++_UND = {}
++
++
++def _demangle_class(sym, sc):
++    """the class of a ??_7 name as rtti-vtables.tsv spells it: `CFoo@NScript` -> `NScript::CFoo`; a template class through llvm-undname
++    (`??_7?$CArray@H@@6B@` -> `CArray<int>`), spaces removed; None when it cannot be read"""
++    if not sc.startswith("?$") and "?$" not in sc:
++        return "::".join(reversed([x for x in sc.split("@") if x]))
++    if sym not in _UND:
++        try:
++            o = subprocess.run(["llvm-undname", sym], capture_output=True, text=True).stdout.strip().splitlines()
++            m = re.match(r"^(?:const )?(.*)::`vftable'", o[-1]) if o else None
++            _UND[sym] = m.group(1).replace(" ", "") if m else None
++        except OSError:
++            _UND[sym] = None
++    return _UND[sym]
++
++
++_VFT_CTX = {}
++
++
++def vft_context():
++    """(PDB class scopes, RTTI class by vftable address, descriptive class scopes): the three name sources a ??_7 is classed by"""
++    if _VFT_CTX: return _VFT_CTX["v"]
++    scopes = set()
++    head = re.compile(r"^\?\?(?:_[0-9A-Z]|[0-9A-Z])(.+?)@@|^\?[^?@]+@(.+?)@@")
++    for n in pdb_names():
++        m = head.match(n)
++        if m: scopes.add(m.group(1) or m.group(2))
++    rtti = {}
++    rp = P("rebuild", "manifest", "rtti-vtables.tsv")
++    if os.path.exists(rp):
++        for r in read_tsv(rp)[1:]:
++            if len(r) > 1 and r[1]: rtti.setdefault(r[1].lower().zfill(8), _AN0.sub("?A0x", r[0]))
++    dsc = set()
++    dp = P("rebuild", "oracles", "descriptive_names.tsv")
++    if os.path.exists(dp):
++        for l in open(dp, encoding="utf-8").read().splitlines()[1:]:
++            f = l.split("\t")
++            if len(f) > 1:
++                m = head.match(f[1].strip())
++                if m: dsc.add(m.group(1) or m.group(2))
++    _VFT_CTX["v"] = (scopes, rtti, dsc, {x.replace(" ", "") for x in rtti.values()})
++    return _VFT_CTX["v"]
++
++
++def vft_basis(sym, addr):
++    """how a ??_7 name is classed (owner 2026-12-15, PLAN3 decision 4; GOTCHAS 586): by its CLASS name, not as a compiler name.
++    'std' (a std / STLport class), 'rtti_other' (retail RTTI at this address names another class), 'rtti' (RTTI names this class),
++    'pdb_class' (a PDB name set holds a member of this class scope), 'descriptive' (a registered best-guess name has this class),
++    'standin' (the tracker's stand-in shapes), 'unverified' (none). None for a name that is not a vftable."""
++    sc = vft_scope(sym)
++    if sc is None: return None
++    if "@std@@" in sym or "@_STL@@" in sym: return "std"
++    scopes, rtti, dsc, rclasses = vft_context()
++    rn = rtti.get(addr.lower().replace("0x", "").zfill(8))
++    dn = _demangle_class(sym, sc)
++    if rn and dn is not None and "<" not in rn and dn.startswith(rn.replace(" ", "") + "<"):
++        rn = None   # rtti-vtables.tsv spells a template class without its arguments: RTTI proves the template, not the instance
++    if rn and dn is not None and rn.replace(" ", "") != _AN0.sub("?A0x", dn): return "rtti_other"
++    if STANDIN.search(sym): return "standin"
++    mb = _VFT_BASE.match(sym)
++    if mb:   # a multiple-inheritance table `6B<base>@@@`: the class does not prove the base qualifier; the base must be a real class too
++        names = [x for x in sc.split("@") if x]
++        bparts = [names[int(x)] if x.isdigit() and int(x) < len(names) else x for x in mb.group(2).split("@") if x]
++        bsc = "@".join(bparts); bdn = "::".join(reversed(bparts))
++        if "_Retail" in bsc: return "standin"   # GOTCHAS 586: CComponentBase3_Retail and kin are stand-in classes
++        if bsc not in scopes and bdn not in rclasses: return "unverified"
++    if rn: return "rtti"
++    if sc in scopes: return "pdb_class"
++    if sc in dsc: return "descriptive"
++    return "unverified"
++
++
++def vft_proven(sym, addr):
++    return vft_basis(sym, addr) in ("rtti", "pdb_class")
++
++
+ def norm(sym):
+     """one spelling per address for the compiler's deleting-dtor alias pair: the vector form ??_E is reported as ??_G."""
+     return "??_G" + sym[4:] if sym.startswith("??_E") else sym
+@@ -516,11 +608,22 @@
+                           pdb_spelling="", klass="", spellings="", n_spellings=0, source=ent.get(t, {}).get("Source", ""))
+             continue
+         names = sorted(sp)
+-        pd = [s for s in names if s in pdb]
++        # owner 2026-12-15 (PLAN3 decision 4): a ??_7 name whose class RTTI or a PDB name set proves counts as proven, like a PDB name
++        pd = [s for s in names if s in pdb] or [s for s in names if vft_proven(s, t)]   # an exact PDB symbol outranks a class-only proof
++        vb = None
+         if len(names) == 1:
+             s = names[0]
++            vb = vft_basis(s, t) if s not in pdb else None
+             if descr.get(t.lower().replace("0x", "").zfill(8)) == s and not STANDIN.search(s):
+                 st = "agree_descriptive"   # registry first: a guessed PDB name must not count as proven (R-NF440-1)
++            elif vb == "rtti_other":
++                st = "rtti_conflict"       # one vftable spelling, and retail RTTI at this address names another class
++            elif vb in ("rtti", "pdb_class"):
++                st = "agree_pdb"
++            elif vb == "descriptive":
++                st = "agree_descriptive"
++            elif vb == "standin":
++                st = "standin"             # a stand-in class, or a stand-in base in a multiple-inheritance table (GOTCHAS 586)
+             else:
+                 st = "agree_pdb" if s in pdb else ("standin" if (STANDIN.search(s) or ("9" in R498 and address_standin(s, t))) else
+                      ("agree_std" if (is_std(s) or (s.startswith("?") and s == lib_proven_at(t))) else "agree_unverified"))
+@@ -538,6 +641,8 @@
+                 tier = "T2"
+             else:
+                 tier = "T3"
++        elif st == "rtti_conflict":
++            tier = "T3"   # a ??_7 whose class retail RTTI contradicts (vft_basis rtti_other)
+         elif st in ("agree_pdb",) and cn and CAT_STANDIN.search(cn):
+             # T0 (catalog / file rename only) needs the row's own Leaf to confirm the PDB spelling; a row with no Leaf line may
+             # still define its stand-in (0x0073D180 / 0x00863090, landing nf295: callers moved, the self row defines
+@@ -550,6 +655,7 @@
+                       pdb_spelling=good, klass=klass(good or self_leaf or (names[0] if names else "")),
+                       spellings=" || ".join("%s (%s)" % (s[:160], ",".join(sorted(sp[s])[:6]) + (",..." if len(sp[s]) > 6 else "")) for s in names)[:700],
+                       n_spellings=len(names), names=names, source=ent.get(t, {}).get("Source", ""),
++                      vft_basis=(vb or "") if len(names) == 1 else ",".join(sorted({vft_basis(x, t) for x in names if vft_scope(x)})),
+                       fix=("catalog" if tier == "T0" else "self" if st == "catalog_standin" else fix_kind(good, [x for x in names if x != good]) if good else
+                            ("standin" if st == "standin" else "")))
+ 
