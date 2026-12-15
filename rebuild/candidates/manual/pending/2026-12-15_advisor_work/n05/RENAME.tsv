@@ -1,0 +1,2 @@
+old	new	address	note
+?FindClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z	?GetPDefClassInfo@CDefinitionManager@@IBEPBVCDefClassInfo@1@ABVCCharString@@@Z	009ad6e0	the class-info lookup 0x009AD2E0

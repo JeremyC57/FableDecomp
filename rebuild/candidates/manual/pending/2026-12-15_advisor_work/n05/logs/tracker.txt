@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	009ad2e0	split_fixable	->	agree_pdb	1	?GetPDefClassInfo@CDefinitionManager@@IBEPBVCDefClassInfo@1@ABVCCharString@@@Z
+MOVE	009b2290	split_unknown	->	agree_std	1	?LowerBound@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QBEPBU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@ABK@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

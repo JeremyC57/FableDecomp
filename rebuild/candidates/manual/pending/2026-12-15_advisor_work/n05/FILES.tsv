@@ -1,0 +1,6 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/9a/CDefinitionManager_LoadDef_009ad6e0.cpp	b1c9ccc98827a7decd172bbcc1978fc8683c12c3	176	rebuild/candidates/manual/pending/2026-12-15_advisor_work/n05/stage/rebuild/src/compiled/00/9a/CDefinitionManager_LoadDef_009ad6e0.cpp	replace	ced1c57ce90d814f82332b272fb1e6a488fc31c3
+rebuild/src/compiled/00/9a/CDefinitionManager_GetPDefClassInfo_009ad2e0.cpp	2fb3ba4d09206197b6d2dfdf90b074c6bf311619	46	rebuild/candidates/manual/pending/2026-12-15_advisor_work/n05/stage/rebuild/src/compiled/00/9a/CDefinitionManager_GetPDefClassInfo_009ad2e0.cpp	add	
+rebuild/tests/00/9a/CDefinitionManager_GetPDefClassInfo_009ad2e0_test.cpp	67deb75bc3fca7a5aedaa1cbd3336feae13eec7c	46	rebuild/candidates/manual/pending/2026-12-15_advisor_work/n05/stage/rebuild/tests/00/9a/CDefinitionManager_GetPDefClassInfo_009ad2e0_test.cpp	add	
+rebuild/src/compiled/00/9a/CFactionDatabase_FindFactionBySymbolName_009ad2e0.cpp	3ab9161cb6850b5b866efd51ada373c448894973	0	-	delete	3ab9161cb6850b5b866efd51ada373c448894973
+rebuild/tests/00/9a/CFactionDatabase_FindFactionBySymbolName_009ad2e0_test.cpp	85ddc151bd51efe91ce4c83a28667eb4afa14f97	0	-	delete	85ddc151bd51efe91ce4c83a28667eb4afa14f97

@@ -1,0 +1,4 @@
+address	field	old	new
+009ad2e0	Module	CFactionDatabase	CDefinitionManager
+009ad2e0	Source	00/9a/CFactionDatabase_FindFactionBySymbolName_009ad2e0.cpp	00/9a/CDefinitionManager_GetPDefClassInfo_009ad2e0.cpp
+009ad2e0	TestSource	00/9a/CFactionDatabase_FindFactionBySymbolName_009ad2e0_test.cpp	00/9a/CDefinitionManager_GetPDefClassInfo_009ad2e0_test.cpp

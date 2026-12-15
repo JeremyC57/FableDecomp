@@ -1,0 +1,3 @@
+symbol	reason
+?FindFactionBySymbolName@CFactionDatabase@@QAEPAUCCountedPointer_CFaction@@ABVCCharString@@@Z	text hits are comments only: 0x009B0AC0 line 10 (the manifest label "CFactionDatabase::FindFactionBySymbolName" is wrong) and 0x009AD350 line 7 (history note)
+?LowerBound@CFactionMap@@QAEPAUSEntry@1@PBK@Z	the text hits (0x006B93D0 and its test, `CFactionMap::LowerBound(const unsigned long&)`) are another function, 0x006B8AE0 ?LowerBound@CFactionMap@@QAEPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@@ABK@Z (census), not this spelling

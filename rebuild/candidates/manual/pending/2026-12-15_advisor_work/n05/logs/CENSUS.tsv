@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?FindClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z	009ad2e0	0	-	ok
+?LowerBound@CFactionMap@@QAEPAUSEntry@1@PBK@Z	009b2290	0	rebuild/src/compiled/00/6b/CFactionManager_GetPFaction_006b93d0.cpp;rebuild/tests/00/6b/CFactionManager_GetPFaction_006b93d0_test.cpp	ok
+?FindFactionBySymbolName@CFactionDatabase@@QAEPAUCCountedPointer_CFaction@@ABVCCharString@@@Z	009ad2e0	0	rebuild/src/compiled/00/9b/CDefinitionManager_AddDefClass_009b0ac0.cpp;rebuild/src/compiled/00/9a/unattributed_FindMapValueAt78_009ad350.cpp	ok
+# residual binders: 0
