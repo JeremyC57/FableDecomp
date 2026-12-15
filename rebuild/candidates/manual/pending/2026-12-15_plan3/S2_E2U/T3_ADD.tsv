@@ -1,0 +1,2 @@
+source	address	unit	reason
+plan3_S2_E2U	0x00BA6EF0 0x00BD27F0	caller port (STLport)	both rows define the same-TU stand-in CRetailVector_dword::InsertGrow (?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z, retail vector<long>::_M_insert_overflow 0x00440990) out of line with selection 1, so the owner link of the two rows is a real LNK2005 + LNK1169 (present at HEAD, unchanged by S2_E2U). Port both onto the STLport vector<long> (stlport/fable_containers.h) so the growth path is the pick-any template instance bound at 0x00440990

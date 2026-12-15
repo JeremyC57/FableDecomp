@@ -1,0 +1,25 @@
+# sweep kit S2_E2U (N2): 23 E2 rows (RTTI virtual letters) from S2_23..S2_36, cross-kit batch 2
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a42e70	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?NotifyBankSize@CLipSyncDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	00a42e70	
+00aae190	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetChunkInfo@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ	00aae190	
+00aaf5b0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetChunkInfo@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ	00aaf5b0	
+00abae50	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetChunkInfo@C3DMeshFileGroupChunk@@UBE?BVCCharString@@XZ	00abae50	
+00ac4ec0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetChunkInfo@CMirroredTextureHighlightsChunk@@UBE?BVCCharString@@XZ	00ac4ec0	
+00ac4f50	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?WriteToFile@CMirroredTextureHighlightsChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00ac4f50	
+00b242a0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?ClipBox@CEngine@@UBE_NABVC3DBoundingBox@@@Z	00b242a0	
+00b6c9b0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetBridgeVertexBufferAsCArray@CLandscapePatchTesselator@@EAEPAEXZ	00b6c9b0	
+00b9bfa0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00b9bfa0	
+00ba6ef0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00ba6ef0	
+00baced0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Render2DPrimitive@CEnginePrimitiveManager2DSprites@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	00baced0	
+00bacfd0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateInternalPrimitive@CEnginePrimitiveManager2DSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bacfd0	
+00bb6a50	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bb6a50	
+00bba440	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateInternalPrimitive@CEnginePrimitiveManagerDecal@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bba440	
+00bbbb00	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?RenderSubPrimitive@CEnginePrimitiveManagerDecal@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bbbb00	
+00bc5b70	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bc5b70	
+00bc64f0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateInternalPrimitive@CEnginePrimitiveGroupManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bc64f0	
+00bc68b0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bc68b0	
+00bc7e50	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bc7e50	
+00bcd600	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bcd600	
+00bd27f0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bd27f0	
+00be1a80	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00be1a80	
+00bf6cd0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?InvalidateEdge@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00bf6cd0	
