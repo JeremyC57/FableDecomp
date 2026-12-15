@@ -3020,7 +3020,7 @@ va	section	kind	evidence
 0x012B4D3C	.rdata	bound	??_7CWaveDataReader@@6B@ (witness 00c30f60)
 0x012B4D40	.rdata	bound	??_7CSampleTableReader_012b4d40@@6B@ (witness 00c30f60)
 0x012B4E00	.rdata	bound	??_7CVtable_012b4e00@@6B@ (witness 00c31e90)
-0x012B4E08	.rdata	bound	??_7CLandscapeBackgroundPatch@@6B@ (witness 00c31f00)
+0x012B4E08	.rdata	bound	??_7CMemoryStream@@6B@ (witness 00c31f60)
 0x012B4E80	.rdata	bound	??_7CResourceArray_00c32bf0@@6B@ (witness 00c32bf0)
 0x012B4F38	.rdata	bound	??_7CVtable_012b4f38@@6B@ (witness 00c33000)
 0x012B4F4C	.rdata	bound	??_7CVtable_012b4f4c@@6B@ (witness 00c32fc0)

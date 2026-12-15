@@ -5000,7 +5000,6 @@ __imp__rand	01440124	00c2d100
 ??_7CParam_012b4c70@@6B@	012b4c70	00c30be0
 ??_7CVtable_012b4cc0@@6B@	012b4cc0	00c30dd0
 ??_7CVtable_012b4e00@@6B@	012b4e00	00c31e90
-??_7CLandscapeBackgroundPatch@@6B@	012b4e08	00c31f00
 ??_7IDataStream@@6B@	012b4e00	00c31f00
 ?Sibling_00c32950@CUserProfileManager@@QAEXI@Z	00c32950	00c32b80
 ?Set@CActionParamString@@QAEXPBD@Z	00c32b80	00c32ba0
@@ -45981,3 +45980,4 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?ReleaseData@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAEXXZ	005ba0cc	005b9641
 ?SetSkeletalMorph@C3DAnimationBlendState@@QAEXABV?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@@Z	00a3c350	005b9641
 ?erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@@Z	005bbaf9	005b9641
+??_7CLandscapeBackgroundPatch@@6B@	012a803c	00be5e70

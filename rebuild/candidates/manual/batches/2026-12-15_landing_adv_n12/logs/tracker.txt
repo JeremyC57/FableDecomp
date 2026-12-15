@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	012a803c	standin	->	split_fixable	2	
+MOVE	012b4e08	split_fixable	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
