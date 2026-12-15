@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a7a8d0   WARN RELOC_NAME: ??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z -> 00a827d0 labelled 'std::__destroy_aux<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*>'
+00a7a8d0   WARN RELOC_NAME: ??$sort@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z -> 00a853a0 labelled 'std::sort<struct_std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>_*,_class_CKeyPairCompareLess<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>>'
+00a7a8d0   WARN RELOC_NAME: ?SetUpRegions@CNavQuadTree@@AAEXJ@Z -> 00a7a0a0 labelled 'CNavQuadTree_InitializeWithEvents'
+00a7a8d0   RELOCATION_MATCH PASS   Initialise
+
+WINS: 1
+  00a7a8d0 RELOCATION_MATCH CNavQuadTree::?Initialise@CNavQuadTree@@QAEXABVCNavigationAreaInit@@@Z

@@ -1,0 +1,3 @@
+# 0x00A7A8D0 leaf, capstone v retail (scratch/rows2/dcmp.py), with and without FABLE_RETAIL_NAV_AREA_PAIR_GROW_INLINE
+with: 537 lines; without: 537 lines; diff lines: 0
+# push_back copy (pk_all): with (probe that also added STLP_VECTOR_OVERFLOW_DECL_ONLY, which did not change it) = NEQ 194 59; without = EQ 59 59
