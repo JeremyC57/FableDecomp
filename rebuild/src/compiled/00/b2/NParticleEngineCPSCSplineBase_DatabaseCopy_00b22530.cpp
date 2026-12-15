@@ -1,5 +1,7 @@
 // NParticleEngine::CPSCSplineBase::DatabaseCopy(const CPSCBase* other) -- copy another spline component's settings: the cardinal spline, then the random-offset and position-parameter data (allocated on demand, bound to this spline, settings copied) or released when the source has none
-// Leaf: ?DatabaseCopy@CPSCSplineBase@NParticleEngine@@QAEXPBVCPSCBase@2@@Z
+// Leaf: ?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+// Name fix (PLAN3 S2_STX, Ego_r.pdb / FableWin.pdb ?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z, as 0x00B05EA0 binds it):
+//   virtual, taking const CPSCBase&.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B22530, 308 bytes (+ int3 padding), `ret 4` / tail `jmp`.
 // Callees: CArray<C3DVector>::operator= 0x0075B8D0 (spline points, offset limits / speeds), operator new 0x00BFEA1A,
@@ -91,12 +93,12 @@ class CPSCSplineBase : public CPSCBase { public:
     CCardinalSpline                          Spline;                   // +0x10
     CCountedPointer<CSplineRandomOffsetData> SplineRandomOffsetData;   // +0x24
     CCountedPointer<CSplinePosParamData>     SplinePosParamData;       // +0x2c
-    void DatabaseCopy(const CPSCBase* other);
+    virtual void DatabaseCopy(const CPSCBase& other);
 };
 
-void CPSCSplineBase::DatabaseCopy(const CPSCBase* other)
+void CPSCSplineBase::DatabaseCopy(const CPSCBase& other)
 {
-    const CPSCSplineBase* source = (const CPSCSplineBase*)other;
+    const CPSCSplineBase* source = (const CPSCSplineBase*)&other;
     Spline = source->Spline;
     if (source->SplineRandomOffsetData.Data) {
         if (!SplineRandomOffsetData.Data)

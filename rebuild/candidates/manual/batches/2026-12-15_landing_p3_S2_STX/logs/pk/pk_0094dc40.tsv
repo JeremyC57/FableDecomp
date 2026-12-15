@@ -1,0 +1,6 @@
+# leaf ?ThrowRocks@CAIStateGroup_TrollBase@@IAE?AW4EAIActionReturn@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?SetPerformAction@@YAXAAVCBrainOutput@@PAVCCombatActionBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerProjectile@@UAE@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	006d60c0	b,c	pickany	57	57	n	n	??1CBrainOutput@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_TrollThrowProjectile@@UAE@XZ

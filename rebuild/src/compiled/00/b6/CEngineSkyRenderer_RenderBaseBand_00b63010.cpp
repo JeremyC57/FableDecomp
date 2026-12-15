@@ -2,6 +2,8 @@
 // NF151 (2026-11-20, q4541): the row-local CShaderRenderManager declaration respelled in place to ?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z (0x00988140; Ego_r.pdb 0x00AE47A0 + FableWin.pdb 0x030325A0: const CPixelShader&).
 // NF127 (2026-11-20): the row-local CShaderRenderManager declarations respelled in place to ?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z (0x00988020; Ego_r.pdb 0x00AE4680 + FableWin.pdb 0x03031510: const CVertexShader&, bool).
 // Leaf: ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ
+// Name fix (PLAN3 S2_STX, Ego_r.pdb / FableWin.pdb ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z, the spelling 9 landed
+//   binders already use): the callee 0x00989B50 takes (unsigned long index, const CRGBFloatColour& colour); the row passes its C4DVector copy as the colour.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B63010, length 592 bytes (body 0x245 + int3 padding), plain `ret`.
 // Callees: CShaderRenderManager::ApplyVertexShader(CVertexShader*, bool) @ 0x00988020, ApplyPixelShader(CPixelShader*)
 //   @ 0x00988140, SetUserVertexShaderConstant(ulong, const C4DVector*) @ 0x00989B50 and the inlined PrepareForRender
@@ -36,6 +38,7 @@ namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x014
 #define FABLE_RETAIL_CENGINESKYRENDERER_ENVMAP
 #include "engine/CEngineSkyRenderer.h"
 
+class CRGBFloatColour;   // the PDB parameter type (forward declaration)
 class C4DVector { public: float X, Y, Z, W; };
 
 
@@ -64,7 +67,7 @@ class CShaderRenderManager {
 public:
     void ApplyVertexShader(const CVertexShader& shader, bool force);                  // 0x00988020
     void ApplyPixelShader(const CPixelShader& shader);                                // 0x00988140
-    void SetUserVertexShaderConstant(unsigned long index, const C4DVector* value);   // 0x00989B50
+    void SetUserVertexShaderConstant(unsigned long index, const CRGBFloatColour& colour);   // 0x00989B50
 
     FABLE_FORCEINLINE void PrepareForRender(unsigned long flags)
     {
@@ -176,7 +179,7 @@ void CEngineSkyRenderer::RenderBaseBand()
     NEngineInternal::GPShaderRenderManager->ApplyPixelShader(BaseBandPixelShader);
     SSkySettings* sky = settings->m_pSky;
     C4DVector colour = sky->BaseBandColour;
-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, &colour);
+    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, *reinterpret_cast<const CRGBFloatColour*>(&colour));
     NEngineInternal::GPRenderManager->SetAlphaBlendEnable(false);
     NEngineInternal::GPRenderManager->SetAlphaTestEnable(false);
     NEngineInternal::GPShaderRenderManager->PrepareForRender(0);

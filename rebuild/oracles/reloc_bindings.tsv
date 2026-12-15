@@ -13772,7 +13772,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DatabaseCopy@CParticleSystem@NParticleEngine@@QAEXABV12@@Z	00af4ee0	00af5960
 ?GetEmitterCost@CParticleEmitter@NParticleEngine@@QAEXAAVCParticleSystemCost@2@@Z	00aed020	00b0c7b0
 ??$__copy@PAVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0074ca20	00b1a640
-?DatabaseCopy@CPSCSplineBase@NParticleEngine@@QAEXPBVCPSCBase@2@@Z	00b22530	00b1afc0
 ?WriteBinary@CPSCSplineBase@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	00b21630	00b1aff0
 ?GetPointAtPos@CPSCSplineBase@NParticleEngine@@QAEXAAUCParticleUpdateParameters@@PAVC3DVector@@MM@Z	00b21940	00b1b030
 ??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z	00a56aa0	00b21530
@@ -24774,7 +24773,6 @@ _CommonStaticMapHeaderEntryName	01436ecc	012246c0
 ?FindThings@CThingSearchTools@@QBEXABUCThingFilter_And3@@AAUCThingPtrVector@@@Z	00943830	00942ee0
 ?StandAndAct@CAIStateGroup_TellStory@@QAEXM@Z	00942920	00942ee0
 ?AIAction_DoNothing@CAIStateGroup_UsesSeat@@QAEJXZ	0097e200	0094b740
-?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@QAE_NJ@Z	009387c0	0094b740
 ?RemoveCustomer@CTCPub@@QAEXPAVCThing@@@Z	007ffdb0	0094b740
 ?TIME_TO_LEAVE_BETWEEN_SPEAKING@?A0x25c07bb4@@3JB	013bb730	0094b740
 ?TIME_TO_LEAVE_SHOUT_MESSAGE@?A0xaa8aeb7d@@3JB	013bc3a4	0096eb40
@@ -31062,7 +31060,6 @@ __wcsicmp	00f3fb84	00599e3f
 ?SetCurrentPlayer@CTCDiceGame@@QAEXPAVCThing@@@Z	00929550	00928e20
 ?UnsheatheDefaultWeapon@CThingCreatureBase@@QAEXXZ	00664a50	00928e20
 ?FreeBarPoint@CAIStateGroup_GoToPub@@IAEXXZ	00949320	009498b0
-??0CCreatureAction_TrollThrowProjectile@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008c7400	0094dc40
 ?GetActionID@CCreatureActionBase@@QBEJXZ	00692620	0094dc40
 ?DeallocateMemory@?$CVectorMap@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@@QAEXXZ	004bb6b0	004b41f0
 ?Clear@CRuntimeQuestPersistence@NQuestManager@@QAEXXZ	004b41f0	004b5080
@@ -32969,7 +32966,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ??0CEngineLocalLightElement@@QAE@ABVC3DVector@@MMABVCRGBFloatColour@@K@Z	00b44e30	00b47fd0
 ?g_QuadIndices_0139a6d0@@3QBGB	0139a6d0	00b61690
 ?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXKKKK@Z	00a0ad40	00b63010
-?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKPBVC4DVector@@@Z	00989b50	00b63010
 ?RenderBackground@CEngineLandscapeMap@@QAEXXZ	00bdc060	00b6b0b0
 ?RenderForeground@CEngineLandscapeMap@@QAEXXZ	00bdc2d0	00b6b0b0
 ?RenderSortedPatches@CEngineLandscapeRenderer@@AAEXXZ	00b68da0	00b6b0b0

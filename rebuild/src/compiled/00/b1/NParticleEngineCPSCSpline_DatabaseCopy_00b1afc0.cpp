@@ -1,5 +1,7 @@
 // NParticleEngine::CPSCSpline::DatabaseCopy(const CPSCBase& other) -- vtable slot 18: copy another spline component's database settings (the spline base, then speed scaling, anim speed and bounce)
 // Leaf: ?DatabaseCopy@CPSCSpline@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+// Name fix (PLAN3 S2_STX, Ego_r.pdb / FableWin.pdb ?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z, as 0x00B05EA0 binds it):
+//   the callee 0x00B22530 is virtual, taking const CPSCBase&.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1AFC0, 37 bytes (+11 int3 padding).
 // Name: FableWin.pdb ?DatabaseCopy@CPSCSpline@NParticleEngine@@UAEXABVCPSCBase@2@@Z; slot 18 of the vtable 0x012A0934
 // (rtti-vtables.tsv; slot 18 of CPSCUpdateNormal is the landed DatabaseCopy 0x00B0B370).
@@ -22,7 +24,7 @@ class CPSCBase { public:
 
 class CPSCSplineBase : public CPSCBase { public:
     unsigned char _body[0x34 - 0x0c];       // +0x0c SplineAnimSpeed, Spline, the two counted data pointers
-    void DatabaseCopy(const CPSCBase* other);   // 0x00B22530
+    virtual void DatabaseCopy(const CPSCBase& other);   // 0x00B22530
 };
 
 class CPSCSpline : public CPSCSplineBase { public:        // vtable 0x012A0934
@@ -37,7 +39,7 @@ class CPSCSpline : public CPSCSplineBase { public:        // vtable 0x012A0934
 void CPSCSpline::DatabaseCopy(const CPSCBase& other)
 {
     const CPSCSpline& source = static_cast<const CPSCSpline&>(other);
-    CPSCSplineBase::DatabaseCopy(&other);
+    CPSCSplineBase::DatabaseCopy(other);
     ScaleSplineSpeed = source.ScaleSplineSpeed;
     SplineAnimSpeed = source.SplineAnimSpeed;
     SplineBounce = source.SplineBounce;

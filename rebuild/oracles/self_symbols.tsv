@@ -16266,7 +16266,7 @@ address	symbol	status	leaf_given
 00938180	?CModeSitChairBored_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00938250	?CModeSitChairSleeping_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 009385f0	?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z	RELOCATION_MATCH	MoveToSeat
-009387c0	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@QAE_NJ@Z	RELOCATION_MATCH	MoveToSeatAndSitDown
+009387c0	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z	RELOCATION_MATCH	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
 00938960	?IsStillValid@CAIStateGroup_UsesSeat@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_UsesSeat@@UBE_NXZ
 00938db0	??RCAddFreeSeatToList@@QBEXABV?$CIntelligentPointer@VCThing@@@@@Z	RELOCATION_MATCH	??RCAddFreeSeatToList
 00938e50	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsFreeSeat@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsFreeSeat@@@Z	RELOCATION_MATCH	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsFreeSeat@@@std@@
@@ -30600,3 +30600,6 @@ address	symbol	status	leaf_given
 00bd9a30	?GetMorphInfo@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	RELOCATION_MATCH	?GetMorphInfo@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ
 00945cb0	?InitCreaturePosition@CAIStateGroup_SitForMeal@@MAE_NXZ	RELOCATION_MATCH	?InitCreaturePosition@CAIStateGroup_SitForMeal@@MAE_NXZ
 0095ebf0	?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+008c7400	??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0@Z
+00989b50	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z	RELOCATION_MATCH	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z
+00b22530	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z	RELOCATION_MATCH	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z

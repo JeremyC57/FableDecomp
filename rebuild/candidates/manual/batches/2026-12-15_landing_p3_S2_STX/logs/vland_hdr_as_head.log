@@ -1,0 +1,53 @@
+addr       parity           behav  name
+008c7400   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008c7400   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c7400   WARN SHARED_HEADER_AVAILABLE CCreatureAction_TrollThrowProjectile (engine/CCreatureAction_TrollThrowProjectile.h)
+008c7400   RELOCATION_MATCH PASS   CCreatureAction_TrollThrowProjectile
+009387c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009387c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_UsesSeat (engine/CAIStateGroup_UsesSeat.h)
+009387c0   RELOCATION_MATCH PASS   MoveToSeatAndSitDown
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_UsesSeat (engine/CAIStateGroup_UsesSeat.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_SitInPub (engine/CAIStateGroup_SitInPub.h)
+0094b740   WARN RELOC_NAME: ?RemoveCustomer@CTCPub@@QAEXPAVCThing@@@Z -> 007ffdb0 labelled 'CTCGatherPointBase::RemoveAsUser'
+0094b740   RELOCATION_MATCH PASS   Update
+0094dc40   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0094dc40   WARN SHARED_HEADER_AVAILABLE CCreatureAction_TrollThrowProjectile (engine/CCreatureAction_TrollThrowProjectile.h)
+0094dc40   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0094dc40   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0094dc40   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0094dc40   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0094dc40   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TrollBase (engine/CAIStateGroup_TrollBase.h)
+0094dc40   RELOCATION_MATCH PASS   ThrowRocks
+00989b50   WARN SHARED_HEADER_AVAILABLE IDirect3DDevice9 (engine/IDirect3DDevice9.h)
+00989b50   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+00989b50   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00989b50   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+00989b50   MATCH            PASS   SetUserVertexShaderConstant
+00b1afc0   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b1afc0   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b1afc0   WARN SHARED_HEADER_AVAILABLE CPSCSpline (engine/CPSCSpline.h)
+00b1afc0   RELOCATION_MATCH PASS   DatabaseCopy
+00b22530   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00b22530   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b22530   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b22530   RELOCATION_MATCH PASS   DatabaseCopy
+00b63010   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+00b63010   RELOCATION_MATCH PASS   RenderBaseBand
+
+WINS: 8
+  008c7400 RELOCATION_MATCH CCreatureAction_TrollThrowProjectile::??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0@Z
+  009387c0 RELOCATION_MATCH CAIStateGroup_UsesSeat::?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
+  0094b740 RELOCATION_MATCH CAIStateGroup_SitInPub::?Update@CAIStateGroup_SitInPub@@UAEXXZ
+  0094dc40 RELOCATION_MATCH CAIStateGroup_TrollBase::?ThrowRocks@CAIStateGroup_TrollBase@@IAE?AW4EAIActionReturn@@XZ
+  00989b50 MATCH CShaderRenderManager::?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z
+  00b1afc0 RELOCATION_MATCH NParticleEngine::CPSCSpline::?DatabaseCopy@CPSCSpline@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+  00b22530 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+  00b63010 RELOCATION_MATCH CEngineSkyRenderer::?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ

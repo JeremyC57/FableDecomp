@@ -1,6 +1,8 @@
 // CShaderRenderManager::SetUserVertexShaderConstant(long index, const C4DVector* value) -- uploads one vector (copied to the frame) at the current layout's user-constant base (+0x14) plus index
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00989B50, length 74 bytes.
-// Leaf: ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXJPBVC4DVector@@@Z
+// Leaf: ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z
+// Name fix (PLAN3 S2_STX, Ego_r.pdb / FableWin.pdb ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z, the spelling 9 landed
+//   binders already use): (unsigned long index, const CRGBFloatColour& colour); the body reads the four floats through its C4DVector view.
 // Layout: engine/CVertexShaderConstantLayout.h (its CShaderConstantRange members viewed as {vptr, Offset, Count}).
 // Callees: IDirect3DDevice9::SetVertexShaderConstantF (COM slot 94, vtable +0x178, `__stdcall`, `this` pushed).
 // 0x00989AB0 and 0x00989B50 are byte-identical overloads (a 4-vector and a colour of the same layout).
@@ -29,6 +31,7 @@ inline const CShaderConstantRange& ConstantRange(const unsigned char* range)
     return *reinterpret_cast<const CShaderConstantRange*>(range);
 }
 
+class CRGBFloatColour;   // the PDB parameter type (forward declaration)
 class C4DVector { public: float x, y, z, w; };
 
 class CShaderRenderManager { public:
@@ -37,7 +40,7 @@ class CShaderRenderManager { public:
     unsigned char                _pad008[0x1cc];
     IDirect3DDevice9*            D3DDevice;                 // +0x1d4
 
-    void SetUserVertexShaderConstant(long index, const C4DVector* value);
+    void SetUserVertexShaderConstant(unsigned long index, const CRGBFloatColour& colour);
 
     // inline upload of one vector: the four components arrive by value (right-to-left argument
     // evaluation puts the register expression last, which is what fixes retail's push schedule)
@@ -52,7 +55,8 @@ class CShaderRenderManager { public:
     }
 };
 
-void CShaderRenderManager::SetUserVertexShaderConstant(long index, const C4DVector* value)
+void CShaderRenderManager::SetUserVertexShaderConstant(unsigned long index, const CRGBFloatColour& colour)
 {
+    const C4DVector* value = reinterpret_cast<const C4DVector*>(&colour);
     SetVertexShaderConstant(ConstantRange(CurrentVSConstantLayout->User).Offset + index, value->x, value->y, value->z, value->w);
 }

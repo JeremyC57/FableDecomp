@@ -1,5 +1,7 @@
 // CAIStateGroup_SitInPub::Update() -- sit down on the seat, then idle while the idle action repeats, re-rolling the
 // Leaf: ?Update@CAIStateGroup_SitInPub@@UAEXXZ
+// Name fix (PLAN3 S2_STX, Ego_r.pdb / FableWin.pdb ?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z, as 0x0090F740 / 0x00945BD0
+//   bind it): the callee 0x009387C0 is protected, taking the enum EMovementType (MS forward enum, int-sized); the callee MoveToSeat 0x009385F0 keeps its HEAD spelling.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // next fidget frame (half the global interval plus a random part of it) each time it passes; when done, leave the
 // pub building's customer list (component 0x7B) and terminate.
@@ -107,10 +109,13 @@ namespace { extern const long TIME_TO_LEAVE_BETWEEN_SPEAKING; }                /
 struct CTCPub {                                 // interface 0x7B on the pub building
     void RemoveCustomer(CThing* customer);      // 0x007FFDB0
 };
+enum EMovementType;                                // MS forward enum (int-sized)
 struct CAIStateGroup_UsesSeat : CAIStateGroupBase {
     CBaseIntelligentPointer PSeat;              // +0x14 CIntelligentPointer<CThing>
     unsigned char _pad1c[0x34 - 0x1c];
-    bool MoveToSeatAndSitDown(long movement);   // 0x009387C0
+protected:
+    bool MoveToSeatAndSitDown(EMovementType movement);   // 0x009387C0
+public:
     long AIAction_DoNothing();                  // 0x0097E200
 };
 struct CAIStateGroup_SitInPub : CAIStateGroup_UsesSeat {
@@ -120,7 +125,7 @@ struct CAIStateGroup_SitInPub : CAIStateGroup_UsesSeat {
 
 void CAIStateGroup_SitInPub::Update()
 {
-    if (MoveToSeatAndSitDown(3)) {
+    if (MoveToSeatAndSitDown((EMovementType)3)) {
         long nextFidget = CWorld::GetFrame();
         if (AIAction_DoNothing() == 4) {
             do {

@@ -2,7 +2,9 @@
 // NF86 (round 7, q11115): the local CCountBlock / CCountedPointer stand-in is replaced by the shared engine/CCountedPointer.h (Reset declared
 //   only: FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL), so the call at 0x00668D90 binds the explicit instantiation NF83 landed there,
 //   ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z (was ?Reset@CCountedPointer@@QAEXPAX@Z); the local Clone() returns CCreatureActionBase* (its PDB type).
-// Leaf: ThrowRocks
+// Leaf: ?ThrowRocks@CAIStateGroup_TrollBase@@IAE?AW4EAIActionReturn@@XZ
+// Name fix (PLAN3 S2_STX, Ego_r.pdb / FableWin.pdb ??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0@Z): the callee constructor 0x008C7400 takes
+//   (CThingCreatureBase& owner, CThingCreatureBase& target), as 0x00907E00 already binds it; the row passes the same pointers, so the bytes are unchanged.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // output (flag 8), yield once, and count a shot when the creature is now performing a different action. Returns 2
@@ -57,7 +59,7 @@ class CCreatureAction_TrollThrowProjectile : public CCombatActionBase { public: 
     C3DVector TargetPos;                            // +0x11c
     bool TargetIsPosition;                          // +0x128
     long ThrowFrame;                                // +0x12c
-    CCreatureAction_TrollThrowProjectile(CThingCreatureBase* owner, CThing* thing);   // 0x008C7400
+    CCreatureAction_TrollThrowProjectile(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008C7400
 };
 
 inline void SetPerformAction(CBrainOutput& output, CCombatActionBase* action)
@@ -105,7 +107,7 @@ EAIActionReturn CAIStateGroup_TrollBase::ThrowRocks()
         previousAction = PBrain->Creature->CurrentAction->GetActionID();
     CBrainOutput output;
     CThingCreatureBase* creature = PBrain->Creature;
-    SetPerformAction(output, &CCreatureAction_TrollThrowProjectile(creature, ((CThing*)PEnemy.GetPItem())));
+    SetPerformAction(output, &CCreatureAction_TrollThrowProjectile(*creature, *reinterpret_cast<CThingCreatureBase*>(PEnemy.GetPItem())));
     PBrain->SetOutput(output);
     PBrain->SuspendSuspendableProcess();
     if (PBrain->Creature->IsPerformingAnyAction() && PBrain->Creature->CurrentAction->GetActionID() != previousAction) {
