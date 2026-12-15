@@ -1,0 +1,2 @@
+HEAD	006cdb50 (pickany) v 0x006CD2F0 (strong): ??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z
+HEAD	006cdb90 (pickany) v 0x006CD2F0 (strong): ??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z

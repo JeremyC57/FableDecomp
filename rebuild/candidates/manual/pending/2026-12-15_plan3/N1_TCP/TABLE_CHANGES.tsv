@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??1CTCParamsPhysicsBase@@UAE@XZ	0099a300	0083b7f0	N1_TCP: its 4 binders now call ~CBaseClassNonCopyable directly (the implicit destructor inlines); the name is the self of 0x0069EEC0
+delete	??1CBaseClass@NFactory006ac910@@UAE@XZ	0099a300	006ac910	N1_TCP: the only binder is ported onto the shared header
+delete	??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	006a06e0	006ac910	N1_TCP: the only binder binds the PDB spelling
+delete	??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ	0099a300	006e11f0	N1_TCP: the only binder (its graded leaf) now binds ??1CBaseClassNonCopyable@@MAE@XZ
+delete	??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	006a06e0	006e11f0	N1_TCP: the only binder binds the PDB spelling
