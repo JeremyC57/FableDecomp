@@ -1,0 +1,61 @@
+[step 0] 12:38:57 +1s
+[step 0b] 12:39:06 +10s
+[step 0e] 12:39:09 +13s
+header snapshot: 9 staged sources / tests (0 new); HDR_AS_HEAD 9 rows
+[step 1] 12:39:10 +14s
+[step 1e] 12:39:10 +14s
+header policy: 9 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 12:39:11 +15s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 9
+[step 2] 12:39:11 +15s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 12:39:13 +17s
+table lines 3 to apply; 0 adds already in the table
+{'add': 3} misses 0
+multi-target before 45 after 45 new []
+self_symbols lines added 0 replaced (in-place rows) 9
+descriptive lines added/replaced 0 (already present 0 )
+[step 3b] 12:39:13 +17s
+# residual binders: 0
+[step 4] 12:39:19 +23s
+regrade 9 / 9 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 12:39:33 +37s
+[step 5] 12:39:33 +37s
+pk_all EQ 3 NOADDR 23 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 1; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 12:39:55 +59s
+vtgate2: 5 objects with a vftable, 5 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 12:40:04 +68s
+strong-definition pre-check: 9 row objects, 3 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
+[step 7] 12:40:05 +69s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 12:40:05 +69s
+rename equality 00860060: OBJEQ_RENAME PASS (1 map lines, 6 sections, 12 symbols)
+rename equality 00865b30: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00865e70: OBJEQ_RENAME PASS (1 map lines, 3 sections, 3 symbols)
+rename equality 00866d80: OBJEQ_RENAME PASS (1 map lines, 9 sections, 13 symbols)
+rename equality 008678b0: OBJEQ_RENAME PASS (1 map lines, 8 sections, 17 symbols)
+rename equality 0087e7a0: OBJEQ_RENAME PASS (1 map lines, 7 sections, 12 symbols)
+rename equality 0087fdf0: OBJEQ_RENAME PASS (1 map lines, 5 sections, 9 symbols)
+rename equality 0087ff60: OBJEQ_RENAME PASS (1 map lines, 9 sections, 16 symbols)
+[step 7d] 12:40:08 +72s
+leaf equality 0086b6d0: LEAFEQ PASS (310 bytes, 13 relocations, map 1 lines)
+[step 7b] 12:40:09 +73s
+owner link: 9 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols gained 0
+[step 8] 12:40:11 +75s
+moves 9 expected 9
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 3
+[step 9] 12:40:20 +84s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 12:40:20 +84s
+[step end] 12:40:20 +84s
+steps (s): 0=9 0b=3 0e=1 1=0 1e=1 1b=0 2=2 3=0 3b=6 4=14 4b=0 5=22 6=9 6b=1 7=0 7c=3 7d=1 7b=2 8=9 9=0 10=0 total=84
+KIT_S2_03_GATES_PASS

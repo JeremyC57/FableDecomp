@@ -1,0 +1,10 @@
+old_symbol	target
+??0CCreatureAction_GetOutOfBed@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	00860060
+?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@QAIEPAX@Z	00865b30
+?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseBase@@QBE_NXZ	00865e70
+?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@QAEXXZ	00866d80
+??0CCombatAction_GenericStrikeResponseBase@@QAE@PAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	008678b0
+?TransferBinaryOut@CRandomAppearanceMorph@@QAEXPAVCDataOutputStream@@@Z	0086b6d0
+??0CCreatureAction_StabbedToDeath@@QAE@PAVCThingCreatureBase@@@Z	0087e7a0
+??0CCombatAction_StabThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	0087fdf0
+??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1@Z	0087ff60

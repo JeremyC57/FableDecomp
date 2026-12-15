@@ -1,0 +1,4 @@
+source	address	unit	reason
+plan3_S2_03	0x00875550	header port	NCameraModes::CTools rows 0x00875550 / 0x008751D0 / 0x00877160 (and the binder of 0x00874F80) model a global struct CTools: port onto engine/NCameraModes_CTools.h (opt-ins LANDSCAPEFROMTO, CTOR exist); closes 0x00874F80 0x008751D0 0x00875550 0x00877160
+plan3_S2_03	0x00867F60	owner port	GetComponent<CAnimComponentFollowingOnAnimFilter> (QAE) home is strong; the pick-any form lets 0x008664F0 call it with the header body visible (closes the 0x008664F0 binder line)
+plan3_S2_03	0x00860560	header port	the AssignCreatureToTask generated family (27 bodies; 0x00860560 0x00860750 0x00860C00 0x00860E20 in S2_03) passes CBaseObject*; the PDB const CThing& needs the CThing hierarchy

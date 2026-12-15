@@ -1,0 +1,10 @@
+old	new	address	note
+??0CCreatureAction_GetOutOfBed@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	??0CCreatureAction_GetOutOfBed@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	00860060	the self (respell_batch)
+?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@QAIEPAX@Z	?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ	00865b30	the self (respell_batch)
+?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseBase@@QBE_NXZ	?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ	00865e70	the self (respell_batch)
+?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@QAEXXZ	?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEXXZ	00866d80	the self (respell_batch)
+??0CCombatAction_GenericStrikeResponseBase@@QAE@PAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	??0CCombatAction_GenericStrikeResponseBase@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	008678b0	the self (respell_batch)
+?TransferBinaryOut@CRandomAppearanceMorph@@QAEXPAVCDataOutputStream@@@Z	?TransferBinaryOut@CRandomAppearanceMorph@@QBEXAAVCDataOutputStream@@@Z	0086b6d0	the self (respell_batch)
+??0CCreatureAction_StabbedToDeath@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_StabbedToDeath@@QAE@AAVCThingCreatureBase@@@Z	0087e7a0	the self (respell_batch)
+??0CCombatAction_StabThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0087fdf0	the self (respell_batch)
+??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1@Z	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1@Z	0087ff60	the self (respell_batch)

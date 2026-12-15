@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ	00865b30	00865b30	respell_batch S2_03: the PDB spelling, bound by 00865b30
+add	?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ	00865e70	00865e70	respell_batch S2_03: the PDB spelling, bound by 00865e70
+add	?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEXXZ	00866d80	00866d80	respell_batch S2_03: the PDB spelling, bound by 00866d80
