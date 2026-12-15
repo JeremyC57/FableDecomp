@@ -24,6 +24,11 @@ public:
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     long          OnUseParticleEffect;                       // +0x28
+#ifdef FABLE_RETAIL_CRESURRECTIONITEMDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_FC3): FableWin.pdb ?StatGetTypeName@CResurrectionItemDef@@SI?AVCCharString@@XZ (public static fastcall; its 41-byte body is
+// emitted in the user object debug\tc_inventory_base.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body at the end.
+public: static CCharString FABLE_FASTCALL StatGetTypeName();
+#endif
 #ifdef FABLE_RETAIL_CRESURRECTIONITEMDEF_ALLOC
 // Opt-in (agent DEF5, 2026-12-06, row 0x004D91DE CResurrectionItemDef::Alloc): the static allocator ?Alloc@CResurrectionItemDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
 // Declaration only (elaborated `class`: needs no include); no layout change.
@@ -57,4 +62,9 @@ FABLE_STATIC_ASSERT_AT(29, offsetof(CResurrectionItemDef, __vftable) == 0x0);
 FABLE_STATIC_ASSERT_AT(30, offsetof(CResurrectionItemDef, OnUseParticleEffect) == 0x28);
 #endif // FABLE_RETAIL_CRESURRECTIONITEMDEF_VIRTUAL_MODEL
 
+#ifdef FABLE_RETAIL_CRESURRECTIONITEMDEF_TYPENAME_INLINE
+// The inline body (S2_SIZE2's out-of-class form), so a TU that instantiates GetSubDef<CResurrectionItemDef> builds the "CResurrectionItemDef" literal in place
+// as the home 0x005C0CFB does. Needs fable_string.h (CCharString complete). Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CResurrectionItemDef::StatGetTypeName(){return CCharString("CResurrectionItemDef",-1);}
+#endif
 #endif // FABLE_ENGINE_CRESURRECTIONITEMDEF_H

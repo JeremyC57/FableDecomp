@@ -1,0 +1,11 @@
+# leaf ?OnCreate@CTCPhysicsBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Zero@C3DVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCPhysicsDef@@@@QBEPBVCPhysicsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Clear@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NEQ	NEQ	0042af3c	a,b,c	pickany	51	98	y	y	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+NEQ	NEQ	006b0fa0	a,b	pickany	51	182	y	y	??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$ReleaseDef@VCThingBaseDef@@@@YAXPAVCThingBaseDef@@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?CalculateRadius@CTCPhysicsBase@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefHolder@VCThingBaseDef@@@@QAE@XZ

@@ -11,6 +11,11 @@ public:
     float Mass;
     long InteractionFlags;
     bool PushableByHero;
+#ifdef FABLE_RETAIL_CPHYSICSDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_FC3): FableWin.pdb ?StatGetTypeName@CPhysicsDef@@SI?AVCCharString@@XZ (public static fastcall; a 41-byte body is
+// emitted in debug\definition_manager.obj; no Ego_r.pdb or Fable.exe copy, and the home 0x006B0FA0 builds the literal in place: inline). Declaration here, the inline body at the end.
+public: static CCharString FABLE_FASTCALL StatGetTypeName();
+#endif
 #ifdef FABLE_RETAIL_CPHYSICSDEF_ALLOC
 // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
 // ?Alloc@CPhysicsDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
@@ -31,4 +36,9 @@ public:
 #endif
 };
 FABLE_STATIC_ASSERT_AT(15, sizeof(CPhysicsDef)==68);
+#ifdef FABLE_RETAIL_CPHYSICSDEF_TYPENAME_INLINE
+// The inline body (S2_SIZE2's out-of-class form), so a TU that instantiates GetSubDef<CPhysicsDef> builds the "CPhysicsDef" literal in place
+// as the home 0x006B0FA0 does. Needs fable_string.h (CCharString complete). Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CPhysicsDef::StatGetTypeName(){return CCharString("CPhysicsDef",-1);}
+#endif
 #endif

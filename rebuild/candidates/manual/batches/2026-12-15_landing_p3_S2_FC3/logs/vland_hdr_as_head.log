@@ -1,0 +1,19 @@
+addr       parity           behav  name
+006b0780   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006b0780   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+006b0780   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006b0780   WARN SHARED_HEADER_AVAILABLE CThingPhysicsMeshInfo (engine/CThingPhysicsMeshInfo.h)
+006b0780   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006b0780   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006b0780   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006b0780   RELOCATION_MATCH PASS   OnCreate
+005bf77d   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005bf77d   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+005bf77d   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+005bf77d   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005bf77d   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005bf77d   RELOCATION_MATCH PASS   GetResurrectionItemInInventory
+
+WINS: 2
+  006b0780 RELOCATION_MATCH CTCPhysicsBase::?OnCreate@CTCPhysicsBase@@UAEXXZ
+  005bf77d RELOCATION_MATCH CTCInventoryBase::?GetResurrectionItemInInventory@CTCInventoryBase@NInventory@@QAEPAVCThing@@XZ

@@ -1,4 +1,5 @@
 // CTCPhysicsBase::OnCreate() -- on creation: remember the start position, fetch the physics sub-def of the thing's definition (or drop it when the thing has no definition), derive the radius (mesh bounding-circle radius, else half the def's diameter, else 1), stop the body and mark it moving
+// Leaf: ?OnCreate@CTCPhysicsBase@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006B0780, 198 bytes (plain `ret`). CTCPhysicsBase vtable 0x0125D2C4 slot 4 (PDB ?OnCreate@CTCPhysicsBase@@UAEXXZ).
 // Callees: CTCBase::GetDefinitionManager() const @ 0x006869D0 (PDB IBEABVCGameDefinitionManager@@XZ), CDefinitionManager::
 //   GetDef<CThingBaseDef>(long, CDefPointer<const ..>*) const @ 0x0042AF3C, CDefClassBase::GetSubDef<CPhysicsDef>(CDefPointer<const ..>*) const @ 0x006B0FA0, the def
@@ -19,85 +20,32 @@ class C3DVector { public:
     void Zero() { X = Y = Z = 0.0f; }
 };
 class C2DVector { public: float X, Y; };
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                             // slot 1
-};
-struct CDefBase : CDefVirtual {
-    long m_refCount;                                    // +0x04
-};
-template <class T> class CDefPointer { public:
-    CDefBase* Object;                                   // the pointee as its non-const base (engine/CDefPointer.h)
-    CDefPointer() : Object(0) { }
-    T* operator->() const { return static_cast<T*>(Object); }
-    void Clear()
-    {
-        CDefBase* object = Object;
-        if (object) {
-            if (DecRefToZero(object->m_refCount))
-                object->Destroy();
-            Object = 0;
-        }
-        Object = 0;
-    }
-};
-template <class T> FABLE_FORCEINLINE void ReleaseDef(T* def)
-{
-    if (def && DecRefToZero(def->m_refCount))
-        def->Destroy();
-}
-template <class T> struct CDefHolder {                  // owns the reference GetDef handed over
-    T* Object;
-    FABLE_FORCEINLINE ~CDefHolder() { ReleaseDef(Object); }
-};
-class CDefClassBase : public CDefBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x006B0FA0 GetSubDef<CPhysicsDef> (Ego_r / FableWin template)
-};
-class CPhysicsDef : public CDefClassBase { public:
-    unsigned char _pad08[0x28 - 0x08];
-    float Diameter;                                     // +0x28
-};
-void* FindDef_s7r_0();
-#pragma auto_inline(off)
-// Same-TU body of GetSubDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-{
-    void* def = FindDef_s7r_0();
-    if (!def)
-        return false;
-    void* old = *(void**)out;
-    if (old != def) {
-        if (old)
-            ReleaseDef_s7(old);
-        *(void**)out = def;
-    }
-    return true;
-}
-#pragma auto_inline(on)
-class CThingBaseDef : public CDefClassBase { public: };
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef> (FableWin.pdb template)
-};
+// Copy fix (PLAN3 S2_FC3, family (c)): HEAD's same-TU stand-in bodies defined ??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z
+//   (home 0x006B0FA0, referenced by the graded call;
+//   the home precedes this object in catalog order, so the link keeps the home's copy) and
+//   ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z (home 0x0042AF3C) with fake bytes over made-up
+//   FindDef_s7r callees. The def side moves onto the shared engine/CPhysicsDef.h, CThingBaseDef.h and CDefinitionManager.h: the visible noinline
+//   GETSUBDEF_BODY and the home's size-mode GetDef<CThingBaseDef> body are the real bodies. PhysicsDef.Clear() is the shared inline Reset(0)
+//   (FABLE_RETAIL_CDEFPOINTER_RESET: release, its null-tested zero store, then the unconditional one).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_RESET
+#define FABLE_RETAIL_CPHYSICSDEF_TYPENAME_INLINE
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CPhysicsDef.h"
+#include "engine/CDefinitionManager.h"
 class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
-void* FindDef_s7r_1();
-#pragma auto_inline(off)
-// Same-TU body of GetDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long p0, CDefPointer<const T>* out) const
-{
-    void* def = FindDef_s7r_1();
-    if (!def)
-        return false;
-    void* old = *(void**)out;
-    if (old != def) {
-        if (old)
-            ReleaseDef_s7(old);
-        *(void**)out = def;
-    }
-    return true;
-}
-#pragma auto_inline(on)
 class CThingPhysicsMeshInfo { public:
     unsigned short BankIndex;                           // +0x00
     float     RenderSizeX;                              // +0x04
@@ -229,7 +177,7 @@ public:
     float CalculateRadius()
     {
         CThingPhysicsMeshInfo* mesh = GetPhysicsMeshInfo();
-        return mesh ? mesh->BoundingCircleRadius : (PhysicsDef.Object ? PhysicsDef->Diameter * 0.5f : 1.0f);
+        return mesh ? mesh->BoundingCircleRadius : (PhysicsDef.Get() ? PhysicsDef->Diameter * 0.5f : 1.0f);
     }
 };
 
@@ -240,10 +188,9 @@ void CTCPhysicsBase::OnCreate()
     if (defIndex != 0) {
         CDefPointer<const CThingBaseDef> thingDef;
         GetDefinitionManager().GetDef(defIndex, &thingDef);
-        CDefHolder<CThingBaseDef> def = { static_cast<CThingBaseDef*>(thingDef.Object) };
-        def.Object->GetSubDef(&PhysicsDef);
+        thingDef->GetSubDef(&PhysicsDef);
     } else
-        PhysicsDef.Clear();
+        PhysicsDef.Reset(0);
     Radius = CalculateRadius();
     Velocity.Zero();
     Moving = true;

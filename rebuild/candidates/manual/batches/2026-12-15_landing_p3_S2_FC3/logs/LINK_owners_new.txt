@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+005c0cfb.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CResurrectionItemDef>(class CDefPointer<class CResurrectionItemDef const> *)const " (??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z) already defined in 005bf77d.obj
+006b0fa0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CPhysicsDef>(class CDefPointer<class CPhysicsDef const> *)const " (??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z) already defined in 006b0780.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_S2_FC3\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

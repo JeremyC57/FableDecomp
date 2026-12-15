@@ -1,5 +1,5 @@
 // CTCInventoryBase::GetResurrectionItemInInventory() -- walk every inventory item; for each whose def has a resurrection sub-def, create its object and return it when it carries interface 0xE1, otherwise poke its interface-0x1A component and go on; null when none
-// Leaf: GetResurrectionItemInInventory
+// Leaf: ?GetResurrectionItemInInventory@CTCInventoryBase@NInventory@@QAEPAVCThing@@XZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad21[0x44 - 0x21] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF77D, 334 bytes, plain `ret`. Size TU with a frame pointer:
@@ -47,49 +47,34 @@ public:
 struct CTCInterface1A {
 };
 
-template <class T> class CDefPointer;
-class CDefClassBase { public:
-    virtual void v00();
-    virtual void Destroy();                                 // slot 1
-    long RefCount;                                          // +0x04
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005C0CFB GetSubDef<CResurrectionItemDef> (Ego_r.pdb template)
-};
-template <class T> class CDefPointer { public:
-    CDefClassBase* Object;                                  // the pointee as its non-const base (engine/CDefPointer.h)
-    CDefPointer() { Object = 0; }
-    FABLE_FORCEINLINE ~CDefPointer()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->Destroy();
-    }
-    T* operator->() const { return static_cast<T*>(Object); }
-};
-class CResurrectionItemDef : public CDefClassBase { public: };
-class CThingBaseDef : public CDefClassBase { public: };
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef> (FableWin.pdb template)
-};
+// Copy fix (PLAN3 S2_FC3, family (c)): HEAD's same-TU stand-in bodies defined ??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z
+//   (home 0x005C0CFB, referenced by the graded call;
+//   the home precedes this object in catalog order, so the link keeps the home's copy) and
+//   ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z (home 0x0042AF3C) with fake bytes over made-up
+//   LookUpDef / LookUpSubDef callees. The def side moves onto the shared engine/CResurrectionItemDef.h (VIRTUAL_MODEL; the inline StatGetTypeName under
+//   FABLE_RETAIL_CRESURRECTIONITEMDEF_TYPENAME_INLINE, FableWin.pdb), CThingBaseDef.h and CDefinitionManager.h: the visible noinline GETSUBDEF_BODY
+//   and GETDEF_GLOBAL_BODY (REREAD SetDynamicCast) are the real bodies, and this TU's optimize("s") gives both instances the homes' size-mode form.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CRESURRECTIONITEMDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CRESURRECTIONITEMDEF_TYPENAME_INLINE
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CResurrectionItemDef.h"
+#include "engine/CDefinitionManager.h"
 class CGameDefinitionManager : public CDefinitionManager
 {
 };
 
-// Same-TU stand-ins (see the Shape note).
-CDefClassBase* LookUpDef(long index);
-CDefClassBase* LookUpSubDef(const CDefClassBase* def);
-#pragma auto_inline(off)
-template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    CDefClassBase* def = LookUpDef(index);
-    out->Object = def;
-    return def != 0;
-}
-template <class T> bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-{
-    CDefClassBase* def = LookUpSubDef(this);
-    out->Object = def;
-    return def != 0;
-}
-#pragma auto_inline(on)
 
 namespace NInventory {
 class CItem { public:
