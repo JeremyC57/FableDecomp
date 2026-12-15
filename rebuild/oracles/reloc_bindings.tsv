@@ -46100,3 +46100,16 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bd27f0	00bd27f0
 ?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00be1a80	00be1a80
 ?InvalidateEdge@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00bf6cd0	00bf6cd0
+?GetCurrentStateGroupType@CGameScriptThing@@UBE?AW4EAIStateGroupType@@XZ	008d0470	008d0470
+?DrawBlockGetSizeZAt@CMap@@UBEMKKM@Z	008f7800	008f7800
+?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ	00918b50	00918b50
+?InitCreaturePosition@CAIStateGroup_SitForMeal@@MAE_NXZ	00945cb0	00945cb0
+?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	0095ebf0	0095ebf0
+?GetDefault@CMeshBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	00a23a30	00a23a30
+?Render@CEngineResourceManager@@UAEXABVCEngineComponentRenderParams@@@Z	00b3b7c0	00b3b7c0
+?Render@CEngineScreenEffectGlowRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	00b619b0	00b619b0
+?GetBoundingBoxTransform@CEngineInternalPrimitiveOcclusionGroup@@UAE_NAAVCMatrix3x4@@@Z	00bacbd0	00bacbd0
+?GetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z	00bc55b0	00bc55b0
+?GetAsOcclusionPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ	00bc57f0	00bc57f0
+?GetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z	00bc61c0	00bc61c0
+?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z	00be1df0	00be1df0

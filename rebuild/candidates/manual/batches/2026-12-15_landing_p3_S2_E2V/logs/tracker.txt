@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	008d0470	rtti_identified	->	agree_pdb	1	?GetCurrentStateGroupType@CGameScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+MOVE	008f7800	rtti_identified	->	agree_pdb	1	?DrawBlockGetSizeZAt@CMap@@UBEMKKM@Z
+MOVE	00918b50	rtti_identified	->	agree_pdb	1	?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ
+MOVE	00945cb0	rtti_identified	->	agree_pdb	1	?InitCreaturePosition@CAIStateGroup_SitForMeal@@MAE_NXZ
+MOVE	0095ebf0	rtti_identified	->	agree_pdb	1	?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+MOVE	00a23a30	rtti_identified	->	agree_pdb	1	?GetDefault@CMeshBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+MOVE	00b3b7c0	rtti_identified	->	agree_pdb	1	?Render@CEngineResourceManager@@UAEXABVCEngineComponentRenderParams@@@Z
+MOVE	00b619b0	rtti_identified	->	agree_pdb	1	?Render@CEngineScreenEffectGlowRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+MOVE	00bacbd0	rtti_identified	->	agree_pdb	1	?GetBoundingBoxTransform@CEngineInternalPrimitiveOcclusionGroup@@UAE_NAAVCMatrix3x4@@@Z
+MOVE	00bc55b0	rtti_identified	->	agree_pdb	1	?GetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+MOVE	00bc57f0	rtti_identified	->	agree_pdb	1	?GetAsOcclusionPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ
+MOVE	00bc61c0	rtti_identified	->	agree_pdb	1	?GetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+MOVE	00be1df0	rtti_identified	->	agree_pdb	1	?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

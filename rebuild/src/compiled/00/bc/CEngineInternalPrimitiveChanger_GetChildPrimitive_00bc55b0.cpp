@@ -2,7 +2,11 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC55B0, length 35 bytes.
 // Callees: none. Shape: as the viewport's @ 0x00BE1DF0 -- count `(last - first) / 8`, unsigned range test, the entry's primitive tested and returned through
 // the shared `xor eax,eax` tail.
+// Leaf: ?GetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+// Name fix (PLAN3 S2_E2V, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEngineInternalPrimitiveChanger); the local model
+//   declares it virtual (the base model already has its vptr, so nothing moves), returning the PDB CEnginePersistentPrimitiveBase*.
 class CEngineInternalPrimitiveBase;
+class CEnginePersistentPrimitiveBase;   // the PDB return type (forward declaration; the child pointer is returned as one)
 class C3DBoundingBox { public: float Min[3]; float Max[3]; };
 
 struct CEngineInternalPrimitiveVtable {           // the retail CEngineInternalPrimitiveBase vtable slots used by the group/changer/viewport bodies
@@ -47,12 +51,12 @@ struct CEngineInternalPrimitiveChanger : CEngineInternalPrimitiveBase {   // no 
     long                m_currentIndex;            // +0x58 (-1 = none)
     unsigned char       _pad5c[4];
     unsigned long       m_flags;                   // +0x60
-    CEngineInternalPrimitiveBase* GetChildPrimitive(unsigned long index);
+    virtual CEnginePersistentPrimitiveBase* GetChildPrimitive(unsigned long index);
 };
 
-CEngineInternalPrimitiveBase* CEngineInternalPrimitiveChanger::GetChildPrimitive(unsigned long index)
+CEnginePersistentPrimitiveBase* CEngineInternalPrimitiveChanger::GetChildPrimitive(unsigned long index)
 {
     if (index < Primitives.GetCount() && Primitives.m_pFirst[index].m_pPrimitive != 0)
-        return Primitives.m_pFirst[index].m_pPrimitive;
+        return (CEnginePersistentPrimitiveBase*)Primitives.m_pFirst[index].m_pPrimitive;
     return 0;
 }

@@ -1,5 +1,7 @@
 // CAIStateGroup_BoastingCrowdMember::OnReplace() -- when the boaster is alive and has a crowd component (interface 0x74), tells that component this creature has left the crowd
-// Leaf: ?OnReplace@CAIStateGroup_BoastingCrowdMember@@QAEXXZ
+// Leaf: ?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+// Name fix (PLAN3 S2_E2V, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_BoastingCrowdMember); the local model
+//   declares it protected virtual (the base model already has its vptr, so nothing moves).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- HasInterface + the ternary GetTC model on a GetPItem() thing local: the crowd loads straight into ecx before the creature argument
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0095EBF0, length 107 bytes.
@@ -53,7 +55,8 @@ class CAIStateGroupBase { public:
 
 struct CAIStateGroup_BoastingCrowdMember : CAIStateGroupBase {
     CIntelligentPointer<CThing> PBoaster;           // +0x14
-    void OnReplace();
+protected:
+    virtual void OnReplace();
 };
 
 void CAIStateGroup_BoastingCrowdMember::OnReplace()

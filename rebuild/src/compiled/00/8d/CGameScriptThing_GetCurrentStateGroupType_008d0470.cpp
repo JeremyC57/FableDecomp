@@ -2,6 +2,9 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D0470, length 64 bytes.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 four times (on +0xc), the state-group getter @ 0x006D5AE0 (a tail jump; labelled "_Cons_val<...>", propagated).
 // Shape: the pointer address in esi, `xor eax,eax` on the fall-through.
+// Leaf: ?GetCurrentStateGroupType@CGameScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+// Name fix (PLAN3 S2_E2V, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CGameScriptThing); the local model
+//   declares it public virtual const, returning EAIStateGroupType (MS forward enum; the callee 0x006D5AE0 keeps its HEAD spelling), with the vptr word taking the first 4 bytes of the old leading pad (same layout).
 struct CTCGraphicAppearance_Retail;
 class CCharString { public:
     void* m_pData;
@@ -41,19 +44,20 @@ public:
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
 
+enum EAIStateGroupType;                            // MS forward enum (int-sized)
 class CGameScriptThing { public:
-    unsigned char             _pad[0xc];
+    unsigned char             _pad[0x8];
     CIntelligentPointer<CThing_Retail> m_thing;            // +0x0c
-    long GetCurrentStateGroupType();
+    virtual EAIStateGroupType GetCurrentStateGroupType() const;
 };
 
-long CGameScriptThing::GetCurrentStateGroupType()
+EAIStateGroupType CGameScriptThing::GetCurrentStateGroupType() const
 {
     if (m_thing.GetPItem()) {
         if (!m_thing.GetPItem()->m_dead) {
             if (m_thing.GetPItem()->m_type == 1)
-                return m_thing.GetPItem()->GetCurrentStateGroupType();
+                return (EAIStateGroupType)m_thing.GetPItem()->GetCurrentStateGroupType();
         }
     }
-    return 0;
+    return (EAIStateGroupType)0;
 }

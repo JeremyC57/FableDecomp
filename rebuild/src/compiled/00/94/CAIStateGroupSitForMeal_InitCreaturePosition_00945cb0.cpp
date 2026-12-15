@@ -1,5 +1,7 @@
 // CAIStateGroup_SitForMeal::InitCreaturePosition() -- place the creature next to the cooking pot when the meal is runnable
-// Leaf: ?InitCreaturePosition@CAIStateGroup_SitForMeal@@QAE_NXZ
+// Leaf: ?InitCreaturePosition@CAIStateGroup_SitForMeal@@MAE_NXZ
+// Name fix (PLAN3 S2_E2V, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_SitForMeal); the local model
+//   declares it protected virtual (the base model already has its vptr, so nothing moves).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00945CB0, length 66 bytes.
 // Callees: virtual slot 11 (+0x2c, IsRunnable) on this, GetPCookingPot @ 0x00945A90,
 // CThingPhysical::GetPos @ 0x004C73D0 (reference into the physics block),
@@ -42,7 +44,8 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_SitForMeal : CAIStateGroupBase {
-    bool InitCreaturePosition();
+protected:
+    virtual bool InitCreaturePosition();
 private:
     CThing* GetPCookingPot() const;                   // 0x00945A90
 public:

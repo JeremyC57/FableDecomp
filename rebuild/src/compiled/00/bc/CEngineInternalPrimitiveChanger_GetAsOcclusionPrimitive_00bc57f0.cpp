@@ -2,7 +2,11 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC57F0, length 42 bytes.
 // Callees: virtual slot 27 (GetAsOcclusionPrimitive) of the child (a sibling jump with the child in ecx). Shape: `cmp eax,-1`, the unsigned range test against
 // `(last - first) / 8`, the null test, then the jump; the three failure paths share `xor eax,eax`.
+// Leaf: ?GetAsOcclusionPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ
+// Name fix (PLAN3 S2_E2V, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEngineInternalPrimitiveChanger); the local model
+//   declares it with the PDB return type CEngineInternalPrimitiveOcclusionBase*, on the local slot-27 model too (the virtual call to the child binds no name); it was already virtual.
 class CEngineInternalPrimitiveBase;
+class CEngineInternalPrimitiveOcclusionBase;   // the PDB return type of slot 27 (forward declaration)
 class C3DBoundingBox { public: float Min[3]; float Max[3]; };
 
 struct CEngineInternalPrimitiveVtable {           // the retail CEngineInternalPrimitiveBase vtable slots used by the group/changer/viewport bodies
@@ -15,7 +19,7 @@ struct CEngineInternalPrimitiveVtable {           // the retail CEngineInternalP
     virtual void SetAnimation(void* animation);                      // slot 23 (+0x5c)
     virtual void SetPosition(void* position);                        // slot 24 (+0x60)
     virtual void v25(); virtual void v26();
-    virtual CEngineInternalPrimitiveVtable* GetAsOcclusionPrimitive();   // slot 27 (+0x6c)
+    virtual CEngineInternalPrimitiveOcclusionBase* GetAsOcclusionPrimitive();   // slot 27 (+0x6c)
     virtual void ResetOcclusionInfo(long layer);                     // slot 28 (+0x70)
 };
 
@@ -47,10 +51,10 @@ struct CEngineInternalPrimitiveChanger : CEngineInternalPrimitiveBase {   // no 
     long                m_currentIndex;            // +0x58 (-1 = none)
     unsigned char       _pad5c[4];
     unsigned long       m_flags;                   // +0x60
-    virtual CEngineInternalPrimitiveVtable* GetAsOcclusionPrimitive();
+    virtual CEngineInternalPrimitiveOcclusionBase* GetAsOcclusionPrimitive();
 };
 
-CEngineInternalPrimitiveVtable* CEngineInternalPrimitiveChanger::GetAsOcclusionPrimitive()
+CEngineInternalPrimitiveOcclusionBase* CEngineInternalPrimitiveChanger::GetAsOcclusionPrimitive()
 {
     long index = m_currentIndex;
     if (index != -1 && (unsigned long)index < Primitives.GetCount()) {

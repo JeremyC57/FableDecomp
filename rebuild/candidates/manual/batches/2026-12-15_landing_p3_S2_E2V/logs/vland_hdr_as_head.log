@@ -1,0 +1,72 @@
+addr       parity           behav  name
+008d0470   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008d0470   WARN SHARED_HEADER_AVAILABLE CGameScriptThing (engine/CGameScriptThing.h)
+008d0470   RELOCATION_MATCH PASS   GetCurrentStateGroupType
+008f7800   WARN SHARED_HEADER_AVAILABLE CHeightMapCell (engine/CHeightMapCell.h)
+008f7800   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+008f7800   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+008f7800   MATCH            PASS   DrawBlockGetSizeZAt
+00918b50   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00918b50   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00918b50   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00918b50   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00918b50   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_Gaze (engine/CAIStateGroup_Gaze.h)
+00918b50   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GazeAtWork (engine/CAIStateGroup_GazeAtWork.h)
+00918b50   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00918b50   RELOCATION_MATCH PASS   InitCreaturePosition
+00945cb0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00945cb0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00945cb0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00945cb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00945cb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_SitForMeal (engine/CAIStateGroup_SitForMeal.h)
+00945cb0   RELOCATION_MATCH PASS   InitCreaturePosition
+0095ebf0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0095ebf0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0095ebf0   RELOCATION_MATCH PASS   OnReplace
+00a23a30   WARN SHARED_HEADER_AVAILABLE CMeshBankStateBlock (engine/CMeshBankStateBlock.h)
+00a23a30   MATCH            PASS   GetDefault
+00b3b7c0   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00b3b7c0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b3b7c0   WARN SHARED_HEADER_AVAILABLE CEngineResourceManager (engine/CEngineResourceManager.h)
+00b3b7c0   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+00b3b7c0   RELOCATION_MATCH PASS   Render
+00b619b0   WARN SHARED_HEADER_AVAILABLE CEngineScreenEffectGlowRenderer (engine/CEngineScreenEffectGlowRenderer.h)
+00b619b0   WARN RELOC_NAME: ?FinishRender@CEngineScreenEffectGlowRenderer@@QAEXXZ -> 00b5ec90 labelled 'CEngineScreenEffectGlowRenderer::ReleaseGlowTextures'
+00b619b0   RELOCATION_MATCH PASS   Render
+00bacbd0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00bacbd0   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00bacbd0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveOcclusionGroup (engine/CEngineInternalPrimitiveOcclusionGroup.h)
+00bacbd0   RELOCATION_MATCH PASS   GetBoundingBoxTransform
+00bc55b0   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00bc55b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bc55b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bc55b0   MATCH            PASS   GetChildPrimitive
+00bc57f0   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00bc57f0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bc57f0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bc57f0   MATCH            PASS   GetAsOcclusionPrimitive
+00bc61c0   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00bc61c0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bc61c0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bc61c0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveGroup (engine/CEngineInternalPrimitiveGroup.h)
+00bc61c0   MATCH            PASS   GetChildPrimitive
+00be1df0   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00be1df0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00be1df0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00be1df0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DViewport (engine/CEngineInternalPrimitive2DViewport.h)
+00be1df0   MATCH            PASS   GetChildPrimitive
+
+WINS: 13
+  008d0470 RELOCATION_MATCH CGameScriptThing::?GetCurrentStateGroupType@CGameScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+  008f7800 MATCH CMap::?DrawBlockGetSizeZAt@CMap@@UBEMKKM@Z
+  00918b50 RELOCATION_MATCH CAIStateGroup_GazeAtWork::?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ
+  00945cb0 RELOCATION_MATCH CAIStateGroup_SitForMeal::?InitCreaturePosition@CAIStateGroup_SitForMeal@@MAE_NXZ
+  0095ebf0 RELOCATION_MATCH CAIStateGroup_BoastingCrowdMember::?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+  00a23a30 MATCH CMeshBankStateBlock::?GetDefault@CMeshBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+  00b3b7c0 RELOCATION_MATCH CEngineResourceManager::?Render@CEngineResourceManager@@UAEXABVCEngineComponentRenderParams@@@Z
+  00b619b0 RELOCATION_MATCH CEngineScreenEffectGlowRenderer::?Render@CEngineScreenEffectGlowRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+  00bacbd0 RELOCATION_MATCH CEngineInternalPrimitiveOcclusionGroup::?GetBoundingBoxTransform@CEngineInternalPrimitiveOcclusionGroup@@UAE_NAAVCMatrix3x4@@@Z
+  00bc55b0 MATCH CEngineInternalPrimitiveChanger::?GetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+  00bc57f0 MATCH CEngineInternalPrimitiveChanger::?GetAsOcclusionPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ
+  00bc61c0 MATCH CEngineInternalPrimitiveGroup::?GetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+  00be1df0 MATCH CEngineInternalPrimitive2DViewport::?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z

@@ -2,7 +2,11 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE1DF0, length 45 bytes.
 // Callees: none. Shape: the count is `(last - first) / 8` (`sar edx,3`), the range test is unsigned (`jae`), the entry's primitive (at +4) is tested and
 // returned through the shared `xor eax,eax` tail.
+// Leaf: ?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+// Name fix (PLAN3 S2_E2V, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEngineInternalPrimitive2DViewport); the local model
+//   declares it virtual (the base model already has its vptr, so nothing moves), returning the PDB CEnginePersistentPrimitiveBase*.
 class CEngineInternalPrimitiveBase;
+class CEnginePersistentPrimitiveBase;   // the PDB return type (forward declaration; the child pointer is returned as one)
 class C3DBoundingBox { public: float Min[3]; float Max[3]; };
 
 struct CEngineInternalPrimitiveVtable {           // the retail CEngineInternalPrimitiveBase vtable slots used by the group/changer/viewport bodies
@@ -44,12 +48,12 @@ void __fastcall UpdatePosition_00b91840(CEngineInternalPrimitiveBase* primitive,
 class CEngineInternalPrimitive2DViewport : public CEngineInternalPrimitiveBase { public:   // engine/CEngineInternalPrimitive2DViewport.h: Primitives at +0x94
     unsigned char       _pad48[0x94 - 0x48];
     CRetailHandleVector Primitives;                // +0x94 (retail: three words)
-    CEngineInternalPrimitiveBase* GetChildPrimitive(unsigned long index);
+    virtual CEnginePersistentPrimitiveBase* GetChildPrimitive(unsigned long index);
 };
 
-CEngineInternalPrimitiveBase* CEngineInternalPrimitive2DViewport::GetChildPrimitive(unsigned long index)
+CEnginePersistentPrimitiveBase* CEngineInternalPrimitive2DViewport::GetChildPrimitive(unsigned long index)
 {
     if (index < Primitives.GetCount() && Primitives.m_pFirst[index].m_pPrimitive != 0)
-        return Primitives.m_pFirst[index].m_pPrimitive;
+        return (CEnginePersistentPrimitiveBase*)Primitives.m_pFirst[index].m_pPrimitive;
     return 0;
 }

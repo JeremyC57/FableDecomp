@@ -1,5 +1,7 @@
 // CAIStateGroup_GazeAtWork::InitCreaturePosition() -- place the creature next to a free gaze marker.
-// Leaf: ?InitCreaturePosition@CAIStateGroup_GazeAtWork@@QAE_NXZ
+// Leaf: ?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ
+// Name fix (PLAN3 S2_E2V, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_GazeAtWork); the local model
+//   declares it protected virtual (the base model already has its vptr, so nothing moves).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00918B50, length 51 bytes.
 // Callees: the virtual IsRunnable (slot 11, +0x2c), CAIStateGroup_Gaze::FindFreeGazePos @ 0x00918880,
 // CThing::GetPosition @ 0x004C73D0 (manifest "CVertexBufferWin32::DoSizeof" is propagated; it returns the
@@ -47,7 +49,8 @@ struct CAIStateGroup_Gaze : CAIStateGroupBase {
 };
 
 struct CAIStateGroup_GazeAtWork : CAIStateGroup_Gaze {
-    bool InitCreaturePosition();
+protected:
+    virtual bool InitCreaturePosition();
 };
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target

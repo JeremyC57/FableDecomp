@@ -3,6 +3,9 @@
 // Callees: virtual slot 17 (GetBoundingBoxWorldSpace, the box local by reference), C3DBoundingBox::CalculateMatrix(CMatrix3x4*) @ 0x00ADEBC0 (on the local, the
 // argument matrix). Shape: byte-identical to CEngineInternalPrimitiveGroup::GetBoundingBoxTransform @ 0x00BC5FC0 (landed): the 0x18-byte local is uninitialised;
 // the success path is the `if` body (fall-through) and the `xor al,al` failure sits at the end, each releasing the frame.
+// Leaf: ?GetBoundingBoxTransform@CEngineInternalPrimitiveOcclusionGroup@@UAE_NAAVCMatrix3x4@@@Z
+// Name fix (PLAN3 S2_E2V, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEngineInternalPrimitiveOcclusionGroup); the local model
+//   declares it virtual (the base model already has its vptr, so nothing moves).
 class CMatrix3x4 { public: float m_rows[12]; };
 class C3DBoundingBox { public:
     float Min[3]; float Max[3];
@@ -18,7 +21,7 @@ struct CEngineInternalPrimitiveVtable {           // the retail CEngineInternalP
 
 class CEngineInternalPrimitiveOcclusionGroup : public CEngineInternalPrimitiveVtable { public:   // engine/CEngineInternalPrimitiveOcclusionGroup.h (PDB, 0x64 bytes); only the vtable is touched
     unsigned char _pad04[0x60];
-    bool GetBoundingBoxTransform(CMatrix3x4& transform);
+    virtual bool GetBoundingBoxTransform(CMatrix3x4& transform);
 };
 
 bool CEngineInternalPrimitiveOcclusionGroup::GetBoundingBoxTransform(CMatrix3x4& transform)
