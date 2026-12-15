@@ -1,0 +1,2 @@
+replace rebuild/src/compiled/00/a7/CNavNavigableLeafNode_SaveToFile_00a77a10.cpp
+replace rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_SaveToFile_00a77c30.cpp

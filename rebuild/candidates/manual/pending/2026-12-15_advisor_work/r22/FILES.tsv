@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/a7/CNavNavigableLeafNode_SaveToFile_00a77a10.cpp	4843234cfa3b97699d64cd3562a387d929143351	47	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r22/stage/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_SaveToFile_00a77a10.cpp	replace	15b8bb3c25956f23b0fdae5d2427a4723d166897
+rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_SaveToFile_00a77c30.cpp	4f8f2d1111666a4fbbde9987c156a3642a9e4025	33	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r22/stage/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_SaveToFile_00a77c30.cpp	replace	a3293fb8108b83b40561b481a98d6f03c2ba11bb

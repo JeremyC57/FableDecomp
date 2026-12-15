@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a77a10   RELOCATION_MATCH PASS   SaveToFile
+00a77c30   RELOCATION_MATCH PASS   SaveToFile
+
+WINS: 2
+  00a77a10 RELOCATION_MATCH CNavNavigableLeafNode::?SaveToFile@CNavNavigableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z
+  00a77c30 RELOCATION_MATCH CNavSwitchableLeafNode::?SaveToFile@CNavSwitchableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z
