@@ -5,6 +5,7 @@ Columns: action symbol target witness note. Actions: delete (symbol,target), add
 keeps its target and takes the given witness), rewitness. Every miss is reported and nothing is written if any line misses.
 Reports symbols with two or more targets before and after (a new one is a RELOC_CONFLICT to hold)."""
 import os, re, sys
+AN = re.compile(r'\?A0x[0-9a-f]{8}'); NA = lambda s: AN.sub('?A0x', s)   # (tools02f) anonymous-namespace hashes follow the build path
 from collections import defaultdict
 R = os.environ.get('FABLE_ROOT', '/home/user/FableDecomp'); p = R + '/rebuild/oracles/reloc_bindings.tsv'
 t = open(p).read(); assert t.endswith('\n')
@@ -16,6 +17,13 @@ def multi(rs):
 before = multi(rows)
 idx = defaultdict(list)
 for i, r in enumerate(rows): idx[(r[0], r[1])].append(i)
+nidx = defaultdict(list)
+for i, r in enumerate(rows): nidx[(NA(r[0]), r[1])].append(i)
+def look(s, t):
+    """(tools02f, S2_SUBDEF-2) the table rows of (s, t): exact first; else the same spelling up to the ?A0x hash (the kit was built in a
+    tree whose path hashes differently), when exactly one table spelling matches"""
+    if (s, t) in idx: return idx[(s, t)]
+    k = nidx.get((NA(s), t), []); return k if len({rows[i][0] for i in k}) == 1 else []
 c = defaultdict(int); miss = []; dele = set()
 for l in open(sys.argv[1]).read().splitlines()[1:]:
     if not l.strip(): continue
@@ -23,19 +31,19 @@ for l in open(sys.argv[1]).read().splitlines()[1:]:
     if '->' in wit: wit = wit.split('->')[-1].strip()   # a rewitness written `old -> new` (landing nf312 wrote it into the table once)
     if wit and not re.fullmatch(r'[0-9a-f]{8}', wit): miss.append('bad witness ' + l); continue
     if act == 'delete':
-        if (sym, tg) in idx: dele.update(idx[(sym, tg)]); c['delete'] += 1
+        if look(sym, tg): dele.update(look(sym, tg)); c['delete'] += 1
         else: miss.append(l)
     elif act == 'add':
-        if (sym, tg) in idx: miss.append('dup ' + l); continue
-        rows.append([sym, tg, wit]); idx[(sym, tg)].append(len(rows) - 1); c['add'] += 1
+        if look(sym, tg): miss.append('dup ' + l); continue
+        rows.append([sym, tg, wit]); idx[(sym, tg)].append(len(rows) - 1); nidx[(NA(sym), tg)].append(len(rows) - 1); c['add'] += 1
     elif act == 'replace':
         old, new = [s.strip() for s in sym.split(' -> ')]
-        if (old, tg) not in idx: miss.append(l); continue
-        for i in idx[(old, tg)]: rows[i] = [new, tg, wit or rows[i][2]]
+        if not look(old, tg): miss.append(l); continue
+        for i in look(old, tg): rows[i] = [new, tg, wit or rows[i][2]]
         c['replace'] += 1
     elif act == 'rewitness':
-        if (sym, tg) not in idx: miss.append(l); continue
-        for i in idx[(sym, tg)]: rows[i][2] = wit
+        if not look(sym, tg): miss.append(l); continue
+        for i in look(sym, tg): rows[i][2] = wit
         c['rewitness'] += 1
     else: miss.append('unknown action ' + l)
 out = [r for i, r in enumerate(rows) if i not in dele]

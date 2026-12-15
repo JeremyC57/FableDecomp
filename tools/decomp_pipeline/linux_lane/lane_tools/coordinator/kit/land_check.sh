@@ -62,7 +62,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
 DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
 # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
 if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py lmap.py hdr_gate.py strongdef_check.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py lmap.py hdr_gate.py strongdef_check.py lnk_gained.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
 [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
@@ -161,12 +161,13 @@ python3 $C32/c32book.py manifest $NR || stop manifest
 step 3
 # 3. tables
 python3 - $NR/TABLE_CHANGES.tsv $L/table_changes.tsv <<'PY' || stop table_filter
-import sys
-have = set(tuple(l.split('\t')[:2]) for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:])
+import sys, re
+NA = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)   # (tools02f) an ?A0x hash follows the build path: a pair is present up to it
+have = set((NA(l.split('\t')[0]), l.split('\t')[1]) for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:] if l.count('\t'))
 L = open(sys.argv[1]).read().splitlines(); keep = [L[0]]; skip = 0
 for l in L[1:]:
     q = l.split('\t')
-    if q and q[0] == 'add' and (q[1], q[2].lower()) in have: skip += 1; continue
+    if q and q[0] == 'add' and (NA(q[1]), q[2].lower()) in have: skip += 1; continue
     if l.strip(): keep.append(l)
 open(sys.argv[2], 'w').write('\n'.join(keep) + '\n'); print('table lines', len(keep) - 1, 'to apply;', skip, 'adds already in the table')
 PY
@@ -238,8 +239,9 @@ tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().
 bad = 0; print('old_symbol\ttarget\ttable_lines_left\tsources_outside_kit')
 todo = [(r['symbol'].split(' -> ')[0], r['target'].lower()) for r in csv.DictReader(open(sys.argv[1]), delimiter='\t', quoting=csv.QUOTE_NONE) if r['action'] in ('replace', 'delete')]
 if os.path.exists(sys.argv[4]): todo += [(q[0], q[1].lower()) for q in (l.split('\t') for l in open(sys.argv[4]).read().splitlines()[1:] if l.strip())]
+NA = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)   # (tools02f) table spellings compared up to the ?A0x hash
 for old, tgt in todo:
-    left = [q for q in tab if len(q) > 1 and q[0] == old and q[1].lower() == tgt]
+    left = [q for q in tab if len(q) > 1 and NA(q[0]) == NA(old) and q[1].lower() == tgt]
     dm = subprocess.run(['llvm-undname', old], capture_output=True, text=True).stdout.strip().splitlines()[-1]
     m = re.search(r'(\w+)::(~?\w+)\(', dm) or re.search(r'(\w+)::(\w+)$', dm)
     pat = r'\b%s::%s\b' % (m.group(1), m.group(2)) if m else re.escape(old)
@@ -337,6 +339,11 @@ print(' '.join(out))
 PY
 }
 sy() { grep -oP 'LNK2005: .*\(\K[^()\s]+(?=\) already defined)' $1 | sort -u; }
+# (tools02f, S2_SUBDEF-4) gained NEW_LOG HEAD_LOG: the LNK2005 symbols of NEW_LOG that HEAD_LOG lacks, and, for a symbol both logs list, each
+# definer object NEW_LOG names that HEAD_LOG does not (`symbol<TAB>+obj`): an extra copy of an existing clash is a gain too (the symbol-only
+# comparison read "0 gained" when a kit added definers to a clash HEAD already had). Objects are compared by basename, an Option S thin
+# row's object as its parent's (OPTION_S.tsv), so the one-object-per-unit link sets compare.
+gained() { python3 $KT/lnk_gained.py "$1" "$2" "$NR/OPTION_S.tsv" "$L/NEXTFIX_SYMBOLS.txt" 2>>$L/LINK_excused.txt; }   # step 6b writes NEXTFIX_SYMBOLS.txt
 step 6b
 # 6b. (tools02) strong-definition pre-check (kit/strongdef_check.py): each row object's defined symbols against the other landed rows' selves;
 #     a hit where one side is strong (a plain section, or a COMDAT of selection 1) is an LNK2005 waiting for the link (S2_01: 0x00848DB0 v 0x0084B7C0). A clash an
@@ -367,7 +374,7 @@ python3 -I $LT/c32x/work/lnk.py $L/lnk_with $robjs $dwith > $L/LINK_with.txt 2>&
 # (r14) the symbol sets come from the full link logs: lnk.py prints only its first 20 LNK2005 lines, so with more than 20 the stdout lists
 # differ by truncation alone; (r20) only the LNK2005 lines of the full logs are kept (the full logs pass 400 KB and fin.sh refuses them)
 [ -f $L/lnk_with/link.log ] && [ -f $L/lnk_head/link.log ] || stop "link.log missing (lnk.py)"
-newd=$(comm -23 <(sy $L/lnk_with/link.log) <(sy $L/lnk_head/link.log) | tee $L/LINK_new.txt | grep -c .)
+newd=$(gained $L/lnk_with/link.log $L/lnk_head/link.log | tee $L/LINK_new.txt | grep -c .)   # (tools02f) new symbols and definers gained
 grep 'LNK2005' $L/lnk_with/link.log > $L/LINK_with_lnk2005.log || true; grep 'LNK2005' $L/lnk_head/link.log > $L/LINK_head_lnk2005.log || true
 echo "link: $(echo $robjs | wc -w) row objects + $(echo $dobjs | wc -w) definers: $(head -1 $L/LINK_with.txt); definers alone: $(head -1 $L/LINK_head.txt); LNK2005 symbols $(sy $L/lnk_with/link.log | grep -c .) v $(sy $L/lnk_head/link.log | grep -c .), new $newd"
 [ "$newd" = 0 ] || { cat $L/LINK_new.txt; stop "new LNK2005"; }
@@ -408,9 +415,9 @@ if [ -n "$owners" ]; then mkdir -p $L/odef; plan $NR/OWNER_DEFINERS.txt > $L/ode
   odobjs=$(ls $L/odef/*.obj 2>/dev/null | tr '\n' ' '); nobjs=""; hobjs=""; for a in $owners; do hobjs="$hobjs $L/own_head/$a.obj"; done; nobjs=$(onetu $owners)
   python3 -I $LT/c32x/work/lnk.py $L/lnk_on $nobjs $odobjs > $L/LINK_owners_new.txt 2>&1; python3 -I $LT/c32x/work/lnk.py $L/lnk_oh $hobjs $odobjs > $L/LINK_owners_head.txt 2>&1
   [ -f $L/lnk_on/link.log ] && [ -f $L/lnk_oh/link.log ] || stop "owner link.log missing (lnk.py)"
-  onew=$(comm -23 <(sy $L/lnk_on/link.log) <(sy $L/lnk_oh/link.log) | tee $L/LINK_owners_gained.txt | grep -c .)   # (r14) full logs, as step 7
+  onew=$(gained $L/lnk_on/link.log $L/lnk_oh/link.log | tee $L/LINK_owners_gained.txt | grep -c .)   # (r14) full logs, as step 7; (tools02f) definers gained too
   grep 'LNK2005' $L/lnk_on/link.log > $L/LINK_owners_new_lnk2005.log || true; grep 'LNK2005' $L/lnk_oh/link.log > $L/LINK_owners_head_lnk2005.log || true
-  echo "owner link: $(echo $owners | wc -w) new owner objects + $(echo $odobjs | wc -w) definers: $(head -1 $L/LINK_owners_new.txt); HEAD owner objects: $(head -1 $L/LINK_owners_head.txt); LNK2005 symbols gained $onew"
+  echo "owner link: $(echo $owners | wc -w) new owner objects + $(echo $odobjs | wc -w) definers: $(head -1 $L/LINK_owners_new.txt); HEAD owner objects: $(head -1 $L/LINK_owners_head.txt); LNK2005 symbols or definers gained $onew"
   [ "$onew" = 0 ] || { cat $L/LINK_owners_gained.txt; stop "owner ports gain LNK2005"; }
   rm -rf $L/lnk_on $L/lnk_oh $L/odef/*.obj $L/own_head/*.obj; fi
 step 8

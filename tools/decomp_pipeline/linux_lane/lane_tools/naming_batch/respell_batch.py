@@ -181,6 +181,12 @@ def PDB_NAMES():
         _PDB.append(NS.pdb_names())
     return _PDB[0]
 
+def IS_STD(sym):
+    """tools02f (G05-2): the tracker's own std / compiler-generated test (naming_status.is_std), so the prediction and the tracker agree."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
+    import naming_status as NS
+    return NS.is_std(sym)
+
 def objsyms(path):
     sys.path.insert(0, CO)
     from objeq_rename import coff
@@ -373,6 +379,8 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
         after = (names - gone) | newp   # tools02b (S2_03-1 / S2_04-2): the respelt spelling is a spelling of the target after the kit
         if names and P and after == {P} and r.get('status') != 'agree_pdb' and (P in PDB_NAMES() or r.get('rtti') == P):
             moves_pred[t] = (r.get('status', '-'), 'agree_pdb')
+        elif names and P and after == {P} and r.get('status') != 'agree_std' and P not in PDB_NAMES() and IS_STD(P):
+            moves_pred[t] = (r.get('status', '-'), 'agree_std')   # tools02f (G05-2): an STL / compiler name no PDB set spells reads agree_std
     W('EXPECTED_MOVES.tsv', 'address\tfrom\tto\n', [(t, f, to) for t, (f, to) in sorted(moves_pred.items())])
     hah = []
     sys.path.insert(0, KT)

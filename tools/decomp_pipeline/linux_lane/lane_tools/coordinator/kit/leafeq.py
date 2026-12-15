@@ -2,20 +2,24 @@
 """leafeq.py <head.obj> <new.obj> <head_leaf> <new_leaf> [RENAME.tsv] : the graded function's COMDAT only (naming kits n02+, for ports
 whose class model changes, so the whole-object objeq_rename does not apply): the section defining <head_leaf> in HEAD and the one
 defining <new_leaf> in the new object have equal size, characteristics and raw bytes, and equal relocations (offset, type, target name
-after the map; the leaf pair itself is mapped). PASS / FAIL on the last line."""
+after the map; the leaf pair itself is mapped). PASS / FAIL on the last line.
+(tools02f, S2_SUBDEF-2) Anonymous-namespace hashes are normalised everywhere (objeq_rename.N: only the 8 hex digits after `?A0x`), in the
+leaf names, the map and the relocation targets: the hash follows the tree root path, so a pinned name fails at the landing tree. The
+`?A0x` token itself stays, so a leaf that moves into or out of an anonymous namespace still fails."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # coordinator/objeq_rename.py (shared kit tools)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # a kit's own tools/ copy
 from objeq_rename import coff, N
 h, n, hl, nl = sys.argv[1:5]
+hl, nl = N(hl), N(nl)
 mp = {hl: nl}
 if len(sys.argv) > 5:
     for l in open(sys.argv[5]).read().splitlines():
         q = l.split('\t')
-        if len(q) > 1 and q[0] != 'old': mp[q[0]] = q[1]
+        if len(q) > 1 and q[0] != 'old': mp[N(q[0])] = N(q[1])
 def leafsec(path, leaf):
     secs, syms = coff(path)
-    d = [s for s in syms.values() if s['name'] == leaf and s['sec'] > 0]
+    d = [s for s in syms.values() if N(s['name']) == leaf and s['sec'] > 0]
     assert len(d) == 1, (path, leaf, len(d))
     s = secs[d[0]['sec'] - 1]
     rel = [(o, t, N(syms[i]['name'])) for o, i, t in s['rel']]
