@@ -8,52 +8,26 @@
 // Shape: the CANavQuadTreeNode constructor body sets LeafNode = true / Blocked = false (both land before the derived vtable
 //   store, as PRegion's init does); a memberwise user copy constructor on C2DVector keeps the Y store ahead of the level
 //   store; the CSmallVector member's inline constructor zeroes Start and Size after the vtable.
-class C2DVector {
-public:
-    float X;                                            // +0x00
-    float Y;                                            // +0x04
-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
-};
-class CBaseClassNonCopyable {                           // Ego_r.pdb: protected constructor, protected virtual destructor
-protected:
-    CBaseClassNonCopyable();                            // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();
-};
-class CANavQuadTreeNode;
-class CNavRegion;
-template <class T, int N> class CSmallVector {          // Ego_r.pdb CSmallVector<const CANavQuadTreeNode*, 8>, 8 bytes
-public:
-    T*          Start;                                  // +0x00
-    signed char Size;                                   // +0x04
-    CSmallVector() : Start(0), Size(0) { }
-};
-class CANavQuadTreeNode : public CBaseClassNonCopyable {   // vtable 0x0129CBBC, 0x10 bytes
-public:
-    C2DVector     Position;                             // +0x04
-    unsigned char QuadTreeLevel;                        // +0x0C
-    unsigned char NavLayer;                             // +0x0D
-    bool          LeafNode;                             // +0x0E
-    bool          Blocked;                              // +0x0F
-    CANavQuadTreeNode(const C2DVector& position, unsigned char level, unsigned char layer)
-        : Position(position), QuadTreeLevel(level), NavLayer(layer)
-    {
-        LeafNode = true;
-        Blocked = false;
-    }
-    virtual ~CANavQuadTreeNode() { }
-};
+// Owner port (advisor kit r13, nav family N2; RULINGS Q5): retail's out-of-line copy of the header's inline generator constructor
+//   (FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_GENERATOR_CTOR / CANAVQUADTREENODE_GENERATOR_CTOR, Ego_r ??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEE@Z),
+//   which 0x00A7A8D0 and the generator CNavSwitchableLeafNode constructor 0x00A79930 emit pick-any. This row defined it strongly on a row-local
+//   model (LNK2005 against them); it now uses the header body in the nf86 / nf88 form, and the scaffolding helper below makes this object emit it
+//   as a pick-any COMDAT. Constructing the class also emits the vftables and their inline slots pick-any, as every generator TU does.
+#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
+#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
+#define FABLE_RETAIL_NAV_BUILD_LEAF_VTABLE_PASS30
+#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
+#define FABLE_RETAIL_CANAVQUADTREENODE_GENERATOR_CTOR
+#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_GENERATOR_CTOR
+#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_REGION
+#define FABLE_RETAIL_NAV_LEAF_DTOR_PASS33
+#include "engine/CNavNavigableLeafNode.h"
 
-class CNavNavigableLeafNode : public CANavQuadTreeNode {   // vtable 0x0129DDA4, 0x20 bytes
-public:
-    CNavRegion*                                PRegion;             // +0x10
-    CSmallVector<const CANavQuadTreeNode*, 8>  Neighbours;          // +0x14
-    unsigned char                              PreferabilityCost;   // +0x1C
-    CNavNavigableLeafNode(const C2DVector& position, unsigned char level, unsigned char layer, unsigned char preferability);
-    virtual ~CNavNavigableLeafNode() { }
-};
-
-CNavNavigableLeafNode::CNavNavigableLeafNode(const C2DVector& position, unsigned char level, unsigned char layer,
-                                             unsigned char preferability)
-    : CANavQuadTreeNode(position, level, layer), PRegion(0), PreferabilityCost(preferability)
+namespace {
+// Fidelity: scaffolding, not retail: the smallest use of the header's inline generator constructor, so this object emits it as a pick-any COMDAT
+// (with the class's vftable, as the q11120 pattern of 0x00B9C110). Unreferenced and internal to this TU.
+void ReferenceNavigableLeafNodeConstructor(const C2DVector& position)
 {
+    CNavNavigableLeafNode node(position, 0, 0, 0);
+}
 }
