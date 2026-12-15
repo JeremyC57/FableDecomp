@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006cd9c0   RELOCATION_MATCH PASS   GetTerrainHeightAt
+006cd9e0   RELOCATION_MATCH PASS   GetThemeHeightAt
+
+WINS: 2
+  006cd9c0 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+  006cd9e0 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetThemeHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z

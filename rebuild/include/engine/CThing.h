@@ -77,8 +77,8 @@ template<class From,class To> inline To* FABLE_FASTCALL GFDebugDynamicCast(From*
 class CPersistContext;class CMemoryDataInputStream;class CInterpolationInfo;class CThingInfo;class CEditEngineDrawInfo;class CThingDrawInformation;class CThingPhysicalDebugInfo;class CEnginePrimitivePrepareInfo;enum ECollideType;
 #endif
 class CThing : public CClass {
-#ifdef FABLE_RETAIL_GROUND_AVOIDANCE_PASS32
-    friend class CGroundNavigatorExternalInterface;
+#if defined(FABLE_RETAIL_GROUND_AVOIDANCE_PASS32) || defined(FABLE_RETAIL_CTHING_FRIEND_CGROUNDNAVIGATOREXTERNALINTERFACE)   // one line on purpose: fable_assert.h rows take __LINE__ from this header
+    friend class CGroundNavigatorExternalInterface;   // Friend with proof (owner 2026-12-15 "Allow, with proof"; PDBs carry no friend records, 0 LF_FRIENDCLS in Ego_r): CThing::PeekWorldMap is protected const in Ego_r, FableWin and Ego_d (?PeekWorldMap@CThing@@IBEABVCWorldMap@@XZ, retail 0x004C79E0), and retail CGroundNavigatorExternalInterface::GetTerrainHeightAt / GetThemeHeightAt call it on Creature from outside the CThing family (0x006CD9C8 / 0x006CD9E8 `mov ecx,[ecx+4] ; call 0x004C79E0`). Access only.
 #endif
 #ifdef FABLE_ONHIT_TEST_ACCESS
     friend class COnHitFixture;

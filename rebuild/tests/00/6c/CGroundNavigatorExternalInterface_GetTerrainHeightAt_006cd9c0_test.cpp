@@ -1,31 +1,60 @@
-#include <cstdio>
-class C3DVector { public: float x, y, z; };
-struct CTerrainResult { float GetHeight(); };
-struct CTerrainThing { CTerrainResult* Lookup(const C3DVector& v); };
-class CGroundNavigatorExternalInterface { public: void* pad0; CTerrainThing* field4; };
-float __fastcall CGroundNavigatorExternalInterface_GetTerrainHeightAt(CGroundNavigatorExternalInterface* self, void* edx, const C3DVector& v)
-{
-    CTerrainResult* r = self->field4->Lookup(v);
-    return r->GetHeight();
+// Test for 0x006CD9C0 CGroundNavigatorExternalInterface::GetTerrainHeightAt (naming plan 3 kit o01). FABLE_TEST_LINK_SUBJECT: the row source is
+// not compiled here; GetTerrainHeightAt is declared by the shared header and the test links with the row object. Its two out-of-line
+// callees are fixtures: CThing::PeekWorldMap 0x004C79E0 (checks it is called on the interface's Creature, returns a world-map buffer) and
+// CWorldMap::GetGroundSizeZAt (checks the map and the position reference, returns the height under test). Objects are raw buffers laid out as
+// the row reads them: the interface's Creature at +0x04.
+#define FABLE_TEST_LINK_SUBJECT
+#define FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CWORLDMAP
+#include "fable_string.h"
+#include "engine/CGroundNavigatorExternalInterface.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CWorldMap.h"
+#include <assert.h>
+#include <stdio.h>
+
+namespace {
+    unsigned long iface_words[3];
+    unsigned long creature_words[64];
+    unsigned long world_words[4];
+    unsigned long position_words[3];
+    unsigned long step;
+    float height;
 }
 
-static C3DVector g_seen;
-static CTerrainThing* g_thingSeen;
-static CTerrainResult g_result;
-CTerrainResult* CTerrainThing::Lookup(const C3DVector& v){
-    g_thingSeen = this; g_seen = v;
-    return &g_result;
+const CWorldMap& CThing::PeekWorldMap() const
+{
+    assert(this == reinterpret_cast<const CThing*>(creature_words) && step++ == 0);
+    return *reinterpret_cast<const CWorldMap*>(world_words);
 }
-float CTerrainResult::GetHeight(){
-    if (this == &g_result) return 42.5f;
-    return -1.0f;
+
+float CWorldMap::GetGroundSizeZAt(const C3DVector& pos) const
+{
+    assert(this == reinterpret_cast<const CWorldMap*>(world_words));
+    assert(&pos == reinterpret_cast<const C3DVector*>(position_words) && step++ == 1);
+    return height;
 }
-int main(){
-    CTerrainThing thing;
-    CGroundNavigatorExternalInterface obj; obj.pad0=0; obj.field4=&thing;
-    C3DVector v; v.x=1; v.y=2; v.z=3;
-    float h = CGroundNavigatorExternalInterface_GetTerrainHeightAt(&obj, 0, v);
-    if (h==42.5f && g_thingSeen==&thing && g_seen.x==1 && g_seen.y==2 && g_seen.z==3) printf("OK_006cd9c0\n");
-    else printf("FAIL h=%f\n", h);
+
+int main()
+{
+    iface_words[1] = reinterpret_cast<unsigned long>(creature_words);
+    const CGroundNavigatorExternalInterface* iface = reinterpret_cast<const CGroundNavigatorExternalInterface*>(iface_words);
+    const C3DVector& pos = *reinterpret_cast<const C3DVector*>(position_words);
+    const float values[] = {-230.125f, -0.25f, 0.0f, 0.5f, 99.125f};
+    for (int i = 0; i < 5; ++i) {
+        step = 0;
+        height = values[i];
+        float result = iface->CGroundNavigatorExternalInterface::GetTerrainHeightAt(pos);
+        assert(result == values[i] && step == 2);
+    }
+    printf("OK_006cd9c0\n");
     return 0;
 }
