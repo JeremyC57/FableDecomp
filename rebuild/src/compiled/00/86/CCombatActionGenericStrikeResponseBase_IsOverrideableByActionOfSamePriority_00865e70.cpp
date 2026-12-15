@@ -1,4 +1,5 @@
 // CCombatAction_GenericStrikeResponseBase::IsOverrideableByActionOfSamePriority() const -- false only while the attacker is alive and has flag 0x40000 set; true otherwise
+// Leaf: ?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00865E70, length 58 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 three times on PAttacker (+0x114, the pointer the
 // class constructor @ 0x00867950 builds); the item is re-fetched for each use (a call, nothing is CSE'd).
@@ -33,7 +34,7 @@ class CCombatAction_GenericStrikeResponseBase { public:
     virtual void v00();
     unsigned char _body[0x114 - 4];
     CIntelligentPointer<CThing> PAttacker;          // +0x114
-    bool IsOverrideableByActionOfSamePriority() const;
+    virtual bool IsOverrideableByActionOfSamePriority() const;   // virtual: RTTI slot of this class's vftable, Ego_r / FableWin UBE (plan 3 kit S2_03)
 };
 
 bool CCombatAction_GenericStrikeResponseBase::IsOverrideableByActionOfSamePriority() const

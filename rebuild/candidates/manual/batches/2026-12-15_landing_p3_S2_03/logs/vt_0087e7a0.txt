@@ -1,0 +1,5 @@
+0087e7a0.obj ??_7CCreatureAction_StabbedToDeath@@6B@ retail 01277b74 slots 1 BAD notes 0
+  0 BAD 0087fe80 ?v00@CCreatureAction_StabbedToDeath@@UAEXXZ want ??_GCCreatureAction_StabbedToDeath@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 12, 1 emitted (our table is short)
+GATE2 BAD

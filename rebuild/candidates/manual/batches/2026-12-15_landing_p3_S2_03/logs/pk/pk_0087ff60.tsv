@@ -1,0 +1,7 @@
+# leaf ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0DamageMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0AugmentationVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z

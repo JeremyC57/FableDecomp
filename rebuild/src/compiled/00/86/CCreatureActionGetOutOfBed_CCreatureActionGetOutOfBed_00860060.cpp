@@ -1,4 +1,5 @@
-// CCreatureAction_GetOutOfBed::CCreatureAction_GetOutOfBed(CThingCreatureBase*, CThing*, const CCharString&) -- creature action playing a random loaded animation of the given name (-1.0/0.5, silent sound pair, 100/50) out of the bed it holds
+// CCreatureAction_GetOutOfBed::CCreatureAction_GetOutOfBed(CThingCreatureBase&, CThing&, const CCharString&) -- creature action playing a random loaded animation of the given name (-1.0/0.5, silent sound pair, 100/50) out of the bed it holds
+// Leaf: ??0CCreatureAction_GetOutOfBed@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00860060, length 107 bytes, `ret 0Ch`. Vtable 0x01276B0C.
 // Layout: engine/CCreatureAction_GetOutOfBed.h is the PDB build (PBed CIntelligentPointer<CThing> at +0xb4, PDB
 //   CCreatureActionBase 0xb4 bytes, retail 0xa8), so PBed sits at +0xa8 here and the header is not used.
@@ -45,11 +46,11 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
 class CCreatureAction_GetOutOfBed : public CCreatureActionBase { public:   // vtable 0x01276B0C
     CIntelligentPointer<CThing> PBed;     // +0xa8 (PDB +0xb4)
     virtual void v00();
-    CCreatureAction_GetOutOfBed(CThingCreatureBase* owner, CThing* bed, const CCharString& animation);
+    CCreatureAction_GetOutOfBed(CThingCreatureBase& owner, CThing& bed, const CCharString& animation);   // Ego_r / FableWin signature (references; plan 3 kit S2_03)
 };
 
-CCreatureAction_GetOutOfBed::CCreatureAction_GetOutOfBed(CThingCreatureBase* owner, CThing* bed, const CCharString& animation)
-    : CCreatureActionBase(owner, -1.0f, 0.5f, GetRandomLoadedAnim(owner, animation), CSoundPair(), 100, 50)
-    , PBed(bed)
+CCreatureAction_GetOutOfBed::CCreatureAction_GetOutOfBed(CThingCreatureBase& owner, CThing& bed, const CCharString& animation)
+    : CCreatureActionBase(&owner, -1.0f, 0.5f, GetRandomLoadedAnim(&owner, animation), CSoundPair(), 100, 50)
+    , PBed(&bed)
 {
 }

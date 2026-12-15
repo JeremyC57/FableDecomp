@@ -1,5 +1,6 @@
 // CCombatAction_GenericStrikeResponseKnockdownRecoverBase::FrameUpdate() -- finish when moving and enable hits after recovery percentage
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLength respelled GetMagnitude (the header / FableWin.pdb method, same computation).
+// Leaf: ?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEXXZ
 // Retail0x00866D80,249 bytes. Action native base0x114 vs donor0x12c; PCreature+8, FramesRunning+1c,
 // MovementEventInterruptActive+dc, CanBeHit+114. Native ThingCreatureDef RecoverEvadeHitsPercent+140 vs donor148.
 // CBaseIntelligentPointer is real {vptr,CBaseObjectPointer*PData}, record{object,refcount}; never a counted pointer.
@@ -57,7 +58,7 @@ class CCombatActionBase { public:
 };
 class CCombatAction_GenericStrikeResponseKnockdownRecoverBase:public CCombatActionBase { public:
     bool CanBeHit,Flip;
-    void FrameUpdate();
+    virtual void FrameUpdate();   // virtual: RTTI slot of this class's vftable, Ego_r / FableWin UAE (plan 3 kit S2_03)
 };
 void CCombatAction_GenericStrikeResponseKnockdownRecoverBase::FrameUpdate(){
     CCombatActionBase::FrameUpdate();

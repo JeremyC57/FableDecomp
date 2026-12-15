@@ -1,0 +1,5 @@
+008678b0.obj ??_7CCombatAction_GenericStrikeResponseBase@@6B@ retail 01264734 slots 1 BAD notes 0
+  0 BAD 006f84a0 ?v00@CCombatAction_GenericStrikeResponseBase@@UAEXXZ want ?CCombatAction_GenericStrikeResponseBase_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+??_7CIntelligentPointer_CThingConst@@6B@ retail vftable not found
+GATE2 BAD

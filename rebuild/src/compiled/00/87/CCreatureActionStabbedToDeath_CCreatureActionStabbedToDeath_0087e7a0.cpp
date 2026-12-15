@@ -1,4 +1,5 @@
-// CCreatureAction_StabbedToDeath::CCreatureAction_StabbedToDeath(CThingCreatureBase*) -- base CCreatureActionBase(owner, -1.0, 1.0, the owner's "STABBED_TO_DEAD" animation, the owner's "DEATH" sounds, 100, 250), own vtable
+// CCreatureAction_StabbedToDeath::CCreatureAction_StabbedToDeath(CThingCreatureBase&) -- base CCreatureActionBase(owner, -1.0, 1.0, the owner's "STABBED_TO_DEAD" animation, the owner's "DEATH" sounds, 100, 250), own vtable
+// Leaf: ??0CCreatureAction_StabbedToDeath@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0087E7A0, length 135 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 (literals 0x01277C9C "DEATH", 0x01277C8C "STABBED_TO_DEAD"), the owner's
 // vtable slot 89 (`call [eax+164h]`: the sound pair for a name, returned by value through a hidden pointer), GetTableAnimation(CThingCreatureBase*,
@@ -42,10 +43,10 @@ static inline CCharString AnimationName() { return CCharString("STABBED_TO_DEAD"
 static inline CCharString SoundName() { return CCharString("DEATH", -1); }
 class CCreatureAction_StabbedToDeath : public CCreatureActionBase { public:   // vtable 0x01277B74
     virtual void v00();
-    CCreatureAction_StabbedToDeath(CThingCreatureBase* owner);
+    CCreatureAction_StabbedToDeath(CThingCreatureBase& owner);   // Ego_r / FableWin signature (reference; plan 3 kit S2_03)
 };
 
-CCreatureAction_StabbedToDeath::CCreatureAction_StabbedToDeath(CThingCreatureBase* owner)
-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetTableAnimation(owner, AnimationName()), owner->GetSoundPair(SoundName()), 100, 250)
+CCreatureAction_StabbedToDeath::CCreatureAction_StabbedToDeath(CThingCreatureBase& owner)
+    : CCreatureActionBase(&owner, -1.0f, 1.0f, GetTableAnimation(&owner, AnimationName()), owner.GetSoundPair(SoundName()), 100, 250)
 {
 }

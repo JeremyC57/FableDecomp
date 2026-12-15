@@ -1,0 +1,7 @@
+# leaf ?TransferBinaryOut@CRandomAppearanceMorph@@QBEXAAVCDataOutputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@UCSkeletalMorphEntry@@@@QBEABUCSkeletalMorphEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@UCSkeletalMorphEntry@@V?$allocator@UCSkeletalMorphEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@V?$CArray@UCBodyPartMesh@@@@@@QBEABV?$CArray@UCBodyPartMesh@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@UCTextureMorphMap@@@@QBEABUCTextureMorphMap@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@UCBodyPartMesh@@@@QBEABUCBodyPartMesh@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@UCBodyPartMesh@@V?$allocator@UCBodyPartMesh@@@std@@@std@@QBEIXZ

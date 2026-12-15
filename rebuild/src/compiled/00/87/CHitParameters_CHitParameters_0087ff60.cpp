@@ -1,12 +1,13 @@
-// CHitParameters::CHitParameters(CHitLocation*, CThing*, CThing*) -- initialize default hit flags and empty containers, bind attacker and weapon.
-// Retail 0087FF60, 184 bytes. No engine/CHitParameters.h exists; real member names from struct_layouts_egor.tsv.
+// CHitParameters::CHitParameters(NHitLocations::CHitLocation*, CThing*, CThing*) -- initialize default hit flags and empty containers, bind attacker and weapon.
+// Leaf: ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1@Z
+// Retail 0087FF60, 184 bytes. engine/CHitParameters.h is not used here (local layout); real member names from struct_layouts_egor.tsv.
 // Native STLport map is 8 bytes versus donor 16; vector remains 16; PHitLocation is +48, pointers +50/+58.
 // malloc import BFEA0E -> IAT1440158 is mandatory, not operator new. Base intelligent ctor A01B10; SetPItem A01B90;
 // CIntelligentPointer<CThing> vtable1238C6C. Composite vector positions are uninitialized packed float triplets.
 #include <stddef.h>
 extern "C" void* __cdecl malloc(size_t); // 0x00BFEA0E
 class CThing;
-struct CHitLocation;
+namespace NHitLocations { class CHitLocation; }   // Ego_r / FableWin: NHitLocations::CHitLocation (plan 3 kit S2_03; was a global struct stand-in)
 struct DamageNode {
     unsigned char Colour;
     DamageNode* Parent;
@@ -60,12 +61,12 @@ class CHitParameters { public:
     float ShotBuildupTime;
     DamageMap Damage;
     AugmentationVector Augmentations;
-    CHitLocation* PHitLocation;
+    NHitLocations::CHitLocation* PHitLocation;
     void* PHitMaterialDef;
     CIntelligentPointer<CThing> PThingHitting, PWeapon;
-    CHitParameters(CHitLocation*, CThing*, CThing*);
+    CHitParameters(NHitLocations::CHitLocation*, CThing*, CThing*);
 };
-CHitParameters::CHitParameters(CHitLocation* location, CThing* attacker, CThing* weapon)
+CHitParameters::CHitParameters(NHitLocations::CHitLocation* location, CThing* attacker, CThing* weapon)
 : Localised(false), Directional(false), KnockDown(false), Decapitate(false), Blockable(false), Flourish(false), EpicSpell(false), BlockCounter(false),
   PlayHitResponse(true), PlayHitResponseOverrideSet(false), MoveBack(true), CreateParticleEffectOnHit(true), CreateDustParticleEffectOnHit(true),
   GuaranteeHit(false), Blocked(false), HitNegated(false), CauseRecoil(false), ShotBuildupTime(0),

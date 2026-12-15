@@ -1,4 +1,5 @@
-// CCombatAction_StabThing::CCombatAction_StabThing(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair), then the name "STRIKE_STEALTH_STAB_BODY" through the setter @ 0x008574D0
+// CCombatAction_StabThing::CCombatAction_StabThing(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair), then the name "STRIKE_STEALTH_STAB_BODY" through the setter @ 0x008574D0
+// Leaf: ??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0087FDF0, oracle length 95 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -28,11 +29,11 @@ public:
 
 class CCombatAction_StabThing : public CCombatActionBase { public:
     virtual void v00();
-    CCombatAction_StabThing(CThingCreatureBase* owner, CThing* thing);
+    CCombatAction_StabThing(CThingCreatureBase& owner, CThing& thing);   // Ego_r / FableWin signature (references; plan 3 kit S2_03)
 };
 
-CCombatAction_StabThing::CCombatAction_StabThing(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 150, CSoundPair())
+CCombatAction_StabThing::CCombatAction_StabThing(CThingCreatureBase& owner, CThing& thing)
+    : CCombatActionBase(&owner, &thing, 150, CSoundPair())
 {
     {
         CCharString name("STRIKE_STEALTH_STAB_BODY", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)

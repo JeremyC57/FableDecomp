@@ -1,0 +1,4 @@
+00860060 (owner) same verdict as its HEAD object
+008678b0 (owner) same verdict as its HEAD object
+0087e7a0 (owner) same verdict as its HEAD object
+0087fdf0 (owner) same verdict as its HEAD object

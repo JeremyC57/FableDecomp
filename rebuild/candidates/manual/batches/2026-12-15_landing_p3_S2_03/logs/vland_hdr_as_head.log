@@ -1,0 +1,50 @@
+addr       parity           behav  name
+00860060   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00860060   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00860060   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00860060   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GetOutOfBed (engine/CCreatureAction_GetOutOfBed.h)
+00860060   WARN RELOC_NAME: ?GetRandomLoadedAnim@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z -> 006924b0 labelled 'CCreatureActionBase::GetRandomAnimFromName'
+00860060   RELOCATION_MATCH PASS   CCreatureAction_GetOutOfBed
+00865b30   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseKnockdownRecoverBase (engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h)
+00865b30   MATCH            PASS   IsToEvadeAllHits
+00865e70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00865e70   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00865e70   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseBase (engine/CCombatAction_GenericStrikeResponseBase.h)
+00865e70   RELOCATION_MATCH PASS   IsOverrideableByActionOfSamePriority
+00866d80   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00866d80   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+00866d80   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+00866d80   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00866d80   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseKnockdownRecoverBase (engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h)
+00866d80   RELOCATION_MATCH PASS   FrameUpdate
+008678b0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008678b0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008678b0   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseBase (engine/CCombatAction_GenericStrikeResponseBase.h)
+008678b0   RELOCATION_MATCH PASS   CCombatAction_GenericStrikeResponseBase
+0086b6d0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+0086b6d0   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086b6d0   RELOCATION_MATCH PASS   TransferBinaryOut
+0087e7a0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0087e7a0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0087e7a0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0087e7a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StabbedToDeath (engine/CCreatureAction_StabbedToDeath.h)
+0087e7a0   WARN RELOC_NAME: ?GetTableAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z -> 006924b0 labelled 'CCreatureActionBase::GetRandomAnimFromName'
+0087e7a0   RELOCATION_MATCH PASS   CCreatureAction_StabbedToDeath
+0087fdf0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0087fdf0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0087fdf0   WARN SHARED_HEADER_AVAILABLE CCombatAction_StabThing (engine/CCombatAction_StabThing.h)
+0087fdf0   RELOCATION_MATCH PASS   CCombatAction_StabThing
+0087ff60   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0087ff60   WARN SHARED_HEADER_AVAILABLE CHitParameters (engine/CHitParameters.h)
+0087ff60   RELOCATION_MATCH PASS   CHitParameters
+
+WINS: 9
+  00860060 RELOCATION_MATCH CCreatureAction_GetOutOfBed::??0CCreatureAction_GetOutOfBed@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
+  00865b30 MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverBase::?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ
+  00865e70 RELOCATION_MATCH CCombatAction_GenericStrikeResponseBase::?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ
+  00866d80 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverBase::?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEXXZ
+  008678b0 RELOCATION_MATCH CCombatAction_GenericStrikeResponseBase::??0CCombatAction_GenericStrikeResponseBase@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z
+  0086b6d0 RELOCATION_MATCH CRandomAppearanceMorph::?TransferBinaryOut@CRandomAppearanceMorph@@QBEXAAVCDataOutputStream@@@Z
+  0087e7a0 RELOCATION_MATCH CCreatureAction_StabbedToDeath::??0CCreatureAction_StabbedToDeath@@QAE@AAVCThingCreatureBase@@@Z
+  0087fdf0 RELOCATION_MATCH CCombatAction_StabThing::??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  0087ff60 RELOCATION_MATCH CHitParameters::??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1@Z
