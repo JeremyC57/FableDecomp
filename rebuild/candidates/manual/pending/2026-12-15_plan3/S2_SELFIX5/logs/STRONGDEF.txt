@@ -1,0 +1,1 @@
+SAME	0x005DA3C0 selection 1 -> 2 (pickany) v 0x005D9970 (pickany): ??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z [comdat_cmp IDENTICAL]
