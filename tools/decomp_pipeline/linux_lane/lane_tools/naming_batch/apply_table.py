@@ -7,7 +7,10 @@ Reports symbols with two or more targets before and after (a new one is a RELOC_
 import os, re, sys
 AN = re.compile(r'\?A0x[0-9a-f]{8}'); NA = lambda s: AN.sub('?A0x', s)   # (tools02f) anonymous-namespace hashes follow the build path
 from collections import defaultdict
-R = os.environ.get('FABLE_ROOT', '/home/user/FableDecomp'); p = R + '/rebuild/oracles/reloc_bindings.tsv'
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import lane_root   # noqa: E402  (tools02h: never the shared checkout by default)
+R = lane_root.write_root('apply_table.py'); p = R + '/rebuild/oracles/reloc_bindings.tsv'
+print('table', p)
 t = open(p).read(); assert t.endswith('\n')
 L = t.split('\n')[:-1]; hdr = L[0]; rows = [l.split('\t') for l in L[1:]]
 def multi(rs):

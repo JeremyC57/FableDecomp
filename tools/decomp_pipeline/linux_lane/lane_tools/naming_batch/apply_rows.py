@@ -2,7 +2,9 @@
 """Coordinator: copy a hand-back's rows/<addr>.cpp (and rows/<addr>_test.cpp) over the landed files, found BY ADDRESS in
 rebuild/build_candidates.ps1 (never by a remembered path).   apply_rows.py <handback>/rows [--dry]"""
 import os, re, sys, shutil
-R = os.environ.get('FABLE_ROOT', '/home/user/FableDecomp')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import lane_root   # noqa: E402  (tools02h: never the shared checkout by default)
+R = lane_root.write_root('apply_rows.py'); print('rows into', R)
 cat = open(R + '/rebuild/build_candidates.ps1', encoding='utf-8', errors='replace').read()
 src, tst = {}, {}
 for m in re.finditer(r"Address = '([0-9a-fA-F]{8})'(.*?)\n\s*\}", cat, re.S):

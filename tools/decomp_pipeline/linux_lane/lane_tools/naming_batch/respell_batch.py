@@ -451,7 +451,7 @@ def verify_moves(out, tch, selfs, pred):
     keep = {p: open(p, 'rb').read() for p in ('rebuild/oracles/reloc_bindings.tsv', 'rebuild/oracles/self_symbols.tsv')}
     try:
         if tch:
-            r = sh(['python3', os.path.join(LT, 'naming_batch/apply_table.py'), tf])
+            r = sh(['python3', os.path.join(LT, 'naming_batch/apply_table.py'), tf], env=dict(os.environ, FABLE_ROOT=ROOT))   # tools02h: the worktree's table
             if 'misses 0' not in r.stdout + r.stderr: return 'apply_table misses: ' + (r.stdout + r.stderr).strip()[-200:]
         if selfs:
             p = 'rebuild/oracles/self_symbols.tsv'; Lx = open(p, encoding='utf-8').read().rstrip('\n').split('\n')
@@ -478,6 +478,10 @@ def main():
     ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
     a = ap.parse_args()
     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
+    # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,
+    # pk_all, the tracker) must read and write the worktree, so FABLE_ROOT / W are this worktree for all of them
+    if os.path.realpath(os.environ.get('FABLE_ROOT', ROOT)) != os.path.realpath(ROOT): print('respell_batch: FABLE_ROOT %s -> %s (the worktree)' % (os.environ.get('FABLE_ROOT'), ROOT))
+    os.environ['FABLE_ROOT'] = os.environ['W'] = ROOT
     os.makedirs(a.out, exist_ok=True); OUTDIR[0] = a.out
     prep(a) if a.mode == 'prep' else build(a)
 
