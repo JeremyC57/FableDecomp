@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00583a92   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00583a92   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00583a92   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00583a92   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00583a92   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00583a92   RELOCATION_MATCH PASS   UseContextSensitiveItem
+00583cd4   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00583cd4   WARN SHARED_HEADER_AVAILABLE CTCLight (engine/CTCLight.h)
+00583cd4   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00583cd4   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00583cd4   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00583cd4   RELOCATION_MATCH PASS   RemoveItemFromInventory
+
+WINS: 2
+  00583a92 RELOCATION_MATCH CTCInventory::?UseContextSensitiveItem@CTCInventory@@QAEXJ@Z
+  00583cd4 RELOCATION_MATCH CTCInventory::?RemoveItemFromInventory@CTCInventory@@UAEXJJ@Z

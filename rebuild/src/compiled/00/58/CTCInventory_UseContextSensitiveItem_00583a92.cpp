@@ -1,5 +1,5 @@
 // CTCInventory::UseContextSensitiveItem(long quickSlot) -- for a positive quick-access def: if its context-sensitive sub-def is a type-6 item with a slot in [0, 6), remember the slot's previous item and put this one in it; then use the item held in the primary slot when it is alive and of that def, otherwise use the def itself
-// Leaf: UseContextSensitiveItem
+// Leaf: ?UseContextSensitiveItem@CTCInventory@@QAEXJ@Z
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00583A92, 323 bytes, `ret 4`. Size TU with a frame pointer:
 //   `#pragma optimize("y", off)` + `("s", on)` (`leave`, `push 46h ; pop ebx`).
@@ -64,33 +64,29 @@ public:
     CThing* GetThingInPrimarySlot() const;   // 0x006A1440 (Ego_r.pdb QBE)
 };
 
-template <class T> class CDefPointer;
-class CDefClassBase { public:
-    virtual void v00();
-    virtual void Destroy();                                 // slot 1
-    long RefCount;                                          // +0x04
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005933C8 GetSubDef<CContextSensitiveItemDef> (Ego_r / FableWin template)
-};
-template <class T> class CDefPointer { public:
-    CDefClassBase* Object;                                  // the pointee as its non-const def base (engine/CDefPointer.h)
-    CDefPointer() { Object = 0; }
-    FABLE_FORCEINLINE ~CDefPointer()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->Destroy();
-    }
-    T* operator->() const { return static_cast<T*>(Object); }
-};
-class CContextSensitiveItemDef : public CDefClassBase { public:
-    unsigned char _pad08[0x28 - 0x08];
-    long ItemType;                                          // +0x28
-    unsigned char _pad2c[0x34 - 0x2c];
-    long Slot;                                              // +0x34
-};
-class CThingBaseDef : public CDefClassBase { public: };
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef> (FableWin.pdb template)
-};
+// Copy fix (PLAN3 S2_FC4, family (c)): HEAD's same-TU stand-in bodies defined ??$GetSubDef@VCContextSensitiveItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@Z
+//   (home 0x005933C8) and ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z (home 0x0042AF3C) with fake bytes
+//   over made-up LookUpDef / LookUpSubDef callees, both referenced by the graded calls (home-first in catalog order: open copy defects). The def
+//   side moves onto the shared engine/CContextSensitiveItemDef.h (FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_CLASS: its in-class inline StatGetTypeName;
+//   the landed ItemType +0x28 / Slot +0x34 are Ego_r's Type / ExtraData1), CThingBaseDef.h and CDefinitionManager.h: the visible noinline
+//   GETSUBDEF_BODY and GETDEF_GLOBAL_BODY (REREAD SetDynamicCast) are the real bodies, and this TU's optimize("y", off) / ("s", on) gives both
+//   instances the homes' size-mode forms. The TU's other same-TU bodies (LowerBound, IS_THING_ALIVE) stay as landed.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_CLASS
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CContextSensitiveItemDef.h"
+#include "engine/CDefinitionManager.h"
 class CGameDefinitionManager : public CDefinitionManager
 {
 };
@@ -106,8 +102,6 @@ template <class T> struct CRetailVector {                   // STLport vector (1
 // Same-TU stand-ins (see 0x00801A50): with these bodies visible VC7.1 sees that the key, def-pointer and thing
 // addresses do not escape, and packs the frame as retail did (key in the carrying word, the item def and the held
 // thing in the dead argument slot).
-CDefClassBase* LookUpDef(long index);
-CDefClassBase* LookUpSubDef(const CDefClassBase* def);
 bool IsAlive(const CThing* thing);
 #pragma auto_inline(off)
 // inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
@@ -130,18 +124,6 @@ inline __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::Lowe
 #pragma optimize("", on)
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    CDefClassBase* def = LookUpDef(index);
-    out->Object = def;
-    return def != 0;
-}
-template <class T> bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-{
-    CDefClassBase* def = LookUpSubDef(this);
-    out->Object = def;
-    return def != 0;
-}
 template <class T> bool __fastcall IS_THING_ALIVE(const T& thing)
 {
     return thing != 0 && IsAlive(thing);
@@ -190,9 +172,9 @@ void CTCInventory::UseContextSensitiveItem(long quickSlot)
         CDefPointer<const CThingBaseDef> thingDef;
         if (GetDefinitionManager().GetDef(ContextSensitiveItems[quickSlot], &thingDef)) {
             CDefPointer<const CContextSensitiveItemDef> itemDef;
-            if (thingDef->GetSubDef(&itemDef) && itemDef->ItemType == 6 && itemDef->Slot >= 0 && itemDef->Slot < 6) {
-                PreviousSlotItems[itemDef->Slot] = SlotItems[itemDef->Slot];
-                SlotItems[itemDef->Slot] = ContextSensitiveItems[quickSlot];
+            if (thingDef->GetSubDef(&itemDef) && itemDef->Type == CONTEXT_SENSITIVE_OPINION_EXPRESSION && itemDef->ExtraData1 >= 0 && itemDef->ExtraData1 < 6) {
+                PreviousSlotItems[itemDef->ExtraData1] = SlotItems[itemDef->ExtraData1];
+                SlotItems[itemDef->ExtraData1] = ContextSensitiveItems[quickSlot];
             }
         }
         CThing* held = carrying->GetThingInPrimarySlot();

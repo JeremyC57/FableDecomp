@@ -18,6 +18,11 @@ public:
  float DaylightAttenuatorFadeInStart,DaylightAttenuatorFadeInEnd,DaylightAttenuatorFadeOutStart,DaylightAttenuatorFadeOutEnd;
  EPointLightChannelEffect EffectChannel;
  bool Inverted;
+#ifdef FABLE_RETAIL_CLIGHTDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_FC4): FableWin.pdb ?StatGetTypeName@CLightDef@@SI?AVCCharString@@XZ (public static fastcall; its 41-byte body is emitted in
+// the user object debug\tc_inventory.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body after the class.
+public: static CCharString FABLE_FASTCALL StatGetTypeName();
+#endif
 #ifdef FABLE_RETAIL_CLIGHTDEF_ALLOC
 // Opt-in (agent DEF5, 2026-12-06, row 0x004D7C73 CLightDef::Alloc): the static allocator ?Alloc@CLightDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
 // Declaration only (elaborated `class`: needs no include); no layout change.
@@ -38,6 +43,11 @@ public:
 #endif
 };
 FABLE_STATIC_ASSERT_AT(22, sizeof(CLightDef)==92);
+#ifdef FABLE_RETAIL_CLIGHTDEF_TYPENAME_INLINE
+// The inline body (S2_SIZE2's out-of-class form), so a TU that instantiates GetSubDef<CLightDef> builds the "CLightDef" literal in place as the
+// home 0x0059346A does. Needs fable_string.h (CCharString complete).
+inline CCharString FABLE_FASTCALL CLightDef::StatGetTypeName(){return CCharString("CLightDef",-1);}
+#endif
 #endif
 #else
 #ifndef FABLE_ENGINE_CLIGHTDEF_H

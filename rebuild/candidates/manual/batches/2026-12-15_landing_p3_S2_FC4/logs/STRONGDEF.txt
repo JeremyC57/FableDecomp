@@ -1,0 +1,1 @@
+HEAD	00583cd4 (pickany) v 0x0059346A (strong): ??$GetSubDef@VCLightDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCLightDef@@@@@Z
