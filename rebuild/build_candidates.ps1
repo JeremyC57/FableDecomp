@@ -414727,6 +414727,20 @@ $catalog = @(
         TestSource = '00/a7/CNavQuadTree_SetUpRegions_00a7a0a0_test.cpp'
         PassPattern = '00a7a0a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a696b0'
+        Module = 'CPreallocTexturePool'
+        Source = '00/a6/CPreallocTexturePool_FrameEnd_00a696b0.cpp'
+        TestSource = '00/a6/CPreallocTexturePool_FrameEnd_00a696b0_test.cpp'
+        PassPattern = '00a696b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a696c0'
+        Module = 'CPreallocTexturePool'
+        Source = '00/a6/CPreallocTexturePool_GetTextureCount_00a696c0.cpp'
+        TestSource = '00/a6/CPreallocTexturePool_GetTextureCount_00a696c0_test.cpp'
+        PassPattern = '00a696c0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

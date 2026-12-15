@@ -12,6 +12,13 @@ public:
     CPreallocTexturePool();                                             // 0x00A6A330
     virtual ~CPreallocTexturePool();
     CManagedTextureData* Allocate();                                    // 0x00A69830
+#ifdef FABLE_RETAIL_CPREALLOCTEXTUREPOOL_FRAMEEND
+    // Opt-in (N1_IDD, rows 0x00A696B0 / 0x00A696C0 and their unit 0x00A698B0): Ego_r.pdb / FableWin.pdb ?FrameEnd@CPreallocTexturePool@@QAEXXZ
+    // and ?GetTextureCount@CPreallocTexturePool@@QBEKXZ, defined out of line in lib_texture_manager_2.cpp (Ego_r procs 1 / 2, FableWin 27 / 28;
+    // retail keeps both unreferenced bodies). FrameEnd forwards to CResourceList::FrameEnd. Declarations only: no layout change.
+    void FrameEnd();                                                    // 0x00A696B0
+    unsigned long GetTextureCount() const;                              // 0x00A696C0
+#endif
     bool ResizePool(unsigned long new_size);
     unsigned long GetTexturesAllocated() const
     {
@@ -31,5 +38,5 @@ private:
     long PoolIndex;
     CArray<CIVCountedPointer<CManagedTextureData> > Textures;
 };
-FABLE_STATIC_ASSERT(sizeof(CPreallocTexturePool) == 0x54);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CPreallocTexturePool) == 0x54);
 #endif

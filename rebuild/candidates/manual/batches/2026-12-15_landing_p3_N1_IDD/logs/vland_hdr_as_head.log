@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00a698b0   WARN SHARED_HEADER_AVAILABLE CTextureManager (engine/CTextureManager.h)
+00a698b0   RELOCATION_MATCH PASS   FrameEnd
+00a696b0   RELOCATION_MATCH PASS   FrameEnd
+00a696c0   MATCH            PASS   GetTextureCount
+
+WINS: 3
+  00a698b0 RELOCATION_MATCH CTextureManager::?FrameEnd@CTextureManager@@QAEXXZ
+  00a696b0 RELOCATION_MATCH CPreallocTexturePool::?FrameEnd@CPreallocTexturePool@@QAEXXZ
+  00a696c0 MATCH CPreallocTexturePool::?GetTextureCount@CPreallocTexturePool@@QBEKXZ

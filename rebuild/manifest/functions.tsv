@@ -58674,3 +58674,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d767f0	NScript::CQ_HangingTreeGoodScript::DoConversations	NScript::CQ_HangingTreeGoodScript	unknown	undefined	0		0			discovered	function_partition							
 00a870f0	CArray<unsigned short>::CArray	CArray<unsigned short>	unknown	undefined	0		0			discovered	function_partition							
 005ba4e5	~CCountedPointer<class_C3DSkeletalMorph_const>	CCountedPointer<class_C3DSkeletalMorph_const>	unknown	undefined	0		0			discovered	function_partition							
+00a696b0	CPreallocTexturePool::FrameEnd	CPreallocTexturePool	unknown	undefined	0		0			discovered	function_partition							
+00a696c0	CPreallocTexturePool::GetTextureCount	CPreallocTexturePool	unknown	undefined	0		0			discovered	function_partition							

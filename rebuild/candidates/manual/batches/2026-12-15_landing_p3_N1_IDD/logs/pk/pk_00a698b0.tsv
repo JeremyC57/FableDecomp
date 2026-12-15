@@ -1,0 +1,3 @@
+# leaf ?FrameEnd@CTextureManager@@QAEXXZ  source_a=yes  
+EQ	EQ	00a696b0	c	strong	5	5	n	n	?FrameEnd@CPreallocTexturePool@@QAEXXZ
+EQ	EQ	00a696c0	c	strong	4	4	n	n	?GetTextureCount@CPreallocTexturePool@@QBEKXZ
