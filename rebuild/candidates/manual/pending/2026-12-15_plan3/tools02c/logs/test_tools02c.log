@@ -1,0 +1,17 @@
+== applied: build: 1 rows proven, 1 renames, 0 leafeq, 1 self respells, 1 table lines, 1 predicted moves (tracker check: 1 mismatches, 0 agree->open (FINDINGS.tsv)), 0 lines left
+ok   the row is proven
+FAIL the staged Leaf line is the new self
+ok   EXPECTED_MOVES predicts rtti_identified -> agree_pdb
+FAIL the tracker check matches the prediction
+FAIL FILES.tsv column 4 is stage/<path>
+FAIL the staged source equals S1_SW1's
+applied: the S1_SW1-1 gap is reproduced
+== patched: build: 1 rows proven, 1 renames, 0 leafeq, 1 self respells, 1 table lines, 1 predicted moves (tracker check: matches (1 moves)), 0 lines left
+ok   the row is proven
+ok   the staged Leaf line is the new self
+ok   EXPECTED_MOVES predicts rtti_identified -> agree_pdb
+ok   the tracker check matches the prediction
+ok   FILES.tsv column 4 is stage/<path>
+ok   the staged source equals S1_SW1's
+patched: every check holds
+TEST_TOOLS02C_OK

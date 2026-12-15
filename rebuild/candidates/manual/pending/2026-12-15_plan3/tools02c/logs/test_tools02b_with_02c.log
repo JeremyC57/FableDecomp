@@ -1,0 +1,24 @@
+== S2_04 patched: build: 1 rows proven, 3 renames, 0 leafeq, 1 self respells, 3 table lines, 2 predicted moves (tracker check: matches (2 moves)), 0 lines left
+ok   the row is proven
+ok   OWNERS.tsv carries the new self leaf
+ok   SELF_SYMBOLS.tsv has the self
+ok   RENAMED.tsv has the old self
+ok   no table line with a non-address target
+ok   table: the callee's PDB spelling added at 00885070
+ok   table: the self's PDB spelling added at 008853a0
+ok   EXPECTED_MOVES predicts 008853a0 -> agree_pdb
+ok   EXPECTED_MOVES predicts 00885070 -> agree_pdb
+ok   the tracker check matches the prediction
+ok   RENAME.tsv: the constructor line is map only
+ok   OWNERS / SELF_SYMBOLS / RENAMED / TABLE_CHANGES / EXPECTED_MOVES / LEAFEQ equal the committed S2_04 kit's (hand-fixed there)
+S2_04 patched: every check holds
+== S2_05 patched: build: 2 rows proven, 6 renames, 0 leafeq, 2 self respells, 1 table lines, 2 predicted moves (tracker check: matches (2 moves)), 0 lines left
+ok   both rows are proven
+ok   no table line with a non-address target
+ok   RENAME.tsv: the four inline lines are map only
+ok   EXPECTED_MOVES predicts 008a37b0 rtti_identified -> agree_pdb
+ok   EXPECTED_MOVES predicts 008ad050 split_fixable -> agree_pdb
+ok   the tracker check matches the prediction
+ok   OWNERS / SELF_SYMBOLS / RENAMED / TABLE_CHANGES / EXPECTED_MOVES / LEAFEQ equal the committed S2_05 kit's (hand-fixed there)
+S2_05 patched: every check holds
+TEST_TOOLS02B_OK
