@@ -1,0 +1,2 @@
+home	def_class	caller	symbol	before	after	detail
+00787060	CSkeletalMorphDef	007868a0	??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z	NOCOPY (HEAD defined the stand-in ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSkeletalMorphDef@@@@@Z, strong, 1 section)	IDENTICAL	sel 2, 182 B, f5403e8359ef in both 0x007868A0 and the home 0x00787060 (HEAD objects of the home; comdats.py bytes + relocation names)

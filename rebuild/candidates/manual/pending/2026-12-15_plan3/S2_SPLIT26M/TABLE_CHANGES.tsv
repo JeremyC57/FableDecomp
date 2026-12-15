@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSkeletalMorphDef@@@@@Z -> ??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z	00787060	007868a0	PLAN3 S2_SPLIT26M: the Ego_r.pdb / FableWin.pdb spelling of GetSubDef<CSkeletalMorphDef> (the home 0x00787060's own self); 0x007868A0 is its only binder and now emits that pick-any copy identical to the home's instead of a same-TU stand-in body

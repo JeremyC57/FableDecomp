@@ -1,0 +1,1 @@
+00415dd0.obj : error LNK2005: "public: class CWideString __thiscall CDefString::ToWideString(void)const " (?ToWideString@CDefString@@QBE?AVCWideString@@XZ) already defined in 00415d70.obj

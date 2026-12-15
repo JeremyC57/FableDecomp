@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+006a2540	?OnCreate@CTCCarrying@@QAEXXZ	?OnCreate@CTCCarrying@@UAEXXZ	?OnCreate@CTCCarrying@@QAEXXZ	?OnCreate@CTCCarrying@@UAEXXZ
+007868a0	?vfunc_4@CTCSkeletalMorph@@QAEXXZ	?OnCreate@CTCSkeletalMorph@@UAEXXZ	?vfunc_4@CTCSkeletalMorph@@QAEXXZ	?OnCreate@CTCSkeletalMorph@@UAEXXZ
+007868a0	?vfunc_4@CTCSkeletalMorph@@QAEXXZ	?OnCreate@CTCSkeletalMorph@@UAEXXZ	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSkeletalMorphDef@@@@@Z	??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z

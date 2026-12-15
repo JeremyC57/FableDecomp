@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	006a2540	agree_unverified	->	agree_pdb	1	?OnCreate@CTCCarrying@@UAEXXZ
+MOVE	007868a0	agree_unverified	->	agree_pdb	1	?OnCreate@CTCSkeletalMorph@@UAEXXZ
+MOVE	00787060	split_fixable	->	agree_pdb	1	??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,4 @@
+symbol	reason
+?OnCreate@CTCCarrying@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?vfunc_4@CTCSkeletalMorph@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSkeletalMorphDef@@@@@Z	its only binder 0x007868A0 takes the PDB name; the table line is replaced; text hits only in comments
