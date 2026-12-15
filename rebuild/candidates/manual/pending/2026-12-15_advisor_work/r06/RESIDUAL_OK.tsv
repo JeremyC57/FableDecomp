@@ -1,0 +1,2 @@
+symbol	reason
+?SetAllParameters@CEAXListener@@QAEJPBU_EAXCONTEXTPROPERTIES@@@Z	the hits are CEAXBuffer::SetAllParameters (landed 0x00C67C00, the source-side twin, a different class and address) and the substring SetReverbAllParameters (0x00C68D70); no landed source names CEAXListener::SetAllParameters after this kit

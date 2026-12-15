@@ -1,0 +1,8 @@
+old_symbol	target
+?SetPrimaryFXSlotID@CEAXListener@@QAEJU_GUID@@@Z	00c64420
+?SetDistanceFactor@CEAXListener@@QAEJM@Z	00c645d0
+?SetAirAbsorptionHF@CEAXListener@@QAEJM@Z	00c64630
+?SetHFReference@CEAXListener@@QAEJM@Z	00c646e0
+?SetAllParameters@CEAXListener@@QAEJPBU_EAXCONTEXTPROPERTIES@@@Z	00c67ae0
+?CommitDeferredSettings@CEAXListener@@QAEJXZ	00c67f60
+?SetContextProperty@CEAXListener@@QAEJKPBXKPAPAU_CHANGES@@@Z	00c683c0

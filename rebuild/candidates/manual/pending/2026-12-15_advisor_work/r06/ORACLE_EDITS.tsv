@@ -1,0 +1,7 @@
+address	field	old	new
+00c645d0	name	CEAXListener::SetDistanceFactor	CEAXListener::SetEAX4ContextDistanceFactor
+00c64630	name	CEAXListener::SetAirAbsorptionHF	CEAXListener::SetEAX4ContextAirAbsorptionHF
+00c646e0	name	CEAXListener::SetHFReference	CEAXListener::SetEAX4ContextHFReference
+00c67ae0	name	CEAXListener::SetAllParameters	CEAXListener::SetEAX4ContextAll
+00c67f60	name	CEAXListener::CommitDeferredSettings	CEAXListener::CommitEAX3
+00c683c0	name	CEAXListener::SetContextProperty	CEAXListener::EAX4Context

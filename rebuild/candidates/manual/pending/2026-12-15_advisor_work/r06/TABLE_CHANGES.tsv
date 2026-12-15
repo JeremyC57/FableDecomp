@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+replace	?SetPrimaryFXSlotID@CEAXListener@@QAEJU_GUID@@@Z -> ?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	00c64420	00c67ae0	pass 34 r06 EAX4Translation family: the GameCODA 2.10 SDK spelling (one source, descriptive_names.tsv), private int setter as the SDK declares it
+replace	?SetDistanceFactor@CEAXListener@@QAEJM@Z -> ?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	00c645d0	00c67ae0	pass 34 r06 EAX4Translation family: the GameCODA 2.10 SDK spelling (one source, descriptive_names.tsv), private int setter as the SDK declares it
+replace	?SetAirAbsorptionHF@CEAXListener@@QAEJM@Z -> ?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	00c64630	00c67ae0	pass 34 r06 EAX4Translation family: the GameCODA 2.10 SDK spelling (one source, descriptive_names.tsv), private int setter as the SDK declares it
+replace	?SetHFReference@CEAXListener@@QAEJM@Z -> ?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	00c646e0	00c67ae0	pass 34 r06 EAX4Translation family: the GameCODA 2.10 SDK spelling (one source, descriptive_names.tsv), private int setter as the SDK declares it
+replace	?SetAllParameters@CEAXListener@@QAEJPBU_EAXCONTEXTPROPERTIES@@@Z -> ?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z	00c67ae0	00c683c0	pass 34 r06 EAX4Translation family: the GameCODA 2.10 SDK spelling (one source, descriptive_names.tsv), private int setter as the SDK declares it
+replace	?CommitDeferredSettings@CEAXListener@@QAEJXZ -> ?CommitEAX3@CEAXListener@@AAEHXZ	00c67f60	00c683c0	pass 34 r06 EAX4Translation family: the GameCODA 2.10 SDK spelling (one source, descriptive_names.tsv), private int setter as the SDK declares it
+add	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	00c64420	00c683c0	pass 34 r06: the context dispatcher EAX4Context calls this setter (jump-table case)
+add	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	00c645d0	00c683c0	pass 34 r06: the context dispatcher EAX4Context calls this setter (jump-table case)
+add	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	00c64630	00c683c0	pass 34 r06: the context dispatcher EAX4Context calls this setter (jump-table case)
+add	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	00c646e0	00c683c0	pass 34 r06: the context dispatcher EAX4Context calls this setter (jump-table case)
+add	?CommitEAX3@CEAXListener@@AAEHXZ	00c67f60	00c68f90	pass 34 r06: the FX-slot dispatcher 0x00C68F90 commits through CommitEAX3 (was the unrecorded CommitDeferredSettings spelling)
+add	?DeleteChangesList@CEAXListener@@QAEXXZ	00c60410	00c683c0	pass 34 r06: EAX4Context clears the change list first (EAXListener.obj DeleteChangesList, the landed self of 0x00C60410)

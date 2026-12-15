@@ -1,0 +1,8 @@
+address	name	evidence
+00c64420	CEAXListener::SetEAX4ContextPrimaryFXSlotID	advisor kit r06; GameCODA 2.10 CODAApi.lib + CODAApiDbg.lib EAX4Translation.obj ?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z
+00c645d0	CEAXListener::SetEAX4ContextDistanceFactor	advisor kit r06; GameCODA 2.10 CODAApi.lib + CODAApiDbg.lib EAX4Translation.obj ?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z
+00c64630	CEAXListener::SetEAX4ContextAirAbsorptionHF	advisor kit r06; GameCODA 2.10 CODAApi.lib + CODAApiDbg.lib EAX4Translation.obj ?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z
+00c646e0	CEAXListener::SetEAX4ContextHFReference	advisor kit r06; GameCODA 2.10 CODAApi.lib + CODAApiDbg.lib EAX4Translation.obj ?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z
+00c67ae0	CEAXListener::SetEAX4ContextAll	advisor kit r06; GameCODA 2.10 CODAApi.lib + CODAApiDbg.lib EAX4Translation.obj ?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z
+00c67f60	CEAXListener::CommitEAX3	advisor kit r06; GameCODA 2.10 CODAApi.lib + CODAApiDbg.lib EAX4Translation.obj ?CommitEAX3@CEAXListener@@AAEHXZ
+00c683c0	CEAXListener::EAX4Context	advisor kit r06; GameCODA 2.10 CODAApi.lib + CODAApiDbg.lib EAX4Translation.obj ?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z

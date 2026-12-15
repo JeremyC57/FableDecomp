@@ -1,0 +1,28 @@
+SDK object membership and size check (advisor kit r06), measured 2026-12-15 from the GameCODA 2.10 tree on the lane ($S/sdk/gamecoda/tree/CODA/lib/Win32/CODAApi.lib).
+Archive member .\Release\EAX4Translation.obj (60518 bytes) defines, among its 94 external functions, in this order:
+40:?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z
+41:?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z
+42:?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z
+43:?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z
+44:?SetEAX4ContextLastError@CEAXListener@@AAEHK@Z
+75:?GetEAX4Context@CEAXListener@@QAEHKPAXKPAK@Z
+84:?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z
+86:?CommitEAX3@CEAXListener@@AAEHXZ
+88:?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z
+
+Per function: SDK COMDAT size, and bytes that differ from retail after masking the SDK object's relocation fields (cmpsdk.py):
+00c64420 ?SetEAX4ContextPrimaryFXSlotID@               size  425 ndiff 184 first ['0x7d', '0x87', '0x9d', '0xa7', '0xa8', '0xcc']
+00c645d0 ?SetEAX4ContextDistanceFactor@                size   96 ndiff 6 first ['0x24', '0x3b', '0x41', '0x42', '0x50', '0x51']
+00c64630 ?SetEAX4ContextAirAbsorptionHF@               size  164 ndiff 130 first ['0x11', '0x12', '0x13', '0x14', '0x15', '0x16']
+00c646e0 ?SetEAX4ContextHFReference@                   size  164 ndiff 130 first ['0x11', '0x12', '0x13', '0x14', '0x15', '0x16']
+00c67ae0 ?SetEAX4ContextAll@                           size  288 ndiff 2 first ['0x10c', '0x10d']
+00c67f60 ?CommitEAX3@CEAXListener                      size 2025 ndiff 1732 first ['0x0', '0x1', '0x2', '0x3', '0x4', '0x5']
+
+Retail spans for comparison: 0x00C64420 426 B (SDK 425), 0x00C645D0 96 B (SDK 96), 0x00C64630 / 0x00C646E0 176-byte slots holding 164 B
+(SDK 164), 0x00C67AE0 288 B (SDK 288), 0x00C67F60 at most 1120 B (SDK 2025: this SDK build's CommitEAX3 differs from the one retail linked).
+Reading: the SDK compile of EAX4Translation.cpp is one object holding both 0x00C645D0 (SetEAX4ContextDistanceFactor) and 0x00C67AE0
+(SetEAX4ContextAll). Their SDK bodies have retail's sizes, and SetEAX4ContextAll differs from retail in 2 bytes only, so the SDK's own object
+already has the ecx reuse after the distance setter that a separate-TU build loses (290 v 288 bytes, Codex pass 33 PROBES.md). The archive is
+a later or differently configured build than the one retail linked (CommitEAX3 2025 v <=1120 B; the setters' masked operands differ), so it is
+membership evidence, not a byte oracle. Codex pass 33 rows/00c64420/compatibility/guarded/SDK_OWNERS.tsv records the same membership for the
+release and debug archives (second source).

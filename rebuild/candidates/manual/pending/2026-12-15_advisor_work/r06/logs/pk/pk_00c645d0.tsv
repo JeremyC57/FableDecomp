@@ -1,0 +1,4 @@
+# leaf ?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	_IsEqualGUID
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetEAX4ErrorCode@CEAXListener@@QAEXJ@Z
+EQ	EQ	00c67ae0	b,c	strong	288	288	n	n	?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z

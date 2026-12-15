@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00c64420	agree_unverified	->	agree_descriptive	1	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z
+MOVE	00c645d0	agree_unverified	->	agree_descriptive	1	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z
+MOVE	00c64630	agree_unverified	->	agree_descriptive	1	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z
+MOVE	00c646e0	agree_unverified	->	agree_descriptive	1	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z
+MOVE	00c67ae0	agree_unverified	->	agree_descriptive	1	?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z
+MOVE	00c67f60	agree_unverified	->	agree_descriptive	1	?CommitEAX3@CEAXListener@@AAEHXZ
+MOVE	00c683c0	agree_unverified	->	agree_descriptive	1	?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
