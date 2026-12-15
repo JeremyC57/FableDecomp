@@ -1,0 +1,66 @@
+addr       parity           behav  name
+0087c490   WARN SHARED_HEADER_AVAILABLE COccupiableDef (engine/COccupiableDef.h)
+0087c490   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0087c490   RELOCATION_MATCH PASS   GetSubDef<COccupiableDef>
+008c33e0   WARN SHARED_HEADER_AVAILABLE CJackOfBladesBattleDef (engine/CJackOfBladesBattleDef.h)
+008c33e0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008c33e0   RELOCATION_MATCH PASS   GetSubDef<CJackOfBladesBattleDef>
+008c3510   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008c3510   RELOCATION_MATCH PASS   GetSubDef<CMazeBattleDef>
+008c5a50   WARN SHARED_HEADER_AVAILABLE CScorpionKingBattleDef (engine/CScorpionKingBattleDef.h)
+008c5a50   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008c5a50   RELOCATION_MATCH PASS   GetSubDef<CScorpionKingBattleDef>
+008c78f0   WARN SHARED_HEADER_AVAILABLE CTrollBattleDef (engine/CTrollBattleDef.h)
+008c78f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008c78f0   RELOCATION_MATCH PASS   GetSubDef<CTrollBattleDef>
+008c79b0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008c79b0   RELOCATION_MATCH PASS   GetSubDef<CAreaOfEffectAttackDef>
+008cbff0   WARN SHARED_HEADER_AVAILABLE CSummonerDef (engine/CSummonerDef.h)
+008cbff0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008cbff0   RELOCATION_MATCH PASS   GetSubDef<CSummonerDef>
+008cd0d0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008cd0d0   RELOCATION_MATCH PASS   GetSubDef<CBalverineBattleDef>
+008e3240   WARN SHARED_HEADER_AVAILABLE CThunderBattleDef (engine/CThunderBattleDef.h)
+008e3240   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008e3240   RELOCATION_MATCH PASS   GetSubDef<CThunderBattleDef>
+008e3300   WARN SHARED_HEADER_AVAILABLE CJackDragonDef (engine/CJackDragonDef.h)
+008e3300   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008e3300   RELOCATION_MATCH PASS   GetSubDef<CJackDragonDef>
+008e7790   WARN SHARED_HEADER_AVAILABLE CBriarRoseDef (engine/CBriarRoseDef.h)
+008e7790   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008e7790   RELOCATION_MATCH PASS   GetSubDef<CBriarRoseDef>
+008ecda0   WARN SHARED_HEADER_AVAILABLE CDegradableDef (engine/CDegradableDef.h)
+008ecda0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008ecda0   RELOCATION_MATCH PASS   GetSubDef<CDegradableDef>
+008f00f0   WARN SHARED_HEADER_AVAILABLE CTavernGameCoinBaseDef (engine/CTavernGameCoinBaseDef.h)
+008f00f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008f00f0   RELOCATION_MATCH PASS   GetSubDef<CTavernGameCoinBaseDef>
+008f01b0   WARN SHARED_HEADER_AVAILABLE CCoinGameObstacleDef (engine/CCoinGameObstacleDef.h)
+008f01b0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008f01b0   RELOCATION_MATCH PASS   GetSubDef<CCoinGameObstacleDef>
+00956590   WARN SHARED_HEADER_AVAILABLE CWhisperBattleDef (engine/CWhisperBattleDef.h)
+00956590   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00956590   RELOCATION_MATCH PASS   GetSubDef<CWhisperBattleDef>
+0095c5c0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0095c5c0   RELOCATION_MATCH PASS   GetSubDef<CWaspQueenBattleDef>
+00978190   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00978190   RELOCATION_MATCH PASS   GetSubDef<CGuildMasterDef>
+
+WINS: 17
+  0087c490 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCOccupiableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCOccupiableDef@@@@@Z
+  008c33e0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z
+  008c3510 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCMazeBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMazeBattleDef@@@@@Z
+  008c5a50 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCScorpionKingBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCScorpionKingBattleDef@@@@@Z
+  008c78f0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z
+  008c79b0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCAreaOfEffectAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@@Z
+  008cbff0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCSummonerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonerDef@@@@@Z
+  008cd0d0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBalverineBattleDef@@@@@Z
+  008e3240 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCThunderBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThunderBattleDef@@@@@Z
+  008e3300 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z
+  008e7790 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCBriarRoseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBriarRoseDef@@@@@Z
+  008ecda0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCDegradableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDegradableDef@@@@@Z
+  008f00f0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z
+  008f01b0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCoinGameObstacleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCoinGameObstacleDef@@@@@Z
+  00956590 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCWhisperBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWhisperBattleDef@@@@@Z
+  0095c5c0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCWaspQueenBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWaspQueenBattleDef@@@@@Z
+  00978190 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCGuildMasterDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGuildMasterDef@@@@@Z

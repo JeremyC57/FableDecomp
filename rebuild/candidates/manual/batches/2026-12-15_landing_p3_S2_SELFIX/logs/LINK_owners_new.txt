@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+008c6ce0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CTrollBattleDef>(class CDefPointer<class CTrollBattleDef const> *)const " (??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z) already defined in 008c78f0.obj
+009500e0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CJackDragonDef>(class CDefPointer<class CJackDragonDef const> *)const " (??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z) already defined in 008e3300.obj
+00951d60.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CJackDragonDef>(class CDefPointer<class CJackDragonDef const> *)const " (??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z) already defined in 008e3300.obj
+00951fb0.obj : error LNK2005: "private: bool __thiscall CAIStateGroup_JackDragon::IsStillRunnable(void)" (?IsStillRunnable@CAIStateGroup_JackDragon@@AAE_NXZ) already defined in 00951070.obj
+00952890.obj : error LNK2005: "private: bool __thiscall CAIStateGroup_JackDragon::IsStillRunnable(void)" (?IsStillRunnable@CAIStateGroup_JackDragon@@AAE_NXZ) already defined in 00951070.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_S2_SELFIX\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
