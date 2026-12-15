@@ -1,0 +1,8 @@
+00a63320.obj ??_7CBankStateBlock@@6B@ retail 0129c82c slots 1 BAD notes 0
+  0 OK 009fcca0 ??_ECBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00a63320.obj ??_7CFontBankStateBlock@@6B@ retail 0129da5c slots 1 BAD notes 0
+  0 OK 00a63320 ??_ECFontBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00a632d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD

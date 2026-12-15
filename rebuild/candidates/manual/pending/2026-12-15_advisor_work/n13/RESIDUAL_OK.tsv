@@ -1,0 +1,2 @@
+symbol	reason
+??_GCBankStateBlock@@UAEPAXI@Z	stays the self of 0x009FCCA0, CBankStateBlock's own deleting destructor (slot 0 of its vftable 0x0129C82C); the one source listed is that row

@@ -1,0 +1,6 @@
+00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicBankStateBlock@@UAEPAXI@Z
+00a3a360	??_GCWADBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCWADBankStateBlock@@UAEPAXI@Z
+00a5ee70	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z
+00a61f70	??_GCShaderBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderBankStateBlock@@UAEPAXI@Z
+00a63320	??_GCFontBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFontBankStateBlock@@UAEPAXI@Z
+00b43b30	??_GCStaticMapBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCStaticMapBankStateBlock@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+address	verdict
+00a00920	GATE2 BAD as at HEAD (CBankStateBlock's 1-slot local table, RETAIL_LONGER), plus the subclass table this TU now emits: slot 0 OK (this function, bytes EQ), the other retail slots not declared (RETAIL_LONGER / RTTI_SLOTS); logs/vt_00a00920.expected
+00a3a360	GATE2 BAD as at HEAD (CBankStateBlock's 1-slot local table, RETAIL_LONGER), plus the subclass table this TU now emits: slot 0 OK (this function, bytes EQ), the other retail slots not declared (RETAIL_LONGER / RTTI_SLOTS); logs/vt_00a3a360.expected
+00a5ee70	GATE2 BAD as at HEAD (CBankStateBlock's 1-slot local table, RETAIL_LONGER), plus the subclass table this TU now emits: slot 0 OK (this function, bytes EQ), the other retail slots not declared (RETAIL_LONGER / RTTI_SLOTS); logs/vt_00a5ee70.expected
+00a61f70	GATE2 BAD as at HEAD (CBankStateBlock's 1-slot local table, RETAIL_LONGER), plus the subclass table this TU now emits: slot 0 OK (this function, bytes EQ), the other retail slots not declared (RETAIL_LONGER / RTTI_SLOTS); logs/vt_00a61f70.expected
+00a63320	GATE2 BAD as at HEAD (CBankStateBlock's 1-slot local table, RETAIL_LONGER), plus the subclass table this TU now emits: slot 0 OK (this function, bytes EQ), the other retail slots not declared (RETAIL_LONGER / RTTI_SLOTS); logs/vt_00a63320.expected
+00b43b30	GATE2 BAD as at HEAD (CBankStateBlock's 1-slot local table, RETAIL_LONGER), plus the subclass table this TU now emits: slot 0 OK (this function, bytes EQ), the other retail slots not declared (RETAIL_LONGER / RTTI_SLOTS); logs/vt_00b43b30.expected

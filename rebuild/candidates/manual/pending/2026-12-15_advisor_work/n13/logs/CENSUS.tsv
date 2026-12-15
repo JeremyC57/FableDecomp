@@ -1,0 +1,8 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+??_GCBankStateBlock@@UAEPAXI@Z	00a00920	0	rebuild/src/compiled/00/9f/CBankStateBlock_ScalarDeletingDestructor_009fcca0.cpp	ok
+??_GCBankStateBlock@@UAEPAXI@Z	00a3a360	0	rebuild/src/compiled/00/9f/CBankStateBlock_ScalarDeletingDestructor_009fcca0.cpp	ok
+??_GCBankStateBlock@@UAEPAXI@Z	00a5ee70	0	rebuild/src/compiled/00/9f/CBankStateBlock_ScalarDeletingDestructor_009fcca0.cpp	ok
+??_GCBankStateBlock@@UAEPAXI@Z	00a61f70	0	rebuild/src/compiled/00/9f/CBankStateBlock_ScalarDeletingDestructor_009fcca0.cpp	ok
+??_GCBankStateBlock@@UAEPAXI@Z	00a63320	0	rebuild/src/compiled/00/9f/CBankStateBlock_ScalarDeletingDestructor_009fcca0.cpp	ok
+??_GCBankStateBlock@@UAEPAXI@Z	00b43b30	0	rebuild/src/compiled/00/9f/CBankStateBlock_ScalarDeletingDestructor_009fcca0.cpp	ok
+# residual binders: 0

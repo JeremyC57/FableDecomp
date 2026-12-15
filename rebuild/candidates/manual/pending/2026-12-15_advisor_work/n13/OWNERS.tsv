@@ -1,0 +1,7 @@
+address	leaf
+00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z
+00a3a360	??_GCWADBankStateBlock@@UAEPAXI@Z
+00a5ee70	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z
+00a61f70	??_GCShaderBankStateBlock@@UAEPAXI@Z
+00a63320	??_GCFontBankStateBlock@@UAEPAXI@Z
+00b43b30	??_GCStaticMapBankStateBlock@@UAEPAXI@Z
