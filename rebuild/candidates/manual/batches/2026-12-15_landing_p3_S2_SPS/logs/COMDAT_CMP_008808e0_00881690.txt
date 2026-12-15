@@ -1,0 +1,8 @@
+selection	1	1	same
+size	92	92	same
+value	0	0	same
+bytes	9bc56dd26af01831afc1e9f32d6d4d45d5b02cfc	9bc56dd26af01831afc1e9f32d6d4d45d5b02cfc	same
+relocs	2	2	same
+  reloc	+c	type 20	??0CStackEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z
+  reloc	+12	type 6	??_7CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@
+IDENTICAL

@@ -49,7 +49,7 @@ class CScreenEffectPriorityStack {
 public:
     struct CStackEntry {
         CStackEntry(long duration);
-        virtual ~CStackEntry();
+        virtual ~CStackEntry() {}                           // inline and empty: retail's ??_G 0x008808E0 stores the vptr itself (PLAN3 S2_SPS)
         long curdurationcount;                              // +0x04
         long durationcount;                                 // +0x08
         bool fadingout;                                     // +0x0C

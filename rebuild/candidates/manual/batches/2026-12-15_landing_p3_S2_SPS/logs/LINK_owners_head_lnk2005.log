@@ -1,0 +1,3 @@
+00882d00.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 008808e0.obj
+00880900.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 008808e0.obj
+00880920.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 008808e0.obj

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00884d40   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00884d40   RELOCATION_MATCH PASS   CScreenFilterEntry
+
+WINS: 1
+  00884d40 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::??0CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z

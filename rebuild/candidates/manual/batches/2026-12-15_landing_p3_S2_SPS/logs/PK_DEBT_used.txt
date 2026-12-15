@@ -1,0 +1,7 @@
+008808e0 pk debt (EXTRA_RULES 2026-11-24): ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004294e2 object-identical to landed 00881690's copy
+008808e0 pk debt (EXTRA_RULES 2026-11-24): ??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z @ 00882c90 object-identical to landed 00881690's copy
+00882d00 pk debt (EXTRA_RULES 2026-11-24): ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004294e2 object-identical to landed 00881690's copy
+00882d00 pk debt (EXTRA_RULES 2026-11-24): ??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z @ 00882c90 object-identical to landed 00881690's copy
+00880920 pk debt (EXTRA_RULES 2026-11-24): ??_GCRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z @ 008826f0 object-identical to landed 00880e50's copy
+00880920 pk debt (EXTRA_RULES 2026-11-24): ??_GCDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z @ 00882720 object-identical to landed 00880e50's copy
+00880920 pk debt (EXTRA_RULES 2026-11-24): ??_GCScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z @ 00882750 object-identical to landed 00880e50's copy

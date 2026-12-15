@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	008808e0	agree_std	->	agree_pdb	1	??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+MOVE	00880900	agree_std	->	agree_pdb	1	??_GCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+MOVE	00880920	agree_std	->	agree_pdb	1	??_GICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+MOVE	00882d00	agree_std	->	agree_pdb	1	??_GCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+MOVE	00884b60	split_fixable	->	agree_pdb	1	??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
+MOVE	00884bc0	agree_unverified	->	agree_pdb	1	??_GCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+MOVE	01277ff0	split_fixable	->	agree_pdb	1	
+MOVE	01278000	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

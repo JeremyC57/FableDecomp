@@ -1,0 +1,3 @@
+??_7CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@ retail vftable not found
+??_7CStackEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@ retail vftable not found
+GATE2 BAD

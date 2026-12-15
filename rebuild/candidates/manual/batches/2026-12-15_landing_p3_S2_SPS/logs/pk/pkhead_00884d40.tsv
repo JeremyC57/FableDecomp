@@ -1,0 +1,6 @@
+# leaf ??0CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CStackEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z
+NEQ	NEQ	008808e0	c	pickany	30	31	n	n	??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+EQ	EQ	00884bc0	c	pickany	30	30	n	n	??_GCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	22	-	n	n	?CopyScreenFilterEntry_Emit@NScreenEffect@@YAPAUCScreenFilterEntry@CScreenEffectPriorityStack@1@PAXABU231@@Z

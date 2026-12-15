@@ -12917,8 +12917,8 @@ address	symbol	status	leaf_given
 00880640	?HasSphereMeshCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z	RELOCATION_MATCH	?HasSphereMeshCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
 00880730	?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z	RELOCATION_MATCH	?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
 00880800	?HasCollidedWithThingAt@CTCPhysicsBase_Methods@@QAE_NPAU1@ABVC3DVector@@1@Z	RELOCATION_MATCH	HasCollidedWithThingAt
-00880900	??_GCStackEntry@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00880920	??_GICustomProcessInterface@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00880900	??_GCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00880920	??_GICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	RELOCATION_MATCH	??_GICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
 008809f0	?ResetToDefault@CDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEXXZ	MATCH	ResetToDefault
 00880a10	?ResetToDefault@CScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEXXZ	MATCH	ResetToDefault
 00880a40	?Reset@CScreenEffectPriorityStack@NScreenEffect@@AAEXXZ	MATCH	Reset
@@ -12937,7 +12937,7 @@ address	symbol	status	leaf_given
 00882720	??_GCDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDisplacementProcess
 00882750	??_GCScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	RELOCATION_MATCH	??_GCScreenFilterProcess
 00882c90	??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z	RELOCATION_MATCH	??0CRadialBlurEntry
-00882d00	??_GCStackEntry@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00882d00	??_GCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	RELOCATION_MATCH	??_GCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
 00882e50	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 00883180	??0SThingPointerWithFlag_00883180@@QAE@XZ	RELOCATION_MATCH	??0SThingPointerWithFlag_00883180@
 00883230	?Erase_CRetailTree_00883230@CRetailTree_00883230@@QAEKPAUSNode@1@@Z	RELOCATION_MATCH	Erase_CRetailTree_00883230
@@ -12979,7 +12979,7 @@ address	symbol	status	leaf_given
 00884770	??4?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4CRetailTree_00884490@
 00884a40	??0?$map@PAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@7@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$map@
 00884b60	??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ	RELOCATION_MATCH	??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
-00884bc0	?CScreenFilterEntry_scalar_deleting_destructor@@YIPAXPAUCScreenFilterEntry@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00884bc0	??_GCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	RELOCATION_MATCH	??_GCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
 00884be0	?ScalarDeletingDestructor@CScreenEffectPriorityStack@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00884c70	??A?$map@PAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@7@@std@@QAEAAVCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@ABQAVCThing@@@Z	RELOCATION_MATCH	??A?$map@
 00884f90	?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABUSColourF_00884f90@@_N@Z	MATCH	SetDisplacementMonochromeEffectColour
@@ -30565,3 +30565,4 @@ address	symbol	status	leaf_given
 00751a90	?OnAppearanceClear@CTCLook@@UAEXXZ	RELOCATION_MATCH	?OnAppearanceClear@CTCLook@@UAEXXZ
 00871d50	?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z	RELOCATION_MATCH	?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
 008c67a0	?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ
+008808e0	??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	RELOCATION_MATCH	??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z

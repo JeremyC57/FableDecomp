@@ -1,0 +1,13 @@
+addr       parity           behav  name
+008808e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00882d00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00880900   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00880920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00884bc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  008808e0 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CStackEntry::??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+  00882d00 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry::??_GCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+  00880900 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry::??_GCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+  00880920 RELOCATION_MATCH ICustomProcessInterface::??_GICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+  00884bc0 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::??_GCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z

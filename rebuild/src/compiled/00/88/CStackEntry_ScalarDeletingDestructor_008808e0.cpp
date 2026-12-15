@@ -1,22 +1,10 @@
-// CStackEntry::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Leaf: ??_GCStackEntry@@UAEPAXI@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008808E0, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CStackEntry::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CStackEntry() {}`: it
-// restores the class's vtable (0x01277FF0, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
-// byte-identical copies exist; this file is the copy at this address.
-struct CStackEntry {
-    virtual ~CStackEntry() { }
-};
-
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-void* MakeOne()
-{
-    return new CStackEntry;
-}
+// NScreenEffect::CScreenEffectPriorityStack::CStackEntry::`scalar deleting destructor'(unsigned int) -- restores the entry vtable, frees the object when bit 0 of the flag is set, returns this
+// Leaf: ??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008808E0, 31 bytes (`ret 4`).
+// Identity: RTTI names the class of vftable 0x01277FF0 NScreenEffect::CScreenEffectPriorityStack::CStackEntry, and slot 0 of that vftable is this function
+//   (rebuild/manifest/rtti-vtables.tsv); Ego_r.pdb / FableWin.pdb list the nested entry classes in Screen_Effect_Priority_Stack.obj.
+// TU (PLAN3 S2_SPS): the compiler-generated deleting destructor of the shared header's class (engine/NScreenEffect_CScreenEffectPriorityStack.h,
+//   FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL) is emitted as a pick-any COMDAT by the vptr-storing unit CScreenEffectPriorityStack::InsertRadialBlurEntry 0x00881690
+//   (Screen_Effect_Priority_Stack.obj in Ego_r.pdb), included below with no code of its own (the Option S thin-row pattern for an RTTI deleting
+//   destructor, EXTRA_RULES 2026-12-15); the global stand-in struct and its construction helper are withdrawn. The unit's copy is the one this row grades.
+#include "../src/compiled/00/88/NScreenEffectCScreenEffectPriorityStack_InsertRadialBlurEntry_00881690.cpp"
