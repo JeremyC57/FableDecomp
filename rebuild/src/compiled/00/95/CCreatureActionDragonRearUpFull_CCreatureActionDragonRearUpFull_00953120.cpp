@@ -1,4 +1,5 @@
-// CCreatureAction_DragonRearUpFull::CCreatureAction_DragonRearUpFull(CThingCreatureBase*, CThing*) -- combat action on a target with the SWORD_SWING sound pair (action code 250) and a default-constructed intelligent pointer member
+// CCreatureAction_DragonRearUpFull::CCreatureAction_DragonRearUpFull(CThingCreatureBase&, CThing&) -- combat action on a target with the SWORD_SWING sound pair (action code 250) and a default-constructed intelligent pointer member
+// Leaf: ??0CCreatureAction_DragonRearUpFull@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00953120, length 106 bytes, `ret 8`.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair (__fastcall) @ 0x008561A0,
@@ -45,10 +46,10 @@ public:
 class CCreatureAction_DragonRearUpFull : public CCombatActionBase { public:   // vtable 0x01293404
     CIntelligentPointer<CThing> PTarget;            // +0x114 CIntelligentPointer<...>
     virtual void v00();
-    CCreatureAction_DragonRearUpFull(CThingCreatureBase* owner, CThing* target);
+    CCreatureAction_DragonRearUpFull(CThingCreatureBase& owner, CThing& target);
 };
 
-CCreatureAction_DragonRearUpFull::CCreatureAction_DragonRearUpFull(CThingCreatureBase* owner, CThing* target)
-    : CCombatActionBase(owner, target, 250, GetSoundPair(*owner, "SWORD_SWING"))
+CCreatureAction_DragonRearUpFull::CCreatureAction_DragonRearUpFull(CThingCreatureBase& owner, CThing& target)
+    : CCombatActionBase(&owner, &target, 250, GetSoundPair(owner, "SWORD_SWING"))
 {
 }

@@ -1,4 +1,5 @@
-// CCreatureAction_SnapDragonFast::CCreatureAction_SnapDragonFast(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 250, GetSoundPair(owner, SWORD_SWING))
+// CCreatureAction_SnapDragonFast::CCreatureAction_SnapDragonFast(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, thing, 250, GetSoundPair(owner, SWORD_SWING))
+// Leaf: ??0CCreatureAction_SnapDragonFast@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00953260, oracle length 87 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -39,10 +40,10 @@ public:
 
 class CCreatureAction_SnapDragonFast : public CCombatActionBase { public:
     virtual void v00();
-    CCreatureAction_SnapDragonFast(CThingCreatureBase* owner, CThing* thing);
+    CCreatureAction_SnapDragonFast(CThingCreatureBase& owner, CThing& thing);
 };
 
-CCreatureAction_SnapDragonFast::CCreatureAction_SnapDragonFast(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 250, GetSoundPair(*owner, "SWORD_SWING"))
+CCreatureAction_SnapDragonFast::CCreatureAction_SnapDragonFast(CThingCreatureBase& owner, CThing& thing)
+    : CCombatActionBase(&owner, &thing, 250, GetSoundPair(owner, "SWORD_SWING"))
 {
 }

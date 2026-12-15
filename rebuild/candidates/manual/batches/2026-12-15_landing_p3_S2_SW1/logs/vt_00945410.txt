@@ -1,0 +1,5 @@
+00945410.obj ??_7CCreatureAction_GetItemOutOfPocket@@6B@ retail 01292bc4 slots 1 BAD notes 0
+  0 BAD 00945d20 ?v00@CCreatureAction_GetItemOutOfPocket@@UAEXXZ want ?CCreatureAction_GetItemOutOfPocket_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_GetItemOutOfPocket@@HI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 11, 1 emitted (our table is short)
+GATE2 BAD

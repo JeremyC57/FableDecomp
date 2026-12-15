@@ -1,5 +1,5 @@
 // CAIStateGroup_MinionGuardReactToPlayerWithWeapon::Update() -- face the armed player; when another guard is already admonishing, keep watching until the player disarms; otherwise post a numbered warning, follow and watch the player for four seconds, and on the third warning declare the player a criminal
-// Leaf: ?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAEXXZ
+// Leaf: ?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -122,7 +122,7 @@ public:
         long framesPerSecond = CMainGameComponent::GetConstantFPS();
         return world.GetFrame() - FrameOfLastWarning < (unsigned long)(framesPerSecond * 4);
     }
-    void Update();
+    virtual void Update();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 void CAIStateGroup_MinionGuardReactToPlayerWithWeapon::Update()

@@ -1,4 +1,4 @@
-// Leaf: Update
+// Leaf: ?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Grade: RELOCATION_MATCH 572/572 on the corrected span 0x0095C1F0+572 (code + embedded jump table; bounds audit) -- catalog row 608 B also swallowed 0x0095C430/0x0095C440
 // CAIStateGroup_HoverHornetQueen::Update() -- run the hornet queen boss phase: 0 go to the spawn point, 1/4 spawn babies, 2/5 leave combat while the babies fight then re-engage the target, 3/6 attack until the boss is ready for the phase change, 7 dive-bomb near the arena centre or attack until done; terminate when no longer runnable
@@ -84,7 +84,7 @@ public:
     protected: void DiveBomb(); public:                            // 0x0095B9E0
     protected: void Attack(); public:                              // 0x0095BCF0
     protected: EAIActionReturn WaitWhileBabiesFight(); public:   // 0x0095C0B0
-    void Update();
+    virtual void Update();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 void CAIStateGroup_HoverHornetQueen::Update()

@@ -1,4 +1,5 @@
-// CCreatureAction_CastStrengthMultiStrike::CCreatureAction_CastStrengthMultiStrike(CThingCreatureBase*, CThing*, long) -- base CCombatActionBase(owner, target, 150, GetSoundPair(owner, "VITAL_STRIKE")), own vtable (0x0128764C), NumberOfStrikes from the argument
+// CCreatureAction_CastStrengthMultiStrike::CCreatureAction_CastStrengthMultiStrike(CThingCreatureBase&, CThing&, long) -- base CCombatActionBase(owner, target, 150, GetSoundPair(owner, "VITAL_STRIKE")), own vtable (0x0128764C), NumberOfStrikes from the argument
+// Leaf: ??0CCreatureAction_CastStrengthMultiStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E6A70, length 97 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair @ 0x008561A0 (`__fastcall`: ecx hidden result,
 // edx owner; the name on the stack), CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&)
@@ -38,11 +39,11 @@ public:
 class CCreatureAction_CastStrengthMultiStrike : public CCombatActionBase { public:   // vtable 0x0128764C
     long NumberOfStrikes;                   // +0x114 (PDB +0x12c)
     virtual void v00();
-    CCreatureAction_CastStrengthMultiStrike(CThingCreatureBase* owner, CThing* target, long numberOfStrikes);
+    CCreatureAction_CastStrengthMultiStrike(CThingCreatureBase& owner, CThing& target, long numberOfStrikes);
 };
 
-CCreatureAction_CastStrengthMultiStrike::CCreatureAction_CastStrengthMultiStrike(CThingCreatureBase* owner, CThing* target, long numberOfStrikes)
-    : CCombatActionBase(owner, target, 150, GetSoundPair(*owner, "VITAL_STRIKE"))
+CCreatureAction_CastStrengthMultiStrike::CCreatureAction_CastStrengthMultiStrike(CThingCreatureBase& owner, CThing& target, long numberOfStrikes)
+    : CCombatActionBase(&owner, &target, 150, GetSoundPair(owner, "VITAL_STRIKE"))
     , NumberOfStrikes(numberOfStrikes)
 {
 }

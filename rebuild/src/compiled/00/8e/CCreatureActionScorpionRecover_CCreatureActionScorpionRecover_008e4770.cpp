@@ -1,4 +1,5 @@
-// CCreatureAction_ScorpionRecover::CCreatureAction_ScorpionRecover(CThingCreatureBase*) -- combat action with the SWORD_SWING sound pair (action code 150), animation "RECOVER"
+// CCreatureAction_ScorpionRecover::CCreatureAction_ScorpionRecover(CThingCreatureBase&) -- combat action with the SWORD_SWING sound pair (action code 150), animation "RECOVER"
+// Leaf: ??0CCreatureAction_ScorpionRecover@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E4770, length 119 bytes, `ret 4`. Vtable 0x01286724.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair (__fastcall) @ 0x008561A0,
 //          CCombatActionBase::CCombatActionBase(owner, actionCode, const CSoundPair&) @ 0x00858030,
@@ -39,11 +40,11 @@ public:
 
 class CCreatureAction_ScorpionRecover : public CCombatActionBase { public:   // vtable 0x01286724
     virtual void v00();
-    CCreatureAction_ScorpionRecover(CThingCreatureBase* owner);
+    CCreatureAction_ScorpionRecover(CThingCreatureBase& owner);
 };
 
-CCreatureAction_ScorpionRecover::CCreatureAction_ScorpionRecover(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 150, GetSoundPair(*owner, "SWORD_SWING"))
+CCreatureAction_ScorpionRecover::CCreatureAction_ScorpionRecover(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING"))
 {
     {
         CCharString name("RECOVER", -1);

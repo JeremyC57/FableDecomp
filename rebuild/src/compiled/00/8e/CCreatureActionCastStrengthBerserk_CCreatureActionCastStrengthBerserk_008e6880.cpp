@@ -1,4 +1,5 @@
-// CCreatureAction_CastStrengthBerserk::CCreatureAction_CastStrengthBerserk(CThingCreatureBase*) -- base CCombatActionBase(owner, 150, zeroed CSoundPair), then animation "STRENGTH_INTO_BUILDUP_BERSERK"
+// CCreatureAction_CastStrengthBerserk::CCreatureAction_CastStrengthBerserk(CThingCreatureBase&) -- base CCombatActionBase(owner, 150, zeroed CSoundPair), then animation "STRENGTH_INTO_BUILDUP_BERSERK"
+// Leaf: ??0CCreatureAction_CastStrengthBerserk@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E6880, oracle length 90 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -29,11 +30,11 @@ public:
 
 class CCreatureAction_CastStrengthBerserk : public CCombatActionBase { public:
     virtual void v00();
-    CCreatureAction_CastStrengthBerserk(CThingCreatureBase* owner);
+    CCreatureAction_CastStrengthBerserk(CThingCreatureBase& owner);
 };
 
-CCreatureAction_CastStrengthBerserk::CCreatureAction_CastStrengthBerserk(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 150, CSoundPair())
+CCreatureAction_CastStrengthBerserk::CCreatureAction_CastStrengthBerserk(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 150, CSoundPair())
 {
     {
         CCharString name("STRENGTH_INTO_BUILDUP_BERSERK", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)

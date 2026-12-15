@@ -1,0 +1,6 @@
+008c7fd0.obj ??_7CCreatureAction_BanditKingThrowWeapons@@6B@ retail 0128193c slots 1 BAD notes 0
+  0 BAD 008c93e0 ?v00@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ want ?CCreatureAction_BanditKingThrowWeapons_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 70, 1 emitted (our table is short)
+??_7CIntelligentPointerCreature@@6B@ retail vftable not found
+GATE2 BAD

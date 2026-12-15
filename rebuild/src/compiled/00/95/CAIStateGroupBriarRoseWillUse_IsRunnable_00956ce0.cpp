@@ -1,4 +1,5 @@
 // CAIStateGroup_BriarRoseWillUse::IsRunnable() -- once the world frame reaches NextUseFrame, take the creature's live attack target (interface 8, slot 29) as PTargetThing
+// Leaf: ?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00956CE0, length 170 bytes (+ int3 padding).
 // Callees: CAIStateGroupBase::GetWorld @ 0x008FCFC0, CWorld::GetWorldFrame @ 0x0049D870 (static; manifest
 // "GFGetPreMainMemoryUsed" is propagated), CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x004365B0 (type 8),
@@ -125,7 +126,7 @@ struct CAIStateGroup_BriarRoseWillUse : CAIStateGroupBase
 {
     CBaseIntelligentPointer PTargetThing;           // +0x14
     long NextUseFrame;                              // +0x1c
-    bool IsRunnable();
+    virtual bool IsRunnable();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 bool CAIStateGroup_BriarRoseWillUse::IsRunnable()

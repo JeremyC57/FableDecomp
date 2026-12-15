@@ -1,4 +1,5 @@
 // CMemoryAllocatorVariableSize::GetAllAllocatedAreas(void**, unsigned long) -- fill an array with the data start of every allocated area of every chunk; returns the count
+// Leaf: ?GetAllAllocatedAreas@CMemoryAllocatorVariableSize@@UAEKPAPAXK@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65260, 112 bytes (padding included).
 // Shape: the alignment globals (0x013D28D8 shift, 0x013D28D4 alignment) are refreshed, then a nested
 // walk over PFirstChunk (+0xc1c) / PNextChunk (+0x20) and each chunk's PFirstAllocatedArea (+0x30) /
@@ -60,7 +61,7 @@ class CMemoryAllocatorVariableSize : public CMemoryAllocatorBase { public:   // 
     unsigned long     InternalFlags;            // +0xc2c
     unsigned long     ExtraMemUsedByOS;         // +0xc30
     CMemoryArea*      PTreeRoot;                // +0xc34
-    unsigned long GetAllAllocatedAreas(void** areas, unsigned long maxAreas);
+    virtual unsigned long GetAllAllocatedAreas(void** areas, unsigned long maxAreas);   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 static inline void* GetDataStart(CMemoryArea* area)

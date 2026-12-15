@@ -1,4 +1,5 @@
 // CEngineInternalPrimitiveChanger::SetChildPrimitive(unsigned long index, const CEnginePrimitive& primitive, unsigned long flags) -- put a new internal primitive (created by the descriptor type's manager) into child slot `index` (growing the slot vector), release the old one, apply the descriptor, set the child's Enable bit from flag 0x20 being clear, then refresh the render-layer mask
+// Leaf: ?SetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEXKABVCEnginePrimitive@@K@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC5C50, length 270 bytes (`ret 0Ch`).
 // Callees: vector<CEnginePrimitiveHandle>::Resize(long) @ 0x00443F90 (manifest label "CEnginePrimitiveRenderer::AddPrimitive" is
 // propagated; landed callers name it Resize), the type manager's virtual slot 1 (+0x04, CreateInternalPrimitive(type)), the old
@@ -140,7 +141,7 @@ public:
             CEngineScene::UpdatePosition(*(this), m_flags);
         }
     }
-    void SetChildPrimitive(unsigned long index, const CEnginePrimitive& primitive, unsigned long flags);
+    virtual void SetChildPrimitive(unsigned long index, const CEnginePrimitive& primitive, unsigned long flags);   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 class CEnginePrimitiveManager { public:

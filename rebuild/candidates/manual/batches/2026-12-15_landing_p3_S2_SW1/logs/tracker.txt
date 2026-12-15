@@ -1,0 +1,43 @@
+moves 40 expected 40
+
+MOVE	008c0620	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ
+MOVE	008c0fb0	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ
+MOVE	008c4810	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_ScorpionTailPlunge@@UAEXXZ
+MOVE	008c4ea0	split_fixable	->	agree_pdb	1	??0CCreatureAction_ScorpionCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z
+MOVE	008c6b20	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ
+MOVE	008c7fd0	split_fixable	->	agree_pdb	1	??0CCreatureAction_BanditKingThrowWeapons@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008c8180	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_BanditKingLunge@@UAEXXZ
+MOVE	008ca310	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_NymphGetHit@@UAEXXZ
+MOVE	008cb500	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAEXXZ
+MOVE	008e4770	split_fixable	->	agree_pdb	1	??0CCreatureAction_ScorpionRecover@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008e6880	split_fixable	->	agree_pdb	1	??0CCreatureAction_CastStrengthBerserk@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008e6a70	split_fixable	->	agree_pdb	1	??0CCreatureAction_CastStrengthMultiStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
+MOVE	008ec6a0	split_fixable	->	agree_pdb	1	??0CCreatureAction_UndeadReturnToEarth@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008ed650	split_fixable	->	agree_pdb	1	??0CCreatureAction_Die@@QAE@AAVCThingCreatureBase@@_N@Z
+MOVE	008f5060	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ
+MOVE	008f5220	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ
+MOVE	00931010	rtti_identified	->	agree_pdb	1	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ
+MOVE	00932990	rtti_identified	->	agree_pdb	1	?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@UAE_NXZ
+MOVE	009357f0	rtti_identified	->	agree_pdb	1	?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ
+MOVE	0093a080	rtti_identified	->	agree_pdb	1	?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ
+MOVE	00945410	split_fixable	->	agree_pdb	1	??0CCreatureAction_GetItemOutOfPocket@@QAE@AAVCThingCreatureBase@@J@Z
+MOVE	0094bb20	rtti_identified	->	agree_pdb	1	?Update@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ
+MOVE	00953120	split_fixable	->	agree_pdb	1	??0CCreatureAction_DragonRearUpFull@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	009531c0	split_fixable	->	agree_pdb	1	??0CCreatureAction_SnapDragon@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	00953260	split_fixable	->	agree_pdb	1	??0CCreatureAction_SnapDragonFast@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	00953300	split_fixable	->	agree_pdb	1	??0CCreatureAction_DragonRoar@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	00953370	split_fixable	->	agree_pdb	1	??0CCreatureAction_DragonLand@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	00953630	split_fixable	->	agree_pdb	1	??0CCreatureAction_DragonFireBlastBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	009567f0	split_fixable	->	agree_pdb	1	??0CCombatAction_WillEnflameInto@@QAE@AAVCThingCreatureBase@@J@Z
+MOVE	00956ce0	rtti_identified	->	agree_pdb	1	?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ
+MOVE	009574d0	rtti_identified	->	agree_pdb	1	?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ
+MOVE	00958000	rtti_identified	->	agree_pdb	1	?Update@CAIStateGroup_MinionReactToBurglary@@UAEXXZ
+MOVE	0095c1f0	rtti_identified	->	agree_pdb	1	?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ
+MOVE	00977100	split_fixable	->	agree_pdb	1	??0CCreatureAction_JackScream@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	00a65260	rtti_identified	->	agree_pdb	1	?GetAllAllocatedAreas@CMemoryAllocatorVariableSize@@UAEKPAPAXK@Z
+MOVE	00a76580	split_fixable	->	agree_pdb	1	??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z
+MOVE	00bc5c50	rtti_identified	->	agree_pdb	1	?SetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEXKABVCEnginePrimitive@@K@Z
+MOVE	00bc65d0	rtti_identified	->	agree_pdb	1	?SetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEXKABVCEnginePrimitive@@K@Z
+MOVE	00be2310	rtti_identified	->	agree_pdb	1	?AddChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEKABVCEnginePrimitive@@K@Z
+MOVE	00be23f0	rtti_identified	->	agree_pdb	1	?SetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEXKABVCEnginePrimitive@@K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

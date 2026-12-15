@@ -1,4 +1,5 @@
 // CCreatureAction_ScorpionTailPlunge::PerformAction() -- spawn the "THING_EXPLOSION_SCORPION_KING_PLUNGE" thing at the scorpion's position and tell its explosion driver to spare the scorpion
+// Leaf: ?PerformAction@CCreatureAction_ScorpionTailPlunge@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C4810, length 130 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CGameDefinitionManager::Get @ 0x0044C6B0 (static __fastcall, returns
@@ -66,7 +67,7 @@ class CCombatActionBase { public:                  // retail sizeof 0x114
     unsigned char _pad10[0x114 - 0x10];     // +0x10
 };
 class CCreatureAction_ScorpionTailPlunge : public CCombatActionBase { public:
-    void PerformAction();
+    virtual void PerformAction();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target

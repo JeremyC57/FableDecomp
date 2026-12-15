@@ -1,7 +1,7 @@
 // CCreatureAction_JackFloatUp::PerformAction() -- float speed = FloatHeight over the animation time left, start moving; then
 // spawn the def's RISE_EFFECT at Jack, and its FLOAT_EFFECT, which (while it lives) joins Jack's 0xAD dependent things and
 // has its particle emitter attached to Jack's TARGET_CURSOR_POINT helper
-// Leaf: ?PerformAction@CCreatureAction_JackFloatUp
+// Leaf: ?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Layout: retail CCombatActionBase is 0x114 (Ego_r.pdb +0x18): FloatHeight +0x114, FloatSpeed +0x118, Moving +0x11c;
@@ -137,7 +137,7 @@ class CCreatureAction_JackFloatUp : public CCombatActionBase { public:
     float FloatSpeed;                                 // +0x118
     bool  Moving;                                     // +0x11c
     float StartHeight;                                // +0x120
-    void PerformAction();
+    virtual void PerformAction();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target

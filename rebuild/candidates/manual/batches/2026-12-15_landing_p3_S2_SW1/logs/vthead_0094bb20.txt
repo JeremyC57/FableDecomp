@@ -1,0 +1,9 @@
+0094bb20.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 2 BAD notes 0
+  0 BAD 0048a4f0 ?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+  1 BAD retail slot 01332e44 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 0048b3b0 is a manifest function start
+0094bb20.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 2 BAD notes 0
+  0 BAD 004d6915 ?v00@?$CIntelligentPointer@VCThingCreatureBase@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+  1 BAD retail slot 01335cf8 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004d6931 is a manifest function start
+GATE2 BAD

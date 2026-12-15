@@ -1,4 +1,5 @@
-// CCreatureAction_DragonRoar::CCreatureAction_DragonRoar(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, target, 250, GetSoundPair(owner, "SWORD_SWING")), then own vtable (0x012937EC)
+// CCreatureAction_DragonRoar::CCreatureAction_DragonRoar(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, target, 250, GetSoundPair(owner, "SWORD_SWING")), then own vtable (0x012937EC)
+// Leaf: ??0CCreatureAction_DragonRoar@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00953300, length 87 bytes.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair @ 0x008561A0 (__fastcall, 8-byte class
 // result through a hidden pointer), CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&)
@@ -35,10 +36,10 @@ public:
 
 class CCreatureAction_DragonRoar : public CCombatActionBase { public:   // vtable 0x012937EC
     virtual void v00();
-    CCreatureAction_DragonRoar(CThingCreatureBase* owner, CThing* target);
+    CCreatureAction_DragonRoar(CThingCreatureBase& owner, CThing& target);
 };
 
-CCreatureAction_DragonRoar::CCreatureAction_DragonRoar(CThingCreatureBase* owner, CThing* target)
-    : CCombatActionBase(owner, target, 250, GetSoundPair(*owner, "SWORD_SWING"))
+CCreatureAction_DragonRoar::CCreatureAction_DragonRoar(CThingCreatureBase& owner, CThing& target)
+    : CCombatActionBase(&owner, &target, 250, GetSoundPair(owner, "SWORD_SWING"))
 {
 }

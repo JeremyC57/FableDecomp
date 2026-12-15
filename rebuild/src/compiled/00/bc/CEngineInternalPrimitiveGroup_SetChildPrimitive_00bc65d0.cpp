@@ -1,6 +1,6 @@
 // CEngineInternalPrimitiveGroup::SetChildPrimitive(unsigned long, const CEnginePrimitive&, unsigned long) -- grow the child-handle vector to cover `index`, have the primitive type's manager create the internal primitive, store it in the child handle, update it from the description, enable it unless flag 0x20 is set and recompute the group's render-layer mask
 // Grade: RELOCATION_MATCH -- the child handle reference is taken BEFORE the manager lookup (as in the viewport twin 0x00BE23F0): with the lookup first VC loaded the table global into edx ahead of primitive.Type; after the handle it lands in ecx after the type load like retail
-// Leaf: SetChildPrimitive
+// Leaf: ?SetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEXKABVCEnginePrimitive@@K@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BC65D0, 210 bytes, `ret 0Ch`.
 // Callees: vector<CEnginePrimitiveHandle>::Resize(long) 0x00443F90 (on Primitives +0x50, count index + 1),
 //   CEngineInternalPrimitiveGroup::UpdateRenderLayerMask 0x00BC6180 (its own body; landed inline in 0x00BC6580); the
@@ -89,7 +89,7 @@ struct CEngineInternalPrimitiveGroup : CEngineInternalPrimitiveBase {
     std::vector<CEnginePrimitiveHandle> Primitives;    // +0x50
     unsigned long PrimitiveFlags;                      // +0x5c
     private: void UpdateRenderLayerMask(); public:                      // 0x00BC6180
-    void SetChildPrimitive(unsigned long index, const CEnginePrimitive& primitive, unsigned long flags);
+    virtual void SetChildPrimitive(unsigned long index, const CEnginePrimitive& primitive, unsigned long flags);   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 void CEngineInternalPrimitiveGroup::SetChildPrimitive(unsigned long index, const CEnginePrimitive& primitive, unsigned long flags)

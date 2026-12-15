@@ -1,8 +1,8 @@
-// CCreatureAction_Die::CCreatureAction_Die(CThingCreatureBase*, bool) -- base CCreatureActionBase(owner, -1.0, 0.0, the owner's "STANDARD_DIE" animation, the owner's "DEATH" sounds, 100, 250), the flag byte, own vtable
+// CCreatureAction_Die::CCreatureAction_Die(CThingCreatureBase&, bool) -- base CCreatureActionBase(owner, -1.0, 0.0, the owner's "STANDARD_DIE" animation, the owner's "DEATH" sounds, 100, 250), the flag byte, own vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008ED650, length 142 bytes (+ int3 padding). Label correction: the chunk/manifest name
 // "CCreatureAction_StabbedToDeath" is propagated from the byte-similar 0x0087E7A0; the vtable stored here (0x01287FC4) is CCreatureAction_Die's
 // (rtti-vtables.tsv, slot 0 = 0x008EDB90).
-// Leaf: ??0CCreatureAction_Die
+// Leaf: ??0CCreatureAction_Die@@QAE@AAVCThingCreatureBase@@_N@Z
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 (literals 0x01277C9C "DEATH", 0x01280D14 "STANDARD_DIE"), the owner's
 // vtable slot 89 (`call [eax+164h]`: the sound pair for a name, returned by value through a hidden pointer), GetTableAnimation(CThingCreatureBase*,
 // const CCharString&) @ 0x006924B0 (register arguments), CCreatureActionBase::CCreatureActionBase(CThingCreatureBase*, float, float, CAnimationEntry*,
@@ -47,11 +47,11 @@ static inline CCharString SoundName() { return CCharString("DEATH", -1); }
 class CCreatureAction_Die : public CCreatureActionBase { public:             // vtable 0x01287FC4
     bool Violent;                           // +0xa8
     virtual void v00();
-    CCreatureAction_Die(CThingCreatureBase* owner, bool violent);
+    CCreatureAction_Die(CThingCreatureBase& owner, bool violent);
 };
 
-CCreatureAction_Die::CCreatureAction_Die(CThingCreatureBase* owner, bool violent)
-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetTableAnimation(owner, AnimationName()), owner->GetSoundPair(SoundName()), 100, 250)
+CCreatureAction_Die::CCreatureAction_Die(CThingCreatureBase& owner, bool violent)
+    : CCreatureActionBase(&owner, -1.0f, 0.0f, GetTableAnimation(&owner, AnimationName()), owner.GetSoundPair(SoundName()), 100, 250)
     , Violent(violent)
 {
 }

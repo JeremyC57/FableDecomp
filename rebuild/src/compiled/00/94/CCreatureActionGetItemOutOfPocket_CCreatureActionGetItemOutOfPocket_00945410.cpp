@@ -1,4 +1,5 @@
-// CCreatureAction_GetItemOutOfPocket::CCreatureAction_GetItemOutOfPocket(CThingCreatureBase*, long) -- creature action playing a random loaded "ST_GET_ITEM_OUT_OF_POCKET" animation (speeds -1.0/0.5, silent sound pair) for an item def index
+// CCreatureAction_GetItemOutOfPocket::CCreatureAction_GetItemOutOfPocket(CThingCreatureBase&, long) -- creature action playing a random loaded "ST_GET_ITEM_OUT_OF_POCKET" animation (speeds -1.0/0.5, silent sound pair) for an item def index
+// Leaf: ??0CCreatureAction_GetItemOutOfPocket@@QAE@AAVCThingCreatureBase@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00945410, length 109 bytes, `ret 8`. Vtable 0x01292BC4.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetRandomLoadedAnim (__fastcall: owner in ecx,
 //          name in edx) @ 0x006924B0, CCreatureActionBase::CCreatureActionBase(owner, float, float, CAnimationEntry*,
@@ -35,11 +36,11 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
 class CCreatureAction_GetItemOutOfPocket : public CCreatureActionBase { public:   // vtable 0x01292BC4
     long ItemDefIndex;                      // +0xa8 (PDB +0xb4)
     virtual void v00();
-    CCreatureAction_GetItemOutOfPocket(CThingCreatureBase* owner, long itemDefIndex);
+    CCreatureAction_GetItemOutOfPocket(CThingCreatureBase& owner, long itemDefIndex);
 };
 
-CCreatureAction_GetItemOutOfPocket::CCreatureAction_GetItemOutOfPocket(CThingCreatureBase* owner, long itemDefIndex)
-    : CCreatureActionBase(owner, -1.0f, 0.5f, GetRandomLoadedAnim(owner, "ST_GET_ITEM_OUT_OF_POCKET"), CSoundPair(), 0, 0)
+CCreatureAction_GetItemOutOfPocket::CCreatureAction_GetItemOutOfPocket(CThingCreatureBase& owner, long itemDefIndex)
+    : CCreatureActionBase(&owner, -1.0f, 0.5f, GetRandomLoadedAnim(&owner, "ST_GET_ITEM_OUT_OF_POCKET"), CSoundPair(), 0, 0)
     , ItemDefIndex(itemDefIndex)
 {
 }

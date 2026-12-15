@@ -1,5 +1,5 @@
-// CCreatureAction_ScorpionCharge::CCreatureAction_ScorpionCharge(CThingCreatureBase*, CThing*, float) -- base CCombatActionBase(owner, target, 150, GetSoundPair(owner, "SWORD_SWING")), name set through the setter, then ChargeDistance and StartPos = owner position
-// Leaf: ??0CCreatureAction_ScorpionCharge@@QAE@PAVCThingCreatureBase@@PAVCThing@@M@Z
+// CCreatureAction_ScorpionCharge::CCreatureAction_ScorpionCharge(CThingCreatureBase&, CThing&, float) -- base CCombatActionBase(owner, target, 150, GetSoundPair(owner, "SWORD_SWING")), name set through the setter, then ChargeDistance and StartPos = owner position
+// Leaf: ??0CCreatureAction_ScorpionCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C4EA0, length 163 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair @ 0x008561A0 (__fastcall, hidden
@@ -42,16 +42,16 @@ class CCreatureAction_ScorpionCharge : public CCombatActionBase { public:   // v
     float     ChargeDistance;               // +0x114 (PDB +0x12c)
     C3DVector StartPos;                     // +0x118 (PDB +0x130)
     virtual void v00();
-    CCreatureAction_ScorpionCharge(CThingCreatureBase* owner, CThing* target, float chargeDistance);
+    CCreatureAction_ScorpionCharge(CThingCreatureBase& owner, CThing& target, float chargeDistance);
 };
 
-CCreatureAction_ScorpionCharge::CCreatureAction_ScorpionCharge(CThingCreatureBase* owner, CThing* target, float chargeDistance)
-    : CCombatActionBase(owner, target, 150, GetSoundPair(*owner, "SWORD_SWING"))
+CCreatureAction_ScorpionCharge::CCreatureAction_ScorpionCharge(CThingCreatureBase& owner, CThing& target, float chargeDistance)
+    : CCombatActionBase(&owner, &target, 150, GetSoundPair(owner, "SWORD_SWING"))
 {
     {
         CCharString name("CHARGE_LOOP", -1);
         SetCombatAnimation(name);
     }
     ChargeDistance = chargeDistance;
-    StartPos = ((CThing*)owner)->GetPos();
+    StartPos = ((CThing*)&owner)->GetPos();
 }

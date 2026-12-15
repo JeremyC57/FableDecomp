@@ -1,4 +1,5 @@
-// CCombatAction_WillEnflameInto::CCombatAction_WillEnflameInto(CThingCreatureBase*, long) -- base CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING")), long member at +0x114
+// CCombatAction_WillEnflameInto::CCombatAction_WillEnflameInto(CThingCreatureBase&, long) -- base CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING")), long member at +0x114
+// Leaf: ??0CCombatAction_WillEnflameInto@@QAE@AAVCThingCreatureBase@@J@Z
 // Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CCharString_Retail); name-only.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009567F0, length 90 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("SWORD_SWING" @ 0x0127AC80, -1),
@@ -45,10 +46,10 @@ public:
 class CCombatAction_WillEnflameInto : public CCombatActionBase { public:
     long Level;                                 // +0x114
     virtual void v00();                         // own vtable 0x01294764
-    CCombatAction_WillEnflameInto(CThingCreatureBase* owner, long value);
+    CCombatAction_WillEnflameInto(CThingCreatureBase& owner, long value);
 };
 
-CCombatAction_WillEnflameInto::CCombatAction_WillEnflameInto(CThingCreatureBase* owner, long value)
-    : CCombatActionBase(*owner, 150, GetSoundPair(*owner, "SWORD_SWING")), Level(value)
+CCombatAction_WillEnflameInto::CCombatAction_WillEnflameInto(CThingCreatureBase& owner, long value)
+    : CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING")), Level(value)
 {
 }

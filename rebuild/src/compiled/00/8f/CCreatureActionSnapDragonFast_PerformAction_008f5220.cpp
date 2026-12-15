@@ -1,5 +1,5 @@
 // CCreatureAction_SnapDragonFast::PerformAction() -- find the dragon's mouth dummy, drop it to the dragon's height and push it 1.5 units forward along the dragon's facing; create an obstruction (radius 1.5) there whose driver gets 1.5 and ignores the dragon; then create THING_EXPLOSION_JACK_DRAGON_BITE 2.5 units behind that point, looking at the dragon, and make the dragon its owner
-// Leaf: ?PerformAction@CCreatureAction_SnapDragonFast
+// Leaf: ?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F5220, length 528 bytes, plain `ret` (virtual).
@@ -85,7 +85,7 @@ class CCreatureActionBase { public:
     CThing* GetCreature() const { return ((CThing*)PCreature.GetPItem()); }
 };
 class CCreatureAction_SnapDragonFast : public CCreatureActionBase { public:
-    void PerformAction();
+    virtual void PerformAction();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target

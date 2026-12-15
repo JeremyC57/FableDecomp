@@ -1,4 +1,5 @@
-// CCreatureAction_JackScream::CCreatureAction_JackScream(CThingCreatureBase*) -- base CCombatActionBase(owner, 250, GetSoundPair(owner, "SWORD_SWING")), an empty mode pointer, animation "SCREAM_INTO"
+// CCreatureAction_JackScream::CCreatureAction_JackScream(CThingCreatureBase&) -- base CCombatActionBase(owner, 250, GetSoundPair(owner, "SWORD_SWING")), an empty mode pointer, animation "SCREAM_INTO"
+// Leaf: ??0CCreatureAction_JackScream@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00977100, length 133 bytes (+ int3 padding). Vtable 0x01297CB4.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair @ 0x008561A0, CCombatActionBase::CCombatActionBase(
 // CThingCreatureBase*, long, const CSoundPair&) @ 0x00858030, CCharString::~CCharString @ 0x0099EAE0, SetCombatAnimation @ 0x008574D0.
@@ -41,11 +42,11 @@ struct CScreamModePointer {                 // CCountedPointer<NCreatureMode::CM
 class CCreatureAction_JackScream : public CCombatActionBase { public:   // vtable 0x01297CB4
     CScreamModePointer PModeCountedPointer; // +0x114
     virtual void v00();
-    CCreatureAction_JackScream(CThingCreatureBase* owner);
+    CCreatureAction_JackScream(CThingCreatureBase& owner);
 };
 
-CCreatureAction_JackScream::CCreatureAction_JackScream(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 250, GetSoundPair(*owner, "SWORD_SWING"))
+CCreatureAction_JackScream::CCreatureAction_JackScream(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 250, GetSoundPair(owner, "SWORD_SWING"))
 {
     {
         CCharString name("SCREAM_INTO", -1);

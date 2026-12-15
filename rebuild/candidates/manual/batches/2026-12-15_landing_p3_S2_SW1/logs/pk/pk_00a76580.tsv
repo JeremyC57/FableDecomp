@@ -1,0 +1,5 @@
+# leaf ??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NEQ	NEQ	00a76370	b,c	pickany	53	57	n	n	??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
+NEQ	NEQ	00a19c00	c	pickany	30	36	n	n	??_GCANavQuadTreeNode@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCNavQuadTreeNode@@UAEPAXI@Z

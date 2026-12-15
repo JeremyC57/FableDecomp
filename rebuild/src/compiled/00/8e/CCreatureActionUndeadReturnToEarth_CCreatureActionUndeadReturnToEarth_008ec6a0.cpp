@@ -1,4 +1,5 @@
-// CCreatureAction_UndeadReturnToEarth::CCreatureAction_UndeadReturnToEarth(CThingCreatureBase*) -- base CCombatActionBase(owner, 250, zeroed CSoundPair), then animation "TUNNEL"
+// CCreatureAction_UndeadReturnToEarth::CCreatureAction_UndeadReturnToEarth(CThingCreatureBase&) -- base CCombatActionBase(owner, 250, zeroed CSoundPair), then animation "TUNNEL"
+// Leaf: ??0CCreatureAction_UndeadReturnToEarth@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008EC6A0, oracle length 90 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -29,11 +30,11 @@ public:
 
 class CCreatureAction_UndeadReturnToEarth : public CCombatActionBase { public:
     virtual void v00();
-    CCreatureAction_UndeadReturnToEarth(CThingCreatureBase* owner);
+    CCreatureAction_UndeadReturnToEarth(CThingCreatureBase& owner);
 };
 
-CCreatureAction_UndeadReturnToEarth::CCreatureAction_UndeadReturnToEarth(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 250, CSoundPair())
+CCreatureAction_UndeadReturnToEarth::CCreatureAction_UndeadReturnToEarth(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 250, CSoundPair())
 {
     {
         CCharString name("TUNNEL", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)

@@ -1,5 +1,5 @@
 // CEngineInternalPrimitive2DViewport::AddChildPrimitive(const CEnginePrimitive&, unsigned long) -- append a child handle, have the primitive type's manager create the internal primitive, store it in the new handle, update it from the description, enable it unless flag 0x20 is set, recompute the viewport's render-layer mask and return the new child index
-// Leaf: AddChildPrimitive
+// Leaf: ?AddChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEKABVCEnginePrimitive@@K@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BE2310, 223 bytes (+ int3 padding), `ret 8`, returns the new index.
 // Callees: vector<CEnginePrimitiveHandle>::Resize(long) 0x00443F90 (on the child handles +0x94),
 //   CEngineInternalPrimitive2DViewport::UpdateRenderLayerMask 0x00BE1D80 (landed); the primitive-type manager table
@@ -86,7 +86,7 @@ class CEngineInternalPrimitive2DViewport : public CEngineInternalPrimitiveBase {
     unsigned char _pad38[0x94 - 0x38];
     std::vector<CEnginePrimitiveHandle> Primitives;                          // +0x94
     void UpdateRenderLayerMask();                      // 0x00BE1D80
-    unsigned long AddChildPrimitive(const CEnginePrimitive& primitive, unsigned long flags);
+    virtual unsigned long AddChildPrimitive(const CEnginePrimitive& primitive, unsigned long flags);   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 unsigned long CEngineInternalPrimitive2DViewport::AddChildPrimitive(const CEnginePrimitive& primitive, unsigned long flags)

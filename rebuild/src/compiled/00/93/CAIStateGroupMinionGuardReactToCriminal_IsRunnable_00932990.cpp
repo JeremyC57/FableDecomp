@@ -1,5 +1,5 @@
 // CAIStateGroup_MinionGuardReactToCriminal::IsRunnable() -- runnable when the guard's village holds the hero as a criminal, the guard perceives (and can see or smell) the hero, and either the village has no warning string for the current crimes or nobody is handling the criminal yet
-// Leaf: ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ
+// Leaf: ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@UAE_NXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00932990, length 435 bytes (+ int3 padding).
 // Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined lookup 0x23 = CTCVillager) and the const LowerBound @ 0x004365B0
@@ -83,7 +83,7 @@ class CAIStateGroupBase { public:
 
 struct CAIStateGroup_MinionGuardReactToCriminal : CAIStateGroupBase {
     CIntelligentPointer<CThingPlayerCreature> PHero;   // +0x14
-    bool IsRunnable();
+    virtual bool IsRunnable();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 bool CAIStateGroup_MinionGuardReactToCriminal::IsRunnable()

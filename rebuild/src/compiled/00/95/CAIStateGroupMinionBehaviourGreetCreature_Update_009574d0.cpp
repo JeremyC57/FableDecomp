@@ -1,4 +1,5 @@
 // CAIStateGroup_MinionBehaviourGreetCreature::Update() -- while the creature to greet is alive, turn to face it;
+// Leaf: ?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // once facing, play the STANDARD_WAVE animation and wait for it; finish the update either way.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009574D0, length 239 bytes (+ int3 padding).
@@ -73,7 +74,7 @@ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 
 struct CAIStateGroup_MinionBehaviourGreetCreature : CAIStateGroupBase {
     CIntelligentPointer<const CThing> PCreatureToGreet; // +0x14
-    void Update();
+    virtual void Update();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
 void CAIStateGroup_MinionBehaviourGreetCreature::Update()
