@@ -2,7 +2,7 @@
 // Leaf: ?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z
 // Flags: /O2 /Oy /W3
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A10390, 458 bytes (DirectX-sample wordwrap.obj, __fastcall). Codex pass 33 row.
-// Callees: WordWrap_FindNonWhiteSpaceBackward 0x00A10350 and WordWrap_FindNonWhiteSpaceForward 0x00A10310 (their landed spellings), the
+// Callees: WordWrap_FindNonWhiteSpaceBackward 0x00A10350 and WordWrap_FindNonWhiteSpaceForward 0x00A10310 (landed spellings; 0x00A10310 native wide, Ego_r / FableWin, kit g67), the
 //   three out-of-line character predicates 0x00A0FE80 / 0x00A10170 / 0x00A10240 (engine/WordWrap.h), the width callback GetWidthW 0x013CE758.
 // Pass 33 kit g50: the file-local backward scan carries the landed spelling of 0x00A10350 (one address, one name; the Codex row named it
 //   FindNonWhiteSpaceBackward). It stays a same-TU static: wordwrap.obj holds both functions, and an external declaration instead makes
@@ -34,19 +34,19 @@ const FableWordWrapWideChar* FABLE_FASTCALL WordWrap_FindNextLineW(const FableWo
     }
     if (text==p) {
         *lineEnd=reinterpret_cast<const FableWordWrapWideChar*>(WordWrap_FindNonWhiteSpaceBackward(p,text));
-        return reinterpret_cast<const FableWordWrapWideChar*>(WordWrap_FindNonWhiteSpaceForward(p+1));
+        return WordWrap_FindNonWhiteSpaceForward(reinterpret_cast<const FableWordWrapWideChar*>(p+1));
     }
     if (*p==10) ++p;
     if (width<=maxWidth) {
         *lineEnd=reinterpret_cast<const FableWordWrapWideChar*>(WordWrap_FindNonWhiteSpaceBackward(p-1,text));
         if (p-1>=text && p[-1]==10) return reinterpret_cast<const FableWordWrapWideChar*>(p);
-        return *p ? reinterpret_cast<const FableWordWrapWideChar*>(WordWrap_FindNonWhiteSpaceForward(p)) : 0;
+        return *p ? WordWrap_FindNonWhiteSpaceForward(reinterpret_cast<const FableWordWrapWideChar*>(p)) : 0;
     }
     const WordWrapCharacter* startOfOverflow=p;
     while (p>text) {
         if (WORDWRAP_IS_WHITE_SPACE(*p)) {
             *lineEnd=reinterpret_cast<const FableWordWrapWideChar*>(WordWrap_FindNonWhiteSpaceBackward(p,text));
-            if (!*lineEnd) return reinterpret_cast<const FableWordWrapWideChar*>(WordWrap_FindNonWhiteSpaceForward(p+1));
+            if (!*lineEnd) return WordWrap_FindNonWhiteSpaceForward(reinterpret_cast<const FableWordWrapWideChar*>(p+1));
             p=reinterpret_cast<const WordWrapCharacter*>(*lineEnd)+1;
         }
         bool canBreak = WORDWRAP_BREAK_AT(p,text);
@@ -58,5 +58,5 @@ const FableWordWrapWideChar* FABLE_FASTCALL WordWrap_FindNextLineW(const FableWo
         return reinterpret_cast<const FableWordWrapWideChar*>(startOfOverflow);
     }
     *lineEnd=reinterpret_cast<const FableWordWrapWideChar*>(p-1);
-    return reinterpret_cast<const FableWordWrapWideChar*>(WordWrap_FindNonWhiteSpaceForward(p));
+    return WordWrap_FindNonWhiteSpaceForward(reinterpret_cast<const FableWordWrapWideChar*>(p));
 }

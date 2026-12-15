@@ -6,7 +6,7 @@
 #include "engine/WordWrap.h"
 
 #ifndef FABLE_TEST_WITH_WORDWRAP
-inline const WordWrapCharacter* FABLE_FASTCALL WordWrap_FindNonWhiteSpaceForward(const WordWrapCharacter* p)
+const FableWordWrapWideChar* FABLE_FASTCALL WordWrap_FindNonWhiteSpaceForward(const FableWordWrapWideChar* p)   // 0x00A10310 stand-in
 {
     while (*p == 9 || *p == 13 || *p == 32 || *p == 0x3000)
         ++p;
@@ -94,7 +94,7 @@ static void exercise(const FableWordWrapWideChar* s,unsigned maxWidth) {
 }
 int main() {
 #ifndef FABLE_TEST_WITH_WORDWRAP
-    const WordWrapCharacter whitespace[] = {9,32,10,'a',0};
+    const FableWordWrapWideChar whitespace[] = {9,32,10,'a',0};
     if (WordWrap_FindNonWhiteSpaceForward(whitespace)!=whitespace+3) return 1;
 #endif
     const FableWordWrapWideChar alphabet[]={65,66,32,9,13,10,0x3000,0x4e00,0xac00,0x1100,0xff0c,0x3010,0x28,0x29};

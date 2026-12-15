@@ -35,11 +35,13 @@ extern unsigned int g_uCP;
 #include "engine/WordWrapWideChar.h"
 extern unsigned (FABLE_FASTCALL *GetWidthW)(FableWordWrapWideChar);
 const FableWordWrapWideChar* FABLE_FASTCALL WordWrap_FindNextLineW(const FableWordWrapWideChar*,unsigned,const FableWordWrapWideChar**);
+// 0x00A10310, spelt with native wide characters as Ego_r and FableWin record it (?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z).
+const FableWordWrapWideChar* FABLE_FASTCALL WordWrap_FindNonWhiteSpaceForward(const FableWordWrapWideChar*);
 #else
 extern unsigned (FABLE_FASTCALL *GetWidthW)(WordWrapCharacter);
 const WordWrapCharacter* FABLE_FASTCALL WordWrap_FindNextLineW(const WordWrapCharacter*,unsigned,const WordWrapCharacter**);
-#endif
 const WordWrapCharacter* FABLE_FASTCALL WordWrap_FindNonWhiteSpaceForward(const WordWrapCharacter*);
+#endif
 
 #ifdef FABLE_RETAIL_WORDWRAP_CHARACTER_PREDICATES_PASS32
 #ifdef _MSC_VER

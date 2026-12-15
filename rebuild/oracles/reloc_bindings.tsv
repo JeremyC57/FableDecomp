@@ -42145,7 +42145,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QBEMXZ	00789a50	00879900
 ?IsUsingProjectileTargetingAnalogueZoom@CTCHeroRangedAttacks@@QBE_NXZ	00789ba0	00879900
 ?WordWrap_FindNonWhiteSpaceBackward@@YIPBGPBG0@Z	00a10350	00a10390
-?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z	00a10310	00a10390
+?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z	00a10310	00a10390
 ??$GetAllThings@VCThingPhysical@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z	00516200	00509a20
 ??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	00517480	00509a20
 ??$__uninitialized_copy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z	0051a810	00509a20
