@@ -26171,9 +26171,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00874f80	IsLandscapeToBlockCameraBetween	NCameraModes	__fastcall	bool	4	CWorldMap *,C3DVector *,C3DVector *,bool	1	yes	accepted									
 00875040	IsVectorBetweenTwoOthersInThePlane	CTools	__thiscall	bool	4	CTools *,C3DVector *,C3DVector *,C3DVector *	1	yes	accepted									
 00875120	IsPosInViewingFrustrum	NCameraModes::CTools	__thiscall	bool	5	CTools *,C3DVector *,C3DVector *,C3DVector *,float	1	yes	accepted									
-008751d0	GetIntersectionWithWorldMap	CTools	__thiscall	bool	7	CTools *,C3DVector *,C3DVector *,C3DVector *,C3DVector *,bool,_func_bool_CWorldMap_ptr_C3DVector_ptr_C3DVector_ptr_bool *	1	yes	accepted									
+008751d0	GetIntersectionWithWorldMap	NCameraModes::CTools	__thiscall	bool	7	CTools *,C3DVector *,C3DVector *,C3DVector *,C3DVector *,bool,_func_bool_CWorldMap_ptr_C3DVector_ptr_C3DVector_ptr_bool *	1	yes	accepted									
 008754a0	GetThemePointIntersectionFromTo	NCameraModes::CTools	__thiscall	bool	6	CTools *,C3DVector *,C3DVector *,C3DVector *,C3DVector *,bool	1	yes	accepted									
-00875550	GetLandscapePointIntersectionFromTo	CTools	__thiscall	bool	6	CTools *,C3DVector *,C3DVector *,C3DVector *,C3DVector *,bool	1	yes	accepted									
+00875550	GetLandscapePointIntersectionFromTo	NCameraModes::CTools	__thiscall	bool	6	CTools *,C3DVector *,C3DVector *,C3DVector *,C3DVector *,bool	1	yes	accepted									
 00875690	CGeneralCircle	CGeneralCircle	__thiscall	undefined	4	CGeneralCircle *,C3DVector *,C3DVector *,C3DVector *	0	yes	accepted									
 00875990	operator()	CIsSwitchValid	__thiscall	bool	2	CIsSwitchValid *,CThingSwitch *	1	yes	accepted									
 00875a30	Get2DRotationAngle	NCameraModes::CTools	unknown	undefined	0		0	yes	accepted									

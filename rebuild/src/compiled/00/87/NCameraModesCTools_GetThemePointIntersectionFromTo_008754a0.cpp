@@ -15,23 +15,17 @@
 // Shape: `to - from` per component, `d = dx*dx; d += dy*dy;` keeps retail's dx-first squares; the two flag arms are
 // separate calls that VC7.1 tail-merges after their last two pushes (the false arm's flag folds to 0); two uninitialised
 // POD locals receive the hit.
+// Header port (PLAN3 S2_CTOOLS): the row-local NCameraModes::CTools model goes; the class comes from engine/NCameraModes_CTools.h (opt-ins
+//   LINEOFSIGHT_PASS24 for this const member, WORLDMAPINTERSECTION for the private callee).
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_LINEOFSIGHT_PASS24
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_WORLDMAPINTERSECTION
 #include "engine/C3DVector.h"
-class CWorldMap;
+#include "engine/NCameraModes_CTools.h"
 extern const float DELTA_NOTIONAL_ZERO;         // 0x0129BA3C (0.0001f)
 
 namespace NCameraModes {
-typedef bool (__fastcall* TBlockTest)(const CWorldMap& map, const C3DVector& from, const C3DVector& to, bool flag);
 bool __fastcall IsThemeToBlockCameraBetween(const CWorldMap& map, const C3DVector& from, const C3DVector& to, bool flag);       // 0x00874EE0
 bool __fastcall IsThemeToBlockPassabilityBetween(const CWorldMap& map, const C3DVector& from, const C3DVector& to, bool flag);  // 0x00874F10
-
-class CTools {
-public:
-    bool GetThemePointIntersectionFromTo(const C3DVector& from, const C3DVector& to, C3DVector& hitPos, C3DVector& hitNormal,
-                                         bool useCameraBlocking) const;
-private:
-    bool GetIntersectionWithWorldMap(const C3DVector& from, const C3DVector& to, C3DVector& pos, C3DVector& normal, bool flag,
-                                     TBlockTest test) const;   // 0x008751D0
-};
 
 bool CTools::GetThemePointIntersectionFromTo(const C3DVector& from, const C3DVector& to, C3DVector& hitPos, C3DVector& hitNormal,
                                              bool useCameraBlocking) const

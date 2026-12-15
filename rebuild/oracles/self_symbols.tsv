@@ -12825,8 +12825,8 @@ address	symbol	status	leaf_given
 00874d30	??0list_T_0x8_00874d30@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00874d30@std@@
 00874e70	?CPCMouseLook_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00875040	?IsVectorBetweenTwoOthersInThePlane@CTools@@QAE_NABVC3DVector@@00@Z	RELOCATION_MATCH	IsVectorBetweenTwoOthersInThePlane
-008751d0	?GetIntersectionWithWorldMap@CTools@@QAE_NABVC3DVector@@0PAV2@1_NP6I_NPAVCWorldMap@@PBV2@42@Z@Z	RELOCATION_MATCH	GetIntersectionWithWorldMap
-00875550	?GetLandscapePointIntersectionFromTo@CTools@@QAE_NABVC3DVector@@0AAV2@1_N@Z	RELOCATION_MATCH	GetLandscapePointIntersectionFromTo
+008751d0	?GetIntersectionWithWorldMap@CTools@NCameraModes@@ABE_NABVC3DVector@@0AAV3@1_NP6I_NABVCWorldMap@@002@Z@Z	RELOCATION_MATCH	?GetIntersectionWithWorldMap@CTools@NCameraModes@@ABE_NABVC3DVector@@0AAV3@1_NP6I_NABVCWorldMap@@002@Z@Z
+00875550	?GetLandscapePointIntersectionFromTo@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1_N@Z	RELOCATION_MATCH	?GetLandscapePointIntersectionFromTo@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1_N@Z
 00875990	??RCIsSwitchValid@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCIsSwitchValid
 00875e60	?GetCollisionThing@CTools@@QAEPAVCThing@@ABUCThingPtrVector@@ABVC3DVector@@1AAV4@@Z	RELOCATION_MATCH	GetCollisionThing
 00877160	??0CGameflowAssistanceScript@@QAE@PAX@Z	MATCH	??0CGameflowAssistanceScript@

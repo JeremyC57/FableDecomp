@@ -13246,7 +13246,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CStringAndCage@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z	0069de30	00873160
 ??0CSACCombat@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z	008733d0	008731b0
 ??0CPCMouseLook@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	00874e00	00874770
-?IsLandscapeToBlockCameraBetween@@YI_NPAVCWorldMap@@PBVC3DVector@@1_N@Z	00874f80	00875550
+?IsLandscapeToBlockCameraBetween@NCameraModes@@YI_NABVCWorldMap@@ABVC3DVector@@1_N@Z	00874f80	00875550
 ??0CCameraModeBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0084e420	00879620
 ??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@ABV0@@Z	0087e690	0087e660
 ??0CCombatAction_KickThingOnGround@@QAE@ABV0@@Z	00880120	008800f0
@@ -36479,7 +36479,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ?CTCBattleCharge_dtor@@YIXPAVCTCBattleCharge@@@Z	007a73f0	007a9800
 ??0CCreatureAction_Drink@@QAE@ABV0@@Z	0084bfa0	0084bf70
 ?Dtor@CThingMap@@QAEXXZ	0085d0a0	0085ecf0
-?GetIntersectionWithWorldMap@CTools@@QAE_NPBVC3DVector@@0PAV2@1_NP6I_NPAVCWorldMap@@002@Z@Z	008751d0	00875550
 ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@2@0@Z	00990a10	00990ad0
 ??0CBaseClass@N_0099a2f0@@QAE@XZ	0099a2f0	005177e0
 ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ	0099b510	0122a5a0

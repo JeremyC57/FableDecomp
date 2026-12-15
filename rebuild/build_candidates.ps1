@@ -245558,9 +245558,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00875550'
-        Module = 'CTools'
-        Source = '00/87/CTools_GetLandscapePointIntersectionFromTo_00875550.cpp'
-        TestSource = '00/87/CTools_GetLandscapePointIntersectionFromTo_00875550_test.cpp'
+        Module = 'NCameraModes::CTools'
+        Source = '00/87/NCameraModesCTools_GetLandscapePointIntersectionFromTo_00875550.cpp'
+        TestSource = '00/87/NCameraModesCTools_GetLandscapePointIntersectionFromTo_00875550_test.cpp'
         PassPattern = '00875550_TEST PASS'
     }
     [pscustomobject]@{
@@ -272609,9 +272609,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008751d0'
-        Module = 'CTools'
-        Source = '00/87/CTools_GetIntersectionWithWorldMap_008751d0.cpp'
-        TestSource = '00/87/CTools_GetIntersectionWithWorldMap_008751d0_test.cpp'
+        Module = 'NCameraModes::CTools'
+        Source = '00/87/NCameraModesCTools_GetIntersectionWithWorldMap_008751d0.cpp'
+        TestSource = '00/87/NCameraModesCTools_GetIntersectionWithWorldMap_008751d0_test.cpp'
         PassPattern = '008751d0_TEST PASS'
     }
     [pscustomobject]@{

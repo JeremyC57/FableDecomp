@@ -26,6 +26,9 @@ class CThingGameObject;
 #ifdef FABLE_RETAIL_NCAMERAMODES_CTOOLS_MESHTYPE
 class CPhysicsMeshObject;
 #endif
+#ifdef FABLE_RETAIL_NCAMERAMODES_CTOOLS_WORLDMAPINTERSECTION
+class CWorldMap;
+#endif
 namespace NCameraModes {
 #ifdef FABLE_RETAIL_NCAMERAMODES_CTOOLS_MESHTYPE
 // Retail opt-in (wf21 row 0x00875B10): Ego_r.pdb / FableWin.pdb
@@ -110,6 +113,14 @@ public:
     C3DVector PotentialFieldBufferObjects(const C3DVector& field_is_at,const std::list<const CThingGameObject*>& objects) const;   // 0x00876CA0
 #endif
 private:
+#ifdef FABLE_RETAIL_NCAMERAMODES_CTOOLS_WORLDMAPINTERSECTION
+    // Retail opt-in (PLAN3 S2_CTOOLS, rows 0x008751D0 / 0x00875550): Ego_r.pdb 0x0085B9B0 / FableWin.pdb 0x029C25D0
+    // ?GetIntersectionWithWorldMap@CTools@NCameraModes@@ABE_NABVC3DVector@@0AAV3@1_NP6I_NABVCWorldMap@@002@Z@Z: private const; the
+    // block test is a __fastcall bool(const CWorldMap&, const C3DVector&, const C3DVector&, bool) (NCameraModes::IsLandscapeToBlockCameraBetween
+    // 0x00874F80, IsThemeToBlockCameraBetween 0x00874EE0, IsThemeToBlockPassabilityBetween 0x00874F10). Declaration only.
+    bool GetIntersectionWithWorldMap(const C3DVector& from,const C3DVector& to,C3DVector& pos,C3DVector& normal,bool flag,
+        bool (__fastcall* test)(const CWorldMap&,const C3DVector&,const C3DVector&,bool)) const;   // 0x008751D0
+#endif
 #ifdef FABLE_RETAIL_NCAMERAMODES_CTOOLS_WORLD
     const CGameCameraManager& GetCameraManager()const { return CameraManager; }
     const CWorld& GetWorld()const { return GetCameraManager().GetWorld(); }

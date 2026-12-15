@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008751d0   RELOCATION_MATCH PASS   GetIntersectionWithWorldMap
+00875550   RELOCATION_MATCH PASS   GetLandscapePointIntersectionFromTo
+008754a0   RELOCATION_MATCH PASS   GetThemePointIntersectionFromTo
+
+WINS: 3
+  008751d0 RELOCATION_MATCH NCameraModes::CTools::?GetIntersectionWithWorldMap@CTools@NCameraModes@@ABE_NABVC3DVector@@0AAV3@1_NP6I_NABVCWorldMap@@002@Z@Z
+  00875550 RELOCATION_MATCH NCameraModes::CTools::?GetLandscapePointIntersectionFromTo@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1_N@Z
+  008754a0 RELOCATION_MATCH NCameraModes::CTools::?GetThemePointIntersectionFromTo@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1_N@Z

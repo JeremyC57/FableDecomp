@@ -1,0 +1,5 @@
+# leaf ?GetLandscapePointIntersectionFromTo@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetWorld@CGameCameraManager@@QBEABVCWorld@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetCameraManager@CTools@NCameraModes@@ABEABVCGameCameraManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetWorld@CTools@NCameraModes@@ABEABVCWorld@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?HigherOf@@YAMMM@Z
