@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006c7720   WARN SHARED_HEADER_AVAILABLE CEnemyDef (engine/CEnemyDef.h)
+006c7720   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006c7720   RELOCATION_MATCH PASS   GetSubDef<CEnemyDef>
+007550f0   WARN SHARED_HEADER_AVAILABLE CLookDef (engine/CLookDef.h)
+007550f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007550f0   RELOCATION_MATCH PASS   GetSubDef<CLookDef>
+
+WINS: 2
+  006c7720 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCEnemyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEnemyDef@@@@@Z
+  007550f0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCLookDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCLookDef@@@@@Z

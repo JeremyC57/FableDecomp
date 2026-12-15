@@ -37,7 +37,7 @@ protected:
     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
 };
 
-template <>
+template <> inline
 bool CDefClassBase::GetSubDef<CEnemyDef>(CDefPointer<const CEnemyDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CEnemyDef::StatGetTypeName());
@@ -47,4 +47,8 @@ bool CDefClassBase::GetSubDef<CEnemyDef>(CDefPointer<const CEnemyDef>* out) cons
         return true;
     }
     return false;
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline specialization's pick-any COMDAT, as its callers' copies; never called; r16's form)
+typedef bool (CDefClassBase::*GetSubDefCEnemyDefPtr)(CDefPointer<const CEnemyDef>*) const;
+GetSubDefCEnemyDefPtr AddressOfGetSubDefCEnemyDef() { return &CDefClassBase::GetSubDef<CEnemyDef>; }
 }

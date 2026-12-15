@@ -1,0 +1,4 @@
+SAME	0x006C7720 selection 1 -> 2 (pickany) v 0x006C6990 (pickany): ??$GetSubDef@VCEnemyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEnemyDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x006C7720 selection 1 -> 2 (pickany) v 0x0076C8A0 (pickany): ??$GetSubDef@VCEnemyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEnemyDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x006C7720 selection 1 -> 2 (pickany) v 0x0076C9A0 (pickany): ??$GetSubDef@VCEnemyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEnemyDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007550F0 selection 1 -> 2 (pickany) v 0x00753040 (pickany): ??$GetSubDef@VCLookDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCLookDef@@@@@Z [comdat_cmp IDENTICAL]
