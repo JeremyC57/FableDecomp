@@ -1,0 +1,4 @@
+address	leaf
+00961ab0	?GetPredictedTargetPosForThing@?A0x@@YI?AVC3DVector@@ABVCThing@@0@Z
+00961b90	?IsThingInRangeOfPound@?A0x@@YI_NABVCThing@@0@Z
+00961fb0	?IsRunnable@CAIStateGroup_IceTrollIcicleAssault@@MAE_NXZ

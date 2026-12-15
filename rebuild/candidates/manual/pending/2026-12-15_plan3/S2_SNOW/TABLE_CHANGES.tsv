@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	008c7a70	00961fb0	PLAN3 S2_SNOW: a row-local stand-in of ??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z (bound at 0x008C7A70 already, witness 0x00961CA0); its three binders 0x00961AB0, 0x00961B90, 0x00961FB0 take the PDB name

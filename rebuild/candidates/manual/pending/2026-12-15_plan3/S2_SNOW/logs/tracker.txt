@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	008c7a70	split_fixable	->	agree_pdb	1	??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

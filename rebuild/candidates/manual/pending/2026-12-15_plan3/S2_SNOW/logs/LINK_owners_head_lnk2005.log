@@ -1,0 +1,2 @@
+00961b90.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(struct CDefPointerSnowTroll *)const " (?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z) already defined in 00961ab0.obj
+00961fb0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(struct CDefPointerSnowTroll *)const " (?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z) already defined in 00961ab0.obj

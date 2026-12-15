@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00961ab0	?GetPredictedTargetPosForThing@?A0x@@YI?AVC3DVector@@ABVCThing@@0@Z	?GetPredictedTargetPosForThing@?A0x@@YI?AVC3DVector@@ABVCThing@@0@Z	?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z
+00961b90	?IsThingInRangeOfPound@?A0x@@YI_NABVCThing@@0@Z	?IsThingInRangeOfPound@?A0x@@YI_NABVCThing@@0@Z	?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z
+00961fb0	?IsRunnable@CAIStateGroup_IceTrollIcicleAssault@@MAE_NXZ	?IsRunnable@CAIStateGroup_IceTrollIcicleAssault@@MAE_NXZ	?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z

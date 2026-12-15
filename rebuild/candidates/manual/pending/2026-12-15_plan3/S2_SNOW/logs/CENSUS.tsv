@@ -1,0 +1,3 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	008c7a70	0	rebuild/src/compiled/00/83/CThingGameObject_GetWeaponTrailGraphicIndex_00839100.cpp;rebuild/src/compiled/00/83/CThingDeadCreature_PreloadDeadAnimation_00835bd0.cpp;rebuild/src/compiled/00/83/CThingVillage_GetCurrentGraphic_0083b520.cpp;rebuild/src/compiled/00/83/CThingAICreature_AnimExists_00830f20.cpp;rebuild/src/compiled/00/83/NThingHelpers_CreateEffectOnHit_00839420.cpp;rebuild/src/compiled/00/83/CThingMarker_GetCurrentGraphic_0083d190.cpp;rebuild/src/compiled/00/83/CThingDeadCreature_SetupDeadAnimation_00835e30.cpp;rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_FinishAction_008c2550.cpp	ok
+# residual binders: 0

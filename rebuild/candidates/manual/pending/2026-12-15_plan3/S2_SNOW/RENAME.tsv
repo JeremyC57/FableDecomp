@@ -1,0 +1,4 @@
+old	new	address	note
+?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z	00961ab0	PLAN3 S2_SNOW: the callee 0x008C7A70 under its PDB name
+?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z	00961b90	the same
+?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z	00961fb0	the same

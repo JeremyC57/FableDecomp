@@ -1,0 +1,4 @@
+1530fb6ae89852f4156faf7a56583cb6975474c0
+origin 1530fb6ae89852f4156faf7a56583cb6975474c0
+path1 /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_rows9 (anonymous-namespace hash 05907c79)
+path2 /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_rows9b (hash e34a742f)
