@@ -22,6 +22,8 @@
 //   after the SetMorality-sized 897) that this text does not write; the release bytes match without them (debug-only code is likely).
 // Same-TU copy: CTCShop::GetFreeSaleItemPlaces is the retail TU-mate 0x00774B40 (tc_shop.obj: GetFreeSaleItemPlaces / StockDisplay /
 //   BuyItem), written verbatim as the landed owner row; byte-required here (without it DIFFER 1153v1149, audit 2026-11-19).
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CStockItemDef> pick-any copy takes the home 0x0059350C's size-mode body (was the /O2 body)
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_C2DBOXI
 #define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS

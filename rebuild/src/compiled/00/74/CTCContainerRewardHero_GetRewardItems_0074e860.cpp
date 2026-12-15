@@ -17,6 +17,7 @@
 //   keeps each def in esi / ebx, drops the handles' dead `Object = 0` stores and shares the thing-def / gold-def slot [esp+18h]
 //   (declaration-only templates: 1119 bytes). ContainerItems.clear() (STLport's inline erase(begin(), end()) through the `this` of
 //   clear, i.e. esi) for the final erase. CContainerRewardHeroDef / CObjectFamilyDef: local models (their engine headers are quarantined).
+#define FABLE_RETAIL_CGOLDDEF_TYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CGoldDef> pick-any copy equals the home 0x006AE320 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE

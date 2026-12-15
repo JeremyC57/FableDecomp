@@ -18,6 +18,7 @@
 //   live in edi / esi); the def index is read into a local BEFORE the def pointer is declared (`mov eax,[ebx]` ahead of the
 //   `lea ecx,[pdef]` push -- written as `GetDef(*it, &pdef)` VC7.1 loads it after the out pointer push); `weapon` is re-read
 //   from its argument slot each pass; push_back's __false_type tag sits in the dead argument slot.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAUGMENTATIONDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CAugmentationDef> pick-any copy takes the home 0x0042B248's size-mode body (was the /O2 body)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE

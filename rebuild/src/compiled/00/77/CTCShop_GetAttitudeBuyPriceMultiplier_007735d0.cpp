@@ -27,6 +27,7 @@
 // third GetPItem) before the attitude call. With the call written as one expression VC7.1 gives this = edi, ParentThing / thing def
 // = ebp, zero = esi (430 bytes, the parked draft's residue). The multiplier is a float local in memory (it shares the shop def's
 // dead out slot); `skill * scale` keeps the skill on the x87 stack (`fld scale ; fmul st(1) ... fstp st(0)`).
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER

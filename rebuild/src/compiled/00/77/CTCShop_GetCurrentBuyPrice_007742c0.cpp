@@ -14,6 +14,7 @@
 // headers: GetDefinitionManager / GetDef<CThingBaseDef> / GetSubDef<CShopDef> bind the PDB spellings (were
 // ?GetDefinitionManager@CTCShop@@QBEPAVCDefinitionManager@@XZ, GetDef_0042af3c, GetSubDef_005130a0), GetCurrentBasicPrice binds the
 // PDB const ?GetCurrentBasicPrice@CTCShop@@QBEMJJ@Z (was QAEMJJ) and the row's own symbol is the PDB const QBEJJJ (was QAEJJJ).
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE

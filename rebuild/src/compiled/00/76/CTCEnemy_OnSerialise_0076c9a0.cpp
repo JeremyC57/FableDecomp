@@ -14,6 +14,7 @@
 //   its stack slot (the dead context-argument slot) for the `differs` bool. CFaction::GetName() returns the name BY VALUE
 //   (FableWin.pdb ?GetName@CFaction@@QBE?AVCCharString@@XZ): the operator!= argument is that returned temporary, evaluated and
 //   pushed before the GetDefNameFromGlobalIndex object expression. CFaction has no shared header: local model of its +0 name only.
+#define FABLE_RETAIL_CENEMYDEF_TYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CEnemyDef> pick-any copy equals the home 0x006C7720 (was a call)
 #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
 #define FABLE_RETAIL_CWORLD

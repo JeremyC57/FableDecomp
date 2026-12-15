@@ -68,4 +68,11 @@ FABLE_STATIC_ASSERT_AT(39, offsetof(CEnemyDef, __vftable) == 0x0);
 FABLE_STATIC_ASSERT_AT(40, offsetof(CEnemyDef, Faction) == 0x28);
 
 #endif // FABLE_RETAIL_CENEMYDEF
+#ifdef FABLE_RETAIL_CENEMYDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_SIZE2): FableWin.pdb ?StatGetTypeName@CEnemyDef@@SI?AVCCharString@@XZ is inline (its 47-byte body is emitted in the user
+// object debug\tc_hero_opinion_deed_log.obj, not in a CEnemyDef unit; no Ego_r.pdb or Fable.exe copy), and the home GetSubDef<CEnemyDef> 0x006C7720 builds the
+// "CEnemyDef" literal in place. The inline body, so a TU that instantiates GetSubDef<CEnemyDef> emits the home's bytes. Needs fable_string.h
+// (CCharString complete) and a class variant above that declares StatGetTypeName. Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CEnemyDef::StatGetTypeName(){return CCharString("CEnemyDef",-1);}
+#endif
 #endif // FABLE_ENGINE_CENEMYDEF_H

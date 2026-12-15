@@ -10,6 +10,8 @@
 // Shape: the named-bool def test over two by-value GetPBaseDef() copies (as the twin 0x00774100), the Stock map const_iterator
 //   loop, a by-value CDefPointer<const CDefClassBase> temporary per item, STLport two-argument random_shuffle, copy-out return.
 //   Matched once ported onto the shared headers (GetSubDef NOINLINE, PUSHBACK_NOINLINE, VECTOR_COPY_OUTOFLINE opt-ins).
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CStockItemDef> pick-any copy takes the home 0x0059350C's size-mode body (was the /O2 body)
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE

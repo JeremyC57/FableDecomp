@@ -7,6 +7,7 @@
 // Shape: the tree find is the STLport member-template find (FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE), called out of line as at
 //   0x00774770; a named reference to the owned pointer keeps &node->data in esi from the alive test to the Kill (0x007748AB `mov ecx,esi`),
 //   where `(*it)->` re-forms it from the node (`lea ecx,[esi+8]`, 420 v 419 bytes).
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

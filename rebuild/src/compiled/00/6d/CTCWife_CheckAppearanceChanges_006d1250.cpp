@@ -23,6 +23,8 @@
 // Shape (FITTED): the tattoo-site lookup is a named iterator (find before end(), retail 0x006D1734..0x006D173D); the fatness tail picks
 //   both categories into named locals before the GetFrame call (two fcom tests ahead of the call, change kept on the x87 stack).
 // TU note: /GS is this TU's (the landed Marry 0x006D18A0 of the same TU is /GS); no cookie here (no buffer).
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEMODIFIERDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CAppearanceModifierDef> pick-any copy takes the home 0x0057FF92's size-mode body (was the /O2 body)
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CTattooDef> pick-any copy takes the home 0x005B1EFC's size-mode body (was the /O2 body)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCLASS

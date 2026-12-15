@@ -9,6 +9,7 @@
 // lookups bind ??$GetSubDef@VCLookDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCLookDef@@@@@Z (was
 // ?GetSubDef@CDefClassBase@@QAE_NAAUCLookDefPointer@@@Z) and GetSubDef<CAppearanceDef> 0x0042B0A2; CentreHead / ChangeEyeAngles bind the
 // PDB private spellings (AAE; were QAE).
+#define FABLE_RETAIL_CLOOKDEF_TYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CLookDef> pick-any copy equals the home 0x007550F0 (was a call)
 #define FABLE_RETAIL_C3DVECTOR_PACKED
 #define FABLE_RETAIL_CLOOKDEF
 #define FABLE_RETAIL_DEF_CLASS_BASE

@@ -17,6 +17,7 @@
 // ??$GetDef@$$CBVCThingBaseDef@@@CGameDefinitionManager@@QBE_NJAAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z) and 0x0042B248 binds
 // ??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z (was a by-reference spelling).
 // The slot assignment is CDefPointer's copy assignment (the held def is copied, the slot's old def released).
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAUGMENTATIONDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CAugmentationDef> pick-any copy takes the home 0x0042B248's size-mode body (was the /O2 body)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE

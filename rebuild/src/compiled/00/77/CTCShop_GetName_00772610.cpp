@@ -12,6 +12,7 @@
 // headers: the callees now bind ?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ (was ?GetDefinitions@CTCShop@@...),
 // GetDef<CThingBaseDef> and GetSubDef<CShopDef> (was ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCShopDef@@@@@Z); the row's own
 // symbol is the PDB ?GetName@CTCShop@@QBEKXZ (was ?GetName@CTCShop@@QBEJXZ, long).
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE

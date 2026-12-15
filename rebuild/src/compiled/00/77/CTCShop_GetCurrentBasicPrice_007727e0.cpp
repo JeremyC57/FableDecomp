@@ -19,6 +19,8 @@
 //   0x009ADA10), so this TU's copies are not graded there.
 // Retail-asm: 0x007728C1 `fistp dword ptr [ebp+8]` -- engine/GFFloatToLongCeil.h (FableWin calls ?GFFloatToLongCeil@@YIJM@Z here). This row
 //   carries no asm of its own.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CStockItemDef> pick-any copy takes the home 0x0059350C's size-mode body (was the /O2 body)
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE

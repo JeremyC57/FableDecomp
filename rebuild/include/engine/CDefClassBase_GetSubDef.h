@@ -230,4 +230,30 @@ bool CDefClassBase::GetSubDef<CContextSensitiveItemDef>(CDefPointer<const CConte
 #pragma optimize("", on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
+// Opt-in (PLAN3 N2 S2_SIZE2, 2026-12-15): the CStockItemDef twin of the NF357 CWeaponDef block above, same device, same conditions and
+// same ordering rule; the same macro selects the engine/CDefinitionManager.h twin in a FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY TU.
+// Fidelity: scaffolding, not retail. Owner row 0x0059350C (162 B; rebuild/src/compiled/00/59/CDefClassBase_GetSubDefCStockItemDef_0059350c.cpp:
+// optimize("y", off) / optimize("s", on); no CompilerFlags entry). The body is the template body above with T = CStockItemDef, token for token.
+#include "engine/CStockItemDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* def)const {
+ const CSubDefInfo* psub_def_info=GetPSubDefInfo(CStockItemDef::StatGetTypeName());
+ if(psub_def_info){
+  CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+  def->SetDynamicCast(pbase);
+  return true;
+ }
+ return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
 #endif

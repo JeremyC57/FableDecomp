@@ -1,7 +1,7 @@
 // CTCEnemy::CTCEnemy(CThing&) -- initialize enemy and ally lists and resolve the owner's faction.
 // Leaf: ??0CTCEnemy@@QAE@AAVCThing@@@Z
 // Retail: 0x0076C8A0,254 bytes,__fastcall.
-// Flags: none
+#define FABLE_RETAIL_CENEMYDEF_TYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CEnemyDef> pick-any copy equals the home 0x006C7720 (was a call)
 #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
 #define FABLE_RETAIL_CWORLD

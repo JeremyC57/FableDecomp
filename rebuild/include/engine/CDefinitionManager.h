@@ -616,6 +616,110 @@ bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out)con
 #pragma optimize("", on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
+// Nested opt-in (PLAN3 N2 S2_SIZE2, 2026-12-15): the CStockItemDef twin of the NF357 blocks above, same device, same conditions and same
+// ordering rule. Fidelity: scaffolding, not retail. Owner row 0x0059350C (162 B; rebuild/src/compiled/00/59/CDefClassBase_GetSubDefCStockItemDef_0059350c.cpp:
+// optimize("y", off) / optimize("s", on); no CompilerFlags entry). The body is the template body above with T = CStockItemDef, token for token.
+#include "engine/CStockItemDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* out)const
+{
+ const CSubDefInfo* info=GetPSubDefInfo(CStockItemDef::StatGetTypeName());
+ if(info){
+  CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+  out->SetDynamicCast(def);
+  return true;
+ }
+ return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAUGMENTATIONDEF_SIZE_BODY
+// Nested opt-in (PLAN3 N2 S2_SIZE2, 2026-12-15): the CAugmentationDef twin of the NF357 blocks above, same device, same conditions and same
+// ordering rule. Fidelity: scaffolding, not retail. Owner row 0x0042B248 (162 B; rebuild/src/compiled/00/42/CDefClassBase_GetSubDefCAugmentationDef_0042b248.cpp:
+// optimize("y", off) / optimize("s", on); no CompilerFlags entry). The body is the template body above with T = CAugmentationDef, token for token.
+#include "engine/CAugmentationDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CAugmentationDef>(CDefPointer<const CAugmentationDef>* out)const
+{
+ const CSubDefInfo* info=GetPSubDefInfo(CAugmentationDef::StatGetTypeName());
+ if(info){
+  CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+  out->SetDynamicCast(def);
+  return true;
+ }
+ return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEMODIFIERDEF_SIZE_BODY
+// Nested opt-in (PLAN3 N2 S2_SIZE2, 2026-12-15): the CAppearanceModifierDef twin of the NF357 blocks above, same device, same conditions and same
+// ordering rule. Fidelity: scaffolding, not retail. Owner row 0x0057FF92 (162 B; rebuild/src/compiled/00/57/CDefClassBase_GetSubDefCAppearanceModifierDef_0057ff92.cpp:
+// optimize("y", off) / optimize("s", on); no CompilerFlags entry). The body is the template body above with T = CAppearanceModifierDef, token for token.
+#include "engine/CAppearanceModifierDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out)const
+{
+ const CSubDefInfo* info=GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+ if(info){
+  CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+  out->SetDynamicCast(def);
+  return true;
+ }
+ return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CINVENTORYITEMDEF_SIZE_BODY
+// Nested opt-in (PLAN3 N2 S2_SIZE2, 2026-12-15): the CInventoryItemDef twin of the NF357 blocks above, same device, same conditions and same
+// ordering rule. Fidelity: scaffolding, not retail. Owner row 0x005BADE1 (162 B; rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCInventoryItemDef_005bade1.cpp:
+// optimize("s", on) only; no CompilerFlags entry; like the CTattooDef block above, the "y" off pair here gives the same COMDAT, measured). The body is the template body above with T = CInventoryItemDef, token for token.
+#include "engine/CInventoryItemDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const CInventoryItemDef>* out)const
+{
+ const CSubDefInfo* info=GetPSubDefInfo(CInventoryItemDef::StatGetTypeName());
+ if(info){
+  CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+  out->SetDynamicCast(def);
+  return true;
+ }
+ return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
 #endif
 #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_BODY
 // Nested opt-in (chunk 1012, row 0x006B1A20 CAtmosProcess::UpdateDayNightAtmosSounds): the same-TU body of the by-class-index

@@ -30,6 +30,7 @@
 // Layout: shared headers with the chunk 2023 overlay (hdr/README.md): new CAIStateGroup_SellToBuyer.h (PBuyer +0x14) and
 //   CCreatureInteraction.h; opt-ins in CAIStateGroupBase.h (MOVETOPOSPROXIMITY), CAIStateGroup_WorkBase.h (STAYINSHOP body),
 //   CTCShopKeeper.h (CUSTOMER), CThingCreatureBase.h (INTERACTION), NCreatureAI.h (SPEAKING), CTCPhysicsBase.h (RADIUS_ACCESS).
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CDEFSTRINGTABLE

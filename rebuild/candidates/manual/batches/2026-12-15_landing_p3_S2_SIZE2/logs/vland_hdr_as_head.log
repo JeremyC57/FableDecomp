@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0074e860   WARN SHARED_HEADER_AVAILABLE CContainerRewardHeroDef (engine/CContainerRewardHeroDef.h)
+0074e860   WARN SHARED_HEADER_AVAILABLE CObjectFamilyDef (engine/CObjectFamilyDef.h)
+0074e860   WARN RELOC_NAME: ?erase@?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAEPAU?$pair@JVCCharString@@@2@PAU32@0@Z -> 0074fb20 labelled 'std::std::vector_CopyAssignSegment'
+0074e860   RELOCATION_MATCH PASS   GetRewardItems
+0076c9a0   WARN SHARED_HEADER_AVAILABLE CFaction (engine/CFaction.h)
+0076c9a0   RELOCATION_MATCH PASS   OnSerialise
+
+WINS: 2
+  0074e860 RELOCATION_MATCH CTCContainerRewardHero::?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAJ@Z
+  0076c9a0 RELOCATION_MATCH CTCEnemy::?OnSerialise@CTCEnemy@@MAEXAAVCPersistContext@@_N@Z

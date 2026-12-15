@@ -32,6 +32,9 @@
 //   - Object pickup: an `added` flag (one shared def release; a `break` out of the def's scope adds a second release).
 //   - The rent score reads GetRentMoney() at the UpdateScoreForActivity call: c2 forwards the stored sum (`mov [esp+2Ch],ecx`, no
 //     copy); a named `long` local adds an allocator candidate that shifts the stats / gold colouring and the scratch rotation.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CINVENTORYITEMDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CInventoryItemDef> pick-any copy takes the home 0x005BADE1's size-mode body (was the /O2 body)
+#define FABLE_RETAIL_CGOLDDEF_TYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CGoldDef> pick-any copy equals the home 0x006AE320 (was a call)
+#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CInventoryItemDef> pick-any copy equals the home 0x005BADE1 (was a call)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

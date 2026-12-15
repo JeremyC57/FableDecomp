@@ -5,6 +5,8 @@
 // Retail: 0x005E4BE0, 4939 bytes, thiscall.
 // Identity: both original PDBs; donor022c6030 and native caller005e7123.
 // Layout: original member types with retail STLport containers; shared opt-in headers.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CINVENTORYITEMDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CInventoryItemDef> pick-any copy takes the home 0x005BADE1's size-mode body (was the /O2 body)
+#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CInventoryItemDef> pick-any copy equals the home 0x005BADE1 (was a call)
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
 #define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW

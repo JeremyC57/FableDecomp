@@ -4,7 +4,6 @@
 // DefaultPrice, and the one closest to the budget (and less than a quarter over it) wins. GiftToGiveDef takes the winner and its
 // price comes off GiftGivingPriceValue.
 // Leaf: ?FindAppropriateGift@CTCWife@@AAEXXZ
-// Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006CF530, 728 bytes (+8 int3), __fastcall, plain `ret`, no frame pointer, no EH frame.
 // Identity: Ego_r.pdb 0x007060B0 / FableWin.pdb ?FindAppropriateGift@CTCWife@@AAEXXZ; called once by CTCWife::FrameUpdate 0x006D1E30.
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020 (inside CThing::GetTC, interfaces 0x23 and 0x53);
@@ -18,6 +17,7 @@
 //   the budget); the village list's end and the stock map's end are cached locals, the map iterator declared before its cached end
 //   (retail stores begin to +0x28 before end to +0x34). The item def handle is released through ebp and its slot reused for the stock
 //   item def: VC7.1 does that itself with the visible GetDef / GetSubDef bodies (as in sibling 0x006D0630).
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CStockItemDef> pick-any copy takes the home 0x0059350C's size-mode body (was the /O2 body)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS

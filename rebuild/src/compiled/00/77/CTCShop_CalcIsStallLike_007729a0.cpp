@@ -2,7 +2,7 @@
 // Retail: 0x007729A0, 319 bytes; thiscall.
 // Grade: VERIFIED_MATCH; see ROW.json and PROBES.md for verification or remaining residue.
 // Leaf: ?CalcIsStallLike@CTCShop@@QAE_NXZ
-// Flags: none
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE

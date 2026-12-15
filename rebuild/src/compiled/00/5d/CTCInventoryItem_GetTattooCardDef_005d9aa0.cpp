@@ -13,6 +13,7 @@
 // CGameDefinitionManager stand-ins (and their same-TU stand-in bodies) onto the shared headers (engine/CTCInventoryItem.h
 // FABLE_RETAIL_CTCINVENTORYITEM_CARDDEFS, CTattooDef.h FABLE_RETAIL_CTATTOODEF / _TYPENAME). The thing def handle is CDefPointer<const CThingBaseDef>, so
 // 0x0042AF3C binds ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z (was GetDef<CThingDef>).
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CTattooDef> pick-any copy takes the home 0x005B1EFC's size-mode body (was the /O2 body)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE

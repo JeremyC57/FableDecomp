@@ -101,4 +101,11 @@ FABLE_STATIC_ASSERT_AT(93, offsetof(CLookDef, CutOffNoLooking) == 0x50);
 FABLE_STATIC_ASSERT_AT(94, offsetof(CLookDef, AlwaysUpdateHeadPos) == 0x54);
 
 #endif // FABLE_RETAIL_CLOOKDEF
+#ifdef FABLE_RETAIL_CLOOKDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_SIZE2): FableWin.pdb ?StatGetTypeName@CLookDef@@SI?AVCCharString@@XZ is inline (its 47-byte body is emitted in the user
+// object debug\tc_look.obj, not in a CLookDef unit; no Ego_r.pdb or Fable.exe copy), and the home GetSubDef<CLookDef> 0x007550F0 builds the
+// "CLookDef" literal in place. The inline body, so a TU that instantiates GetSubDef<CLookDef> emits the home's bytes. Needs fable_string.h
+// (CCharString complete) and a class variant above that declares StatGetTypeName. Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CLookDef::StatGetTypeName(){return CCharString("CLookDef",-1);}
+#endif
 #endif // FABLE_ENGINE_CLOOKDEF_H

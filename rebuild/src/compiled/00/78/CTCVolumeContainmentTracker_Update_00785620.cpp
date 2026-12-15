@@ -1,7 +1,7 @@
 // CTCVolumeContainmentTracker::Update -- track containing buildings, propagate lighting and ring a shop door bell
 // Leaf: ?Update@CTCVolumeContainmentTracker@@QAEXXZ
 // Retail: 00785620,1301 code bytes; assigned1312 includes11 alignment bytes.
-// Flags: none
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_CTCVOLUMECONTAINMENTTRACKER_UPDATE
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING

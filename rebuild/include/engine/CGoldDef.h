@@ -74,4 +74,11 @@ FABLE_STATIC_ASSERT_AT(45, offsetof(CGoldDef, __vftable) == 0x0);
 FABLE_STATIC_ASSERT_AT(46, offsetof(CGoldDef, Gold) == 0x28);
 
 #endif // FABLE_RETAIL_CGOLDDEF
+#ifdef FABLE_RETAIL_CGOLDDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_SIZE2): FableWin.pdb ?StatGetTypeName@CGoldDef@@SI?AVCCharString@@XZ is inline (its 47-byte body is emitted in the user
+// object debug\thing_player_creature.obj, not in a CGoldDef unit; no Ego_r.pdb or Fable.exe copy), and the home GetSubDef<CGoldDef> 0x006AE320 builds the
+// "CGoldDef" literal in place. The inline body, so a TU that instantiates GetSubDef<CGoldDef> emits the home's bytes. Needs fable_string.h
+// (CCharString complete) and a class variant above that declares StatGetTypeName. Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CGoldDef::StatGetTypeName(){return CCharString("CGoldDef",-1);}
+#endif
 #endif // FABLE_ENGINE_CGOLDDEF_H

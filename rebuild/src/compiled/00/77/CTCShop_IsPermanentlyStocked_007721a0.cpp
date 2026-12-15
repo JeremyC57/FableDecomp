@@ -9,6 +9,7 @@
 // Name fix (agentNF8 2026-11-11): moved off the local CDefinitionManager / CDefClassBase / CTCShop stand-ins onto the shared
 // headers, so the callees bind the PDB spellings ?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ (was
 // ?GetDefinitionManager@CTCShop@@QBEPAVCDefinitionManager@@XZ), GetDef<CThingBaseDef> (was GetDef_0042af3c) and GetSubDef<CShopDef>.
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE

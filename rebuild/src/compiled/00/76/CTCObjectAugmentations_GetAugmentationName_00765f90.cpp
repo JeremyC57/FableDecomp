@@ -28,6 +28,7 @@
 // GetSubDef<CAugmentationDef> (was ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z). The text bank comes
 // through the inline CMainGameComponent::GetTextBank() (+0x14). 0x013BAD98 is `anonymous namespace'::MISSING_AUGMENTATION_TEXT
 // (agentFAM09: Ego_r.pdb + FableWin.pdb dynamic-initializer names; was g_CWideString_013bad98).
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAUGMENTATIONDEF_SIZE_BODY   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CAugmentationDef> pick-any copy takes the home 0x0042B248's size-mode body (was the /O2 body)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE

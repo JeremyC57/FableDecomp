@@ -158,4 +158,11 @@ FABLE_STATIC_ASSERT_AT(116, offsetof(CInventoryItemDef, UIInventoryCategory) == 
 
 
 #endif
+#ifdef FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_SIZE2): FableWin.pdb ?StatGetTypeName@CInventoryItemDef@@SI?AVCCharString@@XZ is inline (its 47-byte body is emitted in the user
+// object debug\thing_player_creature.obj, not in a CInventoryItemDef unit; no Ego_r.pdb or Fable.exe copy), and the home GetSubDef<CInventoryItemDef> 0x005BADE1 builds the
+// "CInventoryItemDef" literal in place. The inline body, so a TU that instantiates GetSubDef<CInventoryItemDef> emits the home's bytes. Needs fable_string.h
+// (CCharString complete) and a class variant above that declares StatGetTypeName. Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CInventoryItemDef::StatGetTypeName(){return CCharString("CInventoryItemDef",-1);}
+#endif
 #endif

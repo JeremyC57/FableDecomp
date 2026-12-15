@@ -2,6 +2,7 @@
 // Grade: RELOCATION_MATCH -- actual COFF operands checked against their native targets.
 // Leaf: ?OnCollisionProper@CTCShotDefinitionBase@NThingShot@@IAEXAA_N@Z
 // Retail: 0x007C1000, 4510 bytes, thiscall.
+#define FABLE_RETAIL_SHOT_ONHIT_PASS29   // PLAN3 N2 S2_SIZE2 size-mode opt-in: the GetSubDef<CThingMultiArrowShotDef> pick-any copy takes the home 0x007BE7EA's size-mode body (was the /O2 body)
 #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
 #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
 #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ONHITBYMELEE
