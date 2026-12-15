@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??_7CIsThingPredicate@@6B@	012c2fe8	00db7e10	plan 3 kit o06: a stand-in spelling whose only binder (00db7e10) moves to engine/CIsThingConscious.h; the table binds ??_7CIsThingConscious@NScript@@6B@ there
+delete	??_7CScriptThingFunctor_00ef7ab0@@6B@	012c2fe8	00db80c0	plan 3 kit o06: a made-up spelling whose only binder (00db80c0) moves to engine/CIsThingConscious.h; the table binds ??_7CIsThingConscious@NScript@@6B@ there

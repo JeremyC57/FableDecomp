@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00db7e10	?Main@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	??0CIsThingPredicate@@QAE@ABVCScriptThing@@@Z	??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+00db7e10	?Main@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	??_7CIsThingPredicate@@6B@	??_7CIsThingConscious@NScript@@6B@
+00db80c0	?Main@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	??0CScriptThingFunctor_00ef7ab0@@QAE@ABVCScriptThing@@@Z	??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+00db80c0	?Main@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	??_7CScriptThingFunctor_00ef7ab0@@6B@	??_7CIsThingConscious@NScript@@6B@

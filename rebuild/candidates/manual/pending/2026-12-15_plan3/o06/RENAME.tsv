@@ -1,0 +1,8 @@
+old	new	address	note
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z	??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z	00d22f30	plan 3 kit o06: vtable 0x012C2FE8 is NScript::CIsThingConscious (was the other class CIsThingAlive, 0x012C32F0)
+??1CIsThingAlive@NScript@@UAE@XZ	??1CIsThingConscious@NScript@@UAE@XZ	00d22f30	plan 3 kit o06: vtable 0x012C2FE8 is NScript::CIsThingConscious (was the other class CIsThingAlive, 0x012C32F0)
+??RCIsThingAlive@NScript@@UBE_NXZ	??RCIsThingConscious@NScript@@UBE_NXZ	00d22f30	plan 3 kit o06: vtable 0x012C2FE8 is NScript::CIsThingConscious (was the other class CIsThingAlive, 0x012C32F0)
+??_7CIsThingAlive@NScript@@6B@	??_7CIsThingConscious@NScript@@6B@	00d22f30	plan 3 kit o06: vtable 0x012C2FE8 is NScript::CIsThingConscious (was the other class CIsThingAlive, 0x012C32F0)
+??_ECIsThingAlive@NScript@@UAEPAXI@Z	??_ECIsThingConscious@NScript@@UAEPAXI@Z	00d22f30	plan 3 kit o06: vtable 0x012C2FE8 is NScript::CIsThingConscious (was the other class CIsThingAlive, 0x012C32F0)
+??_GCIsThingAlive@NScript@@UAEPAXI@Z	??_GCIsThingConscious@NScript@@UAEPAXI@Z	00d22f30	plan 3 kit o06: vtable 0x012C2FE8 is NScript::CIsThingConscious (was the other class CIsThingAlive, 0x012C32F0)
+?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ	?Clone@CIsThingConscious@NScript@@UBEPAVCPredicateBase@2@XZ	00d22f30	plan 3 kit o06: vtable 0x012C2FE8 is NScript::CIsThingConscious (was the other class CIsThingAlive, 0x012C32F0)
