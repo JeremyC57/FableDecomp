@@ -27,6 +27,7 @@
 //   engine/CCombatAction_StrikeResponseJackOfBladesIntoRush_GetValidRushPosition.h as an `inline __declspec(noinline)` COMDAT (never
 //   expanded; the row 0x008C1600 defines it), as engine/CMap.h does for GetStrongestEngineThemeAt. The call binds 0x008C1600. Normalise is the
 //   PAREN_SQUARES_ZYX body and GetMagnitude2D the one-expression FableWin body: the shared X*X / Y*Y products land in retail's slots.
+#define FABLE_RETAIL_CJACKOFBLADESBATTLEDEF_TYPENAME_PASS26   // PLAN3 S2_SILENT7: inline StatGetTypeName, so the GetSubDef<CJackOfBladesBattleDef> pick-any copy equals the home 0x008C33E0 (was a call)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_REMOVE_COPY_IF

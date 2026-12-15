@@ -24,4 +24,10 @@ public:
 };
 FABLE_STATIC_ASSERT(sizeof(CThunderBattleDef)==0x4c);
 FABLE_STATIC_ASSERT(offsetof(CThunderBattleDef,LightningDamage)==0x44);
+#ifdef FABLE_RETAIL_CTHUNDERBATTLEDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 S2_SILENT7): FableWin.pdb ?StatGetTypeName@CThunderBattleDef@@SI?AVCCharString@@XZ is inline (no Ego_r.pdb or Fable.exe copy; the
+// home GetSubDef<CThunderBattleDef> 0x008E3240 builds the "CThunderBattleDef" literal in place). The inline body, so a TU that instantiates
+// GetSubDef<CThunderBattleDef> emits the home's bytes. Needs fable_string.h (CCharString complete). Declaration above unchanged.
+inline CCharString FABLE_FASTCALL CThunderBattleDef::StatGetTypeName(){return CCharString("CThunderBattleDef",-1);}
+#endif
 #endif

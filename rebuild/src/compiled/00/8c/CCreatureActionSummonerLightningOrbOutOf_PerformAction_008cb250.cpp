@@ -2,7 +2,6 @@
 // Leaf: ?PerformAction@CCreatureAction_SummonerLightningOrbOutOf@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-// Flags:
 #include "fable_compiler.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_BASE_OBJECT
@@ -151,8 +150,8 @@ class CTCCreatureModeManager:public CTCBase{public:static ETCInterfaceType __fas
 class CTCLightningOrb:public CTCBase{public:static ETCInterfaceType __fastcall StatGetInterfaceType(){return static_cast<ETCInterfaceType>(0x10a);}void Initialise(CThing&,CThing&);void SetLifeTime(float);};
 // Layout: original subdef base25 then float members28..48, index4c/50/54, life-seconds float58, shared header confirms all.
 class CSummonerDef:public CSubDefClassBase{public:float LightningRangeForAutomaticUse,LightningPercentChanceForRandomUse,LightningPercentChanceForBoastUse,LightningRandomChanceTestSeconds,LightningSecondsToWaitBeforeReuse,ChargeRangeNear,ChargeRangeFar,ChargeRangeAttackInterrupt,ChargeSecondsToWaitBeforeReuse;long SummonerDeathExplosion,LightningOrb,LightningOrbAttackFireheart;float LightningOrbLifeSeconds;static CCharString __fastcall StatGetTypeName(){return CCharString("CSummonerDef");}};
-class CDefinitionManager:public CDefinitionManagerFields{public:CDefPointer<CDefClassBase>GetPDefFromGlobalIndex(long);};
-template<class T>__declspec(noinline)bool CDefClassBase::GetSubDef(CDefPointer<const T>*out)const{const CSubDefInfo*info=GetPSubDefInfo(T::StatGetTypeName());if(!info)return false;CDefPointer<const T>value(PDefManager->GetPDefFromGlobalIndex(info->DefIndex));out->SetDynamicCast(value);return true;}
+class CDefinitionManager:public CDefinitionManagerFields{friend class CDefClassBase;protected:CDefPointer<CDefClassBase>GetPDefFromGlobalIndex(long);};   // PLAN3 S2_SILENT7: protected (Ego_r / FableWin IAE, 0x009ADA10) with CDefClassBase a friend, as the home 0x008CBFF0; was public (QAE)
+template<class T>__declspec(noinline)bool CDefClassBase::GetSubDef(CDefPointer<const T>*out)const{const CSubDefInfo*info=GetPSubDefInfo(T::StatGetTypeName());if(info){CDefPointer<const CDefClassBase>def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);out->SetDynamicCast(def);return true;}return false;}   // PLAN3 S2_SILENT7: the home 0x008CBFF0's statement shape (was `if(!info)return false; CDefPointer<const T> value(...)`), so this pick-any copy equals the home's
 class CWorld;
 class CCreatureActionBase:public CBaseObject{public:
  virtual void EditUpdate(float);virtual void PerformAction()=0;virtual void FinishAction();virtual bool IsPlayingAnimation()const;

@@ -13,6 +13,7 @@
 // Pick-any: the visible GetSubDef body (CDefClassBase_GetSubDef.h, GETSUBDEF_NOINLINE: without it the leaf DIFFERs 216v206) emits
 //   ??$GetSubDef@VCThunderBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThunderBattleDef@@@@@Z, NEQ to retail 0x008E3240 and identical (symeq) to the
 //   copy the landed 0x008DD7E0 emits; HEAD's source emitted a NEQ made-up instance at the same address (T3 nf308 names this row as its binder).
+#define FABLE_RETAIL_CTHUNDERBATTLEDEF_TYPENAME_INLINE   // PLAN3 S2_SILENT7: inline StatGetTypeName, so the GetSubDef<CThunderBattleDef> pick-any copy equals the home 0x008E3240 (was a call)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE   // the visible out-of-line body: VC7.1 keeps the def in edi (GOTCHA, CDefClassBase_GetSubDef.h)
 #define FABLE_RETAIL_CDEFINITIONMANAGER

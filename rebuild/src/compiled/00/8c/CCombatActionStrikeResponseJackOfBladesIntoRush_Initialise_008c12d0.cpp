@@ -26,10 +26,11 @@
 //   PointOfHit +0x11C, Initialise), overlay CCombatAction_StrikeResponseJackOfBladesIntoRush.h (FABLE_RETAIL_CCOMBATACTION_
 //   STRIKERESPONSEJACKOFBLADESINTORUSH: the derived class, CauseRush +0x148), overlay CTCBoss.h (FABLE_RETAIL_CTCBOSS_GETGENERICCOUNTER:
 //   FableWin.pdb ?GetGenericCounter@CTCBoss@@QBEJXZ inline, GenericCounter +0x10).
-// Leaf: ?Initialise@CCombatAction_StrikeResponseJackOfBladesIntoRush
+// Leaf: ?Initialise@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEXXZ
 #include "fable_compiler.h"
 #include <math.h>
 #pragma intrinsic(cos, atan2, fmod)
+#define FABLE_RETAIL_CJACKOFBLADESBATTLEDEF_TYPENAME_PASS26   // PLAN3 S2_SILENT7: inline StatGetTypeName, so the GetSubDef<CJackOfBladesBattleDef> pick-any copy equals the home 0x008C33E0 (was a call)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
 #define FABLE_RETAIL_CTHINGBASEDEF

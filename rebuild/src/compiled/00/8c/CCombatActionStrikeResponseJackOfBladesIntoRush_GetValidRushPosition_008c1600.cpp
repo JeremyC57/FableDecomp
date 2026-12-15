@@ -17,6 +17,7 @@
 //   (unary_negate<CVectorFilter_FurtherFromPointThan>, both PDBs) and 0x008C34A0 (its landed row's descriptive CIsOutsideRadius: the
 //   phase filter's class is unproven, NF74 REJECTED.tsv), STLport __copy<C3DVector> 0x0074CA20, CWorld::GetWorldSeed 0x0049D810,
 //   GFROR13 0x00497890, CTCCreatureNavigation::IsAbleToNavigateFromPosToPos 0x006CB620, free 0x00BFEA14, def release via slot 1.
+#define FABLE_RETAIL_CJACKOFBLADESBATTLEDEF_TYPENAME_PASS26   // PLAN3 S2_SILENT7: inline StatGetTypeName, so the GetSubDef<CJackOfBladesBattleDef> pick-any copy equals the home 0x008C33E0 (was a call)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_REMOVE_COPY_IF

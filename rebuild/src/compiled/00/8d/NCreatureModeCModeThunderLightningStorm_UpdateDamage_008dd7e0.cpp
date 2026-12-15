@@ -28,6 +28,7 @@
 //   of the C3DVector constructors) leaves all three differences on the x87 stack first (744v744, 19 lines). Same two GetPos calls in
 //   the same order (caster first).
 // Overlay: engine/CThunderBattleDef.h (new header: Ego_d / Ego_r CThunderBattleDef on CParentDefClassBase, LightningDamage +0x44).
+#define FABLE_RETAIL_CTHUNDERBATTLEDEF_TYPENAME_INLINE   // PLAN3 S2_SILENT7: inline StatGetTypeName, so the GetSubDef<CThunderBattleDef> pick-any copy equals the home 0x008E3240 (was a call)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE

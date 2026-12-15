@@ -15,6 +15,7 @@
 //   `dec [ecx+4]` release and drops the null test on the loop exit; the fast Normalise sums its squares unparenthesised
 //   (FABLE_RETAIL_C3DVECTOR_NORMALISE_UNPAREN); Pillars[index] is re-indexed at every use; the pillar is placed with
 //   ResetPosition (+0x7c; SetPosition is +0x78) and its height lands in pos.Y.
+#define FABLE_RETAIL_CJACKOFBLADESBATTLEDEF_TYPENAME_PASS26   // PLAN3 S2_SILENT7: inline StatGetTypeName, so the GetSubDef<CJackOfBladesBattleDef> pick-any copy equals the home 0x008C33E0 (was a call)
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE

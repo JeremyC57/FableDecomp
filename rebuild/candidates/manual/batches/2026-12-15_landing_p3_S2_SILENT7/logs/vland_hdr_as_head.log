@@ -1,0 +1,37 @@
+addr       parity           behav  name
+008c12d0   RELOCATION_MATCH PASS   Initialise
+008c1600   RELOCATION_MATCH PASS   GetValidRushPosition
+008c2550   RELOCATION_MATCH PASS   FinishAction
+00973dc0   RELOCATION_MATCH PASS   SummonPillars
+008dd7e0   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z -> 008e3c50 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase,std::vector<CThingCreatureBase*>,CFilter_Bind2<CThingFilter_IsNot,CThingFilter_In2DRange> >'
+008dd7e0   RELOCATION_MATCH PASS   UpdateDamage
+00909070   RELOCATION_MATCH PASS   OnCreate
+008cb250   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CTCLightningOrb (engine/CTCLightningOrb.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CSummonerDef (engine/CSummonerDef.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008cb250   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SummonerLightningOrbOutOf (engine/CCreatureAction_SummonerLightningOrbOutOf.h)
+008cb250   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 7
+  008c12d0 RELOCATION_MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?Initialise@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEXXZ
+  008c1600 RELOCATION_MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?GetValidRushPosition@CCombatAction_StrikeResponseJackOfBladesIntoRush@@IAE_NAAVC3DVector@@@Z
+  008c2550 RELOCATION_MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?FinishAction@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEXXZ
+  00973dc0 RELOCATION_MATCH CAIStateGroup_JackOfBladesBase::?SummonPillars@CAIStateGroup_JackOfBladesBase@@IAEXXZ
+  008dd7e0 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::?UpdateDamage@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+  00909070 RELOCATION_MATCH CCombatSequence_BattleCharge::?OnCreate@CCombatSequence_BattleCharge@@UAEXXZ
+  008cb250 RELOCATION_MATCH CCreatureAction_SummonerLightningOrbOutOf::?PerformAction@CCreatureAction_SummonerLightningOrbOutOf@@UAEXXZ
