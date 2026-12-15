@@ -1,0 +1,7 @@
+address	leaf
+00900760	??0CAIStateGroup_MazeRangedCombat@@QAE@XZ
+00900792	??0CAIStateGroup_MazeDefensiveMeleeCombat@@QAE@XZ
+009007f9	??0CAIStateGroup_MazeTutorialBattle@@QAE@XZ
+0090085d	??0CAIStateGroup_MazeTutorialBattleRespondToLightning@@QAE@XZ
+009026b5	??0CAIStateGroup_MazeTeleport@@QAE@XZ
+0063b0f0	?GetHighestThemeSizeZInArea@CWorldMap@@QBEMABVC3DVector@@0@Z

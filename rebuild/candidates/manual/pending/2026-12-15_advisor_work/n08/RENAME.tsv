@@ -1,0 +1,7 @@
+old	new	address	note
+??0CAIStateGroupBehaviourBase@@QAE@XZ	??0CAIStateGroup_MazeBase@@QAE@XZ	00900760	base ctor call 0x00900720
+??0CAIStateGroupBehaviourBase@@QAE@XZ	??0CAIStateGroup_MazeBase@@QAE@XZ	00900792	base ctor call 0x00900720
+??0CAIStateGroupBehaviourBase@@QAE@XZ	??0CAIStateGroup_MazeBase@@QAE@XZ	009007f9	base ctor call 0x00900720
+??0CAIStateGroupBehaviourBase@@QAE@XZ	??0CAIStateGroup_MazeBase@@QAE@XZ	0090085d	base ctor call 0x00900720
+??0CAIStateGroupBehaviourBase@@QAE@XZ	??0CAIStateGroup_MazeBase@@QAE@XZ	009026b5	base ctor call 0x00900720
+?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	?GetThemeSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	0063b0f0	the call 0x0063A390
