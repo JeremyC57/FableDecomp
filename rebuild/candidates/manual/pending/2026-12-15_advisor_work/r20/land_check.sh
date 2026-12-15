@@ -283,7 +283,7 @@ python3 -I $LT/c32x/work/lnk.py $L/lnk_with $robjs $dwith > $L/LINK_with.txt 2>&
 # (advisor kits r14+) the symbol sets come from the full link logs: lnk.py prints only its first 20 LNK2005 lines, so with more than 20 the
 # stdout lists differ by truncation alone (r14 measured 18 v 18 identical symbols in the logs, 1 'new' one in the truncated stdout)
 newd=$(comm -23 <(sy $L/lnk_with/link.log) <(sy $L/lnk_head/link.log) | tee $L/LINK_new.txt | grep -c .)
-cp $L/lnk_with/link.log $L/LINK_with_full.log; cp $L/lnk_head/link.log $L/LINK_head_full.log
+grep 'LNK2005' $L/lnk_with/link.log > $L/LINK_with_lnk2005.log || true; grep 'LNK2005' $L/lnk_head/link.log > $L/LINK_head_lnk2005.log || true   # (coordinator) LNK2005 lines only: the full logs pass 400k (fin refuses them)
 echo "link: $(echo $robjs | wc -w) row objects + $(echo $dobjs | wc -w) definers: $(head -1 $L/LINK_with.txt); definers alone: $(head -1 $L/LINK_head.txt); LNK2005 symbols $(sy $L/lnk_with/link.log | grep -c .) v $(sy $L/lnk_head/link.log | grep -c .), new $newd"
 [ "$newd" = 0 ] || { cat $L/LINK_new.txt; stop "new LNK2005"; }
 rm -rf $L/lnk_with $L/lnk_head $L/def/*.obj
@@ -313,7 +313,7 @@ if [ -n "$owners" ]; then mkdir -p $L/odef; plan $NR/OWNER_DEFINERS.txt > $L/ode
   odobjs=$(ls $L/odef/*.obj 2>/dev/null | tr '\n' ' '); nobjs=""; hobjs=""; for a in $owners; do hobjs="$hobjs $L/own_head/$a.obj"; done; nobjs=$(onetu $owners)
   python3 -I $LT/c32x/work/lnk.py $L/lnk_on $nobjs $odobjs > $L/LINK_owners_new.txt 2>&1; python3 -I $LT/c32x/work/lnk.py $L/lnk_oh $hobjs $odobjs > $L/LINK_owners_head.txt 2>&1
   onew=$(comm -23 <(sy $L/lnk_on/link.log) <(sy $L/lnk_oh/link.log) | tee $L/LINK_owners_gained.txt | grep -c .)   # (advisor kits r14+) full logs, as step 7
-  cp $L/lnk_on/link.log $L/LINK_owners_new_full.log; cp $L/lnk_oh/link.log $L/LINK_owners_head_full.log
+  grep 'LNK2005' $L/lnk_on/link.log > $L/LINK_owners_new_lnk2005.log || true; grep 'LNK2005' $L/lnk_oh/link.log > $L/LINK_owners_head_lnk2005.log || true
   echo "owner link: $(echo $owners | wc -w) new owner objects + $(echo $odobjs | wc -w) definers: $(head -1 $L/LINK_owners_new.txt); HEAD owner objects: $(head -1 $L/LINK_owners_head.txt); LNK2005 symbols gained $onew"
   [ "$onew" = 0 ] || { cat $L/LINK_owners_gained.txt; stop "owner ports gain LNK2005"; }
   rm -rf $L/lnk_on $L/lnk_oh $L/odef/*.obj $L/own_head/*.obj; fi
