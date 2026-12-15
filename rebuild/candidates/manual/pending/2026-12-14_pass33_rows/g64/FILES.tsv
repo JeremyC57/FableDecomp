@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/78/CTCMeleeTrap_PerformPossibleTrapDamage_0078891d.cpp	79b12cbeccd86e99dc499efd3d375a48203dde46	216	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g64/stage/rebuild/src/compiled/00/78/CTCMeleeTrap_PerformPossibleTrapDamage_0078891d.cpp	new row source	
+rebuild/tests/00/78/CTCMeleeTrap_PerformPossibleTrapDamage_0078891d_test.cpp	5cf978f3e3b527f1acaa57d0076864ea41813211	459	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g64/stage/rebuild/tests/00/78/CTCMeleeTrap_PerformPossibleTrapDamage_0078891d_test.cpp	new row test	

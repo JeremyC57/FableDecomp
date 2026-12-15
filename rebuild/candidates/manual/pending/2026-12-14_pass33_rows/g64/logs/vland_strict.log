@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0078891d   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThingGameObject@@V?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0x896dc505@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0x896dc505@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@AAV?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z -> 0078971d labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingGameObject,std::vector<CThingGameObject*,std::allocator<CThingGameObject*>_>,CFilter_Bind4<CThingFilter_IsNotList,`anonymous namespace'::CThingFilter_IsAbleToBeAttacked,std::unary_negate<CThingFilter_HasTC>,`anonymous namespace'::CThingFilter_IsAffectedByTraps>_>'
+0078891d   RELOCATION_MATCH PASS   PerformPossibleTrapDamage
+
+WINS: 1
+  0078891d RELOCATION_MATCH CTCMeleeTrap::?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z
