@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00801a50	?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ	?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ
+00747480	?UpdateViewability@CTCStealth@@AAEXXZ	?UpdateViewability@CTCStealth@@AAEXXZ

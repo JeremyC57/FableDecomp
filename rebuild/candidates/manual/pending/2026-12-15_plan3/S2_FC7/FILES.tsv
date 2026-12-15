@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/tests/00/74/CTCStealth_UpdateViewability_00747480_test.cpp	42be4816b858f980d8a2a6b32fba6d9bc88cbda3	88	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC7/stage/rebuild/tests/00/74/CTCStealth_UpdateViewability_00747480_test.cpp	replace	d6d2bb6a00ad97c29f8f3d2fd42b2aca46bfc2e6
+rebuild/src/compiled/00/80/CTCIdleScheduler_ChooseNewIdle_00801a50.cpp	1329cf3927965950e24fc79255e2251271090acd	166	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC7/stage/rebuild/src/compiled/00/80/CTCIdleScheduler_ChooseNewIdle_00801a50.cpp	replace	6d0a65e27dcfa3e0d761e684f047fbde04b0ed45
+rebuild/src/compiled/00/74/CTCStealth_UpdateViewability_00747480.cpp	7f302946b2bb977ceba83702a93805c9ddfecf82	75	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC7/stage/rebuild/src/compiled/00/74/CTCStealth_UpdateViewability_00747480.cpp	replace	7f302946b2bb977ceba83702a93805c9ddfecf82
