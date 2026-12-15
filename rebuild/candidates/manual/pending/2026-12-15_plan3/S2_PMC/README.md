@@ -26,7 +26,7 @@ Each row's `// Leaf:` line is now its full PDB self, with a `Name fix (PLAN3 S2_
 | gate | result |
 |---|---|
 | header policy | 10 staged sources, 0 gained warnings |
-| regrade | 13 / 13 MATCH or RELOCATION_MATCH with test PASS (strict headers + strict leaf): the 10 rows plus the rows the table edit reads |
+| regrade | 13 / 13 MATCH or RELOCATION_MATCH with test PASS (strict headers + strict leaf): the 10 kit rows plus 0x00BB18E0, 0x00BB9980 and 0x00BBBBA0, unchanged rows the gate adds to its regrade set (`rp/oracle.tsv` in the lane) |
 | rename equality | OBJEQ_RENAME PASS 10 / 10 |
 | residual-binder census | 0 |
 | pk_all | 0 NEQ gained (8 NEQ copies the owners' HEAD objects also have); 0 NEQ_AMBIG in the pk logs |
