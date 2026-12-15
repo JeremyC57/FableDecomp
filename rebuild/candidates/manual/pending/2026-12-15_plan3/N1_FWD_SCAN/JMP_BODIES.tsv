@@ -1,0 +1,1061 @@
+address	target	target_self	calls	jmps	ptrs	manifest_neighbours
+00401620	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 004014a0 CCRC::Calc | next 00401630 CDiskFileWin32::~CDiskFileWin32
+00403900	00bfea0e		0	0	0	prev 004038c0 _global::`vector_constructor_iterator' | next 00403a00 CCharString::GetLength
+004044f0	00403e40	-	0	0	0	prev 004044d0 _global::CIVCountedPointer_Release_004044d0 | next 00404500 CPersistContext::CheckCRC
+00404710	004046b0	-	0	0	0	prev 004046f0 std::list<CStringParserCommentBoundaries>::list | next 00404720 CStringParser::CStringParser
+00405b30	004051c0	-	0	0	0	prev 00405a60 CPersistContext::Transfer<unsigned char> | next 00405ba0 std::__copy_trivial
+00406080	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00406070 _unattributed::CStringOwner_00406070 | next 004060e0 _unattributed::CStringOwner_004060e0
+004060f0	0099b510	??1CWideString@@QAE@XZ	0	0	0	prev 004060e0 _unattributed::CStringOwner_004060e0 | next 00406350 _global::GetValidProfileName
+004100d0	0099b510	??1CWideString@@QAE@XZ	0	0	0	prev 00410090 _global::sub_00410090 | next 00410120 CActionInputControl::TransferBinaryIn
+00411b30	004110d0	?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z	0	0	0	prev 00411b00 _global::vector_push_back_copy | next 00411b90 std::vector::operator=
+00412850	00411db0	?_M_fill_insert@?$vector@USCameraTagEntry@@@std@@QAEXPAUSCameraTagEntry@@IABU3@@Z	0	0	0	prev 004127e0 std::deque<ETutorialCategory>::_M_push_back_aux_v | next 00412880 std::vector<char>::resize
+00412860	00411f10	?_M_fill_insert@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXPAW4ETutorialCategory@@IABW43@@Z	0	0	0	prev 004127e0 std::deque<ETutorialCategory>::_M_push_back_aux_v | next 00412880 std::vector<char>::resize
+00412870	00412210	??1?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ	0	0	0	prev 004127e0 std::deque<ETutorialCategory>::_M_push_back_aux_v | next 00412880 std::vector<char>::resize
+004129b0	004126e0	?_M_fill_insert@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXPAVCWideString@@IABV3@@Z	0	0	0	prev 00412970 CRetailVector_00412970::push_back | next 004129f0 std::vector<CActionInputControl, std::allocator<CAction
+004129e0	004127e0	?_M_push_back_aux_v@?$CRetailDeque@W4ETutorialCategory@@@@QAEXABW4ETutorialCategory@@@Z	0	0	0	prev 00412970 CRetailVector_00412970::push_back | next 004129f0 std::vector<CActionInputControl, std::allocator<CAction
+00412c00	004127e0	?_M_push_back_aux_v@?$CRetailDeque@W4ETutorialCategory@@@@QAEXABW4ETutorialCategory@@@Z	0	0	0	prev 00412b70 CRetailVector<CWideString>::resize | next 00412c10 CPersistContext_TransferableVector<CActionInputControl>
+00413220	0099a410	??1CInitBaseClass@@UAE@XZ	0	0	0	prev 00413200 CGame::CGame | next 00413230 CGame::`scalar_deleting_destructor'
+00413610	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00413590 CCountedPointer<CCodeSectionManager>::Reset | next 00413700 CConsoleVariable::GetTypeAsString
+0041a840	009f9f70	-	0	0	0	prev 0041a810 C2DBoxF::Move | next 0041a850 NUISystem::CSprite::GetSize
+00430160	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 004300fb CDefinitionManager::GetDef<CFrontEndDef> | next 0043019f _global::LinkedList_Initialize
+00436a00	00436900	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 004369e0 _global::StdList_Construct_004369e0 | next 00436a20 _global::ScalarDeletingDtor_00436a20
+00437180	00a01c10	-	0	0	0	prev 00437160 _global::GFGetSign | next 004371a0 C2DBoxF::C2DBoxF
+00437190	00a01c10	-	0	0	0	prev 00437160 _global::GFGetSign | next 004371a0 C2DBoxF::C2DBoxF
+00437280	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 00437260 CWStringParser::CWStringParser | next 004372a0 CTexture::GetWidth
+004372e0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 004372c0 CTexture::GetHeight | next 00437300 _global::CIVCountedPointer_Release_00437300
+0043c3e0	0099b510	??1CWideString@@QAE@XZ	0	0	0	prev 0043c3c0 _global::Dtor_CCharStringBase_0043c3c0 | next 0043c3f0 _unattributed::CStringOwner_0043c3f0
+0043cca0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0043cc20 _global::CIVCountedPointer_Release_0043cc20 | next 0043ccb0 _global::sub_0043ccb0
+0043e400	0099b510	??1CWideString@@QAE@XZ	0	0	0	prev 0043e3d0 CSubtitleRenderer::CSetTextInfo::~CSetTextInfo | next 0043e420 NPlayerGui::CDrawBase::vcall{0}
+0043f030	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0043efb0 _global::CCountedPointer_Release_0043efb0 | next 0043f050 _global::CIVCountedPointer_Release_0043f050
+0043f3c0	0099b510	??1CWideString@@QAE@XZ	0	0	0	prev 0043f3a0 _global::Dtor_CCharStringBase_0043f3a0 | next 0043f400 std::_Cons_val<std::allocator<std::pair<CCharString,C3D
+0043f900	00642a60	-	0	0	0	prev 0043f880 _global::sub_0043f880 | next 0043f920 CRecordWithFourWideStrings::`scalar deleting destructor
+0043f910	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0043f880 _global::sub_0043f880 | next 0043f920 CRecordWithFourWideStrings::`scalar deleting destructor
+004401e0	00a01c10	-	0	0	0	prev 00440180 _global::UninitializedFillN_CEnginePrimitiveHandle_0044 | next 00440260 std::__copy<CEnginePrimitiveHandle*, CEnginePrimitiveHa
+004404e0	0099b510	??1CWideString@@QAE@XZ	0	0	0	prev 004404b0 _global::Dtor_CCharStringBase_004404b0 | next 00440550 std::vector<float>::erase
+004406c0	0043fcf0	-	0	0	0	prev 004406a0 std::list<T_004406a0>::~list | next 004406d0 std::vector<CIntelligentPointer<CThing>, std::allocator
+00440710	0043fd40	??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ	0	0	0	prev 004406d0 std::vector<CIntelligentPointer<CThing>, std::allocator | next 00440730 std::_List_base<CMiniMapDisplay::CMarkerInfo, std::allo
+00440720	0043fd80	??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ	0	0	0	prev 004406d0 std::vector<CIntelligentPointer<CThing>, std::allocator | next 00440730 std::_List_base<CMiniMapDisplay::CMarkerInfo, std::allo
+004416d0	00441020	-	0	0	0	prev 00441670 _global::StdList_Dtor_00441670 | next 004416e0 std::vector::_M_insert_overflow
+004417f0	00440f00	?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z	0	0	0	prev 004416e0 std::vector::_M_insert_overflow | next 00441800 NPlayerGui::CDrawHealth::~CDrawHealth
+00442950	00442350	?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z	0	0	0	prev 004428f0 std::vector<long,std::allocator<long> >::resize | next 00442960 NPlayerGui::CDrawHealth::`scalar deleting destructor'
+004433e0	004427d0	-	0	0	0	prev 00443350 _global::DeleteRecordWithThreeVectors | next 004433f0 std::vector<long, std::allocator<long>>::resize
+00443e10	004432b0	??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	0	0	0	prev 00443d70 NPlayerGui::CDrawQuestInfo::~CDrawQuestInfo | next 00443e20 CSubtitleRenderer::~CSubtitleRenderer
+00444f40	00444050	?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444f50	004440c0	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444f60	00444130	-	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444f70	004441a0	?Reset@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAEXPAVCDrawSpiritsHealth@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444f80	00444210	?Reset@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAEXPAVCDrawScreenFade@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444f90	00444280	?Reset@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@QAEXPAVCDrawMoney@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444fa0	004442f0	?Reset@?$CCountedPointer@VCDrawRenown@NPlayerGui@@@@QAEXPAVCDrawRenown@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444fb0	00444360	?Reset@?$CCountedPointer@VCDrawMorality@NPlayerGui@@@@QAEXPAVCDrawMorality@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444fc0	004443d0	?Reset@?$CCountedPointer@VCDrawExperience@NPlayerGui@@@@QAEXPAVCDrawExperience@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444fd0	00444440	?Reset@?$CCountedPointer@VCDrawCrime@NPlayerGui@@@@QAEXPAVCDrawCrime@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444fe0	004444b0	?Reset@?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@QAEXPAVCDrawReceivedItems@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00444ff0	00444520	?Reset@?$CCountedPointer@VCDrawFishingGame@NPlayerGui@@@@QAEXPAVCDrawFishingGame@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445000	00444590	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445010	00444600	?Reset@CCountedPointer_004437e0@@QAEXPAX@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445020	00444670	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445030	004446e0	?Reset@?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@QAEXPAVCDrawDamage@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445040	00444750	?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445050	004447c0	?Reset@CCountedPointer_004438b0@@QAEXPAX@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445060	00444830	?Reset@?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@QAEXPAVCDrawTargetInfo@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445070	004448a0	?Reset@?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawHighlightingTargetingCursor@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445080	00444910	?Reset@CCountedPointer_00443980@@QAEXPAX@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445090	00444980	?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+004450a0	004449f0	?Reset@CCountedPointer_004439e0@@QAEXPAX@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+004450b0	00444a60	?Reset@?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@QAEXPAVCDrawBettingHUD@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+004450c0	00444ad0	?Reset@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@QAEXPAVCDrawProjectileTargetingCentre@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+004450d0	00444b40	?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+004450e0	00444bb0	?Reset@CCountedPointer_00443ac0@@QAEXPAX@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+004450f0	00444c20	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445100	00444c90	?Reset@CCountedPointer_00443b20@@QAEXPAX@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+00445110	00444d00	?Reset@?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@QAEXPAVCDrawNPCName@NPlayerGui@@@Z	0	0	0	prev 00444f20 CPlayerGui::`scalar_deleting_destructor' | next 00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset
+004453b0	00445120	?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z	0	0	0	prev 00445390 NPlayerGui::CDrawGuildSeal::`scalar deleting destructor | next 004453e0 _global::sub_004453e0
+004453c0	00445190	?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z	0	0	0	prev 00445390 NPlayerGui::CDrawGuildSeal::`scalar deleting destructor | next 004453e0 _global::sub_004453e0
+004453d0	00445200	?Reset@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@QAEXPAVCCrimeStatBar@NPlayerGui@@@Z	0	0	0	prev 00445390 NPlayerGui::CDrawGuildSeal::`scalar deleting destructor | next 004453e0 _global::sub_004453e0
+004453f0	004452e0	?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z	0	0	0	prev 004453e0 _global::sub_004453e0 | next 00445400 CCountedPointer<NPlayerGui::CDrawMiniMap>::Reset
+00445500	00445400	?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z	0	0	0	prev 004454e0 CCountedPointer<NPlayerGui::CDrawGuildSeal>::DeleteData | next 00445520 CCountedPointer<NPlayerGui::CDrawGuildSeal>::Reset
+00445510	00445470	?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z	0	0	0	prev 004454e0 CCountedPointer<NPlayerGui::CDrawGuildSeal>::DeleteData | next 00445520 CCountedPointer<NPlayerGui::CDrawGuildSeal>::Reset
+00445590	00445520	?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z	0	0	0	prev 00445520 CCountedPointer<NPlayerGui::CDrawGuildSeal>::Reset | next 004455d0 CInputTypeBase::`scalar deleting destructor'
+00448900	00448450	-	0	0	0	prev 004488b0 std::__destroy_aux<std::pair<EGameAction, CCountedPoint | next 00448910 std::__unguarded_insertion_sort_aux<struct_std::pair<en
+0044a590	00a01c10	-	0	0	0	prev 0044a570 _unattributed::CStringOwner_0044a570 | next 0044a5a0 CIntelligentPointer<CThingPlayerCreature>::CIntelligent
+0044b9e0	00449880	-	0	0	0	prev 0044b970 _global::StdList_Clear_0044b970 | next 0044b9f0 _global::StdList_Construct_0044b9f0
+0044ba10	0044b970	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 0044b9f0 _global::StdList_Construct_0044b9f0 | next 0044ba90 CDefinitionManager::GetDef_0044ba90
+0047cf10	00993b10	-	0	0	0	prev 0047cef3 NUISystem::CActionParamEBOOL::`scalar deleting destruct | next 0047cf3f CPersistTraits::TransferBinaryIn
+00486330	00a0d3d0	??1CAInputProcess@@UAE@XZ	0	0	0	prev 0048623f std::vector<CDateAndTime, std::allocator<CDateAndTime>> | next 00486360 CAInputProcess::Init
+00486480	00a01c10	-	0	0	0	prev 004863f0 CAInputProcess::ProcessWhilePaused | next 00486500 CInputProcessInventoryBase::ProcessWhilePaused
+00486510	00a0d3d0	??1CAInputProcess@@UAE@XZ	0	0	0	prev 00486500 CInputProcessInventoryBase::ProcessWhilePaused | next 00486680 CInputProcessHeroInformationScreens::ProcessWhilePaused
+0048a510	00a01b90	-	0	0	0	prev 0048a4f0 CIntelligentPointer<const CThing>::`scalar deleting des | next 0048ad60 _global::CIVCountedPointer_Release_0048ad60
+0048bd40	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0048bd20 CIntelligentPointer<CThingPlayerCreature>::operator= | next 0048c5a0 _global::CIVCountedPointer_Release_0048c5a0
+0048bd50	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0048bd20 CIntelligentPointer<CThingPlayerCreature>::operator= | next 0048c5a0 _global::CIVCountedPointer_Release_0048c5a0
+0048cf50	0048ca00	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 0048cf30 std::list<T_0xc_0048cf30>::list | next 0048cf60 std::list<T_0xc_0048cf60>::list
+0048cf80	0048ca60	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 0048cf60 std::list<T_0xc_0048cf60>::list | next 0048cfc0 std::_Rb_tree<CUnprovenKey_0048cfc0,CUnprovenValue_0048
+0048d640	0048d520	??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ	0	0	0	prev 0048d5c0 _global::CopyFlaggedThings | next 0048d680 CInputProcessCombat::`scalar_deleting_destructor'
+0049b1c0	009f9f70	-	0	0	0	prev 0049b180 std::__copy_backward_ptrs<CCharString *, CCharString *> | next 0049b1e0 std::random_shuffle
+0049b6f0	0049b5a0	?_M_fill_insert@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXPAVCTexture@@IABV3@@Z	0	0	0	prev 0049b6b0 std::vector<CTexture>::push_back | next 0049b760 std::vector<CCharString,std::allocator<CCharString> >::
+0049b700	004333b3	-	0	0	0	prev 0049b6b0 std::vector<CTexture>::push_back | next 0049b760 std::vector<CCharString,std::allocator<CCharString> >::
+0049d230	00a01c10	-	0	0	0	prev 0049d210 _global::sub_0049d210 | next 0049d310 CTCFadeOutAndIn::IsFading
+0049d4a0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0049d450 CTCTargetingPlayer::StatGetClassTypeName | next 0049d4b0 CWorld::IsDiskSpaceForSaveGame
+004a3730	004a3200	-	0	0	0	prev 004a34f0 CWorld::AutoLoadRegionLeaving | next 004a3740 CWorld::UpdateRegionLoad
+004a7ef0	00a01b90	-	0	0	0	prev 004a7ee0 _global::sub_004a7ee0 | next 004a7f20 _global::CIVCountedPointer_Release_004a7f20
+004a7f00	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 004a7ee0 _global::sub_004a7ee0 | next 004a7f20 _global::CIVCountedPointer_Release_004a7f20
+004a97c0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 004a9780 _global::CCountedPointer_Release_004a9780 | next 004a97f0 _global::CIVCountedPointer_Release_004a97f0
+004a97d0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 004a9780 _global::CCountedPointer_Release_004a9780 | next 004a97f0 _global::CIVCountedPointer_Release_004a97f0
+004abfc0	004ab300	?Reset@?$CCountedPointer@VCAtmosProcess@@@@QAEXPAVCAtmosProcess@@@Z	0	0	0	prev 004abf80 CScriptThing::MsgWhoKnockedMeOut | next 004ac030 _global::DList_InitEmpty
+004abfd0	004ab370	?Reset@?$CCountedPointer@VCScriptInfoManager@@@@QAEXPAVCScriptInfoManager@@@Z	0	0	0	prev 004abf80 CScriptThing::MsgWhoKnockedMeOut | next 004ac030 _global::DList_InitEmpty
+004ac000	004ab420	??1?$_List_base@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE@XZ	0	0	0	prev 004abf80 CScriptThing::MsgWhoKnockedMeOut | next 004ac030 _global::DList_InitEmpty
+004ac050	004ab490	-	0	0	0	prev 004ac030 _global::DList_InitEmpty | next 004ac060 std::list<CThingAICreature*>::list
+004ac080	004ab4f0	-	0	0	0	prev 004ac060 std::list<CThingAICreature*>::list | next 004ac0b0 std::_Rb_tree<CUnprovenKey_004ac0b0,CUnprovenValue_004a
+004adf30	004adae0	-	0	0	0	prev 004addf0 std::map<void *, CBulletTimeManager::CBulletTimeInfo, s | next 004adf40 _global::PushBack_CElement28_004a89d0_004adf40
+004ae150	004adf80	?Reset@?$CCountedPointer@VCMessageEventManager@@@@QAEXPAVCMessageEventManager@@@Z	0	0	0	prev 004ae0e0 SHandleAndTextLists::~SHandleAndTextLists | next 004ae1c0 std::map<CCharString, CCountedPointer<C3DSkeletalMorphT
+004ae250	004ae040	-	0	0	0	prev 004ae200 CRetailTree_erase004ad690::~CRetailTree_erase004ad690 | next 004ae2a0 CSkeletalMorphResourceManager::CSkeletalMorphResourceMa
+004af210	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 004af000 CCodeSectionManager::LoadSectionLongName | next 004af220 std::_Dest_val<std::allocator<std::pair<CCharString,CSy
+004af260	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 004af240 _global::Dtor_CCharStringBase_004af240 | next 004af270 CQuestManager::PrepareQuestsWhenFinalQuestIsCompleted
+004b65b0	0099b510	??1CWideString@@QAE@XZ	0	0	0	prev 004b64e0 CQuestManager::SaveGameState | next 004b65c0 _global::Dtor_CCharStringBase_004b65c0
+004b83a0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 004b8350 _global::ScalarDeletingDtor_004b8350 | next 004b83b0 _global::Dtor_CCharStringBase_004b83b0
+004b83d0	0099b510	??1CWideString@@QAE@XZ	0	0	0	prev 004b83b0 _global::Dtor_CCharStringBase_004b83b0 | next 004b83e0 std::vector<CCharString>::_M_allocate_and_copy<CCharStr
+004b86a0	004b7800	??$swap@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@std@@YIXAAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@0@Z	0	0	0	prev 004b8680 CPersistContext_TransferableComponent<ENumAcceptedBoast | next 004b86b0 std::_Destroy<std::pair<CCharString,NQuestManager::CRun
+004b86d0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 004b86b0 std::_Destroy<std::pair<CCharString,NQuestManager::CRun | next 004b8770 std::vector<CCharString>::erase
+004b9e60	004b91a0	??$remove_if@VCIsQuestCardWithFeatIndex@@@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAEXVCIsQuestCardWithFeatIndex@@@Z	0	0	0	prev 004b9e20 std::find<CCharString*,CCharString> | next 004b9ed0 _global::DestroyValue_004b9ed0
+004b9ea0	004b9250	??$remove_if@VCIsQuestCardWithDefName@@@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAEXVCIsQuestCardWithDefName@@@Z	0	0	0	prev 004b9e20 std::find<CCharString*,CCharString> | next 004b9ed0 _global::DestroyValue_004b9ed0
+004ba910	004b9f10	??$insert_unique@PBVCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAEXPBVCCharString@@0@Z	0	0	0	prev 004ba810 std::_List_base<CGameScriptThingManager::CScriptThingIn | next 004baa30 std::set<CCharString, std::less<CCharString>, std::allo
+004bb690	004bb270	-	0	0	0	prev 004bb600 CGameScriptThingManager::~CGameScriptThingManager | next 004bb6b0 CVectorMap::DeallocateMemory
+004bbcc0	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 004bbc00 CMainGameComponent::InitLUA | next 004bbe10 CRightHandedSet::Init
+004bbcf0	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 004bbc00 CMainGameComponent::InitLUA | next 004bbe10 CRightHandedSet::Init
+004c3e60	004c3550	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 004c3e10 _global::StdList_Ctor_004c3e10 | next 004c3e90 std::_Rb_tree<CUnprovenKey_004c3e90,CUnprovenValue_004c
+004c4cc0	004c4430	-	0	0	0	prev 004c4c70 std::_Rb_tree<void*,pair<void* const,NGraphicAppearance | next 004c4cd0 _global::RbTree_Clear_004c4cd0
+004c4f60	004c4160	-	0	0	0	prev 004c4d50 std::_Rb_tree::insert_unique | next 004c4f70 std::_Rb_tree<void *, std::pair<void *const, NGraphicAp
+004c6dd0	004c6b60	-	0	0	0	prev 004c6bc0 std::_Rb_tree::insert_unique | next 004c6e00 std::map<void*, CBulletTimeManager::CBulletTimeInfo>::o
+004c6fe0	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 004c6fd0 NTCMessages::CMessageBase::GetType | next 004c7000 NTCMessages::CMessageBase::`scalar_deleting_destructor'
+004c6ff0	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 004c6fd0 NTCMessages::CMessageBase::GetType | next 004c7000 NTCMessages::CMessageBase::`scalar_deleting_destructor'
+004c7290	0099a430	-	0	0	0	prev 004c70f0 CTCScriptedControl::IsActive | next 004c72a0 CThing::CopyGameState
+004c81e0	004c7ff0	?CreateUID@CThing@@QAEXXZ	0	0	0	prev 004c8050 CThing::WorldUpdate | next 004c81f0 CThing::SerialiseThingInfo
+004cb110	00a01c10	-	0	0	0	prev 004cb100 _global::CallSlot14_004cb100 | next 004cb450 _global::ScalarDeletingDtor_of_CBaseIntelligentPointer_
+004cb840	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 004cb780 NTCMessages::CMessageClearPrimitives::`scalar_deleting_ | next 004cb9f0 std::for_each<std::pair<ETCInterfaceType, CTCBase *> *,
+004cbad0	00a01c10	-	0	0	0	prev 004cbaa0 _global::StdList_Clear_004cbaa0 | next 004cbb80 std::pair<CIntelligentPointer<CThing>, int>::pair
+004cc850	004cc220	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 004cc820 std::list<CTCBase*>::push_back | next 004cc8b0 std::list<T_004cc8b0>::~list
+004d2460	004d1db0	-	0	0	0	prev 004d2330 std::std::introsort_Heapsort_7element | next 004d2470 _global::Sort_SElement8_004d2470
+004fad70	00a01c10	-	0	0	0	prev 004fad50 std::_Dest_val<std::allocator<std::pair<long,CMusicMana | next 004fae90 _global::sub_004fae90
+0050b460	009d6490	-	0	0	0	prev 0050b450 CWADBank::GetDataFormatVersion | next 0050b470 _unattributed::CStringOwner_0050b470
+0050b500	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0050b490 CDrawMapInfo::CDrawMapInfo | next 0050b550 std::allocator<unsigned short>::allocate
+0050b510	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0050b490 CDrawMapInfo::CDrawMapInfo | next 0050b550 std::allocator<unsigned short>::allocate
+0050bdb0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0050bd90 _global::CIVCountedPointer_Release_0050bd90 | next 0050be40 CCountedPointer<CAFile>::DeleteData
+0050bdc0	00a01b90	-	0	0	0	prev 0050bd90 _global::CIVCountedPointer_Release_0050bd90 | next 0050be40 CCountedPointer<CAFile>::DeleteData
+0050bdd0	00a01b90	-	0	0	0	prev 0050bd90 _global::CIVCountedPointer_Release_0050bd90 | next 0050be40 CCountedPointer<CAFile>::DeleteData
+0050e790	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0050e690 NBalverineCombat::SetLungedThisFrame | next 0050ea20 CCountedPointer<CMap>::ShareData
+0050f3c0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0050f3a0 CIntelligentPointer<CThingBuilding>::`scalar deleting d | next 0050f3d0 _global::CIntelligentPointer_Assign_0050f3d0
+00512570	0050faa0	?Reset@?$CCountedPointer@VCMap@@@@QAEXPAVCMap@@@Z	0	0	0	prev 00512410 CIsHouseLargerThan::operator() | next 00512630 std::vector<long,std::allocator<long> >::vector
+005125a0	0050fb90	?Reset@?$CCountedPointer@VCLevelLoader@@@@QAEXPAVCLevelLoader@@@Z	0	0	0	prev 00512410 CIsHouseLargerThan::operator() | next 00512630 std::vector<long,std::allocator<long> >::vector
+00513820	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 005137f0 std::_Rb_tree_base<node0x1c_005137f0>::_Rb_tree_base | next 00513830 std::__uninitialized_copy
+00513f50	0050f980	-	0	0	0	prev 00513e20 std::__unguarded_partition<CThingBuilding **, CThingBui | next 00513f60 CUnprovenMapInfoTwin_00513f60::~CUnprovenMapInfoTwin_00
+00514280	005127a0	-	0	0	0	prev 00514260 std::list<T_0x10_00514260>::list | next 005142e0 _global::StdList_Dtor_005142e0
+00514320	00512910	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00514300 _global::StdList_Ctor_00514300 | next 00514350 std::vector::vector
+00515bb0	005149f0	?_M_fill_insert@?$vector@GV?$allocator@G@std@@@std@@QAEXPAGIABG@Z	0	0	0	prev 00515ad0 std::vector<CMapInfo,std::allocator<CMapInfo> >::vector | next 00515bc0 std::vector<C2DBoxI, std::allocator<C2DBoxI>>::erase
+0051af70	0051a6d0	-	0	0	0	prev 0051af20 CRetailTree_erase00519970::~CRetailTree_erase00519970 | next 0051af80 std::_Rb_tree<long, std::pair<long const, std::list<lon
+0051b550	0051a110	??1CRegion@@QAE@XZ	0	0	0	prev 0051b4c0 std::vector<CNavigationAreaUpdate::CSwitchableBlockage, | next 0051b560 CArray<CMapInfo>::DeallocateUnusedMemory
+0051c060	0051b880	-	0	0	0	prev 0051bf90 std::map<CThingBuilding*, list<CThingAICreature*> >::op | next 0051c110 vector<CSeaBodyDesc>::_M_insert_overflow
+0051cd50	0051c920	?_M_fill_insert@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@IABU34@@Z	0	0	0	prev 0051ccd0 CCountedPointer<CRegionConnectionGraph>::DeleteData | next 0051cd80 std::__destroy_aux
+0051d7f0	0051d630	-	0	0	0	prev 0051d630 std::vector<CNavigationAreaUpdate::CNavigationLayerUpda | next 0051d800 std::vector<CNavigationAreaUpdate::CNavigationLayerUpda
+0051da50	00a01c10	-	0	0	0	prev 0051da30 CClassFactory::OnDeleteClass | next 0051dee0 CThingManager::GetMapAt
+00525de0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00525d90 CThingManager::OnLevelUnload | next 00525df0 std::_Dest_val<std::allocator<std::pair<long,CMusicMana
+00528c40	005283c0	-	0	0	0	prev 00528c20 std::list<T_0x8_00528c20>::list | next 00528c60 std::_Rb_tree<unsigned __int64, std::pair<unsigned __in
+0052b8a0	0052afb0	-	0	0	0	prev 0052b880 CThingPlayerCreature::CThingPlayerCreature::Alloc | next 0052b8b0 std::map<unsigned __int64, pair<CCharString, CWideStrin
+0052b9c0	0052b150	?_M_fill_insert@?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@QAEXPAUThingLList@@IABU3@@Z	0	0	0	prev 0052b8b0 std::map<unsigned __int64, pair<CCharString, CWideStrin | next 0052b9d0 std::std::vector_InsertN_ComplexElements_Dup
+0052be00	0052b9d0	?_M_fill_insert@?$vector@UElement@N0052b9d0@@@N0052b9d0@@QAEXPAUElement@2@IABU32@@Z	0	0	0	prev 0052bd70 std::__destroy_aux<CEntityScriptInfo*> | next 0052bea0 std::vector<CThingTypeInfo>::resize
+0052c600	0052c300	?_M_fill_insert@CSymbolEntryVector@@QAEXPAUSSymbolEntry@@IABU2@@Z	0	0	0	prev 0052c580 CArray<NThingManager::CEntityScriptInfo>::DeallocateMem | next 0052c610 CThingManager::`scalar deleting destructor'
+0052d660	0052d5c0	-	0	0	0	prev 0052d620 _global::StdList_Ctor_0052d620 | next 0052d6b0 CRetailTree_ulongkey::find
+00530730	005303f0	?RemoveObserverRecursive@CComponent@@QAEXXZ	0	0	0	prev 00530720 NUISystem::CComponent::Die | next 00530740 NUISystem::CComponent::IsPCStyle
+00544320	00533b50	-	0	0	0	prev 00544310 NUISystem::CSpellContainerList::AddSpellSelectionChild | next 00544330 NUISystem::CSpellContainerList::AddSpellIndicationChild
+00544340	00533b50	-	0	0	0	prev 00544330 NUISystem::CSpellContainerList::AddSpellIndicationChild | next 00544350 NUISystem::CSpellContainerList::vfunc_48
+00555080	00554fc0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00555040 _global::StdList_Ctor_00555040 | next 005550d0 std::list<CEnginePrimitiveHandle *,std::allocator<CEngi
+00557790	00557680	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00557740 _global::StdList_Ctor_00557740 | next 005577a0 std::_Rb_tree<CUnprovenKey_005577a0,CUnprovenValue_0055
+0055b820	0055bc30	??1CHoverable@NUISystem@@UAE@XZ	0	0	0	prev 0055b760 NUISystem::CClickable::~CClickable | next 0055b830 NUISystem::CClickable::`vector deleting destructor'
+0055c3b0	0055c300	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 0055c390 _global::StdList_Ctor_0055c390 | next 0055c400 std::list<NUISystem::CHoverable *, std::allocator<NUISy
+00562eb0	00562e10	-	0	0	0	prev 00562e70 CTCHeroOnlineScoreboard::Close | next 00562ec0 CTCHeroOnlineScoreboard::CTCHeroOnlineScoreboard
+00563470	00563130	-	0	0	0	prev 00563410 CTCHeroOnlineScoreboard::AbortWithMessage | next 00563480 CTCHeroOnlineScoreboard::DownloadScoreboardForSelectedC
+005690f0	005686c0	-	0	0	0	prev 00568fc0 STL::Vector16_quest16::InsertGrow_00568fc0 | next 00569140 std::basic_string<char>::_M_assign_dispatch<char*>
+00569a30	00569550	?_M_fill_insert@?$vector@UElement@N00569550@@@N00569550@@QAEXPAUElement@2@IABU32@@Z	0	0	0	prev 005699e0 std::vector<std::pair<float, CWideString>, std::allocat | next 00569a40 CRetailVector_SBufferEntry12::~CRetailVector_SBufferEnt
+0056a820	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 0056a810 _global::sub_0056a810 | next 0056a840 CTCBoastUI::OnCreate
+0056c040	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0056be00 CTCBoastUI::GlobalUpdate | next 0056c050 CCountedPointer<NCameraModes::CBase>::CCountedPointer
+0056c0d0	00a01b90	-	0	0	0	prev 0056c050 CCountedPointer<NCameraModes::CBase>::CCountedPointer | next 0056c0f0 CCountedPointer<NCameraModes::CBase>::DeleteData
+0056d280	0056cf20	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 0056d230 _global::ScalarDeletingDtor_0056d230 | next 0056d2c0 std::_Rb_tree<CUnprovenKey_0056d2c0,CUnprovenValue_0056
+005d8cc0	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 005d8cb0 NTCMessages::CMessageOnPickup::vfunc_1 | next 005d8d50 CTCInventoryItem::AddToInventory
+005e0f90	005e0760	?swap@@YIXAAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@0@Z	0	0	0	prev 005e0f60 std::__unguarded_insertion_sort_aux | next 005e0fa0 std::__unguarded_insertion_sort_aux
+005e1ab0	005e1020	?swap@@YIXAAU?$pair@KVCAnimationEntry@@@@0@Z	0	0	0	prev 005e1a40 std::__linear_insert | next 005e1ac0 std::__unguarded_insertion_sort_aux
+005e3710	005e32f0	?_M_fill_insert@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXPAU?$pair@KVCAnimationEntry@@@2@IABU32@@Z	0	0	0	prev 005e36b0 std::vector<std::pair<unsigned long, CAnimationEntry>,  | next 005e3740 std::__introsort_loop<class CCharString *, class CCharS
+005e9710	004649a3	-	0	0	0	prev 005e9630 list<CBoast>::operator= | next 005e9720 CTCQuestCompletionUI::GetInterfaceType
+005ecf60	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 005ecf50 CCountedPointer<NCameraModes::CScriptModuleBase>::Delet | next 005ecf70 CDefPointer<const CTavernGameDef>::Release
+006135f0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00613580 _global::CCountedPointer_Release_00613580 | next 00613630 std::_Rb_tree_iterator<std::pair<long const, CRegion>, 
+00615180	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00614da0 CPersistTraits<CTCInventoryMap::CUIRegionInfo>::Transfe | next 00615220 std::list<CIntelligentPointer<CThing>, std::allocator<C
+006167b0	006152e0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00616790 std::list<T_0x8_00616790>::list | next 006167f0 _global::StdList_InitEmpty_006167f0
+00616810	00615360	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 006167f0 _global::StdList_InitEmpty_006167f0 | next 00616820 _global::StdList_InitEmpty_00616820
+00616840	006153c0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00616820 _global::StdList_InitEmpty_00616820 | next 00616850 _global::StdList_InitEmpty_00616850
+006168a0	00615480	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00616880 _global::StdList_InitEmpty_00616880 | next 006168b0 _global::StdList_InitEmpty_006168b0
+006168d0	006154e0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 006168b0 _global::StdList_InitEmpty_006168b0 | next 006168e0 _global::StdList_InitEmpty_006168e0
+00616900	00615540	??1?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	0	0	0	prev 006168e0 _global::StdList_InitEmpty_006168e0 | next 00616930 std::_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategor
+00618850	00617fd0	?_M_fill_insert@?$vector@_KV?$allocator@_K@std@@@std@@QAEXPA_KIAB_K@Z	0	0	0	prev 00618790 CThingSearchTools::GetAllLeafThings | next 00618860 std::vector::_M_fill_insert
+00618d90	00618660	?Reset@CCountedPointer_006174f0@@QAEXPAX@Z	0	0	0	prev 00618ca0 std::vector<CTCInventoryMap::CUIMiniMapMarker>::push_ba | next 00618da0 std::list::list
+00618f50	00618ad0	?_M_fill_insert@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEXPAW4ECategory@CHeroLogBookEntry@CHeroLogBook@@IABW4345@@Z	0	0	0	prev 00618ef0 _global::Resize_CRetailVector_00618ef0 | next 00618f80 std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+00618f60	00618860	?_M_fill_insert@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXPAVCUIMiniMapMarker@CTCInventoryMap@@IABV34@@Z	0	0	0	prev 00618ef0 _global::Resize_CRetailVector_00618ef0 | next 00618f80 std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+00618f70	00618990	?_M_fill_insert@?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@QAEXPAVCUIRegionInfo@CTCInventoryMap@@IABV34@@Z	0	0	0	prev 00618ef0 _global::Resize_CRetailVector_00618ef0 | next 00618f80 std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+00623860	006232f0	??$swap@VCTestQuest@@@std@@YIXAAVCTestQuest@@0@Z	0	0	0	prev 006237c0 std::__copy<CTestQuest const*,CTestQuest*,int> | next 006238a0 CTestQuestNameCompare::operator()
+006251b0	00624e40	-	0	0	0	prev 00625160 CCompressedMemoryDataInputStream::`vector_deleting_dest | next 006251c0 std::__partial_sort
+00628fd0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00628fb0 CCreatureAction_TavernGameMasterInteraction::~CCreature | next 00629000 _global::Dtor_CCreatureActionBaseBase_00629000
+00628fe0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00628fb0 CCreatureAction_TavernGameMasterInteraction::~CCreature | next 00629000 _global::Dtor_CCreatureActionBaseBase_00629000
+00628ff0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00628fb0 CCreatureAction_TavernGameMasterInteraction::~CCreature | next 00629000 _global::Dtor_CCreatureActionBaseBase_00629000
+00629050	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00629020 _unattributed::~CAggregate_00629020 | next 00629060 CCreatureAction_ActivateQuest::~CCreatureAction_Activat
+00629140	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00629110 _unattributed::~CAggregate_00629110 | next 006291f0 CWorld::CWorld::EAControlledCreatureUnfreezeControls
+0062e980	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0062e900 CCombatActionBase::~CCombatActionBase | next 0062e9b0 ?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy:
+0062e990	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0062e900 CCombatActionBase::~CCombatActionBase | next 0062e9b0 ?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy:
+0062e9a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0062e900 CCombatActionBase::~CCombatActionBase | next 0062e9b0 ?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy:
+0062eaf0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0062eae0 ?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy: | next 0062eb00 ?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy:
+006395f0	006392b0	?_M_fill_insert@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXPAPAVCThingMap@NThingMap@@IABQAV34@@Z	0	0	0	prev 00639590 std::_Rb_tree<long, long, std::_Identity<long>, std::le | next 00639600 std::vector<NThingMap::CThingMapManager::CThingMapInfo,
+00639720	00639590	?erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEIABJ@Z	0	0	0	prev 00639600 std::vector<NThingMap::CThingMapManager::CThingMapInfo, | next 00639730 _global::Resize_CRetailVector_00639730
+00639790	00639600	-	0	0	0	prev 00639730 _global::Resize_CRetailVector_00639730 | next 00639810 std::vector<NThingMap::CThingMapManager::CThingMapInfo,
+0063f470	0063f360	-	0	0	0	prev 0063f450 _global::StdList_InitEmpty_0063f450 | next 0063f4b0 CThingSearchTools::ForEachInRoughArea<CThingPhysical,CF
+00642690	00642440	-	0	0	0	prev 00642670 CTCLight::`scalar_deleting_destructor' | next 006426a0 _global::Resize_CRetailVector_006426a0
+00643870	006436c0	-	0	0	0	prev 006437d0 CThingSearchTools::GetAllThings<CThingBuilding, std::ve | next 00643890 std::vector<CMinimapData::MinimapTheme, std::allocator<
+00643880	00469012	?_M_fill_insert@?$vector@VCRGBColour@@@std@@QAEXPAVCRGBColour@@IABV3@@Z	0	0	0	prev 006437d0 CThingSearchTools::GetAllThings<CThingBuilding, std::ve | next 00643890 std::vector<CMinimapData::MinimapTheme, std::allocator<
+00661380	00a01c10	-	0	0	0	prev 00661287 std::copy | next 006614f0 _global::GFWorld3DDistanceSmallerThan
+00668500	00a01b90	-	0	0	0	prev 006684e0 _global::CIVCountedPointer_Release_006684e0 | next 00668560 _global::CIVCountedPointer_Release_00668560
+00668530	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 006684e0 _global::CIVCountedPointer_Release_006684e0 | next 00668560 _global::CIVCountedPointer_Release_00668560
+00668540	00a01b90	-	0	0	0	prev 006684e0 _global::CIVCountedPointer_Release_006684e0 | next 00668560 _global::CIVCountedPointer_Release_00668560
+00669410	00668d90	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	0	0	0	prev 00669390 CViewport::ClearHandle | next 00669440 CCountedPointer<CCreatureInteraction>::Reset
+0066a5a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0066a560 CCombatAction_GenericResponseToDecapitation::CCombatAct | next 0066a5b0 CCombatAction_GenericResponseToExplosion::CCombatAction
+0066a6e0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0066a6d0 CCombatAction_GenericResponseToDrain::IsAbleToBeAttacke | next 0066a6f0 CThingCreatureBase::`scalar_deleting_destructor'
+0066a900	00a01c10	-	0	0	0	prev 0066a880 CCombatAction_GenericResponseToDrain::Clone | next 0066a910 CTCSoundPlayer::BulletTimeFrameUpdate
+0066bfc0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0066bfb0 _global::sub_0066bfb0 | next 0066c000 CPackedUIntArray::~CPackedUIntArray
+0066bfd0	00a01b90	-	0	0	0	prev 0066bfb0 _global::sub_0066bfb0 | next 0066c000 CPackedUIntArray::~CPackedUIntArray
+0066c100	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0066c0e0 CIntelligentPointer<CThingSoundEmitter>::`scalar deleti | next 0066c110 _global::CIntelligentPointer_Assign_0066c110
+0066c130	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0066c110 _global::CIntelligentPointer_Assign_0066c110 | next 0066c150 CPackedUIntArray::~CPackedUIntArray
+0066e670	0066e480	?_M_fill_insert@?$vector@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAEXPAURegionMinimapCellData@CRegionMinimap@@IABU34@@Z	0	0	0	prev 0066e630 std::vector<C3DVector, std::allocator<C3DVector>>::push | next 0066e6d0 std::vector<CRegionMinimap::RegionMinimapCellData, std:
+00674910	0046594c	-	0	0	0	prev 00674790 _global::RbTree_Clear_00674790 | next 00674a40 std::__copy<CVectorMap<unsigned long, CRandomAppearance
+00675590	006753b0	??1CRetailVector_SBufferEntry16@@QAE@XZ	0	0	0	prev 00675530 std::vector<CRandomAppearanceMorph::CBodyPartMesh,std:: | next 006755a0 std::vector::~vector
+00675720	006755a0	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ	0	0	0	prev 006755e0 std::vector<CRandomAppearanceMorph::CBodyPartMesh, std: | next 00675770 _global::ScalarDeletingDtor_00675770
+006757f0	006755a0	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ	0	0	0	prev 00675790 _global::Copy_CElement12_006755e0_00675790 | next 00675820 _global::UninitCopy_CElement12_00675230_00675820
+00675bf0	00675b10	??1CRandomAppearanceMorph@@QAE@XZ	0	0	0	prev 00675be0 _unattributed::CStringOwner_00675be0 | next 00675c00 CCreatureDef::operator=
+0067bc90	004ab420	??1?$_List_base@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE@XZ	0	0	0	prev 0067bc70 std::list<CReactionMatch *, std::allocator<CReactionMat | next 0067bcc0 std::list<CReactionMatch*>::push_back
+0067cdc0	0067cc50	?_M_fill_insert@CBlurredAttitudesDefVector@@QAEXPAUCBlurredAttitudesDef@@KABU2@@Z	0	0	0	prev 0067cdb0 CBlurredAttitudesDef::Transfer | next 0067cdd0 std::vector<CBlurredAttitudesDef, std::allocator<CBlurr
+0067f140	0067ef00	?_M_fill_insert@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEXPAVCDegradableInfo@@IABV3@@Z	0	0	0	prev 0067f0e0 std::__final_insertion_sort<CDegradableInfo *, CDegrada | next 0067f150 std::__partial_sort
+00681190	00680f70	-	0	0	0	prev 006810e0 std::__partial_sort | next 006811c0 CVectorMap<EReactionSpeechType, long, CKeyPairCompareLe
+006860e0	00685bc0	-	0	0	0	prev 006860c0 std::list<const CThingAICreature*>::list | next 006860f0 std::vector<bool>::_M_fill_assign
+006864e0	006860f0	?_M_fill_assign@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z	0	0	0	prev 006864c0 _global::StdList_InitEmpty_006864c0 | next 00686680 CTCCreatureOpinionOfHero::GetInterfaceType
+006871c0	00687180	-	0	0	0	prev 00687180 std::vector<std::pair<CCharString, CTCBase::CRegistered | next 00687210 CMessageEvent::~CMessageEvent
+006871e0	00687180	-	0	0	0	prev 00687180 std::vector<std::pair<CCharString, CTCBase::CRegistered | next 00687210 CMessageEvent::~CMessageEvent
+00689250	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00689130 CInputProcessTargetLockRightStickTargetSelect::ProcessI | next 00689270 _global::operator!=<CThing const>
+00689260	00a01b90	-	0	0	0	prev 00689130 CInputProcessTargetLockRightStickTargetSelect::ProcessI | next 00689270 _global::operator!=<CThing const>
+00689290	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00689270 _global::operator!=<CThing const> | next 006892a0 CIntelligentPointer<const CThingPlayerCreature>::CIntel
+006892e0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 006892c0 _global::CIntelligentPointer_Assign_006892c0 | next 00689340 _global::IsThingAlive_00689340
+00690e00	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00690df0 CCombatAction_GenericBreakOffDrain::IsAbleToBeAttacked | next 00690e10 CCombatAction_GenericBreakOffDrain::`scalar_deleting_de
+00692110	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 006920f0 NCreatureAction::CActionEventBase::CActionEventBase | next 00692120 NCreatureAction::CActionEventTriggerParticle::CActionEv
+00695810	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 006957e0 NEntityEvents::CEventCutSceneAnimEvent::`scalar deletin | next 00695830 _global::CCountedPointer_Release_00695830
+00695820	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 006957e0 NEntityEvents::CEventCutSceneAnimEvent::`scalar deletin | next 00695830 _global::CCountedPointer_Release_00695830
+00696000	00695a00	?Reset@CCountedPointer_00694ef0@@QAEXPAX@Z	0	0	0	prev 00695f80 std::pair<const CCharString,CCountedPointer<NCreatureAc | next 00696010 std::_Rb_tree<CUnprovenKey_00696010,CUnprovenValue_0069
+0069b860	00a01c10	-	0	0	0	prev 0069b790 CGameCameraManager::Update | next 0069b960 CIntelligentPointer<const CThingGameObject>::CIntellige
+0069bb10	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0069baf0 CIntelligentPointer<const CThingGameObject>::`scalar de | next 0069bb30 _global::CIVCountedPointer_Release_0069bb30
+0069bb20	00a01b90	-	0	0	0	prev 0069baf0 CIntelligentPointer<const CThingGameObject>::`scalar de | next 0069bb30 _global::CIVCountedPointer_Release_0069bb30
+0069c360	0069c2f0	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z	0	0	0	prev 0069c2f0 CCountedPointer<NCameraModes::CBase>::Reset | next 0069c380 CCountedPointer<NCameraModes::CScriptModuleBase>::opera
+0069c440	0069c3d0	-	0	0	0	prev 0069c3d0 CCountedPointer<NCameraModes::CScriptModuleBase>::Reset | next 0069c450 CIntelligentPointer<const CThingGameObject>::CIntellige
+0069c470	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0069c450 CIntelligentPointer<const CThingGameObject>::CIntellige | next 0069c480 _global::CIntelligentPointer_Assign_0069c480
+0069c4a0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0069c480 _global::CIntelligentPointer_Assign_0069c480 | next 0069c500 _global::CIVCountedPointer_Release_0069c500
+0069c4b0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0069c480 _global::CIntelligentPointer_Assign_0069c480 | next 0069c500 _global::CIVCountedPointer_Release_0069c500
+0069c5f0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0069c5c0 _global::CIVCountedPointer_Attach_0069c5c0 | next 0069c600 _global::CCountedPointer_Release_0069c600
+0069d170	0069cdb0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 0069d150 std::list<T_0x10_0069d150>::list | next 0069d180 std::vector<CGameCameraManager::CQuake, std::allocator<
+0069eeb0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 0069ee90 CTCParamsBase::CTCParamsBase | next 0069eed0 CTCParamsBase::`scalar deleting destructor'
+0069eec0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 0069ee90 CTCParamsBase::CTCParamsBase | next 0069eed0 CTCParamsBase::`scalar deleting destructor'
+006a2680	00a01c10	-	0	0	0	prev 006a2540 CTCCarrying::OnCreate | next 006a2770 _global::CIVCountedPointer_Release_006a2770
+006a2d00	00a01c10	-	0	0	0	prev 006a2bd0 std::pair<CIntelligentPointer<CThing>, CUnprovenByte_00 | next 006a2d40 std::iter_swap
+006a32a0	006a2d40	?iter_swap@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@0@Z	0	0	0	prev 006a3220 std::__uninitialized_fill_n | next 006a32b0 std::__unguarded_insertion_sort_aux
+006a6990	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 006a68f0 CThingPhysical::ModifyHealth | next 006a6ab0 CIntelligentPointer<CThingPhysical>::CIntelligentPointe
+006a69e0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 006a68f0 CThingPhysical::ModifyHealth | next 006a6ab0 CIntelligentPointer<CThingPhysical>::CIntelligentPointe
+006a69f0	00a01b90	-	0	0	0	prev 006a68f0 CThingPhysical::ModifyHealth | next 006a6ab0 CIntelligentPointer<CThingPhysical>::CIntelligentPointe
+006a93a0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 006a92b0 CRecord_006a92b0::CRecord_006a92b0 | next 006a94b0 CThingPlayerCreature::CopyGameState
+006a9dc0	006a9a00	?InitialiseMovementSpeeds@CThingPlayerCreature@@QAEXXZ	0	0	0	prev 006a9d10 CThingPlayerCreature::vfunc_34 | next 006a9dd0 CThingPlayerCreature::ConstructFromParams
+006b2570	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 006b2550 _global::CIntelligentPointer_Assign_006b2550 | next 006b25e0 CDefinitionManager::GetDef<CSoundThemeDef>
+006b2a90	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 006b2a70 CIDrawEnvironment::CIDrawEnvironment | next 006b2ad0 CIDrawEnvironment::`scalar deleting destructor'
+006b6300	006b5b80	??1CBufferPairTriple_006b5b80@@QAE@XZ	0	0	0	prev 006b62b0 NEnvironmentInternal::CEnvironmentThemePriorityStackEnt | next 006b6310 _unattributed::ScalarDeletingDestructor_CBufferOwner_00
+006b66d0	006b5d80	??1CBlendedEnvironmentTheme@NEnvironmentInternal@@QAE@XZ	0	0	0	prev 006b6670 std::_Construct | next 006b6710 std::__uninitialized_copy
+006b6d10	006b6af0	??1?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@XZ	0	0	0	prev 006b6b30 std::vector::_M_fill_insert | next 006b6d90 std::vector::resize
+006b6d20	006b6b30	?_M_fill_insert@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvironmentParams@@@std@@@std@@QAEXPAUCThemeChannel@CIDrawEnvironmentParams@@IABU34@@Z	0	0	0	prev 006b6b30 std::vector::_M_fill_insert | next 006b6d90 std::vector::resize
+006b6d80	006b6af0	??1?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@XZ	0	0	0	prev 006b6b30 std::vector::_M_fill_insert | next 006b6d90 std::vector::resize
+006b6f00	006b6af0	??1?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@XZ	0	0	0	prev 006b6e70 _global::ScalarDeletingDtor_006b6e70 | next 006b6f10 NEnvironmentInternal::CEnvironmentThemeSetDay::`scalar 
+006b81e0	006b8050	?_M_fill_insert@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAEXPAVCGameMapCell@@IABV3@@Z	0	0	0	prev 006b81a0 CGameMap::ScalarDeletingDestructor | next 006b81f0 std::vector<CGameMapCell, std::allocator<CGameMapCell>>
+006b9ec0	006b8e70	-	0	0	0	prev 006b9e00 std::_Rb_tree<CCharString, CCharString, std::_Identity< | next 006b9ed0 _global::_Copy_impl<CNavigationPosition*,CNavigationPos
+006baa50	006ba6d0	-	0	0	0	prev 006baa40 _unattributed::CStringOwner_006baa40 | next 006baa70 CCountedPointer<CFaction>::DeleteData
+006beb70	006be870	??$iter_swap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@PAU12@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0@Z	0	0	0	prev 006beaa0 _global::CopyBackward_PairLongMusicEntry_006beaa0 | next 006beb80 std::__unguarded_insertion_sort_aux
+006c2700	006c2170	?Load@CObject@CLevelLoader@@AAEXAAVCASuspendableProcess@@@Z	0	0	0	prev 006c26b0 CLevelLoader::CLevelLoader | next 006c2710 CLevelLoader::ProcessHoverAnimQueue
+006c2fa0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 006c2e90 CLevelLoader::`scalar_deleting_destructor' | next 006c2fb0 _global::CCountedPointer_Release_006c2fb0
+006c31a0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 006c3170 std::_Construct | next 006c31b0 std::_Rb_tree<CCharString, std::pair<CCharString const,
+006c3b30	006c3ac0	?Reset@CCountedPointer_006c3a70@@QAEXPAX@Z	0	0	0	prev 006c3ac0 CCountedPointer<C3DSkeletalMorphTarget>::Reset | next 006c3b50 CTCFadeOutAndIn::OnRemove
+006c4d00	00a01c10	-	0	0	0	prev 006c4ce0 CIntelligentPointer<CThing>::CIntelligentPointer | next 006c4d70 _unattributed::ScalarDeletingDestructor_COwner_006c4d70
+006c9a00	006c8610	?_M_fill_insert@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEXPAU?$pair@JPAVCOpinionDeed@@@2@IABU32@@Z	0	0	0	prev 006c9900 CPersistTraits<CIntelligentPointer<CThing> >::TransferI | next 006c9a10 CPersistContext::Transfer<CIntelligentPointer<CThing>>
+006c9c50	006c9220	-	0	0	0	prev 006c9c30 CTCHeroOpinionDeedLog::`scalar deleting destructor' | next 006c9c60 CPersistContext::Transfer
+006d3690	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 006d3610 std::__copy_backward<std::pair<CCharString, long> *, st | next 006d36a0 _global::CIVCountedPointer_Release_006d36a0
+006d49c0	006d4850	?_M_fill_insert@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@J@2@IABU32@@Z	0	0	0	prev 006d4970 std::vector<std::pair<CCharString, long>, std::allocato | next 006d4a20 std::vector<std::pair<CCharString, long>, std::allocato
+006db190	006da9a0	??1?$_List_base@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAE@XZ	0	0	0	prev 006db170 std::list<T_0x8_006db170>::list | next 006db230 std::_Rb_tree<CUnprovenKey_006db230,CUnprovenValue_006d
+006dcf90	006dccc0	?_M_fill_insert@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEXPAVCAttackHistoryCombo@@IABV3@@Z	0	0	0	prev 006dce90 std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttrib | next 006dcfa0 _global::GFSerialiseMapBinaryIn
+006e1ac0	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 006e1960 _global::CCountedPointer_Release_006e1960 | next 006e1ad0 NParticleEngine::CParticleUpdateParamDesc<unsigned long
+006e4180	00a01c10	-	0	0	0	prev 006e4100 CTCTalk::IsComponentSerialisable | next 006e4410 _global::CCountedPointer_Release_006e4410
+006e4660	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 006e4650 _global::sub_006e4650 | next 006e4690 CTCTalk::`scalar deleting destructor'
+006e48c0	00a01c10	-	0	0	0	prev 006e46f0 CCountedPointer<CLipSyncSampleData>::~CCountedPointer | next 006e4900 NSpeechGainManager::CActiveDialogueInfo::CActiveDialogu
+006e4c60	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 006e4bd0 CIntelligentPointer<CThing>::CIntelligentPointer | next 006e4cb0 std::list<NSpeechGainManager::CActiveDialogueInfo>::_M_
+006e5410	006e5240	?_M_fill_insert@?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@QAEXPAVCResponseTimes@NSpeechGainManager@@IABV34@@Z	0	0	0	prev 006e5390 CRetailVector_006e5390::push_back | next 006e54d0 std::vector<CLipSyncPhoneme, std::allocator<CLipSyncPho
+006e7170	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 006e7150 CGameScriptInterfaceBase::CGameScriptInterfaceBase | next 006e7180 CGameScriptInterfaceBase::`scalar deleting destructor'
+006ed260	008af780	?Update@CombatDialogueManager@@QAEXXZ	0	0	0	prev 006ed200 CCombatManager::Update | next 006ed270 CCombatManager::RegisterAttackedCombatant
+006ede50	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 006edc50 CCombatManager::RegisterCombatant | next 006ee200 _global::CIVCountedPointer_Release_006ee200
+006f0180	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 006f00f0 CRetailTreeIterator::Decrement | next 006f0250 std::_Rb_tree<unsigned __int64, std::pair<unsigned __in
+006f1970	006f09d0	??1?$_List_base@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ	0	0	0	prev 006f18f0 _global::ListHead_InitCircular_0xc_006f18f0 | next 006f19a0 CRetailTree_erase006efc30::~CRetailTree_erase006efc30
+006f22f0	006f15e0	??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z	0	0	0	prev 006f2200 std::_Rb_tree<CThingCreatureBase*, std::pair<CThingCrea | next 006f2300 std::__destroy_aux<CCountedPointer<CCombatSequenceBase>
+006f3de0	006f3200	-	0	0	0	prev 006f3c20 std::vector<CDefendingCombatantInfo::CProng>::operator= | next 006f3f00 std::vector<PackedRecordWithIntelligentPointer28>::_M_i
+006f3e40	006f3340	-	0	0	0	prev 006f3c20 std::vector<CDefendingCombatantInfo::CProng>::operator= | next 006f3f00 std::vector<PackedRecordWithIntelligentPointer28>::_M_i
+006f4210	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 006f4140 std::__uninitialized_copy | next 006f42a0 _global::PushBack_CElement28_006eff60_006f42a0
+006f5110	006f50b0	-	0	0	0	prev 006f50b0 std::_Rb_tree<unsigned __int64, std::pair<unsigned __in | next 006f5120 CCombatManager::`scalar_deleting_destructor'
+006f54e0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 006f5400 _unattributed::InsertUnique_CRetailTree_006f5400 | next 006f5530 CCreatureAction_ScreamerDrainAttack::CCreatureAction_Sc
+006f54f0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 006f5400 _unattributed::InsertUnique_CRetailTree_006f5400 | next 006f5530 CCreatureAction_ScreamerDrainAttack::CCreatureAction_Sc
+006f5500	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 006f5400 _unattributed::InsertUnique_CRetailTree_006f5400 | next 006f5530 CCreatureAction_ScreamerDrainAttack::CCreatureAction_Sc
+006f5510	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 006f5400 _unattributed::InsertUnique_CRetailTree_006f5400 | next 006f5530 CCreatureAction_ScreamerDrainAttack::CCreatureAction_Sc
+006f5520	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 006f5400 _unattributed::InsertUnique_CRetailTree_006f5400 | next 006f5530 CCreatureAction_ScreamerDrainAttack::CCreatureAction_Sc
+006f8b00	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 006f8aa0 _global::Func_IdentityReturnArg | next 006f8db0 _global::CCountedPointer_Release_006f8db0
+006fb420	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 006fb240 std::__find_if | next 006fb430 SBuffer_006fb430::`scalar deleting destructor'
+006fbd00	006fb8f0	-	0	0	0	prev 006fbcc0 std::__destroy_aux<std::pair<CCharString, CSymbolMap::C | next 006fbd10 std::__unguarded_insertion_sort_aux
+006fcdf0	006fc7a0	-	0	0	0	prev 006fcd90 std::vector<SKeyedEvents>::push_back | next 006fce00 std::for_each
+006fe700	006fe660	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 006fe6e0 _global::StdList_Ctor_006fe6e0 | next 006fe780 CGameCameraBase::`scalar deleting destructor'
+00701b60	00a01b90	-	0	0	0	prev 00701ad0 CIntelligentPointer<const CThingAICreature>::`scalar de | next 00701c90 CDefinitionManager::GetDef<class_COpinionReactionManage
+00704b40	007045f0	-	0	0	0	prev 00704a80 CGameScriptThingManager::CGameScriptThingManager | next 00704b70 std::list<T_0x10_00704b70>::list
+0070a930	0070a7f0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 0070a910 std::list<T_0x18_0070a910>::list | next 0070a960 std::_Rb_tree<CUnprovenKey_0070a960,CUnprovenValue_0070
+0070b3e0	00686830	-	0	0	0	prev 0070b3d0 CTCAnimationBase::AnimsCanBeIgnored | next 0070b3f0 CTCAnimationComplex::CTCAnimationComplex
+0070e510	0070e2a0	?CalcCachedAnims@CAnimateThing@@ABEXXZ	0	0	0	prev 0070e2a0 CAnimateThing::CalcCachedAnims | next 0070e520 CAnimateThing::UpdateCachedAnims
+00711b50	00711800	??$remove_if@VCIsType@CAnimSet@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXVCIsType@CAnimSet@@@Z	0	0	0	prev 00711a50 std::vector<CIVCountedPointer<C3DAnimationTransitionSta | next 00711b80 std::__stable_sort_aux
+00711b60	00711860	??$remove_if@V?$CPointersEquivalent@$$CBVCAnimSet@@@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXV?$CPointersEquivalent@$$CBVCAnimSet@@@@@Z	0	0	0	prev 00711a50 std::vector<CIVCountedPointer<C3DAnimationTransitionSta | next 00711b80 std::__stable_sort_aux
+00711b70	007118c0	??$remove_if@VCHasTypeFlags@CAnimSet@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXVCHasTypeFlags@CAnimSet@@@Z	0	0	0	prev 00711a50 std::vector<CIVCountedPointer<C3DAnimationTransitionSta | next 00711b80 std::__stable_sort_aux
+00712030	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00712000 CTCScriptedControl::CActionBase::OnCleanup | next 007120d0 CCreatureAction_PickUpGenericBox::~CCreatureAction_Pick
+007120a0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00712000 CTCScriptedControl::CActionBase::OnCleanup | next 007120d0 CCreatureAction_PickUpGenericBox::~CCreatureAction_Pick
+007120b0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00712000 CTCScriptedControl::CActionBase::OnCleanup | next 007120d0 CCreatureAction_PickUpGenericBox::~CCreatureAction_Pick
+007120c0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00712000 CTCScriptedControl::CActionBase::OnCleanup | next 007120d0 CCreatureAction_PickUpGenericBox::~CCreatureAction_Pick
+007120f0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 007120d0 CCreatureAction_PickUpGenericBox::~CCreatureAction_Pick | next 00712240 NTCScriptedControl::CActionWait::Update
+00712200	00a01c10	-	0	0	0	prev 007120d0 CCreatureAction_PickUpGenericBox::~CCreatureAction_Pick | next 00712240 NTCScriptedControl::CActionWait::Update
+00717e50	00a01c10	-	0	0	0	prev 00717d40 NTCScriptedControl::CActionTalkToThing::CActionTalkToTh | next 00717e60 CScriptConversation::CScriptConversation
+00718040	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00718020 CIntelligentPointer<CScriptGameResourceObjectScriptedTh | next 00718080 CCountedPointer<NTCScriptedControl::CScriptConversation
+00718050	00a01b90	-	0	0	0	prev 00718020 CIntelligentPointer<CScriptGameResourceObjectScriptedTh | next 00718080 CCountedPointer<NTCScriptedControl::CScriptConversation
+007180a0	00a01b90	-	0	0	0	prev 00718080 CCountedPointer<NTCScriptedControl::CScriptConversation | next 007180b0 CCountedPointer<CTCCreatureModeManager::CModeBase>::Del
+00718470	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 007183e0 std::__uninitialized_fill_n | next 00718530 std::__copy<std::pair<float, CSubtitledMessage::CCamera
+00718880	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00718860 CIntelligentPointer<CScriptGameResourceObjectScriptedTh | next 00718890 _global::CIntelligentPointer_Assign_00718890
+00718ca0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00718c50 _global::ScalarDeletingDtor_00718c50 | next 00718cc0 std::__copy_ptrs<std::pair<float, EConversationAttitude
+007191a0	00718ec0	-	0	0	0	prev 00719180 std::list<T_0x8_00719180>::list | next 00719210 _global::list<CCountedPointer<NCreatureMode::CModeHover
+0071a520	0071a2f0	?_M_fill_insert@?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEXPAVCSubtitledMessage@@IABV3@@Z	0	0	0	prev 0071a500 CActionOverheadTalkToThing::GetTypeAsString | next 0071a530 NTCScriptedControl::CActionTalkBase::`scalar_deleting_d
+0071a7b0	00686830	-	0	0	0	prev 0071a790 CTCMapwho::~CTCMapwho | next 0071a7c0 CTCMapwho::OnDie
+0071b7b0	00686830	-	0	0	0	prev 0071b7a0 CTCAppearanceMorphBase::DoMorphUpdate | next 0071b800 CMessageOnMorphChanged::CMessageOnMorphChanged
+0071b830	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 0071b820 NTCMessages::CMessageOnMorphChanged::vfunc_1 | next 0071b840 CTattooDef::CopyCustomTattooToUserDir
+0071e440	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0071e180 CTCHeroMorph::CTCHeroMorph | next 0071e4a0 CDefPointer<const CHeroMorphDef>::Release
+0071f330	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0071f2e0 vector<CDefPointer<const CThingBaseDef> >::_M_allocate_ | next 0071f380 std::vector<CDefPointer<CTattooDef const>, std::allocat
+007205c0	0071fdf0	??$swap@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@YIXAAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0@Z	0	0	0	prev 007204b0 std::_Rb_tree<CCharString, std::pair<CCharString const, | next 00720610 std::__pop_heap
+00723720	006af790	?ResetInterpolation@CTCPhysicsBase_Methods@@QAEXXZ	0	0	0	prev 007236e0 CTCPhysicsStandard::ResetInterpolation | next 00723730 CTCPhysicsStandard::UpdateInterpolation
+007278f0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 007276d0 CTCSimpleAppearanceMorph::`scalar_deleting_destructor' | next 00727a10 _global::ScalarDeletingDtor_00727a10
+00727ac0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00727a10 _global::ScalarDeletingDtor_00727a10 | next 00727b40 CTCRandomAppearanceMorph::~CTCRandomAppearanceMorph
+007289f0	00728980	?Destroy_CRetailVector_00728980@CRetailVector_00728980@@QAEXXZ	0	0	0	prev 00728980 _unattributed::Destroy_CRetailVector_00728980 | next 00728a40 _global::UninitFillN_SPairLongCSecond_005bbdf1_00728a40
+00728f10	00728df0	?_M_fill_insert@?$vector@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@V?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@@std@@QAEXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@IABV345@@Z	0	0	0	prev 00728df0 std::vector::_M_fill_insert | next 00728f20 std::vector<CTCAppearanceMorphBase::CMeshMorphSet::CMes
+007299b0	00729900	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00729960 std::list::push_front | next 007299c0 CTCCreatureExpression::GetInterfaceType
+0072d930	004676ef	-	0	0	0	prev 0072d910 std::list<T_0072d910>::~list | next 0072d990 CCreatureAction_CastAssassinRush::~CCreatureAction_Cast
+0072d940	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0072d910 std::list<T_0072d910>::~list | next 0072d990 CCreatureAction_CastAssassinRush::~CCreatureAction_Cast
+0072d950	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0072d910 std::list<T_0072d910>::~list | next 0072d990 CCreatureAction_CastAssassinRush::~CCreatureAction_Cast
+0072d960	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0072d910 std::list<T_0072d910>::~list | next 0072d990 CCreatureAction_CastAssassinRush::~CCreatureAction_Cast
+0072d970	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0072d910 std::list<T_0072d910>::~list | next 0072d990 CCreatureAction_CastAssassinRush::~CCreatureAction_Cast
+0072d980	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0072d910 std::list<T_0072d910>::~list | next 0072d990 CCreatureAction_CastAssassinRush::~CCreatureAction_Cast
+0072d9e0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0072d990 CCreatureAction_CastAssassinRush::~CCreatureAction_Cast | next 0072d9f0 CTCSpecialAbilities::GetInterfaceType
+007399d0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00739910 CRetailTree_erase00738eb0::~CRetailTree_erase00738eb0 | next 00739a00 CCreatureAction_BlockBroken::CCreatureAction_BlockBroke
+007399e0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00739910 CRetailTree_erase00738eb0::~CRetailTree_erase00738eb0 | next 00739a00 CCreatureAction_BlockBroken::CCreatureAction_BlockBroke
+007399f0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00739910 CRetailTree_erase00738eb0::~CRetailTree_erase00738eb0 | next 00739a00 CCreatureAction_BlockBroken::CCreatureAction_BlockBroke
+00739a60	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00739a50 CCreatureAction_BlockBroken::IsToFaceTargetAtStart | next 00739a70 std::multimap<ECombatAbilityDataType, std::pair<CCounte
+0073cf90	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0073cf70 _global::Dtor_CBaseIntelligentPointerBase_0073cf70 | next 0073cfc0 std::__unguarded_linear_insert<std::pair<unsigned long,
+0073d9b0	0073d860	??1CModeStandBase@@QAE@XZ	0	0	0	prev 0073d9a0 NCreatureMode::CModeCarryingStandBase::IsAllowingPlayer | next 0073da00 CModeStandBase::IsAllowingPlayerSpecialMovementMoves
+0073dee0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0073dec0 _global::Dtor_CBaseIntelligentPointerBase_0073dec0 | next 0073df30 std::__make_heap
+007422f0	0073e790	??$remove_if@VCIsType@CModeBase@CTCCreatureModeManager@@@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXVCIsType@CModeBase@CTCCreatureModeManager@@@Z	0	0	0	prev 00742290 std::_List_base<CCountedPointer<NCreatureMode::CModeHov | next 00742360 std::__linear_insert
+007481b0	00a01c10	-	0	0	0	prev 00747da0 CTCStealth::FrameUpdate | next 007482a0 CDefPointer<const CStealthDef>::Release
+00748800	00a01c10	-	0	0	0	prev 00748760 CCompare_FurthestFromInitPos2D::Median | next 00748810 _global::Vector_InsertSorted_Item
+007495a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00749530 std::__partial_sort | next 007495b0 CTCStealth::`scalar_deleting_destructor'
+0074d9e0	004e8af4	-	0	0	0	prev 0074d940 CThingSearchTools::GetAllThings<CThingMarker, std::vect | next 0074d9f0 CTCCreatureGenerator::GetInterfaceType
+0074dba0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0074db90 CCreatureAction_RiseUp::IsOverrideableByActionOfSamePri | next 0074dbb0 CCreatureAction_OnGenerate::CCreatureAction_OnGenerate
+0074dc30	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0074dc20 CCreatureAction_OnGenerate::IsToFaceTargetAtStart | next 0074dcb0 CCreatureAction_UndeadRiseUp::PerformAction
+0074dc40	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0074dc20 CCreatureAction_OnGenerate::IsToFaceTargetAtStart | next 0074dcb0 CCreatureAction_UndeadRiseUp::PerformAction
+0074dd00	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0074dcf0 CCreatureAction_UndeadRiseUp::WaitForMeshToLoad | next 0074dd20 CCreatureAction_UndeadIdleUnderground::CCreatureAction_
+0074dd10	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0074dcf0 CCreatureAction_UndeadRiseUp::WaitForMeshToLoad | next 0074dd20 CCreatureAction_UndeadIdleUnderground::CCreatureAction_
+0074dd80	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0074dd70 CCreatureAction_UndeadIdleUnderground::GetAnimationTran | next 0074dd90 CTCCreatureGenerator::`scalar_deleting_destructor'
+00755720	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 007556b0 CTCHeroRememberCrimes::OnSerialise | next 00755830 _global::ScalarDeletingDtor_00755830
+00755930	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00755830 _global::ScalarDeletingDtor_00755830 | next 007559c0 CUnprovenRecord_007559c0::CUnprovenRecord_007559c0
+00755ba0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00755a30 CPersistTraits<std::pair<long,long> >::TransferOut | next 00755bb0 std::_Rb_tree_iterator<std::pair<CCharString const, std
+00756cf0	00756c60	-	0	0	0	prev 00756cc0 CTCHeroRememberCrimes::`scalar_deleting_destructor' | next 00756d00 CPersistContext::TransferMap<std::pair<long, long>, CCh
+00758db0	00758b00	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00758d90 std::list<T_0x44_00758d90>::list | next 00758e00 std::__linear_insert
+00759520	00759290	?_M_fill_insert@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@QAEXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@IABU32@@Z	0	0	0	prev 00759420 std::__partial_sort | next 00759550 CTCWound::`scalar_deleting_destructor'
+0075c010	0075bb00	-	0	0	0	prev 0075bff0 CTCPhysicsRigidBody::GetOffsetVector | next 0075c020 CTCPhysicsRigidBody::`scalar deleting destructor'
+0076bb10	0076b0e0	??1CRetailVector_SPairCMember_0099eae020@@QAE@XZ	0	0	0	prev 0076bac0 _global::Copy_CElement12_0076b320_0076bac0 | next 0076bb70 std::__insertion_sort
+0076bd20	0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IABV3@@Z	0	0	0	prev 0076bcb0 std::vector<ParticleAndEndPoints>::push_back | next 0076bd70 std::__destroy_aux
+00770010	004db5bb	??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ	0	0	0	prev 0076ff90 std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntr | next 00770020 _unattributed::ScalarDeletingDestructor_CBufferOwner_00
+00770cc0	00770990	?_M_fill_insert@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEXPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@IABV32@@Z	0	0	0	prev 00770bb0 std::vector::_M_insert_overflow | next 00770cd0 _global::PushBack_CElement12_0076fb00_00770cd0
+00777f70	00777b30	-	0	0	0	prev 00777ee0 std::_Sort_heap | next 00777f80 std::basic_string<char>::push_back
+0077dee0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0077dc40 CTCHeroCentre::OnInitialActivate | next 0077def0 CDefPointer<const CHeroCentreDef>::Release
+0077e3b0	0077e0c0	??$swap@U?$pair@VCCharString@@VC3DVector@@@std@@@std@@YIXAAU?$pair@VCCharString@@VC3DVector@@@0@0@Z	0	0	0	prev 0077e2e0 std::__uninitialized_fill_n | next 0077e430 CDefClassBase::GetSubDef<CHeroCentreDef>
+0077e3c0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0077e2e0 std::__uninitialized_fill_n | next 0077e430 CDefClassBase::GetSubDef<CHeroCentreDef>
+00780060	00780000	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00780040 std::list<T_0xc_00780040>::list | next 00780070 CTCHeroGuide::CTCHeroGuide
+007803b0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00780310 CTCHeroGuide::`scalar_deleting_destructor' | next 007803d0 NFire::CFirePoint::~CFirePoint
+007803c0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00780310 CTCHeroGuide::`scalar_deleting_destructor' | next 007803d0 NFire::CFirePoint::~CFirePoint
+00785d20	00784fd0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00785d00 _global::ListHead_InitCircular_0xc_00785d00 | next 00785d60 CTCVolumeContainmentTracker::`scalar_deleting_destructo
+007863b0	00786020	?_M_fill_insert@?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAEXPAU?$pair@JM@2@IABU32@@Z	0	0	0	prev 00786140 CThingSearchTools::GetPBestThingInRoughArea<CThingFilte | next 00786410 std::vector<std::pair<long, float>, std::allocator<std:
+0078dd80	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0078db20 CThingSearchTools::GetAllThingsInRoughArea | next 0078ddb0 CThing::SetAsGameStatePersisted
+007926e0	00792240	??1?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ	0	0	0	prev 007926c0 std::list<CThingObject*,std::allocator<CThingObject*> > | next 007926f0 std::_Rb_tree<CUnprovenKey_007926f0,CUnprovenValue_0079
+007934a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00793370 std::vector<CTCDivineWrath::PerEffectInfo>::_M_insert_o | next 007934d0 CTCDivineWrath::`scalar_deleting_destructor'
+007934b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00793370 std::vector<CTCDivineWrath::PerEffectInfo>::_M_insert_o | next 007934d0 CTCDivineWrath::`scalar_deleting_destructor'
+007934c0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00793370 std::vector<CTCDivineWrath::PerEffectInfo>::_M_insert_o | next 007934d0 CTCDivineWrath::`scalar_deleting_destructor'
+007982e0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007981b0 std::vector<CTCUnholyPower::PerEffectInfo>::_M_insert_o | next 00798310 CTCUnholyPower::`scalar_deleting_destructor'
+007982f0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007981b0 std::vector<CTCUnholyPower::PerEffectInfo>::_M_insert_o | next 00798310 CTCUnholyPower::`scalar_deleting_destructor'
+00798300	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007981b0 std::vector<CTCUnholyPower::PerEffectInfo>::_M_insert_o | next 00798310 CTCUnholyPower::`scalar_deleting_destructor'
+00798ce0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00798cc0 CTCForcePushed::`scalar_deleting_destructor' | next 00798d10 CTCShopKeeper::GetMinDistFromStall
+007a4100	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007a40b0 _global::ScalarDeletingDtor_007a40b0 | next 007a4120 CCountedPointer<CTCWillLightning::CLightningBeam>::Dele
+007a4110	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007a40b0 _global::ScalarDeletingDtor_007a40b0 | next 007a4120 CCountedPointer<CTCWillLightning::CLightningBeam>::Dele
+007a6340	007a6190	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 007a6320 _global::ListHead_InitCircular_0xc_007a6320 | next 007a63d0 CThingSearchTools::GetAllThingsInRoughArea
+007a6680	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 007a6670 NTCMessages::CMessageOnMeshReplaced::vfunc_1 | next 007a6690 NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh
+007ab610	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 007ab5e0 CTCAssassinRush::`scalar_deleting_destructor' | next 007ab8a0 CRetailTreeIterator::Increment
+007ab9f0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 007ab8e0 _global::ScalarDeletingDtor_007ab8e0 | next 007aba60 CUnprovenRecord_007aba60::CUnprovenRecord_007aba60
+007ac9c0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 007ac970 CRetailTreeIterator::Decrement | next 007ac9e0 std::_Rb_tree<CUnprovenKey_007ac9e0,CUnprovenValue_007a
+007ae0b0	007ade60	?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAEIABVCCharString@@@Z	0	0	0	prev 007adf00 CAIScratchpadDef::operator= | next 007ae0c0 std::_Construct<std::pair<CCharString const, std::vecto
+007b0060	007afe20	?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@IABV3@@Z	0	0	0	prev 007b0000 std::vector<CIntelligentPointer<CThingAICreature>, std: | next 007b00c0 std::vector<CIntelligentPointer<CThingAICreature> >::re
+007b5020	007b4e00	?_M_fill_insert@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXPAVCCrimeWaitingForBribe@@IABV3@@Z	0	0	0	prev 007b5010 CTCGuard::HasFrameUpdate | next 007b5030 std::__copy
+007b7f00	007b7e70	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 007b7ee0 std::list<T_0x8_007b7ee0>::list | next 007b7f50 CDefClassBase::GetSubDef<COverheadDisplayDef>
+007b82e0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 007b82c0 CIntelligentPointer<CThingObject>::operator= | next 007b82f0 _global::CIVCountedPointer_Release_007b82f0
+007b9b30	007b98c0	?_M_fill_insert@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXPAPAVCThingAICreature@@IABQAV3@@Z	0	0	0	prev 007b9b00 CTCTavernTable::GetClassTypeName | next 007b9b40 std::vector<CIntelligentPointer<CThingObject> >::_M_fil
+007b9e20	007b9b40	?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingObject@@@@IABV3@@Z	0	0	0	prev 007b9dc0 _global::Resize_CRetailVector_007b9dc0 | next 007b9ec0 std::vector<CIntelligentPointer<CThingObject> >::resize
+007c79f0	00686830	-	0	0	0	prev 007c7960 CTCTurncoat::~CTCTurncoat | next 007c7a00 CTCTurncoat::ModifyTurncoatedness
+007c95e0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007c95c0 CTCFireballSpell::`scalar_deleting_destructor' | next 007c9720 CTCCreatureGeneratorCreator::CTCCreatureGeneratorCreato
+007ca410	00a01c10	-	0	0	0	prev 007ca350 CArray<CDefPointer<CCreatureGenerationFamilyDef const>> | next 007ca500 _global::ScalarDeletingDtor_of_CBaseIntelligentPointer_
+007ca580	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 007ca520 std::pair<CIntelligentPointer<CThingObject>, CUnprovenB | next 007ca5a0 std::pair<CIntelligentPointer<CThingObject>, bool>::pai
+007ca5f0	00a01c10	-	0	0	0	prev 007ca5a0 std::pair<CIntelligentPointer<CThingObject>, bool>::pai | next 007ca600 _global::Construct_PairIntelligentPointerThingObjectBoo
+007d2650	004edb3e	?_M_fill_insert@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXPAVCPrizeScoreDef@@IABV3@@Z	0	0	0	prev 007d24f0 std::vector<CShoveHaPennyRegionDef>::_M_fill_insert | next 007d2670 std::vector<CShoveHaPennyRegionDef>::resize
+007d2660	007d24f0	?_M_fill_insert@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXPAVCShoveHaPennyRegionDef@@IABV3@@Z	0	0	0	prev 007d24f0 std::vector<CShoveHaPennyRegionDef>::_M_fill_insert | next 007d2670 std::vector<CShoveHaPennyRegionDef>::resize
+007d9f60	007d9d70	-	0	0	0	prev 007d9f10 std::vector<KnickKnack, std::allocator<KnickKnack>>::pu | next 007d9fc0 std::vector<KnickKnack, std::allocator<KnickKnack>>::re
+007de230	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 007de1b0 CIntelligentPointer<const CThingCreatureBase>::CIntelli | next 007de2b0 _global::IsThingAlive_007de2b0
+007de250	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 007de1b0 CIntelligentPointer<const CThingCreatureBase>::CIntelli | next 007de2b0 _global::IsThingAlive_007de2b0
+007de3b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007de2e0 CTCEntityEvents::GetEvent | next 007de3e0 CTCCreatureFlyInCircles::GetInterfaceType
+007e6fc0	007e6dc0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 007e6f50 _global::StdList_Ctor_007e6f50 | next 007e6fd0 CTCOracleMinigame::GetInterfaceType
+007e8340	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 007e8330 NTCMessages::CMessageOnSetThingOwner::vfunc_1 | next 007e8350 NTCMessages::CMessageOnSetThingOwner::`scalar_deleting_
+007ea170	007e9d80	-	0	0	0	prev 007ea0e0 CThingSearchTools::GetAllThings | next 007ea1a0 std::map<CThing*, float>::operator[]
+007eba10	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 007eb9b0 CTCActionUseBlowHorn::OnActionUse | next 007eba20 CCreatureAction_LookThroughWindow::CCreatureAction_Look
+007ece10	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007ecd00 CDefClassBase::GetSubDef<CTavernDef> | next 007ece20 CTCActionUseKickChicken::OnActionUse
+007ecfc0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 007ecee0 CTCCarriedActionUseLamp::OnActionUse | next 007ecfd0 CCreatureAction_DropWeapon::CCreatureAction_DropWeapon
+007f0590	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007f04c0 CTCResurrectionItem::OnItemUsed | next 007f05c0 CCombatAction_GenericStrikeResponseKnockdownRecover::CC
+007f05a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007f04c0 CTCResurrectionItem::OnItemUsed | next 007f05c0 CCombatAction_GenericStrikeResponseKnockdownRecover::CC
+007f05b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 007f04c0 CTCResurrectionItem::OnItemUsed | next 007f05c0 CCombatAction_GenericStrikeResponseKnockdownRecover::CC
+00808100	00807370	??$swap@V?$CIntelligentPointer@VCThing@@@@@std@@YIXAAV?$CIntelligentPointer@VCThing@@@@0@Z	0	0	0	prev 00807f20 std::__find_if<NPlayerTargeting::CTargetPoint *, `anony | next 00808120 std::__unguarded_insertion_sort_aux
+00808110	008073d0	??$swap@VCTargetPoint@NPlayerTargeting@@@std@@YIXAAVCTargetPoint@NPlayerTargeting@@0@Z	0	0	0	prev 00807f20 std::__find_if<NPlayerTargeting::CTargetPoint *, `anony | next 00808120 std::__unguarded_insertion_sort_aux
+0080d850	00a01c10	-	0	0	0	prev 0080d750 CTCDExplosion::FrameUpdate | next 0080d970 std::__find
+0080d860	00a01c10	-	0	0	0	prev 0080d750 CTCDExplosion::FrameUpdate | next 0080d970 std::__find
+008120f0	00812030	??$remove_if@VCPred_EventExpired@NEntityEvents@@@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAEXVCPred_EventExpired@NEntityEvents@@@Z	0	0	0	prev 00812030 std::list::remove_if | next 00812100 NEntityEvents::CEventShownItem::GetType
+008122f0	00812280	-	0	0	0	prev 00812280 CCountedPointer<CHitParameters>::Reset | next 00812300 NEntityEvents::CEventHitBySpecialAbility::GetType
+008123d0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00812370 CTCSearchableContainer::OnSerialise | next 008124a0 CIntelligentPointer<const CThingAICreature>::CIntellige
+008123e0	00a01b90	-	0	0	0	prev 00812370 CTCSearchableContainer::OnSerialise | next 008124a0 CIntelligentPointer<const CThingAICreature>::CIntellige
+00812570	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00812550 CIntelligentPointer<const CThingAICreature>::CIntellige | next 008126b0 CGroupMemberData::CGroupMemberData
+00812580	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00812550 CIntelligentPointer<const CThingAICreature>::CIntellige | next 008126b0 CGroupMemberData::CGroupMemberData
+00813790	00813640	-	0	0	0	prev 008136a0 std::_Rb_tree<unsigned __int64, std::pair<unsigned __in | next 008137b0 CTCCreatureGroupTag::SetTagger
+008149d0	00814880	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00814980 _global::StdList_Ctor_00814980 | next 00814b80 NHitLocations::CPhysicalPrimitiveMesh::Init
+00816ab0	008169b0	?GetPCombatFirstHitLocationIntersectionWithTriangle@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABUCTriangle@@PAVC3DVector@@1J@Z	0	0	0	prev 00816aa0 CTCHitLocations::GetPCombatFirstHitLocationIntersection | next 00816ac0 CTCHitLocations::OnInitialActivate
+00817530	00817010	??$swap@UTHitLocationIntersectionElement@?A0x6f968563@@@std@@YIXAAUTHitLocationIntersectionElement@?A0x6f968563@@0@Z	0	0	0	prev 008174f0 std::__upper_bound | next 00817540 std::__unguarded_insertion_sort_aux
+0081a8a0	008198c0	?SwapKeyedRecords@@YIXAAUSKeyedRecord24@@0@Z	0	0	0	prev 0081a750 std::uninitialized_fill_n<CParticleMorphs::CEntry*,unsi | next 0081a8b0 std::__unguarded_insertion_sort_aux
+0081d710	0081cbb0	?_M_fill_insert@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QAEXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@IABU32@@Z	0	0	0	prev 0081d620 CRetailVector_SPair24::PushBack_SPair24_0081d620 | next 0081d7d0 CVectorMap_Morph20::Add
+0081d720	0081cd00	?_M_fill_insert@?$vector@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@2@@std@@QAEXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@2@IABU32@@Z	0	0	0	prev 0081d620 CRetailVector_SPair24::PushBack_SPair24_0081d620 | next 0081d7d0 CVectorMap_Morph20::Add
+0081d730	0081ce50	-	0	0	0	prev 0081d620 CRetailVector_SPair24::PushBack_SPair24_0081d620 | next 0081d7d0 CVectorMap_Morph20::Add
+0081d740	0081cf90	?_M_fill_insert@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@QAEXPAVCEntry@CSkeletalMorphs@@IABV34@@Z	0	0	0	prev 0081d620 CRetailVector_SPair24::PushBack_SPair24_0081d620 | next 0081d7d0 CVectorMap_Morph20::Add
+0081d750	0081d0b0	?_M_fill_insert@?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@QAEXPAVCTextureMorphEntry@@IABV3@@Z	0	0	0	prev 0081d620 CRetailVector_SPair24::PushBack_SPair24_0081d620 | next 0081d7d0 CVectorMap_Morph20::Add
+0081d760	0081d200	?_M_fill_insert@?$vector@VCEntry@CParticleMorphs@@V?$allocator@VCEntry@CParticleMorphs@@@std@@@std@@QAEXPAVCEntry@CParticleMorphs@@IABV34@@Z	0	0	0	prev 0081d620 CRetailVector_SPair24::PushBack_SPair24_0081d620 | next 0081d7d0 CVectorMap_Morph20::Add
+00820780	008205ae	-	0	0	0	prev 008203a0 CMap::ApplyScriptedMapBrushUpdate | next 00820790 CMap::ScriptedMapBrushAddThings
+00825560	00824be0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00825540 std::list<T_0x8_00825540>::list | next 00825590 CReplaceSerialise<CFileFormatBrush,COldFileFormatBrush>
+00825b30	008250e0	-	0	0	0	prev 00825ae0 std::__destroy_aux<std::pair<long, CCountedPointer<CCon | next 00825b40 _global::_Copy_impl<CNavigationPosition*,CNavigationPos
+00828c70	00827e40	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00828c20 _global::ListHead_InitCircular_0xc_00828c20 | next 00828cd0 _global::Copy_PairLongCountedPointer_00828cd0
+00828d70	00827fd0	-	0	0	0	prev 00828cd0 _global::Copy_PairLongCountedPointer_00828cd0 | next 00828d80 std::__unguarded_insertion_sort_aux<std::pair<long, CCo
+0082c850	0082c6e0	??$remove_if@VCIsMarkerAutoMarker@CMiniMapDisplay@@@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEXVCIsMarkerAutoMarker@CMiniMapDisplay@@@Z	0	0	0	prev 0082c770 std::list<CMiniMapDisplay::CMarkerInfo>::remove_if<CMin | next 0082c8a0 std::vector<CRGBColour, std::allocator<CRGBColour>>::ve
+0082c890	0082c770	??$remove_if@VCIsMarkerBoundToThing@CMiniMapDisplay@@@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEXVCIsMarkerBoundToThing@CMiniMapDisplay@@@Z	0	0	0	prev 0082c770 std::list<CMiniMapDisplay::CMarkerInfo>::remove_if<CMin | next 0082c8a0 std::vector<CRGBColour, std::allocator<CRGBColour>>::ve
+008348b0	00a01c10	-	0	0	0	prev 00834760 CThingAICreature::WorldUpdate | next 00834970 _unattributed::FreeSelf_00834970
+008349d0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00834970 _unattributed::FreeSelf_00834970 | next 00834a10 CCountedPointer<CAIBrain>::DeleteData
+00834e30	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00834de0 CCountedPointer<CAIBrain>::~CCountedPointer | next 00834e40 CCountedPointer<CAIBrain>::Reset
+008350f0	00834e40	-	0	0	0	prev 008350d0 CAnimFilterAnyGroup::Clone | next 00835100 std::list<T_0x8_00835100>::list
+008359e0	00835960	-	0	0	0	prev 008359c0 CThingAICreature::`scalar_deleting_destructor' | next 00835a20 CTCDNone::Create
+0083fbf0	0056a2d0	?push_back@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@QAEXABVbasic_string@2@@Z	0	0	0	prev 0083fbc0 LHNetworkLib::LHHttpHeaders::Reset | next 0083fc00 LHNetworkLib::LHHttpHeaders::AddHeader
+008420a0	0083ddc0	?TriggerMe@CThingPhysicalSwitch@@IAEXAAVCThingCreatureBase@@@Z	0	0	0	prev 00841fc0 std::vector::erase | next 00842120 CCreatureAction_PerformExpression::PerformAction
+0084a8c0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0084a860 CCreatureAction_PlayIntoLoopOutOfAnimation::IsUsingAnim | next 0084a950 CVillageTaskCarryCrate::IsCreatureAssignedToTask
+0084acd0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0084ac70 CCreatureAction_PlayAnimationWithLookTurning::`scalar_d | next 0084ace0 _global::list<CTCBase*::remove
+00850220	008501e0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 008501e0 std::_List_base<std::pair<float,long> >::~_List_base | next 00850240 _global::ScalarDeletingDtor_00850240
+0085b240	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0085b160 CFilter_Bind4::operator() | next 0085b250 CCountedPointer<CCombatActionBase::CStrikeEvent>::CCoun
+0085d170	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 0085d0a0 NThingMap::CThingMap::~CThingMap | next 0085d180 NThingMap::CThingMap::InitMapwhoLevels
+0085e820	0085e570	?_M_fill_insert@?$vector@UElement@N0085e570@@@N0085e570@@QAEXPAUElement@2@IABU32@@Z	0	0	0	prev 0085e6c0 std::vector<NThingMap::CThingMapCell, std::allocator<NT | next 0085e870 std::vector<NThingMap::CMapwhoLevelInfo, std::allocator
+0085e830	0085e6c0	?_M_fill_insert@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEXPAVCThingMapCell@NThingMap@@IABV34@@Z	0	0	0	prev 0085e6c0 std::vector<NThingMap::CThingMapCell, std::allocator<NT | next 0085e870 std::vector<NThingMap::CMapwhoLevelInfo, std::allocator
+0085ed10	0085ebb0	?_M_fill_insert@?$vector@UElement@N0085ebb0@@@N0085ebb0@@QAEXPAUElement@2@IABU32@@Z	0	0	0	prev 0085ecf0 NThingMap::CThingMap::`scalar_deleting_destructor' | next 0085ed20 std::vector<std::vector<NThingMap::CThingMapCell, std::
+008601e0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008601d0 CCreatureAction_GetUpFromSitting::IsMovementUsingPhysic | next 008601f0 CCreatureAction_GetUpFromSitting::`scalar_deleting_dest
+008617c0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00861670 CVillageTaskCarryCrate::IsBetterThan | next 00861800 _global::CIntelligentPointer_Assign_00861800
+008617f0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00861670 CVillageTaskCarryCrate::IsBetterThan | next 00861800 _global::CIntelligentPointer_Assign_00861800
+00861820	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00861800 _global::CIntelligentPointer_Assign_00861800 | next 008618b0 NCreatureMode::GetAnimationFromCreature
+00863100	00863090	?Reset@CCountedPointer_0073cc90@@QAEXPAX@Z	0	0	0	prev 00863090 CCountedPointer_0073cc90::Reset | next 00863110 CModeStandBase::`scalar_deleting_destructor'
+008659f0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 008659e0 CCreatureAction_BeStunned::GetAnimDelayTime | next 00865a00 CCreatureAction_BeDazed::CCreatureAction_BeDazed
+00865aa0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00865a90 CCreatureAction_BeDazed::GetAnimDelayTime | next 00865ac0 _global::IsKnockdownToStun
+0086d470	0086cd70	?_M_fill_insert@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@IABU32@@Z	0	0	0	prev 0086d370 FableVector_0086d370::vector<FableVector_0086d370::pair | next 0086d4a0 std::__uninitialized_copy
+0086d520	0086ceb0	-	0	0	0	prev 0086d4e0 std::__uninitialized_fill_n | next 0086d530 std::__uninitialized_copy<CVectorMap<unsigned long, CRa
+0086e8e0	0086e4b0	?FillInsert@?$Vector_0086e4b0@UElement_0086e4b0@@@@QAEXPAUElement_0086e4b0@@IABU2@@Z	0	0	0	prev 0086e880 std::vector::push_back | next 0086e900 std::__copy_backward_ptrs<CArray<CRandomAppearanceMorph
+0086e8f0	0086e5c0	?_M_fill_insert@?$vector@UElement@N0086e5c0@@@N0086e5c0@@QAEXPAUElement@2@IABU32@@Z	0	0	0	prev 0086e880 std::vector::push_back | next 0086e900 std::__copy_backward_ptrs<CArray<CRandomAppearanceMorph
+0086edd0	0086eca0	-	0	0	0	prev 0086eca0 std::vector<CArray<CRandomAppearanceMorph::CBodyPartMes | next 0086ede0 std::vector<CArray<CRandomAppearanceMorph::CBodyPartMes
+0086ff90	0086fd20	-	0	0	0	prev 0086feb0 std::__partial_sort | next 0086ffc0 CVectorMap<EExpressionType, CExpressionSet::CEntry, CKe
+00873a90	0056e0e0	-	0	0	0	prev 00873a80 NCameraModes::CSimplePointBase::IsUseRightStickLookArou | next 00873ac0 NCameraModes::CFirstPerson::GetModeType
+00874d70	00874cc0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00874d30 std::list<T_0x8_00874d30>::list | next 00874e00 NCameraModes::CPCMouseLook::CPCMouseLook
+0087e740	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 0087e710 CCreatureAction_GeneralInterruptedAttack::Clone | next 0087e760 NEntityEvents::CEventKicked::GetType
+00880940	00a01c10	-	0	0	0	prev 00880920 ICustomProcessInterface::ScalarDeletingDestructor | next 008809f0 NScreenEffect::CScreenEffectPriorityStack::CDisplacemen
+00884c20	00884710	-	0	0	0	prev 00884be0 NScreenEffect::CScreenEffectPriorityStack::`scalar_dele | next 00884c70 std::map<CThing*,NScreenEffect::CScreenEffectPrioritySt
+008892f0	008890f0	?_M_fill_insert@?$vector@UElement@N008890f0@@@N008890f0@@QAEXPAUElement@2@IABU32@@Z	0	0	0	prev 00889230 std::__uninitialized_fill_n<NEnvironmentInternal::CEnvi | next 00889300 std::__uninitialized_copy
+0088a170	00889da0	?_M_fill_insert@?$vector@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@QAEXPAUCEnvironmentThemePriorityStackEntry@2@IABU32@@Z	0	0	0	prev 0088a070 std::vector<NEnvironmentInternal::CBlendedEnvironmentTh | next 0088a180 std::vector<NEnvironmentInternal::CBlendedEnvironmentTh
+0088a400	0088a180	-	0	0	0	prev 0088a390 std::vector::resize | next 0088a410 std::__uninitialized_copy<NEnvironmentInternal::CEnviro
+0088a9b0	0088a860	?_M_fill_insert@?$vector@VCEnvironmentThemeSetDay@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@@std@@QAEXPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@IABV34@@Z	0	0	0	prev 0088a860 std::vector<NEnvironmentInternal::CEnvironmentThemeSetD | next 0088a9c0 std::vector<NEnvironmentInternal::CEnvironmentThemeSetD
+008ab2a0	008ab230	-	0	0	0	prev 008ab230 CCountedPointer<CScriptGameResourceObjectScriptedThingB | next 008ab2b0 CCountedPointer<CScriptGameResourceObjectMovieBase>::Re
+008ad460	008ac890	??$remove_if@V?$CConvFilterToCP@VCIsEventOfType@NEntityEvents@@@NEntityEvents@@@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAEXV?$CConvFilterToCP@VCIsEventOfType@NEntityEvents@@@NEntityEvents@@@Z	0	0	0	prev 008ad050 CMessageEventManager::ForEachMessage<CFilter_Bind2<CMes | next 008ad530 COpenDoor::operator
+008ae030	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008adfe0 CCreatureAction_ForcePushInto::CCreatureAction_ForcePus | next 008ae160 CCreatureAction_InterruptableMidAttack::CCreatureAction
+008ae040	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008adfe0 CCreatureAction_ForcePushInto::CCreatureAction_ForcePus | next 008ae160 CCreatureAction_InterruptableMidAttack::CCreatureAction
+008ae050	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008adfe0 CCreatureAction_ForcePushInto::CCreatureAction_ForcePus | next 008ae160 CCreatureAction_InterruptableMidAttack::CCreatureAction
+008ae1a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008ae160 CCreatureAction_InterruptableMidAttack::CCreatureAction | next 008ae1b0 CCombatAction_RecoverFromStunned::CCombatAction_Recover
+008ae1d0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008ae1b0 CCombatAction_RecoverFromStunned::CCombatAction_Recover | next 008ae1e0 std::_Rb_tree<CCharString, std::pair<CCharString const,
+008ae480	008ae420	?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAEIABVCCharString@@@Z	0	0	0	prev 008ae420 std::std::map_Erase_Range | next 008ae510 CTCAIScratchpad::GetGossip
+008b8650	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008b85d0 CCreatureAction_UnsheatheWeapons::CCreatureAction_Unshe | next 008b8660 CCreatureAction_PlayCombatAnimation::IsToFaceTarget
+008b91d0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008b9190 CCreatureAction_ScreamerDrainOutOf::CCreatureAction_Scr | next 008b91e0 CCreatureAction_ScreamerDie::`scalar_deleting_destructo
+008b9290	00a01c10	-	0	0	0	prev 008b9240 CCreatureAction_ScreamerDie::CCreatureAction_ScreamerDi | next 008b9370 CCreatureAction_ForcePushOutOf::Initialise
+008bd530	00a01b90	-	0	0	0	prev 008bd3f0 CCreatureAction_TeleportOut::FinishAction | next 008bd550 CIntelligentPointer<CThingGameObject>::CIntelligentPoin
+008bd540	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 008bd3f0 CCreatureAction_TeleportOut::FinishAction | next 008bd550 CIntelligentPointer<CThingGameObject>::CIntelligentPoin
+008bd590	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 008bd570 CIntelligentPointer<CThingGameObject>::`scalar deleting | next 008bd5e0 _unattributed::SetItem_CItemOwner_008bd5e0
+008bd870	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008bd7f0 NCreatureMode::CModeChargeForcePush::CModeChargeForcePu | next 008bd880 CCreatureAction_RiseUp::CCreatureAction_RiseUp
+008c37f0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c37c0 NCreatureMode::CModeBriarRoseTeleportIntangible::`scala | next 008c3810 CCreatureAction_JackGetUp::CCreatureAction_JackGetUp
+008c3800	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c37c0 NCreatureMode::CModeBriarRoseTeleportIntangible::`scala | next 008c3810 CCreatureAction_JackGetUp::CCreatureAction_JackGetUp
+008c38a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c3890 CCreatureAction_JackGetUp::IsToEvadeAllHits | next 008c38b0 CCombatAction_WillForcePushInto::CCombatAction_WillForc
+008c3920	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c3910 CCombatAction_WillForcePushInto::IsToFaceTarget | next 008c3930 CCombatAction_WillHealRelease::CCombatAction_WillHealRe
+008c3990	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c3930 CCombatAction_WillHealRelease::CCombatAction_WillHealRe | next 008c39a0 CCreatureAction_BriarRoseShotFarOutof::CCreatureAction_
+008c5b10	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c5a50 CDefClassBase::GetSubDef<CScorpionKingBattleDef> | next 008c5b30 CCreatureAction_WaspQueenDie::CCreatureAction_WaspQueen
+008c5b20	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c5a50 CDefClassBase::GetSubDef<CScorpionKingBattleDef> | next 008c5b30 CCreatureAction_WaspQueenDie::CCreatureAction_WaspQueen
+008c5b80	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c5b70 CCreatureAction_WaspQueenDie::HasFrameUpdate | next 008c5b90 CCreatureAction_ScorpionChargeInto::IsBlockable
+008c7bf0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c7bb0 CCreatureAction_RockTrollShakeAndExplode::CCreatureActi | next 008c7c00 NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::C
+008c94c0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c94b0 CCreatureAction_BanditKingAttack::IsToFaceTarget | next 008c94d0 CCreatureAction_BanditKingStuck::CCreatureAction_Bandit
+008c9660	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008c9620 CCreatureAction_BanditKingUnstuck::CCreatureAction_Band | next 008c9670 CCreatureAction_BanditKingAttack::`scalar_deleting_dest
+008ca8c0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008ca860 CCreatureAction_NymphTeleportOutOfLimbo::CCreatureActio | next 008ca8d0 CCreatureAction_NymphSummonInto::IsToFaceTargetAtStart
+008cc2b0	0073d860	??1CModeStandBase@@QAE@XZ	0	0	0	prev 008cc280 CModeStandNamed_008cc280::~CModeStandNamed_008cc280 | next 008cc310 NCreatureMode::CModeSummonerSummon::`scalar deleting de
+008cc3b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008cc370 CCreatureAction_SheatheWeapons::CCreatureAction_Sheathe | next 008cc3c0 CCreatureAction_SummonerUnsheatheStrike::IsKnockdownStr
+008ceb80	005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	0	0	0	prev 008ceb50 CTCBulletTime::SetPItemRemoved | next 008ceb90 CCreatureAction_CastTimeSpell::PerformAction
+008cf980	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008cf970 CCreatureAction_TentacleIdle::IsMovementUsingPhysics | next 008cf990 CCreatureAction_TentacleStrikeLoop::CCreatureAction_Ten
+008cfa00	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008cf9f0 CCreatureAction_TentacleStrikeLoop::IsMovementUsingPhys | next 008cfa10 CCreatureAction_TentacleStrikeOutOf::CCreatureAction_Te
+008cfa90	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008cfa80 CCreatureAction_TentacleStrikeOutOf::IsOverrideableByAc | next 008cfaa0 CCreatureAction_TentacleStrikeGetHit::IsUsingAnimationM
+008d3f00	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 008d3dd0 CGameScriptThing::MsgGetThingsKilled | next 008d43c0 CEventFilter_HitEventWithWeapon::operator()
+008e4410	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4400 CCombatAction_RecoverFromDazed::IsOverrideableByActionO | next 008e4420 CCreatureAction_TrollVulnerableInto::CCreatureAction_Tr
+008e4480	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4420 CCreatureAction_TrollVulnerableInto::CCreatureAction_Tr | next 008e4490 CCreatureAction_TrollVulnerableOutOf::CCreatureAction_T
+008e44f0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4490 CCreatureAction_TrollVulnerableOutOf::CCreatureAction_T | next 008e4500 CCreatureAction_IceTrollIcicleAssaultLoop::CCreatureAct
+008e4550	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4540 CCreatureAction_IceTrollIcicleAssaultLoop::IsStrikeActi | next 008e4560 CCreatureAction_IceTrollIcicleAssaultOutOf::CCreatureAc
+008e45a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4560 CCreatureAction_IceTrollIcicleAssaultOutOf::CCreatureAc | next 008e45b0 CCreatureAction_ScorpionTailWithdraw::CCreatureAction_S
+008e4630	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e45b0 CCreatureAction_ScorpionTailWithdraw::CCreatureAction_S | next 008e4640 CCreatureAction_ScorpionTailPlunge::CCreatureAction_Sco
+008e46c0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4640 CCreatureAction_ScorpionTailPlunge::CCreatureAction_Sco | next 008e46d0 CCreatureAction_ScorpionSummon::CCreatureAction_Scorpio
+008e4760	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4750 CCreatureAction_ScorpionSummon::IsToEvadeAllHits | next 008e4770 CCreatureAction_ScorpionRecover::CCreatureAction_Scorpi
+008e47f0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4770 CCreatureAction_ScorpionRecover::CCreatureAction_Scorpi | next 008e4800 CCreatureAction_ForcePushOutOf::CCreatureAction_ForcePu
+008e4850	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4800 CCreatureAction_ForcePushOutOf::CCreatureAction_ForcePu | next 008e4860 CCombatAction_Guildmaster_HealFollowersRelease::CCombat
+008e48c0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4860 CCombatAction_Guildmaster_HealFollowersRelease::CCombat | next 008e48d0 CCombatAction_Guildmaster_ShieldFollowersRelease::CComb
+008e4930	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e48d0 CCombatAction_Guildmaster_ShieldFollowersRelease::CComb | next 008e4940 CCombatAction_Guildmaster_SpeedUpFollowersRelease::CCom
+008e49a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4940 CCombatAction_Guildmaster_SpeedUpFollowersRelease::CCom | next 008e49c0 CCreatureAction_SnapDragonOutOf::CCreatureAction_SnapDr
+008e49b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4940 CCombatAction_Guildmaster_SpeedUpFollowersRelease::CCom | next 008e49c0 CCreatureAction_SnapDragonOutOf::CCreatureAction_SnapDr
+008e4a50	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4a40 CCreatureAction_SnapDragonOutOf::IsToFaceMovementDirect | next 008e4a60 CCreatureAction_DragonFireBeamOutOf::CCreatureAction_Dr
+008e4ac0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4a60 CCreatureAction_DragonFireBeamOutOf::CCreatureAction_Dr | next 008e4ad0 CCreatureAction_DragonStrafeOutOf::CCreatureAction_Drag
+008e4b40	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4b30 CCreatureAction_DragonStrafeOutOf::IsUsingAnimationMove | next 008e4b80 CCreatureAction_SummonerDead::CCreatureAction_SummonerD
+008e4b50	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4b30 CCreatureAction_DragonStrafeOutOf::IsUsingAnimationMove | next 008e4b80 CCreatureAction_SummonerDead::CCreatureAction_SummonerD
+008e4b60	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4b30 CCreatureAction_DragonStrafeOutOf::IsUsingAnimationMove | next 008e4b80 CCreatureAction_SummonerDead::CCreatureAction_SummonerD
+008e4b70	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4b30 CCreatureAction_DragonStrafeOutOf::IsUsingAnimationMove | next 008e4b80 CCreatureAction_SummonerDead::CCreatureAction_SummonerD
+008e4bd0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e4bc0 CCreatureAction_SummonerDead::IsToEvadeAllHits | next 008e4be0 CCombatAction_RecoverFromDazed::`scalar_deleting_destru
+008e63f0	00859a20	-	0	0	0	prev 008e63b0 CCreatureAction_CastStrengthMultiStrikeProper::FinishAc | next 008e6400 CCreatureAction_CastStrengthBerserk::Initialise
+008e6d80	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e6c90 CCreatureAction_CastStrengthMultiStrikeProper::CCreatur | next 008e6d90 CTCBerserk::AddDependentThing
+008e8c40	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 008e8c20 CCreatureAction_BriarRoseConcentrateInto::~CCreatureAct | next 008e8c50 CCreatureAction_BriarRoseInvulnerableTeleport::CCreatur
+008f6e20	008f6c90	?_M_fill_insert@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEXPAVCHeightMapCell@@IABV3@@Z	0	0	0	prev 008f6de0 CHeightMap::`scalar_deleting_destructor' | next 008f6e30 std::vector<CHeightMapCell, std::allocator<CHeightMapCe
+008fa060	008f9f50	-	0	0	0	prev 008fa040 _global::ListSentinel_Ctor_szc_008fa040 | next 008fa120 LHNetworkLib::LSocket::ClearData
+008fbf00	008fbdd0	??$remove_if@V?$unary_negate@VCGetThingsWithCollisionMesh@NCameraModes@@@std@@@?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXV?$unary_negate@VCGetThingsWithCollisionMesh@NCameraModes@@@1@@Z	0	0	0	prev 008fbea0 std::list<T_008fbea0>::~list | next 008fbf10 std::list<C3DVector>::_M_insert_dispatch
+00906040	00905fd0	?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z	0	0	0	prev 00905fd0 CCountedPointer<CCombatActionBase>::Reset | next 00906050 CCombatSequence_GenericRangedAttack::OnCreate
+00907000	008b0650	?OnCreate@CCombatSequenceBase@@UAEXXZ	0	0	0	prev 00906fe0 CCombatSequence_KingScorpionTailPlunge::OnCreate | next 00907010 CCombatSequence_ScorpionLungeAttack::OnCreate
+00907ff0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00907fb0 CCreatureAction_TrollWhackGroundBase::CCreatureAction_T | next 00908000 CCreatureAction_TrollAngryGroundPound::CCreatureAction_
+0090b940	0090b750	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 0090b920 _global::StdList_Ctor_0090b920 | next 0090b950 _global::StdList_Ctor_0090b950
+0090b970	0090b7d0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 0090b950 _global::StdList_Ctor_0090b950 | next 0090ba20 CDualArrayRecord::~CDualArrayRecord
+0090ecc0	00a01b90	-	0	0	0	prev 0090ebe0 CMessageEventManager::FindMostRecentMessage<CFilter_Bin | next 0090ed40 CIntelligentPointer<const CMessageEvent>::CIntelligentP
+0090ecf0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0090ebe0 CMessageEventManager::FindMostRecentMessage<CFilter_Bin | next 0090ed40 CIntelligentPointer<const CMessageEvent>::CIntelligentP
+0090ed80	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0090ed40 CIntelligentPointer<const CMessageEvent>::CIntelligentP | next 0090edc0 CMessageEventManager::FindMostRecentMessage<CFilter_Bin
+00911070	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00911020 CCreatureAction_DeclarePlayerACriminal::CCreatureAction | next 009110f0 CCreatureAction_OrderSecuritySweep::CCreatureAction_Ord
+00911080	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00911020 CCreatureAction_DeclarePlayerACriminal::CCreatureAction | next 009110f0 CCreatureAction_OrderSecuritySweep::CCreatureAction_Ord
+00915870	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00915860 CCreatureAction_PutGoodsDown::GetAnimExtraFlags | next 00915880 CAIStateGroup_MoveGoodsBase::OnActivate
+00918fd0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00918fb0 _global::CIntelligentPointer_Assign_00918fb0 | next 00919000 CAIStateGroup_GazeAtHome::GetOwner
+0091b9b0	0091b910	??1?$_List_base@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@QAE@XZ	0	0	0	prev 0091b990 _global::StdList_Ctor_0091b990 | next 0091ba40 CThingSearchTools::GetAllTCsInRoughArea<CTCPerceiveThin
+0091cc20	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0091c9c0 CThingSearchTools::GetAllThingsInRoughArea<CThing const | next 0091cc90 CAIStateGroup_MinionReactToNoise::Initialise
+0091cc30	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0091c9c0 CThingSearchTools::GetAllThingsInRoughArea<CThing const | next 0091cc90 CAIStateGroup_MinionReactToNoise::Initialise
+0091cc40	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0091c9c0 CThingSearchTools::GetAllThingsInRoughArea<CThing const | next 0091cc90 CAIStateGroup_MinionReactToNoise::Initialise
+0091cc50	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0091c9c0 CThingSearchTools::GetAllThingsInRoughArea<CThing const | next 0091cc90 CAIStateGroup_MinionReactToNoise::Initialise
+0091cc60	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0091c9c0 CThingSearchTools::GetAllThingsInRoughArea<CThing const | next 0091cc90 CAIStateGroup_MinionReactToNoise::Initialise
+0091cc70	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0091c9c0 CThingSearchTools::GetAllThingsInRoughArea<CThing const | next 0091cc90 CAIStateGroup_MinionReactToNoise::Initialise
+00921090	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00920ff0 std::vector::reserve | next 009210a0 CAIStateGroup_BeetleToggleHover::IsRunnable
+00921230	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009211d0 CAIStateGroup_BeetleToggleHover::Update | next 00921270 CAIStateGroup_MinionFollowThing::Initialise
+00921240	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009211d0 CAIStateGroup_BeetleToggleHover::Update | next 00921270 CAIStateGroup_MinionFollowThing::Initialise
+00922ed0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00922eb0 _global::Dtor_CCreatureActionBaseBase_00922eb0 | next 00922ee0 CCreatureAction_RemoveFoodFromTable::CCreatureAction_Re
+00922f90	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00922f50 CCreatureAction_AddFoodToTable::CCreatureAction_AddFood | next 00922fa0 CAIStateGroup_ServeFood::InitStateGroup
+009252b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009252a0 CCreatureAction_TentacleRise::IsMovementUsingPhysics | next 009252c0 CCreatureAction_TentacleStrikeInto::CCreatureAction_Ten
+00925320	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00925310 CCreatureAction_TentacleStrikeInto::IsMovementUsingPhys | next 00925330 CCreatureAction_KrakenRiseUp::CCreatureAction_KrakenRis
+009253b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009253a0 ?A0x29922355::CCreatureAction_KrakenRiseUp::vfunc_74 | next 009253c0 CCreatureAction_KrakenReturnToWater::CCreatureAction_Kr
+00925430	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00925420 ?A0x29922355::CCreatureAction_KrakenReturnToWater::vfun | next 00925440 CCreatureAction_KrakenLowPoseInto::CCreatureAction_Krak
+009254b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009254a0 ?A0x29922355::CCreatureAction_KrakenLowPoseInto::vfunc_ | next 009254c0 CCreatureAction_KrakenLowChargeLoop::CCreatureAction_Kr
+00925550	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00925540 ?A0x29922355::CCreatureAction_KrakenLowChargeLoop::vfun | next 00925560 CCreatureAction_KrakenLowAttackInto::CCreatureAction_Kr
+009255d0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009255c0 ?A0x29922355::CCreatureAction_KrakenLowAttackInto::vfun | next 009255e0 CCreatureAction_KrakenLowAttackLoop::CCreatureAction_Kr
+00925670	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00925660 ?A0x29922355::CCreatureAction_KrakenLowAttackLoop::vfun | next 00925680 CCreatureAction_KrakenLowAttackOutOf::CCreatureAction_K
+009256f0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009256e0 ?A0x29922355::CCreatureAction_KrakenLowAttackOutOf::vfu | next 00925700 CCreatureAction_KrakenHighAttackInto::CCreatureAction_K
+00925770	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00925760 ?A0x29922355::CCreatureAction_KrakenHighAttackInto::vfu | next 00925780 CCreatureAction_KrakenHighAttackLoop::CCreatureAction_K
+00925810	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00925800 ?A0x29922355::CCreatureAction_KrakenHighAttackLoop::vfu | next 00925820 CCreatureAction_KrakenHighAttackOutOf::CCreatureAction_
+00925890	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00925880 ?A0x29922355::CCreatureAction_KrakenHighAttackOutOf::vf | next 009258a0 CCreatureAction_KrakenRoarInto::CCreatureAction_KrakenR
+00925910	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00925900 ?A0x29922355::CCreatureAction_KrakenRoarInto::vfunc_57 | next 00925920 CCreatureAction_KrakenRoarLoop::CCreatureAction_KrakenR
+009259a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00925990 ?A0x29922355::CCreatureAction_KrakenRoarLoop::vfunc_57 | next 009259b0 CCreatureAction_KrakenRoarOutOf::CCreatureAction_Kraken
+00925a20	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00925a10 ?A0x29922355::CCreatureAction_KrakenRoarOutOf::vfunc_57 | next 00925a30 CCreatureAction_TentacleRise::`scalar deleting destruct
+00927440	009267f0	??$swap@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@YIXAAV?$CIntelligentPointer@$$CBVCThing@@@@0@Z	0	0	0	prev 00926ed0 CAIStateGroup_OpenAndCloseShop::Update | next 00927450 std::__pop_heap
+00927dc0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00927da0 CAIStateGroup_ShopkeeperWatchPlayer::`scalar_deleting_d | next 00927dd0 _global::Dtor_CCreatureActionBaseBase_00927dd0
+00933b90	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00933b30 CAIStateGroup_MinionCuriosity::Update | next 00933bb0 CAIStateGroup_MinionMotherProtectFamily::Update
+009361b0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00936180 _global::IS_THING_DEAD<CIntelligentPointer<CThingBuildi | next 009361c0 CAIStateGroup_MinionWatchFires::Cleanup
+00936690	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 009365e0 CAIStateGroup_MinionWatchFires::InitStateGroup | next 00936750 CIntelligentPointer<CThingDeadCreature>::CIntelligentPo
+009366a0	00a01b90	-	0	0	0	prev 009365e0 CAIStateGroup_MinionWatchFires::InitStateGroup | next 00936750 CIntelligentPointer<CThingDeadCreature>::CIntelligentPo
+00936710	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 009365e0 CAIStateGroup_MinionWatchFires::InitStateGroup | next 00936750 CIntelligentPointer<CThingDeadCreature>::CIntelligentPo
+00936790	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00936770 _global::CIntelligentPointer_Assign_00936770 | next 00936830 _global::IsThingAlive_00936830
+009367a0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00936770 _global::CIntelligentPointer_Assign_00936770 | next 00936830 _global::IsThingAlive_00936830
+00936a20	00936910	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00936a00 _global::StdList_Ctor_00936a00 | next 00936a60 CAIStateGroup_MinionReactToCorpse::IsRunnable
+0093c990	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 0093c830 CAIStateGroup_StealthSeekEnemy::Update | next 0093c9a0 CThingCompare_Nearest::operator()<CThingTrackNode>
+0093e7c0	00a01b90	-	0	0	0	prev 0093e760 CBrainOutput::SetAsLookAtThing | next 0093e7e0 CIntelligentPointer<CVillageTaskTorch>::CIntelligentPoi
+0093e7d0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0093e760 CBrainOutput::SetAsLookAtThing | next 0093e7e0 CIntelligentPointer<CVillageTaskTorch>::CIntelligentPoi
+0093e850	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	1	prev 0093e830 _global::CIntelligentPointer_Assign_0093e830 | next 0093e870 CIntelligentPointer<CVillageTaskBase>::CIntelligentPoin
+0093ecd0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0093ec60 CAIStateGroup_VillageTaskTorch::Initialise | next 0093ed30 CIntelligentPointer<CVillageTaskPatrol>::CIntelligentPo
+0093ece0	00a01b90	-	0	0	0	prev 0093ec60 CAIStateGroup_VillageTaskTorch::Initialise | next 0093ed30 CIntelligentPointer<CVillageTaskPatrol>::CIntelligentPo
+0093ed50	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0093ed30 CIntelligentPointer<CVillageTaskPatrol>::CIntelligentPo | next 0093ed60 _global::CIntelligentPointer_Assign_0093ed60
+0093ed80	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0093ed60 _global::CIntelligentPointer_Assign_0093ed60 | next 0093edb0 CIntelligentPointer<CVillageTaskBase>::CIntelligentPoin
+0093ed90	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0093ed60 _global::CIntelligentPointer_Assign_0093ed60 | next 0093edb0 CIntelligentPointer<CVillageTaskBase>::CIntelligentPoin
+0093fa10	00a01b90	-	0	0	0	prev 0093f930 CThingSearchTools::GetPBestThing<CThingFilter_In2DRange | next 0093fa30 CIntelligentPointer<CVillageTaskSecuritySweep>::CIntell
+0093fa20	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0093f930 CThingSearchTools::GetPBestThing<CThingFilter_In2DRange | next 0093fa30 CIntelligentPointer<CVillageTaskSecuritySweep>::CIntell
+0093fa70	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 0093fa50 _global::CIntelligentPointer_Assign_0093fa50 | next 0093fa90 CIntelligentPointer<CVillageTaskBase>::CIntelligentPoin
+00940500	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00940310 CAIStateGroup_VillageTaskPickCrops::?Update@CAIStateGro | next 00940530 CIntelligentPointer<CVillageTaskPickCrops>::CIntelligen
+00940510	00a01b90	-	0	0	0	prev 00940310 CAIStateGroup_VillageTaskPickCrops::?Update@CAIStateGro | next 00940530 CIntelligentPointer<CVillageTaskPickCrops>::CIntelligen
+00940520	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00940310 CAIStateGroup_VillageTaskPickCrops::?Update@CAIStateGro | next 00940530 CIntelligentPointer<CVillageTaskPickCrops>::CIntelligen
+00940570	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00940550 _global::CIntelligentPointer_Assign_00940550 | next 009405a0 CIntelligentPointer<CVillageTaskBase>::CIntelligentPoin
+00940580	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00940550 _global::CIntelligentPointer_Assign_00940550 | next 009405a0 CIntelligentPointer<CVillageTaskBase>::CIntelligentPoin
+00940730	00a01b90	-	0	0	0	prev 009406e0 CCreatureAction_PickCrop::CCreatureAction_PickCrop | next 00940750 CIntelligentPointer<CVillageTaskHorn>::CIntelligentPoin
+00940740	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 009406e0 CCreatureAction_PickCrop::CCreatureAction_PickCrop | next 00940750 CIntelligentPointer<CVillageTaskHorn>::CIntelligentPoin
+009407c0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 009407a0 _global::CIntelligentPointer_Assign_009407a0 | next 009407e0 CIntelligentPointer<CVillageTaskBase>::CIntelligentPoin
+009414f0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00941450 CThingSearchTools::GetPBestThing<CIsHopscotchBoard, CTh | next 00941520 CAIStateGroup_KidPlayHopscotch::InitStateGroup
+009437f0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 009432c0 CAIStateGroup_WorkAtSchool::Update | next 00943830 CThingSearchTools::GetAllThings
+009439f0	00a01b90	-	0	0	0	prev 009439d0 CAIFilter_ShouldStillBeWorkingInWarehouse::~CAIFilter_S | next 00943a10 CIntelligentPointer<CVillageTaskCarryCrate>::CIntellige
+00943a00	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 009439d0 CAIFilter_ShouldStillBeWorkingInWarehouse::~CAIFilter_S | next 00943a10 CIntelligentPointer<CVillageTaskCarryCrate>::CIntellige
+00943a80	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00943a60 _global::CIntelligentPointer_Assign_00943a60 | next 00943aa0 CIntelligentPointer<CVillageTaskBase>::CIntelligentPoin
+00944cc0	00a01b90	-	0	0	0	prev 00944940 CAIStateGroup_WorkSawingWood::?Update@CAIStateGroup_Wor | next 00944cd0 CAIStateGroup_WorkHammerAnvil::InitStateGroup
+00945480	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00945410 CCreatureAction_GetItemOutOfPocket::CCreatureAction_Get | next 009454b0 CAIStateGroup_SitForMeal::InitStateGroup
+00945d00	00a01b90	-	0	0	0	prev 00945cb0 CAIStateGroup_SitForMeal::InitCreaturePosition | next 00945d20 CCreatureAction_GetItemOutOfPocket::`scalar_deleting_de
+00945d10	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00945cb0 CAIStateGroup_SitForMeal::InitCreaturePosition | next 00945d20 CCreatureAction_GetItemOutOfPocket::`scalar_deleting_de
+00947c20	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00947be0 CCreatureAction_PutDownTankard::CCreatureAction_PutDown | next 00947c30 CTCTavernTankard::ReplaceTankard
+0094e650	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0094e5f0 CCreatureAction_TrollGroundPound::CCreatureAction_Troll | next 0094e660 CCreatureAction_TrollGroundPound::`scalar_deleting_dest
+0094f980	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0094f890 CTCEntityEvents::GetEvent | next 0094f9d0 CAIStateGroup_JackDragon::IsRunnable
+0094f990	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0094f890 CTCEntityEvents::GetEvent | next 0094f9d0 CAIStateGroup_JackDragon::IsRunnable
+0094f9a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0094f890 CTCEntityEvents::GetEvent | next 0094f9d0 CAIStateGroup_JackDragon::IsRunnable
+00953250	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00953240 CCreatureAction_SnapDragon::IsToFaceMovementDirection | next 00953260 CCreatureAction_SnapDragonFast::CCreatureAction_SnapDra
+009532f0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009532e0 CCreatureAction_SnapDragonFast::IsToFaceMovementDirecti | next 00953300 CCreatureAction_DragonRoar::CCreatureAction_DragonRoar
+00953360	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00953300 CCreatureAction_DragonRoar::CCreatureAction_DragonRoar | next 00953370 CCreatureAction_DragonLand::CCreatureAction_DragonLand
+009535a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00953590 CCreatureAction_DragonHoverOutOf::IsMovementUsingPhysic | next 009535b0 CCreatureAction_DragonFireBeamInto::CCreatureAction_Dra
+00953620	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009535b0 CCreatureAction_DragonFireBeamInto::CCreatureAction_Dra | next 00953630 CCreatureAction_DragonFireBlastBase::CCreatureAction_Dr
+00953770	009536d0	-	0	0	0	prev 00953750 CCreatureAction_DragonFireBlastForward::CCreatureAction | next 00953780 CCreatureAction_DragonFireBlastLeft::CCreatureAction_Dr
+009537a0	009536d0	-	0	0	0	prev 00953780 CCreatureAction_DragonFireBlastLeft::CCreatureAction_Dr | next 009537b0 CCreatureAction_DragonBurninateInto::CCreatureAction_Dr
+009566a0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00956650 CTCEntityEvents::HasEvent | next 009566c0 CCreatureAction_ThrowShotObject::CCreatureAction_ThrowS
+009566b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00956650 CTCEntityEvents::HasEvent | next 009566c0 CCreatureAction_ThrowShotObject::CCreatureAction_ThrowS
+00956740	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00956730 CCreatureAction_ThrowShotObject::GetIsToFaceTargetCone | next 00956760 CCombatAction_WillShieldInto::CCombatAction_WillShieldI
+00956750	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00956730 CCreatureAction_ThrowShotObject::GetIsToFaceTargetCone | next 00956760 CCombatAction_WillShieldInto::CCombatAction_WillShieldI
+009567e0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009567d0 CCombatAction_WillShieldInto::IsToFaceTarget | next 009567f0 CCombatAction_WillEnflameInto::CCombatAction_WillEnflam
+00956860	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00956850 CCombatAction_WillEnflameInto::IsToFaceTarget | next 00956870 CCombatAction_WillHealInto::CCombatAction_WillHealInto
+009568d0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00956870 CCombatAction_WillHealInto::CCombatAction_WillHealInto | next 009568e0 CCreatureAction_ThrowShotObject::`scalar_deleting_destr
+00957200	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009571f0 CCreatureAction_BriarRoseShotFarInto::IsToFaceTarget | next 00957210 CCreatureAction_BriarRoseIntoInvulnerable::CCreatureAct
+0095cab0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0095caa0 CCreatureAction_WaspQueenPrimaryAttack::IsMovementUsing | next 0095cac0 CCreatureAction_WaspQueenLashOutAttack::CCreatureAction
+0095cb70	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0095cb60 CCreatureAction_WaspQueenLashOutAttack::IsMovementUsing | next 0095cb80 CCreatureAction_QueenHornetShootBabies::CCreatureAction
+0095cc20	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0095cc10 CCreatureAction_QueenHornetShootBabies::IsToEvadeAllHit | next 0095cc40 CCreatureAction_WaspQueenPrimaryAttack::`scalar_deletin
+0095cc30	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0095cc10 CCreatureAction_QueenHornetShootBabies::IsToEvadeAllHit | next 0095cc40 CCreatureAction_WaspQueenPrimaryAttack::`scalar_deletin
+0095fd90	00a01c10	-	0	0	0	prev 0095fb40 CIsOpinionSourceWithReaction::operator() | next 0095fda0 CThingCompare_Nearest::operator()<CThing const>
+009612b0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00961080 CThingSearchTools::GetPBestThingInRoughArea<CThingFilte | next 009612c0 _global::Dtor_CCreatureActionBaseBase_009612c0
+00961a40	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00961a30 CCreatureAction_BanditKingLunge::IsToCauseRecoil | next 00961a50 CCreatureAction_BanditKingLunge::`scalar deleting destr
+00962980	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00962970 CCreatureAction_IceTrollIcicleAttack::IsToFaceTarget | next 00962990 CCreatureAction_IceTrollIcicleAssaultInto::CCreatureAct
+009629e0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009629d0 CCreatureAction_IceTrollIcicleAssaultInto::IsStrikeActi | next 009629f0 CCreatureAction_IceTrollIcicleAttack::`scalar deleting 
+009668f0	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00966890 _global::Dtor_CCreatureActionBaseBase_00966890 | next 00966930 CAIStateGroup_TavernServer::InitStateGroup
+00966900	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00966890 _global::Dtor_CCreatureActionBaseBase_00966890 | next 00966930 CAIStateGroup_TavernServer::InitStateGroup
+00966910	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 00966890 _global::Dtor_CCreatureActionBaseBase_00966890 | next 00966930 CAIStateGroup_TavernServer::InitStateGroup
+0096bf00	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0096bcb0 CThingSearchTools::GetAllThingsInRoughArea<CThing, std: | next 0096bf10 CCreatureAction_WhisperSommersaultForward::CCreatureAct
+0096bf80	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0096bf70 CCreatureAction_WhisperSommersaultForward::IsToEvadeAll | next 0096bf90 CCreatureAction_WhisperSommersaultBackward::CCreatureAc
+0096c000	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0096bff0 CCreatureAction_WhisperSommersaultBackward::IsToEvadeAl | next 0096c010 CCreatureAction_WhisperJumpIntoSky::CCreatureAction_Whi
+0096c090	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0096c080 CCreatureAction_WhisperJumpIntoSky::IsToEvadeAllHits | next 0096c0a0 CCreatureAction_WhisperSommersaultForward::`scalar_dele
+0096c750	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0096c740 CCreatureAction_ThunderLightningStorm::IsToEvadeAllHits | next 0096c760 CCreatureAction_ThunderLightningStorm::`scalar_deleting
+0096c860	00693ef0	??1CCreatureActionBase@@UAE@XZ	0	0	0	prev 0096c820 CCreatureAction_StopEatingAtTable::CCreatureAction_Stop | next 0096c870 CAIStateGroup_EatAtTable::InitStateGroup
+0096dda0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0096dd10 NCreatureMode::CModeScreamerAggressive::CModeScreamerAg | next 0096ddb0 CAIStateGroup_ScreamerPursueTarget::OnReplace
+0096e680	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0096e610 CAIStateGroup_SummonerSummon::Update | next 0096e700 CAIStateGroup_MeleeCombatNearby::IsEnemyCreatureInComba
+00970230	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00970190 CTCEntityEvents::GetEvent | next 00970240 CCreatureAction_SummonerLightningIdle::CCreatureAction_
+009702c0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00970280 CCreatureAction_SummonerLightningIdle::Initialise | next 009702d0 CCreatureAction_SummonerCharge::CCreatureAction_Summone
+00970360	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00970320 CCreatureAction_SummonerCharge::Initialise | next 00970370 CCreatureAction_SummonerChargeSuccess::CCreatureAction_
+00970460	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00970420 CCombatAction_GenericResponseToDrain::CCombatAction_Gen | next 00970470 ?A0xe09fd86b::CCreatureAction_SummonerLightningIdle::`s
+00971790	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00971530 CThingSearchTools::GetAllThingsInRoughArea<CThing, std: | next 009717a0 CCreatureAction_DuckAndCover::CCreatureAction_DuckAndCo
+00971810	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009717a0 CCreatureAction_DuckAndCover::CCreatureAction_DuckAndCo | next 00971820 CCreatureAction_DuckAndCover::`scalar_deleting_destruct
+00976f20	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00976f10 CCreatureAction_JackFlash::IsToFaceTarget | next 00976f30 CCreatureAction_JackShotFloat::CCreatureAction_JackShot
+00976fb0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00976fa0 CCreatureAction_JackShotFloat::IsToFaceTarget | next 00976fc0 CCreatureAction_JackShotNear::CCreatureAction_JackShotN
+00977050	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00977040 CCreatureAction_JackShotNear::IsToFaceTarget | next 00977060 CCreatureAction_JackShotFar::CCreatureAction_JackShotFa
+009770f0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009770e0 CCreatureAction_JackShotFar::IsToFaceTarget | next 00977100 CCreatureAction_JackScream::CCreatureAction_JackScream
+00977280	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00977270 CCreatureAction_JackDeathInto::IsToEvadeAllHits | next 00977290 CCreatureAction_JackFloatUp::CCreatureAction_JackFloatU
+00977310	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00977300 CCreatureAction_JackFloatUp::HasFrameUpdate | next 00977320 CCreatureAction_JackFall::CCreatureAction_JackFall
+009773b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009773a0 CCreatureAction_JackFall::IsToEvadeAllHits | next 009773c0 CCreatureAction_JackFlash::`scalar_deleting_destructor'
+00978500	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 009784a0 CCombatAction_Guildmaster_HealFollowersInto::CCombatAct | next 00978510 CCombatAction_Guildmaster_ShieldFollowersInto::CCombatA
+00978570	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00978510 CCombatAction_Guildmaster_ShieldFollowersInto::CCombatA | next 00978580 CCombatAction_Guildmaster_SpeedUpFollowersInto::CCombat
+009785e0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 00978580 CCombatAction_Guildmaster_SpeedUpFollowersInto::CCombat | next 009785f0 CCombatAction_Guildmaster_HealFollowersInto::`scalar_de
+0097b470	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0097b3f0 CCreatureAction_JumpOutFromCover::CCreatureAction_JumpO | next 0097b4c0 CCreatureAction_JumpOutFromCover::`scalar_deleting_dest
+0097c820	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0097c810 CCreatureAction_ScorpionUnblockableLeftTurnAttack::IsSt | next 0097c830 CCreatureAction_ScorpionUnblockableRightTurnAttack::CCr
+0097c8f0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0097c8e0 CCreatureAction_ScorpionUnblockableRightTurnAttack::IsS | next 0097c900 CCreatureAction_ScorpionChargeInto::~CCreatureAction_Sc
+0097c9b0	0062e900	??1CCombatActionBase@@UAE@XZ	0	0	0	prev 0097c9a0 CCreatureAction_ScorpionPrepareTailPlunge::IsToEvadeAll | next 0097c9c0 CCreatureAction_ScorpionUnblockableLeftTurnAttack::`sca
+00982050	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00981fd0 _global::operator!=<CThingAICreature> | next 00982060 CDefPointer<const CVillagerInteractionsDef>::~CDefPoint
+00987da0	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 00987d70 CShaderConstantRange::operator!= | next 00987e20 CPixelShader::~CPixelShader
+0098d310	0098d000	?_M_fill_insert@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEXPAPBVCVertexShaderConstantLayout@@IABQBV3@@Z	0	0	0	prev 0098d240 std::vector<C4DVector, std::allocator<C4DVector>>::_M_i | next 0098d320 _global::RbTree_Clear_0098d320
+0098d8d0	0098d360	?_M_fill_insert@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXPAVC4DVector@@IABV3@@Z	0	0	0	prev 0098d870 _global::Resize_CRetailVector_0098d870 | next 0098d910 CRetailTree_erase0098d120::~CRetailTree_erase0098d120
+009912d0	00990cd0	?erase@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAEIABVCPendingObjectSortKey@CThreadedFileManager@@@Z	0	0	0	prev 00991280 CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40 | next 00991330 CThreadedFileManager::`scalar_deleting_destructor'
+009912e0	00990d60	-	0	0	0	prev 00991280 CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40 | next 00991330 CThreadedFileManager::`scalar_deleting_destructor'
+009a0620	009a01c0	?ExtendData@?$CBasicString@D@@IAEXK@Z	0	0	0	prev 009a05e0 CBasicString<char>::CBasicString | next 009a0630 SBuffer_009a0630::`scalar deleting destructor'
+009a0840	009a01c0	?ExtendData@?$CBasicString@D@@IAEXK@Z	0	0	0	prev 009a07f0 CBasicString_009a07f0::CBasicString_009a07f0 | next 009a0880 CCharString::SetAsSubString
+009a74c0	009a7180	-	0	0	0	prev 009a7440 CSystemManager::CSystemManager | next 009a7510 CCountedPointer<CProfileManager>::Reset
+009a74d0	009a71f0	-	0	0	0	prev 009a7440 CSystemManager::CSystemManager | next 009a7510 CCountedPointer<CProfileManager>::Reset
+009a74e0	009a7260	-	0	0	0	prev 009a7440 CSystemManager::CSystemManager | next 009a7510 CCountedPointer<CProfileManager>::Reset
+009a74f0	009a72d0	?Reset@?$CCountedPointer@VCASoundManager@@@@QAEXPAVCASoundManager@@@Z	0	0	0	prev 009a7440 CSystemManager::CSystemManager | next 009a7510 CCountedPointer<CProfileManager>::Reset
+009a7500	009a7340	-	0	0	0	prev 009a7440 CSystemManager::CSystemManager | next 009a7510 CCountedPointer<CProfileManager>::Reset
+009a7590	009a4490	?Reset@CCountedPointer_009a42b0@@QAEXPAX@Z	0	0	0	prev 009a7510 CCountedPointer<CProfileManager>::Reset | next 009a75a0 CSystemManager::`scalar deleting destructor'
+009a7c50	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 009a7b70 CBankFileManager::~CBankFileManager | next 009a7ca0 CBankFileManager::GetDevBankFilePath
+009a8fd0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 009a8e60 _unattributed::~CAggregate_009a8e60 | next 009a8fe0 std::pair<const CCharString,CBankFileManager::CBankInfo
+009aa430	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 009aa3e0 std::_Rb_tree_iterator<CWideString,std::_Nonconst_trait | next 009aa440 std::pair<const CCharString,CBankFileManager::CBankInfo
+009b6410	009b4ff0	-	0	0	0	prev 009b6300 std::vector::_M_insert_overflow | next 009b6460 std::vector::_M_fill_insert
+009b71a0	009b6460	?_M_fill_insert@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@2@IABU32@@Z	0	0	0	prev 009b70d0 _global::Resize_CRetailVector_009b70d0 | next 009b71b0 std::vector<std::pair<CCharString, unsigned long>, std:
+009b80b0	009b7650	??$swap@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YIXAAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0@Z	0	0	0	prev 009b8070 std::__destroy_range<CDefClassInfo> | next 009b80c0 std::__unguarded_insertion_sort_aux
+009bdc20	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 009bdc10 CThreadedFileCallback::OnFileReadCompletion | next 009bdc30 CThreadedFileCallback::`scalar_deleting_destructor'
+009be260	009e37f0	-	0	0	0	prev 009be210 CVertexShader::CountReferences | next 009be2d0 CDisplayManager::CalculateD3DPresentationInterval
+009c2590	009c2220	-	0	0	0	prev 009c2540 _global::ListSentinel_Ctor_szc_009c2540 | next 009c25f0 std::_Rb_tree<CDisplayModeDesc, CDisplayModeDesc, std::
+009c6a60	009c6020	??1CBufferChunk@@QAE@XZ	0	0	0	prev 009c6a10 std::list<CFileInstaller::CActiveRead *, std::allocator | next 009c6a70 CCountedPointer<const CFileInstaller::CFileInfo>::CCoun
+009c6b50	009c6730	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 009c6af0 std::list::push_back | next 009c6b60 _global::ListSentinel_Ctor_szc_009c6b60
+009c6bb0	009c67d0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 009c6b60 _global::ListSentinel_Ctor_szc_009c6b60 | next 009c6bf0 std::list<CCountedPointer<CFileInstaller::CFileInfo con
+009c7050	009c6de0	-	0	0	0	prev 009c7020 std::list<T_009c7020>::~list | next 009c7060 CCompressorZlib_Retail::CCompressorZlib_Retail
+009c7780	009c75a0	-	0	0	0	prev 009c7760 std::list<T_009c7760>::~list | next 009c7850 std::vector<CFileInstaller::CBufferChunk>::resize
+009c9c90	009d5620	-	0	0	0	prev 009c9c60 std::fill<NGameText::CDataBankEntry**,NGameText::CDataB | next 009c9cc0 _global::UninitFillN_SPairLongCSecond_0099ec30_009c9cc0
+009cac80	009caa30	-	0	0	0	prev 009cac00 _global::Destroy_009cac00 | next 009cacd0 std::vector<NGameText::CTextTag, std::allocator<NGameTe
+009cb1e0	009caf60	-	0	0	0	prev 009caf60 std::vector<NGameText::CTextTag, std::allocator<NGameTe | next 009cb1f0 std::vector<NGameText::CDataBankTextEntry, std::allocat
+009d2650	009d2110	-	0	0	0	prev 009d2450 _global::UninitFillN_009d2450 | next 009d2660 CSmallVector<CCharString,8>::resize
+009d39f0	009d3300	?_M_fill_insert@?$vector@PAVCBankFileEntryUpdateData@@V?$allocator@PAVCBankFileEntryUpdateData@@@std@@@std@@QAEXPAPAVCBankFileEntryUpdateData@@IABQAV3@@Z	0	0	0	prev 009d38d0 CRetailTree_erase00579435::~CRetailTree_erase00579435 | next 009d3a20 std::std::vector_insert_range_12byte
+009d3e70	009d3a20	?_M_fill_insert@?$vector@UElement@N009d3a20@@@N009d3a20@@QAEXPAUElement@2@IABU32@@Z	0	0	0	prev 009d3df0 std::vector<CBankFileEntryUpdateData*,std::allocator<CB | next 009d3e80 std::_Rb_tree<CCharString,std::pair<const CCharString,C
+009d80b0	009d7f40	-	0	0	0	prev 009d80a0 _unattributed::Override_009d8180 | next 009d80c0 std::list<T_0x8_009d80c0>::list
+009e16d0	0098d710	-	0	0	0	prev 009e16b0 CVertexShaderConstantLayoutEmpty::PeekName | next 009e16e0 CRenderManager2D::`scalar deleting destructor'
+009e2820	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 009e27e0 CVertexBufferBase::CVertexBufferBase | next 009e2830 CVertexBufferWin32::CVertexBufferWin32
+009e3240	009e3090	?Reset@?$CCountedPointer@VCFontDataBank@@@@QAEXPAVCFontDataBank@@@Z	0	0	0	prev 009e3100 CCountedPointer<CStreamingFontDataBank>::Reset | next 009e3330 std::vector::_M_insert_overflow
+009e3250	009e3100	?Reset@?$CCountedPointer@VCStreamingFontDataBank@@@@QAEXPAVCStreamingFontDataBank@@@Z	0	0	0	prev 009e3100 CCountedPointer<CStreamingFontDataBank>::Reset | next 009e3330 std::vector::_M_insert_overflow
+009e3550	009e3430	-	0	0	0	prev 009e3430 std::vector<CVertexBufferWin32 *, std::allocator<CVerte | next 009e3560 CFontManager::`scalar deleting destructor'
+009e5e10	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 009e5c90 CSymbolMap::LoadFromFile | next 009e5f60 std::_Construct
+009e66e0	009e6480	??$swap@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@YIXAAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0@Z	0	0	0	prev 009e6600 _global::Copy_PairCharStringSymbolInfo_009e6600 | next 009e66f0 std::__unguarded_linear_insert
+009f0100	cd6c00ff	-	0	0	1	prev 009f00f0 _global::Dtor_CCharStringBase_009f00f0 | next 009f0140 _global::SetMember_byte0x28_009f0140
+009f49d0	0099a410	??1CInitBaseClass@@UAE@XZ	0	0	0	prev 009f49b0 CInkeyBuffer::CInkeyBuffer | next 009f49e0 CInkeyBuffer::`scalar deleting destructor'
+009f4a20	0099a410	??1CInitBaseClass@@UAE@XZ	0	0	0	prev 009f4a00 CScratchBuffer::CScratchBuffer | next 009f4a30 CScratchBuffer::`scalar deleting destructor'
+009f63f0	00a03b30	-	0	0	0	prev 009f63b0 std::__copy_ptrs<CInputEvent const*,CInputEvent*> | next 009f6400 _global::CCountedPointer_Release_009f6400
+009f8050	009fd8d0	?Sizeof@CGraphicDataBank@@QAEJXZ	0	0	0	prev 009f7ec0 std::list::push_back | next 009f81c0 CGraphicBankManager::CGraphicDataBankInfo::~CGraphicDat
+009f8680	009f849a	-	0	0	0	prev 009f83d0 CGraphicBankManager::OpenGraphicBank | next 009f8690 CGraphicBankManager::CGraphicBankManager
+009f8730	004194d1	-	0	0	0	prev 009f86c0 CGraphicBankManager::~CGraphicBankManager | next 009f8740 std::list<T_0x38_009f8740>::list
+009f98c0	009f97c0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 009f9870 _global::DoublyLinkedList_InitNode_12bytes_Alt | next 009f98d0 std::list<CProfile*>::remove
+009fa610	009a4ec0	-	0	0	0	prev 009fa4e0 CTexture::CopyFromTexture | next 009fa620 CTexture::GetNextValidDimensions
+009ffb70	009fc550	-	0	0	0	prev 009ffb50 CManagedTextureOwner::CManagedTextureOwner | next 009ffb80 CManagedTextureOwner::`scalar_deleting_destructor'
+009fff80	009fcbf0	-	0	0	0	prev 009ffeb0 std::__uninitialized_copy<CGraphicInfo *, CGraphicInfo  | next 009fff90 std::fill<CGraphicInfo*,CGraphicInfo>
+00a01280	00a00f50	?_M_fill_insert@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEXPAVCGraphicInfoFrame@@IABV3@@Z	0	0	0	prev 00a01120 std::vector<CGraphicInfo>::_M_insert_overflow | next 00a01290 std::vector<CGraphicInfo>::_M_fill_insert
+00a01640	00a01290	?_M_fill_insert@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXPAVCGraphicInfo@@IABV3@@Z	0	0	0	prev 00a01540 CGraphicDataBank::GetGraphicMaxHeight | next 00a01650 CArray<CGraphicInfo>::push_back
+00a044c0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00a044b0 CRenderStateManager::~CRenderStateManager | next 00a044e0 CRenderStateManager::ForceResendRenderStatesToHardware
+00a0a250	0099e500	-	0	0	0	prev 00a0a150 CMeshBankManager::~CMeshBankManager | next 00a0a3d0 CMeshBankManager::CMeshDataBankInfo::CMeshDataBankInfo
+00a0a430	0042fc86	-	0	0	0	prev 00a0a3f0 CMeshBankManager::CMeshDataBankInfo::~CMeshDataBankInfo | next 00a0a460 std::list<T_0xc_00a0a460>::list
+00a0a910	0099a410	??1CInitBaseClass@@UAE@XZ	0	0	0	prev 00a0a8f0 CSystemFont::CSystemFont | next 00a0a920 CSystemFont::`scalar deleting destructor'
+00a16ff0	00a16cb0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a16ef0 std::list<T_0x8_00a16ef0>::list | next 00a170a0 CCountedRecord_00a170a0::~CCountedRecord_00a170a0
+00a17090	00a16eb0	??$remove_if@VCIsNavigator@@@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAEXVCIsNavigator@@@Z	0	0	0	prev 00a16ef0 std::list<T_0x8_00a16ef0>::list | next 00a170a0 CCountedRecord_00a170a0::~CCountedRecord_00a170a0
+00a17100	00a16cb0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a170e0 std::list<std::pair<long, CNavigatorBase const *>, std: | next 00a17110 std::list::erase
+00a21850	00a21250	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a21830 std::list<T_0x18_00a21830>::list | next 00a21860 _global::StdList_Ctor_00a21860
+00a218b0	00a212f0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a21860 _global::StdList_Ctor_00a21860 | next 00a218c0 _global::DoublyLinkedList_InitNode_12bytes_v2
+00a21910	00a21390	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a218c0 _global::DoublyLinkedList_InitNode_12bytes_v2 | next 00a21920 _global::DoublyLinkedList_InitNode_12bytes_v3
+00a21970	00a21430	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a21920 _global::DoublyLinkedList_InitNode_12bytes_v3 | next 00a21980 std::list<T_0xc_00a21980>::list
+00a21a00	00a214c0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a219e0 std::list::pop_front | next 00a21a50 _unattributed::Remove_00a21a50
+00a23af0	009fc430	?FrameEnd@CResourceBank_Retail@@QAEXXZ	0	0	0	prev 00a23ad0 CMeshDataBank::FrameEnd | next 00a23b00 CMeshDataBank::ProcessLoadingQueue
+00a244d0	009fc550	-	0	0	0	prev 00a24470 C3DMeshLODInfo::~C3DMeshLODInfo | next 00a244e0 C3DMeshLODInfo::Sizeof
+00a27c10	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00a276d0 CMeshDataBank::?InitialiseEntry@CMeshDataBank@@MAEXKKAB | next 00a281b0 CCountedPointer<C3DAnimationManager>::DeleteData
+00a291d0	00a893c0	?Sizeof@C3DMesh2@@QBEKXZ	0	0	0	prev 00a291a0 std::fill<CMeshDataBankEntry **, CMeshDataBankEntry *> | next 00a29270 std::__uninitialized_fill_n<CCountedPointer<CMeshDataBa
+00a29210	00a4c1c0	?Sizeof@C3DAnimation2@@QBEKXZ	0	0	0	prev 00a291a0 std::fill<CMeshDataBankEntry **, CMeshDataBankEntry *> | next 00a29270 std::__uninitialized_fill_n<CCountedPointer<CMeshDataBa
+00a29240	00a6c900	?Sizeof@CPhysicsMesh@@QBEJXZ	0	0	0	prev 00a291a0 std::fill<CMeshDataBankEntry **, CMeshDataBankEntry *> | next 00a29270 std::__uninitialized_fill_n<CCountedPointer<CMeshDataBa
+00a2aa20	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00a2a8f0 std::__copy_backward<CCountedPointer<CMeshDataBankEntry | next 00a2aa30 _global::ScalarDeletingDtor_00a2aa30
+00a2ab00	00a29f50	-	0	0	0	prev 00a2aa80 CPhysicsMeshInfo::CMeshData::CMeshData | next 00a2abd0 std::_Rb_tree_base<node0x20_00a2abd0>::_Rb_tree_base
+00a2ab10	00a29fc0	-	0	0	0	prev 00a2aa80 CPhysicsMeshInfo::CMeshData::CMeshData | next 00a2abd0 std::_Rb_tree_base<node0x20_00a2abd0>::_Rb_tree_base
+00a2bba0	00a25b20	?Sizeof@CAnimationData@C3DAnimationInfo@@QBEKXZ	0	0	0	prev 00a2b9d0 std::_Rb_tree<unsigned long, std::pair<unsigned long co | next 00a2bbb0 _global::Copy_C3DMeshInfo_00a2bbb0
+00a2c7e0	00a2c0f0	?_M_fill_insert@?$vector@PAVCMeshDataBankEntry@@V?$allocator@PAVCMeshDataBankEntry@@@std@@@std@@QAEXPAPAVCMeshDataBankEntry@@IABQAV3@@Z	0	0	0	prev 00a2c5c0 std::_Rb_tree::insert_unique | next 00a2c7f0 std::vector<C3DMeshInfo, std::allocator<C3DMeshInfo>>::
+00a2db30	00a2d960	?_M_fill_insert@?$vector@V?$CCountedPointer@VCMeshDataBankEntry@@@@V?$allocator@V?$CCountedPointer@VCMeshDataBankEntry@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCMeshDataBankEntry@@@@IABV3@@Z	0	0	0	prev 00a2db10 C3DAnimationInfo::CAnimationData::`scalar_deleting_dest | next 00a2dbc0 std::vector<CCountedPointer<CMeshDataBankEntry>, std::a
+00a32330	00a31220	-	0	0	0	prev 00a32170 std::__copy | next 00a32340 std::__unguarded_insertion_sort_aux
+00a33860	00a331b0	-	0	0	0	prev 00a33800 std::__linear_insert | next 00a33870 std::__unguarded_insertion_sort_aux
+00a34700	00a33f80	-	0	0	0	prev 00a345d0 std::vector<C3DGeneratorObject, std::allocator<C3DGener | next 00a34720 std::__final_insertion_sort<std::pair<unsigned long, C3
+00a353c0	00a35010	-	0	0	0	prev 00a35360 std::vector<std::pair<unsigned long, C3DMeshVolume>, st | next 00a353f0 C3DMeshStats::`scalar_deleting_destructor'
+00a37780	00a376a0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a37760 _global::DoublyLinkedList_InitNode_12bytes_v5 | next 00a377a0 _global::Dtor_SortTreeRecursivelyBase_00a377a0
+00a380d0	00a37f40	-	0	0	0	prev 00a38080 CClassFactory::`scalar deleting destructor' | next 00a380e0 std::vector<CClassTypeInfo, std::allocator<CClassTypeIn
+00a399b0	00a397d0	-	0	0	0	prev 00a39950 CArray<std::pair<unsigned long, long>>::DeallocateMemor | next 00a399e0 CCRCSymbolMap::`scalar deleting destructor'
+00a3d430	00a3d190	-	0	0	0	prev 00a3d3e0 std::vector::erase | next 00a3d440 C3DAnimationBlendState::CSharedData::`scalar_deleting_d
+00a3f490	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00a3f470 _global::Dtor_CCharStringBase_00a3f470 | next 00a3f700 _global::ScalarDeletingDtor_00a3f700
+00a3fdb0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00a3fd60 std::swap<std::pair<CCharString, CUnprovenPointee_00a3f | next 00a3fdc0 std::swap<std::pair<std::pair<CCharString, CCharString>
+00a40100	00a3fdc0	??$swap@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@@std@@YIXAAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@0@0@Z	0	0	0	prev 00a40040 std::__copy<std::pair<std::pair<CCharString, CCharStrin | next 00a40150 _global::StdList_DefaultCtor_a40150
+00a40190	00a3ff60	-	0	0	0	prev 00a40150 _global::StdList_DefaultCtor_a40150 | next 00a40250 std::operator<
+00a41300	00a40bd0	-	0	0	0	prev 00a41260 std::__pop_heap_aux<std::pair<CCharString, CSoundAtmosL | next 00a41390 std::vector<std::pair<std::pair<CCharString, CCharStrin
+00a417b0	00a40bd0	-	0	0	0	prev 00a416e0 std::__make_heap<std::pair<std::pair<CCharString, CChar | next 00a41800 CSoundManagerLH::SetHeadRelativePosition
+00a439f0	00a43960	-	0	0	0	prev 00a43960 CLipSyncSampleData::Sizeof | next 00a43a00 std::__destroy_aux
+00a45f80	00a45a70	??$swap@VC3DSkeletalBoneMorph@@@std@@YIXAAVC3DSkeletalBoneMorph@@0@Z	0	0	0	prev 00a45f30 CCountedPointer<CScriptThing>::ShareData | next 00a45f90 std::__unguarded_insertion_sort_aux
+00a47f50	00a47ef0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a47f30 _global::StdList_DefaultCtor_a47f30 | next 00a47f90 CUnprovenRecord_00a47f90::CUnprovenRecord_00a47f90
+00a495e0	00a4ae00	?push_back@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@QAEXABVCLipSyncPhonemeSample@@@Z	0	0	0	prev 00a49240 CSpeechFrame::ReadFromFile | next 00a495f0 CLipSyncSampleData::ReadFromFile
+00a4a850	00a4a3d0	-	0	0	0	prev 00a4a820 _unattributed::ScalarDeletingDestructor_CBufferOwner_00 | next 00a4a8c0 std::vector<CLipSyncPhoneme>::push_back
+00a4b150	00a4b020	-	0	0	0	prev 00a4b020 std::vector<CLipSyncFrameData, std::allocator<CLipSyncF | next 00a4b160 std::vector<CLipSyncFrameData, std::allocator<CLipSyncF
+00a4bdc0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00a4b7b0 NBBBMaths::IsInRange | next 00a4be00 C3DAnimation2::SetMemoryPool
+00a4bde0	00a01c10	-	0	0	0	prev 00a4b7b0 NBBBMaths::IsInRange | next 00a4be00 C3DAnimation2::SetMemoryPool
+00a511e0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00a511a0 _unattributed::FreeSelf_00a511a0 | next 00a515b0 _global::CCountedPointer_Release_00a515b0
+00a511f0	00a01b90	-	0	0	0	prev 00a511a0 _unattributed::FreeSelf_00a511a0 | next 00a515b0 _global::CCountedPointer_Release_00a515b0
+00a530a0	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0	0	0	prev 00a53080 CIntelligentPointer<C3DAnimation2>::CIntelligentPointer | next 00a530b0 _global::CCountedPointer_Release_00a530b0
+00a535a0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00a53520 std::_Construct | next 00a535f0 std::__copy_ptrs
+00a554e0	00a55190	-	0	0	0	prev 00a55420 C3DAnimFileSequenceChunk::~C3DAnimFileSequenceChunk | next 00a55500 std::vector<pair<CCharString, long> >::reserve
+00a554f0	00a552b0	-	0	0	0	prev 00a55420 C3DAnimFileSequenceChunk::~C3DAnimFileSequenceChunk | next 00a55500 std::vector<pair<CCharString, long> >::reserve
+00a5e600	00a5e3b0	?_M_fill_insert@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAEXPAPAVCShaderBase@@IABQAV3@@Z	0	0	0	prev 00a5e4d0 std::vector::operator= | next 00a5e650 CTCInventoryItem::OnDie
+00a5f780	0041947a	-	0	0	0	prev 00a5f6d0 CCountedPointer<CBankFileAsyncEntry>::operator= | next 00a5f800 CStreamingFontDataBankEntry::`scalar deleting destructo
+00a5fa60	0099a360	?Uninitialise@CInitBaseClass@@IAEXXZ	0	0	0	prev 00a5fa30 CStreamingFontDataBank::`scalar deleting destructor' | next 00a5fa70 CInkeyBuffer::AddChar
+00a60520	0099b510	??1CWideString@@QAE@XZ	0	0	0	prev 00a60510 CChecksumCacheFile::CEntry::CEntry | next 00a606c0 std::__default_constructed_aux<struct_CChecksumCacheFil
+00a608e0	0099b510	??1CWideString@@QAE@XZ	0	0	0	prev 00a60890 std::_Rb_tree_iterator<std::pair<CWideString const, CCh | next 00a608f0 std::_Rb_tree::_M_find
+00a61e00	00a61d20	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a61db0 std::list<T_0x8_00a61db0>::list | next 00a61f20 CShaderBankStateBlock::GetDefault
+00a62eb0	00a028b0	?InternalSetResource@CHandleBasedMemoryPool_Methods@@QAEXJPAX@Z	0	0	0	prev 00a62e40 CMovableResourceMemoryPool::AllocateResource | next 00a62ec0 CMovableResourceMemoryPool::ValidateResource
+00a696b0	009fc150	-	0	0	0	prev 00a695c0 CVolumeTexture::CVolumeTexture | next 00a696d0 CTextureManager::Uninitialise
+00a6beb0	00a6bcd0	-	0	0	0	prev 00a6be40 CArray<CIVCountedPointer<CManagedTextureData>>::Dealloc | next 00a6bec0 std::__introsort_loop
+00a6dc60	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00a6da40 CPhysicsMesh::CPhysicsMesh | next 00a6dd80 _global::sub_00a6dd80
+00a6dc70	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00a6da40 CPhysicsMesh::CPhysicsMesh | next 00a6dd80 _global::sub_00a6dd80
+00a6ef70	00a6e5e0	??$swap@V?$pair@VCCharString@@VC3DHelperPoint@@@std@@@std@@YIXAAV?$pair@VCCharString@@VC3DHelperPoint@@@0@0@Z	0	0	0	prev 00a6ee90 std::__uninitialized_fill_n<std::pair<CCharString, C3DD | next 00a6efd0 std::__unguarded_linear_insert
+00a6ef80	00a6e670	??$swap@USDummyObjectEntry@@@@YIXAAUSDummyObjectEntry@@0@Z	0	0	0	prev 00a6ee90 std::__uninitialized_fill_n<std::pair<CCharString, C3DD | next 00a6efd0 std::__unguarded_linear_insert
+00a6ef90	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00a6ee90 std::__uninitialized_fill_n<std::pair<CCharString, C3DD | next 00a6efd0 std::__unguarded_linear_insert
+00a6efa0	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00a6ee90 std::__uninitialized_fill_n<std::pair<CCharString, C3DD | next 00a6efd0 std::__unguarded_linear_insert
+00a71080	00a70320	??$swap@U?$pair@JVC3DMeshVolume@@@std@@@std@@YIXAAU?$pair@JVC3DMeshVolume@@@0@0@Z	0	0	0	prev 00a70ff0 std::__linear_insert<struct_std::pair<class_CCharString | next 00a71090 std::__unguarded_insertion_sort_aux
+00a710e0	00a70490	??$swap@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@std@@YIXAAU?$pair@VCCharString@@VC3DMeshVolume@@@0@0@Z	0	0	0	prev 00a71090 std::__unguarded_insertion_sort_aux | next 00a710f0 std::__unguarded_insertion_sort_aux
+00a73c30	00a73ae0	??1CRetailVector_SBufferEntry12@@QAE@XZ	0	0	0	prev 00a73ba0 std::sort<std::pair<CCharString, C3DMeshVolume> *, CKey | next 00a73c40 CVectorMap<long, C3DMeshVolume, CKeyPairCompareLess<lon
+00a75220	00a750e0	-	0	0	0	prev 00a750e0 std::vector<CArray<C2DLineF>, std::allocator<CArray<C2D | next 00a75230 std::vector<CArray<C2DLineF>, std::allocator<CArray<C2D
+00a804d0	00a7f4d0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a80480 _global::StdList_DefaultCtor_a80480 | next 00a80500 std::map<long, CANavQuadTreeNode *, std::less<long>, st
+00a80570	00a7f570	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00a80520 _global::StdList_DefaultCtor_a80520 | next 00a806e0 std::_Rb_tree<CANavQuadTreeNode const*, std::pair<CANav
+00a80fe0	00a7fe70	-	0	0	0	prev 00a80ee0 std::vector<CANavQuadTreeNode*>::operator= | next 00a80ff0 _global::_Copy_impl<CNavigationPosition*,CNavigationPos
+00a81c40	005127a0	-	0	0	0	prev 00a81bc0 std::__unguarded_partition<std::pair<long, CCountedPoin | next 00a81c50 std::__linear_insert
+00a82340	00a81890	?_M_fill_insert@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXPAPAVCANavQuadTreeNode@@IABQAV3@@Z	0	0	0	prev 00a82230 std::list<T_00a82230>::~list | next 00a82360 _global::ScalarDeletingDtor_00a82360
+00a834a0	00a82b10	??$swap@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@YIXAAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0@Z	0	0	0	prev 00a83420 std::__destroy_aux<std::pair<unsigned __int64, std::lis | next 00a834b0 std::__linear_insert
+00a84c10	00a84690	?_M_fill_insert@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@IABV32@@Z	0	0	0	prev 00a84be0 std::list<T_00a84be0>::~list | next 00a84c20 std::vector<struct_std::pair<unsigned___int64,_class_st
+00a858e0	00a851e0	??1CNavigationLayer@CNavQuadTree@@QAE@XZ	0	0	0	prev 00a85870 std::__copy<CNavQuadTree::CNavigationLayer*,CNavQuadTre | next 00a858f0 _global::CVectorMap_SortIfDirty_00a858f0
+00a85eb0	00a85cc0	?_M_fill_insert@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXPAVCNavigationLayer@CNavQuadTree@@IABV34@@Z	0	0	0	prev 00a85e40 std::vector::push_back | next 00a85ec0 std::vector<CNavQuadTree::CNavigationLayer, std::alloca
+00a94860	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	0	0	0	prev 00a947f0 CCountedPointer<CScriptThing>::ShareData | next 00a94950 std::__uninitialized_fill_n
+00a94880	00ac1f30	?CIndexBuffer_Sizeof@@YIKPAVCIndexBuffer@@@Z	0	0	0	prev 00a947f0 CCountedPointer<CScriptThing>::ShareData | next 00a94950 std::__uninitialized_fill_n
+00a94890	00ac2930	?Sizeof@C3DMeshPartitionElement@@QBEKXZ	0	0	0	prev 00a947f0 CCountedPointer<CScriptThing>::ShareData | next 00a94950 std::__uninitialized_fill_n
+00a97520	00a96f00	-	0	0	0	prev 00a972a0 CTriangleListArray::Sizeof | next 00a975e0 std::vector<CCountedPointer<C3DClothPrimitive>, std::al
+00a97560	00a97040	-	0	0	0	prev 00a972a0 CTriangleListArray::Sizeof | next 00a975e0 std::vector<CCountedPointer<C3DClothPrimitive>, std::al
+00a975d0	00a97180	?_M_fill_insert@?$vector@VC3DIndexedBoneWeight@@V?$allocator@VC3DIndexedBoneWeight@@@std@@@std@@QAEXPAVC3DIndexedBoneWeight@@IABV3@@Z	0	0	0	prev 00a972a0 CTriangleListArray::Sizeof | next 00a975e0 std::vector<CCountedPointer<C3DClothPrimitive>, std::al
+00a977a0	00a90450	-	0	0	0	prev 00a97690 std::vector<CCountedPointer<C3DGroup2>, std::allocator< | next 00a97830 N3DPrimitive::CTriangleList::`scalar_deleting_destructo
+00a98300	00a97e40	-	0	0	0	prev 00a982d0 CCountedPointer<C3DGroup2>::DeleteData | next 00a98430 C3DPrimitive2::`scalar deleting destructor'
+00a98310	00a97f70	?_M_fill_insert@?$vector@UElement@N00a97f70@@@N00a97f70@@QAEXPAUElement@2@IABU32@@Z	0	0	0	prev 00a982d0 CCountedPointer<C3DGroup2>::DeleteData | next 00a98430 C3DPrimitive2::`scalar deleting destructor'
+00a989c0	00aa8490	??1CChunkedFileSuperChunk_Retail@@UAE@XZ	0	0	0	prev 00a989a0 _global::Dtor_CChunkedFileSuperChunkBase_00a989a0 | next 00a989e0 _global::Dtor_CChunkedFileChunkBase_00a989e0
+00a989d0	00aa8490	??1CChunkedFileSuperChunk_Retail@@UAE@XZ	0	0	0	prev 00a989a0 _global::Dtor_CChunkedFileSuperChunkBase_00a989a0 | next 00a989e0 _global::Dtor_CChunkedFileChunkBase_00a989e0
+00a98a20	00aa7c70	?SaveChunkedFile@CChunkedFileSaver@@IAEKAAVCChunkedFile@@AAVCDataOutputStream@@@Z	0	0	0	prev 00a989e0 _global::Dtor_CChunkedFileChunkBase_00a989e0 | next 00a98a70 C3DAnimFileRootChunk::WriteToFile
+00a99830	00aa7540	-	0	0	0	prev 00a996d0 C3DAnimFileLoader::~C3DAnimFileLoader | next 00a99840 C3DAnimFileSaver::SaveAnimFileCompressed
+00a9a890	00aa7c70	?SaveChunkedFile@CChunkedFileSaver@@IAEKAAVCChunkedFile@@AAVCDataOutputStream@@@Z	0	0	0	prev 00a9a7c0 C3DAnimFileBoneMaskChunk::~C3DAnimFileBoneMaskChunk | next 00a9a8c0 C3DMeshFileRootChunk::CreateNewInstance
+00a9c8e0	00aa8490	??1CChunkedFileSuperChunk_Retail@@UAE@XZ	0	0	0	prev 00a9c8c0 _global::Dtor_CChunkedFileSuperChunkBase_00a9c8c0 | next 00a9c910 _global::Dtor_CChunkedFileSuperChunkBase_00a9c910
+00a9c8f0	00aa8490	??1CChunkedFileSuperChunk_Retail@@UAE@XZ	0	0	0	prev 00a9c8c0 _global::Dtor_CChunkedFileSuperChunkBase_00a9c8c0 | next 00a9c910 _global::Dtor_CChunkedFileSuperChunkBase_00a9c910
+00a9c900	00aa8490	??1CChunkedFileSuperChunk_Retail@@UAE@XZ	0	0	0	prev 00a9c8c0 _global::Dtor_CChunkedFileSuperChunkBase_00a9c8c0 | next 00a9c910 _global::Dtor_CChunkedFileSuperChunkBase_00a9c910
+00a9c950	00aa75c0	-	0	0	0	prev 00a9c930 _global::Dtor_CChunkedFileSuperChunkBase_00a9c930 | next 00a9c960 _global::Dtor_CChunkedFileSuperChunkBase_00a9c960
+00aa44d0	00aa75c0	-	0	0	0	prev 00aa4460 CCountedPointer_00aa4310::Reset | next 00aa4500 C3DAnimFileXAllocationSizeChunk::WriteToFile
+00aa4a80	00aa75c0	-	0	0	0	prev 00aa4a20 C3DAnimFileXLoader::`scalar_deleting_destructor' | next 00aa4af0 C3DMeshFileXTextureIndexChunk::WriteToFile
+00aa4a90	00aa75c0	-	0	0	0	prev 00aa4a20 C3DAnimFileXLoader::`scalar_deleting_destructor' | next 00aa4af0 C3DMeshFileXTextureIndexChunk::WriteToFile
+00aa4aa0	00aa75c0	-	0	0	0	prev 00aa4a20 C3DAnimFileXLoader::`scalar_deleting_destructor' | next 00aa4af0 C3DMeshFileXTextureIndexChunk::WriteToFile
+00aa4ab0	00aa75c0	-	0	0	0	prev 00aa4a20 C3DAnimFileXLoader::`scalar_deleting_destructor' | next 00aa4af0 C3DMeshFileXTextureIndexChunk::WriteToFile
+00aa4ac0	00aa8490	??1CChunkedFileSuperChunk_Retail@@UAE@XZ	0	0	0	prev 00aa4a20 C3DAnimFileXLoader::`scalar_deleting_destructor' | next 00aa4af0 C3DMeshFileXTextureIndexChunk::WriteToFile
+00aab6d0	00aab570	-	0	0	0	prev 00aab6b0 C3DMeshFileConvexVolumeChunk::GetChunkDescription | next 00aab6e0 C3DMeshFileConvexVolumeChunk::`scalar deleting destruct
+00aab840	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 00aab810 CActiveSoundInfo::CActiveSoundInfo | next 00aab850 CSoundEmitterLH::CActiveSound::CActiveSound
+00aab970	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 00aab910 CSoundEmitterLH::CActiveSound::CActiveSound | next 00aab980 CASoundEmitter::CASoundEmitter
+00aacf60	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 00aacf40 CASoundReceiver::CASoundReceiver | next 00aacf70 CASoundReceiver::`scalar_deleting_destructor'
+00ab3030	00ab2e40	-	0	0	0	prev 00ab2e40 std::vector<N3DAnimationBuilder::CSequenceInfo, std::al | next 00ab30a0 std::vector<CCountedPointer<C3DAnimFileSequenceChunk>, 
+00ab43c0	00ab4260	-	0	0	0	prev 00ab4260 std::vector<_D3DVERTEXELEMENT9, std::allocator<_D3DVERT | next 00ab4450 _global::UninitCopy_CStreamInfo_00ab4450
+00aced40	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00aced20 C3DOptimisedMeshBase::C3DOptimisedMeshBase | next 00acf3b0 _global::DeleteViaVtable0_00acf3b0
+00ad1d20	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00ad1ca0 std::__unguarded_insertion_sort_aux | next 00ad1d30 _global::ScalarDeletingDtor_00ad1d30
+00ad60d0	00ad54f0	?_M_fill_insert@?$vector@UElement@N00ad54f0@@@N00ad54f0@@QAEXPAUElement@2@IABU32@@Z	0	0	0	prev 00ad5f80 STL::Vector16_string16::InsertGrow_00ad5f80 | next 00ad6140 std::_Rb_tree<unsigned long, std::pair<unsigned long co
+00ad6410	00ad4a70	-	0	0	0	prev 00ad6360 std::__copy_backward<QuadricOptimiserInternals::CUnique | next 00ad6420 std::map<unsigned long,float>::operator[]
+00ad7bc0	00ad7400	??1COptimisedVertex@QuadricOptimiserInternals@@QAE@XZ	0	0	0	prev 00ad7b90 std::uninitialized_fill_n<QuadricOptimiserInternals::CO | next 00ad7c20 std::vector<QuadricOptimiserInternals::CUniqueVertex, s
+00ad7bd0	00ad7260	-	0	0	0	prev 00ad7b90 std::uninitialized_fill_n<QuadricOptimiserInternals::CO | next 00ad7c20 std::vector<QuadricOptimiserInternals::CUniqueVertex, s
+00ad8000	00ad7e80	?_M_fill_insert@?$vector@UElement@N00ad7e80@@@N00ad7e80@@QAEXPAUElement@2@IABU32@@Z	0	0	0	prev 00ad7e80 std::std::vector_InsertFillN_Element28 | next 00ad8090 std::vector::resize
+00ad8790	00ad85d0	-	0	0	0	prev 00ad8770 QuadricOptimiserInternals::COptimisedPrimitive::`scalar | next 00ad87a0 std::vector::resize
+00adc070	00a96da0	??1CVertexGroupBlock@@QAE@XZ	0	0	0	prev 00adbff0 std::map::operator[] | next 00adc080 std::__final_insertion_sort<CVertexGroupBlockOptimiser:
+00ae7310	00ae6e60	-	0	0	0	prev 00ae71a0 std::sort_heap<std::pair<long,unsigned long>*,std::less | next 00ae7340 std::vector<std::pair<CCharString, unsigned long>, std:
+00ae7320	00ae6f90	?_M_fill_insert@?$vector@VC3DClothRenderVertex@@V?$allocator@VC3DClothRenderVertex@@@std@@@std@@QAEXPAVC3DClothRenderVertex@@IABV3@@Z	0	0	0	prev 00ae71a0 std::sort_heap<std::pair<long,unsigned long>*,std::less | next 00ae7340 std::vector<std::pair<CCharString, unsigned long>, std:
+00ae7330	00475ed0	-	0	0	0	prev 00ae71a0 std::sort_heap<std::pair<long,unsigned long>*,std::less | next 00ae7340 std::vector<std::pair<CCharString, unsigned long>, std:
+00ae7960	00ae7340	-	0	0	0	prev 00ae7880 std::vector::vector | next 00ae79f0 std::fill<C3DGroup2 *, C3DGroup2>
+00ae81d0	00ae7ef0	??1?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAE@XZ	0	0	0	prev 00ae80f0 std::vector<C3DGroup2>::reserve | next 00ae81f0 std::vector<C3DGroup2>::_M_insert_overflow
+00ae84c0	00ae82c0	-	0	0	0	prev 00ae8490 CArray<C3DGroup2>::AddDefault | next 00ae8520 CParticleProgram::`scalar_deleting_destructor'
+00ae9da0	00ae9970	-	0	0	0	prev 00ae9d50 std::__destroy_aux<std::pair<long, CCountedPointer<NPar | next 00ae9db0 _global::_Copy_impl<CNavigationPosition*,CNavigationPos
+00aeb840	00aec840	-	0	0	0	prev 00aeb790 CParticleEmitterManager::Create2DEmitter | next 00aeb850 NParticleEngine::CParticleEmitterManager::CreateInterpo
+00aec8e0	00aec840	-	0	0	0	prev 00aec8a0 _global::Dtor_CCharStringBase_00aec8a0 | next 00aec910 std::list<T_00aec910>::~list
+00aecb30	00aeca80	-	0	0	0	prev 00aecac0 CCountedPointer<NParticleEngine::CParticleEmitterManage | next 00aecb60 _global::ScalarDeletingDtor_00aecb60
+00aecb40	00aeca80	-	0	0	0	prev 00aecac0 CCountedPointer<NParticleEngine::CParticleEmitterManage | next 00aecb60 _global::ScalarDeletingDtor_00aecb60
+00aecb50	00aeca80	-	0	0	0	prev 00aecac0 CCountedPointer<NParticleEngine::CParticleEmitterManage | next 00aecb60 _global::ScalarDeletingDtor_00aecb60
+00af2150	00af2010	-	0	0	0	prev 00af2010 std::vector<NParticleEngine::CParticleEmitterInfo, std: | next 00af2160 NParticleEngine::CParticleDataBank::`vector deleting de
+00af2350	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00af2330 CParticleUpdateParamCallback::CParticleUpdateParamCallb | next 00af2360 NParticleEngine::CParticleUpdateParamCallback<unsigned 
+00af2e60	00af2cd0	??$swap@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@std@@YIXAAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@0@Z	0	0	0	prev 00af2d60 _global::CopyBackward_PairCharStringRegisteredPSCInfo_0 | next 00af2e70 std::__unguarded_linear_insert
+00af6c30	00af6710	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00af6bf0 _global::StdList_Construct_af6bf0 | next 00af6c40 _global::StdList_Construct_af6c40
+00af6c80	00af6770	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00af6c40 _global::StdList_Construct_af6c40 | next 00af6d90 std::fill
+00af7890	00af7570	-	0	0	0	prev 00af7730 std::vector<std::pair<NParticleEngine::EPSCType, NParti | next 00af78d0 CRetailVector_SBufferEntry12::~CRetailVector_SBufferEnt
+00af79f0	00af78d0	??1CRetailVector_SBufferEntry12@@QAE@XZ	0	0	0	prev 00af7970 std::vector<std::pair<NParticleEngine::EPSCType, NParti | next 00af7a10 std::vector<std::pair<NParticleEngine::EPSCType, NParti
+00afe1f0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00afcc30 NParticleEngine::CPSCRenderSprite::PreparePrimitives | next 00afe220 CEnginePrimitiveParticleLine::CEnginePrimitiveParticleL
+00b09f30	00b09e40	-	0	0	0	prev 00b09ed0 std::list<T_0x10_00b09ed0>::list | next 00b09f90 CEnginePrimitiveSpriteTrail::CEnginePrimitiveSpriteTrai
+00b16150	0075b8d0	??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z	0	0	0	prev 00b15bd0 NParticleEngine::GFInterpolateArray<C3DVector> | next 00b161a0 COrbitState::Initialise
+00b232b0	0099a360	?Uninitialise@CInitBaseClass@@IAEXXZ	0	0	0	prev 00b23240 CCountedPointer<NParticleEngine::CPSCSplineBase::CSplin | next 00b232d0 CIEngine::Initialise
+00b29920	00b29560	?_M_fill_insert@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@QAEXPAPAVCSurface@@IABQAV3@@Z	0	0	0	prev 00b29840 std::vector<CCamera,std::allocator<CCamera> >::_M_inser | next 00b29930 CEngine::AddEngineComponent<CEnginePrimitiveTypeInfo>
+00b31da0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b31d80 CEngineSceneEnumerator::CEngineSceneEnumerator | next 00b31dc0 CEngineSceneEnumerator::`scalar deleting destructor'
+00b31db0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b31d80 CEngineSceneEnumerator::CEngineSceneEnumerator | next 00b31dc0 CEngineSceneEnumerator::`scalar deleting destructor'
+00b31de0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b31dc0 CEngineSceneEnumerator::`scalar deleting destructor' | next 00b31e90 CEnginePrimitiveRenderer::SetPrimitiveAnimation
+00b31e30	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b31dc0 CEngineSceneEnumerator::`scalar deleting destructor' | next 00b31e90 CEnginePrimitiveRenderer::SetPrimitiveAnimation
+00b36c40	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b36c20 CEngineSceneEnumeratorResetVisibilityRatio::`scalar del | next 00b36c50 CShadowClipVolume::CShadowClipVolume
+00b3eb60	0098d710	-	0	0	0	prev 00b3ea70 std::vector::_M_insert_overflow | next 00b3eb90 CShaderLayoutOwner_00b3eb90::~CShaderLayoutOwner_00b3eb
+00b3eb70	0098d710	-	0	0	0	prev 00b3ea70 std::vector::_M_insert_overflow | next 00b3eb90 CShaderLayoutOwner_00b3eb90::~CShaderLayoutOwner_00b3eb
+00b3eb80	0098d710	-	0	0	0	prev 00b3ea70 std::vector::_M_insert_overflow | next 00b3eb90 CShaderLayoutOwner_00b3eb90::~CShaderLayoutOwner_00b3eb
+00b3ebd0	0098d710	-	0	0	0	prev 00b3eb90 CShaderLayoutOwner_00b3eb90::~CShaderLayoutOwner_00b3eb | next 00b3ec80 CEngineResourceManager::PeekSceneFilterFlags
+00b3ece0	009d6490	-	0	0	0	prev 00b3ecc0 CStaticMapBankFile::CStaticMapBankFile | next 00b3edb0 CStaticMapBankFile::GetDataFormatVersion
+00b43d20	00b43bb0	-	0	0	0	prev 00b43d00 _global::List_InitializeNode_12Bytes_Alt | next 00b43d30 std::_Rb_tree<CUnprovenKey_00b43d30,CUnprovenValue_00b4
+00b44110	00b43f80	?_M_fill_insert@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEXPAPAVCEngineMap@@IABQAV3@@Z	0	0	0	prev 00b440a0 _unattributed::ScalarDeletingDestructor_CPairCounted_00 | next 00b44120 CUnprovenRecord_00b44120::~CUnprovenRecord_00b44120
+00b492e0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b492c0 CShaderLight::CShaderLight | next 00b49300 CShaderLight::`scalar deleting destructor'
+00b492f0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b492c0 CShaderLight::CShaderLight | next 00b49300 CShaderLight::`scalar deleting destructor'
+00b49390	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b49320 CShaderPointLight::CShaderPointLight | next 00b493c0 CEngineLightingManager::CManagerShadowedSpotLight::CMan
+00b4a490	00b4a2c0	-	0	0	0	prev 00b4a480 _unattributed::Override_00b4a4a0 | next 00b4a4a0 CEngineLightingManager::`scalar_deleting_destructor'
+00b4b310	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b4b170 _global::CCountedPointer_Release_00b4b170 | next 00b4b320 _global::CCountedPointer_Release_00b4b320
+00b52860	00b51570	-	0	0	0	prev 00b52250 CEngineWeatherRenderer::CEngineWeatherRenderer | next 00b52870 CEngineWeatherRenderer::FadeRainToTarget
+00b66180	00b65df6	-	0	0	0	prev 00b65a20 CEngineSkyRenderer::RenderOuterSky | next 00b66190 CEngineSkyRenderer::RenderSky
+00b67060	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b67040 CLandscapeGPUUpdateQueue::CLandscapeGPUUpdateQueue | next 00b67070 CLandscapeGPUUpdateQueue::`scalar deleting destructor'
+00b6ca80	00b6c5d0	-	0	0	0	prev 00b6ca20 CEngineLandscapeRenderer::GetConsoleEnableFunctionName | next 00b6cab0 CEngineLandscapeRenderer::`scalar_deleting_destructor'
+00b6ca90	00b6c700	-	0	0	0	prev 00b6ca20 CEngineLandscapeRenderer::GetConsoleEnableFunctionName | next 00b6cab0 CEngineLandscapeRenderer::`scalar_deleting_destructor'
+00b6caa0	00b6c840	-	0	0	0	prev 00b6ca20 CEngineLandscapeRenderer::GetConsoleEnableFunctionName | next 00b6cab0 CEngineLandscapeRenderer::`scalar_deleting_destructor'
+00b7a870	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b783f0 CEngineWaterRenderer::?Render@CEngineWaterRenderer@@UAE | next 00b7a880 CTriangleStripifierBase::CTriangleStripifierBase
+00b7a8a0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b7a880 CTriangleStripifierBase::CTriangleStripifierBase | next 00b7a8b0 CTriangleStripifierBase::`scalar deleting destructor'
+00b7adf0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b7add0 CTriangleStripifier2::CTriangleStripifier2 | next 00b7ae00 CTriangleStripifier2::`scalar deleting destructor'
+00b7ec00	00b7cab0	-	0	0	0	prev 00b7cab0 std::vector<CPreTransposedBoneMatrix, std::allocator<CP | next 00b7ec30 CWaterPatchTesselatorBase<CTVertexWaterBackground>::Get
+00b80680	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b80660 CParticleContext::CParticleContext | next 00b806a0 CParticleContext::`scalar deleting destructor'
+00b80690	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b80660 CParticleContext::CParticleContext | next 00b806a0 CParticleContext::`scalar deleting destructor'
+00b83e60	00b83b00	-	0	0	0	prev 00b83df0 std::vector<CCountedPointer<CEngineSimulationBase>, std | next 00b83e70 std::vector<CCountedPointer<CEngineSimulationBase>, std
+00b84020	00b83e70	-	0	0	0	prev 00b83fc0 std::vector<CCountedPointer<CParticleSimulation>, std:: | next 00b84030 CEngineClothSimulation2DAnimatedMesh::~CEngineClothSimu
+00b86560	00b85fd0	-	0	0	0	prev 00b86510 _unattributed::Override_00b866a0 | next 00b86570 std::__inplace_stable_sort
+00b8f730	00b8f4e0	-	0	0	0	prev 00b8f650 std::vector::insert | next 00b8f780 std::vector<CEngineOcclusionManager::COccluderFlareEntr
+00b97850	00b97250	?_M_fill_insert@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXPAPAVCEngineSceneGridCell@@IABQAV3@@Z	0	0	0	prev 00b975e0 std::_Rb_tree::insert_unique | next 00b97940 _global::RbTree_Clear_00b97940
+00b98090	00b97e90	-	0	0	0	prev 00b98040 CRetailTree_erase00b97580::~CRetailTree_erase00b97580 | next 00b980c0 CRetailTree_node0x1c::CRetailTree_node0x1c
+00b98a90	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b98a50 CEngineSubPrimitiveBase::CEngineSubPrimitiveBase | next 00b98b10 CEngineSubPrimitiveBoundingBox::CEngineSubPrimitiveBoun
+00b98b80	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b98b40 CEngineSubPrimitiveMeshBase::CEngineSubPrimitiveMeshBas | next 00b98bc0 CEngineSubPrimitiveRepeatedStaticMesh::CEngineSubPrimit
+00b9c060	0098b930	-	0	0	0	prev 00b9bfa0 CEnginePrimitiveManagerRepeatedStaticMeshes::GetSupport | next 00b9c110 CEngineSubPrimitiveBase::`scalar_deleting_destructor'
+00b9c4d0	00b38590	-	0	0	0	prev 00b9c2e0 CShadowClipVolume::ClipBoundingBox | next 00b9c4e0 _global::CIVCountedPointer_Release_00b9c4e0
+00b9cb00	00bebc50	-	0	0	0	prev 00b9c710 CEngineInternalPrimitiveRepeatedStaticMesh::`scalar_del | next 00b9cb10 CEngineSubPrimitiveStaticMesh::CEngineSubPrimitiveStati
+00b9cb60	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00b9cb10 CEngineSubPrimitiveStaticMesh::CEngineSubPrimitiveStati | next 00b9ce10 CMeshInfoOwner_00b9ce10::IsLoadedAndValid
+00baa210	00baa1d0	?Destroy_CRetailVector_00baa1d0@CRetailVector_00baa1d0@@QAEXXZ	0	0	0	prev 00baa1d0 _unattributed::Destroy_CRetailVector_00baa1d0 | next 00baa250 CEngineInternalPrimitiveMorphInfo::CEngineInternalPrimi
+00baa230	00baa1d0	?Destroy_CRetailVector_00baa1d0@CRetailVector_00baa1d0@@QAEXXZ	0	0	0	prev 00baa1d0 _unattributed::Destroy_CRetailVector_00baa1d0 | next 00baa250 CEngineInternalPrimitiveMorphInfo::CEngineInternalPrimi
+00bac960	00bac800	-	0	0	0	prev 00bac800 std::vector<CEngineInternalPrimitiveRepeatedZSprite *,  | next 00bac970 CEnginePrimitiveManagerRepeatedZSprites::`scalar deleti
+00bb1de0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00bb1dd0 CParticleSimulationRenderData::IsBusy | next 00bb1df0 CParticleSimulationRenderData::`scalar_deleting_destruc
+00bbdbe0	00bbd950	-	0	0	0	prev 00bbdad0 std::list<CEnginePrimitiveHandle>::_M_fill_insert | next 00bbdc60 std::list<CEnginePrimitiveHandle>::resize
+00bc9d70	00bf3160	?OnReadFinished@@YIXPAUCActiveFile@@@Z	0	0	0	prev 00bc9d60 _unattributed::CStringOwner_00bc9d60 | next 00bc9e10 std::fill<CEngineInternalPrimitiveSpriteTrail::CSpriteT
+00bcc310	00bcc080	-	0	0	0	prev 00bcc1c0 CEngineInternalPrimitiveSpriteTrail::GetWorldPosition | next 00bcc320 CEngineInternalPrimitiveSpriteTrail::`scalar_deleting_d
+00bcdc90	00bcdad0	??1CRetailVector_SBufferEntry12@@QAE@XZ	0	0	0	prev 00bcdb70 std::vector<CArray<C3DVector>, std::allocator<CArray<C3 | next 00bcdca0 std::vector<CArray<C3DVector>, std::allocator<CArray<C3
+00bcde10	00bcdca0	-	0	0	0	prev 00bcdca0 std::vector<CArray<C3DVector>, std::allocator<CArray<C3 | next 00bcde20 CEngineInternalPrimitiveWeaponTrail::`scalar_deleting_d
+00bce360	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00bce340 CEngineInternalPrimitiveFlareSprite::`scalar deleting d | next 00bce370 std::_Rb_tree_base<node0x1c_00bce370>::_Rb_tree_base
+00bd1ee0	00bcfb00	-	0	0	0	prev 00bcff10 CEnginePrimitiveManagerAnimatedMeshesBase::CEnginePrimi | next 00bd1ef0 CEnginePrimitiveManagerAnimatedMeshes::CEnginePrimitive
+00bd92d0	00bd9250	-	0	0	0	prev 00bd9250 CEngineInternalPrimitiveAnimatedMesh::~CEngineInternalP | next 00bd92e0 CEngineInternalPrimitiveAnimatedMesh::CEngineInternalPr
+00bdacb0	00bdaa30	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00bdac50 _global::StdList_Construct_bdac50 | next 00bdacc0 _global::StdList_Construct_bdacc0
+00bdad20	00bdaac0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00bdacc0 _global::StdList_Construct_bdacc0 | next 00bdad30 _global::StdList_Construct_bdad30
+00bdad90	00bdab50	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	0	0	0	prev 00bdad30 _global::StdList_Construct_bdad30 | next 00bdae60 CRetailList_node0xc::Initialise
+00bdd6d0	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00bdd6b0 CLocalDetailObjectCollectionType::CLocalDetailObjectCol | next 00bdd860 CLocalDetailCacheMap::CObjectTypeCollection::RenderUpda
+00be00e0	00bdff50	-	0	0	0	prev 00bdff50 std::vector<C3DBoundingSphere, std::allocator<C3DBoundi | next 00be0140 std::vector<C3DBoundingSphere, std::allocator<C3DBoundi
+00be5a30	0099a2e0	??1CBaseClass@@UAE@XZ	0	0	0	prev 00be59c0 CTesselationData::CTesselationData | next 00be5bb0 std::_Cons_val<std::allocator<std::pair<unsigned_long,C
+00bedd10	00bed690	-	0	0	0	prev 00bedbf0 std::vector::_M_insert_overflow | next 00bedd20 std::__unguarded_insertion_sort_aux
+00bee210	00bedec0	?_M_fill_insert@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXPAPBVCTexture@@IABQBV3@@Z	0	0	0	prev 00bee140 std::__make_heap | next 00bee280 std::iter_swap
+00bee830	00bee280	??$iter_swap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0@Z	0	0	0	prev 00bee7b0 _global::Copy_PairLongPairTextureDecal_00bee7b0 | next 00bee840 std::__unguarded_insertion_sort_aux
+00bf9740	00bf95d0	-	0	0	0	prev 00bf96f0 std::vector<CEngineTexturePalette::CPaletteEntry, std:: | next 00bf97a0 std::vector<CEngineTexturePalette::CPaletteEntry>::resi
+00bfb650	00bd9b90	-	0	0	0	prev 00bfb590 CLocalDetailPrimitiveMeshZSpriteBatch::~CLocalDetailPri | next 00bfb750 _global::GFDataIsInsideBlock<C4DVector*>
+00bfb660	00bd9ca0	-	0	0	0	prev 00bfb590 CLocalDetailPrimitiveMeshZSpriteBatch::~CLocalDetailPri | next 00bfb750 _global::GFDataIsInsideBlock<C4DVector*>
+00bfb670	00bd9ca0	-	0	0	0	prev 00bfb590 CLocalDetailPrimitiveMeshZSpriteBatch::~CLocalDetailPri | next 00bfb750 _global::GFDataIsInsideBlock<C4DVector*>
+00bfb680	00bd9b90	-	0	0	0	prev 00bfb590 CLocalDetailPrimitiveMeshZSpriteBatch::~CLocalDetailPri | next 00bfb750 _global::GFDataIsInsideBlock<C4DVector*>
+00bfb690	00bd9ca0	-	0	0	0	prev 00bfb590 CLocalDetailPrimitiveMeshZSpriteBatch::~CLocalDetailPri | next 00bfb750 _global::GFDataIsInsideBlock<C4DVector*>
+00c20800	00c25ca0	??1CSampleRef@@QAE@XZ	0	0	7	prev 00c207f0 CSoundEvent::~CSoundEvent | next 00c20810 CSoundEvent::StopListening
+00c330f0	00c3c360	-	0	0	0	prev 00c330e0 _global::SetMemberConst_00c330e0 | next 00c33100 CCodaObjectBase::operator delete
+00c3cb20	00c3c360	-	0	0	0	prev 00c3cb00 CVtable_012b586c::vfunc_0 | next 00c3cb30 CVtable_012b5868::~CVtable_012b5868
+00c42a50	00bfea70		0	0	0	prev 00c42a20 _global::RandomBelow_00c42a70 | next 00c42a60 CPlaybackEntry::CPlaybackEntry
+00c43880	00c3c4a0	?M@C_00c3c4a0@@QAEPAXXZ	0	0	0	prev 00c43810 CAudioObject::ReleaseQueue | next 00c43890 CAudioObject::Devirtualize
+00c69690	00c744e0	-	0	0	0	prev 00c69680 CDspGain::~CDspGain | next 00c696a0 CDspGain::`scalar deleting destructor'
+00c8cb10	00c8cae0	@ov_open_callbacks@16	0	0	0	prev 00c8cae0 libvorbis::ov_open_callbacks | next 00c8cb20 libvorbis::ov_test_callbacks
+00c8cb40	00c8cb20	-	0	0	0	prev 00c8cb20 libvorbis::ov_test_callbacks | next 00c8cb70 libvorbis::ov_bitrate
+00c90f50	00c90f10	-	0	0	0	prev 00c90f10 libogg::oggpack_writeinit | next 00c90fc0 libogg::oggpack_write
+00c91310	00c912f0	-	0	0	0	prev 00c912f0 libogg::oggpack_reset | next 00c91320 libogg::oggpack_writeclear
+00c91350	00c91320	-	0	0	0	prev 00c91320 libogg::oggpack_writeclear | next 00c91360 libogg::oggpack_readinit
+00c91390	00c91360	-	0	0	0	prev 00c91360 libogg::oggpack_readinit | next 00c913a0 libogg::oggpack_look
+00c91560	00c91530	@oggpack_adv@8	0	0	0	prev 00c91530 libogg::oggpack_adv | next 00c91570 libogg::oggpack_adv1
+00c91590	00c91570	-	0	0	0	prev 00c91570 libogg::oggpack_adv1 | next 00c915a0 libogg::oggpack_read
+00c917e0	00c917b0	@oggpack_bytes@4	0	0	0	prev 00c917d0 libogg::oggpack_bits | next 00c91800 libogg::oggpack_get_buffer
+00c917f0	00c917d0	-	0	0	0	prev 00c917d0 libogg::oggpack_bits | next 00c91800 libogg::oggpack_get_buffer
+00c91810	00c91800	-	0	0	0	prev 00c91800 libogg::oggpack_get_buffer | next 00c91820 libvorbis::_vp_global_look
+00c9bc80	00c969b0	@fdrffti@12	0	0	0	prev 00c9bc50 _global::drft_init | next 00c9bc90 libvorbis::drft_clear
+00c9cf00	00c90f10	-	0	0	0	prev 00c9cd20 libvorbis::vorbis_bitrate_init | next 00c9cf10 libvorbis::vorbis_bitrate_clear
+00caa6a0	00cb1460	?AddTailI@CBaseList@@QAEPAU__POSITION@@PAX@Z	0	0	0	prev 00caa4a0 _global::AMovieSetupRegisterFilter | next 00caa6e0 _global::Uninitialise
+00caa6b0	00cb1540	?AddTail@CBaseList@@QAEHPAV1@@Z	0	0	0	prev 00caa4a0 _global::AMovieSetupRegisterFilter | next 00caa6e0 _global::Uninitialise
+00caa6c0	00cb13c0	?FindI@CBaseList@@QBEPAU__POSITION@@PAX@Z	0	0	0	prev 00caa4a0 _global::AMovieSetupRegisterFilter | next 00caa6e0 _global::Uninitialise
+00caeef0	00cb1380	-	0	0	0	prev 00caeea0 _global::TailJmp__CEngineLandscapePatch_00cb1890_00caee | next 00caef40 IMediaSeeking::vcall{40}
+00caef00	00cb13a0	-	0	0	0	prev 00caeea0 _global::TailJmp__CEngineLandscapePatch_00cb1890_00caee | next 00caef40 IMediaSeeking::vcall{40}
+00caef10	00cb13f0	-	0	0	0	prev 00caeea0 _global::TailJmp__CEngineLandscapePatch_00cb1890_00caee | next 00caef40 IMediaSeeking::vcall{40}
+00caef20	00cb16a0	?AddBeforeI@CBaseList@@QAEPAU__POSITION@@PAU2@PAX@Z	0	0	0	prev 00caeea0 _global::TailJmp__CEngineLandscapePatch_00cb1890_00caee | next 00caef40 IMediaSeeking::vcall{40}
+00caef30	00cb1460	?AddTailI@CBaseList@@QAEPAU__POSITION@@PAX@Z	0	0	0	prev 00caeea0 _global::TailJmp__CEngineLandscapePatch_00cb1890_00caee | next 00caef40 IMediaSeeking::vcall{40}
+00cb0cb0	00cb1380	-	0	0	0	prev 00cb0ca0 _global::TailJmp__CEngineLandscapePatch_00cb1890_00cb0c | next 00cb0d20 CWorkerThread_00cb0d20::~CWorkerThread_00cb0d20
+00cb0cc0	00cb1900	?dtor_CPersistTraits_CReactionFrequencyTraitsArray_@@YIXPAUCPersistTraits_CReactionFrequencyTraitsArray_@@@Z	0	0	0	prev 00cb0ca0 _global::TailJmp__CEngineLandscapePatch_00cb1890_00cb0c | next 00cb0d20 CWorkerThread_00cb0d20::~CWorkerThread_00cb0d20
+00cb63f0	00cb6230	??$swap@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXAAU?$pair@VCCharString@@VCScriptInfo@@@0@0@Z	0	0	0	prev 00cb62f0 _global::CopyBackward_PairCharStringScriptInfo_00cb62f0 | next 00cb6400 _global::Dtor_CCharStringBase_00cb6400
+00cb6fb0	00cb6e20	-	0	0	0	prev 00cb6f10 std::sort_heap | next 00cb6fd0 std::vector<std::pair<CCharString,CScriptInfo>>::_M_ins
+00cb71f0	00cb6e20	-	0	0	0	prev 00cb7140 std::__partial_sort | next 00cb7210 std::vector<std::pair<CCharString, CScriptInfo>, std::a
+00cb9e30	00cb9230	??$swap@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@@std@@YIXAAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@0@Z	0	0	0	prev 00cb9da0 std::__median | next 00cb9e40 std::__unguarded_insertion_sort_aux
+00cbb260	00cba7e0	-	0	0	0	prev 00cbb200 std::__destroy_aux<struct_std::pair<class_CCharString,_ | next 00cbb270 std::__unguarded_insertion_sort_aux
+00cbb2c0	00cba8e0	??$swap@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXAAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0@Z	0	0	0	prev 00cbb270 std::__unguarded_insertion_sort_aux | next 00cbb2d0 std::__unguarded_insertion_sort_aux<std::pair<CCharStri
+00cd4520	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	0	0	0	prev 00cd4500 CScriptDataBase::CScriptDataBase | next 00cd4530 CScriptDataBase::`scalar deleting destructor'
+00cd4590	0099eae0	??1CCharString@@QAE@XZ	0	0	0	prev 00cd4580 _unattributed::CStringOwner_00cd4580 | next 00cd45a0 CUnprovenRecord_00cd45a0::CUnprovenRecord_00cd45a0
+00cdbf00	00cdbc50	-	0	0	0	prev 00cdbeb0 std::_Rb_tree<class_CCharString,_struct_std::pair<class | next 00cdbf10 std::vector<CDataMarkerOutput::CElement, std::allocator
+00cdd100	00cbd510	??1CScriptBase@@UAE@XZ	0	0	0	prev 00cdd0d0 std::vector<NScript::CQ_AmbushTradersScript::TeleportDa | next 00cdd160 CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>::CLev
+00cdd110	00cbd510	??1CScriptBase@@UAE@XZ	0	0	0	prev 00cdd0d0 std::vector<NScript::CQ_AmbushTradersScript::TeleportDa | next 00cdd160 CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>::CLev
+00cdd120	00cbd510	??1CScriptBase@@UAE@XZ	0	0	0	prev 00cdd0d0 std::vector<NScript::CQ_AmbushTradersScript::TeleportDa | next 00cdd160 CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>::CLev
+00cdd130	00cbd510	??1CScriptBase@@UAE@XZ	0	0	0	prev 00cdd0d0 std::vector<NScript::CQ_AmbushTradersScript::TeleportDa | next 00cdd160 CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>::CLev
+00cdd140	00cbd510	??1CScriptBase@@UAE@XZ	0	0	0	prev 00cdd0d0 std::vector<NScript::CQ_AmbushTradersScript::TeleportDa | next 00cdd160 CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>::CLev
+00cdd150	00cbd510	??1CScriptBase@@UAE@XZ	0	0	0	prev 00cdd0d0 std::vector<NScript::CQ_AmbushTradersScript::TeleportDa | next 00cdd160 CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>::CLev
+00d833f0	00cbd510	??1CScriptBase@@UAE@XZ	0	0	0	prev 00d83350 NScript::CQ_HeroSoulsBriarScript::~CQ_HeroSoulsBriarScr | next 00d83400 NScript::CQ_HeroSoulsMotherScript::CQ_HeroSoulsMotherSc
+00e1f3d0	cda552d4	-	0	0	0	prev 00e1f3a0 NScript::CQR_EscortTraderScript::EscortTrader | next 00e1f3e0 NScript::CQR_EscortTraderScript::CAttackingBandit::Init
+00e7b3e0	00cbd510	??1CScriptBase@@UAE@XZ	0	0	0	prev 00e7b2e0 NScript::CV_ExposeMayorScript::~CV_ExposeMayorScript | next 00e7b3f0 NScript::CV_FishermanScript::CV_FishermanScript
+00f38400	00f381f0	-	0	0	0	prev 00f38350 _unattributed::ScalarDeletingDestructor_CBufferOwner_00 | next 00f38410 std::_Construct
+00f38760	00f386d0	??1?$vector@UCResourcePage@CGPUScratchBufferTextureManager@@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@QAE@XZ	0	0	0	prev 00f38710 std::vector<CGPUScratchBufferTextureManager::CResourceP | next 00f38770 std::vector<CGPUScratchBufferTextureManager::CResourceP
+00f3f870	00f3f780	??1CRetailVector_SBufferEntry12@@QAE@XZ	0	0	0	prev 00f3f820 std::vector<CArray<unsigned short>, std::allocator<CArr | next 00f3f890 std::vector<CArray<unsigned short>, std::allocator<CArr
+00f3fae0	00f3f960	-	0	0	0	prev 00f3faa0 _global::PushBack_CElement12_00a87090_00f3faa0 | next 00f3faf0 std::vector<CArray<unsigned short>, std::allocator<CArr
+01210f10	00bfeb34		0	0	0	prev 01210f03 _global::Unwind@01210f03 | next 01210f20 _global::Unwind@01210f20
+01211830	00bfeb34		0	0	0	prev 01211823 _global::Unwind@01211823 | next 01211840 _global::Unwind@01211840
+01212450	00bfeb34		0	0	0	prev 01212440 _global::Unwind@01212440 | next 01212460 _global::Unwind@01212460
+01212f00	00bfeb34		0	0	0	prev 01212ef3 _global::Unwind@01212ef3 | next 01212f10 _global::Unwind@01212f10
+01212f50	00bfeb34		0	0	0	prev 01212f43 _global::Unwind@01212f43 | next 01212f60 _global::Unwind@01212f60
+01212f80	00bfeb34		0	0	0	prev 01212f73 _global::Unwind@01212f73 | next 01212f90 _global::Unwind@01212f90
+01213660	00bfeb34		0	0	0	prev 01213653 _global::Unwind@01213653 | next 01213670 _global::Unwind@01213670
+01213d00	00bfeb34		0	0	0	prev 01213cf3 _global::Unwind@01213cf3 | next 01213d10 _global::Unwind@01213d10
+01213d50	00bfeb34		0	0	0	prev 01213d43 _global::Unwind@01213d43 | next 01213d60 _global::Unwind@01213d60
+01213da0	00bfeb34		0	0	0	prev 01213d93 _global::Unwind@01213d93 | next 01213db0 _global::Unwind@01213db0
+01214f50	00bfeb34		0	0	0	prev 01214f40 _global::Unwind@01214f40 | next 01214f60 _global::Unwind@01214f60
+01214ff0	00bfeb34		0	0	0	prev 01214fe0 _global::Unwind@01214fe0 | next 01215000 _global::Unwind@01215000
+01215010	00bfeb34		0	0	0	prev 01215000 _global::Unwind@01215000 | next 01215020 _global::Unwind@01215020
+01215030	00bfeb34		0	0	0	prev 01215020 _global::Unwind@01215020 | next 01215040 _global::Unwind@01215040
+01215050	00bfeb34		0	0	0	prev 01215040 _global::Unwind@01215040 | next 01215060 _global::Unwind@01215060
+01215070	00bfeb34		0	0	0	prev 01215060 _global::Unwind@01215060 | next 01215080 _global::Unwind@01215080
+01215110	00bfeb34		0	0	0	prev 01215100 _global::Unwind@01215100 | next 01215120 _global::Unwind@01215120
+01215130	00bfeb34		0	0	0	prev 01215120 _global::Unwind@01215120 | next 01215140 _global::Unwind@01215140
+01215270	00bfeb34		0	0	0	prev 01215260 _global::Unwind@01215260 | next 01215280 _global::Unwind@01215280
+01215320	00bfeb34		0	0	0	prev 01215310 _global::Unwind@01215310 | next 01215330 _global::Unwind@01215330
+01215a40	00bfeb34		0	0	0	prev 01215a30 _global::Unwind@01215a30 | next 01215a50 _global::Unwind@01215a50
+012160b0	00bfeb34		0	0	0	prev 012160a0 _global::Unwind@012160a0 | next 012160c0 _global::Unwind@012160c0
+012160d0	00bfeb34		0	0	0	prev 012160c0 _global::Unwind@012160c0 | next 012160e0 _global::Unwind@012160e0
+01216240	00bfeb34		0	0	0	prev 01216230 _global::Unwind@01216230 | next 01216250 _global::Unwind@01216250
+01216280	00bfeb34		0	0	0	prev 01216270 _global::Unwind@01216270 | next 01216290 _global::Unwind@01216290
+012162a0	00bfeb34		0	0	0	prev 01216290 _global::Unwind@01216290 | next 012162b0 _global::Unwind@012162b0
+012167e0	00bfeb34		0	0	0	prev 012167d0 _global::Unwind@012167d0 | next 012167f0 _global::Unwind@012167f0
+01216c10	00bfeb34		0	0	0	prev 01216c00 _global::Unwind@01216c00 | next 01216c20 _global::Unwind@01216c20
+01217030	00bfeb34		0	0	0	prev 01217020 _global::Unwind@01217020 | next 01217040 _global::Unwind@01217040
+01217050	00bfeb34		0	0	0	prev 01217040 _global::Unwind@01217040 | next 01217060 _global::Unwind@01217060
+01217070	00bfeb34		0	0	0	prev 01217060 _global::Unwind@01217060 | next 01217080 _global::Unwind@01217080
+012170b0	00bfeb34		0	0	0	prev 012170a0 _global::Unwind@012170a0 | next 012170c0 _global::Unwind@012170c0
+01217130	00bfeb34		0	0	0	prev 01217120 _global::Unwind@01217120 | next 01217140 _global::Unwind@01217140
+01217150	00bfeb34		0	0	0	prev 01217140 _global::Unwind@01217140 | next 01217160 _global::Unwind@01217160
+012173f0	00bfeb34		0	0	0	prev 012173e0 _global::Unwind@012173e0 | next 01219e90 _global::`dynamic initializer for 'gIME'' (object symbo
