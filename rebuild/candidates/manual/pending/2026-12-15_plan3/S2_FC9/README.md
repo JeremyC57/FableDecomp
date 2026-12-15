@@ -1,10 +1,13 @@
 # Plan 3 kit S2_FC9: CTCCarryable::GetCarrySlotActive / GetCarrySlotPassive replace referenced fake stand-in GetSubDef copies with the home's real body
 
-Staged and gated; nothing landed. Gated on origin/FullDecomp 20e3ed7ce0; the run ends with `KIT_S2_FC9_GATES_PASS`. N2 round 10, family (c), rank 3 (home-first).
-**Open question for the coordinator (S2_SUBDEF-4 / S2_SELFIX-5):** the home 0x005CC10E is NODUPLICATES, but its selection fix cannot follow yet:
-- A third CTCCarryable caller, 0x00705D40 SetAsCarriedBy, emits a DIFFERENT 182 B copy (964c770d33b5). It is a speed-mode instance of its own same-TU real body.
-- That row includes the shared CDefinitionManager.h / CCarryableDef.h under renamed `*Fields` names, so the size-body opt-in cannot reach it without a row port.
-- At HEAD, 25 other landed TUs already emit the identical 162 B pick-any copy against the NODUPLICATES home (`logs/CENSUS.tsv`). This kit adds two more of the same state and no new kind of debt.
+Staged and gated; nothing landed. Gated on origin/FullDecomp a0d83d3ca0 (with N1_TCP0 6d6f5c374b); the run ends with `KIT_S2_FC9_GATES_PASS`. N2 round 10, family (c), rank 3 (home-first).
+**No S kit: blocked by 0x00705D40.** Advisor ruling (relayed by the coordinator): this kit may land alone. 6b reads only HEAD debt, LNK2005 stays 1 / 1,
+25 TUs are already in this state, and holding the kit brings the selection fix no closer (the S2_SUBDEF-4 amendment).
+- Why the home 0x005CC10E's selection fix cannot follow: a third CTCCarryable caller, 0x00705D40 SetAsCarriedBy, emits a DIFFERENT 182 B copy (964c770d33b5),
+  a speed-mode instance of its own same-TU real body. That row includes the shared CDefinitionManager.h / CCarryableDef.h under renamed `*Fields` names,
+  so the size-body opt-in cannot reach it without a row port.
+- T3_ADD books that port; the 0x005CC10E selection fix lands directly behind it.
+- At HEAD, 25 other landed TUs already emit the identical 162 B pick-any copy against the NODUPLICATES home (`logs/CENSUS.tsv`).
 
 Changes:
 - 2 landed rows change (sources only; tests unchanged): 0x00705CC0 GetCarrySlotActive and 0x00705D00 GetCarrySlotPassive.
@@ -20,7 +23,7 @@ Changes:
 | 0x00705D00 | pick-any 11 B stand-in | 162 B c6579eb23e78, IDENTICAL |
 
 ## T3
-No queue line names 0x005CC10E.
+No queue line names 0x005CC10E. T3_ADD adds the 0x00705D40 row-port line (step 8b).
 
 ## Gates (`logs/land_check.log`)
 | gate | result |
@@ -33,9 +36,10 @@ No queue line names 0x005CC10E.
 | LEAFEQ | 2 / 2 (52 B, 1 relocation each) |
 | owner link (7b, with 0x005CC10E and 0x00705D40) | 1 LNK2005 line on both sides (0x005CC10E), 0 LNK1169 lines in the saved logs, 0 gained |
 | tracker | 0 moves |
+| 8b | 1 T3_PORT_QUEUE line added (the 0x00705D40 port) |
 
 ## Landing
-Pending the ruling above. Until then, the 0x005CC10E selection fix waits for a 0x00705D40 port.
+Alone (no S kit: blocked by 0x00705D40); queued after N1_TCP and before S2_FC2. Any later S kit that stages CDefinitionManager.h must be gated on a tip that contains this kit.
 
     KIT_DIR=rebuild/candidates/manual/pending/2026-12-15_plan3 TAG=adv \
       bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/c32/land_followon.sh S2_FC9 \
