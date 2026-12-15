@@ -2,7 +2,7 @@
 // Leaf: ?IsLineOfSight@CWorldMap@@QBE_NABVC3DVector@@0@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0063AEE0, 514 bytes, `ret 8`, ebp frame (`and esp,-8`).
-// Callees: _ftol 0x00BFEA70, and GetThemeMinCameraSizeZOffsetAt(const C2DCoordI&) 0x0063A7E0 inlined (IsPosInMap
+// Callees: _ftol 0x00BFEA70, and GetThemeSizeZAtBlock(const C2DCoordI&) 0x0063A7E0 inlined (kit o02: was spelt GetThemeMinCameraSizeZOffsetAt, 0x0063A5F0's name; IsPosInMap
 //   0x004FC5B0, slot 17 GetMapNumberAt +0x44, slot 10 IsMapLoaded +0x28, ConvertWorldMapCoordsToLocalCoords 0x004FC3C0,
 //   slot 19 PeekMap +0x4C, CMap::GetThemeSizeZAt 0x00820100); the block-corner offset table 0x01385818 {(0,1),(1,1),(1,0),(0,0)}.
 // Layout: the landed 0x0063A7E0 CWorldMap model (retail offsets).
@@ -28,8 +28,15 @@ public:
     // theme/height TU callees (0x0063Axxx rows)
     float GetGroundSizeZAt(const C3DVector& localPos) const;      // 0x0081EA50
     float GetInterpolatedSizeZAt(const C3DVector& localPos) const; // 0x008200B0
+    // Naming plan 3 kit o02 (n06 access leftovers; owner 2026-12-15 "Allow, with proof"): both are protected const in Ego_r, FableWin
+    //   and Ego_d (?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z, ?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z), and retail
+    //   CWorldMap members call them on PeekMap(map) (0x0063A5F0 / 0x0063BB40 -> 0x0081FA90, 0x0063A7E0 -> 0x00820100), so CMap names
+    //   CWorldMap a friend, as engine/CMap.h does (FABLE_RETAIL_CMAP_CWORLDMAP_FRIEND). PDBs carry no friend records. Access only.
+    friend class CWorldMap;
+protected:
     float GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const; // 0x0081FA90
     float GetThemeSizeZAt(const C2DCoordI& pos) const;            // 0x00820100
+public:
     float GetGroundSizeZAt(const C2DCoordI& pos) const;           // 0x00820080
     long GetSoundAt(const C2DCoordI& pos) const;                  // 0x0081F590
     bool IsPassableAtBlock(const C2DCoordI& pos) const;           // 0x0081F630
@@ -121,11 +128,11 @@ public:
     bool IsPosInMap(const C3DVector& pos) const;                     // 0x004FC600
     C2DCoordI ConvertWorldMapCoordsToLocalCoords(long map, const C2DCoordI& pos) const; // 0x004FC3C0
     C3DVector ConvertWorldMapCoordsToLocalCoords(long map, const C3DVector& pos) const; // 0x004FC2A0
-    FABLE_FORCEINLINE float GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const;   // 0x0063A7E0 (inlined here)
+    FABLE_FORCEINLINE float GetThemeSizeZAtBlock(const C2DCoordI& pos) const;   // 0x0063A7E0 (inlined here; kit o02: was 0x0063A5F0's name GetThemeMinCameraSizeZOffsetAt)
     bool IsLineOfSight(const C3DVector& from, const C3DVector& to) const;
 };
 
-FABLE_FORCEINLINE float CWorldMap::GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const
+FABLE_FORCEINLINE float CWorldMap::GetThemeSizeZAtBlock(const C2DCoordI& pos) const
 {
     if (IsPosInMap(pos))
     {
@@ -174,7 +181,7 @@ bool CWorldMap::IsLineOfSight(const C3DVector& from, const C3DVector& to) const
         unsigned char blocked = 0;
         for (long i = 0; i < 4; ++i) {
             C2DCoordI cell((long)((float)s_BlockCornerOffsets[i].x + pos.X), (long)((float)s_BlockCornerOffsets[i].y + pos.Y));
-            if (GetThemeMinCameraSizeZOffsetAt(cell) > pos.Z)
+            if (GetThemeSizeZAtBlock(cell) > pos.Z)
                 ++blocked;
             if (blocked == 4) {
                 visible = false;

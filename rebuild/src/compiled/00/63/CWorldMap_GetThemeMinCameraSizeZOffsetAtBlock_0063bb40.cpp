@@ -1,4 +1,5 @@
 // CWorldMap::GetThemeMinCameraSizeZOffsetAtBlock(const C2DCoordI&) -- per-block query: forwards to CMap::GetThemeMinCameraSizeZOffsetAt of the loaded map holding the block, else 0
+// Leaf: ?GetThemeMinCameraSizeZOffsetAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail 0x000063bb40, 0x70 bytes (world-map theme/height TU, 0x0063Axxx). Callees: IsPosInMap(C2DCoordI) 0x004FC5B0,
 // slot 17 GetMapNumberAt(C2DCoordI) [+0x44], slot 10 IsMapLoaded [+0x28], ConvertWorldMapCoordsToLocalCoords(long,
@@ -9,6 +10,10 @@
 // sits 4/8/12.. bytes lower in retail: Maps +0x20 (PDB +0x24), Granularity +0x50 (PDB +0x60),
 // MapPlacementPitch +0x58 (PDB +0x68), Area +0x5C..+0x68 (PDB +0x6C..+0x78), MapPlacement +0x6C
 // (PDB +0x7C), PlayerPositionInfo +0x78 (PDB +0x8C), LoadedMaps +0x90 (PDB +0xAC)).
+// Owner port (naming plan 3 kit o02): 0x0063BF20 GetHighestThemeMinCameraSizeZOffsetInArea and 0x0063C230
+//   GetAverageThemeMinCameraSizeZOffsetInArea inline this body and emit it as a pick-any COMDAT, while this row defined it strongly: a
+//   link-level duplicate (LNK2005). It is now an inline definition, and a scaffolding helper takes its address so this object emits the same
+//   pick-any COMDAT as those rows (the nf86 / nf88 form, as kit r16): comdat_cmp IDENTICAL against both. The bytes are the same.
 #include "engine/C3DVector.h"
 
 
@@ -29,8 +34,15 @@ public:
     // theme/height TU callees (0x0063Axxx rows)
     float GetGroundSizeZAt(const C3DVector& localPos) const;      // 0x0081EA50
     float GetInterpolatedSizeZAt(const C3DVector& localPos) const; // 0x008200B0
+    // Naming plan 3 kit o02 (n06 access leftovers; owner 2026-12-15 "Allow, with proof"): both are protected const in Ego_r, FableWin
+    //   and Ego_d (?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z, ?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z), and retail
+    //   CWorldMap members call them on PeekMap(map) (0x0063A5F0 / 0x0063BB40 -> 0x0081FA90, 0x0063A7E0 -> 0x00820100), so CMap names
+    //   CWorldMap a friend, as engine/CMap.h does (FABLE_RETAIL_CMAP_CWORLDMAP_FRIEND). PDBs carry no friend records. Access only.
+    friend class CWorldMap;
+protected:
     float GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const; // 0x0081FA90
     float GetThemeSizeZAt(const C2DCoordI& pos) const;            // 0x00820100
+public:
     float GetGroundSizeZAt(const C2DCoordI& pos) const;           // 0x00820080
     long GetSoundAt(const C2DCoordI& pos) const;                  // 0x0081F590
     bool IsPassableAtBlock(const C2DCoordI& pos) const;           // 0x0081F630
@@ -125,7 +137,7 @@ public:
     float GetThemeMinCameraSizeZOffsetAtBlock(const C2DCoordI& pos) const;
 };
 
-float CWorldMap::GetThemeMinCameraSizeZOffsetAtBlock(const C2DCoordI& pos) const
+inline float CWorldMap::GetThemeMinCameraSizeZOffsetAtBlock(const C2DCoordI& pos) const
 {
     if (IsPosInMap(pos))
     {
@@ -138,4 +150,8 @@ float CWorldMap::GetThemeMinCameraSizeZOffsetAtBlock(const C2DCoordI& pos) const
         }
     }
     return 0.0f;
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline member's COMDAT; never called)
+typedef float (CWorldMap::*GetThemeMinCameraSizeZOffsetAtBlockPtr)(const C2DCoordI&) const;
+GetThemeMinCameraSizeZOffsetAtBlockPtr AddressOfGetThemeMinCameraSizeZOffsetAtBlock() { return &CWorldMap::GetThemeMinCameraSizeZOffsetAtBlock; }
 }

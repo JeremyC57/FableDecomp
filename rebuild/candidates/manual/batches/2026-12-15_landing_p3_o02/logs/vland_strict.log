@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0063a7e0   RELOCATION_MATCH PASS   GetThemeSizeZAtBlock
+
+WINS: 1
+  0063a7e0 RELOCATION_MATCH CWorldMap::?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z

@@ -19,6 +19,10 @@
 // (PDB +0x7C), PlayerPositionInfo +0x78 (PDB +0x8C), LoadedMaps +0x90 (PDB +0xAC)).
 // NF70 (round 7, land1117fu q10727): moved onto engine/CMap.h + engine/CWorldMap.h (the local CMap / CWorldMap / C2DCoordI models are gone; NF62's 0x0063A540
 //   define block); the CMap callee is the protected const PDB member, reached as CWorldMap is CMap's friend (FABLE_RETAIL_CMAP_CWORLDMAP_FRIEND).
+// Owner port (naming plan 3 kit o02, n08 F2): 0x0063B0F0 GetHighestThemeSizeZInArea and 0x0063AEE0 IsLineOfSight inline this body and emit it
+//   as a pick-any COMDAT (spelt with 0x0063A5F0's name until this kit), while this row defined it strongly: a link-level duplicate
+//   (LNK2005). It is now an inline definition, and a scaffolding helper takes its address so this object emits the same pick-any COMDAT
+//   as those rows (the nf86 / nf88 form, as kit r16): comdat_cmp IDENTICAL against both. The bytes are the same.
 #define FABLE_RETAIL_CWORLDMAP
 #define FABLE_RETAIL_CMAP_THEMESIZEZ
 #define FABLE_RETAIL_CMAP_CWORLDMAP_FRIEND
@@ -34,7 +38,7 @@
 #include "engine/CMap.h"
 #include "engine/CWorldMap.h"
 
-float CWorldMap::GetThemeSizeZAtBlock(const C2DCoordI& pos) const
+inline float CWorldMap::GetThemeSizeZAtBlock(const C2DCoordI& pos) const
 {
     if (IsPosInMap(pos))
     {
@@ -47,4 +51,8 @@ float CWorldMap::GetThemeSizeZAtBlock(const C2DCoordI& pos) const
         }
     }
     return 0.0f;
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline member's COMDAT; never called)
+typedef float (CWorldMap::*GetThemeSizeZAtBlockPtr)(const C2DCoordI&) const;
+GetThemeSizeZAtBlockPtr AddressOfGetThemeSizeZAtBlock() { return &CWorldMap::GetThemeSizeZAtBlock; }
 }

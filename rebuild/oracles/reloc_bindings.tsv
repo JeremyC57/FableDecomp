@@ -44239,8 +44239,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetSubDef_007b9700@CDefClassBase@@QAE_NPAUCDefPointer@@@Z	007b9700	007b8680
 ?GetTableAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z	006924b0	0087e7a0
 ?GetTableAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@J@Z	006924b0	008440c0
-?GetThemeMinCameraSizeZOffsetAt@CMap@@QBEMABVC2DCoordI@@@Z	0081fa90	0063a5f0
-?GetThemeSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	00820100	0063aee0
 ?Grab@map_T_00430345@std@@QAEXPAD0@Z	0043019f	00430345
 ?Grab@map_T_0045433f@std@@QAEXPAD0@Z	0043019f	0045433f
 ?Grab_00451a9c@CDisplayManager@@QAEXPAD0@Z	00451a9c	00453554

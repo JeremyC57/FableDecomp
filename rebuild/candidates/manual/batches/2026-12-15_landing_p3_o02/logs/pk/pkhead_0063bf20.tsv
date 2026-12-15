@@ -1,0 +1,5 @@
+# leaf ?GetHighestThemeMinCameraSizeZOffsetInArea@CWorldMap@@QBEMABVC3DVector@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DCoordI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+EQ	EQ	0063bb40	c	pickany	114	114	n	n	?GetThemeMinCameraSizeZOffsetAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z

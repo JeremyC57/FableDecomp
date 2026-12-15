@@ -6,9 +6,9 @@
 //   carries the manifest name); this body takes theme heights (0x0063A390) and the inlined theme height (0x0063A7E0), so it is the
 //   theme-size-Z sibling and the manifest label is wrong.
 // Callees: _ftol 0x00BFEA70, CWorldMap::GetThemeSizeZAt(const C3DVector&) 0x0063A390 (Ego_r + FableWin; the PDBs order
-//   GetGroundSizeZAt then GetThemeSizeZAt, retail 0x0063A300 then 0x0063A390; naming kit n08 respelt the call from GetGroundSizeZAt), GetThemeMinCameraSizeZOffsetAt(const C2DCoordI&) 0x0063A7E0 inlined.
-//   Naming queue (kit n08 FINDINGS F2): 0x0063A7E0's landed self is GetThemeSizeZAtBlock (Ego_r + FableWin), the inline's body; the
-//   name used here is 0x0063A5F0's. Not respelt yet: the inline's pick-any COMDAT clashes (LNK2005) with the strong landed definer either way.
+//   GetGroundSizeZAt then GetThemeSizeZAt, retail 0x0063A300 then 0x0063A390; naming kit n08 respelt the call from GetGroundSizeZAt), GetThemeSizeZAtBlock(const C2DCoordI&) 0x0063A7E0 inlined.
+//   Naming plan 3 kit o02 (n08 F2): the inline was spelt with 0x0063A5F0's name GetThemeMinCameraSizeZOffsetAt; 0x0063A7E0's landed self is
+//   GetThemeSizeZAtBlock (Ego_r + FableWin), token for token this body. Its pick-any COMDAT equals 0x0063A7E0's, now pick-any too (owner port).
 // Layout: the landed 0x0063A7E0 CWorldMap model (retail offsets).
 #include "fable_compiler.h"
 #include <math.h>
@@ -40,8 +40,15 @@ public:
     // theme/height TU callees (0x0063Axxx rows)
     float GetGroundSizeZAt(const C3DVector& localPos) const;      // 0x0081EA50
     float GetInterpolatedSizeZAt(const C3DVector& localPos) const; // 0x008200B0
+    // Naming plan 3 kit o02 (n06 access leftovers; owner 2026-12-15 "Allow, with proof"): both are protected const in Ego_r, FableWin
+    //   and Ego_d (?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z, ?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z), and retail
+    //   CWorldMap members call them on PeekMap(map) (0x0063A5F0 / 0x0063BB40 -> 0x0081FA90, 0x0063A7E0 -> 0x00820100), so CMap names
+    //   CWorldMap a friend, as engine/CMap.h does (FABLE_RETAIL_CMAP_CWORLDMAP_FRIEND). PDBs carry no friend records. Access only.
+    friend class CWorldMap;
+protected:
     float GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const; // 0x0081FA90
     float GetThemeSizeZAt(const C2DCoordI& pos) const;            // 0x00820100
+public:
     float GetGroundSizeZAt(const C2DCoordI& pos) const;           // 0x00820080
     long GetSoundAt(const C2DCoordI& pos) const;                  // 0x0081F590
     bool IsPassableAtBlock(const C2DCoordI& pos) const;           // 0x0081F630
@@ -134,10 +141,10 @@ public:
     C2DCoordI ConvertWorldMapCoordsToLocalCoords(long map, const C2DCoordI& pos) const; // 0x004FC3C0
     C3DVector ConvertWorldMapCoordsToLocalCoords(long map, const C3DVector& pos) const; // 0x004FC2A0
     float GetThemeSizeZAt(const C3DVector& pos) const;                // 0x0063A390 (naming kit n08: was GetGroundSizeZAt, which is 0x0063A300)
-    FABLE_FORCEINLINE float GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const;   // 0x0063A7E0 (inlined here)
+    FABLE_FORCEINLINE float GetThemeSizeZAtBlock(const C2DCoordI& pos) const;   // 0x0063A7E0 (inlined here; kit o02: was 0x0063A5F0's name GetThemeMinCameraSizeZOffsetAt)
     float GetHighestThemeSizeZInArea(const C3DVector& tl, const C3DVector& br) const;
 };
-FABLE_FORCEINLINE float CWorldMap::GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const
+FABLE_FORCEINLINE float CWorldMap::GetThemeSizeZAtBlock(const C2DCoordI& pos) const
 {
     if (IsPosInMap(pos))
     {
@@ -197,7 +204,7 @@ float CWorldMap::GetHighestThemeSizeZInArea(const C3DVector& tl, const C3DVector
     C2DCoordI pos;
     for (pos.X = start.X; pos.X <= end.X; ++pos.X) {
         for (pos.Y = start.Y; pos.Y <= end.Y; ++pos.Y) {
-            h = GetThemeMinCameraSizeZOffsetAt(pos);
+            h = GetThemeSizeZAtBlock(pos);
             if (h > highest) highest = h;
         }
     }

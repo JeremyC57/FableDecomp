@@ -1,0 +1,6 @@
+# leaf ?IsLineOfSight@CWorldMap@@QBE_NABVC3DVector@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	0063a7e0	b	pickany	106	106	n	n	?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
