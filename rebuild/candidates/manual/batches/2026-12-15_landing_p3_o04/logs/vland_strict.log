@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009ad350   RELOCATION_MATCH PASS   GetPDefClassInfo
+009afb90   RELOCATION_MATCH PASS   LoadBinaryDefinitions
+
+WINS: 2
+  009ad350 RELOCATION_MATCH CDefinitionManager::?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z
+  009afb90 RELOCATION_MATCH CDefinitionManager::?LoadBinaryDefinitions@CDefinitionManager@@QAE_NAAVCDataInputStream@@@Z

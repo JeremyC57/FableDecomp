@@ -13522,7 +13522,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z	0098f0f0	0098f350
 ?GetInit@CPixelFormat@@QBE?AVCPixelFormatInit@@XZ	009e3870	00993f60
 ?LoadFromFile@CCharString@@QAEXAAVCAFile@@PAVCASuspendableProcess@@J@Z	0099f2e0	0099fa50
-?LowerBound@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@@ABK@Z	009b2230	009ad580
 ??$__unguarded_linear_insert@PAU?$pair@KUSValue8@@@std@@U12@V?$CKeyPairCompareLess@KUSValue8@@@@@std@@YIXPAU?$pair@KUSValue8@@@0@U10@V?$CKeyPairCompareLess@KUSValue8@@@@@Z	009b1a30	009b4650
 ??$__unguarded_linear_insert@PAU?$pair@KJ@std@@U12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@U10@V?$CKeyPairCompareLess@KJ@@@Z	009b1b00	009b46b0
 ?__unguarded_linear_insert@@YIXPAVCWideString@@V1@UCWideStringLess@@@Z	009b1870	009b58b0

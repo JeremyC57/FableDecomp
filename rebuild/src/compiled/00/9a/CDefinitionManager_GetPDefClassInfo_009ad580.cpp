@@ -1,5 +1,5 @@
 // CDefinitionManager::GetPDefClassInfo(const CCharString& name) -- the def-class record registered under a class name (looked up by the name's CRC), or null
-// Leaf: ?GetPDefClassInfo@CDefinitionManager@@
+// Leaf: ?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009AD580, 98 bytes (+ int3 padding), `ret 4`. Catalog name "CVectorMap_FindByKey";
 // Ego_r PDB: `?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@ABVCCharString@@@Z` (protected; the
 // unsigned-long overload `...@1@K@Z` is the landed 0x009AD350 "FindMapValueAt78", whose body this one inlines).
@@ -31,15 +31,17 @@ inline unsigned long CCharString::GetCRC() const
     return CCRC::Calc(0, GetPString(), GetLength());
 }
 
+namespace std {   // plan 3 kit o04: STLport std::pair, the spelling the landed 0x009AFB90 / 0x009AD350 bind for LowerBound 0x009B2230 (was a global pair stand-in)
 template <class A, class B> struct pair {
     A first;                                    // +0x00
     B second;                                   // +0x04
 };
+}
 template <class K, class V> class CKeyPairCompareLess { public:
 };
 template <class K, class V, class C> class CVectorMap {
 public:
-    typedef pair<K, V> value_type;
+    typedef std::pair<K, V> value_type;
     value_type* First;                          // +0x00
     value_type* Last;                           // +0x04
     value_type* EndOfStorage;                   // +0x08
@@ -88,7 +90,7 @@ public:
 protected:
     CDefClassInfo* GetPDefClassInfo(unsigned long key)   // 0x009AD350 (inlined here)
     {
-        pair<unsigned long, CDefClassInfo>* it = DefClassInfo.Find(key);
+        std::pair<unsigned long, CDefClassInfo>* it = DefClassInfo.Find(key);
         if (it == DefClassInfo.end())
             return 0;
         return &it->second;

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+009ad580   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+009ad580   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+009ad580   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009ad580   RELOCATION_MATCH PASS   GetPDefClassInfo
+009ad350   RELOCATION_MATCH PASS   GetPDefClassInfo
+
+WINS: 2
+  009ad580 RELOCATION_MATCH CDefinitionManager::?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@ABVCCharString@@@Z
+  009ad350 RELOCATION_MATCH CDefinitionManager::?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z

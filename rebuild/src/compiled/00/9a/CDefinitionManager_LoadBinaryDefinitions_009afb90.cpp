@@ -30,6 +30,7 @@
 #define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
 #define FABLE_RETAIL_STLP_SORT_FASTCALL
 #define FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETPDEFCLASSINFO_INLINE   // plan 3 kit o04: GetPDefClassInfo(unsigned long) is the header inline (was a strong copy here, LNK2005)
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
 #define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
@@ -98,13 +99,6 @@ template<> inline FABLE_STLP_DEFLOAD_CALLED unsigned char* std::vector<unsigned 
 #endif
 #define FABLE_RETAIL_STLP_ANIMATION_BYTE_VECTOR_OWNERS
 #include "stlport/fable_animation_byte_vector_owners.h"
-CDefinitionManager::CDefClassInfo* CDefinitionManager::GetPDefClassInfo(unsigned long crc)
-{
-    CVectorMap<unsigned long,CDefClassInfo>::iterator it = DefClassInfo.Find(crc);
-    if (it == DefClassInfo.end())
-        return 0;
-    return &it->second;
-}
 bool CDefinitionManager::LoadBinaryDefinitions(CDataInputStream& is)
 {
     if (is.IsEOF())
