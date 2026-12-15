@@ -1,0 +1,142 @@
+[step 0] 12:53:26 +1s
+[step 0b] 12:53:36 +11s
+[step 0e] 12:53:47 +22s
+header snapshot: rebuild/src/compiled/00/42/CAnimFilterNoGroup_ScalarDeletingDestructor_00429a45.cpp takes the HEAD text of rebuild/src/compiled/00/42/CAnimFilterBase_ScalarDeletingDestructor_00429a45.cpp (same address)
+header snapshot: rebuild/tests/00/42/CAnimFilterNoGroup_ScalarDeletingDestructor_00429a45_test.cpp takes the HEAD text of rebuild/tests/00/42/CAnimFilterBase_ScalarDeletingDestructor_00429a45_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/4a/CGameNavigatorManagerExternalInterface_ScalarDeletingDestructor_004a9260.cpp takes the HEAD text of rebuild/src/compiled/00/4a/CNavigatorManagerExternalInterface_ScalarDeletingDestructor_004a9260.cpp (same address)
+header snapshot: rebuild/tests/00/4a/CGameNavigatorManagerExternalInterface_ScalarDeletingDestructor_004a9260_test.cpp takes the HEAD text of rebuild/tests/00/4a/CNavigatorManagerExternalInterface_ScalarDeletingDestructor_004a9260_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/4c/C3DAnimationBlendState_ScalarDeletingDestructor_004c3cd0.cpp takes the HEAD text of rebuild/src/compiled/00/4c/C3DAnimationBlendState_scalardeletingdestructor_004c3cd0.cpp (same address)
+header snapshot: rebuild/tests/00/4c/C3DAnimationBlendState_ScalarDeletingDestructor_004c3cd0_test.cpp takes the HEAD text of rebuild/tests/00/4c/C3DAnimationBlendState_scalardeletingdestructor_004c3cd0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/55/C3DAnimationState_ScalarDeletingDestructor_005508b0.cpp takes the HEAD text of rebuild/src/compiled/00/55/CIVCountedPointeeBase_ScalarDeletingDestructor_005508b0.cpp (same address)
+header snapshot: rebuild/tests/00/55/C3DAnimationState_ScalarDeletingDestructor_005508b0_test.cpp takes the HEAD text of rebuild/tests/00/55/CIVCountedPointeeBase_ScalarDeletingDestructor_005508b0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentFlags_ScalarDeletingDestructor_005dfeb0.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dfeb0.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentFlags_ScalarDeletingDestructor_005dfeb0_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dfeb0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentTransitionInTime_ScalarDeletingDestructor_005dfed0.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dfed0.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentTransitionInTime_ScalarDeletingDestructor_005dfed0_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dfed0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentDelayTime_ScalarDeletingDestructor_005dfef0.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dfef0.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentDelayTime_ScalarDeletingDestructor_005dfef0_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dfef0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentCombatHandedness_ScalarDeletingDestructor_005dff10.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dff10.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentCombatHandedness_ScalarDeletingDestructor_005dff10_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dff10_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentCombatComboChain_ScalarDeletingDestructor_005dff30.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dff30.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentCombatComboChain_ScalarDeletingDestructor_005dff30_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dff30_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentCombatRecoil_ScalarDeletingDestructor_005dff50.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dff50.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentCombatRecoil_ScalarDeletingDestructor_005dff50_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dff50_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentCombatMisc_ScalarDeletingDestructor_005dff70.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dff70.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentCombatMisc_ScalarDeletingDestructor_005dff70_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dff70_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentCombatFlourishTargetOffset_ScalarDeletingDestructor_005dff90.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dff90.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentCombatFlourishTargetOffset_ScalarDeletingDestructor_005dff90_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dff90_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnim_ScalarDeletingDestructor_005dffb0.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dffb0.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentFollowingOnAnim_ScalarDeletingDestructor_005dffb0_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dffb0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentSetCreatureMode_ScalarDeletingDestructor_005dffd0.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dffd0.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentSetCreatureMode_ScalarDeletingDestructor_005dffd0_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dffd0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/5d/CAnimComponentFollowingOnAnimFilter_ScalarDeletingDestructor_005dfff0.cpp takes the HEAD text of rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dfff0.cpp (same address)
+header snapshot: rebuild/tests/00/5d/CAnimComponentFollowingOnAnimFilter_ScalarDeletingDestructor_005dfff0_test.cpp takes the HEAD text of rebuild/tests/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005dfff0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/70/C3DAnimationStateAlpha_ScalarDeletingDestructor_0070fe30.cpp takes the HEAD text of rebuild/src/compiled/00/70/CIVCountedPointeeBase_ScalarDeletingDestructor_0070fe30.cpp (same address)
+header snapshot: rebuild/tests/00/70/C3DAnimationStateAlpha_ScalarDeletingDestructor_0070fe30_test.cpp takes the HEAD text of rebuild/tests/00/70/CIVCountedPointeeBase_ScalarDeletingDestructor_0070fe30_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/a3/CWADBankStateBlock_ScalarDeletingDestructor_00a3a360.cpp takes the HEAD text of rebuild/src/compiled/00/a3/CBankStateBlock_ScalarDeletingDestructor_00a3a360.cpp (same address)
+header snapshot: rebuild/tests/00/a3/CWADBankStateBlock_ScalarDeletingDestructor_00a3a360_test.cpp takes the HEAD text of rebuild/tests/00/a3/CBankStateBlock_ScalarDeletingDestructor_00a3a360_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_ScalarDeletingDestructor_00a7d990.cpp takes the HEAD text of rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_scalardeletingdestructor_00a7d990.cpp (same address)
+header snapshot: rebuild/tests/00/a7/CNavBlockedQuadTreeNode_ScalarDeletingDestructor_00a7d990_test.cpp takes the HEAD text of rebuild/tests/00/a7/CNavBlockedQuadTreeNode_scalardeletingdestructor_00a7d990_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleDecal_ScalarDeletingDestructor_00bb9960.cpp takes the HEAD text of rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb9960.cpp (same address)
+header snapshot: rebuild/tests/00/bb/CEngineInternalPrimitiveParticleDecal_ScalarDeletingDestructor_00bb9960_test.cpp takes the HEAD text of rebuild/tests/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb9960_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/bc/CEngineInternalPrimitiveParticleSprite_ScalarDeletingDestructor_00bc2100.cpp takes the HEAD text of rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc2100.cpp (same address)
+header snapshot: rebuild/tests/00/bc/CEngineInternalPrimitiveParticleSprite_ScalarDeletingDestructor_00bc2100_test.cpp takes the HEAD text of rebuild/tests/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc2100_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/bc/CEngineInternalPrimitiveParticleLine_ScalarDeletingDestructor_00bc5320.cpp takes the HEAD text of rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc5320.cpp (same address)
+header snapshot: rebuild/tests/00/bc/CEngineInternalPrimitiveParticleLine_ScalarDeletingDestructor_00bc5320_test.cpp takes the HEAD text of rebuild/tests/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc5320_test.cpp (same address)
+header snapshot: 42 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 12:53:48 +23s
+[step 1e] 12:53:50 +25s
+header policy: 42 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 12:53:50 +25s
+catalog edits 44
+oracle edits 2
+rows: 0; owners: 21
+[step 2] 12:53:51 +26s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 2 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 12:53:54 +29s
+table lines 21 to apply; 0 adds already in the table
+{'add': 21} misses 0
+multi-target before 45 after 45 new []
+self_symbols lines added 0 replaced (in-place rows) 21
+descriptive lines added/replaced 0 (already present 0 )
+[step 3b] 12:53:54 +29s
+# residual binders: 0
+[step 4] 12:54:08 +43s
+regrade 21 / 21 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 12:55:13 +108s
+[step 5] 12:55:13 +108s
+00429a45 pk debt (EXTRA_RULES 2026-11-24): ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z @ 0040f020 object-identical to landed 005b3e4e's copy
+00429a45 pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 005b3e4e's copy
+00429a45 pk debt (EXTRA_RULES 2026-11-24): ??_GCAnimFilterBase@@UAEPAXI@Z @ 00834cd0 object-identical to landed 005b3e4e's copy
+004a9260 pk debt (EXTRA_RULES 2026-11-24): ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ @ 00429bf9 object-identical to landed 004a6e30's copy
+004a9260 pk debt (EXTRA_RULES 2026-11-24): ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@Z @ 004ae490 object-identical to landed 004a6e30's copy
+005dfeb0 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+005dfed0 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+005dfef0 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+005dff10 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+005dff30 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+005dff50 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+005dff70 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+005dff90 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+005dffb0 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+005dffd0 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+005dfff0 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e29d0 object-identical to landed 005dd670's copy
+00bb9960 pk debt (EXTRA_RULES 2026-11-24): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ @ 00bba140 object-identical to landed 00bb8690's copy
+00bb9960 pk debt (EXTRA_RULES 2026-11-24): ??_GCEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z @ 00bba1e0 object-identical to landed 00bb8690's copy
+00bc2100 pk debt (EXTRA_RULES 2026-11-24): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ @ 00bba140 object-identical to landed 00bc1420's copy
+00bc2100 pk debt (EXTRA_RULES 2026-11-24): ??_GCEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z @ 00bba1e0 object-identical to landed 00bc1420's copy
+00bc5320 pk debt (EXTRA_RULES 2026-11-24): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ @ 00bba140 object-identical to landed 00bc4cd0's copy
+00bc5320 pk debt (EXTRA_RULES 2026-11-24): ??_GCEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z @ 00bba1e0 object-identical to landed 00bc4cd0's copy
+pk_all EQ 585 NOADDR 1439 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 22; PK_DEBT copies object-identical to the landed emitter's: 22)
+[step 6] 12:56:04 +159s
+vtgate2: 21 objects with a vftable, 5 OK, 16 as recorded in VT_ACCEPT.tsv
+[step 6b] 12:56:47 +202s
+strong-definition pre-check: 21 row objects, 412 self hits compiled, 0 clashes, 23 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
+[step 7] 12:57:13 +228s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 12:57:13 +228s
+[step 7d] 12:57:13 +228s
+leaf equality 00429a45: LEAFEQ PASS (29 bytes, 2 relocations, map 1 lines)
+leaf equality 004a9260: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 004c3cd0: LEAFEQ PASS (56 bytes, 2 relocations, map 1 lines)
+leaf equality 005508b0: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dfeb0: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dfed0: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dfef0: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dff10: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dff30: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dff50: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dff70: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dff90: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dffb0: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dffd0: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 005dfff0: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 0070fe30: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 00a3a360: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 00a7d990: LEAFEQ PASS (36 bytes, 3 relocations, map 1 lines)
+leaf equality 00bb9960: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 00bc2100: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+leaf equality 00bc5320: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
+[step 7b] 12:57:44 +259s
+owner link: 21 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=20; LNK2005 symbols gained 0
+[step 8] 12:57:45 +260s
+moves 21 expected 21
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 8
+[step 9] 12:57:56 +271s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 12:57:56 +271s
+[step end] 12:57:56 +271s
+steps (s): 0=10 0b=11 0e=1 1=2 1e=0 1b=1 2=3 3=0 3b=14 4=65 4b=0 5=51 6=43 6b=26 7=0 7c=0 7d=31 7b=1 8=11 9=0 10=0 total=271
+KIT_K02_GATES_PASS
+
+real	4m30.692s
+user	2m59.439s
+sys	0m58.676s

@@ -1,0 +1,22 @@
+action	symbol	target	witness	note
+add	??_GCAnimFilterNoGroup@@UAEPAXI@Z	00429a45	005b3e4e	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005B3E4E
+add	??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z	004a9260	004a6e30	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x004A6E30
+add	??_GC3DAnimationBlendState@@UAEPAXI@Z	004c3cd0	004bd6e0	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x004BD6E0
+add	??_GC3DAnimationState@@UAEPAXI@Z	005508b0	005502e0	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005502E0
+add	??_GCAnimComponentFlags@@UAEPAXI@Z	005dfeb0	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GCAnimComponentTransitionInTime@@UAEPAXI@Z	005dfed0	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GCAnimComponentDelayTime@@UAEPAXI@Z	005dfef0	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GCAnimComponentCombatHandedness@@UAEPAXI@Z	005dff10	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GCAnimComponentCombatComboChain@@UAEPAXI@Z	005dff30	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GCAnimComponentCombatRecoil@@UAEPAXI@Z	005dff50	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GCAnimComponentCombatMisc@@UAEPAXI@Z	005dff70	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GCAnimComponentCombatFlourishTargetOffset@@UAEPAXI@Z	005dff90	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GCAnimComponentFollowingOnAnim@@UAEPAXI@Z	005dffb0	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GCAnimComponentSetCreatureMode@@UAEPAXI@Z	005dffd0	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GCAnimComponentFollowingOnAnimFilter@@UAEPAXI@Z	005dfff0	005dd670	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x005DD670
+add	??_GC3DAnimationStateAlpha@@UAEPAXI@Z	0070fe30	0070d940	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x0070D940
+add	??_GCWADBankStateBlock@@UAEPAXI@Z	00a3a360	00a3a410	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x00A3A410
+add	??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z	00a7d990	00a76900	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x00A76900
+add	??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z	00bb9960	00bb8690	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x00BB8690
+add	??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z	00bc2100	00bc1420	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x00BC1420
+add	??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z	00bc5320	00bc4cd0	naming kit K02: the RTTI deleting destructor, bound by the vftable store of 0x00BC4CD0

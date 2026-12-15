@@ -1,0 +1,107 @@
+address	rtti	vptr_row	symbol	verdict	size	retail_len	relocs
+004c3cd0	??_GC3DAnimationBlendState@@UAEPAXI@Z	004bd6e0	??_GC3DAnimationBlendState@@UAEPAXI@Z	EQ_MASKED	56	56	??1CBaseClass@@UAE@XZ;??3@YAXPAX@Z
+004c3cd0	??_GC3DAnimationBlendState@@UAEPAXI@Z	004c2dd0	??_GC3DAnimationBlendState@@UAEPAXI@Z	LEN 30 v 56	30	56	??1CBaseClass@@UAE@XZ;??3@YAXPAX@Z
+004c3cd0	??_GC3DAnimationBlendState@@UAEPAXI@Z	004c2e20	??_GC3DAnimationBlendState@@UAEPAXI@Z	LEN 30 v 56	30	56	??1CBaseClass@@UAE@XZ;??3@YAXPAX@Z
+004c3cd0	??_GC3DAnimationBlendState@@UAEPAXI@Z	004c3d30	??_GC3DAnimationBlendState@@UAEPAXI@Z	LEN 30 v 56	30	56	??1C3DAnimationBlendState@@UAE@XZ;??3@YAXPAX@Z
+005508b0	??_GC3DAnimationState@@UAEPAXI@Z	005502e0	??_GC3DAnimationState@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005508b0	??_GC3DAnimationState@@UAEPAXI@Z	0064e978	??_GC3DAnimationState@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005508b0	??_GC3DAnimationState@@UAEPAXI@Z	0070c900	??_GC3DAnimationState@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CIVCountedPointeeBase@@UAE@XZ;??3@YAXPAX@Z
+005508b0	??_GC3DAnimationState@@UAEPAXI@Z	0070cad0	-	not_emitted		31	
+0070fe30	??_EC3DAnimationStateAlpha@@UAEPAXI@Z	0070d940	??_GC3DAnimationStateAlpha@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+0070fe30	??_EC3DAnimationStateAlpha@@UAEPAXI@Z	00a3c3b0	??_GC3DAnimationStateAlpha@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+0070fe30	??_EC3DAnimationStateAlpha@@UAEPAXI@Z	00a3cb90	??_GC3DAnimationStateAlpha@@UAEPAXI@Z	LEN 30 v 31	30	31	??1C3DAnimationState@@UAE@XZ;??3@YAXPAX@Z
+0070fe30	??_EC3DAnimationStateAlpha@@UAEPAXI@Z	00a3cbe0	??_GC3DAnimationStateAlpha@@UAEPAXI@Z	LEN 30 v 31	30	31	??1C3DAnimationState@@UAE@XZ;??3@YAXPAX@Z
+005dff30	??_GCAnimComponentCombatComboChain@@UAEPAXI@Z	005dd670	??_GCAnimComponentCombatComboChain@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dff30	??_GCAnimComponentCombatComboChain@@UAEPAXI@Z	005df6b0	??_GCAnimComponentCombatComboChain@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CAnimComponentCombatComboChain@@UAE@XZ;??3@YAXPAX@Z
+005dff30	??_GCAnimComponentCombatComboChain@@UAEPAXI@Z	005df6d0	-	not_emitted		31	
+005dff90	??_GCAnimComponentCombatFlourishTargetOffset@@UAEPAXI@Z	005dd670	??_GCAnimComponentCombatFlourishTargetOffset@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dff90	??_GCAnimComponentCombatFlourishTargetOffset@@UAEPAXI@Z	005df790	??_GCAnimComponentCombatFlourishTargetOffset@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dff10	??_GCAnimComponentCombatHandedness@@UAEPAXI@Z	005dd670	??_GCAnimComponentCombatHandedness@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dff10	??_GCAnimComponentCombatHandedness@@UAEPAXI@Z	005df690	-	not_emitted		31	
+005dff70	??_GCAnimComponentCombatMisc@@UAEPAXI@Z	005dd670	??_GCAnimComponentCombatMisc@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dff70	??_GCAnimComponentCombatMisc@@UAEPAXI@Z	005df750	??_GCAnimComponentCombatMisc@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dff50	??_ECAnimComponentCombatRecoil@@UAEPAXI@Z	005dd670	??_GCAnimComponentCombatRecoil@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dff50	??_ECAnimComponentCombatRecoil@@UAEPAXI@Z	005df710	-	not_emitted		31	
+005dfef0	??_ECAnimComponentDelayTime@@UAEPAXI@Z	005dd670	??_GCAnimComponentDelayTime@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dfef0	??_ECAnimComponentDelayTime@@UAEPAXI@Z	005ded00	-	not_emitted		31	
+005dfef0	??_ECAnimComponentDelayTime@@UAEPAXI@Z	005df650	-	not_emitted		31	
+005dfeb0	??_GCAnimComponentFlags@@UAEPAXI@Z	005dd670	??_GCAnimComponentFlags@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dfeb0	??_GCAnimComponentFlags@@UAEPAXI@Z	005ded00	-	not_emitted		31	
+005dfeb0	??_GCAnimComponentFlags@@UAEPAXI@Z	005dfe90	-	not_emitted		31	
+005dffb0	??_ECAnimComponentFollowingOnAnim@@UAEPAXI@Z	005dd670	??_GCAnimComponentFollowingOnAnim@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dffb0	??_ECAnimComponentFollowingOnAnim@@UAEPAXI@Z	005df7f0	-	not_emitted		31	
+005dfff0	??_GCAnimComponentFollowingOnAnimFilter@@UAEPAXI@Z	005dd670	??_GCAnimComponentFollowingOnAnimFilter@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dfff0	??_GCAnimComponentFollowingOnAnimFilter@@UAEPAXI@Z	005df890	-	not_emitted		31	
+005dffd0	??_GCAnimComponentSetCreatureMode@@UAEPAXI@Z	005dd670	??_GCAnimComponentSetCreatureMode@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dffd0	??_GCAnimComponentSetCreatureMode@@UAEPAXI@Z	005df840	-	not_emitted		31	
+005dfed0	??_GCAnimComponentTransitionInTime@@UAEPAXI@Z	005dd670	??_GCAnimComponentTransitionInTime@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+005dfed0	??_GCAnimComponentTransitionInTime@@UAEPAXI@Z	005dec70	-	not_emitted		31	
+005dfed0	??_GCAnimComponentTransitionInTime@@UAEPAXI@Z	005ded00	-	not_emitted		31	
+005dfed0	??_GCAnimComponentTransitionInTime@@UAEPAXI@Z	005df610	-	not_emitted		31	
+00834cd0	??_GCAnimFilterAnyGroup@@UAEPAXI@Z	00830dd0	??_GCAnimFilterAnyGroup@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CAnimFilterBase@@6B@;??3@YAXPAX@Z
+00834cd0	??_GCAnimFilterAnyGroup@@UAEPAXI@Z	008350d0	??_GCAnimFilterAnyGroup@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CAnimFilterBase@@UAE@XZ;??3@YAXPAX@Z
+00834cd0	??_GCAnimFilterAnyGroup@@UAEPAXI@Z	008619c0	??_GCAnimFilterAnyGroup@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CAnimFilterBase@@6B@;??3@YAXPAX@Z
+00834cd0	??_GCAnimFilterAnyGroup@@UAEPAXI@Z	008a8c60	??_GCAnimFilterAnyGroup@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CAnimFilterBase@@6B@;??3@YAXPAX@Z
+00429a45	??_GCAnimFilterNoGroup@@UAEPAXI@Z	0041e6d3	-	not_emitted		29	
+00429a45	??_GCAnimFilterNoGroup@@UAEPAXI@Z	00429a2f	??_GCAnimFilterNoGroup@@UAEPAXI@Z	LEN 28 v 29	28	29	??1CAnimFilterBase@@UAE@XZ;??3@YAXPAX@Z
+00429a45	??_GCAnimFilterNoGroup@@UAEPAXI@Z	005b37f7	-	not_emitted		29	
+00429a45	??_GCAnimFilterNoGroup@@UAEPAXI@Z	005b3e4e	??_GCAnimFilterNoGroup@@UAEPAXI@Z	EQ_MASKED	29	29	??_7CAnimFilterBase@@6B@;??3@YAXPAX@Z
+004549b2	??_GCCombatAbilityBlockingData@@UAEPAXI@Z	00453de0	-	not_emitted		28	
+0044fc80	??_ECCombatAbilityMeleeAttackData@@UAEPAXI@Z	0044c47b	-	not_emitted		29	
+0044fc80	??_ECCombatAbilityMeleeAttackData@@UAEPAXI@Z	00737370	??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z	LEN 30 v 29	30	29	??1CCombatAbilityMeleeAttackData@@UAE@XZ;??3@YAXPAX@Z
+0044fcba	??_ECCombatAbilityProjectileAttackData@@UAEPAXI@Z	0044c4d5	??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z	LEN 28 v 29	28	29	??1CCombatAbilityData@@UAE@XZ;??3@YAXPAX@Z
+0044fcba	??_ECCombatAbilityProjectileAttackData@@UAEPAXI@Z	007355f0	??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z	LEN 31 v 29	31	29	??_7CCombatAbilityData@@6B@;??3@YAXPAX@Z
+0044fc9d	??_GCCombatAbilityStrafingData@@UAEPAXI@Z	0044c4ab	??_GCCombatAbilityStrafingData@@UAEPAXI@Z	LEN 28 v 29	28	29	??1CCombatAbilityData@@UAE@XZ;??3@YAXPAX@Z
+0044fc9d	??_GCCombatAbilityStrafingData@@UAEPAXI@Z	007355f0	??_GCCombatAbilityStrafingData@@UAEPAXI@Z	LEN 31 v 29	31	29	??_7CCombatAbilityData@@6B@;??3@YAXPAX@Z
+0084b620	??_ECCreatureAction_PerformExpressionExtended@@UAEPAXI@Z	00843310	??_GCCreatureAction_PerformExpressionExtended@@UAEPAXI@Z	LEN 30 v 73	30	73	??1CCreatureAction_PerformExpressionExtended@@UAE@XZ;??3@YAXPAX@Z
+0084b620	??_ECCreatureAction_PerformExpressionExtended@@UAEPAXI@Z	0084be30	-	not_emitted		73	
+00982550	??_ECCreatureAction_SendMessage@@UAEPAXI@Z	00982210	??_GCCreatureAction_SendMessage@@UAEPAXI@Z	LEN 30 v 73	30	73	??1CCreatureAction_SendMessage@@UAE@XZ;??3@YAXPAX@Z
+00982550	??_ECCreatureAction_SendMessage@@UAEPAXI@Z	00982750	-	not_emitted		73	
+00996ed0	??_ECDataInputStream@@UAEPAXI@Z	00993b20	??_GCDataInputStream@@UAEPAXI@Z	LEN 28 v 36	28	36	??1CDataStream@@UAE@XZ;??3@YAXPAX@Z
+00996ed0	??_ECDataInputStream@@UAEPAXI@Z	00993b50	??_GCDataInputStream@@UAEPAXI@Z	LEN 30 v 36	30	36	??1CBaseClassNonCopyable@@MAE@XZ;??3@YAXPAX@Z
+00bb1890	??_GCEngineInternalPrimitive2DClockSprite@@UAEPAXI@Z	00bacfd0	-	not_emitted		31	
+00bb1870	??_ECEngineInternalPrimitive2DSprite@@UAEPAXI@Z	00bacfd0	-	not_emitted		31	
+00b90000	??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z	00b8ff00	-	not_emitted		31	
+00bbbb80	??_GCEngineInternalPrimitiveDecal@@UAEPAXI@Z	00bba440	-	not_emitted		31	
+00bce340	??_GCEngineInternalPrimitiveFlareSprite@@UAEPAXI@Z	00bcdf50	-	not_emitted		31	
+00b49ad0	??_GCEngineInternalPrimitiveLight@@UAEPAXI@Z	00b44eb0	-	not_emitted		31	
+00bc99c0	??_ECEngineInternalPrimitiveLine@@UAEPAXI@Z	00bc7e50	-	not_emitted		31	
+00bb9960	??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z	00bb8690	??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+00bc5320	??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z	00bc4cd0	??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+00bc3b20	??_GCEngineInternalPrimitiveParticleMesh@@UAEPAXI@Z	00bc3410	-	not_emitted		31	
+00bc2100	??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z	00bc1420	??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CIVCountedPointeeBase@@6B@;??3@YAXPAX@Z
+00b49af0	??_GCEngineInternalPrimitiveShadowedSpotLight@@UAEPAXI@Z	00b44eb0	-	not_emitted		31	
+00bb1850	??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z	00bacf90	-	not_emitted		31	
+00bb1850	??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z	00bae160	??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CEngineInternalPrimitiveSprite@@UAE@XZ;??3@YAXPAX@Z
+00bb6ca0	??_GCEngineInternalPrimitiveWeatherMask@@UAEPAXI@Z	00bb6a50	-	not_emitted		31	
+0077c280	??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z	0077c210	??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CEngineMeshEffectRoot@@UAE@XZ;??3@YAXPAX@Z
+004c2fe0	??_GCEngineMeshEffectOutlineBase@@UAEPAXI@Z	004c3000	-	not_emitted		31	
+004c3070	??_GCEngineMeshEffectOutlineSmooth@@UAEPAXI@Z	004c3000	-	not_emitted		31	
+004a9260	??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z	004a6e30	??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CNavigatorManagerExternalInterface@@6B@;??3@YAXPAX@Z
+004a9260	??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z	004ab210	??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CGameNavigatorManagerExternalInterface@@UAE@XZ;??3@YAXPAX@Z
+00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z	009fea20	-	not_emitted		31	
+00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z	00b2c4e0	-	not_emitted		31	
+00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z	00b2d330	??_GCGraphicBankStateBlock@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CGraphicBankStateBlock@@UAE@XZ;??3@YAXPAX@Z
+00a009a0	??_GCGraphicInfoFrame@@UAEPAXI@Z	009fdb80	??_GCGraphicInfoFrame@@UAEPAXI@Z	LEN 30 v 56	30	56	??1CBaseClass@@UAE@XZ;??3@YAXPAX@Z
+00a009a0	??_GCGraphicInfoFrame@@UAEPAXI@Z	00a004d0	??_GCGraphicInfoFrame@@UAEPAXI@Z	LEN 30 v 56	30	56	??1CBaseClass@@UAE@XZ;??3@YAXPAX@Z
+00a009a0	??_GCGraphicInfoFrame@@UAEPAXI@Z	00a00750	??_GCGraphicInfoFrame@@UAEPAXI@Z	LEN 30 v 56	30	56	??1CBaseClass@@UAE@XZ;??3@YAXPAX@Z
+00a009a0	??_GCGraphicInfoFrame@@UAEPAXI@Z	00a00c80	??_GCGraphicInfoFrame@@UAEPAXI@Z	LEN 40 v 56	40	56	??1?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@XZ;??1CBaseClass@@UAE@XZ;??3@YAXPAX@Z
+00bf8d10	??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z	00bf8c80	-	not_emitted		58	
+00a7d990	??_ECNavBlockedQuadTreeNode@@UAEPAXI@Z	00a768c0	-	not_emitted		36	
+00a7d990	??_ECNavBlockedQuadTreeNode@@UAEPAXI@Z	00a76900	??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z	EQ_MASKED	36	36	??_7CANavQuadTreeNode@@6B@;??1CBaseClassNonCopyable@@MAE@XZ;??3@YAXPAX@Z
+00a7d990	??_ECNavBlockedQuadTreeNode@@UAEPAXI@Z	012243d0	??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z	EQ_MASKED	36	36	??_7CANavQuadTreeNode@@6B@;??1CBaseClassNonCopyable@@MAE@XZ;??3@YAXPAX@Z
+0067a490	??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z	006782b0	??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CReactionMatch_AsymmetricPyramid@@UAE@XZ;??3@YAXPAX@Z
+0067a4b0	??_ECReactionMatch_MRPyramid@@UAEPAXI@Z	006782b0	??_GCReactionMatch_MRPyramid@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CReactionMatch_MRPyramid@@UAE@XZ;??3@YAXPAX@Z
+0067a4d0	??_ECReactionMatch_MoralityRenownBlob@@UAEPAXI@Z	00677760	??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CReactionMatch_MoralityRenownBlob@@UAE@XZ;??3@YAXPAX@Z
+0067a470	??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z	006775b0	-	not_emitted		31	
+0067a470	??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z	006782b0	??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CReactionMatch_SecondaryAxisCentredMRShifted@@UAE@XZ;??3@YAXPAX@Z
+0067a450	??_ECReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z	00677540	-	not_emitted		31	
+0067a450	??_ECReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z	006782b0	??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CReactionMatch_SecondaryAxisMRShifted@@UAE@XZ;??3@YAXPAX@Z
+00a88920	??_ECSBAgents@@UAEPAXI@Z	00a873c0	-	not_emitted		31	
+00a20920	??_ECSBCAgents@@UAEPAXI@Z	00a1c700	??_GCSBCAgents@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CSB@@UAE@XZ;??3@YAXPAX@Z
+00a20870	??_GCSBGoal@@UAEPAXI@Z	00a1c700	??_GCSBGoal@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CSB@@UAE@XZ;??3@YAXPAX@Z
+00a211e0	??_ECSBIAgents@@UAEPAXI@Z	00a1c700	??_GCSBIAgents@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CSB@@UAE@XZ;??3@YAXPAX@Z
+00a61f70	??_ECShaderBankStateBlock@@UAEPAXI@Z	00a62020	-	not_emitted		31	
+00b43b30	??_GCStaticMapBankStateBlock@@UAEPAXI@Z	00b3ff70	??_GCStaticMapBankStateBlock@@UAEPAXI@Z	LEN 30 v 31	30	31	??1CStaticMapBankStateBlock@@UAE@XZ;??3@YAXPAX@Z
+00a5ee70	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z	00a5f290	-	not_emitted		31	
+00a3a360	??_GCWADBankStateBlock@@UAEPAXI@Z	00a3a410	??_GCWADBankStateBlock@@UAEPAXI@Z	EQ_MASKED	31	31	??_7CBankStateBlock@@6B@;??3@YAXPAX@Z

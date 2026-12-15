@@ -1,0 +1,22 @@
+address	head_leaf	new_leaf	map_old	map_new
+00429a45	??_GCAnimFilterBase@@UAEPAXI@Z	??_GCAnimFilterNoGroup@@UAEPAXI@Z
+004a9260	??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z	??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z
+004c3cd0	??_GC3DAnimationBlendState@@QAEPAXI@Z	??_GC3DAnimationBlendState@@UAEPAXI@Z
+005508b0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GC3DAnimationState@@UAEPAXI@Z
+005dfeb0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentFlags@@UAEPAXI@Z
+005dfed0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentTransitionInTime@@UAEPAXI@Z
+005dfef0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentDelayTime@@UAEPAXI@Z
+005dff10	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentCombatHandedness@@UAEPAXI@Z
+005dff30	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentCombatComboChain@@UAEPAXI@Z
+005dff50	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentCombatRecoil@@UAEPAXI@Z
+005dff70	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentCombatMisc@@UAEPAXI@Z
+005dff90	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentCombatFlourishTargetOffset@@UAEPAXI@Z
+005dffb0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentFollowingOnAnim@@UAEPAXI@Z
+005dffd0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentSetCreatureMode@@UAEPAXI@Z
+005dfff0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentFollowingOnAnimFilter@@UAEPAXI@Z
+0070fe30	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GC3DAnimationStateAlpha@@UAEPAXI@Z
+00a3a360	??_GCBankStateBlock@@UAEPAXI@Z	??_GCWADBankStateBlock@@UAEPAXI@Z
+00a7d990	??_GCANavQuadTreeNode@@UAEPAXI@Z	??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z
+00bb9960	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z
+00bc2100	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z
+00bc5320	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z

@@ -1,0 +1,3 @@
+address	field	old	new
+004c3cd0	name	C3DAnimationBlendState::`scalar_deleting_destructor'	C3DAnimationBlendState::`scalar deleting destructor'
+00a7d990	name	CNavBlockedQuadTreeNode::`scalar_deleting_destructor'	CNavBlockedQuadTreeNode::`scalar deleting destructor'
