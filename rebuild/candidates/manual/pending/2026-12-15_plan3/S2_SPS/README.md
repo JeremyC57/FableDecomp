@@ -51,6 +51,7 @@ rtti route of EXTRA_RULES 2026-12-15: an Option S thin row of the vptr-storing u
 | strongdef 6b + new-self check | 0 clashes; 4 identical pick-any copies of the new selves, 0 debt |
 | owner link (7b) | 0 LNK2005 (HEAD's owner objects: 4, the stand-ins' MakeOne helpers) |
 | tracker | 8 moves == EXPECTED_MOVES |
+| linkorder | `shared_gates.py linkorder` with the 5 T3_ADD lines applied: 0 new pairs (`logs/LINKORDER.txt`) |
 
 Tracker moves:
 - 0x008808E0 / 0x00880900 / 0x00880920 / 0x00882D00: agree_std -> agree_pdb.
