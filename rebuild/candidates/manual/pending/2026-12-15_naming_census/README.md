@@ -1,4 +1,4 @@
-# Naming census at 3d3ab88ad4 (2026-12-15; first run at ec2e9c7464)
+# Naming census at d7a0bc1bca (2026-12-15; first run at ec2e9c7464, deltas at 3d3ab88ad4 and d7a0bc1bca)
 
 This is the full census with object truth, rerun on the shared HEAD ec2e9c7464. That is after the advisor-work kits r01–r16, t01–t11, n01–n08 and tools01, and before n09. It replaces `2026-12-14_full_census/NAMING_WORK.tsv` as the input for the naming plan. The method and column meanings are unchanged from `2026-12-14_full_census/README.md`.
 
@@ -95,3 +95,31 @@ Never-recorded addresses fall from 342 to 309. `NEVER_RECORDED.tsv` now holds 75
 The census's own table fixes are 3 rewitness lines with 0 status moves. Both sets ride into the next K kit.
 
 `UNREAD_ROWS.tsv`: unchanged apart from row order (3 multi-block TUs plus the DIFFER row).
+
+## Delta at d7a0bc1bca (2026-12-15 late evening, after the PLAN3 kits through S2_CF3)
+
+The files in this folder are now the census at **d7a0bc1bca**.
+
+How it was run:
+- `final.sh`, with the census worktree moved from 3d3ab88ad4.
+- `inv.py` marked 1,956 cached rows stale, all because an include changed (S2_SIZE2's and S2_K002's shared def headers have about 1,800 includers). They were recompiled in 1,044 s on two workers.
+
+Grades are unchanged.
+
+Changes since 3d3ab88ad4, as object truth per record:
+
+| status | change |
+|---|---:|
+| agree_pdb | +33 |
+| rtti_conflict | −12 |
+| split_fixable | −12 |
+| agree_unverified | −8 |
+
+These come from V01's renames (twelve vftables, eight constructors, eight Alloc factories), S2_SUBDEF and S2_SNOW, and the other PLAN3 kits. Never-recorded addresses: 309 -> 308.
+
+The census's table fixes went into kit K01c:
+- 8 rewitness lines for V01's constructor selves;
+- 5 retired descriptive names whose addresses now agree with a PDB self.
+The 6 spelling-only adds that K01 and K01b held are held again.
+
+The GetSubDef copy kits (S2_SELFIX*, S2_SIZE*, S2_TBD1, S2_CF*, S2_CFG1) move no tracker status by design: they change copies, not names.

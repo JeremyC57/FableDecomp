@@ -14,7 +14,6 @@ never_in_table	??1CCardPositionsDef@@UAE@XZ	004f9cfc	004f9c07	004f9c07,004f9df8	
 never_in_table	??1CCharString@@QAE@XZ	0099a2e0	00918150	00918150	-
 never_in_table	??4SVector@@QAEAAU0@ABU0@@Z	00a5e4d0	00a5e830	00a5e830	-
 never_in_table	??_7?$CIntelligentPointer@VCThing@@@@6B@	01237f1c	00715a70	00715a70	-
-never_in_table	??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	01253f18	005cc1e8	005cc1e8	-
 never_in_table	??_7CBase@@6B@	01231710	00d1fa00	00d1fa00,00d85b40,00d9f6c0,00dac4f0,00dac650,00db2a70	-
 never_in_table	??_7CBase@@6B@	012b3420	00c200d0	00c200d0,00c20150,00c201d0	-
 never_in_table	??_7CBaseIntelligentPointer@@6B@	012b504c	00c35170	00c35170	-

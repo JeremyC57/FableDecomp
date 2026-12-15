@@ -1,0 +1,9 @@
+address	desc_symbol	self	status	basis
+004c6fb0	??0CMessageBase@@QAE@XZ	??0CMessageBase@NTCMessages@@QAE@XZ	agree_pdb	one-source:caller-binding
+007f6d70	??0CThingFilter_IsValidAttackTargetForCreature@@QAE@PAVCThingAICreature@@PAU?$vector@PBVCThing@@@@_N@Z	??0CThingFilter_IsValidAttackTargetForCreature@?A0xca0d66cb@@QAE@ABVCThingAICreature@@ABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@_N@Z	agree_pdb	one-source:caller-binding
+00805920	??RCTargetPointFilter_FurtherFromPosThan@@QBE_NABUCTargetPoint@@@Z	??RCTargetPointFilter_FurtherFromPosThan@?A0x58ed6966@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	agree_pdb	one-source:caller-binding
+009c4330	??0CActiveFile@@QAE@ABUCFileInfoPointer@@@Z	??0CActiveFile@CFileInstaller@@QAE@AAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z	agree_pdb	one-source:caller-binding
+009e9f90	?Set@C@@QAEXXZ	?SetToDisplayText@NProgressDisplay@@YIX_N@Z	agree_pdb	one-source:caller-binding
+00c20370	??8@YIHABUCSoundPosition@@0@Z	?CTCScriptedControl_IsActive@@YIHPAVCTCScriptedControl@@0@Z	split_unknown	style
+00c1bb80	?SetMinDist@CSoundPlayParameters@@QAEXM@Z	?TreeInsert_A@@YIXPAUSelf@@HPAX@Z	split_unknown	style
+00c1bba0	?SetMaxDist@CSoundPlayParameters@@QAEXM@Z	?TreeInsert_B@Node@@QAEXPAX@Z	split_unknown	style

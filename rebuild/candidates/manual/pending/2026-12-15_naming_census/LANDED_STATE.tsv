@@ -5344,7 +5344,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 004c6b60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/4c/stdRbtreevoidstdpairvoidconstCBulletTimeManagerCBulletTimeInfostdSelect1ststdpai_erase_004c6b60.cpp	?erase@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Select1st@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@@std@@QAEIABQAX@Z	
 004c6bc0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/4c/stdRbtree_insertunique_004c6bc0.cpp	?insert_unique@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Select1st@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Nonconst_traits@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@@2@U32@ABU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@2@@Z	
 004c6e00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/4c/stdmapvoidCBulletTimeManagerCBulletTimeInfo_operator_004c6e00.cpp	??ACBulletTimeInfoMap@@QAEAAUCBulletTimeInfo@CBulletTimeManagerTypes@@ABQAX@Z	
-004c6fb0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/4c/CMessageBase_CMessageBase_004c6fb0.cpp	??0CMessageBase@@QAE@XZ	
+004c6fb0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/4c/CMessageBase_CMessageBase_004c6fb0.cpp	??0CMessageBase@NTCMessages@@QAE@XZ	
 004c6fd0	MATCH	-	n	rebuild/src/compiled/00/4c/NTCMessagesCMessageBase_GetType_004c6fd0.cpp	?GetType@CMessageBase@NTCMessages@@UBEKXZ	
 004c7000	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp	?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z
 004c70f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/4c/CTCScriptedControl_IsActive_004c70f0.cpp	?IsActive@CTCScriptedControl@@QBE_NXZ	
@@ -19892,7 +19892,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0073f120	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeSad_GetType_0073f120.cpp	?GetType@CModeSad@NCreatureMode@@UBEKXZ	
 0073f130	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeSad_GetAnimFilter_0073f130.cpp	?GetAnimFilter@CModeSad@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 0073f140	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeSad_scalardeletingdestructor_0073f140.cpp	?CModeSad_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeSad_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-0073f170	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeAttracted_CModeAttracted_0073f170.cpp	??0CModeAttracted@@QAE@PAVCThing@@@Z	
+0073f170	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeAttracted_CModeAttracted_0073f170.cpp	??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z	
 0073f1f0	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeAttracted_GetType_0073f1f0.cpp	?GetType@CModeAttracted@NCreatureMode@@UBEKXZ	
 0073f200	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeAttracted_GetAnimFilter_0073f200.cpp	?GetAnimFilter@CModeAttracted@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 0073f210	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeAttracted_scalardeletingdestructor_0073f210.cpp	?CModeAttracted_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeAttracted_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
@@ -19900,7 +19900,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0073f2c0	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCreeping_GetType_0073f2c0.cpp	?GetType@CModeCreeping@NCreatureMode@@UBEKXZ	
 0073f2d0	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCreeping_GetAnimFilter_0073f2d0.cpp	?GetAnimFilter@CModeCreeping@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 0073f2e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCreeping_scalardeletingdestructor_0073f2e0.cpp	?CModeCreeping_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeCreeping_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-0073f310	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCheering_CModeCheering_0073f310.cpp	??0CModeCheering@@QAE@PAVCThing@@@Z	
+0073f310	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCheering_CModeCheering_0073f310.cpp	??0CModeCheering@NCreatureMode@@QAE@AAVCThing@@@Z	
 0073f390	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCheering_GetType_0073f390.cpp	?GetType@CModeCheering@NCreatureMode@@UBEKXZ	
 0073f3a0	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCheering_GetAnimFilter_0073f3a0.cpp	?GetAnimFilter@CModeCheering@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 0073f3b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCheering_scalardeletingdestructor_0073f3b0.cpp	?CModeCheering_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeCheering_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
@@ -19920,7 +19920,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0073f6d0	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeBully_GetType_0073f6d0.cpp	?GetType@CModeBully@NCreatureMode@@UBEKXZ	
 0073f6e0	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeBully_GetAnimFilter_0073f6e0.cpp	?GetAnimFilter@CModeBully@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 0073f6f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeBully_scalardeletingdestructor_0073f6f0.cpp	?CModeBully_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeBully_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-0073f720	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCook_CModeCook_0073f720.cpp	??0CModeCook@@QAE@PAVCThing@@@Z	
+0073f720	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCook_CModeCook_0073f720.cpp	??0CModeCook@NCreatureMode@@QAE@AAVCThing@@@Z	
 0073f7a0	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCook_GetType_0073f7a0.cpp	?GetType@CModeCook@NCreatureMode@@UBEKXZ	
 0073f7b0	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCook_GetAnimFilter_0073f7b0.cpp	?GetAnimFilter@CModeCook@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 0073f7c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeCook_scalardeletingdestructor_0073f7c0.cpp	?CModeCook_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeCook_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
@@ -19936,7 +19936,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0073fa10	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeVulnerable_GetType_0073fa10.cpp	?GetType@CModeVulnerable@NCreatureMode@@UBEKXZ	
 0073fa20	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeVulnerable_GetAnimFilter_0073fa20.cpp	?GetAnimFilter@CModeVulnerable@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 0073fa30	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeVulnerable_scalardeletingdestructor_0073fa30.cpp	?CModeVulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeVulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-0073fa60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeUnderwater_CModeUnderwater_0073fa60.cpp	??0CModeUnderwater@@QAE@PAVCThing@@@Z	
+0073fa60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeUnderwater_CModeUnderwater_0073fa60.cpp	??0CModeUnderwater@NCreatureMode@@QAE@AAVCThing@@@Z	
 0073fae0	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeUnderwater_GetType_0073fae0.cpp	?GetType@CModeUnderwater@NCreatureMode@@UBEKXZ	
 0073faf0	MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeUnderwater_GetAnimFilter_0073faf0.cpp	?GetAnimFilter@CModeUnderwater@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 0073fb00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/NCreatureModeCModeUnderwater_scalardeletingdestructor_0073fb00.cpp	?CModeUnderwater_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeUnderwater_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
@@ -20029,7 +20029,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00740d80	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrinkingFromTankard_GetType_00740d80.cpp	?GetType@CModeDrinkingFromTankard@NCreatureMode@@UBEKXZ	
 00740d90	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrinkingFromTankard_GetAnimFilter_00740d90.cpp	?GetAnimFilter@CModeDrinkingFromTankard@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 00740da0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrinkingFromTankard_scalardeletingdestructor_00740da0.cpp	?CModeDrinkingFromTankard_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeDrinkingFromTankard_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-00740dd0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_CModeEatingAtTable_00740dd0.cpp	??0CModeEatingAtTable@@QAE@PAVCThing@@@Z	
+00740dd0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_CModeEatingAtTable_00740dd0.cpp	??0CModeEatingAtTable@NCreatureMode@@QAE@AAVCThing@@@Z	
 00740e50	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_GetType_00740e50.cpp	?GetType@CModeEatingAtTable@NCreatureMode@@UBEKXZ	
 00740e60	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_GetAnimFilter_00740e60.cpp	?GetAnimFilter@CModeEatingAtTable@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 00740e70	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_scalardeletingdestructor_00740e70.cpp	?CModeEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
@@ -20045,7 +20045,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007410c0	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeFillJug_GetType_007410c0.cpp	?GetType@CModeFillJug@NCreatureMode@@UBEKXZ	
 007410d0	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeFillJug_GetAnimFilter_007410d0.cpp	?GetAnimFilter@CModeFillJug@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 007410e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeFillJug_scalardeletingdestructor_007410e0.cpp	?CModeFillJug_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeFillJug_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-00741110	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_CModeDrunk_00741110.cpp	??0CModeDrunk@@QAE@PAVCThing@@@Z	
+00741110	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_CModeDrunk_00741110.cpp	??0CModeDrunk@NCreatureMode@@QAE@AAVCThing@@@Z	
 00741190	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_GetType_00741190.cpp	?GetType@CModeDrunk@NCreatureMode@@UBEKXZ	
 007411a0	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_GetAnimFilter_007411a0.cpp	?GetAnimFilter@CModeDrunk@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 007411b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_scalardeletingdestructor_007411b0.cpp	?CModeDrunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeDrunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
@@ -20063,7 +20063,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00741470	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrained_GetAnimFilter_00741470.cpp	?GetAnimFilter@CModeDrained@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 00741480	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrained_IsAllowingPlayerSpecialMovementMoves_00741480.cpp	?IsAllowingPlayerSpecialMovementMoves@CModeDrained@@QAE_NXZ	
 00741490	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrained_scalardeletingdestructor_00741490.cpp	?CModeDrained_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeDrained_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-007414c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_CModeRollAround_007414c0.cpp	??0CModeRollAround@@QAE@PAVCThing@@@Z	
+007414c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_CModeRollAround_007414c0.cpp	??0CModeRollAround@NCreatureMode@@QAE@AAVCThing@@@Z	
 00741540	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_GetType_00741540.cpp	?GetType@CModeRollAround@NCreatureMode@@UBEKXZ	
 00741550	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_GetAnimFilter_00741550.cpp	?GetAnimFilter@CModeRollAround@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 00741560	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_scalardeletingdestructor_00741560.cpp	?CModeRollAround_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeRollAround_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
@@ -20071,7 +20071,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00741610	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCaged_GetType_00741610.cpp	?GetType@CModeCaged@NCreatureMode@@UBEKXZ	
 00741620	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCaged_GetAnimFilter_00741620.cpp	?GetAnimFilter@CModeCaged@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 00741630	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCaged_scalardeletingdestructor_00741630.cpp	?CModeCaged_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeCaged_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-00741660	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_CModeSummonerDie_00741660.cpp	??0CModeSummonerDie@@QAE@PAVCThing@@@Z	
+00741660	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_CModeSummonerDie_00741660.cpp	??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	
 007416e0	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_GetType_007416e0.cpp	?GetType@CModeSummonerDie@NCreatureMode@@UBEKXZ	
 007416f0	MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_GetAnimFilter_007416f0.cpp	?GetAnimFilter@CModeSummonerDie@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
 00741700	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_scalardeletingdestructor_00741700.cpp	?CModeSummonerDie_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CModeSummonerDie_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
@@ -20131,18 +20131,18 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007424f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeScared_Alloc_007424f0.cpp	?Alloc@CModeScared@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742510	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeOutraged_Alloc_00742510.cpp	?Alloc@CModeOutraged@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742530	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeSad_Alloc_00742530.cpp	?Alloc@CModeSad@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
-00742550	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeAttracted_Alloc_00742550.cpp	?CModeAttracted_Alloc@@YIPAUCModeAttracted@@PAVCThing@@@Z	
+00742550	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeAttracted_Alloc_00742550.cpp	?Alloc@CModeAttracted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742570	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCreeping_Alloc_00742570.cpp	?Alloc@CModeCreeping@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
-00742590	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCheering_Alloc_00742590.cpp	?CModeCheering_Alloc@@YIPAUCModeCheering@@PAVCThing@@@Z	
+00742590	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCheering_Alloc_00742590.cpp	?Alloc@CModeCheering@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 007425b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeHeckling_Alloc_007425b0.cpp	?Alloc@CModeHeckling@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 007425d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeHeroImitation_Alloc_007425d0.cpp	?Alloc@CModeHeroImitation@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 007425f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCurious_Alloc_007425f0.cpp	?Alloc@CModeCurious@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742610	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeBully_Alloc_00742610.cpp	?Alloc@CModeBully@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
-00742630	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCook_Alloc_00742630.cpp	?CModeCook_Alloc@@YIPAUCModeCook@@PAVCThing@@@Z	
+00742630	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCook_Alloc_00742630.cpp	?Alloc@CModeCook@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742650	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeHandsBound_Alloc_00742650.cpp	?Alloc@CModeHandsBound@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742670	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesVulnerable_Alloc_00742670.cpp	?Alloc@CModeJackOfBladesVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742690	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeVulnerable_Alloc_00742690.cpp	?Alloc@CModeVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
-007426b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeUnderwater_Alloc_007426b0.cpp	?CModeUnderwater_Alloc@@YIPAUCModeUnderwater@@PAVCThing@@@Z	
+007426b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeUnderwater_Alloc_007426b0.cpp	?Alloc@CModeUnderwater@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 007426d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCarryingGenericBox_Alloc_007426d0.cpp	?Alloc@CModeCarryingGenericBox@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 007426f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCarryingPlateStand_Alloc_007426f0.cpp	?Alloc@CModeCarryingPlateStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742710	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCarryingGoodsStand_Alloc_00742710.cpp	?Alloc@CModeCarryingGoodsStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
@@ -20167,17 +20167,17 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00742ac0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeBattleCharge_Alloc_00742ac0.cpp	?Alloc@CModeBattleCharge@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742ae0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeAssassinRush_Alloc_00742ae0.cpp	?Alloc@CModeAssassinRush@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742b00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrinkingFromTankard_Alloc_00742b00.cpp	?Alloc@CModeDrinkingFromTankard@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
-00742b20	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_Alloc_00742b20.cpp	?CModeEatingAtTable_Alloc@@YIPAUCModeEatingAtTable@@PAVCThing@@@Z	
+00742b20	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_Alloc_00742b20.cpp	?Alloc@CModeEatingAtTable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742b40	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeHoldJug_Alloc_00742b40.cpp	?Alloc@CModeHoldJug@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742b60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeServeCustomer_Alloc_00742b60.cpp	?Alloc@CModeServeCustomer@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742b80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeFillJug_Alloc_00742b80.cpp	?Alloc@CModeFillJug@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
-00742ba0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_Alloc_00742ba0.cpp	?CModeDrunk_Alloc@@YIPAUCModeDrunk@@PAVCThing@@@Z	
+00742ba0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_Alloc_00742ba0.cpp	?Alloc@CModeDrunk@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742bc0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeArmsOffTable_Alloc_00742bc0.cpp	?Alloc@CModeArmsOffTable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742be0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeScreamerAggressive_Alloc_00742be0.cpp	?Alloc@CModeScreamerAggressive@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742c10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeDrained_Alloc_00742c10.cpp	?Alloc@CModeDrained@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
-00742c40	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_Alloc_00742c40.cpp	?CModeRollAround_Alloc@@YIPAUCModeRollAround@@PAVCThing@@@Z	
+00742c40	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_Alloc_00742c40.cpp	?Alloc@CModeRollAround@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742c60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeCaged_Alloc_00742c60.cpp	?Alloc@CModeCaged@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
-00742c80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_Alloc_00742c80.cpp	?CModeSummonerDie_Alloc@@YIPAUCModeSummonerDie@@PAVCThing@@@Z	
+00742c80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_Alloc_00742c80.cpp	?Alloc@CModeSummonerDie@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742ca0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_Alloc_00742ca0.cpp	?Alloc@CModeChargeForcePush@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742cc0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterConcentrate_Alloc_00742cc0.cpp	?Alloc@CModeGuildmasterConcentrate@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	
 00742ce0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterPowerUpHeal_CModeGuildmasterPowerUpHeal_00742ce0.cpp	??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@@Z	

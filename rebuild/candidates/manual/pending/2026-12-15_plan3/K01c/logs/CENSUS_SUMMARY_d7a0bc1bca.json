@@ -1,0 +1,206 @@
+{
+ "grades": {
+  "LIBRARY_MATCH": 350,
+  "RELOCATION_MATCH": 46116,
+  "MATCH": 12061,
+  "DIFFER": 1,
+  "LIBRARY_UNPROVEN_LANE": 101
+ },
+ "object_status": {
+  "agree_unverified": 3146,
+  "agree_std": 5401,
+  "agree_pdb": 35262,
+  "split_fixable": 3664,
+  "split_unknown": 6384,
+  "rtti_identified": 1481,
+  "agree_descriptive": 2377,
+  "standin": 7312,
+  "rtti_conflict": 104,
+  "split_pdb_multi": 47,
+  "unmeasured": 10
+ },
+ "tracker_status": {
+  "agree_unverified": 3148,
+  "agree_std": 5399,
+  "agree_pdb": 35284,
+  "split_fixable": 3676,
+  "split_unknown": 6331,
+  "rtti_identified": 1478,
+  "agree_descriptive": 2382,
+  "standin": 7376,
+  "rtti_conflict": 104,
+  "split_pdb_multi": 40,
+  "unmeasured": 12
+ },
+ "spelling_classes": {
+  "unverified": 15506,
+  "pdb": 39178,
+  "compiler_std": 8900,
+  "placeholder": 11306,
+  "descriptive": 2345
+ },
+ "never_recorded_spellings": {
+  "pdb": 21,
+  "unverified": 142,
+  "compiler_std": 22,
+  "placeholder": 338,
+  "descriptive": 8
+ },
+ "never_recorded_addresses": 308,
+ "tracker_diff": [
+  [
+   "standin",
+   "split_unknown",
+   64
+  ],
+  [
+   "agree_pdb",
+   "-",
+   34
+  ],
+  [
+   "split_fixable",
+   "agree_pdb",
+   21
+  ],
+  [
+   "split_unknown",
+   "agree_std",
+   19
+  ],
+  [
+   "agree_std",
+   "split_unknown",
+   13
+  ],
+  [
+   "agree_unverified",
+   "split_unknown",
+   10
+  ],
+  [
+   "split_unknown",
+   "agree_unverified",
+   8
+  ],
+  [
+   "agree_pdb",
+   "split_fixable",
+   7
+  ],
+  [
+   "agree_descriptive",
+   "split_unknown",
+   7
+  ],
+  [
+   "split_unknown",
+   "standin",
+   6
+  ],
+  [
+   "split_fixable",
+   "split_pdb_multi",
+   6
+  ],
+  [
+   "split_unknown",
+   "agree_descriptive",
+   5
+  ],
+  [
+   "standin",
+   "split_fixable",
+   4
+  ],
+  [
+   "agree_std",
+   "standin",
+   4
+  ],
+  [
+   "standin",
+   "-",
+   4
+  ],
+  [
+   "agree_std",
+   "-",
+   4
+  ],
+  [
+   "-",
+   "agree_unverified",
+   4
+  ],
+  [
+   "agree_unverified",
+   "-",
+   3
+  ],
+  [
+   "split_unknown",
+   "split_fixable",
+   3
+  ],
+  [
+   "agree_pdb",
+   "split_pdb_multi",
+   2
+  ],
+  [
+   "split_fixable",
+   "rtti_identified",
+   2
+  ],
+  [
+   "unmeasured",
+   "agree_std",
+   2
+  ],
+  [
+   "agree_unverified",
+   "split_fixable",
+   2
+  ],
+  [
+   "agree_descriptive",
+   "-",
+   2
+  ],
+  [
+   "standin",
+   "agree_std",
+   2
+  ],
+  [
+   "agree_pdb",
+   "rtti_identified",
+   1
+  ],
+  [
+   "agree_pdb",
+   "agree_unverified",
+   1
+  ],
+  [
+   "agree_descriptive",
+   "split_fixable",
+   1
+  ],
+  [
+   "split_pdb_multi",
+   "agree_pdb",
+   1
+  ],
+  [
+   "-",
+   "agree_pdb",
+   1
+  ]
+ ],
+ "pairs": 42365,
+ "selfs": 56811,
+ "anon_mapped": 1301,
+ "anon_census_hash": 22
+}

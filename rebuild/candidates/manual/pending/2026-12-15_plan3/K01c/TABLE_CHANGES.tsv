@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+rewitness	??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z	0073f170	00742550	PLAN3 K01c (census at d7a0bc1bca, re-checked on HEAD): naming fix4: witness no longer binds it (0073f170); 00742550 bind it
+rewitness	??0CModeCheering@NCreatureMode@@QAE@AAVCThing@@@Z	0073f310	00742590	PLAN3 K01c (census at d7a0bc1bca, re-checked on HEAD): naming fix4: witness no longer binds it (0073f310); 00742590 bind it
+rewitness	??0CModeCook@NCreatureMode@@QAE@AAVCThing@@@Z	0073f720	00742630	PLAN3 K01c (census at d7a0bc1bca, re-checked on HEAD): naming fix4: witness no longer binds it (0073f720); 00742630 bind it
+rewitness	??0CModeUnderwater@NCreatureMode@@QAE@AAVCThing@@@Z	0073fa60	007426b0	PLAN3 K01c (census at d7a0bc1bca, re-checked on HEAD): naming fix4: witness no longer binds it (0073fa60); 007426b0 bind it
+rewitness	??0CModeEatingAtTable@NCreatureMode@@QAE@AAVCThing@@@Z	00740dd0	00742b20	PLAN3 K01c (census at d7a0bc1bca, re-checked on HEAD): naming fix4: witness no longer binds it (00740dd0); 00742b20 bind it
+rewitness	??0CModeDrunk@NCreatureMode@@QAE@AAVCThing@@@Z	00741110	00742ba0	PLAN3 K01c (census at d7a0bc1bca, re-checked on HEAD): naming fix4: witness no longer binds it (00741110); 00742ba0 bind it
+rewitness	??0CModeRollAround@NCreatureMode@@QAE@AAVCThing@@@Z	007414c0	00742c40	PLAN3 K01c (census at d7a0bc1bca, re-checked on HEAD): naming fix4: witness no longer binds it (007414c0); 00742c40 bind it
+rewitness	??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	00741660	00742c80	PLAN3 K01c (census at d7a0bc1bca, re-checked on HEAD): naming fix4: witness no longer binds it (00741660); 00742c80 bind it

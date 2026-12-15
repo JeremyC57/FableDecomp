@@ -208,7 +208,6 @@ address	tracker_status	object_status	tracker_spellings	object_spellings
 01235dd0	agree_std	-	??_C@_0BA@OKBMKDFK@CEntitySoundDef?$AA@ (0066b370)	
 01237f1c	split_fixable	split_pdb_multi	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ (0085adb0) || ??_7CConstIntelligentPointer@@6B@ (00857e40) || ??_7CIntelligentPointer@@6B@ (005ed440) || ??_7CIntelligentPointerConstThing@@6B@ (0065ee66) || ??_7CIntelligentPointerOfThing@@6B@ (009009ea) || ??_7CIntelligentPointerThing@@6B@ (009575c0) || ??_7CIntelligentPointer_CThingConst@@6B@ (00853120) || ??_7CThingConstPointer@N0082c5e0@@6B@ (0082c	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ (00488d10,0048a400,004d7de2,004d7ff6,004d966f,004de700,...) || ??_7?$CIntelligentPointer@VCThing@@@@6B@ (00715a70) || ??_7CConstIntelligentPointer@@6B@ (00857e40,00857f30,00858030) || ??_7CIntelligentPointer@@6B@ (005ed440,00688eb0,006f5720,007187c0,007446b0,0074d0d0,...) || ??_7CIntelligentPointerConstThing@@6B@ (0065ee66,0065ef94,007c21a0,007f83f0,009
 01238164	agree_descriptive	-	?g_fSixteen@@3MB (00d37530)	
-01253f18	-	agree_pdb		??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@ (005cc1e8)
 0125a2b4	split_fixable	agree_pdb	??_7CQuestInfoElement@@6B@ (00656795) || ??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@ (00656795)	??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@ (00656795)
 01261e50	standin	-	?g_angle_01261e50@@3NB (0121ee10)	
 012b1e24	split_unknown	agree_descriptive	??_7CSoundSystem@@6B@ (00c09380) || ??_7CSteeringGroup@@6B@ (00c094a0)	??_7CSoundSystem@@6B@ (00c09380,00c094a0)

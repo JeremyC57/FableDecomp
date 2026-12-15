@@ -1,0 +1,9 @@
+symbol	target	witness	reason
+??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3fa83dfd@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3fa83dfd@@@Z	00979870	00979260	anonymous-namespace hash from the census build path (GOTCHAS 501 / 756): respell to the exe RTTI / PDB hash first
+??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x44d58073@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x44d58073@@@Z	0097b660	0097aae0	anonymous-namespace hash from the census build path (GOTCHAS 501 / 756): respell to the exe RTTI / PDB hash first
+?CopyCtor@CCharString@@QAEXABV1@@Z	0099ec30	005e0f40	would add a spelling to an address with no status move (tracker step 8 refuses it); held, as K01 and K01b held it
+?CopyFrom@CCharString@@QAEXPAV1@@Z	0099ec30	00a48650	would add a spelling to an address with no status move (tracker step 8 refuses it); held, as K01 and K01b held it
+?Find@CSoundEventSet@@QAEPAUCObserver@@PAX@Z	00c21e20	00c115d0	would add a spelling to an address with no status move (tracker step 8 refuses it); held, as K01 and K01b held it
+?GetEmbeddedEventNames@C3DAnimationStats@@QBEXPAX@Z	00a4ef90	006f9240	would add a spelling to an address with no status move (tracker step 8 refuses it); held, as K01 and K01b held it
+?TransferBinary@CPersistContext@@QAEXPAM@Z	00431061	004558df	would add a spelling to an address with no status move (tracker step 8 refuses it); held, as K01 and K01b held it
+?_M_insert_overflow@?$CResultVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABU__true_type@@K_N@Z	00436ac0	006c1dd0	would add a spelling to an address with no status move (tracker step 8 refuses it); held, as K01 and K01b held it
