@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@EBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_SheatheItemToInventory_ForEnflame@@QAE@ABV0@@Z
+EQ	EQ	006a0950	c	pickany	30	30	n	n	??_GCCreatureAction_SheatheItemToInventory_ForEnflame@@UAEPAXI@Z

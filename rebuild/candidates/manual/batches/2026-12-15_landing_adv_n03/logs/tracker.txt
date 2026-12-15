@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	0069f4f0	split_fixable	->	agree_pdb	1	?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ
+MOVE	0069f740	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_SheatheItemToInventory_ForEnflame@@UAEXXZ
+MOVE	0069f7f0	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@UAEXXZ
+MOVE	0069f8a0	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEXXZ
+MOVE	006a0c90	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@EBEPAVCCreatureActionBase@@XZ
+MOVE	006a0cc0	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@EBEPAVCCreatureActionBase@@XZ
+MOVE	006a0cf0	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@EBEPAVCCreatureActionBase@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

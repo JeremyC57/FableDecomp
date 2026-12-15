@@ -22,6 +22,20 @@ public:
     CCreatureAction_SheatheItemToInventory_ForEnflame(CThingCreatureBase& creature, const CCharString& animation,
                                                       CCreatureActionBase* followUp, long priority);   // 0x0069F060
     virtual ~CCreatureAction_SheatheItemToInventory_ForEnflame();   // 0x0072D390 (FableWin.pdb ??1..@@UAE@XZ; called out of line, 0x0072C8E5)
+#ifdef FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_VIRTUALS
+    // Opt-in (naming kit n03, 2026-12-15, rows 0x0069F740 / 0x006A0C90): this class's overrides at retail vftable 0x0125C95C (RTTI), the slots and
+    // spellings the DivineWrath / UnholyPower VIRTUAL_MODEL opt-ins give their twins: slot 3 PerformAction 0x0069F740, slot 4 FinishAction
+    // 0x0069F750, slot 11 Clone 0x006A0C90 (private const), slot 12 Initialise 0x0069F700 (Ego_r.pdb + FableWin.pdb
+    // ?PerformAction@ / ?FinishAction@ / ?Initialise@CCreatureAction_SheatheItemToInventory_ForEnflame@@UAEXXZ, Ego_r.pdb 0x006C5860
+    // ?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@EBEPAVCCreatureActionBase@@XZ). Declarations only, no layout change; each overrides
+    // a virtual of the base chain (no new slot). Slots 45 / 47 are the RTTI_DECLS opt-in above.
+    virtual void PerformAction();                                     // slot 3 0x0069F740
+    virtual void FinishAction();                                      // slot 4 0x0069F750
+private:
+    virtual CCreatureActionBase* Clone() const;                       // slot 11 0x006A0C90
+public:
+    virtual void Initialise();                                        // slot 12 0x0069F700
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

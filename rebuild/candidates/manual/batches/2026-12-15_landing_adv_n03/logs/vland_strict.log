@@ -1,0 +1,15 @@
+addr       parity           behav  name
+006a0c90   RELOCATION_MATCH PASS   Clone
+006a0cc0   RELOCATION_MATCH PASS   Clone
+006a0cf0   RELOCATION_MATCH PASS   Clone
+0069f740   RELOCATION_MATCH PASS   PerformAction
+0069f7f0   RELOCATION_MATCH PASS   PerformAction
+0069f8a0   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 6
+  006a0c90 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForEnflame::?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@EBEPAVCCreatureActionBase@@XZ
+  006a0cc0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForDivineWrath::?Clone@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@EBEPAVCCreatureActionBase@@XZ
+  006a0cf0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForUnholyPower::?Clone@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@EBEPAVCCreatureActionBase@@XZ
+  0069f740 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForEnflame::?PerformAction@CCreatureAction_SheatheItemToInventory_ForEnflame@@UAEXXZ
+  0069f7f0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForDivineWrath::?PerformAction@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@UAEXXZ
+  0069f8a0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForUnholyPower::?PerformAction@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEXXZ
