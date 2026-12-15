@@ -1,0 +1,8 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+??1CBankArray@@QAE@XZ	00c22a00	0	-	ok
+??_7CEventSubscription_00c23c10@@6B@	012b3820	0	-	ok
+?InitEntry@CEventSubscription_00c23c10@@QAEXPAUSEntry_00c23c10@@@Z	00c22920	0	-	ok
+?Return@?$PKCFrallocStatic@VCUnprovenFrallocElement_00C22920@@@@UAEXPAVCUnprovenFrallocElement_00C22920@@@Z	00c22920	0	-	ok
+?ChangeScene@@YIXPAVCGraphicDataBank@@@Z	00c22a00	0	-	ok
+??0CEventSubscription_00c23c10@@QAE@K@Z	00c23c10	0	-	ok
+# residual binders: 0

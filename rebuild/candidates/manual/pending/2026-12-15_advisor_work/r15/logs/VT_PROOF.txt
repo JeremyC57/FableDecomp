@@ -1,0 +1,8 @@
+# vtgate2 finds a retail vftable only through RTTI (.?AV TypeDescriptor -> COL); libpk is built without RTTI, so ??_7?$PKCFrallocStatic@UPKCTRRedblackNode@@@@6B@
+# reads 'retail vftable not found'. Hand proof (advisor kit r15): retail 0x012B3820 (bound by TABLE_CHANGES to this symbol; stored by 0x00C23C10 at 0x00C23C32 and by 0x00C22A00)
+# holds 00C22920 00C23DD0, then 00BFEA08 x3 (the next table: the 0x00BFEA08 entries are purecall slots of another class); the dword before it (0x012B381C) is 0.
+# Each object's table has exactly 2 slots; slot 0 relocates to Return (self of 0x00C22920), slot 1 to Take (self of 0x00C23DD0):
+00c22a00: vftable section 4, 8 bytes = 2 slots; +0 ?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z; +4 ?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ
+00c23c10: vftable section 14, 8 bytes = 2 slots; +0 ?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z; +4 ?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ
+01212f10: vftable section 14, 8 bytes = 2 slots; +0 ?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z; +4 ?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ
+01212f18: vftable section 14, 8 bytes = 2 slots; +0 ?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z; +4 ?Take@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEPAUPKCTRRedblackNode@@XZ

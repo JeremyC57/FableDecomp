@@ -1,0 +1,5 @@
+address	verdict	proof
+00c22a00	retail vftable not found (libpk has no RTTI; vtgate2 locates tables through RTTI only)	logs/VT_PROOF.txt: retail 0x012B3820 = Return 0x00C22920, Take 0x00C23DD0; the object table is those 2 slots, both bound by self lines
+00c23c10	retail vftable not found (libpk has no RTTI; vtgate2 locates tables through RTTI only)	logs/VT_PROOF.txt: retail 0x012B3820 = Return 0x00C22920, Take 0x00C23DD0; the object table is those 2 slots, both bound by self lines
+01212f10	retail vftable not found (libpk has no RTTI; vtgate2 locates tables through RTTI only)	logs/VT_PROOF.txt: retail 0x012B3820 = Return 0x00C22920, Take 0x00C23DD0; the object table is those 2 slots, both bound by self lines
+01212f18	retail vftable not found (libpk has no RTTI; vtgate2 locates tables through RTTI only)	logs/VT_PROOF.txt: retail 0x012B3820 = Return 0x00C22920, Take 0x00C23DD0; the object table is those 2 slots, both bound by self lines

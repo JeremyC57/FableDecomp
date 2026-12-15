@@ -1,0 +1,7 @@
+address	from	to
+00c22920	split_unknown	agree_descriptive
+00c22a00	split_unknown	agree_descriptive
+01212a90	standin	agree_std
+01212f10	standin	agree_unverified
+01212f18	standin	agree_unverified
+012b3820	standin	agree_descriptive
