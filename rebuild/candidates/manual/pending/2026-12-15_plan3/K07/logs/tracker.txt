@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	0055fb80	split_fixable	->	agree_pdb	1	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+MOVE	00871d50	split_fixable	->	agree_pdb	1	?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+MOVE	008c67a0	rtti_identified	->	agree_pdb	1	?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ
+MOVE	009ae150	split_fixable	->	agree_pdb	1	?CompileSubDefinition@CDefinitionManager@@IAEXVCCharString@@ABV2@J@Z
+MOVE	00a63cc0	split_fixable	->	agree_pdb	1	?ReadFromParserAsSLONG@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
+MOVE	00a63d20	split_fixable	->	agree_pdb	1	?ReadFromParserAsFloat@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
+MOVE	00a63db0	agree_unverified	->	agree_pdb	1	?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
+MOVE	00a63ee0	split_fixable	->	agree_pdb	1	?ReadFromParserAsString@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
+MOVE	00b22670	split_fixable	->	agree_pdb	1	?DatabaseSerialise@CPSCSplineBase@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+MOVE	00bacda0	split_fixable	->	agree_pdb	1	?FrameEnd@CEnginePrimitiveManager@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
