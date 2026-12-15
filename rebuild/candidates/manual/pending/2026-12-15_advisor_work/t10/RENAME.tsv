@@ -1,0 +1,5 @@
+old	new
+?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@VCSimBuildingDef@@@@XZ	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuildingDef@@@@XZ
+?ReleaseTemporary@CSimBuildingDef@@QAEXXZ	?ReleaseTemporary@CSimBuildingDef@@QBEXXZ
+??1?$CDefPointer@VCSimBuildingDef@@@@QAE@XZ	??1?$CDefPointer@$$CBVCSimBuildingDef@@@@QAE@XZ
+??C?$CDefPointer@VCSimBuildingDef@@@@QBEPAVCSimBuildingDef@@XZ	??C?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
