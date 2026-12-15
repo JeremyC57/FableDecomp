@@ -20,7 +20,7 @@ leaf equality 00a5ee70: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
 leaf equality 00a61f70: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
 leaf equality 00a63320: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
 leaf equality 00b43b30: LEAFEQ PASS (31 bytes, 2 relocations, map 1 lines)
-owner link: 6 new owner objects + 1 definers: rc=145 LNK2005/LNK1169 lines=7; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=7; LNK2005 symbols gained 0
+owner link: 6 new owner objects + 9 definers: rc=145 LNK2005/LNK1169 lines=7; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=7; LNK2005 symbols gained 0
 moves 6 expected 6
 addresses that gain a spelling outside EXPECTED_MOVES: 0
 rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
@@ -28,6 +28,6 @@ rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
 RESERVED marked 0
 ADV_N13_GATES_PASS
 
-real	1m3.987s
-user	0m49.384s
-sys	0m12.452s
+real	1m5.394s
+user	0m47.191s
+sys	0m14.505s
