@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?_M_insert_overflow@?$CResultVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABU__true_type@@K_N@Z	00436ac0	005ed860	G03: 0x005ED860 now calls the STLport vector<CThing*>::_M_insert_overflow spelling (already bound at 0x00436AC0)

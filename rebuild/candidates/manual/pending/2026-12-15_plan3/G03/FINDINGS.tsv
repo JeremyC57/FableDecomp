@@ -1,0 +1,4 @@
+id	address	finding	evidence	next
+G03-1	005ebfa0	the source carried `// Flags: none`, which c32book flags reads as the flag string none against an empty catalog field (a landed-row debt no kit had touched)	c32book.py flags	the line is dropped (no flags, as the catalog says)
+G03-2	005ebfa0	a row-local CThingFilter_HasScriptName where engine/CThingFilter_HasScriptName.h exists (strict regrade HEADER_POLICY)	vland strict log	the row includes the shared header (leaf IDENTICAL)
+G03-3	005ed860	the tracker keeps 0x005ED860 split_fixable: two landed binders still bind it under made-up names (0x008A7E00, 0x008A7D60)	tracker after.json n_spellings 3	T3 binder ports

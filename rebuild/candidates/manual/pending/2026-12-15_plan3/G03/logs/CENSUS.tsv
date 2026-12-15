@@ -1,0 +1,4 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?_M_insert_overflow@?$CResultVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABU__true_type@@K_N@Z	00436ac0	0	-	ok
+??$GetAllThings@VCThing@@U?$CResultVector@PAVCThing@@@@VCThingFilter_HasScriptName@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasScriptName@@AAU?$CResultVector@PAVCThing@@@@@Z	005ed860	0	-	ok
+# residual binders: 0
