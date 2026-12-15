@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00744830	split_pdb_multi	->	agree_pdb	1	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ
+MOVE	00a0beb0	split_pdb_multi	->	agree_pdb	1	?GetFOV@CCamera@@QBEMXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

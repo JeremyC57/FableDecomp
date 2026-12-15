@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00686870	split_fixable	->	agree_pdb	1	?OnInitialActivate@CTCBase@@UAEXXZ
+MOVE	0076c830	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCEnemy@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

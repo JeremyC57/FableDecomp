@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?CTCEnemy_base_OnInitialActivate@@YIXPAVCTCEnemy@@@Z	00686870	0076c830	PLAN3 S2_SPLIT26E: a row-local free __fastcall stand-in of CTCBase::OnInitialActivate (its PDB name ?OnInitialActivate@CTCBase@@UAEXXZ is bound at 0x00686870 already, witness 0x005D9C90); its only binder 0x0076C830 calls it by that name

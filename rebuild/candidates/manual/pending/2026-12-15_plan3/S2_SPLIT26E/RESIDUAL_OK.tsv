@@ -1,0 +1,3 @@
+symbol	reason
+?CTCEnemy_OnInitialActivate@@YIXPAVCTCEnemy@@@Z	the old self: no address holds it after the kit; text hits only in comments
+?CTCEnemy_base_OnInitialActivate@@YIXPAVCTCEnemy@@@Z	its only binder 0x0076C830 takes the PDB name; the table line is deleted; text hits only in comments
