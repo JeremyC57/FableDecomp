@@ -1,0 +1,48 @@
+SAME	0x0069EEB0 new self (pickany) v 0x006AC910 (pickany): ??1CTCParamsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEB0 new self (pickany) v 0x006E11F0 (pickany): ??1CTCParamsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEB0 new self (pickany) v 0x0082D920 (pickany): ??1CTCParamsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEB0 new self (pickany) v 0x00833800 (pickany): ??1CTCParamsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEB0 new self (pickany) v 0x0083B7F0 (pickany): ??1CTCParamsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEB0 new self (pickany) v 0x0083BBF0 (pickany): ??1CTCParamsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEB0 new self (pickany) v 0x0083C5D0 (pickany): ??1CTCParamsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEB0 new self (pickany) v 0x0083DBE0 (pickany): ??1CTCParamsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEC0 new self (pickany) v 0x006AC910 (pickany): ??1CTCParamsPhysicsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEC0 new self (pickany) v 0x006E11F0 (pickany): ??1CTCParamsPhysicsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEC0 new self (pickany) v 0x0082D920 (pickany): ??1CTCParamsPhysicsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEC0 new self (pickany) v 0x00833800 (pickany): ??1CTCParamsPhysicsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEC0 new self (pickany) v 0x0083B7F0 (pickany): ??1CTCParamsPhysicsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEC0 new self (pickany) v 0x0083BBF0 (pickany): ??1CTCParamsPhysicsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEC0 new self (pickany) v 0x0083C5D0 (pickany): ??1CTCParamsPhysicsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EEC0 new self (pickany) v 0x0083DBE0 (pickany): ??1CTCParamsPhysicsBase@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EE90 selection 1 -> 2 (pickany) v 0x0082D920 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EE90 selection 1 -> 2 (pickany) v 0x00833800 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EE90 selection 1 -> 2 (pickany) v 0x0083B7F0 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EE90 selection 1 -> 2 (pickany) v 0x0083BBF0 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EE90 selection 1 -> 2 (pickany) v 0x0083C5D0 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EE90 selection 1 -> 2 (pickany) v 0x0083DBE0 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EED0 selection 1 -> 2 (pickany) v 0x0082D920 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EED0 selection 1 -> 2 (pickany) v 0x00833800 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EED0 selection 1 -> 2 (pickany) v 0x0083B7F0 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EED0 selection 1 -> 2 (pickany) v 0x0083BBF0 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EED0 selection 1 -> 2 (pickany) v 0x0083C5D0 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0069EED0 selection 1 -> 2 (pickany) v 0x0083DBE0 (pickany): ??0CTCParamsBase@@QAE@XZ [comdat_cmp IDENTICAL]
+HEAD	0069eeb0 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z [the landed parent unit 0x0069F2B0 carries it]
+HEAD	0069eeb0 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z [the landed parent unit 0x0069F2B0 carries it]
+HEAD	0069eec0 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z [the landed parent unit 0x0069F2B0 carries it]
+HEAD	0069eec0 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z [the landed parent unit 0x0069F2B0 carries it]
+HEAD	0069ee90 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z [the landed parent unit 0x0069F2B0 carries it]
+HEAD	0069ee90 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z [the landed parent unit 0x0069F2B0 carries it]
+HEAD	0069eed0 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z [the landed parent unit 0x0069F2B0 carries it]
+HEAD	0069eed0 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z [the landed parent unit 0x0069F2B0 carries it]
+HEAD	0083b7f0 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z
+HEAD	0083b7f0 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+HEAD	0083bbf0 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z
+HEAD	0083bbf0 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+HEAD	0083c5d0 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z
+HEAD	0083c5d0 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+HEAD	0083dbe0 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z
+HEAD	0083dbe0 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+HEAD	0082d920 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z
+HEAD	0082d920 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+HEAD	00833800 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z
+HEAD	00833800 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z

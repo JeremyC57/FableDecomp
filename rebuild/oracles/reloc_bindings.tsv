@@ -7460,9 +7460,7 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?GetAllCarriedThings@CTCCarrying@NRemap006a23e0@@QAEXAAUObjects@2@@Z	006a2220	006a23e0
 ?GetPItem@CBaseIntelligentPointer@NRemap006a23e0@@QBEPAUObject@2@XZ	00a01b50	006a23e0
 ?SetPItem@CBaseIntelligentPointer@NRemap006a23e0@@QAEXPAUObject@2@@Z	00a01b90	006a23e0
-??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	006a06e0	006ac910
 ??0CThingPlayerCreature@@QAE@XZ	0052ab20	006ac910
-??1CBaseClass@NFactory006ac910@@UAE@XZ	0099a300	006ac910
 ?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z	006a9dd0	006ac910
 ??1CPlayerModeList@@QAE@XZ	0044b970	00488020
 ??1CBaseClassNonCopyable@@MAE@XZ	0099a300	00561980
@@ -8595,7 +8593,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?g_MaxTotalSummonedCreatures@@3JA	013844ac	007fdf60
 ??0CThingSoundEmitter@@QAE@XZ	008367b0	008369f0
 ??0CThingVillage@@QAE@XZ	005299c0	0083b7f0
-??1CTCParamsPhysicsBase@@UAE@XZ	0099a300	0083b7f0
 ?Alloc@CThingHolySite@@SIPAVCClass@@XZ	0052ac90	0083bbf0
 ??0CThingSwitch@@QAE@XZ	00529b00	0083c5d0
 ?Alloc@CThingPhysicalSwitch@@SIPAVCClass@@XZ	0052ad50	0083dbe0
@@ -33339,8 +33336,6 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ??0CCharString@X_006e11f0@@QAE@PBDH@Z	0099ebf0	006e11f0
 ??0CParticleCreationParameters@X_006e11f0@@QAE@HHMABUCRightHandedSet@1@@Z	006e2640	006e11f0
-??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	006a06e0	006e11f0
-??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ	0099a300	006e11f0
 ??1CCharString@X_006e11f0@@QAE@XZ	0099eae0	006e11f0
 ?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JJMABVC3DVector@@ABVCRightHandedSet@@_N@Z	00aeb8c0	006e11f0
 ?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	01380104	006e11f0

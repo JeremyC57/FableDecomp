@@ -1,0 +1,70 @@
+[step 0] 22:12:21 +0s
+[step 0b] 22:12:28 +7s
+[step 0e] 22:12:31 +10s
+header snapshot: 14 staged sources / tests (4 new); HDR_AS_HEAD 8 rows
+[step 1] 22:12:31 +10s
+[step 1e] 22:12:31 +10s
+header policy: 14 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 22:12:32 +11s
+catalog edits 0
+oracle edits 0
+rows: 2; owners: 10
+[step 2] 22:12:32 +11s
+catalog 2 manifest 2 oracle 2
+bounds added 2
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 22:12:34 +13s
+table lines 5 to apply; 0 adds already in the table
+{'delete': 5} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 2 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1028, now 1028; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+[step 3b] 22:12:34 +13s
+# residual binders: 0
+[step 4] 22:12:37 +16s
+regrade 12 / 12 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 22:12:50 +29s
+[step 5] 22:12:50 +29s
+0069eeb0 pk debt (EXTRA_RULES 2026-11-24): ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ @ 00a01b50 object-identical to landed 0069f2b0's copy
+0069eec0 pk debt (EXTRA_RULES 2026-11-24): ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ @ 00a01b50 object-identical to landed 0069f2b0's copy
+0069ee90 pk debt (EXTRA_RULES 2026-11-24): ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ @ 00a01b50 object-identical to landed 0069f2b0's copy
+0069eed0 pk debt (EXTRA_RULES 2026-11-24): ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ @ 00a01b50 object-identical to landed 0069f2b0's copy
+pk_all EQ 63 NOADDR 64 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 6; PK_DEBT copies object-identical to the landed emitter's: 4)
+[step 6] 22:13:08 +47s
+vtgate2: 11 objects with a vftable, 10 OK, 1 as recorded in VT_ACCEPT.tsv
+[step 6b] 22:13:18 +57s
+strong-definition pre-check: 12 row objects, 26 self hits compiled, 0 clashes, 20 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 2 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 4 new selves (0 homes define no copy, 0 anonymous-namespace), 32 candidate objects read (0 landed compiled, 0 not compilable), 28 define the self: 28 identical pick-any copies, 0 T3 pick-any debt
+[step 7] 22:13:24 +63s
+option S: the row link drops the parent objects 0069f2b0 0069f2b0 0069f2b0 0069f2b0 
+link: 1 row objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; definers alone: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols 0 v 0, new 0
+[step 7c] 22:13:25 +64s
+rename equality 0082d920: OBJEQ_RENAME PASS (1 map lines, 16 sections, 27 symbols)
+rename equality 00833800: OBJEQ_RENAME PASS (1 map lines, 15 sections, 27 symbols)
+[step 7d] 22:13:26 +65s
+leaf equality 0069ee90: LEAFEQ PASS (18 bytes, 2 relocations, map 1 lines)
+leaf equality 0069eed0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 006ac910: LEAFEQ PASS (273 bytes, 14 relocations, map 3 lines)
+leaf equality 006e11f0: LEAFEQ PASS (490 bytes, 29 relocations, map 3 lines)
+leaf equality 0083b7f0: LEAFEQ PASS (164 bytes, 6 relocations, map 2 lines)
+leaf equality 0083bbf0: LEAFEQ PASS (147 bytes, 5 relocations, map 2 lines)
+leaf equality 0083c5d0: LEAFEQ PASS (186 bytes, 8 relocations, map 2 lines)
+leaf equality 0083dbe0: LEAFEQ PASS (160 bytes, 5 relocations, map 2 lines)
+[step 7b] 22:13:28 +67s
+owner link: 10 new owner objects + 21 definers: rc=145 LNK2005/LNK1169 lines=3; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=23; LNK2005 symbols or definers gained 0
+[step 8] 22:13:38 +77s
+moves 4 expected 4
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 22:13:45 +84s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 22:13:45 +84s
+[step end] 22:13:45 +84s
+steps (s): 0=7 0b=3 0e=0 1=0 1e=1 1b=0 2=2 3=0 3b=3 4=13 4b=0 5=18 6=10 6b=6 7=1 7c=1 7d=2 7b=10 8=7 9=0 10=0 total=84
+KIT_N1_TCP_GATES_PASS

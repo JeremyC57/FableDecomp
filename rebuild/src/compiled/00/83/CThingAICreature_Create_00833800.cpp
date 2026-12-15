@@ -30,11 +30,9 @@ public:
     void* PStringData;
 };
 class CBaseClassNonCopyable {
-public:
 protected:
     virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-    CBaseClassNonCopyable();                            // 0x0099A2F0
+    CBaseClassNonCopyable();                            // 0x0099A2F0 (protected, Ego_r / FableWin ??0CBaseClassNonCopyable@@IAE@XZ; kit N1_TCP, was public)
 };
 class CTCParamsBase : public CBaseClassNonCopyable { };
 class CTCParamsPhysicsBase : public CTCParamsBase {     // vtable 0x0125C818

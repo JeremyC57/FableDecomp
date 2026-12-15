@@ -30575,3 +30575,5 @@ address	symbol	status	leaf_given
 0076c830	?OnInitialActivate@CTCEnemy@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCEnemy@@UAEXXZ
 00a696b0	?FrameEnd@CPreallocTexturePool@@QAEXXZ	MATCH	?FrameEnd@CPreallocTexturePool@@QAEXXZ
 00a696c0	?GetTextureCount@CPreallocTexturePool@@QBEKXZ	MATCH	?GetTextureCount@CPreallocTexturePool@@QBEKXZ
+0069eeb0	??1CTCParamsBase@@UAE@XZ	RELOCATION_MATCH	??1CTCParamsBase@@UAE@XZ
+0069eec0	??1CTCParamsPhysicsBase@@UAE@XZ	RELOCATION_MATCH	??1CTCParamsPhysicsBase@@UAE@XZ

@@ -1,0 +1,55 @@
+addr       parity           behav  name
+0083b7f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0083b7f0   WARN SHARED_HEADER_AVAILABLE CThingVillage (engine/CThingVillage.h)
+0083b7f0   RELOCATION_MATCH PASS   Create
+0083bbf0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0083bbf0   WARN SHARED_HEADER_AVAILABLE CThingHolySite (engine/CThingHolySite.h)
+0083bbf0   RELOCATION_MATCH PASS   Create
+0083c5d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0083c5d0   WARN SHARED_HEADER_AVAILABLE CThingSwitch (engine/CThingSwitch.h)
+0083c5d0   RELOCATION_MATCH PASS   Create
+0083dbe0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0083dbe0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0083dbe0   WARN SHARED_HEADER_AVAILABLE CThingPhysicalSwitch (engine/CThingPhysicalSwitch.h)
+0083dbe0   RELOCATION_MATCH PASS   Create
+006ac910   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ac910   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006ac910   RELOCATION_MATCH PASS   Create
+006e11f0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006e11f0   WARN RELOC_NAME: ?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A -> 013b8a1c labelled 'CThing::PCurrentThingManager'
+006e11f0   WARN STANDIN_LEAF ?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z (catalog CTCDParticleEmitter::Create; address-only name)
+006e11f0   RELOCATION_MATCH PASS   Create
+0082d920   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0082d920   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0082d920   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+0082d920   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0082d920   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0082d920   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0082d920   RELOCATION_MATCH PASS   Create
+00833800   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00833800   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00833800   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+00833800   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00833800   WARN SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+00833800   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00833800   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00833800   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00833800   RELOCATION_MATCH PASS   Create
+
+WINS: 8
+  0083b7f0 RELOCATION_MATCH CThingVillage::?Create@CThingVillage@@SIPAV1@JABVC3DVector@@J@Z
+  0083bbf0 RELOCATION_MATCH CThingHolySite::?Create@CThingHolySite@@SIPAV1@JABVC3DVector@@J_N@Z
+  0083c5d0 RELOCATION_MATCH CThingSwitch::?Create@CThingSwitch@@SIPAV1@JABVC3DVector@@MVCCharString@@@Z
+  0083dbe0 RELOCATION_MATCH CThingPhysicalSwitch::?Create@CThingPhysicalSwitch@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z
+  006ac910 RELOCATION_MATCH CThingPlayerCreature::?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
+  006e11f0 RELOCATION_MATCH CTCDParticleEmitter::?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z
+  0082d920 RELOCATION_MATCH CThingBuilding::?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z
+  00833800 RELOCATION_MATCH CThingAICreature::?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z

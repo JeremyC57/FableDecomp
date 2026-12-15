@@ -1,0 +1,2 @@
+0069f2b0.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_UseObject::FinishAction(void)" (?FinishAction@CCreatureAction_UseObject@@UAEXXZ) already defined in 0069ee90.obj
+006a0730.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_UseObject::FinishAction(void)" (?FinishAction@CCreatureAction_UseObject@@UAEXXZ) already defined in 0069ee90.obj

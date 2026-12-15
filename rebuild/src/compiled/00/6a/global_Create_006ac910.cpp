@@ -3,14 +3,16 @@
 // Leaf: ?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
 #include "fable_compiler.h"
 #include <new>
+// PLAN3 N1 round 4 (kit N1_TCP): the physics parameters are the shared classes (was the NFactory006ac910 stand-in view with a
+//   namespace-local C3DVector / CRightHandedSet / CBaseClass). Ego_r / FableWin: ~CTCParamsPhysicsBase is compiler-generated, so the
+//   temporary's destruction calls ~CBaseClassNonCopyable 0x0099A300 directly; the default CRightHandedSet is the identity axes (Up
+//   (0,0,1), Forward (0,1,0)); the params ctor is the out-of-line 0x006A06E0.
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_DEFAULT_IDENTITY
+#define FABLE_RETAIL_CRIGHTHANDEDSET_RIGHT_COMPONENTS      // GetRight in components (no C3DVector operator^ here; unused)
+#include "engine/CTCParamsPhysicsBase.h"
 namespace NFactory006ac910 {
-// Layout: factory object physics pointer +0x60; temporary orientation two three-float vectors.
-struct C3DVector {float x,y,z;FABLE_FORCEINLINE C3DVector(float a,float b,float c):x(a),y(b),z(c){}};
-struct CRightHandedSet {C3DVector forward,up;FABLE_FORCEINLINE CRightHandedSet():forward(0,0,1),up(0,1,0){}};
-// Layout: 6a06e0 constructs a polymorphic 40-byte object: base vptr0, position4, axes16; base destructor99a300.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-struct CTCParamsPhysicsBase:CBaseClass {C3DVector position;CRightHandedSet axes;CTCParamsPhysicsBase(const C3DVector&,const CRightHandedSet&);};
-struct Physics {virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void Set(const CTCParamsPhysicsBase&)=0;};
+struct Physics {virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void Set(const ::CTCParamsPhysicsBase&)=0;};
 } // (hoisted to global scope: naming wave 22, the PDB CCharString)
 class CCharString { public:void* data;CCharString(const char*,int=-1);~CCharString();};
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
@@ -43,4 +45,4 @@ class CThingPlayerCreature : public CThing { public:
 protected:
     bool ConstructFromParams(long defIndex, const C3DVector& position, long playerNumber, const CThingPlayerCreatureInit& init);   // 0x006A9DD0
 };
-CThingPlayerCreature* __fastcall CThingPlayerCreature::Create(long a,const C3DVector& position,long b,const CThingPlayerCreatureInit& c){CThingPlayerCreature* result=0;CThingPlayerCreature* p=new(false)CThingPlayerCreature;if(p&&p->ConstructFromParams(a,position,b,c)){NProgressDisplay::DisplayProgress("CThingPlayerCreature::Create 1",-1.0f,false,false);NFactory006ac910::Physics* physics=p->physics;physics->Set(NFactory006ac910::CTCParamsPhysicsBase(reinterpret_cast<const NFactory006ac910::C3DVector&>(position),NFactory006ac910::CRightHandedSet()));if(reinterpret_cast<CThing*>(p)->DoActivationSequence())result=p;NProgressDisplay::DisplayProgress("CThingPlayerCreature::Create 2",-1.0f,false,false);}return result;}
+CThingPlayerCreature* __fastcall CThingPlayerCreature::Create(long a,const C3DVector& position,long b,const CThingPlayerCreatureInit& c){CThingPlayerCreature* result=0;CThingPlayerCreature* p=new(false)CThingPlayerCreature;if(p&&p->ConstructFromParams(a,position,b,c)){NProgressDisplay::DisplayProgress("CThingPlayerCreature::Create 1",-1.0f,false,false);NFactory006ac910::Physics* physics=p->physics;physics->Set(::CTCParamsPhysicsBase(position,::CRightHandedSet()));if(reinterpret_cast<CThing*>(p)->DoActivationSequence())result=p;NProgressDisplay::DisplayProgress("CThingPlayerCreature::Create 2",-1.0f,false,false);}return result;}

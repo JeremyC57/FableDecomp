@@ -1,0 +1,24 @@
+rc=145 LNK2005/LNK1169 lines=23
+0069eed0.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+0082d920.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+00833800.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+0069f2b0.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+006a0730.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+006a0730.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_UseObject::FinishAction(void)" (?FinishAction@CCreatureAction_UseObject@@UAEXXZ) already defined in 0069f2b0.obj
+006dfe70.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+00703210.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+00714370.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+00714730.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+007158f0.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+00778d60.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+00778e70.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+00779000.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+00779d20.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+007e8870.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+007f18b0.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+007fd430.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+0080c250.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+00835c80.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+0083d460.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+00870b30.obj : error LNK2005: "public: __thiscall CTCParamsBase::CTCParamsBase(void)" (??0CTCParamsBase@@QAE@XZ) already defined in 0069ee90.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_N1_TCP\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

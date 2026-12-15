@@ -1,0 +1,11 @@
+# leaf ??_GCTCParamsBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CTCParamsBase@@QAE@XZ
+EQ	EQ	0069eeb0	c	pickany	5	5	n	n	??1CTCParamsBase@@UAE@XZ
+EQ	EQ	0049cf80	b	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+EQ	EQ	0069eec0	c	pickany	5	5	n	n	??1CTCParamsPhysicsBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysics@CThing@@QBEPAUCPhysicsComponent@@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+EQ	EQ	006a06e0	b,c	pickany	80	80	n	n	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+EQ	EQ	006a0730	c	pickany	30	30	n	n	??_GCTCParamsPhysicsBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	303	-	n	n	?FinishAction@CCreatureAction_UseObject@@UAEXXZ

@@ -23,13 +23,19 @@
 #include "engine/CMainGameComponent.h"
 void* __cdecl operator new[](unsigned int);
 void __cdecl operator delete[](void*);
+// PLAN3 N1 round 4 (kit N1_TCP): the physics parameters are the shared ::CTCParamsPhysicsBase (was the stand-in
+//   X_006e11f0::CTCParamsPhysicsBase). Ego_r / FableWin: ~CTCParamsPhysicsBase is compiler-generated, so the temporary's destruction
+//   calls ~CBaseClassNonCopyable 0x0099A300 directly; the params ctor is the out-of-line 0x006A06E0 (declaration). The row's stand-in
+//   C3DVector / CRightHandedSet reach it through casts to the global types (the queued C3DVector / CRightHandedSet port, see above).
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_RIGHT_COMPONENTS      // GetRight in components (no C3DVector operator^ here; unused)
+#include "engine/CTCParamsPhysicsBase.h"
 namespace X_006e11f0 {
 struct C3DVector {float X,Y,Z;FABLE_FORCEINLINE C3DVector(){}FABLE_FORCEINLINE C3DVector(const C3DVector&a):X(a.X),Y(a.Y),Z(a.Z){}};struct CRightHandedSet {C3DVector Up,Forward;FABLE_FORCEINLINE CRightHandedSet(){}FABLE_FORCEINLINE CRightHandedSet(const CRightHandedSet&a):Up(a.Up),Forward(a.Forward){}};extern CRightHandedSet DefaultAxes;
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 struct CBaseClassNonCopyable:CBaseClass {__declspec(noinline) CBaseClassNonCopyable();__declspec(noinline) virtual ~CBaseClassNonCopyable();};
-struct CTCParamsPhysicsBase:CBaseClassNonCopyable {C3DVector position;CRightHandedSet axes;__declspec(noinline) CTCParamsPhysicsBase(const C3DVector& p,const CRightHandedSet& a):position(p),axes(a){}};
 // Method-only virtual dispatch view of actual flattened CTCPhysicsBase, not an original class reconstruction.
-struct CTCPhysicsBaseVirtualSlots {virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void ConstructFromParams(const CTCParamsPhysicsBase&)=0;};
+struct CTCPhysicsBaseVirtualSlots {virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void ConstructFromParams(const ::CTCParamsPhysicsBase&)=0;};
 #pragma pack(push,1)
 template<class Char>struct CBasicString{Char*PData;unsigned StringLength,DataLength;bool UseFastExtend;};
 struct CCharStringData{CBasicString<char>Data;int NoRefs;};
@@ -104,5 +110,5 @@ namespace X_006e11f0 {
 // Layout: Matrix6a06e0 is vptr+position12+Axes24=40. Request6e2640 is flags4+IDs8+float4+Axes24+Update36=76.
 // Ptr6e2710 holds data+0/control+4; CCPPointerInfo refs+0/callback+4/object+8.
 // Layout: thing flags+0x28, extra+0x5c; extra flags+0x44,time+0x38,pointer+0x3c.
-CThing* __fastcall Create(int a,int b,float c,const C3DVector& position,bool persistent){if(!persistent&&((const CWorldMapAdapter&)((const CWorldVirtualSlots*)&::CMainGameComponent::Get()->PeekWorld())->PeekWorldMap()).IsLoadingAnyMap())persistent=true;CThing*object=0;int id=((const CWorldMapVirtualSlots*)g_pThingManager->WorldMap)->GetMapNumberAt(position);if(id>0){int def;{CCharString name("PARTICLE_EMITTER_NORMAL");def=::CGameDefinitionManager::Get().GetDefGlobalIndexFromName(name);}object=(CThing*)::CThing::Create(def,4,id,true);CRightHandedSet axes=DefaultAxes;CTCPhysicsBaseVirtualSlots*physics=(CTCPhysicsBaseVirtualSlots*)object->physics;physics->ConstructFromParams(CTCParamsPhysicsBase(position,axes));CTCDParticleEmitter*extra=0;if(object->flags&0x800)extra=object->extra;extra->zero=0;extra->flags=(extra->flags&0xf9)|((persistent&1)<<1);reinterpret_cast< ::CThing*>(object)->DoActivationSequence();::NParticleEngine::CParticleEmitterManager&effects=::NParticleEngine::GetParticleEmitterManager();::CParticleEmitter*effect=(::CParticleEmitter*)effects.CreateInterpolatedEmitter(a,b,c,(const ::C3DVector&)position,(const ::CRightHandedSet&)axes,persistent);if(effect)reinterpret_cast< ::CTCDParticleEmitter*>(extra)->SetPEmitter((NParticleEngine::CParticleEmitter*)effect);else if(!persistent){extra->flags|=1;extra->frame=(int)(::CMainGameComponent::GetConstantFPS()*Scale);extra->pointer.Reset(new CParticleCreationParameters(a,b,c,axes));}else{object->Kill(false);object=0;}}return object;}
+CThing* __fastcall Create(int a,int b,float c,const C3DVector& position,bool persistent){if(!persistent&&((const CWorldMapAdapter&)((const CWorldVirtualSlots*)&::CMainGameComponent::Get()->PeekWorld())->PeekWorldMap()).IsLoadingAnyMap())persistent=true;CThing*object=0;int id=((const CWorldMapVirtualSlots*)g_pThingManager->WorldMap)->GetMapNumberAt(position);if(id>0){int def;{CCharString name("PARTICLE_EMITTER_NORMAL");def=::CGameDefinitionManager::Get().GetDefGlobalIndexFromName(name);}object=(CThing*)::CThing::Create(def,4,id,true);CRightHandedSet axes=DefaultAxes;CTCPhysicsBaseVirtualSlots*physics=(CTCPhysicsBaseVirtualSlots*)object->physics;physics->ConstructFromParams(::CTCParamsPhysicsBase(reinterpret_cast<const ::C3DVector&>(position),reinterpret_cast<const ::CRightHandedSet&>(axes)));CTCDParticleEmitter*extra=0;if(object->flags&0x800)extra=object->extra;extra->zero=0;extra->flags=(extra->flags&0xf9)|((persistent&1)<<1);reinterpret_cast< ::CThing*>(object)->DoActivationSequence();::NParticleEngine::CParticleEmitterManager&effects=::NParticleEngine::GetParticleEmitterManager();::CParticleEmitter*effect=(::CParticleEmitter*)effects.CreateInterpolatedEmitter(a,b,c,(const ::C3DVector&)position,(const ::CRightHandedSet&)axes,persistent);if(effect)reinterpret_cast< ::CTCDParticleEmitter*>(extra)->SetPEmitter((NParticleEngine::CParticleEmitter*)effect);else if(!persistent){extra->flags|=1;extra->frame=(int)(::CMainGameComponent::GetConstantFPS()*Scale);extra->pointer.Reset(new CParticleCreationParameters(a,b,c,axes));}else{object->Kill(false);object=0;}}return object;}
 }

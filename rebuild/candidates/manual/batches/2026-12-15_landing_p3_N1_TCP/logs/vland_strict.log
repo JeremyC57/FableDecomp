@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0069eeb0   RELOCATION_MATCH PASS   ~CTCParamsBase
+0069eec0   RELOCATION_MATCH PASS   ~CTCParamsPhysicsBase
+0069ee90   RELOCATION_MATCH PASS   CTCParamsBase
+0069eed0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  0069eeb0 RELOCATION_MATCH CTCParamsBase::??1CTCParamsBase@@UAE@XZ
+  0069eec0 RELOCATION_MATCH CTCParamsPhysicsBase::??1CTCParamsPhysicsBase@@UAE@XZ
+  0069ee90 RELOCATION_MATCH CTCParamsBase::??0CTCParamsBase@@QAE@XZ
+  0069eed0 RELOCATION_MATCH CTCParamsBase::??_GCTCParamsBase@@UAEPAXI@Z

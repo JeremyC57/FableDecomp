@@ -20,21 +20,14 @@
 #include "engine/CTCPhysicsBase.h"
 
 #include "engine/C3DVector.h"
-class CRightHandedSet { public:
-    C3DVector Up, Forward;
-    CRightHandedSet() { Up.X = 0; Up.Y = 0; Up.Z = 1; Forward.X = 0; Forward.Y = 1; Forward.Z = 0; }
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-struct CBaseClassNonCopyable : CBaseClass {
-    CBaseClassNonCopyable();
-    __declspec(noinline) virtual ~CBaseClassNonCopyable() {}
-};
-class CTCParamsPhysicsBase : public CBaseClassNonCopyable { public:
-    C3DVector       Position;
-    CRightHandedSet Rhs;
-    __declspec(noinline) CTCParamsPhysicsBase(const C3DVector& p, const CRightHandedSet& a) : Position(p), Rhs(a) {}   // 0x006A06E0
-    ~CTCParamsPhysicsBase();                                                                                           // 0x0099A300
-};
+// PLAN3 N1 round 4 (kit N1_TCP): the params classes from the shared header (Ego_r / FableWin: implicit ~CTCParamsPhysicsBase and
+//   ~CTCParamsBase, so the temporary's destruction calls ~CBaseClassNonCopyable 0x0099A300 directly, as retail does); the default
+//   CRightHandedSet is the identity axes, and the params ctor body stays out of line (0x006A06E0).
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_DEFAULT_IDENTITY
+#define FABLE_RETAIL_CRIGHTHANDEDSET_RIGHT_COMPONENTS      // GetRight in components (this TU has no C3DVector operator^; unused here)
+#define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_CTOR_BODY
+#include "engine/CTCParamsPhysicsBase.h"
 struct CTCPhysicsMethods {                               // method-only adapter over the engine CTCPhysicsBase
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2();
     virtual void ConstructFromParams(const CTCParamsPhysicsBase& params);   // slot 3 (+0x0C)

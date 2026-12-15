@@ -1,0 +1,9 @@
+# leaf ?Create@CThingSwitch@@SIPAV1@JABVC3DVector@@MVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CRightHandedSet@@QAE@XZ
+NEQ	NEQ	0099a300	b	pickany	11	7	n	n	??1CBaseClassNonCopyable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCBaseClassNonCopyable@@UAEPAXI@Z
+EQ	EQ	0049cf80	b	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+EQ	EQ	006a06e0	a,b,c	pickany	80	80	y	y	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+EQ	EQ	006a0730	c	pickany	30	30	n	n	??_GCTCParamsPhysicsBase@@UAEPAXI@Z

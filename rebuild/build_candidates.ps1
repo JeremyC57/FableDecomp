@@ -414742,6 +414742,20 @@ $catalog = @(
         TestSource = '00/a6/CPreallocTexturePool_GetTextureCount_00a696c0_test.cpp'
         PassPattern = '00a696c0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0069eeb0'
+        Module = 'CTCParamsBase'
+        Source = '00/69/CTCParamsBase_CTCParamsBase_0069eeb0.cpp'
+        TestSource = '00/69/CTCParamsBase_CTCParamsBase_0069eeb0_test.cpp'
+        PassPattern = '0069eeb0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0069eec0'
+        Module = 'CTCParamsPhysicsBase'
+        Source = '00/69/CTCParamsPhysicsBase_CTCParamsPhysicsBase_0069eec0.cpp'
+        TestSource = '00/69/CTCParamsPhysicsBase_CTCParamsPhysicsBase_0069eec0_test.cpp'
+        PassPattern = '0069eec0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,4 @@
+0069eeb0 pk debt (EXTRA_RULES 2026-11-24): ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ @ 00a01b50 object-identical to landed 0069f2b0's copy
+0069eec0 pk debt (EXTRA_RULES 2026-11-24): ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ @ 00a01b50 object-identical to landed 0069f2b0's copy
+0069ee90 pk debt (EXTRA_RULES 2026-11-24): ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ @ 00a01b50 object-identical to landed 0069f2b0's copy
+0069eed0 pk debt (EXTRA_RULES 2026-11-24): ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ @ 00a01b50 object-identical to landed 0069f2b0's copy
