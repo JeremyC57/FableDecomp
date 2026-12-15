@@ -15,7 +15,7 @@ class C3DVector { public:
 class CRightHandedSet { public: C3DVector Up, Forward; };
 class CCamera { public:
     C3DVector WorldPosition; CRightHandedSet RHSet; float HorizontalFOV;
-    float GetHorizontalFOV() const { return HorizontalFOV; }
+    float GetFOV() const { return HorizontalFOV; }
 };
 class CThing { public: C3DVector pos; unsigned char m_flags91; const C3DVector& GetPosition() const { return pos; } };
 static bool IS_THING_ALIVE(const CThing* t) { return t && !(t->m_flags91 & 1); }
@@ -34,7 +34,7 @@ struct CScriptedControl {
                 distance = (position - GetObservedThing()->GetPosition()).GetLength();
             GoToPosition = position;
             LookAtPosition = InitCamera.RHSet.Forward * distance + position;
-            CameraFOV = InitCamera.GetHorizontalFOV();
+            CameraFOV = InitCamera.GetFOV();
             CameraManager->CutCamera();
         }
     }

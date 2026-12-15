@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00487180   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00487180   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00487180   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+00487180   RELOCATION_MATCH PASS   GetFreeCamera
+0075e3f0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0075e3f0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0075e3f0   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0075e3f0   RELOCATION_MATCH PASS   EditUpdateResetSelected
+0087ba30   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0087ba30   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0087ba30   RELOCATION_MATCH PASS   GetDefaultFOV
+0087bbf0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0087bbf0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0087bbf0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0087bbf0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0087bbf0   RELOCATION_MATCH PASS   OnDie
+0090f290   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0090f290   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0090f290   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0090f290   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0090f290   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0090f290   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0090f290   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0090f290   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionHasInformation (engine/CAIStateGroup_MinionHasInformation.h)
+0090f290   WARN RELOC_NAME: ?HasInformationFlag@CThingCreatureFlags@@QAE_NXZ -> 008300d0 labelled 'CTCPhysicsStandard::CanCollideWithLandscape'
+0090f290   WARN RELOC_NAME: ?InformationGivenFlag@CThingCreatureFlags@@QAE_NXZ -> 00830100 labelled 'CTCPhysicsStandard::CanCollideWithLandscape'
+0090f290   RELOCATION_MATCH PASS   CreatureWantsPlayersAttention
+009357f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009357f0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+009357f0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+009357f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+009357f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+009357f0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009357f0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009357f0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFaceHero (engine/CAIStateGroup_MinionFaceHero.h)
+009357f0   RELOCATION_MATCH PASS   Update
+
+WINS: 6
+  00487180 RELOCATION_MATCH CPlayer::?GetFreeCamera@CPlayer_Methods@@QBE?AVCCamera@@M@Z
+  0075e3f0 RELOCATION_MATCH CTCCameraPointScriptedSpline::?EditUpdateResetSelected@CTCCameraPointScriptedSpline@@QAEXABVCCamera@@@Z
+  0087ba30 RELOCATION_MATCH NCameraModes::CScriptedControl::?GetDefaultFOV@CScriptedControl@NCameraModes@@UBEMXZ
+  0087bbf0 RELOCATION_MATCH NCameraModes::CScriptedControl::?OnDie@CScriptedControl@NCameraModes@@UAEXXZ
+  0090f290 RELOCATION_MATCH CAIStateGroup_MinionHasInformation::?CreatureWantsPlayersAttention@CAIStateGroup_MinionHasInformation@@ABE_NXZ
+  009357f0 RELOCATION_MATCH CAIStateGroup_MinionFaceHero::?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ

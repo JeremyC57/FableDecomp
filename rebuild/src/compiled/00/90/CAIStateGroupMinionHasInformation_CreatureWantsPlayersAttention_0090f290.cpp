@@ -8,7 +8,7 @@
 // (PBrain->+0x20), CPlayerManager::GetCurrentPlayer @ 0x00449960, CPlayer::GetPControlledCreature @ 0x00487DC0 (the
 // intelligent pointer at +0x2c, tail-jumps to GetPItem); CVectorMap::LowerBound @ 0x004365B0 (inlined
 // GetInterface, type 0x34 = CTCPerceiveThing, bit 20 of the bitset dword at +0x24), CTCPerceiveThing::
-// IsPlayerExtendedLineOfSight @ 0x00744830 (its bool returned as is).
+// IsPlayerLineOfSight @ 0x00744830 (its bool returned as is).
 // Shape: nested ifs with ONE `return false` at the end (an early `return false` per test duplicates the
 // `xor al,al` exit); the hero pointer is a local tested for null
 // and for the dead bit (+0x91 bit 0); the perceive component comes from the inlined
@@ -120,7 +120,7 @@ struct CAIStateGroupBaseP : CAIStateGroupBase {
 };
 
 class CTCPerceiveThing { public:                       // interface type 0x34
-    bool IsPlayerExtendedLineOfSight() const;         // 0x00744830
+    bool IsPlayerLineOfSight() const;                 // 0x00744830
 };
 
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMapB;
@@ -163,7 +163,7 @@ bool CAIStateGroup_MinionHasInformation::CreatureWantsPlayersAttention() const
             if (hero != 0 && !(hero->m_flags91 & 1)) {
                 CThingB* creature = (CThingB*)PBrain->PCreature;
                 if (creature->HasTC(0x34))
-                    return creature->FindTC<CTCPerceiveThing>(0x34)->IsPlayerExtendedLineOfSight();
+                    return creature->FindTC<CTCPerceiveThing>(0x34)->IsPlayerLineOfSight();
             }
         }
     }

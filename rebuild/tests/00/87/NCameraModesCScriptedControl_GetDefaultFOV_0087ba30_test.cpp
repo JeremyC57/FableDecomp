@@ -1,5 +1,5 @@
 #include <cstdio>
-class CCamera { public: float HorizontalFOV; float GetHorizontalFOV() const { return HorizontalFOV; } };
+class CCamera { public: float HorizontalFOV; float GetFOV() const { return HorizontalFOV; } };
 struct CScriptModuleBase {
     bool has; float value;
     bool GetModuleFOV(float& fov) const { if (has) { fov = value; return true; } return false; }
@@ -13,7 +13,7 @@ struct CScriptedControl {
         float fov;
         if (PScriptModule->GetModuleFOV(fov))
             return fov;
-        return InitCamera.GetHorizontalFOV();
+        return InitCamera.GetFOV();
     }
 };
 int main()

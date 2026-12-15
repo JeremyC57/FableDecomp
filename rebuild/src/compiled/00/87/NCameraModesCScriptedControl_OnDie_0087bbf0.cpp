@@ -3,7 +3,7 @@
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation); local GetLength respelled GetMagnitude (the header / FableWin.pdb method, same computation).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0087BBF0, length 298 bytes (`ret`).
 // Callees: the script module's virtual slot 7 (+0x1c, bool; descriptive IsFinished), NCameraModes::CBase::GetObservedThing()
-// const @ 0x0084F1B0 (twice), CThing::GetPos() const @ 0x004C73D0, CCamera::GetHorizontalFOV() const @ 0x00A0BEB0.
+// const @ 0x0084F1B0 (twice), CThing::GetPos() const @ 0x004C73D0, CCamera::GetFOV() const @ 0x00A0BEB0.
 // Layout: retail NCameraModes::CBase as the landed CFirstPerson::OnInit 0x008735D0 (LookAt +0x10, CameraManager +0x40, GoTo +0x54,
 // CameraFOV +0x84); CScriptedControl (Ego_r.pdb - 0x24): PScriptModule +0xa4, ObservedThingMeshHeightOnInit +0xac, InitCamera
 // (CCamera, 0x38 bytes) +0xb0; CGameCameraManager Camera +4, OldCamera +0x3c, SingleCut +0xb0.
@@ -28,7 +28,7 @@ class CCamera { public:                            // 0x38 bytes
     float           HorizontalFOV;          // +0x2c
     float           VerticalFOV;            // +0x30
     float           Zoom;                   // +0x34
-    float GetHorizontalFOV() const;         // 0x00A0BEB0
+    float GetFOV() const;                   // 0x00A0BEB0
     void PointAt(const C3DVector& target);  // 0x00A0C2B0
     void SetFOV(float horizontal, float vertical);   // 0x00A0BED0
 };
@@ -103,7 +103,7 @@ void CScriptedControl::OnDie()
             distance = (position - GetObservedThing()->GetPos()).GetMagnitude();
         GoTo.Position = position;
         LookAt.Position = InitCamera.RHSet.Forward * distance + position;
-        CameraFOV = InitCamera.GetHorizontalFOV();
+        CameraFOV = InitCamera.GetFOV();
         CameraManager->CutCamera();
     }
 }

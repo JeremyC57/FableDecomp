@@ -5,7 +5,7 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Name: vtable 0x0125C58C slot 18; FableWin.pdb ?GetDefaultFOV@CScriptedControl@NCameraModes@@UBEMXZ (its float neighbour slot 19
 //       0x0087BA60 is GetDefaultRollAngle, the pair GetModuleFOV/GetModuleRollAngle of the module, slots 5/6).
-// Callees: the module's virtual GetModuleFOV(float&) (slot 5, +0x14), CCamera::GetHorizontalFOV() const @ 0x00A0BEB0.
+// Callees: the module's virtual GetModuleFOV(float&) (slot 5, +0x14), CCamera::GetFOV() const @ 0x00A0BEB0.
 // Layout: retail CScriptedControl as the landed ctor 0x0069DFE0: PScriptModule (CCountedPointer, Data first) +0xa4,
 //         InitCamera (CCamera) +0xb0.
 // Shape: the out-float is a frame local (`push ecx` slot), returned with `fld` on success; the fallback is a member call
@@ -22,7 +22,7 @@ class CCamera { public:                                             // 0x38 byte
     float           HorizontalFOV;                           // +0x2c
     float           VerticalFOV;                             // +0x30
     float           Zoom;                                    // +0x34
-    float GetHorizontalFOV() const;                          // 0x00A0BEB0
+    float GetFOV() const;                                    // 0x00A0BEB0
 };
 namespace NCameraModes {
 class CScriptModuleBase { public:                                   // vtable 0x01255F74
@@ -49,6 +49,6 @@ float CScriptedControl::GetDefaultFOV() const
     float fov;
     if (PScriptModule->GetModuleFOV(fov))
         return fov;
-    return InitCamera.GetHorizontalFOV();
+    return InitCamera.GetFOV();
 }
 }

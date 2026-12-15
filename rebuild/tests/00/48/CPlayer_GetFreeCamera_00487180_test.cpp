@@ -1,6 +1,6 @@
 // Behaviour test for CPlayer::GetFreeCamera (0x00487180): the C3DVector / CRightHandedSet / CCamera model and the body
 // verbatim from final.cpp (the CPlayer base replaced by a plain struct holding the two cameras), the CCamera constructor
-// and GetHorizontalFOV stubbed so the arguments are observable, the reciprocal-square-root table filled from the real
+// and GetFOV stubbed so the arguments are observable, the reciprocal-square-root table filled from the real
 // formula. Checks the lerp at t = 0, 1 and 0.25, that forward/up come back unit length in the lerped direction, and that
 // the FOV of the current free camera and a zero zoom reach the constructor.
 #include "fable_compiler.h"
@@ -42,7 +42,7 @@ class CCamera { public:                                        // 0x38 bytes
     unsigned char   _body[0x38 - 0x24];
     CCamera() {}
     CCamera(const C3DVector& position, const C3DVector& forward, const C3DVector& up, float fov, float zoom);   // 0x00A0C130
-    float GetHorizontalFOV() const;                     // 0x00A0BEB0
+    float GetFOV() const;                               // 0x00A0BEB0
 };
 
 // ---- stubs ----
@@ -60,7 +60,7 @@ CCamera::CCamera(const C3DVector& position, const C3DVector& forward, const C3DV
     g_fov = fov;
     g_zoom = zoom;
 }
-float CCamera::GetHorizontalFOV() const
+float CCamera::GetFOV() const
 {
     g_fovCalls++;
     g_fovCamera = this;
@@ -83,7 +83,7 @@ CCamera CPlayer_Methods::GetFreeCamera(float t) const
     forward.Normalise();
     C3DVector up = (FreeCam().RHSet.Up - OldCam().RHSet.Up) * t + OldCam().RHSet.Up;
     up.Normalise();
-    return CCamera(position, forward, up, FreeCam().GetHorizontalFOV(), 0.0f);
+    return CCamera(position, forward, up, FreeCam().GetFOV(), 0.0f);
 }
 
 // ---- test ----

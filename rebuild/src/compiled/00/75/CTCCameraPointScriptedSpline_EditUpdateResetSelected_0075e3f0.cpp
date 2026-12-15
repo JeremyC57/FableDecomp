@@ -1,7 +1,8 @@
+// Leaf: ?EditUpdateResetSelected@CTCCameraPointScriptedSpline@@QAEXABVCCamera@@@Z
 // CTCCameraPointScriptedSpline::EditUpdateResetSelected(CCamera* camera) -- copy the editor camera's position, view direction and FOV into the selected key camera, then rebuild the splines
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 //
-// Retail 0x0075E3F0, 109 bytes (`ret 4`). Callees: CCamera::GetHorizontalFOV() const @ 0x00A0BEB0
+// Retail 0x0075E3F0, 109 bytes (`ret 4`). Callees: CCamera::GetFOV() const @ 0x00A0BEB0
 // (catalog label "CMap::DrawGetSeaLevel" is propagated; the body is `fld [ecx+2Ch]`, CCamera's
 // HorizontalFOV), CTCCameraPointScriptedSpline::UpdateSplines @ 0x0075DDF0.
 // Layout: KeyCameras {first +0x68, last +0x6c, end +0x70} and SelectedKeyCamera +0x74 (STLport
@@ -25,7 +26,7 @@ class CCamera { public:
     float           VerticalFOV;                    // +0x30
     float           Zoom;                           // +0x34
     C3DVector GetViewVector() const { return RHSet.Forward; }
-    float GetHorizontalFOV() const;                 // 0x00A0BEB0
+    float GetFOV() const;                           // 0x00A0BEB0
 };
 
 struct CKeyCamera {                                 // CTCCameraPointScriptedSpline::CKeyCamera (0x38)
@@ -53,7 +54,7 @@ void CTCCameraPointScriptedSpline::EditUpdateResetSelected(const CCamera& camera
     {
         key->Pos = camera.WorldPosition;
         key->LookDirection = camera.GetViewVector();
-        key->FOV = camera.GetHorizontalFOV();
+        key->FOV = camera.GetFOV();
     }
     UpdateSplines();
 }

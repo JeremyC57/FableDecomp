@@ -4,7 +4,7 @@ class C3DVector { public: float X, Y, Z; };
 class CCamera { public:
     C3DVector WorldPosition; C3DVector Up; C3DVector Forward; float HorizontalFOV;
     C3DVector GetViewVector() const { return Forward; }
-    float GetHorizontalFOV() const { return HorizontalFOV; }
+    float GetFOV() const { return HorizontalFOV; }
 };
 struct CKeyCamera { float DeltaIndex; C3DVector Pos; C3DVector LookDirection; float FOV; };
 static int g_updates = 0;
@@ -14,7 +14,7 @@ struct SS {
     void EditUpdateResetSelected(CCamera* c)
     {
         CKeyCamera* key = sel;
-        if (key != last) { key->Pos = c->WorldPosition; key->LookDirection = c->GetViewVector(); key->FOV = c->GetHorizontalFOV(); }
+        if (key != last) { key->Pos = c->WorldPosition; key->LookDirection = c->GetViewVector(); key->FOV = c->GetFOV(); }
         UpdateSplines();
     }
 };

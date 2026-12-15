@@ -7,7 +7,7 @@
 // Callees: CWorld::GetFrame @ 0x0049D870 (__fastcall, no object), CBaseIntelligentPointer ctor/GetPItem/SetPItem
 //          (PHero +0x14), CAIStateGroupBase::AIAction_LookAtThing @ 0x0097D6F0 (CIntelligentPointer<const CThing> by
 //          value, vtable 0x01237F1C), the inlined STLport lower_bound of the interface map (0x34 = CTCPerceiveThing, bit 20
-//          of +0x24), CTCPerceiveThing::IsPlayerExtendedLineOfSight @ 0x00744830, CThing::GetPos @ 0x004C73D0,
+//          of +0x24), CTCPerceiveThing::IsPlayerLineOfSight @ 0x00744830, CThing::GetPos @ 0x004C73D0,
 //          AIAction_DoNothing @ 0x0097E200, Terminate @ 0x008FCF40.
 // Globals: CMainGameComponent::GetConstantFPS() @ 0x01375550, 4.84f (2.2 squared) @ 0x012922D4.
 // Shape: CMainGameComponent::GetConstantFPS() is read into a named local at the top of each pass (before the frame call) and the elapsed
@@ -62,7 +62,7 @@ class CThing { public:
     }
 };
 class CTCPerceiveThing { public:                       // interface 0x34
-    bool IsPlayerExtendedLineOfSight() const;         // 0x00744830
+    bool IsPlayerLineOfSight() const;                 // 0x00744830
 };
 class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870
 class CMainGameComponent {
@@ -131,7 +131,7 @@ void CAIStateGroup_MinionFaceHero::Update()
             return;
         }
         CTCPerceiveThing* perceive;
-        if (GetCreature()->GetInterface(&perceive, 0x34) && perceive->IsPlayerExtendedLineOfSight()
+        if (GetCreature()->GetInterface(&perceive, 0x34) && perceive->IsPlayerLineOfSight()
             && IS_THING_ALIVE(PHero)) {
             CThing* creature = GetCreature();
             const C3DVector& hero = ((CThing*)PHero.GetPItem())->GetPos();

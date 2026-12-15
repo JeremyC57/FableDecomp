@@ -36584,7 +36584,6 @@ _vorbis_ftoi@8	00c89be0	00c8bb20
 __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ??$__find_if@PAPAVCThing@@VCIsTriggerActivated@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@ABUrandom_access_iterator_tag@0@@Z	007f7c10	007f7870
 ??$__find_if@PAPAVCThing@@V?$unary_negate@VCIsTriggerActivated@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$unary_negate@VCIsTriggerActivated@@@0@ABUrandom_access_iterator_tag@0@@Z	007f7ef0	007f7870
-?GetHorizontalFOV@CCamera@@QBEMXZ	00a0beb0	0087bbf0
 ?UpdateAutoGoBehind@CStringAndCageBase@NCameraModes@@ABEXAAVC3DVector@@@Z	00872110	008728c0
 ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ	00644179	00437830
 ?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	00643e52	00437880
@@ -46016,7 +46015,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ	00951430	00952e80
 ?IntoHover@CAIStateGroup_JackDragon@@AAEXXZ	00951d60	00952e80
 ?IsActionPointReachable@CNavQuadTree@@ABE_NABVCNavigationPosition@@@Z	00a77570	00a7a8d0
-?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	00744830	0090f290
 ?JoinNavigationLayers@CNavQuadTree@@AAEXXZ	00a77480	00a7a8d0
 ?ReadFileInformation@CBankFile@@AAE_N_N@Z	009d0880	009d1090
 ?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z	00a641a0	00a64360
