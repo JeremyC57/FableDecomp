@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	008ac7a0	split_fixable	->	agree_pdb	1	??$GetEvent@VCEventShotStruck@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventShotStruck@NEntityEvents@@ABVCEventFilter_None@2@@Z
+MOVE	009223a0	split_fixable	->	agree_pdb	1	??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
+MOVE	0093b640	split_fixable	->	agree_pdb	1	??$GetPBestThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z
+MOVE	0093f930	split_fixable	->	agree_pdb	1	??$GetPBestThing@VCThingFilter_In2DRange@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_In2DRange@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
+MOVE	00941450	split_fixable	->	agree_pdb	1	??$GetPBestThing@VCIsHopscotchBoard@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsHopscotchBoard@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z
+MOVE	0094f890	split_fixable	->	agree_pdb	1	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventBlocked@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventBlocked@2@@@@Z
+MOVE	00953000	split_fixable	->	agree_pdb	1	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitByShot@2@@Z
+MOVE	00953090	split_fixable	->	agree_pdb	1	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCIsHitEventHitByMelee@2@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitByMelee@2@@Z
+MOVE	0095d920	split_fixable	->	agree_pdb	1	??$GetEvent@VCEventFiredShot@NEntityEvents@@VCIsEventCreatedAfter@2@@CTCEntityEvents@@QBE_NPAPAVCEventFiredShot@NEntityEvents@@ABVCIsEventCreatedAfter@2@@Z
+MOVE	0096bb70	split_fixable	->	agree_pdb	1	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsHitEventHitByMelee@NEntityEvents@@V?$unary_negate@VCIsHitEventBlocked@NEntityEvents@@@std@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind3@VCIsHitEventHitByMelee@NEntityEvents@@V?$unary_negate@VCIsHitEventBlocked@NEntityEvents@@@std@@VCIsEventCreatedAfter@2@@@@Z
+MOVE	00986d90	split_fixable	->	agree_pdb	1	??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsAlliedWithFaction@@@@VCThingCompare_Nearest@@$$CBVCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsAlliedWithFaction@@@@ABVCThingCompare_Nearest@@PAPBVCThingAICreature@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

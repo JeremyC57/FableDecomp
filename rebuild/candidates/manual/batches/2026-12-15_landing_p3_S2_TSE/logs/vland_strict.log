@@ -1,0 +1,10 @@
+addr       parity           behav  name
+008ac7a0   RELOCATION_MATCH PASS   GetEvent
+00953000   WARN RELOC_NAME: ??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z -> 00810f70 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+00953000   RELOCATION_MATCH PASS   GetEvent
+00953090   RELOCATION_MATCH PASS   GetEvent
+
+WINS: 3
+  008ac7a0 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventShotStruck@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventShotStruck@NEntityEvents@@ABVCEventFilter_None@2@@Z
+  00953000 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitByShot@2@@Z
+  00953090 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCIsHitEventHitByMelee@2@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitByMelee@2@@Z

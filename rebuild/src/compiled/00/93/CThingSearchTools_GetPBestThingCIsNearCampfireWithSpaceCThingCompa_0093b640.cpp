@@ -1,5 +1,5 @@
 // CThingSearchTools::GetPBestThing<CIsNearCampfireWithSpace, CThingCompare_Nearest, CThingObject>(const CIsNearCampfireWithSpace&, const CThingCompare_Nearest&, CThingObject**) -- nearest scan-visible object passing the campfire filter
-// Leaf: GetPBestThing
+// Leaf: ??$GetPBestThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z
 // Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
 // to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
 // CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
@@ -12,6 +12,10 @@
 // Label check: the row label says CIsFreeBonfire, but the called filter 0x00939A50 is
 // CIsNearCampfireWithSpace::operator() (wave-22 agent144 source); the bytes do not depend on the name.
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
+// Name fix (PLAN3 S2 port): Ego_r.pdb / FableWin.pdb ??$GetPBestThing@..@CThingSearchTools@@QBE_N..@Z: the const member template is
+//   CThingSearchTools's own (flattened-branch opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_DECL, as 0x0093F8A0), was the derived
+//   stand-in CThingSearchToolsMethods (QAE). The other search templates stay on the stand-in.
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_DECL
 #include "engine/CThingSearchTools.h"
 
 // ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
@@ -80,7 +84,6 @@ struct CThingSearchToolsMethods : CThingSearchTools {
     CThingList* PeekTypeList(long type);              // 0x0049C780: the per-type thing list
     template <class TFilter, class TThing> bool GetPFirstThing(const TFilter& filter, TThing** out);
     template <class TFilter, class TThing> bool GetPFirstLeafThing(const TFilter& filter, TThing** out);
-    template <class TFilter, class TCompare, class TThing> bool GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out);
     template <class TFilter, class TCompare, class TThing> bool GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out);
 };
 
@@ -120,7 +123,7 @@ bool CThingSearchToolsMethods::GetPFirstLeafThing(const TFilter& filter, TThing*
 
 // Best (by the comparator) scan-visible TThing of the whole thing list that passes the filter.
 template <class TFilter, class TCompare, class TThing>
-bool CThingSearchToolsMethods::GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out)
+bool CThingSearchTools::GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out) const
 {
     TThing* best = 0;
     CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
@@ -155,4 +158,4 @@ bool CThingSearchToolsMethods::GetPBestLeafThing(const TFilter& filter, const TC
     return best != 0;
 }
 
-template bool CThingSearchToolsMethods::GetPBestThing<CIsNearCampfireWithSpace, CThingCompare_Nearest, CThingObject >(const CIsNearCampfireWithSpace&, const CThingCompare_Nearest&, CThingObject**);
+template bool CThingSearchTools::GetPBestThing<CIsNearCampfireWithSpace, CThingCompare_Nearest, CThingObject >(const CIsNearCampfireWithSpace&, const CThingCompare_Nearest&, CThingObject**) const;
