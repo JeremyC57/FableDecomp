@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+009ad350	?FindMapValueAt78@CUnattributed_009ad350@@QAEPAXK@Z	?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z	?LowerBound_009b2230@CEntryMap@@QAEPAUSEntry@@ABK@Z	?LowerBound@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@ABK@Z

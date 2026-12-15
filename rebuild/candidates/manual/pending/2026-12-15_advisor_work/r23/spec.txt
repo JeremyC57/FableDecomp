@@ -1,0 +1,4 @@
+delete rebuild/src/compiled/00/9a/unattributed_FindMapValueAt78_009ad350.cpp
+delete rebuild/tests/00/9a/unattributed_FindMapValueAt78_009ad350_test.cpp
+new rebuild/src/compiled/00/9a/CDefinitionManager_GetPDefClassInfo_009ad350.cpp
+new rebuild/tests/00/9a/CDefinitionManager_GetPDefClassInfo_009ad350_test.cpp

@@ -1,0 +1,2 @@
+id	address	finding	evidence	action
+r23-1	0x009AD350 0x009AD580 0x009AFB90	GetPDefClassInfo(unsigned long) is defined strongly by 0x009AFB90 (bytes and relocations identical to the new 0x009AD350 row) and pick-any by 0x009AD580; HEAD already reports LNK2005 for it (009afb90 v 009ad580); with this kit the out-of-line owner 0x009AD350 is a third definer (symbol set unchanged)	logs/LINK_owners_head_lnk2005.log, logs/LINK_owners_new_lnk2005.log	R3 debt: header inline body under a switch, 0x009AD350 in the pick-any form, 0x009AD580 / 0x009AFB90 on the header (later owner kit)

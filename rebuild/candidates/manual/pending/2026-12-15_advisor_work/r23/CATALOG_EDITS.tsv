@@ -1,0 +1,4 @@
+address	field	old	new
+009ad350	Module	_unattributed	CDefinitionManager
+009ad350	Source	00/9a/unattributed_FindMapValueAt78_009ad350.cpp	00/9a/CDefinitionManager_GetPDefClassInfo_009ad350.cpp
+009ad350	TestSource	00/9a/unattributed_FindMapValueAt78_009ad350_test.cpp	00/9a/CDefinitionManager_GetPDefClassInfo_009ad350_test.cpp

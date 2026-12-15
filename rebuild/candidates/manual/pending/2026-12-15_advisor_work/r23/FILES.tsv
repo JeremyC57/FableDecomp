@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/9a/unattributed_FindMapValueAt78_009ad350.cpp	2fee0dd42c44bef264e88e7b8c2764661ec69079	0	-	delete	2fee0dd42c44bef264e88e7b8c2764661ec69079
+rebuild/tests/00/9a/unattributed_FindMapValueAt78_009ad350_test.cpp	70ec5f26fe7d1311d06e1323bfe9f48068ca1403	0	-	delete	70ec5f26fe7d1311d06e1323bfe9f48068ca1403
+rebuild/src/compiled/00/9a/CDefinitionManager_GetPDefClassInfo_009ad350.cpp	b554979ca028903ee6be06f5f0cd4f04428bfd82	39	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r23/stage/rebuild/src/compiled/00/9a/CDefinitionManager_GetPDefClassInfo_009ad350.cpp	new row source	
+rebuild/tests/00/9a/CDefinitionManager_GetPDefClassInfo_009ad350_test.cpp	51614f2759d883632b04dbf7d098541ce8b92b49	29	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r23/stage/rebuild/tests/00/9a/CDefinitionManager_GetPDefClassInfo_009ad350_test.cpp	new row test	

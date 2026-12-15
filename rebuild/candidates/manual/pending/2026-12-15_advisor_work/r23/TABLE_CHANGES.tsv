@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?LowerBound_009b2230@CEntryMap@@QAEPAUSEntry@@ABK@Z	009b2230	009ad350	advisor kit r23: 0x009AD350 on engine/CDefinitionManager.h calls the CVectorMap<unsigned long, CDefClassInfo> LowerBound, whose spelling the table already binds here (witness 0x009AFB90); the local stand-in goes
