@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ef7ab0   RELOCATION_MATCH PASS   ~CIsThingConscious
+
+WINS: 1
+  00ef7ab0 RELOCATION_MATCH NScript::CIsThingConscious::??1CIsThingConscious@NScript@@UAE@XZ

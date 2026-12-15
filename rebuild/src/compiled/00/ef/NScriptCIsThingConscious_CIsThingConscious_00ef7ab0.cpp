@@ -13,8 +13,23 @@ class CCPPointerInfo;
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
 inline CScriptThing::~CScriptThing() {}
+// Plan 3 kit o05 (pick-any owner, EXTRA_RULES "unreferenced non-identical pick-any copies of an inline virtual destructor", ec1b6f79e0):
+//   the destructor is the class's inline, as every unit that destroys a CIsThingConscious by value expands it; VC7.1 emits an
+//   unreferenced out-of-line copy in each such unit (43 landed rows; 25 or 14 bytes there, CScriptThing's destructor out of line), so
+//   a strong definition here clashed with all of them (LNK2005). This unit sees ~CScriptThing inline, so its copy is retail's 84 bytes;
+//   it is first in catalog link order, ahead of every emitter (shared_gates.py linkorder). An address-ordered link would keep an
+//   emitter's body instead.
 #include "engine/CIsThingConscious.h"
 
-NScript::CIsThingConscious::~CIsThingConscious()
+inline NScript::CIsThingConscious::~CIsThingConscious()
 {
+}
+
+namespace {
+// Fidelity: scaffolding, not retail (nf86 / nf88 pick-any form, as kits r25 / o03 / S2_01): destroys an object in place, so this unit
+//   emits the inline destructor's pick-any COMDAT (the graded leaf); never called.
+void ReferenceIsThingConsciousDtor(NScript::CIsThingConscious& object)
+{
+    object.NScript::CIsThingConscious::~CIsThingConscious();
+}
 }
