@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/6b/CDefClassBase_GetSubDefCPhysicsDef_006b0fa0.cpp	27c88b7542177d6f8998913ae4cc0d9bc072e922	57	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC3S/stage/rebuild/src/compiled/00/6b/CDefClassBase_GetSubDefCPhysicsDef_006b0fa0.cpp	replace	e60b2ee4c9ed08f9a45ef7461f79494a5bf74394
+rebuild/src/compiled/00/5c/CDefClassBase_GetSubDefCResurrectionItemDef_005c0cfb.cpp	ede6eff0cc53228cfa897e395cb15483f9a3569b	60	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC3S/stage/rebuild/src/compiled/00/5c/CDefClassBase_GetSubDefCResurrectionItemDef_005c0cfb.cpp	replace	672155c697d5f7f3091c34167a1e11f4d12e8827

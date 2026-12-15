@@ -1,0 +1,5 @@
+home	definer	selection	size	hash	symbol	verdict_v_home
+005c0cfb	005bf77d	2	162	18a1d0c7720d	??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z	IDENTICAL
+005c0cfb	005c0cfb	2	162	18a1d0c7720d	??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z	IDENTICAL
+006b0fa0	006b0780	2	182	e16cd90f7f50	??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z	IDENTICAL
+006b0fa0	006b0fa0	2	182	e16cd90f7f50	??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z	IDENTICAL

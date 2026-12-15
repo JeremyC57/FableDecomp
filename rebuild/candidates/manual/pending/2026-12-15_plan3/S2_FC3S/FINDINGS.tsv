@@ -1,0 +1,2 @@
+id	address	finding	evidence	next
+S2_FC3S-1	006b0fa0 005c0cfb	Selection fix of NODUPLICATES GetSubDef homes whose callers' copies S2_FC3 made identical (S2_SUBDEF-4)	logs/COPIES_BEFORE_AFTER.tsv	-
