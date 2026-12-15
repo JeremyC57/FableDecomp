@@ -1,0 +1,7 @@
+address	from	to
+00881820	split_fixable	agree_pdb
+00885070	split_fixable	agree_pdb
+008853a0	agree_unverified	agree_pdb
+0088b7a0	rtti_identified	agree_pdb
+0088fc60	rtti_identified	agree_pdb
+0088fe90	rtti_identified	agree_pdb

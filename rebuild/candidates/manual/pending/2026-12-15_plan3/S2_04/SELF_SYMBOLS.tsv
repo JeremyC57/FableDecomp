@@ -1,0 +1,5 @@
+00881820	?DeleteRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z	RELOCATION_MATCH	?DeleteRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z
+008853a0	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXMMMMMM_N@Z	RELOCATION_MATCH	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXMMMMMM_N@Z
+0088b7a0	?SuspendableProcess@CAIBrain@@EAEXXZ	RELOCATION_MATCH	?SuspendableProcess@CAIBrain@@EAEXXZ
+0088fc60	?GiveHeroExpression@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z	RELOCATION_MATCH	?GiveHeroExpression@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z
+0088fe90	?FastForwardTimeTo@CGameScriptInterface@@UBEXMM@Z	RELOCATION_MATCH	?FastForwardTimeTo@CGameScriptInterface@@UBEXMM@Z

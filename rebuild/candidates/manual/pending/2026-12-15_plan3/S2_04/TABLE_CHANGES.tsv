@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABUC3DVector_008853a0@@J0JJJJ@Z	00885070	008853a0	respell_batch S2_04: every binder of this spelling is respelt (008853a0)
+add	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABVC3DVector@@M0MMM_N@Z	00885070	008853a0	respell_batch S2_04: the PDB spelling, bound by 008853a0
+add	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXMMMMMM_N@Z	008853a0	008853a0	respell_batch S2_04: the PDB spelling, bound by 008853a0
+add	?SuspendableProcess@CAIBrain@@EAEXXZ	0088b7a0	0088b7a0	respell_batch S2_04: the PDB spelling, bound by 0088b7a0
+add	?GiveHeroExpression@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z	0088fc60	0088fc60	respell_batch S2_04: the PDB spelling, bound by 0088fc60
+add	?FastForwardTimeTo@CGameScriptInterface@@UBEXMM@Z	0088fe90	0088fe90	respell_batch S2_04: the PDB spelling, bound by 0088fe90

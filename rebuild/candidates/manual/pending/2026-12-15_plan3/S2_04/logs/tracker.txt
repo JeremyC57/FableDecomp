@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00881820	split_fixable	->	agree_pdb	1	?DeleteRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z
+MOVE	00885070	split_fixable	->	agree_pdb	1	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABVC3DVector@@M0MMM_N@Z
+MOVE	008853a0	agree_unverified	->	agree_pdb	1	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXMMMMMM_N@Z
+MOVE	0088b7a0	rtti_identified	->	agree_pdb	1	?SuspendableProcess@CAIBrain@@EAEXXZ
+MOVE	0088fc60	rtti_identified	->	agree_pdb	1	?GiveHeroExpression@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z
+MOVE	0088fe90	rtti_identified	->	agree_pdb	1	?FastForwardTimeTo@CGameScriptInterface@@UBEXMM@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,25 @@
+address	family	kind	route	owner_rows	outcome	proof_or_reason
+00462cb0	B4_binder_classmove	classmove	respell_existing_model	0088c160	LEFT	STLport family (N1): vector<CBrainUpdateZone>::operator= over a local vector model
+00520c80	B3_binder_alias	alias	header_test_first	0088fd90	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+006b62b0	B4_binder_classmove	classmove	header_test_first	00889da0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00881820	B6a_self_signature	signature	respell_existing_model	00881820	PASS	objeq_rename (1 line): (void* key, float); the key is cast back to the entry as the landed DeleteScreenFilterEntry 0x008818A0 does
+00882fe0	B5_binder_other	other	respell_existing_model	00880e00,008859f0	HELD	binders 0x00880E00 / 0x008859F0 call it as ?Interpolate@CScreenFilterParams@@ on a global struct; the PDB class is CEnvironmentSpellEffectInterface::CScreenFilterParams, nested in a headered class (engine/CEnvironmentSpellEffectInterface.h): a header port, not an in-place respell
+00883530	B5_binder_other	other	respell_existing_model	00880e50	LEFT	STLport family (N1): Process<std::list<...Entry> >: STLport list template arguments over nested classes of the headered CScreenEffectPriorityStack
+00883640	B5_binder_other	other	respell_existing_model	00880e50	LEFT	STLport family (N1): as 00883530
+00883750	B5_binder_other	other	respell_existing_model	00880e50	LEFT	STLport family (N1): as 00883530
+00883920	C5_unknown_std_only	std_key_letters	respell_existing_model	00883920	LEFT	STLport family (N1): _Rb_tree<CStackEntry*>::find
+00884b60	B5_binder_other	other	respell_existing_model	00884bc0	HELD	binder 0x00884BC0 calls a free CScreenFilterEntry_dtor stand-in on a global struct; the class is nested in the headered CScreenEffectPriorityStack (deleting-destructor routes: Option S thin row or the shared header)
+00885070	B2_binder_signature	signature	respell_existing_model	008853a0	PASS	objeq_rename (4 lines) in binder 0x008853A0: both SetRadialBlurParams overloads take their PDB signatures (floats and a bool) and the shared C3DVector replaces the local stand-in; the binder self 0x008853A0 moves too (agree_unverified -> agree_pdb)
+008854a0	B2_binder_signature	signature	respell_existing_model	008857e0	HELD	binder 0x008857E0 spells the nested CEnvironmentSpellEffectInterface::CRadialBlurParams as a global CBlurParams stand-in: renaming it onto the headered class is a header port
+00885680	B2_binder_signature	signature	respell_existing_model	008857e0	HELD	as 008854a0 (CRadialBlurPositionParams)
+008859f0	B6a_self_signature	signature	respell_existing_model	008859f0	HELD	the PDB self returns CIDrawEnvironmentScreenFilterParameters (headered) and is non-const; the row returns a local CScreenFilterParams: a header port
+0088b7a0	E2_rtti_emit_letters	letters_virtual	respell_existing_model	0088b7a0	PASS	objeq_rename (1 line): the row moves onto the shared engine/CAIBrain.h opt-in FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE (private virtual SuspendableProcess), dropping its row-local CAIBrain subclass of a renamed donor
+0088bb60	B6b_self_alias	alias	header_test_first	0088bb60	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0088bbe0	B5_binder_other	other	header_test_first	0088cf00	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0088cea0	B6b_self_alias	alias	respell_existing_model	0088cea0	LEFT	STLport family (N1): sort_heap<pair<long, CAIStateGroupBase*>*> over a local SPair stand-in
+0088fc60	E2_rtti_emit_letters	letters_virtual	respell_existing_model	0088fc60	PASS	objeq_rename (1 line): virtual (UBE); the model gains the vptr, its pad shrinks by 4
+0088fe90	E2_rtti_emit_letters	letters_virtual	respell_existing_model	0088fe90	PASS	objeq_rename (1 line): virtual (UBE)
+01277ff0	B7_fixable_vft_data	vft_std	respell_existing_model	008808e0,00880900,00882d00	HELD	the vftable emitters 0x008808E0 / 0x00880900 / 0x00882D00 are ??_G rows over a global CStackEntry model; the class is nested in the headered CScreenEffectPriorityStack: the E1 routes (Option S thin row or the shared header)
+01278000	B7_fixable_vft_data	vft_std	respell_existing_model	00880920	HELD	as 01277ff0 (ICustomProcessInterface, emitter 0x00880920)
+013bae1e	B7_fixable_vft_data	data_other	header_test_first	0088fb60,0088fb70	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008853a0	(binder of 00885070)	self	respell_existing_model	008853a0	PASS	objeq_rename: the binder's own self ?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXMMMMMM_N@Z (Ego_r + FableWin), proven with the 00885070 line

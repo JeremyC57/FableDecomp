@@ -1,0 +1,3 @@
+source	address	unit	reason
+plan3_S2_04	0x008857E0	header port	CEnvironmentSpellEffectInterface nested params (CScreenFilterParams, CRadialBlurParams, CRadialBlurPositionParams) are global stand-ins in 0x00880E00 / 0x008857E0 / 0x008859F0: port onto engine/CEnvironmentSpellEffectInterface.h (closes 0x00882FE0 0x008854A0 0x00885680 0x008859F0)
+plan3_S2_04	0x008808E0	header port	NScreenEffect::CScreenEffectPriorityStack nested CStackEntry / CScreenFilterEntry / ICustomProcessInterface are global structs in their ??_G / destructor rows 0x008808E0 0x00880900 0x00882D00 0x00880920 0x00884BC0: E1 routes (closes 0x01277FF0 0x01278000 0x00884B60)
