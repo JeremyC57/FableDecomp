@@ -1,0 +1,1 @@
+HEAD	006700f0 (pickany) v 0x00670B90 (strong): ??$GetSubDef@VCCoopSpiritDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCoopSpiritDef@@@@@Z

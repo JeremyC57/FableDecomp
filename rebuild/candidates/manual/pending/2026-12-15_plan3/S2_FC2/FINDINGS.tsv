@@ -1,0 +1,2 @@
+id	address	finding	evidence	next
+S2_FC2-1	006700f0	Both stand-in copies become IDENTICAL to their homes; needs S2_FC2S first (the StatGetTypeName<CCoopSpiritDef> selection fix)	logs/COPIES_BEFORE_AFTER.tsv	S2_FC2T
