@@ -52,5 +52,5 @@ Independent of the other kits; touches no K02 / K02b / n13 row.
 
     KIT_DIR=rebuild/candidates/manual/pending/2026-12-15_plan3 TAG=adv \
       bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/c32/land_followon.sh o07 \
-      "land: the combat collide filter moves into its anonymous namespace and C3DMeshLODInfo befriends RemoveLOD's class, with proof (PLAN3 kit o07)" \
+      "land: the combat collide filter moves into its anonymous namespace and C3DMeshInfo befriends C3DMeshLODInfo for RemoveLOD, with proof (PLAN3 kit o07)" \
       "PLAN3 N2 o07: objeq_rename 2 / 2, 0 LNK2005, 3 tracker moves, 1 table delete + 1 add."
