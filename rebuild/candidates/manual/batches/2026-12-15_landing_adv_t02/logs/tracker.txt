@@ -1,0 +1,12 @@
+tracker: moves 406 expected 406; spelling-count changes 36 expected 36; mismatches 0
+  323	standin -> split_unknown
+  53	- -> standin
+  14	agree_pdb -> split_fixable
+  3	agree_std -> split_unknown
+  3	- -> agree_std
+  3	agree_descriptive -> split_unknown
+  2	split_unknown -> split_fixable
+  2	agree_unverified -> split_unknown
+  1	agree_unverified -> standin
+  1	standin -> split_fixable
+  1	agree_std -> agree_pdb

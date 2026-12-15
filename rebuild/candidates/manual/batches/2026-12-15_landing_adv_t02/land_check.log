@@ -1,0 +1,26 @@
+base 9ed0ee726ce63fe98c3eddc04fe52966a067eaf1; table sha1 as measured
+proof: 558 adds, 554 witnesses proven from the cache; 58624 catalog rows read; RELOC_CONFLICT warnings 766 before, 768 after, gained 2 (expected 2), lost 0
+descriptive_check: 2594 lines, 658 FAIL
+fidelity: 632 sample rows recompiled; 0 differ from the census cache
+linkage: 61 lines read from fresh witness objects; 0 differ
+{'add': 558} misses 0
+multi-target before 20 after 45 new ['??1A@@QAE@XZ', '??1B@@QAE@XZ', '??1CVtable_012b9584@@UAE@XZ', '??_7CCreaturePointer@@6B@', '??_7CFileVisitor@@6B@', '??_7CIntelligentPointerConstCreature@@6B@', '??_7CIntelligentPointerConstThing@@6B@', '??_7CIntelligentPointerTarget@@6B@', '??_7CIntelligentPointerThing@@6B@', '??_7CSpawnedFuncPhase3@@6B@']
+sample objects: 174; pk_all lines 858; vtgate2 objects 80
+delta PK_DELTA.tsv: 0 lines, expected 0: same
+delta VT_DELTA.tsv: 0 lines, expected 0: same
+descriptive_check: 2594 lines, 667 FAIL
+delta DESCRIPTIVE_DELTA.tsv: 11 lines, expected 11: same
+multi-target 20 -> 45 (expected 45; fin.sh then needs MULTI=45)
+tracker: moves 406 expected 406; spelling-count changes 36 expected 36; mismatches 0
+  323	standin -> split_unknown
+  53	- -> standin
+  14	agree_pdb -> split_fixable
+  3	agree_std -> split_unknown
+  3	- -> agree_std
+  3	agree_descriptive -> split_unknown
+  2	split_unknown -> split_fixable
+  2	agree_unverified -> split_unknown
+  1	agree_unverified -> standin
+  1	standin -> split_fixable
+  1	agree_std -> agree_pdb
+T02_GATES_PASS

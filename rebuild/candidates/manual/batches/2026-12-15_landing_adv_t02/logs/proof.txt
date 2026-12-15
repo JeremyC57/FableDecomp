@@ -1,0 +1,1 @@
+proof: 558 adds, 554 witnesses proven from the cache; 58624 catalog rows read; RELOC_CONFLICT warnings 766 before, 768 after, gained 2 (expected 2), lost 0
