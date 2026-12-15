@@ -738,8 +738,12 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
 - **Unreferenced non-identical pick-any copies of an inline virtual destructor** (advisor ruling on 0x00EF7AB0
   `~CIsThingConscious`, owner-delegated): VC7.1 emits an out-of-line `??1` copy in every unit that destroys the object by value
   (a temporary or a named local), even when every use is inlined; only `new`-only units emit none (measured probe, kit o05). When
-  such a copy is referenced by nothing but its own `.debug$F` record, cannot be removed without changing the graded leaf, and is
-  not comdat_cmp IDENTICAL to the home, the home may still take the pick-any form as an interim fix: one T3 `pick-any debt (copy)`
-  line per emitter, gated by `shared_gates.py linkorder` (the home ahead of every emitter in catalog order), LEAFEQ on the home's
-  retail bytes, and a README note that an address-ordered link would keep an emitter's body instead. The 2026-11-24 debt rule's
-  condition 1 is replaced, for this case only, by the "no referrer" proof (every relocation to the copy listed).
+  every relocation to such a copy is listed and each referrer is either the copy's own `.debug$F` record or an unreferenced
+  pick-any COMDAT of the same object (for 0x00EF7AB0: 34 emitters with `.debug$F` only, 9 whose own pick-any `??_G` calls the
+  copy), the copy cannot be removed without changing the graded leaf, and it is not comdat_cmp IDENTICAL to the home, then the
+  home may still take the pick-any form as an interim fix. Every such copy AND every such referrer is booked as a T3
+  `pick-any debt (copy)` line and gated by `shared_gates.py linkorder` (the home object ahead of every emitter in catalog order);
+  LEAFEQ on the home's retail bytes; comdat_cmp on the copies the link keeps (for 0x00EF7AB0, the home object's `??_G` against
+  its HEAD self and the graded `??_G` row); the relocation listing cross-checked with the shared COFF reader; and a README note
+  that an address-ordered link would take both the `??_G` and the `??1` from an emitter. The 2026-11-24 debt rule's condition 1
+  is replaced, for this case only, by this referrer proof.
