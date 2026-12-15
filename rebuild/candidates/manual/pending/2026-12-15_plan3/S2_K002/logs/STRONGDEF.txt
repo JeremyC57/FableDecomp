@@ -1,0 +1,5 @@
+HEAD	005d9830 (pickany) v 0x005DA240 (strong): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z
+HEAD	005d9970 (pickany) v 0x005DA3C0 (strong): ??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z
+HEAD	005d98b0 (pickany) v 0x0059350C (strong): ??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+HEAD	005d9870 (pickany) v 0x0042B248 (strong): ??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+HEAD	005d98f0 (pickany) v 0x005B1E5A (strong): ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z

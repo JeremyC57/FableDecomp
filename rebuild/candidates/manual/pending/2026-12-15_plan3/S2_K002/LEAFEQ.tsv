@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+005d9830	?IsExpression@CTCInventoryItem@@SI_NJ@Z	?IsExpression@CTCInventoryItem@@SI_NJ@Z	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A
+005d9970	?IsBook@CTCInventoryItem@@SI_NJ@Z	?IsBook@CTCInventoryItem@@SI_NJ@Z	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A
+005d98b0	?IsStockItem@CTCInventoryItem@@SI_NJ@Z	?IsStockItem@CTCInventoryItem@@SI_NJ@Z	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A
+005d9870	?IsAugmentation@CTCInventoryItem@@SI_NJ@Z	?IsAugmentation@CTCInventoryItem@@SI_NJ@Z	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A
+005d98f0	?IsHeroTitle@CTCInventoryItem@@SI_NJ@Z	?IsHeroTitle@CTCInventoryItem@@SI_NJ@Z	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A
+005d9930	?IsTrophy@CTCInventoryItem@@SI_NJ@Z	?IsTrophy@CTCInventoryItem@@SI_NJ@Z	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A

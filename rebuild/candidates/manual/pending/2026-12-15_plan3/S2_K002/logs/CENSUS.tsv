@@ -1,0 +1,3 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	0	rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp;rebuild/tests/01/22/StaticDestruction_DestroysCachedThingDef_01229030_test.cpp	ok
+# residual binders: 0
