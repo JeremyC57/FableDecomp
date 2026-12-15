@@ -695,3 +695,25 @@ Asked whether the rows that sit inside landed functions could be landed, the own
   capstone sweep of the parent, plus a `.rdata` scan for catch / SEH handlers. Evidence per row is in
   `pending/2026-12-04_interior_rows/README.md`.
 - **If a parent is unlanded or re-graded** non-genuine, its interior rows stop counting automatically.
+
+## 2026-12-15 advisor decisions (owner delegated: "a byte matching clean portable c++ recreation", names "as accurate and consistent as possible")
+Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_work/RULINGS.md`. Adopted:
+- **The 2026-11-24 debt rule covers respells and header ports of landed rows too**, not only new rows: its reason (the linker can
+  already pick that copy) does not depend on the row being new. Condition 1 is proven with `comdat_cmp` IDENTICAL against the home
+  emitter's HEAD object, never by length. PK_DEBT moves into the shared gate; a link-order gate keeps the home object ahead of debt
+  emitters.
+- **STLport spellings stand over Dinkumware PDB helper names** (`std::transform` over Ego_r `std::_Transform` / FableWin
+  `std::_Transform1`): retail links STLport 4.6.2. The Dinkumware PDB name counts as an identity witness, not a competing spelling.
+- **Never-recorded spellings are added to `reloc_bindings.tsv`** as table-only batches (A: non-conflicting lines plus the lines
+  removed earlier but still bound; B: per-TU `_$E` / static data / vftable stand-ins / `?A0x`). The status drop is a measurement
+  correction, not a regression (owner choice accepted: agree_pdb loses about 605 and gains about 598). One-name-two-address
+  PDB-style lines (batch C) get a callee-identity verdict before any table edit. The lander records every pair, funclet slices
+  included, and refuses an external non-placeholder name at a second target.
+- **Gate exceptions live in the shared gate with a machine-checked proof**, not in per-kit `land_check.sh` forks.
+- **Unreferenced pick-any copies that differ only by the TU's optimisation mode**: booked debt plus the link-order gate, not a new
+  per-type scaffolding header (owner choice accepted; existing scaffolding stays).
+- **Best-guess names** (owner, this message: "If anything has no known pdb or rtti names, you can name them based on what they do and
+  how similar rows are named. Put a note that there wasn't sufficient naming evidence for those."): the name reads the behaviour from
+  the bytes, follows proven sibling style, names the class before its members, is one name everywhere, has no placeholder shape, and
+  carries a `rebuild/oracles/descriptive_names.tsv` line saying no PDB / RTTI name was found. Any later source replaces it. First use:
+  `PKCCustomDrivers` for the class at vftable 0x012B2AB0.
