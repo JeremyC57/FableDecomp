@@ -812,10 +812,10 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   `??1X` copy with no home. Placing a byte-identical forwarder body (e.g. the 35 `jmp 0x0099A300` bodies) at an address needs all three:
   FableWin's proc order matches the retail run; a unique-bodied proven row on each side; the VC7.1 unit compile emits the copies in that
   order. That compile is the second witness where Ego_r has no proc; mark such names one-PDB. Otherwise hold: no label, no row.
-  Where the inlined forwarder's body is a landed strong row of the same unit (0x00993B10 `~CDataStream` inside 0x00995DF0), the row that
-  needs the body visible holds the unit and defines it ahead of itself, and the landed row becomes its thin row (the N1_IDD shape), after a
-  census of every landed row of that unit with the body inlined, and with LEAFEQ on both rows, the strong binder still resolving, and 7b 0 gained.
-  The ~1,060 unlisted aligned 5-byte jmp bodies (JMP_BODIES.tsv) are coverage, not PLAN3 naming: booked in ROADMAP, used meanwhile as evidence
+  Where sibling rows already inline the forwarder's body through their own models and bind correctly, the odd row's model is fixed
+  (0x00995DF0 takes the N1_IDB shape; 0x00993B10 and its strong binder stay untouched, advisor N1 round 4, replacing the unit-shape ruling).
+  The N1_IDD unit shape applies only when the body must be emitted out of line.
+  The unlisted aligned 5-byte jmp bodies (JMP_BODIES.tsv, ~1,060, an unverified estimate with false positives) are coverage, not PLAN3 naming: booked in ROADMAP, used meanwhile as evidence
   (a jmp between X's ctor and its `??_G` says `~X` is an inline forwarder); the 3 referenced ones are checked against their binders now.
 - **A retail-shaped homeless copy is booked, never placed by guess** (advisor ruling, N1 round 4, amending "Forwarder placement": its
   "placement matters only if a row's object starts emitting an out-of-line `??1X` copy with no home"). Where both PDBs mark a destructor
@@ -827,3 +827,7 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   row whose object emits the run's copies in retail order; call it the witness when it need not be retail's emitter. Anchors are proved by
   vftable reference (the ctor's vftable store; the `??_G` in its slot), not by body uniqueness. A compiler-generated ctor defined
   user-written NODUPLICATES is a wrong-shape home and takes S2_SUBDEF-4's selection fix next to the pilot.
+- **A thin-row parent is ported first, in its own object-unchanged kit** (advisor, N1_TCP-2). Gate step 6b counts a parent's HEAD copies as
+  debt only when the parent is not a kit row, so a kit that re-parents rows onto a unit and also changes the parent stops on the parent's
+  existing pick-any copies. The procedure (not a looser 6b): port the parent onto the shared header in a kit whose objeq passes with no map
+  lines (N1_TCP0), then land the re-parenting kit directly behind it (N1_TCP).

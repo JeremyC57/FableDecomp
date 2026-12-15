@@ -1,0 +1,3 @@
+id	address	finding	evidence	next
+S2_FC9-1	00705cc0 00705d00	Two stand-in GetSubDef<CCarryableDef> copies become IDENTICAL via a new add-only size-body opt-in	logs/CENSUS.tsv	-
+S2_FC9-2	005cc10e 00705d40	The NODUPLICATES home 0x005CC10E cannot take its selection fix: 0x00705D40 emits a DIFFERENT 182 B speed copy (own same-TU body behind renamed shared headers); 25 TUs already emit identical pick-any copies	logs/CENSUS.tsv	coordinator ruling; 0x00705D40 port
