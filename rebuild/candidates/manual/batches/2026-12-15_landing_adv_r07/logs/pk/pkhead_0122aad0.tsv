@@ -1,0 +1,6 @@
+# leaf ?Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs_CEntry_const@@YIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CANavQuadTreeNode@@UAE@XZ
+EQ_AMBIG	EQ	00a19c00	c	pickany	36	36	n	n	??_GCANavQuadTreeNode@@UAEPAXI@Z
+EQ_AMBIG	EQ	00a7d990	c	pickany	36	36	n	n	??_GCANavQuadTreeNode@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CNavBlockedQuadTreeNode@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z

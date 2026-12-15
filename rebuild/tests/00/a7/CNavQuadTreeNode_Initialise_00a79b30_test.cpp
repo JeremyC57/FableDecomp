@@ -56,7 +56,7 @@ CNavQuadTree::~CNavQuadTree() {}
 CNavBlockedQuadTreeNode::CNavBlockedQuadTreeNode(unsigned char level,unsigned char layer)
     : CANavQuadTreeNode(C2DVector(0,0),level,layer) {}
 CNavBlockedQuadTreeNode CNavQuadTree::BlockedNode(0,0);
-static void releaseChild(CANavQuadTreeNode* p) { if (p!=&CNavQuadTree::BlockedNode) delete p; }
+static void releaseChild(CANavQuadTreeNode* p) { if (p!=CNavQuadTree::GetBlockedNode()) delete p; }
 CNavQuadTreeNode::~CNavQuadTreeNode() {releaseChild(TLNode);releaseChild(TRNode);releaseChild(BLNode);releaseChild(BRNode);}
 void CNavQuadTreeNode::SetTLNode(CANavQuadTreeNode* p) {releaseChild(TLNode);TLNode=p;}
 void CNavQuadTreeNode::SetTRNode(CANavQuadTreeNode* p) {releaseChild(TRNode);TRNode=p;}

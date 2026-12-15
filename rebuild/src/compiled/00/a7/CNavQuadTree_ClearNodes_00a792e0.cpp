@@ -73,7 +73,10 @@ struct CNavConnectorNodeMap {                       // CVectorMap<long, CCounted
 };
 class CNavQuadTree {
 public:
-    static CNavBlockedQuadTreeNode BlockedNode;     // 0x013D2D2C ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (Ego_r dynamic initializer; was g_BlockedNavNode, landing 2026-11-03g)
+private:
+    static CNavBlockedQuadTreeNode BlockedNode;   // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private (Ego_r + FableWin LF_STMEMBER, Ego_d PUB32)
+public:
+    static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }   // FableWin.pdb accessor (inline)
     class CNavigationLayer { public:                       // 40 bytes
         CArray<CANavQuadTreeNode*> Nodes;           // +0x00
         unsigned char LineLists[0xc];               // +0x0c vector<list<C2DLineF> >

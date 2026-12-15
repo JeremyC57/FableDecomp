@@ -1,4 +1,5 @@
 // CNavigatorBase::GetNextNeighbour(const CANavQuadTreeNode*, const CANavQuadTreeNode*, const C2DVector&) -- walk clockwise round a node's border: from the previous neighbour (or the top-left corner) step to a point just outside the next stretch of edge and return the nav node there (a shared blocked node when none), or 0 once the walk is back at the start
+// Leaf: ?GetNextNeighbour@CNavigatorBase@@QAEPAVCANavQuadTreeNode@@PBV2@0ABVC2DVector@@@Z
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A472F0, 720 bytes (`ret 0Ch`).
 // Callees: CANavQuadTreeNode::GetSize 0x00A75B30, CNavQuadTree::GetSmallestNodeSize 0x00A76320 (static __fastcall, returns 0.5f),
@@ -30,7 +31,10 @@ class CNavBlockedQuadTreeNode : public CANavQuadTreeNode { };              // RT
 class CNavQuadTree { public:
     static float __fastcall GetSmallestNodeSize();                           // 0x00A76320 (Ego_r ?GetSmallestNodeSize@CNavQuadTree@@SIMXZ)
     static void __fastcall SetBlockedNode(float x, float y, long navLayer, long level);   // 0x00A76340 (Ego_r ?SetBlockedNode@CNavQuadTree@@SIXMMJJ@Z)
-    static CNavBlockedQuadTreeNode BlockedNode;                              // 0x013D2D2C ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A
+private:
+    static CNavBlockedQuadTreeNode BlockedNode;   // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private (Ego_r + FableWin LF_STMEMBER, Ego_d PUB32)
+public:
+    static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }   // FableWin.pdb accessor (inline)
 };
 extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C
 class CNavigatorBase : public CNavigatorBaseLayout { public:
@@ -82,7 +86,7 @@ CANavQuadTreeNode* CNavigatorBase::GetNextNeighbour(const CANavQuadTreeNode* nod
     }
     CANavQuadTreeNode* found = (CANavQuadTreeNode*)NavigationManager->GetNodeAt(pos, node->NavLayer);
     if (found == 0) {
-        found = &CNavQuadTree::BlockedNode;
+        found = CNavQuadTree::GetBlockedNode();
         CNavQuadTree::SetBlockedNode(pos.X, pos.Y, node->NavLayer, 6);
     }
     if (prev != 0 && fabs(found->Position_X - start.X) <= DELTA_NOTIONAL_ZERO &&

@@ -14,5 +14,5 @@
 #include "engine/CNavBlockedQuadTreeNode.h"
 void __fastcall Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs_CEntry_const()
 {
-    CNavQuadTree::BlockedNode.~CNavBlockedQuadTreeNode();
+    CNavQuadTree::GetBlockedNode()->CNavBlockedQuadTreeNode::~CNavBlockedQuadTreeNode();   // qualified: the static's own (non-virtual) destructor, as on the named object
 }

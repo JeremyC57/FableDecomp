@@ -1,5 +1,5 @@
 // std::for_each(CANavQuadTreeNode** first, CANavQuadTreeNode** last, CDeleteNavNode f) -- delete every quad-tree node in a range except null entries and the shared blocked node, return the functor
-// Leaf: ??$for_each@
+// Leaf: ??$for_each@PAPAVCANavQuadTreeNode@@VCDeleteNavNode@@@std@@YI?AVCDeleteNavNode@@PAPAVCANavQuadTreeNode@@0V1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A7CB50, 51 bytes (+ int3 padding to 64), `ret 8`. /Gr algorithm TU: the hidden
 //   functor-result pointer in ecx (returned in eax), first in edx; last and the empty functor's slot on the stack.
 // Callees: the node's virtual deleting destructor (slot 0, `push 1`). Global: the shared CNavBlockedQuadTreeNode
@@ -16,7 +16,10 @@ public:
 class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
 };
 class CNavQuadTree { public:
-    static CNavBlockedQuadTreeNode BlockedNode;     // 0x013D2D2C ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (Ego_r dynamic initializer; was g_BlockedNavNode, landing 2026-11-03g)
+private:
+    static CNavBlockedQuadTreeNode BlockedNode;   // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private (Ego_r + FableWin LF_STMEMBER, Ego_d PUB32)
+public:
+    static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }   // FableWin.pdb accessor (inline)
 };
 
 class CDeleteNavNode {
@@ -25,7 +28,7 @@ public:
     CDeleteNavNode(const CDeleteNavNode&) { }
     void operator()(CANavQuadTreeNode* node) const
     {
-        if (node && node != &CNavQuadTree::BlockedNode)
+        if (node && node != CNavQuadTree::GetBlockedNode())
             delete node;
     }
 };

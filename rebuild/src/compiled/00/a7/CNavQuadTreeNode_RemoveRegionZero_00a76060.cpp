@@ -50,7 +50,10 @@ class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
 
 class CNavQuadTree {
 public:
-    static CNavBlockedQuadTreeNode BlockedNode;                    // 0x013D2D2C ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A
+private:
+    static CNavBlockedQuadTreeNode BlockedNode;   // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private (Ego_r + FableWin LF_STMEMBER, Ego_d PUB32)
+public:
+    static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }   // FableWin.pdb accessor (inline)
 };
 
 class CNavQuadTreeNode : public CANavQuadTreeNode {
@@ -76,35 +79,35 @@ bool CNavQuadTreeNode::RemoveRegionZero()
 {
     if (TLNode->LeafNode) {
         if (TLNode->GetRegion() == 0 && TLNode->GetNodeType() == 1)
-            SetTLNode(&CNavQuadTree::BlockedNode);
+            SetTLNode(CNavQuadTree::GetBlockedNode());
     } else if (TLNode->RemoveRegionZero()) {
-        if (TLNode != &CNavQuadTree::BlockedNode)
+        if (TLNode != CNavQuadTree::GetBlockedNode())
             delete TLNode;
-        TLNode = &CNavQuadTree::BlockedNode;
+        TLNode = CNavQuadTree::GetBlockedNode();
     }
     if (TRNode->LeafNode) {
         if (TRNode->GetRegion() == 0 && TRNode->GetNodeType() == 1)
-            SetTRNode(&CNavQuadTree::BlockedNode);
+            SetTRNode(CNavQuadTree::GetBlockedNode());
     } else if (TRNode->RemoveRegionZero()) {
-        if (TRNode != &CNavQuadTree::BlockedNode)
+        if (TRNode != CNavQuadTree::GetBlockedNode())
             delete TRNode;
-        TRNode = &CNavQuadTree::BlockedNode;
+        TRNode = CNavQuadTree::GetBlockedNode();
     }
     if (BLNode->LeafNode) {
         if (BLNode->GetRegion() == 0 && BLNode->GetNodeType() == 1)
-            SetBLNode(&CNavQuadTree::BlockedNode);
+            SetBLNode(CNavQuadTree::GetBlockedNode());
     } else if (BLNode->RemoveRegionZero()) {
-        if (BLNode != &CNavQuadTree::BlockedNode)
+        if (BLNode != CNavQuadTree::GetBlockedNode())
             delete BLNode;
-        BLNode = &CNavQuadTree::BlockedNode;
+        BLNode = CNavQuadTree::GetBlockedNode();
     }
     if (BRNode->LeafNode) {
         if (BRNode->GetRegion() == 0 && BRNode->GetNodeType() == 1)
-            SetBRNode(&CNavQuadTree::BlockedNode);
+            SetBRNode(CNavQuadTree::GetBlockedNode());
     } else if (BRNode->RemoveRegionZero()) {
-        if (BRNode != &CNavQuadTree::BlockedNode)
+        if (BRNode != CNavQuadTree::GetBlockedNode())
             delete BRNode;
-        BRNode = &CNavQuadTree::BlockedNode;
+        BRNode = CNavQuadTree::GetBlockedNode();
     }
     if (TLNode->GetNodeType() == 2 && TRNode->GetNodeType() == 2 && BRNode->GetNodeType() == 2 && BLNode->GetNodeType() == 2)
         return true;

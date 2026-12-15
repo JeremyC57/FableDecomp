@@ -1,0 +1,14 @@
+# leaf ?ClearNodes@CNavQuadTree@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CArray@PAVCANavQuadTreeNode@@@@QAEPAPAVCANavQuadTreeNode@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CArray@PAVCANavQuadTreeNode@@@@QAEPAPAVCANavQuadTreeNode@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCNavigationLayer@CNavQuadTree@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCNavigationLayer@CNavQuadTree@@@@QAEAAVCNavigationLayer@CNavQuadTree@@K@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$CArray@PAVCANavQuadTreeNode@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@PAVCANavQuadTreeNode@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@PAVCANavQuadTreeNode@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?CopyTrivial@?$CArray@PAVCANavQuadTreeNode@@@@SAPAPAVCANavQuadTreeNode@@PBQAV2@0PAPAV2@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$swap@PAPAVCANavQuadTreeNode@@@std@@YAXAAPAPAVCANavQuadTreeNode@@0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?swap@?$CArray@PAVCANavQuadTreeNode@@@@QAEXAAV1@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?erase@?$CArray@PAVCANavQuadTreeNode@@@@QAEPAPAVCANavQuadTreeNode@@PAPAV2@0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@?$CArray@PAVCANavQuadTreeNode@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	?ClearAndFree@?$CArray@PAVCANavQuadTreeNode@@@@QAEXXZ

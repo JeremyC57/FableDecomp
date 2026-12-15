@@ -5847,7 +5847,7 @@ va	section	kind	evidence
 0x013D2CF4	.data	bound	?BlankGlyph@CSystemFont@@2USGlyph@@A (witness 00a6c170)
 0x013D2D1C	.data	bound	?SingleInstanceCollisionSet@CPhysicsMesh@@0V?$vector@JV?$allocator@J@std@@@std@@A (witness 00a6cbb0)
 0x013D2D28	.data	bound	?CurrentSearchID@CNavRegion@@0JA (witness 00a77780)
-0x013D2D2C	.data	bound	?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (witness 012243d0)
+0x013D2D2C	.data	bound	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (witness 012243d0)
 0x013D2D3C	.data	bound	?ONE_OVER_MAX_NODE_SIZE@?1??GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z@4MB (witness 00a770b0)
 0x013D2D40	.data	bound	?$S1@?1??GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z@4IA (witness 00a770b0)
 0x013D2D44	.data	bound	?g_collisionStamp_013d2d44@@3JA (witness 00a86ea0)

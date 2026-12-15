@@ -19,7 +19,7 @@ public:
 // (FABLE_RETAIL_C2DVECTOR; IsAreaClear reads `fsub [edi+7]` / `[edi+0Bh]`, MapWidth +0x10). NavigationLayers elements are
 // 0x28 bytes (`lea ecx,[eax+eax*4] ; [edx+ecx*8+0Ch]`): Nodes +0, LineLists +0xC, SwitchableLineLists +0x18 (16-byte entries,
 // list at +8). Methods: Ego_r.pdb spellings (IsAreaClear QBE, IsAreaBlockedByLines ABE, SetUpRegions AAE, GetNodeAt QBE,
-// LoadFromFile QAE); the static BlockedNode is ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (Ego_r dynamic
+// LoadFromFile QAE); the static BlockedNode is ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A (private; Ego_r dynamic
 // initializer; 0x013D2D2C).
 #ifndef FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_C2DVECTOR
@@ -84,19 +84,15 @@ public:
     std::vector<CNavigationPosition> RegionSeeds;                        // +0x68
     std::list<CNavRegion> Regions;                                       // +0x74
     CVectorMap<long, CCountedPointer<CNavConnectorNode> > ConnectorNodes;   // +0x78
-#ifdef FABLE_RETAIL_NAV_QUAD_TREE_BLOCKED_NODE_ACCESS_PASS32
 private:
-#endif
-    static CNavBlockedQuadTreeNode BlockedNode;                          // 0x013D2D2C
-#ifdef FABLE_RETAIL_NAV_QUAD_TREE_BLOCKED_NODE_ACCESS_PASS32
+    // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private static. Ego_r and FableWin type records give LF_STMEMBER
+    // access private in CNavQuadTree's field list (advisor kit r07 STMEMBER.txt), Ego_d PUB32 spells it @0. Members of CNavQuadTree use it
+    // directly; everything else goes through the PDB accessor GetBlockedNode() below (no friend).
+    static CNavBlockedQuadTreeNode BlockedNode;
 public:
-#endif
-#ifdef FABLE_RETAIL_CNAVQUADTREE_GETBLOCKEDNODE
-    // hand3c opt-in (row 0x00A770B0 GetNodeAt): FableWin.pdb ?GetBlockedNode@CNavQuadTree@@SIPAVCNavBlockedQuadTreeNode@@XZ (static
-    // __fastcall; FableWin GetNodeAt calls it at 0x03293E91), inline in retail (the row compares the cell node with 0x013D2D2C and
-    // stores into BlockedNode in place, 0x00A77241..0x00A772A1). No layout change.
+    // FableWin.pdb ?GetBlockedNode@CNavQuadTree@@SIPAVCNavBlockedQuadTreeNode@@XZ (static __fastcall; FableWin GetNodeAt calls it at
+    // 0x03293E91), inline in retail. Was the hand3c opt-in FABLE_RETAIL_CNAVQUADTREE_GETBLOCKEDNODE (still accepted, now a no-op).
     static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }
-#endif
 #ifdef FABLE_RETAIL_NAV_ACTIVATE_MAP_PASS30
     bool IsActivated() const { return Activated; }
     void Activate();

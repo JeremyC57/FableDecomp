@@ -1,0 +1,93 @@
+addr       parity           behav  name
+00509a20   WARN RELOC_NAME: ??$GetAllThings@VCThingPhysical@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z -> 00516200 labelled 'CThingSearchTools::GetAllThings<class_CThingPhysical,_class_std::list<class_CThingPhysical_const_*,_class_std::allocator<class_CThingPhysical_const_*>>,_class_CFilter_Bind3<class_CThingFilter_OverlappingArea,_class_CThingFilter_HasNavigationInformation,_class_CThingFilter_IsInQuestOrNullQuest>>'
+00509a20   WARN RELOC_NAME: ??$__copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z -> 0051cae0 labelled 'std::__copy<class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_int>'
+00509a20   WARN RELOC_NAME: ??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z -> 00517480 labelled 'std::__copy<class_C2DLineF_*,_class_std::back_insert_iterator<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>,_int>'
+00509a20   RELOCATION_MATCH PASS   GetMapNavigationAreaUpdateInfo
+00510f60   MATCH            PASS   __uninitialized_copy<class_CNavigationTransitionPoint_*,_class_CNavigationTransitionPoint_*>
+00a16270   MATCH            PASS   DeleteData
+00a1e5c0   WARN RELOC_NAME: ?size@?$list@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QBEIXZ -> 006cd240 labelled 'CGuiControlTreePane::SortTreeRecursively'
+00a1e5c0   RELOCATION_MATCH PASS   CalculateAndMoveToPosProximity
+00a1d6e0   RELOCATION_MATCH PASS   CalculateNavigableWidthOfLine
+00a1a260   RELOCATION_MATCH PASS   IsRouteClear
+00a16050   RELOCATION_MATCH PASS   ActivateNavigationMap
+00a15890   RELOCATION_MATCH PASS   OutputWorld
+00a475c0   RELOCATION_MATCH PASS   FindNearestNavigableNode
+00a76770   RELOCATION_MATCH PASS   GetLeafNodeAt
+00a79b30   RELOCATION_MATCH PASS   Initialise
+00a762e0   MATCH            PASS   Activate
+00a7a7f0   RELOCATION_MATCH PASS   ~CNavQuadTree
+00a769a0   RELOCATION_MATCH PASS   CalculateNeighbours
+00a793d0   RELOCATION_MATCH PASS   ConnectHorizantalMapEdge
+00a79680   RELOCATION_MATCH PASS   ConnectVerticalMapEdge
+00a770b0   RELOCATION_MATCH PASS   GetNodeAt
+00a76e00   RELOCATION_MATCH PASS   GetPreferabilityCostForNode
+00a76320   RELOCATION_MATCH PASS   GetSmallestNodeSize
+00a7a5e0   RELOCATION_MATCH PASS   InitialiseLines
+00a76f30   RELOCATION_MATCH PASS   IsAreaBlockedByLines
+00a78e20   RELOCATION_MATCH PASS   IsAreaClear
+00a77480   RELOCATION_MATCH PASS   JoinNavigationLayers
+00a7a650   RELOCATION_MATCH PASS   LinkToNeighbouringMaps
+00a7af60   WARN RELOC_NAME: ??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z -> 00a827d0 labelled 'std::__destroy_aux<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*>'
+00a7af60   RELOCATION_MATCH PASS   LoadFromFile
+00a78b20   RELOCATION_MATCH PASS   SaveToFile
+00a76340   RELOCATION_MATCH PASS   SetBlockedNode
+00a781a0   RELOCATION_MATCH PASS   UpdateLines
+00a77500   RELOCATION_MATCH PASS   VerifyTransitionPoints
+00a85f30   RELOCATION_MATCH PASS   resize
+00a85010   RELOCATION_MATCH PASS   CNavigationLayer
+00a851e0   WARN RELOC_NAME: ??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z -> 00a827d0 labelled 'std::__destroy_aux<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*>'
+00a851e0   RELOCATION_MATCH PASS   ~CNavigationLayer
+00a85930   WARN RELOC_NAME: ??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z -> 00a827d0 labelled 'std::__destroy_aux<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*>'
+00a85930   RELOCATION_MATCH PASS   __destroy_aux
+00a85e40   RELOCATION_MATCH PASS   push_back
+00a85420   RELOCATION_MATCH PASS   CNavigationLayer_*>
+00a85360   RELOCATION_MATCH PASS   _Construct
+00a85a60   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABU__false_type@0@@Z -> 00a85420 labelled 'std::__uninitialized_copy<class_CNavQuadTree::CNavigationLayer_*,_class_CNavQuadTree::CNavigationLayer_*>'
+00a85a60   RELOCATION_MATCH PASS   reserve
+0122aad0   RELOCATION_MATCH PASS   BlockedNode''
+012242b0   RELOCATION_MATCH PASS   sub_012242b0
+01224430   RELOCATION_MATCH PASS   sub_01224430
+00a21730   MATCH            PASS   pair<float const,CANavQuadTreeNode const *>>>,value_equals<float,CANavQuadTreeNode const *>>
+
+WINS: 41
+  00509a20 RELOCATION_MATCH CWorldMap::?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z
+  00510f60 MATCH std::??$__uninitialized_copy@PAVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PAV1@00ABU__false_type@0@@Z
+  00a16270 MATCH CCountedPointer<CNavQuadTree>::?DeleteData@?$CCountedPointer@VCNavQuadTree@@@@SIXPAX@Z
+  00a1e5c0 RELOCATION_MATCH CNavigatorAStar::?CalculateAndMoveToPosProximity@CNavigatorAStar@@AAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N222222M@Z
+  00a1d6e0 RELOCATION_MATCH CNavigatorAStar::?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z
+  00a1a260 RELOCATION_MATCH CNavigatorAStar::?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z
+  00a16050 RELOCATION_MATCH CNavigatorManager::?ActivateNavigationMap@CNavigatorManager@@QAEXJ@Z
+  00a15890 RELOCATION_MATCH CNavigatorManager::?OutputWorld@CNavigatorManager@@QAEXABVC2DVector@@E@Z
+  00a475c0 RELOCATION_MATCH CNavigatorBase::?FindNearestNavigableNode@CNavigatorBase@@IBEPBVCANavQuadTreeNode@@PBV2@0ABVC3DVector@@MPBVCNavigatorManager@@@Z
+  00a76770 RELOCATION_MATCH CNavQuadTreeNode::?GetLeafNodeAt@CNavQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
+  00a79b30 RELOCATION_MATCH CNavQuadTreeNode::?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+  00a762e0 MATCH CNavQuadTree::?Activate@CNavQuadTree@@QAEXXZ
+  00a7a7f0 RELOCATION_MATCH CNavQuadTree::??1CNavQuadTree@@UAE@XZ
+  00a769a0 RELOCATION_MATCH CNavQuadTree::?CalculateNeighbours@CNavQuadTree@@ABEXAAV?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  00a793d0 RELOCATION_MATCH CNavQuadTree::?ConnectHorizantalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z
+  00a79680 RELOCATION_MATCH CNavQuadTree::?ConnectVerticalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z
+  00a770b0 RELOCATION_MATCH CNavQuadTree::?GetNodeAt@CNavQuadTree@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@J@Z
+  00a76e00 RELOCATION_MATCH CNavQuadTree::?GetPreferabilityCostForNode@CNavQuadTree@@QBEEPBVCANavQuadTreeNode@@@Z
+  00a76320 RELOCATION_MATCH CNavQuadTree::?GetSmallestNodeSize@CNavQuadTree@@SIMXZ
+  00a7a5e0 RELOCATION_MATCH CNavQuadTree::?InitialiseLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@@Z
+  00a76f30 RELOCATION_MATCH CNavQuadTree::?IsAreaBlockedByLines@CNavQuadTree@@ABE_NABVC2DBoxF@@ABV?$vector@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@@Z
+  00a78e20 RELOCATION_MATCH CNavQuadTree::?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+  00a77480 RELOCATION_MATCH CNavQuadTree::?JoinNavigationLayers@CNavQuadTree@@AAEXXZ
+  00a7a650 RELOCATION_MATCH CNavQuadTree::?LinkToNeighbouringMaps@CNavQuadTree@@QAEXABVCNavigatorManager@@@Z
+  00a7af60 RELOCATION_MATCH CNavQuadTree::?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z
+  00a78b20 RELOCATION_MATCH CNavQuadTree::?SaveToFile@CNavQuadTree@@QBEXAAVCAFile@@@Z
+  00a76340 RELOCATION_MATCH CNavQuadTree::?SetBlockedNode@CNavQuadTree@@SIXMMJJ@Z
+  00a781a0 RELOCATION_MATCH CNavQuadTree::?UpdateLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@ABVC2DBoxI@@@Z
+  00a77500 RELOCATION_MATCH CNavQuadTree::?VerifyTransitionPoints@CNavQuadTree@@ABEXXZ
+  00a85f30 RELOCATION_MATCH std::vector<class_CNavQuadTree::CNavigationLayer,_class_std::allocator<class_CNavQuadTree::CNavigationLayer>>::?resize@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXI@Z
+  00a85010 RELOCATION_MATCH CNavQuadTree::CNavigationLayer::??0CNavigationLayer@CNavQuadTree@@QAE@ABV01@@Z
+  00a851e0 RELOCATION_MATCH CNavQuadTree::CNavigationLayer::??1CNavigationLayer@CNavQuadTree@@QAE@XZ
+  00a85930 RELOCATION_MATCH std::??$__destroy_aux@PAVCNavigationLayer@CNavQuadTree@@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@0ABU__false_type@0@@Z
+  00a85e40 RELOCATION_MATCH std::vector::?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z
+  00a85420 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABU__false_type@0@@Z
+  00a85360 RELOCATION_MATCH std::??$_Construct@VCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@ABV12@@Z
+  00a85a60 RELOCATION_MATCH std::vector::?reserve@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXI@Z
+  0122aad0 RELOCATION_MATCH Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs::?Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs_CEntry_const@@YIXXZ
+  012242b0 RELOCATION_MATCH StaticInitialization::_$E1
+  01224430 RELOCATION_MATCH StaticInitialization::_$E1
+  00a21730 MATCH _global::??$__find_if@U?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@V?$value_equals@MPBVCANavQuadTreeNode@@@@@std@@YI?AU?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@0@U10@0V?$value_equals@MPBVCANavQuadTreeNode@@@@ABUinput_iterator_tag@0@@Z

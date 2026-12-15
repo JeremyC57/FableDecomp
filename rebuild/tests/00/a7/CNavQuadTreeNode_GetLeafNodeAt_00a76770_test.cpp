@@ -102,16 +102,16 @@ int main() {
     for(int q=0;q<4;++q) {
         C2DVector pos((q&1)?16.0f:15.0f,(q&2)?32.0f:31.0f);
         if(root.Find(pos)!=&leaves[q]) return 1;
-        *slots[q]=&CNavQuadTree::BlockedNode;
+        *slots[q]=CNavQuadTree::GetBlockedNode();
         const CANavQuadTreeNode* b=root.Find(pos);
-        if(b!=&CNavQuadTree::BlockedNode || b->QuadTreeLevel!=1 || b->NavLayer!=3) return 2;
+        if(b!=CNavQuadTree::GetBlockedNode() || b->QuadTreeLevel!=1 || b->NavLayer!=3) return 2;
         if(b->Position.X!=((q&1)?24.0f:8.0f) || b->Position.Y!=((q&2)?40.0f:24.0f)) return 3;
         *slots[q]=&leaves[q];
     }
     TestBranch child(C2DVector(8,24),1,5,file);
-    root.TLNode=&child; child.BRNode=&CNavQuadTree::BlockedNode;
+    root.TLNode=&child; child.BRNode=CNavQuadTree::GetBlockedNode();
     const CANavQuadTreeNode* b=root.Find(C2DVector(8,24));
-    if(b!=&CNavQuadTree::BlockedNode || b->QuadTreeLevel!=2 || b->NavLayer!=5 ||
+    if(b!=CNavQuadTree::GetBlockedNode() || b->QuadTreeLevel!=2 || b->NavLayer!=5 ||
        b->Position.X!=12.0f || b->Position.Y!=28.0f) return 4;
     puts("00a76770_TEST PASS");
     return 0;

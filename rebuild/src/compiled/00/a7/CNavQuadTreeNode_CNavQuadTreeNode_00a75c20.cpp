@@ -7,7 +7,7 @@
 //   the landed ~CNavigatorAStar 0x00A1CB40).
 // Callees: each child's scalar deleting destructor (slot 0, flag 1: `delete`), ~CBaseClassNonCopyable 0x0099A300 (tail jump).
 // Data: CNavQuadTree::BlockedNode 0x013D2D2C (Ego_r.pdb static member, the shared blocked node; established spelling
-//   ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A).
+//   ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A).
 // Layout: engine/CNavQuadTreeNode.h offsets (flattened: vptr word, base bytes padded), so a local model: TLNode +0x10, TRNode
 //   +0x14, BLNode +0x18, BRNode +0x1C; CANavQuadTreeNode Position +0x04 .. Blocked +0x0F (Ego_r.pdb). engine/CNavQuadTree.h
 //   (flattened) does not declare the static BlockedNode, so CNavQuadTree is a one-member local model; engine/CANavQuadTreeNode.h
@@ -31,7 +31,10 @@ class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
 };
 class CNavQuadTree {
 public:
-    static CNavBlockedQuadTreeNode BlockedNode;             // 0x013D2D2C
+private:
+    static CNavBlockedQuadTreeNode BlockedNode;   // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private (Ego_r + FableWin LF_STMEMBER, Ego_d PUB32)
+public:
+    static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }   // FableWin.pdb accessor (inline)
 };
 
 class CNavQuadTreeNode : public CANavQuadTreeNode {         // vtable 0x0129DCD4
@@ -45,16 +48,16 @@ public:
 
 CNavQuadTreeNode::~CNavQuadTreeNode()
 {
-    if (TLNode && TLNode != &CNavQuadTree::BlockedNode)
+    if (TLNode && TLNode != CNavQuadTree::GetBlockedNode())
         delete TLNode;
     TLNode = 0;
-    if (TRNode && TRNode != &CNavQuadTree::BlockedNode)
+    if (TRNode && TRNode != CNavQuadTree::GetBlockedNode())
         delete TRNode;
     TRNode = 0;
-    if (BRNode && BRNode != &CNavQuadTree::BlockedNode)
+    if (BRNode && BRNode != CNavQuadTree::GetBlockedNode())
         delete BRNode;
     BRNode = 0;
-    if (BLNode && BLNode != &CNavQuadTree::BlockedNode)
+    if (BLNode && BLNode != CNavQuadTree::GetBlockedNode())
         delete BLNode;
     BLNode = 0;
 }

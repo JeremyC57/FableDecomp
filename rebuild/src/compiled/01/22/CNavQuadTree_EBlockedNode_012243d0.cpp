@@ -45,7 +45,10 @@ public:
 
 class CNavQuadTree {
 public:
-    static CNavBlockedQuadTreeNode BlockedNode;       // 0x013D2D2C
+private:
+    static CNavBlockedQuadTreeNode BlockedNode;   // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private (Ego_r + FableWin LF_STMEMBER, Ego_d PUB32)
+public:
+    static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }   // FableWin.pdb accessor (inline)
 };
 
 CNavBlockedQuadTreeNode CNavQuadTree::BlockedNode(0, 0);

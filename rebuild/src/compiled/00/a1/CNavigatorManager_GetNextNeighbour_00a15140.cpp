@@ -10,7 +10,7 @@
 // Callees: CANavQuadTreeNode::GetSize() const 0x00A75B30, CNavQuadTree::GetSmallestNodeSize() 0x00A76320 (static
 //   __fastcall), CNavigatorManager::GetNodeAt(const C2DVector&, unsigned char) const 0x00A14F70, CNavQuadTree::SetBlockedNode
 //   (float, float, long, long) 0x00A76340 (static __fastcall: the two longs in ecx / edx, the floats on the stack);
-//   CNavQuadTree::GetBlockedNode() is inline (&CNavQuadTree::BlockedNode 0x013D2D2C). 0.5f 0x0122F59C, 0.0001f 0x0129BA3C.
+//   CNavQuadTree::GetBlockedNode() is inline (CNavQuadTree::GetBlockedNode() 0x013D2D2C). 0.5f 0x0122F59C, 0.0001f 0x0129BA3C.
 // Layout: CANavQuadTreeNode (Ego_r.pdb, 16 bytes): vptr, Position +4, QuadTreeLevel +0xc, NavLayer +0xd, LeafNode +0xe,
 //   Blocked +0xf. The generated engine headers carry no member functions, so the classes are modelled here.
 // Shape: the four "beyond this edge" cases each either jump to the node's next corner cell (absolute stores) or step
@@ -40,7 +40,9 @@ class CNavBlockedQuadTreeNode : public CANavQuadTreeNode { public:
 };
 
 class CNavQuadTree { public:
-    static CNavBlockedQuadTreeNode BlockedNode;                                     // 0x013D2D2C
+private:
+    static CNavBlockedQuadTreeNode BlockedNode;   // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private (Ego_r + FableWin LF_STMEMBER, Ego_d PUB32)
+public:
     static float __fastcall GetSmallestNodeSize();                                  // 0x00A76320
     static void __fastcall SetBlockedNode(float x, float y, long navLayer, long level);   // 0x00A76340
     static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }

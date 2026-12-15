@@ -1,0 +1,3 @@
+# leaf ?VerifyTransitionPoints@CNavQuadTree@@ABEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QBEPBVCNavigationTransitionPoint@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QBEPBVCNavigationTransitionPoint@@XZ

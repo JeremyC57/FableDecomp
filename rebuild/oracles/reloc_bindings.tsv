@@ -16103,7 +16103,7 @@ __imp__GetModuleHandleW@4	0143fea4	00cb0d80
 ?Identity@CMatrix4x4@@2V1@A	013d2890	01224340
 ?DefaultUncompressedPFormat@@3VCPixelFormat@@A	013d28e4	012243b0
 ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	009e3830	012243b0
-?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A	013d2d2c	012243d0
+?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	013d2d2c	012243d0
 ?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	013d7e50	01224540
 ??0CCreatureAction_ActivateQuest@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@_N@Z	00843f50	006299c0
 ??$__unguarded_linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@?A0x6f383f1e@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@?A0x6f383f1e@@@Z	00806910	00809650

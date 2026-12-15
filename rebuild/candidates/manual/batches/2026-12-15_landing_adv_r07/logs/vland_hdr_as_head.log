@@ -1,0 +1,85 @@
+addr       parity           behav  name
+00a15140   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a15140   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a15140   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a15140   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a15140   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+00a15140   RELOCATION_MATCH PASS   GetNextNeighbour
+00a1c010   WARN SHARED_HEADER_AVAILABLE CNavWayPoint (engine/CNavWayPoint.h)
+00a1c010   WARN SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+00a1c010   RELOCATION_MATCH PASS   CullWayPoints
+00a472f0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a472f0   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a472f0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+00a472f0   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a472f0   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a472f0   WARN SHARED_HEADER_AVAILABLE CNavigatorBase (engine/CNavigatorBase.h)
+00a472f0   RELOCATION_MATCH PASS   GetNextNeighbour
+00a75c20   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a75c20   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a75c20   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a75c20   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a75c20   WARN SHARED_HEADER_AVAILABLE CNavQuadTreeNode (engine/CNavQuadTreeNode.h)
+00a75c20   RELOCATION_MATCH PASS   ~CNavQuadTreeNode
+00a75ca0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a75ca0   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a75ca0   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a75ca0   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a75ca0   WARN SHARED_HEADER_AVAILABLE CNavQuadTreeNode (engine/CNavQuadTreeNode.h)
+00a75ca0   RELOCATION_MATCH PASS   SetTLNode
+00a75ce0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a75ce0   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a75ce0   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a75ce0   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a75ce0   WARN SHARED_HEADER_AVAILABLE CNavQuadTreeNode (engine/CNavQuadTreeNode.h)
+00a75ce0   RELOCATION_MATCH PASS   SetTRNode
+00a75d20   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a75d20   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a75d20   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a75d20   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a75d20   WARN SHARED_HEADER_AVAILABLE CNavQuadTreeNode (engine/CNavQuadTreeNode.h)
+00a75d20   RELOCATION_MATCH PASS   SetBLNode
+00a75d60   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a75d60   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a75d60   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a75d60   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a75d60   WARN SHARED_HEADER_AVAILABLE CNavQuadTreeNode (engine/CNavQuadTreeNode.h)
+00a75d60   RELOCATION_MATCH PASS   SetBRNode
+00a76060   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a76060   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a76060   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a76060   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a76060   WARN SHARED_HEADER_AVAILABLE CNavQuadTreeNode (engine/CNavQuadTreeNode.h)
+00a76060   RELOCATION_MATCH PASS   RemoveRegionZero
+00a792e0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a792e0   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a792e0   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a792e0   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a792e0   WARN RELOC_NAME: ?clear@CNavConnectorNodeMap@@QAEXXZ -> 00a83fd0 labelled 'CVectorMap::DeallocateMemory'
+00a792e0   RELOCATION_MATCH PASS   ClearNodes
+00a7cb50   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a7cb50   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a7cb50   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a7cb50   RELOCATION_MATCH PASS   for_each
+012243d0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+012243d0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+012243d0   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+012243d0   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+012243d0   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+012243d0   WARN RELOC_CONFLICT: _$E2 -> 0122aad0 here, 01228930 in landed 01219f00
+012243d0   WARN RELOC_NAME: _$E2 -> 0122aad0 labelled '`dynamic atexit destructor for 'CNavQuadTree::BlockedNode'''
+012243d0   RELOCATION_MATCH PASS   BlockedNode''
+
+WINS: 12
+  00a15140 RELOCATION_MATCH CNavigatorManager::?GetNextNeighbour@CNavigatorManager@@QAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@PA_N@Z
+  00a1c010 RELOCATION_MATCH CNavigatorAStar::?CullWayPoints@CNavigatorAStar@@AAEXJ@Z
+  00a472f0 RELOCATION_MATCH CNavigatorBase::?GetNextNeighbour@CNavigatorBase@@QAEPAVCANavQuadTreeNode@@PBV2@0ABVC2DVector@@@Z
+  00a75c20 RELOCATION_MATCH CNavQuadTreeNode::??1CNavQuadTreeNode@@UAE@XZ
+  00a75ca0 RELOCATION_MATCH CNavQuadTreeNode::?SetTLNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+  00a75ce0 RELOCATION_MATCH CNavQuadTreeNode::?SetTRNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+  00a75d20 RELOCATION_MATCH CNavQuadTreeNode::?SetBLNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+  00a75d60 RELOCATION_MATCH CNavQuadTreeNode::?SetBRNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+  00a76060 RELOCATION_MATCH CNavQuadTreeNode::?RemoveRegionZero@CNavQuadTreeNode@@MAE_NXZ
+  00a792e0 RELOCATION_MATCH CNavQuadTree::?ClearNodes@CNavQuadTree@@AAEXXZ
+  00a7cb50 RELOCATION_MATCH std::??$for_each@PAPAVCANavQuadTreeNode@@VCDeleteNavNode@@@std@@YI?AVCDeleteNavNode@@PAPAVCANavQuadTreeNode@@0V1@@Z
+  012243d0 RELOCATION_MATCH CNavQuadTree::_$E1

@@ -33,7 +33,10 @@ class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
 };
 
 class CNavQuadTree { public:
-    static CNavBlockedQuadTreeNode BlockedNode;     // 0x013D2D2C ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (Ego_r dynamic initializer; was g_BlockedNavNode, landing 2026-11-03g)
+private:
+    static CNavBlockedQuadTreeNode BlockedNode;   // 0x013D2D2C ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A: private (Ego_r + FableWin LF_STMEMBER, Ego_d PUB32)
+public:
+    static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }   // FableWin.pdb accessor (inline)
 };
 
 class CNavQuadTreeNode : public CANavQuadTreeNode {
@@ -50,7 +53,7 @@ public:
 
 void CNavQuadTreeNode::SetTLNode(CANavQuadTreeNode* node)
 {
-    if (TLNode != &CNavQuadTree::BlockedNode)
+    if (TLNode != CNavQuadTree::GetBlockedNode())
         delete TLNode;
     TLNode = node;
 }
