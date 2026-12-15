@@ -2,11 +2,12 @@
 // Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: test exercises a hand-written stand-in, not the candidate)
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
 // CGameScriptThing::IsAwareOfHero() -- true when the live thing's perception component (interface 0x34) has the player in
-//   extended line of sight, or is aware of (timer non-zero) a live perceived thing of type 2
+//   line of sight, or is aware of (timer non-zero) a live perceived thing of type 2
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D0BA0, 176 bytes.
 // Callees: CBaseIntelligentPointer::GetPItem() const 0x00A01B50, CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x004365B0
-//   (this TU's copy of the interface-map search; 0x0040F020 is the other one), CTCPerceiveThing::IsPlayerExtendedLineOfSight
-//   0x00744830 (manifest), CTCPerceiveThing::GetPerceivedThing() const 0x007446A0 (`add ecx,0Ch ; jmp GetPItem`: returns
+//   (this TU's copy of the interface-map search; 0x0040F020 is the other one), CTCPerceiveThing::IsPlayerLineOfSight
+//   0x00744830 (advisor kit t08: was IsPlayerExtendedLineOfSight; Ego_r / FableWin order IsPlayerLineOfSight then
+//   IsPlayerExtendedLineOfSight, retail's graded selves are 0x00744830 / 0x00744870 in that order), CTCPerceiveThing::GetPerceivedThing() const 0x007446A0 (`add ecx,0Ch ; jmp GetPItem`: returns
 //   PerceivedThing.GetPItem(); the manifest label is a propagated _Cons_val), the float 0.0 at 0x0122DEDC.
 // Layout: PDB (Ego_r) names: CGameScriptThing PThing +0x0c; CTCPerceiveThing PerceivedThing +0x0c, AwarenessTimer +0x18;
 //   CThing UsingComponents bitset +0x20, interface map +0x44 (as the landed GetInterface users) and Dead = bit 0 of
@@ -42,7 +43,7 @@ class CTCPerceiveThing { public:
     float AwarenessTimer;                               // +0x18
     const CThing* GetPerceivedThing() const;                  // 0x007446A0 Ego_r/FableWin ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ (agentNF16)
 public:
-    bool IsPlayerExtendedLineOfSight() const;   // 0x00744830
+    bool IsPlayerLineOfSight() const;           // 0x00744830 (Ego_r ?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ)
 };
 class CGameScriptThing { public:
     unsigned char _base00[0x8];                  // +0x04 (the vptr takes +0x00)
@@ -59,7 +60,7 @@ bool CGameScriptThing::IsAwareOfHero() const
         const CInterfaceMap::value_type* it = map->LowerBound(kind);
         if (it == map->end() || it->first > 0x34) it = map->end();
         CTCPerceiveThing* perceive = (CTCPerceiveThing*)it->second;
-        if (perceive->IsPlayerExtendedLineOfSight()) return true;
+        if (perceive->IsPlayerLineOfSight()) return true;
         if (perceive->AwarenessTimer == 0.0f) return false;
         const CThing* target = perceive->GetPerceivedThing();
         if (target && !target->Dead && perceive->GetPerceivedThing()->ThingType == 2) return true;

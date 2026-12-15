@@ -5,7 +5,7 @@
 //   extended line of sight, or is aware of (timer non-zero) a live perceived thing of type 2
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D0BA0, 176 bytes.
 // Callees: CBaseIntelligentPointer::GetPItem() const 0x00A01B50, CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x004365B0
-//   (this TU's copy of the interface-map search; 0x0040F020 is the other one), CTCPerceiveThing::IsPlayerExtendedLineOfSight
+//   (this TU's copy of the interface-map search; 0x0040F020 is the other one), CTCPerceiveThing::IsPlayerLineOfSight
 //   0x00744830 (manifest), CTCPerceiveThing::GetPerceivedThing() const 0x007446A0 (`add ecx,0Ch ; jmp GetPItem`: returns
 //   PerceivedThing.GetPItem(); the manifest label is a propagated _Cons_val), the float 0.0 at 0x0122DEDC.
 // Layout: PDB (Ego_r) names: CGameScriptThing PThing +0x0c; CTCPerceiveThing PerceivedThing +0x0c, AwarenessTimer +0x18;
@@ -43,7 +43,7 @@ class CTCPerceiveThing { public:
     float DistanceFromPerceivedThingSquared;            // +0x14
     float AwarenessTimer;                               // +0x18
     CThing* GetPerceivedThing() const;                  // 0x007446A0
-    bool IsPlayerExtendedLineOfSight();                 // 0x00744830
+    bool IsPlayerLineOfSight();                 // 0x00744830
 };
 class CGameScriptThing { public:
     unsigned char _base00[0x0c];
@@ -60,7 +60,7 @@ bool CGameScriptThing::IsAwareOfHero()
         CInterfaceMap::SEntry* it = map->LowerBound(&kind);
         if (it == map->last || it->type > 0x34) it = map->last;
         CTCPerceiveThing* perceive = (CTCPerceiveThing*)it->component;
-        if (perceive->IsPlayerExtendedLineOfSight()) return true;
+        if (perceive->IsPlayerLineOfSight()) return true;
         if (perceive->AwarenessTimer == 0.0f) return false;
         CThing* target = perceive->GetPerceivedThing();
         if (target && !target->Dead && perceive->GetPerceivedThing()->ThingType == 2) return true;
@@ -75,7 +75,7 @@ bool CGameScriptThing::IsAwareOfHero()
 static int g_los;
 CBaseObject* CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)PData; }
 CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* k) const { SEntry* e = first; while (e != last && e->type < *k) ++e; return e; }
-bool CTCPerceiveThing::IsPlayerExtendedLineOfSight() { return g_los != 0; }
+bool CTCPerceiveThing::IsPlayerLineOfSight() { return g_los != 0; }
 CThing* CTCPerceiveThing::GetPerceivedThing() const { return (CThing*)PerceivedThing.PData; }
 static CThing g_thing, g_hero; static CTCPerceiveThing g_perc; static CInterfaceMap::SEntry g_e[2];
 static int run(int los, float timer, CThing* perceived, unsigned char type, int heroDead, int thingDead, int hasIface) {

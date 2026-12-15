@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008d0ba0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008d0ba0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d0ba0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+008d0ba0   WARN SHARED_HEADER_AVAILABLE CGameScriptThing (engine/CGameScriptThing.h)
+008d0ba0   RELOCATION_MATCH PASS   IsAwareOfHero
+
+WINS: 1
+  008d0ba0 RELOCATION_MATCH CGameScriptThing::?IsAwareOfHero@CGameScriptThing@@UBE_NXZ
