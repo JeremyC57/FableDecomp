@@ -1,0 +1,8 @@
+005b9641 v 00550a20 (new): IDENTICAL ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z
+0064e978 v 00550a20 (new): IDENTICAL ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z
+005502e0 (new) v 00550a20 (new): IDENTICAL ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z
+00531ec0 v 0052e580 (new): IDENTICAL ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z
+005b9641 v 0052e580 (new): IDENTICAL ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z
+0060eeb0 v 0052e580 (new): IDENTICAL ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z
+0061e6d0 v 0052e580 (new): IDENTICAL ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z
+006224c0 v 0052e580 (new): IDENTICAL ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z

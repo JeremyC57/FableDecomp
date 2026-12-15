@@ -1,0 +1,4 @@
+address	leaf
+0052e580	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z
+00550a20	??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z
+005502e0	?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
