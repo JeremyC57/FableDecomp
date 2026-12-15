@@ -1,0 +1,26 @@
+catalog edits 0
+rows: 0; owners: 1
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+regrade 1 / 1 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+pk_all EQ 0 NOADDR 2 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0)
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+rename equality 00a66c20: OBJEQ_RENAME PASS (2 map lines, 6 sections, 20 symbols)
+owner link: 1 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols gained 0
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+T04_GATES_PASS
+
+real	0m24.836s
+user	0m19.807s
+sys	0m4.315s
