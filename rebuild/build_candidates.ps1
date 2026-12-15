@@ -104,8 +104,11 @@ $catalog = @(
         CompilerFlags = '/O1 /Oy-'
     },
     [pscustomobject]@{
-        Address = '0042e204'; Module = 'CNewFrontendGameComponent'; Source = '00/42/CNewFrontendGameComponent_InitialiseEngine_0042e204.cpp'
-        TestSource = '00/42/CNewFrontendGameComponent_InitialiseEngine_0042e204_test.cpp'; PassPattern = '0042e204_TEST PASS'
+        Address = '0042e204'
+        Module = 'CNewFrontendGameComponent'
+        Source = '00/42/CNewFrontendGameComponent_InitialiseEngine_0042e204.cpp'
+        TestSource = '00/42/CNewFrontendGameComponent_InitialiseEngine_0042e204_test.cpp'
+        PassPattern = '0042e204_TEST PASS'
     },
     [pscustomobject]@{
         Address = '00551340'; Module = 'CTable'; Source = '00/55/CTable_GetDataFromDef_00551340.cpp'

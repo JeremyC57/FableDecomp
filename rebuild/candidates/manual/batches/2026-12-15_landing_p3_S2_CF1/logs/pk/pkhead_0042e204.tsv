@@ -1,0 +1,20 @@
+# leaf ?InitialiseEngine@CNewFrontendGameComponent@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBFloatColour@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCIEngine@@@@QBEPAVCIEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCEngineDef@@@@QAE@W4ENullDef@@@Z
+NEQ	NEQ	0042f974	a2,b	pickany	44	44	n	y	?ReleaseData@?$CCountedPointer@VCIEngine@@@@QAEXXZ
+EQ	EQ	0042f887	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCIEngine@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCEngineDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Assign@?$CDefPointer@$$CBVCEngineDef@@@@AAEXPAVCDefPointeeBase@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+EQ	EQ	0042fd04	a,b,c	pickany	59	59	y	y	?Reset@?$CCountedPointer@VCIEngine@@@@QAEXPAVCIEngine@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCEngineDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCEngineDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+NEQ	NEQ	00430096	a,b	pickany	108	101	y	y	??$GetDef@VCEngineDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineDef@@@@@Z

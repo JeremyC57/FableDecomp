@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0042e204   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+0042e204   WARN SHARED_HEADER_AVAILABLE CEngineMemoryInit (engine/CEngineMemoryInit.h)
+0042e204   WARN SHARED_HEADER_AVAILABLE CEngineInit (engine/CEngineInit.h)
+0042e204   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+0042e204   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+0042e204   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+0042e204   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+0042e204   WARN SHARED_HEADER_AVAILABLE CNewFrontendGameComponent (engine/CNewFrontendGameComponent.h)
+0042e204   RELOCATION_MATCH PASS   InitialiseEngine
+
+WINS: 1
+  0042e204 RELOCATION_MATCH CNewFrontendGameComponent::?InitialiseEngine@CNewFrontendGameComponent@@AAEXXZ

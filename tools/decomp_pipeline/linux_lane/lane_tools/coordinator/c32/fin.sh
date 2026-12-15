@@ -19,4 +19,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: ${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL to the session link}
 EOM
 git fetch -q origin FullDecomp-B && git merge --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict"
-for i in 1 2 3 4; do git push -q -u origin FullDecomp && break; sleep $((i*5)); done; git log --oneline | head -1; echo FIN_OK
+# a push rejected because an agent pushed a kit commit meanwhile: merge origin/FullDecomp (a merge commit, never a rebase) and retry
+for i in 1 2 3 4; do git push -q -u origin FullDecomp && break; sleep $((i*5)); git fetch -q origin FullDecomp && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict with origin/FullDecomp"; done
+git push -q -u origin FullDecomp 2>/dev/null   # the last merge in the loop is otherwise never pushed
+git fetch -q origin FullDecomp; [ -z "$(git log --oneline origin/FullDecomp..HEAD 2>/dev/null)" ] || stop "push failed: HEAD is not on origin/FullDecomp"
+git log --oneline | head -1; echo FIN_OK

@@ -1,0 +1,1 @@
+0042e204.obj : error LNK2005: "private: void __thiscall CNewFrontendGameComponent::InitialiseEngine(void)" (?InitialiseEngine@CNewFrontendGameComponent@@AAEXXZ) already defined in 0042e204.obj

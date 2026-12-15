@@ -23,42 +23,33 @@
 //   signature VC7.1 pushes the GetDef arguments as retail (`lea eax,[ebp+70h] ; push eax ; push 1 ; lea eax,[ebp+74h] ;
 //   push eax`); the old pointer-returning GetDefinitionManager() model hoisted the name's lea above `push 1` through 6 grades.
 //   GetDef<CEngineDef> is a template instantiated in this TU (0x00430096 sits among the CNewFrontendGameComponent rows), so its
-//   body is here under auto_inline(off): with it VC7.1 knows the def slot does not escape and releases it as retail
+//   body is visible here (not inlined): with it VC7.1 knows the def slot does not escape and releases it as retail
 //   (`mov ecx,[ebp+70h] ; dec [ecx+4] ; jne`); declared-only it re-reads through `add eax,4 ; dec [eax] ; cmp [eax],0`.
+//   The body is the shared size-mode opt-in FABLE_RETAIL_CDEFINITIONMANAGER_ENGINE_GETDEF_PASS27 (the 0x00430096 owner's
+//   statements, also used by 0x00435190), so this TU's pick-any copy is comdat_cmp IDENTICAL to the home's (PLAN3 S2_CF1:
+//   the local CDefPointer / GetDef model emitted a 108-byte copy that links ahead of the 101-byte home). The optimize("s")
+//   pragma follows the includes, as the opt-in requires.
 //   The def is the CEngineDef named "ENGINE" (FableWin GetDef<CEngineDef> instantiation; CEngineInit::EngineDef is CEngineDef*).
 //   "ENGINE" is an implicit CCharString conversion (built before the pushes); the engine def pointer is a null local
 //   (`and [ebp+70h],0`) released by its inline destructor at the end (`dec [ecx+4] ; jne ; call [eax+4]`).
 // Layout: retail CEngineInit has no DebugString (an Ego_r debug member): Font +0x10, MainGraphicBank +0x14, MeshBank +0x1C, paths
 //   +0x20..+0x30, MemoryInit +0x34, InitFlags +0x60. CNewFrontendGameComponent (Ego_r.pdb, no engine header): m_pMenuFont +0x10,
 //   m_pFrontEndGraphicBank +0x40, m_pEngine +0x58.
-// Header debt: engine/CDefPointer.h (retail model) declares no null constructor (FableWin ??0..QAE@W4ENullDef@@@Z; enumerator
-//   name unproven), so the CDefPointer below is that header's model plus the ENullDef constructor.
+// Models: engine/CDefPointer.h (the retail model with its ENullDef constructor, FableWin ??0..QAE@W4ENullDef@@@Z; enumerator name
+//   unproven), engine/CDefinitionManager.h and engine/CStartupDefinitionManager.h retail branches, fable_string.h's CCharString /
+//   CWideString.
 #include "fable_compiler.h"
-#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "fable_string.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefPointeeBase.h"
-#define CDefinitionManager CDefinitionManagerPdb
-#include "engine/CDefinitionManager.h"
-#undef CDefinitionManager
-
-class CWideString
-{
-public:
-    CWideString();                                       // 0x0099AED0
-    ~CWideString();                                      // 0x0099B510
-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
-private:
-    void* PStringData;
-};
-
-class CCharString
-{
-public:
-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
-    ~CCharString();                                      // 0x0099EAE0
-private:
-    void* PStringData;
-};
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_ENGINE_GETDEF_PASS27
+#define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER
+#include "engine/CStartupDefinitionManager.h"
+#pragma optimize("s", on)
 
 namespace NResourceDirectoryNames
 {
@@ -125,66 +116,6 @@ public:
     long                InitFlags;                       // +0x60
     CEngineInit();                                       // 0x0042D830
     ~CEngineInit();                                      // 0x0042F7C1
-};
-
-enum ENullDef { ENullDef_DescriptiveNull = 0 };
-template <class T> class CDefPointer
-{
-public:
-    CDefPointer(ENullDef = ENullDef_DescriptiveNull) : Object(0) {}
-    FABLE_FORCEINLINE CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) Object->AddRef(); }
-    FABLE_FORCEINLINE ~CDefPointer() { Release(); }
-    template <class U> FABLE_FORCEINLINE void SetDynamicCast(const CDefPointer<U>& other) { Assign(other.InternalGetObject()); }
-    CDefPointeeBase* InternalGetObject() const { return Object; }
-    bool IsNull() const { return Object == 0; }
-    FABLE_FORCEINLINE void Release()
-    {
-        if (Object) {
-            CDefPointeeBase* object = Object;
-            if (object->Release() == 0)
-                object->Delete();
-            Object = 0;
-        }
-    }
-    CDefPointeeBase* Object;                             // +0x00
-private:
-    FABLE_FORCEINLINE void Assign(CDefPointeeBase* object)
-    {
-        if (Object != object) {
-            Release();
-            Object = object;
-            if (Object) Object->AddRef();
-        }
-    }
-};
-
-class CDefClassBase;
-class CDefinitionManager : public CDefinitionManagerPdb
-{
-public:
-    template <class T> bool GetDef(const CCharString& name, long index, CDefPointer<const T>* def) const;   // 0x00430096 (T = CEngineDef)
-    CDefPointer<const CDefClassBase> GetPDefFromClassIndex(const CCharString& name, long index) const;      // 0x009ADE10
-};
-
-// The template's body is part of this TU in retail (0x00430096 sits among the CNewFrontendGameComponent rows).
-#pragma auto_inline(off)
-template <class T>
-__declspec(noinline) bool CDefinitionManager::GetDef(const CCharString& name, long index, CDefPointer<const T>* def) const
-{
-    if (index <= 0)
-        return false;
-    CDefPointer<const CDefClassBase> base = GetPDefFromClassIndex(name, index);
-    if (!base.IsNull()) {
-        def->SetDynamicCast(base);
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
-class CStartupDefinitionManager : public CDefinitionManager
-{
-public:
-    static CStartupDefinitionManager& __fastcall Get();  // 0x0043368D
 };
 
 class CDisplayManager                                    // local model (no engine header)
@@ -329,7 +260,7 @@ void CNewFrontendGameComponent::InitialiseEngine()
     init.EngineCacheResourcePath = NResourceDirectoryNames::GetEngineCacheDir();
     init.DefinitionManager = &CStartupDefinitionManager::Get();
     init.WriteableEngineCacheResourcePath = NResourceDirectoryNames::GetWriteableEngineCacheDir();
-    init.EngineDef = (CEngineDef*)engine_def.Object;
+    init.EngineDef = const_cast<CEngineDef*>(engine_def.Get());
     init.MemoryInit = GEngineMemoryInit;
     init.InitFlags |= GAllowDataGeneration ? 4 : 0;
     if (g_bUseLegacyFrontend)
