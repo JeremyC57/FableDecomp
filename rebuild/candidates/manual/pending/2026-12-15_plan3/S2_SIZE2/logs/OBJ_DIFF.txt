@@ -1,0 +1,108 @@
+# comdats.py HEAD-object v kit-object, per row (selection, size, value, sha1 of bytes+relocs, symbol); only lines that differ are printed
+== 005bdf08
+(2, 152, 0, 'f6709d278050')	(2, 162, 0, '2a09053ddc58')	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+None	(2, 18, 0, '36d46fe63464')	??_C@_0BC@BGOMMHE@CInventoryItemDef?$AA@
+None	(2, 19, 0, '2f68f1de4356')	?StatGetTypeName@CInventoryItemDef@@SI?AVCCharString@@XZ
+== 005bdfb1
+(2, 152, 0, 'f6709d278050')	(2, 162, 0, '2a09053ddc58')	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+None	(2, 18, 0, '36d46fe63464')	??_C@_0BC@BGOMMHE@CInventoryItemDef?$AA@
+None	(2, 19, 0, '2f68f1de4356')	?StatGetTypeName@CInventoryItemDef@@SI?AVCCharString@@XZ
+== 005d9aa0
+(2, 182, 0, '205b547cb0fe')	(2, 162, 0, 'b570a3341c10')	??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z
+== 005e4be0
+(2, 171, 0, 'ac74a5fef340')	(2, 162, 0, '2a09053ddc58')	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+None	(2, 18, 0, '36d46fe63464')	??_C@_0BC@BGOMMHE@CInventoryItemDef?$AA@
+None	(2, 19, 0, '2f68f1de4356')	?StatGetTypeName@CInventoryItemDef@@SI?AVCCharString@@XZ
+== 006aca30
+(2, 171, 0, '074db043709c')	(2, 182, 0, '1118abf822ef')	??$GetSubDef@VCGoldDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGoldDef@@@@@Z
+(2, 171, 0, 'ac74a5fef340')	(2, 162, 0, '2a09053ddc58')	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+None	(2, 9, 0, 'db661b2580f1')	??_C@_08NKAGDHEH@CGoldDef?$AA@
+None	(2, 18, 0, '36d46fe63464')	??_C@_0BC@BGOMMHE@CInventoryItemDef?$AA@
+None	(2, 19, 0, 'ea3492bd0cff')	?StatGetTypeName@CGoldDef@@SI?AVCCharString@@XZ
+None	(2, 19, 0, '2f68f1de4356')	?StatGetTypeName@CInventoryItemDef@@SI?AVCCharString@@XZ
+== 006cf530
+(2, 182, 0, '080ac7ecda68')	(2, 162, 0, 'f4d56527cae1')	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+== 006d1250
+(2, 182, 0, '4b9e12dd01b2')	(2, 162, 0, '9a903e706970')	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+(2, 182, 0, '205b547cb0fe')	(2, 162, 0, 'b570a3341c10')	??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z
+== 0074e860
+(2, 171, 0, '074db043709c')	(2, 182, 0, '1118abf822ef')	??$GetSubDef@VCGoldDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGoldDef@@@@@Z
+None	(2, 9, 0, 'db661b2580f1')	??_C@_08NKAGDHEH@CGoldDef?$AA@
+None	(2, 19, 0, 'ea3492bd0cff')	?StatGetTypeName@CGoldDef@@SI?AVCCharString@@XZ
+== 00753040
+(2, 171, 0, '52791b2b4ed2')	(2, 182, 0, '6f9bb4c5fefc')	??$GetSubDef@VCLookDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCLookDef@@@@@Z
+None	(2, 9, 0, '6a1983089626')	??_C@_08IDKIMOGO@CLookDef?$AA@
+None	(2, 19, 0, 'c516c49d007a')	?StatGetTypeName@CLookDef@@SI?AVCCharString@@XZ
+== 00765f90
+(2, 182, 0, '7f090f9d0428')	(2, 162, 0, '5667560ab744')	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+== 007661c0
+(2, 182, 0, '7f090f9d0428')	(2, 162, 0, '5667560ab744')	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+== 00768120
+(2, 182, 0, '7f090f9d0428')	(2, 162, 0, '5667560ab744')	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+== 0076c8a0
+(2, 171, 0, '8cbf37c6252b')	(2, 182, 0, 'd3803a7a20a1')	??$GetSubDef@VCEnemyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEnemyDef@@@@@Z
+None	(2, 10, 0, '7bcf6ff23cff')	??_C@_09MIHHCIBD@CEnemyDef?$AA@
+None	(2, 19, 0, '530f96ff6598')	?StatGetTypeName@CEnemyDef@@SI?AVCCharString@@XZ
+== 0076c9a0
+(2, 171, 0, '8cbf37c6252b')	(2, 182, 0, 'd3803a7a20a1')	??$GetSubDef@VCEnemyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEnemyDef@@@@@Z
+None	(2, 10, 0, '7bcf6ff23cff')	??_C@_09MIHHCIBD@CEnemyDef?$AA@
+None	(2, 19, 0, '530f96ff6598')	?StatGetTypeName@CEnemyDef@@SI?AVCCharString@@XZ
+== 007721a0
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 00772610
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 007727e0
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+(2, 182, 0, '080ac7ecda68')	(2, 162, 0, 'f4d56527cae1')	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 007729a0
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 007735d0
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 00773790
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 00773ee0
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+(2, 182, 0, '080ac7ecda68')	(2, 162, 0, 'f4d56527cae1')	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 007742c0
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 007743b0
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 00774730
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 00774d20
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+(2, 182, 0, '080ac7ecda68')	(2, 162, 0, 'f4d56527cae1')	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 00785620
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+== 007c1000
+(2, 182, 0, '31f1386327f5')	(2, 162, 0, '8f096725c8ee')	??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z
+== 00868ce0
+(2, 182, 0, '7f090f9d0428')	(2, 162, 0, '5667560ab744')	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+== 0094c050
+(2, 171, 0, 'c68fc35f5cff')	(2, 182, 0, '8438f67fe608')	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+None	(2, 9, 0, '191df84c9ebd')	??_C@_08PEKEHFPE@CShopDef?$AA@
+None	(2, 19, 0, 'a82e43b32ca1')	?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ

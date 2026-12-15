@@ -1,0 +1,4 @@
+0076c8a0.obj ??_7CTCEnemy@@6B@ retail 0126a47c slots 28 BAD notes 1
+  0 BAD 0076d900 ??_ECTCEnemy@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  6 BAD 0076c830 ?OnInitialActivate@CTCEnemy@@UAEXXZ want ?CTCEnemy_OnInitialActivate@@YIXPAVCTCEnemy@@@Z
+GATE2 BAD
