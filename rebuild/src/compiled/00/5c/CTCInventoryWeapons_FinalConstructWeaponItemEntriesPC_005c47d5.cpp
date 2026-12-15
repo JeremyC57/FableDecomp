@@ -19,6 +19,9 @@
 // Name fix (agentNF7 2026-11-10): 0x0042AF3C is CDefinitionManager::GetDef<CThingBaseDef> (FableWin.pdb; NF5/NF6 STATUS): the out handle retyped CDefPointer<const CThingBaseDef> (shared engine/CThingBaseDef.h), so the template binds that instantiation.
 // CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 opt-in(s) define the derived dtor inline, as retail's
 //   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY   // GetDef<T>(long, ...) from the shared header (PLAN3 S2_TBD1; was a same-TU copy of the template)
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
@@ -64,6 +67,7 @@
 #include "engine/CTCWeapon.h"
 #include "engine/CWeaponDef.h"
 #include "engine/CGameDefinitionManager.h"
+#pragma optimize("s", on)   // the TU's optimize pragmas again: the NF349 GetDef<CThingBaseDef> block above ends with optimize("", on)
 #include "engine/NUISystem_CManager.h"
 #include "engine/NUISystem_CList.h"
 #include "engine/NUISystem_CSprite.h"
@@ -90,18 +94,6 @@ bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
         out->SetDynamicCast(def);
         return true;
-    }
-    return false;
-}
-template <class T>
-bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    if (index > 0) {
-        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-        if (!def.IsNull()) {
-            out->SetDynamicCast(def);
-            return true;
-        }
     }
     return false;
 }

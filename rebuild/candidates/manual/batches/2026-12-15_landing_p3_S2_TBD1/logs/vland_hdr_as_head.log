@@ -1,0 +1,6 @@
+addr       parity           behav  name
+005b0aac   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005b0aac   RELOCATION_MATCH PASS   BuyItemPC
+
+WINS: 1
+  005b0aac RELOCATION_MATCH CTCInventoryTrade::?BuyItemPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z

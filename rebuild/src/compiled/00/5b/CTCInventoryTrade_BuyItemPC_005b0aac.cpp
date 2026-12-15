@@ -12,6 +12,9 @@
 //   readouts are every PC_GOLD_AMOUNT_TRADE_SCREEN child of the open trade menu (FindAllChildren into a local list<CComponent*>).
 // Callees: as 0x005AF64E, plus the PC ones named above, CComponent::FindAllChildren (slot 5, +0x14), list<CComponent*> ctor
 //   0x0042ABAF / dtor 0x0042ABCA.
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY   // GetDef<T>(long, ...) from the shared header (PLAN3 S2_TBD1; was a same-TU copy of the template)
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
@@ -83,6 +86,7 @@
 #include "engine/NUISystem_CText.h"
 #include "engine/NUISystem_enums.h"
 #include "engine/CCountedPointer.h"
+#pragma optimize("s", on)   // the TU's optimize pragmas again: the NF349 GetDef<CThingBaseDef> block above ends with optimize("", on)
 using namespace NUISystem;
 using NGameText::CDataBank;
 
@@ -95,16 +99,6 @@ CWideString FABLE_FASTCALL GFIntToWideString(long value);                 // 0x0
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                 // 0x00405F00
 
 #pragma auto_inline(off)
-template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    if (index <= 0)
-        return false;
-    CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-    if (def.IsNull())
-        return false;
-    out->SetDynamicCast(def);
-    return true;
-}
 template <> bool CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CCharString("CHeroTitleDef"));

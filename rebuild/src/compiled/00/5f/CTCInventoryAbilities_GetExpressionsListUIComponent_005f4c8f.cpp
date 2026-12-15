@@ -6,6 +6,9 @@
 //   map clear 0x00593235, GetAllItems 0x005BF482, GetDef<CThingBaseDef> 0x0042AF3C, GetSubDef<CExpressionSubDef> 0x005DA240,
 //   GetDef(long, CDefPointer<CExpressionDef>*) 0x005F81BE, vector<pair<long,long> >::push_back 0x005947B6), plus the console
 //   category builder ConstructExpressionCategoryList 0x005F3F7B (x4).
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY   // GetDef<T>(long, ...) from the shared header (PLAN3 S2_TBD1; was a same-TU copy of the template)
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_ITEMLISTS
 #define FABLE_RETAIL_CDELETION
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
@@ -65,6 +68,7 @@
 #include "engine/NUISystem_CViewport.h"
 #include "engine/NUISystem_CDeletion.h"
 #include "engine/CTCInventoryStats.h"
+#pragma optimize("s", on)   // the TU's optimize pragmas again: the NF349 GetDef<CThingBaseDef> block above ends with optimize("", on)
 
 
 namespace { extern CCharString TITLE_NAME; }                  // 0x013B8C60 ("EXPRESSIONS TITLE")
@@ -75,16 +79,6 @@ namespace { extern CCharString TITLE_NAME; }                  // 0x013B8C60 ("EX
 // bodies visible VC7.1 knows the handles' addresses do not escape, so their scope-end releases are the fused `dec [ecx+4] ;
 // jne` with the null store dropped, as retail's are (see hdr/README.md, CDefPointer release shapes). Only the row is graded.
 #pragma auto_inline(off)
-template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    if (index <= 0)
-        return false;
-    CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-    if (def.IsNull())
-        return false;
-    out->SetDynamicCast(def);
-    return true;
-}
 template <> bool CDefClassBase::GetSubDef<CExpressionSubDef>(CDefPointer<const CExpressionSubDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CCharString("CExpressionSubDef"));

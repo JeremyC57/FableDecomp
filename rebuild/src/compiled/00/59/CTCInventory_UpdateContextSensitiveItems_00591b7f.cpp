@@ -45,6 +45,8 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
@@ -77,6 +79,8 @@
 #include "engine/CFadeInFadeOutBase.h"
 #include "engine/CTCInventory.h"
 #include "engine/CWorld.h"
+#pragma optimize("y", off)   // the TU's size pragmas again: the NF349 GetDef<CThingBaseDef> block above ends with optimize("", on)
+#pragma optimize("s", on)
 
 class CContextSensitivePriorityCompare : public std::binary_function<std::pair<long, CDefPointer<const CContextSensitiveItemDef> >,
                                                                        std::pair<long, CDefPointer<const CContextSensitiveItemDef> >, bool> {
