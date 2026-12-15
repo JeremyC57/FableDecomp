@@ -1,0 +1,3 @@
+id	address	finding	evidence	next
+G06-1	0074b2b0	kit/lmap.py keys `$L` labels by (section index, value); an owner port that adds sections (an Option S merge) shifts the indices, so lmap returns nothing and 7d / 7c fail on renumbered jump-table labels	HEAD v new 0x0074B2B0 object: lmap 0 lines, a leaf-keyed lmap 10 lines and LEAFEQ PASS	tools02f: key labels by the section's defining leaf (value-0 external), falling back to the index
+G06-2	013824a8	descriptive_names.tsv said 0x013824A8 had no name in Ego_d; Ego_d carved names spell ?RegionCreationLimit@CTCCreatureGenerator@@1JA next to RegionCreationCount	ghidra_out/egod_carved_names.tsv lines 29990 / 29991	other style lines for class statics may have the same gap: grep egod `@@[012]` names against descriptive data lines

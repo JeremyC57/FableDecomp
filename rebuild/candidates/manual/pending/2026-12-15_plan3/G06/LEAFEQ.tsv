@@ -1,0 +1,16 @@
+address	head_leaf	new_leaf	map_old	map_new
+0074a100	?GetNumGeneratedCreatures@CTCCreatureGenerator@@QBEJXZ	?GetNumGeneratedCreatures@CTCCreatureGenerator@@QBEJXZ
+0074a190	?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ	?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ	?g_GeneratedCreatureLimit@@3JA	?RegionCreationLimit@CTCCreatureGenerator@@1JA
+0074af50	?CreateCreaturesUndead@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreaturesUndead@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?g_GeneratedCreatureCount@@3JA	?RegionCreationCount@CTCCreatureGenerator@@1JA
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?g_GeneratedCreatureCount@@3JA	?RegionCreationCount@CTCCreatureGenerator@@1JA
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	$L10790	$L10858
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	$L10791	$L10859
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	$L10792	$L10860
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	$L10794	$L10862
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	$L10795	$L10863
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	$L13539	$L13918
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	$L12488	$L12563
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	$L11595	$L11665
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	$L12149	$L12224
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z	$L12379	$L12454
+0074dbb0	??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z	??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z

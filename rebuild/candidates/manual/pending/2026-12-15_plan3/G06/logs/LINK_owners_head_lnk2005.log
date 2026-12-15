@@ -1,0 +1,5 @@
+0074a190.obj : error LNK2005: "public: bool __thiscall CTCCreatureGenerator::HasHitCreationLimit(void)const " (?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ) already defined in 0074a100.obj
+0074af50.obj : error LNK2005: "public: bool __thiscall CTCCreatureGenerator::HasHitCreationLimit(void)const " (?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ) already defined in 0074a100.obj
+0074b2b0.obj : error LNK2005: "public: bool __thiscall CTCCreatureGenerator::HasHitCreationLimit(void)const " (?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ) already defined in 0074a100.obj
+0074dbb0.obj : error LNK2005: "public: bool __thiscall CTCCreatureGenerator::HasHitCreationLimit(void)const " (?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ) already defined in 0074a100.obj
+0074dbb0.obj : error LNK2005: "protected: void __thiscall CTCCreatureGenerator::CreateCreatures(class CThingCreatureBase *)" (?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z) already defined in 0074b2b0.obj

@@ -1,0 +1,2 @@
+source	address	unit	reason
+plan3_G06	0x0074AB00	header port	CTCCreatureGenerator::Destroy (the destructor body) is a local-model row (a made-up __fastcall free function ?CTCCreatureGenerator_Destroy@@YIXPAVCTCCreatureGenerator@@@Z on local CTCBase / CIntelligentPointer / list views) that binds the class static 0x013BAD54 as the made-up ?CreatureCount_013bad54@@3HA (int); its port onto engine/CTCCreatureGenerator.h UNDEAD + FABLE_RETAIL_CTCCREATUREGENERATOR_REGIONCREATIONCOUNT would bind ?RegionCreationCount@CTCCreatureGenerator@@1JA and leave the address one name

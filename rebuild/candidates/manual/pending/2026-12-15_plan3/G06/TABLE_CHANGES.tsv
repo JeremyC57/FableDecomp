@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?g_GeneratedCreatureCount@@3JA	013bad54	0074af50	its binders 0x0074AF50 / 0x0074B2B0 now spell the Ego_d class static ?RegionCreationCount@CTCCreatureGenerator@@1JA (the line FrameUpdate 0x0074C130 already has)
+delete	?g_GeneratedCreatureLimit@@3JA	013824a8	0074a190	its only binder 0x0074A190 now spells the Ego_d class static ?RegionCreationLimit@CTCCreatureGenerator@@1JA
+add	?RegionCreationLimit@CTCCreatureGenerator@@1JA	013824a8	0074a190	Ego_d ?RegionCreationLimit@CTCCreatureGenerator@@1JA (PUB32, one PDB set): the class's only other static, the limit HasHitCreationLimit compares RegionCreationCount 0x013BAD54 with

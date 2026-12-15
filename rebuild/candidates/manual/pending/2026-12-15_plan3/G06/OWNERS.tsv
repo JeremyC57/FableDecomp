@@ -1,0 +1,6 @@
+address	leaf
+0074a100	?GetNumGeneratedCreatures@CTCCreatureGenerator@@QBEJXZ
+0074a190	?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ
+0074af50	?CreateCreaturesUndead@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z
+0074b2b0	?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z
+0074dbb0	??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z
