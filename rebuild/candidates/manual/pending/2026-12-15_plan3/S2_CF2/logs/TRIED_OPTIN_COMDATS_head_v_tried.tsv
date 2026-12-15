@@ -1,0 +1,11 @@
+(2, 113, 0, '8930978920b9')	None	??$GetDef@VCEngineDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineDef@@@@@Z
+(2, 113, 0, '8930978920b9')	None	??$GetDef@VCEnvironmentDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEnvironmentDef@@@@@Z
+(2, 27, 0, 'c648031a7315')	None	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+(2, 54, 0, 'f52a4c78a952')	None	??4?$CDefPointer@$$CBVCEngineDef@@@@QAEAAV0@ABV0@@Z
+(2, 54, 0, 'f52a4c78a952')	None	??4?$CDefPointer@$$CBVCEnvironmentDef@@@@QAEAAV0@ABV0@@Z
+(2, 4, 0, '4e7ab54f0596')	None	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+(1, 5174, 0, '2fbcc9b4aae3')	(1, 5021, 0, '587cbe6e7d3b')	?Initialise@CEngine@@UAE_NABVCEngineInit@@@Z
+(2, 10, 0, '6343c55a26e7')	None	?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+(2, 27, 0, 'c648031a7315')	None	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+(2, 27, 0, 'c648031a7315')	None	?Release@?$CDefPointer@$$CBVCEngineDef@@@@QAEXXZ
+(2, 27, 0, 'c648031a7315')	None	?Release@?$CDefPointer@$$CBVCEnvironmentDef@@@@QAEXXZ

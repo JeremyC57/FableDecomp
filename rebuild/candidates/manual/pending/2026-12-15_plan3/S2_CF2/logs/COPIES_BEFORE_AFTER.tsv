@@ -1,0 +1,3 @@
+home	copy	symbol	before	after	size_home_copy	link_order	referrers
+00430096	00b26360	??$GetDef@VCEngineDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineDef@@@@@Z	DIFFERENT	DIFFERENT (booked debt)	101/113	home-first	.debug$F only
+00451354	00b26360	??$GetDef@VCEnvironmentDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEnvironmentDef@@@@@Z	DIFFERENT	DIFFERENT (booked debt)	101/113	home-first	.debug$F only

@@ -1,0 +1,92 @@
+diff --git a/rebuild/include/engine/CDefinitionManager.h b/rebuild/include/engine/CDefinitionManager.h
+index 3ae900c7ee..0fc06333bd 100644
+--- a/rebuild/include/engine/CDefinitionManager.h
++++ b/rebuild/include/engine/CDefinitionManager.h
+@@ -975,5 +975,53 @@ FABLE_STATIC_ASSERT_AT(354, offsetof(CDefinitionManager, DependencyCheckCRC) ==
+ FABLE_STATIC_ASSERT_AT(355, offsetof(CDefinitionManager, UseSafeBinaryFormat) == 0xc0);
+ FABLE_STATIC_ASSERT_AT(356, offsetof(CDefinitionManager, RecompiledDefs) == 0xc4);
+ 
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_ENGINE_ENVIRONMENT_SIZE_BODY
++// Add-only opt-in (PLAN3 kit S2_CF2, 2026-12-15; the NF349 / S2_SIZE2 size-body pattern; Fidelity: scaffolding, not retail: it is for link
++// determinism and makes no claim about retail's text). The name + index lookups GetDef<CEngineDef> and GetDef<CEnvironmentDef> as their
++// size-mode owners build them: 0x00430096 (rebuild/src/compiled/00/43/CDefinitionManager_GetDef00430096_00430096.cpp) and 0x00451354
++// (rebuild/src/compiled/00/45/CDefinitionManager_GetDef_00451354.cpp), 101 B each under optimize("y", off) / ("s", on). For an /O2 TU that
++// expands both calls inline (0x00B26360 CEngine::Initialise) and so also emits their out-of-line pick-any copies: with this block those
++// copies are the owners' bodies. The statements are the owners' (FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY /
++// FABLE_RETAIL_CDEFINITIONMANAGER_ENGINE_GETDEF_PASS27 text, with the REREAD SetDynamicCast). Not noinline, so the TU's calls stay expanded.
++// An `inline` explicit specialization takes the optimize mode at its point (a template instance takes it at the end of the TU), so the
++// pragma pair works here; it ends with optimize("", on), valid only in a TU with no optimize pragma above this include.
++#ifndef FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#error FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_ENGINE_ENVIRONMENT_SIZE_BODY needs FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD (the owners' re-reading SetDynamicCast)
++#endif
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_ENGINE_GETDEF_PASS27
++#error FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_ENGINE_ENVIRONMENT_SIZE_BODY and ..._ENGINE_GETDEF_PASS27 both specialize GetDef<CEngineDef>
++#endif
++class CEngineDef;
++class CEnvironmentDef;
++#if defined(_MSC_VER)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++#endif
++template<> inline bool CDefinitionManager::GetDef<CEngineDef>(const CCharString& type_name, long index, CDefPointer<const CEngineDef>* out) const
++{
++    if (index <= 0)
++        return false;
++    CDefPointer<const CDefClassBase> def = GetPDefFromClassIndex(type_name, index);
++    if (!def.IsNull()) {
++        out->SetDynamicCast(def);
++        return true;
++    }
++    return false;
++}
++template<> inline bool CDefinitionManager::GetDef<CEnvironmentDef>(const CCharString& type_name, long index, CDefPointer<const CEnvironmentDef>* out) const
++{
++    if (index <= 0)
++        return false;
++    CDefPointer<const CDefClassBase> def = GetPDefFromClassIndex(type_name, index);
++    if (!def.IsNull()) {
++        out->SetDynamicCast(def);
++        return true;
++    }
++    return false;
++}
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
++#endif
+ #endif // FABLE_RETAIL_CDEFINITIONMANAGER
+ #endif // FABLE_ENGINE_CDEFINITIONMANAGER_H
+diff --git a/rebuild/src/compiled/00/b2/CEngine_Initialise_00b26360.cpp b/rebuild/src/compiled/00/b2/CEngine_Initialise_00b26360.cpp
+index 248057b6b1..07afba8e74 100644
+--- a/rebuild/src/compiled/00/b2/CEngine_Initialise_00b26360.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_Initialise_00b26360.cpp
+@@ -25,6 +25,8 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_ENGINE_ENVIRONMENT_SIZE_BODY   // S2_CF2: the owners' size-mode bodies (scaffolding, not retail)
+ #define FABLE_RETAIL_CRESOURCELIST
+ #define FABLE_RETAIL_CDISPLAYMANAGER
+ #define FABLE_RETAIL_SCOPED_PTR
+@@ -144,17 +146,9 @@ namespace NEngineInternal { extern CEngineLandscapeRenderer* GPLandscapeRenderer
+ extern CEngineSurfaceCompositionManager*        g_pEngineSurfaceCompositionManager;  // 0x01436EAC
+ #include "engine/GFGetTime.h"                          // 0x009E1BC0 ?GFGetTime@@YINXZ (Ego_r.pdb / FableWin.pdb; NF133 q4294)
+ 
+-template <class T> bool CDefinitionManager::GetDef(const CCharString& name, long index, CDefPointer<const T>* def) const
+-{
+-    if (index <= 0)
+-        return false;
+-    CDefPointer<const CDefClassBase> base = GetPDefFromClassIndex(name, index);
+-    if (!base.IsNull()) {
+-        *def = reinterpret_cast<const CDefPointer<const T>&>(base);   // SetDynamicCast<const CDefClassBase> (release: the plain copy)
+-        return true;
+-    }
+-    return false;
+-}
++// GetDef<CEngineDef> / GetDef<CEnvironmentDef>(name, index, def): the shared size-mode bodies of their owners 0x00430096 / 0x00451354
++//   (FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_ENGINE_ENVIRONMENT_SIZE_BODY, PLAN3 S2_CF2): both calls stay expanded in the leaf, and the
++//   TU's out-of-line pick-any copies are the owners' bodies (the row's own /O2 template body emitted 113 B copies).
+ 
+ bool CEngine::Initialise(const CEngineInit& init)
+ {
