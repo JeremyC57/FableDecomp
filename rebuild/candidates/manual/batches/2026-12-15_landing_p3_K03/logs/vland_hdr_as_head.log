@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00580371   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00580371   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00580371   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+00580371   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00580371   RELOCATION_MATCH PASS   Transfer
+
+WINS: 1
+  00580371 RELOCATION_MATCH CPersistContext::??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z

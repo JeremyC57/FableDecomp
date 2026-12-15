@@ -12482,8 +12482,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCDataOutputStream@@ABVCHeroMarriageInfo@@@Z	0057a3cd	0057f109
 ?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCHeroMarriageInfo@@@Z	0057f78f	0057f754
 ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCHeroMarriageInfo@@@Z	00580194	00580159
-??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	0124f2f4	00580371
-?TransferBinaryIn_004ddf0c@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z	004ddf0c	00580371
 ?InsertGrow@CRetailVector_CHeroMarriageInfo@@QAEXPAVCHeroMarriageInfo@@ABV2@ABUSScalarTag@@K_N@Z	0058044a	00580500
 ?_M_allocate_and_copy@?$vector@VCHeroMarriageInfo@@@std@@QAEPAVCHeroMarriageInfo@@IPBV3@0@Z	0057f8a7	005806df
 ?allocate@?$allocator@VCHeroMarriageInfo@@@std@@QAEPAVCHeroMarriageInfo@@IPBX@Z	0057eff0	005806df
@@ -46055,3 +46053,5 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?IsLMBDown@CMouseDX@@UBE_NXZ	00ab5f70	00ab5f70
 ?IsMMBDown@CMouseDX@@UBE_NXZ	00ab5f80	00ab5f80
 ?IsRMBDown@CMouseDX@@UBE_NXZ	00ab5f90	00ab5f90
+??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z	00580371	00580371
+??_7?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@6B@	0124f2f4	00580371

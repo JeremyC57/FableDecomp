@@ -5266,7 +5266,7 @@ address	symbol	status	leaf_given
 00580133	?GetCellBoundingBox@@YADKK@Z	RELOCATION_MATCH	GetCellBoundingBox
 00580159	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	RELOCATION_MATCH	TransferIn
 00580194	?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCHeroMarriageInfo@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@
-00580371	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@ABV1@@Z	RELOCATION_MATCH	Transfer
+00580371	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z	RELOCATION_MATCH	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z
 00580407	?Buynode@CRetailList_node0x58@@QAEPAUnode@1@ABUvalue_type@1@@Z	RELOCATION_MATCH	Buynode
 0058044a	?_M_insert_overflow@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@IAEXPAVCHeroMarriageInfo@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 00580500	?PushBack_CHeroMarriageInfo_00580500@CRetailVector_CHeroMarriageInfo@@QAEXABVCHeroMarriageInfo@@@Z	RELOCATION_MATCH	PushBack_CHeroMarriageInfo_00580500
