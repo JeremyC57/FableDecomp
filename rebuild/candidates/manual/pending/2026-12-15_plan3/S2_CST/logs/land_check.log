@@ -1,0 +1,53 @@
+[step 0] 14:27:10 +0s
+[step 0b] 14:27:20 +10s
+[step 0e] 14:27:23 +13s
+header snapshot: 2 staged sources / tests (0 new); HDR_AS_HEAD 2 rows
+[step 1] 14:27:24 +14s
+[step 1e] 14:27:24 +14s
+header policy: 2 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 14:27:24 +14s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 2
+[step 2] 14:27:25 +15s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 14:27:26 +16s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+[step 3b] 14:27:26 +16s
+# residual binders: 0
+[step 4] 14:27:27 +17s
+regrade 2 / 2 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 14:27:34 +24s
+header includers to check 409 via 1 headers
+header equivalence: 409 includers, 2 differ (kit rows only: yes)
+[step 5] 14:27:51 +41s
+pk_all EQ 3 NOADDR 25 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 2; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 14:27:56 +46s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 14:27:56 +46s
+strong-definition pre-check: 2 row objects, 2 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
+[step 7] 14:27:57 +47s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 14:27:57 +47s
+rename equality 00986e30: OBJEQ_RENAME PASS (1 map lines, 12 sections, 15 symbols)
+rename equality 00947780: OBJEQ_RENAME PASS (2 map lines, 22 sections, 26 symbols)
+[step 7d] 14:27:58 +48s
+[step 7b] 14:27:59 +49s
+owner link: 2 new owner objects + 2 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols gained 0
+[step 8] 14:28:01 +51s
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 14:28:10 +60s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 14:28:10 +60s
+[step end] 14:28:10 +60s
+steps (s): 0=10 0b=3 0e=1 1=0 1e=0 1b=1 2=1 3=0 3b=1 4=7 4b=17 5=5 6=0 6b=1 7=0 7c=1 7d=1 7b=2 8=9 9=0 10=0 total=60
+KIT_S2_CST_GATES_PASS

@@ -1,0 +1,9 @@
+address	family	route	owner	result	note
+00986e30	B6a_self_signature	header port (FIRSTTHING_DECL)	00986e30	PASS	OBJEQ_RENAME, 1 map line; the caller 0x00985440's pick-any copy of the new self is comdat_cmp IDENTICAL (S2_CST-3)
+00947780	B6a_self_signature	header port (ALLLEAFTHINGS_DECL + PEEKTYPELIST)	00947780	PASS	OBJEQ_RENAME, 2 map lines (self + PeekTypeList callee); the caller 0x00946F90's pick-any copy is comdat_cmp IDENTICAL (S2_CST-3)
+008abdf0	B6a_self_signature	header port (FIRSTTHING_DECL)	008abdf0	HELD	OBJEQ_RENAME PASS, but the caller 0x008930F0 defines a pick-any copy of the PDB self with a different body: one name, two bodies (S2_CST-3)
+00982450	B6a_self_signature	header port (BESTLEAFTHING_DECL + PEEKTYPELIST)	00982450	HELD	OBJEQ_RENAME PASS, but the caller 0x0097FEA0 defines a pick-any copy of the PDB self with a different body (S2_CST-3)
+008adba0	B6a_self_signature	header port (ALLTHINGS_DECL)	008adba0	HELD	OBJEQ_RENAME PASS, but 0x008A8890 and 0x008A9C40 define the PDB self strongly (31-byte write-only stand-ins, selection 1): a real LNK2005 (S2_CST-2)
+008adc30	B6a_self_signature	header port (ALLTHINGS_DECL)	008adc30	HELD	OBJEQ_RENAME PASS, but 0x008A8AF0 defines the PDB self strongly (selection 1): a real LNK2005 (S2_CST-2)
+00939af0	B6a_self_signature	header port (BESTLEAFTHING_DECL + PEEKTYPELIST)	00939af0	HELD	OBJEQ_RENAME PASS, but 0x009395F0 defines the PDB self strongly (selection 1, 135 bytes): a real LNK2005 (S2_CST-2)
+008ac5d0	B6a_self_signature	header port + container respell	008ac5d0	HELD	coordinator checks 1-2 (S2_CST-4): the shared STLport list is required (LEAFEQ PASS on it), but 0x00894EC0 defines the PDB self strongly and 0x005064C0's list<CThing*>::push_back copy differs
