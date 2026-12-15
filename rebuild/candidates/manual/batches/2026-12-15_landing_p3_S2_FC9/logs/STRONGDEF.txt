@@ -1,0 +1,2 @@
+HEAD	00705cc0 (pickany) v 0x005CC10E (strong): ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+HEAD	00705d00 (pickany) v 0x005CC10E (strong): ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z

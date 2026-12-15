@@ -493,6 +493,34 @@ bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) co
 #pragma optimize("", on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCARRYABLEDEF_SIZE_BODY
+// Add-only opt-in (PLAN3 S2_FC9, rows 0x00705CC0 / 0x00705D00 CTCCarryable::GetCarrySlotActive / GetCarrySlotPassive). Fidelity: scaffolding,
+// not retail. A /O2 TU emits the 182 B speed copy of GetSubDef<CCarryableDef>; its owner 0x005CC10E is a size-mode TU (optimize("s", on)), whose
+// 162 B copy retail kept. Same body as the CTATTOODEF opt-in above, T = CCarryableDef (engine/CCarryableDef.h, FABLE_RETAIL_CCARRYABLEDEF); like
+// it, nested under FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY.
+#include "engine/CCarryableDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CCarryableDef>(CDefPointer<const CCarryableDef>* out) const
+{
+    const CSubDefInfo* info = GetPSubDefInfo(CCarryableDef::StatGetTypeName());
+    if (info) {
+        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+        out->SetDynamicCast(def);
+        return true;
+    }
+    return false;
+}
+#if defined(_MSC_VER)
+// Restore the calling translation unit's command-line settings.
+#pragma optimize("", on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CENTITYSOUNDDEF_SIZE_BODY
 // Nested opt-in (AUTH23 2026-11-22, row 0x0066B370 CTCSoundPlayer::PlayAllSoundEvents). Fidelity: scaffolding, not retail: it is for link
 // determinism and makes no claim about retail's text. A /O2 TU that keeps the GetSubDef body visible emits its own pick-any copy of

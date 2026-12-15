@@ -1,0 +1,1 @@
+005cc10e.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCarryableDef>(class CDefPointer<class CCarryableDef const> *)const " (??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z) already defined in 00705cc0.obj

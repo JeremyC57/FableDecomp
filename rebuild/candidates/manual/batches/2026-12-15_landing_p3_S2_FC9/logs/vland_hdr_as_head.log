@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00705cc0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00705cc0   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+00705cc0   RELOCATION_MATCH PASS   GetCarrySlotActive
+00705d00   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00705d00   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+00705d00   RELOCATION_MATCH PASS   GetCarrySlotPassive
+
+WINS: 2
+  00705cc0 RELOCATION_MATCH CTCCarryable::?GetCarrySlotActive@CTCCarryable@@QBEJXZ
+  00705d00 RELOCATION_MATCH CTCCarryable::?GetCarrySlotPassive@CTCCarryable@@QBEJXZ
