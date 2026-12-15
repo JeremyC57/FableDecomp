@@ -4071,8 +4071,8 @@ address	symbol	status	leaf_given
 004fcc40	?IsPosPassable@CWorldMap@@QBE_NABVC3DVector@@@Z	RELOCATION_MATCH	IsPosPassable
 004fcce0	?IsPosCameraPassable@CWorldMap@@QBE_NABVC2DCoordI@@@Z	RELOCATION_MATCH	IsPosCameraPassable
 004fcd60	?IsPosCameraPassable@CWorldMap@@QBE_NABVC3DVector@@@Z	RELOCATION_MATCH	IsPosCameraPassable
-004fcfe0	?SetMapAsChanged@CEditWorldMap_Methods@@QAEXHD@Z	MATCH	SetMapAsChanged
-004fd000	?IsMapLoadedOnPlayerProximity@S@@QAEDH@Z	MATCH	IsMapLoadedOnPlayerProximity
+004fcfe0	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z	MATCH	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z
+004fd000	?IsMapLoading@CWorldMap@@QBE_NJ@Z	MATCH	?IsMapLoading@CWorldMap@@QBE_NJ@Z
 004fd020	?PostLoadInitialise@CWorldMap@@QAEXJ@Z	RELOCATION_MATCH	?PostLoadInitialise@CWorldMap@@QAEXJ@Z
 004fdab0	?SetAsUsingWAD@CWorldMap@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	SetAsUsingWAD
 004fdbc0	?LoadLoadableGlobalThings@CWorldMap@@IAEXXZ	RELOCATION_MATCH	LoadLoadableGlobalThings

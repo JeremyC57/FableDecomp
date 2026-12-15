@@ -1816,7 +1816,6 @@ _JR_Helper@8	00687d50	006a40b0
 ??0CTCBase@@QAE@AAVCThing@@@Z	00686800	006bf8a0
 ??_7CTCBuyableHouse@@6B@	0125d6a4	006bf8a0
 ?GetValueOfTrophies@CTCBuyableHouse@@QBEJXZ	006bffd0	006c0270
-?SetMapAsChanged@CEditWorldMap@@QAEXJ_N@Z	004fcfe0	006c20b0
 ??0CLevelLoaderBase_00a44740@@QAE@JJM@Z	00a44740	006c26b0
 ??_7CLevelLoader@@6B@	0125d9b0	006c26b0
 ?Destroy_006c3a70@@YIXPAX@Z	006c3a70	006c3ac0
@@ -2656,7 +2655,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 @CGuiVarTransferBool_Setter@12	0088d130	0088d1b0
 ?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	0063a420	0088df60
 ?LockAllDoors@CThingBuilding@@QAEX_N0@Z	0082db00	0088dfd0
-?IsMapLoadedOnPlayerProximity@CWorldMap_Retail@@QAE_NJ@Z	004fd000	0088e2a0
 ?g_movieSeqCameraFixed@@3EA	01380c30	0088e500
 ?EndFadeScreen@CGameScriptInterface@@IAEXXZ	006e7270	0088e520
 ?Rest@CGameScriptInterface@@IBEXM@Z	006e71f0	0088e520
@@ -46058,3 +46056,4 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_7CModeSummonerDie@NCreatureMode@@6B@	012682ec	00741660
 ??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	00741660	00742c80
 ??_7CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@6B@	01277874	0087cb10
+?IsMapLoading@CWorldMap@@QBE_NJ@Z	004fd000	004fd000

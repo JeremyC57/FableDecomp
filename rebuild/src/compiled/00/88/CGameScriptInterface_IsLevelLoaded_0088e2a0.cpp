@@ -1,7 +1,8 @@
+// Leaf: ?IsLevelLoaded@CGameScriptInterface@@UBE_NABVCCharString@@@Z
 // CGameScriptInterface::IsLevelLoaded(const CCharString& name) const -- the map number of the named level (world map through CWorld slot 13, 0x004FB880); false when there is none, else true when the map is loaded (world map virtual slot 10) but not merely by player proximity (0x004FD000)
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0088E2A0, length 96 bytes.
-// Callees: CWorld virtual slot 13 (+0x34) three times, CWorldMap::GetMapNumberFromScriptName @ 0x004FB880, the world map's virtual slot 10 (+0x28), CWorldMap::IsMapLoadedOnPlayerProximity @ 0x004FD000. Shape: the map number kept in edi, the first exit `xor al,al`, the others `mov eax,1` / `xor eax,eax` (a full-register bool expression), `ret 4`.
+// Callees: CWorld virtual slot 13 (+0x34) three times, CWorldMap::GetMapNumberFromScriptName @ 0x004FB880, the world map's virtual slot 10 (+0x28), CWorldMap::IsMapLoading @ 0x004FD000 (N1_IDC: FableWin's IsLevelLoaded calls ?IsMapLoading@CWorldMap@@QBE_NJ@Z; was the stand-in IsMapLoadedOnPlayerProximity binding). Shape: the map number kept in edi, the first exit `xor al,al`, the others `mov eax,1` / `xor eax,eax` (a full-register bool expression), `ret 4`.
 struct CDisplayEngine_Retail;
 struct CPlayerManager_Retail;
 class CWorld;
@@ -78,7 +79,6 @@ struct CWorldMap_Retail {
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
     virtual void v008(); virtual void v009();
     virtual bool IsMapLoaded(long map);            // slot 10 (+0x28)
-    bool IsMapLoadedOnPlayerProximity(long map);   // 0x004FD000
     long GetCurrentRegionNumber();                 // 0x004FB150 (the label "CWorld::DrawGetEnvironment" is propagated)
     CRegion_Retail* GetRegion(long region);        // 0x004FC180
     void SetRegionsAsConnectedInGraph(long a, long b, long c);   // 0x004FC970
@@ -123,11 +123,12 @@ class CWorld { public:
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x004FB880 ?GetMapNumberFromScriptName@CWorldMap@@QBEJABVCCharString@@@Z (was ?GetMapNumberFromScriptName@CWorldMap_Retail@@QAEJABVCCharString@@@Z)
-class CWorldMap { public: long GetMapNumberFromScriptName(CCharString const&) const; };
+//   0x004FD000 ?IsMapLoading@CWorldMap@@QBE_NJ@Z (N1_IDC, was ?IsMapLoadedOnPlayerProximity@CWorldMap_Retail@@QAE_NJ@Z)
+class CWorldMap { public: long GetMapNumberFromScriptName(CCharString const&) const; bool IsMapLoading(long map) const; };
 bool CGameScriptInterface::IsLevelLoaded(const CCharString& levelName) const
 {
     long map = reinterpret_cast<const CWorldMap*>(World->GetWorldMap())->GetMapNumberFromScriptName(levelName);
     if (!map)
         return false;
-    return World->GetWorldMap()->IsMapLoaded(map) && !World->GetWorldMap()->IsMapLoadedOnPlayerProximity(map);
+    return World->GetWorldMap()->IsMapLoaded(map) && !reinterpret_cast<const CWorldMap*>(World->GetWorldMap())->IsMapLoading(map);
 }

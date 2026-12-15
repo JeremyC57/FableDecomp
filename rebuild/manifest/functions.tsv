@@ -8289,8 +8289,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004fce00	GetMapUID	CWorldMap	__thiscall	CEditMap *	2	CEditWorldMap *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CEditWorldMap_GetEditMap_004fce00.cpp
 004fce20	AllocateMapUID	CWorldMap	__thiscall	ulong	2	CWorldMap *,long	1	yes	accepted									
 004fcfc0	GetLevelScriptName	CWorldMap	__thiscall	CCharString *	2	CWorldMap *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CWorldMap_GetLevelScriptName_004fcfc0.cpp
-004fcfe0	SetMapAsChanged	CEditWorldMap	__thiscall	void	3	CEditWorldMap *,long,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CEditWorldMap_SetMapAsChanged_004fcfe0.cpp
-004fd000	IsMapLoadedOnPlayerProximity	CWorldMap	__thiscall	bool	2	CWorldMap *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CWorldMap_IsMapLoadedOnPlayerProximity_004fd000.cpp
+004fcfe0	SetMapAsLoading	CWorldMap	__thiscall	void	3	CEditWorldMap *,long,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CEditWorldMap_SetMapAsChanged_004fcfe0.cpp
+004fd000	IsMapLoading	CWorldMap	__thiscall	bool	2	CWorldMap *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CWorldMap_IsMapLoadedOnPlayerProximity_004fd000.cpp
 004fd020	PostLoadInitialise	CWorldMap	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004fd020.cpp
 004fd040	SaveRegionsToString	CWorldMap	__thiscall	void	2	CWorldMap *,CCharString *	1	yes	accepted									
 004fda60	SaveToFile	CWorldMap	__thiscall	void	2	CWorldMap *,CAFile &	1	yes	accepted									

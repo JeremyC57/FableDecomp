@@ -36,7 +36,7 @@ static long g_map = 7; static bool g_loaded = true; static bool g_prox = false; 
 struct CRegion_Retail { unsigned char _pad[0x18]; unsigned char m_name[4]; };
 struct CThingManager_Retail { CThing_Retail* GetThingWithUID(long long uid) { std::strcat(g_seq, "U"); g_arg[0] = (long)uid; return uid == 77 ? &g_thing : 0; } void OnThingKill(CThing_Retail* t) { std::strcat(g_seq, "K"); g_arg[0] = (long)(t == &g_thing); } };
 struct CWorldMap_Retail { virtual bool IsMapLoaded(long m) { std::strcat(g_seq, "l"); g_arg[1] = m; return g_loaded; }
-    long GetMapNumberFromScriptName(const CCharString& n) { std::strcat(g_seq, "n"); g_arg[0] = (long)(n.m_p[0]); return g_map; } bool IsMapLoadedOnPlayerProximity(long m) { std::strcat(g_seq, "p"); g_arg[2] = m; return g_prox; }
+    long GetMapNumberFromScriptName(const CCharString& n) { std::strcat(g_seq, "n"); g_arg[0] = (long)(n.m_p[0]); return g_map; } bool IsMapLoading(long m) { std::strcat(g_seq, "p"); g_arg[2] = m; return g_prox; }
     long GetCurrentRegionNumber() { std::strcat(g_seq, "c"); return g_current; } CRegion_Retail* GetRegion(long r) { std::strcat(g_seq, "R"); g_arg[0] = r; static CRegion_Retail reg; std::memcpy(reg.m_name, g_regName, 4); return &reg; }
     void SetRegionsAsConnectedInGraph(long a, long b, long c) { std::strcat(g_seq, "S"); g_arg[0] = a; g_arg[1] = b; g_arg[2] = c; } long GetRegionNumberFromName(const CCharString&) { std::strcat(g_seq, "N"); return g_region; }
     void ApplyScriptBrush(const CCharString& n, long f) { std::strcat(g_seq, "b"); g_arg[0] = (long)(n.m_p[0]); g_arg[1] = f; } };
@@ -50,7 +50,7 @@ class CWorld { public: virtual CThingManager_Retail* GetThingManager() { std::st
 static CWorld g_world;
 struct CDisplayEngine_Retail; struct CPlayerManager_Retail;
 class CGameScriptInterface { public: virtual void v000() { } CWorld* World; long Component; CDisplayEngine_Retail* DisplayEngine; long DefinitionManager; CPlayerManager_Retail* PlayerManager; unsigned char _pad18[0x15]; bool AllowScreenFadingIfAlreadyFaded;
-    bool IsLevelLoaded(const CCharString& levelName) const {long map = World->GetWorldMap()->GetMapNumberFromScriptName(levelName); if (!map) return false; return World->GetWorldMap()->IsMapLoaded(map) && !World->GetWorldMap()->IsMapLoadedOnPlayerProximity(map);}
+    bool IsLevelLoaded(const CCharString& levelName) const {long map = World->GetWorldMap()->GetMapNumberFromScriptName(levelName); if (!map) return false; return World->GetWorldMap()->IsMapLoaded(map) && !World->GetWorldMap()->IsMapLoading(map);}
 };
 
 int main() {

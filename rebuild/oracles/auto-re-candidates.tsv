@@ -5011,7 +5011,7 @@ address	name	length	bytes
 004aabf0	CScriptThing::MsgExpressionPerformedTo	17	8b490485c9750532c0c204008b01ff6074
 004fce00	CWorldMap::GetMapUID	17	8b4424048b49208d04c08b44c120c20400
 004fcfc0	CWorldMap::GetLevelScriptName	17	8b4424048b49208d04c08d44c11cc20400
-004fd000	CWorldMap::IsMapLoadedOnPlayerProximity	17	8b4424048b49208d04c08a44c127c20400
+004fd000	CWorldMap::IsMapLoading	17	8b4424048b49208d04c08a44c127c20400
 0054c250	NUISystem::CListArrow::Initialise	17	568bf1e878e6ecffc6868c010000005ec3
 00578df1	_global::RbTreeIterator_PreIncrement_00578df1	17	568bf1ff36e8c504ebff8906598bc65ec3
 005925ca	_global::RbTreeIterator_PreIncrement_005925ca	17	568bf1ff36e8ec6ce9ff8906598bc65ec3
@@ -5788,7 +5788,7 @@ address	name	length	bytes
 0049d8f0	CWorld::SetAsPaused	21	8a4424043a81a400000074068881a4000000c20400
 004baa30	std::set<CCharString, std::less<CCharString>, std::allocator<CCharString>>::find	21	8b44240850e836e9ffff8b4c240489018bc1c20800
 004c7e30	CThing::IsLocal	21	0fb641108b0d1c8a3b018b51048d04808a448209c3
-004fcfe0	CEditWorldMap::SetMapAsChanged	21	8b4424048b49208a5424088d04c08854c127c20800
+004fcfe0	CWorldMap::SetMapAsLoading	21	8b4424048b49208a5424088d04c08854c127c20800
 00515700	std::map<CCharString, long>::find	21	8b44240850e85d5df1ff8b4c240489018bc1c20800
 0059d9ad	CTCInventoryTrade::ResetInventoryTradeItems	21	566a0c8bf1e892f5ffff6a0b8bcee889f5ffff5ec3
 005c05c0	IS_THING_ALIVE<CThingCreatureBase*>	21	8b0185c0740cf68091000000017503b001c332c0c3

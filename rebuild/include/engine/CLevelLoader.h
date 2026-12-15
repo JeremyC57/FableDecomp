@@ -39,6 +39,11 @@ public:
         ~CObject();
 #endif
         void SetAsLoading(const std::vector<CLevelFiles>& levelFiles, const std::set<CCharString>& loadableSections, long regionIndex);   // 0x006C27A0
+#ifdef FABLE_RETAIL_CLEVELLOADER_OBJECT_ONADD
+        // Nested opt-in (N1_IDC, row 0x006C20B0): Ego_r.pdb / FableWin.pdb ?OnAdd@CObject@CLevelLoader@@QAEXABV2@@Z (public).
+        // Declaration only: no layout change.
+        void OnAdd(const CLevelLoader& loader);                          // 0x006C20B0
+#endif
     private:
 #ifdef FABLE_RETAIL_LEVEL_LOADER_OBJECT_LOAD_PASS29
         void Load(CASuspendableProcess& suspendable_process);
