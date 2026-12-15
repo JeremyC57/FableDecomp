@@ -1,0 +1,6 @@
+case	VC71_3077_test	link_warnings
+kit00a7a0a0	3456 region graph, sentinel and packed-index cases; 7 connection-list copy/clear cases and 49 constructor cases 00a7a0a0_TEST PASS	LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+kit005b9641	005b9641_TEST PASS 16384 clothing previews	LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+kit0070e2a0	8192 native cache, transition, current/delayed combination, LOD, ownership and morph cases 0070e2a0_TEST PASS	LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+final00cb2590	00cb2590_TEST PASS	LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+final00cb48a0	00cb48a0_TEST PASS	LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)

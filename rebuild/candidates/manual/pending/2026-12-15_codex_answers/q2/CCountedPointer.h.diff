@@ -1,0 +1,28 @@
+--- a/rebuild/include/engine/CCountedPointer.h
++++ b/rebuild/include/engine/CCountedPointer.h
+@@ -908,7 +908,12 @@
+ #ifdef _MSC_VER
+ #pragma optimize("s",on)
+ #endif
++// Inline-budget: the two 44-byte release paths are expanded in the skeletal destructors.
++#ifdef FABLE_RETAIL_SKELETAL_INLINE_RELEASE_Q2
++template<> FABLE_FORCEINLINE void CCountedPointer<C3DSkeletalMorph>::ReleaseData()
++#else
+ template<> inline void CCountedPointer<C3DSkeletalMorph>::ReleaseData()
++#endif
+ {
+     if (Info) {
+         --Info->RefCount;
+@@ -932,7 +937,12 @@
+ #ifdef _MSC_VER
+ #pragma optimize("s",on)
+ #endif
++// Inline-budget: the two 44-byte release paths are expanded in the skeletal destructors.
++#ifdef FABLE_RETAIL_SKELETAL_INLINE_RELEASE_Q2
++template<> FABLE_FORCEINLINE void CCountedPointer<const C3DSkeletalMorph>::ReleaseData()
++#else
+ template<> inline void CCountedPointer<const C3DSkeletalMorph>::ReleaseData()
++#endif
+ {
+     if (Info) {
+         --Info->RefCount;

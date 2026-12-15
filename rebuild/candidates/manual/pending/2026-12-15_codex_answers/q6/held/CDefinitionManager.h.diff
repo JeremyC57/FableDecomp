@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CDefinitionManager.h
++++ b/rebuild/include/engine/CDefinitionManager.h
+@@ -169,6 +169,9 @@
+     public:
+         CCharString Name;                                                // +0x00
+         CDefClassInit::TAllocFunc AllocFunc;                             // +0x04 (__fastcall: FableWin ??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z)
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CLASS_REGISTRATION
++        CDefClassInfo(const CDefClassInit& init) { AllocFunc = init.AllocFunc; Name = init.Name; }
++#endif
+         CArray<unsigned long> GlobalIndices;                             // +0x08
+     };
+     class CInstantiatedDefInfo {

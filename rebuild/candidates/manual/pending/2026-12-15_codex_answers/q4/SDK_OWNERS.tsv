@@ -1,0 +1,17 @@
+address	symbol	archive	member	member_sha256	section	selection
+00c64420	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	CODAApi.lib	Release/EAX4Translation.obj	34008558ff6e0853d30258a9c8bfaebbde90c72229e1a538c7ec2475289aec9a	88	1
+00c645d0	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	CODAApi.lib	Release/EAX4Translation.obj	34008558ff6e0853d30258a9c8bfaebbde90c72229e1a538c7ec2475289aec9a	90	1
+00c64630	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	CODAApi.lib	Release/EAX4Translation.obj	34008558ff6e0853d30258a9c8bfaebbde90c72229e1a538c7ec2475289aec9a	94	1
+00c646e0	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	CODAApi.lib	Release/EAX4Translation.obj	34008558ff6e0853d30258a9c8bfaebbde90c72229e1a538c7ec2475289aec9a	96	1
+00c67ae0	?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z	CODAApi.lib	Release/EAX4Translation.obj	34008558ff6e0853d30258a9c8bfaebbde90c72229e1a538c7ec2475289aec9a	173	1
+00c683c0	?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z	CODAApi.lib	Release/EAX4Translation.obj	34008558ff6e0853d30258a9c8bfaebbde90c72229e1a538c7ec2475289aec9a	179	1
+00c67f60	?CommitEAX3@CEAXListener@@AAEHXZ	CODAApi.lib	Release/EAX4Translation.obj	34008558ff6e0853d30258a9c8bfaebbde90c72229e1a538c7ec2475289aec9a	177	1
+00c60410	?DeleteChangesList@CEAXListener@@QAEXXZ	CODAApi.lib	Release/EAXListener.obj	73716e16168bf2adb048948236498b31fe0e284edaca35f936b526812d1f0caa	15	1
+00c64420	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	CODAApiDbg.lib	Debug/EAX4Translation.obj	d01b1930dba8832422fb7085e2d03d5bcda52f2dcdd8cdf9465f5ed769ad9e8d	3	0
+00c645d0	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	CODAApiDbg.lib	Debug/EAX4Translation.obj	d01b1930dba8832422fb7085e2d03d5bcda52f2dcdd8cdf9465f5ed769ad9e8d	3	0
+00c64630	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	CODAApiDbg.lib	Debug/EAX4Translation.obj	d01b1930dba8832422fb7085e2d03d5bcda52f2dcdd8cdf9465f5ed769ad9e8d	3	0
+00c646e0	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	CODAApiDbg.lib	Debug/EAX4Translation.obj	d01b1930dba8832422fb7085e2d03d5bcda52f2dcdd8cdf9465f5ed769ad9e8d	3	0
+00c67ae0	?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z	CODAApiDbg.lib	Debug/EAX4Translation.obj	d01b1930dba8832422fb7085e2d03d5bcda52f2dcdd8cdf9465f5ed769ad9e8d	3	0
+00c683c0	?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z	CODAApiDbg.lib	Debug/EAX4Translation.obj	d01b1930dba8832422fb7085e2d03d5bcda52f2dcdd8cdf9465f5ed769ad9e8d	3	0
+00c67f60	?CommitEAX3@CEAXListener@@AAEHXZ	CODAApiDbg.lib	Debug/EAX4Translation.obj	d01b1930dba8832422fb7085e2d03d5bcda52f2dcdd8cdf9465f5ed769ad9e8d	3	0
+00c60410	?DeleteChangesList@CEAXListener@@QAEXXZ	CODAApiDbg.lib	Debug/EAXListener.obj	a4ec6fd3b733edeabbff5bb673ef1381c3f556d9782ed65bd7cee32f2489f7d7	3	0
