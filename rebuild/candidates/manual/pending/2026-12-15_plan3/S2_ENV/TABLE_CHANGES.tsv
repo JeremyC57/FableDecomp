@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Interpolate@CScreenFilterParams@@QBE?AU1@ABU1@M@Z	00882fe0	008859f0	PLAN3 S2_ENV: a row-local spelling of CEnvironmentSpellEffectInterface::CScreenFilterParams::LerpTo (the landed self of 0x00882FE0, already bound there, witness 0x008818A0); both of its binders, 0x008859F0 and 0x00880E00, take the PDB name in this kit

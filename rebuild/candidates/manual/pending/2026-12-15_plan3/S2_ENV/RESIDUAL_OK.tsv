@@ -1,0 +1,3 @@
+symbol	reason
+?Interpolate@CScreenFilterParams@@QBE?AU1@ABU1@M@Z	the only text hit is the 0x008859F0 test, a self-contained fixture (its own model and stub, not linked against a row object); no census binder and no table line remain
+?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QBE?AUCScreenFilterParams@@M@Z	the text hits are comments (0x0075CCB0 / 0x0075CCF0 line 8, 0x0089E190 line 24) and the 0x008859F0 test fixture; no census binder of the old self and no table line remain (its caller 0x006B42F0 already binds the PDB name)

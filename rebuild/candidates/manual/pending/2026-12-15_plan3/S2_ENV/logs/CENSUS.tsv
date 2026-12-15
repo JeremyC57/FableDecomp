@@ -1,0 +1,4 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Interpolate@CScreenFilterParams@@QBE?AU1@ABU1@M@Z	00882fe0	0	rebuild/tests/00/88/CEnvironmentSpellEffectInterface_GetRenderFrameInterpolatedScreenFilterParameters_008859f0_test.cpp	ok
+?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QBE?AUCScreenFilterParams@@M@Z	008859f0	0	rebuild/src/compiled/00/75/CTCCameraPointScripted_GetLookDirection_0075ccb0.cpp;rebuild/src/compiled/00/75/CTCCameraPointScripted_GetLookDirectionEnd_0075ccf0.cpp;rebuild/src/compiled/00/89/CGameScriptInterface_CameraUseCameraPoint_0089e190.cpp;rebuild/tests/00/88/CEnvironmentSpellEffectInterface_GetRenderFrameInterpolatedScreenFilterParameters_008859f0_test.cpp	ok
+# residual binders: 0

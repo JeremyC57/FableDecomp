@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+008859f0	?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QBE?AUCScreenFilterParams@@M@Z	?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentScreenFilterParameters@@M@Z	?Interpolate@CScreenFilterParams@@QBE?AU1@ABU1@M@Z	?LerpTo@CScreenFilterParams@CEnvironmentSpellEffectInterface@@QAE?AU12@ABU12@M@Z
+00880e00	?Process@CScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEXMPBUCStackEntry@23@@Z	?Process@CScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEXMPBUCStackEntry@23@@Z	?Interpolate@CScreenFilterParams@@QBE?AU1@ABU1@M@Z	?LerpTo@CScreenFilterParams@CEnvironmentSpellEffectInterface@@QAE?AU12@ABU12@M@Z

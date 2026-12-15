@@ -1,0 +1,4 @@
+address	family	route	owner	result	note
+008859f0	CEnvironmentSpellEffectInterface nested params (S2_04 lines 008859f0, 00882fe0)	port onto engine/CEnvironmentSpellEffectInterface.h, existing opt-ins	008859f0	PASS	LEAFEQ 119 bytes: self QBE ..CScreenFilterParams -> QAE ..CIDrawEnvironmentScreenFilterParameters, callee Interpolate -> LerpTo
+00880e00	same (S2_04 line 00882fe0)	the filter record from the shared header; stack model unchanged	00880e00	PASS	LEAFEQ 65 bytes; callee Interpolate -> LerpTo
+008853a0 008857e0	same (S2_04 lines 00885070, 008854a0, 00885680)	-	-	LEFT	needs add-only header opt-ins: the radial-blur params and draw struct carry PDB constructors (non-POD returns), S2_ENV-3
