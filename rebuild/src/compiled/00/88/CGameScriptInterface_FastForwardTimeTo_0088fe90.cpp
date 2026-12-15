@@ -1,3 +1,8 @@
+// CGameScriptInterface::FastForwardTimeTo(float timeOfDay, float speed) const -- wrap the time of day below 24 hours and fast-forward the game time manager to that fraction of a day
+// Leaf: ?FastForwardTimeTo@CGameScriptInterface@@UBEXMM@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088FE90.
+// Identity: Ego_r / FableWin ?FastForwardTimeTo@CGameScriptInterface@@UBEXMM@Z, a virtual of the class (RTTI slot; plan 3 kit S2_04: was
+//   declared non-virtual, the same code).
 class CGameTimeManager
 {
 public:
@@ -7,7 +12,7 @@ public:
 class CGameScriptInterface
 {
 public:
-    void FastForwardTimeTo(float timeOfDay, float speed) const;
+    virtual void FastForwardTimeTo(float timeOfDay, float speed) const;   // virtual (RTTI slot; plan 3 kit S2_04)
 };
 
 struct SelfOverlay

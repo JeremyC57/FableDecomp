@@ -1,6 +1,8 @@
-// NScreenEffect::CScreenEffectPriorityStack::DeleteRadialBlurEntry(CRadialBlurEntry* entry, float fadeTime) -- erases the entry from RadialBlurKeys and, if it was there, starts its fade-out over fadeTime seconds
+// NScreenEffect::CScreenEffectPriorityStack::DeleteRadialBlurEntry(void* key, float fadeTime) -- erases the entry from RadialBlurKeys and, if it was there, starts its fade-out over fadeTime seconds
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00881820, length 59 bytes.
-// Leaf: ?DeleteRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect
+// Leaf: ?DeleteRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z
+// Name: Ego_r / FableWin ?DeleteRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z: the entry arrives as the void* handle
+//   InsertRadialBlurEntry handed out; the key is cast back as the landed DeleteScreenFilterEntry 0x008818A0 does (plan 3 kit S2_04).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -103,12 +105,14 @@ class CScreenEffectPriorityStack { public:
     void SetBlurCenter(CRadialBlurEntry* entry, const C3DVector& center);
     void SetAreaTrackPos(CRadialBlurEntry* entry, ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION track);
     void SetBlurTrackPos(CRadialBlurEntry* entry, ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION track);
-    void DeleteRadialBlurEntry(CRadialBlurEntry* entry, float fadeTime);
+    void DeleteRadialBlurEntry(void* key, float fadeTime);
     void DeleteDisplacementEntry(CDisplacementMonochromeEffectColourEntry* entry, float fadeTime);
 };
 
-void CScreenEffectPriorityStack::DeleteRadialBlurEntry(CRadialBlurEntry* entry, float fadeTime)
+void CScreenEffectPriorityStack::DeleteRadialBlurEntry(void* key, float fadeTime)
 {
+    CStackEntry* e = static_cast<CStackEntry*>(key);
+    CRadialBlurEntry* entry = static_cast<CRadialBlurEntry*>(e);   // GFDebugPDynamicCast in retail's release build
     if (RadialBlurKeys.erase(entry) > 0) {
         entry->fadingout = true;
         entry->curdurationcount = 0;

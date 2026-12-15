@@ -4,7 +4,7 @@ row of C (catalog flags) and look for a COMDAT defining ??_G<C>@@UAEPAXI@Z or ??
 (rebuild/oracles/auto-re-candidates.tsv), relocation fields masked, and list the relocation symbols. Run from the worktree root."""
 import os, re, subprocess, sys
 CO = 'tools/decomp_pipeline/linux_lane/lane_tools/coordinator'; NB = 'tools/decomp_pipeline/linux_lane/lane_tools/naming_batch'
-sys.path.insert(0, CO); sys.path.insert(0, NB); sys.path.insert(0, '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/names3/tools02/new/' + NB)
+sys.path.insert(0, CO); sys.path.insert(0, NB); sys.path.insert(0, os.environ['S'] + '/names3/tools02/new/' + NB)
 from objeq_rename import coff
 import census_pairs as CP
 ent = CP.catalog('.'); code = CP.retail_bytes('.')

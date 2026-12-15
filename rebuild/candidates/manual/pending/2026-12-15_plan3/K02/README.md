@@ -60,22 +60,7 @@ names lose a stray underscore (`scalar_deleting_destructor` -> `scalar deleting 
 - **36 others of the 59 K02 candidates.** 20 have an emitting unit whose copy differs in length (30 v 31, or larger: the units are /O2 or /Os where retail's
   copy came from the other mode), 16 have no emitting unit. They are K02b's (subclass in a shared header) or need the unit's port first.
 
-## Gates (`land_check.sh`: a byte copy of tools02's shared kit gate, since tools02 is not applied yet; last line `KIT_K02_All on origin/FullDecomp 81f3f9a4fa (tools02 applied at 6908de24e9; first passed at 818dea7b18), `logs/land_check.log`:
-- header policy: 42 staged sources / tests, 0 gained warnings (the old rows' local models go; the thin rows define no class);
-- catalog / oracle / manifest edits applied; table 21 adds, misses 0, multi-target 45 -> 45; residual-binder census 0 (RESIDUAL_OK: the four
-  old base spellings remain the selves of other generated copies at their own addresses; the census shows no binder at these 21);
-- **regrade 21 / 21 MATCH or RELOCATION_MATCH with PASS** (strict headers + strict leaf, catalog flags);
-- pk_all: 0 gained NEQ. 22 copies the thin rows show are their parent units' own NEQ pick-any copies (the thin row *is* that unit), each
-  `comdat_cmp` object-identical to the landed parent's copy (`PK_DEBT.tsv`, `logs/PK_DEBT_used.txt`) and booked as T3 debt (`T3_ADD.tsv`,
-  8 lines: `_M_insert_overflow` of the AnimComponent vector, `~CEngineInternalPrimitiveParticleGroup` and its `??_G`, `HasTC`, `LowerBound`,
-  `~CCountedPointer<CMeshDataBank>`, a `_Rb_tree::_M_erase`, and `??_GCAnimFilterBase` compared at 0x00834CD0);
-- vtgate2: 16 objects read their parent unit's own verdict line for line (`VT_ACCEPT.tsv`, `logs/vt_<addr>.expected`, from the current
-  vtgate2 on the parent's HEAD object); in every one the thin row's own slot reads OK, bytes EQ. 5 read GATE2 OK;
-- 6b strong-definition pre-check: 0 clashes;
-- 7d LEAFEQ 21 / 21: each parent's `??_G<Class>` equals the old row's `??_G<Base>` (size, bytes, relocations; map = the leaf pair);
-- owner link (7b): 0 LNK2005 gained. The HEAD rows' objects showed 20 LNK2005 lines among themselves (the generated copies defined one
-  base name strongly); the thin rows show none;
-- tracker: moves 21 = EXPECTED_MOVES 21, no address gains a spelling; booking._PASS`)
+## Gates (`land_check.sh`: the two-line stub of the shared kit gate, tools02 being applied at 6908de24e9; last line `KIT_K02_GATES_PASS`)
 All on origin/FullDecomp 81f3f9a4fa (tools02 applied at 6908de24e9; first passed at 818dea7b18), `logs/land_check.log`:
 - header policy: 42 staged sources / tests, 0 gained warnings (the old rows' local models go; the thin rows define no class);
 - catalog / oracle / manifest edits applied; table 21 adds, misses 0, multi-target 45 -> 45; residual-binder census 0 (RESIDUAL_OK: the four
@@ -92,7 +77,6 @@ All on origin/FullDecomp 81f3f9a4fa (tools02 applied at 6908de24e9; first passed
 - owner link (7b): 0 LNK2005 gained. The HEAD rows' objects showed 20 LNK2005 lines among themselves (the generated copies defined one
   base name strongly); the thin rows show none;
 - tracker: moves 21 = EXPECTED_MOVES 21, no address gains a spelling; booking.
-
 ## Moves, tables, order
 - `EXPECTED_MOVES.tsv`: the 21 addresses rtti_conflict -> agree_pdb (measured at 818dea7b18, after tools02's ??_7 change).
 - `reloc_bindings.tsv`: 21 adds (`??_G<Class>` at each address, witness the parent unit, whose vftable binds it); no delete (no old self had a

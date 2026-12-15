@@ -1,0 +1,57 @@
+[step 0] 12:51:56 +0s
+[step 0b] 12:52:06 +10s
+[step 0e] 12:52:08 +12s
+header snapshot: 5 staged sources / tests (0 new); HDR_AS_HEAD 5 rows
+[step 1] 12:52:09 +13s
+[step 1e] 12:52:09 +13s
+header policy: 5 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 12:52:10 +14s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 5
+[step 2] 12:52:10 +14s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 12:52:12 +16s
+table lines 6 to apply; 0 adds already in the table
+{'delete': 1, 'add': 5} misses 0
+multi-target before 45 after 45 new []
+self_symbols lines added 0 replaced (in-place rows) 5
+descriptive lines added/replaced 0 (already present 0 )
+[step 3b] 12:52:13 +17s
+# residual binders: 0
+[step 4] 12:52:17 +21s
+regrade 5 / 5 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 12:52:26 +30s
+[step 5] 12:52:26 +30s
+pk_all EQ 0 NOADDR 2 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 12:52:40 +44s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 12:52:40 +44s
+strong-definition pre-check: 5 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
+[step 7] 12:52:41 +45s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 12:52:41 +45s
+rename equality 00881820: OBJEQ_RENAME PASS (1 map lines, 3 sections, 6 symbols)
+rename equality 008853a0: OBJEQ_RENAME PASS (3 map lines, 3 sections, 4 symbols)
+rename equality 0088b7a0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 0088fc60: OBJEQ_RENAME PASS (1 map lines, 2 sections, 4 symbols)
+rename equality 0088fe90: OBJEQ_RENAME PASS (1 map lines, 4 sections, 5 symbols)
+[step 7d] 12:52:43 +47s
+[step 7b] 12:52:44 +48s
+owner link: 5 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols gained 0
+[step 8] 12:52:45 +49s
+moves 6 expected 6
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 2
+[step 9] 12:52:57 +61s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 12:52:57 +61s
+[step end] 12:52:57 +61s
+steps (s): 0=10 0b=2 0e=1 1=0 1e=1 1b=0 2=2 3=1 3b=4 4=9 4b=0 5=14 6=0 6b=1 7=0 7c=2 7d=1 7b=1 8=12 9=0 10=0 total=61
+KIT_S2_04_GATES_PASS

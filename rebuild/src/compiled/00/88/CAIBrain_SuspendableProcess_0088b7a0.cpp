@@ -1,3 +1,4 @@
+// Leaf: ?SuspendableProcess@CAIBrain@@EAEXXZ
 // CAIBrain::SuspendableProcess() -- runs the active state group's Process() unless it has terminated, flagging UpdatingStateGroup around the call
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0088B7A0, length 34 bytes.
 // Callees: CAIStateGroupBase::Process @ 0x008FCF30 (a non-inlined forwarder to the state
@@ -10,9 +11,11 @@
 // so the call reuses the loaded register.
 // Layout (supersedes any local-model note above): engine/CAIBrain.h now has the retail STLport 4.6 offsets, so the data
 //   members come from the shared header; the class below keeps only the declarations this body needs.
-#define CAIBrain CAIBrainDonor
+// Plan 3 kit S2_04: the class is the shared engine/CAIBrain.h one (FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE: CSuspendableProcessMicrothread
+//   base, SuspendableProcess private virtual, Ego_r / FableWin ?SuspendableProcess@CAIBrain@@EAEXXZ); the row-local CAIBrain subclass of a
+//   renamed donor is gone.
+#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
 #include "engine/CAIBrain.h"
-#undef CAIBrain
 class CAIStateGroupBase { public:
     void*         __vftable;                // +0x00
     void*         PBrain;                   // +0x04
@@ -22,11 +25,6 @@ class CAIStateGroupBase { public:
     unsigned char Priority;                 // +0x11
     bool          Enabled;                  // +0x12
     void Process();                         // 0x008FCF30 (forwards to slot 12)
-};
-
-class CAIBrain : public CAIBrainDonor {
- public:
-    void SuspendableProcess();
 };
 
 void CAIBrain::SuspendableProcess()

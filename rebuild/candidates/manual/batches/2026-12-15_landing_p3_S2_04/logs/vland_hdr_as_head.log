@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00881820   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00881820   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00881820   RELOCATION_MATCH PASS   DeleteRadialBlurEntry
+008853a0   WARN SHARED_HEADER_AVAILABLE CEnvironmentSpellEffectInterface (engine/CEnvironmentSpellEffectInterface.h)
+008853a0   RELOCATION_MATCH PASS   SetRadialBlurParams
+0088b7a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0088b7a0   WARN RELOC_NAME: ?Process@CAIStateGroupBase@@QAEXXZ -> 008fcf30 labelled 'CThingFilter_IsValid::operator()'
+0088b7a0   RELOCATION_MATCH PASS   SuspendableProcess
+0088fc60   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0088fc60   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0088fc60   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+0088fc60   RELOCATION_MATCH PASS   GiveHeroExpression
+0088fe90   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+0088fe90   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+0088fe90   RELOCATION_MATCH PASS   FastForwardTimeTo
+
+WINS: 5
+  00881820 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::?DeleteRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z
+  008853a0 RELOCATION_MATCH CEnvironmentSpellEffectInterface::?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXMMMMMM_N@Z
+  0088b7a0 RELOCATION_MATCH CAIBrain::?SuspendableProcess@CAIBrain@@EAEXXZ
+  0088fc60 RELOCATION_MATCH CGameScriptInterface::?GiveHeroExpression@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z
+  0088fe90 RELOCATION_MATCH CGameScriptInterface::?FastForwardTimeTo@CGameScriptInterface@@UBEXMM@Z

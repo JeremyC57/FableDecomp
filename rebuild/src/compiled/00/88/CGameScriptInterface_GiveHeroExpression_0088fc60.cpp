@@ -1,3 +1,8 @@
+// CGameScriptInterface::GiveHeroExpression(const CCharString& expression, long value, bool immediate) const -- the main player's controlled creature, when alive, learns the expression
+// Leaf: ?GiveHeroExpression@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088FC60.
+// Identity: Ego_r / FableWin ?GiveHeroExpression@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z, a virtual of the class (RTTI slot; plan 3
+//   kit S2_04: was declared non-virtual, the same code).
 #include <stddef.h>
 
 typedef unsigned char uint8_t;
@@ -27,10 +32,10 @@ class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };
 class CGameScriptInterface
 {
 public:
-    void GiveHeroExpression(const CCharString& expression, long value, bool immediate) const;
+    virtual void GiveHeroExpression(const CCharString& expression, long value, bool immediate) const;   // virtual (RTTI slot; plan 3 kit S2_04)
 
 private:
-    unsigned char m_Pad00[0x14];
+    unsigned char m_Pad00[0x14 - 4];       // after the vptr
     void* m_Field14; // 0x14
 };
 
