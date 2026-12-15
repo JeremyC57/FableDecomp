@@ -1,0 +1,6 @@
+address	field	old	new
+00c16310	name	_global::Script_LoadOakValeRevisited	PKCCustomDrivers::Add16BitDriver
+00c164b0	name	_global::Character_HandleDeathEvent	PKCCustomDrivers::RemoveDriver
+00c16580	name	CVtable_012b2ab0::CVtable_012b2ab0	PKCCustomDrivers::~PKCCustomDrivers
+00c165a0	name	CVtable012b2ab0::CVtable012b2ab0	PKCCustomDrivers::PKCCustomDrivers
+00c097f0	name	_global::ScalarDeletingDtor_00c097f0	PKCCustomDrivers::`scalar deleting destructor'

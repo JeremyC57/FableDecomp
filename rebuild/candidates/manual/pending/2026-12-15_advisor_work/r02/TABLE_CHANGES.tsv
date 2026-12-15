@@ -1,0 +1,23 @@
+action	symbol	target	witness	note
+replace	??1CHelper_00c09380@@QAE@XZ -> ??1PKCCustomDrivers@@QAE@XZ	00c16580	00c09380	pass 34 r02 class rename: PKCCustomDrivers (best guess, descriptive_names.tsv), the libpk implementation of LHA::CCustomDrivers at vftable 0x012B2AB0
+replace	??_7CVtable012b2ab0@@6B@ -> ??_7PKCCustomDrivers@@6B@	012b2ab0	00c165a0	pass 34 r02 class rename: PKCCustomDrivers (best guess, descriptive_names.tsv), the libpk implementation of LHA::CCustomDrivers at vftable 0x012B2AB0
+replace	??0CSteeringHelper6C@@QAE@PAUCSoundSystem@@@Z -> ??0PKCCustomDrivers@@QAE@PAX@Z	00c165a0	00c094a0	pass 34 r02 class rename: PKCCustomDrivers (best guess, descriptive_names.tsv), the libpk implementation of LHA::CCustomDrivers at vftable 0x012B2AB0
+delete	?Convert@SRange_00c16310@@QAEKK@Z	00c2d820	00c16310	the respelt row 00c16310 now calls this address as ?SamplesToBytes@CAudioFormat@@QAEKK@Z (already bound here)
+replace	?Open@CEngine_00c16310@@QAEPAXPBUSRange_00c16310@@PAX1@Z -> ?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z	00c0e770	00c16310	the respelt row 00c16310 calls this address on the shared libpk headers (Codex pass 33 respell unit, read as data)
+delete	??0CRecordBuilder_00c16310@@QAE@XZ	00c1bd10	00c16310	the respelt row 00c16310 now calls this address as ??0CSoundPlayParameters@@QAE@XZ (already bound here)
+delete	?Set0@CRecordBuilder_00c16310@@QAEXJ@Z	00c1bb20	00c16310	the respelt row 00c16310 now calls this address as ?SetGain@CSoundPlayParameters@@QAEXM@Z (already bound here)
+delete	?Set4@CRecordBuilder_00c16310@@QAEXJ@Z	00c1bb40	00c16310	the respelt row 00c16310 now calls this address as ?SetPitch@CSoundPlayParameters@@QAEXM@Z (already bound here)
+delete	?Set8@CRecordBuilder_00c16310@@QAEXJ@Z	00c1bb60	00c16310	the respelt row 00c16310 now calls this address as ?SetPitchVar@CSoundPlayParameters@@QAEXM@Z (already bound here)
+delete	?SetC@CRecordBuilder_00c16310@@QAEXJ@Z	00c1bb80	00c16310	the respelt row 00c16310 now calls this address as ?SetMinDist@CSoundPlayParameters@@QAEXM@Z (already bound here)
+delete	?Set10@CRecordBuilder_00c16310@@QAEXJ@Z	00c1bba0	00c16310	the respelt row 00c16310 now calls this address as ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z (already bound here)
+delete	?Set14@CRecordBuilder_00c16310@@QAEXJ@Z	00c1bbc0	00c16310	the respelt row 00c16310 now calls this address as ?SetPriority@CSoundPlayParameters@@QAEXI@Z (already bound here)
+delete	?Set18@CRecordBuilder_00c16310@@QAEXJ@Z	00c1bbd0	00c16310	the respelt row 00c16310 now calls this address as ?SetLoopCount@CSoundPlayParameters@@QAEXH@Z (already bound here)
+delete	?Set1C@CRecordBuilder_00c16310@@QAEXG@Z	00c1bbe0	00c16310	the respelt row 00c16310 now calls this address as ?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z (already bound here)
+delete	?Set1E@CRecordBuilder_00c16310@@QAEXG@Z	00c1bbf0	00c16310	the respelt row 00c16310 now calls this address as ?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z (already bound here)
+delete	?Set20@CRecordBuilder_00c16310@@QAEXJ@Z	00c1bc00	00c16310	the respelt row 00c16310 now calls this address as ?SetGroup@CSoundPlayParameters@@QAEXI@Z (already bound here)
+delete	?Set24@CRecordBuilder_00c16310@@QAEXE@Z	00c1bc10	00c16310	the respelt row 00c16310 now calls this address as ?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z (already bound here)
+delete	?Set28@CRecordBuilder_00c16310@@QAEXJ@Z	00c1bc70	00c16310	the respelt row 00c16310 now calls this address as ?SetProbability@CSoundPlayParameters@@QAEXM@Z (already bound here)
+replace	?Apply@CEngine_00c16310@@QAEJPAXPBUCRecordBuilder_00c16310@@@Z -> ?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z	00c0e870	00c16310	the respelt row 00c16310 calls this address on the shared libpk headers (Codex pass 33 respell unit, read as data)
+delete	?OnDie@CTCMapwho_00c164b0@@QAEXPAUCDeathEvent_00c164b0@@@Z	00c0ead0	00c164b0	the respelt row 00c164b0 now calls this address as ?DeleteDriver@CScriptHost@@QAEXPAUCDriver@@@Z (already bound here)
+delete	?ClearEntry@CTCMapwho_00c164b0@@QAEXPAUCMapwhoEntry_00c164b0@@@Z	00c0ec10	00c164b0	the respelt row 00c164b0 now calls this address as ?DestroyOwner@CScriptHost@@QAEXPAUCSample@@@Z (already bound here)
+replace	??0CHelper_00c0edf0@@QAE@PAX@Z -> ??0CScriptHost@@QAE@PAX@Z	00c0edf0	00c165a0	the respelt row 00c165a0 calls this address on the shared libpk headers (Codex pass 33 respell unit, read as data)

@@ -1,0 +1,3 @@
+symbol	reason
+?ClearAllChildPrimitives@CEnginePrimitiveRenderer@@QAEXXZ	the hits are the real CEnginePrimitiveRenderer::ClearAllChildPrimitives (landed 0x00B31FC0, called by 0x00B23C70 and others): a different function; the label at 0x00C16580 was propagated from it (no table line at 0x00C16580 binds it)
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	a generic stand-in spelling that 8 unrelated deleting-destructor rows reuse, each for its own address (0x007CA500, 0x008413D0, 0x00AD79E0, 0x00C554C0, ...); no table line binds it at 0x00C097F0

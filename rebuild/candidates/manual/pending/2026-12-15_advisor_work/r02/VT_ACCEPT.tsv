@@ -1,0 +1,4 @@
+address	verdict
+00c16580	RTTI-less libpk vftable: vtgate2 cannot find the retail table (no .?AV); slots checked by hand, logs/VT_PROOF.txt
+00c165a0	RTTI-less libpk vftable: vtgate2 cannot find the retail table (no .?AV); slots checked by hand, logs/VT_PROOF.txt
+01211ce4	RTTI-less libpk vftable: vtgate2 cannot find the retail table (no .?AV); slots checked by hand, logs/VT_PROOF.txt

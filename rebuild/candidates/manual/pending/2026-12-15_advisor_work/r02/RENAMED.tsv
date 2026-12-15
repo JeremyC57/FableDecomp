@@ -1,0 +1,9 @@
+old_symbol	target
+?LoadScript@CScriptLoader_00c16310@@QAEJPAXPBUSParams_00c16310@@PBUSRecord_00c16310@@@Z	00c16310
+?HandleDeath@CTCMapwhoHost_00c164b0@@QAEJPAUCDeathEvent_00c164b0@@@Z	00c164b0
+?ClearAllChildPrimitives@CEnginePrimitiveRenderer@@QAEXXZ	00c16580
+??0CVtable012b2ab0@@QAE@PAX@Z	00c165a0
+?LoadScript@CScriptLoader_00c16310@@QAEJPAXPBUSParams_00c16310@@PBUSRecord_00c16310@@@Z	01211cc0
+?HandleDeath@CTCMapwhoHost_00c164b0@@QAEJPAUCDeathEvent_00c164b0@@@Z	01211cd2
+??0CVtable012b2ab0@@QAE@PAX@Z	01211ce4
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	00c097f0

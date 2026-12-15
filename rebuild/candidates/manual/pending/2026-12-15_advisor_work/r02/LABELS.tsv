@@ -1,0 +1,6 @@
+address	name	evidence
+00c16310	PKCCustomDrivers::Add16BitDriver	advisor kit r02: class PKCCustomDrivers (best guess, descriptive) at vftable 0x012B2AB0; ?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z
+00c164b0	PKCCustomDrivers::RemoveDriver	advisor kit r02: class PKCCustomDrivers (best guess, descriptive) at vftable 0x012B2AB0; ?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z
+00c16580	PKCCustomDrivers::~PKCCustomDrivers	advisor kit r02: class PKCCustomDrivers (best guess, descriptive) at vftable 0x012B2AB0; ??1PKCCustomDrivers@@QAE@XZ
+00c165a0	PKCCustomDrivers::PKCCustomDrivers	advisor kit r02: class PKCCustomDrivers (best guess, descriptive) at vftable 0x012B2AB0; ??0PKCCustomDrivers@@QAE@PAX@Z
+00c097f0	PKCCustomDrivers::`scalar deleting destructor'	advisor kit r02: class PKCCustomDrivers (best guess, descriptive) at vftable 0x012B2AB0; ??_GPKCCustomDrivers@@QAEPAXI@Z

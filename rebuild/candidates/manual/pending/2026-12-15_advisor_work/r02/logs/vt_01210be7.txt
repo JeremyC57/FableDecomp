@@ -1,0 +1,5 @@
+??_7CSoundSystem@@6B@ retail vftable not found
+??_7CSoundSystemBase@@6B@ retail vftable not found
+??_7CSteeringContainerBase@@6B@ retail vftable not found
+??_7CSteeringTree@@6B@ retail vftable not found
+GATE2 BAD

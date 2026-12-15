@@ -1,0 +1,9 @@
+vtgate2 finds a retail vftable only through RTTI (.?AV<class>); libpk has no RTTI, so every libpk vftable reads "retail vftable not found"
+(HEAD 0x00C165A0 read the same for ??_7CVtable012b2ab0@@6B@). Manual slot check of the object of 0x00C165A0 (same in 0x00C16580 / 0x01211CE4):
+  ??_7CCustomDrivers@LHA@@6B@  object { __purecall, __purecall }       retail 0x012B2AA8 { 0x00BFEA08, 0x00BFEA08 } (_purecall)       OK
+  ??_7PKCCustomDrivers@@6B@    object slot 0 ?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z
+                               retail 0x012B2AB0 slot 0 = 0x00C16310, whose self (this kit) is that symbol                     OK
+                               object slot 1 ?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z
+                               retail slot 1 = 0x00C164B0, whose self (this kit) is that symbol                               OK
+  the table line ??_7PKCCustomDrivers@@6B@ -> 012b2ab0 (TABLE_CHANGES replace) binds the vftable itself.
+Slot count 2 = retail (the next table starts at 0x012B2AB8, proven by its own use at 0x00C166F4: Codex PROBES.md, read as data).

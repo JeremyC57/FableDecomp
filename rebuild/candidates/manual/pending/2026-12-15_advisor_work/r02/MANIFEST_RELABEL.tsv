@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c16310	PKCCustomDrivers	Add16BitDriver	Script_LoadOakValeRevisited	_global
+00c164b0	PKCCustomDrivers	RemoveDriver	Character_HandleDeathEvent	_global
+00c16580	PKCCustomDrivers	~PKCCustomDrivers	CVtable_012b2ab0	CVtable_012b2ab0
+00c165a0	PKCCustomDrivers	PKCCustomDrivers	CVtable012b2ab0	CVtable012b2ab0
+00c097f0	PKCCustomDrivers	`scalar deleting destructor'	ScalarDeletingDtor_00c097f0	_global
