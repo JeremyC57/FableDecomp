@@ -777,7 +777,8 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   table plus one T3 line per home, struck when the home's last pair goes IDENTICAL, and fixed inside their cause families, ranked by
   link effect:
   1. a copy that calls different functions, which may bind the wrong overload: a naming error, triaged first;
-  2. caller-first pairs, where the caller links before its home and an address-ordered image keeps the wrong body;
+  2. caller-first pairs, where the caller precedes its home in catalog order (the order `shared_gates.py linkorder` reads; VC7.1 keeps
+     the first copy it reads, measured in CENSUS_LINK/ORDER_TEST.txt), so the link keeps the wrong body;
   3. home-first pairs, where the home's copy is kept.
   Within a rank, a family that one existing opt-in fixes comes first (S2_SIZE1 pattern). An agent's cross-range claim covers only its
   family's symbols.

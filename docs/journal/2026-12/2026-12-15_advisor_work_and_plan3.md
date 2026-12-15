@@ -127,3 +127,9 @@ Not landed:
 **Process notes:**
 - The N2 round 6 agent handed back with low context, and round 7 started. It commits from its own worktree only: a pull in the shared checkout during a landing made the queue log S2_SELFIX2 under S2_SNOW's hash.
 - Two coordinator slips, both harmless: a fast-forward during K01b's landing, and a dirty EXTRA_RULES edit set aside until the queue was idle.
+
+**Correction, 2026-12-15 late evening.** The full-link figure "1,417 symbols keep a non-home copy" is from an address-ordered link. In catalog order, the order the gate uses, it is 452. The 653 `??_G` copies are distinct retail bodies, not a respell family (FINDINGS_LOG). Two families have the naming yield:
+- 382 names that sit at several landed addresses;
+- 810 no-home copies that match a landed leaf under another name, which are leads only.
+
+The advisor's order for N1 is: census delta, E2 pilot, triage of the 382, S1_01, E1/E3, K02b, the 810 leads, then the K04-K06 evidence sheet.
