@@ -12,6 +12,14 @@
 // m_dwEAX3Changes +0x3bc [m_dirty], lpChanges +0x3c4 [m_pEvents], m_lEAX4ErrorCode +0x3d4 [m_lastError],
 // m_flEAX4Unsized* +0x3d8..0x4b7 [m_decayTimeBase..m_modulationTimeSize], m_flEAX3Unsized* +0x4b8..0x4ef.
 class CEAXBuffer;
+#ifdef FABLE_RETAIL_CEAXLISTENER_PRIMARY_FX_SLOT
+#include <string.h>
+// Platform SDK guiddef.h IsEqualGUID (C linkage, inline): GameCODA 2.10 EAX4Translation.obj carries it as `_IsEqualGUID`.
+extern "C" inline int IsEqualGUID(const GUID& rguid1, const GUID& rguid2)
+{
+    return !memcmp(&rguid1, &rguid2, sizeof(GUID));
+}
+#endif
 // Layout: vtable 0x012B9338; ctor 0x00C5FF50 (pass 11 CEaxSourceNode): next +4, buffer +8.
 class CEAXBufferList:public CCodaObjectBase {
 public:
@@ -45,7 +53,9 @@ public:
 #endif
  // No SDK record yet for the rows below: pass 11 descriptive method names, class respelled.
  void ClearEvents(); // 00c60410
- long CommitDeferredSettings(); // 00c67f60
+#ifndef FABLE_RETAIL_CEAXLISTENER_PRIMARY_FX_SLOT
+ long CommitDeferredSettings(); // 00c67f60 (GameCODA 2.10 CommitEAX3: the PRIMARY_FX_SLOT block below)
+#endif
  long SetEffectProperty_00c68f90(unsigned long,unsigned long,const void*,unsigned long,_CHANGES**);
  long SetReverbAllParameters(unsigned long,const EAXREVERBPROPERTIES*); // 00c68d70
  long SetEnvironment(unsigned long,unsigned long); // 00c68a50
@@ -78,6 +88,9 @@ public:
  long SetSlotLock(unsigned long,long); // 00c67470
  long SetSlotFlags(unsigned long,unsigned long); // 00c67430
 #ifdef FABLE_RETAIL_CEAXLISTENER_PRIMARY_FX_SLOT
+#ifdef FABLE_TEST_CEAXLISTENER_ACCESS
+ friend struct CEAXListenerTestAccess;  // behaviour tests only: reaches the private EAX4Translation setters
+#endif
 public:
  int EAX4Context(unsigned long,void*,unsigned long,_CHANGES**);
 private:

@@ -307648,22 +307648,22 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00c645d0'
         Module = 'CEAXListener'
-        Source = '00/c6/CEAXListener_SetDistanceFactor_00c645d0.cpp'
-        TestSource = '00/c6/CEAXListener_SetDistanceFactor_00c645d0_test.cpp'
+        Source = '00/c6/CEAXListener_SetEAX4ContextDistanceFactor_00c645d0.cpp'
+        TestSource = '00/c6/CEAXListener_SetEAX4ContextDistanceFactor_00c645d0_test.cpp'
         PassPattern = '00c645d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c64630'
         Module = 'CEAXListener'
-        Source = '00/c6/CEAXListener_SetAirAbsorptionHF_00c64630.cpp'
-        TestSource = '00/c6/CEAXListener_SetAirAbsorptionHF_00c64630_test.cpp'
+        Source = '00/c6/CEAXListener_SetEAX4ContextAirAbsorptionHF_00c64630.cpp'
+        TestSource = '00/c6/CEAXListener_SetEAX4ContextAirAbsorptionHF_00c64630_test.cpp'
         PassPattern = '00c64630_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c646e0'
         Module = 'CEAXListener'
-        Source = '00/c6/CEAXListener_SetHFReference_00c646e0.cpp'
-        TestSource = '00/c6/CEAXListener_SetHFReference_00c646e0_test.cpp'
+        Source = '00/c6/CEAXListener_SetEAX4ContextHFReference_00c646e0.cpp'
+        TestSource = '00/c6/CEAXListener_SetEAX4ContextHFReference_00c646e0_test.cpp'
         PassPattern = '00c646e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -365305,8 +365305,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00c67ae0'
         Module = 'CEAXListener'
-        Source = '00/c6/CEAXListener_SetAllParameters_00c67ae0.cpp'
-        TestSource = '00/c6/CEAXListener_SetAllParameters_00c67ae0_test.cpp'
+        Source = '00/c6/CEAXListener_SetEAX4ContextAll_00c67ae0.cpp'
+        TestSource = '00/c6/CEAXListener_SetEAX4ContextAll_00c67ae0_test.cpp'
         PassPattern = '00c67ae0_TEST PASS'
     }
     [pscustomobject]@{
@@ -373251,8 +373251,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00c683c0'
         Module = 'CEAXListener'
-        Source = '00/c6/CEAXListener_SetContextProperty_00c683c0.cpp'
-        TestSource = '00/c6/CEAXListener_SetContextProperty_00c683c0_test.cpp'
+        Source = '00/c6/CEAXListener_EAX4Context_00c683c0.cpp'
+        TestSource = '00/c6/CEAXListener_EAX4Context_00c683c0_test.cpp'
         PassPattern = '00c683c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -376285,8 +376285,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00c67f60'
         Module = 'CEAXListener'
-        Source = '00/c6/CEAXListener_CommitDeferredSettings_00c67f60.cpp'
-        TestSource = '00/c6/CEAXListener_CommitDeferredSettings_00c67f60_test.cpp'
+        Source = '00/c6/CEAXListener_CommitEAX3_00c67f60.cpp'
+        TestSource = '00/c6/CEAXListener_CommitEAX3_00c67f60_test.cpp'
         PassPattern = '00c67f60_TEST PASS'
     }
     [pscustomobject]@{
@@ -414670,6 +414670,13 @@ $catalog = @(
         Source = '00/a8/CArray_CArray_00a870f0.cpp'
         TestSource = '00/a8/CArray_CArray_00a870f0_test.cpp'
         PassPattern = '00a870f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c64420'
+        Module = 'CEAXListener'
+        Source = '00/c6/CEAXListener_SetEAX4ContextPrimaryFXSlotID_00c64420.cpp'
+        TestSource = '00/c6/CEAXListener_SetEAX4ContextPrimaryFXSlotID_00c64420_test.cpp'
+        PassPattern = '00c64420_TEST PASS'
     }
 )
 

@@ -279,7 +279,7 @@ public:
  float m_modulationTimeBase[4],m_modulationTimeSize[4];
  unsigned char Opaque4b8[0x38];
  void ClearEvents();
- EaxLong CommitDeferredSettings();
+ EaxLong CommitEAX3();
  EaxLong SetEffectProperty_00c68f90(EaxULong,EaxULong,const void*,EaxULong,_CHANGES**);
  EaxLong SetReverbAllParameters(EaxULong,const EAXREVERBPROPERTIES*); // 00c68d70
  EaxLong SetEnvironment(EaxULong,EaxULong); // 00c68a50
@@ -332,7 +332,7 @@ public:
  EAXACTIVEFXSLOTS m_activeSlots;
  EAXSOURCEPROPERTIES m_defaultProperties,m_deferred;
  unsigned char Opaque250[0x170];
- EaxLong CommitDeferredSettings();
+ EaxLong CommitEAX3();
  EaxLong EAX4Source(EaxULong,const void*,EaxULong,_CHANGES**);
  EaxLong SetAllParameters(const EAXSOURCEPROPERTIES*); // 00c67c00
  EaxLong SetObstructionParameters(const EAXOBSTRUCTIONPROPERTIES*); // 00c647b0
@@ -456,7 +456,7 @@ EaxLong CEAXBuffer::EAX4Source(EaxULong property,const void* value,EaxULong size
  default:result=-3;break;
  }
  if(result>=0&&!(property&0x80000000)){
-  result=CommitDeferredSettings();
+  result=CommitEAX3();
   if(result>=0)*events=m_pContext->m_pEvents;
  }
  return result;
@@ -476,8 +476,8 @@ CEAXBuffer::~CEAXBuffer(){}
 void* __cdecl CCodaObjectBase::operator new(size_t size){return malloc(size);}
 void __cdecl CCodaObjectBase::operator delete(void* p){free(p);}
 void CEAXListener::ClearEvents(){++Clears;m_pEvents=&ClearedEvent;}
-EaxLong CEAXListener::CommitDeferredSettings(){++Commits;m_pEvents=&CommittedEvent;return CommitResult;}
-EaxLong CEAXBuffer::CommitDeferredSettings(){return m_pContext->CommitDeferredSettings();}
+EaxLong CEAXListener::CommitEAX3(){++Commits;m_pEvents=&CommittedEvent;return CommitResult;}
+EaxLong CEAXBuffer::CommitEAX3(){return m_pContext->CommitEAX3();}
 static void ResetTest(){Clears=Commits=SetterCalls=0;SeenCase=-1;SeenSlot=SeenSize=0xffffffffUL;SeenPointer=0;SeenFlags=-1;SetterResult=CommitResult=0;memset(SeenValue,0,sizeof(SeenValue));++FixtureCases;}
 EaxLong CEAXBuffer::SetAllParameters(const EAXSOURCEPROPERTIES* value){++SetterCalls;SeenCase=1;SeenPointer=value;return SetterResult;}
 EaxLong CEAXBuffer::SetObstructionParameters(const EAXOBSTRUCTIONPROPERTIES* value){++SetterCalls;SeenCase=2;SeenPointer=value;return SetterResult;}

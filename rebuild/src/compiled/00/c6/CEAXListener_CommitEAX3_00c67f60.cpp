@@ -1,7 +1,12 @@
-// CEAXListener::CommitDeferredSettings() -- commit context properties and propagate primary-slot changes.
-// Leaf: ?CommitDeferredSettings@CEAXListener@@QAEJXZ
+// CEAXListener::CommitEAX3() -- flush the dirty EAX 3 listener state: each set bit of m_dwEAX3Changes queues its changed field (distance factor, whole reverb, or one field) on the change list and clears the bit
+// Leaf: ?CommitEAX3@CEAXListener@@AAEHXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C67F60, 2025 bytes.
+// Identity: GameCODA 2.10 CODAApi.lib (release and debug) EAX4Translation.obj defines this method under this spelling (one source: the SDK,
+//   rebuild/oracles/descriptive_names.tsv `one-source:gamecoda-sdk`); native callers: the context dispatcher EAX4Context 0x00C683C0 and the FX-slot dispatcher 0x00C68F90.
+//   SDK object membership: advisor kit r06 SDK_MEASURE.txt. Class layout: engine/CEAXListener.h (EAXListener.obj debug types).
+#define FABLE_RETAIL_CEAXLISTENER_PRIMARY_FX_SLOT
 #include "engine/CEAXBuffer.h"
-long CEAXListener::CommitDeferredSettings()
+int CEAXListener::CommitEAX3()
 {
  if(m_dwEAX3Changes&0x02000000){
   m_Dest.flDistanceFactor=m_Source.eax4Context.flDistanceFactor*m_Listener.flDistanceFactor;

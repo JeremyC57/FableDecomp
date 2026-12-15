@@ -1,5 +1,8 @@
 // CEAXListener::SetEffectProperty_00c68f90(unsigned long,unsigned long,void const *,unsigned long,_CHANGES * *) -- dispatch reverb and FX slot updates with deferred commit.
 // Leaf: ?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
+// Pass 34 r06: the commit 0x00C67F60 is spelt as GameCODA 2.10 EAX4Translation.obj names it, CommitEAX3 (engine/CEAXListener.h
+//   FABLE_RETAIL_CEAXLISTENER_PRIMARY_FX_SLOT; was the descriptive CommitDeferredSettings).
+#define FABLE_RETAIL_CEAXLISTENER_PRIMARY_FX_SLOT
 #include "engine/CEAXListener.h"
 #include <string.h>
 #pragma intrinsic(memcmp)
@@ -112,7 +115,7 @@ long CEAXListener::SetEffectProperty_00c68f90(unsigned long slot,unsigned long p
   }
  }
  if(result>=0&&!(property&0x80000000)){
-  result=CommitDeferredSettings();
+  result=CommitEAX3();
   if(result>=0)*events=lpChanges;
  }
  return result;

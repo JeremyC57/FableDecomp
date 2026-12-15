@@ -31102,3 +31102,10 @@ address	symbol	status	leaf_given
 00a870f0	??0?$CArray@G@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CArray@G@@QAE@ABV0@@Z
 00c097f0	??_GPKCCustomDrivers@@QAEPAXI@Z	RELOCATION_MATCH	??_GPKCCustomDrivers@@QAEPAXI@Z
 008099b0	??$transform@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@VCToIntelligentPointer@?A0x1491a608@@@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@0@PAPAVCThing@@0V10@VCToIntelligentPointer@?A0x1491a608@@@Z	RELOCATION_MATCH	??$transform@PAPAVCThing@@
+00c64420	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	RELOCATION_MATCH	?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z
+00c645d0	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	RELOCATION_MATCH	?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z
+00c64630	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	RELOCATION_MATCH	?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z
+00c646e0	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	RELOCATION_MATCH	?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z
+00c67ae0	?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z	RELOCATION_MATCH	?SetEAX4ContextAll@CEAXListener@@AAEHPAU_EAXCONTEXTPROPERTIES@@@Z
+00c67f60	?CommitEAX3@CEAXListener@@AAEHXZ	RELOCATION_MATCH	?CommitEAX3@CEAXListener@@AAEHXZ
+00c683c0	?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z	RELOCATION_MATCH	?EAX4Context@CEAXListener@@QAEHKPAXKPAPAU_CHANGES@@@Z
