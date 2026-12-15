@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/CPhysicsDef.h	d3aadc362adf11c886475285f6315e3f81ee0fe5	44	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC3/stage/rebuild/include/engine/CPhysicsDef.h	replace	afe57fc13955883ba4c80208f6886ba777bc30d5
+rebuild/include/engine/CResurrectionItemDef.h	ad207d9c958bfdcc0afa8260b2c176ce6f82d8da	70	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC3/stage/rebuild/include/engine/CResurrectionItemDef.h	replace	ce2040c726b2109cbb6cdf8ad04711895eef9407
+rebuild/src/compiled/00/6b/CTCPhysicsBase_OnCreate_006b0780.cpp	0d981aba6682430d217ec0cf0a982c5a7577ff50	197	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC3/stage/rebuild/src/compiled/00/6b/CTCPhysicsBase_OnCreate_006b0780.cpp	replace	55f081ba2141d7a89ba7f1ecb2daa6c79d5bbede
+rebuild/src/compiled/00/5b/CTCInventoryBase_GetResurrectionItemInInventory_005bf77d.cpp	ae44cef1066a609ac429b3238f226ecdf17397ab	151	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC3/stage/rebuild/src/compiled/00/5b/CTCInventoryBase_GetResurrectionItemInInventory_005bf77d.cpp	replace	6e8a7e045ef6b6b6bcd79ce489697b91dd5581bf

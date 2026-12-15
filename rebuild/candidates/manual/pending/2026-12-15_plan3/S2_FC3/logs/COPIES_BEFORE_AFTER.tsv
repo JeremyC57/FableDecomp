@@ -1,0 +1,5 @@
+home	def_class	caller	symbol	before (sel home/caller, size home v caller)	after	detail
+006b0fa0	CPhysicsDef	006b0780	??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z	DIFFERENT 1/2 182 v 51 (stand-in body)	IDENTICAL	e16cd90f7f50 182 B in the kit object and the home (HEAD object)
+0042af3c	CThingBaseDef	006b0780	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	DIFFERENT 2/2 98 v (stand-in body)	IDENTICAL	e56672cd39e3 98 B
+005c0cfb	CResurrectionItemDef	005bf77d	??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z	DIFFERENT 1/2 162 v 25 (stand-in body)	IDENTICAL	18a1d0c7720d 162 B (size mode)
+0042af3c	CThingBaseDef	005bf77d	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	DIFFERENT 2/2 98 v 28 (stand-in body)	IDENTICAL	e56672cd39e3 98 B
