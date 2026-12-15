@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z	00c68f90	0	-	ok
+?ClearEvents@CEAXListener@@QAEXXZ	00c60410	0	rebuild/src/compiled/00/c6/CEAXBuffer_SetExclusionParameters_00c64940.cpp;rebuild/src/compiled/00/c6/CEAXBuffer_SetObstructionParameters_00c647b0.cpp;rebuild/tests/00/c6/CEAXListener_ClearEvents_00c60410_test.cpp	ok
+?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z	00c68f90	0	-	ok
+# residual binders: 0

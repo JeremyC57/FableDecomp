@@ -1,0 +1,3 @@
+address	field	old	new
+00c68f90	Source	00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90.cpp	00/c6/CEAXListener_EAX4FXSlot_00c68f90.cpp
+00c68f90	TestSource	00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90_test.cpp	00/c6/CEAXListener_EAX4FXSlot_00c68f90_test.cpp

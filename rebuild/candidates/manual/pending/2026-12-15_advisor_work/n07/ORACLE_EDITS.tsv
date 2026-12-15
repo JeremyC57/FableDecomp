@@ -1,0 +1,2 @@
+address	field	old	new
+00c68f90	name	CEAXListener::SetEffectProperty_00c68f90	CEAXListener::EAX4FXSlot

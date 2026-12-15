@@ -1,0 +1,3 @@
+symbol	reason
+?ClearEvents@CEAXListener@@QAEXXZ	text hits are this kit's rows before the edit or the shared header's unused declaration (engine/CEAXListener.h keeps `void ClearEvents();` and `long SetEffectProperty_00c68f90(...)` for now: removing them changes the text of 23 landed includers, a follow-on header kit); the object census finds no other binder
+?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z	as above

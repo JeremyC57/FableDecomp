@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z -> ?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z	00c68f90	00c52980	naming kit n07: GameCODA 2.10 CODAApi.lib name of 0x00C68F90 (one source: SDK; descriptive line); was the placeholder SetEffectProperty_00c68f90
+delete	?ClearEvents@CEAXListener@@QAEXXZ	00c60410	00c60af0	naming kit n07: the descriptive ClearEvents of 0x00C60410, whose landed self is the SDK DeleteChangesList; its binders 0x00C60AF0 / 0x00C61B40 / 0x00C68510 / 0x00C68F90 are respelt here
