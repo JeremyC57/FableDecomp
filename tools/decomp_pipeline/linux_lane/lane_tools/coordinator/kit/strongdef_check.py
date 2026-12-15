@@ -10,13 +10,28 @@ link of step 7 / 7b, which compares it with the definers' own link (PLAN3 sectio
 in r20). Any other clash, with a landed owner the kit did not declare, stops the run before step 7.
 Rows of the kit itself, and an Option S thin row's parent (the same translation unit), are not compared with each other.
 Origin: giving a local class its RTTI name exposed a constructor that retail inlines while a landed owner defines it strongly out of line
-(0x00848DB0 CModeSleepBed against 0x0084B7C0, S2_01)."""
+(0x00848DB0 CModeSleepBed against 0x0084B7C0, S2_01).
+
+(tools02d, S2_CST-2) The other direction: a NEW self of the kit (a SELF_SYMBOLS.tsv line whose (address, symbol) HEAD's self_symbols.tsv
+lacks) against every landed object that may define that symbol. The candidates are the row's binders: the census callers of its address
+(the per-row census cache, $CENSUS_CACHE, default $S/census/cache), the rows reloc_bindings.tsv lists at that address, and the kit's own
+objects. A landed candidate is compiled (catalog flags) only when its source, or a header it can include, names the function (its method
+name; the class name for a constructor, destructor or operator=). When the home object and a candidate both define the new self:
+one side strong is a sure LNK2005 and stops the run (CLASH); both pick-any, the two COMDATs are compared (comdat_cmp.py): IDENTICAL passes
+(SAME), DIFFERENT stops unless the copy is unreferenced in its object (no relocation to it outside its own section and .debug$
+records), a `pick-any debt (copy)` line (the kit's T3_ADD.tsv or the landed T3_PORT_QUEUE.tsv) books the candidate as an emitter of
+that home, and the home precedes it in the catalog's link order (DEBT; EXTRA_RULES, the caller-copy rule). Candidates also include
+every catalog row the census has not read; a landed candidate is compiled only when its translation unit names the function and its
+class. --selves FILE screens selves already landed (the retro screen); --wide adds every row that names them. Origin: 0x00560D00 defines the PDB spelling of 0x0055FB80's self strongly (K07)."""
 import csv, os, re, struct, subprocess, sys
 CO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, CO); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from objeq_rename import coff
 COMDAT = 0x1000
-kit, out, rows = sys.argv[1], sys.argv[2], [a.lower() for a in sys.argv[3:]]
+av = sys.argv[1:]; selves_file = None; wide = '--wide' in av
+if '--selves' in av: i = av.index('--selves'); selves_file = av[i + 1]; del av[i:i + 2]
+av = [x for x in av if x != '--wide']
+kit, out, rows = av[0], av[1], [a.lower() for a in av[2:]]
 def catalog():
     ps = open('rebuild/build_candidates.ps1', encoding='utf-8-sig').read(); ent = {}
     for blk in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}", ps, re.S):
@@ -83,9 +98,137 @@ for a in rows:
             elif a in par and par[a] not in newrows and par[a] not in rows: debt.append(line + ' [the landed parent unit 0x%s carries it]' % par[a].upper())
             elif x in linked: inlink.append(line)                                                        # step 7 / 7b link with 0x<x>
             else: stops.append(line)
+# ---- (tools02d, S2_CST-2) each new self of the kit against the landed objects that may define it.
+#      --selves FILE (address<TAB>symbol lines) gives the selves instead (the retro screen of selves already landed: the home object is
+#      compiled from the tree); --wide adds every catalog row whose source or headers name the function to the candidates
+def headself():
+    r = subprocess.run(['git', 'show', 'HEAD:rebuild/oracles/self_symbols.tsv'], capture_output=True, text=True, errors='replace')
+    return {tuple(l.split('\t')[:2]) for l in r.stdout.splitlines()[1:] if l.count('\t') >= 1}
+newself = []
+if selves_file:
+    for l in open(selves_file, encoding='utf-8', errors='replace').read().splitlines():
+        q = l.split('\t')
+        if len(q) > 1 and re.fullmatch(r'[0-9a-fA-F]{8}', q[0]) and q[1]: newself.append((q[0].lower(), q[1]))
+else:
+    p = os.path.join(kit, 'SELF_SYMBOLS.tsv')
+    if os.path.exists(p):
+        hs = headself()
+        for l in open(p, encoding='utf-8', errors='replace').read().splitlines():   # no header line (a kit's SELF_SYMBOLS.tsv)
+            q = l.split('\t')
+            if len(q) > 1 and q[1] and q[0].lower() in rows and (q[0].lower(), q[1]) not in hs: newself.append((q[0].lower(), q[1]))
+def tokens(sym):
+    """the identifiers a translation unit must name to define sym: the class for ??0 / ??1 / ??4 / ??_G / ??_E / ??_7, else the function's
+    own name and its innermost class (a template class by its template name); [] when the spelling is not read (no filter)"""
+    m = re.match(r'\?\?(?:0|1|4|_G|_E|_7)(?:\?\$)?(\w+)@', sym)
+    if m: return [m.group(1)]
+    m = re.match(r'\?(\w+)@(?:\?\$)?(\w+)@', sym)
+    if m: return [m.group(1), m.group(2)]
+    m = re.match(r'\?(\w+)@@', sym) or re.match(r'\?\?\$(\w+)@', sym)
+    return [m.group(1)] if m else []
+bysrc = {}
+for x, kv in ent.items(): bysrc.setdefault('rebuild/src/compiled/' + kv.get('Source', '-'), set()).add(x)
+namers_cache = {}
+def namers(tok):
+    """the catalog rows whose source names tok or includes a header under rebuild/include that names it (closed over includers)"""
+    if tok in namers_cache: return namers_cache[tok]
+    g = lambda args: subprocess.run(['grep', '-rl'] + args, capture_output=True, text=True).stdout.split()
+    hs = {os.path.basename(x) for x in g(['-w', tok, 'rebuild/include'])}; files = set(g(['-w', tok, 'rebuild/src/compiled']))
+    while hs:
+        more = {os.path.basename(x) for x in g(['-E', '#include *[<"]([^">]*/)?(%s)[">]' % '|'.join(re.escape(h) for h in sorted(hs)), 'rebuild/include'])}
+        if more <= hs: break
+        hs |= more
+    if hs: files |= set(g(['-E', '#\\s*include *[<"]([^">]*/)?(%s)[">]' % '|'.join(re.escape(h) for h in sorted(hs)), 'rebuild/src/compiled']))
+    namers_cache[tok] = set().union(*[bysrc.get(f, set()) for f in files]) if files else set()
+    return namers_cache[tok]
+census = os.environ.get('CENSUS_CACHE') or os.path.join(os.environ.get('S', ''), 'census', 'cache')
+callers = {}; uncached = set()
+if newself:
+    tg = sorted({a for a, _ in newself})
+    if not os.path.isdir(census):
+        if os.environ.get('STRONGDEF_NO_CENSUS') != '1': print('strong-definition pre-check: no census cache at %s (set CENSUS_CACHE, or STRONGDEF_NO_CENSUS=1 to use reloc_bindings.tsv only)' % census); sys.exit(1)
+        uncached = set(ent)
+    else:
+        r = subprocess.run(['grep', '-rlP', '\t(%s)$' % '|'.join(tg), census], capture_output=True, text=True).stdout.split()
+        for fp in r:
+            x = os.path.basename(fp).split('.')[0].lower()
+            for l in open(fp, encoding='utf-8', errors='replace').read().splitlines()[1:]:
+                q = l.split('\t')
+                if len(q) > 1 and q[1].lower() in tg: callers.setdefault(q[1].lower(), set()).add(x)
+        uncached = set(ent) - {n.split('.')[0].lower() for n in os.listdir(census)}   # rows the census never read: candidates too
+    for l in open('rebuild/oracles/reloc_bindings.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]:
+        q = l.split('\t')
+        if len(q) > 2 and q[1].lower() in tg: callers.setdefault(q[1].lower(), set()).add(q[2].lower())
+t3emit = {}
+for p in (os.path.join(kit, 'T3_ADD.tsv'), 'rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv'):   # this kit's bookings and the landed queue
+    if not os.path.exists(p): continue
+    for l in open(p, encoding='utf-8', errors='replace').read().splitlines()[1:]:
+        q = l.split('\t')
+        if len(q) > 3 and q[2] == 'pick-any debt (copy)':
+            m = re.search(r'emitted by \d+ row\(s\): ([0-9a-f ]+)', q[3])
+            t3emit.setdefault(q[1].lower().replace('0x', '').zfill(8), set()).update(m.group(1).split() if m else [])
+def refs(path, want):
+    """the sections (by name, number) whose relocations name `want`, other than the section that defines it and .debug$ sections"""
+    d = open(path, 'rb').read(); _, nsec, _, symp, nsym, opt, _ = struct.unpack_from('<HHIIIHH', d, 0); strt = symp + nsym * 18
+    def nm(o):
+        r = d[o:o + 8]
+        if r[:4] == b'\0\0\0\0': off = struct.unpack_from('<I', r, 4)[0]; return d[strt + off:d.index(b'\0', strt + off)].decode('latin1')
+        return r.rstrip(b'\0').decode('latin1')
+    names = {}; home = None; i = 0
+    while i < nsym:
+        o = symp + i * 18; val, sec, typ, cls, naux = struct.unpack_from('<IhHBB', d, o + 8); n = nm(o); names[i] = n
+        if n == want and sec > 0 and cls == 2: home = sec
+        i += 1 + naux
+    hits = []
+    for k in range(nsec):
+        s = struct.unpack_from('<8sIIIIIIHHI', d, 20 + opt + k * 40); sn = s[0].rstrip(b'\0').decode('latin1')
+        if k + 1 == home or sn.startswith('.debug$'): continue
+        for j in range(s[7]):
+            va, si, ty = struct.unpack_from('<IIH', d, s[5] + 10 * j)
+            if names.get(si) == want: hits.append((sn, k + 1)); break
+    return hits
+order = None
+same, sdebt, nchk, ncomp, noself, nocomp = [], [], 0, 0, [], []
+for a, sym in newself:
+    ho = os.path.join(out, 'lv', a[:2], a[2:4], a, a + '.obj')
+    if not os.path.exists(ho):                                                # --selves: the landed home, compiled from the tree
+        if other_defs(a) is None: nocomp.append(a); continue
+        ho = os.path.join(out, 'sd', a + '.obj')
+    hk = defs(ho).get(sym)
+    if not hk: noself.append(a); continue                                     # the home defines no copy: nothing to collide with
+    unit = {a, par.get(a, '')} | {t for t, pp in par.items() if pp in (a, par.get(a))}
+    toks = tokens(sym); nm = set.intersection(*[namers(k) for k in toks]) if toks else None
+    land = callers.get(a, set()) | uncached | (nm if wide and nm is not None else set())
+    if nm is not None and os.environ.get('STRONGDEF_NO_FILTER') != '1': land &= nm   # a landed object that defines it names it (the test's control turns the filter off)
+    cand = (land | set(rows)) - unit
+    for x in sorted(cand):
+        if x in rows:
+            o = os.path.join(out, 'lv', x[:2], x[2:4], x, x + '.obj'); od = defs(o) if os.path.exists(o) else {}
+        else:
+            ncomp += 1; od = other_defs(x)
+            if od is None: nocomp.append(x); continue                         # no catalog entry, or it does not compile here
+            o = os.path.join(out, 'sd', x + '.obj')
+        nchk += 1; k2 = od.get(sym)
+        if not k2: continue
+        line = '0x%s new self (%s) v 0x%s (%s): %s' % (a.upper(), hk, x.upper(), k2, sym[:110])
+        if hk == 'strong' or k2 == 'strong': stops.append(line + ' [S2_CST-2: a landed object defines the new self]'); continue
+        r = subprocess.run(['python3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'comdat_cmp.py'), sym, ho, o], capture_output=True, text=True)
+        open(os.path.join(out, 'COMDAT_CMP_self_%s_%s.txt' % (a, x)), 'w').write(r.stdout + r.stderr)
+        if r.returncode == 0: same.append(line + ' [comdat_cmp IDENTICAL]'); continue
+        if order is None:
+            from shared_gates import catalog_order
+            order = {y: i for i, y in enumerate(catalog_order())}
+        rf = refs(o, sym)   # EXTRA_RULES caller-copy rule (2026-12-15): only an unreferenced copy may stay as debt
+        if rf: stops.append(line + ' [comdat_cmp DIFFERENT and referenced in 0x%s (%s section %d): fix it now, an Option S thin row of the caller unit or a shared header body]' % (x.upper(), rf[0][0], rf[0][1]))
+        elif x in t3emit.get(a, set()) and order.get(a, 1 << 30) < order.get(x, -1): sdebt.append(line + ' [comdat_cmp DIFFERENT, unreferenced; T3 pick-any debt, the home links first]')
+        else: stops.append(line + ' [comdat_cmp DIFFERENT, no T3 pick-any debt line with the home first]')
 with open(os.path.join(out, 'STRONGDEF.txt'), 'w') as f:
     for s in stops: f.write('CLASH\t' + s + '\n')
+    for s in same: f.write('SAME\t' + s + '\n')
+    for s in sdebt: f.write('DEBT\t' + s + '\n')
+    for s in noself: f.write('NOCOPY\t0x%s: the home object defines no copy of its new self\n' % s.upper())
+    for s in sorted(set(nocomp)): f.write('NOCOMPILE\t0x%s: no catalog entry, or it does not compile here (not read)\n' % s.upper())
     for s in debt: f.write('HEAD\t' + s + '\n')
     for s in inlink: f.write('LINKED\t' + s + '\n')
 print('strong-definition pre-check: %d row objects, %d self hits compiled, %d clashes, %d HEAD debt, %d with a declared definer (judged by the link) (STRONGDEF.txt)' % (len(rows), checked, len(stops), len(debt), len(inlink)))
+print('new-self check (S2_CST-2): %d new selves (%d homes define no copy), %d candidate objects read (%d landed compiled, %d not compilable), %d define the self: %d identical pick-any copies, %d T3 pick-any debt' % (len(newself), len(noself), nchk, ncomp, len(set(nocomp)), len(same) + len(sdebt) + sum(' new self ' in s for s in stops), len(same), len(sdebt)))
 if stops: print(*stops[:20], sep='\n'); sys.exit(1)

@@ -23,7 +23,9 @@
 #      plain headers): every row MATCH / RELOCATION_MATCH with test PASS, no swept flag or pragma; 4b header equivalence
 #   5. pk_all --leaf on every row object: 0 NEQ, and each file's `# leaf` line names the row's own leaf
 #   6. vtgate2 on every row object that defines a ??_7: GATE2 OK, or (VT_ACCEPT.tsv rows) exactly the recorded verdict lines
-#   6b (tools02) strong-definition pre-check: a row object that defines another landed row's self, with one side strong, stops (LNK2005)
+#   6b (tools02) strong-definition pre-check: a row object that defines another landed row's self, with one side strong, stops (LNK2005);
+#      (tools02d, S2_CST-2) and each new self of the kit against the landed binders that define it: strong stops, two pick-any copies
+#      must be comdat_cmp IDENTICAL or a T3 `pick-any debt (copy)` with the home first in link order (census cache: $S/census/cache)
 #   7. real VC7.1 link (c32x/work/lnk.py): the row objects with the landed definers of every symbol they define (DEFINERS.txt, compiled
 #      here with their catalog flags) against the same definers alone: no LNK2005 symbol the definers' own link lacks, read from the FULL
 #      link.log of each side (r14: lnk.py's stdout stops at 20 lines); only the LNK2005 lines are kept (r20: the full logs pass 400 KB)
@@ -339,7 +341,10 @@ step 6b
 # 6b. (tools02) strong-definition pre-check (kit/strongdef_check.py): each row object's defined symbols against the other landed rows' selves;
 #     a hit where one side is strong (a plain section, or a COMDAT of selection 1) is an LNK2005 waiting for the link (S2_01: 0x00848DB0 v 0x0084B7C0). A clash an
 #     owner's HEAD object already had is listed as HEAD's debt; any other stops here, before step 7.
-if [ -n "$rows$owners" ]; then python3 $KT/strongdef_check.py $NR $L $rows $owners || stop "strong-definition pre-check: a row object defines another landed row's self and one side is strong (an LNK2005 before the link)"; fi
+#     (tools02d, S2_CST-2) Each new self of the kit (a SELF_SYMBOLS line HEAD lacks) is also read against its binders (the census callers
+#     of the address, its reloc_bindings rows and the kit's objects; a landed one is compiled when its source or its headers name the
+#     function): a landed caller that defines the new spelling strongly, or a different pick-any copy with no T3 debt line, stops here.
+if [ -n "$rows$owners" ]; then CENSUS_CACHE=${CENSUS_CACHE:-$S/census/cache} python3 $KT/strongdef_check.py $NR $L $rows $owners || stop "strong-definition pre-check: a row object defines another landed row's self, or a landed object defines a new self of the kit, and one side is strong or the pick-any copies differ (an LNK2005 or a silent copy before the link)"; fi
 step 7
 # 7. real link against the landed definers
 if [ -n "$rows" ]; then
