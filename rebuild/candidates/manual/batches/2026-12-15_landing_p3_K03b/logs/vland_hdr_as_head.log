@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005806c4   RELOCATION_MATCH PASS   Transfer<long>
+
+WINS: 1
+  005806c4 RELOCATION_MATCH CPersistContext::??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@@Z

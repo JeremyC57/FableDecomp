@@ -1269,7 +1269,6 @@ _puts	00bfeaf2	00565360
 ?InsertBefore@ListWrapper_0058056f@@QAEXPAKUListIterator_0058056f@@K@Z	0057fd7d	0058056f
 ?InsertBefore@ListWrapper_005805c9@@QAEXPAKUListIterator_005805c9@@K@Z	0057fe01	005805c9
 ?ListNode_AllocateNode_005805e3@@YGXK@Z	0057fe26	005805e3
-_PersistHelper_580371@12	00580371	005806c4
 @Helper_OnReadFinished_12@4	0058060d	00580a64
 ?CopyBackBuffer_Blit@@YGXPAD0@Z	005805e3	00581114
 ?InsertGrow@CRetailVector_CElement16_0057f092@@QAEXPAUCElement16_0057f092@@ABU2@ABUSScalarTag@@K_N@Z	00580a7b	00581132

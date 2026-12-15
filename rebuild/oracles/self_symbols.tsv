@@ -5275,7 +5275,7 @@ address	symbol	status	leaf_given
 005805e3	?Container_InitLarge@ListNodeOwner_005805e3@@QAEPAU1@KK@Z	RELOCATION_MATCH	Container_InitLarge
 0058060d	?OnKill@T@@QAEXXZ	RELOCATION_MATCH	OnKill
 00580658	?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@2@0@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@
-005806c4	?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z	RELOCATION_MATCH	Transfer<long>
+005806c4	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@@Z	RELOCATION_MATCH	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@@Z
 005806df	?reserve@?$vector@VCHeroMarriageInfo@@@std@@QAEXI@Z	RELOCATION_MATCH	reserve
 00580a64	?OnReadFinished_12@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 00580a7b	?_M_insert_overflow@?$vector@U?$pair@PBVCRegion@@VC3DVector@@@std@@@std@@QAEXPAU?$pair@PBVCRegion@@VC3DVector@@@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
