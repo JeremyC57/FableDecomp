@@ -1,0 +1,14 @@
+# kit S2_PMC (N2): the CEnginePrimitiveManager constructor family takes CArray<CEngineScene*>& (selves + base binders 0x00BACDB0 / 0x00B90270)
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00bb6a30	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerWeatherMask@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bb6a30	
+00bad040	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManager2DSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bad040	
+00bb6e00	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bb6e00	
+00bba480	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bba480	
+00bc4d90	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerParticleLineGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bc4d90	
+00bc6b50	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerText@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bc6b50	
+00bc7e90	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerLines@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bc7e90	
+00babb50	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00babb50	
+00bacf70	B6b_self_alias	alias	X_self	respell_existing_model	??0CEnginePrimitiveManagerSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bacf70	
+00bbeaf0	C7_same_scope_hint	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	00bbeaf0	one_pdb
+00bacdb0	B2_binder_signature	signature	P_self	respell_existing_model	??0CEnginePrimitiveManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bacf70,00bad040,00bb6a30,00bb6e00,00bba480,00bbeaf0,00bc4d90,00bc6b50,00bc7e90	
+00b90270	B2_binder_signature	signature	P_self	respell_existing_model	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00babb50	

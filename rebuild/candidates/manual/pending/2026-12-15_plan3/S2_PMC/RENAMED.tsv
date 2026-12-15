@@ -1,0 +1,11 @@
+old_symbol	target
+??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@PAUCEngineSceneArray@@@Z	00babb50
+??0CEnginePrimitiveManagerSprites@@QAE@PAX@Z	00bacf70
+??0CEnginePrimitiveManager2DSprites@@QAE@PAUCEngineSceneArray@@@Z	00bad040
+??0CEnginePrimitiveManagerWeatherMask@@QAE@PAX@Z	00bb6a30
+??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@PAUCEngineSceneArray@@@Z	00bb6e00
+??0CEnginePrimitiveManagerDecal@@QAE@PAUCEngineSceneArray@@@Z	00bba480
+??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@PAUCEngineSceneArray@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	00bbeaf0
+??0CEnginePrimitiveManagerParticleLineGroup@@QAE@PAUCEngineSceneArray@@@Z	00bc4d90
+??0CEnginePrimitiveManagerText@@QAE@PAUCEngineSceneArray@@@Z	00bc6b50
+??0CEnginePrimitiveManagerLines@@QAE@PAUCEngineSceneArray@@@Z	00bc7e90

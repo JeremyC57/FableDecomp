@@ -1,0 +1,12 @@
+HEAD	00babb50 (pickany) v 0x0041C850 (strong): ??0CPixelFormat@@QAE@JJJJ@Z
+HEAD	00babb50 (pickany) v 0x009E27E0 (strong): ??0CVertexBufferBase@@QAE@XZ
+HEAD	00babb50 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00bad040 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00bb6e00 (pickany) v 0x009E27E0 (strong): ??0CVertexBufferBase@@QAE@XZ
+HEAD	00bb6e00 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00bba480 (pickany) v 0x009E27E0 (strong): ??0CVertexBufferBase@@QAE@XZ
+HEAD	00bba480 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00bbeaf0 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00bc4d90 (pickany) v 0x009E27E0 (strong): ??0CVertexBufferBase@@QAE@XZ
+HEAD	00bc4d90 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00bc6b50 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
