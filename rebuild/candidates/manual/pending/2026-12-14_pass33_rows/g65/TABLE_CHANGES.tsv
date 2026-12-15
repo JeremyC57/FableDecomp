@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+replace	?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z -> ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	00c383d0	00c62530	0x00C383D0 respelt CAmbientDef::ApplyTo (descriptive, pass 33 kit g65)
+delete	?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z	00c383d0	00c44ab0	0x00C44AB0 now calls 0x00C383D0 as CAmbientDef::ApplyTo (pass 33 kit g65)
+replace	?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z -> ?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	00c2c7b0	00c383d0	0x00C2C7B0 respelt CAmbientBankLayer::ApplyTo (descriptive, pass 33 kit g65)
+delete	?Add@CItemList_00c383d0@@QAEXPAUCRegisteredItem@@@Z	00c2c670	00c383d0	the respelled 0x00C383D0 calls PKCFlagPatch::ApplyTo, 0x00C2C670's self, already bound (pass 33 kit g65)
+delete	?Add@CItemList_00c2c7b0@@QAEXPAUCRegisteredItem@@@Z	00c2c670	00c2c7b0	the respelled 0x00C2C7B0 calls PKCFlagPatch::ApplyTo, 0x00C2C670's self, already bound (pass 33 kit g65)
+replace	?Add@CRegistryParent_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z -> ?ApplyTo@PKCDeferredBank@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	00c14a80	00c2c7b0	the respelled 0x00C2C7B0 calls PKCDeferredBank::ApplyTo, 0x00C14A80's self (pass 33 kit g65)

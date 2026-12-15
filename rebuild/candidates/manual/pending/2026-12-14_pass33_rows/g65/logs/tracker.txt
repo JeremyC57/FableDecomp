@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00c14a80	split_unknown	->	agree_descriptive	1	?ApplyTo@PKCDeferredBank@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+MOVE	00c2c670	split_unknown	->	agree_descriptive	1	?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z
+MOVE	00c2c7b0	standin	->	agree_descriptive	1	?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+MOVE	00c383d0	split_unknown	->	agree_descriptive	1	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+add	00c383d0	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	style	Parent (+4, CAmbientBankLayer) ApplyTo, then the inherited flag patch at +0x40, returning the 80-byte voice record; CAmbientEmitter::Definition (+4) points at it. Same signature as 0x00C14A80 PKCDeferredBank::ApplyTo / 0x00C2C7B0. No PDB or SDK name (pass 33 kit g65; was ?Add@CRegistryLayer_00c383d0@@)
+add	00c2c7b0	?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	style	Parent (+4, PKCDeferredBank) ApplyTo, then the inherited flag patch at +0x38; the middle layer between 0x00C383D0 CAmbientDef and 0x00C14A80. No PDB or SDK name (pass 33 kit g65; was ?Add@CRegistryLayer_00c2c7b0@@)

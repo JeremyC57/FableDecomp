@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c383d0   RELOCATION_MATCH PASS   ApplyTo
+00c2c7b0   RELOCATION_MATCH PASS   ApplyTo
+00c44ab0   WARN RELOC_NAME: ??0SEventRecord@@QAE@XZ -> 00c20390 labelled 'CSoundPosition::CSoundPosition'
+00c44ab0   WARN RELOC_NAME: ?GetPressed@SInputSnapshot@@QAEGJ@Z -> 00c27bc0 labelled 'CSoundPlayParameterOverride::GetGainSendFaders'
+00c44ab0   WARN STANDIN_LEAF ?Initialize@CAmbientEmitter@@QAEXXZ (catalog CMouseCursor::Initialize; names another function)
+00c44ab0   RELOCATION_MATCH PASS   Initialize
+
+WINS: 3
+  00c383d0 RELOCATION_MATCH CAmbientDef::?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+  00c2c7b0 RELOCATION_MATCH CAmbientBankLayer::?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+  00c44ab0 RELOCATION_MATCH CAmbientEmitter::?Initialize@CAmbientEmitter@@QAEXXZ

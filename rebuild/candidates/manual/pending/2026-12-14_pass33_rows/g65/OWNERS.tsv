@@ -1,0 +1,6 @@
+address	leaf
+00c383d0	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+00c2c7b0	?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+00c62530	?Play@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+00c44ab0	?Initialize@CAmbientEmitter@@QAEXXZ
+00c621b0	?Update@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z

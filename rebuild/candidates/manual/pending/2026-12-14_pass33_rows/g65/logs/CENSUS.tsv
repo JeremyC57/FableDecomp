@@ -1,0 +1,8 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	00c383d0	0	-	ok
+?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z	00c383d0	0	-	ok
+?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	00c2c7b0	0	-	ok
+?Add@CItemList_00c383d0@@QAEXPAUCRegisteredItem@@@Z	00c2c670	0	-	ok
+?Add@CItemList_00c2c7b0@@QAEXPAUCRegisteredItem@@@Z	00c2c670	0	-	ok
+?Add@CRegistryParent_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	00c14a80	0	-	ok
+# residual binders: 0
