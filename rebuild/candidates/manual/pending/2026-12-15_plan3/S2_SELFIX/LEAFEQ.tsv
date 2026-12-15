@@ -1,0 +1,18 @@
+address	head_leaf	new_leaf	map_old	map_new
+0087c490	??$GetSubDef@VCOccupiableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCOccupiableDef@@@@@Z	??$GetSubDef@VCOccupiableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCOccupiableDef@@@@@Z
+008c33e0	??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z	??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z
+008c3510	??$GetSubDef@VCMazeBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMazeBattleDef@@@@@Z	??$GetSubDef@VCMazeBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMazeBattleDef@@@@@Z
+008c5a50	??$GetSubDef@VCScorpionKingBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCScorpionKingBattleDef@@@@@Z	??$GetSubDef@VCScorpionKingBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCScorpionKingBattleDef@@@@@Z
+008c78f0	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z
+008c79b0	??$GetSubDef@VCAreaOfEffectAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@@Z	??$GetSubDef@VCAreaOfEffectAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@@Z
+008cbff0	??$GetSubDef@VCSummonerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonerDef@@@@@Z	??$GetSubDef@VCSummonerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonerDef@@@@@Z
+008cd0d0	??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBalverineBattleDef@@@@@Z	??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBalverineBattleDef@@@@@Z
+008e3240	??$GetSubDef@VCThunderBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThunderBattleDef@@@@@Z	??$GetSubDef@VCThunderBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThunderBattleDef@@@@@Z
+008e3300	??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z	??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z
+008e7790	??$GetSubDef@VCBriarRoseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBriarRoseDef@@@@@Z	??$GetSubDef@VCBriarRoseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBriarRoseDef@@@@@Z
+008ecda0	??$GetSubDef@VCDegradableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDegradableDef@@@@@Z	??$GetSubDef@VCDegradableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDegradableDef@@@@@Z
+008f00f0	??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z	??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z
+008f01b0	??$GetSubDef@VCCoinGameObstacleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCoinGameObstacleDef@@@@@Z	??$GetSubDef@VCCoinGameObstacleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCoinGameObstacleDef@@@@@Z
+00956590	??$GetSubDef@VCWhisperBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWhisperBattleDef@@@@@Z	??$GetSubDef@VCWhisperBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWhisperBattleDef@@@@@Z
+0095c5c0	??$GetSubDef@VCWaspQueenBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWaspQueenBattleDef@@@@@Z	??$GetSubDef@VCWaspQueenBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWaspQueenBattleDef@@@@@Z
+00978190	??$GetSubDef@VCGuildMasterDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGuildMasterDef@@@@@Z	??$GetSubDef@VCGuildMasterDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGuildMasterDef@@@@@Z
