@@ -9,8 +9,8 @@
 // Shape (family L018): the def pointer is zeroed after its address is pushed, the field is read before the hand-written
 //   release (load / dec / store count, Destroy at zero, no null test) -- the landed 0x007F4F40 idiom.
 // Copy fix (PLAN3 S2_FC1, family (c)): HEAD's same-TU stand-in body defined the PDB-named pick-any COMDAT
-//   ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z with fake bytes (11 B), and this object precedes the
-//   home 0x005ED4A0 in catalog order, so the link kept the fake body. The def side moves onto the shared engine/CTavernGameDef.h (its inline
+//   ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z with fake bytes (11 B), referenced by the graded call (the home 0x005ED4A0 precedes this
+//   object in catalog order, so the link keeps the home's copy; an open copy defect of the 2026-12-15 ruling). The def side moves onto the shared engine/CTavernGameDef.h (its inline
 //   StatGetTypeName), CThingBaseDef.h and CDefinitionManager.h, whose visible noinline FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY is the real body:
 //   the copy is object-identical to the home's. The def is read through the shared CDefPointer, whose destructor is the hand release.
 #define FABLE_RETAIL_BASE_OBJECT

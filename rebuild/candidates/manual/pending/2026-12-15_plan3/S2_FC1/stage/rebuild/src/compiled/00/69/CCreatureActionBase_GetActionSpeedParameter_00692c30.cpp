@@ -12,7 +12,8 @@
 //   destructor releases it behind a null test (`dec [ecx+4] ; jne` with the def kept in ecx: needs the stand-in body).
 // Copy fix (PLAN3 S2_FC1, family (c)): HEAD's same-TU stand-in body defined the PDB-named pick-any COMDAT
 //   ??$GetSubDef@VCCreatureStatsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureStatsDef@@@@@Z with fake bytes (25 B, over a made-up FindDef
-//   callee), and this object precedes the home 0x00696130 in catalog order, so the link kept the fake body. The def side moves onto the shared
+//   callee), referenced by the graded call (the home 0x00696130 precedes this object in catalog order, so the
+//   link keeps the home's copy; an open copy defect of the 2026-12-15 ruling). The def side moves onto the shared
 //   engine/CCreatureStatsDef.h (retail variant; the inline StatGetTypeName under FABLE_RETAIL_CCREATURESTATSDEF_TYPENAME_INLINE, FableWin.pdb),
 //   CThingBaseDef.h and CDefinitionManager.h, whose visible noinline FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY is the real body: the copy is
 //   object-identical to the home's. The creature model keeps its landed shape, the +0x70 word a raw const CThingBaseDef* (a CDefPointer

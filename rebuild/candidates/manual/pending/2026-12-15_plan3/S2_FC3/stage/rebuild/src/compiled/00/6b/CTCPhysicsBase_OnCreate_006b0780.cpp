@@ -21,7 +21,8 @@ class C3DVector { public:
 };
 class C2DVector { public: float X, Y; };
 // Copy fix (PLAN3 S2_FC3, family (c)): HEAD's same-TU stand-in bodies defined ??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z
-//   (home 0x006B0FA0, which this object precedes in catalog order, so the link kept the fake body) and
+//   (home 0x006B0FA0, referenced by the graded call;
+//   the home precedes this object in catalog order, so the link keeps the home's copy) and
 //   ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z (home 0x0042AF3C) with fake bytes over made-up
 //   FindDef_s7r callees. The def side moves onto the shared engine/CPhysicsDef.h, CThingBaseDef.h and CDefinitionManager.h: the visible noinline
 //   GETSUBDEF_BODY and the home's size-mode GetDef<CThingBaseDef> body are the real bodies. PhysicsDef.Clear() is the shared inline Reset(0)
