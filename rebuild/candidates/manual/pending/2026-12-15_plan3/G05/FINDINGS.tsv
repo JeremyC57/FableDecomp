@@ -1,0 +1,3 @@
+id	address	finding	evidence	next
+G05-1	00883530 00883640 00883750 00880e50	the three Process<list<..> > homes already define the PDB spelling, have no self line, and their only binder 0x00880E50 binds a made-up nested-list QAE spelling on a local model of a headered class	reloc_bindings.tsv, census	T3 header port of 0x00880E50 (T3_ADD)
+G05-2	00883920 008af120 00990a10 00ad3440	the tracker moves these to agree_std, not agree_pdb: STLport _Rb_tree members are in no PDB name set (not one _M_insert in egor/fablewin obj_functions or egod_carved_names), so the evidence is STLport 4.6 _tree.h (private) and the shared stlport/fable_map.h, with the binders that already bind AAE	naming_status after.json	-
