@@ -18,6 +18,9 @@
 //   CDefPointer<const CDefClassBase> and is released (the `mov edi,[eax+4] ; dec edi` shape); SetDynamicCast<const
 //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
 
+// Selection fix (PLAN3 S2_FC1S, advisor ruling S2_SUBDEF-4): the explicit specialization is now `inline` with an address-taking scaffolding
+//   helper (r16's form), so this object emits the COMDAT pick-any (selection 2) as every caller copy does; HEAD emitted it NODUPLICATES (an
+//   out-of-line explicit specialization), which a link with any caller copy rejected (LNK2005). Bytes and relocations unchanged.
 #include "fable_string.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CSubDefClassBase.h"
@@ -37,7 +40,7 @@ protected:
     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
 };
 
-template <>
+template <> inline
 bool CDefClassBase::GetSubDef<CCreatureStatsDef>(CDefPointer<const CCreatureStatsDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CCreatureStatsDef::StatGetTypeName());
@@ -47,4 +50,8 @@ bool CDefClassBase::GetSubDef<CCreatureStatsDef>(CDefPointer<const CCreatureStat
         return true;
     }
     return false;
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline specialization's pick-any COMDAT, as its callers' copies; never called; r16's form)
+typedef bool (CDefClassBase::*GetSubDefCCreatureStatsDefPtr)(CDefPointer<const CCreatureStatsDef>*) const;
+GetSubDefCCreatureStatsDefPtr AddressOfGetSubDefCCreatureStatsDef() { return &CDefClassBase::GetSubDef<CCreatureStatsDef>; }
 }

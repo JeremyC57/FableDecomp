@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00696130   WARN SHARED_HEADER_AVAILABLE CCreatureStatsDef (engine/CCreatureStatsDef.h)
+00696130   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00696130   RELOCATION_MATCH PASS   GetSubDef<CCreatureStatsDef>
+006c1b00   WARN SHARED_HEADER_AVAILABLE CBuyableHouseDef (engine/CBuyableHouseDef.h)
+006c1b00   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006c1b00   RELOCATION_MATCH PASS   GetSubDef<CBuyableHouseDef>
+
+WINS: 2
+  00696130 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCreatureStatsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureStatsDef@@@@@Z
+  006c1b00 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCBuyableHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyableHouseDef@@@@@Z
