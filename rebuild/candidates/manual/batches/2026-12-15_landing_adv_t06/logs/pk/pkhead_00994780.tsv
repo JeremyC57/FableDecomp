@@ -1,0 +1,6 @@
+# leaf ??1CFileDataInputStream@@UAE@XZ  source_a=yes  
+EQ	EQ	00993b10	b	pickany	11	11	n	n	??1CDataStream@@UAE@XZ
+EQ_AMBIG	EQ	00996ea0	c	pickany	36	36	n	n	??_GCDataStream@@UAEPAXI@Z
+EQ_AMBIG	EQ	00996ed0	c	pickany	36	36	n	n	??_GCDataStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDataInputStream@@UAE@XZ
+EQ	EQ	009971a0	c	pickany	49	49	n	n	??_GCFileDataInputStream@@UAEPAXI@Z

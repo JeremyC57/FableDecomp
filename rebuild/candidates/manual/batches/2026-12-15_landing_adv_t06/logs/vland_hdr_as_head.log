@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00994780   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+00994780   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00994780   WARN SHARED_HEADER_AVAILABLE CFileDataInputStream (engine/CFileDataInputStream.h)
+00994780   RELOCATION_MATCH PASS   ~CFileDataInputStream
+
+WINS: 1
+  00994780 RELOCATION_MATCH _global::??1CFileDataInputStream@@UAE@XZ

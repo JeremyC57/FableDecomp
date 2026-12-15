@@ -1,0 +1,10 @@
+00994780.obj ??_7CDataStream@@6B@ retail 0129a69c slots 4 BAD notes 0
+  0 OK 00996ea0 ??_ECDataStream@@UAEPAXI@Z ??_G bytes EQ (36)
+  1 BAD 00bfea08 ?_slot01@CDataStream@@UAEXXZ want ;__purecall
+  2 BAD 00bfea08 ?_slot02@CDataStream@@UAEXXZ want ;__purecall
+00994780.obj ??_7CFileDataInputStream@@6B@ retail 0129a728 slots 4 BAD notes 0
+  0 OK 009971a0 ??_ECFileDataInputStream@@UAEPAXI@Z ??_G bytes EQ (49)
+  1 BAD 00993bc0 ?_slot01@CDataStream@@UAEXXZ want ?SetPosition@CDataInputStream@@UAEXK@Z
+  2 BAD 00405fa0 ?_slot02@CDataStream@@UAEXXZ want ?GetPosition@CDataInputStream_Methods@@QAEKXZ
+  RETAIL_LONGER next dword 00995fb0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD
