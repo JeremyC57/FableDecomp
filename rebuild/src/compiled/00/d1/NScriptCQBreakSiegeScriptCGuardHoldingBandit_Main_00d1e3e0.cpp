@@ -95,11 +95,15 @@ public:
     virtual void v00();
 };
 }
-struct CIsThingConscious : public NScript::CPredicateBase {                              // vtable 0x012C2FE8
+// Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+// slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+namespace NScript {
+class CIsThingConscious : public CPredicateBase { public:                              // vtable 0x012C2FE8
     CScriptThing m_thing;                               // +0x04 (copied and destroyed out of line)
     CIsThingConscious(const CScriptThing& thing) : m_thing(thing) { }
     ~CIsThingConscious() { }
 };
+}
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
     CCountedPointer<void> PImp;                         // +0x08 Data, +0x0c Info
     CScriptGameResourceObjectScriptedThingBase() { }

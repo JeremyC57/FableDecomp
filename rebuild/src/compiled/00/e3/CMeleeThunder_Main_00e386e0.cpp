@@ -56,11 +56,15 @@ public:
 };
 }
 #pragma inline_depth(0)
-struct CIsThingConscious : public NScript::CPredicateBase {                              // vtable 0x012C2FE8: a filter holding a script thing
+// Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+// slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+namespace NScript {
+class CIsThingConscious : public CPredicateBase { public:                              // vtable 0x012C2FE8: a filter holding a script thing
     CScriptThing m_thing;                               // +0x04
     CIsThingConscious(const CScriptThing& thing) : m_thing(thing) { }
     ~CIsThingConscious() { }
 };
+}
 #pragma inline_depth()
 // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
 #include "engine/CEntityScriptBase.h"

@@ -25,11 +25,15 @@ public:
     virtual void v00();
 };
 }
-struct CIsThingConscious : public NScript::CPredicateBase {                               // vtable 0x012C2FE8: a filter holding a script thing
+// Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+// slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+namespace NScript {
+class CIsThingConscious : public CPredicateBase { public:                               // vtable 0x012C2FE8: a filter holding a script thing
     CScriptThing m_thing;                                // +0x04
     CIsThingConscious(const CScriptThing& thing) : m_thing(thing) { }
     ~CIsThingConscious() { }
 };
+}
 void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)

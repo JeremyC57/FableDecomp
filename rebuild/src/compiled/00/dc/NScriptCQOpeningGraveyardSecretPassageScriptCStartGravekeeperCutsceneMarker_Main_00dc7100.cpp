@@ -29,11 +29,15 @@ public:
     virtual bool operator()() const;                     // slot 0 (0x00CDDAB0)
 };
 }
-struct CIsThingConscious : public NScript::CPredicateBase {                               // NScript predicate, vtable 0x012C2FE8: Thing alive and not unconscious
+// Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+// slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+namespace NScript {
+class CIsThingConscious : public CPredicateBase { public:                               // NScript predicate, vtable 0x012C2FE8: Thing alive and not unconscious
     CScriptThing Thing;                                  // +0x04
     CIsThingConscious(const CScriptThing& thing) : Thing(thing) {}
     ~CIsThingConscious() {}
 };
+}
 
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

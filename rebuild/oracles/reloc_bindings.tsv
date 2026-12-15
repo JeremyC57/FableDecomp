@@ -5864,7 +5864,6 @@ __wcsupr	00f3fb8a	00557a10
 ??0CSoundPlayParameterOverride@@QAE@XZ	00c203a0	00c37840
 ?AddBoastQuestInfo@CQ_BountyHuntScript@NScript@@QAEXXZ	00d17ea0	00d17da0
 ?StartRound@CQ_FireHeartScript@NScript@@QAEXXZ	00d39960	00d3ad60
-??_7CIsThingConscious@@6B@	012c2fe8	00e16a80
 ?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ	00852160	00852fd0
 ?AddAction@CTCScriptedControl@@QAEXPAUCActionBase@NTCScriptedControl@@@Z	007137d0	00904030
 ?IsActionRunning@CTCScriptedControl@@QBE_NABVCCharString@@@Z	00712d70	009040f0
