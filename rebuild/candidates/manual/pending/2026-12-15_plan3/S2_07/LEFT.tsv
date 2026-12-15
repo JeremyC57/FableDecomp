@@ -1,0 +1,7 @@
+owner	target	X	P	reason
+008b0640	008b0640	?Stop@C@@QAEXXZ	?Stop@CCombatSequenceBase@@QAEXXZ	not edited
+008b5530	008b0a60	?CCombatSequence_WillPhysicalShieldNonMelee_dtor@@YIXPAUCCombatSequence_WillPhysicalShieldNonMelee@@@Z	??1CCombatSequenceBase@@UAE@XZ	not edited
+008b76a0	008b7640	_ForwardTarget_008b7640	?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ	not edited
+008b7ed0	008b7cf0	?ShouldPlayUnsheatheWeaponAction@@YI_NPAVCThing@@W4EUnsheatheWeaponType@@PA_N2@Z	?ShouldPlayUnsheatheWeaponAction@CCreatureAction_UnsheatheWeapons@@SI_NABVCThingCreatureBase@@W4EUnsheatheWeaponType@@AA_N2@Z	not edited
+008b88a0	008b88a0	?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@QAEPAVCCombatActionBase@@XZ	?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@UBEPAVCCreatureActionBase@@XZ	not edited
+008b8900	008b8900	?Clone@CCreatureAction_LeapLong@@QAEPAUCBase_0062f3b0@@XZ	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ	not edited

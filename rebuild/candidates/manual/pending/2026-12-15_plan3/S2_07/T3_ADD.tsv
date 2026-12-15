@@ -1,0 +1,2 @@
+source	address	unit	reason
+plan3_S2_07	0x008B88A0	header port	the Clone family (virtual CCreatureActionBase* Clone() const) needs CCreatureActionBase in the row hierarchy: 0x008B88A0 0x008B8900 (S2_07), 0x00868500 (S2_03), 0x0084C4E0 (S2_01)

@@ -1,0 +1,6 @@
+id	address	finding	evidence	next
+S2_07-1	-	the creature-action constructor run 0x008B8110..0x008BD390 is the cheapest S2 shape so far: ten pointer-to-reference self respells, each proven by one map line, the callees keeping their landed spellings (`&owner`, `&target`)	OBJEQ logs	more such runs in later S2 kits
+S2_07-2	008bd7f0 01268328	the class move into NCreatureMode (RTTI) renames its vftable; 0x00741730 already binds the NCreatureMode vftable spelling, and the strong-definition pre-check and the owner link show no clash	logs/STRONGDEF.txt	none
+S2_07-3	008b88a0 008b8900	Clone returning CCreatureActionBase* needs the base in the row hierarchy (third time: S2_01 0084c4e0, S2_03 00868500): one header-port family	PILOT.tsv	header port family (Clone)
+S2_07-4	008b95a0 008bd7f0	respell_batch: no predicted move for the rtti_identified self, and a table add with target `-` for a placeholder slot (dropped), as S2_03-1 / S2_04-1	build output	tools02 G2
+S2_07-5	008bd7f0	the RTTI class name reveals vftable debt the stand-in hid (vtgate2 BAD: v00 placeholder slot, the table short of retail's 6 slots), recorded in VT_ACCEPT.tsv with the expected verdict file, as S2_01-3	logs/vt_008bd7f0.expected	the class's vftable model (E1 route for its deleting destructor)

@@ -1,0 +1,16 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+??_7CModeChargeForcePush@@6B@	01268328	0	-	ok
+??0CCreatureAction_GoUnderground@@QAE@PAVCThingCreatureBase@@@Z	008b8110	0	rebuild/src/compiled/00/92/CAIStateGroupCreatureGoUnderground_Update_00920730.cpp;rebuild/src/compiled/00/92/CAIStateGroupCreatureIdleUnderground_OnActivate_009208e0.cpp	ok
+?PerformAction@CCreatureAction_CastWillTurncoatSpell@@QAEXXZ	008b95a0	0	rebuild/tests/00/8b/CCreatureActionCastWillTurncoatSpell_PerformAction_008b95a0_test.cpp	ok
+??0CCreatureAction_FinishFireballSpell@@QAE@PAVCThingCreatureBase@@@Z	008bce10	0	-	ok
+??0CCreatureAction_FinishFireballSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bce50	0	-	ok
+??0CCreatureAction_TeleportOut@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVC3DVector@@_N@Z	008bcfb0	0	rebuild/src/compiled/00/8b/CCreatureActionTeleportOut_CCreatureActionTeleportOut_008beab0.cpp;rebuild/src/compiled/00/8b/CCreatureActionTeleportOut_CCreatureActionTeleportOut_008bcea0.cpp;rebuild/src/compiled/00/8b/CCreatureActionTeleportOut_CCreatureActionTeleportOut_008bcf20.cpp;rebuild/tests/00/8b/CCreatureActionTeleportOut_Clone_008bea80_test.cpp;rebuild/tests/00/8b/CCreatureActionTeleportOut_CCreatureActionTeleportOut_008beab0_test.cpp	ok
+??0CCreatureAction_BeingForcePushed@@QAE@PAVCThingCreatureBase@@@Z	008bd0b0	0	-	ok
+??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@PAVCThingCreatureBase@@VCCharString@@@Z	008bd170	0	rebuild/tests/00/8b/CCreatureActionBuildUpDivineWrathSpell_CCreatureActionBuildUpDivineWrathSpell_008bd170_test.cpp	ok
+??0CCreatureAction_ReleaseDivineWrathSpell@@QAE@PAVCThingCreatureBase@@@Z	008bd1c0	0	-	ok
+??0CCreatureAction_ReleaseAndLoopDivineWrathSpell@@QAE@PAVCThingCreatureBase@@@Z	008bd220	0	-	ok
+??0CCreatureAction_BuildUpUnholyPowerSpell@@QAE@PAVCThingCreatureBase@@VCCharString@@@Z	008bd2e0	0	rebuild/tests/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0_test.cpp	ok
+??0CCreatureAction_ReleaseUnholyPowerSpell@@QAE@PAVCThingCreatureBase@@@Z	008bd330	0	-	ok
+??0CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@QAE@PAVCThingCreatureBase@@@Z	008bd390	0	-	ok
+??0CModeChargeForcePush@@QAE@PAVCThing@@_N@Z	008bd7f0	0	rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_Alloc_00742ca0.cpp;rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_CModeChargeForcePush_00741730.cpp;rebuild/src/compiled/00/8b/CCreatureActionForcePushInto_Initialise_008b9ff0.cpp	ok
+# residual binders: 0

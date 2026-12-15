@@ -1,0 +1,2 @@
+address	verdict
+008bd7f0	GATE2 BAD (debt): the local one-slot CModeChargeForcePush model, now named as its RTTI class NCreatureMode::CModeChargeForcePush, is checked against retail 0x01268328 (slot 0 a v00 placeholder where retail has the composite deleting destructor; RETAIL_LONGER; RTTI_SLOTS 6 v 1); at HEAD the stand-in name hid it (retail vftable not found). The CAnimFilterOfGroup table verdict is unchanged. Expected logs/vt_008bd7f0.expected; HEAD logs/vthead_008bd7f0.txt (as S2_01 0x00848DB0)

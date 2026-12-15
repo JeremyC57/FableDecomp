@@ -1,0 +1,21 @@
+address	family	kind	route	owner_rows	outcome	proof_or_reason
+008b0640	B6c_self_classmove	classmove	header_test_first	008b0640	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008b0a60	B5_binder_other	other	header_test_first	008b5530	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008b7640	B3_binder_alias	alias	header_test_first	008b76a0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008b7cf0	B4_binder_classmove	classmove	header_test_first	008b7ed0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008b8110	B6a_self_signature	signature	respell_existing_model	008b8110	PASS	objeq_rename (1 line): references (Ego_r / FableWin); the callees take &owner / &target
+008b88a0	E2_rtti_emit_letters	letters_virtual	respell_existing_model	008b88a0	HELD	Clone returns CCreatureActionBase* (virtual const); the row model has no CCreatureActionBase in its hierarchy (as S2_01 0084c4e0, S2_03 00868500): a port onto engine/CCreatureActionBase.h
+008b8900	E2_rtti_emit_letters	letters_virtual	respell_existing_model	008b8900	HELD	Clone returns CCreatureActionBase* (virtual const); the row model has no CCreatureActionBase in its hierarchy (as S2_01 0084c4e0, S2_03 00868500): a port onto engine/CCreatureActionBase.h
+008b95a0	E2_rtti_emit_letters	letters_virtual	respell_existing_model	008b95a0	PASS	objeq_rename (1 line): virtual (UAE); the local CCombatActionBase model's data-word vptr becomes a declared virtual (same layout)
+008bce10	B6a_self_signature	signature	respell_existing_model	008bce10	PASS	objeq_rename (1 line): references (Ego_r / FableWin); the callees take &owner / &target
+008bce50	B6a_self_signature	signature	respell_existing_model	008bce50	PASS	objeq_rename (1 line): references (Ego_r / FableWin); the callees take &owner / &target
+008bcfb0	B6a_self_signature	signature	respell_existing_model	008bcfb0	PASS	objeq_rename (1 line): (CThingCreatureBase&, CThing&, C3DVector&, bool), the PDB vector non-const
+008bd0b0	B6a_self_signature	signature	respell_existing_model	008bd0b0	PASS	objeq_rename (1 line): references (Ego_r / FableWin); the callees take &owner / &target
+008bd170	B6a_self_signature	signature	respell_existing_model	008bd170	PASS	objeq_rename (1 line): references (Ego_r / FableWin); the callees take &owner / &target
+008bd1c0	B6a_self_signature	signature	respell_existing_model	008bd1c0	PASS	objeq_rename (1 line): references (Ego_r / FableWin); the callees take &owner / &target
+008bd220	B6a_self_signature	signature	respell_existing_model	008bd220	PASS	objeq_rename (1 line): references (Ego_r / FableWin); the callees take &owner / &target
+008bd2e0	B6a_self_signature	signature	respell_existing_model	008bd2e0	PASS	objeq_rename (1 line): references (Ego_r / FableWin); the callees take &owner / &target
+008bd330	B6a_self_signature	signature	respell_existing_model	008bd330	PASS	objeq_rename (1 line): references (Ego_r / FableWin); the callees take &owner / &target
+008bd390	B6a_self_signature	signature	respell_existing_model	008bd390	PASS	objeq_rename (1 line): references (Ego_r / FableWin); the callees take &owner / &target
+008bd7f0	B6c_self_classmove	classmove	respell_existing_model	008bd7f0	PASS	objeq_rename (3 lines): the class moves into NCreatureMode (RTTI) and the constructor takes CThing&; its vftable and placeholder slot move with it
+01268328	B7_fixable_vft_data	vft_std	respell_existing_model	008bd7f0	PASS	with 008bd7f0: ??_7CModeChargeForcePush@NCreatureMode@@6B@ (RTTI); the stand-in table line is deleted (its only binder is respelt)

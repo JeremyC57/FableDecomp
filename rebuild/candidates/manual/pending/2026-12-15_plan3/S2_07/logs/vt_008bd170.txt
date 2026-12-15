@@ -1,0 +1,5 @@
+008bd170.obj ??_7CCreatureAction_BuildUpDivineWrathSpell@@6B@ retail 0127e8d4 slots 1 BAD notes 0
+  0 BAD 008be1b0 ?v00@CCreatureAction_BuildUpDivineWrathSpell@@UAEXXZ want ??_GCCreatureAction_BuildUpDivineWrathSpell@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 48, 1 emitted (our table is short)
+GATE2 BAD

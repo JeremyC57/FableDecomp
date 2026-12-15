@@ -1,0 +1,14 @@
+old_symbol	target
+??0CCreatureAction_GoUnderground@@QAE@PAVCThingCreatureBase@@@Z	008b8110
+?PerformAction@CCreatureAction_CastWillTurncoatSpell@@QAEXXZ	008b95a0
+??0CCreatureAction_FinishFireballSpell@@QAE@PAVCThingCreatureBase@@@Z	008bce10
+??0CCreatureAction_FinishFireballSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bce50
+??0CCreatureAction_TeleportOut@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVC3DVector@@_N@Z	008bcfb0
+??0CCreatureAction_BeingForcePushed@@QAE@PAVCThingCreatureBase@@@Z	008bd0b0
+??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@PAVCThingCreatureBase@@VCCharString@@@Z	008bd170
+??0CCreatureAction_ReleaseDivineWrathSpell@@QAE@PAVCThingCreatureBase@@@Z	008bd1c0
+??0CCreatureAction_ReleaseAndLoopDivineWrathSpell@@QAE@PAVCThingCreatureBase@@@Z	008bd220
+??0CCreatureAction_BuildUpUnholyPowerSpell@@QAE@PAVCThingCreatureBase@@VCCharString@@@Z	008bd2e0
+??0CCreatureAction_ReleaseUnholyPowerSpell@@QAE@PAVCThingCreatureBase@@@Z	008bd330
+??0CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@QAE@PAVCThingCreatureBase@@@Z	008bd390
+??0CModeChargeForcePush@@QAE@PAVCThing@@_N@Z	008bd7f0
