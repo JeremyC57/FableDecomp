@@ -1,0 +1,5 @@
+address	leaf
+00a7f2a0	?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+00a7f290	?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+00a7f2b0	?GetNodeType@CNavNavigableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
+00a75b40	?GetLeafNodeAt@CNavNavigableLeafNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z

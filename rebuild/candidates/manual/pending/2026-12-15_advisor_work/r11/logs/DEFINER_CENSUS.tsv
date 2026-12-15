@@ -1,0 +1,6 @@
+# landed sources naming CNavNavigableLeafNode (37 rows with the kit applied), compiled with catalog flags; COMDAT/strong definitions of the four r11 symbols:
+00a75b40	?GetLeafNodeAt@CNavNavigableLeafNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
+00a7f290	?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+00a7f2a0	?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+00a7f2b0	?GetNodeType@CNavNavigableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
+# rows compiled: 37

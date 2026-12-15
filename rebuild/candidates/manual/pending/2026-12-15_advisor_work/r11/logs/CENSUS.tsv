@@ -1,0 +1,6 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?M@C_00a7f2a0@@QAEPAXXZ	00a7f2a0	0	-	ok
+?M@C_00a7f290@@QAEPAXXZ	00a7f290	0	-	ok
+?CNavNavigableLeafNode_GetNodeType@@YIHXZ	00a7f2b0	0	-	ok
+?CNavNavigableLeafNode_GetLeafNodeAt@@YIPAXPAXHH@Z	00a75b40	0	-	ok
+# residual binders: 0
