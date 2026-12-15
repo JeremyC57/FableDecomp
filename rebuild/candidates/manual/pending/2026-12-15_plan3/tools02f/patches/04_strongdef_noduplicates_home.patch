@@ -1,0 +1,74 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
+index 4fec55c06b..e8e0fc675e 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
+@@ -7,7 +7,10 @@ flags, OUT/sd/), and a hit is a clash when the two definitions cannot coexist in
+ definition (a plain section, or a COMDAT of selection 1, no duplicates). A clash the owner's HEAD object already had, or that an Option S thin
+ row's landed parent unit carries, is HEAD's debt; a clash with a row the kit lists in DEFINERS.txt / OWNER_DEFINERS.txt is left to the full
+ link of step 7 / 7b, which compares it with the definers' own link (PLAN3 section 8's ConvertVector / C3DAnimationInterpolator debts read so
+-in r20). Any other clash, with a landed owner the kit did not declare, stops the run before step 7.
++in r20). Any other clash, with a landed owner the kit did not declare, stops the run before step 7. (tools02f, S2_SUBDEF-4) A NEW pick-any copy
++(the row's HEAD object lacked it) of a symbol whose home defines it NODUPLICATES stops even with the home declared: the VC7.1 link gives
++LNK2005 for it, and when HEAD's link already lists that symbol the symbol-only link comparison did not show the extra copy. The EXTRA_RULES
++exception: the copy is comdat_cmp IDENTICAL to the home's and the home is in the kit's HOME_FIX_NEXT.txt (its selection fix is the next kit).
+ Rows of the kit itself, and an Option S thin row's parent (the same translation unit), are not compared with each other.
+ Origin: giving a local class its RTTI name exposed a constructor that retail inlines while a landed owner defines it strongly out of line
+ (0x00848DB0 CModeSleepBed against 0x0084B7C0, S2_01).
+@@ -78,13 +81,16 @@ ent = catalog(); os.makedirs(os.path.join(out, 'sd'), exist_ok=True)
+ THIN = re.compile(r'^\s*#\s*include\s*"\.\./src/compiled/([^"]+)"\s*$')
+ bysrc = {}
+ for x, kv in ent.items(): bysrc.setdefault(kv.get('Source', '-'), x)
+-unitof = {}
++unitof = {}; leafself = {}; haveself = set().union(*selfof.values()) if selfof else set()
+ for x, kv in ent.items():
+     try: s = open('rebuild/src/compiled/' + kv.get('Source', '-'), encoding='utf-8', errors='replace').read()
+     except OSError: continue
++    m = re.search(r'^// Leaf:\s*(\?\S+)', s, re.M)   # (tools02f, S2_SUBDEF-4) a landed row's Leaf is its self even with no self_symbols line
++    if m and '@' in m.group(1) and x not in haveself: leafself.setdefault(m.group(1), set()).add(x)
+     code = [l for l in re.sub(r'/\*.*?\*/', '', s, flags=re.S).splitlines() if l.strip() and not l.strip().startswith('//')]
+     if code and len(code) == 1 and THIN.match(code[0]) and THIN.match(code[0]).group(1) in bysrc: unitof[x] = bysrc[THIN.match(code[0]).group(1)]
+ for t_, p_ in par.items(): unitof[t_] = p_
++for k_, v_ in leafself.items(): selfof.setdefault(k_, set()).update(v_)   # rows with no graded self line (0x008C3510 / 0x008F00F0 had none)
+ U = lambda x: unitof.get(x, x)
+ AN = re.compile(r'\?A0x[0-9a-f]{8}'); NA = lambda s: AN.sub('?A0x', s)
+ cache = {}
+@@ -97,6 +103,12 @@ def other_defs(x):
+         cache[x] = defs(o) if os.path.exists(o) else None
+     return cache[x]
+ stops, debt, inlink, checked = [], [], [], 0
++# (tools02f, S2_SUBDEF-4; EXTRA_RULES "A caller copy identical to a NODUPLICATES home") HOME_FIX_NEXT.txt: the home addresses whose
++# selection fix is this agent's very next kit. A new pick-any copy identical to such a home's NODUPLICATES copy is booked (NEXTFIX) instead
++# of stopping, and its symbol is written to OUT/NEXTFIX_SYMBOLS.txt so the links of steps 7 / 7b excuse that symbol's gained definers.
++homefix = set(); nextfix = []; nextsyms = set()
++p = os.path.join(kit, 'HOME_FIX_NEXT.txt')
++if os.path.exists(p): homefix = {x.lower().replace('0x', '').zfill(8) for x in open(p).read().split()}
+ for a in rows:
+     o = os.path.join(out, 'lv', a[:2], a[2:4], a, a + '.obj')
+     if not os.path.exists(o): print('no object', a); sys.exit(1)
+@@ -110,6 +122,16 @@ for a in rows:
+             line = '%s (%s) v 0x%s (%s): %s' % (a, kind, x.upper(), k2, sym[:110])
+             if sym in hd and not (hd[sym] == 'pickany' and k2 == 'pickany'): debt.append(line)          # the owner's HEAD object had it
+             elif a in par and par[a] not in newrows and par[a] not in rows: debt.append(line + ' [the landed parent unit 0x%s carries it]' % par[a].upper())
++            elif kind == 'pickany' and k2 == 'strong':   # (tools02f, S2_SUBDEF-4) a new pick-any copy of a NODUPLICATES home's self
++                r = subprocess.run(['python3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'comdat_cmp.py'), sym, os.path.join(out, 'sd', x + '.obj'), o], capture_output=True, text=True)
++                open(os.path.join(out, 'COMDAT_CMP_home_%s_%s.txt' % (x, a)), 'w').write(r.stdout + r.stderr)
++                fl = {l.split('\t')[0]: l.split('\t')[-1] for l in r.stdout.splitlines() if '\t' in l}
++                ident = all(fl.get(k) == 'same' for k in ('size', 'bytes', 'relocs'))   # the ruling: bytes and relocation names (the selection differs by definition)
++                if ident and x in homefix:
++                    nextfix.append(line + ' [identical to the NODUPLICATES home; its selection fix is the next kit (HOME_FIX_NEXT.txt)]'); nextsyms.add(sym)
++                else:
++                    stops.append(line + ' [tools02f, S2_SUBDEF-4: the home 0x%s emits it NODUPLICATES (selection 1 or a plain section), so a new pick-any copy is an LNK2005 even when the link already lists the symbol; %s]'
++                                 % (x.upper(), 'identical, but the home is not in HOME_FIX_NEXT.txt' if ident else 'and the copy is not comdat_cmp identical to the home'))
+             elif x in linked: inlink.append(line)                                                        # step 7 / 7b link with 0x<x>
+             else: stops.append(line)
+ # ---- (tools02d, S2_CST-2) each new self of the kit against the landed objects that may define it.
+@@ -245,6 +267,8 @@ with open(os.path.join(out, 'STRONGDEF.txt'), 'w') as f:
+     for s in sorted(set(nocomp)): f.write('NOCOMPILE\t0x%s: no catalog entry, or it does not compile here (not read)\n' % s.upper())
+     for s in debt: f.write('HEAD\t' + s + '\n')
+     for s in inlink: f.write('LINKED\t' + s + '\n')
+-print('strong-definition pre-check: %d row objects, %d self hits compiled, %d clashes, %d HEAD debt, %d with a declared definer (judged by the link) (STRONGDEF.txt)' % (len(rows), checked, len(stops), len(debt), len(inlink)))
++    for s in nextfix: f.write('NEXTFIX\t' + s + '\n')
++open(os.path.join(out, 'NEXTFIX_SYMBOLS.txt'), 'w').write(''.join(s + '\n' for s in sorted(nextsyms)))
++print('strong-definition pre-check: %d row objects, %d self hits compiled, %d clashes, %d HEAD debt, %d with a declared definer (judged by the link), %d identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)' % (len(rows), checked, len(stops), len(debt), len(inlink), len(nextfix)))
+ print('new-self check (S2_CST-2): %d new selves (%d homes define no copy, %d anonymous-namespace), %d candidate objects read (%d landed compiled, %d not compilable), %d define the self: %d identical pick-any copies, %d T3 pick-any debt' % (len(newself), len(noself), len(anon), nchk, ncomp, len(set(nocomp)), len(same) + len(sdebt) + sum(' new self ' in s for s in stops), len(same), len(sdebt)))
+ if stops: print(*stops[:20], sep='\n'); sys.exit(1)

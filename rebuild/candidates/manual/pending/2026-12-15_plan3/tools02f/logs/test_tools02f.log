@@ -1,0 +1,34 @@
+== A. lmap.py section-leaf keys (patch 01)
+ok   A unpatched: lmap gives 0 label lines for 0x0074B2B0
+ok   A unpatched: LEAFEQ 0x0074B2B0 FAILS on the renumbered labels
+ok   A patched: lmap gives 10 label lines for 0x0074B2B0
+ok   A patched: LEAFEQ 0x0074B2B0 PASS with no pinned label line
+ok   A control: on 9 other owner pairs the patched lines include every unpatched line
+== B. respell_batch agree_std prediction (patch 02)
+ok   B unpatched: 0 predicted moves, 4 tracker mismatches
+ok   B patched: 4 predicted moves, the tracker check matches
+ok   B patched: the 4 moves are split_unknown -> agree_std
+== C. leafeq.py ?A0x normalisation (patch 05)
+ok   C setup: the two compiles hash the anonymous namespace differently
+ok   C unpatched: the pinned leaf FAILS
+ok   C patched: the same leaf with differing hashes PASS
+ok   C patched: the normalised ?A0x@ form PASS
+ok   C patched: a different leaf FAILS
+ok   C patched: anonymous against named FAILS
+== D. apply_table.py ?A0x matching (patch 05)
+ok   D unpatched: a delete with another hash misses
+ok   D patched: the delete applies (misses 0) and the line is gone
+ok   D patched: an add of the normalised spelling is a duplicate
+ok   D patched: two table spellings that differ by hash alone stay ambiguous (miss)
+== E. lnk_gained.py, definers gained on an existing clash (patch 03)
+ok   E unpatched: the symbol-only comparison reads 0 gained on S2_SUBDEF's owner link
+ok   E patched: lnk_gained lists the definers gained on S2_SUBDEF's GetSubDef clashes
+ok   E patched: a definer added to an existing clash is gained; a thin row's object counts as its parent's
+ok   E patched: an excused symbol is not counted (and is reported on stderr)
+ok   E patched: land_check.sh parses
+== F. strongdef_check.py, NODUPLICATES home v a new pick-any copy (patch 04)
+ok   F unpatched: exit 0 and no GetSubDef line: the homes have no self_symbols line, so 6b never sees their copies
+ok   F patched: CLASH on the GetSubDef<CMazeBattleDef> and <CTavernGameCoinBaseDef> copies
+ok   F patched + HOME_FIX_NEXT.txt: exit 0, NEXTFIX lines, both symbols in NEXTFIX_SYMBOLS.txt
+failures: 0
+TEST_TOOLS02F_OK
