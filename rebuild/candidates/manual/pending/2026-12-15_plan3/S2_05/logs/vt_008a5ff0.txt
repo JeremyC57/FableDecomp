@@ -1,0 +1,5 @@
+008a5ff0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 1 BAD notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+  RETAIL_LONGER next dword 004aa8b0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 1 emitted (our table is short)
+GATE2 BAD

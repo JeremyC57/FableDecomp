@@ -1,0 +1,4 @@
+id	address	finding	evidence	next
+S2_05-1	-	PLAN3 S2_05 and S2_06 are 46 of 62 header_test_first (CPlayerGui, CQuestManager, CTCInventory, CGameScriptInterface protected members, CThingSearchTools); their respell lines (16) fit one kit, so this kit covers both PLAN3 ids	PILOT.tsv	header rounds for CPlayerGui / CQuestManager / CThingSearchTools
+S2_05-2	008abdf0 008ac5d0 008adba0 008adc30 008ac7a0	the CThingSearchTools / CTCEntityEvents template instances are defined on row-local `*Methods` subclasses of headered classes; respelling them is the n13 shape, so they queue as header ports (one family, five rows here)	PILOT.tsv	header port family
+S2_05-3	008954a0 008a37b0 008a5ff0 008ad050	respell_batch again predicted no move for the rtti_identified selves and wrote table adds with target `-` for the row's own pick-any inlines (HAND lines); the adds were dropped and EXPECTED_MOVES carries the measured moves (as S2_03-1, S2_04-1)	build output	tools02 G2

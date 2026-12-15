@@ -1,0 +1,6 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?EntityFollowThing@CGameScriptInterface@@QBEXABVCScriptThing@@0M_N@Z	008954a0	0	rebuild/tests/00/89/CGameScriptInterface_EntityFollowThing_008954a0_test.cpp;rebuild/tests/00/89/CGameScriptInterface_CanThingBeSensedByOtherThing_0089c910_test.cpp;rebuild/tests/00/89/CGameScriptInterface_IsThingAwareOfOtherThingInAnyWay_0089ce70_test.cpp	ok
+?GetScriptingStateGroup@CGameScriptInterface@@QAEKVCScriptThing@@@Z	008a37b0	0	rebuild/tests/00/89/CGameScriptInterface_CanThingBeSensedByOtherThing_0089c910_test.cpp;rebuild/tests/00/89/CGameScriptInterface_IsThingAwareOfOtherThingInAnyWay_0089ce70_test.cpp	ok
+?SetKillSelfAndStealableItemAfterReachingDestination@CGameScriptInterface@@QAEXVCScriptThing@@E@Z	008a5ff0	0	rebuild/tests/00/89/CGameScriptInterface_CanThingBeSensedByOtherThing_0089c910_test.cpp;rebuild/tests/00/89/CGameScriptInterface_IsThingAwareOfOtherThingInAnyWay_0089ce70_test.cpp	ok
+??$ForEachMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@UCGameScriptInterface_MsgOnLevelLoaded_Callback@@@CMessageEventManager@@QAEJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAUCGameScriptInterface_MsgOnLevelLoaded_Callback@@@Z	008ad050	0	-	ok
+# residual binders: 0

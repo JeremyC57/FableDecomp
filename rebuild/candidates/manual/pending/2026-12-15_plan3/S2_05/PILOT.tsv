@@ -1,0 +1,63 @@
+address	plan3_kit	family	kind	route	owner_rows	outcome	proof_or_reason
+004374d0	S2_05	B5_binder_other	other	header_test_first	00892050	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00437800	S2_05	B3_binder_alias	alias	header_test_first	008918c0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00437ce0	S2_05	B3_binder_alias	alias	header_test_first	00891fa0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00438440	S2_05	B5_binder_other	other	header_test_first	00892050	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0043a2a0	S2_05	B3_binder_alias	alias	header_test_first	00892810	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+004af610	S2_05	B3_binder_alias	alias	header_test_first	00896a30	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+004af670	S2_05	B5_binder_other	other	header_test_first	00891490	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+004b0160	S2_05	B5_binder_other	other	header_test_first	00892f80	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+004b0d30	S2_05	B3_binder_alias	alias	header_test_first	00896a30	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+004b1d30	S2_05	B5_binder_other	other	header_test_first	00892f80	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+004b4260	S2_05	B5_binder_other	other	header_test_first	00892ea0,00892ee0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+004fc180	S2_05	B3_binder_alias	alias	header_test_first	00891e30	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+005829cd	S2_05	B4_binder_classmove	classmove	header_test_first	00896e60	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0058502d	S2_05	B4_binder_classmove	classmove	header_test_first	00896e60	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00593666	S2_05	B5_binder_other	other	respell_existing_model	008954a0	HELD	the binder 0x008954A0 calls GetDef<CExpressionDef> through a same-TU noinline stand-in with an out pointer (its frame needs the call to escape); the PDB template member of CDefinitionManager needs the header class: header port
+005bfa8e	S2_05	B5_binder_other	other	header_test_first	008986d0,008987e0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+005bfac6	S2_05	B3_binder_alias	alias	header_test_first	00898840	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+005bfc90	S2_05	B3_binder_alias	alias	header_test_first	00895a10	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00634160	S2_05	B5_binder_other	other	header_test_first	008913c0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0064f885	S2_05	B3_binder_alias	alias	header_test_first	00891ad0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0065b349	S2_05	B3_binder_alias	alias	header_test_first	00896120	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+006a1620	S2_05	B5_binder_other	other	header_test_first	00890250	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+006e5800	S2_05	B3_binder_alias	alias	header_test_first	00890710	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+006e71f0	S2_05	B3_binder_alias	alias	header_test_first	00892f80,00892fd0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+006e7510	S2_05	B5_binder_other	other	header_test_first	00893ec0,00893f80,00894300,00894370	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+006e7530	S2_05	B5_binder_other	other	header_test_first	00893ec0,00893f80,00894300,00894370	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0082a340	S2_05	B3_binder_alias	alias	header_test_first	00891fa0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00892810	S2_05	E2_rtti_emit_letters	letters_virtual	respell_existing_model	00892810	HELD	the PDB self passes C2DVector / CRGBColour / CCharString references on to CPlayerGui::AddScriptScreenText 0x0043A2A0, which the row calls on a CGameUI_Retail stand-in of the headered CPlayerGui (0x0043A2A0 is itself a header_test_first line here): both respell together with the CPlayerGui port
+008954a0	S2_05	E2_rtti_emit_letters	letters_virtual	respell_existing_model	008954a0	PASS	objeq_rename (1 line): virtual (UBE)
+00896120	S2_05	E2_rtti_emit_letters	letters_virtual	respell_existing_model	00896120	HELD	the PDB self takes const C3DVector& and passes it to CTCVillage::TryToRespawnDefNamed 0x0065B349, which the row models on a stand-in (0x0065B349 is a header_test_first line here): respell with that port
+008abf20	S2_05	B3_binder_alias	alias	respell_existing_model	00893960	HELD	the binder 0x00893960 instantiates FindMostRecentMessage on a local CBoastFilter stand-in; the PDB template argument is CFilter_Bind3<CMessageEventFilter_IsOfType, HasExtraData, OccuredBetween>: a template model port
+013b89fc	S2_05	B7_fixable_vft_data	data_alias	header_test_first	00892d80	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+004faee0	S2_06	B5_binder_other	other	header_test_first	008a0cb0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0057b26f	S2_06	B3_binder_alias	alias	header_test_first	008995d0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00639ba0	S2_06	B5_binder_other	other	header_test_first	0089e4c0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+006d5850	S2_06	B3_binder_alias	alias	header_test_first	008a80f0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+006e0970	S2_06	B5_binder_other	other	header_test_first	0089f910,0089f9e0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00706000	S2_06	B3_binder_alias	alias	header_test_first	0089b530	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00706290	S2_06	B5_binder_other	other	header_test_first	0089b330	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00734190	S2_06	B5_binder_other	other	header_test_first	0089dff0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00734210	S2_06	B5_binder_other	other	header_test_first	0089aff0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+007352d0	S2_06	B5_binder_other	other	header_test_first	0089dff0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00744440	S2_06	B3_binder_alias	alias	header_test_first	0089d340	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0082e090	S2_06	B4_binder_classmove	classmove	header_test_first	008a1cc0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0089ac80	S2_06	E2_rtti_emit_letters	letters_virtual	respell_existing_model	0089ac80	LEFT	STLport family (N1): std::list<CCharString> parameter over a local list model
+008a0cb0	S2_06	E2_rtti_emit_letters	letters_virtual	respell_existing_model	008a0cb0	LEFT	STLport family (N1): std::set<unsigned long> parameter over a local CStringSet stand-in
+008a37b0	S2_06	E2_rtti_emit_letters	letters_virtual	respell_existing_model	008a37b0	PASS	objeq_rename (1 line): virtual, returns EScriptingStateGroups (engine/EScriptingStateGroups.h); the TC stand-in member is CTCAIScratchpad::ScriptingStateGroup (Ego_r +0x38)
+008a5ff0	S2_06	E2_rtti_emit_letters	letters_virtual	respell_existing_model	008a5ff0	PASS	objeq_rename (1 line): virtual, bool argument (the byte store is unchanged)
+008ab230	S2_06	B6b_self_alias	alias	header_test_first	008ab230	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008abaa0	S2_06	B6b_self_alias	alias	header_test_first	008abaa0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008abbf0	S2_06	B6b_self_alias	alias	header_test_first	008abbf0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008abdf0	S2_06	B6a_self_signature	signature	respell_existing_model	008abdf0	HELD	the row models engine/CThingSearchTools.h's class as a row-local CThingSearchToolsMethods subclass; the PDB self is the template member of the headered class: a header port (n13 rule)
+008ac4d0	S2_06	B5_binder_other	other	header_test_first	008ac4b0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008ac5d0	S2_06	B6a_self_signature	signature	respell_existing_model	008ac5d0	HELD	the row models engine/CThingSearchTools.h's class as a row-local CThingSearchToolsMethods subclass; the PDB self is the template member of the headered class: a header port (n13 rule)
+008ac7a0	S2_06	B6b_self_alias	alias	respell_existing_model	008ac7a0	HELD	the row models engine/CTCEntityEvents.h's class as a row-local CTCEntityEventsMethods subclass: header port (n13 rule)
+008ad050	S2_06	B6a_self_signature	signature	respell_existing_model	008ad050	PASS	objeq_rename (5 lines): const member returning const long, the callback by const reference (its operator() is the PDB QBE); the local CList begin / end become const
+008adba0	S2_06	B6a_self_signature	signature	respell_existing_model	008adba0	HELD	the row models engine/CThingSearchTools.h's class as a row-local CThingSearchToolsMethods subclass; the PDB self is the template member of the headered class: a header port (n13 rule)
+008adc30	S2_06	B6a_self_signature	signature	respell_existing_model	008adc30	HELD	the row models engine/CThingSearchTools.h's class as a row-local CThingSearchToolsMethods subclass; the PDB self is the template member of the headered class: a header port (n13 rule)
+008ae660	S2_06	B5_binder_other	other	header_test_first	008a9db0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008aeac0	S2_06	B3_binder_alias	alias	header_test_first	008aa590	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008af120	S2_06	C5_unknown_std_only	std_key_letters	respell_existing_model	008af120	LEFT	STLport family (N1): _Rb_tree<unsigned long, pair<..., TSpeechGroupInfo> >
+009c8990	S2_06	B4_binder_classmove	classmove	header_test_first	008a0cb0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit

@@ -1,0 +1,5 @@
+old_symbol	target
+?EntityFollowThing@CGameScriptInterface@@QBEXABVCScriptThing@@0M_N@Z	008954a0
+?GetScriptingStateGroup@CGameScriptInterface@@QAEKVCScriptThing@@@Z	008a37b0
+?SetKillSelfAndStealableItemAfterReachingDestination@CGameScriptInterface@@QAEXVCScriptThing@@E@Z	008a5ff0
+??$ForEachMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@UCGameScriptInterface_MsgOnLevelLoaded_Callback@@@CMessageEventManager@@QAEJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAUCGameScriptInterface_MsgOnLevelLoaded_Callback@@@Z	008ad050

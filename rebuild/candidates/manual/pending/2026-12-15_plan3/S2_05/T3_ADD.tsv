@@ -1,0 +1,3 @@
+source	address	unit	reason
+plan3_S2_05	0x008ABDF0	header port	CThingSearchTools / CTCEntityEvents template instances defined on row-local *Methods subclasses (0x008ABDF0 0x008AC5D0 0x008ADBA0 0x008ADC30 0x008AC7A0): port onto engine/CThingSearchTools.h / engine/CTCEntityEvents.h
+plan3_S2_05	0x00892810	header port	ShowOnScreenMessage passes its PDB arguments to CPlayerGui::AddScriptScreenText 0x0043A2A0, called on a CGameUI_Retail stand-in: respell both with the CPlayerGui port
