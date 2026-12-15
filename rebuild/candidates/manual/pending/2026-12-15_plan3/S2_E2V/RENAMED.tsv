@@ -1,0 +1,14 @@
+old_symbol	target
+?GetCurrentStateGroupType@CGameScriptThing@@QAEJXZ	008d0470
+?DrawBlockGetSizeZAt@CMap@@QAEMJJJ@Z	008f7800
+?InitCreaturePosition@CAIStateGroup_GazeAtWork@@QAE_NXZ	00918b50
+?InitCreaturePosition@CAIStateGroup_SitForMeal@@QAE_NXZ	00945cb0
+?OnReplace@CAIStateGroup_BoastingCrowdMember@@QAEXXZ	0095ebf0
+?GetDefault@CMeshBankStateBlock@@QAEXPAUCBankStateBlock_00a23a30@@@Z	00a23a30
+?Render@CEngineResourceManager@@QAEXPAUSRenderRequest_00b3b7c0@@@Z	00b3b7c0
+?Render@CEngineScreenEffectGlowRenderer@@QAEXPBX@Z	00b619b0
+?GetBoundingBoxTransform@CEngineInternalPrimitiveOcclusionGroup@@QAE_NAAVCMatrix3x4@@@Z	00bacbd0
+?GetChildPrimitive@CEngineInternalPrimitiveChanger@@QAEPAVCEngineInternalPrimitiveBase@@K@Z	00bc55b0
+?GetAsOcclusionPrimitive@CEngineInternalPrimitiveChanger@@UAEPAUCEngineInternalPrimitiveVtable@@XZ	00bc57f0
+?GetChildPrimitive@CEngineInternalPrimitiveGroup@@QAEPAVCEngineInternalPrimitiveBase@@K@Z	00bc61c0
+?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEPAVCEngineInternalPrimitiveBase@@K@Z	00be1df0
