@@ -1,3 +1,3 @@
 id	address	finding	evidence	next
 o03-1	006224c0,0061e6d0	both rows define ?ConstructQuestListPC@CTCInventoryQuests@@... (LNK2005 in a real link; pre-existing, unrelated to this kit)	logs/LINK_owners_*_lnk2005.log	check which address owns it and queue the other as a thin row / fix
-o03-2	00550a20	the pick-any form for a constructor needs a call, not an address: the helper uses #pragma inline_depth(0) / inline_depth() around a new-expression (scaffolding). A shared-gate rule for this form would help later ctor owners	this README	coordinator: accept or name another emission device
+o03-2	00550a20	the first text used #pragma inline_depth(0) / inline_depth() around a new-expression; the advisor held it and pointed to kit r25's placement-new constructor form, which passes here (LEAFEQ 65 / 3, comdat_cmp IDENTICAL x3)	logs/COMDAT_CMP.txt, LEAFEQ_00550a20.txt	none: one constructor device repo-wide

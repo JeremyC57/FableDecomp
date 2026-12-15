@@ -17,7 +17,7 @@ At HEAD every copy was byte- and relocation-identical to its home. Only the COMD
 | row | change |
 |---|---|
 | 0x0052E580 ConvertVector | The row-local CUIScreenUnitConverter model is gone. The row takes the header's inline body (engine/NUISystem_CUIScreenUnitConverter.h, VECTOR + VECTOR_INLINE + ORIGINAL_DIMENSIONS: the direct-global text 0x0060EEB0 / 0x005B9641 use). A scaffolding helper takes its address (r16 form). The ConvertX / ConvertY text of the other three emitters gives the same COMDAT, but it also emits ConvertX / ConvertY copies, which have their own rows (0x0052E470 / 0x0052E4D0). |
-| 0x00550A20 two-state ctor | The row-local models (SCountedAnimation_00550a20, a local C3DAnimationBlendState, C3DAnimationInterpolator) are gone. The row takes the shared header's inline constructor (engine/C3DAnimationInterpolator.h under FABLE_RETAIL_CLOTHING_INTERPOLATOR_STATE_CTOR_PASS33, 0x005B9641's text) and gains its `// Leaf:` line. **A constructor has no address to take**, so the scaffolding helper is a `new` expression compiled under `#pragma inline_depth(0)`, reset right after with `#pragma inline_depth()`. Both pragmas are `_MSC_VER`-guarded and marked `Fidelity: scaffolding, not retail`. The constructor itself is compiled at the default depth (the first attempt without the reset gave 72 bytes; LEAFEQ now passes). |
+| 0x00550A20 two-state ctor | The row-local models (SCountedAnimation_00550a20, a local C3DAnimationBlendState, C3DAnimationInterpolator) are gone. The row takes the shared header's inline constructor (engine/C3DAnimationInterpolator.h under FABLE_RETAIL_CLOTHING_INTERPOLATOR_STATE_CTOR_PASS33, 0x005B9641's text) and gains its `// Leaf:` line. A constructor has no address to take, so the scaffolding helper is **kit r25's constructor form** (0x00A78680): an anonymous-namespace function that constructs into caller storage with placement new (`#include <new>`), marked `Fidelity: scaffolding, not retail` and never called. No pragma and no new scaffolding form. (A first text with an inline_depth(0) helper was withdrawn on the advisor's ruling; r25's form passes, so it is the one device.) |
 | 0x005502E0 NUISystem::CMesh::Draw | Its own out-of-class definition of the constructor is now `inline`, with a trailing comment on the same line (no line moves). Draw is unchanged: the whole-object objeq passes, and only the constructor's COMDAT selection goes 1 -> 2. |
 
 ## Proof (`logs/COMDAT_CMP.txt`, `logs/land_check.log`)
@@ -25,6 +25,7 @@ At HEAD every copy was byte- and relocation-identical to its home. Only the COMD
   0x005B9641, and 0x005502E0's new copy).
 - LEAFEQ PASS against HEAD: ConvertVector 80 bytes / 5 relocations; the constructor 65 bytes / 3 relocations. OBJEQ_RENAME PASS for
   0x005502E0 (66 sections, 101 symbols; objeq does not compare the COMDAT selection).
+- Gated again on the current origin after the constructor form changed (`logs/GATED_AT.txt`).
 - Strict headers + strict leaf: 3 / 3 RELOCATION_MATCH, test PASS. The two owner tests are standalone models and are unchanged.
 - pk_all: 0 NEQ gained (EQ 52, NOADDR 51). The constructor owner now also emits the pick-any copies every TU that constructs the class
   emits (blend-state copy and destructor, vftables, scalar deleting destructors). Those with a retail home read EQ (0x004C2DF0, 0x004C3D10,
@@ -37,8 +38,15 @@ At HEAD every copy was byte- and relocation-identical to its home. Only the COMD
 
 `reloc_bindings.tsv`: unchanged.
 
-## Left (FINDINGS.tsv)
-- 0x006224C0 v 0x0061E6D0 both define `CTCInventoryQuests::ConstructQuestListPC` (pre-existing, unrelated).
+## Header equivalence
+No shared header text changes. `FILES.tsv` lists only the three row sources (`logs/HEADER_EQUIVALENCE.txt`), so land_check step 4b does not
+apply: no includer's preprocessed text can change. The two ports *use* existing opt-ins of engine/NUISystem_CUIScreenUnitConverter.h and
+engine/C3DAnimationInterpolator.h.
+
+## Booked (`T3_ADD.tsv`)
+- **0x0061E6D0 ConstructQuestListPC.** 0x006224C0 OpenInventoryPC's in-row `inline` definition emits it pick-any, while the home defines it
+  strongly (pre-existing LNK2005, seen in this kit's owner link). comdat_cmp finds equal bytes and relocations, with only the selection
+  differing, so the same owner port is expected to clear it.
 
 ## Landing
 This kit is independent of o01 / o02.

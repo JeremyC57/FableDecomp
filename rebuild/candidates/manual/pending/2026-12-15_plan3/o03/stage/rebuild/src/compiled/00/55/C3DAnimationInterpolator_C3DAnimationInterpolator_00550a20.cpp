@@ -9,20 +9,20 @@
 //   pick-any and 0x005502E0 defined it strongly too (made inline in this kit): a link-level duplicate (LNK2005). It now takes the shared header's inline body
 //   (engine/C3DAnimationInterpolator.h FABLE_RETAIL_CLOTHING_INTERPOLATOR_STATE_CTOR_PASS33, 0x005B9641's text; FableWin.pdb
 //   ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z, member names StartState / EndState from both PDBs), and a
-//   scaffolding helper calls it with inlining off (a constructor has no address to take, unlike kit r16's members), so this object
-//   emits the same pick-any COMDAT as those rows: comdat_cmp IDENTICAL against all three. The bytes are the same.
+//   scaffolding helper constructs into caller storage (kit r25's constructor form for 0x00A78680), so this object emits the same
+//   pick-any COMDAT as those rows: comdat_cmp IDENTICAL against all three. The bytes are the same.
 #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_GENERATED_SPECIALS_PASS23
 #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CLOTHING_INTERPOLATOR_STATE_CTOR_PASS33
 #include "engine/C3DAnimationInterpolator.h"
-#ifdef _MSC_VER
-#pragma inline_depth(0)   // Fidelity: scaffolding, not retail: the helper below calls the constructor instead of expanding it
-#endif
-namespace {   // Fidelity: scaffolding, not retail (emits the inline constructor's COMDAT; never called)
-C3DAnimationInterpolator* MakeInterpolator(const C3DAnimationBlendState& start, const C3DAnimationBlendState& end) { return new C3DAnimationInterpolator(start, end); }
+#include <new>
+namespace {
+// Fidelity: scaffolding, not retail (nf86 / nf88, as kit r25's 0x00A78680): references the header's inline constructor so this object
+// emits its pick-any COMDAT; the helper's name is per TU and it is never called.
+void ReferenceInterpolatorCtor(void* storage, const C3DAnimationBlendState& start, const C3DAnimationBlendState& end)
+{
+    new (storage) C3DAnimationInterpolator(start, end);
 }
-#ifdef _MSC_VER
-#pragma inline_depth()   // Fidelity: scaffolding, not retail: the default depth again for everything after the helper
-#endif
+}

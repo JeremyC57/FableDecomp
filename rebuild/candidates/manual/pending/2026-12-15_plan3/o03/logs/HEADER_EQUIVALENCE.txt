@@ -1,0 +1,5 @@
+staged_path	kind
+rebuild/src/compiled/00/52/NUISystemCUIScreenUnitConverter_ConvertVector_0052e580.cpp	replace
+rebuild/src/compiled/00/55/C3DAnimationInterpolator_C3DAnimationInterpolator_00550a20.cpp	replace
+rebuild/src/compiled/00/55/NUISystemCMesh_Draw_005502e0.cpp	replace
+# no shared header text changes: FILES.tsv lists row sources only (rebuild/src/compiled), so no includer's preprocessed text can change (land_check step 4b not triggered)
