@@ -1,1 +1,4 @@
 id	address	finding
+N1_DIS-1	-	land_check step 5 counts only pk_all NEQ lines, not NEQ_AMBIG; the unit's kept ??_GCDataStream copy changed callee and was not counted
+N1_DIS-2	00993af0	the 8 ??0CDataStream@@QAE@XZ copies are 3 bodies; the respell makes 8 LNK2005 lines a silent pick (S2_SELFIX-5 pattern): ruling needed
+N1_DIS-3	-	pk_all reads no-home pick-any copies as NOADDR and passes them
