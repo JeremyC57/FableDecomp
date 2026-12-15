@@ -16357,7 +16357,7 @@ address	symbol	status	leaf_given
 009239c0	?OnReplace@CAIStateGroup_ServeFood@@MAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_ServeFood@@MAEXXZ
 00923b60	?CCreatureAction_RemoveFoodFromTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00923b90	?CCreatureAction_AddFoodToTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_AddFoodToTable@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00923bb0	?Clone@CCreatureAction_RemoveFoodFromTable@@QAEPAVCCreatureAction_PickUpJug@@XZ	RELOCATION_MATCH	Clone
+00923bb0	?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ
 00923cb0	?IsToDie@@YIHPAUCTCShotDefinitionBase@@@Z	RELOCATION_MATCH	IsToDie
 00923cd0	?OnAnimationLoaded@CCreatureAction_KrakenLowAttackInto@@UAEXXZ	RELOCATION_MATCH	OnAnimationLoaded
 00923cf0	?Initialise@CCreatureAction_KrakenRiseUp@@UAEXXZ	RELOCATION_MATCH	?Initialise@
@@ -16716,7 +16716,7 @@ address	symbol	status	leaf_given
 0094b380	?CCreatureAction_PutDownTankard_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PutDownTankard@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0094b530	??0CModeSitTavernStool@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeSitTavernStool@
 0094b5d0	?CModeSitTavernStool_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0094b6a0	?Clone@CCreatureAction_PickUpTankard@@QAEPAVCCreatureAction_PickUpJug@@XZ	RELOCATION_MATCH	Clone
+0094b6a0	?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ
 0094b720	?InitStateGroup@CAIStateGroup_SitInPub@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	MATCH	?InitStateGroup@CAIStateGroup_SitInPub@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
 0094b730	?M@C0094b730@@QAE_NXZ	MATCH	ReturnTrue_0094b730
 0094b9b0	??RCIsBenchWithOnePerson@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z	RELOCATION_MATCH	??RCIsBenchWithOnePerson
@@ -16987,7 +16987,7 @@ address	symbol	status	leaf_given
 0096d450	?IsRunnable@CAIStateGroup_EatAtTable@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_EatAtTable@@MAE_NXZ
 0096d480	?CCreatureAction_StartEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0096d4b0	?CCreatureAction_StopEatingAtTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_StopEatingAtTable@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0096d4d0	?Clone@CCreatureAction_StartEatingAtTable@@QAEPAVCCreatureAction_PickUpJug@@XZ	RELOCATION_MATCH	Clone
+0096d4d0	?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ
 0096d590	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@V?$CAdaptThingCompareToSTLComparitor@VCThingCompare_Nearest@@@@@std@@YIXPAPAVCThing@@PAV1@V?$CAdaptThingCompareToSTLComparitor@VCThingCompare_Nearest@@@@@Z	RELOCATION_MATCH	??$__unguarded_linear_insert@
 0096d5e0	??$__push_heap@PAPAVCThing@@HPAV1@V?$CAdaptThingCompareToSTLComparitor@VCThingCompare_Nearest@@@@@std@@YIXPAPAVCThing@@HHPAV1@V?$CAdaptThingCompareToSTLComparitor@VCThingCompare_Nearest@@@@@Z	RELOCATION_MATCH	??$__push_heap@
 0096d660	??$__median@PAVCThing@@V?$CAdaptThingCompareToSTLComparitor@VCThingCompare_Nearest@@@@@std@@YIABQAVCThing@@ABQAV1@00V?$CAdaptThingCompareToSTLComparitor@VCThingCompare_Nearest@@@@@Z	RELOCATION_MATCH	??$__median@

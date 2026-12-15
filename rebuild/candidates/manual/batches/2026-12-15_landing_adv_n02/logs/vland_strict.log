@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00923bb0   RELOCATION_MATCH PASS   Clone
+0094b6a0   RELOCATION_MATCH PASS   Clone
+0096d4d0   RELOCATION_MATCH PASS   Clone
+
+WINS: 3
+  00923bb0 RELOCATION_MATCH CCreatureAction_RemoveFoodFromTable::?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ
+  0094b6a0 RELOCATION_MATCH CCreatureAction_PickUpTankard::?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ
+  0096d4d0 RELOCATION_MATCH CCreatureAction_StartEatingAtTable::?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ

@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00923bb0	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ
+MOVE	0094b6a0	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ
+MOVE	0096d4d0	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

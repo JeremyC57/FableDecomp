@@ -1,0 +1,4 @@
+0094b6a0.obj ??_7CCreatureAction_PickUpTankard@@6B@ retail 01292d6c slots 1 BAD notes 0
+  0 BAD 0094b350 ?v00@CCreatureAction_PickUpTankard@@UAEXXZ want ?CCreatureAction_PickUpTankard_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 0099a400 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

@@ -1,0 +1,3 @@
+00923bb0.obj ??_7CCreatureAction_RemoveFoodFromTable@@6B@ retail 0129007c slots 70 BAD notes 1
+  0 BAD 00923b60 ??_ECCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

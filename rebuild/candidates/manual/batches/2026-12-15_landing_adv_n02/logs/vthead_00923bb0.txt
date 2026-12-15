@@ -1,0 +1,4 @@
+00923bb0.obj ??_7CCreatureAction_RemoveFoodFromTable@@6B@ retail 0129007c slots 1 BAD notes 0
+  0 BAD 00923b60 ?v00@CCreatureAction_RemoveFoodFromTable@@UAEXXZ want ?CCreatureAction_RemoveFoodFromTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 0099a400 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

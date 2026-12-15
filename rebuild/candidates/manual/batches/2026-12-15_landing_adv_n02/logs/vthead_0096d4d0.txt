@@ -1,0 +1,4 @@
+0096d4d0.obj ??_7CCreatureAction_StartEatingAtTable@@6B@ retail 01296c9c slots 1 BAD notes 0
+  0 BAD 0096d480 ?v00@CCreatureAction_StartEatingAtTable@@UAEXXZ want ?CCreatureAction_StartEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 0099a400 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

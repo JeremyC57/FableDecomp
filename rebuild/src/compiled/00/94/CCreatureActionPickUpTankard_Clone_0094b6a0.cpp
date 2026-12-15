@@ -1,24 +1,36 @@
-// CCreatureAction_PickUpTankard::Clone() -- new CCreatureAction_PickUpTankard(*this) with the implicit copy constructor inlined
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0094B6A0, oracle length 47 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push edi ; push 0xb4 ; mov edi,ecx ; call operator new ; mov esi,eax ; add esp,4 ; test esi,esi ; je N ; push edi ; mov ecx,esi ; call CCreatureAction_PickUpJug::CCreatureAction_PickUpJug(const CCreatureAction_PickUpJug&) ; pop edi ; mov dword ptr [esi],offset CCreatureAction_PickUpTankard::`vftable' ; mov eax,esi ; pop esi ; ret ; N: pop edi ; xor eax,eax ; pop esi ; ret
-// Virtual clone of a class that adds no data to its base: the implicit copy constructor is
-// inlined as the base copy constructor @ 0x0084C9A0 plus this class's vtable store
-// (0x01292D6C, named through rtti-vtables.tsv). sizeof = 0xb4. One of 196 bodies of this shape.
-class CCreatureAction_PickUpJug { public:
-    virtual void v00();
-    unsigned char _body[0xb4 - 4];    // sizeof(CCreatureAction_PickUpJug) = sizeof(CCreatureAction_PickUpTankard) = 0xb4
-    CCreatureAction_PickUpJug(const CCreatureAction_PickUpJug& other);     // 0x0084C9A0
+// CCreatureAction_PickUpTankard::Clone() const -- `return new CCreatureAction_PickUpTankard(*this);`: the implicit copy constructor inlined as the base copy constructor plus the vptr store
+// Leaf: ?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0094B6A0, 47 bytes: operator new(0xB4) 0x00BFEA1A, null test, the base copy constructor
+//   CCreatureAction_PickUpThingAtTable(const CCreatureAction_PickUpThingAtTable&) @ 0x0084C9A0 on `*this`, then this class's vftable store
+//   (0x01292D6C, retail RTTI); 0 when the allocation fails. A public const virtual __thiscall returning CCreatureActionBase*.
+// Identity (naming kit n02, 2026-12-15): self ?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ (Ego_r.pdb). Callee: retail 0x0084C9A0
+//   stores vftable 0x012753E4 first, which retail RTTI gives to CCreatureAction_PickUpThingAtTable (CCreatureAction_PickUpJug is 0x012963A4),
+//   and the landed row at 0x0084C9A0 defines ??0CCreatureAction_PickUpThingAtTable@@QAE@ABV0@@Z (FableWin.pdb).
+// Port (naming kit n02): was a generated stand-in (a local base named CCreatureAction_PickUpJug, a fake v00 slot and a non-virtual
+//   ?Clone@CCreatureAction_PickUpTankard@@QAEPAVCCreatureAction_PickUpJug@@XZ); now the model of the landed sibling 0x0084C970
+//   CCreatureAction_PickUpThingAtTable::Clone: the real base over its RTTI direct base CCreatureActionBase (engine/CCreatureActionBase.h; no
+//   class header exists for CCreatureAction_PickUpThingAtTable or CCreatureAction_PickUpTankard).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "fable_string.h"
+#include "engine/CCreatureActionBase.h"
+
+class CCreatureAction_PickUpThingAtTable : public CCreatureActionBase
+{
+public:
+    CCreatureAction_PickUpThingAtTable(const CCreatureAction_PickUpThingAtTable& other);   // 0x0084C9A0
+    virtual void PerformAction();                                   // ?PerformAction@CCreatureAction_PickUpThingAtTable@@UAEXXZ (both PDB name sets)
+    unsigned char _body[0xB4 - sizeof(CCreatureActionBase)];   // CCreatureAction_PickUpThingAtTable's own members (not modelled: the copy constructor is out of line); sizeof 0xB4
 };
 
-class CCreatureAction_PickUpTankard : public CCreatureAction_PickUpJug { public:
-    virtual void v00();                    // own vtable; copy constructor implicit
-    CCreatureAction_PickUpJug* Clone();
+class CCreatureAction_PickUpTankard : public CCreatureAction_PickUpThingAtTable
+{
+public:
+    virtual CCreatureActionBase* Clone() const;                     // own vftable 0x01292D6C; copy constructor implicit (no own members)
 };
 
-CCreatureAction_PickUpJug* CCreatureAction_PickUpTankard::Clone()
+CCreatureActionBase* CCreatureAction_PickUpTankard::Clone() const
 {
     return new CCreatureAction_PickUpTankard(*this);
 }
