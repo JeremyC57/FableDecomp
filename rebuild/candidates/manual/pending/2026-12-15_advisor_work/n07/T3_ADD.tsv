@@ -1,0 +1,2 @@
+source	address	unit	reason
+adv_n07	0x00C60410	header declaration	engine/CEAXListener.h still declares the made-up `void ClearEvents(); // 00c60410` and `long SetEffectProperty_00c68f90(...)` (0x00C68F90) next to the GameCODA names DeleteChangesList / EAX4FXSlot that naming kit n07 moved every landed binder onto; no landed row uses them after n07, but any new includer can re-create the split: remove both declarations in a header kit that regrades the 23 includers (step 4b text equivalence)

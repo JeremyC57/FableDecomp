@@ -49,3 +49,5 @@ Independent of n01-n06.
       bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/c32/land_followon.sh n07 \
       "land: CEAXListener::EAX4FXSlot (0x00C68F90) and DeleteChangesList (0x00C60410) take their GameCODA 2.10 names at the self and every caller (naming kit n07)" \
       "SDK names (one source, descriptive line for EAX4FXSlot); bytes unchanged, relocations equal under the rename."
+
+`T3_ADD.tsv` (added on review): the header's two unused made-up declarations are booked as a header-kit line in `T3_PORT_QUEUE.tsv`.
