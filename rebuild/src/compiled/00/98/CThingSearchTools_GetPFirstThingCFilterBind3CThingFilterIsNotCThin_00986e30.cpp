@@ -1,5 +1,5 @@
 // CThingSearchTools::GetPFirstThing<CFilter_Bind3<CThingFilter_IsNot, CThingFilter_IsCreatureType, CThingFilter_In2DRange >, const CThingAICreature>(const CFilter_Bind3<CThingFilter_IsNot, CThingFilter_IsCreatureType, CThingFilter_In2DRange >&, const CThingAICreature**) -- first scan-visible AI creature passing all three bound filters
-// Leaf: GetPFirstThing
+// Leaf: ??$GetPFirstThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@@@$$CBVCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@@@PAPBVCThingAICreature@@@Z
 // Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
 // to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
 // CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
@@ -15,6 +15,9 @@
 //   the in-place declaration respell of the landed sibling 0x00914AA0 (NF93), with engine/ECreatureType.h.
 #include "engine/ECreatureType.h"
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
+// Name fix (PLAN3 S2_CST port): Ego_r.pdb / FableWin.pdb ??$GetPFirstThing@..@CThingSearchTools@@QBE..@Z: the const member template is
+//   CThingSearchTools's own (flattened-branch opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_DECL), was the derived stand-in CThingSearchToolsMethods (QAE).
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_DECL
 #include "engine/CThingSearchTools.h"
 
 // ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
@@ -102,7 +105,6 @@ template <class A, class B, class C> class CFilter_Bind3 { public:
 
 struct CThingSearchToolsMethods : CThingSearchTools {
     CThingList* PeekTypeList(long type);              // 0x0049C780: the per-type thing list
-    template <class TFilter, class TThing> bool GetPFirstThing(const TFilter& filter, TThing** out);
     template <class TFilter, class TThing> bool GetPFirstLeafThing(const TFilter& filter, TThing** out);
     template <class TFilter, class TCompare, class TThing> bool GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out);
     template <class TFilter, class TCompare, class TThing> bool GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out);
@@ -110,7 +112,7 @@ struct CThingSearchToolsMethods : CThingSearchTools {
 
 // First thing of the whole thing list that is of type TThing, scan-visible and passes the filter.
 template <class TFilter, class TThing>
-bool CThingSearchToolsMethods::GetPFirstThing(const TFilter& filter, TThing** out)
+bool CThingSearchTools::GetPFirstThing(const TFilter& filter, TThing** out) const
 {
     CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
@@ -179,4 +181,4 @@ bool CThingSearchToolsMethods::GetPBestLeafThing(const TFilter& filter, const TC
     return best != 0;
 }
 
-template bool CThingSearchToolsMethods::GetPFirstThing<CFilter_Bind3<CThingFilter_IsNot, CThingFilter_IsCreatureType, CThingFilter_In2DRange >, const CThingAICreature >(const CFilter_Bind3<CThingFilter_IsNot, CThingFilter_IsCreatureType, CThingFilter_In2DRange >&, const CThingAICreature**);
+template bool CThingSearchTools::GetPFirstThing<CFilter_Bind3<CThingFilter_IsNot, CThingFilter_IsCreatureType, CThingFilter_In2DRange >, const CThingAICreature >(const CFilter_Bind3<CThingFilter_IsNot, CThingFilter_IsCreatureType, CThingFilter_In2DRange >&, const CThingAICreature**) const;

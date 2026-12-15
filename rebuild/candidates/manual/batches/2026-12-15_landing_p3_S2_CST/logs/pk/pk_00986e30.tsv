@@ -1,0 +1,11 @@
+# leaf ??$GetPFirstThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@@@$$CBVCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@@@PAPBVCThingAICreature@@@Z  source_a=yes  
+NEQ	NEQ	0048bc40	b	pickany	33	36	n	n	?IsIncludedInThingScans@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CThingList@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@CThingList@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@CThingList@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CThingList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CThingList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$IsThingOfType@$$CBVCThingAICreature@@@@YA_NPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??$?R$$CBVCThingAICreature@@@?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@@@QBE_NPBVCThingAICreature@@@Z

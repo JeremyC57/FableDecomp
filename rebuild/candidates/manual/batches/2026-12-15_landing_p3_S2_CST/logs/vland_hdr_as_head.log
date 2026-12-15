@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00986e30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsCreatureType (engine/CThingFilter_IsCreatureType.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingFilter_In2DRange (engine/CThingFilter_In2DRange.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00986e30   RELOCATION_MATCH PASS   GetPFirstThing<CFilter_Bind3<CThingFilter_IsNot, CThingFilter_IsCreatureType, CThingFilter_In2DRange >, const CThingAICreature>
+00947780   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00947780   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+00947780   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+00947780   RELOCATION_MATCH PASS   vector<CThing*>,CThingFilter_HasTC>
+
+WINS: 2
+  00986e30 RELOCATION_MATCH CThingSearchTools::??$GetPFirstThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@@@$$CBVCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@@@PAPBVCThingAICreature@@@Z
+  00947780 RELOCATION_MATCH CThingSearchTools::??$GetAllLeafThings@VCThingBuilding@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

@@ -727,8 +727,8 @@ __declspec(noinline) bool CThingSearchTools::GetPFirstThingInRoughArea(const C2D
 class CThingManager;
 struct CThingMapManager;
 class CWorldMap;
-#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
-// NF448 add-only opt-in (flattened layout): the types of the protected PeekClassList declaration below; std templates with the
+#if defined(FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST) || defined(FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKTYPELIST)
+// NF448 add-only opt-in (flattened layout): the types of the protected PeekClassList / PeekTypeList declarations below; std templates with the
 // STLport 4.6 parameter lists and no defaults, as engine/fable_nscript_forward.h declares them.
 class CClass;
 namespace std {
@@ -754,6 +754,24 @@ public:
     // ??$GetPBestThing@...@CThingSearchTools@@QBE_N...@Z, the declaration the retail branch carries under BESTTHING_DECL_PASS26.
     // Declaration only: no layout change.
     template<class Filter,class Compare,class T> bool GetPBestThing(const Filter&,const Compare&,T**)const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_DECL
+    // PLAN3 S2_CST add-only opt-in (flattened layout; row 0x00986E30): the const member template Ego_r.pdb / FableWin.pdb
+    // ??$GetPFirstThing@...@CThingSearchTools@@QBE_N...@Z, the declaration the retail branch carries under FIRSTTHING. Declaration only.
+    template<class Filter,class T> bool GetPFirstThing(const Filter&,T**)const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLLEAFTHINGS_DECL
+    // PLAN3 S2_CST add-only opt-in (flattened layout; row 0x00947780): the const member template Ego_r.pdb / FableWin.pdb
+    // ??$GetAllLeafThings@...@CThingSearchTools@@QBEX...@Z, the declaration the retail branch carries outside LEAFBODY. Declaration only.
+    template<class T,class Container,class Filter> void GetAllLeafThings(const Filter&,Container&)const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKTYPELIST
+    // PLAN3 S2_CST add-only opt-in (flattened layout; the leaf-search row 0x00947780): the protected const
+    // accessor Ego_r.pdb / FableWin.pdb ?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z
+    // (retail 0x0049C780), the declaration the retail branch carries. Declaration only: no layout change.
+protected:
+    const std::list<CClass*,std::allocator<CClass*> >& PeekTypeList(long) const;
+public:
 #endif
 #ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
     // NF448 add-only opt-in (flattened layout; the CThingSearchToolsMethods callers): the protected const accessor Ego_r.pdb / FableWin.pdb
