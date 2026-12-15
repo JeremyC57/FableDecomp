@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00c203a0	standin	->	agree_descriptive	1	??0CSoundPlayParameterOverride@@QAE@XZ
+MOVE	00c27bc0	split_unknown	->	agree_descriptive	1	?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

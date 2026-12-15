@@ -1,0 +1,30 @@
+SoundPlayParameterOverride	ghidra_out/egor_pdb_names.tsv	0
+SoundPlayParameterOverride	ghidra_out/fablewin_pdb_names.tsv	0
+SoundPlayParameterOverride	ghidra_out/egod_carved_names.tsv	0
+SoundPlayParameterOverride	ghidra_out/egod_pdb_names.tsv	0
+SoundPlayParameterOverride	ghidra_out/egod_pdb_func_names.tsv	0
+SoundPlayParameterOverride	ghidra_out/struct_layouts_egor.tsv	0
+SoundPlayParameterOverride	ghidra_out/fable_types.h	0
+SoundPlayParameterOverride	refs/fse_api_manifest.json	0
+SoundPlayParameterOverride	$S/sdk (recursive, text + binary)	0 text files; 0 files incl. binary
+SoundPlayParameterOverride	work/aeon_lua_ports	not on this machine
+ParameterOverride	ghidra_out/egor_pdb_names.tsv	0
+ParameterOverride	ghidra_out/fablewin_pdb_names.tsv	0
+ParameterOverride	ghidra_out/egod_carved_names.tsv	0
+ParameterOverride	ghidra_out/egod_pdb_names.tsv	0
+ParameterOverride	ghidra_out/egod_pdb_func_names.tsv	0
+ParameterOverride	ghidra_out/struct_layouts_egor.tsv	0
+ParameterOverride	ghidra_out/fable_types.h	0
+ParameterOverride	refs/fse_api_manifest.json	0
+ParameterOverride	$S/sdk (recursive, text + binary)	0 text files; 0 files incl. binary
+ParameterOverride	work/aeon_lua_ports	not on this machine
+PlayParameterOverride	ghidra_out/egor_pdb_names.tsv	0
+PlayParameterOverride	ghidra_out/fablewin_pdb_names.tsv	0
+PlayParameterOverride	ghidra_out/egod_carved_names.tsv	0
+PlayParameterOverride	ghidra_out/egod_pdb_names.tsv	0
+PlayParameterOverride	ghidra_out/egod_pdb_func_names.tsv	0
+PlayParameterOverride	ghidra_out/struct_layouts_egor.tsv	0
+PlayParameterOverride	ghidra_out/fable_types.h	0
+PlayParameterOverride	refs/fse_api_manifest.json	0
+PlayParameterOverride	$S/sdk (recursive, text + binary)	0 text files; 0 files incl. binary
+PlayParameterOverride	work/aeon_lua_ports	not on this machine

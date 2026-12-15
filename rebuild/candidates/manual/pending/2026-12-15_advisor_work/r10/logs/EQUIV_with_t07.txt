@@ -1,0 +1,4 @@
+# r10 header equivalence with t07's two files overlaid (origin 91007ac81a + t07 stage + r10 CPKVoiceParams.h)
+rows checked 151 -> differing lines in $S/rows2/eq_t07/EQUIV.tsv
+0x00C2E2B0 among the checked includers: 0
+differing rows: 00c11f00 00c13140 00c14a80 00c20420 00c20480 00c204a0 00c21df0 00c266e0 00c27c10 00c29ec0 00c29f70 00c2a390 00c2c670 00c2c7b0 00c377b0 00c383d0 00c44bc0 00c44d80 00c61ce0 00c61cf0 00c61d10 00c61f60 

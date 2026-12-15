@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	??0CMessageListOwner_00c203a0@@QAE@XZ -> ??0CSoundPlayParameterOverride@@QAE@XZ	00c203a0	00c37840	advisor kit r10: 0x00C203A0 respelt from the placeholder CMessageListOwner_00c203a0 to CSoundPlayParameterOverride (best guess, descriptive_names.tsv)
+replace	?GetPressed@SInputSnapshot@@QAEGJ@Z -> ?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z	00c27bc0	00c44ab0	advisor kit r10: 0x00C44AB0 ported onto libpk/CPKVoiceParams.h calls 0x00C27BC0 by the override member its self line already carries (descriptive_names.tsv); the row-local SInputSnapshot is gone
