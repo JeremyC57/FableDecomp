@@ -1,11 +1,14 @@
-// CWorldMap::GetHighestThemeSizeZInArea(const C3DVector& tl, const C3DVector& br) const -- highest ground height along the box edges (corners, then each whole-block step) and highest theme height inside the box
+// CWorldMap::GetHighestThemeSizeZInArea(const C3DVector& tl, const C3DVector& br) const -- highest theme height along the box edges (corners, then each whole-block step) and highest theme height inside the box
 // Leaf: ?GetHighestThemeSizeZInArea@CWorldMap@@QBEMABVC3DVector@@0@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z. Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0063B0F0, `ret 8`, ebp frame.
 // Name: Ego_r.pdb lists ?GetHighestThemeSizeZInArea@CWorldMap@@QBEMABVC3DVector@@0@Z next to the camera-offset variant (0x0063BF20, which
-//   carries the manifest name); this body takes ground heights and the inlined theme height (0x0063A7E0), so it is the
+//   carries the manifest name); this body takes theme heights (0x0063A390) and the inlined theme height (0x0063A7E0), so it is the
 //   theme-size-Z sibling and the manifest label is wrong.
-// Callees: _ftol 0x00BFEA70, CWorldMap::GetGroundSizeZAt(const C3DVector&) 0x0063A390, GetThemeMinCameraSizeZOffsetAt(const C2DCoordI&) 0x0063A7E0 inlined.
+// Callees: _ftol 0x00BFEA70, CWorldMap::GetThemeSizeZAt(const C3DVector&) 0x0063A390 (Ego_r + FableWin; the PDBs order
+//   GetGroundSizeZAt then GetThemeSizeZAt, retail 0x0063A300 then 0x0063A390; naming kit n08 respelt the call from GetGroundSizeZAt), GetThemeMinCameraSizeZOffsetAt(const C2DCoordI&) 0x0063A7E0 inlined.
+//   Naming queue (kit n08 FINDINGS F2): 0x0063A7E0's landed self is GetThemeSizeZAtBlock (Ego_r + FableWin), the inline's body; the
+//   name used here is 0x0063A5F0's. Not respelt yet: the inline's pick-any COMDAT clashes (LNK2005) with the strong landed definer either way.
 // Layout: the landed 0x0063A7E0 CWorldMap model (retail offsets).
 #include "fable_compiler.h"
 #include <math.h>
@@ -130,7 +133,7 @@ public:
     bool IsPosInMap(const C3DVector& pos) const;                     // 0x004FC600
     C2DCoordI ConvertWorldMapCoordsToLocalCoords(long map, const C2DCoordI& pos) const; // 0x004FC3C0
     C3DVector ConvertWorldMapCoordsToLocalCoords(long map, const C3DVector& pos) const; // 0x004FC2A0
-    float GetGroundSizeZAt(const C3DVector& pos) const;               // 0x0063A390
+    float GetThemeSizeZAt(const C3DVector& pos) const;                // 0x0063A390 (naming kit n08: was GetGroundSizeZAt, which is 0x0063A300)
     FABLE_FORCEINLINE float GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const;   // 0x0063A7E0 (inlined here)
     float GetHighestThemeSizeZInArea(const C3DVector& tl, const C3DVector& br) const;
 };
@@ -161,34 +164,34 @@ float CWorldMap::GetHighestThemeSizeZInArea(const C3DVector& tl, const C3DVector
         end.X = (long)b.X;
         end.Y = (long)b.Y;
     }
-    float highest = GetGroundSizeZAt(tl);
-    float h = GetGroundSizeZAt(br);
+    float highest = GetThemeSizeZAt(tl);
+    float h = GetThemeSizeZAt(br);
     if (h > highest) highest = h;
     corner.X = tl.X;
     corner.Y = br.Y;
-    h = GetGroundSizeZAt(corner);
+    h = GetThemeSizeZAt(corner);
     if (h > highest) highest = h;
     corner.X = br.X;
     corner.Y = tl.Y;
-    h = GetGroundSizeZAt(corner);
+    h = GetThemeSizeZAt(corner);
     if (h > highest) highest = h;
     float yStart = (float)((long)tl.Y + 1);
     float xEnd = (float)(long)br.X;
     float yEnd = (float)(long)br.Y;
     for (corner.X = (float)((long)tl.X + 1); corner.X <= xEnd; corner.X += 1.0f) {
         corner.Y = tl.Y;
-        h = GetGroundSizeZAt(corner);
+        h = GetThemeSizeZAt(corner);
         if (h > highest) highest = h;
         corner.Y = br.Y;
-        h = GetGroundSizeZAt(corner);
+        h = GetThemeSizeZAt(corner);
         if (h > highest) highest = h;
     }
     for (corner.Y = yStart; corner.Y <= yEnd; corner.Y += 1.0f) {
         corner.X = tl.X;
-        h = GetGroundSizeZAt(corner);
+        h = GetThemeSizeZAt(corner);
         if (h > highest) highest = h;
         corner.X = br.X;
-        h = GetGroundSizeZAt(corner);
+        h = GetThemeSizeZAt(corner);
         if (h > highest) highest = h;
     }
     C2DCoordI pos;

@@ -1,0 +1,4 @@
+009007f9.obj ??_7CAIStateGroup_MazeTutorialBattle@@6B@ retail 0128c29c slots 1 BAD notes 0
+  0 BAD 0090080f ?v00@CAIStateGroup_MazeTutorialBattle@@UAEXXZ want ?CAIStateGroup_MazeTutorialBattle_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 008fcec0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

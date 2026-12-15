@@ -1,0 +1,30 @@
+addr       parity           behav  name
+00900760   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeBase (engine/CAIStateGroup_MazeBase.h)
+00900760   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeRangedCombat (engine/CAIStateGroup_MazeRangedCombat.h)
+00900760   RELOCATION_MATCH PASS   CAIStateGroup_MazeRangedCombat
+00900792   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeBase (engine/CAIStateGroup_MazeBase.h)
+00900792   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeDefensiveMeleeCombat (engine/CAIStateGroup_MazeDefensiveMeleeCombat.h)
+00900792   RELOCATION_MATCH PASS   CAIStateGroup_MazeDefensiveMeleeCombat
+009007f9   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeBase (engine/CAIStateGroup_MazeBase.h)
+009007f9   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeTutorialBattle (engine/CAIStateGroup_MazeTutorialBattle.h)
+009007f9   RELOCATION_MATCH PASS   CAIStateGroup_MazeTutorialBattle
+0090085d   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeBase (engine/CAIStateGroup_MazeBase.h)
+0090085d   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeTutorialBattleRespondToLightning (engine/CAIStateGroup_MazeTutorialBattleRespondToLightning.h)
+0090085d   RELOCATION_MATCH PASS   CAIStateGroup_MazeTutorialBattleRespondToLightning
+009026b5   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeBase (engine/CAIStateGroup_MazeBase.h)
+009026b5   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeTeleport (engine/CAIStateGroup_MazeTeleport.h)
+009026b5   RELOCATION_MATCH PASS   CAIStateGroup_MazeTeleport
+0063b0f0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0063b0f0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0063b0f0   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+0063b0f0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+0063b0f0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0063b0f0   RELOCATION_MATCH PASS   GetHighestThemeSizeZInArea
+
+WINS: 6
+  00900760 RELOCATION_MATCH CAIStateGroup_MazeRangedCombat::??0CAIStateGroup_MazeRangedCombat@@QAE@XZ
+  00900792 RELOCATION_MATCH CAIStateGroup_MazeDefensiveMeleeCombat::??0CAIStateGroup_MazeDefensiveMeleeCombat@@QAE@XZ
+  009007f9 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattle::??0CAIStateGroup_MazeTutorialBattle@@QAE@XZ
+  0090085d RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleRespondToLightning::??0CAIStateGroup_MazeTutorialBattleRespondToLightning@@QAE@XZ
+  009026b5 RELOCATION_MATCH CAIStateGroup_MazeTeleport::??0CAIStateGroup_MazeTeleport@@QAE@XZ
+  0063b0f0 RELOCATION_MATCH CWorldMap::?GetHighestThemeSizeZInArea@CWorldMap@@QBEMABVC3DVector@@0@Z
