@@ -15,6 +15,9 @@
 //   hidden pointer, homed in the dead index slot and re-read at every use; on a def, `*out = def` is the typed pointer's
 //   inlined converting assignment (release the old def, store, addref) and the temporary's destructor releases through
 //   the ref-count base's two inline accessors.
+// Selection fix (PLAN3 S2_SELFIX2, advisor ruling S2_SUBDEF-4): the explicit specialization is now `inline` with an address-taking scaffolding
+//   helper (r16's form), so this object emits the COMDAT pick-any (selection 2) as every caller copy does; HEAD emitted it NODUPLICATES (an
+//   out-of-line explicit specialization), which a link with any identical caller copy rejected (LNK2005). Bytes and relocations unchanged.
 struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
     mutable long m_count;
     void DecRef() const { --m_count; }
@@ -81,7 +84,7 @@ public:
     template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;
 };
 
-template <>
+template <> inline
 bool CDefinitionManager::GetDef<COpinionDeedEffectsDef>(long index, CDefPointer<const COpinionDeedEffectsDef>* out) const
 {
     if (index <= 0)
@@ -93,3 +96,8 @@ bool CDefinitionManager::GetDef<COpinionDeedEffectsDef>(long index, CDefPointer<
     }
     return false;
 }
+namespace {   // Fidelity: scaffolding, not retail (emits the inline specialization's pick-any COMDAT, as its callers' copies; never called; r16's form)
+typedef bool (CDefinitionManager::*GetDefCOpinionDeedEffectsDefPtr)(long, CDefPointer<const COpinionDeedEffectsDef>*) const;
+GetDefCOpinionDeedEffectsDefPtr AddressOfGetDefCOpinionDeedEffectsDef() { return &CDefinitionManager::GetDef<COpinionDeedEffectsDef>; }
+}
+

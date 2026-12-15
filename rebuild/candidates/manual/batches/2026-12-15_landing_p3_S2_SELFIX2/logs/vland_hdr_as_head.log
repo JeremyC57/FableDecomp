@@ -1,0 +1,178 @@
+addr       parity           behav  name
+0042af9e   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationsDef (engine/CObjectAugmentationsDef.h)
+0042af9e   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0042af9e   RELOCATION_MATCH PASS   GetSubDef<CObjectAugmentationsDef>
+004dc858   WARN SHARED_HEADER_AVAILABLE CInterestingToVillagersDef (engine/CInterestingToVillagersDef.h)
+004dc858   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+004dc858   RELOCATION_MATCH PASS   GetSubDef<CInterestingToVillagersDef>
+00512fe0   WARN SHARED_HEADER_AVAILABLE CVillagePeopleDef (engine/CVillagePeopleDef.h)
+00512fe0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00512fe0   RELOCATION_MATCH PASS   GetSubDef<CVillagePeopleDef>
+00580034   WARN SHARED_HEADER_AVAILABLE CHeroDef (engine/CHeroDef.h)
+00580034   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00580034   RELOCATION_MATCH PASS   GetSubDef<CHeroDef>
+005da180   WARN SHARED_HEADER_AVAILABLE CHairCardDef (engine/CHairCardDef.h)
+005da180   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005da180   RELOCATION_MATCH PASS   GetSubDef<CHairCardDef>
+00655d28   WARN SHARED_HEADER_AVAILABLE CDoorDef (engine/CDoorDef.h)
+00655d28   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00655d28   RELOCATION_MATCH PASS   GetSubDef<CDoorDef>
+0065f440   WARN SHARED_HEADER_AVAILABLE CVillageDef (engine/CVillageDef.h)
+0065f440   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0065f440   RELOCATION_MATCH PASS   GetSubDef<CVillageDef>
+0065f7b4   WARN SHARED_HEADER_AVAILABLE CCrateStackDef (engine/CCrateStackDef.h)
+0065f7b4   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0065f7b4   RELOCATION_MATCH PASS   GetSubDef<CCrateStackDef>
+00685c00   WARN SHARED_HEADER_AVAILABLE COpinionOfHeroDef (engine/COpinionOfHeroDef.h)
+00685c00   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00685c00   RELOCATION_MATCH PASS   GetSubDef<COpinionOfHeroDef>
+006a2fa0   WARN SHARED_HEADER_AVAILABLE CCarryingDef (engine/CCarryingDef.h)
+006a2fa0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006a2fa0   RELOCATION_MATCH PASS   GetSubDef<CCarryingDef>
+006ae260   WARN SHARED_HEADER_AVAILABLE CKickableDef (engine/CKickableDef.h)
+006ae260   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006ae260   RELOCATION_MATCH PASS   GetSubDef<CKickableDef>
+006c76b0   WARN SHARED_HEADER_AVAILABLE COpinionDeedEffectsDef (engine/COpinionDeedEffectsDef.h)
+006c76b0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006c76b0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006c76b0   RELOCATION_MATCH PASS   GetDef<COpinionDeedEffectsDef>
+006d3d00   WARN SHARED_HEADER_AVAILABLE CHeroMarriageDef (engine/CHeroMarriageDef.h)
+006d3d00   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006d3d00   RELOCATION_MATCH PASS   GetSubDef<CHeroMarriageDef>
+006d3dc0   WARN SHARED_HEADER_AVAILABLE CWifeDef (engine/CWifeDef.h)
+006d3dc0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006d3dc0   RELOCATION_MATCH PASS   GetSubDef<CWifeDef>
+006daa90   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006daa90   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006daa90   RELOCATION_MATCH PASS   GetSubDef<CHeroExperienceDef>
+00702930   WARN SHARED_HEADER_AVAILABLE CQuestCardDef (engine/CQuestCardDef.h)
+00702930   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00702930   RELOCATION_MATCH PASS   GetSubDef<CQuestCardDef>
+0071f930   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0071f930   RELOCATION_MATCH PASS   GetSubDef<CHeroMorphDef>
+00722d30   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00722d30   RELOCATION_MATCH PASS   GetSubDef<CSmokeGeneratorDef>
+0072ef60   WARN SHARED_HEADER_AVAILABLE CBuyHouseDef (engine/CBuyHouseDef.h)
+0072ef60   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0072ef60   RELOCATION_MATCH PASS   GetSubDef<CBuyHouseDef>
+007325d0   WARN SHARED_HEADER_AVAILABLE CSpotLightDef (engine/CSpotLightDef.h)
+007325d0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007325d0   RELOCATION_MATCH PASS   GetSubDef<CSpotLightDef>
+00732bd0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00732bd0   RELOCATION_MATCH PASS   GetSubDef<CClockDef>
+00738430   WARN SHARED_HEADER_AVAILABLE CCombatAbilityAttackBase (engine/CCombatAbilityAttackBase.h)
+00738430   WARN SHARED_HEADER_AVAILABLE CCombatAbilityBlockCounterAttackDef (engine/CCombatAbilityBlockCounterAttackDef.h)
+00738430   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00738430   RELOCATION_MATCH PASS   GetSubDef<CCombatAbilityBlockCounterAttackDef>
+007384f0   WARN SHARED_HEADER_AVAILABLE CCombatAbilityAttackBase (engine/CCombatAbilityAttackBase.h)
+007384f0   WARN SHARED_HEADER_AVAILABLE CCombatAbilityFlourishCounterAttackDef (engine/CCombatAbilityFlourishCounterAttackDef.h)
+007384f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007384f0   RELOCATION_MATCH PASS   GetSubDef<CCombatAbilityFlourishCounterAttackDef>
+007385b0   WARN SHARED_HEADER_AVAILABLE CCombatAbilityAttackBase (engine/CCombatAbilityAttackBase.h)
+007385b0   WARN SHARED_HEADER_AVAILABLE CCombatAbilityGetHitCounterAttackDef (engine/CCombatAbilityGetHitCounterAttackDef.h)
+007385b0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007385b0   RELOCATION_MATCH PASS   GetSubDef<CCombatAbilityGetHitCounterAttackDef>
+0073dbe0   WARN SHARED_HEADER_AVAILABLE CCreatureModeDef (engine/CCreatureModeDef.h)
+0073dbe0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0073dbe0   RELOCATION_MATCH PASS   GetSubDef<CCreatureModeDef>
+00746100   WARN SHARED_HEADER_AVAILABLE CPerceivedThingDef (engine/CPerceivedThingDef.h)
+00746100   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00746100   RELOCATION_MATCH PASS   GetSubDef<CPerceivedThingDef>
+00746c20   WARN SHARED_HEADER_AVAILABLE CBedDef (engine/CBedDef.h)
+00746c20   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00746c20   RELOCATION_MATCH PASS   GetSubDef<CBedDef>
+00748900   WARN SHARED_HEADER_AVAILABLE CStealthDef (engine/CStealthDef.h)
+00748900   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00748900   RELOCATION_MATCH PASS   GetSubDef<CStealthDef>
+0074d160   WARN SHARED_HEADER_AVAILABLE CCreatureGeneratorDef (engine/CCreatureGeneratorDef.h)
+0074d160   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0074d160   RELOCATION_MATCH PASS   GetSubDef<CCreatureGeneratorDef>
+0074f7d0   WARN SHARED_HEADER_AVAILABLE CChestDef (engine/CChestDef.h)
+0074f7d0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0074f7d0   RELOCATION_MATCH PASS   GetSubDef<CChestDef>
+007510d0   WARN SHARED_HEADER_AVAILABLE CExplodingObjectDef (engine/CExplodingObjectDef.h)
+007510d0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007510d0   RELOCATION_MATCH PASS   GetSubDef<CExplodingObjectDef>
+00751190   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+00751190   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00751190   RELOCATION_MATCH PASS   GetSubDef<CExplosionDef>
+00778900   WARN SHARED_HEADER_AVAILABLE CTimeAppearanceFadeDef (engine/CTimeAppearanceFadeDef.h)
+00778900   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00778900   RELOCATION_MATCH PASS   GetSubDef<CTimeAppearanceFadeDef>
+0077ac20   WARN SHARED_HEADER_AVAILABLE CExperienceDef (engine/CExperienceDef.h)
+0077ac20   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0077ac20   RELOCATION_MATCH PASS   GetSubDef<CExperienceDef>
+0077d080   WARN SHARED_HEADER_AVAILABLE CHighlightItemDef (engine/CHighlightItemDef.h)
+0077d080   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0077d080   RELOCATION_MATCH PASS   GetSubDef<CHighlightItemDef>
+0077e430   WARN SHARED_HEADER_AVAILABLE CHeroCentreDef (engine/CHeroCentreDef.h)
+0077e430   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0077e430   RELOCATION_MATCH PASS   GetSubDef<CHeroCentreDef>
+007815a0   WARN SHARED_HEADER_AVAILABLE CFlammableDef (engine/CFlammableDef.h)
+007815a0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007815a0   RELOCATION_MATCH PASS   GetSubDef<CFlammableDef>
+00785010   WARN SHARED_HEADER_AVAILABLE CTCVolumeContainmentTrackerDef (engine/CTCVolumeContainmentTrackerDef.h)
+00785010   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00785010   RELOCATION_MATCH PASS   GetSubDef<CTCVolumeContainmentTrackerDef>
+00787060   WARN SHARED_HEADER_AVAILABLE CSkeletalMorphDef (engine/CSkeletalMorphDef.h)
+00787060   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00787060   RELOCATION_MATCH PASS   GetSubDef<CSkeletalMorphDef>
+0079c4b0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0079c4b0   RELOCATION_MATCH PASS   GetSubDef<CSummonableCreatureDef>
+007a61d0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007a61d0   RELOCATION_MATCH PASS   GetSubDef<CSpecialAbilitiesForcePushDataDef>
+007a6ca0   WARN SHARED_HEADER_AVAILABLE CReplaceableMeshDef (engine/CReplaceableMeshDef.h)
+007a6ca0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007a6ca0   RELOCATION_MATCH PASS   GetSubDef<CReplaceableMeshDef>
+007ad9c0   WARN SHARED_HEADER_AVAILABLE CAIScratchpadDef (engine/CAIScratchpadDef.h)
+007ad9c0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007ad9c0   RELOCATION_MATCH PASS   GetSubDef<CAIScratchpadDef>
+007afa90   WARN SHARED_HEADER_AVAILABLE CBossDef (engine/CBossDef.h)
+007afa90   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007afa90   RELOCATION_MATCH PASS   GetSubDef<CBossDef>
+
+WINS: 44
+  0042af9e RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCObjectAugmentationsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@@Z
+  004dc858 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCInterestingToVillagersDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@@Z
+  00512fe0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCVillagePeopleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCVillagePeopleDef@@@@@Z
+  00580034 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroDef@@@@@Z
+  005da180 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCHairCardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHairCardDef@@@@@Z
+  00655d28 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCDoorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDoorDef@@@@@Z
+  0065f440 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCVillageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCVillageDef@@@@@Z
+  0065f7b4 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z
+  00685c00 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCOpinionOfHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@@Z
+  006a2fa0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCarryingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryingDef@@@@@Z
+  006ae260 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCKickableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCKickableDef@@@@@Z
+  006c76b0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCOpinionDeedEffectsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@@Z
+  006d3d00 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCHeroMarriageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMarriageDef@@@@@Z
+  006d3dc0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCWifeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWifeDef@@@@@Z
+  006daa90 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCHeroExperienceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroExperienceDef@@@@@Z
+  00702930 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCQuestCardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCQuestCardDef@@@@@Z
+  0071f930 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCHeroMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z
+  00722d30 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCSmokeGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSmokeGeneratorDef@@@@@Z
+  0072ef60 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCBuyHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyHouseDef@@@@@Z
+  007325d0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCSpotLightDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpotLightDef@@@@@Z
+  00732bd0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCClockDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCClockDef@@@@@Z
+  00738430 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCombatAbilityBlockCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockCounterAttackDef@@@@@Z
+  007384f0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCombatAbilityFlourishCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityFlourishCounterAttackDef@@@@@Z
+  007385b0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCombatAbilityGetHitCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityGetHitCounterAttackDef@@@@@Z
+  0073dbe0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCreatureModeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureModeDef@@@@@Z
+  00746100 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCPerceivedThingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPerceivedThingDef@@@@@Z
+  00746c20 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCBedDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBedDef@@@@@Z
+  00748900 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCStealthDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStealthDef@@@@@Z
+  0074d160 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCreatureGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureGeneratorDef@@@@@Z
+  0074f7d0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCChestDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCChestDef@@@@@Z
+  007510d0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCExplodingObjectDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplodingObjectDef@@@@@Z
+  00751190 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCExplosionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosionDef@@@@@Z
+  00778900 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTimeAppearanceFadeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@@Z
+  0077ac20 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCExperienceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExperienceDef@@@@@Z
+  0077d080 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCHighlightItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z
+  0077e430 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCHeroCentreDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroCentreDef@@@@@Z
+  007815a0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCFlammableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFlammableDef@@@@@Z
+  00785010 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTCVolumeContainmentTrackerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTCVolumeContainmentTrackerDef@@@@@Z
+  00787060 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z
+  0079c4b0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCSummonableCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonableCreatureDef@@@@@Z
+  007a61d0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCSpecialAbilitiesForcePushDataDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDataDef@@@@@Z
+  007a6ca0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCReplaceableMeshDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCReplaceableMeshDef@@@@@Z
+  007ad9c0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCAIScratchpadDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAIScratchpadDef@@@@@Z
+  007afa90 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCBossDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBossDef@@@@@Z
