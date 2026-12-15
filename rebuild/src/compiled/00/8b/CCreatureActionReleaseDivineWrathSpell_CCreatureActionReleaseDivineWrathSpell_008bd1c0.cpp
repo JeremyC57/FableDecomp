@@ -1,4 +1,5 @@
-// CCreatureAction_ReleaseDivineWrathSpell::CCreatureAction_ReleaseDivineWrathSpell(CThingCreatureBase*) -- base CCombatActionBase(owner, 155, zeroed CSoundPair), then animation "ST_RELEASE_DIVINE_WRATH"
+// CCreatureAction_ReleaseDivineWrathSpell::CCreatureAction_ReleaseDivineWrathSpell(CThingCreatureBase&) -- base CCombatActionBase(owner, 155, zeroed CSoundPair), then animation "ST_RELEASE_DIVINE_WRATH"
+// Leaf: ??0CCreatureAction_ReleaseDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BD1C0, oracle length 90 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -29,11 +30,11 @@ public:
 
 class CCreatureAction_ReleaseDivineWrathSpell : public CCombatActionBase { public:
     virtual void v00();
-    CCreatureAction_ReleaseDivineWrathSpell(CThingCreatureBase* owner);
+    CCreatureAction_ReleaseDivineWrathSpell(CThingCreatureBase& owner);   // Ego_r / FableWin signature (reference; plan 3 kit S2_07)
 };
 
-CCreatureAction_ReleaseDivineWrathSpell::CCreatureAction_ReleaseDivineWrathSpell(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 155, CSoundPair())
+CCreatureAction_ReleaseDivineWrathSpell::CCreatureAction_ReleaseDivineWrathSpell(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 155, CSoundPair())
 {
     {
         CCharString name("ST_RELEASE_DIVINE_WRATH", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)

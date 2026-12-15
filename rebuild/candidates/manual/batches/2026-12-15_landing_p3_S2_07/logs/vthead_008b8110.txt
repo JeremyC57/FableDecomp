@@ -1,0 +1,5 @@
+008b8110.obj ??_7CCreatureAction_GoUnderground@@6B@ retail 0127a894 slots 1 BAD notes 0
+  0 BAD 008b8780 ?v00@CCreatureAction_GoUnderground@@UAEXXZ want ?CCreatureAction_GoUnderground_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_GoUnderground@@HI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 45, 1 emitted (our table is short)
+GATE2 BAD

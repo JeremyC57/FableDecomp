@@ -1,4 +1,5 @@
 // CCreatureAction_CastWillTurncoatSpell::PerformAction() -- create turncoat component, select target, configure AI level and removed-item reference.
+// Leaf: ?PerformAction@CCreatureAction_CastWillTurncoatSpell@@UAEXXZ
 // Retail 0x008B95A0, 249 bytes; AddTC 0x004C9D60; string ctor/dtor 0x0099EBF0/0x0099EAE0;
 // SetPTarget 0x007C6940, SetAICast 0x007C66E0; intelligent pointer methods 0x00A01B10/B50/B90/C10.
 // No exact action header exists. Native action tail +0x114 vs donor family +0x12c;
@@ -54,7 +55,7 @@ class CTCTurncoatSpell { public:
 };
 
 class CCombatActionBase { public:
-    void* __vftable;
+    virtual void v00();                                 // +0x00 vptr (was a data word; plan 3 kit S2_07)
     unsigned char _pad04[0x04];
     CIntelligentPointer<CThing> PCreature;              // +0x08
     unsigned char _pad10[0x1c];
@@ -67,7 +68,7 @@ class CCombatActionBase { public:
 
 class CCreatureAction_CastWillTurncoatSpell : public CCombatActionBase { public:
     long Level; // native +0x114
-    void PerformAction();
+    virtual void PerformAction();   // virtual: RTTI slot, Ego_r / FableWin UAE (plan 3 kit S2_07)
 };
 
 void CCreatureAction_CastWillTurncoatSpell::PerformAction()

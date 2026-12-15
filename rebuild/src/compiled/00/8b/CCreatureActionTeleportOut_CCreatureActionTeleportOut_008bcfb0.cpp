@@ -1,4 +1,5 @@
-// CCreatureAction_TeleportOut::CCreatureAction_TeleportOut(CThingCreatureBase*, CThing*, const C3DVector&, bool) -- base CCombatActionBase(owner, thing, 250, zeroed CSoundPair), own vtable, the target position and flag, then the name "ST_TELEPORT_OUT"
+// CCreatureAction_TeleportOut::CCreatureAction_TeleportOut(CThingCreatureBase&, CThing&, C3DVector&, bool) -- base CCombatActionBase(owner, thing, 250, zeroed CSoundPair), own vtable, the target position and flag, then the name "ST_TELEPORT_OUT"
+// Leaf: ??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@AAVCThing@@AAVC3DVector@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BCFB0, length 135 bytes (+ int3 padding).
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&) @ 0x00857F30, CCharString::CCharString(const char*, long)
 // @ 0x0099EBF0 (literal 0x0127E494 "ST_TELEPORT_OUT"), CCombatActionBase::SetCombatAnimation(const CCharString&) @ 0x008574D0, CCharString::~CCharString @ 0x0099EAE0.
@@ -35,11 +36,11 @@ class CCreatureAction_TeleportOut : public CCombatActionBase { public:   // vtab
     C3DVector TargetPos;                    // +0x114
     bool Instant;                           // +0x120
     virtual void v00();
-    CCreatureAction_TeleportOut(CThingCreatureBase* owner, CThing* thing, const C3DVector& target, bool instant);
+    CCreatureAction_TeleportOut(CThingCreatureBase& owner, CThing& thing, C3DVector& target, bool instant);   // Ego_r / FableWin signature (references; the vector non-const; plan 3 kit S2_07)
 };
 
-CCreatureAction_TeleportOut::CCreatureAction_TeleportOut(CThingCreatureBase* owner, CThing* thing, const C3DVector& target, bool instant)
-    : CCombatActionBase(owner, thing, 250, CSoundPair())
+CCreatureAction_TeleportOut::CCreatureAction_TeleportOut(CThingCreatureBase& owner, CThing& thing, C3DVector& target, bool instant)
+    : CCombatActionBase(&owner, &thing, 250, CSoundPair())
     , TargetPos(target)
     , Instant(instant)
 {

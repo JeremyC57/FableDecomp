@@ -1,0 +1,72 @@
+addr       parity           behav  name
+008b8110   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008b8110   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b8110   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GoUnderground (engine/CCreatureAction_GoUnderground.h)
+008b8110   RELOCATION_MATCH PASS   CCreatureAction_GoUnderground
+008b95a0   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+008b95a0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008b95a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008b95a0   WARN SHARED_HEADER_AVAILABLE CTCTurncoatSpell (engine/CTCTurncoatSpell.h)
+008b95a0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b95a0   RELOCATION_MATCH PASS   PerformAction
+008bce10   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bce10   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bce10   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FinishFireballSpell (engine/CCreatureAction_FinishFireballSpell.h)
+008bce10   RELOCATION_MATCH PASS   CCreatureAction_FinishFireballSpell
+008bce50   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bce50   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bce50   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FinishFireballSpell (engine/CCreatureAction_FinishFireballSpell.h)
+008bce50   RELOCATION_MATCH PASS   CCreatureAction_FinishFireballSpell
+008bcfb0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bcfb0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bcfb0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_TeleportOut (engine/CCreatureAction_TeleportOut.h)
+008bcfb0   RELOCATION_MATCH PASS   CCreatureAction_TeleportOut
+008bd0b0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bd0b0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bd0b0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BeingForcePushed (engine/CCreatureAction_BeingForcePushed.h)
+008bd0b0   RELOCATION_MATCH PASS   CCreatureAction_BeingForcePushed
+008bd170   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bd170   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bd170   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BuildUpDivineWrathSpell (engine/CCreatureAction_BuildUpDivineWrathSpell.h)
+008bd170   RELOCATION_MATCH PASS   CCreatureAction_BuildUpDivineWrathSpell
+008bd1c0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bd1c0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bd1c0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ReleaseDivineWrathSpell (engine/CCreatureAction_ReleaseDivineWrathSpell.h)
+008bd1c0   RELOCATION_MATCH PASS   CCreatureAction_ReleaseDivineWrathSpell
+008bd220   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bd220   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bd220   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BuildUpDivineWrathSpell (engine/CCreatureAction_BuildUpDivineWrathSpell.h)
+008bd220   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ReleaseAndLoopDivineWrathSpell (engine/CCreatureAction_ReleaseAndLoopDivineWrathSpell.h)
+008bd220   RELOCATION_MATCH PASS   CCreatureAction_ReleaseAndLoopDivineWrathSpell
+008bd2e0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bd2e0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bd2e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BuildUpUnholyPowerSpell (engine/CCreatureAction_BuildUpUnholyPowerSpell.h)
+008bd2e0   RELOCATION_MATCH PASS   CCreatureAction_BuildUpUnholyPowerSpell
+008bd330   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bd330   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bd330   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ReleaseUnholyPowerSpell (engine/CCreatureAction_ReleaseUnholyPowerSpell.h)
+008bd330   RELOCATION_MATCH PASS   CCreatureAction_ReleaseUnholyPowerSpell
+008bd390   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bd390   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bd390   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BuildUpUnholyPowerSpell (engine/CCreatureAction_BuildUpUnholyPowerSpell.h)
+008bd390   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ReleaseAndLoopUnholyPowerSpell (engine/CCreatureAction_ReleaseAndLoopUnholyPowerSpell.h)
+008bd390   RELOCATION_MATCH PASS   CCreatureAction_ReleaseAndLoopUnholyPowerSpell
+008bd7f0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008bd7f0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008bd7f0   WARN RELOC_NAME: ??0CModeBase_00861e00@@QAE@PAVCThing@@@Z -> 00861e00 labelled 'CModeStandBase::CModeStandBase'
+008bd7f0   RELOCATION_MATCH PASS   CModeChargeForcePush
+
+WINS: 13
+  008b8110 RELOCATION_MATCH CCreatureAction_GoUnderground::??0CCreatureAction_GoUnderground@@QAE@AAVCThingCreatureBase@@@Z
+  008b95a0 RELOCATION_MATCH CCreatureAction_CastWillTurncoatSpell::?PerformAction@CCreatureAction_CastWillTurncoatSpell@@UAEXXZ
+  008bce10 RELOCATION_MATCH CCreatureAction_FinishFireballSpell::??0CCreatureAction_FinishFireballSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bce50 RELOCATION_MATCH CCreatureAction_FinishFireballSpell::??0CCreatureAction_FinishFireballSpell@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  008bcfb0 RELOCATION_MATCH CCreatureAction_TeleportOut::??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@AAVCThing@@AAVC3DVector@@_N@Z
+  008bd0b0 RELOCATION_MATCH CCreatureAction_BeingForcePushed::??0CCreatureAction_BeingForcePushed@@QAE@AAVCThingCreatureBase@@@Z
+  008bd170 RELOCATION_MATCH CCreatureAction_BuildUpDivineWrathSpell::??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z
+  008bd1c0 RELOCATION_MATCH CCreatureAction_ReleaseDivineWrathSpell::??0CCreatureAction_ReleaseDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bd220 RELOCATION_MATCH CCreatureAction_ReleaseAndLoopDivineWrathSpell::??0CCreatureAction_ReleaseAndLoopDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bd2e0 RELOCATION_MATCH CCreatureAction_BuildUpUnholyPowerSpell::??0CCreatureAction_BuildUpUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z
+  008bd330 RELOCATION_MATCH CCreatureAction_ReleaseUnholyPowerSpell::??0CCreatureAction_ReleaseUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bd390 RELOCATION_MATCH CCreatureAction_ReleaseAndLoopUnholyPowerSpell::??0CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bd7f0 RELOCATION_MATCH NCreatureMode::CModeChargeForcePush::??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@_N@Z

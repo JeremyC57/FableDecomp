@@ -1,4 +1,5 @@
-// CCreatureAction_BeingForcePushed::CCreatureAction_BeingForcePushed(CThingCreatureBase*) -- base CCombatActionBase(owner, 140, zeroed CSoundPair), then animation "GENERIC_RESPONSE_EXPLOSIVE_FORCE_PUSHED"
+// CCreatureAction_BeingForcePushed::CCreatureAction_BeingForcePushed(CThingCreatureBase&) -- base CCombatActionBase(owner, 140, zeroed CSoundPair), then animation "GENERIC_RESPONSE_EXPLOSIVE_FORCE_PUSHED"
+// Leaf: ??0CCreatureAction_BeingForcePushed@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BD0B0, oracle length 90 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -29,11 +30,11 @@ public:
 
 class CCreatureAction_BeingForcePushed : public CCombatActionBase { public:
     virtual void v00();
-    CCreatureAction_BeingForcePushed(CThingCreatureBase* owner);
+    CCreatureAction_BeingForcePushed(CThingCreatureBase& owner);   // Ego_r / FableWin signature (reference; plan 3 kit S2_07)
 };
 
-CCreatureAction_BeingForcePushed::CCreatureAction_BeingForcePushed(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 140, CSoundPair())
+CCreatureAction_BeingForcePushed::CCreatureAction_BeingForcePushed(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 140, CSoundPair())
 {
     {
         CCharString name("GENERIC_RESPONSE_EXPLOSIVE_FORCE_PUSHED", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)

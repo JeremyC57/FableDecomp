@@ -1,4 +1,5 @@
-// CCreatureAction_FinishFireballSpell::CCreatureAction_FinishFireballSpell(CThingCreatureBase*) -- base CCombatActionBase(owner, 145, zeroed CSoundPair), own vtable, then SetAnims()
+// CCreatureAction_FinishFireballSpell::CCreatureAction_FinishFireballSpell(CThingCreatureBase&) -- base CCombatActionBase(owner, 145, zeroed CSoundPair), own vtable, then SetAnims()
+// Leaf: ??0CCreatureAction_FinishFireballSpell@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BCE10, length 64 bytes.
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030,
 // CCreatureAction_FinishFireballSpell::SetAnims @ 0x008BAB70 (non-virtual member, called on `this` after the vtable store).
@@ -22,16 +23,16 @@ class CCombatActionBase { public:                  // retail sizeof 0x114 (PDB 0
 
 class CCreatureAction_FinishFireballSpell : public CCombatActionBase { public:   // vtable 0x0127E1FC; adds no data (sizeof 0x114, PDB 0x12c)
     virtual void v00();
-    CCreatureAction_FinishFireballSpell(CThingCreatureBase* owner);
-    CCreatureAction_FinishFireballSpell(CThingCreatureBase* owner, CThing* target);
+    CCreatureAction_FinishFireballSpell(CThingCreatureBase& owner);                   // Ego_r / FableWin signatures (references; plan 3 kit S2_07)
+    CCreatureAction_FinishFireballSpell(CThingCreatureBase& owner, CThing& target);   // 0x008BCE50
     private:
     void SetAnims();
     public:
                         // 0x008BAB70 (manifest, unique to this class)
 };
 
-CCreatureAction_FinishFireballSpell::CCreatureAction_FinishFireballSpell(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 145, CSoundPair())
+CCreatureAction_FinishFireballSpell::CCreatureAction_FinishFireballSpell(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 145, CSoundPair())
 {
     SetAnims();
 }

@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	008b8110	split_fixable	->	agree_pdb	1	??0CCreatureAction_GoUnderground@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008b95a0	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_CastWillTurncoatSpell@@UAEXXZ
+MOVE	008bce10	split_fixable	->	agree_pdb	1	??0CCreatureAction_FinishFireballSpell@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008bce50	split_fixable	->	agree_pdb	1	??0CCreatureAction_FinishFireballSpell@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	008bcfb0	split_fixable	->	agree_pdb	1	??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@AAVCThing@@AAVC3DVector@@_N@Z
+MOVE	008bd0b0	split_fixable	->	agree_pdb	1	??0CCreatureAction_BeingForcePushed@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008bd170	split_fixable	->	agree_pdb	1	??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z
+MOVE	008bd1c0	split_fixable	->	agree_pdb	1	??0CCreatureAction_ReleaseDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008bd220	split_fixable	->	agree_pdb	1	??0CCreatureAction_ReleaseAndLoopDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008bd2e0	split_fixable	->	agree_pdb	1	??0CCreatureAction_BuildUpUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z
+MOVE	008bd330	split_fixable	->	agree_pdb	1	??0CCreatureAction_ReleaseUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008bd390	split_fixable	->	agree_pdb	1	??0CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008bd7f0	split_fixable	->	agree_pdb	1	??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@_N@Z
+MOVE	01268328	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,9 @@
+008bd220.obj ??_7CCreatureAction_BuildUpDivineWrathSpell@@6B@ retail 0127e8d4 slots 1 BAD notes 0
+  0 BAD 008be1b0 ?v00@CCreatureAction_BuildUpDivineWrathSpell@@UAEXXZ want ??_GCCreatureAction_BuildUpDivineWrathSpell@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 48, 1 emitted (our table is short)
+008bd220.obj ??_7CCreatureAction_ReleaseAndLoopDivineWrathSpell@@6B@ retail 0127eb7c slots 1 BAD notes 0
+  0 BAD 008be1f0 ?v00@CCreatureAction_ReleaseAndLoopDivineWrathSpell@@UAEXXZ want ?CCreatureAction_ReleaseAndLoopDivineWrathSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ReleaseAndLoopDivineWrathSpell@@HI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 48, 1 emitted (our table is short)
+GATE2 BAD

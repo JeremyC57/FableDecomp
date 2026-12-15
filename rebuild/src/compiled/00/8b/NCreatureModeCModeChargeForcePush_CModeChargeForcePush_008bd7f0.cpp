@@ -1,5 +1,8 @@
-// NCreatureMode::CModeChargeForcePush::CModeChargeForcePush(CThing*, bool) -- base mode ctor, own vtable, CAnimFilterOfGroup filter at +0x68, flag at +0x74 from the argument
+// NCreatureMode::CModeChargeForcePush::CModeChargeForcePush(CThing&, bool) -- base mode ctor, own vtable, CAnimFilterOfGroup filter at +0x68, flag at +0x74 from the argument
+// Leaf: ??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BD7F0, 123 bytes.
+// Name (plan 3 kit S2_07): Ego_r / FableWin ??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@_N@Z; RTTI .?AVCModeChargeForcePush@NCreatureMode@@
+//   names the vftable 0x01268328 this constructor stores (the class was a global struct).
 // Shape: the shared creature-mode base constructor @ 0x00861E00 runs with the owner, this class's
 // vtable (0x01268328, rtti-vtables.tsv NCreatureMode::CModeChargeForcePush) is installed, then the
 // CAnimFilterOfGroup member at +0x68 (vtable 0x01267568) is built from an implicit CCharString
@@ -56,15 +59,17 @@ struct CModeBase_00861e00 {
     CModeBase_00861e00(CThing* thing);     // 0x00861E00
 };
 
-struct CModeChargeForcePush : CModeBase_00861e00 {
+namespace NCreatureMode {
+class CModeChargeForcePush : public CModeBase_00861e00 { public:
     CAnimFilterOfGroup m_animFilter;       // +0x68
     bool m_pushed;                         // +0x74
     virtual void v00();
-    CModeChargeForcePush(CThing* thing, bool pushed);
+    CModeChargeForcePush(CThing& thing, bool pushed);
 };
+}
 
-CModeChargeForcePush::CModeChargeForcePush(CThing* thing, bool pushed)
-    : CModeBase_00861e00(thing)
+NCreatureMode::CModeChargeForcePush::CModeChargeForcePush(CThing& thing, bool pushed)
+    : CModeBase_00861e00(&thing)
     , m_animFilter("FORCE_PUSH")               // literal @ 0x01268358 (text masked by the grader)
     , m_pushed(pushed)
 {

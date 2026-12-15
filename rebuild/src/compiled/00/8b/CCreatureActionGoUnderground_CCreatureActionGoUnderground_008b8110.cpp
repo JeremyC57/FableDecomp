@@ -1,4 +1,5 @@
-// CCreatureAction_GoUnderground::CCreatureAction_GoUnderground(CThingCreatureBase*) -- combat action with an unnamed sound pair (action code 220), animation "GO_UNDERGROUND"
+// CCreatureAction_GoUnderground::CCreatureAction_GoUnderground(CThingCreatureBase&) -- combat action with an unnamed sound pair (action code 220), animation "GO_UNDERGROUND"
+// Leaf: ??0CCreatureAction_GoUnderground@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008B8110, length 116 bytes, `ret 4`. Vtable 0x0127A894.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair (__fastcall) @ 0x008561A0,
 //          CCombatActionBase::CCombatActionBase(owner, actionCode, const CSoundPair&) @ 0x00858030,
@@ -38,11 +39,11 @@ public:
 
 class CCreatureAction_GoUnderground : public CCombatActionBase { public:   // vtable 0x0127A894
     virtual void v00();
-    CCreatureAction_GoUnderground(CThingCreatureBase* owner);
+    CCreatureAction_GoUnderground(CThingCreatureBase& owner);   // Ego_r / FableWin signature (reference; plan 3 kit S2_07)
 };
 
-CCreatureAction_GoUnderground::CCreatureAction_GoUnderground(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 220, GetSoundPair(*owner, (const char*)0))
+CCreatureAction_GoUnderground::CCreatureAction_GoUnderground(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 220, GetSoundPair(owner, (const char*)0))
 {
     {
         CCharString name("GO_UNDERGROUND", -1);

@@ -1,4 +1,5 @@
-// CCreatureAction_BuildUpDivineWrathSpell::CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase*, CCharString) -- base CCombatActionBase(owner, 150, zeroed CSoundPair), own vtable (0x0127E8D4), then the by-value animation name is applied
+// CCreatureAction_BuildUpDivineWrathSpell::CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase&, CCharString) -- base CCombatActionBase(owner, 150, zeroed CSoundPair), own vtable (0x0127E8D4), then the by-value animation name is applied
+// Leaf: ??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BD170, length 80 bytes.
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030,
 // CCombatActionBase::SetCombatAnimation(const CCharString&) @ 0x008574D0, CCharString::~CCharString @ 0x0099EAE0
@@ -29,11 +30,11 @@ public:
 
 class CCreatureAction_BuildUpDivineWrathSpell : public CCombatActionBase { public:             // vtable 0x0127E8D4; adds no data
     virtual void v00();
-    CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase* owner, CCharString animName);
+    CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase& owner, CCharString animName);   // Ego_r / FableWin signature (reference; plan 3 kit S2_07)
 };
 
-CCreatureAction_BuildUpDivineWrathSpell::CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase* owner, CCharString animName)
-    : CCombatActionBase(*owner, 150, CSoundPair())
+CCreatureAction_BuildUpDivineWrathSpell::CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase& owner, CCharString animName)
+    : CCombatActionBase(owner, 150, CSoundPair())
 {
     SetCombatAnimation(animName);             // 0x008574D0
 }

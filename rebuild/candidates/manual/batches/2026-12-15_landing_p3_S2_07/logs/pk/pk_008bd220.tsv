@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_ReleaseAndLoopDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	static	17	-	n	n	?AnimationName@@YA?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z
