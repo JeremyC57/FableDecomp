@@ -1,0 +1,47 @@
+0042af3c	0041e6d3	DIFFERENT	2/2	98/105	home-first	PICKANY_HOME_COPIES: size 98 v 105, same callees (likely optimisation mode)	yes
+0042af3c	00583a92	DIFFERENT	2/2	98/30	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	00583cd4	DIFFERENT	2/2	98/30	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	00591b7f	DIFFERENT	2/2	98/101	home-first	PICKANY_HOME_COPIES: size 98 v 101, same callees (likely optimisation mode)	no
+0042af3c	005af64e	DIFFERENT	2/2	98/105	home-first	PICKANY_HOME_COPIES: size 98 v 105, same callees (likely optimisation mode)	no
+0042af3c	005b0aac	DIFFERENT	2/2	98/105	home-first	PICKANY_HOME_COPIES: size 98 v 105, same callees (likely optimisation mode)	no
+0042af3c	005b3d7a	DIFFERENT	2/2	98/24	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	005b43a2	DIFFERENT	2/1	98/24	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	005b48a2	DIFFERENT	2/2	98/101	home-first	PICKANY_HOME_COPIES: size 98 v 101, same callees (likely optimisation mode)	no
+0042af3c	005b4eba	DIFFERENT	2/1	98/105	home-first	PICKANY_HOME_COPIES: size 98 v 105, same callees (likely optimisation mode)	no
+0042af3c	005b5be6	DIFFERENT	2/1	98/47	home-first	PICKANY_HOME_COPIES: different callees: ?FindDef_s7r_2@@YAPAXXZ ?ReleaseDef_s7@@YAXPAX@Z	no
+0042af3c	005bd82e	DIFFERENT	2/2	98/24	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	005bf77d	DIFFERENT	2/2	98/28	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	005c47d5	DIFFERENT	2/2	98/101	home-first	PICKANY_HOME_COPIES: size 98 v 101, same callees (likely optimisation mode)	no
+0042af3c	005c4f42	DIFFERENT	2/2	98/101	home-first	PICKANY_HOME_COPIES: size 98 v 101, same callees (likely optimisation mode)	no
+0042af3c	005c574e	DIFFERENT	2/2	98/101	home-first	PICKANY_HOME_COPIES: size 98 v 101, same callees (likely optimisation mode)	no
+0042af3c	005c5f11	DIFFERENT	2/2	98/101	home-first	PICKANY_HOME_COPIES: size 98 v 101, same callees (likely optimisation mode)	no
+0042af3c	005c66b2	DIFFERENT	2/2	98/101	home-first	PICKANY_HOME_COPIES: size 98 v 101, same callees (likely optimisation mode)	no
+0042af3c	005c8176	DIFFERENT	2/2	98/101	home-first	PICKANY_HOME_COPIES: size 98 v 101, same callees (likely optimisation mode)	no
+0042af3c	005cbc36	DIFFERENT	2/2	98/105	home-first	PICKANY_HOME_COPIES: size 98 v 105, same callees (likely optimisation mode)	no
+0042af3c	005d66ba	DIFFERENT	2/2	98/27	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	005d94b0	DIFFERENT	2/2	98/24	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	005d9aa0	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	005f4c8f	DIFFERENT	2/2	98/105	home-first	PICKANY_HOME_COPIES: size 98 v 105, same callees (likely optimisation mode)	no
+0042af3c	00659164	DIFFERENT	2/1	98/31	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	006700f0	DIFFERENT	2/2	98/25	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	006b0780	DIFFERENT	2/2	98/51	home-first	PICKANY_HOME_COPIES: different callees: ?FindDef_s7r_1@@YAPAXXZ ?ReleaseDef_s7@@YAXPAX@Z	no
+0042af3c	006bf9e0	DIFFERENT	2/2	98/25	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	0071da70	DIFFERENT	2/1	98/60	home-first	PICKANY_HOME_COPIES: different callees: ?FindDef@@YAPAXPBVCDefinitionManager@@J@Z ?ReleaseDef@@YAXPAX@Z	no
+0042af3c	007327f0	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	00746860	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	00750be0	DIFFERENT	2/2	98/34	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	0076c8a0	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	0076c9a0	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	00772490	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	00772510	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	00772590	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	007744a0	DIFFERENT	2/1	98/25	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	00774d20	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	007b7b60	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	007cbdc0	DIFFERENT	2/2	98/51	home-first	PICKANY_HOME_COPIES: different callees: ?FindDef_s7r_1@@YAPAXXZ ?ReleaseDef_s7@@YAXPAX@Z	no
+0042af3c	007eac10	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	00801920	DIFFERENT	2/2	98/116	home-first	PICKANY_HOME_COPIES: size 98 v 116, same callees	no
+0042af3c	00801a50	DIFFERENT	2/1	98/31	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
+0042af3c	00811470	DIFFERENT	2/1	98/107	home-first	PICKANY_HOME_COPIES: size 98 v 107, same callees	no
+0042af3c	008115a0	DIFFERENT	2/1	98/107	home-first	PICKANY_HOME_COPIES: size 98 v 107, same callees	no
+0042af3c	008ed1f0	DIFFERENT	2/1	98/25	home-first	PICKANY_HOME_COPIES: stand-in body (tiny)	no
