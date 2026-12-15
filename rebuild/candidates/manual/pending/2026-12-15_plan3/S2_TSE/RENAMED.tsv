@@ -1,0 +1,12 @@
+old_symbol	target
+??$GetEvent@$$CBVCEventShotStruck@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEventsMethods@@QBE_NPAPBVCEventShotStruck@NEntityEvents@@ABVCEventFilter_None@2@@Z	008ac7a0
+??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	009223a0
+??$GetPBestThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchToolsMethods@@QAE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	0093b640
+??$GetPBestThing@VCThingFilter_In2DRange@@VCThingCompare_Nearest@@VCThing@@@CThingSearchToolsMethods@@QAE_NABVCThingFilter_In2DRange@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	0093f930
+??$GetPBestThing@VCIsHopscotchBoard@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchToolsMethods@@QAE_NABVCIsHopscotchBoard@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00941450
+??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventBlocked@2@@@@CTCEntityEventsMethods@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventBlocked@2@@@@Z	0094f890
+??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@CTCEntityEventsMethods@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitByShot@2@@Z	00953000
+??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCIsHitEventHitByMelee@2@@CTCEntityEventsMethods@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitByMelee@2@@Z	00953090
+??$GetEvent@VCEventFiredShot@NEntityEvents@@VCIsEventCreatedAfter@2@@CTCEntityEventsMethods@@QBE_NPAPAVCEventFiredShot@NEntityEvents@@ABVCIsEventCreatedAfter@2@@Z	0095d920
+??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsHitEventHitByMelee@NEntityEvents@@V?$unary_negate@VCIsHitEventBlocked@NEntityEvents@@@std@@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind3@VCIsHitEventHitByMelee@NEntityEvents@@V?$unary_negate@VCIsHitEventBlocked@NEntityEvents@@@std@@VCIsEventCreatedAfter@2@@@@Z	0096bb70
+??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsAlliedWithFaction@@@@VCThingCompare_Nearest@@$$CBVCThingAICreature@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsAlliedWithFaction@@@@ABVCThingCompare_Nearest@@PAPBVCThingAICreature@@@Z	00986d90

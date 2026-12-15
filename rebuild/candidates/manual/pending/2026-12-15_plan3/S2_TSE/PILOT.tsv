@@ -1,0 +1,29 @@
+address	family	route	owner_rows	outcome	proof_or_reason
+0084ba50	B2_binder_signature	respell_existing_model	0084a720	NOT_ATTEMPTED	binder of GetAllTCsInRoughArea from 0x0084A720: the flattened CThingSearchTools branch has no declaration for it (a header add-only opt-in: header round)
+008abdf0	B6a_self_signature	respell_existing_model	008abdf0	NOT_ATTEMPTED	GetPFirstThing self: the flattened branch declares no GetPFirstThing (only the retail branch, FIRSTTHING); a header add-only opt-in first
+008ac5d0	B6a_self_signature	respell_existing_model	008ac5d0	NOT_ATTEMPTED	GetAllThings self: no flattened-branch declaration; a header add-only opt-in first
+008ac7a0	B6b_self_alias	respell_existing_model	008ac7a0	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+008adba0	B6a_self_signature	respell_existing_model	008adba0	NOT_ATTEMPTED	GetAllThings self: no flattened-branch declaration; a header add-only opt-in first
+008adc30	B6a_self_signature	respell_existing_model	008adc30	NOT_ATTEMPTED	GetAllThings self: no flattened-branch declaration; a header add-only opt-in first
+008af0a0	B3_binder_alias	respell_existing_model	00911c20	NOT_ATTEMPTED	binder from 0x00911C20, whose row-local CTCEntityEvents model carries a same-TU stand-in GetEvent_008af0a0 body (a local model of a headered class: header port, not an in-place respell)
+009223a0	B6a_self_signature	respell_existing_model	009223a0	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+00935040	B3_binder_alias	respell_existing_model	00934920	NOT_ATTEMPTED	binder from 0x00934920: row-local CThingSearchTools model with a same-TU stand-in GetPBestThing_00935040 body; header port
+00937420	B5_binder_other	respell_existing_model	00937b10	NOT_ATTEMPTED	GetPBestThingInRoughArea binder from 0x00937B10: header port (BESTROUGH opt-in is retail-branch only)
+00937690	B5_binder_other	respell_existing_model	00937c20	NOT_ATTEMPTED	GetPBestThingInRoughArea binder from 0x00937C20: header port
+00939af0	B6a_self_signature	respell_existing_model	00939af0	NOT_ATTEMPTED	GetPBestLeafThing self: no flattened-branch declaration, and the body calls the stand-in PeekTypeList (0x0049C780, non-const); a header opt-in for both first
+0093b640	B6a_self_signature	respell_existing_model	0093b640	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+0093cdb0	B5_binder_other	respell_existing_model	0093cc60	NOT_ATTEMPTED	GetPBestThingInRoughArea binder from 0x0093CC60: header port
+0093f930	B6a_self_signature	respell_existing_model	0093f930	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+009107b0	B5_binder_other	respell_existing_model	00942d40,00942ee0	NOT_ATTEMPTED	binder from 0x00942D40 / 0x00942EE0: row-local CThingSearchTools models with same-TU stand-in GetPBestThing bodies; header port
+00941450	B6a_self_signature	respell_existing_model	00941450	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+00947780	B6a_self_signature	respell_existing_model	00947780	NOT_ATTEMPTED	GetAllLeafThings self: no flattened-branch declaration; a header add-only opt-in first
+0094f890	B6a_self_signature	respell_existing_model	0094f890	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+00953000	B6a_self_signature	respell_existing_model	00953000	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+00953090	B6a_self_signature	respell_existing_model	00953090	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+0095d920	B6a_self_signature	respell_existing_model	0095d920	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+0096bb70	B6a_self_signature	respell_existing_model	0096bb70	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+0096f260	B5_binder_other	respell_existing_model	0096f180	NOT_ATTEMPTED	GetPFirstThingInRoughArea binder from 0x0096F180: header port
+00978250	B5_binder_other	respell_existing_model	00977c40	NOT_ATTEMPTED	GetAllThingsInRoughArea binder from 0x00977C40: header port
+00982450	B6a_self_signature	respell_existing_model	00982450	NOT_ATTEMPTED	GetPBestLeafThing self: as 0x00939AF0
+00986d90	B6a_self_signature	respell_existing_model	00986d90	PASS	ported onto the header member template; proven by respell_batch (OBJEQ_RENAME or LEAFEQ, see LEAFEQ.tsv)
+00986e30	B6a_self_signature	respell_existing_model	00986e30	NOT_ATTEMPTED	GetPFirstThing self: as 0x008ABDF0
