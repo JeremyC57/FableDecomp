@@ -1,0 +1,6 @@
+VC7.1 RTM 13.10.3077 through c32x/fx/cc.py (the verify_and_land flags /O2 /Oy /W3), FABLE_ROOT = the kit worktree, 2026-12-15.
+D has an inline virtual destructor and a member M whose destructor is out of line (as CIsThingConscious holds a CScriptThing).
+t1.cpp  Use(D(Get()))        temporary destroyed by value   defines ??1D@@UAE@XZ and ??_GD@@UAEPAXI@Z; relocations to ??1D: .debug$F+0x0 only
+t2.cpp  D d(Get()); Use(d)   named local destroyed by value defines ??1D@@UAE@XZ and ??_GD@@UAEPAXI@Z; relocations to ??1D: .debug$F+0x0 only
+t3.cpp  return new D(Get())  heap only                      defines ??_GD@@UAEPAXI@Z only (no ??1D)
+So a unit that destroys the object by value emits an out-of-line copy of the inline destructor that nothing references.

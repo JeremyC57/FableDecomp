@@ -1,0 +1,44 @@
+emitter	copy_size	selection	comdat_cmp_v_new_home	relocations_to_copy_llvm_objdump	relocations_to_copy_shared_coff_reader
+00cdd6b0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00d1eb80	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00d3e2e0	14	2	DIFFERENT size 84 v 14 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000 [.text]:+00000004	.debug$F+0x0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z+0x4
+00d408b0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00d43190	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00d62480	14	2	DIFFERENT size 84 v 14 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000 [.text]:+00000004	.debug$F+0x0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z+0x4
+00d647f0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00d9c4a0	14	2	DIFFERENT size 84 v 14 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00d9f270	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000 [.text]:+00000004	.debug$F+0x0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z+0x4
+00dadf80	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00daf080	14	2	DIFFERENT size 84 v 14 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000 [.text]:+00000004	.debug$F+0x0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z+0x4
+00db09e0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00db2b10	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00db3fa0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00db5330	14	2	DIFFERENT size 84 v 14 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000 [.text]:+00000004	.debug$F+0x0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z+0x4
+00db6c60	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00db86b0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00db97a0	14	2	DIFFERENT size 84 v 14 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000 [.text]:+00000004	.debug$F+0x0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z+0x4
+00dbb310	14	2	DIFFERENT size 84 v 14 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000 [.text]:+00000004	.debug$F+0x0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z+0x4
+00dbcd60	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00dc1770	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00dc4d70	14	2	DIFFERENT size 84 v 14 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000 [.text]:+00000004	.debug$F+0x0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z+0x4
+00dc5f80	14	2	DIFFERENT size 84 v 14 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000 [.text]:+00000004	.debug$F+0x0 ??_GCIsThingConscious@NScript@@UAEPAXI@Z+0x4
+00dc7490	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00dca6d0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00df48f0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00e0e2e0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00e158f0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00e19d80	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00e776f0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00e78630	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00e799f0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00ee95c0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00eea020	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00eea460	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00eea7c0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00eeaef0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00eeb7b0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00eebdf0	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00eec410	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00eec890	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00ef3f00	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0
+00ef4b40	25	2	DIFFERENT size 84 v 25 ??1CIsThingConscious@NScript@@UAE@XZ	[.debug$F]:+00000000	.debug$F+0x0

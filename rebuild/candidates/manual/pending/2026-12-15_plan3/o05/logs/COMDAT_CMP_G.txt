@@ -1,0 +1,2 @@
+home ??_G new v home HEAD: IDENTICAL ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+home ??_G new v graded 0x00CDDB10: DIFFERENT size 30 v 45 ??_GCIsThingConscious@NScript@@UAEPAXI@Z
