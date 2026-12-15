@@ -1,0 +1,43 @@
+--- a/rebuild/candidates/manual/pending/2026-12-15_plan3/tools02/test_tools02.sh
++++ b/rebuild/candidates/manual/pending/2026-12-15_plan3/tools02/test_tools02.sh
+@@ -96,7 +96,10 @@
+ fi
+ # ------------------------------------------------------------------ land_followon fork check
+ if [[ " $PARTS " == *" lf "* ]]; then
+-  reset_wt; git -C $WT checkout -q --detach origin/FullDecomp; overlay; (cd $WT && git apply -p1 $N/patches/01_land_followon_kit_gate.patch) || fail "patch 01 does not apply"
++  reset_wt; git -C $WT checkout -q --detach origin/FullDecomp; overlay
++  # tools02b: after the coordinator applied tools02, origin already carries patch 01 (reverse-applies cleanly): use it as it is
++  if (cd $WT && git apply -p1 --reverse --check $N/patches/01_land_followon_kit_gate.patch 2>/dev/null); then echo "note: patch 01 is already applied at origin/FullDecomp"
++  else (cd $WT && git apply -p1 $N/patches/01_land_followon_kit_gate.patch) || fail "patch 01 does not apply"; fi
+   chk=$(sed -n '/^KG=\$C\/..\/kit/,/exit 1; fi$/p' $WT/$CO/c32/land_followon.sh)
+   fork() { local N=$1 C=$WT/$CO/c32; eval "$chk"; return 0; }
+   mkdir -p $T/lf/stub $T/lf/copy $T/lf/legacy $T/lf/fork
+@@ -105,8 +108,11 @@
+   for k in stub copy legacy; do ( fork $T/lf/$k ) > $T/lf_$k.txt 2>&1 && pass "land_followon accepts the $k land_check.sh" || fail "land_followon refused the $k land_check.sh: $(cat $T/lf_$k.txt)"; done
+   ( fork $T/lf/fork ) > $T/lf_fork.txt 2>&1 && fail "land_followon accepted a new fork" || pass "land_followon stops a new fork: $(cut -c1-80 $T/lf_fork.txt)"
+   ( ALLOW_KIT_FORK=1 fork $T/lf/fork ) > /dev/null 2>&1 && pass "ALLOW_KIT_FORK=1 lets the coordinator through" || fail "ALLOW_KIT_FORK"
+-  n=$(cd $R && find rebuild/candidates/manual/pending -name land_check.sh | while read f; do grep -qP "^$(sha1sum $f | cut -c1-40)\t" $NEW/$CO/kit/LEGACY_FORKS.txt || echo $f; done | grep -c .)
+-  [ "$n" = 0 ] && pass "every kit land_check.sh in this checkout is a listed legacy fork ($(cd $R && find rebuild/candidates/manual/pending -name land_check.sh | wc -l) files)" || fail "$n kit land_check.sh files not in LEGACY_FORKS.txt"
++  # tools02b: the stub kits and byte copies of the shared gate (a kit gated before tools02, this folder's own new/ copy) are not forks
++  n=$(cd $R && find rebuild/candidates/manual/pending -name land_check.sh | while read f; do cmp -s $f $NEW/$CO/kit/land_check.stub.sh || cmp -s $f $NEW/$CO/kit/land_check.sh \
++      || grep -qP "^$(sha1sum $f | cut -c1-40)\t" $NEW/$CO/kit/LEGACY_FORKS.txt || echo $f; done | grep -c .)
++  ns_=$(cd $R && find rebuild/candidates/manual/pending -name land_check.sh | while read f; do cmp -s $f $NEW/$CO/kit/land_check.stub.sh && echo $f; done | grep -c .)
++  [ "$n" = 0 ] && pass "every kit land_check.sh in this checkout is the stub ($ns_), a copy of the shared gate, or a listed legacy fork ($(cd $R && find rebuild/candidates/manual/pending -name land_check.sh | wc -l) files)" || fail "$n kit land_check.sh files are neither the stub, a gate copy, nor in LEGACY_FORKS.txt"
+ fi
+ # ------------------------------------------------------------------ G2 / G6 (parts appended below)
+ G2G6_HOOK=1
+--- a/rebuild/candidates/manual/pending/2026-12-15_plan3/tools02/test_g2g6.sh
++++ b/rebuild/candidates/manual/pending/2026-12-15_plan3/tools02/test_g2g6.sh
+@@ -50,7 +50,11 @@
+ fi
+ # ------------------------------------------------------------------ naming_status: ??_7 classed by class (owner decision 4)
+ if [[ " $PARTS " == *" ns "* ]]; then
+-  at origin/FullDecomp; ( cd $WT && python3 tools/decomp_pipeline/naming_status.py --out $T/ns0 --dump-rec $T/ns0.json ) > /dev/null 2>&1
++  at origin/FullDecomp
++  # tools02b: after the coordinator applied tools02, origin already carries patch 02; reverse it for the baseline so the shift is still measured
++  if (cd $WT && git apply -p1 --reverse --check $N/patches/02_naming_status_vftable_class.patch 2>/dev/null); then
++    echo "note: patch 02 is already applied at origin/FullDecomp; the baseline is taken with it reversed"; (cd $WT && git apply -p1 --reverse $N/patches/02_naming_status_vftable_class.patch); fi
++  ( cd $WT && python3 tools/decomp_pipeline/naming_status.py --out $T/ns0 --dump-rec $T/ns0.json ) > /dev/null 2>&1
+   (cd $WT && git apply -p1 $N/patches/02_naming_status_vftable_class.patch) || fail "patch 02 does not apply"
+   ( cd $WT && python3 tools/decomp_pipeline/naming_status.py --out $T/ns1 --dump-rec $T/ns1.json ) > /dev/null 2>&1 || fail "patched naming_status runs"
+   python3 - $T/ns0.json $T/ns1.json $N/logs/VFT_SHIFT.tsv <<'PY' > $T/ns.txt; rc=$?

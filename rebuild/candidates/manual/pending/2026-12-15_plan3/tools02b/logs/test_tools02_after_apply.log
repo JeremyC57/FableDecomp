@@ -1,0 +1,11 @@
+note: patch 01 is already applied at origin/FullDecomp
+PASS land_followon accepts the stub land_check.sh
+PASS land_followon accepts the copy land_check.sh
+PASS land_followon accepts the legacy land_check.sh
+PASS land_followon stops a new fork: CHAIN_STOP /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb
+PASS ALLOW_KIT_FORK=1 lets the coordinator through
+PASS every kit land_check.sh in this checkout is the stub (6), a copy of the shared gate, or a listed legacy fork (102 files)
+note: patch 02 is already applied at origin/FullDecomp; the baseline is taken with it reversed
+PASS naming_status ??_7 by class: moves 210 (all on addresses with a ??_7 spelling: yes); agree_std 5598 -> 5399; single-spelling vftable bases {'': 3513, 'rtti_other': 53, 'rtti': 25, 'standin': 146, 'unverified': 66, 'std': 2, 'descriptive': 64}; 0x012B4E08: agree_std -> agree_unverified (unverified)
+PASS vft_basis unit cases: 11 of 11
+TEST_TOOLS02_OK

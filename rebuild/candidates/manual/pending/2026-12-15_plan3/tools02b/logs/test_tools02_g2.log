@@ -1,0 +1,7 @@
+PASS G2 n06 replay: 36 owners, table deletes and EXPECTED_MOVES equal n06's; build: 36 rows proven, 45 renames, 0 leafeq, 0 self respells, 44 table lines, 30 predicted moves (tracker check: matches (30 moves)), 31 lines left
+PASS G2 kit n06r passes kit/land_check.sh (36 rename equalities, moves 30 expected 30)
+PASS G2 negative: a planted function reverts 0x0069B610 (objeq_rename fails)
+PASS G2 negative: a planted local CThing model reverts 0x0090F9C0 (header policy)
+PASS G2 negative: both rows restored to HEAD
+PASS G2 negative: neither row is in the kit
+TEST_TOOLS02_OK
