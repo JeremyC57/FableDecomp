@@ -1,0 +1,10 @@
+address	leaf
+00880e50	?Process@CScreenEffectPriorityStack@NScreenEffect@@QAEXXZ
+00881690	?InsertRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABUCRadialBlurParams@CEnvironmentSpellEffectInterface@@ABUCRadialBlurPositionParams@4@W4ScreenEffectPriority@2@@Z
+00882c90	??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z
+00882d00	??_GCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+008808e0	??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00880920	??_GICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00883530	??$Process@V?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@@CScreenEffectPriorityStack@NScreenEffect@@AAEXPAV?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAVICustomProcessInterface@01@@Z
+00883640	??$Process@V?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@@CScreenEffectPriorityStack@NScreenEffect@@AAEXPAV?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAVICustomProcessInterface@01@@Z
+00883750	??$Process@V?$list@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@@CScreenEffectPriorityStack@NScreenEffect@@AAEXPAV?$list@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAVICustomProcessInterface@01@@Z

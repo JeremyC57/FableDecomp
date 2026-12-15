@@ -1,0 +1,3 @@
+id	address	finding	evidence	next
+G08-1	008826f0 00882720 00882750	the three process classes' inline destructors clear TheStack: retail's deleting destructors store 0 to +4 before the ICustomProcessInterface vptr (38 bytes); the 0x00880E50 model's empty destructors gave 31-byte ??_G copies (vtgate2 BAD at HEAD on slot 0)	retail bytes at 0x008826F0 (c7 46 04 00 00 00 00 before the vptr store); vtgate2 HEAD v new	none (the header's process classes carry it)
+G08-2	00880f50 00882000 008826e0	the HEAD 0x00880E50 model named vtable slot 2 `Unused` (?Unused@C..Process@..@@UAEXXZ, bound nowhere); retail slot 2 is OnErase (the landed rows' Leaf), so the unit's vftable COMDATs now relocate slot 2 to the OnErase spellings	vtgate2 HEAD: 3 `want ?OnErase` lines; new: GATE2 OK	none

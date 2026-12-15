@@ -1,0 +1,9 @@
+00880e50.obj ??_7CDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@6B@ retail 01278014 slots 4 OK notes 0
+  0 OK 00882720 ??_ECDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z ??_G bytes EQ (38)
+00880e50.obj ??_7CRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@6B@ retail 0127803c slots 4 OK notes 0
+  0 OK 008826f0 ??_ECRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z ??_G bytes EQ (38)
+00880e50.obj ??_7CScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@6B@ retail 01278028 slots 4 OK notes 0
+  0 OK 00882750 ??_ECScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z ??_G bytes EQ (38)
+00880e50.obj ??_7ICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@6B@ retail 01278000 slots 4 OK notes 0
+  0 OK 00880920 ??_EICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
