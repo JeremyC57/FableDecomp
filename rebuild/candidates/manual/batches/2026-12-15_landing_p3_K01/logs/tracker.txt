@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00744830	agree_pdb	->	split_pdb_multi	2	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ
+MOVE	009ad2e0	agree_pdb	->	split_fixable	2	?GetPDefClassInfo@CDefinitionManager@@IBEPBVCDefClassInfo@1@ABVCCharString@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
