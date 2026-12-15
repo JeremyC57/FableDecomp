@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	008854a0	split_fixable	->	agree_pdb	1	?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCRadialBlurParams@1@MABU21@0@Z
+MOVE	00885680	split_fixable	->	agree_pdb	1	?InterpolateRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@SI?AUCRadialBlurPositionParams@1@MABU21@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,3 @@
+symbol	reason
+?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurParams@@MABU2@0@Z	no census binder and no table line remain; the text hits are the 0x008857E0 source comment and the tests of 0x008857E0 / 0x008854A0, self-contained fixtures (their own models and stubs, never linked against a row object)
+?InterpolateRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurPositionParams@@MABU2@0@Z	the same: the 0x008857E0 source comment and the tests of 0x008857E0 / 0x00885680 (self-contained fixtures)

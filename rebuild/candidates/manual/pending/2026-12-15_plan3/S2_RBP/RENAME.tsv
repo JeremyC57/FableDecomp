@@ -1,0 +1,3 @@
+old	new	address	note
+?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurParams@@MABU2@0@Z	?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCRadialBlurParams@1@MABU21@0@Z	008857e0	PLAN3 S2_RBP: the callee 0x008854A0 takes its PDB nested record (Ego_r + FableWin), was the row-local global CBlurParams
+?InterpolateRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurPositionParams@@MABU2@0@Z	?InterpolateRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@SI?AUCRadialBlurPositionParams@1@MABU21@0@Z	008857e0	PLAN3 S2_RBP: the callee 0x00885680 takes its PDB nested record (Ego_r + FableWin), was the row-local global CBlurPositionParams

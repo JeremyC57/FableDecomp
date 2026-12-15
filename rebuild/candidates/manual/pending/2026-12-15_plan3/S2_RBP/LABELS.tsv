@@ -1,0 +1,2 @@
+address	name	evidence
+008857e0	CEnvironmentSpellEffectInterface::GetRenderFrameInterpolatedRadialBlurParameters	PLAN3 S2_RBP: Ego_r.pdb 0x008C52B0 + FableWin.pdb 0x02A575D0 ?GetRenderFrameInterpolatedRadialBlurParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentRadialBlurParameters@@M@Z (the landed self); was the propagated SetAsAlliedWithFaction

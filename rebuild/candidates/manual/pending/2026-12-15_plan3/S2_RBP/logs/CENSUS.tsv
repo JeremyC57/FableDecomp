@@ -1,0 +1,4 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurParams@@MABU2@0@Z	008854a0	0	rebuild/tests/00/88/CEnvironmentSpellEffectInterface_InterpolateRadialBlurParams_008854a0_test.cpp	ok
+?InterpolateRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurPositionParams@@MABU2@0@Z	00885680	0	rebuild/tests/00/88/CEnvironmentSpellEffectInterface_InterpolateRadialBlurPositionParams_00885680_test.cpp	ok
+# residual binders: 0
