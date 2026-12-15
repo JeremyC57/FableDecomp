@@ -1,0 +1,12 @@
+regen t01: 4060f184dbebc8ba7c480386ccf2ad005e7a4a0b -> bd6c9af5358b7865e7988a15a5f3eef7913bde4b
+25 changed files; 111 with includers; 94 stale rows {'include': 85, 'catalog': 5, 'oracle': 4}
+removed 94 cache files
+{'add_never_in_table': 3094, 'anon_to_t02': 13, 'held_two_target': 630, 'add_removed_earlier': 187, 'held_two_names_one_address': 13}
+multi-target 20 -> 20 (expected 20; fin.sh then needs MULTI=20)
+measured: 2187 status moves, 474 spelling-count changes
+T01_GATES_PASS
+REGEN_OK t01 at bd6c9af5358b7865e7988a15a5f3eef7913bde4b: /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_truth/rebuild/candidates/manual/pending/2026-12-15_advisor_work/t01
+
+real	16m4.574s
+user	7m8.636s
+sys	5m11.267s

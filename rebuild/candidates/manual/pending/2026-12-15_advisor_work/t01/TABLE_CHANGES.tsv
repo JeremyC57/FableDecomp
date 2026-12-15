@@ -74,7 +74,6 @@ add	??0CCreatureActionHero180RunningTurn@@QAE@ABV0@@Z	0085bce0	0085bcb0	t01 neve
 add	??0CCreatureAction_AddRealObjectToInventory@@QAE@ABV0@@Z	007eb420	007eb3f0	t01 never; 1 binders
 add	??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThingObject@@@Z	007eb2d0	007eb390	t01 never; 1 binders
 add	??0CCreatureAction_AimMissileWeapon@@QAE@ABV0@@Z	00719d50	00719d20	t01 never; 1 binders
-add	??0CCreatureAction_AlertToPlayer@@QAE@AAVCThingAICreature@@@Z	00842270	009363d0	t01 never; 1 binders
 add	??0CCreatureAction_Ambush@@QAE@ABV0@@Z	008c0300	008c02d0	t01 never; 1 binders
 add	??0CCreatureAction_BanditKingStuck@@QAE@ABV0@@Z	008c9860	008c9830	t01 never; 1 binders
 add	??0CCreatureAction_BanditKingThrowWeapons@@QAE@ABV0@@Z	008c9790	008c9760	t01 never; 1 binders
@@ -107,7 +106,6 @@ add	??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@ABV0@@Z	008caad0	008caaa0	t0
 add	??0CCreatureAction_OpenChest@@QAE@ABV0@@Z	007eea80	007eea50	t01 never; 1 binders
 add	??0CCreatureAction_PickCrop@@QAE@ABV0@@Z	009406e0	009406b0	t01 never; 1 binders
 add	??0CCreatureAction_PickUpGenericBox@@QAE@ABV0@@Z	0084c670	0084c640	t01 never; 1 binders
-add	??0CCreatureAction_PickUpJug@@QAE@ABV0@@Z	0084c9a0	00923bb0	t01 never; 3 binders
 add	??0CCreatureAction_PickUpJugToFill@@QAE@ABV0@@Z	0084cac0	0084ca90	t01 never; 1 binders
 add	??0CCreatureAction_PickupGameObject@@QAE@ABV0@@Z	007eb260	007eb230	t01 never; 1 binders
 add	??0CCreatureAction_PlayerInteractionBribe@@QAE@ABV0@@Z	0062f0e0	0062f0b0	t01 never; 1 binders
@@ -1193,7 +1191,6 @@ add	?CLandscapeBackgroundPatch_dtor_00c15170@@YIXPAVCLandscapeBackgroundPatch@@@
 add	?CLandscapeBackgroundPatch_dtor_00c153f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c153f0	00c15420	t01 never; 1 binders
 add	?CLandscapeBackgroundPatch_dtor_00c154a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c154a0	00c154d0	t01 never; 1 binders
 add	?CLandscapeBackgroundPatch_dtor_00c15950@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c15950	00c159f0	t01 never; 1 binders
-add	?CLandscapeBackgroundPatch_dtor_00c16580@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c16580	00c097f0	t01 never; 1 binders
 add	?CLandscapeBackgroundPatch_dtor_00c16620@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c16620	00c16730	t01 never; 1 binders
 add	?CLandscapeBackgroundPatch_dtor_00c19f00@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c19f00	00c19f20	t01 never; 1 binders
 add	?CLandscapeBackgroundPatch_dtor_00c19f10@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c19f10	00c19f40	t01 never; 1 binders
@@ -1516,8 +1513,6 @@ add	?ConnectVerticalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z	00a7968
 add	?ContainsRegion@CActiveQuest@@QBE_NABVCRegion@@@Z	004afd80	005fd0f0	t01 removed 84f2387b5a; 1 binders
 add	?Copy@CBaseDef@@QAEXPBVCDefClassBase@@@Z	00431f10	004e3fd0	t01 never; 2 binders
 add	?Copy@SubMember@@QAEXPBU1@@Z	00471832	004ebbf2	t01 never; 1 binders
-add	?CopyCtor@CCharString@@QAEXABV1@@Z	0099ec30	005e0f40	t01 never; 1 binders
-add	?CopyFrom@CCharString@@QAEXPAV1@@Z	0099ec30	00a48650	t01 removed bfb4aaeaa4; 1 binders
 add	?Copy_004611f5@SubDef@@QAEXPBX@Z	004611f5	004611d6	t01 never; 1 binders
 add	?CountedDestroy@@YIXPAX@Z	00668610	0097df60	t01 never; 1 binders
 add	?CountedDestroy_00a5fb70@@YIXPAX@Z	00a5fb70	00a5fc30	t01 never; 1 binders
@@ -2014,7 +2009,6 @@ add	?Erase_00f34cc0@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z	00f34cc0	00
 add	?Erase_00f354c0@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z	00f354c0	00f35450	t01 never; 1 binders
 add	?FinalCleanup@CTCAssassinRush@@AAEXXZ	007aa4d0	007aa820	t01 never; 2 binders
 add	?Find@CDriverMap@@QAEPAUCDriver@@K@Z	00c3abd0	00c2e5a0	t01 removed ae79542f45; 1 binders
-add	?Find@CSoundEventSet@@QAEPAUCObserver@@PAX@Z	00c21e20	00c115d0	t01 never; 1 binders
 add	?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z	00c27fd0	00c28b80	t01 never; 1 binders
 add	?FindInTreeRangeTagged_00534f20@@YI?AUSTreeIterator@@U1@0ABJABUSInputIteratorTag@@@Z	00534f20	00535320	t01 never; 1 binders
 add	?FindMaxThemeZInCell@CWorldMap@@IBEMPBVC3DVector@@@Z	0063b7f0	0063db30	t01 never; 1 binders
@@ -2073,13 +2067,11 @@ add	?GetAnimationStats@C3DAnimationInfo@@QAE?AV?$CCountedPointer@$$CBVC3DAnimati
 add	?GetAsyncEntry@CDataBank@NGameText@@QAE?AU?$CountedPointer@VCBankFileAsyncEntry@@@@K@Z	009d58d0	009c8340	t01 removed 7c3aa1aace; 1 binders
 add	?GetCategoryIdentifier@CTCInventoryItem@@QBEJXZ	005d91f0	005bf654	t01 removed 6c0b5ad941; 1 binders
 add	?GetChecked@PKCAutoFile@@QAEPAXXZ	00c31db0	00c174a0	t01 removed daed7abdfd; 1 binders
-add	?GetClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z	009ad2e0	009b0ac0	t01 removed 3398f49df7; 1 binders
 add	?GetCombatRadius@CThingCreatureBase@@QAEMXZ	00661f90	00815ba0	t01 never; 2 binders
 add	?GetComposedSurface@CEngineSurfaceCompositionManager@@QAE_NAAVCGraphicFrame@@AAVCCompositeSurfaceInfo@@K_N@Z	00b2b9b0	00bebed0	t01 never; 1 binders
 add	?GetDef@CDefinitionManager@@QAEXJPAV?$CDefPointer@VCCarrySlotDef@@@@@Z	006a3060	006a1270	t01 removed c5d905d774; 1 binders
 add	?GetDef@CGameDefinitionManager@@QAE_NJPAUCCameraDefPointer@@@Z	0056d0c0	00698e40	t01 removed ab37d79255; 1 binders
 add	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@@XZ	0040ed10	00557ca0	t01 never; 1 binders
-add	?GetEmbeddedEventNames@C3DAnimationStats@@QBEXPAX@Z	00a4ef90	006f9240	t01 never; 1 binders
 add	?GetEntryDataSize@CBankFileAsync@@QBEKK@Z	009cc240	009d58d0	t01 removed 7c3aa1aace; 1 binders
 add	?GetHeight_0063a390@CTerrainResult@@QAEMXZ	0063a390	006cd9e0	t01 never; 1 binders
 add	?GetInstance_00595582@CFrontEndManager@NUISystem@@SIPAV12@XZ	00595582	0042e98f	t01 never; 1 binders
@@ -2090,7 +2082,6 @@ add	?GetMessagesFromTextName@@YIXPAUCSubtitledMessageArray@@PBD1J@Z	004cebb0	007
 add	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PAVCThing@@@Z	0063e590	00787620	t01 never; 1 binders
 add	?GetNextOccupiedSlot@CCategory_Retail@@QAEJJ@Z	005bcf61	005bf24a	t01 removed 0cc6bc1018; 1 binders
 add	?GetNoDummyObjects@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	004be000	007f8890	t01 removed 556caca687; 1 binders
-add	?GetNoMaps@CWorldMap@@QBEJXZ	004fb470	00602e30	t01 removed d6a18ced4d; 1 binders
 add	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	00a01b50	006c17b0	t01 removed b4c17d11cb; 1 binders
 add	?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	00a01b50	008d06c0	t01 never; 6 binders
 add	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	00a01b50	00659c7e	t01 removed 8c12e446c6; 6 binders
@@ -2222,7 +2213,6 @@ add	?IsGameActionEventInQueue@CInputProcessGameBase@@QAE_NJJ@Z	00687d50	0068e330
 add	?IsIncapacitated@@YI_NPAVCThing@@@Z	0085f0c0	006622d0	t01 removed 07531772b9; 1 binders
 add	?IsObservedThingInMelee@CGameCameraManager@@QAE_NXZ	006994f0	0069b610	t01 removed 26f7796c1a; 1 binders
 add	?IsPathFile@@YI_NABVCWideString@@@Z	00999a30	004a3200	t01 removed c3a6d19977; 1 binders
-add	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	00744830	008d0ba0	t01 removed ac5b110d97; 3 binders
 add	?IsQuestPersistent@CItem_Methods@@QAE_NXZ	005bc729	005bf97d	t01 never; 1 binders
 add	?IsRenderingNormalScene@CDisplayEngine@@QBE_NXZ	00434d60	0062b070	t01 never; 1 binders
 add	?IsScreenOnStack@CFrontEndManager@NUISystem@@QBE_NPAVCComponent@2@@Z	005959ab	00597bf2	t01 never; 1 binders
@@ -2262,7 +2252,6 @@ add	?PackedBitMasks@@3PAKA	013979e8	00a62c90	t01 removed ee531d4f43; 1 binders
 add	?ParseEnum@CSymbolMap@@IAE_NAAVCStringParser@@@Z	009e55a0	009e5ad0	t01 never; 1 binders
 add	?ParseResponseLine@LHHttp2@LHNetworkLib@@QAEJPAUCHttpResponse@2@@Z	00840b60	0055fb80	t01 never; 1 binders
 add	?PeekGuiDef@@YIPAUCGuiDef@@XZ	00438570	0065196c	t01 never; 1 binders
-add	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@VCSimBuildingDef@@@@XZ	0082d2d0	00942a00	t01 never; 1 binders
 add	?PersistTraitsHelper_00cb13f0@@YGXPAX@Z	00cb13f0	00cb1900	t01 never; 1 binders
 add	?PhaseOne@CQ_SecretPassageScript@NScript@@QAEXXZ	00df06a0	00deff60	t01 never; 1 binders
 add	?PhaseOne@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ	00ea1630	00ea1090	t01 never; 1 binders
@@ -2377,8 +2366,6 @@ add	?SetEyesLooking@CTCLook@@AAEXABVC3DVector@@@Z	00752930	007530d0	t01 never; 1
 add	?SetGain@CAudioObject@@QAEXM@Z	00c42f50	00c35af0	t01 never; 1 binders
 add	?SetHeadLooking@CTCLook@@AAEXM_N0MM@Z	00752b00	007530d0	t01 never; 1 binders
 add	?SetHeroPos@CTCFireheartMinigame@@QAEXJJ_N@Z	007e7760	007e79c0	t01 never; 1 binders
-add	?SetLoopEnd@CSoundPlayParameters@@QAEXI@Z	00c1bba0	00c2e2b0	t01 never; 1 binders
-add	?SetLoopStart@CSoundPlayParameters@@QAEXI@Z	00c1bb80	00c2e2b0	t01 never; 1 binders
 add	?SetPItem@CBaseIntelligentPointer@@QAEXPBVCThing@@@Z	00a01b90	00883180	t01 never; 1 binders
 add	?SetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z	006b0c10	00726ce0	t01 never; 1 binders
 add	?SetSelectedItemIndex@CCategory_Retail@@QAEXJ@Z	005bc479	005bdec1	t01 removed 44a3be4a8b; 1 binders
@@ -2406,7 +2393,6 @@ add	?Transfer@CPersistContext@@QAEXAAVCHeroAbilityStatPackage@@@Z	00463ca6	00463
 add	?Transfer@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z	00452045	00451d28	t01 removed 9cbe481c3f; 1 binders
 add	?Transfer@PKSerialiseCParser@@QAE_NPAXK@Z	00c31b30	00c31b50	t01 never; 1 binders
 add	?TransferBinary@CPersistContext@@QAEXPAJ@Z	00431102	004558df	t01 never; 1 binders
-add	?TransferBinary@CPersistContext@@QAEXPAM@Z	00431061	004558df	t01 never; 1 binders
 add	?TransferBinaryIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCMemoryDataInputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c8780	006c9a10	t01 never; 1 binders
 add	?TransferBinaryIn@?$CPersistTraits@VCFaction@@@@QAEXPAVCMemoryDataInputStream@@PAVCFaction@@@Z	006ba8b0	006babd0	t01 never; 1 binders
 add	?TransferBinaryIn@CDefString@@QAEXAAUCMemoryDataInputStreamReader@@@Z	0044fc00	00465852	t01 removed 670230e4f3; 1 binders

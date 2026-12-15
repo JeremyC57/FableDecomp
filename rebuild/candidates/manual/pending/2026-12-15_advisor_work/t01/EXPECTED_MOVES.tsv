@@ -178,7 +178,6 @@ address	from	to	self_leaf
 004ede2b	agree_std	split_unknown	??$TransferVectorOfSubComponents@VCMultiStaticMeshEntryDef@@@CPersistContext@@QAEXAAV?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@@Z
 004f9d7b	agree_std	split_unknown	?erase@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEPAVCCardPositionsDef@@PAV3@0@Z
 004f9df8	agree_std	split_unknown	?_M_fill_insert@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXPAVCCardPositionsDef@@IABV3@@Z
-004fb470	agree_pdb	split_pdb_multi	?GetRegionCount@CWorldMap@@QBEJXZ
 00506940	agree_pdb	split_fixable	??1CWorldMap@@UAE@XZ
 0050f550	agree_pdb	split_fixable	?Reset@?$CCountedPointer@VCAFile@@@@QAEXPAVCAFile@@@Z
 0050f980	agree_pdb	split_fixable	??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ
@@ -430,7 +429,6 @@ address	from	to	self_leaf
 00743600	agree_pdb	split_fixable	??1CModeGuildmasterPowerUpShield@NCreatureMode@@UAE@XZ
 007436d0	agree_pdb	split_fixable	??1CModeGuildmasterPowerUpSpeed@NCreatureMode@@UAE@XZ
 00743fe0	agree_pdb	split_fixable	??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ
-00744830	agree_pdb	split_pdb_multi	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ
 007462f0	agree_pdb	split_fixable	??1CTCPerceiveThing@@UAE@XZ
 00746d00	agree_pdb	split_fixable	??1CTCBed@@UAE@XZ
 007495d0	agree_pdb	split_fixable	??1CTCStealth@@UAE@XZ
@@ -570,9 +568,7 @@ address	from	to	self_leaf
 00840b60	agree_pdb	split_fixable	?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z
 008410d0	agree_pdb	split_fixable	??1LHHttp2@LHNetworkLib@@QAE@XZ
 00841820	standin	split_unknown	?_M_insert_overflow@?$vector@PAVCUnprovenElement_00841820@@V?$allocator@PAVCUnprovenElement_00841820@@@std@@@std@@IAEX
-00842270	agree_pdb	split_pdb_multi	??0CCreatureAction_ShowFear@@QAE@AAVCThingAICreature@@@Z
 0084b690	standin	split_unknown	??1CEvent_0084b690@@QAE@XZ
-0084c9a0	agree_pdb	split_pdb_multi	??0CCreatureAction_PickUpThingAtTable@@QAE@ABV0@@Z
 0084cf60	agree_pdb	split_fixable	?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z
 00850360	agree_pdb	split_fixable	??1CPhysicsForceModelBase@NCameraModes@@QAE@XZ
 00859a20	agree_pdb	split_fixable	?FinishAction@CCombatActionBase@@MAEXXZ

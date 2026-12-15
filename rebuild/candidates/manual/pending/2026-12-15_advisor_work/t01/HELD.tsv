@@ -1,0 +1,14 @@
+class	symbol	target	witness	reason
+two_names_one_address	??0CCreatureAction_AlertToPlayer@@QAE@AAVCThingAICreature@@@Z	00842270	009363d0	the address already carries ??0CCreatureAction_ShowFear@@QAE@AAVCThingAICreature@@@Z
+two_names_one_address	??0CCreatureAction_PickUpJug@@QAE@ABV0@@Z	0084c9a0	00923bb0	the address already carries ??0CCreatureAction_PickUpThingAtTable@@QAE@ABV0@@Z
+two_names_one_address	?CopyCtor@CCharString@@QAEXABV1@@Z	0099ec30	005e0f40	the address already carries ?CopyFrom@CCharString@@QAEXPBV1@@Z | ?copy@CCharString@@QAEXPBV1@@Z
+two_names_one_address	?CopyFrom@CCharString@@QAEXPAV1@@Z	0099ec30	00a48650	the address already carries ?copy@CCharString@@QAEXPBV1@@Z
+two_names_one_address	?Find@CSoundEventSet@@QAEPAUCObserver@@PAX@Z	00c21e20	00c115d0	the address already carries ?FindInChildThenSelf@CSoundEventSet@@QAEPAVCSoundEvent@@J@Z
+two_names_one_address	?GetClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z	009ad2e0	009b0ac0	the address already carries ?FindClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z
+two_names_one_address	?GetEmbeddedEventNames@C3DAnimationStats@@QBEXPAX@Z	00a4ef90	006f9240	the address already carries ?GetTimingEventNames@C3DAnimationStats@@QBEXAAU?$vector@VCCharString@@@@@Z
+two_names_one_address	?GetNoMaps@CWorldMap@@QBEJXZ	004fb470	00602e30	the address already carries ?GetRegionCount@CWorldMap@@QBEJXZ
+two_names_one_address	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	00744830	008d0ba0	the address already carries ?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ
+two_names_one_address	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@VCSimBuildingDef@@@@XZ	0082d2d0	00942a00	the address already carries ?GetPBuildingDef@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingDef@@@@XZ | ?PeekPMaterial@CThingBuilding@@QAE?AV?$CDefPointer@VCMaterialDef@@@@XZ
+two_names_one_address	?SetLoopEnd@CSoundPlayParameters@@QAEXI@Z	00c1bba0	00c2e2b0	the address already carries ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z
+two_names_one_address	?SetLoopStart@CSoundPlayParameters@@QAEXI@Z	00c1bb80	00c2e2b0	the address already carries ?SetMinDist@CSoundPlayParameters@@QAEXM@Z
+two_names_one_address	?TransferBinary@CPersistContext@@QAEXPAM@Z	00431061	004558df	the address already carries ?Transfer@CPersistContext@@QAEXAAM@Z

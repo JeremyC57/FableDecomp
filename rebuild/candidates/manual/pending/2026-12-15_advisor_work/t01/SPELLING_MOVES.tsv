@@ -14,7 +14,6 @@ address	status	n_before	n_after
 00430046	split_unknown	2	3
 0043020a	split_unknown	6	8
 0043027a	split_unknown	4	5
-00431061	split_unknown	2	3
 004316cf	split_unknown	2	3
 00431f10	split_fixable	4	6
 00431f90	split_fixable	5	6
@@ -236,7 +235,6 @@ address	status	n_before	n_after
 00824830	split_unknown	3	4
 00824870	split_unknown	3	4
 00825440	split_unknown	2	3
-0082d2d0	split_fixable	5	6
 00857520	split_fixable	3	4
 00869bb0	split_unknown	2	3
 008701d0	split_unknown	3	4
@@ -271,13 +269,12 @@ address	status	n_before	n_after
 0099c550	split_unknown	2	3
 0099eae0	split_fixable	51	56
 0099ebf0	split_fixable	7	8
-0099ec30	split_fixable	55	60
+0099ec30	split_fixable	55	58
 009aa7c0	split_unknown	2	3
 009aa830	split_unknown	2	3
 009aa880	split_unknown	2	3
 009aae50	split_unknown	3	4
 009ab2f0	split_unknown	2	3
-009ad2e0	split_fixable	3	4
 009b02e0	split_fixable	2	3
 009b2230	split_unknown	3	4
 009b2ff0	split_unknown	2	3
@@ -323,7 +320,6 @@ address	status	n_before	n_after
 00a2f190	split_fixable	2	3
 00a31280	split_unknown	2	3
 00a46d90	split_fixable	2	3
-00a4ef90	split_fixable	2	3
 00a54240	split_unknown	2	3
 00a60a00	split_unknown	3	4
 00a62920	split_fixable	2	4
@@ -377,16 +373,12 @@ address	status	n_before	n_after
 00c08780	split_unknown	2	3
 00c088d0	split_unknown	2	3
 00c0ba40	split_unknown	2	3
-00c16580	split_unknown	2	3
 00c167b0	split_unknown	8	9
 00c16800	split_unknown	3	4
-00c1bb80	split_unknown	4	5
-00c1bba0	split_unknown	4	5
 00c1c820	split_unknown	11	12
 00c1e850	split_unknown	2	3
 00c1eb10	split_unknown	3	4
 00c20390	split_unknown	4	5
-00c21e20	split_unknown	7	8
 00c26400	split_unknown	4	5
 00c26580	split_unknown	5	6
 00c27fd0	split_unknown	2	3

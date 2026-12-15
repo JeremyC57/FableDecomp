@@ -28,8 +28,6 @@
 +FAIL	OTHER_SPELLING	00b1ffc0	?CPSCDecalRenderer_dtor@@YIXPAUCPSCDecalRenderer@@@Z
 +FAIL	OTHER_SPELLING	00b948e0	?h1_00b948e0@@YIXPAUS@@@Z
 +FAIL	OTHER_SPELLING	00c147d0	?CLandscapeBackgroundPatch_dtor_00c147d0@@YIXPAVCLandscapeBackgroundPatch@@@Z
-+FAIL	OTHER_SPELLING	00c1bb80	?SetC@CRecordBuilder_00c16310@@QAEXJ@Z | ?SetLoopStart@CSoundPlayParameters@@QAEXI@Z | ?SetRangeMin@CChickenSign@@QAEXM@Z | ?TreeInsert_A@@YIXPAUSelf@@HPAX@Z
-+FAIL	OTHER_SPELLING	00c1bba0	?Set10@CRecordBuilder_00c16310@@QAEXJ@Z | ?SetLoopEnd@CSoundPlayParameters@@QAEXI@Z | ?SetRangeMax@CChickenSign@@QAEXM@Z | ?TreeInsert_B@Node@@QAEXPAX@Z
 +FAIL	OTHER_SPELLING	00c1e080	?CLandscapeBackgroundPatch_dtor_00c1e080@@YIXPAVCLandscapeBackgroundPatch@@@Z
 +FAIL	OTHER_SPELLING	00c1e260	?CLandscapeBackgroundPatch_dtor_00c1e260@@YIXPAVCLandscapeBackgroundPatch@@@Z | ?PeekThingSearchTools@CAIStateGroupBase@@QAEPAVCThingSearchTools@@XZ
 +FAIL	OTHER_SPELLING	00c1eb10	??1CUIComponentBase_00c1e180@@QAE@XZ | ??1CVtable_012b3404@@UAE@XZ | ?Dtor_00c1eb10@T@@QAEXXZ
@@ -157,15 +155,13 @@
 +FAIL	OTHER_SPELLING	013d2e0c	?g_value_013d2e0c@@3PAXA
 +FAIL	OTHER_SPELLING	0143bafc	?g_AutoTinyThunkObject_0143bafc@@3UAutoTinyThunkTarget@@A
 +FAIL	OTHER_SPELLING	0143e908	?g_AutoTinyThunkObject_0143e908@@3UAutoTinyThunkTarget@@A
-+descriptive_check: 2580 lines, 648 FAIL
++descriptive_check: 2586 lines, 657 FAIL
 -FAIL	OTHER_SPELLING	00405ba0	?Std_Move_Backward@@YIPAXPAX00@Z
 -FAIL	OTHER_SPELLING	004d545a	??0CEnginePrimitiveGroupManager@N_004d545a@@QAE@PAX@Z
 -FAIL	OTHER_SPELLING	004dca3a	??0CEnginePrimitiveGroupManager@N_004dca3a@@QAE@PAX@Z
--FAIL	OTHER_SPELLING	00c1bb80	?SetC@CRecordBuilder_00c16310@@QAEXJ@Z | ?SetRangeMin@CChickenSign@@QAEXM@Z | ?TreeInsert_A@@YIXPAUSelf@@HPAX@Z
--FAIL	OTHER_SPELLING	00c1bba0	?Set10@CRecordBuilder_00c16310@@QAEXJ@Z | ?SetRangeMax@CChickenSign@@QAEXM@Z | ?TreeInsert_B@Node@@QAEXPAX@Z
 -FAIL	OTHER_SPELLING	00c1e260	?PeekThingSearchTools@CAIStateGroupBase@@QAEPAVCThingSearchTools@@XZ
 -FAIL	OTHER_SPELLING	00c1eb10	??1CUIComponentBase_00c1e180@@QAE@XZ | ??1CVtable_012b3404@@UAE@XZ
 -FAIL	OTHER_SPELLING	00c20390	??0CNavigationLayer@@QAE@XZ | ??0COcclusionBase_00c20390@@QAE@XZ | ??0CPosition_00c2bb10@@QAE@XZ
 -FAIL	OTHER_SPELLING	00c3f030	?Dtor_00c3f030@T@@QAEXXZ
 -FAIL	OTHER_SPELLING	00c4cf40	??1CAIStateGroupBase_00c3cf40@@QAE@XZ
--descriptive_check: 2580 lines, 499 FAIL
+-descriptive_check: 2586 lines, 508 FAIL

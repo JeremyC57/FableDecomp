@@ -7,7 +7,8 @@
 # The regenerated kit folder is left in the worktree; read its land_check log and copy the folder over the committed one.
 # Env: S. The census cache ($S/census/cache) and the census removal history ($S/census/hist_removed.tsv) are lane scratch.
 set -u -o pipefail
-: "${S:?set S}"; N=$(cd "$(dirname "$0")/.." && pwd); KIT=$(basename $N); R=$(git -C "$N" rev-parse --show-toplevel); NR=${N#$R/}
+: "${S:?set S}"; N=$(cd "$(dirname "$0")/.." && pwd); KIT=$(basename $N); R=$(git -C "$N" rev-parse --show-toplevel 2>/dev/null || echo /home/user/FableDecomp)
+NR=rebuild/candidates/manual/pending/2026-12-15_advisor_work/$KIT   # the kit may run from a scratch copy
 W=${1:-$S/wt_regen_$KIT}; CT=$R/rebuild/candidates/manual/pending/2026-12-14_full_census/tools; BATCH=$(cat $N/BATCH)
 stop() { echo "REGEN_STOP $*"; exit 1; }
 [ "$W" = /home/user/FableDecomp ] && stop "never in the shared checkout"
