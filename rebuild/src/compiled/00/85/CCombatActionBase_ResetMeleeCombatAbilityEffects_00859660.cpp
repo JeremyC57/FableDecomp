@@ -1,6 +1,5 @@
 // CCombatActionBase::ResetMeleeCombatAbilityEffects() -- unless already reset, fetch the melee ability's knockdown-effects def; when it paused the entities, drop this action's haste multiplier on the attacker and on a live target and remove its bullet-time slowdown; when it set an environment theme, transition every channel back to the default theme over its blend-out frames
 // Leaf: ?ResetMeleeCombatAbilityEffects@CCombatActionBase@@IAEXXZ
-// Flags: none
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00859660, 311 bytes (plain `ret`). Ego_r.pdb ?ResetMeleeCombatAbilityEffects@CCombatActionBase@@IAEXXZ.
 // Callees: CCreatureActionBase::PeekDefinitionManager 0x00692910 / CDefinitionManager::GetDef<CMeleeCombatKnockdownEffects>(long,
 //   CDefPointer<const T>*) const 0x0085ABB0 (a same-TU noinline body, the landed 0x008EDFF0 GetDef form), CBaseIntelligentPointer::GetPItem
@@ -13,6 +12,7 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // the GetDef homes' re-reading SetDynamicCast (PLAN3 S2_CFG1: the TU's pick-any GetDef copies are the homes')
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CCREATUREACTIONBASE

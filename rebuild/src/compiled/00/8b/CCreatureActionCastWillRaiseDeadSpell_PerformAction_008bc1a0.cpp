@@ -36,6 +36,7 @@ class CCharString { public:
     ~CCharString();                                       // 0x0099EAE0
 };
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // the GetDef homes' re-reading SetDynamicCast (PLAN3 S2_CFG1: the TU's pick-any GetDef copies are the homes')
 #include "engine/CDefClassBase.h"
 #include "engine/CDefPointer.h"
 #include "engine/C3DVector.h"

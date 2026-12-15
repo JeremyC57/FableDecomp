@@ -10,6 +10,9 @@
 //   engine/NThingShot_CTCShotDefinitionBase.h (IsAbleToBeDeflected 0x007BED60 through PeekTC, TCI_SHOT_DEFINITION 119).
 //   `GetTypeFlags() & 2` is the thing-type bit retail tests (`test byte ptr [esi+6Ch],2`) before reading CThingPhysical::Health.
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGOBJECTDEF_SIZE_BODY   // NF349: GetDef<CThingObjectDef> pick-any copy = size-mode owner 0x0042B040 (scaffolding, not retail)
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // the GetDef homes' re-reading SetDynamicCast (PLAN3 S2_CFG1: the TU's pick-any GetDef copies are the homes')
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_BASE_OBJECT
@@ -67,17 +70,6 @@
 // and 0x00868A80 (GetArmourResponseAugmentationDamageMultiplier). Seeing them, VC7.1 knows the weight total and the augmentation
 // buff are written only through their references and CHitParameters is not touched: the map header and `it->second = 0` stores
 // sink below the argument pushes (0x00869065 / 0x0086922A) and Augmentations' end stays in edi across the buff loop (0x00869256).
-template<class T> bool CDefinitionManager::GetDef(long index,CDefPointer<const T>* out) const
-{
-    if(index>0) {
-        CDefPointer<const CDefClassBase> def=GetPDefFromGlobalIndex(index);
-        if(!def.IsNull()) {
-            out->SetDynamicCast(def);
-            return true;
-        }
-    }
-    return false;
-}
 template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
 {
     const CSubDefInfo* info;

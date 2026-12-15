@@ -1,11 +1,11 @@
 // 00664d40 CThingCreatureBase::GetPCombatTypeDef -- component override, creature combat type, or null-type fallback.
 // Leaf: ?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ
-// Flags: none
 // Retail:00664d40,268 bytes.
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // the GetDef homes' re-reading SetDynamicCast (PLAN3 S2_CFG1: the TU's pick-any GetDef copies are the homes')
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED

@@ -18,6 +18,7 @@
 //   0x013B871C is read through FableWin's inline CNewFrontendGameComponent::Get() (bound static spelling; PDB data name unproven).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // the home 0x00410890's re-reading SetDynamicCast (PLAN3 S2_CFG1: the TU's pick-any GetDef<CConfigOptionsDefaultsDef> copy is the home's)
 #define FABLE_RETAIL_CGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_SCOPED_PTR

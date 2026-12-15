@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004083e0   RELOCATION_MATCH PASS   GetConfigOptionsDefaultsDef
+00664d40   RELOCATION_MATCH PASS   GetPCombatTypeDef
+0082d2d0   RELOCATION_MATCH PASS   PeekPSimDefinition
+00869020   RELOCATION_MATCH PASS   SetAsModifiedByArmour
+
+WINS: 4
+  004083e0 RELOCATION_MATCH CUserProfileManager::?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+  00664d40 RELOCATION_MATCH CThingCreatureBase::?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ
+  0082d2d0 RELOCATION_MATCH CThingBuilding::?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuildingDef@@@@XZ
+  00869020 RELOCATION_MATCH CHitParameters::?SetAsModifiedByArmour@CHitParameters@@QAEXABVCThing@@AAV?$CDefPointer@$$CBVCArmourDef@@@@@Z

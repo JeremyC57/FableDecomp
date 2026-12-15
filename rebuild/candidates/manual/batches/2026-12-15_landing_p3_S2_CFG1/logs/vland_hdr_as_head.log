@@ -1,0 +1,41 @@
+addr       parity           behav  name
+004084b0   WARN SHARED_HEADER_AVAILABLE CNewFrontendGameComponent (engine/CNewFrontendGameComponent.h)
+004084b0   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+004084b0   RELOCATION_MATCH PASS   GetMaxEffectsDetail
+00408500   WARN SHARED_HEADER_AVAILABLE CNewFrontendGameComponent (engine/CNewFrontendGameComponent.h)
+00408500   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+00408500   RELOCATION_MATCH PASS   GetMaxTextureDetail
+00408550   WARN SHARED_HEADER_AVAILABLE CNewFrontendGameComponent (engine/CNewFrontendGameComponent.h)
+00408550   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+00408550   RELOCATION_MATCH PASS   GetMaxShadowDetail
+004085a0   WARN SHARED_HEADER_AVAILABLE CNewFrontendGameComponent (engine/CNewFrontendGameComponent.h)
+004085a0   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+004085a0   RELOCATION_MATCH PASS   GetMaxMeshDetail
+00859660   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+00859660   RELOCATION_MATCH PASS   ResetMeleeCombatAbilityEffects
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CTCEnemy (engine/CTCEnemy.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CTCRandomAppearanceMorph (engine/CTCRandomAppearanceMorph.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CBrainDef (engine/CBrainDef.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CThingAICreatureInit (engine/CThingAICreatureInit.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bc1a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_RiseUp (engine/CCreatureAction_RiseUp.h)
+008bc1a0   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 6
+  004084b0 RELOCATION_MATCH CUserProfileManager::?GetMaxEffectsDetail@CUserProfileManager@@QBEMXZ
+  00408500 RELOCATION_MATCH CUserProfileManager::?GetMaxTextureDetail@CUserProfileManager@@QBEMXZ
+  00408550 RELOCATION_MATCH CUserProfileManager::?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ
+  004085a0 RELOCATION_MATCH CUserProfileManager::?GetMaxMeshDetail@CUserProfileManager@@QBEMXZ
+  00859660 RELOCATION_MATCH CCombatActionBase::?ResetMeleeCombatAbilityEffects@CCombatActionBase@@IAEXXZ
+  008bc1a0 RELOCATION_MATCH CCreatureAction_CastWillRaiseDeadSpell::?PerformAction@CCreatureAction_CastWillRaiseDeadSpell@@UAEXXZ
