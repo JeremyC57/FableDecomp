@@ -1,0 +1,9 @@
+# First S2_SELFIX4 gate run (4 homes, origin 90d349365d), step 6b CHAIN_STOP; the CLASH lines as the gate printed them
+CLASH	0x005B1EFC selection 1 -> 2 (pickany) v 0x005D93B0 (strong): ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
+CLASH	0x005B1EFC selection 1 -> 2 (pickany) v 0x0071C2D0 (strong): ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
+CLASH	0x005B1EFC selection 1 -> 2 (pickany) v 0x0071C360 (strong): ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
+CLASH	0x005B1EFC selection 1 -> 2 (pickany) v 0x0071D3B0 (strong): ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
+CLASH	0x005B1EFC selection 1 -> 2 (pickany) v 0x0071D7C0 (strong): ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
+CLASH	0x005B1EFC selection 1 -> 2 (pickany) v 0x0071D940 (strong): ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
+CLASH	0x005B1EFC selection 1 -> 2 (pickany) v 0x0071DA70 (strong): ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
+CLASH	0x007BE7EA selection 1 -> 2 (pickany) v 0x007BDD77 (strong): ??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
