@@ -2,7 +2,7 @@
 
 Staged and gated; nothing landed (rebuilt per the coordinator ruling on o04: no helper). This is an owner port for advisor finding r23-1 (the K overload of CDefinitionManager::GetPDefClassInfo),
 in the form the coordinator named: a header inline body, with the copies on the header. It also respells one local model so the copy left
-in a row-local model is object-identical. It changes 3 landed rows (0x009AD350 now an Option S thin row of 0x009AD580), one test and one shared header, deletes 1 table line and makes 1 tracker move
+in a row-local model is object-identical. It changes 3 landed rows (0x009AD350 now an Option S thin row of 0x009AD580), one test and one shared header, deletes 1 table line and makes 0 tracker moves
 (see the gate log). Gated by `land_check.sh` on origin/FullDecomp (`logs/GATED_AT.txt`); a passing run ends with `ADV_O04_GATES_PASS`
 (`logs/land_check.log`).
 
