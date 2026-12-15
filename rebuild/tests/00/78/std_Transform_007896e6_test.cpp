@@ -1,66 +1,47 @@
-// Behaviour test for 007896e6: std::_Transform over CIntelligentPointer<CThing> handles (8-byte stride) into a back_insert_iterator of vector<const CThing*>, pushing each handle's thing
-#include <cstdio>
-
-class CThing { public: int Id; };
-class CBaseIntelligentPointer {
-public:
-    CBaseIntelligentPointer() : PData(0) { }
-    virtual ~CBaseIntelligentPointer() { }
-    void* GetPItem() const { return PData; }   // retail 0x00A01B50 (stub: the handle holds the thing directly)
-    void* PData;
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-};
-template <class T1, class T2> struct Pair {
-    T1 first;
-    T2 second;
-};
-struct CThingPtrVector {
-    typedef const CThing* value_type;
-    const CThing* Items[8];
-    int Count;
-    CThingPtrVector() : Count(0) { }
-    void push_back(const CThing* const& value) { Items[Count++] = value; }   // retail 0x0049C450
-};
-template <class C> class BackInsertIterator {
-public:
-    C* container;
-    explicit BackInsertIterator(C& cont) : container(&cont) { }
-    BackInsertIterator& operator=(const typename C::value_type& value)
-    {
-        container->push_back(value);
-        return *this;
+#define FABLE_TEST_LINK_SUBJECT
+#include <stdio.h>
+#include <string.h>
+#include "007896e6.cpp"
+#define RunTransform std::transform
+static Output* activeOutput;
+static unsigned reads, writes, errors;
+static const CThing* received[16];
+static union { unsigned long alignment; unsigned char bytes[sizeof(Entry) * 8]; } inputs;
+static union { unsigned long alignment; unsigned char bytes[sizeof(CThing) * 4]; } objects;
+static Entry* entries = reinterpret_cast<Entry*>(inputs.bytes);
+static CThing* things = reinterpret_cast<CThing*>(objects.bytes);
+static const CThing* expected[8];
+inline CBaseObject* CBaseIntelligentPointer::GetPItem() const {
+    for (unsigned i = 0; i != 8; ++i) {
+        if (this == &entries[i]) {
+            ++reads;
+            return const_cast<CThing*>(expected[i]);
+        }
     }
-    BackInsertIterator& operator*() { return *this; }
-    BackInsertIterator& operator++() { return *this; }
-};
-template <class InIt, class OutIt, class Fn1>
-OutIt Transform(InIt first, InIt last, OutIt dest, Fn1 func)
-{
-    for (; first != last; ++first, ++dest)
-        *dest = func(*first);
-    return dest;
-}
-struct CGetThingFromIntelligentPointer {
-    const CThing* operator()(const Pair<CIntelligentPointer<CThing>, long>& entry) const { return entry.first.GetPItem(); }
-    const CThing* operator()(const CIntelligentPointer<CThing>& pointer) const { return pointer.GetPItem(); }
-};
-
-int main()
-{
-    CThing things[4] = { { 1 }, { 2 }, { 3 }, { 4 } };
-    CIntelligentPointer<CThing> src[4];
-    for (int i = 0; i < 4; ++i) { src[i].PData = &things[i]; }
-    CThingPtrVector out;
-    BackInsertIterator<CThingPtrVector> it = Transform(src, src + 4, BackInsertIterator<CThingPtrVector>(out), CGetThingFromIntelligentPointer());
-    bool ok = it.container == &out && out.Count == 4;
-    for (int i = 0; i < 4; ++i)
-        ok = ok && out.Items[i] == &things[i];
-    Transform(src, src, BackInsertIterator<CThingPtrVector>(out), CGetThingFromIntelligentPointer());
-    ok = ok && out.Count == 4;
-    if (!ok) { std::printf("007896e6_TEST FAIL\n"); return 1; }
-    std::printf("007896e6_TEST PASS\n");
+    ++errors;
     return 0;
+}
+// Observe each result at the output-iterator boundary of std::transform.
+template<> Inserter& Inserter::operator=(const CThing* const& value) {
+    if (container != activeOutput || writes >= 16) ++errors;
+    else received[writes++] = value;
+    return *this;
+}
+int __cdecl main() {
+    Output out;
+    activeOutput = &out;
+    for (unsigned offset = 0; offset <= 8; ++offset) {
+        for (unsigned n = 0; n <= 8 - offset; ++n) {
+            for (unsigned i = 0; i < 8; ++i) expected[i] = i % 3 ? things + i % 4 : 0;
+            reads = writes = 0;
+            Inserter returned = RunTransform(entries + offset, entries + offset + n,
+                std::back_inserter(out), CGetThingFromIntelligentPointer());
+            if (writes != n || reads != n) ++errors;
+            for (unsigned j = 0; j < n; ++j) if (received[j] != expected[offset + j]) ++errors;
+            *returned = things + 3;
+            if (writes != n + 1 || received[n] != things + 3) ++errors;
+        }
+    }
+    printf("007896e6_TEST %s\n", errors ? "FAIL" : "PASS");
+    return errors != 0;
 }

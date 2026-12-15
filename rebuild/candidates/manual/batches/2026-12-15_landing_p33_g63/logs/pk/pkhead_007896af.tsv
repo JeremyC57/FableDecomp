@@ -1,0 +1,6 @@
+# leaf ??$_Transform@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$back_insert_iterator@V?$vector@PBVCThing@@@std@@@2@UCGetThingFromIntelligentPointer@?A0xe0218199@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@@std@@@0@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0V10@UCGetThingFromIntelligentPointer@?A0xe0218199@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??4?$back_insert_iterator@V?$vector@PBVCThing@@@std@@@std@@QAEAAV01@ABQBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$back_insert_iterator@V?$vector@PBVCThing@@@std@@@std@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??E?$back_insert_iterator@V?$vector@PBVCThing@@@std@@@std@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??RCGetThingFromIntelligentPointer@?A0xe0218199@@QBEPBVCThing@@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@Z

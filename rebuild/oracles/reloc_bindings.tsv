@@ -8030,7 +8030,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??4?$CRetailVector@UCCompositeBlendDesc@N00bee420@@@N00bee420@@QAEAAU01@ABU01@@Z	006cade0	00bee420
 ??0CEntryVector@@QAE@ABU0@@Z	00673e10	00674ce0
 ?__adjust_heap@@YIXPAUPairULongParamDesc@@JJU1@UCParticleUpdateCCompareParamDesc@@@Z	0076a4e0	0076b650
-?push_back@?$vector@PBVCThing@@@std@@QAEXABQBVCThing@@@Z	0049c450	007896af
 ??$__find_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@UCIsFirstElementEqualTo@?A0x549d458e@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0UCIsFirstElementEqualTo@?A0x549d458e@@ABUrandom_access_iterator_tag@0@@Z	0080e060	0080e2a0
 ?_M_insert@CCharStringMultimap_009d34e0@@QAE?AUiterator@1@PAU_Rb_tree_node_base@@0ABU?$pair@$$CBVCCharString@@J@std@@0@Z	0042bcb5	009d34e0
 ?_M_insert@CTimingEventMap_00a54b50@@QAE?AUiterator@1@PAU_Rb_tree_node_base@@0ABU?$pair@$$CBVCCharString@@M@std@@0@Z	00a546d0	00a54b50

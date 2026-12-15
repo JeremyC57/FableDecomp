@@ -287080,6 +287080,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/78/std_Transform_007896af.cpp'
         TestSource = '00/78/std_Transform_007896af_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
         PassPattern = '007896af_TEST PASS'
     }
     [pscustomobject]@{
@@ -287087,6 +287088,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/78/std_Transform_007896e6.cpp'
         TestSource = '00/78/std_Transform_007896e6_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
         PassPattern = '007896e6_TEST PASS'
     }
     [pscustomobject]@{
