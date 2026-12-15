@@ -1,0 +1,2 @@
+address	line
+0088e2a0	CGameScriptInterface::IsLevelLoaded keeps local CWorld / CWorldMap models (SHARED_HEADER_AVAILABLE at HEAD; N1_IDC added IsMapLoading to the bodiless CWorldMap model, NF438 form): port onto engine/CWorld.h / engine/CWorldMap.h

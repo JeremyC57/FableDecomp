@@ -1,0 +1,6 @@
+address	field	old	new
+004fcfe0	Module	CEditWorldMap	CWorldMap
+004fcfe0	Source	00/4f/CEditWorldMap_SetMapAsChanged_004fcfe0.cpp	00/4f/CWorldMap_SetMapAsLoading_004fcfe0.cpp
+004fcfe0	TestSource	00/4f/CEditWorldMap_SetMapAsChanged_004fcfe0_test.cpp	00/4f/CWorldMap_SetMapAsLoading_004fcfe0_test.cpp
+004fd000	Source	00/4f/CWorldMap_IsMapLoadedOnPlayerProximity_004fd000.cpp	00/4f/CWorldMap_IsMapLoading_004fd000.cpp
+004fd000	TestSource	00/4f/CWorldMap_IsMapLoadedOnPlayerProximity_004fd000_test.cpp	00/4f/CWorldMap_IsMapLoading_004fd000_test.cpp

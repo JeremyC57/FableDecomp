@@ -1,0 +1,5 @@
+old	new	address	note
+?SetMapAsChanged@CEditWorldMap_Methods@@QAEXHD@Z	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z	004fcfe0	the self (respell_batch)
+?IsMapLoadedOnPlayerProximity@S@@QAEDH@Z	?IsMapLoading@CWorldMap@@QBE_NJ@Z	004fd000	the self (respell_batch)
+?SetMapAsChanged@CEditWorldMap@@QAEXJ_N@Z	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z	006c20b0	the call / reference to 0x004FCFE0 (respell_batch)
+?IsMapLoadedOnPlayerProximity@CWorldMap_Retail@@QAE_NJ@Z	?IsMapLoading@CWorldMap@@QBE_NJ@Z	0088e2a0	the call / reference to 0x004FD000 (respell_batch)

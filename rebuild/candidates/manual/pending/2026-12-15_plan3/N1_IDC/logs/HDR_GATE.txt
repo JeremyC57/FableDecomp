@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/88/CGameScriptInterface_IsLevelLoaded_0088e2a0.cpp: 1 declarations added to the local model of CWorldMap, which has a shared header

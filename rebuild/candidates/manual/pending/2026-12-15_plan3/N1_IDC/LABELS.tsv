@@ -1,0 +1,4 @@
+address	name	evidence
+004fcf60	CWorldMap::IsMapLoadedOnPlayerProximity	PLAN3 N1_IDC: retail reads Maps[map]+0x28 = Ego_r CMapInfo +40 LoadedOnPlayerProximity; Ego_r world_map.obj proc 73 (0x004D0520, 17 B) / FableWin proc 308, first of the run 73-79 that 0x004FCF60..0x004FD020 follow; not in the manifest (a gap after AllocateMapUID)
+004fcf80	CWorldMap::SetMapAsLoadedOnPlayerProximity	PLAN3 N1_IDC: retail stores Maps[map]+0x28; Ego_r world_map.obj proc 74 (0x004D0540, 21 B) / FableWin proc 309; not in the manifest
+004fcfa0	CWorldMap::SetLevelScriptName	PLAN3 N1_IDC: retail passes &Maps[map]+0x1C (LevelScriptName) to CCharString::operator= 0x0099EFB0; Ego_r world_map.obj proc 75 (0x004D0560, 27 B) / FableWin proc 310, before GetLevelScriptName 0x004FCFC0 (landed); not in the manifest

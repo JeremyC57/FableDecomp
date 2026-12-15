@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+004fcfe0	CWorldMap	SetMapAsLoading	SetMapAsChanged	CEditWorldMap
+004fd000	CWorldMap	IsMapLoading	IsMapLoadedOnPlayerProximity	CWorldMap

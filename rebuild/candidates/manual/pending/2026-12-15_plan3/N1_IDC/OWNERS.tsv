@@ -1,0 +1,5 @@
+address	leaf
+004fcfe0	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z
+004fd000	?IsMapLoading@CWorldMap@@QBE_NJ@Z
+006c20b0	?OnAdd@CObject@CLevelLoader@@QAEXABV2@@Z
+0088e2a0	?IsLevelLoaded@CGameScriptInterface@@UBE_NABVCCharString@@@Z
