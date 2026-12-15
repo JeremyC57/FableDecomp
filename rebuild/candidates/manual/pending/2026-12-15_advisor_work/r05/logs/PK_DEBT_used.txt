@@ -1,0 +1,2 @@
+00eb5d50 pk debt (EXTRA_RULES 2026-11-24): ??1CScriptGameResourceObjectMovieBase@@UAE@XZ @ 006e7b80 object-identical to landed 00d62480's copy
+00eb5d50 pk debt (EXTRA_RULES 2026-11-24): ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z @ 006e7bd0 object-identical to landed 00d62480's copy

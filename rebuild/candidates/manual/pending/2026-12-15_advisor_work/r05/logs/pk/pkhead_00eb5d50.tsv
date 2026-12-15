@@ -1,0 +1,6 @@
+# leaf ?DoSayingThankYouToHero@CMurderTwistAssassinGuard@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBaseDtor@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??_GCScriptGameResourceObjectBaseDtor@@UAEPAXI@Z
+NEQ	NEQ	006e7b60	b,c	pickany	26	26	n	n	??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMovieImpPointer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?DestroyInline@CScriptGameResourceObjectMovieBase@@QAEXXZ

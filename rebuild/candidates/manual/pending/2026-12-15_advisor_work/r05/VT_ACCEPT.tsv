@@ -1,0 +1,2 @@
+address	verdict
+00eb5d50	slot 0 ??_G NEQ (46 B) is the pick-any copy booked under the 2026-11-24 rule (PK_DEBT.tsv: object-identical to landed 0x00D62480 copy, comdat_cmp IDENTICAL); HEAD had 2 BAD slots (stand-in ?b000 / ?m001), now 1, base table OK

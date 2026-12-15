@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00eb5d50   RELOCATION_MATCH PASS   DoSayingThankYouToHero
+
+WINS: 1
+  00eb5d50 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::?DoSayingThankYouToHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ
