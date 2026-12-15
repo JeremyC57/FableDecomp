@@ -1,0 +1,10 @@
+strong-definition pre-check: 0 row objects, 0 self hits compiled, 4 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
+new-self check (S2_CST-2): 245 new selves (8 homes define no copy), 171 candidate objects read (171 landed compiled, 0 not compilable), 42 define the self: 38 identical pick-any copies, 0 T3 pick-any debt
+0x0074DBB0 new self (strong) v 0x0074B2B0 (pickany): ??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z [S2_CST-2: a landed object defines the new self]
+0x0074DBB0 new self (strong) v 0x007FE040 (pickany): ??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z [S2_CST-2: a landed object defines the new self]
+0x0074DBB0 new self (strong) v 0x008A9100 (pickany): ??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z [S2_CST-2: a landed object defines the new self]
+0x00C645D0 new self (strong) v 0x00C67AE0 (strong): ?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z [S2_CST-2: a landed object defines the new self]
+
+real	14m57.085s
+user	9m11.042s
+sys	3m32.531s

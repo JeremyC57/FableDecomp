@@ -1,0 +1,1 @@
+HEAD	0074dbb0 (strong) v 0x0074A190 (strong): ?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ [the landed parent unit 0x0074B2B0 carries it]
