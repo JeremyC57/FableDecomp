@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+006b81a0	??_GCGameMap@@UAEPAXI@Z	??_GCGameMap@@UAEPAXI@Z	??1CBaseClass@N_0099a300@@QAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+008f6de0	??_GCHeightMap@@UAEPAXI@Z	??_GCHeightMap@@UAEPAXI@Z	??1CBaseClass@N_0099a300@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+00a5ed00	??_GCPixelShaderData@@UAEPAXI@Z	??_GCPixelShaderData@@UAEPAXI@Z	??1CBaseClass@N_0099a300@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+00a6a440	??1CTextureManager@@UAE@XZ	??1CTextureManager@@UAE@XZ	??1CBaseClass@N_0099a300@@QAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ

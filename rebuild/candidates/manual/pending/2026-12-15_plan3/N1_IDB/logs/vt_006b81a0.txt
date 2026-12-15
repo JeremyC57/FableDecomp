@@ -1,0 +1,3 @@
+006b81a0.obj ??_7CGameMap@@6B@ retail 0125d558 slots 1 OK notes 0
+  0 OK 006b81a0 ??_ECGameMap@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

@@ -1,0 +1,3 @@
+# PLAN3 N1 round 3 kit N1_IDB: 0x0099A300 ~CBaseClassNonCopyable binders that carry a placeholder class
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0099a300	K06_identity	callee	binder	respell_existing_model	??1CBaseClassNonCopyable@@MAE@XZ	006b81a0,008f6de0,00a5ed00,00a6a440	

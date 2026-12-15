@@ -1,0 +1,10 @@
+selection	2	2	same
+size	54	54	same
+value	0	0	same
+bytes	eaacc02a39978e9a96f3b9e4d962d04cfdf35aaa	eaacc02a39978e9a96f3b9e4d962d04cfdf35aaa	same
+relocs	4	4	same
+  reloc	+5	type 6	??_7CGameMap@@6B@
+  reloc	+12	type 20	_free
+  reloc	+1c	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+29	type 20	??3@YAXPAX@Z
+IDENTICAL

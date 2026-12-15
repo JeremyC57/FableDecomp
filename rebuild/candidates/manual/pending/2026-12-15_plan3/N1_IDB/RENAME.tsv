@@ -1,0 +1,5 @@
+old	new	address	note
+??1CBaseClass@N_0099a300@@QAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	006b81a0	the call / reference to 0x0099A300 (respell_batch)
+??1CBaseClass@N_0099a300@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	008f6de0	the call / reference to 0x0099A300 (respell_batch)
+??1CBaseClass@N_0099a300@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	00a5ed00	the call / reference to 0x0099A300 (respell_batch)
+??1CBaseClass@N_0099a300@@QAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	00a6a440	the call / reference to 0x0099A300 (respell_batch)

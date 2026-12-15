@@ -1,0 +1,3 @@
+00a5ed00.obj ??_7CPixelShaderData@@6B@ retail 0129d58c slots 1 OK notes 0
+  0 OK 00a5ed00 ??_ECPixelShaderData@@UAEPAXI@Z ??_G bytes EQ (63)
+GATE2 OK

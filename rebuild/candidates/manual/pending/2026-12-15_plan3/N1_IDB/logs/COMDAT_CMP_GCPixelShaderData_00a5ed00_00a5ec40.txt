@@ -1,0 +1,10 @@
+selection	2	2	same
+size	63	30	DIFF
+value	0	0	same
+bytes	234fde5407603038b04525599c8819427cdef13a	6cfd6ed8ca1781a2ec278bd19e31575b7b8d2012	DIFF
+relocs	4	2	DIFF
+  reloc	+a	type 6	??_7CPixelShaderData@@6B@
+  reloc	+1b	type 20	??_V@YAXPAX@Z
+  reloc	+25	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+32	type 20	??3@YAXPAX@Z
+DIFFERENT

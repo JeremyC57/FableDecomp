@@ -1,0 +1,10 @@
+selection	2	2	same
+size	61	61	same
+value	0	0	same
+bytes	0df84080d7f11901a850235ed311f7661ea56ff5	0df84080d7f11901a850235ed311f7661ea56ff5	same
+relocs	4	4	same
+  reloc	+5	type 6	??_7CHeightMap@@6B@
+  reloc	+19	type 20	_free
+  reloc	+23	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+30	type 20	??3@YAXPAX@Z
+IDENTICAL
