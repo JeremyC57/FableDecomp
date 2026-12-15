@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/CDefinitionManager.h	c379e889a81eea22b6cef131ff4fc8f123ba242a	1007	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC9/stage/rebuild/include/engine/CDefinitionManager.h	replace	0ca0302e8cf9eff40fce2f77e3c36a19d65ae1fe
+rebuild/src/compiled/00/70/CTCCarryable_GetCarrySlotActive_00705cc0.cpp	d959fa796c832a3d7b4942ef9cfce58f5dcbcb2c	47	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC9/stage/rebuild/src/compiled/00/70/CTCCarryable_GetCarrySlotActive_00705cc0.cpp	replace	967d002a833e2a02412af7a5faac1a94cfc1053e
+rebuild/src/compiled/00/70/CTCCarryable_GetCarrySlotPassive_00705d00.cpp	e2cc3f8dcbaae0e6fe505bbd6e7b7b665ee1d828	47	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC9/stage/rebuild/src/compiled/00/70/CTCCarryable_GetCarrySlotPassive_00705d00.cpp	replace	707e795b3c23706ed671ea8b2f7d7048655415f1
