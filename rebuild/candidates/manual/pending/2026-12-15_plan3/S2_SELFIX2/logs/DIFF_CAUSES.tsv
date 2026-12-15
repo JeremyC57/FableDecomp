@@ -1,0 +1,192 @@
+home	def_class	caller	selection	home_size	caller_size	cause
+008c33e0	CJackOfBladesBattleDef	008c12d0	2/2	182	171	caller calls StatGetTypeName out of line
+008c33e0	CJackOfBladesBattleDef	008c1600	2/2	182	171	caller calls StatGetTypeName out of line
+008c33e0	CJackOfBladesBattleDef	008c2550	2/2	182	171	caller calls StatGetTypeName out of line
+008c33e0	CJackOfBladesBattleDef	00973dc0	2/2	182	171	caller calls StatGetTypeName out of line
+008c78f0	CTrollBattleDef	008c6ce0	2/1	182	182	same size and callees, bytes differ
+008cbff0	CSummonerDef	008cb250	2/2	182	182	different callees: ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z ?GetPDefFromGl
+008e3240	CThunderBattleDef	008dd7e0	2/2	182	171	caller calls StatGetTypeName out of line
+008e3240	CThunderBattleDef	00909070	2/2	182	171	caller calls StatGetTypeName out of line
+008e3300	CJackDragonDef	009500e0	2/1	182	182	same size and callees, bytes differ
+008e3300	CJackDragonDef	00951d60	2/1	182	182	same size and callees, bytes differ
+0042af9e	CObjectAugmentationsDef	0041e6d3	2/1	162	159	size 162 v 159, same callees
+0042af9e	CObjectAugmentationsDef	005c770c	2/1	162	24	stand-in body (tiny)
+0042b0a2	CAppearanceDef	0041e6d3	2/1	162	159	size 162 v 159, same callees
+0042b0a2	CAppearanceDef	004bfc50	2/1	162	182	size-mode v /O2 body (162 v 182)
+0042b0a2	CAppearanceDef	0077bec0	2/1	162	162	same size and callees, bytes differ
+0042b0a2	CAppearanceDef	0077c160	2/2	162	51	stand-in body (tiny)
+0042b0a2	CAppearanceDef	00861e60	2/1	162	149	different callees: ??$GetPDefFromGlobalIndex@VCAppearanceDef@@@CDefinitionManager@@QAE?AV?$CDefPointer@$$CBVCAppearance
+0042b1a6	CWeaponDef	0041e6d3	2/1	162	159	size 162 v 159, same callees
+0042b1a6	CWeaponDef	005c3180	2/2	162	26	stand-in body (tiny)
+0042b1a6	CWeaponDef	005c770c	2/1	162	24	stand-in body (tiny)
+0042b1a6	CWeaponDef	005cbc36	2/2	162	162	different callees: ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z ?GetPDefFromGl
+0042b1a6	CWeaponDef	006ea5f0	2/1	162	25	stand-in body (tiny)
+0042b1a6	CWeaponDef	008c0900	2/1	162	29	stand-in body (tiny)
+0042b1a6	CWeaponDef	008c89d0	2/1	162	29	stand-in body (tiny)
+0042b1a6	CWeaponDef	008f3020	2/1	162	29	stand-in body (tiny)
+0042b1a6	CWeaponDef	008f3100	2/1	162	29	stand-in body (tiny)
+0042b248	CAugmentationDef	0041e6d3	2/1	162	159	size 162 v 159, same callees
+0042b248	CAugmentationDef	005d9870	2/2	162	27	stand-in body (tiny)
+0042b248	CAugmentationDef	00765f90	2/2	162	182	size-mode v /O2 body (162 v 182)
+0042b248	CAugmentationDef	007661c0	2/2	162	182	size-mode v /O2 body (162 v 182)
+0042b248	CAugmentationDef	00768120	2/2	162	182	size-mode v /O2 body (162 v 182)
+0042b248	CAugmentationDef	00868ce0	2/2	162	182	size-mode v /O2 body (162 v 182)
+00512fe0	CVillagePeopleDef	00658fa2	2/1	182	27	stand-in body (tiny)
+00512fe0	CVillagePeopleDef	00659164	2/1	182	29	stand-in body (tiny)
+00512fe0	CVillagePeopleDef	00783380	2/1	182	25	stand-in body (tiny)
+005130a0	CShopDef	007721a0	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	00772250	2/1	182	25	stand-in body (tiny)
+005130a0	CShopDef	00772490	2/2	182	192	size 182 v 192, same callees
+005130a0	CShopDef	00772510	2/2	182	192	size 182 v 192, same callees
+005130a0	CShopDef	00772590	2/2	182	192	size 182 v 192, same callees
+005130a0	CShopDef	00772610	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	007727e0	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	007729a0	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	007735d0	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	00773790	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	00773950	2/1	182	25	stand-in body (tiny)
+005130a0	CShopDef	00773ee0	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	00774100	2/1	182	25	stand-in body (tiny)
+005130a0	CShopDef	007742c0	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	007743b0	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	007744a0	2/1	182	25	stand-in body (tiny)
+005130a0	CShopDef	00774730	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	00774d20	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	00785620	2/2	182	171	caller calls StatGetTypeName out of line
+005130a0	CShopDef	008a1360	2/1	182	29	stand-in body (tiny)
+005130a0	CShopDef	0094bb20	2/1	182	29	stand-in body (tiny)
+005130a0	CShopDef	0094c050	2/2	182	171	caller calls StatGetTypeName out of line
+0057ff92	CAppearanceModifierDef	005850fd	2/1	162	162	same size and callees, bytes differ
+0057ff92	CAppearanceModifierDef	005b3c95	2/2	162	24	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	005b413d	2/2	162	47	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	005b43a2	2/1	162	24	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	005b4a95	2/1	162	162	same size and callees, bytes differ
+0057ff92	CAppearanceModifierDef	005b4eba	2/1	162	162	same size and callees, bytes differ
+0057ff92	CAppearanceModifierDef	005b5be6	2/1	162	47	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	006d1250	2/2	162	182	size-mode v /O2 body (162 v 182)
+0057ff92	CAppearanceModifierDef	00706040	2/1	162	27	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	00706290	2/2	162	29	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	00706370	2/2	162	29	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	007066a0	2/2	162	27	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	00706880	2/2	162	32	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	00706950	2/2	162	32	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	00706b50	2/1	162	27	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	00846100	2/1	162	27	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	00846410	2/1	162	27	stand-in body (tiny)
+0057ff92	CAppearanceModifierDef	00868e50	2/1	162	182	size-mode v /O2 body (162 v 182)
+0059346a	CLightDef	00583cd4	2/2	162	28	stand-in body (tiny)
+0059350c	CStockItemDef	005b4eba	2/1	162	162	same size and callees, bytes differ
+0059350c	CStockItemDef	005d98b0	2/2	162	27	stand-in body (tiny)
+0059350c	CStockItemDef	006bffd0	2/1	162	25	stand-in body (tiny)
+0059350c	CStockItemDef	006cf530	2/2	162	182	size-mode v /O2 body (162 v 182)
+0059350c	CStockItemDef	00772250	2/1	162	25	stand-in body (tiny)
+0059350c	CStockItemDef	007727e0	2/2	162	182	size-mode v /O2 body (162 v 182)
+0059350c	CStockItemDef	00773e10	2/1	162	25	stand-in body (tiny)
+0059350c	CStockItemDef	00773ee0	2/2	162	182	size-mode v /O2 body (162 v 182)
+0059350c	CStockItemDef	00774d20	2/2	162	182	size-mode v /O2 body (162 v 182)
+0059350c	CStockItemDef	007f4e80	2/1	162	25	stand-in body (tiny)
+0059350c	CStockItemDef	007f4f40	2/1	162	25	stand-in body (tiny)
+0059350c	CStockItemDef	007f4f80	2/2	162	11	stand-in body (tiny)
+0059350c	CStockItemDef	008a1360	2/1	162	29	stand-in body (tiny)
+0059350c	CStockItemDef	00927f30	2/1	162	162	same size and callees, bytes differ
+005935c4	CHeroSuitDef	005b3d7a	2/2	162	24	stand-in body (tiny)
+005935c4	CHeroSuitDef	005b43a2	2/1	162	24	stand-in body (tiny)
+005935c4	CHeroSuitDef	005b4eba	2/1	162	162	same size and callees, bytes differ
+005935c4	CHeroSuitDef	005b5be6	2/1	162	47	stand-in body (tiny)
+005b1e5a	CHeroTitleDef	005af64e	2/1	162	159	size 162 v 159, same callees
+005b1e5a	CHeroTitleDef	005b0aac	2/1	162	159	size 162 v 159, same callees
+005b1e5a	CHeroTitleDef	005bf654	2/1	162	47	stand-in body (tiny)
+005b1e5a	CHeroTitleDef	005d98f0	2/2	162	27	stand-in body (tiny)
+005b1e5a	CHeroTitleDef	006d7960	2/1	162	11	stand-in body (tiny)
+005b1efc	CTattooDef	005d93b0	2/1	162	11	stand-in body (tiny)
+005b1efc	CTattooDef	005d9aa0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005b1efc	CTattooDef	006d1250	2/2	162	182	size-mode v /O2 body (162 v 182)
+005b1efc	CTattooDef	0071c2d0	2/1	162	25	stand-in body (tiny)
+005b1efc	CTattooDef	0071c360	2/1	162	55	stand-in body (tiny)
+005b1efc	CTattooDef	0071d3b0	2/1	162	182	size-mode v /O2 body (162 v 182)
+005b1efc	CTattooDef	0071d7c0	2/1	162	55	stand-in body (tiny)
+005b1efc	CTattooDef	0071d940	2/1	162	182	size-mode v /O2 body (162 v 182)
+005b1efc	CTattooDef	0071da70	2/1	162	55	stand-in body (tiny)
+005bade1	CInventoryItemDef	005b4eba	2/1	162	162	same size and callees, bytes differ
+005bade1	CInventoryItemDef	005bd82e	2/2	162	24	stand-in body (tiny)
+005bade1	CInventoryItemDef	005bdf08	2/2	162	152	caller calls StatGetTypeName out of line
+005bade1	CInventoryItemDef	005bdfb1	2/2	162	152	caller calls StatGetTypeName out of line
+005bade1	CInventoryItemDef	005d94b0	2/2	162	16	stand-in body (tiny)
+005bade1	CInventoryItemDef	005e4be0	2/2	162	171	caller calls StatGetTypeName out of line
+005bade1	CInventoryItemDef	00646dbd	2/1	162	27	stand-in body (tiny)
+005bade1	CInventoryItemDef	006aca30	2/2	162	171	caller calls StatGetTypeName out of line
+005bade1	CInventoryItemDef	0071ce80	2/1	162	25	stand-in body (tiny)
+005bade1	CInventoryItemDef	00772250	2/1	162	25	stand-in body (tiny)
+005c0cfb	CResurrectionItemDef	005bf77d	2/2	162	25	stand-in body (tiny)
+005cc10e	CCarryableDef	00663990	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	006648d0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	0069f9e0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	007037d0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00705cc0	2/2	162	11	stand-in body (tiny)
+005cc10e	CCarryableDef	00705d00	2/2	162	11	stand-in body (tiny)
+005cc10e	CCarryableDef	00705d40	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	007153b0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	0078e9c0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00793ec0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	007eb1a0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00845ce0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00847ac0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00848500	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00848730	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00848b70	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00849f70	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	0084a350	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	0084a4a0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	0084a5f0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	008ba3c0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	009236c0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	009644f0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00965640	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00966030	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	00966cf0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005cc10e	CCarryableDef	009687b0	2/2	162	182	size-mode v /O2 body (162 v 182)
+005da240	CExpressionSubDef	005d9830	2/2	182	27	stand-in body (tiny)
+005da240	CExpressionSubDef	005f4c8f	2/1	182	159	size 182 v 159, same callees
+005da240	CExpressionSubDef	007eefe0	2/1	182	25	stand-in body (tiny)
+005da3c0	CCarriedReadableDef	005d9970	2/2	182	27	stand-in body (tiny)
+00655d28	CDoorDef	0064bfba	2/1	162	162	same size and callees, bytes differ
+0065f604	CEntitySoundDef	00698a30	2/1	162	182	size-mode v /O2 body (162 v 182)
+0065f604	CEntitySoundDef	00730a00	2/2	162	51	stand-in body (tiny)
+0065f604	CEntitySoundDef	00779ef0	2/1	162	162	same size and callees, bytes differ
+0065f604	CEntitySoundDef	0077a180	2/2	162	182	size-mode v /O2 body (162 v 182)
+0065f604	CEntitySoundDef	008643a0	2/1	162	156	different callees: ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z ?GetPDefFromGl
+0065f7b4	CCrateStackDef	00659c7e	2/1	162	159	size 162 v 159, same callees
+00670b90	CCoopSpiritDef	006700f0	2/2	182	25	stand-in body (tiny)
+00696130	CCreatureStatsDef	00692c30	2/2	182	25	stand-in body (tiny)
+006ae320	CGoldDef	006aca30	2/2	182	171	caller calls StatGetTypeName out of line
+006ae320	CGoldDef	0074e860	2/2	182	171	caller calls StatGetTypeName out of line
+006ae320	CGoldDef	007cbdc0	2/2	182	51	stand-in body (tiny)
+006b0fa0	CPhysicsDef	006b0780	2/2	182	51	stand-in body (tiny)
+006c1b00	CBuyableHouseDef	006bf9e0	2/2	182	25	stand-in body (tiny)
+006c76b0	COpinionDeedEffectsDef	006c5630	2/1	108	25	stand-in body (tiny)
+006c7720	CEnemyDef	0076c8a0	2/2	182	171	caller calls StatGetTypeName out of line
+006c7720	CEnemyDef	0076c9a0	2/2	182	171	caller calls StatGetTypeName out of line
+006cd2f0	CCreatureNavigationDef	006cdb50	2/2	182	25	stand-in body (tiny)
+006cd2f0	CCreatureNavigationDef	006cdb90	2/2	182	25	stand-in body (tiny)
+00722d30	CSmokeGeneratorDef	00722740	2/1	182	182	same size and callees, bytes differ
+007380d0	CCombatAbilityBlockUnarmedAttackDef	007355f0	2/1	182	182	same size and callees, bytes differ
+007380d0	CCombatAbilityBlockUnarmedAttackDef	00739030	2/2	182	32	stand-in body (tiny)
+007381f0	CCombatAbilityBlockLightWeaponAttackDef	007355f0	2/1	182	182	same size and callees, bytes differ
+007381f0	CCombatAbilityBlockLightWeaponAttackDef	00739140	2/2	182	32	stand-in body (tiny)
+007382b0	CCombatAbilityBlockHeavyWeaponAttackDef	007355f0	2/1	182	182	same size and callees, bytes differ
+007382b0	CCombatAbilityBlockHeavyWeaponAttackDef	00739250	2/2	182	32	stand-in body (tiny)
+00738370	CCombatAbilityBlockProjectileWeaponAttackDef	007355f0	2/1	182	182	same size and callees, bytes differ
+00738370	CCombatAbilityBlockProjectileWeaponAttackDef	00739360	2/2	182	182	different callees: ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z ?GetPDefFromGl
+00738430	CCombatAbilityBlockCounterAttackDef	007355f0	2/1	182	182	same size and callees, bytes differ
+007384f0	CCombatAbilityFlourishCounterAttackDef	007355f0	2/1	182	182	same size and callees, bytes differ
+007385b0	CCombatAbilityGetHitCounterAttackDef	007355f0	2/1	182	182	same size and callees, bytes differ
+0074f6a0	CContainerRewardHeroDef	0074e860	2/2	182	171	caller calls StatGetTypeName out of line
+007550f0	CLookDef	00753040	2/2	182	171	caller calls StatGetTypeName out of line
+00788e53	CTrapDef	0094d780	2/2	162	182	size-mode v /O2 body (162 v 182)
+007b9700	CTavernTableDef	007b90f0	2/1	182	182	same size and callees, bytes differ
+007be7ea	CThingMultiArrowShotDef	007bdd77	2/1	162	162	same size and callees, bytes differ
+007be7ea	CThingMultiArrowShotDef	007c1000	2/2	162	182	size-mode v /O2 body (162 v 182)
+007d9a80	CTavernGameSpotTheAdditionDef	007d8570	2/1	182	182	same size and callees, bytes differ
+007d9a80	CTavernGameSpotTheAdditionDef	007d8e20	2/1	182	182	same size and callees, bytes differ
+007e1d30	CBonusItemDef	00847be0	2/1	182	153	size 182 v 153, same callees
+00801670	CIdleSchedulerDef	00801a50	2/1	182	27	stand-in body (tiny)
