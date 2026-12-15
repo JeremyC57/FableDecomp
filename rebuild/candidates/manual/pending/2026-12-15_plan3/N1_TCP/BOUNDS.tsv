@@ -1,0 +1,3 @@
+start	length	name	evidence
+0069eeb0	5	CTCParamsBase::~CTCParamsBase	PLAN3 N1_TCP: inside the manifest gap after 0x0069EE90 (CTCParamsBase ctor, 18 bytes): int3 padding, then E9 4BB42F00 (jmp 0x0099A300 ~CBaseClassNonCopyable) and int3 padding (JMP_BODIES.tsv; unreferenced); FableWin.pdb ??1CTCParamsBase@@UAE@XZ tcd_particle_emitter.obj proc 14 (between proc 13 ctor and proc 15); compiler-generated in both PDBs
+0069eec0	5	CTCParamsPhysicsBase::~CTCParamsPhysicsBase	PLAN3 N1_TCP: the same gap: E9 3BB42F00 (jmp 0x0099A300) and int3 padding, before CTCParamsBase's ??_G 0x0069EED0; FableWin.pdb ??1CTCParamsPhysicsBase@@UAE@XZ proc 15 (before proc 16 ??_GCTCParamsBase); compiler-generated in both PDBs

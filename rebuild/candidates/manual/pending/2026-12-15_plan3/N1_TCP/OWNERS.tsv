@@ -1,0 +1,11 @@
+address	leaf
+0069ee90	??0CTCParamsBase@@QAE@XZ
+0069eed0	??_GCTCParamsBase@@UAEPAXI@Z
+006ac910	?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
+006e11f0	?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z
+0083b7f0	?Create@CThingVillage@@SIPAV1@JABVC3DVector@@J@Z
+0083bbf0	?Create@CThingHolySite@@SIPAV1@JABVC3DVector@@J_N@Z
+0083c5d0	?Create@CThingSwitch@@SIPAV1@JABVC3DVector@@MVCCharString@@@Z
+0083dbe0	?Create@CThingPhysicalSwitch@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z
+0082d920	?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z
+00833800	?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z

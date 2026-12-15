@@ -1,0 +1,3 @@
+old	new	address	note
+??0CBaseClassNonCopyable@@QAE@XZ	??0CBaseClassNonCopyable@@IAE@XZ	0082d920	N1_TCP: the local CBaseClassNonCopyable ctor takes its PDB access (protected), so the pick-any ??0CTCParamsBase copy equals the home
+??0CBaseClassNonCopyable@@QAE@XZ	??0CBaseClassNonCopyable@@IAE@XZ	00833800	N1_TCP: the local CBaseClassNonCopyable ctor takes its PDB access (protected), so the pick-any ??0CTCParamsBase copy equals the home

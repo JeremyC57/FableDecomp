@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+0069f2b0.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_UseObject::FinishAction(void)" (?FinishAction@CCreatureAction_UseObject@@UAEXXZ) already defined in 0069ee90.obj
+006a0730.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_UseObject::FinishAction(void)" (?FinishAction@CCreatureAction_UseObject@@UAEXXZ) already defined in 0069ee90.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\names6\run_tcp1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

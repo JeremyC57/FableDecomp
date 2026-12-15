@@ -1,0 +1,6 @@
+symbol	reason
+??1CTCParamsPhysicsBase@@UAE@XZ	N1_TCP: object truth (census cache at the tip) has 4 binders at 0x0099A300, all kit rows; no other landed source declares ~CTCParamsPhysicsBase out of line (the shared header has it implicit); the hit is a behaviour test (not graded)
+??1CBaseClass@NFactory006ac910@@UAE@XZ	N1_TCP: the NFactory006ac910 stand-in namespace occurs only in the kit row 0x006AC910; the text hits are the real CBaseClass::~CBaseClass (0x0099A2E0)
+??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	N1_TCP: the NFactory006ac910 namespace occurs only in the kit row 0x006AC910; the text hits name the PDB ctor ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z (0x006A06E0 itself and its PDB-spelt binders)
+??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ	N1_TCP: the X_006e11f0 stand-in namespace occurs only in the kit row 0x006E11F0, whose graded leaf no longer binds it; the text hits are the real ~CBaseClassNonCopyable (0x0099A300, ??1CBaseClassNonCopyable@@MAE@XZ)
+??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	N1_TCP: the X_006e11f0 namespace occurs only in the kit row 0x006E11F0; the text hits name the PDB ctor (0x006A06E0 and its PDB-spelt binders)

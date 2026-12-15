@@ -1,0 +1,2 @@
+address	verdict
+006e11f0	GATE2 BAD as at HEAD for the stand-in ??_7?$CParticleUpdateParameters@II@X_006e11f0@@6B@ (retail vftable not found, unchanged); HEAD's second BAD line, the stand-in ??_7CTCParamsPhysicsBase@X_006e11f0@@6B@, is gone (the row now declares the params ctor 0x006A06E0 and emits no params vftable)
