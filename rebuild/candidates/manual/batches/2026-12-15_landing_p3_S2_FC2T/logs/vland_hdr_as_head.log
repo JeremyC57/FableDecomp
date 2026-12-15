@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00670b90   WARN SHARED_HEADER_AVAILABLE CCoopSpiritDef (engine/CCoopSpiritDef.h)
+00670b90   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00670b90   RELOCATION_MATCH PASS   GetSubDef<CCoopSpiritDef>
+
+WINS: 1
+  00670b90 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCoopSpiritDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCoopSpiritDef@@@@@Z

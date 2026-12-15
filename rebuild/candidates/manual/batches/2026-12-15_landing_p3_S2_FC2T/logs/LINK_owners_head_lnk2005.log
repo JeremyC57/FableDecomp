@@ -1,0 +1,1 @@
+006700f0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCoopSpiritDef>(class CDefPointer<class CCoopSpiritDef const> *)const " (??$GetSubDef@VCCoopSpiritDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCoopSpiritDef@@@@@Z) already defined in 00670b90.obj
