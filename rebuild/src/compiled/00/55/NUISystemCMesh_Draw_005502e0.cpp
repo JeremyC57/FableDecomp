@@ -75,7 +75,7 @@ inline CCountedPointer<CMeshDataBank>::~CCountedPointer()
 #ifdef _MSC_VER
 #pragma optimize("t",on)
 #endif
-C3DAnimationInterpolator::C3DAnimationInterpolator(const C3DAnimationBlendState& start_state,
+inline C3DAnimationInterpolator::C3DAnimationInterpolator(const C3DAnimationBlendState& start_state,   // plan 3 kit o03: inline (pick-any), as 0x00550A20 / 0x0064E978 / 0x005B9641 emit it; was a second strong definer (LNK2005); bytes unchanged
                                                    const C3DAnimationBlendState& end_state)
     : StartState(start_state), EndState(end_state)
 {

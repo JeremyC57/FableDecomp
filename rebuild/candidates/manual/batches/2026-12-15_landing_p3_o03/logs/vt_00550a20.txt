@@ -1,0 +1,7 @@
+00550a20.obj ??_7C3DAnimationBlendState@@6B@ retail 01239838 slots 1 OK notes 0
+  0 OK 004c3cd0 ??_EC3DAnimationBlendState@@UAEPAXI@Z ??_G bytes EQ (56)
+00550a20.obj ??_7C3DAnimationInterpolator@@6B@ retail 01239840 slots 1 OK notes 0
+  0 OK 004c3d10 ??_EC3DAnimationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00550a20.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

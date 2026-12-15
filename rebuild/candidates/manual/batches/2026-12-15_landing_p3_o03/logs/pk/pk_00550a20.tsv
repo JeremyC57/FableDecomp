@@ -1,0 +1,15 @@
+# leaf ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	NEQ	0099a470	c	pickany	30	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0C3DAnimationBlendState@@QAE@ABV0@@Z
+EQ	EQ	004c2df0	b	pickany	35	35	n	n	??1C3DAnimationBlendState@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??_GC3DAnimationBlendState@@UAEPAXI@Z
+EQ	EQ	004c3d10	c	pickany	30	30	n	n	??_GC3DAnimationInterpolator@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	69	-	n	n	?ReferenceInterpolatorCtor@?A0x9ee4da7f@@YAXPAXABVC3DAnimationBlendState@@1@Z

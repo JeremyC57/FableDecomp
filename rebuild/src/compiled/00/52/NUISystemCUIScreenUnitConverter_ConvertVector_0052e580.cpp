@@ -15,36 +15,20 @@
 // Shape: the result starts as a copy of v (x stays in st(0), y in the frame word) and is overwritten in the flag arm;
 //   each axis is a divide statement then a `*=` statement: the one-expression `v.X / DefaultBackBufferWidth * BackBufferWidth` lets VC7.1
 //   reassociate to `(BackBufferWidth / DefaultBackBufferWidth) * v.X` (globals first), and /Op adds 2 bytes. Twin of UnConvertVector 0x0052E530.
-class C2DVector {
-public:
-    float X;
-    float Y;
-    C2DVector() {}
-    C2DVector(float x, float y) : X(x), Y(y) {}
-    C2DVector(const C2DVector& o) : X(o.X), Y(o.Y) {}
-};
-
-namespace NUISystem {
-class CUIScreenUnitConverter {
-private:
-    static bool      IsUsingRelativeCoords;             // 0x013B8768
-    static float     BackBufferWidth;                   // 0x013B876C
-    static float     BackBufferHeight;                  // 0x013B8770
-    static float     DefaultBackBufferWidth;                       // 0x01375CD4 (640)
-    static float     DefaultBackBufferHeight;                      // 0x01375CD8 (480)
-public:
-    static C2DVector __fastcall ConvertVector(C2DVector v);
-};
-
-C2DVector __fastcall CUIScreenUnitConverter::ConvertVector(C2DVector v)
-{
-    C2DVector result = v;
-    if (IsUsingRelativeCoords) {
-        result.X = v.X / DefaultBackBufferWidth;
-        result.X *= BackBufferWidth;
-        result.Y = v.Y / DefaultBackBufferHeight;
-        result.Y *= BackBufferHeight;
-    }
-    return result;
-}
+// Owner port (plan 3 kit o03, advisor r20 finding r20-2): this row defined ConvertVector strongly on a row-local CUIScreenUnitConverter
+//   model, while landed 0x00531EC0, 0x005B9641, 0x0060EEB0, 0x0061E6D0 and 0x006224C0 emit the header inline (retail: an inline header
+//   function whose out-of-line copy is this address) as a pick-any COMDAT: a link-level duplicate (LNK2005). It now takes the header's
+//   inline body (engine/NUISystem_CUIScreenUnitConverter.h, the direct-global text 0x0060EEB0 / 0x005B9641 use; the ConvertX / ConvertY text
+//   of the other three gives the same COMDAT but also emits ConvertX / ConvertY copies, which have their own rows), and a
+//   scaffolding helper takes its address so this object emits the same pick-any COMDAT as those rows (the nf86 / nf88 form, as kit r16):
+//   comdat_cmp IDENTICAL against all five. The bytes are the same.
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR
+#define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR_INLINE
+#define FABLE_RETAIL_CUISCREENUNITCONVERTER_ORIGINAL_DIMENSIONS
+#include "engine/C2DVector.h"
+#include "engine/NUISystem_CUIScreenUnitConverter.h"
+namespace {   // Fidelity: scaffolding, not retail (emits the inline member's COMDAT; never called)
+typedef C2DVector (__fastcall *ConvertVectorPtr)(C2DVector);
+ConvertVectorPtr AddressOfConvertVector() { return &NUISystem::CUIScreenUnitConverter::ConvertVector; }
 }

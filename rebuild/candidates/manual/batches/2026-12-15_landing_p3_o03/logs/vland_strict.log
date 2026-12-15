@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0052e580   RELOCATION_MATCH PASS   ConvertVector
+00550a20   RELOCATION_MATCH PASS   C3DAnimationInterpolator
+005502e0   RELOCATION_MATCH PASS   Draw
+
+WINS: 3
+  0052e580 RELOCATION_MATCH NUISystem::CUIScreenUnitConverter::?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z
+  00550a20 RELOCATION_MATCH C3DAnimationInterpolator::??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z
+  005502e0 RELOCATION_MATCH NUISystem::CMesh::?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
