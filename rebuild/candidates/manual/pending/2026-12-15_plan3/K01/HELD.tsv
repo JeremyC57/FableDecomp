@@ -1,0 +1,8 @@
+symbol	target	witness	reason
+??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3fa83dfd@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3fa83dfd@@@Z	00979870	00979260	anonymous-namespace hash from the census build path (GOTCHAS 501 / 756): respell to the exe RTTI / PDB hash first
+??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x44d58073@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x44d58073@@@Z	0097b660	0097aae0	anonymous-namespace hash from the census build path (GOTCHAS 501 / 756): respell to the exe RTTI / PDB hash first
+?CopyCtor@CCharString@@QAEXABV1@@Z	0099ec30	005e0f40	adds a spelling to an already-split address without a status move (the shared gate holds such lines; re-measure with the family kit for that address)
+?CopyFrom@CCharString@@QAEXPAV1@@Z	0099ec30	00a48650	adds a spelling to an already-split address without a status move (the shared gate holds such lines; re-measure with the family kit for that address)
+?Find@CSoundEventSet@@QAEPAUCObserver@@PAX@Z	00c21e20	00c115d0	adds a spelling to an already-split address without a status move (the shared gate holds such lines; re-measure with the family kit for that address)
+?GetEmbeddedEventNames@C3DAnimationStats@@QBEXPAX@Z	00a4ef90	006f9240	adds a spelling to an already-split address without a status move (the shared gate holds such lines; re-measure with the family kit for that address)
+?TransferBinary@CPersistContext@@QAEXPAM@Z	00431061	004558df	adds a spelling to an already-split address without a status move (the shared gate holds such lines; re-measure with the family kit for that address)

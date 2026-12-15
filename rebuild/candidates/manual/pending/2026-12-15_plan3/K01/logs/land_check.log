@@ -1,0 +1,50 @@
+[step 0] 14:21:40 +0s
+[step 0b] 14:21:49 +9s
+[step 0e] 14:21:49 +9s
+header snapshot: 0 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 14:21:49 +9s
+[step 1e] 14:21:49 +9s
+header policy: 0 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 14:21:50 +10s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 0
+[step 2] 14:21:50 +10s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 14:21:52 +12s
+table lines 33 to apply; 0 adds already in the table
+{'add': 32, 'rewitness': 1} misses 0
+multi-target before 45 after 45 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+[step 3b] 14:21:52 +12s
+# residual binders: 0
+[step 4] 14:21:52 +12s
+regrade 0 / 0 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 14:21:54 +14s
+[step 5] 14:21:54 +14s
+pk_all EQ 0 NOADDR 0 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 14:21:54 +14s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 14:21:54 +14s
+[step 7] 14:21:54 +14s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 14:21:54 +14s
+[step 7d] 14:21:54 +14s
+[step 7b] 14:21:54 +14s
+[step 8] 14:21:54 +14s
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 0
+[step 9] 14:22:03 +23s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 14:22:03 +23s
+[step end] 14:22:03 +23s
+steps (s): 0=9 0b=0 0e=0 1=0 1e=1 1b=0 2=2 3=0 3b=0 4=2 4b=0 5=0 6=0 6b=0 7=0 7c=0 7d=0 7b=0 8=9 9=0 10=0 total=23
+KIT_K01_GATES_PASS
