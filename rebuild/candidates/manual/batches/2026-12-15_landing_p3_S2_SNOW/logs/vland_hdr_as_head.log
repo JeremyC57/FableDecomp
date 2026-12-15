@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00961ab0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00961ab0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00961ab0   RELOCATION_MATCH PASS   GetPredictedTargetPosForThing
+00961b90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00961b90   RELOCATION_MATCH PASS   IsThingInRangeOfPound
+00961fb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00961fb0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00961fb0   WARN SHARED_HEADER_AVAILABLE CTCTargetingAI (engine/CTCTargetingAI.h)
+00961fb0   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+00961fb0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00961fb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00961fb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_IceTrollIcicleAssault (engine/CAIStateGroup_IceTrollIcicleAssault.h)
+00961fb0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 3
+  00961ab0 RELOCATION_MATCH _global::?GetPredictedTargetPosForThing@?A0x
+  00961b90 RELOCATION_MATCH _global::?IsThingInRangeOfPound@?A0x
+  00961fb0 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAssault::?IsRunnable@CAIStateGroup_IceTrollIcicleAssault@@MAE_NXZ

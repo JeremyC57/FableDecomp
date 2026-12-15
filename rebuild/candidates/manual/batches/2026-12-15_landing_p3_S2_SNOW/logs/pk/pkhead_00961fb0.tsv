@@ -1,0 +1,20 @@
+# leaf ?IsRunnable@CAIStateGroup_IceTrollIcicleAssault@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CSnowTrollDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointerSnowTroll@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CDefPointerSnowTroll@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointerSnowTroll@@QBEPAVCSnowTrollDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CDefClassBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefClassBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefClassPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CDefClassPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefClassPointer@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetPDefClass@CThing@@QBE?AUCDefClassPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+EQ	EQ	00c16950	b	pickany	26	26	n	n	??4CIntelligentPointer@@QAEAAU0@ABU0@@Z
+NEQ	NEQ	008c7a70	a	strong	32	182	y	y	?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCTargetingAI@@@CThing@@QAE_NPAPAVCTCTargetingAI@@J@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC@VCTCBoss@@@CThing@@QAEPAVCTCBoss@@J@Z

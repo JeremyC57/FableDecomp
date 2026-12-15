@@ -6510,7 +6510,6 @@ _wcsncmp	00bfeb0a	004071c0
 ?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameUpdate@@@Z	0070e8b0	00750470
 ?IsPlayerCarryingWeapon@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@ABE_NXZ	00939e70	00939ed0
 ?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ	00744830	00939ed0
-?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	008c7a70	00961fb0
 ?IsReadyForPhaseChange@CTCBoss@@QBE_NXZ	007aee90	00961fb0
 ?GetSightRadius@CTCPerceiveThing@@QBEMXZ	007448f0	00936210
 ?GetBar@CAIStateGroup_TavernKeeper@@QAE_NXZ	00968650	00968e00

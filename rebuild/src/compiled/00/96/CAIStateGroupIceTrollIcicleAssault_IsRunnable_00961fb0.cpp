@@ -14,53 +14,41 @@
 // 0x0092C070 / 0x007E4B60) so the def stays in edi; operator= is a __forceinline SetPItem(other.GetPItem()).
 // Layout: Ego_r.pdb CAIStateGroup_IceTrollIcicleAssault (PTarget +0x14); CSnowTrollDef::IceTrailDistanceLimit +0x5c
 // (Ego_r.pdb); the creature's counted def class at +0x70. The engine header flattens the base, so the model is local.
+// Name fix (PLAN3 S2_SUBDEF): the callee 0x008C7A70 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCSnowTrollDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSnowTrollDef@@@@@Z
+//   (was the row-local ?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z with a same-TU stand-in body). The def side moves onto the shared headers with the witness
+//   0x008D7630 / 0x00961CA0's opt-ins: engine/CSnowTrollDef.h (FABLE_RETAIL_CSNOWTROLLDEF), engine/CDefPointer.h and the visible out-of-line body (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE), which keeps the def in a
+//   register as the stand-in did. Its pick-any COMDAT is object-identical to the home 0x008C7A70's and the witness's. The rest of the landed
+//   model is unchanged, except the +0x70 word, now typed as the shared def pointer (the stand-in notes above describe the HEAD text).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSNOWTROLLDEF
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
 #include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "fable_string.h"
 #include "engine/C3DVector.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/CSnowTrollDef.h"
 class CTCBase;
 
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CSnowTrollDef { public:
-    virtual void v00();
-    virtual void DeleteThis();                  // slot 1
-    long RefCount;                              // +0x04
-    unsigned char _pad08[0x54];
-    float IceTrailDistanceLimit;                // +0x5c
-    void Release() { if (--RefCount == 0) DeleteThis(); }
-};
-struct CDefPointerSnowTroll {                   // CDefPointer<const CSnowTrollDef>
-    CSnowTrollDef* m_p;
-    CDefPointerSnowTroll() : m_p(0) { }
-    ~CDefPointerSnowTroll() { if (m_p) m_p->Release(); }
-    CSnowTrollDef* operator->() const { return m_p; }
-};
-class CDefClassBase { public:
-    virtual void v00();
-    virtual void DeleteThis();                  // slot 1
-    long RefCount;                              // +0x04
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) DeleteThis(); }
-    bool GetSubDef(CDefPointerSnowTroll* out) const;   // 0x008C7A70 (GetSubDef<CSnowTrollDef>)
-};
-struct CDefClassPointer {                       // the counted def class pointer
-    CDefClassBase* m_p;
-    CDefClassPointer(const CDefClassPointer& other) : m_p(other.m_p) { if (m_p) m_p->AddRef(); }
-    ~CDefClassPointer() { if (m_p) m_p->Release(); }
-    CDefClassBase* operator->() const { return m_p; }
-};
-
 class CThing { public:
     unsigned char _pad0[0x20];
     unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
     CInterfaceMap m_interfaces;                 // +0x44
     unsigned char _pad54[0x1c];
-    CDefClassPointer PDefClass;                 // +0x70
+    CDefPointer<const CThingBaseDef> PBaseDef;  // +0x70
     unsigned char _pad74[0x1d];
     unsigned char m_flags91;                    // +0x91 bit 0: dead
     const C3DVector& GetPos() const;       // 0x004C73D0
-    CDefClassPointer GetPDefClass() const { return PDefClass; }
+    CDefPointer<const CThingBaseDef> GetPBaseDef() const { return PBaseDef; }
     FABLE_FORCEINLINE unsigned long HasTC(long interfaceType) const
     {
         return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
@@ -100,17 +88,6 @@ struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<
     FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
 };
 
-#pragma auto_inline(off)
-long TmplSink(const void* self, long key);      // stand-in: the callee's own work (outside the graded bytes)
-// Same-TU stand-in (a template member compiled in the caller's TU): GetSubDef reads the old out pointer and writes the
-// new one, like CDefPointer::operator=, so the def's address does not escape (as retail's LTCG saw it).
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointerSnowTroll* out) const
-{
-    CSnowTrollDef* old = out->m_p;
-    out->m_p = (CSnowTrollDef*)TmplSink(this, (long)old);
-    return out->m_p != 0;
-}
-#pragma auto_inline(on)
 
 class CTCTargetingAI { public:                         // interface 8
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -156,8 +133,8 @@ bool CAIStateGroup_IceTrollIcicleAssault::IsRunnable()
                 PTarget = target;
                 return true;
             }
-            CDefPointerSnowTroll def;
-            bool hasLimit = PBrain->PCreature->GetPDefClass()->GetSubDef(&def) && def->IceTrailDistanceLimit > 0.0f;
+            CDefPointer<const CSnowTrollDef> def;
+            bool hasLimit = PBrain->PCreature->GetPBaseDef()->GetSubDef(&def) && def->IceTrailDistanceLimit > 0.0f;
             if (hasLimit) {
                 const C3DVector& me = PBrain->PCreature->GetPos();
                 const C3DVector& him = target->GetPos();
