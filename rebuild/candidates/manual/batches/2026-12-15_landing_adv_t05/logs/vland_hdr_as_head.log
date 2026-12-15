@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00aeb2d0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+00aeb2d0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aeb2d0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterList (engine/CParticleEmitterList.h)
+00aeb2d0   RELOCATION_MATCH PASS   FindVisible
+
+WINS: 1
+  00aeb2d0 RELOCATION_MATCH NParticleEngine::CParticleEmitterList::?FindVisible@CParticleEmitterList@NParticleEngine@@QAEXAAUCEmitterList@2@JABVCEnginePrimitivePrepareInfo@@@Z

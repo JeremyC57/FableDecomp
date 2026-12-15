@@ -11,8 +11,8 @@ struct Emitter {
     bool Initialise(int) { ++inits; initialised = true; return true; }
     void Kill() { ++kills; }
     bool IsVisible(float d, const Info*) { lastDistance = d; return range <= d; }
-    void ClearAllDecals(int) { ++clears; }
     void ClearAllParticles(int) { ++clears; }
+    void ClearAllDecals(int) { ++clears; }
 };
 struct Node { Node* next; Node* prev; Emitter* data; };
 struct List {
@@ -42,8 +42,8 @@ struct EmitterList {
                 if (isVisible && InsertSorted(visible, emitter, maxCount)) {
                     while (visible.size() > (unsigned long)maxCount) {
                         Emitter* last = visible.head.prev->data;
-                        last->ClearAllDecals(info.engine);
                         last->ClearAllParticles(info.engine);
+                        last->ClearAllDecals(info.engine);
                         visible.pop_back();
                     }
                     it = it->next;
@@ -53,8 +53,8 @@ struct EmitterList {
                         hidden->Kill();
                         it = emitters.erase(it);
                     } else {
-                        hidden->ClearAllDecals(info.engine);
                         hidden->ClearAllParticles(info.engine);
+                        hidden->ClearAllDecals(info.engine);
                         it = it->next;
                     }
                 }
