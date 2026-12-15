@@ -103,6 +103,24 @@ def obj_text(path, leaf):
     sel=max(named or fns,key=lambda f:len(f["bytes"]))
     return bytes(sel["bytes"]),int(sel["section"]),str(sel["symbol"])
 
+def funclet_pairs(obj, addr, retail, offset, built):
+    """[(offset, kind, symbol, retail target)] for the relocations of the `$L` slice an EH funclet row is graded on (the census
+    worker's reading, 2026-12-14_full_census/tools/drv.py): the block and offset funclet_extractor picks, every objdump block of that
+    section (objdump splits the contribution at each label), offsets relative to the slice."""
+    out = subprocess.run([OBJDUMP, "-dr", "-w", str(obj)], capture_output=True, text=True).stdout
+    blk, sec, lab, o = funclet_extractor(offset, len(retail), retail)(obj, "")
+    if built is None: built = blk   # the graded slice (what parity_of returns as the built bytes for a funclet row)
+    bl = list(reloc_identity._blocks(out)); hit = [(bs, st) for bs, st, nm, ln, rel in bl if nm == lab]
+    if not hit: raise RuntimeError("funclet label block not found: " + lab)
+    sec0, s0 = hit[0]; pairs = []
+    for bs, st, nm, ln, rel in bl:
+        if bs != sec0: continue
+        for ro, k, s_ in rel:
+            off = ro - s0 - o
+            if not (0 <= off and off + 4 <= len(retail)) or s_.startswith(reloc_identity.SKIP_PREFIXES): continue
+            pairs.append((off, k, s_, reloc_identity.retail_target(int(addr, 16), off, k, retail, built)))
+    return pairs
+
 def funclet_extractor(offset, length, retail=None):
     """Text extractor for an EH unwind funclet: VC7.1 emits a function's funclets and its
     `__ehhandler$` thunk as one separate `.text` contribution headed by a `$L<n>` label, in
@@ -686,6 +704,16 @@ def main():
             for h_ in relh: print(f"{addr:10} {h_}")
             if relh or (relw and os.environ.get("LANDVERIFY_STRICT_RELOCS")=="1"):
                 print(f"{addr:10} {'RELOC_IDENTITY':16} {'-':6} {name}"); continue
+        # A3.4 (advisor 2026-12-15): an EH funclet's pairs are read from its graded `$L` slice (check() is skipped there), so the table
+        # records them too; and a pair whose external, non-placeholder symbol the table binds at another target holds the row
+        # (retail has no ICF: one of the two bindings is wrong; per-TU / internal / stand-in symbols are recorded and flagged).
+        if st.startswith(("MATCH","RELOCATION")) and ext is not None:
+            try: relpairs=funclet_pairs(sobj, addr, retail, int(c["funclet_offset"]), built_final)
+            except Exception as ex: print(f"{addr:10} WARN RELOC_FUNCLET_PAIRS: {ex}"); relpairs=[]
+        if st.startswith(("MATCH","RELOCATION")):
+            sec_=[(p_[2],p_[3]) for p_ in relpairs if reloc_identity.second_target(ROOT,p_[2],p_[3],sobj)=="refuse"]
+            for s_,t_ in sec_: print(f"{addr:10} RELOC_SECOND_TARGET: {s_} -> {t_:08x}; the table binds it at {', '.join('%08x' % x for x in sorted(reloc_identity.bindings_targets(ROOT)[s_]))}")
+            if sec_: print(f"{addr:10} {'RELOC_SECOND_TARGET':16} {'-':6} {name}"); continue
         # LITERAL_DIFF (non-blocking, NF388 2026-11-24): a string literal is a relocation operand, so a row that passes the wrong
         # text still grades RELOCATION_MATCH (0x00B1AE00 returned "Bounding Sphere" where retail pushes 0x0129F5E8 "CPSCLight").
         # Compare each string the object defines at a relocation of the graded function with the retail bytes the paired retail
@@ -722,7 +750,7 @@ def main():
         if st.startswith(("MATCH","RELOCATION_MATCH")) and beh=="PASS":
             base=make_base(mod, name.rsplit("::",1)[-1], addr)   # file names use the display leaf, not the symbol selector
             wins.append({"addr":addr,"name":name,"leaf":leaf,"module":mod,"status":st,"pass":patt,"base":base,
-                         "src":src,"test":tst,"oracle_row":o,"flags":list(winflags),"relocs":relpairs,"compiler":active})
+                         "src":src,"test":tst,"oracle_row":o,"flags":list(winflags),"relocs":relpairs,"compiler":active,"obj":str(sobj)})
     print(f"\nWINS: {len(wins)}")
     for w in wins: print(f"  {w['addr']} {w['status']} {w['module']}::{w['leaf']}")
     if land and wins:
@@ -763,7 +791,10 @@ def main():
                     r=w["oracle_row"]; f.write(f"{w['addr']}\t{r['name']}\t{r['length']}\t{r['bytes']}\n")
                     existing_oracle_addresses.add(w["addr"])
         # remember every symbol->retail-target binding so later rows cannot rebind a symbol silently
-        for w in wins: reloc_identity.record_bindings(ROOT, w["addr"], [(p_[2],p_[3]) for p_ in w.get("relocs",[])])
+        for w in wins:
+            wr_,fl_,rf_=reloc_identity.record_bindings(ROOT, w["addr"], [(p_[2],p_[3]) for p_ in w.get("relocs",[])], w.get("obj"))
+            for s_,t_ in fl_: print(f"  {w['addr']} BINDING_FLAGGED {s_} -> {t_:08x} (per-TU / internal / stand-in at a second target)")
+            for s_,t_ in rf_: print(f"  {w['addr']} BINDING_REFUSED {s_} -> {t_:08x} (external name at a second target)")
         print(f"\nLANDED {len(wins)} wins into src/compiled + tests + catalog + oracle")
         for w in wins: print(f"  {w['base']}")
 

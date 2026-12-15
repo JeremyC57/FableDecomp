@@ -50,6 +50,47 @@ def labels(root):
                     _LABELS.setdefault(int(p[0], 16), p[1].strip())
     return _LABELS
 
+_TARGETS = None
+def bindings_targets(root):
+    """symbol -> {retail target: first landed address} from rebuild/oracles/reloc_bindings.tsv (every line; RULINGS A3.4)."""
+    global _TARGETS
+    if _TARGETS is None:
+        _TARGETS = {}
+        p = Path(root) / "rebuild" / "oracles" / "reloc_bindings.tsv"
+        if p.exists():
+            for r in csv.DictReader(open(p, encoding="utf-8"), delimiter="\t"):
+                _TARGETS.setdefault(r["symbol"], {}).setdefault(int(r["target"], 16), r["address"])
+    return _TARGETS
+
+# A3.4 (advisor 2026-12-15): symbol classes that are legitimately one name at several retail addresses. Per-TU names: the
+# compiler's dynamic-initializer / atexit thunks `_$E<n>`, function-local statics `?$S<n>@`, anonymous-namespace names (`?A0x`).
+# Internal-linkage data / functions are recognised from the object (storage class 3, defined). Stand-ins: the tracker's STANDIN
+# pattern (naming_status.STANDIN, kept equal: tools01/test_a34.py checks it) plus single-letter model classes (`??1A@@`).
+PER_TU = re.compile(r"^_\$E\d+$|^\?\$S\d+@|\?A0x[0-9a-f]{8}")
+STANDIN = re.compile(r"(?:_[0-9a-fA-F]{8}(?![0-9a-fA-F])|@T@@|^\?\w+@T@@|@S@@|^\?\?_?[0-9A-Z][TS]@@|DAT_|FUN_|_vtbl|Unproven|@Native@@|ForwardTarget_|g_obj_|"
+                     r"_Retail@@|Methods@@|\bv\d\d@|Virtual\d+@|LAB_|thunk_)")
+SINGLE_LETTER = re.compile(r"(?:^\?\?(?:_[0-9A-Z]|[0-9A-Z])|@)[A-Z]@@")
+
+def obj_linkage(objpath, sym):
+    """'static_def' / 'extern_def' / 'extern_undef' / 'absent' for `sym` in a COFF object (anonymous-namespace hashes normalised)."""
+    if not objpath or not Path(objpath).exists(): return "absent"
+    _, syms = coff_read(objpath); got = set()
+    for v in syms.values():
+        if _anon(v["name"]) == _anon(sym): got.add(("static" if v["cls"] == 3 else "extern") + ("_def" if v["sec"] > 0 else "_undef"))
+    return ",".join(sorted(got)) or "absent"
+
+def second_target(root, sym, target, objpath=None):
+    """How the lander treats (sym, target): None = new symbol or a pair already in the table (record silently); 'flag:<class>' = the
+    symbol is at another target and is per-TU or a stand-in (record and flag); 'refuse' = an external-linkage, non-placeholder name at
+    a second retail target (retail has no ICF, GOTCHAS 458: one of the two bindings is wrong). The census-style anonymous-namespace
+    normalisation applies to the lookup."""
+    tg = bindings_targets(root).get(sym)
+    if not tg or target in tg: return None
+    if PER_TU.search(sym): return "flag:per_tu"
+    if objpath and obj_linkage(objpath, sym) == "static_def": return "flag:internal_linkage"
+    if STANDIN.search(sym) or SINGLE_LETTER.search(sym) or "AutoTiny" in sym: return "flag:standin"
+    return "refuse"
+
 def bindings_table(root):
     """symbol -> (retail target, first landed address) from rebuild/oracles/reloc_bindings.tsv."""
     global _BINDINGS
@@ -70,17 +111,24 @@ def binding_spelling(root, addr, symbol, target):
             return locals_.pdb_name(record, symbol)
     return symbol
 
-def record_bindings(root, addr, pairs):
-    """Append this row's (symbol, target) pairs to the catalog-wide table (new symbols only)."""
+def record_bindings(root, addr, pairs, objpath=None):
+    """Append this row's (symbol, target) pairs to the catalog-wide table: every pair the table lacks (A3.4: a symbol already bound
+    at another target is recorded too when second_target() flags it per-TU / internal / stand-in, and refused otherwise; the lander
+    holds such a row before it lands, so a refusal here is a backstop). EH funclet pairs come in through the same call.
+    Returns (written, flagged, refused) lists of (symbol, target)."""
     p = Path(root) / "rebuild" / "oracles" / "reloc_bindings.tsv"
     new = p.exists() is False
-    tbl = bindings_table(root)
+    tbl = bindings_table(root); tg = bindings_targets(root); written, flagged, refused = [], [], []
     with open(p, "a", encoding="utf-8", newline="") as f:
         if new: f.write("symbol\ttarget\taddress\n")
         for sym, t in sorted(set(pairs)):
             sym = binding_spelling(root, addr, sym, t)
-            if sym not in tbl:
-                f.write(f"{sym}\t{t:08x}\t{addr}\n"); tbl[sym] = (t, addr)
+            if t in tg.get(sym, {}): continue
+            v = second_target(root, sym, t, objpath)
+            if v == "refuse": refused.append((sym, t)); continue
+            if v: flagged.append((sym, t))
+            f.write(f"{sym}\t{t:08x}\t{addr}\n"); tbl.setdefault(sym, (t, addr)); tg.setdefault(sym, {})[t] = addr; written.append((sym, t))
+    return written, flagged, refused
 
 def _blocks(out):
     """objdump -dr blocks as (section index, start, name, length, relocs)."""
@@ -367,7 +415,8 @@ def check(root, objdump, objpath, leaf, addr, retail, roff=0, built=None):
         t = next(iter(ts))
         if registered and leaf == "_$E1" and sym == "_$E2" and t == int(registered["destructor"], 16):
             continue
-        if sym in tbl and tbl[sym][0] != t and not sym.startswith("??_7"):
+        tgs = bindings_targets(root).get(sym, {})
+        if tgs and t not in tgs and not sym.startswith("??_7") and second_target(root, sym, t, objpath) == "refuse":
             warn.append(f"RELOC_CONFLICT: {sym} -> {t:08x} here, {tbl[sym][0]:08x} in landed {tbl[sym][1]}")
         lab = labs.get(t)
         if not lab: continue

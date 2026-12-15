@@ -3,7 +3,7 @@
 funclet_pairs). Run from the repo root (lane env sourced for the funclet part: FABLE_EXE, wine toolchain). Prints TEST_A34_OK.
   1. reloc_identity.STANDIN equals naming_status.STANDIN (the copy must not drift)
   2. record_bindings on a scratch copy of the table: a new symbol is written; a pair already there is skipped; an external
-     non-placeholder name at a second target is refused (negative control); `_$E2`, `?$S1@...`, `?A0x`, `??_7T@@6B@`, `??1A@@` at a
+     non-placeholder name at a second target is refused (negative control); `_$E2`, `?$S1@...`, `?A0x`, `??_7T@@6B@`, `??1Q@@` at a
      second target are written and flagged; a C static proven by the object (storage class 3) is written and flagged
   3. today's landed rows: second_target over every census pair of every catalog row (current table). No pair of a row landed by the
      2026-12-14 pass 33 row kits or the follow-on kits is refused; the refused set is listed (the t03 callee-identity audit input)
@@ -31,7 +31,7 @@ cases = [('?ZzNewSymbolForTest@CTest@@QAEXXZ', 0x00400000, None, 'written'),
          (ext, ext_t + 0x10, None, 'refused'),
          ('_$E2', max(e2_t) + 0x10, None, 'flagged'),
          ('?$S1@?1??Foo@CTest@@QAEXXZ@4IA', 0x01400000, None, 'written'),
-         ('??1A@@QAE@XZ', 0x00400010, None, 'written'), ('??1A@@QAE@XZ', 0x00400020, None, 'flagged')]
+         ('??1Q@@QAE@XZ', 0x00400010, None, 'written'), ('??1Q@@QAE@XZ', 0x00400020, None, 'flagged')]
 if vt: cases.append((vt, 0x01200000, None, 'flagged'))
 anon = next((s for s, t, w in tab if '?A0x' in s), None)
 if anon: cases.append((anon, 0x01300000, None, 'flagged'))

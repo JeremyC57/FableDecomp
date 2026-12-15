@@ -14,7 +14,7 @@ usage (repo root, lane env sourced, S set; every grade runs under timeout 900, o
   land_check.py land <run> <batch> <tag> --work DIR [land_scripted options...]
       4 lander   land_scripted.py; fails on held > 0, recheck_failed > 0, or more multi-target lines after than before
   land_check.py post <run> <batch> --work DIR --base REC.json --expected EXPECTED_MOVES.tsv [--rewitness-extra a,b,...]
-                     [--stages pk,tracker,rename,witness] [--table FILE (witness: a reloc_bindings copy, for planted controls)]
+                     [--stages pk,tracker,rename,witness,linkorder] [--table FILE (witness: a reloc_bindings copy, for planted controls)]
                      [--head-work DIR (the pre run's --work: HEAD objects and pk_head_<addr>.tsv; default --work)]
       5 pk       pk_all --leaf=<new self> --tsv on every landed object: the `# leaf` line must name the self; every NEQ is listed and
                  fails the stage (leaf-referenced NEQ = hold, reach-only = debt only if HEAD has it too: the coordinator decides).
@@ -229,6 +229,26 @@ def ehstatic_ok(run, a, f):
     if not any(l.lower().startswith(a) and "R-EHSTATIC" in l and sym in l for l in dp.read_text().splitlines()): return False
     return any(l.split("\t")[0] == "EQ" and l.split("\t")[-1] == sym for l in ep.read_text().splitlines() if l.count("\t") >= 9)
 
+def pk_debt_ok(run, a, sym, o, hw):
+    """A1.3 / A4.0 (advisor 2026-12-15): a gained NEQ copy is booked debt only with PK_DEBT.tsv (row symbol emitter) in the run dir,
+    shared_gates.py comdat_cmp IDENTICAL against the emitter's HEAD object (compiled here into <hw>/pkdebt with its catalog flags; the
+    emitter must not be a row of this run) and a T3 `pick-any debt (copy)` line booking <row> as an emitter (T3_PORT_QUEUE or the run's
+    T3_ADD.tsv). Any other gained NEQ copy stays a stop."""
+    pkd = Path(run) / "PK_DEBT.tsv"
+    if not pkd.exists(): return False
+    em = [l.split("\t")[2] for l in pkd.read_text().splitlines()[1:] if l.count("\t") >= 2 and l.split("\t")[0].lower() == a and l.split("\t")[1] == sym]
+    if not em or em[0].lower() in results(run): return False
+    d = Path(hw) / "pkdebt"; d.mkdir(parents=True, exist_ok=True); eo = d / f"{em[0]}.obj"
+    if not eo.exists():
+        ps = open(R / "rebuild/build_candidates.ps1", encoding="utf-8-sig").read()
+        m = re.search(r"Address = '%s'(.*?)\n    \}" % em[0].lower(), ps, re.S)
+        if not m: return False
+        src = re.search(r"Source = '([^']+)'", m.group(1)).group(1); fl = re.search(r"CompilerFlags = '([^']*)'", m.group(1))
+        fl = [f for f in (fl.group(1).split() if fl else []) if f not in ("/O2", "/Oy", "/W3")]
+        if sh(["python3", "-I", f"{LT}/c32x/fx/cc.py", f"rebuild/src/compiled/{src}", str(eo)] + fl, timeout=900).returncode: return False
+    r = sh(["python3", f"{C}/shared_gates.py", "pkdebt", str(pkd), a, sym, o, str(d), "rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv"], timeout=300)
+    return r.returncode == 0
+
 def stage_pk(rep, run, batch, hw):
     """a leaf-referenced NEQ copy is a hold (R502-2); a reach-only NEQ is debt when HEAD's own object has it NEQ too, else a hold
     (RHP25-2): HEAD's pk output comes from `pre` (pk_head_<addr>.tsv in --head-work)"""
@@ -252,9 +272,12 @@ def stage_pk(rep, run, batch, hw):
             if l.startswith("#") or len(f) < 10 or f[9] in hsyms: continue
             if f[0] != "EQ" and (f[8] == "y" or f[7] == "y"):
                 if ehstatic_ok(run, a, f): debt.append(f"{a}: R-EHSTATIC debt (gained EH static, EQ under --addrs in evidence/PK_{a}_ehcheck.tsv): {l}")
+                elif pk_debt_ok(run, a, f[9], o, hw): debt.append(f"{a}: PK_DEBT (comdat_cmp IDENTICAL to the landed emitter's copy, T3 booked): {l}")
                 else: bad.append(f"{a}: gained copy, not EQ, reachable (R524-1): {l}")
             # NF532-4: a gained copy that reads NEQ at a table address can become another landed row's definer, whatever its reach
-            elif f[0] != "EQ" and f[2] not in ("-", ""): bad.append(f"{a}: gained copy, not EQ, at a table address (NF532-4): {l}")
+            elif f[0] != "EQ" and f[2] not in ("-", ""):
+                if pk_debt_ok(run, a, f[9], o, hw): debt.append(f"{a}: PK_DEBT (comdat_cmp IDENTICAL to the landed emitter's copy, T3 booked): {l}")
+                else: bad.append(f"{a}: gained copy, not EQ, at a table address (NF532-4): {l}")
             elif f[0] != "EQ": rep.note(f"{a}: gained copy, not EQ, leafref n / reach n (R524-1, may land): {l}")
         # RN564-2: a leaf-referenced NEQ copy is debt, not a hold, when (1) HEAD's object has the same symbol NEQ and
         # leaf-referenced, (2) its disassembly with relocations is identical in HEAD's and the new object, (3) the new object's NEQ
@@ -324,11 +347,21 @@ def stage_rename(rep, run, batch, hw, rec):
             if (rec.get(t) or {}).get("self_leaf") != new: bad.append(f"{b}: {new} is not target {t}'s self ({(rec.get(t) or {}).get('self_leaf')})")
         m = {old: new for _, old, new in ls}
         if sorted(m.get(k, k) for k in hs) != sorted(ns_): bad.append(f"{b}: symbol names differ under the map")
-        hsec, nsec = obj_sections(ho[0]), obj_sections(no)
-        for old, new in sorted(m.items(), key=lambda x: -len(x[0])): hsec = hsec.replace(old, new)
-        if hsec != nsec: bad.append(f"{b}: section bytes / relocations differ under the map")
+        # A4.3 (advisor 2026-12-15): equal bytes AND relocations under the map, applied simultaneously to whole symbol names (a swap
+        # A<->B is one map; the old sequential substring replace could not express it), by objeq_rename.py
+        mp_f = Path(hw) / f"rename_{b}.tsv"; mp_f.write_text("old\tnew\n" + "".join(f"{o_}\t{n_}\n" for o_, n_ in m.items()))
+        r_ = sh(["python3", f"{C}/objeq_rename.py", ho[0], no, str(mp_f)], timeout=300)
+        if r_.returncode: bad.append(f"{b}: section bytes / relocations differ under the map: " + " | ".join(r_.stdout.strip().splitlines()[:3]))
     if bad: rep.bad(f"rename-only: {len(bad)} finding(s)", bad)
     rep.ok(f"rename-only: {len(mp)} map lines over {len(by)} binders; HEAD and new objects equal under undefined-symbol renames, each new name the target's self")
+
+def stage_linkorder(rep):
+    """A1.5 (advisor 2026-12-15): every T3 `pick-any debt (copy)` home row precedes its debt emitters in the link order (the catalog's
+    entry order); pairs booked in coordinator/LINKORDER_BASELINE.tsv (found at 2026-12-15 HEAD, queued) do not stop a landing"""
+    r = sh(["python3", f"{C}/shared_gates.py", "linkorder", "rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv", "-", "--baseline",
+            f"{C}/LINKORDER_BASELINE.tsv"], timeout=300)
+    if r.returncode: rep.bad("link order: a pick-any debt emitter now links before its home row", r.stdout.splitlines()[1:])
+    rep.ok("link order: " + (r.stdout.splitlines() or [""])[0])
 
 def stage_hand(rep, run):
     """every HAND_TABLE_CHANGES.tsv line must already be applied (the coordinator applies them by hand, before post)"""
@@ -425,7 +458,7 @@ def main():
             batch = sys.argv[3]; base, exp = arg("--base"), arg("--expected")
             if not base or not exp: print("--base and --expected are required"); sys.exit(2)
             ex = [x.lower().replace("0x", "") for x in (arg("--rewitness-extra", "") or "").split(",") if x]
-            want = set((arg("--stages", "pk,tracker,rename,witness") or "").split(","))
+            want = set((arg("--stages", "pk,tracker,rename,witness,linkorder") or "").split(","))
             hw = arg("--head-work", work)
             stage_hand(rep, run)
             if "pk" in want: stage_pk(rep, run, batch, hw)
@@ -433,6 +466,7 @@ def main():
             elif want & {"rename", "witness"}: rec = json.load(open(Path(work) / "trk/after.json"))
             if "rename" in want and (Path(run) / "RENAME_MAP.tsv").exists(): stage_rename(rep, run, batch, hw, rec)
             if "witness" in want: stage_witness(rep, run, work, str(Path(work) / "trk/after.json"), ex, arg("--table"))
+            if "linkorder" in want: stage_linkorder(rep)
     except Fail:
         rep.write(); print(f"STOPPED at {cmd}: see {work}/UNEXPECTED.txt"); sys.exit(1)
     rep.write(); print(f"PASS {cmd}: {work}/REPORT_{cmd}.md")
