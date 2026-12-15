@@ -1,0 +1,14 @@
++0067baf0	EQ	EQ	0067ad40	a,b	pickany	79	79	y	y	??F?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@2@@std@@QAEAAU01@XZ
++008664f0	EQ	EQ	00867f60	a,b	pickany	125	125	y	y	??$GetComponent@VCAnimComponentFollowingOnAnimFilter@@@CAnimationEntry@@QBEXPAPBVCAnimComponentFollowingOnAnimFilter@@@Z
++009cb1f0	NEQ	NEQ	009ca4c0	a,b	pickany	52	51	y	y	??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z
++00aeccc0	EQ	EQ	00aecca0	a,b,c	pickany	23	23	y	y	?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z
++00af0ef0	EQ	EQ	00af0a60	a,b	pickany	50	50	y	y	??$__uninitialized_copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@00ABU__false_type@0@@Z
++00bd6b90	EQ	EQ	004c2dd0	b,c	pickany	25	25	n	n	??0C3DAnimationBlendState@@QAE@XZ
++00bd94e0	EQ	EQ	004c2dd0	b,c	pickany	25	25	n	n	??0C3DAnimationBlendState@@QAE@XZ
+-0067baf0	EQ	EQ	0067ad40	a	pickany	79	79	y	y	??F?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@2@@std@@QAEAAU01@XZ
+-008664f0	EQ	EQ	00867f60	a	pickany	125	125	y	y	??$GetComponent@VCAnimComponentFollowingOnAnimFilter@@@CAnimationEntry@@QBEXPAPBVCAnimComponentFollowingOnAnimFilter@@@Z
+-009cb1f0	NEQ	NEQ	009ca4c0	a	pickany	52	51	y	y	??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z
+-00aeccc0	EQ	EQ	00aecca0	a,c	pickany	23	23	y	y	?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z
+-00af0ef0	EQ	EQ	00af0a60	a	pickany	50	50	y	y	??$__uninitialized_copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@00ABU__false_type@0@@Z
+-00bd6b90	EQ	EQ	004c2dd0	c	pickany	25	25	n	n	??0C3DAnimationBlendState@@QAE@XZ
+-00bd94e0	EQ	EQ	004c2dd0	c	pickany	25	25	n	n	??0C3DAnimationBlendState@@QAE@XZ

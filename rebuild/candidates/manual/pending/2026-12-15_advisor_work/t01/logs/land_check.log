@@ -1,0 +1,40 @@
+base 4060f184dbebc8ba7c480386ccf2ad005e7a4a0b; table sha1 as measured
+proof: 3295 adds, 3040 witnesses proven from the cache; 58621 catalog rows read; RELOC_CONFLICT warnings 770 before, 770 after, gained 0 (expected 0), lost 0
+descriptive_check: 2580 lines, 499 FAIL
+fidelity: 3043 sample rows recompiled; 0 differ from the census cache
+{'add': 3295} misses 0
+multi-target before 20 after 20 new []
+sample objects: 123; pk_all lines 732; vtgate2 objects 39
+delta PK_DELTA.tsv: 14 lines, expected 14: same
+delta VT_DELTA.tsv: 0 lines, expected 0: same
+descriptive_check: 2580 lines, 648 FAIL
+delta DESCRIPTIVE_DELTA.tsv: 171 lines, expected 171: same
+multi-target 20 -> 20 (expected 20; fin.sh then needs MULTI=20)
+tracker: moves 2191 expected 2191; spelling-count changes 482 expected 482; mismatches 0
+  605	agree_pdb -> split_fixable
+  598	- -> agree_pdb
+  363	standin -> split_unknown
+  161	agree_std -> split_unknown
+  143	agree_descriptive -> split_unknown
+  132	agree_unverified -> split_unknown
+  88	agree_std -> standin
+  14	- -> standin
+  13	- -> agree_unverified
+  13	split_unknown -> split_fixable
+  10	agree_std -> agree_unverified
+  9	agree_unverified -> split_fixable
+  8	agree_descriptive -> split_fixable
+  8	- -> agree_std
+  6	agree_std -> agree_descriptive
+  4	agree_std -> unmeasured
+  4	agree_pdb -> split_pdb_multi
+  4	agree_std -> split_fixable
+  3	standin -> agree_unverified
+  3	agree_unverified -> standin
+  1	- -> agree_descriptive
+  1	standin -> split_fixable
+T01_GATES_PASS
+
+real	14m29.750s
+user	6m44.469s
+sys	4m21.875s

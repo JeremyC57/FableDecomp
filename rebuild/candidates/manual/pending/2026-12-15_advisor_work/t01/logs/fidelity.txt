@@ -1,0 +1,1 @@
+fidelity: 3043 sample rows recompiled; 0 differ from the census cache

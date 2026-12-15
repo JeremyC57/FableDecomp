@@ -1,0 +1,171 @@
++FAIL	ADDRESS_PROVEN	007a7d10	?CancelMove@CTCBattleCharge@@QAEXXZ
++FAIL	ADDRESS_PROVEN	009c72b0	??0CActiveFile@CFileInstaller@@QAE@ABV01@@Z
++FAIL	ADDRESS_PROVEN	00a2cfe0	??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
++FAIL	ADDRESS_PROVEN	0126deac	?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB
++FAIL	ADDRESS_PROVEN	013756f0	?MultipleStaticMeshesToDraw@NGlobalConsole@@3JA
++FAIL	ADDRESS_PROVEN	013b8774	?GamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@1MA
++FAIL	ADDRESS_PROVEN	013bae10	?g_nLightningEffect@CLightningBeam@CTCWillLightning@@2JA
++FAIL	ADDRESS_PROVEN	013bae14	?g_nLargeLightningEffect@CLightningBeam@CTCWillLightning@@2JA
++FAIL	OTHER_SPELLING	00405ba0	?ListBoxDataHelper@@YIKKKK@Z | ?Std_Move_Backward@@YIPAXPAX00@Z | ?__copy_trivial@@YIPAXPBX0PAX@Z
++FAIL	OTHER_SPELLING	00406e30	@CreateSaveGame@24
++FAIL	OTHER_SPELLING	004292c0	?Successor@@YAPAUSNode@@PAU1@@Z | ?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z | ?_M_increment@@YAPAUSNode@@PAU1@@Z | _Helper
++FAIL	OTHER_SPELLING	004d545a	??0CEnginePrimitiveGroupManager@N_004d545a@@QAE@PAX@Z | ??0CTCShotDefinitionThrow@@QAE@PAX@Z
++FAIL	OTHER_SPELLING	004d5500	??0CTCShotDefinitionTearInGround@@QAE@PAX@Z
++FAIL	OTHER_SPELLING	004d5575	??0CTCShotDefinitionDragonFireball@@QAE@PAX@Z
++FAIL	OTHER_SPELLING	004dca3a	??0CEnginePrimitiveGroupManager@N_004dca3a@@QAE@PAX@Z | ??0CTCShotDefinitionSpreadShotProjectile@@QAE@PAX@Z
++FAIL	OTHER_SPELLING	004dca91	??0CTCShotDefinitionProjectilePredictive@@QAE@PAX@Z
++FAIL	OTHER_SPELLING	004dcae9	??0CTCShotDefinitionFireballSpell@@QAE@PAX@Z
++FAIL	OTHER_SPELLING	0067c350	?CReactionMatch_Sphere_dtor@@YIXPAUCReactionMatch_Sphere@@@Z
++FAIL	OTHER_SPELLING	006c2710	_ForwardTarget_006c2710
++FAIL	OTHER_SPELLING	00710900	?CLandscapeBackgroundPatch_dtor_00710900@@YIXPAVCLandscapeBackgroundPatch@@@Z
++FAIL	OTHER_SPELLING	008116d0	?CEventShownItem_dtor@@YIXPAUCEventShownItem@@@Z
++FAIL	OTHER_SPELLING	00820e20	?Dtor@CMap@@QAEXXZ
++FAIL	OTHER_SPELLING	0098dd90	?CShaderStats_dtor@@YIXPAUCShaderStats@@@Z | ?Invoke_0098dd90@AutoTinyThunkTarget@@QAEXXZ
++FAIL	OTHER_SPELLING	0099af00	??BCWideString@N_0099af00@@QBEPBGXZ
++FAIL	OTHER_SPELLING	0099af10	??BCCharString@N_0099af10@@QBEPBDXZ
++FAIL	OTHER_SPELLING	0099b3c0	?AllocStringData@CWideString@@AAEPAVCWideStringData@@PBGJ@Z | ?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z
++FAIL	OTHER_SPELLING	00a2b6f0	?CMeshData_dtor_00a2b6f0@@YIXPAUCMeshData@@@Z
++FAIL	OTHER_SPELLING	00b1ffc0	?CPSCDecalRenderer_dtor@@YIXPAUCPSCDecalRenderer@@@Z
++FAIL	OTHER_SPELLING	00b948e0	?h1_00b948e0@@YIXPAUS@@@Z
++FAIL	OTHER_SPELLING	00c147d0	?CLandscapeBackgroundPatch_dtor_00c147d0@@YIXPAVCLandscapeBackgroundPatch@@@Z
++FAIL	OTHER_SPELLING	00c1bb80	?SetC@CRecordBuilder_00c16310@@QAEXJ@Z | ?SetLoopStart@CSoundPlayParameters@@QAEXI@Z | ?SetRangeMin@CChickenSign@@QAEXM@Z | ?TreeInsert_A@@YIXPAUSelf@@HPAX@Z
++FAIL	OTHER_SPELLING	00c1bba0	?Set10@CRecordBuilder_00c16310@@QAEXJ@Z | ?SetLoopEnd@CSoundPlayParameters@@QAEXI@Z | ?SetRangeMax@CChickenSign@@QAEXM@Z | ?TreeInsert_B@Node@@QAEXPAX@Z
++FAIL	OTHER_SPELLING	00c1e080	?CLandscapeBackgroundPatch_dtor_00c1e080@@YIXPAVCLandscapeBackgroundPatch@@@Z
++FAIL	OTHER_SPELLING	00c1e260	?CLandscapeBackgroundPatch_dtor_00c1e260@@YIXPAVCLandscapeBackgroundPatch@@@Z | ?PeekThingSearchTools@CAIStateGroupBase@@QAEPAVCThingSearchTools@@XZ
++FAIL	OTHER_SPELLING	00c1eb10	??1CUIComponentBase_00c1e180@@QAE@XZ | ??1CVtable_012b3404@@UAE@XZ | ?Dtor_00c1eb10@T@@QAEXXZ
++FAIL	OTHER_SPELLING	00c20390	??0CNavigationLayer@@QAE@XZ | ??0COcclusionBase_00c20390@@QAE@XZ | ??0CPosition_00c2bb10@@QAE@XZ | ??0SEventRecord@@QAE@XZ
++FAIL	OTHER_SPELLING	00c25e20	?AddObserver@CObservable@@QAEXPAX@Z
++FAIL	OTHER_SPELLING	00c25e50	?AddObserver_00c25e50@CObservable@@QAEXPAX@Z
++FAIL	OTHER_SPELLING	00c26550	?CLandscapeBackgroundPatch_dtor_00c26550@@YIXPAVCLandscapeBackgroundPatch@@@Z
++FAIL	OTHER_SPELLING	00c271e0	_ForwardTarget_00c271e0
++FAIL	OTHER_SPELLING	00c2cbd0	??0CCombatActionBase@N_00c2cbd0@@QAE@ABU01@@Z
++FAIL	OTHER_SPELLING	00c2cd90	?CLandscapeBackgroundPatch_dtor_00c2cd90@@YIXPAVCLandscapeBackgroundPatch@@@Z
++FAIL	OTHER_SPELLING	00c2d9b0	?CLandscapeBackgroundPatch_dtor_00c2d9b0@@YIXPAVCLandscapeBackgroundPatch@@@Z
++FAIL	OTHER_SPELLING	00c31b30	?bil_helper@@YGXPAXH@Z
++FAIL	OTHER_SPELLING	00c31d80	??0PKCAutoFile@@QAE@PAX@Z
++FAIL	OTHER_SPELLING	00c3aa40	_ForwardTarget_00c3aa40
++FAIL	OTHER_SPELLING	00c3d470	?Invoke_00c3d470@AutoTinyThunkTarget@@QAEXXZ
++FAIL	OTHER_SPELLING	00c3f030	?Dtor_00c3f030@T@@QAEXXZ | _ForwardTarget_00c3f030
++FAIL	OTHER_SPELLING	00c41380	?SetB@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z
++FAIL	OTHER_SPELLING	00c413e0	?SetC@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z
++FAIL	OTHER_SPELLING	00c43000	?Helper_00c43000@C@@QAEXPAX@Z
++FAIL	OTHER_SPELLING	00c463a0	??1CVar_00c37050@@QAE@XZ | ?CLandscapeBackgroundPatch_dtor_00c463a0@@YIXPAVCLandscapeBackgroundPatch@@@Z
++FAIL	OTHER_SPELLING	00c463c0	?GetItem@CSequenceList@@QBEPAUCSequenceItem@@K@Z
++FAIL	OTHER_SPELLING	00c46dc0	_ForwardTarget_00c46dc0
++FAIL	OTHER_SPELLING	00c4aa30	_ForwardTarget_00c4aa30
++FAIL	OTHER_SPELLING	00c4cf40	??1CAIStateGroupBase_00c3cf40@@QAE@XZ | ??1CScriptDefinitionManagerBase@N_00c4cf40@@QAE@XZ
++FAIL	OTHER_SPELLING	00c55130	?CLandscapeBackgroundPatch_dtor_00c55130@@YIXPAVCLandscapeBackgroundPatch@@@Z
++FAIL	OTHER_SPELLING	00c5eca0	?Dtor_00c5eca0@T@@QAEXXZ
++FAIL	OTHER_SPELLING	00c61f60	?Receive_00c61f60@CTarget@@QAEXJ@Z
++FAIL	OTHER_SPELLING	00c621b0	?Receive_00c621b0@CTarget@@QAEXJ@Z
++FAIL	OTHER_SPELLING	00c624c0	?Receive_00c624c0@CTarget@@QAEXJ@Z
++FAIL	OTHER_SPELLING	00c62750	?CLandscapeBackgroundPatch_dtor_00c62750@@YIXPAVCLandscapeBackgroundPatch@@@Z
++FAIL	OTHER_SPELLING	00c698a0	?CLandscapeBackgroundPatch_dtor_00c698a0@@YIXPAVCLandscapeBackgroundPatch@@@Z
++FAIL	OTHER_SPELLING	00c6cac0	?CLandscapeBackgroundPatch_dtor_00c6cac0@@YIXPAVCLandscapeBackgroundPatch@@@Z | _ForwardTarget_00c6cac0
++FAIL	OTHER_SPELLING	00c6da30	?CLandscapeBackgroundPatch_dtor_00c6da30@@YIXPAVCLandscapeBackgroundPatch@@@Z | _ForwardTarget_00c6da30
++FAIL	OTHER_SPELLING	00c6e780	?CLandscapeBackgroundPatch_dtor_00c6e780@@YIXPAVCLandscapeBackgroundPatch@@@Z | _ForwardTarget_00c6e780
++FAIL	OTHER_SPELLING	01396314	?gDataBankReadPriority@@3JA
++FAIL	OTHER_SPELLING	01399d44	?ZBUFFER_PARTITION_MAIN_SCENE_START@@3MB
++FAIL	OTHER_SPELLING	013b86f4	?g_AutoTinyThunkObject_013b86f4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8720	?g_AutoTinyThunkObject_013b8720@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8724	?g_AutoTinyThunkObject_013b8724@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8728	?g_AutoTinyThunkObject_013b8728@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b872c	?g_AutoTinyThunkObject_013b872c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8730	?g_AutoTinyThunkObject_013b8730@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8734	?g_AutoTinyThunkObject_013b8734@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8738	?g_AutoTinyThunkObject_013b8738@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b873c	?g_AutoTinyThunkObject_013b873c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8740	?g_AutoTinyThunkObject_013b8740@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8744	?g_AutoTinyThunkObject_013b8744@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8748	?g_AutoTinyThunkObject_013b8748@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b874c	?g_AutoTinyThunkObject_013b874c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8750	?g_AutoTinyThunkObject_013b8750@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8754	?g_AutoTinyThunkObject_013b8754@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8758	?g_AutoTinyThunkObject_013b8758@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8778	?g_AutoTinyThunkObject_013b8778@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8798	?g_AutoTinyThunkObject_013b8798@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b89d4	?g_AutoTinyThunkObject_013b89d4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8a7c	?g_AutoTinyThunkObject_013b8a7c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8af8	?g_AutoTinyThunkObject_013b8af8@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8b50	?g_AutoTinyThunkObject_013b8b50@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8b54	?g_AutoTinyThunkObject_013b8b54@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8b58	?g_AutoTinyThunkObject_013b8b58@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8b84	?g_AutoTinyThunkObject_013b8b84@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8b88	?g_AutoTinyThunkObject_013b8b88@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8b8c	?g_AutoTinyThunkObject_013b8b8c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8b90	?g_AutoTinyThunkObject_013b8b90@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8b98	?g_AutoTinyThunkObject_013b8b98@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8b9c	?g_AutoTinyThunkObject_013b8b9c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8ba0	?g_AutoTinyThunkObject_013b8ba0@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8bb4	?g_AutoTinyThunkObject_013b8bb4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013b8bc4	?g_AutoTinyThunkObject_013b8bc4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013ba878	?g_AutoTinyThunkObject_013ba878@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013ba87c	?g_AutoTinyThunkObject_013ba87c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013ba880	?g_AutoTinyThunkObject_013ba880@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013ba884	?g_AutoTinyThunkObject_013ba884@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013ba894	?g_AutoTinyThunkObject_013ba894@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bab18	?g_AutoTinyThunkObject_013bab18@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bab1c	?g_AutoTinyThunkObject_013bab1c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bab28	?g_AutoTinyThunkObject_013bab28@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bab80	?g_AutoTinyThunkObject_013bab80@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bad2c	?g_AutoTinyThunkObject_013bad2c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bad5c	?g_AutoTinyThunkObject_013bad5c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bad60	?g_AutoTinyThunkObject_013bad60@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bad64	?g_AutoTinyThunkObject_013bad64@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bad68	?g_AutoTinyThunkObject_013bad68@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bad9c	?g_AutoTinyThunkObject_013bad9c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bada4	?g_AutoTinyThunkObject_013bada4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bada8	?g_AutoTinyThunkObject_013bada8@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013badac	?g_AutoTinyThunkObject_013badac@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013badd8	?g_AutoTinyThunkObject_013badd8@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013baddc	?g_AutoTinyThunkObject_013baddc@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bade4	?g_AutoTinyThunkObject_013bade4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013badf0	?g_AutoTinyThunkObject_013badf0@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013badf4	?g_AutoTinyThunkObject_013badf4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bae00	?g_AutoTinyThunkObject_013bae00@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bae08	?g_AutoTinyThunkObject_013bae08@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bae0c	?g_AutoTinyThunkObject_013bae0c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bae6c	?g_AutoTinyThunkObject_013bae6c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013baf0c	?g_AutoTinyThunkObject_013baf0c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013baf58	?g_AutoTinyThunkObject_013baf58@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bafa0	?g_AutoTinyThunkObject_013bafa0@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bafa4	?g_AutoTinyThunkObject_013bafa4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb668	?g_AutoTinyThunkObject_013bb668@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb694	?g_AutoTinyThunkObject_013bb694@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb6c0	?g_AutoTinyThunkObject_013bb6c0@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb6c4	?g_AutoTinyThunkObject_013bb6c4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb6c8	?g_AutoTinyThunkObject_013bb6c8@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb6cc	?g_AutoTinyThunkObject_013bb6cc@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb6d0	?g_AutoTinyThunkObject_013bb6d0@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb6d4	?g_AutoTinyThunkObject_013bb6d4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb6d8	?g_AutoTinyThunkObject_013bb6d8@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb6f0	?g_AutoTinyThunkObject_013bb6f0@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb71c	?g_AutoTinyThunkObject_013bb71c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb720	?g_AutoTinyThunkObject_013bb720@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb724	?g_AutoTinyThunkObject_013bb724@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb728	?g_AutoTinyThunkObject_013bb728@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb72c	?g_AutoTinyThunkObject_013bb72c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb734	?g_AutoTinyThunkObject_013bb734@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bb740	?g_AutoTinyThunkObject_013bb740@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bc3a0	?g_AutoTinyThunkObject_013bc3a0@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013bc3a8	?g_AutoTinyThunkObject_013bc3a8@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013c5a88	?g_AutoTinyOptionalObject_013c5a88@@3PAXA
++FAIL	OTHER_SPELLING	013ca618	?g_AutoTinyThunkObject_013ca618@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013ca7d4	?g_AutoTinyThunkObject_013ca7d4@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013caa4c	?g_AutoTinyThunkObject_013caa4c@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013caa50	?g_AutoTinyThunkObject_013caa50@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	013d2e0c	?g_value_013d2e0c@@3PAXA
++FAIL	OTHER_SPELLING	0143bafc	?g_AutoTinyThunkObject_0143bafc@@3UAutoTinyThunkTarget@@A
++FAIL	OTHER_SPELLING	0143e908	?g_AutoTinyThunkObject_0143e908@@3UAutoTinyThunkTarget@@A
++descriptive_check: 2580 lines, 648 FAIL
+-FAIL	OTHER_SPELLING	00405ba0	?Std_Move_Backward@@YIPAXPAX00@Z
+-FAIL	OTHER_SPELLING	004d545a	??0CEnginePrimitiveGroupManager@N_004d545a@@QAE@PAX@Z
+-FAIL	OTHER_SPELLING	004dca3a	??0CEnginePrimitiveGroupManager@N_004dca3a@@QAE@PAX@Z
+-FAIL	OTHER_SPELLING	00c1bb80	?SetC@CRecordBuilder_00c16310@@QAEXJ@Z | ?SetRangeMin@CChickenSign@@QAEXM@Z | ?TreeInsert_A@@YIXPAUSelf@@HPAX@Z
+-FAIL	OTHER_SPELLING	00c1bba0	?Set10@CRecordBuilder_00c16310@@QAEXJ@Z | ?SetRangeMax@CChickenSign@@QAEXM@Z | ?TreeInsert_B@Node@@QAEXPAX@Z
+-FAIL	OTHER_SPELLING	00c1e260	?PeekThingSearchTools@CAIStateGroupBase@@QAEPAVCThingSearchTools@@XZ
+-FAIL	OTHER_SPELLING	00c1eb10	??1CUIComponentBase_00c1e180@@QAE@XZ | ??1CVtable_012b3404@@UAE@XZ
+-FAIL	OTHER_SPELLING	00c20390	??0CNavigationLayer@@QAE@XZ | ??0COcclusionBase_00c20390@@QAE@XZ | ??0CPosition_00c2bb10@@QAE@XZ
+-FAIL	OTHER_SPELLING	00c3f030	?Dtor_00c3f030@T@@QAEXXZ
+-FAIL	OTHER_SPELLING	00c4cf40	??1CAIStateGroupBase_00c3cf40@@QAE@XZ
+-descriptive_check: 2580 lines, 499 FAIL
