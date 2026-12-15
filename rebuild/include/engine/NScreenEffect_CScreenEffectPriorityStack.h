@@ -57,6 +57,52 @@ public:
  CRGBFloatColour GetCurrentDisplacementParams() const {return CurrentDisplacementParam;}
  CEnvironmentSpellEffectInterface::CScreenFilterParams GetCurrentScreenFilterParam() const {return CurrentScreenFilterParam;}
 #endif
+#ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_PROCESS_TEMPLATE
+ // Retail opt-in (PLAN3 G08, row 0x00880E50 Process): the per-effect custom process interface, its three processes and the private
+ // Process<list> template (Ego_r / FableWin name sets). Virtual order from the retail vtables CRadialBlurProcess 0x0127803C /
+ // CDisplacementProcess 0x01278014 / CScreenFilterProcess 0x01278028: slot 0 scalar deleting destructor (0x008826F0 / 0x00882720 /
+ // 0x00882750), 1 ResetToDefault (0x00880EC0 / 0x008809F0 / 0x00880A10), 2 OnErase (0x008826E0 / 0x00882000 / 0x00880F50), 3 Process
+ // (0x00880AE0 / 0x00880D50 / 0x00880E00). Each process is {vptr, TheStack} (Ego_r.pdb struct_layouts), built inline by
+ // ??0..@QAE@PAV12@@Z; each inline destructor clears TheStack (retail's deleting destructors 0x008826F0 / 0x00882720 / 0x00882750
+ // store 0 to +4 before the base vptr, 38 bytes). The template instances are 0x00883530 / 0x00883640 / 0x00883750 (private: AAE).
+ class ICustomProcessInterface {
+ public:
+  virtual ~ICustomProcessInterface() {}
+  virtual void ResetToDefault() = 0;                                  // slot 1
+  virtual void OnErase(CStackEntry* entry) = 0;                       // slot 2
+  virtual void Process(float weight, const CStackEntry* entry) = 0;   // slot 3
+ };
+ class CRadialBlurProcess : public ICustomProcessInterface {
+ public:
+  CRadialBlurProcess(CScreenEffectPriorityStack* stack) : TheStack(stack) {}
+  virtual ~CRadialBlurProcess() { TheStack = 0; }
+  virtual void ResetToDefault();                                      // 0x00880EC0
+  virtual void OnErase(CStackEntry* entry);                           // 0x008826E0
+  virtual void Process(float weight, const CStackEntry* entry);       // 0x00880AE0
+  CScreenEffectPriorityStack* TheStack;
+ };
+ class CDisplacementProcess : public ICustomProcessInterface {
+ public:
+  CDisplacementProcess(CScreenEffectPriorityStack* stack) : TheStack(stack) {}
+  virtual ~CDisplacementProcess() { TheStack = 0; }
+  virtual void ResetToDefault();                                      // 0x008809F0
+  virtual void OnErase(CStackEntry* entry);                           // 0x00882000
+  virtual void Process(float weight, const CStackEntry* entry);       // 0x00880D50
+  CScreenEffectPriorityStack* TheStack;
+ };
+ class CScreenFilterProcess : public ICustomProcessInterface {
+ public:
+  CScreenFilterProcess(CScreenEffectPriorityStack* stack) : TheStack(stack) {}
+  virtual ~CScreenFilterProcess() { TheStack = 0; }
+  virtual void ResetToDefault();                                      // 0x00880A10
+  virtual void OnErase(CStackEntry* entry);                           // 0x00880F50
+  virtual void Process(float weight, const CStackEntry* entry);       // 0x00880E00
+  CScreenEffectPriorityStack* TheStack;
+ };
+private:
+ template <class T> void Process(T* stacks, ICustomProcessInterface* process);   // 0x00883530 / 0x00883640 / 0x00883750
+public:
+#endif
 #ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_INSERT_FILTER_PASS30
  void* InsertScreenFilterEntry(float, const CEnvironmentSpellEffectInterface::CScreenFilterParams&, const ThingGraphicArgPassers&, ScreenEffectPriority);
 #endif

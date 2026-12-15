@@ -1,0 +1,13 @@
+# leaf ??_GICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1ICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0ICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@QAE@PAV12@@Z
+EQ	EQ	008826f0	c	pickany	38	38	n	n	??_GCRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@QAE@PAV12@@Z
+EQ	EQ	00882720	c	pickany	38	38	n	n	??_GCDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@QAE@PAV12@@Z
+EQ	EQ	00882750	c	pickany	38	38	n	n	??_GCScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+EQ	EQ	00880e50	b,c	strong	98	98	n	n	?Process@CScreenEffectPriorityStack@NScreenEffect@@QAEXXZ

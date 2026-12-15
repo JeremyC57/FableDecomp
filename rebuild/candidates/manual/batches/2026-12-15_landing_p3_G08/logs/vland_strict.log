@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00880e50   RELOCATION_MATCH PASS   Process
+00881690   RELOCATION_MATCH PASS   InsertRadialBlurEntry
+00882c90   RELOCATION_MATCH PASS   CRadialBlurEntry
+00882d00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008808e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00880920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00883530   RELOCATION_MATCH PASS   CRadialBlurEntry>>>
+00883640   RELOCATION_MATCH PASS   CDisplacementMonochromeEffectColourEntry>>>
+00883750   RELOCATION_MATCH PASS   CScreenFilterEntry>>>
+
+WINS: 9
+  00880e50 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::?Process@CScreenEffectPriorityStack@NScreenEffect@@QAEXXZ
+  00881690 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::?InsertRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABUCRadialBlurParams@CEnvironmentSpellEffectInterface@@ABUCRadialBlurPositionParams@4@W4ScreenEffectPriority@2@@Z
+  00882c90 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry::??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z
+  00882d00 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry::??_GCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+  008808e0 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CStackEntry::??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+  00880920 RELOCATION_MATCH ICustomProcessInterface::??_GICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+  00883530 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::??$Process@V?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@@CScreenEffectPriorityStack@NScreenEffect@@AAEXPAV?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAVICustomProcessInterface@01@@Z
+  00883640 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::??$Process@V?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@@CScreenEffectPriorityStack@NScreenEffect@@AAEXPAV?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAVICustomProcessInterface@01@@Z
+  00883750 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::??$Process@V?$list@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@@CScreenEffectPriorityStack@NScreenEffect@@AAEXPAV?$list@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAVICustomProcessInterface@01@@Z
