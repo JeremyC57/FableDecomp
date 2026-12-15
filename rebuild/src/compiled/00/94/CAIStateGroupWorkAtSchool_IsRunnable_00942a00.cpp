@@ -227,11 +227,11 @@ struct CRefCounted {                            // reference count base at +4 of
 };
 class CSimBuildingDef { public:                        // the def the landed PeekPSimDefinition 0x0082D2D0 resolves
     virtual void v00();
-    virtual void Destroy();                     // slot 1 (+0x04)
-    CRefCounted Ref;                            // +0x04
+    virtual void Destroy() const;               // slot 1 (+0x04)
+    mutable CRefCounted Ref;                    // +0x04 (mutable: the PDB's CDefPointer<const CSimBuildingDef> releases a const def)
     unsigned char _pad08[0x3c - 0x08];
     unsigned long Property;                     // +0x3c (Ego_r.pdb CSimBuildingDef::Property +0x40; bit 2 tested here)
-    FABLE_FORCEINLINE void ReleaseTemporary() { Ref.DecRef(); if (Ref.GetRefCount() == 0) Destroy(); }
+    FABLE_FORCEINLINE void ReleaseTemporary() const { Ref.DecRef(); if (Ref.GetRefCount() == 0) Destroy(); }
 };
 template <class T>
 class CDefPointer { public:
@@ -240,7 +240,7 @@ class CDefPointer { public:
     T* operator->() const { return Object; }
 };
 class CThingBuilding : public CThing { public:
-    CDefPointer<CSimBuildingDef> PeekPSimDefinition() const;   // 0x0082D2D0
+    CDefPointer<const CSimBuildingDef> PeekPSimDefinition() const;   // 0x0082D2D0 (Ego_r / FableWin spell the const instance; advisor kit t10)
 };
 struct CThingPos : CThing {
 };
@@ -268,7 +268,7 @@ bool CAIStateGroup_WorkAtSchool::IsRunnable()
     if (school && GetCreature()->HasTC(0x23)) {
         CTCVillager* villager = (CTCVillager*)GetCreature()->FindEntryC(0x23)->second;
         if (((CTCVillageMember*)villager)->GetPVillage()) {
-            CDefPointer<CSimBuildingDef> simDef = school->PeekPSimDefinition();
+            CDefPointer<const CSimBuildingDef> simDef = school->PeekPSimDefinition();
             if (simDef.Object) {
                 if ((simDef->Property & 4) && school->HasTC(0x23)) {
                     CTCVillager* schoolVillager = (CTCVillager*)school->FindEntry(0x23)->second;

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00942a00   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00942a00   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00942a00   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00942a00   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00942a00   WARN SHARED_HEADER_AVAILABLE CSimBuildingDef (engine/CSimBuildingDef.h)
+00942a00   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00942a00   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+00942a00   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00942a00   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00942a00   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WorkAtSchool (engine/CAIStateGroup_WorkAtSchool.h)
+00942a00   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 1
+  00942a00 RELOCATION_MATCH CAIStateGroup_WorkAtSchool::?IsRunnable@CAIStateGroup_WorkAtSchool@@MAE_NXZ
