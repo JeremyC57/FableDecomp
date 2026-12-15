@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/76/CTCEnemy_OnInitialActivate_0076c830_test.cpp: gains SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+NOTE	rebuild/tests/00/76/CTCEnemy_OnInitialActivate_0076c830_test.cpp: 1 declarations added to the local model of CTCEnemy, which has a shared header

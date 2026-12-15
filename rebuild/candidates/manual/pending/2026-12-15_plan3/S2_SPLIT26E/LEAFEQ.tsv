@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+0076c830	?CTCEnemy_OnInitialActivate@@YIXPAVCTCEnemy@@@Z	?OnInitialActivate@CTCEnemy@@UAEXXZ	?CTCEnemy_OnInitialActivate@@YIXPAVCTCEnemy@@@Z	?OnInitialActivate@CTCEnemy@@UAEXXZ
+0076c830	?CTCEnemy_OnInitialActivate@@YIXPAVCTCEnemy@@@Z	?OnInitialActivate@CTCEnemy@@UAEXXZ	?CTCEnemy_base_OnInitialActivate@@YIXPAVCTCEnemy@@@Z	?OnInitialActivate@CTCBase@@UAEXXZ

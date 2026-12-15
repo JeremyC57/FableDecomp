@@ -1,0 +1,2 @@
+id	address	finding	evidence	next
+S2_SPLIT26E-1	0076c830 00686870	The last stand-in binder of CTCBase::OnInitialActivate goes, with its own free-function self; 0x00686870 moves only once S2_SPLIT26S has landed too	gate at e95e63482d (before S2_SPLIT26S): moves 1; at cae3eac7ce: moves 2 == EXPECTED_MOVES	land after S2_SPLIT26S
