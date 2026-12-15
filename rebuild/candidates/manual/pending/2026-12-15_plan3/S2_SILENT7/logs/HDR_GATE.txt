@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbOutOf_PerformAction_008cb250.cpp: 1 declarations added to the local model of CDefinitionManager, which has a shared header

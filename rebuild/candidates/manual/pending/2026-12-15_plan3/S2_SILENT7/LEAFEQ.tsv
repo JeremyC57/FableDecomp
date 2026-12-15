@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+008c12d0	?Initialise@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEXXZ	?Initialise@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEXXZ
+008c1600	?GetValidRushPosition@CCombatAction_StrikeResponseJackOfBladesIntoRush@@IAE_NAAVC3DVector@@@Z	?GetValidRushPosition@CCombatAction_StrikeResponseJackOfBladesIntoRush@@IAE_NAAVC3DVector@@@Z
+008c2550	?FinishAction@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEXXZ	?FinishAction@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEXXZ
+00973dc0	?SummonPillars@CAIStateGroup_JackOfBladesBase@@IAEXXZ	?SummonPillars@CAIStateGroup_JackOfBladesBase@@IAEXXZ
+008dd7e0	?UpdateDamage@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	?UpdateDamage@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+00909070	?OnCreate@CCombatSequence_BattleCharge@@UAEXXZ	?OnCreate@CCombatSequence_BattleCharge@@UAEXXZ
+008cb250	?PerformAction@CCreatureAction_SummonerLightningOrbOutOf@@UAEXXZ	?PerformAction@CCreatureAction_SummonerLightningOrbOutOf@@UAEXXZ
