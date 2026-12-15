@@ -152,6 +152,18 @@ else:
         for l in open(p, encoding='utf-8', errors='replace').read().splitlines():   # no header line (a kit's SELF_SYMBOLS.tsv)
             q = l.split('\t')
             if len(q) > 1 and q[1] and q[0].lower() in rows and (q[0].lower(), q[1]) not in hs: newself.append((q[0].lower(), q[1]))
+# (tools02g, S2_SELFIX) a selection change: a symbol an owner's HEAD object defined NODUPLICATES (selection 1, or a plain section) that its
+# new object defines pick-any. The landed pick-any copies that used to be a loud LNK2005 against it would now be folded silently, so each
+# one is compared as for a new self: comdat_cmp IDENTICAL passes, DIFFERENT stops unless it is unreferenced, booked as T3 pick-any debt and
+# linked after the home (the caller-copy rule). S2_SELFIX passed `6b 0 clashes` with 10 DIFFERENT copies of its homes' instances.
+selchg = set()
+if not selves_file:
+    for a in rows:
+        h_ = os.path.join(out, 'own_head', a + '.obj'); o_ = os.path.join(out, 'lv', a[:2], a[2:4], a, a + '.obj')
+        if not (os.path.exists(h_) and os.path.exists(o_)): continue
+        hd0, nd0 = defs(h_), defs(o_)
+        for s_, k_ in sorted(nd0.items()):
+            if k_ == 'pickany' and hd0.get(s_) == 'strong' and (a, s_) not in newself: newself.append((a, s_)); selchg.add((a, s_))
 def tokens(sym):
     """the identifiers a translation unit must name to define sym: the class for ??0 / ??1 / ??4 / ??_G / ??_E / ??_7, else the function's
     own name and its innermost class (a template class by its template name); [] when the spelling is not read (no filter)"""
@@ -246,8 +258,8 @@ for a, sym in newself:
             o = os.path.join(out, 'sd', x + '.obj')
         nchk += 1; k2 = od.get(sym)
         if not k2: continue
-        line = '0x%s new self (%s) v 0x%s (%s): %s' % (a.upper(), hk, x.upper(), k2, sym[:110])
-        if hk == 'strong' or k2 == 'strong': stops.append(line + ' [S2_CST-2: a landed object defines the new self]'); continue
+        line = '0x%s %s (%s) v 0x%s (%s): %s' % (a.upper(), 'selection 1 -> 2' if (a, sym) in selchg else 'new self', hk, x.upper(), k2, sym[:110])
+        if hk == 'strong' or k2 == 'strong': stops.append(line + (' [tools02g: a landed object defines the symbol strongly]' if (a, sym) in selchg else ' [S2_CST-2: a landed object defines the new self]')); continue
         r = subprocess.run(['python3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'comdat_cmp.py'), sym, ho, o], capture_output=True, text=True)
         open(os.path.join(out, 'COMDAT_CMP_self_%s_%s.txt' % (a, x)), 'w').write(r.stdout + r.stderr)
         if r.returncode == 0: same.append(line + ' [comdat_cmp IDENTICAL]'); continue
@@ -270,5 +282,6 @@ with open(os.path.join(out, 'STRONGDEF.txt'), 'w') as f:
     for s in nextfix: f.write('NEXTFIX\t' + s + '\n')
 open(os.path.join(out, 'NEXTFIX_SYMBOLS.txt'), 'w').write(''.join(s + '\n' for s in sorted(nextsyms)))
 print('strong-definition pre-check: %d row objects, %d self hits compiled, %d clashes, %d HEAD debt, %d with a declared definer (judged by the link), %d identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)' % (len(rows), checked, len(stops), len(debt), len(inlink), len(nextfix)))
+print('selection-change check (tools02g): %d symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves' % len(selchg))
 print('new-self check (S2_CST-2): %d new selves (%d homes define no copy, %d anonymous-namespace), %d candidate objects read (%d landed compiled, %d not compilable), %d define the self: %d identical pick-any copies, %d T3 pick-any debt' % (len(newself), len(noself), len(anon), nchk, ncomp, len(set(nocomp)), len(same) + len(sdebt) + sum(' new self ' in s for s in stops), len(same), len(sdebt)))
 if stops: print(*stops[:20], sep='\n'); sys.exit(1)
