@@ -1,5 +1,5 @@
-// NCameraModes::CScriptModuleTransitionBetweenPoints::CScriptModuleTransitionBetweenPoints(const CThing* thing, const C3DVector& startLookAt, const C3DVector& endLookAt, long frames, float fov) -- constructor: track the thing and set up a transition that stays at the thing's camera focal point
-// Leaf: ??0CScriptModuleTransitionBetweenPoints
+// NCameraModes::CScriptModuleTransitionBetweenPoints::CScriptModuleTransitionBetweenPoints(const CThing& thing, const C3DVector& startLookAt, const C3DVector& endLookAt, long frames, float fov) -- constructor: track the thing and set up a transition that stays at the thing's camera focal point
+// Leaf: ??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z
 // Naming (NF450 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x005ED070 ??0CScriptModuleBase@NCameraModes@@QAE@XZ (was ??0CScriptModuleBase@@QAE@XZ); the model class is wrapped in namespace NCameraModes (PDB scope) with a using-declaration; the ctor is reached by implicit base initialisation (no call-site edit); r449a
@@ -58,13 +58,13 @@ struct CScriptModuleTransitionBetweenPoints : CScriptModuleBase {   // vtable 0x
     virtual void v00();
     void SetUpTransitionCamera(const C3DVector& startPos, const C3DVector& endPos, const C3DVector& startLookAt,
                                const C3DVector& endLookAt, long frames, float fov);   // 0x00851ED0
-    CScriptModuleTransitionBetweenPoints(const CThing* thing, const C3DVector& startLookAt,
+    CScriptModuleTransitionBetweenPoints(const CThing& thing, const C3DVector& startLookAt,
                                          const C3DVector& endLookAt, long frames, float fov);
 };
 
-CScriptModuleTransitionBetweenPoints::CScriptModuleTransitionBetweenPoints(const CThing* thing, const C3DVector& startLookAt,
+CScriptModuleTransitionBetweenPoints::CScriptModuleTransitionBetweenPoints(const CThing& thing, const C3DVector& startLookAt,
                                                                            const C3DVector& endLookAt, long frames, float fov)
-    : PThing(thing)
+    : PThing(&thing)
 {
     const CThing* target = PThing.operator->();
     C3DVector focal = target->GetTCGraphicAppearance()->GetCameraFocalPos(1.0f);

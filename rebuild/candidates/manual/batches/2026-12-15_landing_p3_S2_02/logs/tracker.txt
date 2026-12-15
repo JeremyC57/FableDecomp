@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00851700	split_fixable	->	agree_pdb	1	??0CVirtualKeyboard@@QAE@PAVCComponent@NUISystem@@@Z
+MOVE	00852d10	split_fixable	->	agree_pdb	1	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z
+MOVE	00852d90	split_fixable	->	agree_pdb	1	??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z
+MOVE	00854610	split_fixable	->	agree_pdb	1	??0CCreatureAction_SpiritHitResponse@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z
+MOVE	00855b50	split_fixable	->	agree_pdb	1	??0CCreatureAction_BlockRespond@@QAE@AAVCThingCreatureBase@@0J@Z
+MOVE	00855be0	split_fixable	->	agree_pdb	1	??0CCreatureAction_StartBlocking@@QAE@AAVCThingCreatureBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,5 +1,5 @@
-// NCameraModes::CScriptModuleGoToLookAt::CScriptModuleGoToLookAt(const C3DVector& goTo, const CThing* thing) -- constructor: track the thing, go to goTo and look at the thing's camera focal point
-// Leaf: ??0CScriptModuleGoToLookAt
+// NCameraModes::CScriptModuleGoToLookAt::CScriptModuleGoToLookAt(const C3DVector& goTo, const CThing& thing) -- constructor: track the thing, go to goTo and look at the thing's camera focal point
+// Leaf: ??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z
 // Naming (NF450 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x005ED070 ??0CScriptModuleBase@NCameraModes@@QAE@XZ (was ??0CScriptModuleBase@@QAE@XZ); the model class is wrapped in namespace NCameraModes (PDB scope) with a using-declaration; the ctor is reached by implicit base initialisation (no call-site edit); r449a
@@ -53,11 +53,11 @@ struct CScriptModuleGoToLookAt : CScriptModuleBase {     // vtable 0x012657D8
     C3DVector                       GoTo;            // +0x54
     C3DVector                       LookAt;          // +0x60
     virtual void v00();
-    CScriptModuleGoToLookAt(const C3DVector& goTo, const CThing* thing);
+    CScriptModuleGoToLookAt(const C3DVector& goTo, const CThing& thing);
 };
 
-CScriptModuleGoToLookAt::CScriptModuleGoToLookAt(const C3DVector& goTo, const CThing* thing)
-    : PThing(thing), GoTo(goTo)
+CScriptModuleGoToLookAt::CScriptModuleGoToLookAt(const C3DVector& goTo, const CThing& thing)
+    : PThing(&thing), GoTo(goTo)
 {
     const CThing* target = PThing.operator->();
     C3DVector focal = target->GetTCGraphicAppearance()->GetCameraFocalPos(1.0f);

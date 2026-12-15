@@ -12398,7 +12398,7 @@ address	symbol	status	leaf_given
 00850800	?GetItemAt_00850800@CClass_00850800@@QAEPAXJ@Z	MATCH	GetItemAt_00850800
 008508b0	?TargetCreatureLikelyToReactToDeed@CContextSensitiveItemDef@@ABE_NPBVCThingPlayerCreature@@PBVCThingAICreature@@W4EOpinionDeedType@@@Z	RELOCATION_MATCH	TargetCreatureLikelyToReactToDeed
 00850a80	?IsValidOverride@CContextSensitiveItemDef@@QBE_NABVCThing@@JPBVCTCInventory@@@Z	RELOCATION_MATCH	?IsValidOverride@CContextSensitiveItemDef@@QBE_NABVCThing@@JPBVCTCInventory@@@Z
-00851700	??0CVirtualKeyboard@@QAE@PAUCComponent@@@Z	RELOCATION_MATCH	??0CVirtualKeyboard
+00851700	??0CVirtualKeyboard@@QAE@PAVCComponent@NUISystem@@@Z	RELOCATION_MATCH	??0CVirtualKeyboard@@QAE@PAVCComponent@NUISystem@@@Z
 00851770	?Initialize@CVirtualKeyboard@@QAEJXZ	RELOCATION_MATCH	Initialize
 00851860	?Cancel@CVirtualKeyboard@@QAEXXZ	RELOCATION_MATCH	?Cancel@CVirtualKeyboard@@QAEXXZ
 00851d30	?SetCoordAxis@CScriptModuleBase@NCameraModes@@QAEXABVCRightHandedSet@@@Z	MATCH	SetCoordAxis
@@ -12424,8 +12424,8 @@ address	symbol	status	leaf_given
 008529d0	?Update@CScriptModuleConversationOverShoulderOfSpokenTo@NCameraModes@@QAEXXZ	RELOCATION_MATCH	?Update@CScriptModuleConversationOverShoulderOfSpokenTo
 00852b70	?Update@CScriptModuleThingLookAtFace@NCameraModes@@QAEXXZ	RELOCATION_MATCH	?Update@CScriptModuleThingLookAtFace
 00852c40	?Update@CScriptModuleThingLookAtUpperBody@NCameraModes@@QAEXXZ	RELOCATION_MATCH	?Update@CScriptModuleThingLookAtUpperBody
-00852d10	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@PBVCThing@@@Z	RELOCATION_MATCH	??0CScriptModuleGoToLookAt
-00852d90	??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@PBVCThing@@ABVC3DVector@@1JM@Z	RELOCATION_MATCH	??0CScriptModuleTransitionBetweenPoints
+00852d10	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z	RELOCATION_MATCH	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z
+00852d90	??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z	RELOCATION_MATCH	??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z
 00852fd0	?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ
 008530b0	??0CScriptModuleOpenChest@NCameraModes@@QAE@PBVCThing@@0J@Z	RELOCATION_MATCH	??0CScriptModuleOpenChest
 00853190	??0CScriptModuleOpenGate@NCameraModes@@QAE@PBVCThing@@J@Z	RELOCATION_MATCH	??0CScriptModuleOpenGate
@@ -12442,7 +12442,7 @@ address	symbol	status	leaf_given
 008545b0	?CScriptModuleFullTransition_scalar_deleting_destructor@@YIPAXPAUCScriptModuleFullTransition@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008545d0	?CScriptModuleSpline_scalar_deleting_destructor@@YIPAXPAUCScriptModuleSpline@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008545f0	?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ
-00854610	??0CCreatureAction_SpiritHitResponse@@QAE@PAVCThingCreatureBase@@PBVC3DVector@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritHitResponse@
+00854610	??0CCreatureAction_SpiritHitResponse@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritHitResponse@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z
 00854660	??0CCreatureAction_SpiritReturnToHero@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritReturnToHero@
 008546c0	??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z
 008548b0	?CreateAttackEffect@CCreatureAction_SpiritAttack@@AAEXXZ	RELOCATION_MATCH	?CreateAttackEffect@CCreatureAction_SpiritAttack@@AAEXXZ
@@ -12459,8 +12459,8 @@ address	symbol	status	leaf_given
 00855430	?Initialise@CCreatureAction_BlockBase@@UAEXXZ	RELOCATION_MATCH	Initialise
 00855920	?Initialise@CCreatureAction_BlockCounter@@UAEXXZ	RELOCATION_MATCH	Initialise
 00855af0	??0CCreatureAction_BlockBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JJ@Z	RELOCATION_MATCH	??0CCreatureAction_BlockBase@
-00855b50	??0CCreatureAction_BlockRespond@@QAE@PAVCThingCreatureBase@@0J@Z	RELOCATION_MATCH	??0CCreatureAction_BlockRespond
-00855be0	??0CCreatureAction_StartBlocking@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_StartBlocking@
+00855b50	??0CCreatureAction_BlockRespond@@QAE@AAVCThingCreatureBase@@0J@Z	RELOCATION_MATCH	??0CCreatureAction_BlockRespond@@QAE@AAVCThingCreatureBase@@0J@Z
+00855be0	??0CCreatureAction_StartBlocking@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_StartBlocking@@QAE@AAVCThingCreatureBase@@@Z
 00855cf0	?IsOverrideableByActionOfSamePriority@CCreatureAction_BlockBase@@UBE_NXZ	MATCH	?IsOverrideableByActionOfSamePriority@CCreatureAction_BlockBase@@UBE_NXZ
 00855d00	?IsToFaceTarget@CCreatureAction_BlockBase@@UBE_NXZ	MATCH	?IsToFaceTarget@CCreatureAction_BlockBase@@UBE_NXZ
 00855d10	?GetAnimationTransitionInTime@CCreatureAction_BlockBase@@UBEJXZ	MATCH	?GetAnimationTransitionInTime@CCreatureAction_BlockBase@@UBEJXZ

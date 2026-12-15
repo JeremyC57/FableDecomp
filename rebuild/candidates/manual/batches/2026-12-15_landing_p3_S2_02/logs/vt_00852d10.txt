@@ -1,0 +1,6 @@
+??_7CIntelligentPointer_CThingConst@@6B@ retail vftable not found
+00852d10.obj ??_7CScriptModuleGoToLookAt@NCameraModes@@6B@ retail 012657d8 slots 1 BAD notes 0
+  0 BAD 00718810 ?v00@CScriptModuleGoToLookAt@NCameraModes@@UAEXXZ want ?CScriptModuleGoToLookAt_CompositeScalarDeletingDestructor@@;?CScriptModuleGoToLookAt_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 008534f0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+GATE2 BAD

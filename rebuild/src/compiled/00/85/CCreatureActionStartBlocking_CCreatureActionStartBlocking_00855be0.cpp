@@ -1,4 +1,5 @@
-// CCreatureAction_StartBlocking::CCreatureAction_StartBlocking(CThingCreatureBase*) -- base CCombatActionBase(owner, 100, zeroed CSoundPair), own vtable (0x012761CC, rtti-vtables.tsv), then the animation name "BLOCK_START"
+// CCreatureAction_StartBlocking::CCreatureAction_StartBlocking(CThingCreatureBase&) -- base CCombatActionBase(owner, 100, zeroed CSoundPair), own vtable (0x012761CC, rtti-vtables.tsv), then the animation name "BLOCK_START"
+// Leaf: ??0CCreatureAction_StartBlocking@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00855BE0, length 96 bytes.
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030,
 // CCharString::CCharString(const char*, long) @ 0x0099EBF0 (literal "BLOCK_START"), CCombatActionBase::SetCombatAnimation
@@ -33,11 +34,11 @@ public:
 
 class CCreatureAction_StartBlocking : public CCombatActionBase { public:             // vtable 0x012761CC; adds no data
     virtual void v00();
-    CCreatureAction_StartBlocking(CThingCreatureBase* owner);
+    CCreatureAction_StartBlocking(CThingCreatureBase& owner);
 };
 
-CCreatureAction_StartBlocking::CCreatureAction_StartBlocking(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 100, CSoundPair())
+CCreatureAction_StartBlocking::CCreatureAction_StartBlocking(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 100, CSoundPair())
 {
     {
         CCharString name("BLOCK_START");         // conversion-constructor length default (-1), re-addressed with lea

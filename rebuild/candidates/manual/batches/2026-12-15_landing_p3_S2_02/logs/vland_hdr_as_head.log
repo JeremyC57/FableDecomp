@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00854610   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00854610   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00854610   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SpiritHitResponse (engine/CCreatureAction_SpiritHitResponse.h)
+00854610   RELOCATION_MATCH PASS   CCreatureAction_SpiritHitResponse
+00855b50   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BlockBase (engine/CCreatureAction_BlockBase.h)
+00855b50   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BlockRespond (engine/CCreatureAction_BlockRespond.h)
+00855b50   RELOCATION_MATCH PASS   CCreatureAction_BlockRespond
+00855be0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00855be0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00855be0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StartBlocking (engine/CCreatureAction_StartBlocking.h)
+00855be0   RELOCATION_MATCH PASS   CCreatureAction_StartBlocking
+00852d10   RELOCATION_MATCH PASS   CScriptModuleGoToLookAt
+00852d90   RELOCATION_MATCH PASS   CScriptModuleTransitionBetweenPoints
+00851700   WARN SHARED_HEADER_AVAILABLE CVirtualKeyboard (engine/CVirtualKeyboard.h)
+00851700   RELOCATION_MATCH PASS   CVirtualKeyboard
+
+WINS: 6
+  00854610 RELOCATION_MATCH CCreatureAction_SpiritHitResponse::??0CCreatureAction_SpiritHitResponse@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z
+  00855b50 RELOCATION_MATCH CCreatureAction_BlockRespond::??0CCreatureAction_BlockRespond@@QAE@AAVCThingCreatureBase@@0J@Z
+  00855be0 RELOCATION_MATCH CCreatureAction_StartBlocking::??0CCreatureAction_StartBlocking@@QAE@AAVCThingCreatureBase@@@Z
+  00852d10 RELOCATION_MATCH NCameraModes::CScriptModuleGoToLookAt::??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z
+  00852d90 RELOCATION_MATCH NCameraModes::CScriptModuleTransitionBetweenPoints::??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z
+  00851700 RELOCATION_MATCH CVirtualKeyboard::??0CVirtualKeyboard@@QAE@PAVCComponent@NUISystem@@@Z

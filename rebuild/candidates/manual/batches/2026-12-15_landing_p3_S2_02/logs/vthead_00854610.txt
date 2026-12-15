@@ -1,0 +1,5 @@
+00854610.obj ??_7CCreatureAction_SpiritHitResponse@@6B@ retail 01275b34 slots 1 BAD notes 0
+  0 BAD 008550c0 ?v00@CCreatureAction_SpiritHitResponse@@UAEXXZ want ?CCreatureAction_SpiritHitResponse_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SpiritHitResponse@@HI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 1 emitted (our table is short)
+GATE2 BAD
