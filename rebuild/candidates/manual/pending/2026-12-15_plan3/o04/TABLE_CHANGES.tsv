@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?LowerBound@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@@ABK@Z	009b2230	009ad580	plan 3 kit o04: a global-pair stand-in for the STLport spelling ?LowerBound@...@std@@ABK@Z the table already binds at 0x009B2230; its only binder 009ad580 is respelt in this kit

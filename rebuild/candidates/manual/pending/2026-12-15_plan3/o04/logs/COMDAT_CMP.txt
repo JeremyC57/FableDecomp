@@ -1,0 +1,2 @@
+009afb90 (new) v 009ad350 (new): IDENTICAL ?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z
+009ad580 (new) v 009ad350 (new): IDENTICAL ?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z

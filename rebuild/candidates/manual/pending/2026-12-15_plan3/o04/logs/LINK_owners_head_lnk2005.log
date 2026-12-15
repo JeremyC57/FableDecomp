@@ -1,0 +1,2 @@
+009afb90.obj : error LNK2005: "protected: class CDefinitionManager::CDefClassInfo * __thiscall CDefinitionManager::GetPDefClassInfo(unsigned long)" (?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z) already defined in 009ad350.obj
+009ad580.obj : error LNK2005: "protected: class CDefinitionManager::CDefClassInfo * __thiscall CDefinitionManager::GetPDefClassInfo(unsigned long)" (?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z) already defined in 009ad350.obj

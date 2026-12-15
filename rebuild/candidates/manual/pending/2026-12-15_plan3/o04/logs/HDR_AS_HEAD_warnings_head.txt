@@ -1,0 +1,4 @@
+009ad580   HEADER_POLICY    -      GetPDefClassInfo
+009ad580   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+009ad580   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009ad580   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)

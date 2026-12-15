@@ -1,0 +1,4 @@
+address	leaf
+009ad350	?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z
+009afb90	?LoadBinaryDefinitions@CDefinitionManager@@QAE_NAAVCDataInputStream@@@Z
+009ad580	?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@ABVCCharString@@@Z

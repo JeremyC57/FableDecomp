@@ -1,0 +1,3 @@
+id	address	finding	evidence	next
+o04-1	009ad350	the pick-any helper for a protected member needs a derived struct (new scaffolding form); alternative: Option S thin row of 0x009AFB90 with a rebuilt test	README	coordinator ruling
+o04-2	009ad580	the bare `// Leaf: ?GetPDefClassInfo@CDefinitionManager@@` prefix matched the K overload once the symbol order changed (LEAF_MISMATCH); full leaf lines avoid it	first o04 run	none (fixed here)
