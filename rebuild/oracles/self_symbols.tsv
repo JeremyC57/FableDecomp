@@ -12651,7 +12651,7 @@ address	symbol	status	leaf_given
 00865ac0	?IsKnockdownToStun@?A0x443220db@@YI_NABVCThingCreatureBase@@@Z	RELOCATION_MATCH	?IsKnockdownToStun@?A0x
 00865b10	?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdown@@UBE_NXZ	MATCH	?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdown@@UBE_NXZ
 00865b20	?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdown@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
-00865b30	?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ	RELOCATION_MATCH	?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ
+00865b30	?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ	MATCH	?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ
 00865cf0	?IsActionReadyForInterruption@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ	RELOCATION_MATCH	?IsActionReadyForInterruption@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ
 00865dd0	?IsActionReadyForInterruption@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ	RELOCATION_MATCH	?IsActionReadyForInterruption@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ
 00865e00	?IsToCauseRecoil@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ	RELOCATION_MATCH	?IsToCauseRecoil@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ
@@ -19375,7 +19375,7 @@ address	symbol	status	leaf_given
 00a762f0	?SetUpMapStructure@CNavQuadTree@@QAEXABVC2DVector@@MMJ@Z	MATCH	?SetUpMapStructure@CNavQuadTree@@QAEXABVC2DVector@@MMJ@Z
 00a76370	??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z	RELOCATION_MATCH	??0CANavQuadTreeNode@
 00a763f0	??8CANavQuadTreeNode@@QBEHABV0@@Z	RELOCATION_MATCH	??8CANavQuadTreeNode
-00a76490	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	RELOCATION_MATCH	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+00a76490	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	MATCH	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
 00a76500	?GetMemoryUsage@CNavNavigableLeafNode@@MBEKAAK000@Z	MATCH	?GetMemoryUsage@CNavNavigableLeafNode@@MBEKAAK000@Z
 00a76530	?CNavSwitchableLeafNode_HasNeighbours@@YI_NPAVCNavSwitchableLeafNode@@@Z	MATCH	HasNeighbours
 00a76550	?GetMemoryUsage@CNavSwitchableLeafNode@@QBEKAAJ000@Z	MATCH	GetMemoryUsage

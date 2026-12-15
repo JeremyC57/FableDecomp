@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008a8570   RELOCATION_MATCH PASS   GetAllThingsWithScriptName
+
+WINS: 1
+  008a8570 RELOCATION_MATCH CGameScriptInterface::?GetAllThingsWithScriptName@CGameScriptInterface@@UBEJABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z

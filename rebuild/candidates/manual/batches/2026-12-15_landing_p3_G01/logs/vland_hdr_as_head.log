@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00865b30   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseKnockdownRecoverBase (engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h)
+00865b30   MATCH            PASS   IsToEvadeAllHits
+00a76490   MATCH            PASS   AddNavigableNodeNeighbouringSwitchableNodeToRegion
+
+WINS: 2
+  00865b30 MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverBase::?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ
+  00a76490 MATCH CNavNavigableLeafNode::?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
