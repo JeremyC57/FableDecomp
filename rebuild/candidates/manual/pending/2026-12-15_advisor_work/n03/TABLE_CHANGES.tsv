@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_0069f4f0	0069f4f0	0069f740	naming kit n03: the stand-in forwarder name of ?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ (landed self of 0x0069F4F0, table witness 0x0069EF80); its three binders 0x0069F740 / 0x0069F7F0 / 0x0069F8A0 are respelt in this kit

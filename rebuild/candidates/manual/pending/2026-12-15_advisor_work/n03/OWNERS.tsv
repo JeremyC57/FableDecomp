@@ -1,0 +1,7 @@
+address	leaf
+006a0c90	?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@EBEPAVCCreatureActionBase@@XZ
+006a0cc0	?Clone@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@EBEPAVCCreatureActionBase@@XZ
+006a0cf0	?Clone@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@EBEPAVCCreatureActionBase@@XZ
+0069f740	?PerformAction@CCreatureAction_SheatheItemToInventory_ForEnflame@@UAEXXZ
+0069f7f0	?PerformAction@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@UAEXXZ
+0069f8a0	?PerformAction@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEXXZ

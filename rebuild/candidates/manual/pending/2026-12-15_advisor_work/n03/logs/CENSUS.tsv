@@ -1,0 +1,9 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+_ForwardTarget_0069f4f0	0069f4f0	0	-	ok
+?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@QAEPAVCScriptGameResourceObjectScriptedThingBase@@XZ	006a0c90	0	-	ok
+?Clone@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@QAEPAVCScriptGameResourceObjectScriptedThingBase@@XZ	006a0cc0	0	-	ok
+?Clone@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@QAEPAVCScriptGameResourceObjectScriptedThingBase@@XZ	006a0cf0	0	-	ok
+_CCreatureAction_SheatheItemToInventory_ForEnflame_PerformAction	0069f740	0	-	ok
+_CCreatureAction_SheatheItemToInventory_ForDivineWrath_PerformAction	0069f7f0	0	-	ok
+_CCreatureAction_SheatheItemToInventory_ForUnholyPower_PerformAction	0069f8a0	0	-	ok
+# residual binders: 0

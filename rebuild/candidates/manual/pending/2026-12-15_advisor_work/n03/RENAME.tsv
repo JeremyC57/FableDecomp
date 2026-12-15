@@ -1,0 +1,7 @@
+old	new	address	note
+_CCreatureAction_SheatheItemToInventory_ForEnflame_PerformAction	?PerformAction@CCreatureAction_SheatheItemToInventory_ForEnflame@@UAEXXZ	0069f740	the self
+_ForwardTarget_0069f4f0	?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ	0069f740	the base call (tail jmp)
+_CCreatureAction_SheatheItemToInventory_ForDivineWrath_PerformAction	?PerformAction@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@UAEXXZ	0069f7f0	the self
+_ForwardTarget_0069f4f0	?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ	0069f7f0	the base call (tail jmp)
+_CCreatureAction_SheatheItemToInventory_ForUnholyPower_PerformAction	?PerformAction@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEXXZ	0069f8a0	the self
+_ForwardTarget_0069f4f0	?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ	0069f8a0	the base call (tail jmp)

@@ -1,0 +1,48 @@
+# Naming kit n02: six generated Clone rows call their real base copy constructors and define their PDB selves (Sheathe x3, PickUpThingAtTable x3)
+
+Staged and gated; nothing landed. In-place port of six landed rows (`OWNERS.tsv`): no new row, no table change. Audit lines:
+`../t03/CALLEE_IDENTITY_AUDIT.tsv` (`??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z` at 0x006A0C50, WITNESS_WRONG_SELF) and
+`../t03/TWO_NAMES_ONE_ADDRESS.tsv` (`??0CCreatureAction_PickUpJug@@QAE@ABV0@@Z` at 0x0084C9A0, WITNESS_WRONG; "the Clone family of 196").
+
+## Screen of the whole Clone family (census cache at this HEAD, 427 rows whose self is a `?Clone@`)
+Each Clone row's copy-constructor relocation was compared with the landed self at its target, and each self-less target's first vftable
+store was read from the exe and looked up in retail RTTI. Only **six rows on two targets** bind a wrong name; the other 421 agree (the 17
+targets without a landed row all store the vftable of the class the row names; the four vftable "mismatches" are anonymous-namespace
+hashes only). So the 196-body family needs this one kit, not a family series.
+
+| target | retail first vftable store (RTTI) | landed self at the target | wrong binders (this kit) |
+|---|---|---|---|
+| 0x006A0C50 | 0x0125C83C CCreatureAction_SheatheItemToInventory | `??0CCreatureAction_SheatheItemToInventory@@QAE@ABV0@@Z` | 0x006A0C90, 0x006A0CC0, 0x006A0CF0 (stand-in `CScriptGameResourceObjectScriptedThingBase`, which retail binds at 0x00905330) |
+| 0x0084C9A0 | 0x012753E4 CCreatureAction_PickUpThingAtTable (PickUpJug is 0x012963A4) | `??0CCreatureAction_PickUpThingAtTable@@QAE@ABV0@@Z` (FableWin) | 0x00923BB0, 0x0094B6A0, 0x0096D4D0 (`CCreatureAction_PickUpJug`) |
+
+Two sources per target: the vftable the constructor stores (exe bytes + `rtti-vtables.tsv`) and the landed self (the table's witnesses
+0x006A0C20 / 0x009680D0 / 0x0084C970 bind the same names).
+
+## Change: each row moves onto the real classes, so its self is the PDB name too
+The six rows were generated stand-ins (a local base with one fake `v00` slot, a non-virtual `Clone` returning the stand-in base).
+- **Sheathe x3:** the shared class headers. 0x006A0CC0 / 0x006A0CF0 use the existing `_VIRTUAL_MODEL` opt-ins of
+  `engine/CCreatureAction_SheatheItemToInventory_ForDivineWrath.h` / `_ForUnholyPower.h` (which already declare Clone at slot 11 in the PDB
+  spelling), plus `engine/CCreatureAction_SheatheItemToInventory.h`'s `COPYCTOR_DECL` (the base copy constructor out of line, as 0x006DFCE0).
+  0x006A0C90 uses `_ForEnflame.h`'s `_CLASS` opt-in and one new add-only opt-in there, `FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_CLONE_DECL`
+  (the private const virtual Clone, a declaration only; the header's landed includers do not define it, so their text is unchanged).
+- **PickUpThingAtTable x3:** no class header exists for the base or the three derived classes, so the model of the landed sibling
+  0x0084C970 CCreatureAction_PickUpThingAtTable::Clone: the real base over `engine/CCreatureActionBase.h`, Clone the real const virtual.
+
+Selves (PDB, `SELF_SYMBOLS.tsv`, `RENAMED.tsv`):
+
+| row | was | now (PDB set) |
+|---|---|---|
+| 0x006A0C90 | `?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@QAEPAVCScriptGameResourceObjectScriptedThingBase@@XZ` | `?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@EBEPAVCCreatureActionBase@@XZ` (Ego_r 0x006C5860) |
+| 0x006A0CC0 | `...ForDivineWrath@@QAEPAVCScriptGameResourceObjectScriptedThingBase@@XZ` | `?Clone@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@EBEPAVCCreatureActionBase@@XZ` (Ego_r 0x006C58C0) |
+| 0x006A0CF0 | `...ForUnholyPower@@QAEPAVCScriptGameResourceObjectScriptedThingBase@@XZ` | `?Clone@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@EBEPAVCCreatureActionBase@@XZ` (Ego_r 0x006C5920) |
+| 0x00923BB0 | `?Clone@CCreatureAction_RemoveFoodFromTable@@QAEPAVCCreatureAction_PickUpJug@@XZ` | `?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ` (Ego_r 0x00946D60) |
+| 0x0094B6A0 | `?Clone@CCreatureAction_PickUpTankard@@QAEPAVCCreatureAction_PickUpJug@@XZ` | `?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ` (Ego_r) |
+| 0x0096D4D0 | `?Clone@CCreatureAction_StartEatingAtTable@@QAEPAVCCreatureAction_PickUpJug@@XZ` | `?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ` (Ego_r) |
+
+Bytes of the graded function unchanged. Because the class model changes (real vftable and CCreatureActionBase's inline COMDATs now
+emitted), whole-object rename equality (7c) does not apply; step **7d** (`LEAFEQ.tsv`, `tools/leafeq.py`) proves the graded COMDAT equal to
+HEAD's under the map {old self -> new self, old copy constructor -> new}: 47 bytes, 3 relocations, all six PASS. The rest of the object is
+covered by the regrade, pk_all (no NEQ gained), vtgate2 and the owner link. The tests are unchanged (pasted-copy tests that do not link
+the row: the g61 test debt, same as before this kit).
+
+## Gates (`land_check.sh` = r10's advisor gate + t04's step 7c + step 7d; last line `ADV_N02_GATES_PASS`; results `logs/land_check.log`)
