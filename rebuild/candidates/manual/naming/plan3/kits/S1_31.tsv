@@ -1,0 +1,47 @@
+# sweep kit S1_31 (N1): owner rows 007004b0..0071e180; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004be490	B5_binder_other	other	P_self	header_test_first	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	00703590	
+004c9d60	B2_binder_signature	signature	P_self	respell_existing_model	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	00715710	
+004cebb0	B4_binder_classmove	classmove	P_self	header_test_first	?GetMessagesFromTextName@CSubtitledMessage@@SIXAAV?$CArray@VCSubtitledMessage@@@@PBD1W4ETextGroupSelectionMethod@@@Z	00717bc0	
+005b3325	B4_binder_classmove	classmove	P_self	respell_existing_model	?push_back@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	0071d940,0071da70	
+006ca950	B5_binder_other	other	P_self	respell_existing_model	?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z	0071de80	
+007004b0	B6a_self_signature	signature	X_self	respell_existing_model	??0COpinionReactionManager@@QAE@ABVCWorld@@@Z	007004b0	
+00701c90	B5_binder_other	other	P_self	respell_existing_model	??$GetDef@VCOpinionReactionManagerDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCOpinionReactionManagerDef@@@@@Z	007004b0	
+00702280	B6d_self_other	other	X_self	header_test_first	?IsCore@CTCQuestCard@@QBE_NXZ	00702280	
+00702560	B6b_self_alias	alias	X_self	header_test_first	?SetRegionName@CTCQuestCard@@QAEXABVCCharString@@@Z	00702560	
+00702a50	B5_binder_other	other	P_self	header_test_first	??1CTCQuestCard@@UAE@XZ	00702a30	
+00704430	B6b_self_alias	alias	X_self	header_test_first	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z	00704430	
+007044b0	B4_binder_classmove	classmove	P_self	header_test_first	?DeleteData@?$CCountedPointer@VCScriptThing@@@@SIXPAX@Z	00704a80	
+007046d0	B5_binder_other	other	P_self	header_test_first	?SetImplementation@CScriptThing@@QAEXV?$CCountedPointer@VCScriptThing@@@@@Z	00704a80	
+00704790	B6a_self_signature	signature	X_self	respell_existing_model	?HasScriptThing@CGameScriptThingManager@@QAE_NABVCThing@@@Z	00704790	
+00705180	B6d_self_other	other	X_self	header_test_first	?GetPCarriedByThing@CTCCarryable@@QAEPAVCThing@@XZ	00705180	
+00706800	B6a_self_signature	signature	X_self	respell_existing_model	?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$list@JV?$allocator@J@std@@@std@@W4EHeroAttachableAppearanceModifierType@@@Z	00706800	
+00706c90	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetMeshesUsed@CTCHeroAttachableAppearanceModifiers@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	00706c90	
+00706e00	B5_binder_other	other	P_self	header_test_first	??1CTCHeroAttachableAppearanceModifiers@@UAE@XZ	00709970	
+00708540	C5_unknown_std_only	std_key_letters	self	respell_existing_model	??$_M_allocate_and_copy@PBVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@IAEPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@IPBV23@0@Z	00708540	
+00708a30	B6b_self_alias	alias	X_self	header_test_first	??1CEnginePrimitiveAnimatingMesh@@QAE@XZ	00708a30	
+00708ca0	B3_binder_alias	alias	P_self	respell_existing_model	??4?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEAAV01@ABV01@@Z	00709090	
+00709840	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert_overflow@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@IAEXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@ABV34@ABU__false_type@2@I_N@Z	00709840	
+0070a3e0	B6a_self_signature	signature	X_self	respell_existing_model	?ChangeDecal@CTCTextureDecal@@QAEXJAAVCCompositeBlendDesc@@@Z	0070a3e0	
+0070ba90	B3_binder_alias	alias	P_self	header_test_first	??1CAnimateThing@@QAE@XZ	0070bb60	
+0070d030	B6a_self_signature	signature	X_self	respell_existing_model	?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z	0070d030,0070d390	
+0070d0a0	B6a_self_signature	signature	X_self	respell_existing_model	?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z	0070d0a0	
+0070d100	B6d_self_other	other	X_self	header_test_first	?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z	0070d100	
+0070d390	B6a_self_signature	signature	X_self	respell_existing_model	?UpdateCombinationAnimList@CAnimateThing@@AAEXAAV?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@ABVCAnimateThingUpdate@@@Z	0070d390	
+0070e6a0	B6a_self_signature	signature	X_self	respell_existing_model	?GetMeshAnims@CAnimateThing@@QBEXAAVC3DAnimationBlendState@@0@Z	0070e6a0	
+00710900	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??1CHitLocation@@QAE@XZ	007108e0	
+00712c20	B6a_self_signature	signature	X_self	respell_existing_model	?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScriptedThing@@W4EScriptAIPriority@@@Z	00712c20	
+00719c30	B6d_self_other	other	X_self	header_test_first	??1CCreatureAction_SummonerLightningOrbInto@@UAE@XZ	00719c30	
+00719c70	B5_binder_other	other	P_self	header_test_first	??1CTCScriptedControl@@UAE@XZ	00719c50	
+0071a160	B4_binder_classmove	classmove	P_self	respell_existing_model	??4?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEAAV01@ABV01@@Z	00717bc0	thin_row
+0071a430	B5_binder_other	other	P_self	header_test_first	??1CActionTalkBase@NTCScriptedControl@@UAE@XZ	0071a530,0071a5a0	thin_row
+0071a570	B5_binder_other	other	P_self	header_test_first	??1CActionTalkToThing@NTCScriptedControl@@UAE@XZ	0071a550	
+0071a6d0	B6b_self_alias	alias	X_self	header_test_first	?IsToBePlacedInMapwho@CTCMapwho@@QBE_NABVC3DVector@@@Z	0071a6d0	
+0071b120	B5_binder_other	other	P_self	header_test_first	??1CTCEmoteIcon@@UAE@XZ	0071b100	
+0071f930	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCHeroMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z	0071c7c0,0071c9f0,0071dbd0,0071de80	
+00721640	B4_binder_classmove	classmove	P_self	respell_existing_model	??A?$map@VCCharString@@U?$pair@JVCDateAndTime@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@QAEAAU?$pair@JVCDateAndTime@@@1@ABVCCharString@@@Z	0071d3b0	
+00786670	B5_binder_other	other	P_self	header_test_first	?AddSkeletalMorph@CTCSkeletalMorph@@QAEXJABVCCharString@@M@Z	0071de80	
+0081b0a0	B2_binder_signature	signature	P_self	respell_existing_model	?GetAllMorphsOfType@CTextureMorphs@@QBE_NW4EHeroMorphType@@AAV?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@@Z	0071dbd0	
+0125c818	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CTCParamsPhysicsBase@@6B@	00715710	
+01265520	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CScriptConversation@NTCScriptedControl@@6B@	00717e60	
+0126552c	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@6B@	00712c20,00712c80,00713850	

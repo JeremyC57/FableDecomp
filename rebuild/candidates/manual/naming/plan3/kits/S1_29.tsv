@@ -1,0 +1,29 @@
+# sweep kit S1_29 (N1): owner rows 006e0730..006edc50; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0049d880	B5_binder_other	other	P_self	header_test_first	?GetFrameAsString@CWorld@@SI?AVCCharString@@XZ	006edc50	
+0062ed40	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV01@@Z	006e61a0	
+006e0f10	B5_binder_other	other	P_self	header_test_first	?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z	006e0fa0	
+006e11f0	B6b_self_alias	alias	X_self	header_test_first	?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z	006e11f0	
+006e1e60	B5_binder_other	other	P_self	header_test_first	??1CTCDParticleEmitter@@UAE@XZ	006e1e40	
+006e2570	B6c_self_classmove	classmove	X_self	header_test_first	??4?$CParticleUpdateParameters@KK@NParticleEngine@@QAEAAV01@ABV01@@Z	006e2570	
+006e2640	B3_binder_alias	alias	P_self	respell_existing_model	??0CParticleCreationParameters@CTCDParticleEmitter@@QAE@JJMABVCRightHandedSet@@@Z	006e11f0	
+006e2710	B3_binder_alias	alias	P_self	header_test_first	?Reset@?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QAEXPAVCParticleCreationParameters@CTCDParticleEmitter@@@Z	006e11f0	
+006e5690	B6c_self_classmove	classmove	X_self	header_test_first	?OnCleanup@CScriptConversation@@QAEX_N@Z	006e5690	
+006e6a30	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$vector@VCConversationLine@CScriptConversation@@V?$allocator@VCConversationLine@CScriptConversation@@@std@@@std@@QAE@ABV01@@Z	006e61a0	
+006e79e0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?RegisterTimer@CGameScriptInterface@@UAEJXZ	006e79e0	
+006e7fd0	B6d_self_other	other	X_self	respell_existing_model	?GetProngVector@CProng@CDefendingCombatantInfo@@QBE?AVC3DVector@@M@Z	006e7fd0	
+006e8520	B6c_self_classmove	classmove	X_self	respell_existing_model	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z	006e8520,006e93c0	
+006e8790	B6c_self_classmove	classmove	X_self	respell_existing_model	?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QAEPAVCProng@2@ABVCThingCreatureBase@@@Z	006e8790	
+006e8850	B4_binder_classmove	classmove	P_self	respell_existing_model	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z	006e9680	
+006e8b60	B6c_self_classmove	classmove	X_self	respell_existing_model	?Reset@CCombatRing@CDefendingCombatantInfo@@QAEXXZ	006e8b60,006e8bd0	
+006e8c30	B6a_self_signature	signature	X_self	respell_existing_model	?ResetDefenderAttackPattern@CCombatManager@@AAEXAAUCCombatantInfo@@V?$CDefPointer@$$CBVCAttackPatternDef@@@@@Z	006e8c30,006ed270	
+006e9140	B6c_self_classmove	classmove	X_self	respell_existing_model	?SetBlocked@CProng@CDefendingCombatantInfo@@QAEX_N@Z	006e9140	
+006e9200	B4_binder_classmove	classmove	P_self	respell_existing_model	?SetAttackerProngAsBlocked@CCombatWheel@CDefendingCombatantInfo@@QAEXABVCThingCreatureBase@@AAVCAttackingCombatantInfo@@@Z	006e9d10	
+006eae20	B3_binder_alias	alias	P_self	header_test_first	?GetBestSequenceIndexAttackerOnDefender@CCombatManager@@ABEJABUCCombatantInfo@@0@Z	006eb9f0	
+006ebee0	B6c_self_classmove	classmove	X_self	respell_existing_model	?AssignAttackerToProng@CCombatRing@CDefendingCombatantInfo@@AAEXPAVCProng@2@PAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@_N@Z	006ebee0	
+006ec380	B4_binder_classmove	classmove	P_self	respell_existing_model	??0CCombatRing@CDefendingCombatantInfo@@QAE@JABVCCombatTypeDef@@@Z	006ec7d0	
+006ec7d0	B6c_self_classmove	classmove	X_self	respell_existing_model	?AddRing@CCombatWheel@CDefendingCombatantInfo@@QAEAAVCCombatRing@2@ABVCCombatTypeDef@@@Z	006ec7d0	
+006ed9e0	B6a_self_signature	signature	X_self	respell_existing_model	?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z	006ed9e0	
+0071a940	B5_binder_other	other	P_self	header_test_first	?SetParticleAsAttached@CTCParticleAttachmentTracker@@QAEXAAVCThing@@@Z	006e0be0	
+009ad410	B3_binder_alias	alias	P_self	header_test_first	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	006e11f0	
+00a42830	B5_binder_other	other	P_self	header_test_first	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z	006e2940	

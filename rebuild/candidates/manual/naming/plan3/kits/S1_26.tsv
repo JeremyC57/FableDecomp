@@ -1,0 +1,31 @@
+# sweep kit S1_26 (N1): owner rows 006a07a0..006afd30; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0048c950	B5_binder_other	other	P_self	header_test_first	??1CCreatureAction_SheatheItemToInventory@@UAE@XZ	006a0970,006a0990	
+004c79d0	B4_binder_classmove	classmove	P_self	header_test_first	?GetWorldMap@CThing@@IAEAAVCWorldMap@@XZ	006a4d60	
+004c7d50	B3_binder_alias	alias	P_self	header_test_first	?OnDie@CThing@@MAEXXZ	006a4cf0	
+006a0ef0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatureActionBase@@XZ	006a0ef0	
+006a2220	B4_binder_classmove	classmove	P_self	header_test_first	?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	006a2370,006a23e0	
+006a23e0	B6b_self_alias	alias	X_self	header_test_first	?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXXZ	006a23e0	
+006a2fa0	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCCarryingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryingDef@@@@@Z	006a2540	
+006a3060	B5_binder_other	other	P_self	respell_existing_model	??$GetDef@VCCarrySlotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCarrySlotDef@@@@@Z	006a1270	
+006a4b80	B6d_self_other	other	X_self	header_test_first	?SetScale@CThingPhysical@@QAEXM@Z	006a4b80	
+006a7100	B6d_self_other	other	X_self	header_test_first	??RCThingFilter_IsOfType@@QBE_NABVCThing@@@Z	006a7100	
+006a73c0	B6c_self_classmove	classmove	X_self	respell_existing_model	??RCThingFilter_IsInCreatureFOV@@QBE_NABVCThing@@@Z	006a73c0	
+006a73f0	B6d_self_other	other	X_self	respell_existing_model	??RCThingFilter_IsIncapacitated@@QBE_NABVCThing@@@Z	006a73f0	
+006a7400	B6d_self_other	other	X_self	respell_existing_model	??RCThingFilter_IsLyingDown@@QBE_NABVCThing@@@Z	006a7400	
+006a7530	B6d_self_other	other	X_self	respell_existing_model	??RCThingFilter_HasScriptSupervision@@QBE_NABVCThing@@@Z	006a7530	
+006a7a40	B6d_self_other	other	X_self	respell_existing_model	??RCThingFilter_IsAnAlly@@QBE_NABVCThing@@@Z	006a7a40	
+006a7c00	B6d_self_other	other	X_self	header_test_first	??RCThingFilter_HasInstantiationName@@QBE_NABVCThing@@@Z	006a7c00	
+006a7f30	B6c_self_classmove	classmove	X_self	respell_existing_model	??RCThingFilter_HasTrackName@@QBE_NABVCThingTrackNode@@@Z	006a7f30	
+006a8240	B6a_self_signature	signature	X_self	respell_existing_model	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z	006a8240	
+006a8be0	B6d_self_other	other	X_self	respell_existing_model	??RCThingFilter_IsRegionEntranceActive@@QBE_NABVCThing@@@Z	006a8be0	
+006a92b0	B6b_self_alias	alias	X_self	respell_existing_model	??0CInitRumble@CJoystick@@QAE@MMMM_N@Z	006a92b0	
+006aee40	B6a_self_signature	signature	X_self	respell_existing_model	?GetFollowers@CTCRegionFollower@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	006aee40	
+006af1a0	B6b_self_alias	alias	X_self	respell_existing_model	??RCMessageEventFilter_HasExtraData@@QBE_NABVCMessageEvent@@@Z	006af1a0	
+006af1e0	B6c_self_classmove	classmove	X_self	respell_existing_model	??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z	006af1e0	
+006af790	B6b_self_alias	alias	X_self	header_test_first	?ResetInterpolation@CTCPhysicsBase@@UAEXXZ	006af790	
+006afd30	B6d_self_other	other	X_self	header_test_first	?IsPhysicsMeshTypeMesh@CTCPhysicsBase@@QBE_NXZ	006afd30	
+006b0210	B3_binder_alias	alias	P_self	header_test_first	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	006a4dc0	
+006b83e0	B5_binder_other	other	P_self	header_test_first	?ScreenFilterSetFlags@CEnvironmentSpellEffectInterpolator@@QAEXABV?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAX@Z	006a23e0	
+00a0c380	B4_binder_classmove	classmove	P_self	header_test_first	?GetAngleXY@CCamera@@QBEMXZ	006a9640	
+013b8a80	B7_fixable_vft_data	data_other	no_row	header_test_first	?DrawPerceptionDebug@CThingManager@@0_NA	006aa2e0	

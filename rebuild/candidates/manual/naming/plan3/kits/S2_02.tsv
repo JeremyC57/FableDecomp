@@ -1,0 +1,25 @@
+# sweep kit S2_02 (N2): owner rows 008503f0..0085ecf0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004c12d0	B4_binder_classmove	classmove	P_self	header_test_first	?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	00853ba0	
+00693030	B4_binder_classmove	classmove	P_self	header_test_first	?SetAnimation@CCreatureActionBase@@IAEXABVCAnimationEntry@@MM@Z	00856ac0,00857520	
+00850360	B3_binder_alias	alias	P_self	header_test_first	??1CPhysicsForceModelBase@NCameraModes@@QAE@XZ	008503f0,00850510	
+00850410	B6c_self_classmove	classmove	X_self	header_test_first	??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z	00850410	
+00851700	B6a_self_signature	signature	X_self	respell_existing_model	??0CVirtualKeyboard@@QAE@PAVCComponent@NUISystem@@@Z	00851700	
+00851890	B6b_self_alias	alias	X_self	header_test_first	?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ	00851890,00851920	
+00851920	B6b_self_alias	alias	X_self	header_test_first	?Confirm@CVirtualKeyboard@@QAEXXZ	00851920	
+00852d10	B6a_self_signature	signature	X_self	respell_existing_model	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z	00852d10	
+00852d90	B6a_self_signature	signature	X_self	respell_existing_model	??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z	00852d90	
+00854610	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_SpiritHitResponse@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z	00854610	
+00855af0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_BlockBase@@QAE@AAVCThingCreatureBase@@0JJ@Z	00855af0	
+00855b50	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_BlockRespond@@QAE@AAVCThingCreatureBase@@0J@Z	00855b50	
+00855be0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_StartBlocking@@QAE@AAVCThingCreatureBase@@@Z	00855be0	
+00857250	B6c_self_classmove	classmove	X_self	respell_existing_model	??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0xad05d24c@@QBE_NABVCThing@@@Z	00857250	
+0085a840	B6b_self_alias	alias	X_self	header_test_first	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@PAVCCombatActionBase@@@Z	0085a840	
+0085ab00	B6b_self_alias	alias	X_self	header_test_first	?SetAttacker@CTCFlourishTarget@@QAEXABVCThing@@@Z	0085ab00	
+0085ad30	B5_binder_other	other	P_self	respell_existing_model	??$GetComponent@VCAnimComponentStrikeSpeedMultiplier@@@CAnimationEntry@@QAEXPAPAVCAnimComponentStrikeSpeedMultiplier@@@Z	008571c0	
+0085b250	B6b_self_alias	alias	X_self	header_test_first	??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z	0085b250	
+0085d0a0	B5_binder_other	other	P_self	header_test_first	??1CThingMap@NThingMap@@UAE@XZ	0085ecf0	
+008fb170	B4_binder_classmove	classmove	P_self	header_test_first	??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z	00850410	
+00a23ce0	B5_binder_other	other	P_self	header_test_first	?GetNonLoopingDuration@C3DAnimationInfo@@QBEMXZ	00856dd0	
+01275974	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@6B@	00850670	
+01276aec	B7_fixable_vft_data	vft_alias	no_row	respell_existing_model	??_7?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@6B@	0085ca40	

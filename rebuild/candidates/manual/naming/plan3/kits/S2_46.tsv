@@ -1,0 +1,8 @@
+# sweep kit S2_46 (N2): owner rows 0122a690..0122aef0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009d4e90	B3_binder_alias	alias	P_self	header_test_first	??1CDefStringTable@@QAE@XZ	0122a780	
+013ca7dc	B7_fixable_vft_data	data_alias	no_row	header_test_first	?CompiledDefDirectory@CDefinitionManager@@1VCWideString@@A	0122a6b0	
+013caa34	B7_fixable_vft_data	data_alias	no_row	header_test_first	?CurrentFilename@CSymbolMap@@1VCWideString@@A	0122a880	
+013d2e2c	B7_fixable_vft_data	data_alias	no_row	respell_existing_model	?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A	0122ac30	
+0143e91c	B7_fixable_vft_data	data_alias	no_row	respell_existing_model	?GlobalConsoleCutsceneName@@3VCCharString@@A	0122ae74	
+0143e934	B7_fixable_vft_data	data_alias	no_row	respell_existing_model	?NPCAttitudeStrings@@3PAVCCharString@@A	0122aef0	

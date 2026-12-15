@@ -1,0 +1,22 @@
+# sweep kit S1_16 (N1): owner rows 00561980..0056fe7c; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0041a5b0	B5_binder_other	other	P_self	respell_existing_model	?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	00561980,005621b0	
+00562ff0	B5_binder_other	other	P_self	header_test_first	??1CTCHeroOnlineScoreboard@@UAE@XZ	0056a740	
+00568500	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@2@0@Z	00568ad0	
+00568d40	B6c_self_classmove	classmove	X_self	respell_existing_model	??4?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	00568d40	
+0056a860	B6d_self_other	other	X_self	header_test_first	?RequestActivate@CTCBoastUI@@QAEXXZ	0056a860	
+0056a880	B6b_self_alias	alias	X_self	header_test_first	?Deactivate@CTCBoastUI@@QAEXXZ	0056a880	
+0056a980	B6a_self_signature	signature	X_self	respell_existing_model	?BoastTaken@CTCBoastUI@@QAEXPBVCBoast@CQuestManager@@@Z	0056a980	
+0056ac80	B5_binder_other	other	P_self	header_test_first	??1CTCBoastUI@@UAE@XZ	0056e410	
+0056c820	B6c_self_classmove	classmove	X_self	respell_existing_model	??1?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@XZ	0056c820	
+0056c840	B6d_self_other	other	X_self	respell_existing_model	??1?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@XZ	0056c840	
+0056c880	B6b_self_alias	alias	X_self	header_test_first	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z	0056c880	
+0056d490	B6b_self_alias	alias	X_self	respell_existing_model	??0?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@ABV01@@Z	0056d490,0056dab0	
+0056dce0	B6b_self_alias	alias	X_self	respell_existing_model	?push_back@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAEXABQAVCMenuEntry@NUISystem@@@Z	0056dce0	
+0056deb0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert@?$_Rb_tree@JU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@2@0@Z	0056deb0	
+0056e5de	B6a_self_signature	signature	X_self	respell_existing_model	?DecrementStatIndicator@CTCInventoryExperience@@QAEXXZ	0056e5de	
+0056e674	B6a_self_signature	signature	X_self	respell_existing_model	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z	0056e674	
+0056ef6f	B6a_self_signature	signature	X_self	respell_existing_model	?UpdateExperienceSpendPool@CTCInventoryExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	0056ef6f	
+005bc691	B3_binder_alias	alias	P_self	header_test_first	?ProcessButtonYHeld@CTCInventoryBase@NInventory@@UAEXXZ	0056e62d	
+008410d0	B3_binder_alias	alias	P_self	header_test_first	??1LHHttp2@LHNetworkLib@@QAE@XZ	00565530	
+00843a80	B2_binder_signature	signature	P_self	respell_existing_model	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z	0056a980	

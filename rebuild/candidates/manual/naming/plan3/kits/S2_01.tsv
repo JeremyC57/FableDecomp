@@ -1,0 +1,18 @@
+# sweep kit S2_01 (N2): owner rows 008413d0..0084fc20; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005fa740	B5_binder_other	other	P_self	header_test_first	??9CDefString@@QBE_NPBD@Z	00842c00,00842c50	
+00770fa0	B2_binder_signature	signature	P_self	respell_existing_model	?AddThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z	00845ce0	
+00841a70	B6b_self_alias	alias	X_self	respell_existing_model	?push_back@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@QAEXABQAULHHttpDocumentParts@LHNetworkLib@@@Z	00841a70	
+008425e0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	008425e0	
+00842bc0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ	00842bc0	
+00842ec0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_BlowHorn@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00842ec0	
+00843840	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_FillBucket@@QAE@AAVCThingAICreature@@@Z	00843840	
+00845ce0	B4_binder_classmove	classmove	P_self	header_test_first	?DropWeapon@CCreatureAction_DropWeapon@@SIXAAVCThing@@AAVCTCCarrying@@0@Z	0084a5f0	
+00848730	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ	00848730	
+0084a350	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ	0084a350	
+0084a4a0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ	0084a4a0	
+0084aee0	B2_binder_signature	signature	P_self	respell_existing_model	??0CEventShownItem@NEntityEvents@@QAE@AAVCThing@@0@Z	00845270	
+0084ba50	B2_binder_signature	signature	P_self	respell_existing_model	??$GetAllTCsInRoughArea@VCTCPerceiveThing@@V?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@V?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@AAV?$vector@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@@Z	0084a720	
+0084c4e0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ	0084c4e0	
+01275760	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CModeSleepBed@NCreatureMode@@6B@	00848db0	
+012758f4	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CSubComponentBase@NCameraModes@@6B@	0084fc20	

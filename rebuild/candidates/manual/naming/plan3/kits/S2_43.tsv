@@ -1,0 +1,12 @@
+# sweep kit S2_43 (N2): owner rows 01210aad..0121f7c0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009e5200	B3_binder_alias	alias	P_self	header_test_first	??0CSymbolMap@@QAE@XZ	0121ef30	
+00a38500	B3_binder_alias	alias	P_self	header_test_first	??0CCRCSymbolMap@@QAE@XZ	0121a630	
+00c098f0	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??1CScopedObjectPointer@@QAE@XZ	01210aad	
+00c22a00	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	01212b65,01212b70,01212b7b,01212b86,01212b94,01212ba2,01212c12,01215369	
+00c2c700	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??1CScriptRoot@@UAE@XZ	012139db	thin_row
+00c2d030	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??1CEventContainer@@UAE@XZ	01213a13	thin_row
+00c3c830	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??1CCodaObjectBase@@UAE@XZ	01214f00,01214fa0,012160e0	
+00c48740	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??1SDecoderMessage@@QAE@XZ	01215820,01215910,01215972,01215984,01215996,012159a8,012159ba	
+00c56e60	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??1CSalOutput@@UAE@XZ	012162d0,01216310,012163b0	
+01388a80	B7_fixable_vft_data	data_alias	no_row	respell_existing_model	?JACK_POWERUP_DURATION@?A0xcee9a82c@@3JA	0121f780,0121f7a0,0121f7c0	

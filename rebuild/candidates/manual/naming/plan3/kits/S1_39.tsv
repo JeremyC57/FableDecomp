@@ -1,0 +1,35 @@
+# sweep kit S1_39 (N1): owner rows 00780c80..0078fd50; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0063e590	B2_binder_signature	signature	P_self	respell_existing_model	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z	00787620	
+00700780	B5_binder_other	other	P_self	header_test_first	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z	007846b0,007849c0	
+007008c0	B2_binder_signature	signature	P_self	respell_existing_model	?ClearOpinionSource@COpinionReactionManager@@QAEXAAVCThing@@_N@Z	00780c80,00784500,007846b0,007849c0,00784bd0	
+00781200	B6c_self_classmove	classmove	X_self	header_test_first	??0CFirePoint@NFire@@QAE@AAVCThing@@ABVCCharString@@JJJ@Z	00781200	
+007813d0	B6c_self_classmove	classmove	X_self	header_test_first	??0CFirePoint@NFire@@QAE@ABV01@@Z	007813d0,00781d30	
+007815a0	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCFlammableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFlammableDef@@@@@Z	00780d20	
+00781d80	B6d_self_other	other	X_self	header_test_first	?IsPositionActivated@CTCBoastingPosition@@QBE_NAAJ@Z	00781d80	
+00781df0	B5_binder_other	other	P_self	header_test_first	??1CTCBoastingPosition@@UAE@XZ	00782700	
+00782670	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_Nearest@@VCThingCreatureBase@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThingCreatureBase@@@Z	00782670	
+00783090	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPFirstThing@VCThingFilter_HasScriptName@@$$CBVCThingMarker@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPBVCThingMarker@@@Z	00783090	
+00783110	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPBestThing@VCThingFilter_None@@VCThingCompare_Nearest@@VCThingVillage@@@CThingSearchTools@@QBE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingVillage@@@Z	00783110	
+00783380	B6a_self_signature	signature	X_self	respell_existing_model	?SpawnCrowdMember@CTCBoastingCrowdControl@@AAE_NABVCThing@@ABVCThingMarker@@AAVCThingVillage@@@Z	00783380	
+007841c0	B6b_self_alias	alias	X_self	header_test_first	?CurrentStateIsOffPodiumType@CTCCreatureGroupBoastingCrowd@@QBE_NXZ	007841c0	
+00784260	B2_binder_signature	signature	P_self	respell_existing_model	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z	00784500,00784600,007846b0,00784920,00784bd0	
+00784b20	B6d_self_other	other	X_self	header_test_first	?OnNoBoastsRemain@CTCCreatureGroupBoastingCrowd@@QAEXXZ	00784b20	
+00784bd0	B5_binder_other	other	P_self	header_test_first	??1CTCCreatureGroupBoastingCrowd@@UAE@XZ	00784ce0	
+00785010	B3_binder_alias	alias	P_self	respell_existing_model	??$GetSubDef@VCTCVolumeContainmentTrackerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTCVolumeContainmentTrackerDef@@@@@Z	00785150	
+00785d80	B5_binder_other	other	P_self	header_test_first	??1CTCVolumeContainmentTracker@@UAE@XZ	00785d60	
+00787060	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z	007868a0	
+00787340	B4_binder_classmove	classmove	P_self	respell_existing_model	??1?$vector@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@QAE@XZ	007874c0	
+00787c1b	B6b_self_alias	alias	X_self	header_test_first	?IsOpen@CTCTrapBase@@QBE_NXZ	00787c1b	
+00787c23	B6b_self_alias	alias	X_self	header_test_first	?IsClosed@CTCTrapBase@@QBE_NXZ	00787c23	
+00788388	B6b_self_alias	alias	X_self	header_test_first	?ManualTrigger@CTCTrapBase@@QAEXXZ	00788388	
+00789238	B6a_self_signature	signature	X_self	respell_existing_model	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	00789238	
+00789ab0	B6a_self_signature	signature	X_self	respell_existing_model	?IsToUseFirstPersonTargetingMode@CTCHeroRangedAttacks@@QBE_NXZ	00789ab0	
+00789e60	B6b_self_alias	alias	X_self	header_test_first	?IsAbleToUseRangedWeapon@CTCHeroRangedAttacks@@ABE_NXZ	00789e60	
+0078afc0	B5_binder_other	other	P_self	header_test_first	??1CTCHeroRangedAttacks@@UAE@XZ	0078afa0	
+0078be60	B6d_self_other	other	X_self	header_test_first	?SetAnimationTime@CTCBerserk@@QAEXM@Z	0078be60	
+0078be70	B6b_self_alias	alias	X_self	header_test_first	?GetSuperRumble@CTCBerserk@@QBEXAAM000@Z	0078be70	
+0078bec0	B6b_self_alias	alias	X_self	header_test_first	?IncreaseBerserkDamageToMeMultiplier@CTCBerserk@@QAEXXZ	0078bec0	
+0078c080	B5_binder_other	other	P_self	header_test_first	??1CTCBerserk@@UAE@XZ	0078db00	
+0078da50	B6b_self_alias	alias	X_self	respell_existing_model	??$GetDef@VCSpecialAbilitiesBerserkDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@@Z	0078da50	
+0078faf0	B3_binder_alias	alias	P_self	header_test_first	?FinalCleanup@CTCDivineWrath@@AAEXXZ	0078fd50	

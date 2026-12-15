@@ -1,0 +1,37 @@
+# sweep kit S1_36 (N1): owner rows 00743100..0074f760; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00686900	B3_binder_alias	alias	P_self	header_test_first	?OnLevelUnload@CTCBase@@UAEXXZ	00744f80	
+006af520	B5_binder_other	other	P_self	respell_existing_model	??$GetPTarget@VCThingCreatureBase@@@CMessageEvent@@QBEPAVCThingCreatureBase@@XZ	00744d00	
+006d6620	B4_binder_classmove	classmove	P_self	header_test_first	?GetVisibilityMultiplier@CTCHeroExperience@@QBEMXZ	00747660	
+0073aea0	B5_binder_other	other	P_self	header_test_first	??1CTCCreatureModeManager@@UAE@XZ	007442b0	
+00743120	B5_binder_other	other	P_self	header_test_first	??1CModeBriarRoseConcentrate@NCreatureMode@@UAE@XZ	00743100	
+00743530	B5_binder_other	other	P_self	respell_existing_model	??1CModeGuildmasterPowerUpHeal@NCreatureMode@@UAE@XZ	00743510	
+00743600	B5_binder_other	other	P_self	header_test_first	??1CModeGuildmasterPowerUpShield@NCreatureMode@@UAE@XZ	007435e0	
+007436d0	B5_binder_other	other	P_self	respell_existing_model	??1CModeGuildmasterPowerUpSpeed@NCreatureMode@@UAE@XZ	007436b0	
+00743fe0	B5_binder_other	other	P_self	header_test_first	??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ	00743fc0	
+00744730	B3_binder_alias	alias	P_self	header_test_first	?SetLastAwareInfo@CTCPerceiveThing@@AAEXXZ	007449b0,007449e0	
+007449b0	B6c_self_classmove	classmove	X_self	header_test_first	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	007449b0,00744d00	
+007449e0	B6d_self_other	other	X_self	header_test_first	?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	007449e0	
+00744d00	B6d_self_other	other	X_self	header_test_first	?ReactToAlerts@CTCPerceiveThing@@AAEXXZ	00744d00	
+007461c0	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@VCThingCompare_GetMostRecentlyCreatedThing@@VCThingNoise@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@ABVCThingCompare_GetMostRecentlyCreatedThing@@PAPAVCThingNoise@@@Z	007461c0	
+007462f0	B5_binder_other	other	P_self	header_test_first	??1CTCPerceiveThing@@UAE@XZ	007462d0	
+00746d00	B5_binder_other	other	P_self	header_test_first	??1CTCBed@@UAE@XZ	00746ce0	
+00747790	B6a_self_signature	signature	X_self	respell_existing_model	?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z	00747790	
+007483e0	B6c_self_classmove	classmove	X_self	respell_existing_model	??RCCompare_FurthestFromInitPos2D@?A0xae0dd725@@QBE_NPBVCThing@@0@Z	007483e0,00748760,00748880,00748c10,00748c90,00749170,00749530	
+00749420	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert_overflow@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@std@@IAEXPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@2@ABU32@ABU__false_type@2@I_N@Z	00749420	
+007495d0	B5_binder_other	other	P_self	header_test_first	??1CTCStealth@@UAE@XZ	007495b0	
+00749a70	B5_binder_other	other	P_self	header_test_first	??1CTCNoise@@UAE@XZ	00749a50	
+00749bf0	B3_binder_alias	alias	P_self	respell_existing_model	?StartAnimation@CTCCupboard@@AAEXJ@Z	00749c80,00749c90	
+00749d60	B6d_self_other	other	X_self	header_test_first	?StatRegisterClass@CTCCreatureGenerator@@SIXXZ	00749d60	
+00749e20	B6d_self_other	other	X_self	header_test_first	?IsDepleted@CTCCreatureGenerator@@QBE_NXZ	00749e20	
+0074a260	B6a_self_signature	signature	X_self	respell_existing_model	?GetUndeadGenerationPoint@CTCCreatureGenerator@@IAE_NABVCThingCreatureBase@@AAVC3DVector@@@Z	0074a260	
+0074d0d0	B6b_self_alias	alias	X_self	header_test_first	?SetGenerator@CTCGeneratedCreature@@QAEXABVCThing@@@Z	0074d0d0	
+0074d120	B6b_self_alias	alias	X_self	respell_existing_model	?at@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEAAVCDefIndex@@I@Z	0074d120	
+0074d5d0	B2_binder_signature	signature	P_self	respell_existing_model	?clear@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXXZ	0074de50	
+0074dac0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0074dac0	
+0074db70	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ	0074db70	
+0074dbb0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z	0074dbb0	
+0074df80	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ	0074df80	
+0074f760	B6b_self_alias	alias	X_self	respell_existing_model	??$GetDef@VCObjectFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCObjectFamilyDef@@@@@Z	0074f760	
+01268c24	B7_fixable_vft_data	vft_alias	no_row	header_test_first	??_7CTCCreatureGenerator@@6B@	0074ab00	
+013bad54	B7_fixable_vft_data	data_other	no_row	header_test_first	?RegionCreationCount@CTCCreatureGenerator@@1JA	0074ab00,0074af50,0074b2b0	

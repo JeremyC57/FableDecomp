@@ -1,0 +1,24 @@
+# sweep kit S2_11 (N2): owner rows 008f1720..008fe105; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006d3ef0	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z	008fa280	
+008571c0	B5_binder_other	other	P_self	header_test_first	?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ	008f2c60	
+008f2e00	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?FrameUpdate@CCreatureAction_DragonFlight@@UAEXXZ	008f2e00	
+008f5060	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ	008f5060	
+008f5220	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ	008f5220	
+008f6bb0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert_overflow@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@IAEXPAVCHeightMapCell@@ABV3@ABU__false_type@2@I_N@Z	008f6bb0	
+008f6c90	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_fill_insert@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@IAEXPAVCHeightMapCell@@IABV3@@Z	008f6c90	
+008f7800	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?DrawBlockGetSizeZAt@CMap@@UBEMKKM@Z	008f7800	
+008f82e0	B6c_self_classmove	classmove	X_self	header_test_first	?IsWriteable@LSocket@LHNetworkLib@@AAE_NJ@Z	008f82e0,008f8440	
+008f8440	B6c_self_classmove	classmove	X_self	header_test_first	?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ	008f8440	
+008f86f0	B4_binder_classmove	classmove	P_self	header_test_first	?ResolveHost@LSocket@LHNetworkLib@@SI_NAAULAddress@2@AAK@Z	008f8cc0,008f9820	
+008f87a0	B6c_self_classmove	classmove	X_self	header_test_first	?CreateSocket@LSocket@LHNetworkLib@@CIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z	008f87a0,008f8910	
+008f8bb0	B6c_self_classmove	classmove	X_self	header_test_first	?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@CI_NABUsockaddr_in@@AAULAddress@2@@Z	008f8bb0,008f8c00	
+008f8c70	B6c_self_classmove	classmove	X_self	header_test_first	?Close@LSocket@LHNetworkLib@@QAE_NXZ	008f8c70,008f9780	
+008f8ea0	B6c_self_classmove	classmove	X_self	header_test_first	?Accept@LSocket@LHNetworkLib@@QAE_NAAV12@@Z	008f8ea0	
+008fa120	B4_binder_classmove	classmove	P_self	header_test_first	?ClearData@LSocket@LHNetworkLib@@AAEXXZ	008f8c70	
+008fa2f0	B6b_self_alias	alias	X_self	header_test_first	?IsFriendly@CTCGift@@QBE_NXZ	008fa2f0	
+008fa300	B6b_self_alias	alias	X_self	header_test_first	?IsOffensive@CTCGift@@QBE_NXZ	008fa300	
+008fa7e0	B6d_self_other	other	X_self	header_test_first	?DoVelocityDamping@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ	008fa7e0	
+008fc430	B5_binder_other	other	P_self	respell_existing_model	??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@ABVCWorldMap@@ABVC3DVector@@JM@Z	008fadb0	
+008fd288	B3_binder_alias	alias	P_self	header_test_first	??1CAIStateGroupBase@@UAE@XZ	008fda24	thin_row
+0090aa10	B4_binder_classmove	classmove	P_self	respell_existing_model	?CloseSocket@LSocketServer@LHNetworkLib@@QAEXPAVLSocket@2@@Z	008f8c70	

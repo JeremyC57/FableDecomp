@@ -1,0 +1,18 @@
+# K02b: rtti_conflict with no landed vptr-storing row of the RTTI class: the class goes in a shared header (plus K02's failed candidates) (16 addresses, 16 owner rows)
+address	status	family	group	kind	side	target_or_best	owner_rows	flags
+00550820	rtti_conflict	A1_rtti_conflict	C3DAnimationStateBase	deldtor_classdiff	self	??_EC3DAnimationStateBase@@UAEPAXI@Z	00550820	no_vptr_row
+005df5d0	rtti_conflict	A1_rtti_conflict	CAnimComponentBase	deldtor_classdiff	self	??_ECAnimComponentBase@@UAEPAXI@Z	005df5d0	no_vptr_row
+0099a470	rtti_conflict	A1_rtti_conflict	CBaseClassNonCopyable	deldtor_classdiff	self	??_GCBaseClassNonCopyable@@MAEPAXI@Z	0099a470	no_vptr_row
+0087e840	rtti_conflict	A1_rtti_conflict	CCreatureAction_StabbedToDeath	member_classdiff	self	?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	0087e840	no_vptr_row
+00bf8c60	rtti_conflict	A1_rtti_conflict	CEngineLandscapeFreeableResource	deldtor_classdiff	self	??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z	00bf8c60	no_vptr_row
+004c2f50	rtti_conflict	A1_rtti_conflict	CEngineMeshEffect	deldtor_classdiff	self	??_ECEngineMeshEffect@@UAEPAXI@Z	004c2f50	no_vptr_row
+00b8ffe0	rtti_conflict	A1_rtti_conflict	CEnginePersistentPrimitiveBase	deldtor_classdiff	self	??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z	00b8ffe0	no_vptr_row
+00be8d90	rtti_conflict	A1_rtti_conflict	CLandscapeBackgroundSubNodeBase	deldtor_classdiff	self	??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z	00be8d90	no_vptr_row
+00a77b80	rtti_conflict	A1_rtti_conflict	CNavSwitchableLeafNode	member_letters	self	?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a77b80	no_vptr_row
+00419300	rtti_conflict	A1_rtti_conflict	CParticleEnvironmentInteraction	deldtor_classdiff	self	??_ECParticleEnvironmentInteraction@@UAEPAXI@Z	00419300	no_vptr_row
+00a5ed00	rtti_conflict	A1_rtti_conflict	CPixelShaderData	deldtor_letters	self	??_ECPixelShaderData@@EAEPAXI@Z	00a5ed00	no_vptr_row
+00a208d0	rtti_conflict	A1_rtti_conflict	CSBConstraint	deldtor_classdiff	self	??_ECSBConstraint@@UAEPAXI@Z	00a208d0	no_vptr_row
+00a208a0	rtti_conflict	A1_rtti_conflict	CSBInput	deldtor_classdiff	self	??_ECSBInput@@UAEPAXI@Z	00a208a0	no_vptr_row
+00987d10	rtti_conflict	A1_rtti_conflict	CShaderBase	deldtor_letters	self	??_ECShaderBase@@MAEPAXI@Z	00987d10	no_vptr_row
+00a44a40	rtti_conflict	A1_rtti_conflict	CSuspendableProcessMicrothread	deldtor_letters	self	??_GCSuspendableProcessMicrothread@@MAEPAXI@Z	00a44a40	no_vptr_row
+00a630d0	rtti_conflict	A1_rtti_conflict	CVertexShaderData	deldtor_letters	self	??_ECVertexShaderData@@EAEPAXI@Z	00a630d0	no_vptr_row

@@ -1,0 +1,7 @@
+# respell-family addresses with more than 60 owner rows (hub callees): one kit each or a few together, after the sweeps
+address	family	kind	n_owner_rows	target_spelling
+01230ba0	B7_fixable_vft_data	vft_other	100	??_7CDefPointeeBase@@6B@
+00857f30	B6a_self_signature	signature	70	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+0099ec30	B5_binder_other	other	69	??0CCharString@@QAE@ABV0@@Z
+00411570	B5_binder_other	other	64	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004292c0	C4_unknown_onto_descriptive	respell_onto_registered	64	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z

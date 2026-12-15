@@ -1,0 +1,37 @@
+# sweep kit S2_21 (N2): owner rows 009d0380..009efff0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004ad4a0	B3_binder_alias	alias	P_self	respell_existing_model	??1?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	009e7bd0	thin_row
+006fcf10	B3_binder_alias	alias	P_self	respell_existing_model	??1?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAE@XZ	009e7bd0	
+009cbb80	B4_binder_classmove	classmove	P_self	header_test_first	?GetAlignment@CBankFile@@QBEKXZ	009d6100	
+009cc240	B4_binder_classmove	classmove	P_self	header_test_first	?GetEntryDataSize@CBankFile@@QBEKK@Z	009d58d0	
+009cfbc0	B3_binder_alias	alias	P_self	header_test_first	?ReadEntryList@CBankFile@@AAE_NAAVCFileDataInputStream@@KK@Z	009d0380	
+009d0380	B6b_self_alias	alias	X_self	header_test_first	?ReadRecoveryFile@CBankFile@@AAE_NK@Z	009d0380	
+009d1bb0	B5_binder_other	other	P_self	respell_existing_model	??$fill@PAU?$pair@KVCSoundPair@@@std@@U12@@std@@YIXPAU?$pair@KVCSoundPair@@@0@0ABU10@@Z	009d3a20	
+009d1e70	B6b_self_alias	alias	X_self	header_test_first	??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z	009d1e70	
+009d2160	B6a_self_signature	signature	X_self	respell_existing_model	?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z	009d2160,009d21d0	
+009d21d0	B6a_self_signature	signature	X_self	respell_existing_model	?Copy@?$CSmallVector@VCCharString@@$07@@IAEXABV1@@Z	009d21d0	
+009d2af0	B6c_self_classmove	classmove	X_self	respell_existing_model	??0?$vector@VCBankFileDataTypeCount@@V?$allocator@VCBankFileDataTypeCount@@@std@@@std@@QAE@I@Z	009d2af0	
+009d5440	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z	009d5440	
+009d5630	B6d_self_other	other	X_self	header_test_first	?ChangeLoadingPriority@CBankFileAsyncData@@QAEXW4EThreadedFilePriority@@@Z	009d5630	
+009d61f0	B5_binder_other	other	P_self	header_test_first	??1CBankFileAsyncData@@UAE@XZ	009d8180	
+009d7990	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@AAE?AU?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Nonconst_traits@PAVCBankFileAsyncData@@@std@@@2@PAU_Rb_tree_node_base@2@0ABQAVCBankFileAsyncData@@0@Z	009d7990	
+009d7fc0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert_overflow@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@IAEXPAPAVCBankFileAsync@@ABQAV3@ABU__true_type@2@I_N@Z	009d6420	
+009de890	B4_binder_classmove	classmove	P_self	header_test_first	??0CQuickDrawTriInfo@@QAE@ABV0@@Z	009e1750,009e1870	
+009e3800	B6d_self_other	other	X_self	header_test_first	?GetByteColourDepth@CPixelFormat@@QBEKXZ	009e3800	
+009e4230	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?EventScanStart@CJoystick@@MBE_NPAVCInputEventScanInfo@@PAVCInputEvent@@@Z	009e4230	
+009e4420	B6d_self_other	other	X_self	header_test_first	??1CJoystick@@UAE@XZ	009e4420,009e4980	
+009e4470	B6c_self_classmove	classmove	X_self	header_test_first	?ProcessMaintainedEvents@CJoystick@@IAEXPBVCInputEvent@@@Z	009e4470	
+009e7680	B5_binder_other	other	P_self	header_test_first	?DeallocateMemory@?$CArray@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@@QAEXXZ	009e7c70	
+009e7950	B6d_self_other	other	X_self	respell_existing_model	??$sort_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e7950	
+009e7c70	B6d_self_other	other	X_self	header_test_first	?DeallocateUnusedMemory@?$CArray@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@@QAEXXZ	009e7c70	
+009e9ad0	B6a_self_signature	signature	X_self	respell_existing_model	??8CDateAndTime@@QBE_NABV0@@Z	009e9ad0	
+009eac80	B6b_self_alias	alias	X_self	header_test_first	?ResetHistory@CConsole@@AAEXXZ	009eac80	
+009eaf80	B3_binder_alias	alias	P_self	header_test_first	?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z	009eb260	
+009eb260	B6b_self_alias	alias	X_self	header_test_first	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb260,009eb590	
+009eb590	B6b_self_alias	alias	X_self	header_test_first	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	009eb590	
+009ef0d0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert@?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBDVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBDVCCharString@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBDVCCharString@@@2@0@Z	009ef0d0	
+0129b8a0	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CBankFileAsyncData@@6BCMovableResource@@@	009d61f0	
+0129b8b4	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CBankFileAsyncData@@6BCThreadedFileCallback@@@	009d61f0	
+0129c3e4	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CGenericVar@@6B@	009edfe0,009efa50	
+0129c400	B7_fixable_vft_data	vft_alias	no_row	header_test_first	??_7CConsoleCommandLine@@6B@	009ee180	
+0129c44c	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CTBaseSingleton@VCConsole@@@@6B@	009edb70	

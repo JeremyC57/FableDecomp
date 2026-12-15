@@ -1,0 +1,34 @@
+# sweep kit S1_19 (N1): owner rows 005d8185..005eefb7; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005bc499	B5_binder_other	other	P_self	header_test_first	?RemoveItemFromInventory@CTCInventoryBase@NInventory@@IAEXAAVCThing@@@Z	005d8e20	
+005d8185	B6d_self_other	other	X_self	header_test_first	?TransferOut@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCCharString@@ABK@Z	005d8185	
+005d8446	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_upper_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU_Rb_tree_node_base@2@ABK@Z	005d8446	
+005d84f2	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU_Rb_tree_node_base@2@ABK@Z	005d8933	
+005d8978	B5_binder_other	other	P_self	respell_existing_model	??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABJ@Z	005d8c6a	
+005d92d0	B6d_self_other	other	X_self	header_test_first	?GetEngineGraphic@CTCInventoryItem@@QBEABVCEngineGraphic@@XZ	005d92d0	
+005da180	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCHairCardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHairCardDef@@@@@Z	005d9430	
+005da540	B6c_self_classmove	classmove	X_self	header_test_first	?GetUnsheatheAnim@CTCWeapon@@QBEABVCCharString@@XZ	005da540	
+005da5a0	B6c_self_classmove	classmove	X_self	header_test_first	?GetSheatheAnim@CTCWeapon@@QBEABVCCharString@@XZ	005da5a0	
+005da680	B6b_self_alias	alias	X_self	header_test_first	?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z	005da680	
+005daa00	B6c_self_classmove	classmove	X_self	header_test_first	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ	005daa00	
+005dad10	B6c_self_classmove	classmove	X_self	header_test_first	?IsBlockBrokenOnBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z	005dad10	
+005dae40	B5_binder_other	other	P_self	header_test_first	??1CTCWeapon@@UAE@XZ	005dae20	
+005e0e20	B2_binder_signature	signature	P_self	respell_existing_model	??4?$pair@KVCAnimationEntry@@@std@@QAEAAU01@ABU01@@Z	005e1020,005e2770	
+005e1eb0	B6b_self_alias	alias	X_self	respell_existing_model	?push_back@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEXABQBVCAnimationEntry@@@Z	005e1eb0	
+005e3040	B3_binder_alias	alias	P_self	respell_existing_model	??1?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@QAE@XZ	005e35f0	
+005e3e70	B6d_self_other	other	X_self	header_test_first	?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ	005e3e70	
+005e41e0	B5_binder_other	other	P_self	header_test_first	??1CTCQuestCompletionUI@@UAE@XZ	005e9800	
+005e9c30	B6d_self_other	other	X_self	header_test_first	?IsBetting@CTCTavernGame@@QAE_NXZ	005e9c30	
+005eadc0	B6a_self_signature	signature	X_self	respell_existing_model	?SetStateAfterYesNoAlt@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@0101@Z	005eadc0	
+005eaf30	B6a_self_signature	signature	X_self	respell_existing_model	?SetStateAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@01@Z	005eaf30	
+005eb080	B6a_self_signature	signature	X_self	respell_existing_model	?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z	005eb080	
+005ed210	B5_binder_other	other	P_self	respell_existing_model	??1CScriptModuleGoToLookInDirection@NCameraModes@@UAE@XZ	005ed420	
+005edd04	B3_binder_alias	alias	P_self	header_test_first	?GetAbilityInventoryThingName@CTCInventoryAbilities@@ABE?AVCCharString@@W4EHeroAbility@@@Z	005eefb7	
+005ede7f	B6d_self_other	other	X_self	header_test_first	?GetAbilityGraphicIndex@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	005ede7f	
+005edea3	B6b_self_alias	alias	X_self	header_test_first	?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	005edea3	
+005edff7	B6a_self_signature	signature	X_self	respell_existing_model	?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMW4EHeroAbility@@@Z	005edff7	
+005ee146	B6b_self_alias	alias	X_self	header_test_first	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ	005ee146	
+005ee288	B6a_self_signature	signature	X_self	respell_existing_model	?GetMenuEntryFromCategory@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@W4EUISpellCategory@1@PAV23@@Z	005ee288	
+006ac690	B2_binder_signature	signature	P_self	respell_existing_model	?LearnAbility@CThingPlayerCreature@@QAE_NW4EHeroAbility@@_NJ1@Z	005ee0e7,005eeee6	
+009d49b0	B4_binder_classmove	classmove	P_self	header_test_first	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	005dcf70	
+012554e0	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CMessageOnPickup@NTCMessages@@6B@	005d8c90	

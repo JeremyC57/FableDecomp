@@ -1,0 +1,45 @@
+# sweep kit S1_43 (N1): owner rows 007e0600..007ef700; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004db004	B5_binder_other	other	P_self	header_test_first	??1CTCSmashableBase@@UAE@XZ	007eef60	
+005d8e50	B5_binder_other	other	P_self	header_test_first	?ReturnToInventory@CTCInventoryItem@@QAEXXZ	007ed560,007ed870	
+005da3c0	B3_binder_alias	alias	P_self	respell_existing_model	??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z	007e1df0	
+00654593	B4_binder_classmove	classmove	P_self	header_test_first	?DisplayMiniGameInfo@CDrawQuestInfo@NPlayerGui@@QAEX_NW4EMiniGameType@@J@Z	007e62d0	
+006644f0	B4_binder_classmove	classmove	P_self	header_test_first	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	007ed0a0,007ed170,007ed560,007ed870	
+006e3b10	B2_binder_signature	signature	P_self	respell_existing_model	?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KW4EDialogueLayer@NSpeechGainManager@@_N1@Z	007e5ff0	
+00782390	B4_binder_classmove	classmove	P_self	header_test_first	?OnBoastAccepted@CTCBoastingPosition@@QAEXAAVCThingCreatureBase@@@Z	007ebbc0	
+007b5680	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCActivateQuestDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCActivateQuestDef@@@@@Z	007ef600	
+007dfe20	B5_binder_other	other	P_self	header_test_first	??1CTCTeleporter@@UAE@XZ	007e0600	
+007e0670	B6b_self_alias	alias	X_self	header_test_first	?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z	007e0670	
+007e0700	B6b_self_alias	alias	X_self	header_test_first	?IsAvailableForSprint@CTCHeroSpecialMovement@@QBE_NXZ	007e0700	
+007e0b20	B5_binder_other	other	P_self	header_test_first	??1CTCHeroSpecialMovement@@UAE@XZ	007e0b00	
+007e1230	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCAICreatureWillPowerIndicatorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAICreatureWillPowerIndicatorDef@@@@@Z	007e0e70	
+007e1510	B5_binder_other	other	P_self	respell_existing_model	??1CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE@XZ	007e1aa0	
+007e1d30	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCBonusItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z	007e1eb0,007ed870,007edbe0,007edd60	
+007e24d0	B5_binder_other	other	P_self	respell_existing_model	??1CTCFishingRod@@UAE@XZ	007e24b0	
+007e3370	B5_binder_other	other	P_self	header_test_first	??1CTCCameraCollision@@UAE@XZ	007e3350	
+007e35f0	B6d_self_other	other	X_self	respell_existing_model	?SetPos@CTCAtmosPlayer@@QAEXABVC3DVector@@@Z	007e35f0	
+007e48e0	B5_binder_other	other	P_self	header_test_first	??1CTCWillResponse@@UAE@XZ	007e48c0	
+007e4c70	B5_binder_other	other	P_self	respell_existing_model	??1CTCCreditsUI@@UAE@XZ	007e4c50	
+007e5820	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z	007e50c0,007e5680	thin_row
+007e7030	B5_binder_other	other	P_self	header_test_first	??1CTCOracleMinigame@@UAE@XZ	007e7010	
+007e7400	B6d_self_other	other	X_self	header_test_first	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	007e7400	
+007e7430	B6d_self_other	other	X_self	header_test_first	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	007e7430	
+007e7440	B6d_self_other	other	X_self	header_test_first	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	007e7440	
+007e7460	B6d_self_other	other	X_self	header_test_first	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7460	
+007e8200	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCReadableDef@@@@@Z	007e8140	
+007e9250	B5_binder_other	other	P_self	header_test_first	?UpdateBestDist@CTCAvoidRegionExit@@QAEXXZ	007e9410	
+007ea040	B5_binder_other	other	P_self	respell_existing_model	??$GetAllThings@VCThing@@V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@AAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z	007e92d0	
+007ea280	B6d_self_other	other	X_self	header_test_first	?IsTargetable@CTCTargeted@@QBE_NXZ	007ea280	
+007ea2b0	B6d_self_other	other	X_self	header_test_first	?ReturnToDefaultTargetingFlags@CTCTargeted@@QAEXXZ	007ea2b0	
+007ea2d0	B6d_self_other	other	X_self	header_test_first	?GetNumTargetPoints@CTCTargeted@@QBEJXZ	007ea2d0	
+007eab90	B5_binder_other	other	P_self	header_test_first	?OnActionUse@CTCActionUseBase@@UAEXAAVCThing@@@Z	007edfd0	
+007ecfd0	B4_binder_classmove	classmove	P_self	header_test_first	??0CCreatureAction_DropWeapon@@QAE@AAVCThingCreatureBase@@@Z	007ed0a0	
+007ed780	B4_binder_classmove	classmove	P_self	header_test_first	??0CCreatureAction_ShowItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z	007ed870	
+007edee0	B2_binder_signature	signature	P_self	respell_existing_model	?OnActionUseCommon@CTCCarriedActionUseTrophy@@AAEXAAVCThing@@@Z	007edfd0	
+007ee660	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPFirstThing@VCThingFilter_HasTC@@$$CBVCThingVillage@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@PAPBVCThingVillage@@@Z	007ee660	
+007ee7e0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_OpenChest@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	007ee7e0	
+007efc50	B3_binder_alias	alias	P_self	respell_existing_model	??$GetSubDef@VCDecapitationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDecapitationDef@@@@@Z	007ef700	
+00843610	B4_binder_classmove	classmove	P_self	header_test_first	??0CCreatureAction_UseWallMount@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	007edcd0,007eddf0	
+0085f470	B4_binder_classmove	classmove	P_self	header_test_first	?IsAvailableForHeroSprint@NCreatureMode@@YI_NABVCThing@@@Z	007e0750	
+0126deac	B7_fixable_vft_data	data_other	no_row	header_test_first	?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB	007ed2c0	
+013756f0	B7_fixable_vft_data	data_other	no_row	header_test_first	?MultipleStaticMeshesToDraw@NGlobalConsole@@3JA	007e15c0	

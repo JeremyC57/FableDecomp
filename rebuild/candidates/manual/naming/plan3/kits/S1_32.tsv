@@ -1,0 +1,20 @@
+# sweep kit S1_32 (N1): owner rows 00720cb0..0072f0e0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005ba48a	B4_binder_classmove	classmove	P_self	header_test_first	??0CCompositeBlendDesc@@QAE@ABV0@@Z	00720cb0	
+006b0c10	B5_binder_other	other	P_self	header_test_first	?SetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z	00726750	
+007222b0	B3_binder_alias	alias	P_self	header_test_first	?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z	007222f0	
+007223d0	B5_binder_other	other	P_self	header_test_first	??1CTCHeroMorph@@UAE@XZ	007223b0	
+00722d30	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCSmokeGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSmokeGeneratorDef@@@@@Z	00722590	
+00723f90	B5_binder_other	other	P_self	header_test_first	??1CTCPhysicsStandard@@UAE@XZ	00725ef0,00727200	
+00727b40	B5_binder_other	other	P_self	header_test_first	??1CTCRandomAppearanceMorph@@UAE@XZ	00728590	
+00727c20	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	00727c20	
+007280c0	B3_binder_alias	alias	P_self	header_test_first	?UpdateMorphSet@CTCRandomAppearanceMorph@@AAEXXZ	007283f0	
+0072a4a0	B6b_self_alias	alias	X_self	header_test_first	?SetPCameraPoint@CScriptModuleBase@NCameraModes@@QAEXAAVCThing@@@Z	0072a4a0	
+0072ac90	B6a_self_signature	signature	X_self	respell_existing_model	?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NW4EHeroAbility@@@Z	0072ac90	
+0072da60	B5_binder_other	other	P_self	header_test_first	??1CTCSpecialAbilities@@UAE@XZ	0072da40	
+0072dbe0	B5_binder_other	other	P_self	header_test_first	??1CTCInventoryMagic@@UAE@XZ	0072dd30	
+0072dd60	B5_binder_other	other	P_self	respell_existing_model	?AddThingToOwnerTC@CTCMeshAutomaticEntityCreator@@AAEXAAVCThing@@@Z	0072df50	
+0072ef60	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCBuyHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyHouseDef@@@@@Z	0072e7f0	
+0072f0e0	B6d_self_other	other	X_self	header_test_first	?SetRespawnable@CTCDummyVillager@@QAEX_N@Z	0072f0e0	
+0126653c	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CTCRandomAppearanceMorph@@6BCTCAppearanceMorphBase@@@	00728000	
+0138306c	B7_fixable_vft_data	data_classmove	no_row	header_test_first	?CurrentCreatureGlobalDefNum@CTCSummonSpell@@0JA	0072ab40	

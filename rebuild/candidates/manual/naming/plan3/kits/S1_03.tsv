@@ -1,0 +1,27 @@
+# sweep kit S1_03 (N1): owner rows 004404b0..0044ffbd; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0043a570	B5_binder_other	other	P_self	header_test_first	??1CPlayerGui@@UAE@XZ	00444f20	
+00442610	B5_binder_other	other	P_self	header_test_first	??1CMiniMapDisplay@@UAE@XZ	004426e0	
+00444600	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QAEXPAVCDrawAutoPickups@NPlayerGui@@@Z	00444600	
+004447c0	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@QAEXPAVCDrawScriptScreenText@NPlayerGui@@@Z	004447c0	
+00444910	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@QAEXPAVCDrawWorldTime@NPlayerGui@@@Z	00444910	
+004449f0	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@QAEXPAVCDrawLetterBoxBlackBars@NPlayerGui@@@Z	004449f0	
+00444bb0	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@QAEXPAVCDrawSpiritScores@NPlayerGui@@@Z	00444bb0	
+00444c90	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@QAEXPAVCDrawMouseCursor@NPlayerGui@@@Z	00444c90	
+00445270	B3_binder_alias	alias	P_self	header_test_first	?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z	004453e0	
+00445b90	B6d_self_other	other	X_self	header_test_first	?IsToggleSpells@CGamePlayerInterface@@QBE_NXZ	00445b90	
+00445ba0	B6b_self_alias	alias	X_self	header_test_first	?IsToggleSneak@CGamePlayerInterface@@QBE_NXZ	00445ba0	
+00445bb0	B6b_self_alias	alias	X_self	header_test_first	?IsToggleExpressionShift@CGamePlayerInterface@@QBE_NXZ	00445bb0	
+00445bc0	B6b_self_alias	alias	X_self	header_test_first	?IsRequireAttackButtonHeldForFlourish@CGamePlayerInterface@@QBE_NXZ	00445bc0	
+004485e0	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??$__push_heap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@HU12@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@HHU10@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z	00448950	
+00449b40	B6d_self_other	other	X_self	header_test_first	?RemovePlayerCharacter@CPlayerManager@@QAEXJ@Z	00449b40	
+00449b60	B6b_self_alias	alias	X_self	header_test_first	?GetMultiplayerColour@CPlayerManager@@QBE?AVCRGBColour@@J@Z	00449b60	
+0044a140	B5_binder_other	other	P_self	header_test_first	??1CPlayerManager@@UAE@XZ	0044c030	
+0044c4ab	B4_binder_classmove	classmove	P_self	header_test_first	??0CCombatAbilityStrafingData@@QAE@W4ECombatAbilityInterfaceType@@@Z	0044c57d	
+0044c4d5	B4_binder_classmove	classmove	P_self	header_test_first	??0CCombatAbilityProjectileAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z	0044c59d	
+0044c57d	B6b_self_alias	alias	X_self	header_test_first	??0CCombatAbilityStrafeDef@@QAE@XZ	0044c57d	
+0044f81a	B5_binder_other	other	P_self	header_test_first	??1CHeroMarriageDef@@UAE@XZ	0044f7fe	
+0044f969	B6d_self_other	other	X_self	header_test_first	?Alloc@CContextSensitiveItemDef@@SIPAVCDefClassBase@@XZ	0044f969	
+0044fec7	B6d_self_other	other	X_self	respell_existing_model	?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ	0044fec7	
+00487bd0	B3_binder_alias	alias	P_self	header_test_first	?UninitCharacter@CPlayer@@QAEXXZ	00449b40	
+00a0d810	B2_binder_signature	signature	P_self	respell_existing_model	??1CInputProcessManager@@UAE@XZ	00446be0	

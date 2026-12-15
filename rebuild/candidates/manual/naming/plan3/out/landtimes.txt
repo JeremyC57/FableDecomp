@@ -1,0 +1,76 @@
+g11	356 s	5.9 min
+g12	502 s	8.4 min
+g09	416 s	6.9 min
+g13	512 s	8.5 min
+g10	406 s	6.8 min
+g14	414 s	6.9 min
+g20	355 s	5.9 min
+g15	329 s	5.5 min
+g16	325 s	5.4 min
+g40	544 s	9.1 min
+g41	367 s	6.1 min
+g50	365 s	6.1 min
+g42	383 s	6.4 min
+g51	347 s	5.8 min
+g43	336 s	5.6 min
+g52	334 s	5.6 min
+g53	326 s	5.4 min
+g54	328 s	5.5 min
+g44	356 s	5.9 min
+g55	323 s	5.4 min
+g57	321 s	5.3 min
+g58	-86037 s	-1434.0 min
+g60	367 s	6.1 min
+g61	315 s	5.2 min
+g45	334 s	5.6 min
+g62	329 s	5.5 min
+g63	319 s	5.3 min
+g64	315 s	5.2 min
+g65	333 s	5.5 min
+g66	321 s	5.3 min
+g67	314 s	5.2 min
+r01	358 s	6.0 min
+r02	489 s	8.2 min
+r03	341 s	5.7 min
+t01	1127 s	18.8 min
+r05	329 s	5.5 min
+r06	369 s	6.2 min
+t04	323 s	5.4 min
+t05	318 s	5.3 min
+t06	330 s	5.5 min
+t07	333 s	5.5 min
+r07	552 s	9.2 min
+r10	423 s	7.0 min
+t02	828 s	13.8 min
+r11	363 s	6.0 min
+t08	347 s	5.8 min
+t10	278 s	4.6 min
+t11	415 s	6.9 min
+r12	433 s	7.2 min
+r13	403 s	6.7 min
+r14	431 s	7.2 min
+n01	377 s	6.3 min
+r16	410 s	6.8 min
+r15	471 s	7.8 min
+n02	388 s	6.5 min
+n03	398 s	6.6 min
+n04	392 s	6.5 min
+n05	438 s	7.3 min
+n06	581 s	9.7 min
+n07	404 s	6.7 min
+n08	399 s	6.7 min
+n09	418 s	7.0 min
+r20	579 s	9.7 min
+n10	420 s	7.0 min
+n=64 min=-1434.0 median=6.1 mean=-15.8 max=18.8 (minutes)
+ t0* n=7 median=5.5
+ t1* n=2 median=5.8
+ n* n=10 median=6.7
+ r* n=14 median=6.9
+failures / stops:
+   22:00:57 g20 FAILED: CHAIN_STOP uncommitted files of another agent: rebuild/candidates/manual/pending/2026-12-
+   05:54:12 r04 FAILED:
+   07:37:01 t11: tree dirty for 30 min
+   07:49:21 t11 FAILED: CHAIN_STOP HEAD owner 009363d0 does not compile CHAIN_STOP land_check
+   09:36:37 n09 FAILED: CHAIN_STOP vtgate2 00d1e3e0 differs from the recorded verdict CHAIN_STOP land_check
+   09:49:16 r20 FAILED: CHAIN_STOP new file over 400k: rebuild/candidates/manual/batches/2026-12-15_landing_adv_r

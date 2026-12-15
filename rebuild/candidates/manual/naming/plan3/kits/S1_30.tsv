@@ -1,0 +1,31 @@
+# sweep kit S1_30 (N1): owner rows 006f0e80..006ff2c0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006ed480	B5_binder_other	other	P_self	header_test_first	??1CCombatManager@@UAE@XZ	006f5120	
+006f0c70	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@AB_K@Z	006f2760	
+006f0cf0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@AB_K@Z	006f27b0	
+006f0e80	B6b_self_alias	alias	X_self	respell_existing_model	??$GetDef@VCAttackPatternDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCAttackPatternDef@@@@@Z	006f0e80	
+006f1770	B5_binder_other	other	P_self	header_test_first	??1CCombatSequenceGeneric@@UAE@XZ	006f1750	
+006f19f0	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@ABV01@@Z	006f4990	
+006f33a0	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@ABV01@@Z	006f46d0	
+006f43c0	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z	006f46d0	
+006f5720	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?SetHitter@CCombatAction_GenericStrikeResponseBase@@UAEXABVCThing@@@Z	006f5720	
+006f8390	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@EBEPAVCCreatureActionBase@@XZ	006f8390	
+006f8500	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCombatAction_StrikeResponseScorpionKing@@EBEPAVCCreatureActionBase@@XZ	006f8500	
+006f8830	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ	006f8830	
+006f88e0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_HobbeSpellcasterFire@@UBEPAVCCreatureActionBase@@XZ	006f88e0	
+006f8980	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_NymphGetHitDie@@UBEPAVCCreatureActionBase@@XZ	006f8980	
+006f8aa0	B6d_self_other	other	X_self	header_test_first	??0CEvent@NAnimationEvents@@QAE@XZ	006f8aa0	
+006f90d0	B4_binder_classmove	classmove	P_self	header_test_first	?AnimHasEmbeddedEvent@CManager@NAnimationEvents@@ABE_NKABVCCharString@@@Z	006f9720,006f9790	
+006f96c0	B5_binder_other	other	P_self	header_test_first	?GetExtraEventTime@CManager@NAnimationEvents@@ABEMKABVCCharString@@@Z	006f9790	
+006f9b20	B6b_self_alias	alias	X_self	header_test_first	?GetEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	006f9b20	
+006fade0	B4_binder_classmove	classmove	P_self	header_test_first	?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXJABVCEvent@NAnimationEvents@@@Z	006f9820,006f9f90,006fa3f0	
+006fb5c0	B6d_self_other	other	X_self	header_test_first	?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXABV1@@Z	006fa3f0,006fb5c0,006fb830,006fb8f0,006fb960,006fb9c0,006fbae0,006fbb30,006fbbd0,006fbc50,006fbd60,006fbee0,006fbfd0,006fc070,006fc3e0,006fc6a0,006fcb30,006fcb90,006fcd90,006fcea0,006fcf40,006fd1e0	
+006fbe60	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_clear@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXXZ	006fbe60	
+006fc2d0	B4_binder_classmove	classmove	P_self	respell_existing_model	?reserve@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEXI@Z	006fd0b0	
+006fd0b0	B6d_self_other	other	X_self	header_test_first	?DeallocateUnusedMemory@?$CArray@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@@QAEXXZ	006fd0b0	
+006feae0	B6a_self_signature	signature	X_self	respell_existing_model	?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z	006feae0	
+006fefb0	B4_binder_classmove	classmove	P_self	header_test_first	?TransferBinaryIn@CReactionMatch@@UAEXAAVCMemoryDataInputStream@@@Z	006ff040,006ff2c0	
+008bfa40	B3_binder_alias	alias	P_self	header_test_first	??0CCreatureAction_GenericFireProjectileWeapon@@QAE@XZ	006f5ac0	
+008bfce0	B3_binder_alias	alias	P_self	header_test_first	??0CCreatureAction_StrafeForward@@QAE@XZ	006f5610	
+008bfd40	B3_binder_alias	alias	P_self	header_test_first	??0CCreatureAction_StrafeBackward@@QAE@XZ	006f5650	
+00a4ef90	B5_binder_other	other	P_self	header_test_first	?GetAllEventNames@C3DAnimationStats@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	006f9240,006f9820	

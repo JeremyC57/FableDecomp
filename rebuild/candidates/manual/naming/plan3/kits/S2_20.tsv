@@ -1,0 +1,34 @@
+# sweep kit S2_20 (N2): owner rows 009c02d0..009cea70; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0099a6a0	B2_binder_signature	signature	P_self	respell_existing_model	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	009cc9f0	
+009bf7e0	B2_binder_signature	signature	P_self	respell_existing_model	?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	009c0e50,009c1050	
+009c3330	B6a_self_signature	signature	X_self	respell_existing_model	?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z	009c3330,009c3ae0	
+009c3a60	B6a_self_signature	signature	X_self	respell_existing_model	?AllocateBuffer@CFileInstaller@@IAEPAVCBufferChunk@1@_N@Z	009c3a60,009c3ae0	
+009c6020	B6c_self_classmove	classmove	X_self	respell_existing_model	??1CBufferChunk@CFileInstaller@@QAE@XZ	009c6020,009c65c0	
+009c6de0	B3_binder_alias	alias	P_self	header_test_first	??1CActiveFile@CFileInstaller@@QAE@XZ	009c6ee0	
+009c7060	B6b_self_alias	alias	X_self	header_test_first	??0CCompressorZlib@@QAE@ABV0@@Z	009c7060	
+009c72b0	B6c_self_classmove	classmove	X_self	header_test_first	??0CActiveFile@CFileInstaller@@QAE@ABV01@@Z	009c72b0	
+009c8340	B6a_self_signature	signature	X_self	respell_existing_model	?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z	009c8340	
+009c8660	B3_binder_alias	alias	P_self	header_test_first	?CloseTextAndGroups@CDataBank@NGameText@@IAEXXZ	009c8bf0	
+009c87c0	B5_binder_other	other	P_self	header_test_first	??1CDataBank@NGameText@@UAE@XZ	009cb840	
+009cae60	B5_binder_other	other	P_self	respell_existing_model	??1CGroupEntry@NGameText@@UAE@XZ	009cae40	
+009cb1f0	B4_binder_classmove	classmove	P_self	respell_existing_model	?reserve@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@QAEXI@Z	009c82c0	
+009cb2a0	B4_binder_classmove	classmove	P_self	respell_existing_model	?reserve@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@QAEXI@Z	009c82c0	
+009cb350	B5_binder_other	other	P_self	respell_existing_model	??1CTextEntry@NGameText@@UAE@XZ	009cb330	
+009cb4e0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert_overflow@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@IAEXPAVCDataBankTextEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z	009cb740	
+009cb840	B6d_self_other	other	X_self	header_test_first	??_GCDataBank@NGameText@@UAEPAXI@Z	009cb840	
+009cbc50	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	009cbc50	
+009cc350	B6b_self_alias	alias	X_self	header_test_first	?GetMaxEntryIndex@CBankFile@@QBEJXZ	009cc350	
+009cc6f0	B6a_self_signature	signature	X_self	respell_existing_model	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z	009cc6f0	
+009cc9f0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	009cc9f0	
+009ccb20	B6b_self_alias	alias	X_self	header_test_first	?WritePadding@CBankFile@@AAEXK@Z	009ccb20,009cd330	
+009cd850	B3_binder_alias	alias	P_self	header_test_first	?CloseEntries@CBankFile@@AAEXXZ	009ce360	
+009ce370	B3_binder_alias	alias	P_self	header_test_first	?WriteFileInformation@CBankFile@@AAEX_N@Z	009cea70	
+009d4010	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?resize@?$vector@UCRuntimeData@CBankFile@@V?$allocator@UCRuntimeData@CBankFile@@@std@@@std@@QAEXIABUCRuntimeData@CBankFile@@@Z	009ce5e0	pdb_scope_hint
+009d5620	B4_binder_classmove	classmove	P_self	header_test_first	?Sizeof@CBankFileAsyncData@@QBEKXZ	009c8470	
+009d6100	B2_binder_signature	signature	P_self	respell_existing_model	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	009c8340	
+009d9a30	B4_binder_classmove	classmove	P_self	header_test_first	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z	009c0e50,009c1050	
+009f7330	B3_binder_alias	alias	P_self	header_test_first	??1CVsyncCallbackTimer@@QAE@XZ	009c1810	
+01245974	B7_fixable_vft_data	vft_alias	no_row	header_test_first	??_7CCompressorZlib@@6B@	009c7060	
+0129b424	B7_fixable_vft_data	vft_alias	no_row	header_test_first	??_7CACompressor@@6B@	009c7060	
+0129b528	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CDataBank@NGameText@@6BCResourceBank@@@	009c87c0	

@@ -1,0 +1,44 @@
+family	addresses	by_status	kinds	binder_rows	groups	groups_with_header	hdr_addresses	rows_including_hdr	max_hdr_includers	top_headers	thin_rows	flag_counts
+A1_rtti_conflict	75	rtti_conflict:75	deldtor_classdiff:63 deldtor_letters:10 member_classdiff:1 member_letters:1	75	75	61	61	0	18126	engine/CBaseClassNonCopyable.h(18126) engine/CEnginePersistentPrimitiveBase.h(6523) engine/CSuspendableProcessMicrothread.h(1573)	0	vptr_rows:59 no_vptr_row:16
+A2_pdb_multi	48	split_pdb_multi:48	identity:48	2189	28	15	30	284	22589	engine/CArray.h(22589) engine/CCountedPointer.h(17627) engine/CIntelligentPointer.h(7738)	0	
+B1_fixable_access	35	split_fixable:35	access:35	47	29	26	30	1	7889	engine/CTCBase.h(7889) engine/CThing.h(5690) engine/CDiskFileWin32.h(2138)	0	
+B2_binder_signature	142	split_fixable:142	signature:142	178	106	91	121	4	5690	engine/CThing.h(5690) engine/CThingCreatureBase.h(2170) engine/CDiskFileWin32.h(2138)	0	P:3 X_is_self_elsewhere:2
+B3_binder_alias	344	split_fixable:344	alias:344	452	226	183	253	67	17627	engine/CCountedPointer.h(17627) engine/CDefPointer.h(8585) engine/CTCBase.h(7889)	3	P:12 thin_row:3
+B4_binder_classmove	335	split_fixable:335	classmove:335	700	170	119	187	80	21284	engine/CBaseClass.h(21284) engine/CBaseClassNonCopyable.h(18126) engine/CCountedPointer.h(17627)	3	P:6 thin_row:3 X_is_self_elsewhere:2
+B5_binder_other	639	split_fixable:639	other:639	1751	435	354	448	90	22589	engine/CArray.h(22589) engine/C3DVector.h(19759) engine/CCountedPointer.h(17627)	7	P:10 thin_row:7 X_is_self_elsewhere:1
+B6a_self_signature	357	split_fixable:357	signature:357	499	259	224	278	5	5690	engine/CThing.h(5690) engine/CDataOutputStream.h(3645) engine/CDateAndTime.h(2964)	0	X_is_self_elsewhere:3
+B6b_self_alias	523	split_fixable:523	alias:523	565	214	176	347	96	17627	engine/CCountedPointer.h(17627) engine/CResource.h(10420) engine/CClass.h(5771)	0	X_is_self_elsewhere:43 P:3
+B6c_self_classmove	268	split_fixable:268	classmove:268	442	167	98	164	31	22589	engine/CArray.h(22589) engine/CCountedPointer.h(17627) engine/CTCBase.h(7889)	1	X_is_self_elsewhere:34 P:2 thin_row:1
+B6d_self_other	549	split_fixable:549	other:549	760	332	242	381	42	22589	engine/CArray.h(22589) engine/CCountedPointer.h(17627) engine/CVectorMap.h(15441)	0	X_is_self_elsewhere:151 P:7
+B7_fixable_vft_data	400	split_fixable:400	vft_std:170 data_alias:106 data_other:63 vft_alias:38 vft_other:12 vft_signature:8	1048	184	144	267	192	21284	engine/CBaseClass.h(21284) engine/CIVCountedPointeeBase.h(11272) engine/CDefPointeeBase.h(9991)	0	P:13
+B8_fixable_std	179	split_fixable:179	std:179	374	36	15	22	8	22589	engine/CArray.h(22589) engine/CVectorMap.h(15441) engine/CHeroAbilityStatWeight.h(1827)	0	P:7 X_is_self_elsewhere:4
+B9_fixable_odd	4	split_fixable:4	odd:4	17	4	2	2	9	33	engine/CParticleSystem.h(33) engine/CWStringParser.h(12)	0	
+C10_unknown_unverified	848	split_unknown:848	research:848	987	385	77	128	11	22589	engine/CArray.h(22589) engine/CCountedPointer.h(17627) engine/CVectorMap.h(15441)	0	
+C11_unknown_placeholders	239	split_unknown:239	research:239	225	114	4	19	1	17627	engine/CCountedPointer.h(17627) engine/CDefinitionManager.h(1751) engine/CPersistContext.h(658)	0	
+C1_unknown_einit	301	split_unknown:301	einit:301	301	2	0	0	0	0		1	thin_row:1
+C2_unknown_vftable	138	split_unknown:138	vft:138	211	131	12	16	2	20067	engine/CCodaObjectBase.h(20067) libpk/PKCTRList.h(460) libpk/PKCTRRedblackTree.h(285)	0	pdb_scope_hint:8
+C3_unknown_data	366	split_unknown:366	data:366	640	43	30	37	11	7889	engine/CTCBase.h(7889) engine/CCreatureActionBase.h(1916) engine/CWorld.h(1656)	0	pdb_scope_hint:12
+C4_unknown_onto_descriptive	120	split_unknown:120	respell_onto_registered:120	238	83	40	60	3	20067	engine/CCodaObjectBase.h(20067) engine/CCodaObject.h(20030) engine/CCountedPointer.h(17627)	6	thin_row:6 pdb_scope_hint:5
+C5_unknown_std_only	662	split_unknown:662	std_variants:531 std_key_letters:131	593	73	4	13	0	15441	engine/CVectorMap.h(15441) engine/CPersistTraits.h(658) engine/LHHttp2.h(59)	0	pdb_scope_hint:55
+C6_unknown_std_mixed	2239	split_unknown:2239	onto_stlport:2239	2668	135	13	63	0	22589	engine/CArray.h(22589) engine/CCodaObjectBase.h(20067) engine/CVectorMap.h(15441)	4	pdb_scope_hint:388 thin_row:4
+C7_unknown_pdb_hint	409	split_unknown:409	prove_hint:409	433	218	141	250	66	22589	engine/CArray.h(22589) engine/CVectorMap.h(15441) engine/CDataOutputStream.h(3645)	0	pdb_scope_hint:409
+C8_unknown_libpk	789	split_unknown:789	class_first:789	1130	444	61	137	3	19759	engine/C3DVector.h(19759) engine/CIntelligentPointer.h(7738) engine/CFailedAllocationHandler.h(2494)	0	pdb_scope_hint:23
+C9_unknown_audio_sdk	293	split_unknown:293	class_first:293	350	162	33	45	0	20067	engine/CCodaObjectBase.h(20067) engine/C2DVector.h(19759) engine/CBankFile.h(936)	0	pdb_scope_hint:10
+D10_standin_crt	21	standin:21	libsig:21	21	10	1	9	9	17627	engine/CCountedPointer.h(17627)	0	
+D11_standin_scripts_einit_area	85	standin:85	class_first:85	85	80	33	34	2	17627	engine/CCountedPointer.h(17627) engine/CEntityScriptBinding.h(273)	0	
+D12_standin_game_class_placeholder	696	standin:696	class_first:696	698	690	1	1	0	1	engine/CSoundBankLH.h(1)	0	
+D13_standin_game_named_scope	299	standin:299	member_guess:299	305	77	9	11	0	5690	engine/CThing.h(5690) engine/CParsedItem.h(718) engine/CGraphicFrame.h(359)	0	pdb_scope_hint:4
+D1_standin_einit	514	standin:514	einit:514	527	3	0	0	0	0		8	shared:514 thin_row:8
+D2_standin_vftable	142	standin:142	vft:142	146	138	33	33	0	207	engine/CActiveEntityScript.h(207) libpk/CVtable_012b4f60.h(3)	0	
+D3_standin_data	188	standin:188	data:188	158	3	0	0	0	0		0	shared:54
+D4_shared_deleting_dtor	542	standin:542	shared_spelling:542	542	11	0	0	0	0		0	shared:542
+D5_shared_counted_pointer	560	standin:560	shared_spelling:560	562	15	0	0	0	0		0	shared:560 pdb_scope_hint:4
+D5b_template_placeholder_arg	869	standin:869	identify_template_argument:869	870	31	4	678	661	22589	engine/CArray.h(22589) engine/CCountedPointer.h(17627) engine/CDefPointer.h(8585)	0	pdb_scope_hint:3
+D6_shared_other	1468	standin:1468	shared_spelling:1468	1481	188	0	0	0	0		0	shared:1468 pdb_scope_hint:45
+D7_standin_std_shaped	377	standin:377	stl_instance:377	377	372	0	0	0	0		0	pdb_scope_hint:1
+D8_standin_libpk	658	standin:658	class_first:658	724	362	6	134	128	1353	engine/CCombatActionBase.h(1353) libpk/PKCTRList.h(460) engine/CString.h(359)	0	
+D9_standin_audio_sdk	207	standin:207	class_first:207	259	113	1	20	20	460	libpk/PKCTRList.h(460)	0	
+E1_rtti_emit_deleting_dtor	763	rtti_identified:763	deldtor:763	766	763	615	615	15	7000	engine/CSymbolMap.h(7000) engine/CClass.h(5771) engine/CDiskFileWin32.h(2138)	0	vptr_rows:750 no_vptr_row:13
+E2_rtti_emit_letters	256	rtti_identified:256	letters_virtual:256	256	182	148	213	7	1755	engine/CGameScriptInterface.h(1755) engine/CWorld.h(1656) engine/CBankFile.h(936)	0	
+E3_rtti_emit_member	537	rtti_identified:537	member_onto_class:537	537	301	270	503	201	6523	engine/CEnginePersistentPrimitiveBase.h(6523) engine/CResourceList.h(2436) engine/CGameScriptInterface.h(1755)	0	
+F1_unverified_pdb_hint	616	agree_unverified:616	prove_hint:616	802	411	303	433	30	19759	engine/C3DVector.h(19759) engine/C2DCoordI.h(19759) engine/CVectorMap.h(15441)	0	pdb_scope_hint:616

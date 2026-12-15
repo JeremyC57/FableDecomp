@@ -1,0 +1,11 @@
+# sweep kit S1_42 (N1): owner rows 007d2200..007dfc80; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005ea000	B5_binder_other	other	P_self	header_test_first	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	007d5ad0,007d7520	
+005ea400	B3_binder_alias	alias	P_self	header_test_first	?DrawBetAndMoney@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z	007d7c30	
+005eb4b0	B2_binder_signature	signature	P_self	respell_existing_model	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	007d7ba0	
+007d1aa0	B5_binder_other	other	P_self	header_test_first	??1CTCTavernGameCoinBase@@UAE@XZ	007d2200,007d2240,007d4d90	
+007dca90	B5_binder_other	other	P_self	header_test_first	??1CTCTavernGameCardBlackjack@@UAE@XZ	007dca70	
+007de440	B5_binder_other	other	P_self	header_test_first	??1CTCCreatureFlyInCircles@@UAE@XZ	007de420	
+007df380	B6b_self_alias	alias	X_self	header_test_first	??1CCreatureAction_UseWallMount@@UAE@XZ	007df380	
+007dfaf0	B5_binder_other	other	P_self	header_test_first	??1CTCWallMountEffects@@UAE@XZ	007dfad0	
+007dfca0	B5_binder_other	other	P_self	header_test_first	??1CTCFish@@UAE@XZ	007dfc80	

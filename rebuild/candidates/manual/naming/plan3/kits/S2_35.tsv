@@ -1,0 +1,29 @@
+# sweep kit S2_35 (N2): owner rows 00bd1f70..00bdebf0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004c2e90	B2_binder_signature	signature	P_self	respell_existing_model	??1C3DAnimationInterpolator@@UAE@XZ	00bd9250	
+00bd27f0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bd27f0	
+00bd2920	B3_binder_alias	alias	P_self	header_test_first	?Update@CEngineInternalPrimitiveAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z	00bd2b70	
+00bd2bc0	B3_binder_alias	alias	P_self	header_test_first	?Update@CEngineInternalPrimitive2DAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z	00bd2d50	
+00bd7ef0	B5_binder_other	other	P_self	header_test_first	??1CEnginePrimitiveManagerAnimatedMeshesBase@@UAE@XZ	00bd8680,00bd86a0	
+00bd8a60	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKV?$CArray@VC3DVector@@@@@2@0@Z	00bd8a60	
+00bd9250	B5_binder_other	other	P_self	header_test_first	??1CEngineInternalPrimitiveAnimatedMesh@@UAE@XZ	00bd94c0,00bd96f0,00bd9920,00bd9a40,00bd9a70	
+00bd93c0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PeekRenderInfoMeshBase@CEngineInternalPrimitiveAnimatedMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ	00bd93c0	
+00bd9820	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetMorphInfo@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	00bd9820	
+00bd9a30	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetMorphInfo@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	00bd9a30	
+00bd9ac0	B6d_self_other	other	X_self	header_test_first	?FrameStart@CEngineLandscapeMemoryManager@@QAEXXZ	00bd9ac0	
+00bd9ed0	B5_binder_other	other	P_self	header_test_first	??1CEngineLandscapeMemoryManager@@UAE@XZ	00bdaf60	
+00bda470	B6a_self_signature	signature	X_self	respell_existing_model	?AllocateTexture@CEngineLandscapeMemoryManager@@QAEPAVCTexture@@PAVCMovableResource@@ABVC2DExtentsI@@JABVCPixelFormat@@K_N@Z	00bda470	
+00bdbb70	B3_binder_alias	alias	P_self	header_test_first	??0CEngineVSConstantLayoutBasic@@QAE@XZ	00bdb080,00bdb400	
+00bdc040	B6d_self_other	other	X_self	header_test_first	?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ	00bdc040	
+00bdc060	B6c_self_classmove	classmove	X_self	header_test_first	?RenderBackground@CEngineLandscapeMap@@QAEXXZ	00bdc060	
+00bdc130	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z	00bdc130	
+00bdcbb0	B6a_self_signature	signature	X_self	respell_existing_model	?InvalidateEdge@CEngineLandscapeMap@@QAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00bdcbb0	
+00bddfb0	B6c_self_classmove	classmove	X_self	respell_existing_model	??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ	00bddfb0	
+00bde020	B6c_self_classmove	classmove	X_self	respell_existing_model	?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bde020,00bde160,00bdebf0	
+00bde390	B4_binder_classmove	classmove	P_self	respell_existing_model	?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	00bdebf0	
+00bde600	B4_binder_classmove	classmove	P_self	respell_existing_model	?CreatePrimitiveOfType@CObjectTypeCollection@CLocalDetailCacheMap@@QAEPAVCLocalDetailPrimitiveBase@@W4LOCAL_DETAIL_PRIMITIVE_TYPE@@@Z	00bde680	
+00bde680	B6c_self_classmove	classmove	X_self	respell_existing_model	?Load@CObjectTypeCollection@CLocalDetailCacheMap@@QAE_NAAVCDataInputStream@@ABVCObjectTypeCollectionPalette@2@@Z	00bde680	
+00bdeb50	B4_binder_classmove	classmove	P_self	respell_existing_model	?StaticUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z	00bdebf0	
+00becde0	B3_binder_alias	alias	P_self	header_test_first	?InitialiseTextureDecals@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@@Z	00bd2b70	
+00bf62e0	B5_binder_other	other	P_self	header_test_first	??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z	00bdc180	
+012a7df0	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CQuadTreeElement@CLocalDetailCacheMap@@6B@	00bddfb0	

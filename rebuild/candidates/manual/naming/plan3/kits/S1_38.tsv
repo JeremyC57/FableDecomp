@@ -1,0 +1,23 @@
+# sweep kit S1_38 (N1): owner rows 00770230..0077fed0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004df88a	B3_binder_alias	alias	P_self	respell_existing_model	??1?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ	00771030	
+0076fb00	B3_binder_alias	alias	P_self	respell_existing_model	??0?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAE@ABV01@@Z	00770cd0	
+00770ac0	B5_binder_other	other	P_self	header_test_first	??1CTCWeaponTrail@@UAE@XZ	00770aa0	
+00771f30	B5_binder_other	other	P_self	header_test_first	??1CTCHeroPodium@@UAE@XZ	00771f10	
+00777000	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In3DRange@@@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In3DRange@@@@PAPAVCThing@@@Z	00777000	
+00777790	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCShopItem@@@2@0@Z	00777ba0	
+00778210	B6c_self_classmove	classmove	X_self	respell_existing_model	?push_back@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEXABUGoodsPlace@CTCShop@@@Z	007748e0,00778210	
+007783f0	B5_binder_other	other	P_self	header_test_first	??1CTCShop@@UAE@XZ	007783d0	
+00778610	B2_binder_signature	signature	P_self	respell_existing_model	?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z	007786f0	
+00778900	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCTimeAppearanceFadeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@@Z	007786f0	
+00778b30	B6b_self_alias	alias	X_self	header_test_first	?AddRelative@CTCFamilyMember@@QAEXABVCThing@@@Z	00778b30	
+00778d20	B5_binder_other	other	P_self	header_test_first	??1CTCFamilyMember@@UAE@XZ	00778d00	
+007795a0	B5_binder_other	other	P_self	header_test_first	??1CTCDRegionExit@@UAE@XZ	00779990	
+0077b070	B6b_self_alias	alias	X_self	header_test_first	?SetPTCReceptor@CTCActivationTrigger@@QAEXPAVCTCActivationReceptorBase@@@Z	0077b070	
+0077cca0	B3_binder_alias	alias	P_self	header_test_first	?DoStopRunning@CTCHighlightItem@@IAEXXZ	0077cde0	
+0077d080	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCHighlightItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z	0077cb60,0077cbe0,0077cca0,0077cd50	
+0077d3e0	B6d_self_other	other	X_self	header_test_first	?OnHeroCloseDoor@CTCHeroCentre@@QAEXXZ	0077d3e0	
+0077e430	B3_binder_alias	alias	P_self	respell_existing_model	??$GetSubDef@VCHeroCentreDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroCentreDef@@@@@Z	0077d3d0	
+0077f5c0	B5_binder_other	other	P_self	respell_existing_model	??1CTCHeroCentreDoorMarker@@UAE@XZ	0077fed0	
+008ec850	B3_binder_alias	alias	P_self	header_test_first	??0CTCDegradableBase@@IAE@AAVCThing@@@Z	007710d0	
+009f1760	B5_binder_other	other	P_self	header_test_first	?AddData@CGameEvent@@QAEXJPBX@Z	00773b20	

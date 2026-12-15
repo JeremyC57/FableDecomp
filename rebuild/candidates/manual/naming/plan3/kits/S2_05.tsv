@@ -1,0 +1,34 @@
+# sweep kit S2_05 (N2): owner rows 00890250..00898840; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004374d0	B5_binder_other	other	P_self	header_test_first	?ForceOpen@CPlayerGui@@QAEXXZ	00892050	
+00437800	B3_binder_alias	alias	P_self	header_test_first	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z	008918c0	
+00437ce0	B3_binder_alias	alias	P_self	header_test_first	?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ	00891fa0	
+00438440	B5_binder_other	other	P_self	header_test_first	?ForceClose@CPlayerGui@@QAEXXZ	00892050	
+0043a2a0	B3_binder_alias	alias	P_self	header_test_first	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z	00892810	
+004af610	B3_binder_alias	alias	P_self	header_test_first	?IsQuestActive@CQuestManager@@QBE_NABVCCharString@@@Z	00896a30	
+004af670	B5_binder_other	other	P_self	header_test_first	?GetAvailableQuestCardDefNameFromScriptName@CQuestManager@@QBEABVCCharString@@ABV2@@Z	00891490	
+004b0160	B5_binder_other	other	P_self	header_test_first	?OnQuestFinishScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z	00892f80	
+004b0d30	B3_binder_alias	alias	P_self	header_test_first	?SetQuestCardObjective@CQuestManager@@QAE_NABVCCharString@@000@Z	00896a30	
+004b1d30	B5_binder_other	other	P_self	header_test_first	?SetQuestAsCompleted@CQuestManager@@QAE_NABVCCharString@@_N11@Z	00892f80	
+004b4260	B5_binder_other	other	P_self	header_test_first	?ActivateMultipleQuests@CQuestManager@@QAE_NABV?$CArray@VCCharString@@@@_N1@Z	00892ea0,00892ee0	thin_row
+004fc180	B3_binder_alias	alias	P_self	header_test_first	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	00891e30	
+005829cd	B4_binder_classmove	classmove	P_self	header_test_first	?RemoveContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@@Z	00896e60	
+0058502d	B4_binder_classmove	classmove	P_self	header_test_first	?AddContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@JJ@Z	00896e60	
+00593666	B5_binder_other	other	P_self	respell_existing_model	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	008954a0	thin_row
+005bfa8e	B5_binder_other	other	P_self	header_test_first	?ConfiscateAllItems@CTCInventoryBase@NInventory@@QAEXXZ	008986d0,008987e0	
+005bfac6	B3_binder_alias	alias	P_self	header_test_first	?ConfiscateAllItemsOfType@CTCInventoryBase@NInventory@@QAEXJ@Z	00898840	
+005bfc90	B3_binder_alias	alias	P_self	header_test_first	?GetBestFishWeight@CTCInventoryBase@NInventory@@QBEMJ@Z	00895a10	
+00634160	B5_binder_other	other	P_self	header_test_first	?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z	008913c0	
+0064f885	B3_binder_alias	alias	P_self	header_test_first	?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z	00891ad0	
+0065b349	B3_binder_alias	alias	P_self	header_test_first	?TryToRespawnDefNamed@CTCVillage@@QAEPAVCThingAICreature@@ABVCCharString@@ABVC3DVector@@@Z	00896120	
+006a1620	B5_binder_other	other	P_self	header_test_first	?IsThingCarryingRangedWeapon@CTCCarrying@@SI_NABVCThing@@@Z	00890250	
+006e5800	B3_binder_alias	alias	P_self	header_test_first	?AddPersonToConversation@CScriptConversationManager@@QAEXJAAVCThing@@@Z	00890710	
+006e71f0	B3_binder_alias	alias	P_self	header_test_first	?Rest@CGameScriptInterface@@IBEXM@Z	00892f80,00892fd0	
+006e7510	B5_binder_other	other	P_self	header_test_first	?GetMinWorldFrameForMessages@CGameScriptInterface@@IBEJXZ	00893ec0,00893f80,00894300,00894370	
+006e7530	B5_binder_other	other	P_self	header_test_first	?GetMaxWorldFrameForMessages@CGameScriptInterface@@IBEJXZ	00893ec0,00893f80,00894300,00894370	
+0082a340	B3_binder_alias	alias	P_self	header_test_first	?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z	00891fa0	
+00892810	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z	00892810	
+008954a0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z	008954a0	
+00896120	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z	00896120	
+008abf20	B3_binder_alias	alias	P_self	respell_existing_model	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@VCMessageEventFilter_OccuredBetween@@@@@Z	00893960	
+013b89fc	B7_fixable_vft_data	data_alias	no_row	header_test_first	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	00892d80	

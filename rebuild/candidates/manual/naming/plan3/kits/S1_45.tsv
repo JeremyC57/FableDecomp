@@ -1,0 +1,33 @@
+# sweep kit S1_45 (N1): owner rows 008100a0..0081e9f0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+007beff0	B4_binder_classmove	classmove	P_self	header_test_first	?GetPWeapon@CTCShotDefinitionBase@NThingShot@@QBEPAVCThing@@XZ	00811760	
+00810c80	B3_binder_alias	alias	P_self	respell_existing_model	??$GetSubDef@VCExplosiveTrailDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosiveTrailDef@@@@@Z	008100a0	
+00810f50	B6d_self_other	other	X_self	respell_existing_model	??RCIsHitEventBlocked@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00810f50	
+00810f90	B6b_self_alias	alias	X_self	respell_existing_model	??RCIsHitEventHasHitByThing@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00810f90	
+008110a0	B6a_self_signature	signature	X_self	respell_existing_model	??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z	008110a0	
+00811100	B6c_self_classmove	classmove	X_self	respell_existing_model	??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00811100	
+008116d0	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??1CEventShownItem@@QAE@XZ	00812130	
+00813c50	B6a_self_signature	signature	X_self	respell_existing_model	?OnHeroBoast@CTCBoastingPodium@@QAEXJAAVCThingCreatureBase@@@Z	00813c50	
+008148c0	B3_binder_alias	alias	P_self	respell_existing_model	??$GetSubDef@VCBoastingPodiumDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBoastingPodiumDef@@@@@Z	00813b70	
+00815290	B6d_self_other	other	X_self	header_test_first	?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	00815290	
+008152a0	B6d_self_other	other	X_self	header_test_first	?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	008152a0	
+008152b0	B6d_self_other	other	X_self	header_test_first	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	008152b0	
+008153c0	B3_binder_alias	alias	P_self	header_test_first	?GetPCombatFirstHitLocationPosInside@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABVC3DVector@@@Z	00815870	
+008158d0	B5_binder_other	other	P_self	respell_existing_model	?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z	00815ba0,00815c40	
+008168b0	B6a_self_signature	signature	X_self	respell_existing_model	?GetPCombatFirstHitLocationIntersectionWithFiniteLine@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABVC3DVector@@0AAV4@1M@Z	008168b0	
+008169b0	B6a_self_signature	signature	X_self	respell_existing_model	?GetPCombatFirstHitLocationIntersectionWithTriangle@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1M@Z	008169b0	
+008182e0	B6b_self_alias	alias	X_self	respell_existing_model	??$sort_heap@PAUTHitLocationIntersectionElement@?A0x5ebd2a70@@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0x5ebd2a70@@0UTHitLocationIntersectionElementPred@2@@Z	008182e0	
+00819280	B6b_self_alias	alias	X_self	respell_existing_model	??$fill@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0ABU10@@Z	00819280	
+008192b0	B6b_self_alias	alias	X_self	respell_existing_model	??$fill@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0ABU10@@Z	008192b0	
+0081ace0	B6c_self_classmove	classmove	X_self	respell_existing_model	?TransferBinaryOut@CTextureMorphs@@QBEXAAVCDataOutputStream@@@Z	0081ace0	
+0081ad50	B6c_self_classmove	classmove	X_self	respell_existing_model	?TransferBinaryOut@CParticleMorphs@@QBEXAAVCDataOutputStream@@@Z	0081ad50	
+0081ce50	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_fill_insert@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@IAEXPAU?$pair@KVCEntry@CSkeletalMorphs@@@2@IABU32@@Z	0081ce50	
+0081df50	B4_binder_classmove	classmove	P_self	respell_existing_model	?resize@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@QAEXI@Z	0081ae50	
+0081e4f0	B6b_self_alias	alias	X_self	header_test_first	?ConvertFromOld@CFileFormatBrush@@QAEXPBVCOldFileFormatBrush@@@Z	0081e4f0	
+0081e810	B6c_self_classmove	classmove	X_self	header_test_first	?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z	0081e810	
+008688c0	B3_binder_alias	alias	P_self	header_test_first	?IsShotStrike@CHitParameters@@QBE_NXZ	00810f70	
+008f6050	B4_binder_classmove	classmove	P_self	header_test_first	?Clear@CHeightMap@@AAEXXZ	0081e7e0	
+00a58b50	B4_binder_classmove	classmove	P_self	header_test_first	?GetFirstIntersectionWithTriangle@CSphere@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1@Z	00814d90	
+00a593f0	B4_binder_classmove	classmove	P_self	header_test_first	?GetFirstIntersectionWithTriangle@CCylinder@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1@Z	00815c40	
+00a59fd0	B4_binder_classmove	classmove	P_self	header_test_first	?GetFirstIntersectionWithFiniteLine@CCylinder@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z	00815ba0	
+012723d8	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CEventShownItem@NEntityEvents@@6B@	008116d0	

@@ -1,0 +1,19 @@
+# sweep kit S2_33 (N2): owner rows 00bb0970..00bbf360; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0084ace0	B4_binder_classmove	classmove	P_self	respell_existing_model	?remove@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	00bbce10	
+00988140	B2_binder_signature	signature	P_self	respell_existing_model	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	00bb8090	
+00bb16e0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetWorldPosition@CEngineInternalPrimitiveSprite@@UAE_NAAVC3DVector@@@Z	00bb16e0	
+00bb6730	B5_binder_other	other	P_self	header_test_first	??1CEngineClothRenderer@@UAE@XZ	00bb6710	
+00bb6a30	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerWeatherMask@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bb6a30	
+00bb6a50	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bb6a50	
+00bb6ce0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveParticleDecal@@UAEXABVCEnginePrimitive@@K@Z	00bb6ce0	
+00bb6e00	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bb6e00	
+00bba440	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateInternalPrimitive@CEnginePrimitiveManagerDecal@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bba440	
+00bba480	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bba480	
+00bbbb00	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?RenderSubPrimitive@CEnginePrimitiveManagerDecal@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bbbb00	
+00bbdd40	B5_binder_other	other	P_self	respell_existing_model	?resize@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEXI@Z	00bbcf70,00bbd1a0	
+00bbf2b0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveParticleSprite@@UAEXABVCEnginePrimitive@@K@Z	00bbf2b0	
+00bbf300	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetWorldPosition@CEngineInternalPrimitiveParticleSprite@@UAE_NAAVC3DVector@@@Z	00bbf300	
+00bbf320	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveParticleSpriteGroup@@UAEXABVCEnginePrimitive@@K@Z	00bbf320	
+00bbf360	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleSpriteGroup@@UAE_NJ@Z	00bbf360	
+01396f9c	B7_fixable_vft_data	data_alias	no_row	header_test_first	?D3DPolyShadeModeTable@CRenderStateManager@@0PAKA	00bb8090	

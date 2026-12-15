@@ -1,0 +1,36 @@
+# sweep kit S2_15 (N2): owner rows 00940180..0094fff0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00618da0	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV01@@Z	00944730,00944e80	
+00658b6b	B3_binder_alias	alias	P_self	header_test_first	?IsCookTime@CTCVillage@@QBE_NXZ	009462a0	
+00659efc	B2_binder_signature	signature	P_self	respell_existing_model	?RemoveThingFromTask@CTCVillage@@QAEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@@Z	00940240	
+00665df0	B3_binder_alias	alias	P_self	header_test_first	?AutoPlaceNear@CThingCreatureBase@@QAE_NABVC3DVector@@M@Z	0094c850	
+007ffdb0	B5_binder_other	other	P_self	header_test_first	?RemoveAsUser@CTCGatherPointBase@@QAEXABVCThing@@@Z	0094b740	
+008fcfa0	B5_binder_other	other	P_self	header_test_first	?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	00940bd0	
+009107b0	B5_binder_other	other	P_self	respell_existing_model	??$GetPBestThing@VCThingFilter_HasDefGlobalIndex@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	00942d40,00942ee0	
+00940bd0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ	00940bd0	
+00941210	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	00941210	
+00941450	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPBestThing@VCIsHopscotchBoard@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsHopscotchBoard@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00941450	
+00941550	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	00941550	
+00941be0	B6a_self_signature	signature	X_self	respell_existing_model	??RCIsFreeHopscotchBoard@@QBE_NABVCThingObject@@@Z	00941be0	
+00942230	B6c_self_classmove	classmove	X_self	header_test_first	??0CIsVeryCloseMotionlessCreature@@QAE@AAVCThingAICreature@@@Z	00942230	
+009426d0	B3_binder_alias	alias	P_self	header_test_first	?PlayLoop@CAIStateGroup_WorkAtSchool@@IAE_NMABVCCharString@@00@Z	00942820,009428a0	
+009428a0	B6b_self_alias	alias	X_self	header_test_first	?CrouchAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z	009428a0	
+00944470	B6a_self_signature	signature	X_self	respell_existing_model	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@V?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@V?$CIntelligentPointer@VCThingAICreature@@@@PBVCTCVillage@@@Z	00944470	
+00945410	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_GetItemOutOfPocket@@QAE@AAVCThingCreatureBase@@J@Z	00945410	
+009454b0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?InitStateGroup@CAIStateGroup_SitForMeal@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	009454b0	
+00945620	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Cleanup@CAIStateGroup_SitForMeal@@UAEXXZ	00945620	
+00945cb0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?InitCreaturePosition@CAIStateGroup_SitForMeal@@MAE_NXZ	00945cb0	
+00945e70	B6c_self_classmove	classmove	X_self	respell_existing_model	??RCIsSeatWithSpaceOwnedBy@?A0xaf7c6789@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z	00945e70	
+00947780	B6a_self_signature	signature	X_self	respell_existing_model	??$GetAllLeafThings@VCThingBuilding@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	00947780	
+009498b0	B4_binder_classmove	classmove	P_self	header_test_first	?OnReplace@CAIStateGroup_GoToPub@@MAEXXZ	0094ca80	
+0094b530	B6c_self_classmove	classmove	X_self	respell_existing_model	??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z	0094b530	
+0094b740	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CAIStateGroup_SitInPub@@MAEXXZ	0094b740	
+0094bb20	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ	0094bb20	
+0094f090	B6b_self_alias	alias	X_self	header_test_first	?GetLandPos@CAIStateGroup_BalverineCornered@@ABE?AVC3DVector@@ABVCThing@@@Z	0094f090	
+0094f890	B6a_self_signature	signature	X_self	respell_existing_model	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventBlocked@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventBlocked@2@@@@Z	0094f890	
+0094feb0	B6b_self_alias	alias	X_self	header_test_first	?StayIdleAndTurnToFace@CAIStateGroup_JackDragon@@AAEXMABVC3DVector@@@Z	0094feb0	
+0097e200	B4_binder_classmove	classmove	P_self	header_test_first	?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	00942c70,0094b740,0094feb0	
+0125a8a4	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@	00940240	
+0128b0a0	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@	00940180,00940240	
+0128b0a8	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CIntelligentPointer@VCVillageTaskHorn@@@@6B@	00940820	
+0128b0b0	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@6B@	00944470	

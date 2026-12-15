@@ -1,0 +1,24 @@
+# sweep kit S1_25 (N1): owner rows 00691130..0069f9e0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0056c050	B4_binder_classmove	classmove	P_self	header_test_first	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@ABV0@@Z	00698e40	
+00691130	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00691130	
+00692380	B6d_self_other	other	X_self	header_test_first	?InitialiseActionPause@CCreatureActionBase@@AAEXXZ	00692380	
+00695a00	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z	00695a00	
+00696fe0	B4_binder_classmove	classmove	P_self	respell_existing_model	?push_back@?$vector@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@V?$allocator@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@Z	006946c0	
+00697710	B6d_self_other	other	X_self	header_test_first	?GetNoControlMovementTime@CGameCameraManager@@QBEMXZ	00697710	
+00697ac0	B6a_self_signature	signature	X_self	respell_existing_model	?HasCameraMode@CGameCameraManager@@QBE_NW4EMode@NCameraModes@@@Z	00697ac0	
+00697e20	B2_binder_signature	signature	P_self	respell_existing_model	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	00698e40	
+00698430	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsLineOfSightToPos@CGameCameraManager@@UBE_NABVC3DVector@@@Z	00698430	
+00698840	B6a_self_signature	signature	X_self	respell_existing_model	?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	00698840,006988b0,00698c30,00698e40	
+00698a30	B5_binder_other	other	P_self	respell_existing_model	?PlayCameraSoundThroughObservedThing@?A0xa59f4854@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	00698b20,00698c30,00698e40,00699090	
+00698b20	B6d_self_other	other	X_self	header_test_first	?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z	00698b20	
+00699bf0	B5_binder_other	other	P_self	header_test_first	??1CGameCameraManager@@UAE@XZ	0069e790	
+0069a8b0	B5_binder_other	other	P_self	header_test_first	?PushCombatCameraMode@CGameCameraManager@@QAEXXZ	0069b610	
+0069ac90	B6a_self_signature	signature	X_self	respell_existing_model	?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z	0069ac90	
+0069e1d0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetCameraManager@CGameCameraManager@@UBE_NPAPBV1@@Z	0069e1d0	
+0069e1e0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetCameraManager@CGameCameraManager@@UAE_NPAPAV1@@Z	0069e1e0	
+0069f0f0	B2_binder_signature	signature	P_self	respell_existing_model	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z	0069f1f0	
+0069f1f0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z	0069f1f0	
+007e79c0	B2_binder_signature	signature	P_self	respell_existing_model	?ProcessInput@CTCFireheartMinigame@@QAEXW4EFireheartMinigameInput@@@Z	00691870	
+0084cf60	B3_binder_alias	alias	P_self	header_test_first	?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z	00697b60	
+013ba8b4	B7_fixable_vft_data	data_other	no_row	header_test_first	?StaticCurrentActionID@CCreatureActionBase@@0JA	00693b30,00693c70,00693dc0	

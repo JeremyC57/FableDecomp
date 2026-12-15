@@ -1,0 +1,35 @@
+# sweep kit S2_19 (N2): owner rows 009a0390..009bfb30; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00535470	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV01@@Z	009b0ac0	
+00999c50	B5_binder_other	other	P_self	header_test_first	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z	009aef60,009af480,009b05f0	
+00999cb0	B4_binder_classmove	classmove	P_self	header_test_first	?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z	009aef60,009af480,009b05f0	
+0099af00	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??BCWideString@@QBEPBGXZ	009a64b0	pdb_scope_hint
+009a0300	B5_binder_other	other	P_self	respell_existing_model	?SetString@?$CBasicString@D@@IAEXPBDK@Z	009a07f0	
+009a6610	B6a_self_signature	signature	X_self	respell_existing_model	?Initialise@CSystemManager@@QAE?AW4ESystemCode@@PBVCSystemManagerInit@@@Z	009a6610	
+009a72d0	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	?Reset@?$CCountedPointer@VCASoundManager@@@@QAEXPAVCASoundManager@@@Z	009a6610	
+009a77d0	B6a_self_signature	signature	X_self	respell_existing_model	?ReadQuotedString@CBankFileManager@@AAE_NAAVCCharString@@AAVCDataInputStream@@@Z	009a77d0	
+009aaf70	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@2@0@Z	009ab870	
+009ac7c0	B5_binder_other	other	P_self	respell_existing_model	??1CRetailBank@NBankFileManager@@UAE@XZ	009ac7a0	
+009acca0	B6d_self_other	other	X_self	header_test_first	?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z	009acca0	
+009ad2e0	B5_binder_other	other	P_self	header_test_first	?GetPDefClassInfo@CDefinitionManager@@IBEPBVCDefClassInfo@1@ABVCCharString@@@Z	009b0ac0	
+009adae0	B2_binder_signature	signature	P_self	respell_existing_model	?InstantiateSubDef@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@ABVCCharString@@K@Z	009ae150	
+009b0470	B6a_self_signature	signature	X_self	respell_existing_model	??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z	009b0470	
+009b20d0	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z	009b0170	pdb_scope_hint
+009b47f0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	??$__unguarded_linear_insert@PAU?$pair@VCCharString@@J@std@@U12@V?$CKeyPairCompareLess@VCCharString@@J@@@std@@YIXPAU?$pair@VCCharString@@J@0@U10@V?$CKeyPairCompareLess@VCCharString@@J@@@Z	009b5a20	
+009b4b80	B5_binder_other	other	P_self	header_test_first	?DeallocateMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ	009b6eb0	
+009b5bb0	B6b_self_alias	alias	X_self	respell_existing_model	??$sort_heap@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@0V?$CKeyPairCompareLess@KJ@@@Z	009b5bb0	
+009b5c10	B6b_self_alias	alias	X_self	respell_existing_model	??$sort_heap@PAU?$pair@KK@std@@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@0V?$CKeyPairCompareLess@KK@@@Z	009b5c10	
+009b6460	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_fill_insert@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@IAEXPAU?$pair@KK@2@IABU32@@Z	009b6460	
+009b8ca0	B6d_self_other	other	X_self	respell_existing_model	??$sort_heap@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@Z	009b8ca0	
+009baa10	B6a_self_signature	signature	X_self	respell_existing_model	?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z	009baa10	
+009baa70	B6d_self_other	other	X_self	header_test_first	?InitClearMode@CPersistContext@@QAEXXZ	009ae6b0,009baa70	
+009badd0	B6a_self_signature	signature	X_self	respell_existing_model	??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z	009badd0	
+009bdb40	B5_binder_other	other	P_self	header_test_first	??1CXMVPlayer@@UAE@XZ	009be1b0	
+009be2d0	B6a_self_signature	signature	X_self	respell_existing_model	?CalculateD3DPresentationInterval@CDisplayManager@@AAEIABVCPresentationIntervalDesc@1@@Z	009be2d0,009bfb30	
+009be800	B6d_self_other	other	X_self	header_test_first	?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ	009be800	
+009be8f0	B6d_self_other	other	X_self	header_test_first	?IsValidTextureFormat@CDisplayManager@@QAE_NABVCPixelFormat@@@Z	009be8f0	
+009bf160	B6c_self_classmove	classmove	X_self	header_test_first	?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z	009bf160	
+009bf220	B6c_self_classmove	classmove	X_self	header_test_first	?SetRenderTargetAsBackScreen@CDisplayManager@@QAE_NXZ	009bf220	
+009f9020	B3_binder_alias	alias	P_self	respell_existing_model	??1CProfileManager@@QAE@XZ	009a6bb0	
+0129ab38	B7_fixable_vft_data	vft_alias	no_row	header_test_first	??_7CFontBank@@6B@	009a0b00	
+013caa28	B7_fixable_vft_data	data_other	no_row	header_test_first	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	009a60d0	

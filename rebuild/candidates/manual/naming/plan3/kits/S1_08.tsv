@@ -1,0 +1,32 @@
+# sweep kit S1_08 (N1): owner rows 004b02f0..004cd2b0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004b0540	B6d_self_other	other	X_self	header_test_first	?GetActiveExclusiveQuestName@CQuestManager@@QBEABVCCharString@@XZ	004b0540	
+004b14f0	B6d_self_other	other	X_self	header_test_first	?AddFeatCard@CQuestManager@@QAEXJABVCCharString@@0@Z	004b14f0	
+004b2ca0	B5_binder_other	other	P_self	header_test_first	?GetActiveQuestSectionNames@CQuestManager@@QBEXAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	004b3060,004b3260,004b33e0,004b35e0	
+004b3a20	B2_binder_signature	signature	P_self	respell_existing_model	?DeactivateQuest@CQuestManager@@AAEXV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@K@Z	004b43d0	
+004b91a0	B5_binder_other	other	P_self	respell_existing_model	??$remove_if@VCIsQuestCardWithFeatIndex@@@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAEXVCIsQuestCardWithFeatIndex@@@Z	004b1590	
+004b9250	B5_binder_other	other	P_self	respell_existing_model	??$remove_if@VCIsQuestCardWithDefName@@@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAEXVCIsQuestCardWithDefName@@@Z	004b02f0	
+004b9b90	B6c_self_classmove	classmove	X_self	respell_existing_model	??1CActiveQuest@CQuestManager@@QAE@XZ	004b9b90,004ba740	
+004bb400	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$allocator@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@2@ABU32@ABU__false_type@2@I_N@Z	004bb780	
+004bb600	B5_binder_other	other	P_self	respell_existing_model	??1CGameScriptThingManager@@QAE@XZ	004bb7f0	
+004bbfd0	B6b_self_alias	alias	X_self	header_test_first	?SetMeshBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCMeshDataBank@@@Z	004bbfd0	
+004bfae0	B6d_self_other	other	X_self	header_test_first	?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	004bfae0	
+004c0240	B6a_self_signature	signature	X_self	respell_existing_model	?SetPMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXV?$CIVCountedPointer@VCEngineMeshEffect@@@@_N11W4EAppearanceMeshEffectPriority@2@PAX@Z	004c0240	
+004c3460	B4_binder_classmove	classmove	P_self	respell_existing_model	?remove@?$list@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@V?$allocator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QAEXABQAVCAGraphicAppearanceComponent@NGraphicAppearance@@@Z	004c0000	
+004c4160	B3_binder_alias	alias	P_self	header_test_first	??1CPrimitive@NGraphicAppearance@@QAE@XZ	004c4870	
+004c46c0	B4_binder_classmove	classmove	P_self	respell_existing_model	?reserve@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAEXI@Z	004bdd70,004bde90,004be000,004be170,004be2c0	
+004c5da0	B5_binder_other	other	P_self	header_test_first	??1CTCGraphicAppearance@NGraphicAppearance@@UAE@XZ	004c5d80	
+004c6e00	B6c_self_classmove	classmove	X_self	respell_existing_model	??A?$map@PAXVCBulletTimeInfo@CBulletTimeManager@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@4@@std@@QAEAAVCBulletTimeInfo@CBulletTimeManager@@ABQAX@Z	004c6e00	
+004c74b0	B6a_self_signature	signature	X_self	respell_existing_model	?DrawGetEditDrawInfo@CThing@@UBE_NMPAVCEditEngineDrawInfo@@@Z	004c74b0	
+004c7770	B6d_self_other	other	X_self	header_test_first	?SetAsActivated@CThing@@QAEX_N@Z	004c7770	
+004c7930	B6d_self_other	other	X_self	header_test_first	?IsLevelLess@CThing@@QBE_NXZ	004c7930	
+004c7e10	B6d_self_other	other	X_self	header_test_first	?GetTypeName@CThing@@QBEABVCCharString@@XZ	004c7e10	
+004cbc70	B6a_self_signature	signature	X_self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z	004cbc70	
+004cc290	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAE@ABV01@@Z	004c9560,004c9690,004c97b0,004cd2b0	
+004cd130	B6b_self_alias	alias	X_self	respell_existing_model	??$sort_heap@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@0V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z	004cd130	
+00500eb0	B2_binder_signature	signature	P_self	respell_existing_model	?LoadThingsWithSectionNames@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z	004b3060,004b33e0	
+0051df80	B2_binder_signature	signature	P_self	respell_existing_model	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z	004c97b0	
+01239a8c	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CMessageClearPrimitives@NTCMessages@@6B@	004cb750	
+01375710	B7_fixable_vft_data	data_alias	no_row	header_test_first	?PrimitiveFadeDistance@NGlobalConsole@@3JA	004bd2e0	
+013b86ca	B7_fixable_vft_data	data_alias	no_row	header_test_first	?ForcePrimitiveFadeDistance@NGlobalConsole@@3_NA	004bd2e0	
+013b8a04	B7_fixable_vft_data	data_other	no_row	header_test_first	?PMeshBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCMeshDataBank@@A	004bbfd0,004bc4f0,004bd160,004be170,004be2c0,004be3e0,004c0560	

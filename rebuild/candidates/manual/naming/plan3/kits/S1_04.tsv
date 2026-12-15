@@ -1,0 +1,37 @@
+# sweep kit S1_04 (N1): owner rows 00450003..0045c549; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00404500	B5_binder_other	other	P_self	header_test_first	?CheckCRC@CPersistContext@@IAEXPBD@Z	0045228f,004522f4,00452b4d,004568bc,00456903	
+00430300	B5_binder_other	other	P_self	header_test_first	??1CParentDefClassBase@@UAE@XZ	00455c1d,00459407	
+0045324f	B6b_self_alias	alias	X_self	header_test_first	??0CHeroAbilityStatPackage@@QAE@XZ	0045324f,00453698	
+0045326d	B6b_self_alias	alias	X_self	header_test_first	??0CHeroAbilityStatWeight@@QAE@XZ	0045326d,0045368c	
+0045338b	B6b_self_alias	alias	X_self	respell_existing_model	??0?$map@W4ECombatCreatureType@@JU?$less@W4ECombatCreatureType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@QAE@XZ	0045338b	
+00453447	B6b_self_alias	alias	X_self	respell_existing_model	??0?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@XZ	00453447	
+00453465	B6b_self_alias	alias	X_self	respell_existing_model	??0?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@XZ	00453465	
+004534c4	B6b_self_alias	alias	X_self	respell_existing_model	??0?$map@W4EOpinion@@MU?$less@W4EOpinion@@@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@XZ	004534c4	
+00453536	B6b_self_alias	alias	X_self	respell_existing_model	??0?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE@XZ	00453536	
+00453815	B6b_self_alias	alias	X_self	header_test_first	??4CCarrySlotDef@@QAEAAV0@ABV0@@Z	00453815	
+0045389e	B6b_self_alias	alias	X_self	header_test_first	??4CActionUseDef@@QAEAAV0@ABV0@@Z	0045389e	
+00453ae0	B6d_self_other	other	X_self	header_test_first	?Alloc@CVillagePeopleDef@@SIPAVCDefClassBase@@XZ	00453ae0	
+00453c20	B6b_self_alias	alias	X_self	header_test_first	??4CContextSensitiveItemDef@@QAEAAV0@ABV0@@Z	00453c20	
+00453e1a	B2_binder_signature	signature	P_self	respell_existing_model	??1CCombatAbilityBlockingData@@UAE@XZ	004549b2	
+00453f3f	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Copy@CCombatAbilityGetHitCounterAttackDef@@UAEXPBVCDefClassBase@@@Z	00453f3f	
+0045403d	B6b_self_alias	alias	X_self	respell_existing_model	??4CDragonActionNapalmDef@@QAEAAV0@ABV0@@Z	0045403d	
+00454248	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Copy@CGuildMasterDef@@UAEXPBVCDefClassBase@@@Z	00454248	
+0045433f	B6b_self_alias	alias	X_self	respell_existing_model	??0?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ	0045433f	
+00454467	B6c_self_classmove	classmove	X_self	respell_existing_model	??4?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEAAV01@ABV01@@Z	00454467	
+0045473f	B5_binder_other	other	P_self	header_test_first	??4CVillagePeopleDef@@QAEAAV0@ABV0@@Z	0045473a	
+00455dff	B5_binder_other	other	P_self	header_test_first	??1CCombatTypeDef@@UAE@XZ	00455de3	
+00456010	B5_binder_other	other	P_self	header_test_first	??1CCreatureGenerationFamilyDef@@UAE@XZ	00455ff4	
+0045619e	B5_binder_other	other	P_self	header_test_first	??1CHeroStatsDef@@UAE@XZ	00456182	
+00456263	B5_binder_other	other	P_self	respell_existing_model	??4?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEAAV01@ABV01@@Z	00456244	
+0045641a	B5_binder_other	other	P_self	header_test_first	??1CAppearanceModifierDef@@UAE@XZ	004563fe	
+004573fd	B5_binder_other	other	P_self	header_test_first	??1CSpecialAbilitiesBerserkDef@@UAE@XZ	004573e1	
+004575fc	B5_binder_other	other	P_self	header_test_first	??1CSpecialAbilitiesBulletTimeDef@@UAE@XZ	004575e0	
+0045784b	B5_binder_other	other	P_self	header_test_first	??1CSpecialAbilitiesPhysicalShieldDef@@UAE@XZ	0045782f	
+00457936	B5_binder_other	other	P_self	header_test_first	??1CSpecialAbilitiesDrainLifeDef@@UAE@XZ	0045791a	
+00457ca0	B5_binder_other	other	P_self	header_test_first	??1CSpecialAbilitiesLightningSpellDef@@UAE@XZ	00457c84	
+00458111	B5_binder_other	other	P_self	header_test_first	??1CSpecialAbilitiesDivineWrathDef@@UAE@XZ	004580f5	
+00459353	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	00459353	
+0045c54e	B5_binder_other	other	P_self	header_test_first	??4CSoundThemeDef@@QAEAAV0@ABV0@@Z	0045c549	
+009bbcc0	B2_binder_signature	signature	P_self	respell_existing_model	?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z	00455f3c	
+01233f8c	B7_fixable_vft_data	vft_alias	no_row	header_test_first	??_7COpinionPersonalityDef@@6B@	00456fd8	

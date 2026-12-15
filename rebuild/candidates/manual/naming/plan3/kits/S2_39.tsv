@@ -1,0 +1,25 @@
+# sweep kit S2_39 (N2): owner rows 00cfd6c0..00d9ffd0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00704580	B4_binder_classmove	classmove	P_self	header_test_first	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z	00cfd6c0,00d6aea0	
+00cbe2ff	B3_binder_alias	alias	P_self	respell_existing_model	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	00d9c2b0	
+00cfee30	B6c_self_classmove	classmove	X_self	respell_existing_model	?RemoveCursedTablets@COracleTablet@CQ_AwakeningTheOracleScript@NScript@@AAEXXZ	00cfee30	
+00d15170	B6c_self_classmove	classmove	X_self	respell_existing_model	??4TeleportData@CQ_BountyHuntScript@NScript@@QAEAAU012@ABU012@@Z	00d15170	
+00d16920	B2_binder_signature	signature	P_self	respell_existing_model	?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d167c0	
+00d16d00	B2_binder_signature	signature	P_self	respell_existing_model	?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16bb0	
+00d18c50	B6c_self_classmove	classmove	X_self	respell_existing_model	??0TeleportData@CQ_BountyHuntScript@NScript@@QAE@ABU012@@Z	00d18c50	
+00d27290	B3_binder_alias	alias	P_self	header_test_first	??1CQ_DragonBossFightScript@NScript@@UAE@XZ	00d27270	
+00d2f640	B3_binder_alias	alias	P_self	header_test_first	??1CQ_EndGameFocalSitesScript@NScript@@UAE@XZ	00d2f620	
+00d34f00	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@ABV01@@Z	00d34ec0	
+00d3a9b0	B6c_self_classmove	classmove	X_self	respell_existing_model	?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ	00d3a9b0	
+00d3ace0	B6d_self_other	other	X_self	respell_existing_model	?MakeComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ	00d3ace0	
+00d68f00	B6a_self_signature	signature	X_self	respell_existing_model	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d68f00	
+00d80c30	B6a_self_signature	signature	X_self	respell_existing_model	??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d80c30	
+00d83350	B3_binder_alias	alias	P_self	header_test_first	??1CQ_HeroSoulsBriarScript@NScript@@UAE@XZ	00d83330	
+00d890a0	B4_binder_classmove	classmove	P_self	respell_existing_model	?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d87cb0	
+00d905c0	B4_binder_classmove	classmove	P_self	header_test_first	?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	00d907b0,00d90b30	
+00d90670	B6a_self_signature	signature	X_self	respell_existing_model	??OCCounter@@QBE_NM@Z	00d90670	
+00d9ecf0	B6c_self_classmove	classmove	X_self	respell_existing_model	?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCScriptThing@@@Z	00d9ecf0	
+00d9f1b0	B3_binder_alias	alias	P_self	header_test_first	?OnMinionKilled@CQ_MinionCampScript@NScript@@QAEXXZ	00d9f1a0	
+012ca5e0	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@	00d167c0,00d169e0,00d16bb0,00d16dc0	
+012ccba4	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@6B@	00d3ad60	
+012ccc50	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CFireHeartPatternDef@@6B@	00d34ec0	

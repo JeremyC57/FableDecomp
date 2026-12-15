@@ -1,0 +1,251 @@
+# K01 table truth: every census TRACKER_DIFF address (tracker status on HEAD v object truth). `closes` = the tracker is open only through a table / self line no landed object binds
+address	tracker_status	object_status	closes
+0040ded0	split_unknown	agree_std	y
+0040df00	split_unknown	agree_std	y
+0041c7e0	split_unknown	standin	
+0041c800	split_unknown	agree_std	y
+00429160	agree_pdb	split_pdb_multi	
+0042951b	split_unknown	agree_std	y
+0042955b	split_unknown	agree_std	y
+0042ab33	agree_std	split_unknown	
+0042cda6	standin	split_unknown	
+00430470	split_fixable	rtti_identified	
+00436500	split_fixable	agree_pdb	y
+004365b0	agree_std	split_unknown	
+00436830	split_fixable	agree_pdb	y
+00436a80	split_unknown	agree_std	y
+00444f20	split_fixable	rtti_identified	
+0046abc4	standin	split_fixable	
+0046b46e	agree_unverified	split_unknown	
+0046b545	agree_unverified	split_unknown	
+0046b65a	agree_pdb	split_fixable	
+00471055	split_unknown	agree_std	y
+004714ae	split_unknown	agree_std	y
+00475c3b	standin	split_unknown	
+0048521a	split_unknown	agree_std	y
+00485372	split_unknown	agree_std	y
+004ad3d0	split_fixable	agree_pdb	y
+004ad460	split_fixable	agree_pdb	y
+004b73a0	split_fixable	split_pdb_multi	
+004ba390	split_fixable	agree_pdb	y
+004c7ab0	split_fixable	split_pdb_multi	
+004cd1f0	agree_pdb	-	
+004cd200	agree_pdb	-	
+004cd210	agree_pdb	-	
+004cd240	agree_pdb	-	
+004cd250	agree_pdb	-	
+004cd260	agree_pdb	-	
+004cd270	agree_pdb	-	
+004cd280	agree_pdb	-	
+004cd290	agree_pdb	-	
+004cfd80	standin	split_unknown	
+004d5aaa	agree_pdb	split_fixable	
+004e9f47	agree_std	split_unknown	
+00501990	split_fixable	agree_pdb	y
+005202b0	split_fixable	agree_pdb	y
+00520d00	split_fixable	agree_pdb	y
+0052f1c0	agree_pdb	-	
+0052f1d0	agree_pdb	-	
+0052f1e0	agree_pdb	-	
+0052f1f0	agree_pdb	-	
+0052f200	agree_pdb	-	
+0052f210	agree_pdb	-	
+0052f230	agree_pdb	-	
+0052f250	agree_pdb	-	
+0052f270	agree_pdb	-	
+0052f290	agree_pdb	-	
+0052f2b0	agree_pdb	-	
+0052f2d0	agree_pdb	-	
+0052f300	agree_pdb	-	
+0052f310	agree_pdb	-	
+0052f320	agree_pdb	-	
+0052f330	agree_pdb	-	
+0052f340	agree_pdb	-	
+0052f350	agree_pdb	-	
+0052f3a0	agree_pdb	-	
+0052f3b0	agree_pdb	-	
+0052f3c0	agree_pdb	-	
+0055a3d0	standin	split_unknown	
+0055bae0	split_fixable	agree_pdb	y
+00580928	standin	split_unknown	
+00593e10	standin	split_unknown	
+00594706	standin	split_unknown	
+00594b59	standin	split_unknown	
+00594c77	standin	split_unknown	
+005bc68d	agree_pdb	-	
+005f85ab	standin	split_unknown	
+005f85f1	standin	split_unknown	
+005f86aa	agree_std	split_unknown	
+0062ee80	split_fixable	agree_pdb	y
+0062f610	split_fixable	agree_pdb	y
+006568f2	standin	split_unknown	
+00656a40	standin	split_unknown	
+00680460	standin	split_unknown	
+006f3530	unmeasured	agree_std	
+0071edd0	standin	split_unknown	
+00726610	agree_unverified	split_fixable	
+00744830	agree_pdb	split_pdb_multi	
+00748810	agree_std	split_unknown	
+0074fae0	split_fixable	split_pdb_multi	
+00768b30	agree_std	split_unknown	
+00769420	agree_std	split_unknown	
+00770d60	agree_pdb	split_fixable	
+0078915c	split_fixable	agree_pdb	y
+007af940	agree_std	split_unknown	
+007f5370	agree_pdb	split_fixable	
+007f6df0	split_fixable	agree_pdb	y
+00807250	agree_std	split_unknown	
+00808aa0	agree_unverified	split_unknown	
+00808cf0	split_unknown	agree_std	y
+00809e40	split_unknown	agree_std	y
+0080ac10	split_unknown	agree_std	y
+00827b00	agree_std	split_unknown	
+0085b840	unmeasured	agree_std	
+00870040	agree_std	split_unknown	
+008c5b70	agree_pdb	rtti_identified	
+008fda24	agree_unverified	split_unknown	
+00945fd0	agree_unverified	split_unknown	
+00946020	agree_unverified	split_unknown	
+0099a2e0	split_fixable	split_pdb_multi	
+0099efb0	split_fixable	agree_pdb	y
+009ad2e0	agree_pdb	split_fixable	
+009c3510	agree_pdb	agree_unverified	
+009c4440	split_fixable	agree_pdb	y
+009e55a0	split_fixable	agree_pdb	y
+009e79e0	split_fixable	agree_pdb	y
+009ea540	agree_unverified	split_fixable	
+00a5e4d0	agree_std	split_unknown	
+00a7a0a0	-	agree_pdb	
+00a81f10	agree_std	split_unknown	
+00a87090	split_fixable	split_pdb_multi	
+00a9c980	agree_unverified	split_unknown	
+00ad01f0	agree_std	standin	
+00adaa30	split_unknown	agree_std	y
+00adab20	split_unknown	agree_std	y
+00bfeb1c	agree_pdb	split_pdb_multi	
+00c09770	standin	split_unknown	
+00c098f0	agree_descriptive	split_unknown	
+00c0e580	standin	split_unknown	
+00c0ef40	standin	split_unknown	
+00c14460	standin	split_unknown	
+00c14490	standin	split_unknown	
+00c14770	standin	split_unknown	
+00c15a40	standin	split_unknown	
+00c162a0	agree_unverified	split_unknown	
+00c169a0	standin	split_unknown	
+00c17910	standin	split_unknown	
+00c17ad0	standin	split_unknown	
+00c19f60	standin	split_unknown	
+00c1aea0	agree_unverified	split_unknown	
+00c1e600	standin	split_unknown	
+00c1ed80	standin	split_unknown	
+00c1edb0	standin	split_unknown	
+00c21d80	standin	split_unknown	
+00c21df0	split_unknown	agree_descriptive	y
+00c21e60	split_unknown	agree_unverified	y
+00c22a00	agree_descriptive	split_unknown	
+00c23ba0	standin	split_unknown	
+00c23fe0	standin	split_unknown	
+00c24240	standin	split_unknown	
+00c26aa0	standin	split_unknown	
+00c26f00	standin	split_unknown	
+00c287e0	standin	split_unknown	
+00c294b0	split_unknown	agree_std	y
+00c29af0	standin	split_unknown	
+00c2a150	split_unknown	agree_unverified	y
+00c2c700	agree_descriptive	split_unknown	
+00c2d030	agree_descriptive	split_unknown	
+00c2eba0	standin	split_unknown	
+00c31e80	standin	split_unknown	
+00c33100	agree_descriptive	split_fixable	
+00c33110	standin	split_unknown	
+00c34d00	standin	split_unknown	
+00c383a0	standin	split_unknown	
+00c3ac40	standin	split_unknown	
+00c3b650	agree_unverified	split_unknown	
+00c3c830	agree_descriptive	split_unknown	
+00c3f680	standin	split_unknown	
+00c3f7f0	standin	split_unknown	
+00c48740	agree_descriptive	split_unknown	
+00c493e0	standin	split_unknown	
+00c49a70	standin	split_unknown	
+00c4bab0	standin	split_unknown	
+00c4ced0	split_unknown	agree_unverified	y
+00c4cef0	split_unknown	agree_unverified	y
+00c4d1d1	agree_descriptive	-	
+00c53ad0	standin	split_unknown	
+00c554e0	standin	split_unknown	
+00c55510	standin	split_unknown	
+00c55540	standin	split_unknown	
+00c55570	standin	split_unknown	
+00c555a0	standin	split_unknown	
+00c555d0	standin	split_unknown	
+00c56e60	agree_descriptive	split_unknown	
+00c5d570	standin	split_unknown	
+00c5f51c	agree_unverified	-	
+00c69680	split_unknown	agree_unverified	y
+00c69870	standin	split_unknown	
+00c73e60	standin	split_unknown	
+00ca4870	standin	split_unknown	
+00ca7200	standin	split_unknown	
+00ca7a10	standin	split_unknown	
+00ca85e0	standin	split_unknown	
+00caa6e0	agree_pdb	split_fixable	
+00cacd60	agree_pdb	split_fixable	
+00cae170	split_unknown	agree_std	y
+00caeea0	standin	split_unknown	
+00cb0ca0	standin	split_unknown	
+00ee91e0	agree_pdb	-	
+00f25d20	split_fixable	agree_pdb	y
+00f25f90	split_fixable	agree_pdb	y
+00f3b640	split_pdb_multi	agree_pdb	y
+01213aa0	agree_std	standin	
+0121f7d0	agree_std	standin	
+0121f800	agree_std	standin	
+01228ba2	agree_pdb	split_fixable	
+0122ae7e	standin	agree_std	y
+0122dcdc	standin	-	
+0122e068	agree_std	-	
+0122ed70	agree_unverified	-	
+01230a5c	split_unknown	standin	
+01235dd0	agree_std	-	
+01237f1c	split_fixable	split_pdb_multi	
+01238164	agree_descriptive	-	
+01253f18	-	agree_pdb	
+0125a2b4	split_fixable	agree_pdb	y
+01261e50	standin	-	
+012a803c	standin	split_fixable	
+012b1e24	split_unknown	agree_std	y
+012b1e84	split_unknown	agree_std	y
+012b263c	split_unknown	split_fixable	
+012b4e08	split_fixable	agree_std	y
+012b4f84	standin	split_fixable	
+012b504c	-	agree_pdb	
+012b586c	split_unknown	agree_std	y
+012b5870	standin	split_fixable	
+012b5a84	split_unknown	split_fixable	
+012b5bc0	standin	split_fixable	
+012b8fc8	split_unknown	split_fixable	
+012b958c	split_unknown	agree_std	y
+012b9590	split_unknown	agree_std	y
+012bf02c	split_unknown	agree_std	y
+012bf388	split_unknown	standin	
+012bf3ac	split_unknown	standin	
+012bf3c0	split_unknown	standin	
+012bf408	split_unknown	standin	
+012c2fe8	split_fixable	split_pdb_multi	
+013893b8	-	agree_unverified	
+013893c4	-	agree_unverified	
+013893d0	-	agree_unverified	
+013b8c28	split_unknown	agree_unverified	y
+013ba848	split_fixable	agree_pdb	y
+0143e8e4	agree_pdb	-	
+0143e8e8	agree_pdb	-	
+014400b4	agree_std	-	
+014400c0	agree_unverified	-	
+01440124	split_unknown	agree_std	y
+0144013c	agree_std	-	
+01440154	split_unknown	agree_std	y
+01440190	standin	-	
+9cc69870	standin	-	
+eb0d716f	-	agree_unverified	

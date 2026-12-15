@@ -1,0 +1,15 @@
+# sweep kit S2_09 (N2): owner rows 008d0200..008da2e0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004c9c40	B3_binder_alias	alias	P_self	header_test_first	?SetToKillOnLevelUnload@CThing@@QAEX_N@Z	008d03a0	
+004cd9c0	B4_binder_classmove	classmove	P_self	header_test_first	?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z	008d9220,008d92c0,008d9350	
+006a1440	B3_binder_alias	alias	P_self	header_test_first	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	008d9530	
+006a15a0	B4_binder_classmove	classmove	P_self	header_test_first	?IsThingCarryingMeleeWeapon@CTCCarrying@@SI_NABVCThing@@@Z	008d75d0	
+006d5ae0	B3_binder_alias	alias	P_self	header_test_first	?GetCurrentStateGroupType@CThingAICreature@@QBE?AW4EAIStateGroupType@@XZ	008d0470	
+00704730	B3_binder_alias	alias	P_self	respell_existing_model	?GetNullScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@XZ	008d1890,008d1b80,008d1dd0,008d21b0	
+007e4330	B3_binder_alias	alias	P_self	header_test_first	?SetThingIsEpicSpellable@CTCWillResponse@@SIXPAVCThing@@_N@Z	008d6a30	
+008d03a0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z	008d03a0	
+008d0470	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetCurrentStateGroupType@CGameScriptThing@@UBE?AW4EAIStateGroupType@@XZ	008d0470	
+008d0ac0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetCurrentScriptPriority@CGameScriptThing@@UBE?AW4EScriptAIPriority@@XZ	008d0ac0	
+008d4740	B5_binder_other	other	P_self	header_test_first	??1CGameScriptThing@@UAE@XZ	008d4720	
+008d92c0	B6a_self_signature	signature	X_self	respell_existing_model	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z	008d92c0	
+0122ffcc	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CAnimFilterBase@@6B@	008d8620,008d86e0	

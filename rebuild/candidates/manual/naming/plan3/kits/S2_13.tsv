@@ -1,0 +1,32 @@
+# sweep kit S2_13 (N2): owner rows 00910740..0092ed40; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00662550	B2_binder_signature	signature	P_self	respell_existing_model	?AddToCreatureInteraction@CThingCreatureBase@@QAEXAAV?$CCountedPointer@VCCreatureInteraction@@@@@Z	0091a9b0	
+00701750	B5_binder_other	other	P_self	header_test_first	?GetThingOpinionOfPlayer@COpinionReactionManager@@QBEMABVCThing@@W4EOpinion@@@Z	00929820	
+00718710	B4_binder_classmove	classmove	P_self	header_test_first	??0CCreatureAction_ReloadMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z	0092a8a0,0092b3e0	
+008af0a0	B3_binder_alias	alias	P_self	respell_existing_model	??$GetEvent@VCEventExpressionPerformedTo@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventExpressionPerformedTo@NEntityEvents@@ABVCEventFilter_None@2@@Z	00911c20	
+00910cf0	B5_binder_other	other	P_self	respell_existing_model	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	00910d50,00910da0	
+009137f0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_initialize_map@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI@Z	009137f0	
+00913cc0	B6b_self_alias	alias	X_self	respell_existing_model	??1?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAE@XZ	00913cc0	
+00915890	B6a_self_signature	signature	X_self	respell_existing_model	?FetchGoods@CAIStateGroup_MoveGoodsBase@@IAE_NV?$CIntelligentPointer@VCThing@@@@MV?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@ABVCAIFilterBase@CAIStateGroupBase@@PBVCThing@@@Z	00915890,00917130	
+00915b60	B2_binder_signature	signature	P_self	respell_existing_model	?PlaceGoods@CAIStateGroup_MoveGoodsBase@@IAE_NV?$CIntelligentPointer@VCThing@@@@MV?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@ABVCAIFilterBase@CAIStateGroupBase@@PBVCThing@@@Z	00917130	
+00916790	B4_binder_classmove	classmove	P_self	header_test_first	?IsInSchoolHours@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IBE_NXZ	009167f0,00916910	
+00916ce0	B2_binder_signature	signature	P_self	respell_existing_model	??0?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAE@ABV01@@Z	00917130	
+00917050	B5_binder_other	other	P_self	header_test_first	?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	00917130	
+009170b0	B5_binder_other	other	P_self	header_test_first	?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	00917130	
+00918b50	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ	00918b50	
+00919040	B6b_self_alias	alias	X_self	respell_existing_model	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z	00919040	
+0091a5b0	B5_binder_other	other	P_self	respell_existing_model	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	0091a670	
+0091ad70	B6b_self_alias	alias	X_self	respell_existing_model	?remove@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z	0091ad70	
+0091c080	B6b_self_alias	alias	X_self	header_test_first	?ClearReadyToAttackFlags@CTCNymph@@QAEXXZ	0091c080	
+0091c220	B2_binder_signature	signature	P_self	respell_existing_model	?IsTargetInLineOfSight@CAIStateGroup_NymphAttack@@AAE_NPAVCThingCreatureBase@@@Z	0091c640	
+009223a0	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	009223a0	
+00922f50	B4_binder_classmove	classmove	P_self	respell_existing_model	??0CCreatureAction_AddFoodToTable@@QAE@AAVCThingCreatureBase@@@Z	009236c0	
+009255e0	B6c_self_classmove	classmove	X_self	respell_existing_model	??0CCreatureAction_KrakenLowAttackLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	00924670,009255e0	
+00925680	B6c_self_classmove	classmove	X_self	respell_existing_model	??0CCreatureAction_KrakenLowAttackOutOf@?A0xe2035276@@QAE@AAVCThingCreatureBase@@@Z	00924670,00924720,00924880,00925680	
+00927c80	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@UAE_NXZ	00927c80	
+00927dd0	B6d_self_other	other	X_self	header_test_first	??1CCreatureAction_ShopkeeperPutAway@@UAE@XZ	00927dd0	
+00929e60	B6d_self_other	other	X_self	header_test_first	??1CCreatureAction_ReloadMissileWeapon@@UAE@XZ	00929e60	
+00929fc0	B3_binder_alias	alias	P_self	header_test_first	?GetObjectWithScriptName@CAIStateGroup_ApprenticeHero@@IAEPAVCThingGameObject@@ABVCCharString@@@Z	0092a0c0	
+0092a8a0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ	0092a8a0	
+0092e890	B6a_self_signature	signature	X_self	respell_existing_model	?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@ABE_NABVCThingCreatureBase@@@Z	0092e890,0092e950	
+00980770	B2_binder_signature	signature	P_self	respell_existing_model	?AIAction_MoveToPossiblyBlockedObjectAndFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CIntelligentPointer@VCThing@@@@AAJMMABVCAIFilterBase@1@PBVCThing@@3M@Z	00915890	

@@ -1,0 +1,23 @@
+# sweep kit S2_40 (N2): owner rows 00da0e40..00e5de50; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+007e72a0	B5_binder_other	other	P_self	header_test_first	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	00ddd030	
+00cbed00	B2_binder_signature	signature	P_self	respell_existing_model	?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	00def3b0	
+00da0ed0	B4_binder_classmove	classmove	P_self	respell_existing_model	?size@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ	00da0e40	
+00dd1f40	B3_binder_alias	alias	P_self	header_test_first	??1CQ_OrchardFarmRaidScript@NScript@@UAE@XZ	00dd1f20	
+00df0b70	B6c_self_classmove	classmove	X_self	header_test_first	?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0b70	
+00df2090	B6b_self_alias	alias	X_self	respell_existing_model	?FollowHero@CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@AAEX_N@Z	00df2090	
+00dfde30	B6b_self_alias	alias	X_self	respell_existing_model	??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV01@@Z	00dfde30	
+00e1e040	B6b_self_alias	alias	X_self	header_test_first	?TransferBinaryIn@?$CPersistTraits@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@Z	00e1e040	
+00e257c0	B6d_self_other	other	X_self	respell_existing_model	??$Transfer@W4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@CPersistContext@@QAEXPBDAAW4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@ABW4123@@Z	00e257c0	
+00e2a900	B6c_self_classmove	classmove	X_self	header_test_first	?PlayCutscene@CQS_ScytheInfoScript@NScript@@QAEXVCCharString@@_N@Z	00e2a900	
+00e32fe0	B6d_self_other	other	X_self	header_test_first	?UpdateGameScore@CV_ArcheryCompetitionScript@NScript@@QAEXXZ	00e32fe0	
+00e37680	B3_binder_alias	alias	P_self	header_test_first	??1CV_ArcheryCompetitionScript@NScript@@UAE@XZ	00e37660	
+00e38eb0	B6b_self_alias	alias	X_self	header_test_first	?TransferBinaryIn@?$CPersistTraits@W4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@Z	00e38eb0	
+00e50650	B6c_self_classmove	classmove	X_self	header_test_first	?GoTalkToBeardyBaldy@CV_BeardyBaldyScript@NScript@@QAEXXZ	00e50650	
+00e54310	B6a_self_signature	signature	X_self	respell_existing_model	??0CV_BookCollectingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e54310	
+00e55ce0	B4_binder_classmove	classmove	P_self	respell_existing_model	?AskForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAE_NJVCCharString@@@Z	00e57530	
+00e57530	B6c_self_classmove	classmove	X_self	respell_existing_model	?LookForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAEXXZ	00e57530	
+00e57aa0	B3_binder_alias	alias	P_self	header_test_first	??1CV_BookCollectingScript@NScript@@UAE@XZ	00e57a80	
+012e0088	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@6B@	00e0e2e0	
+012e15d0	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@6B@	00e1f3e0	
+012e35c4	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CSpawnedFunc@VCV_AssassinAttacksScript@NScript@@@@6B@	00e39540	

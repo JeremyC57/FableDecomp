@@ -1,0 +1,37 @@
+# sweep kit S1_33 (N1): owner rows 007305f0..0073f550; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004c5fa0	B5_binder_other	other	P_self	header_test_first	?GetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QBEMXZ	007308f0	
+005dc340	B5_binder_other	other	P_self	header_test_first	?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z	00730c00	
+007305f0	B6b_self_alias	alias	X_self	header_test_first	?PostVandalismCrimeIfDestroyed@CTCDoor@@QBE_NXZ	007305f0	
+00730610	B6d_self_other	other	X_self	header_test_first	?IsLockableByOwner@CTCDoor@@QBE_NXZ	00730610	
+007308f0	B3_binder_alias	alias	P_self	header_test_first	?UpdateAnimation@CTCDoor@@IAEXXZ	007311f0	
+00730c00	B6b_self_alias	alias	X_self	header_test_first	?Open@CTCDoor@@IAEX_N@Z	00730c00	
+00730dd0	B6b_self_alias	alias	X_self	header_test_first	?Close@CTCDoor@@IAEXXZ	00730dd0	
+00730f90	B3_binder_alias	alias	P_self	header_test_first	?UpdateOpenStatusTriggerTypePerson@CTCDoor@@IAEXXZ	007311f0	
+00731330	B5_binder_other	other	P_self	header_test_first	??1CTCDoor@@UAE@XZ	00731310	
+00731be0	B6d_self_other	other	X_self	header_test_first	?SetAngle@CTCSpotLight@@QAEXM@Z	00731be0	
+00732cb0	B5_binder_other	other	P_self	header_test_first	??1CTCClock@@UAE@XZ	00732c90	
+007332d0	B6b_self_alias	alias	X_self	header_test_first	?OnHit@CTCCombat@@QAEXABVCThing@@@Z	007332d0	
+00735340	B5_binder_other	other	P_self	header_test_first	??1CTCCombat@@UAE@XZ	00739d20	
+007374f0	B6b_self_alias	alias	X_self	header_test_first	??0?$CCountedPointer@VCCombatAbilityData@@@@QAE@PAVCCombatAbilityData@@@Z	007374f0	
+00737f80	B6b_self_alias	alias	X_self	respell_existing_model	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	00737f80	
+00737ff0	B6b_self_alias	alias	X_self	respell_existing_model	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	00737ff0	
+00738980	B2_binder_signature	signature	P_self	respell_existing_model	??$GetComponent@VCAnimComponentCombatComboChain@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatComboChain@@@Z	00738f90	
+00738dc0	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABV01@@Z	00739760	
+00738f90	B5_binder_other	other	P_self	respell_existing_model	??$IsAppropriateEntryExisting@VCIsCombatAnimAppropriateFollowingCombo@@@CAnimationSet@@QBE_NABVCIsCombatAnimAppropriateFollowingCombo@@@Z	00733950	
+00739760	B6b_self_alias	alias	X_self	header_test_first	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	00739760	
+0073a0a0	B6d_self_other	other	X_self	respell_existing_model	?Alloc@CModeCarryingWeaponStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	0073a0a0	
+0073a290	B6d_self_other	other	X_self	respell_existing_model	?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	0073a290	
+0073a540	B6d_self_other	other	X_self	respell_existing_model	?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	0073a540	
+0073acc0	B6a_self_signature	signature	X_self	respell_existing_model	?AddMode@CTCCreatureModeManager@@QAE_NV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z	0073acc0	
+0073af60	B3_binder_alias	alias	P_self	header_test_first	?SetupDefaultMode@CTCCreatureModeManager@@AAEXXZ	0073b110	
+0073afc0	B3_binder_alias	alias	P_self	header_test_first	?SetupInitialMode@CTCCreatureModeManager@@AAEXXZ	0073b120	
+0073d180	B6b_self_alias	alias	X_self	header_test_first	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z	0073d180	
+0073d860	B6d_self_other	other	X_self	header_test_first	??1CModeStandBase@@UAE@XZ	0073d860,0073e5f0	
+0073dbe0	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCCreatureModeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureModeDef@@@@@Z	0073af60,0073afc0	
+0073e2f0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ	0073e2f0	
+0073e790	B5_binder_other	other	P_self	respell_existing_model	??$remove_if@VCIsType@CModeBase@CTCCreatureModeManager@@@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXVCIsType@CModeBase@CTCCreatureModeManager@@@Z	0073aba0	
+0073ea70	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ	0073ea70	
+008d7580	B5_binder_other	other	P_self	respell_existing_model	??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ	0073da30	
+00a55a30	B5_binder_other	other	P_self	header_test_first	?ToC2DBoxI@C2DBoxF@@QBE?AVC2DBoxI@@XZ	00730f90	
+01232dec	B7_fixable_vft_data	vft_alias	no_row	header_test_first	??_7CCombatAbilityBlockingData@@6B@	00739760	

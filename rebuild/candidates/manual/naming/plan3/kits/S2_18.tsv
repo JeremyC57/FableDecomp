@@ -1,0 +1,40 @@
+# sweep kit S2_18 (N2): owner rows 009812c0..0099f4d0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00982450	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPBestLeafThing@V?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z	00982450	
+00984a20	B6a_self_signature	signature	X_self	respell_existing_model	?WatchUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	00984a20	
+00984b40	B6d_self_other	other	X_self	header_test_first	?CommentToSelfIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	00984b40	
+00986d90	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsAlliedWithFaction@@@@VCThingCompare_Nearest@@$$CBVCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsAlliedWithFaction@@@@ABVCThingCompare_Nearest@@PAPBVCThingAICreature@@@Z	00986d90	
+00986e30	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPFirstThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@@@$$CBVCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@@@PAPBVCThingAICreature@@@Z	00986e30	
+00987670	B4_binder_classmove	classmove	P_self	header_test_first	??0C4DVector@@QAE@XZ	00989bf0	
+00987700	B6d_self_other	other	X_self	header_test_first	??0CMatrix4x4@@QAE@XZ	00987700	
+00988320	B6d_self_other	other	X_self	header_test_first	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	00988320	
+00988350	B6d_self_other	other	X_self	header_test_first	?SetViewTransform@CShaderRenderManager@@QAEXABVCMatrix3x4@@@Z	00988350	
+00989bf0	B6c_self_classmove	classmove	X_self	header_test_first	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	00989bf0	
+0098abf0	B5_binder_other	other	P_self	header_test_first	??1CShaderRenderManager@@UAE@XZ	0098de90	
+0098b230	B6c_self_classmove	classmove	X_self	header_test_first	?RegisterVertexShaderConstantLayout@CShaderRenderManager@@QAEXJPBVCVertexShaderConstantLayout@@@Z	0098b230	
+0098b280	B6c_self_classmove	classmove	X_self	header_test_first	?UnregisterVertexShaderConstantLayouts@CShaderRenderManager@@QAEXXZ	0098b280	
+0098ccc0	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$vector@VCLightInfo@CShaderRenderManager@@V?$allocator@VCLightInfo@CShaderRenderManager@@@std@@@std@@QAE@I@Z	0098b420	
+0098d240	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert_overflow@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@IAEXPAVC4DVector@@ABV3@ABU__false_type@2@I_N@Z	0098d240	
+0098d6f0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PeekName@CVertexShaderConstantLayout@@UBE?AVCCharString@@XZ	0098d6f0	
+0098db20	B5_binder_other	other	P_self	header_test_first	?push_back@?$CIndexedArray@VCCharString@@@@QAEXABVCCharString@@@Z	0098b390	
+0098ebc0	B6a_self_signature	signature	X_self	respell_existing_model	?OnFinishObject@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z	0098ebc0	
+0098eff0	B3_binder_alias	alias	P_self	header_test_first	?SetObjectPriority@CThreadedFileManager@@QAEXKW4EThreadedFilePriority@@@Z	0098f0e0	
+0098f1e0	B3_binder_alias	alias	P_self	header_test_first	?WaitForObjectToFinish@CThreadedFileManager@@QAEXK@Z	0098f370	
+009901d0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_lower_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU_Rb_tree_node_base@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z	00991350	
+00990a10	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@2@0@Z	00990ad0	
+00994230	B3_binder_alias	alias	P_self	header_test_first	?WriteRepeatedByte@CDataOutputStream@@QAEXEJ@Z	009942d0	
+00994520	B3_binder_alias	alias	P_self	header_test_first	?Flush@CBufferedFileDataOutputStream@@QAEXXZ	00994870	
+009945b0	B6d_self_other	other	X_self	header_test_first	?GetPosition@CMemoryDataOutputStream@@UBEKXZ	009945b0	
+00994c80	B6c_self_classmove	classmove	X_self	header_test_first	?ReadNullTerminatedString@CDataInputStream@@UAE?AVCCharString@@XZ	00994c80	
+00995770	B6c_self_classmove	classmove	X_self	header_test_first	?ReadDateAndTime@CDataInputStream@@QAE?AVCDateAndTime@@XZ	00995770	
+00995eb0	B6a_self_signature	signature	X_self	respell_existing_model	?Write@CDataOutputStream@@QAEXABVCMemoryDataOutputStream@@@Z	00995eb0	
+0099b2a0	B6d_self_other	other	X_self	respell_existing_model	?Sizeof@CWideString@@QBEKXZ	0099b2a0	
+0099b3c0	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	0099b770,0099b940,0099b9a0	pdb_scope_hint
+0099bdb0	B6d_self_other	other	X_self	respell_existing_model	?GetSubString@CWideString@@QBE?AV1@KK@Z	0099bdb0	
+0099c670	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z	0099cc40	
+0099e500	B6d_self_other	other	X_self	respell_existing_model	?Sizeof@CCharString@@QBEKXZ	0099e500	
+0099eaf0	B5_binder_other	other	P_self	respell_existing_model	?MakeOwnCopyOfData@CCharString@@IAEXXZ	0099f390	
+0099f390	B6d_self_other	other	X_self	respell_existing_model	?SetChar@CCharString@@QAEXJD@Z	0099f390	
+009a0080	B4_binder_classmove	classmove	P_self	respell_existing_model	?Truncate@?$CBasicString@D@@QAEXK@Z	0099f400	
+009a0590	B4_binder_classmove	classmove	P_self	respell_existing_model	??0?$CBasicString@D@@QAE@PBD@Z	0099eb40,0099ed10,0099f040	
+00a3a7d0	B5_binder_other	other	P_self	header_test_first	?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ	009967e0,00996a40	

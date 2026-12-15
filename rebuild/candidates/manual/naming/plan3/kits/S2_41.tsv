@@ -1,0 +1,25 @@
+# sweep kit S2_41 (N2): owner rows 00e62830..00eff5c0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0099a3b0	B5_binder_other	other	P_self	header_test_first	??4CBaseObject@@IAEAAV0@ABV0@@Z	00e80d60	
+00cb8110	B4_binder_classmove	classmove	P_self	header_test_first	??0CScriptBase@@QAE@XZ	00ed76e0	
+00e62830	B6a_self_signature	signature	X_self	respell_existing_model	??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e62830	
+00e6af20	B6c_self_classmove	classmove	X_self	header_test_first	?WatchForAcolyteHit@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z	00e6af20	
+00e75840	B6d_self_other	other	X_self	respell_existing_model	??$Transfer@W4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@CPersistContext@@QAEXPBDAAW4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@ABW4123@@Z	00e75840	
+00e759f0	B6d_self_other	other	X_self	respell_existing_model	??$Transfer@W4PATH_ID@CV_ExposeMayorScript@NScript@@@CPersistContext@@QAEXPBDAAW4PATH_ID@CV_ExposeMayorScript@NScript@@ABW4123@@Z	00e759f0	
+00e80d60	B6b_self_alias	alias	X_self	respell_existing_model	?PlayCutscene@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z	00e80d60	
+00e82650	B3_binder_alias	alias	P_self	header_test_first	?InitialiseVariables@CV_FisticuffsClubScript@NScript@@QAEXXZ	00e82940	
+00e839f0	B3_binder_alias	alias	P_self	respell_existing_model	??1CFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAE@XZ	00e839d0	
+00e9a270	B6c_self_classmove	classmove	X_self	header_test_first	?WatchForHeroEnteringCave@CV_HeroDuelScript@NScript@@QAEXXZ	00e9a270	
+00ea4de0	B6c_self_classmove	classmove	X_self	respell_existing_model	?MakeRandomComment@CLostTraderTrader@CV_LostTraderScript@NScript@@AAEXXZ	00ea4de0	
+00eb65a0	B6d_self_other	other	X_self	respell_existing_model	??$Transfer@W4ESheriffState@CV_MurderTwistFinalScript@NScript@@@CPersistContext@@QAEXPBDAAW4ESheriffState@CV_MurderTwistFinalScript@NScript@@ABW4123@@Z	00eb65a0	
+00eb6750	B6d_self_other	other	X_self	respell_existing_model	??$Transfer@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@CPersistContext@@QAEXPBDAAW4EAssassinState@CV_MurderTwistFinalScript@NScript@@ABW4123@@Z	00eb6750	
+00ed99d0	B6c_self_classmove	classmove	X_self	respell_existing_model	?GetRandomSpeech@CTB_Bard@CV_TalentlessBardScript@NScript@@AAE?AVCCharString@@XZ	00ed99d0	
+00eeec00	B4_binder_classmove	classmove	P_self	header_test_first	?TestForLampOn@CTestTheInventoryScript@NScript@@QAEXXZ	00eeed20	
+00eeed20	B6c_self_classmove	classmove	X_self	header_test_first	?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ	00eeed20	
+00ef7ab0	B4_binder_classmove	classmove	P_self	header_test_first	??1CIsThingConscious@NScript@@UAE@XZ	00ef7800	
+00ef7b50	B4_binder_classmove	classmove	P_self	header_test_first	??0?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABVCIsThingConscious@1@ABVCIsThingAlive@1@@Z	00ef7800	
+00efe9f0	B6c_self_classmove	classmove	X_self	header_test_first	?FadeEntityOut@CBenTestScriptsScript@NScript@@QAEXABVCScriptThing@@_N@Z	00efe9f0	
+012e96e0	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CSpawnedFunc@VCV_ExposeMayorScript@NScript@@@@6B@	00e76920	
+012ea48c	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@6B@	00e7f030	
+012f59ac	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@6B@	00eeea90,00eeed20	
+012f6818	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@6B@	00ef7800	

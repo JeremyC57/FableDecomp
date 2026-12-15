@@ -1,0 +1,45 @@
+# sweep kit S1_28 (N1): owner rows 006c17b0..006dff30; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004c79e0	B5_binder_other	other	P_self	header_test_first	?PeekWorldMap@CThing@@IBEABVCWorldMap@@XZ	006cd9c0,006cd9e0	
+004f9408	B5_binder_other	other	P_self	respell_existing_model	??0?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@ABV01@@Z	006dba30,006dca50	
+005196a0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_clear@?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@IAEXXZ	006c2d40	
+0063a300	B5_binder_other	other	P_self	header_test_first	?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	006cd9c0	
+0063a390	B3_binder_alias	alias	P_self	header_test_first	?GetThemeSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	006cd9e0	
+006604eb	B4_binder_classmove	classmove	P_self	respell_existing_model	?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	006d50c0	
+00661d20	B5_binder_other	other	P_self	header_test_first	?GetNavigationLevelAt@CThingCreatureBase@@QBEJABVC3DVector@@@Z	006cda00	
+006c1dd0	B6a_self_signature	signature	X_self	respell_existing_model	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	006c1dd0	
+006c2170	B4_binder_classmove	classmove	P_self	respell_existing_model	?Load@CObject@CLevelLoader@@AAEXAAVCASuspendableProcess@@@Z	006c2710	
+006c26b0	B6a_self_signature	signature	X_self	respell_existing_model	??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z	006c26b0	
+006c2710	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	?ProcessHoverAnimQueue@CLevelLoader@@QAEXXZ	006c27d0	
+006c3ac0	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXPAVC3DSkeletalMorphTarget@@@Z	006c3ac0	
+006c5920	B3_binder_alias	alias	P_self	header_test_first	?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c6010	
+006c59e0	B3_binder_alias	alias	P_self	header_test_first	?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c6010	
+006c5a50	B6b_self_alias	alias	X_self	header_test_first	?SetCrimeDeedReportedToVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c5a50	
+006c5f80	B3_binder_alias	alias	P_self	header_test_first	?RemoveCrimeFromVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c6010	
+006c6010	B6b_self_alias	alias	X_self	header_test_first	?PlayerPutWeaponAway@CTCHeroOpinionDeedLog@@QAEXXZ	006c6010	
+006c7f30	B6a_self_signature	signature	X_self	respell_existing_model	??$GetEvent@VCEventHeroHasBeenSpottedStealing@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEvents@@QBE_NPAPAVCEventHeroHasBeenSpottedStealing@NEntityEvents@@ABVCIsEventOfType@2@@Z	006c7f30	
+006c8780	B2_binder_signature	signature	P_self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCMemoryDataInputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c9a10	
+006c91e0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?push_back@?$list@VCWitnessesSearchingDeed@@U?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAEXABVCWitnessesSearchingDeed@@@Z	006c6990	pdb_scope_hint
+006caba0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCompositeBlendDesc@@QAE@W4ECompositeBlendType@@KABVCRGBColour@@1@Z	006caba0	
+006cb9d0	B6d_self_other	other	X_self	header_test_first	?SetAsAbleToMoveThroughSolidObjects@CTCCreatureNavigation@@QAEX_N@Z	006cb9d0	
+006cc1e0	B5_binder_other	other	P_self	header_test_first	??1CTCCreatureNavigation@@UAE@XZ	006cd7f0	
+006cd7b0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cd7b0	
+006cdd50	B5_binder_other	other	P_self	header_test_first	??1CGroundNavigatorExternalInterface@@UAE@XZ	006ce710	
+006ce670	B3_binder_alias	alias	P_self	header_test_first	??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z	006ce650	
+006cf1d0	B5_binder_other	other	P_self	header_test_first	??1CTCWife@@UAE@XZ	006d4730	
+006cf900	B6a_self_signature	signature	X_self	respell_existing_model	?IsInLoveWithHero@CTCWife@@QBE_NXZ	006cf900	
+006d3dc0	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCWifeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWifeDef@@@@@Z	006cf480	
+006d3fb0	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPFirstThing@VCThingFilter_HasTC@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@PAPAVCThing@@@Z	006d3fb0	
+006d45c0	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_clear@?$vector@U?$pair@VCCharString@@J@std@@U?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	006d45c0	
+006d4600	B6a_self_signature	signature	X_self	respell_existing_model	??$GetAllLeafThings@VCThingVillage@@V?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@@Z	006d4600	
+006d6260	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VCBrainOutput@@@@QAEXPAVCBrainOutput@@@Z	006d6260	
+006d6810	B6b_self_alias	alias	X_self	header_test_first	?ModifyTrainableStatLevel@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z	006d6810	
+006d6830	B6d_self_other	other	X_self	header_test_first	?ForceTrainableStatExperienceTo@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	006d6830	
+006db0f0	B6a_self_signature	signature	X_self	respell_existing_model	?TransferBinaryOut@?$CPersistTraits@VCHeroStatIncreaseData@@@@QAEXAAVCDataOutputStream@@ABVCHeroStatIncreaseData@@@Z	006db0f0	
+006db7e0	B5_binder_other	other	P_self	header_test_first	??1CTCHeroExperience@@UAE@XZ	006db7c0	
+006dc6a0	B2_binder_signature	signature	P_self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@VCAttackHistoryCombo@@@@QAEXAAVCMemoryDataInputStream@@AAVCAttackHistoryCombo@@@Z	006dd580	
+006dfcb0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_ShowToSheatheTrophy@@UBEPAVCCreatureActionBase@@XZ	006dfcb0	
+0088bcb0	B3_binder_alias	alias	P_self	header_test_first	?Update@CAIBrain@@QAE_NJAAVCBrainOutput@@@Z	006d5a90	
+009ba790	B5_binder_other	other	P_self	header_test_first	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	006d41f0	
+00a18f70	B2_binder_signature	signature	P_self	respell_existing_model	?Create@CNavigatorFlyer@@SIPAV1@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z	006cc6b0	
+00a1cbf0	B2_binder_signature	signature	P_self	respell_existing_model	?Create@CNavigatorAStar@@SIPAV1@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z	006cc6b0	

@@ -1,0 +1,37 @@
+# K07: access leftovers (virtual / non-member / header-declared), with n06/TARGETS.tsv `left` (35 addresses, 47 owner rows)
+address	status	family	group	kind	side	target_or_best	owner_rows	flags
+00a249a0	split_fixable	B1_fixable_access	C3DMeshInfo	access	P_self	?RemoveLOD@C3DMeshInfo@@ABEXK_N@Z	00a254a0	
+00a24a80	split_fixable	B1_fixable_access	C3DMeshInfo	access	X_self	?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z	00a24a80,00b393d0	
+009d5200	split_fixable	B1_fixable_access	CBankFileAsync	access	P_self	?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z	00502170	
+00859d80	split_fixable	B1_fixable_access	CCombatActionBase	access	P_self	?FrameUpdate@CCombatActionBase@@UAEXXZ	00866d80,008c67a0,008f2e00	
+009ae150	split_fixable	B1_fixable_access	CDefinitionManager	access	X_self	?CompileSubDefinition@CDefinitionManager@@IAEXVCCharString@@ABV2@J@Z	009ae150	
+0099aa90	split_fixable	B1_fixable_access	CDiskFileWin32	access	P_self	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	00b2c8e0	
+00bad670	split_fixable	B1_fixable_access	CEngineInternalPrimitiveSprite	access	X_self	?Update@CEngineInternalPrimitiveSprite@@UAEXABVCEnginePrimitive@@K@Z	00bad670	
+00bacda0	split_fixable	B1_fixable_access	CEnginePrimitiveManager	access	P_self	?FrameEnd@CEnginePrimitiveManager@@UAEXXZ	00b47980	
+00b2f8b0	split_fixable	B1_fixable_access	CEnginePrimitiveOcclusionInfo	access	P_self	?ClearHandles@CEnginePrimitiveOcclusionInfo@@AAEXXZ	00b2f8e0	
+006b93d0	split_fixable	B1_fixable_access	CFactionManager	access	X_self	?GetPFaction@CFactionManager@@QBEPAVCFaction@@ABVCCharString@@@Z	006b93d0	
+00a63cc0	split_fixable	B1_fixable_access	CGenericVarRef	access	P_self	?ReadFromParserAsSLONG@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63fc0	
+00a63d20	split_fixable	B1_fixable_access	CGenericVarRef	access	P_self	?ReadFromParserAsFloat@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63fc0	
+00a63ee0	split_fixable	B1_fixable_access	CGenericVarRef	access	P_self	?ReadFromParserAsString@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63fc0	
+00ab6450	split_fixable	B1_fixable_access	CKeyboardDX	access	P_self	?SetExclusiveMode@CKeyboardDX@@UAE_N_N@Z	00ab64e0	
+0081fa90	split_fixable	B1_fixable_access	CMap	access	P_self	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0063a5f0,0063bb40,0063bf20,0063c230	
+00820100	split_fixable	B1_fixable_access	CMap	access	P_self	?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	0063aee0,0063b0f0	
+00ab5710	split_fixable	B1_fixable_access	CMouseDX	access	P_self	?SetExclusiveMode@CMouseDX@@UAE_N_N@Z	00ab5d00	
+00439ab0	split_fixable	B1_fixable_access	CPlayerGui	access	X_self	?GetButtonAlpha@CPlayerGui@@QBEMJ_N00@Z	00439ab0	
+007e7450	split_fixable	B1_fixable_access	CScriptGameResourceObjectScriptedThingBase	access	P_self	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	00d2c810,00dd6440	
+00686db0	split_fixable	B1_fixable_access	CTCBase	access	P_self	?GetPLocalSeed@CTCBase@@IBEPAKXZ	00731bf0	
+0055fb80	split_fixable	B1_fixable_access	CTCHeroOnlineScoreboard	access	X_self	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	0055fb80,00561450,005615c0,00561980,00561dc0,005621b0	
+00581cfd	split_fixable	B1_fixable_access	CTCInventory	access	X_self	?GetContextSensitiveItemGraphicIndex@CTCInventory@@QBEJJ@Z	00581cfd	
+00581d4e	split_fixable	B1_fixable_access	CTCInventory	access	X_self	?GetContextSensitiveItemButtonIndex@CTCInventory@@QBEJJ@Z	00581d4e	
+00582027	split_fixable	B1_fixable_access	CTCInventory	access	P_self	?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z	0058509f	
+005fc840	split_fixable	B1_fixable_access	CTCInventoryMap	access	X_self	?TeleportHeroToRegionTeleporter@CTCInventoryMap@@QBEXJ@Z	005fc840	
+005c30d3	split_fixable	B1_fixable_access	CTCInventoryWeapons	access	X_self	?RefreshActiveWeaponData@CTCInventoryWeapons@@QBEXXZ	005c30d3	
+00772790	split_fixable	B1_fixable_access	CTCShop	access	X_self	?GetDaysTillRestock@CTCShop@@QBEJJ@Z	00772790	
+005eb9e0	split_fixable	B1_fixable_access	CTCTavernGame	access	P_self	?FrameUpdate@CTCTavernGame@@UAEXXZ	008f1d40	
+008f1d40	split_fixable	B1_fixable_access	CTCTavernGameCardBase	access	P_self	?FrameUpdate@CTCTavernGameCardBase@@UAEXXZ	007da360	
+004c72d0	split_fixable	B1_fixable_access	CThing	access	X_self	?SaveSerialiseCreatableTCs@CThing@@IBEXAAVCCharString@@@Z	004c72d0	
+0082e0e0	split_fixable	B1_fixable_access	CThingBuilding	access	P_self	?GetIsAvailableForResidency@CThingBuilding@@QAE_NXZ	00502e90	
+00406f70	split_fixable	B1_fixable_access	CUserProfileManager	access	X_self	?GetAutoSavePathName@CUserProfileManager@@QBE?AVCWideString@@XZ	00406f70	
+00871d50	split_fixable	B1_fixable_access	NCameraModes::CStringAndCageBase	access	X_self	?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z	00871d50	
+009c7d90	split_fixable	B1_fixable_access	NGameText::CTextEntry	access	X_self	?Sizeof@CTextEntry@NGameText@@QBEKXZ	009c7d90,009c8250	
+00b22670	split_fixable	B1_fixable_access	NParticleEngine::CPSCSplineBase	access	P_self	?DatabaseSerialise@CPSCSplineBase@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	00b1b2e0	

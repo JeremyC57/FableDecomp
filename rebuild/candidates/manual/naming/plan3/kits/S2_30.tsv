@@ -1,0 +1,53 @@
+# sweep kit S2_30 (N2): owner rows 00b202c0..00b3ee80; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042fa30	B3_binder_alias	alias	P_self	header_test_first	??0CEngineInterpolationInfo@@QAE@XZ	00b288c0	
+0098b860	B2_binder_signature	signature	P_self	respell_existing_model	?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ	00b3b5d0,00b3b6d0	
+0099a350	B3_binder_alias	alias	P_self	header_test_first	?Initialise@CInitBaseClass@@IAE_NXZ	00b232d0	
+009cd620	B4_binder_classmove	classmove	P_self	header_test_first	?AddEntry@CBankFile@@QAEXABVCCharString@@K0V?$CCountedPointer@VCBankStateBlock@@@@@Z	00b2c4e0	
+009d5eb0	B4_binder_classmove	classmove	P_self	respell_existing_model	??0CLoadingMemoryFailureHandler@@QAE@XZ	00b3b240	thin_row
+00a62e20	B4_binder_classmove	classmove	P_self	header_test_first	??0CMovableResourceMemoryPool@@QAE@XZ	00b3b240	
+00a69f70	B3_binder_alias	alias	P_self	header_test_first	?ReduceMipmapLevel@CTextureManager@@QAE_NAAVCGraphicFrame@@AAVCManagedTexture@@K@Z	00b2b120	
+00b20630	B4_binder_classmove	classmove	P_self	respell_existing_model	?WriteBinary@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z	00b21630	
+00b206b0	B4_binder_classmove	classmove	P_self	respell_existing_model	?OffsetSplinePositions@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXXZ	00b21160,00b215a0	
+00b20ba0	B4_binder_classmove	classmove	P_self	respell_existing_model	?Update@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@3@AAVCCardinalSpline@@@Z	00b215a0	
+00b20d30	B4_binder_classmove	classmove	P_self	respell_existing_model	?GetClosestParameterisedControlPoints@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@AAE_NABV?$CParticleUpdateParameters@KK@3@JJAAVC3DVector@@111@Z	00b21450,00b214c0	
+00b20fd0	B6c_self_classmove	classmove	X_self	respell_existing_model	?GetPointAtPos@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVC3DVector@@MM@Z	00b20fd0	
+00b21090	B6c_self_classmove	classmove	X_self	respell_existing_model	?GetPointAtIndex@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVC3DVector@@JM@Z	00b21090	
+00b21160	B6c_self_classmove	classmove	X_self	respell_existing_model	?Update@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXXZ	00b21160	
+00b21450	B6c_self_classmove	classmove	X_self	respell_existing_model	?GetClosestParameterisedControlPoints@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@AAE_NABV?$CParticleUpdateParameters@KK@3@JAAVC3DVector@@111@Z	00b21450	
+00b214c0	B6c_self_classmove	classmove	X_self	respell_existing_model	?GetClosestParameterisedControlPoints@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@AAE_NABV?$CParticleUpdateParameters@KK@3@MAAVC3DVector@@111@Z	00b214c0	
+00b215a0	B6a_self_signature	signature	X_self	respell_existing_model	?Initialise@CPSCSplineBase@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	00b215a0	
+00b21c90	B6c_self_classmove	classmove	X_self	respell_existing_model	?ReadBinary@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXAAVCDataInputStream@@@Z	00b21c90	
+00b21dd0	B6a_self_signature	signature	X_self	respell_existing_model	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z	00b21dd0,00b22310,00b22530,00b22b40	
+00b23240	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z	00b23240	
+00b242a0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?ClipBox@CEngine@@UBE_NABVC3DBoundingBox@@@Z	00b242a0	
+00b24500	B5_binder_other	other	P_self	header_test_first	?SmartRestoreComponentVideoMemory@CEngine@@AAE?AW4ESmartRestoreComponentVideoMemoryResult@1@XZ	00b24690,00b25d00	
+00b28b60	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PeekGlobalAmbientColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ	00b28b60	
+00b29470	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert_overflow@?$vector@PAVCEngineLayerRenderer@@V?$allocator@PAVCEngineLayerRenderer@@@std@@@std@@IAEXPAPAVCEngineLayerRenderer@@ABQAV3@ABU__true_type@2@I_N@Z	00b262c0	
+00b29780	B5_binder_other	other	P_self	header_test_first	??1CEngineLayerRenderer@@UAE@XZ	00b29760	
+00b2a010	B6a_self_signature	signature	X_self	respell_existing_model	??$AddEngineComponent@VCEnginePrimitiveRenderer@@@CEngine@@AAEXPAVCEnginePrimitiveRenderer@@AAPAV1@E@Z	00b2a010	
+00b2ad90	B6b_self_alias	alias	X_self	header_test_first	?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z	00b2ad90	
+00b2af50	B6b_self_alias	alias	X_self	header_test_first	?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z	00b2af50	
+00b2b910	B5_binder_other	other	P_self	header_test_first	??1CCompositeSurfaceCache@@UAE@XZ	00b2ee00	
+00b2e340	B6d_self_other	other	X_self	header_test_first	??0?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@PAVCGraphicBankStateBlock@@@Z	00b2c4e0,00b2e340	
+00b2f8e0	B6d_self_other	other	X_self	header_test_first	?CheckVisibilityResult@CEnginePrimitiveOcclusionManager@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z	00b2f8e0,00b2fac0	
+00b2fac0	B6b_self_alias	alias	X_self	header_test_first	?GetOccludedFrames@CEnginePrimitiveOcclusionManager@@QAEJAAVCEnginePrimitiveOcclusionInfo@@@Z	00b2fac0	
+00b2fc50	B6b_self_alias	alias	X_self	header_test_first	?RefreshD3DTransforms@CEngineCamera@@QAEXXZ	00b2fc50	
+00b321b0	B6d_self_other	other	X_self	header_test_first	?CollectPrimitiveStatsForArea@CEnginePrimitiveRenderer@@QBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z	00b321b0	
+00b32230	B6b_self_alias	alias	X_self	header_test_first	?PostRenderLayer@CEnginePrimitiveRenderer@@QAEXXZ	00b32230	
+00b36ec0	B5_binder_other	other	P_self	header_test_first	??1CEnginePrimitiveRendererSharedData@@UAE@XZ	00b37410	
+00b38d10	B3_binder_alias	alias	P_self	header_test_first	??_GCEnginePrimitiveRenderer@@UAEPAXI@Z	00b38cc0	thin_row
+00b3a910	B4_binder_classmove	classmove	P_self	header_test_first	??0CEngineInternalAttachedPrimitive@@QAE@XZ	00b3a180	
+00b3ab10	B5_binder_other	other	P_self	respell_existing_model	??1CEngineInternalAttachedPrimitiveInfo@@UAE@XZ	00b3ab80	
+00b3b0c0	B6c_self_classmove	classmove	X_self	header_test_first	?UninitialiseShaders@CEngineResourceManager@@AAEXXZ	00b3b0c0	
+00b3b240	B6a_self_signature	signature	X_self	respell_existing_model	?AllocatePools@CEngineResourceManager@@AAEX_NABVCEngineMemoryInit@@@Z	00b3b240	
+00b3b6d0	B6c_self_classmove	classmove	X_self	header_test_first	?SetupVertexShaderResource@CEngineResourceManager@@AAEXW4EShaderBankNo@@ABVCCharString@@ABVCVertexShaderInput@@@Z	00b3b6d0	
+00b3b7c0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Render@CEngineResourceManager@@UAEXABVCEngineComponentRenderParams@@@Z	00b3b7c0	
+00b3b870	B3_binder_alias	alias	P_self	header_test_first	?FrameEnd@CEngineResourceManager@@QAEXXZ	00b3ec90	
+00b3e4a0	B4_binder_classmove	classmove	P_self	header_test_first	?Reset@?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAEXPAVCMovableResourceMemoryPool@@@Z	00b3b240	
+00b3e510	B4_binder_classmove	classmove	P_self	header_test_first	?Reset@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAEXPAVCLoadingMemoryFailureHandler@@@Z	00b3b240	
+00b3edf0	B6b_self_alias	alias	X_self	header_test_first	?LinkMapToWorld@CEngineWorldMap@@AAEXPAVCEngineMap@@J@Z	00b3edf0	
+00b3ee80	B6b_self_alias	alias	X_self	header_test_first	?UnlinkMapFromWorld@CEngineWorldMap@@AAEXPAVCEngineMap@@J@Z	00b3ee80	
+00b59750	B5_binder_other	other	P_self	header_test_first	?SetGlobalComponentPointer@CEngineComponent@@QAEXPAPAX@Z	00b2a010	
+00b93290	B5_binder_other	other	P_self	header_test_first	?EnumerateScene@CEngineScene@@QAEXAAVCEngineSceneEnumerator@@@Z	00b320a0,00b321b0	
+00baca20	B2_binder_signature	signature	P_self	respell_existing_model	??0CEngineScenePrimitiveStatsEnumerator@@QAE@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z	00b321b0	

@@ -1,0 +1,7 @@
+open addresses classified: 19100 (standin 6,626 + split_unknown 6,404 + split_fixable 3,775 + split_pdb_multi 48 + rtti_conflict 75 = 16,928; plus rtti_identified 1,556 and agree_unverified-with-hint 616)
+families: 43 (+ T0 table truth, A0 Codex Q5)
+sweep routes: {'respell_existing_model': 2012, 'header_test_first': 1717}
+sweep: 3729 addresses, 5003 owner rows, cut at 0x00840000 -> 46 kits for N1, 46 for N2 (60 rows a kit); straddlers 462; identity-flagged 289; hub targets (>60 rows) 5
+sweep landing time est: 902 min in all (9.8 min a kit) [landfit: 6.0 min + 4.2 s a row]
+kits estimated (prep units): 516 = 92 sweep + 422 family kits + 2
+by order step: 2: 75 addresses, 3 kits; 3: 48 addresses, 3 kits; 4: 35 addresses, 1 kits; 5: 3937 addresses, 87 kits; 6: 1842 addresses, 41 kits; 7: 815 addresses, 10 kits; 8: 1429 addresses, 18 kits; 9: 3457 addresses, 58 kits; 10: 1025 addresses, 27 kits; 11: 1947 addresses, 66 kits; 12: 280 addresses, 10 kits; 13: 2128 addresses, 44 kits; 14: 2082 addresses, 54 kits

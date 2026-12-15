@@ -1,0 +1,35 @@
+# sweep kit S2_08 (N2): owner rows 008c0620..008cffe0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00669d30	B5_binder_other	other	P_self	header_test_first	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	008c9fe0	
+00692950	B5_binder_other	other	P_self	header_test_first	?PeekWorld@CCreatureActionBase@@IBEABVCWorld@@XZ	008cb940	
+007c0e80	B4_binder_classmove	classmove	P_self	respell_existing_model	?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z	008c89d0	
+007fd3d0	B5_binder_other	other	P_self	header_test_first	?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z	008c6b20	
+0080c460	B5_binder_other	other	P_self	header_test_first	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z	008c6b20,008cb500,008cb940	
+0080cbf0	B5_binder_other	other	P_self	header_test_first	?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z	008c6b20	
+008c0620	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ	008c0620	
+008c0fb0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ	008c0fb0	
+008c3510	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCMazeBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMazeBattleDef@@@@@Z	008c2810	
+008c36d0	B5_binder_other	other	P_self	respell_existing_model	??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ	008c36b0	
+008c39a0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_BriarRoseShotFarOutof@@QAE@AAVCThingCreatureBase@@0@Z	008c39a0	
+008c3c10	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBase@@XZ	008c3c10	
+008c3d60	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ	008c3d60	
+008c4810	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_ScorpionTailPlunge@@UAEXXZ	008c4810	
+008c4ea0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_ScorpionCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z	008c4ea0	
+008c4fd0	B3_binder_alias	alias	P_self	header_test_first	?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ	008c52b0	
+008c58f0	B6b_self_alias	alias	X_self	header_test_first	??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z	008c58f0	
+008c5980	B6b_self_alias	alias	X_self	header_test_first	??0?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@PAVCModeScorpionKingVulnerable@NCreatureMode@@@Z	008c5980	
+008c67a0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	008c67a0	
+008c6b20	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ	008c6b20	
+008c79b0	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCAreaOfEffectAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@@Z	008c6b20	
+008c7e00	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_RockTrollShakeAndExplode@@UBEPAVCCreatureActionBase@@XZ	008c7e00	
+008c7fd0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_BanditKingThrowWeapons@@QAE@AAVCThingCreatureBase@@0@Z	008c7fd0	
+008c8180	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_BanditKingLunge@@UAEXXZ	008c8180	
+008c98e0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ	008c98e0	
+008c9a40	B4_binder_classmove	classmove	P_self	respell_existing_model	?AttachEffectToStaff@?A0x13e2aa0e@@YIPAVCThing@@AAVCThingCreatureBase@@ABVCCharString@@@Z	008c9c80	
+008ca310	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_NymphGetHit@@UAEXXZ	008ca310	
+008cab70	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ	008cab70	
+008cb500	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PerformAction@CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAEXXZ	008cb500	
+008cbff0	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCSummonerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonerDef@@@@@Z	008cb940	
+008ce040	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008ce040	
+008ce100	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008ce100	
+008cee70	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_CastTimeSpell@@UBEPAVCCreatureActionBase@@XZ	008cee70	

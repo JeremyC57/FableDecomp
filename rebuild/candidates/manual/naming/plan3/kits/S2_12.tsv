@@ -1,0 +1,25 @@
+# sweep kit S2_12 (N2): owner rows 009009ea..0090fb60; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0065f744	B5_binder_other	other	P_self	respell_existing_model	??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z	0090c1a0	
+00662ef0	B4_binder_classmove	classmove	P_self	header_test_first	?GetRandomAnimFromNameWithFilter@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@ABVCAnimFilterBase@@@Z	0090f830	
+006af2b0	B3_binder_alias	alias	P_self	respell_existing_model	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z	0090ca60,0090ee20	
+007137d0	B2_binder_signature	signature	P_self	respell_existing_model	?AddAction@CTCScriptedControl@@QAEXPAVCActionBase@1@@Z	00904030	
+007ffeb0	B2_binder_signature	signature	P_self	respell_existing_model	?AddAsUser@CTCGatherPointBase@@QAE_NABVCThing@@@Z	0090f9c0	
+008d7ca0	B4_binder_classmove	classmove	P_self	respell_existing_model	??0CModeSitBase@NCreatureMode@@QAE@AAVCThing@@@Z	0090f830	
+008f8a80	B4_binder_classmove	classmove	P_self	header_test_first	??0LSocket@LHNetworkLib@@QAE@XZ	0090b080	
+00902233	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00902233	
+00902f71	B5_binder_other	other	P_self	header_test_first	??1CAIStateGroup_CreatureUseCoverBase@@MAE@XZ	00902f9d,009031fa,009033c8,00903408	
+00903046	B3_binder_alias	alias	P_self	header_test_first	??1CAIStateGroup_JackOfBladesBase@@UAE@XZ	00903265	
+00903590	B6c_self_classmove	classmove	X_self	header_test_first	??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1111@Z	00903590	
+00903ac0	B5_binder_other	other	P_self	header_test_first	??1CScriptGameResourceObjectScriptedThing@@UAE@XZ	009054d0	thin_row
+00905180	B6c_self_classmove	classmove	X_self	header_test_first	??0CActionFollowCreature@NTCScriptedControl@@QAE@AAVCThing@@M_N@Z	00905180	
+009082d0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_TrollGetProjectile@@QAE@AAVCThingCreatureBase@@0@Z	009082d0	
+0090aa40	B3_binder_alias	alias	P_self	respell_existing_model	??1LSocketServer@LHNetworkLib@@QAE@XZ	0090bb50	
+0090b160	B4_binder_classmove	classmove	P_self	respell_existing_model	?Think@LSocketServer@LHNetworkLib@@SIX_N@Z	0090b450	
+0090c900	B2_binder_signature	signature	P_self	respell_existing_model	??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z	0090e120	
+0090ca60	B5_binder_other	other	P_self	header_test_first	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	0090e590	
+0090edc0	B3_binder_alias	alias	P_self	respell_existing_model	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_CanBeHeard@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_CanBeHeard@@@@@Z	0090ee20	
+01267bbc	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CModeSitFloor@NCreatureMode@@6B@	0090f830	
+0127261c	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CAnimFilterAnyGroup@@6B@	0090f830	
+0128b0b8	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CIntelligentPointer@VCVillageTaskCrowd@@@@6B@	009009ea	
+0128d7bc	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CActionDropGenericBox@NTCScriptedControl@@6B@	009036a0	

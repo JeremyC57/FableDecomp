@@ -1,0 +1,19 @@
+# sweep kit S2_10 (N2): owner rows 008da610..008efa00; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006d6570	B5_binder_other	other	P_self	header_test_first	?GetExperiencePickUpMultiplier@CTCHeroExperience@@QBEJXZ	008e7040	
+00851b50	B5_binder_other	other	P_self	header_test_first	?IsValid@CHeroAbilityStatPackage@@QBE_NABVCTCHeroExperience@@@Z	008e7040	
+008d71d0	B5_binder_other	other	P_self	respell_existing_model	??1CModeSitBase@NCreatureMode@@UAE@XZ	008e3570	
+008e37c0	B5_binder_other	other	P_self	respell_existing_model	??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ	008e37a0	
+008e3a20	B5_binder_other	other	P_self	header_test_first	??1CModeScorpionKingVulnerable@NCreatureMode@@UAE@XZ	008e3a00	
+008e46d0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_ScorpionSummon@@QAE@AAVCThingCreatureBase@@0@Z	008e46d0	
+008e4770	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_ScorpionRecover@@QAE@AAVCThingCreatureBase@@@Z	008e4770	
+008e6880	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_CastStrengthBerserk@@QAE@AAVCThingCreatureBase@@@Z	008e6880	
+008e6a70	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_CastStrengthMultiStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z	008e6a70	
+008e7e10	B6d_self_other	other	X_self	header_test_first	?IsAllowedToHitBriarRose@CModeBriarRoseConcentrate@NCreatureMode@@QBEJXZ	008e7e10	
+008e8a10	B6b_self_alias	alias	X_self	respell_existing_model	??RCIsImposterHit@?A0x4c72bf35@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z	008e8a10	
+008e8bb0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_BriarRoseConcentrateInto@@QAE@AAVCThingCreatureBase@@0_N@Z	008e8940,008e8bb0	
+008ec6a0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_UndeadReturnToEarth@@QAE@AAVCThingCreatureBase@@@Z	008ec6a0	
+008ed650	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_Die@@QAE@AAVCThingCreatureBase@@_N@Z	008ed650	
+008efa00	B6a_self_signature	signature	X_self	respell_existing_model	?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC3DVector@@@Z	008efa00	
+008f00f0	B5_binder_other	other	P_self	respell_existing_model	??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z	008ef390,008efa00	
+01288230	B7_fixable_vft_data	vft_alias	no_row	header_test_first	??_7Mass@@6B@	008ee900	

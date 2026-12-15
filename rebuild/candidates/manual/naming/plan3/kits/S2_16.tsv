@@ -1,0 +1,29 @@
+# sweep kit S2_16 (N2): owner rows 00950950..0095fed0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0066e630	B4_binder_classmove	classmove	P_self	respell_existing_model	?push_back@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXABVC3DVector@@@Z	00951b20	
+006c5630	B5_binder_other	other	P_self	header_test_first	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	0095fed0	
+00950a30	B6a_self_signature	signature	X_self	respell_existing_model	?ChooseIntoGroundState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ	00950a30	
+00950c30	B6a_self_signature	signature	X_self	respell_existing_model	?StartFlying@CAIStateGroup_JackDragon@@AAEXAAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@V?$CCountedPointer@VCCreatureActionBase@@@@@Z	00950c30	
+00953000	B6a_self_signature	signature	X_self	respell_existing_model	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitByShot@2@@Z	00953000	
+00953090	B6a_self_signature	signature	X_self	respell_existing_model	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCIsHitEventHitByMelee@2@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitByMelee@2@@Z	00953090	
+00953120	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_DragonRearUpFull@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00953120	
+009531c0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_SnapDragon@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	009531c0	
+00953260	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_SnapDragonFast@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00953260	
+00953300	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_DragonRoar@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00953300	
+00953370	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_DragonLand@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00953370	
+00953470	B5_binder_other	other	P_self	header_test_first	??1CCreatureAction_DragonTakeOffIntoFlying@@UAE@XZ	00953960	
+00953630	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_DragonFireBlastBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00953630	
+009536d0	B5_binder_other	other	P_self	header_test_first	??1CCreatureAction_DragonFireBlastBase@@UAE@XZ	009539e0,00953a20	
+00953d30	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_DragonFireBlastLeft@@UBEPAVCCreatureActionBase@@XZ	00953d30	
+00953eb0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	00953eb0	
+009567f0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCombatAction_WillEnflameInto@@QAE@AAVCThingCreatureBase@@J@Z	009567f0	
+00956ce0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ	00956ce0	
+009574d0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ	009574d0	
+00957940	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00957940	
+00958000	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CAIStateGroup_MinionReactToBurglary@@UAEXXZ	00958000	
+009580e0	B3_binder_alias	alias	P_self	header_test_first	?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing@@AAE_N_N@Z	00958720	
+0095c1f0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ	0095c1f0	
+0095d4c0	B2_binder_signature	signature	P_self	respell_existing_model	?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	0095d590	
+0095d920	B6a_self_signature	signature	X_self	respell_existing_model	??$GetEvent@VCEventFiredShot@NEntityEvents@@VCIsEventCreatedAfter@2@@CTCEntityEvents@@QBE_NPAPAVCEventFiredShot@NEntityEvents@@ABVCIsEventCreatedAfter@2@@Z	0095d920	
+0095e870	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ	0095e870	
+0095ebf0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	0095ebf0	

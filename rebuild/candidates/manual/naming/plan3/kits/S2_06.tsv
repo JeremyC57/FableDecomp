@@ -1,0 +1,32 @@
+# sweep kit S2_06 (N2): owner rows 00898940..008af120; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004faee0	B5_binder_other	other	P_self	header_test_first	?GetDialogueVoice@CTCTalk@@QBE?AVCCharString@@XZ	008a0cb0	
+0057b26f	B3_binder_alias	alias	P_self	header_test_first	?ForceStaminaTo@CTCHeroStats@@QAEXM@Z	008995d0	
+00639ba0	B5_binder_other	other	P_self	header_test_first	?SetCurrentAreaName@CTCRegionDisplay@@QAEXABVCCharString@@M_N11@Z	0089e4c0	
+006d5850	B3_binder_alias	alias	P_self	header_test_first	?GetFollowers@CTCFollowed@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	008a80f0	
+006e0970	B5_binder_other	other	P_self	header_test_first	?Create@CTCDParticleEmitter@@SIPAVCThing@@ABVCCharString@@ABVC3DVector@@_N@Z	0089f910,0089f9e0	
+00706000	B3_binder_alias	alias	P_self	header_test_first	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z	0089b530	
+00706290	B5_binder_other	other	P_self	header_test_first	?IsNaked@CTCHeroAttachableAppearanceModifiers@@QBE_NXZ	0089b330	
+00734190	B5_binder_other	other	P_self	header_test_first	?RemoveThingToAlwaysBlock@CTCCombat@@QAEXPBVCThing@@@Z	0089dff0	
+00734210	B5_binder_other	other	P_self	header_test_first	?SetBlockPercentageChance@CTCCombat@@QAEXMW4EWeaponClass@@@Z	0089aff0	
+007352d0	B5_binder_other	other	P_self	header_test_first	?AddThingToAlwaysBlock@CTCCombat@@QAEXPBVCThing@@@Z	0089dff0	
+00744440	B3_binder_alias	alias	P_self	header_test_first	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	0089d340	
+0082e090	B4_binder_classmove	classmove	P_self	header_test_first	?SetIsAvailableForResidency@CThingBuilding@@QAEX_N@Z	008a1cc0	
+0089ac80	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?MsgOnLevelUnloaded@CGameScriptInterface@@UBE_NAAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0089ac80	
+008a0cb0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?DebugGetAllTextEntriesForTargetedThing@CGameScriptInterface@@UBEXAAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@Z	008a0cb0	
+008a37b0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetScriptingStateGroup@CGameScriptInterface@@UAE?AW4EScriptingStateGroups@@VCScriptThing@@@Z	008a37b0	
+008a5ff0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?SetKillSelfAndStealableItemAfterReachingDestination@CGameScriptInterface@@UAEXVCScriptThing@@_N@Z	008a5ff0	
+008ab230	B6b_self_alias	alias	X_self	header_test_first	?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	008ab230	
+008abaa0	B6b_self_alias	alias	X_self	header_test_first	??1CCreatureAction_SitDown@@UAE@XZ	008abaa0	
+008abbf0	B6b_self_alias	alias	X_self	header_test_first	?SetPrice@CTCStockItem@@QAEXJ@Z	008abbf0	
+008abdf0	B6a_self_signature	signature	X_self	respell_existing_model	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_HasScriptName@@VCThingFilter_InMap@@@@VCThingGameObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasScriptName@@VCThingFilter_InMap@@@@PAPAVCThingGameObject@@@Z	008abdf0	
+008ac4d0	B5_binder_other	other	P_self	header_test_first	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ	008ac4b0	
+008ac5d0	B6a_self_signature	signature	X_self	respell_existing_model	??$GetAllThings@VCThingDeadCreature@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	008ac5d0	
+008ac7a0	B6b_self_alias	alias	X_self	respell_existing_model	??$GetEvent@VCEventShotStruck@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventShotStruck@NEntityEvents@@ABVCEventFilter_None@2@@Z	008ac7a0	
+008ad050	B6a_self_signature	signature	X_self	respell_existing_model	??$ForEachMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@UCGameScriptInterface_MsgOnLevelLoaded_Callback@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@ABUCGameScriptInterface_MsgOnLevelLoaded_Callback@@@Z	008ad050	
+008adba0	B6a_self_signature	signature	X_self	respell_existing_model	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	008adba0	
+008adc30	B6a_self_signature	signature	X_self	respell_existing_model	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchTools@@QBEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	008adc30	
+008ae660	B5_binder_other	other	P_self	header_test_first	?AddGossip@CTCAIScratchpad@@SIXVCCharString@@@Z	008a9db0	thin_row
+008aeac0	B3_binder_alias	alias	P_self	header_test_first	?AddGossipFactions@CTCAIScratchpad@@SIXVCCharString@@@Z	008aa590	
+008af120	C5_unknown_std_only	std_key_letters	self	respell_existing_model	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@2@0@Z	008af120	
+009c8990	B4_binder_classmove	classmove	P_self	header_test_first	?GetAllTextEntriesForNarrator@CDataBank@NGameText@@QBEXABVCCharString@@AAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@K@Z	008a0cb0	

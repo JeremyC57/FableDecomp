@@ -1,0 +1,19 @@
+# sweep kit S2_42 (N2): owner rows 00f00ae0..00f39d10; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042d9e0	B4_binder_classmove	classmove	P_self	header_test_first	??0CDefClassBase@@AAE@XZ	00f28550,00f28d90,00f342b0,00f344c0,00f35170,00f35970	
+00b2e6c0	B5_binder_other	other	P_self	header_test_first	??1CSurfaceCompositor@@UAE@XZ	00f39d10	
+00f079d0	B6c_self_classmove	classmove	X_self	respell_existing_model	?SwitchBanditAllegience@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@AAEXXZ	00f079d0	
+00f07b80	B2_binder_signature	signature	P_self	respell_existing_model	?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	00f081e0	
+00f09950	B2_binder_signature	signature	P_self	respell_existing_model	?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	00f09640	
+00f14250	B6d_self_other	other	X_self	header_test_first	?GetMasterData@?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAEPAVCQ_SunnyvaleMasterData@NScript@@XZ	00f14250	
+00f25f10	B3_binder_alias	alias	P_self	header_test_first	??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z	00f25f00	
+00f26e60	B6b_self_alias	alias	X_self	respell_existing_model	??0?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV01@@Z	00f26e60	
+00f270d0	B3_binder_alias	alias	P_self	header_test_first	??1CHeroSoulsCreatureDef@@UAE@XZ	00f270b0	
+00f27bc0	B6b_self_alias	alias	X_self	respell_existing_model	??4?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEAAV01@ABV01@@Z	00f27bc0	
+00f29530	B3_binder_alias	alias	P_self	header_test_first	??1CScriptDef@@UAE@XZ	00f29510	
+00f344c0	B6c_self_classmove	classmove	X_self	header_test_first	??0CFeatDef@@QAE@XZ	00f344c0,00f349b0	
+00f35a00	B6d_self_other	other	X_self	header_test_first	?TestPredicate@CSpawnedFuncBase@@QBE_NXZ	00f35a00	
+00f37570	B5_binder_other	other	P_self	header_test_first	??1CGPUScratchBufferTextureManager@@UAE@XZ	00f388d0	
+012f7ebc	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@	00f081e0,00f08a30,00f08c30,00f09640	
+012fb778	B7_fixable_vft_data	vft_alias	no_row	header_test_first	??_7CFeatDef@@6B@	00f344c0	
+01301cd4	B7_fixable_vft_data	vft_alias	no_row	respell_existing_model	??_7CDynamicObjectHeapBase@@6B@	00f36c90	

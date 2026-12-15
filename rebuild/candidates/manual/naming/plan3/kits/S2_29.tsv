@@ -1,0 +1,32 @@
+# sweep kit S2_29 (N2): owner rows 00af0380..00b1ffa0; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00aee560	B2_binder_signature	signature	P_self	respell_existing_model	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	00b0c910	
+00af0380	B4_binder_classmove	classmove	P_self	header_test_first	??0CParticleEmitter@NParticleEngine@@QAE@XZ	00af0650	
+00af0650	B6c_self_classmove	classmove	X_self	header_test_first	?DatabaseClone@CParticleEmitter@NParticleEngine@@QBEPAV12@XZ	00af0650	
+00af10e0	B5_binder_other	other	P_self	header_test_first	??1CParticleEmitter@NParticleEngine@@UAE@XZ	00af10c0	
+00af1600	B5_binder_other	other	P_self	respell_existing_model	??1CParticleDataBank@NParticleEngine@@UAE@XZ	00af21e0	
+00af21e0	B6d_self_other	other	X_self	respell_existing_model	??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z	00af21e0	
+00af40b0	B6c_self_classmove	classmove	X_self	header_test_first	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z	00af40b0	
+00af5430	B9_fixable_odd	odd	-	respell_existing_model		00af5430,00af5690,00af5770,00af58d0,00b1dc70,00b1f200	
+00af56e0	B5_binder_other	other	P_self	header_test_first	?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ	00af5870,00af5890	
+00af5770	B5_binder_other	other	P_self	header_test_first	?DeleteAllDecals@CParticleSystem@NParticleEngine@@QAEXXZ	00af5870,00af5890	
+00af5870	B6c_self_classmove	classmove	X_self	header_test_first	?Kill@CParticleSystem@NParticleEngine@@QAEXXZ	00af5870	
+00af58a0	B6c_self_classmove	classmove	X_self	header_test_first	?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z	00af58a0	
+00af6690	B6b_self_alias	alias	X_self	header_test_first	??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z	00af6690	
+00af7c10	B5_binder_other	other	P_self	header_test_first	??1CDecal@NParticleEngine@@QAE@XZ	00af7ca0	
+00af8620	B5_binder_other	other	P_self	header_test_first	??3CRandomAcceleration@NParticleEngine@@SIXPAX@Z	00b0f3a0	
+00af8ad0	B5_binder_other	other	P_self	header_test_first	??3CDecal@NParticleEngine@@SIXPAX@Z	00af7ca0	
+00afbbd0	B5_binder_other	other	P_self	header_test_first	??1CPSCRenderSprite@NParticleEngine@@UAE@XZ	00afe5a0	
+00afe220	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z	00afe220	
+00afe2a0	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSet@@@Z	00afe2a0	
+00b017f0	B5_binder_other	other	P_self	respell_existing_model	??1CPSCRenderMesh@NParticleEngine@@UAE@XZ	00b05ad0	
+00b0a160	B5_binder_other	other	P_self	header_test_first	??1CPSCSingleSprite@NParticleEngine@@UAE@XZ	00b0a140	
+00b16410	B4_binder_classmove	classmove	P_self	respell_existing_model	?Update@COrbitState@CPSCOrbit@NParticleEngine@@QAEXABVCOrbitSettings@23@AAVCMatrix3x4@@M@Z	00b16d50	
+00b18780	B5_binder_other	other	P_self	header_test_first	??1CPSCAttractor@NParticleEngine@@UAE@XZ	00b18760	
+00b1aeb0	B5_binder_other	other	P_self	header_test_first	??1CPSCLight@NParticleEngine@@UAE@XZ	00b1ae90	
+00b1b4d0	B6c_self_classmove	classmove	X_self	header_test_first	??0CEnginePrimitiveParticleDecalGroup@@QAE@J_NW4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@MK@Z	00b1b4d0	
+00b1ffc0	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??1CPSCDecalRenderer@@UAE@XZ	00b1ffa0	
+00b21940	B2_binder_signature	signature	P_self	respell_existing_model	?GetPointAtPos@CPSCSplineBase@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@2@AAVC3DVector@@MM@Z	00b1b030	
+0125ffdc	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@	00af0380,00af4e10	
+0129f380	B7_fixable_vft_data	vft_std	no_row	respell_existing_model	??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	00af1600	
+013cb530	B7_fixable_vft_data	data_other	no_row	respell_existing_model	?GFastArcCosTable@@3PAMA	00b03ca0	

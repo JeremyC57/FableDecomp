@@ -1,0 +1,2 @@
+# sweep kit S1_34 (N1): owner rows 0073f620..0073ff40; every line = one (owner row, target, wrong spelling class) to respell; an address closes when all its lines pass
+address	family	kind	side	route	target_spelling	owner_rows	flags
