@@ -1,0 +1,8 @@
+symbol	compare	HEAD	kit
+0x00922320 self	home v unit 0x00922010	DIFFERENT (124 v 111)	IDENTICAL (124 v 124)
+0x00922320 self	home v same-TU 0x00921990	IDENTICAL (124 v 124)	IDENTICAL (124 v 124)
+0x009223A0 self	home v unit 0x00922010	DIFFERENT (153 v 140)	IDENTICAL (153 v 153)
+0x0093B640 self	home v unit 0x0093AB70	DIFFERENT (137 v 137)	the home is the unit (thin row)
+GetAllThings<CThing,vector,HasScriptName> (retail 0x005ED860)	unit 0x00922010 v same-TU 0x00921990	DIFFERENT (126 v 140)	IDENTICAL (140 v 140)
+CThing::IsIncludedInThingScans (retail 0x0048BC40)	unit 0x00922010 v same-TU 0x00921990	DIFFERENT (27 v 36)	IDENTICAL (36 v 36)
+??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z (retail 0x00939A50)	unit 0x0093AB70 copy v home 0x00939A50 self (PAV spelling)	bytes and relocations equal (sha1 of bytes+relocs fd47768efde3 both; the home defines ??RCIsNearCampfireWithSpace@@QBE_NPAVCThing@@@Z)	unchanged

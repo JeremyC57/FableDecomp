@@ -1,0 +1,5 @@
+address	family	route	owner	result	note
+00922010	S2_TSE caller copy (o08-2 debt)	unit: three nested opt-ins of the same-TU row 0x00921990	00922010	PASS	LEAFEQ 651 bytes; the unit's GetPBestThing / GetAllThings / IsIncludedInThingScans copies go NEQ -> EQ
+00922320	same-TU home with a DIFFERENT unit copy (outside o08's screen)	Option S thin row of 0x00922010	00922320	PASS	LEAFEQ 124 bytes on the unit object; test PASS
+009223a0	S2_TSE home (o08 T3 line)	Option S thin row of 0x00922010	009223a0	PASS	LEAFEQ 153 bytes on the unit object; test PASS
+0093b640	S2_TSE home (o08 T3 line)	Option S thin row of 0x0093AB70 (unchanged)	0093b640	PASS	LEAFEQ 137 bytes with the filter callee respelt to the PDB name; test PASS

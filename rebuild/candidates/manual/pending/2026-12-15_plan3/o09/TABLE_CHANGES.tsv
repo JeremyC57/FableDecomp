@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z	00939a50	0093b640	PLAN3 o09: the PDB spelling (Ego_r.pdb / FableWin.pdb) of the filter 0x00939A50 that the thin row 0x0093B640 now calls through its unit 0x0093AB70; the line of the row-local spelling ??RCIsNearCampfireWithSpace@@QBE_NPBVCThing@@@Z stays (witness 0x00939AF0)

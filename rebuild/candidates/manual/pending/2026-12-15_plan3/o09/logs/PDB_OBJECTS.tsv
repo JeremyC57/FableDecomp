@@ -1,0 +1,14 @@
+release\ai_state_group_sit_round_campfire.obj	7	0095cea0	202	S_GPROC32	CIsNearCampfireWithSpace::operator()
+release\ai_state_group_follow_thing.obj	8	00944910	1923	S_GPROC32	CAIStateGroup_MinionFollowThing::Update
+release\ai_state_group_follow_thing.obj	9	009450a0	688	S_GPROC32	CAIStateGroup_MinionWalkToMarker::Update
+release\ai_state_group_follow_thing.obj	10	00945350	124	S_GPROC32	CThingSearchTools::GetPBestThing<CThingFilter_HasScriptName,CThingCompare_Nearest,CThing>
+release\ai_state_group_follow_thing.obj	11	009453d0	153	S_GPROC32	CThingSearchTools::GetPBestThing<CFilter_Bind3<CThingFilter_IsNot,CThingFilter_IsNot,CThingFilter_HasScriptName>,CThingCompare_Nearest,CThing>
+release\ai_state_group_bandit_sit_round_campfire.obj	9	0095e1d0	528	S_GPROC32	CAIStateGroup_BanditSitRoundCampfire::GetPNearCampfire
+release\ai_state_group_bandit_sit_round_campfire.obj	14	0095ec10	137	S_GPROC32	CThingSearchTools::GetPBestThing<CIsNearCampfireWithSpace,CThingCompare_Nearest,CThingObject>
+debug\ai_state_group_sit_round_campfire.obj	10	02b7a940	113	S_GPROC32	CIsNearCampfireWithSpace::operator()
+debug\ai_state_group_follow_thing.obj	5	02c36160	2841	S_GPROC32	CAIStateGroup_MinionFollowThing::Update
+debug\ai_state_group_follow_thing.obj	11	02c374c0	1762	S_GPROC32	CAIStateGroup_MinionWalkToMarker::Update
+debug\ai_state_group_follow_thing.obj	12	02c37d60	308	S_GPROC32	CThingSearchTools::GetPBestThing<CThingFilter_HasScriptName,CThingCompare_Nearest,CThing>
+debug\ai_state_group_follow_thing.obj	15	02c380d0	308	S_GPROC32	CThingSearchTools::GetPBestThing<CFilter_Bind3<CThingFilter_IsNot,CThingFilter_IsNot,CThingFilter_HasScriptName>,CThingCompare_Nearest,CThing>
+debug\ai_state_group_bandit_sit_round_campfire.obj	9	02b7ebb0	1084	S_GPROC32	CAIStateGroup_BanditSitRoundCampfire::GetPNearCampfire
+debug\ai_state_group_bandit_sit_round_campfire.obj	19	02b7fc40	308	S_GPROC32	CThingSearchTools::GetPBestThing<CIsNearCampfireWithSpace,CThingCompare_Nearest,CThingObject>
