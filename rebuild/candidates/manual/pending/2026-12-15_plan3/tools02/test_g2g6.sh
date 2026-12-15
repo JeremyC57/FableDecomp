@@ -50,7 +50,11 @@ if [[ " $PARTS " == *" g6 "* ]]; then
 fi
 # ------------------------------------------------------------------ naming_status: ??_7 classed by class (owner decision 4)
 if [[ " $PARTS " == *" ns "* ]]; then
-  at origin/FullDecomp; ( cd $WT && python3 tools/decomp_pipeline/naming_status.py --out $T/ns0 --dump-rec $T/ns0.json ) > /dev/null 2>&1
+  at origin/FullDecomp
+  # tools02b: after the coordinator applied tools02, origin already carries patch 02; reverse it for the baseline so the shift is still measured
+  if (cd $WT && git apply -p1 --reverse --check $N/patches/02_naming_status_vftable_class.patch 2>/dev/null); then
+    echo "note: patch 02 is already applied at origin/FullDecomp; the baseline is taken with it reversed"; (cd $WT && git apply -p1 --reverse $N/patches/02_naming_status_vftable_class.patch); fi
+  ( cd $WT && python3 tools/decomp_pipeline/naming_status.py --out $T/ns0 --dump-rec $T/ns0.json ) > /dev/null 2>&1
   (cd $WT && git apply -p1 $N/patches/02_naming_status_vftable_class.patch) || fail "patch 02 does not apply"
   ( cd $WT && python3 tools/decomp_pipeline/naming_status.py --out $T/ns1 --dump-rec $T/ns1.json ) > /dev/null 2>&1 || fail "patched naming_status runs"
   python3 - $T/ns0.json $T/ns1.json $N/logs/VFT_SHIFT.tsv <<'PY' > $T/ns.txt; rc=$?

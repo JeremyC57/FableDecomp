@@ -166,6 +166,14 @@ def normalize_comments(o, sp, kv, lns, P_):
     if txt != orig: open(sp, 'w', newline='').write(txt)
     return ''
 
+_PDB = []
+def PDB_NAMES():
+    if not _PDB:
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
+        import naming_status as NS
+        _PDB.append(NS.pdb_names())
+    return _PDB[0]
+
 def objsyms(path):
     sys.path.insert(0, CO)
     from objeq_rename import coff
@@ -202,7 +210,8 @@ def build(a):
             for ln in lns or [dict(owner=o, target='-', X='-', P='-')]: left.append((ln, why))
         # 0. comment lines the landing checks read (n06): a full mangled `// Leaf:` (the strict-leaf grade needs one) and a `// Flags:` line
         #    equal to the catalog's CompilerFlags (c32book flags). Comments only: the objects do not change.
-        why = normalize_comments(o, sp, kv, lns, P_)
+        hself = [dict(self='y', P=new) for old, new, t in hand.get(o, []) if old == (P_.get(o + '#self') or '')]
+        why = normalize_comments(o, sp, kv, lns + hself, P_)
         if why: revert(why); continue
         # 1. header policy
         gained = []
@@ -221,13 +230,20 @@ def build(a):
         for ln in lns:
             if ln['X'] in hs and ln['P'] in ns and ln['X'] not in ns and (ln['X'], ln['P']) not in seen: mp.append((ln['X'], ln['P'], ln)); seen.add((ln['X'], ln['P']))
         for old, new, t in hand.get(o, []):
-            if (old, new) not in seen: mp.append((old, new, dict(owner=o, target=t, X=old, P=new, self='n'))); seen.add((old, new))
+            if (old, new) in seen: continue
+            # tools02b (S2_04-1): a HAND line whose old symbol is the owner's own self (census, at HEAD) is the self respell, whatever its target
+            # column says; a line with no address target (an inline constructor's pick-any COMDAT, say) only renames inside the object (map only)
+            if old == (P_.get(o + '#self') or ''): ln = dict(owner=o, target=o, X=old, P=new, self='y')
+            elif not re.fullmatch(r'[0-9a-f]{8}', t or ''): ln = dict(owner=o, target='', X=old, P=new, self='n', maponly='y')
+            else: ln = dict(owner=o, target=t, X=old, P=new, self='n')
+            mp.append((old, new, ln)); seen.add((old, new))
         if not mp: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
         # 4. second-target refusal and one-target X
         bad = ''
         for x, p, ln in mp:
             xt = {t for s, t in P_.get(o, []) if s == x}
             if len(xt) > 1: bad = '%s is bound at %d targets in this row (the rename would move all)' % (x[:60], len(xt)); break
+            if ln.get('maponly'): continue
             far = tgt_of.get(p, set()) - {ln['target']}
             if far and not PER_TU.match(p) and not standin(p): bad = 'second target: %s is already bound at %s' % (p[:60], ','.join(sorted(far)[:3])); break
         if bad: revert(bad); continue
@@ -280,13 +296,14 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     W('FILES.tsv', 'staged_path\tsha1\tlines\tscratch_location\tkind\thead_sha1\n', files)
     P_ = json.load(open(os.path.join(out, '_work', 'head_pairs.json')))['pairs']
     W('OWNERS.tsv', 'address\tleaf\n', [(o, selfs[o][1] if o in selfs else (P_.get(o + '#self') or '')) for o in ok])
-    W('RENAME.tsv', 'old\tnew\taddress\tnote\n', [(x, p, o, ('the self' if s else 'the call / reference to 0x' + t.upper()) + ' (respell_batch)') for x, p, o, t, s in renames])
+    W('RENAME.tsv', 'old\tnew\taddress\tnote\n', [(x, p, o, ('the self' if s else ('the call / reference to 0x' + t.upper()) if t else 'a definition inside the object with no retail target (HAND, map only)') + ' (respell_batch)') for x, p, o, t, s in renames])
     W('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', [tuple(x) for x in leafeq])
     W('SELF_SYMBOLS.tsv', '', [(o, p, 'RELOCATION_MATCH', p) for o, (x, p) in selfs.items()])
     W('RENAMED.tsv', 'old_symbol\ttarget\n', [(x, o) for o, (x, p) in selfs.items()])
     # table: per (X, T) respelt
     done = collections.defaultdict(set)
-    for x, p, o, t, s in renames: done[(x, t)].add(o)
+    for x, p, o, t, s in renames:
+        if re.fullmatch(r'[0-9a-f]{8}', t or ''): done[(x, t)].add(o)
     tch, moves_pred = [], {}
     tabset = {(q[0], q[1]) for q in tab if len(q) > 1}
     for (x, t), os_ in sorted(done.items()):
@@ -295,6 +312,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
             if not rem: tch.append(('delete', x, t, wit[(x, t)], 'respell_batch %s: every binder of this spelling is respelt (%s)' % (kid, ','.join(sorted(os_)))))
             elif wit[(x, t)] in os_: tch.append(('rewitness', x, t, rem[0], 'respell_batch %s: the witness is respelt; %d binders remain' % (kid, len(rem))))
     for x, p, o, t, s in renames:
+        if not re.fullmatch(r'[0-9a-f]{8}', t or ''): continue   # tools02b (S2_04-1): a map-only rename has no retail target, so no table line
         if (p, t) not in tabset and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
     tch, rok = residual_ok(tch, ent, files, P_, left, L, [(x, o) for o, (x, p) in selfs.items()])
@@ -305,7 +323,11 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
         r = base.get(t, {}); names = set(r.get('names') or []); P = next((l['P'] for l in L if l['target'] == t), '')
         gone = {x for (x, tt), os_ in done.items() if tt == t and not (B.get((x, t), set()) - os_ - ({t} if x == P_.get(t + '#self') else set()))
                 and ((x, t) not in tabset or any(c[0] == 'delete' and c[1] == x and c[2] == t for c in tch))}
-        if names and names - gone == {P} and r.get('status') != 'agree_pdb': moves_pred[t] = (r.get('status', '-'), 'agree_pdb')
+        newp = {p for x, p, o, tt, s in renames if tt == t}
+        P = P or (sorted(newp)[0] if len(newp) == 1 else '')
+        after = (names - gone) | newp   # tools02b (S2_03-1 / S2_04-2): the respelt spelling is a spelling of the target after the kit
+        if names and P and after == {P} and r.get('status') != 'agree_pdb' and (P in PDB_NAMES() or r.get('rtti') == P):
+            moves_pred[t] = (r.get('status', '-'), 'agree_pdb')
     W('EXPECTED_MOVES.tsv', 'address\tfrom\tto\n', [(t, f, to) for t, (f, to) in sorted(moves_pred.items())])
     hah = []
     sys.path.insert(0, KT)

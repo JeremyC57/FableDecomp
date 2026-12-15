@@ -96,7 +96,10 @@ f=re.search(r\"CompilerFlags = '([^']*)'\", m.group(1)); print(' '.join(x for x 
 fi
 # ------------------------------------------------------------------ land_followon fork check
 if [[ " $PARTS " == *" lf "* ]]; then
-  reset_wt; git -C $WT checkout -q --detach origin/FullDecomp; overlay; (cd $WT && git apply -p1 $N/patches/01_land_followon_kit_gate.patch) || fail "patch 01 does not apply"
+  reset_wt; git -C $WT checkout -q --detach origin/FullDecomp; overlay
+  # tools02b: after the coordinator applied tools02, origin already carries patch 01 (reverse-applies cleanly): use it as it is
+  if (cd $WT && git apply -p1 --reverse --check $N/patches/01_land_followon_kit_gate.patch 2>/dev/null); then echo "note: patch 01 is already applied at origin/FullDecomp"
+  else (cd $WT && git apply -p1 $N/patches/01_land_followon_kit_gate.patch) || fail "patch 01 does not apply"; fi
   chk=$(sed -n '/^KG=\$C\/..\/kit/,/exit 1; fi$/p' $WT/$CO/c32/land_followon.sh)
   fork() { local N=$1 C=$WT/$CO/c32; eval "$chk"; return 0; }
   mkdir -p $T/lf/stub $T/lf/copy $T/lf/legacy $T/lf/fork
@@ -105,8 +108,11 @@ if [[ " $PARTS " == *" lf "* ]]; then
   for k in stub copy legacy; do ( fork $T/lf/$k ) > $T/lf_$k.txt 2>&1 && pass "land_followon accepts the $k land_check.sh" || fail "land_followon refused the $k land_check.sh: $(cat $T/lf_$k.txt)"; done
   ( fork $T/lf/fork ) > $T/lf_fork.txt 2>&1 && fail "land_followon accepted a new fork" || pass "land_followon stops a new fork: $(cut -c1-80 $T/lf_fork.txt)"
   ( ALLOW_KIT_FORK=1 fork $T/lf/fork ) > /dev/null 2>&1 && pass "ALLOW_KIT_FORK=1 lets the coordinator through" || fail "ALLOW_KIT_FORK"
-  n=$(cd $R && find rebuild/candidates/manual/pending -name land_check.sh | while read f; do grep -qP "^$(sha1sum $f | cut -c1-40)\t" $NEW/$CO/kit/LEGACY_FORKS.txt || echo $f; done | grep -c .)
-  [ "$n" = 0 ] && pass "every kit land_check.sh in this checkout is a listed legacy fork ($(cd $R && find rebuild/candidates/manual/pending -name land_check.sh | wc -l) files)" || fail "$n kit land_check.sh files not in LEGACY_FORKS.txt"
+  # tools02b: the stub kits and byte copies of the shared gate (a kit gated before tools02, this folder's own new/ copy) are not forks
+  n=$(cd $R && find rebuild/candidates/manual/pending -name land_check.sh | while read f; do cmp -s $f $NEW/$CO/kit/land_check.stub.sh || cmp -s $f $NEW/$CO/kit/land_check.sh \
+      || grep -qP "^$(sha1sum $f | cut -c1-40)\t" $NEW/$CO/kit/LEGACY_FORKS.txt || echo $f; done | grep -c .)
+  ns_=$(cd $R && find rebuild/candidates/manual/pending -name land_check.sh | while read f; do cmp -s $f $NEW/$CO/kit/land_check.stub.sh && echo $f; done | grep -c .)
+  [ "$n" = 0 ] && pass "every kit land_check.sh in this checkout is the stub ($ns_), a copy of the shared gate, or a listed legacy fork ($(cd $R && find rebuild/candidates/manual/pending -name land_check.sh | wc -l) files)" || fail "$n kit land_check.sh files are neither the stub, a gate copy, nor in LEGACY_FORKS.txt"
 fi
 # ------------------------------------------------------------------ G2 / G6 (parts appended below)
 G2G6_HOOK=1
