@@ -1,0 +1,1 @@
+SAME	0x00670B90 selection 1 -> 2 (pickany) v 0x006700F0 (pickany): ??$GetSubDef@VCCoopSpiritDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCoopSpiritDef@@@@@Z [comdat_cmp IDENTICAL]
