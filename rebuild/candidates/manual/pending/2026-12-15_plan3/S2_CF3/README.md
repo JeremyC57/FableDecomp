@@ -6,7 +6,7 @@ ruling for inlined-caller pairs) to one of N1's seven reverse-join pairs: home 0
 ## Why debt (FINDINGS -1, -2)
 - 0x00607330 (/O2) expands the call inline and emits a 116 B pick-any copy. The home is 98 B, size mode.
 - **The home's shared text changes the leaf.** GETDEF_GLOBAL_BODY with REREAD and NF349's CTHINGOBJECTDEF_SIZE_BODY makes the copy IDENTICAL,
-  but it changes the leaf, and so would a non-noinline size-mode specialization (S2_CF2-1).
+  but it changes the leaf (measured). A non-noinline size-mode specialization was not measured on this row.
 - **The copy is the o05 case.** Its only referrer is its own `.debug$F` record (`logs/REFS_00607330.tsv`), and the pair is home-first
   (catalog positions 25270 v 56132).
 - So T3_ADD books one `pick-any debt (copy)` line for `shared_gates.py linkorder` (emitter 00607330).
