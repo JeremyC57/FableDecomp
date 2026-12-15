@@ -813,7 +813,7 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   FableWin's proc order matches the retail run; a unique-bodied proven row on each side; the VC7.1 unit compile emits the copies in that
   order. That compile is the second witness where Ego_r has no proc; mark such names one-PDB. Otherwise hold: no label, no row.
   Where sibling rows already inline the forwarder's body through their own models and bind correctly, the odd row's model is fixed
-  (0x00995DF0 takes the N1_IDB shape; 0x00993B10 and its strong binder stay untouched, advisor N1 round 4, replacing the unit-shape ruling).
+  (0x00995DF0 takes the N1_IDB shape; for that kit 0x00993B10 and its strong binder stay untouched, advisor N1 round 4, replacing the unit-shape ruling. This does not bind N1_DIS: there 0x00993B10, ~CDataStream user-written as proc 2 of lib_data_stream.obj in both PDBs, becomes a thin row of the 0x00993B50 unit so the unit's ??_G copies equal their homes, advisor N1 round 6).
   The N1_IDD unit shape applies only when the body must be emitted out of line.
   The unlisted aligned 5-byte jmp bodies (JMP_BODIES.tsv, ~1,060, an unverified estimate with false positives) are coverage, not PLAN3 naming: booked in ROADMAP, used meanwhile as evidence
   (a jmp between X's ctor and its `??_G` says `~X` is an inline forwarder); the 3 referenced ones are checked against their binders now.
