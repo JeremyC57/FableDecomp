@@ -6114,7 +6114,7 @@ _wcscmp	00bfe94c	004fdab0
 ?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z	007222f0	007275c0
 ?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z	007713c0	007714b0
 ??_7CTCDrunkenness@@6B@	0126deb4	007bb800
-?GetSubDef@CDefClassBase@@QAE_NPAUCDrunkennessDefPointer@@@Z	007bb920	007bb800
+??$GetSubDef@VCDrunkennessDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDrunkennessDef@@@@@Z	007bb920	007bb800
 ??0CCreatureAction_UseWallMount@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00843610	007edbe0
 ?IsWallMountTargeted@CTCCarriedActionUseFish@@QBE_NABVCThing@@@Z	007edb80	007edbe0
 ?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ	007f53a0	007f50b0
@@ -24129,7 +24129,7 @@ _g_LookAtTurnSpeed	0138cba8	0092ace0
 ?g_FireheartMarkerNames@@3PAY03VCCharString@@A	013baeb0	007e78e0
 ?PerformStrikeDamage@CTCKrakenTentacle@@AAEXXZ	007f11d0	007f14f0
 ?TrackTarget@CTCKrakenTentacle@@AAEXXZ	007f0c70	007f14f0
-?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z	007f1ee0	007f1930
+??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z	007f1ee0	007f1930
 ?SetEarthquakeAt@CGameCameraManager@@QAEXABVC3DVector@@MM_N@Z	00699560	007f1930
 ??0CEventHitBase@NEntityEvents@@QAE@ABVCHitParameters@@@Z	00811760	00811830
 ??_7CEventHitBySpecialAbility@NEntityEvents@@6B@	012723f0	00811830

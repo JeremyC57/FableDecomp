@@ -1,5 +1,5 @@
 // CTCDrunkenness::CTCDrunkenness(CThing*) -- CTCBase(thing), never sobered, seconds per frame from the frame rate, and a per-creature drunkenness threshold drawn from the drunkenness ability def (0.5 .. 1.5 times its base threshold)
-// Leaf: ??0CTCDrunkenness
+// Leaf: ??0CTCDrunkenness@@QAE@AAVCThing@@@Z
 // Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCDrunkenness@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCDrunkenness@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
@@ -19,59 +19,34 @@
 // Shape: the thing's def comes from an inline by-value getter (null-tested add-ref into edi, GetSubDef,
 // null-tested release); the ability def pointer is a named local zeroed in the dead argument slot and
 // released by its destructor with no null test (load/dec/store); `1.0f / frameRate` is `fdivr`.
-class CDefClassBase;
-class CSpecialAbilitiesDrunkennessDef;
-
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object != 0) Object->AddRef(); }
-    ~CDefPointer() { if (Object != 0) Object->Release(); }
-    T* operator->() const { return Object; }
-};
-
-class CDefClassBase { public:
-    virtual void v00();
-    virtual void DestroySelf();                             // slot 1 (+4)
-    long RefCount;                                          // +0x04
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) DestroySelf(); }
-    bool GetSubDef(struct CDrunkennessDefPointer* out);     // 0x007BB920
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(struct CDrunkennessDefPointer* out)
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-
-class CSpecialAbilitiesDrunkennessDef { public:
-    virtual void v00();
-    virtual void DestroySelf();                             // slot 1 (+4)
-    long          RefCount;                                 // +0x04
-    unsigned char _pad08[0x28 - 0x08];
-    float         DrunkennessThreshold;                     // +0x28
-    void Release() { if (--RefCount == 0) DestroySelf(); }
-};
-
-struct CDrunkennessDefPointer {                             // CDefPointer<const CSpecialAbilitiesDrunkennessDef>
-    CSpecialAbilitiesDrunkennessDef* Object;
-    CDrunkennessDefPointer() : Object(0) { }
-    ~CDrunkennessDefPointer() { Object->Release(); }
-    CSpecialAbilitiesDrunkennessDef* operator->() const { return Object; }
-};
+// Name fix (PLAN3 S2_SPLIT26H): the callee 0x007BB920 is Ego_r.pdb / FableWin.pdb
+//   ??$GetSubDef@VCDrunkennessDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDrunkennessDef@@@@@Z (was the row-local
+//   ?GetSubDef@CDefClassBase@@QAE_NPAUCDrunkennessDefPointer@@@Z with a same-TU stand-in body over a made-up FindDef callee, on a local def class
+//   that called itself CSpecialAbilitiesDrunkennessDef: the home builds the literal "CDrunkennessDef", and Ego_r's CDrunkennessDef has the
+//   +0x28 float DrunkennessThresholdMult). The def side moves onto the new shared engine/CDrunkennessDef.h (the inline StatGetTypeName under
+//   FABLE_RETAIL_CDRUNKENNESSDEF_TYPENAME_INLINE, FableWin.pdb), CThingBaseDef.h and CDefinitionManager.h, whose visible noinline
+//   FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY does the stand-in's job; its pick-any COMDAT is object-identical to the home 0x007BB920's.
+//   The landed CThing / CTCBase / CTCDrunkenness models stay, the +0x70 word typed and named as CThing.h's (CDefPointer<const CThingBaseDef> PBaseDef)
+//   and the local by-value getter spelt as CThing.h's GetPBaseDef (was the made-up GetDef).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDRUNKENNESSDEF_TYPENAME_INLINE
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDrunkennessDef.h"
+#include "engine/CDefinitionManager.h"
 
 class CThing { public:
     unsigned char             _pad00[0x70];
-    CDefPointer<CDefClassBase> PDef;                        // +0x70
-    CDefPointer<CDefClassBase> GetDef() const { return PDef; }
+    CDefPointer<const CThingBaseDef> PBaseDef;              // +0x70
+    CDefPointer<const CThingBaseDef> GetPBaseDef() const { return PBaseDef; }   // engine/CThing.h's inline by-value getter
 };
 
 class CMainGameComponent {
@@ -108,8 +83,8 @@ CTCDrunkenness::CTCDrunkenness(CThing& thing)
     , FrameLastUpdatedSobering(0)
     , SecondsPerFrame(1.0f / CMainGameComponent::GetConstantFPS())
 {
-    CDrunkennessDefPointer def;
-    ParentThing->GetDef()->GetSubDef(&def);
+    CDefPointer<const CDrunkennessDef> def;
+    ParentThing->GetPBaseDef()->GetSubDef(&def);
     float factor = GFFloatRandom(1.0f, GetPWorldSeed()) + 0.5f;
-    ThisDrunkennessThreshold = factor * def->DrunkennessThreshold;
+    ThisDrunkennessThreshold = factor * def->DrunkennessThresholdMult;
 }

@@ -1,0 +1,21 @@
+addr       parity           behav  name
+007bb800   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007bb800   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007bb800   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007bb800   WARN SHARED_HEADER_AVAILABLE CTCDrunkenness (engine/CTCDrunkenness.h)
+007bb800   RELOCATION_MATCH PASS   CTCDrunkenness
+007f1930   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007f1930   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007f1930   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007f1930   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+007f1930   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+007f1930   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007f1930   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+007f1930   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007f1930   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007f1930   WARN SHARED_HEADER_AVAILABLE CTCDRumble (engine/CTCDRumble.h)
+007f1930   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 2
+  007bb800 RELOCATION_MATCH CTCDrunkenness::??0CTCDrunkenness@@QAE@AAVCThing@@@Z
+  007f1930 RELOCATION_MATCH CTCDRumble::?OnInitialActivate@CTCDRumble@@UAEXXZ

@@ -1,0 +1,13 @@
+# leaf ??0CTCDrunkenness@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CDefClassBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefClassBase@@QAEXXZ
+NEQ	NEQ	007bb920	a	strong	25	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAUCDrunkennessDefPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CSpecialAbilitiesDrunkennessDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDrunkennessDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1CDrunkennessDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDrunkennessDefPointer@@QBEPAVCSpecialAbilitiesDrunkennessDef@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ

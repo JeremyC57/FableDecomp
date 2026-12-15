@@ -1,0 +1,5 @@
+007bb800.obj ??_7CTCDrunkenness@@6B@ retail 0126deb4 slots 1 BAD notes 0
+  0 BAD 007bba30 ?v00@CTCDrunkenness@@UAEXXZ want ?CTCDrunkenness_scalar_deleting_destructor@@YIPAXPAVCTCDrunkenness@@HI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+GATE2 BAD

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	007bb920	split_fixable	->	agree_pdb	1	??$GetSubDef@VCDrunkennessDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDrunkennessDef@@@@@Z
+MOVE	007f1930	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCDRumble@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

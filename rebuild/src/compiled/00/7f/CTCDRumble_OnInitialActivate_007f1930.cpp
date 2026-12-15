@@ -1,5 +1,5 @@
 // CTCDRumble::OnInitialActivate() -- take the rumble def from the thing's def, start a camera earthquake at the thing, then rumble the hero's controller (scaled by distance unless the rumble is global) and time the rumble's life from its length
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCDRumble@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -22,53 +22,33 @@
 // attack times are locals computed before the hero fetch; the falloff scale defaults to 1 in the def's dead frame slot.
 #include "engine/C3DVector.h"
 
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy() const;                       // slot 1
-    mutable long m_refCount;                            // +0x04
-    void Release() const { if (--m_refCount == 0) Destroy(); }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object && --Object->m_refCount == 0) Object->Destroy(); }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                Object->Release();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->m_refCount;
-        }
-        return *this;
-    }
-};
-class CRumbleDef : public CDefPointeeBase { public: };
-class CThingBaseDef : public CDefPointeeBase { public:
-    bool GetSubDef(CDefPointer<const CRumbleDef>* out) const;   // 0x007F1EE0
-};
-void* FindSubDef(const CThingBaseDef* def);
-void ReleaseDef(void* def);
-#pragma auto_inline(off)
-// Same-TU stand-in for GetSubDef (retail's body is out of line): CDefPointer::operator= on the out pointer, so VC7.1 knows the
-// out pointer's address does not escape the call and keeps the fetched def in a register.
-bool CThingBaseDef::GetSubDef(CDefPointer<const CRumbleDef>* out) const
-{
-    void* def = FindSubDef(this);
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
+// Name fix (PLAN3 S2_SPLIT26H): the self is Ego_r.pdb / FableWin.pdb ?OnInitialActivate@CTCDRumble@@UAEXXZ (release tcd_rumble.obj, 391 bytes in
+//   Ego_r; ??_7CTCDRumble@@6B@ 0x012408BC slot 6 = 0x007F1930, the CTCBase OnInitialActivate slot, rtti-vtables-full.tsv); was the non-virtual
+//   ?OnInitialActivate@CTCDRumble@@QAEXXZ (declared virtual in place on the landed model; no layout change). The callee 0x007F1EE0 is
+//   ??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z (was the row-local
+//   ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z with a same-TU stand-in body over a made-up FindSubDef callee). The
+//   def side moves onto the new shared engine/CRumbleDef.h (the inline StatGetTypeName under FABLE_RETAIL_CRUMBLEDEF_TYPENAME_INLINE,
+//   FableWin.pdb), CThingBaseDef.h and CDefinitionManager.h, whose visible noinline FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY does the
+//   stand-in's job; its pick-any COMDAT is object-identical to the home 0x007F1EE0's. PDef = def is the shared CDefPointer::operator=.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CRUMBLEDEF_TYPENAME_INLINE
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CRumbleDef.h"
+#include "engine/CDefinitionManager.h"
 
 class CThing {
 public:
     unsigned char _pad00[0x70];
-    CThingBaseDef* PDef;                                // +0x70
+    CDefPointer<const CThingBaseDef> PDef;              // +0x70 (CThing.h's PBaseDef member type)
     unsigned char _pad74[0x91 - 0x74];
     unsigned char Dead : 1;                             // +0x91 bit 0
     const C3DVector& GetPos() const;               // 0x004C73D0
@@ -146,7 +126,7 @@ public:
     float Length;                                       // +0x14
     bool  GlobalRumble;                                 // +0x18
     long  LifeTimer;                                    // +0x1c
-    void OnInitialActivate();
+    virtual void OnInitialActivate();                   // slot 6 (the CTCBase OnInitialActivate override)
 };
 
 void CTCDRumble::OnInitialActivate()
