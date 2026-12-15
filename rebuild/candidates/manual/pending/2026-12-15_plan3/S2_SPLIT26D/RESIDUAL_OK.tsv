@@ -1,0 +1,6 @@
+symbol	reason
+??$GetSubDef@VCCreatureModeDef@@@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCCreatureModeDef@@@@@Z	its only binder 0x0073AF60 takes the PDB name; the table line is replaced; text hits only in comments and the row's standalone test model
+?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureModeDef@@@@@Z	its only binder 0x0073AFC0 takes the PDB name; the table line is replaced; text hits only in comments and the row's standalone test model
+?GetSubDef@CDefClassBase@@QAE_NPAUCFadeDefPointer@@@Z	its only binder 0x007786F0 takes the PDB name; the table line is replaced; text hits only in comments and the row's standalone test model
+?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@@Z	its only binder 0x007E0E70 takes the PDB name; the table line is replaced; text hits only in comments and the row's standalone test model
+?GetSubDef@CDefClassBaseT@@QBE_NPAV?$CDefPointer@$$CBVCKrakenTentacleDef@@@@@Z	its only binder 0x007F08B0 takes the PDB name; the table line is replaced; text hits only in comments and the row's standalone test model
