@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	00babb50	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bacdb0	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bad040	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManager2DSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bb6a30	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerWeatherMask@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bb6e00	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bba480	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bbeaf0	split_unknown	->	agree_unverified	1	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z
+MOVE	00bc4d90	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerParticleLineGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bc6b50	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerText@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bc7e90	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerLines@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0CEnginePrimitiveManager@@QAE@PAUCEngineSceneArray@@@Z	00bacdb0	00bad040	respell_batch S2_PMC: every binder of this spelling is respelt (00bad040,00bb6e00,00bba480,00bbeaf0,00bc4d90,00bc6b50,00bc7e90)
+delete	??0CEnginePrimitiveManager@@QAE@PAX@Z	00bacdb0	00bacf70	respell_batch S2_PMC: every binder of this spelling is respelt (00bacf70,00bb6a30)
+delete	??0CEnginePrimitiveManagerOcclusionBase@@QAE@PAUCEngineSceneArray@@@Z	00b90270	00babb50	respell_batch S2_PMC: every binder of this spelling is respelt (00babb50)

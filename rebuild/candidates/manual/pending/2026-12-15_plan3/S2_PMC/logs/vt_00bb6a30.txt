@@ -1,0 +1,5 @@
+00bb6a30.obj ??_7CEnginePrimitiveManagerWeatherMask@@6B@ retail 012a5780 slots 1 BAD notes 0
+  0 BAD 00bb6cc0 ?v00@CEnginePrimitiveManagerWeatherMask@@UAEXXZ want ?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z
+  RETAIL_LONGER next dword 00bb6a50 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 7, 1 emitted (our table is short)
+GATE2 BAD
