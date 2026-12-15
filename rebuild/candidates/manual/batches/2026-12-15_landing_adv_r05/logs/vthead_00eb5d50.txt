@@ -1,0 +1,5 @@
+??_7CScriptGameResourceObjectBaseDtor@@6B@ retail vftable not found
+00eb5d50.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 0
+  0 BAD 006e7bd0 ?b000@CBaseObject@@UAEXXZ want ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+  1 BAD 0099a400 ?m001@CScriptGameResourceObjectMovieBase@@UAEXXZ want ?Validate@CBaseObject@@UBEXXZ
+GATE2 BAD

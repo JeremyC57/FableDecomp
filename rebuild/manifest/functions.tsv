@@ -53803,7 +53803,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00eb5500	Init	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard	__thiscall	void	1	CMurderTwistAssassinGuard *	1	yes	accepted									
 00eb55d0	Main	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard	unknown	undefined	0		0			discovered	gapscan							
 00eb5750	State	CMurderTwistAssassinGuard	__thiscall	void	1	CMurderTwistSheriffGuard *	1	yes	accepted									
-00eb5d50	DoSayingThankYouToHero	CMurderTwistAssassinGuard	__thiscall	void	1	CMurderTwistSheriffGuard *	1	yes	accepted									
+00eb5d50	DoSayingThankYouToHero	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard	__thiscall	void	1	CMurderTwistSheriffGuard *	1	yes	accepted									
 00eb6200	AttackHero	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard	__thiscall	void	1	CMurderTwistSheriff *	1	yes	accepted									
 00eb62b0	`scalar deleting destructor'	NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\eb\CThingSwitch_vectordeletingdestructor_00eb62b0.cpp
 00eb62e0	`scalar deleting destructor'	NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\eb\CThingSwitch_vectordeletingdestructor_00eb62e0.cpp

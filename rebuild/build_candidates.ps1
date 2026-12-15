@@ -274951,7 +274951,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00eb5d50'
-        Module = 'CMurderTwistAssassinGuard'
+        Module = 'NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard'
         Source = '00/eb/CMurderTwistAssassinGuard_DoSayingThankYouToHero_00eb5d50.cpp'
         TestSource = '00/eb/CMurderTwistAssassinGuard_DoSayingThankYouToHero_00eb5d50_test.cpp'
         PassPattern = '00eb5d50_TEST PASS'

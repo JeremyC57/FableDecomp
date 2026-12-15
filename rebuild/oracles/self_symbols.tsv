@@ -25832,7 +25832,7 @@ address	symbol	status	leaf_given
 00eb10c0	?DoBecomingSuspiciousOfHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ	RELOCATION_MATCH	DoBecomingSuspiciousOfHero
 00eb1ec0	?AttackHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ	RELOCATION_MATCH	AttackHero
 00eb3d10	?OnPredicateFail@CMurderTwistAssassin@@UAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CMurderTwistAssassin@@
-00eb5d50	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@@QAEXXZ	RELOCATION_MATCH	DoSayingThankYouToHero
+00eb5d50	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	RELOCATION_MATCH	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ
 00eb6200	?Init@CMurderTwistSheriff@@QAEXXZ	RELOCATION_MATCH	Init
 00eb6370	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_MurderTwistFinalScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_MurderTwistFinalScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00eb64f0	??_G?$CActiveEntityScript@VCV_MurderTwistFinalScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_MurderTwistFinalScript@NScript@@@@UAEPAXI@Z
