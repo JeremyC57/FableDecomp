@@ -1,0 +1,8 @@
+old_symbol	target
+?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z	0041c965
+?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z	0041c972
+?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	0041c994
+?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	0041ca31
+?Set@T@@QAEXH@Z	0041ca3e
+?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	0041ca52
+?PrepareForLoad@CPlayerGui@@QAEXXZ	004382c0

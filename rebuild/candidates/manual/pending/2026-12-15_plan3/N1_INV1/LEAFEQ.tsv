@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+0041c965	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z	?SetSpellToAssign@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z
+0041c972	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z	?SetSpellSlotToSwap@CTCInventoryAbilities@@QAEXJ@Z
+0041c994	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	?SetComponentSlotToSwap@CTCInventoryAbilities@@QAEXPAVCComponent@NUISystem@@@Z
+0041ca31	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	?SetThingToAssign@CTCInventory@@QAEXJ@Z
+0041ca3e	?Set@T@@QAEXH@Z	?SetThingSlotToSwap@CTCInventory@@QAEXJ@Z
+0041ca52	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	?SetComponentSlotToSwap@CTCInventory@@QAEXPAVCComponent@NUISystem@@@Z

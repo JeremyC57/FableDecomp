@@ -1,0 +1,4 @@
+id	address	finding
+N1_INV1-1	0041ca3e	the first build predicted split_fixable->catalog_standin: the manifest name was the stand-in SetMember_dword0x138_0041ca3e (module _global); MANIFEST_RELABEL fixes it, and the gate measures agree_pdb
+N1_INV1-2	0041c965..0041ca52	first gate stopped at 6b: 0x0041E6D3 emits pick-any copies of all six setters from its local inline model; the homes take the inline header body plus the r16 address-taking helper (S2_SELFIX form), 6 / 6 comdat_cmp IDENTICAL
+N1_INV1-3	-	retail does not fold identical bodies (logs/FOLD_NOTE.md); the Ego_r build does (ui_manager.obj procs 51/54, 52/55, 53/56 share VAs)

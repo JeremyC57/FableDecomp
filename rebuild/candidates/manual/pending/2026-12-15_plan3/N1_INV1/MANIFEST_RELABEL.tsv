@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+0041ca3e	CTCInventory	SetThingSlotToSwap	SetMember_dword0x138_0041ca3e	_global
+004382c0	CPlayerGui	ForceClearGui	PrepareForLoad	CPlayerGui

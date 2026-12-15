@@ -1,0 +1,9 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z	0041c965	0	-	ok
+?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z	0041c972	0	-	ok
+?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	0041c994	0	-	ok
+?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	0041ca31	0	-	ok
+?Set@T@@QAEXH@Z	0041ca3e	0	rebuild/src/compiled/00/64/NPlayerGuiCCrimeStatBar_SetFine_00643ff6.cpp;rebuild/src/compiled/00/54/NUISystemCEditBox_SetMaxLength_00540d20.cpp;rebuild/src/compiled/00/99/CASoundManager_SetExclusiveMode_00993690.cpp;rebuild/src/compiled/00/5b/CObservable_AddExclusiveObserver_005bc4b6.cpp;rebuild/src/compiled/00/53/NUISystemCEditBox_SetPasswordBox_0053fe30.cpp;rebuild/src/compiled/00/55/gapscan_sub005596a0_005596a0.cpp;rebuild/src/compiled/00/55/gapscan_sub00550ba0_00550ba0.cpp;rebuild/src/compiled/00/55/gapscan_sub0055a360_0055a360.cpp	ok
+?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	0041ca52	0	-	ok
+?PrepareForLoad@CPlayerGui@@QAEXXZ	004382c0	0	rebuild/src/compiled/00/43/CPlayerGui_PrepareForLoad_00438460.cpp;rebuild/tests/00/4a/CWorld_PrepareForLoad_004a0220_test.cpp	ok
+# residual binders: 0
