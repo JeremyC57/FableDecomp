@@ -1,0 +1,11 @@
+# leaf ?LoadDef@CDefinitionManager@@IBEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Touch@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@CDataInputStream@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMemoryDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefClassBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4CDefPointer@@QAEAAU0@PAVCDefClassBase@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer@@QBEPAVCDefClassBase@@XZ
+EQ	EQ	00485400	b,c	pickany	25	25	n	n	??0CMemoryDataInputStream@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPosition@CDataInputStream@@UBEKXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMemoryDataInputStream@@UAEPAXI@Z

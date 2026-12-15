@@ -1,0 +1,5 @@
+# leaf ?FindFactionBySymbolName@CFactionDatabase@@QAEPAUCCountedPointer_CFaction@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetChars@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CFactionMap@@QBEPAUSEntry@1@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?Find@CFactionMap@@QAEPAUSEntry@1@K@Z

@@ -226045,9 +226045,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009ad2e0'
-        Module = 'CFactionDatabase'
-        Source = '00/9a/CFactionDatabase_FindFactionBySymbolName_009ad2e0.cpp'
-        TestSource = '00/9a/CFactionDatabase_FindFactionBySymbolName_009ad2e0_test.cpp'
+        Module = 'CDefinitionManager'
+        Source = '00/9a/CDefinitionManager_GetPDefClassInfo_009ad2e0.cpp'
+        TestSource = '00/9a/CDefinitionManager_GetPDefClassInfo_009ad2e0_test.cpp'
         PassPattern = '009ad2e0_TEST PASS'
     }
     [pscustomobject]@{

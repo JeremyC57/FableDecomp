@@ -1,0 +1,4 @@
+009ad6e0.obj ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 0
+  0 OK 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ want ?GetPosition@CDataInputStream_Methods@@QAEKXZ
+GATE2 BAD

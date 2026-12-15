@@ -3519,7 +3519,7 @@ __imp__GetForegroundWindow@0	01440378	009a57b0
 ?clear@list_T_009ab750@std@@QAEXXZ	009aae50	009ab750
 ?Erase@CRetailTree_erase009aa830@@QAEXPAUnode@1@@Z	009aa830	009a7b70
 ?Erase@CRetailTree_erase009aa880@@QAEXPAUnode@1@@Z	009aa880	009ab7c0
-?LowerBound@CFactionMap@@QAEPAUSEntry@1@PBK@Z	009b2290	009ad2e0
+?LowerBound@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QBEPBU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@ABK@Z	009b2290	009ad2e0
 ?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QBEPBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z	009b2130	009ad4a0
 ?LowerBound@CSubDefInfoMap@@QAEPAUCSubDefPair@@PBK@Z	009b20d0	009b0170
 ?LinearInsert_009b46b0@@YIXPAUSElement8@@0U1@USCompare@@@Z	009b46b0	009b56f0
@@ -33913,7 +33913,6 @@ __imp__CompareStringA@24	0143fef4	00cb28f0
 ?TransferIn@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCRGBColour@@@Z	009e8c10	006421c0
 ?resize@EventPairVector@NAnimationEvents@@QAEXKABUEventPair@2@@Z	006fcf90	006f9f90
 ?DecompressDefinitionData@CDefinitionManager@@IBEXAAVCMemoryDataInputStream@@K@Z	009ad5f0	009ad6e0
-?FindClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z	009ad2e0	009ad6e0
 ?FrameEnd@CResourceList@@QAEXXZ	009fc150	009ad6e0
 ?GetData@CBankFileAsyncData@@QAEPAXXZ	009d5530	009c8700
 ?ReadFromDataStream@CGroupEntry@NGameText@@QAEXPAVCMemoryDataInputStream@@@Z	009c8470	009c8700

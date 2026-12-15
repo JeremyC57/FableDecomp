@@ -113,10 +113,6 @@ struct CInstantiatedDefInfo {
     unsigned long ClassIndex;                                // +0x08
     CDefPointer   PDef;                                      // +0x0c
 };
-struct CDefClassInfo {
-    long ClassIndex;                                         // +0x00
-    CDefClassBase* (*Create)();                              // +0x04 factory
-};
 
 class CDefStringTable { public:
     CCharString GetString(long id) const;                    // 0x009D49B0
@@ -124,12 +120,18 @@ class CDefStringTable { public:
 extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                     // 0x013CA828
 
 class CDefinitionManager : public CResourceList { public:
+    class CDefClassInfo { public:                            // CDefinitionManager::CDefClassInfo (Ego_r TPI: Name +0, AllocFunc +4)
+        long ClassIndex;                                     // +0x00
+        CDefClassBase* (*Create)();                          // +0x04 factory
+    };
     unsigned char          _pad30[0xa4 - 0x30];
     CInstantiatedDefInfo** InstantiatedDefs;                 // +0xa4
     unsigned char          _pada8[0xc0 - 0xa8];
     bool                   PersistFlag;                      // +0xc0
 protected: void DecompressDefinitionData(CMemoryDataInputStream& stream, unsigned long globalIndex) const; public:   // 0x009AD5F0 (Ego_r + FableWin IBE ... AAV)
-    CDefClassInfo* FindClassInfo(const CCharString& className);   // 0x009AD2E0
+    // 0x009AD2E0 (naming kit n05): Ego_r.pdb + FableWin.pdb ?GetPDefClassInfo@CDefinitionManager@@IBEPBVCDefClassInfo@1@ABVCCharString@@@Z
+    // (protected const; the landed self there), was the made-up FindClassInfo.
+protected: const CDefClassInfo* GetPDefClassInfo(const CCharString& className) const; public:   // 0x009AD2E0
     // Name-fix 2026-11-12: Ego_r.pdb 00b05680 + FableWin.pdb 0305cb30 ?LoadDef@CDefinitionManager@@IBEXK@Z (protected const); the
     //   non-const callees go through const_cast<CDefinitionManager*>(this), which emits no code.
 protected:
@@ -147,10 +149,10 @@ void CDefinitionManager::LoadDef(unsigned long globalIndex) const
     NProgressDisplay::DisplayProgress("CDefinitionManager::LoadDef 1", -1.0f, false, false);
     CMemoryDataInputStream stream;
     DecompressDefinitionData(stream, globalIndex);
-    CDefClassInfo* classInfo;
+    const CDefClassInfo* classInfo;
     {
         CCharString className = GDefStringTable.GetString(info->ClassName);
-        classInfo = const_cast<CDefinitionManager*>(this)->FindClassInfo(className);
+        classInfo = GetPDefClassInfo(className);
     }
     if (classInfo) {
         unsigned long size = stream.GetLength() + 0x25;

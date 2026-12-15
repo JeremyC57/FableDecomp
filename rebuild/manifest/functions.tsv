@@ -33906,7 +33906,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009acd00	ValidateDefs	CDefinitionManager	__thiscall	void	2	CDefinitionManager *,CValidateDefinitionInitBase *	1	yes	accepted									
 009ace90	UnloadResource	CDefClassBase	__thiscall	bool	1	CDefClassBase *	1	yes	accepted									
 009acee0	ParseEnumForSymbols	CDefinitionManager	__thiscall	void	2	CDefinitionManager *,CStringParser *	1	yes	accepted									
-009ad2e0	FindFactionBySymbolName	CFactionDatabase	unknown	undefined	0		0	yes	accepted									
+009ad2e0	GetPDefClassInfo	CDefinitionManager	unknown	undefined	0		0	yes	accepted									
 009ad350	FindMapValueAt78	_unattributed	__thiscall	bool	2	C3DMeshStats *,ulong	1	yes	accepted									
 009ad390	GetGlobalIndexFromClassIndex	CDefinitionManager	__thiscall	long	2	COptimisedPrimitive *,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\COptimisedPrimitive_ActualToUniqueIndex_009ad390.cpp
 009ad3b0	GetNoInstantiatedDefsOfType	CDefinitionManager	__thiscall	long	2	LTextSystem *,char *	1	yes	accepted									
