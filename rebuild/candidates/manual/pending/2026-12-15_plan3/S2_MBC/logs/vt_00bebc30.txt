@@ -1,0 +1,4 @@
+00bebc30.obj ??_7CEnginePrimitiveManagerMeshBase@@6B@ retail 012a815c slots 1 BAD notes 0
+  0 BAD 00beda90 ?v00@CEnginePrimitiveManagerMeshBase@@UAEXXZ want ?ScalarDeletingDestructor@CEnginePrimitiveManagerMeshBase@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD

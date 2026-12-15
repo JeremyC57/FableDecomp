@@ -1,0 +1,4 @@
+# kit S2_MBC (N2): 0x00BEBC30 CEnginePrimitiveManagerMeshBase ctor self + its OcclusionBase binder (0x00B90270) take CArray<CEngineScene*>&
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00bebc30	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveManagerMeshBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bebc30	
+00b90270	B2_binder_signature	signature	P_self	respell_existing_model	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	00bebc30	
