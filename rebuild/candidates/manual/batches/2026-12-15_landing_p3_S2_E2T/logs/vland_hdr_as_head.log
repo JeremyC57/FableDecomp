@@ -1,0 +1,68 @@
+addr       parity           behav  name
+00940bd0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00940bd0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_KidWatchHopscotch (engine/CAIStateGroup_KidWatchHopscotch.h)
+00940bd0   RELOCATION_MATCH PASS   OnActivate
+009454b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_SitForMeal (engine/CAIStateGroup_SitForMeal.h)
+009454b0   MATCH            PASS   InitStateGroup
+0096bf70   WARN SHARED_HEADER_AVAILABLE CCreatureAction_WhisperSommersaultForward (engine/CCreatureAction_WhisperSommersaultForward.h)
+0096bf70   MATCH            PASS   IsToEvadeAllHits
+0096bff0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_WhisperSommersaultBackward (engine/CCreatureAction_WhisperSommersaultBackward.h)
+0096bff0   MATCH            PASS   IsToEvadeAllHits
+0096f030   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0096f030   RELOCATION_MATCH PASS   CleanupLeaf
+0098d6f0   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+0098d6f0   RELOCATION_MATCH PASS   PeekName
+00a013c0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00a013c0   MATCH            PASS   IsUsingSurfaces
+00a224c0   WARN SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+00a224c0   MATCH            PASS   GetCurrentDestination
+00a76550   WARN SHARED_HEADER_AVAILABLE CNavSwitchableLeafNode (engine/CNavSwitchableLeafNode.h)
+00a76550   MATCH            PASS   GetMemoryUsage
+00a9d310   WARN SHARED_HEADER_AVAILABLE CMirroredTextureHighlightsChunk (engine/CMirroredTextureHighlightsChunk.h)
+00a9d310   RELOCATION_MATCH PASS   GetChunkDescription
+00baa370   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMorphedStaticMesh (engine/CEngineInternalPrimitiveMorphedStaticMesh.h)
+00baa370   MATCH            PASS   GetMorphInfo
+00bb16e0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveSprite (engine/CEngineInternalPrimitiveSprite.h)
+00bb16e0   MATCH            PASS   GetWorldPosition
+00bb6ce0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleDecal (engine/CEngineInternalPrimitiveParticleDecal.h)
+00bb6ce0   MATCH            PASS   Update
+00bbf2b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleSprite (engine/CEngineInternalPrimitiveParticleSprite.h)
+00bbf2b0   MATCH            PASS   Update
+00bbf300   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleSprite (engine/CEngineInternalPrimitiveParticleSprite.h)
+00bbf300   MATCH            PASS   GetWorldPosition
+00bbf320   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleSpriteGroup (engine/CEngineInternalPrimitiveParticleSpriteGroup.h)
+00bbf320   MATCH            PASS   Update
+00bbf360   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleSpriteGroup (engine/CEngineInternalPrimitiveParticleSpriteGroup.h)
+00bbf360   MATCH            PASS   PrimTypeMatchesGroup
+00bc6810   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveText (engine/CEngineInternalPrimitiveText.h)
+00bc6810   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveText (use engine/CEngineInternalPrimitiveText.h)
+00bc6810   RELOCATION_MATCH PASS   Update
+00bd93c0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveAnimatedMesh (engine/CEngineInternalPrimitiveAnimatedMesh.h)
+00bd93c0   MATCH            PASS   PeekRenderInfoMeshBase
+00bd9820   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DMorphedAnimatedMesh (engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h)
+00bd9820   MATCH            PASS   GetMorphInfo
+00bd9a30   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMorphedAnimatedMesh (engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h)
+00bd9a30   MATCH            PASS   GetMorphInfo
+
+WINS: 21
+  00940bd0 RELOCATION_MATCH CAIStateGroup_KidWatchHopscotch::?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ
+  009454b0 MATCH CAIStateGroup_SitForMeal::?InitStateGroup@CAIStateGroup_SitForMeal@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+  0096bf70 MATCH CCreatureAction_WhisperSommersaultForward::?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultForward@@UBE_NXZ
+  0096bff0 MATCH CCreatureAction_WhisperSommersaultBackward::?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultBackward@@UBE_NXZ
+  0096f030 RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::?CleanupLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+  0098d6f0 RELOCATION_MATCH CVertexShaderConstantLayout::?PeekName@CVertexShaderConstantLayout@@UBE?AVCCharString@@XZ
+  00a013c0 MATCH CGraphicDataBank::?IsUsingSurfaces@CGraphicDataBank@@UBE_NXZ
+  00a224c0 MATCH CNavigatorAStar::?GetCurrentDestination@CNavigatorAStar@@UBEABVC3DVector@@XZ
+  00a76550 MATCH CNavSwitchableLeafNode::?GetMemoryUsage@CNavSwitchableLeafNode@@MBEKAAK000@Z
+  00a9d310 RELOCATION_MATCH CMirroredTextureHighlightsChunk::?GetChunkDescription@CMirroredTextureHighlightsChunk@@UBE?BVCCharString@@XZ
+  00baa370 MATCH CEngineInternalPrimitiveMorphedStaticMesh::?GetMorphInfo@CEngineInternalPrimitiveMorphedStaticMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ
+  00bb16e0 MATCH CEngineInternalPrimitiveSprite::?GetWorldPosition@CEngineInternalPrimitiveSprite@@UAE_NAAVC3DVector@@@Z
+  00bb6ce0 MATCH CEngineInternalPrimitiveParticleDecal::?Update@CEngineInternalPrimitiveParticleDecal@@UAEXABVCEnginePrimitive@@K@Z
+  00bbf2b0 MATCH CEngineInternalPrimitiveParticleSprite::?Update@CEngineInternalPrimitiveParticleSprite@@UAEXABVCEnginePrimitive@@K@Z
+  00bbf300 MATCH CEngineInternalPrimitiveParticleSprite::?GetWorldPosition@CEngineInternalPrimitiveParticleSprite@@UAE_NAAVC3DVector@@@Z
+  00bbf320 MATCH CEngineInternalPrimitiveParticleSpriteGroup::?Update@CEngineInternalPrimitiveParticleSpriteGroup@@UAEXABVCEnginePrimitive@@K@Z
+  00bbf360 MATCH CEngineInternalPrimitiveParticleSpriteGroup::?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleSpriteGroup@@UAE_NJ@Z
+  00bc6810 RELOCATION_MATCH CEngineInternalPrimitiveText::?Update@CEngineInternalPrimitiveText@@UAEXABVCEnginePrimitive@@K@Z
+  00bd93c0 MATCH CEngineInternalPrimitiveAnimatedMesh::?PeekRenderInfoMeshBase@CEngineInternalPrimitiveAnimatedMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ
+  00bd9820 MATCH CEngineInternalPrimitive2DMorphedAnimatedMesh::?GetMorphInfo@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ
+  00bd9a30 MATCH CEngineInternalPrimitiveMorphedAnimatedMesh::?GetMorphInfo@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ

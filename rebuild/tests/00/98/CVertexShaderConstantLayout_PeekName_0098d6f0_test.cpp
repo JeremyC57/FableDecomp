@@ -14,7 +14,7 @@ private:
 
 class CVertexShaderConstantLayout {
 public:
-    CCharString PeekName();
+    virtual CCharString PeekName() const;
 };
 
 

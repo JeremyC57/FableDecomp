@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00ab6220   MATCH            PASS   IsKeyPressed
+00bc3d00   MATCH            PASS   Update
+00bc3db0   MATCH            PASS   Update
+00bc3df0   MATCH            PASS   PrimTypeMatchesGroup
+00bc6860   RELOCATION_MATCH PASS   Update
+
+WINS: 5
+  00ab6220 MATCH CKeyboardDX::?IsKeyPressed@CKeyboardDX@@UAE_NW4EInputKey@@@Z
+  00bc3d00 MATCH CEngineInternalPrimitiveParticleLine::?Update@CEngineInternalPrimitiveParticleLine@@UAEXABVCEnginePrimitive@@K@Z
+  00bc3db0 MATCH CEngineInternalPrimitiveParticleLineGroup::?Update@CEngineInternalPrimitiveParticleLineGroup@@UAEXABVCEnginePrimitive@@K@Z
+  00bc3df0 MATCH CEngineInternalPrimitiveParticleLineGroup::?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleLineGroup@@UAE_NJ@Z
+  00bc6860 RELOCATION_MATCH CEngineInternalPrimitive2DText::?Update@CEngineInternalPrimitive2DText@@UAEXABVCEnginePrimitive@@K@Z

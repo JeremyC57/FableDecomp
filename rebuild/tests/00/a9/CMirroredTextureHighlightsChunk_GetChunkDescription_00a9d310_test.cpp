@@ -15,7 +15,7 @@ private:
 
 class CMirroredTextureHighlightsChunk {
 public:
-    CCharString GetChunkDescription();
+    virtual const CCharString GetChunkDescription() const;
     int m_dummy;
 };
 
