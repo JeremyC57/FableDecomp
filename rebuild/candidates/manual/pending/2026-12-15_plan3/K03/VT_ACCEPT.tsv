@@ -1,0 +1,2 @@
+address	verdict
+00580371	GATE2 BAD (HEAD debt of the wrapper model: one slot, a bare TransferIn; HEAD reads BAD too, at the CDefIndex table 0x01253F18; the new object reads the EHeroTrainingStatus table 0x0124F2F4 the row stores, slot 0x0057F95E beside this row, so the verdict differs only by the identity fix)

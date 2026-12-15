@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	0124f2f4	0	-	ok
+?TransferBinaryIn_004ddf0c@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z	004ddf0c	0	-	ok
+??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@ABV1@@Z	00580371	0	rebuild/src/compiled/00/5c/CPersistContext_Transfer_005cc300.cpp;rebuild/src/compiled/00/5c/CPersistContext_Transfer_005cc1e8.cpp	ok
+# residual binders: 0

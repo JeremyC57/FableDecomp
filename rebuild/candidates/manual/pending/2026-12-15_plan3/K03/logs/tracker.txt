@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	004ddf0c	split_fixable	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@W4EHeroTrainingStatus@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHeroTrainingStatus@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

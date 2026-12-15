@@ -1,0 +1,6 @@
+old	new	address	note
+??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@ABV1@@Z	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z	00580371	the self (respell_batch)
+?TransferBinaryIn_004ddf0c@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z	?TransferBinaryIn@?$CPersistTraits@W4EHeroTrainingStatus@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHeroTrainingStatus@@@Z	00580371	the call / reference to 0x004DDF0C (respell_batch)
+??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	??_7?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@6B@	00580371	the call / reference to 0x0124F2F4 (respell_batch)
+??0?$CPersistContext_TransferableComponent@VCDefIndex@@@@QAE@AAVCDefIndex@@@Z	??0?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@QAE@AAW4EHeroTrainingStatus@@@Z	00580371	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?TransferIn@?$CPersistContext_TransferableComponent@VCDefIndex@@@@UAEXXZ	?TransferIn@?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@UAEXXZ	00580371	a definition inside the object with no retail target (HAND, map only) (respell_batch)

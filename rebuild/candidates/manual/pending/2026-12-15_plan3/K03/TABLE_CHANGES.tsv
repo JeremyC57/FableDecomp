@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	0124f2f4	00580371	respell_batch K03: every binder of this spelling is respelt (00580371)
+delete	?TransferBinaryIn_004ddf0c@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z	004ddf0c	00580371	respell_batch K03: every binder of this spelling is respelt (00580371)
+add	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z	00580371	00580371	respell_batch K03: the PDB spelling, bound by 00580371
+add	??_7?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@6B@	0124f2f4	00580371	respell_batch K03: the PDB spelling, bound by 00580371
