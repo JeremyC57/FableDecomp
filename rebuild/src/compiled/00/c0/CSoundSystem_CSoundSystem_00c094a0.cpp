@@ -77,7 +77,9 @@ struct CSoundEventManager {
     char Pad[0x890];
 };
 struct CSteeringHelper68 { CSteeringHelper68(CSoundSystem* g); char Pad[8]; };     // 0x00C19E40
-struct CSteeringHelper6C { CSteeringHelper6C(CSoundSystem* g); char Pad[0xc]; };   // 0x00C165A0
+// Binder respell (pass 34 r02): the +0x6c object is the shared libpk/PKCCustomDrivers.h class (best-guess name; was the local placeholder
+//   with a CSoundSystem* parameter); its constructor 0x00C165A0 takes the owner as `void* source`.
+#include "libpk/PKCCustomDrivers.h"
 
 void __fastcall SetSteeringWorld(void* world);                 // 0x00C1BEB0
 void __fastcall SetSteeringOption(int option, bool on);        // 0x00C1BE20
@@ -101,7 +103,7 @@ struct CSoundSystem : CSoundSystemBase {
     void*               P60;            // +0x60
     void*               P64;            // +0x64
     CSteeringHelper68*  Helper68;       // +0x68
-    CSteeringHelper6C*  Helper6C;       // +0x6c
+    PKCCustomDrivers*   CustomDrivers;  // +0x6c
     int                 LimitA;         // +0x70
     int                 LimitB;         // +0x74
     int                 P78;            // +0x78
@@ -112,7 +114,7 @@ struct CSoundSystem : CSoundSystemBase {
 };
 
 CSoundSystem::CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry)
-    : Params(0), EventManager(0), Agents(0), P60(0), P64(0), Helper68(0), Helper6C(0),
+    : Params(0), EventManager(0), Agents(0), P60(0), P64(0), Helper68(0), CustomDrivers(0),
       LimitA(record->LimitA), LimitB(record->LimitB), P78(0), P7C(0), Capacity(0x1000)
 {
     SetSteeringWorld(record->World);
@@ -131,5 +133,5 @@ CSoundSystem::CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry
     Params = new CAudioParamBlock(this);
     EventManager = new CSoundEventManager(this, record->A4, record->A0, record->A8, 100.0f, 100.0f, entry);
     Helper68 = new CSteeringHelper68(this);
-    Helper6C = new CSteeringHelper6C(this);
+    CustomDrivers = new PKCCustomDrivers(this);
 }

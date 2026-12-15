@@ -49473,10 +49473,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c16580'
-        Module = 'CVtable_012b2ab0'
-        Source = '00/c1/CEnginePrimitiveRenderer_ClearAllChildPrimitives_00c16580.cpp'
-        TestSource = '00/c1/CEnginePrimitiveRenderer_ClearAllChildPrimitives_00c16580_test.cpp'
-        PassPattern = 'CLEARCHILD_OK'
+        Module = 'PKCCustomDrivers'
+        Source = '00/c1/PKCCustomDrivers_PKCCustomDrivers_00c16580.cpp'
+        TestSource = '00/c1/PKCCustomDrivers_PKCCustomDrivers_00c16580_test.cpp'
+        PassPattern = '00c16580_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c26240'
@@ -54823,10 +54823,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c097f0'
-        Module = '_global'
-        Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c097f0.cpp'
-        TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c097f0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_00c097f0_TEST PASS'
+        Module = 'PKCCustomDrivers'
+        Source = '00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0.cpp'
+        TestSource = '00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0_test.cpp'
+        PassPattern = '00c097f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09810'
@@ -193454,9 +193454,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c164b0'
-        Module = '_unattributed'
-        Source = '00/c1/unattributed_HandleDeath00c164b0_00c164b0.cpp'
-        TestSource = '00/c1/unattributed_HandleDeath00c164b0_00c164b0_test.cpp'
+        Module = 'PKCCustomDrivers'
+        Source = '00/c1/PKCCustomDrivers_RemoveDriver_00c164b0.cpp'
+        TestSource = '00/c1/PKCCustomDrivers_RemoveDriver_00c164b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c164b0_TEST PASS'
     }
@@ -197658,9 +197658,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c16310'
-        Module = 'CScriptLoader'
-        Source = '00/c1/CScriptLoader_CScriptLoaderLoadScript00c16310_00c16310.cpp'
-        TestSource = '00/c1/CScriptLoader_CScriptLoaderLoadScript00c16310_00c16310_test.cpp'
+        Module = 'PKCCustomDrivers'
+        Source = '00/c1/PKCCustomDrivers_Add16BitDriver_00c16310.cpp'
+        TestSource = '00/c1/PKCCustomDrivers_Add16BitDriver_00c16310_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c16310_TEST PASS'
     }
@@ -227746,9 +227746,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c165a0'
-        Module = 'CVtable012b2ab0'
-        Source = '00/c1/CVtable012b2ab0_CVtable012b2ab0_00c165a0.cpp'
-        TestSource = '00/c1/CVtable012b2ab0_CVtable012b2ab0_00c165a0_test.cpp'
+        Module = 'PKCCustomDrivers'
+        Source = '00/c1/PKCCustomDrivers_PKCCustomDrivers_00c165a0.cpp'
+        TestSource = '00/c1/PKCCustomDrivers_PKCCustomDrivers_00c165a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c165a0_TEST PASS'
     }

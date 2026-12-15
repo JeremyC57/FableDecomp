@@ -68,7 +68,7 @@ struct CSoundEventManager {
     char Pad[0x890];
 };
 struct CSteeringHelper68 { CSteeringHelper68(CSoundSystem* g); char Pad[8]; };     // 0x00C19E40
-struct CSteeringHelper6C { CSteeringHelper6C(CSoundSystem* g); char Pad[0xc]; };   // 0x00C165A0
+struct PKCCustomDrivers { PKCCustomDrivers(CSoundSystem* g); char Pad[0xc]; };   // 0x00C165A0
 
 void __fastcall SetSteeringWorld(void* world);                 // 0x00C1BEB0
 void __fastcall SetSteeringOption(int option, bool on);        // 0x00C1BE20
@@ -92,7 +92,7 @@ struct CSoundSystem : CSoundSystemBase {
     void*               P60;            // +0x60
     void*               P64;            // +0x64
     CSteeringHelper68*  Helper68;       // +0x68
-    CSteeringHelper6C*  Helper6C;       // +0x6c
+    PKCCustomDrivers*  Helper6C;       // +0x6c
     int                 LimitA;         // +0x70
     int                 LimitB;         // +0x74
     int                 P78;            // +0x78
@@ -122,7 +122,7 @@ CSoundSystem::CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry
     Params = new CAudioParamBlock(this);
     EventManager = new CSoundEventManager(this, record->A4, record->A0, record->A8, 100.0f, 100.0f, entry);
     Helper68 = new CSteeringHelper68(this);
-    Helper6C = new CSteeringHelper6C(this);
+    Helper6C = new PKCCustomDrivers(this);
 }
 
 static int fails = 0;
@@ -147,7 +147,7 @@ CAudioParamBlock::CAudioParamBlock(CSoundSystem* g) { g_h34 = g; }
 CSoundEventManager::CSoundEventManager(CSoundSystem* g, float a4, float a0, float a8, float w, float h, CSteeringWorldEntry* entry)
 { g_solverGroup = g; g_solverArgs[0] = a4; g_solverArgs[1] = a0; g_solverArgs[2] = a8; g_solverArgs[3] = w; g_solverArgs[4] = h; g_solverEntry = entry; g_solverOrder = ++g_order; }
 CSteeringHelper68::CSteeringHelper68(CSoundSystem* g) { g_h68 = g; }
-CSteeringHelper6C::CSteeringHelper6C(CSoundSystem* g) { g_h6c = g; }
+PKCCustomDrivers::PKCCustomDrivers(CSoundSystem* g) { g_h6c = g; }
 void __fastcall SetSteeringWorld(void* world) { g_world = world; g_worldOrder = ++g_order; }
 void __fastcall SetSteeringOption(int option, bool on) { g_opt[option] = on ? 1 : 0; }
 void __fastcall SetSteeringMode(int mode, int value, int on) { g_mode[0] = mode; g_mode[1] = value; g_mode[2] = on; }

@@ -2884,7 +2884,7 @@ va	section	kind	evidence
 0x012B29F8	.rdata	bound	??_7PKCDeferredBank@@6B@ (witness 00c14e40)
 0x012B2A40	.rdata	bound	??_7CVtable_012b2a40@@6B@ (witness 00c15a50)
 0x012B2A74	.rdata	bound	??_7C3DMeshObject_00c16050@@6B@ (witness 00c16050)
-0x012B2AB0	.rdata	bound	??_7CVtable012b2ab0@@6B@ (witness 00c165a0)
+0x012B2AB0	.rdata	bound	??_7PKCCustomDrivers@@6B@ (witness 00c165a0)
 0x012B2AB8	.rdata	bound	??_7CDefaultAllocator_00c166f0@@6B@ (witness 00c166f0)
 0x012B2DB0	.rdata	bound	??_7CVtable_012b2db0@@6B@ (witness 00c17af0)
 0x012B2DEC	.rdata	bound	??_7CMorphableNode_00c185b0@@6B@ (witness 00c185b0)

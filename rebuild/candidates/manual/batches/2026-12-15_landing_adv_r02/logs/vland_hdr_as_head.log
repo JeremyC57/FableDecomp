@@ -1,0 +1,55 @@
+addr       parity           behav  name
+00c094a0   WARN SHARED_HEADER_AVAILABLE CSBAgents (engine/CSBAgents.h)
+00c094a0   WARN SHARED_HEADER_AVAILABLE CAudioParamBlock (libpk/CAudioParamBlock.h)
+00c094a0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c094a0   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00c094a0   WARN RELOC_NAME: ??0CTreeHeader@@QAE@H@Z -> 00c194f0 labelled 'PKCTRRedblackTree_00c18b20::PKCTRRedblackTree_00c18b20'
+00c094a0   WARN RELOC_NAME: ??0CSteeringList@@QAE@XZ -> 00c0a6d0 labelled 'CVtable_012b1b78::CVtable_012b1b78'
+00c094a0   WARN RELOC_NAME: ?SetSteeringWorld@@YIXPAX@Z -> 00c1beb0 labelled '_global::SetCurrentThingManager'
+00c094a0   WARN RELOC_NAME: ?SetSteeringOption@@YIXH_N@Z -> 00c1be20 labelled '_global::Nop_ret0_00c1be20'
+00c094a0   WARN RELOC_NAME: ?SetSteeringMode@@YIXHHH@Z -> 00c1be00 labelled '_global::Nop_ret4_00c1be00'
+00c094a0   WARN RELOC_NAME: ?SetSteeringTimeStep@@YGXM@Z -> 00c1bd80 labelled '_global::SetAlphaFalloffSharpness'
+00c094a0   WARN RELOC_NAME: ?SetSteeringRange@@YGXHH@Z -> 00c1b9a0 labelled '_global::SetDefaultRange'
+00c094a0   WARN RELOC_NAME: ??0CSBAgents@@QAE@H@Z -> 00c1b950 labelled 'CVtable_012b3224::CVtable_012b3224'
+00c094a0   WARN RELOC_NAME: ??0CSBDefaultAgents@@QAE@H@Z -> 00c1ac40 labelled 'PKCDefaultFileManager::PKCDefaultFileManager'
+00c094a0   WARN RELOC_NAME: ??0CSteeringHelper68@@QAE@PAUCSoundSystem@@@Z -> 00c19e40 labelled 'CVtable_012b2f98::CVtable_012b2f98'
+00c094a0   RELOCATION_MATCH PASS   CSoundSystem
+00c09380   WARN SHARED_HEADER_AVAILABLE CAudioParamBlock (libpk/CAudioParamBlock.h)
+00c09380   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00c09380   WARN RELOC_NAME: ?ProcessAll@CSoundSystem@@QAEXXZ -> 00c08a00 labelled '_global::EventQueue_ProcessBlockParrySuccesses'
+00c09380   WARN RELOC_NAME: ??1CPart3c_00c09380@@QAE@XZ -> 00c10320 labelled 'CNavButton::IsAcceptButton'
+00c09380   RELOCATION_MATCH PASS   ~CSoundSystem
+01210b7e   RELOCATION_MATCH PASS   Unwind@01210b7e
+01210b86   RELOCATION_MATCH PASS   Unwind@01210b86
+01210b91   RELOCATION_MATCH PASS   Unwind@01210b91
+01210b9c   RELOCATION_MATCH PASS   Unwind@01210b9c
+01210bae   RELOCATION_MATCH PASS   Unwind@01210bae
+01210bb6   RELOCATION_MATCH PASS   Unwind@01210bb6
+01210bbe   RELOCATION_MATCH PASS   Unwind@01210bbe
+01210bc9   RELOCATION_MATCH PASS   Unwind@01210bc9
+01210bd4   RELOCATION_MATCH PASS   Unwind@01210bd4
+01210bdc   RELOCATION_MATCH PASS   Unwind@01210bdc
+01210be7   RELOCATION_MATCH PASS   Unwind@01210be7
+01210bf2   RELOCATION_MATCH PASS   Unwind@01210bf2
+01210bfd   RELOCATION_MATCH PASS   Unwind@01210bfd
+01210c08   RELOCATION_MATCH PASS   Unwind@01210c08
+01210c13   RELOCATION_MATCH PASS   Unwind@01210c13
+
+WINS: 17
+  00c094a0 RELOCATION_MATCH CSoundSystem::??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+  00c09380 RELOCATION_MATCH CSoundSystem::??1CSoundSystem@@UAE@XZ
+  01210b7e RELOCATION_MATCH _global::Unwind@01210b7e
+  01210b86 RELOCATION_MATCH _global::Unwind@01210b86
+  01210b91 RELOCATION_MATCH _global::Unwind@01210b91
+  01210b9c RELOCATION_MATCH _global::Unwind@01210b9c
+  01210bae RELOCATION_MATCH _global::Unwind@01210bae
+  01210bb6 RELOCATION_MATCH _global::Unwind@01210bb6
+  01210bbe RELOCATION_MATCH _global::Unwind@01210bbe
+  01210bc9 RELOCATION_MATCH _global::Unwind@01210bc9
+  01210bd4 RELOCATION_MATCH _global::Unwind@01210bd4
+  01210bdc RELOCATION_MATCH _global::Unwind@01210bdc
+  01210be7 RELOCATION_MATCH _global::Unwind@01210be7
+  01210bf2 RELOCATION_MATCH _global::Unwind@01210bf2
+  01210bfd RELOCATION_MATCH _global::Unwind@01210bfd
+  01210c08 RELOCATION_MATCH _global::Unwind@01210c08
+  01210c13 RELOCATION_MATCH _global::Unwind@01210c13

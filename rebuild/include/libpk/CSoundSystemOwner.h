@@ -11,7 +11,7 @@
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CSoundEventManager.h"
 #include "libpk/CAudioParamBlock.h"
-#include "libpk/CVtable012b2ab0.h"
+#include "libpk/PKCCustomDrivers.h"
 
 class CUnprovenListItem_012b1c00;
 typedef PKCTRList<CUnprovenListItem_012b1c00> CSoundList;
@@ -124,7 +124,7 @@ struct CSoundSystem : LHA::CSystem {
     CSoundPlayer* Player;
     LHA::CAtmosSystem* Atmos;
     CVtable_012b2f98* Triggers;
-    CVtable012b2ab0* CustomDrivers;
+    PKCCustomDrivers* CustomDrivers;
     int LimitA, LimitB, P78;
     LHA::CDebugSystem* DebugSystem;
     unsigned int Capacity;

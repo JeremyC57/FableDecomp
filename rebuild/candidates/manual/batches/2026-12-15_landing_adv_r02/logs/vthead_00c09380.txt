@@ -1,0 +1,5 @@
+??_7CActionBase_00c09380@@6B@ retail vftable not found
+??_7CContainer_00c09380@@6B@ retail vftable not found
+??_7CRoot_00c09380@@6B@ retail vftable not found
+??_7CSoundSystem@@6B@ retail vftable not found
+GATE2 BAD

@@ -1,4 +1,4 @@
-// CSoundSystem::~CSoundSystem() -- EH-framed destructor (the manifest's "Cleanup" is propagated): vtable 0x012B1E24; stops its work (@ 0x00C08A80 and WaitForSprite 0x00C08AE0), deletes the +0x6c helper (destructor @ 0x00C16580), detaches (@ 0x00C08A00), sleeps 200 ms, releases (@ 0x00C088D0), deletes the +0x60 object through its slot-0 virtual destructor, frees the raw +0x68 block, the +0x38 sound-event manager (the landed ~CSoundEventManager 0x00C13470) and the +0x34 parameter block (~CAudioParamBlock @ 0x00C0A9A0), deletes the +0x5c object through its slot-1 virtual destructor and clears the module byte at 0x0143BAF8; the compiler then destroys the +0x3c member (the landed 0x00C10320; state 1), the +4 container (vtable 0x012B1C98, its node @ 0x00C19250 at +0xc, root vtable 0x012B1AB0; state 3 for the root unwind @ 0x00C09DB0) and the vptr-only base (vtable 0x012B1A64, out-of-line unwind @ 0x00C09770); states 0-2 unwind the base, the container and the member
+// CSoundSystem::~CSoundSystem() -- EH-framed destructor (the manifest's "Cleanup" is propagated): vtable 0x012B1E24; stops its work (@ 0x00C08A80 and WaitForSprite 0x00C08AE0), deletes the +0x6c PKCCustomDrivers (destructor @ 0x00C16580), detaches (@ 0x00C08A00), sleeps 200 ms, releases (@ 0x00C088D0), deletes the +0x60 object through its slot-0 virtual destructor, frees the raw +0x68 block, the +0x38 sound-event manager (the landed ~CSoundEventManager 0x00C13470) and the +0x34 parameter block (~CAudioParamBlock @ 0x00C0A9A0), deletes the +0x5c object through its slot-1 virtual destructor and clears the module byte at 0x0143BAF8; the compiler then destroys the +0x3c member (the landed 0x00C10320; state 1), the +4 container (vtable 0x012B1C98, its node @ 0x00C19250 at +0xc, root vtable 0x012B1AB0; state 3 for the root unwind @ 0x00C09DB0) and the vptr-only base (vtable 0x012B1A64, out-of-line unwind @ 0x00C09770); states 0-2 unwind the base, the container and the member
 // Leaf: ??1CSoundSystem@@UAE@XZ
 // Vendor naming wave V1 (one address, one name): 0x00C19250 ??1PKCTRRedblackTree@@QAE@XZ (was ??1CNode_00c09380@@QAE@XZ)
 // Naming (naming wave 21, DECISIONS_W20_RESOLVED): CAudioOwner -> CSoundSystem, the one class name for vtable 0x012B1E24 (the libpk sound system CreateSoundSystem_00c096e0 0x00C096E0 returns and the landed CSoundManagerLH ctor 0x00A3EF00 drives; descriptive, libpk has no PDB).
@@ -18,6 +18,9 @@
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 void __cdecl operator delete(void* block);
 extern unsigned char g_bJumping_0143baf8;  // 0x0143BAF8
+// Binder respell (pass 34 r02): the +0x6c object is the shared libpk/PKCCustomDrivers.h class (best-guess name; was a local placeholder);
+//   its non-virtual destructor 0x00C16580 is called directly, then operator delete.
+#include "libpk/PKCCustomDrivers.h"
 
 // Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
 //   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
@@ -41,7 +44,6 @@ struct CContainer_00c09380 : CRoot_00c09380 {   // vtable 0x012B1C98, +4
 
 struct CAudioParamBlock { unsigned char _body[4]; ~CAudioParamBlock(); };       // 0x00C0A9A0
 struct CPart3c_00c09380 { unsigned char _body[0x20]; ~CPart3c_00c09380(); };   // +0x3c, 0x00C10320
-struct CHelper_00c09380 { unsigned char _body[4]; ~CHelper_00c09380(); };   // 0x00C16580
 struct IObject60_00c09380 { virtual ~IObject60_00c09380(); };   // slot 0 destroys
 struct IObject5c_00c09380 { virtual void v00(); virtual ~IObject5c_00c09380(); };   // slot 1 destroys
 
@@ -58,7 +60,7 @@ struct CSoundSystem : CActionBase_00c09380 {
     IObject60_00c09380* m_p60;             // +0x60
     long m_64;
     char* m_pBlock;                        // +0x68
-    CHelper_00c09380* m_pHelper;           // +0x6c
+    PKCCustomDrivers* CustomDrivers;       // +0x6c
     void FrameUpdate();                    // 0x00C08A80
     void WaitForSprite();                  // 0x00C08AE0
     void ProcessAll();                     // 0x00C08A00
@@ -70,9 +72,9 @@ CSoundSystem::~CSoundSystem()
 {
     FrameUpdate();
     WaitForSprite();
-    if (m_pHelper) {
-        delete m_pHelper;
-        m_pHelper = 0;
+    if (CustomDrivers) {
+        delete CustomDrivers;
+        CustomDrivers = 0;
     }
     ProcessAll();
     Sleep(200);

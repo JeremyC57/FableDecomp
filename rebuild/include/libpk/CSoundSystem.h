@@ -36,7 +36,7 @@ public:
 #endif
 };
 #ifdef FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
-#include "libpk/CVtable012b2ab0.h"
+#include "libpk/PKCCustomDrivers.h"
 namespace LHA { class CMixer; class CEventTriggers; }
 #endif
 class CSoundAtmosFactory;
@@ -58,7 +58,7 @@ public:
     virtual LHA::CEventTriggers* GetEventTriggers();
     virtual LHA::CCustomDrivers* GetCustomDrivers();
     unsigned char Unrecovered04[0x68];
-    CVtable012b2ab0* CustomDrivers;
+    PKCCustomDrivers* CustomDrivers;
 #endif
 };
 #endif

@@ -22762,10 +22762,10 @@ address	symbol	status	leaf_given
 00c16130	??1CAInputProcess_00c16130@@QAE@XZ	RELOCATION_MATCH	??1CAInputProcess_00c16130@
 00c161a0	?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z	RELOCATION_MATCH	Mesh_LoadVolumeData
 00c162a0	?_Cons_val_fwd@AllocOuter@@QAEXPAUPair@@0@Z	RELOCATION_MATCH	CEntry>_const&>
-00c16310	?LoadScript@CScriptLoader_00c16310@@QAEJPAXPBUSParams_00c16310@@PBUSRecord_00c16310@@@Z	RELOCATION_MATCH	Script_LoadOakValeRevisited
-00c164b0	?HandleDeath@CTCMapwhoHost_00c164b0@@QAEJPAUCDeathEvent_00c164b0@@@Z	RELOCATION_MATCH	Character_HandleDeathEvent
-00c16580	?ClearAllChildPrimitives@CEnginePrimitiveRenderer@@QAEXXZ	MATCH	ClearAllChildPrimitives
-00c165a0	??0CVtable012b2ab0@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable012b2ab0
+00c16310	?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z	RELOCATION_MATCH	?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z
+00c164b0	?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z	RELOCATION_MATCH	?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z
+00c16580	??1PKCCustomDrivers@@QAE@XZ	RELOCATION_MATCH	??1PKCCustomDrivers@@QAE@XZ
+00c165a0	??0PKCCustomDrivers@@QAE@PAX@Z	RELOCATION_MATCH	??0PKCCustomDrivers@@QAE@PAX@Z
 00c16670	?Dtor@@YIXPAUT@@@Z	RELOCATION_MATCH	??1CTimer@
 00c16680	?Dtor@@YIXPAUT@@@Z	RELOCATION_MATCH	??1CTimer@
 00c166f0	??0CDefaultAllocator_00c166f0@@QAE@XZ	RELOCATION_MATCH	??0CDefaultAllocator_00c166f0@
@@ -26411,9 +26411,9 @@ address	symbol	status	leaf_given
 01211c8f	??1CAInputProcess_00c16130@@QAE@XZ	RELOCATION_MATCH	Unwind@01211c8f
 01211ca1	?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z	RELOCATION_MATCH	Unwind@01211ca1
 01211ca9	?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z	RELOCATION_MATCH	Unwind@01211ca9
-01211cc0	?LoadScript@CScriptLoader_00c16310@@QAEJPAXPBUSParams_00c16310@@PBUSRecord_00c16310@@@Z	RELOCATION_MATCH	Unwind@01211cc0
-01211cd2	?HandleDeath@CTCMapwhoHost_00c164b0@@QAEJPAUCDeathEvent_00c164b0@@@Z	RELOCATION_MATCH	Unwind@01211cd2
-01211ce4	??0CVtable012b2ab0@@QAE@PAX@Z	RELOCATION_MATCH	Unwind@01211ce4
+01211cc0	?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z	RELOCATION_MATCH	?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z
+01211cd2	?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z	RELOCATION_MATCH	?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z
+01211ce4	??0PKCCustomDrivers@@QAE@PAX@Z	RELOCATION_MATCH	??0PKCCustomDrivers@@QAE@PAX@Z
 01211d00	?Resize@CAutoDeleteArray_00c169d0@@QAEXK@Z	RELOCATION_MATCH	Unwind@01211d00
 01211d20	?At@CAutoDeleteArray_00c16b10@@QAEPAGK@Z	RELOCATION_MATCH	Unwind@01211d20
 01211d40	??0CIntelligentPointer_00c168b0@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	Unwind@01211d40
@@ -31100,3 +31100,4 @@ address	symbol	status	leaf_given
 00a10310	?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z	MATCH	?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z
 00a86b10	??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z	RELOCATION_MATCH	??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z
 00a870f0	??0?$CArray@G@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CArray@G@@QAE@ABV0@@Z
+00c097f0	??_GPKCCustomDrivers@@QAEPAXI@Z	RELOCATION_MATCH	??_GPKCCustomDrivers@@QAEPAXI@Z

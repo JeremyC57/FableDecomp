@@ -1,0 +1,65 @@
+addr       parity           behav  name
+00c16310   WARN RELOC_NAME: ?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z -> 00c0e770 labelled '_global::Alloc'
+00c16310   WARN RELOC_NAME: ?SetMinDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bb80 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c16310   WARN RELOC_NAME: ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bba0 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c16310   RELOCATION_MATCH PASS   Add16BitDriver
+00c164b0   RELOCATION_MATCH PASS   RemoveDriver
+00c16580   RELOCATION_MATCH PASS   ~PKCCustomDrivers
+00c165a0   WARN RELOC_NAME: ??0CScriptHost@@QAE@PAX@Z -> 00c0edf0 labelled '_global::CCombatAbilityStrafeDef_Clone'
+00c165a0   RELOCATION_MATCH PASS   PKCCustomDrivers
+00c097f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01211cc0   RELOCATION_MATCH PASS   Unwind@01211cc0
+01211cd2   RELOCATION_MATCH PASS   Unwind@01211cd2
+01211ce4   RELOCATION_MATCH PASS   Unwind@01211ce4
+01210bae   RELOCATION_MATCH PASS   Unwind@01210bae
+01210bb6   RELOCATION_MATCH PASS   Unwind@01210bb6
+01210bbe   RELOCATION_MATCH PASS   Unwind@01210bbe
+01210bc9   RELOCATION_MATCH PASS   Unwind@01210bc9
+01210bd4   RELOCATION_MATCH PASS   Unwind@01210bd4
+01210bdc   RELOCATION_MATCH PASS   Unwind@01210bdc
+01210be7   RELOCATION_MATCH PASS   Unwind@01210be7
+01210bf2   RELOCATION_MATCH PASS   Unwind@01210bf2
+01210bfd   RELOCATION_MATCH PASS   Unwind@01210bfd
+01210c08   RELOCATION_MATCH PASS   Unwind@01210c08
+01210c13   RELOCATION_MATCH PASS   Unwind@01210c13
+00c089f0   MATCH            PASS   SetBankParsingBufferSize
+00c08b70   MATCH            PASS   DeleteMe
+00c0a550   MATCH            PASS   GetEventTriggers
+00c0a560   MATCH            PASS   GetCustomDrivers
+00c0a570   MATCH            PASS   GetMusicSystem
+00c0a580   MATCH            PASS   GetAtmosSystem
+00c0a590   MATCH            PASS   GetEngine
+00c0a5a0   MATCH            PASS   GetDebugSystem
+00c0a5b0   MATCH            PASS   GetMixer
+00c34410   RELOCATION_MATCH PASS   GetPitch
+
+WINS: 29
+  00c16310 RELOCATION_MATCH PKCCustomDrivers::?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z
+  00c164b0 RELOCATION_MATCH PKCCustomDrivers::?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z
+  00c16580 RELOCATION_MATCH PKCCustomDrivers::??1PKCCustomDrivers@@QAE@XZ
+  00c165a0 RELOCATION_MATCH PKCCustomDrivers::??0PKCCustomDrivers@@QAE@PAX@Z
+  00c097f0 RELOCATION_MATCH PKCCustomDrivers::??_GPKCCustomDrivers@@QAEPAXI@Z
+  01211cc0 RELOCATION_MATCH _global::Unwind@01211cc0
+  01211cd2 RELOCATION_MATCH _global::Unwind@01211cd2
+  01211ce4 RELOCATION_MATCH _global::Unwind@01211ce4
+  01210bae RELOCATION_MATCH _global::Unwind@01210bae
+  01210bb6 RELOCATION_MATCH _global::Unwind@01210bb6
+  01210bbe RELOCATION_MATCH _global::Unwind@01210bbe
+  01210bc9 RELOCATION_MATCH _global::Unwind@01210bc9
+  01210bd4 RELOCATION_MATCH _global::Unwind@01210bd4
+  01210bdc RELOCATION_MATCH _global::Unwind@01210bdc
+  01210be7 RELOCATION_MATCH _global::Unwind@01210be7
+  01210bf2 RELOCATION_MATCH _global::Unwind@01210bf2
+  01210bfd RELOCATION_MATCH _global::Unwind@01210bfd
+  01210c08 RELOCATION_MATCH _global::Unwind@01210c08
+  01210c13 RELOCATION_MATCH _global::Unwind@01210c13
+  00c089f0 MATCH CSoundSystem::?SetBankParsingBufferSize@CSoundSystem@@UAEXI@Z
+  00c08b70 MATCH CSoundSystem::?DeleteMe@CSoundSystem@@UAEXXZ
+  00c0a550 MATCH CSoundSystem::?GetEventTriggers@CSoundSystem@@UAEPAVCEventTriggers@LHA@@XZ
+  00c0a560 MATCH CSoundSystem::?GetCustomDrivers@CSoundSystem@@UAEPAVCCustomDrivers@LHA@@XZ
+  00c0a570 MATCH CSoundSystem::?GetMusicSystem@CSoundSystem@@UAEPAVCMusicSystem@LHA@@XZ
+  00c0a580 MATCH CSoundSystem::?GetAtmosSystem@CSoundSystem@@UAEPAVCAtmosSystem@LHA@@XZ
+  00c0a590 MATCH CSoundSystem::?GetEngine@CSoundSystem@@UAEPAVCEngine@LHA@@XZ
+  00c0a5a0 MATCH CSoundSystem::?GetDebugSystem@CSoundSystem@@UAEPAVCDebugSystem@LHA@@XZ
+  00c0a5b0 MATCH CSoundSystem::?GetMixer@CSoundSystem@@UAEPAVCMixer@LHA@@XZ
+  00c34410 RELOCATION_MATCH CQuadHolder::?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
