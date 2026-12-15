@@ -23040,7 +23040,7 @@ address	symbol	status	leaf_given
 00c22240	??0CVtable_012b3858@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b3858@
 00c222b0	?AddLearnedExpression@CTCInventoryAbilities@@QAEXJ@Z	RELOCATION_MATCH	AddLearnedExpression
 00c22820	?GetNoLevels@@YIJPAVCTexture@@HPAX@Z	MATCH	GetNoLevels
-00c22a00	?ChangeScene@@YIXPAVCGraphicDataBank@@@Z	RELOCATION_MATCH	ChangeScene
+00c22a00	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	RELOCATION_MATCH	??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ
 00c22a20	?GetNoLevels@@YIJPAVCTexture@@HPAX@Z	MATCH	GetNoLevels
 00c22b20	?GetNoLevels@@YIJPAVCTexture@@HPAX@Z	MATCH	GetNoLevels
 00c22b40	?Push@PKCFrallocStatic@@UAEXPAX@Z	RELOCATION_MATCH	Push
@@ -23088,7 +23088,7 @@ address	symbol	status	leaf_given
 00c23ba0	??1CVtable_012b3a94@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3a94
 00c23be0	?GetNextRegionOnRouteTo@@YIJPAVCWorldMap@@@Z	RELOCATION_MATCH	GetNextRegionOnRouteTo
 00c23c00	?GetNextCirclePoint_b@CAIStateGroup_HoverHornetQueen@@QAEJXZ	MATCH	GetNextCirclePoint
-00c23c10	??0CEventSubscription_00c23c10@@QAE@K@Z	RELOCATION_MATCH	NScript_InitializeEventSubscription
+00c23c10	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	RELOCATION_MATCH	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z
 00c23dd0	?GetNextRegionOnRouteTo@@YIJPAVCWorldMap@@@Z	RELOCATION_MATCH	GetNextRegionOnRouteTo
 00c23df0	?GetNextCirclePoint@CAIStateGroup_HoverHornetQueen@@QAEJXZ	MATCH	GetNextCirclePoint
 00c23e00	??0CEventSubscription_00c23e00@@QAE@K@Z	RELOCATION_MATCH	NScript_CEvent_InitializeActionParameters
@@ -26591,7 +26591,7 @@ address	symbol	status	leaf_given
 01212a43	?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	Unwind@01212a43
 01212a58	??0CScriptModuleBase@@QAE@XZ	RELOCATION_MATCH	Unwind@01212a58
 01212a70	?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z	RELOCATION_MATCH	Unwind@01212a70
-01212a90	?Return@?$PKCFrallocStatic@VCUnprovenFrallocElement_00C22920@@@@UAEXPAVCUnprovenFrallocElement_00C22920@@@Z	RELOCATION_MATCH	Unwind@01212a90
+01212a90	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z	RELOCATION_MATCH	Unwind@01212a90
 01212ab0	?Return@?$PKCFrallocStatic@VCUnprovenFrallocElement_00C22A40@@@@UAEXPAVCUnprovenFrallocElement_00C22A40@@@Z	RELOCATION_MATCH	Unwind@01212ab0
 01212ad0	?Push@PKCFrallocStatic@@UAEXPAX@Z	RELOCATION_MATCH	Unwind@01212ad0
 01212af0	?WriteToFile_00c21f50@CChunkedFileRawDataChunk_00c21f50@@QAEJPAX@Z	RELOCATION_MATCH	Unwind@01212af0
@@ -26669,8 +26669,8 @@ address	symbol	status	leaf_given
 01212ee0	??0CEventSubscription_00c239b0@@QAE@K@Z	RELOCATION_MATCH	Unwind@01212ee0
 01212eeb	??0CEventSubscription_00c239b0@@QAE@K@Z	RELOCATION_MATCH	Unwind@01212eeb
 01212ef3	??0CEventSubscription_00c239b0@@QAE@K@Z	RELOCATION_MATCH	Unwind@01212ef3
-01212f10	??0CEventSubscription_00c23c10@@QAE@K@Z	RELOCATION_MATCH	Unwind@01212f10
-01212f18	??0CEventSubscription_00c23c10@@QAE@K@Z	RELOCATION_MATCH	Unwind@01212f18
+01212f10	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	RELOCATION_MATCH	Unwind@01212f10
+01212f18	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	RELOCATION_MATCH	Unwind@01212f18
 01212f30	??0CEventSubscription_00c23e00@@QAE@K@Z	RELOCATION_MATCH	Unwind@01212f30
 01212f3b	??0CEventSubscription_00c23e00@@QAE@K@Z	RELOCATION_MATCH	Unwind@01212f3b
 01212f43	??0CEventSubscription_00c23e00@@QAE@K@Z	RELOCATION_MATCH	Unwind@01212f43
@@ -31112,3 +31112,4 @@ address	symbol	status	leaf_given
 00a7f880	??$find@J@?$_Rb_tree@JU?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Const_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@1@ABJ@Z	RELOCATION_MATCH	??$find@J@?$_Rb_tree@JU?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Const_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@1@ABJ@Z
 00a80500	?find@?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Const_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@2@ABJ@Z	RELOCATION_MATCH	?find@?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Const_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@2@ABJ@Z
 00a7a8d0	?Initialise@CNavQuadTree@@QAEXABVCNavigationAreaInit@@@Z	RELOCATION_MATCH	?Initialise@CNavQuadTree@@QAEXABVCNavigationAreaInit@@@Z
+00c22920	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z	RELOCATION_MATCH	?Return@?$PKCFrallocStatic@UPKCTRRedblackNode@@@@UAEXPAUPKCTRRedblackNode@@@Z

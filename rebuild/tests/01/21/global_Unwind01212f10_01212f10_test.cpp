@@ -1,24 +1,54 @@
-#include <cstdio>
+// Test for the unwind funclet 0x01212F10 (its parent 0x00C23C10 PKCFrallocStatic<PKCTRRedblackNode>::PKCFrallocStatic(count)): includes the row's unit and 0x00C22920's (Return), so
+// it exercises the landed text of both.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include <new>
-#include <cstring>
-static char g_nil[1] = { 0 }; static char* g_pchNil = g_nil; static char g_buf[256]; static int g_lines = 0, g_trace = 0; static const char* g_sunk = 0;
-struct Ln { char* p; Ln() : p(g_pchNil) { g_buf[0] = 0; ++g_lines; } ~Ln() {} Ln* Append(const char* t) { std::strcat(g_buf, t); p = g_buf; return this; } Ln* AppendNumber(long v) { char n[16]; std::sprintf(n, "%ld", v); std::strcat(g_buf, n); p = g_buf; return this; } }; typedef void (*Sink)(const char*); static void Sk(const char* t) { g_sunk = t; } static Sink g_sink = Sk; struct Tr { Tr() { ++g_trace; } };
-#define WARN(FILE, LINE, TEXT) { { Ln line; line.Append(FILE)->Append("(")->AppendNumber((long)(LINE))->Append(") : ")->Append(TEXT)->Append("\n"); if (g_sink) g_sink(line.p); } Tr(); }
-#include <cstdlib>
-static int g_mc = 0, g_failat = 0, g_init = 0; static void* g_last = 0;
-static void* Ml(size_t n) { ++g_mc; if (g_mc == g_failat) return 0; return std::malloc(n); }
-struct Se { unsigned char b[0x14]; };
-struct Es { virtual void v0() {} unsigned long n; long m8, mc; Se* ent; long* slots; void InitEntry(Se* e) { ++g_init; g_last = e; }
-    Es(unsigned long count) : n(count), m8(0), mc(0) { if (count == 0) { ent = 0; slots = 0; return; } ent = (Se*)Ml(count * sizeof(Se)); if (!ent) WARN("d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h", 63, "Memory allocation failure"); slots = (long*)Ml(n * sizeof(long)); if (!slots) WARN("d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h", 65, "Memory allocation failure"); for (unsigned long i = 0; i < n; ++i) InitEntry(&ent[i]); }
-    ~Es() { std::free(ent); std::free(slots); } };
-static bool Check() { Es* z = new Es(0); if (z->n != 0 || z->m8 || z->mc || z->ent || z->slots || g_mc || g_init || g_lines) return false; delete z;
-    Es* a = new Es(3); if (a->n != 3 || a->m8 || a->mc || !a->ent || !a->slots || g_mc != 2 || g_init != 3 || g_last != &a->ent[2] || (char*)g_last - (char*)a->ent != 0x28 || g_lines) return false; delete a;
-    g_failat = 3; Es* b = new Es(2); if (b->ent != 0 || !b->slots || g_lines != 1 || g_trace != 1 || !std::strstr(g_buf, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h(63) : Memory allocation failure\n") || g_sunk != g_buf || g_init != 5) return false; delete b;
-    g_failat = 6; Es* c = new Es(2); bool ok = c->ent != 0 && c->slots == 0 && g_lines == 2 && g_trace == 2 && std::strstr(g_buf, "PKCFrallocStatic.h(65) : Memory allocation failure\n") != 0 && g_init == 7 && g_mc == 6; delete c; return ok; }
-
+#include "../src/compiled/00/c2/PKCFrallocStaticPKCTRRedblackNode_PKCFrallocStatic_00c23c10.cpp"
+#include "../src/compiled/00/c2/PKCFrallocStaticPKCTRRedblackNode_Return_00c22920.cpp"
+// Fixtures for the libpk warning family the unit calls: the MFC-style CString builders (0x00C0DEC0 / 0x00C0DF00 / ~CString 0x00C0BA40),
+// the shared empty string 0x0139C900, the log sink 0x0143BB2C and CDebugBreak 0x00C16750.
+char* _afxPchNil = (char*)"";
+PFNASSERTHOOK g_pfnAssertHook;
+static int bad, logged, destroyed, broken;
+static char text[512], lastLog[512];
+CString& CString::operator<<(const char* p) { if (m_pchData == _afxPchNil) text[0] = 0; strcat(text, p); m_pchData = text; return *this; }
+CString& CString::operator<<(long value) { char b[32]; sprintf(b, "%ld", value); return (*this) << b; }
+CString::~CString() { ++destroyed; }
+CDebugBreak::CDebugBreak() { if (destroyed != broken + 1) bad = 1; ++broken; }
+static void __fastcall Log(const char* p) { ++logged; strcpy(lastLog, p); }
+template<class T> T* PKCFrallocStatic<T>::Take() { return 0; }
+template<class T> PKCFrallocStatic<T>::~PKCFrallocStatic() throw() { }
+// operator new[] fixture: the n-th allocation can be made to fail (retail's allocator returns null; the constructor warns and goes on).
+static int allocs, failAt;
+void* operator new[](size_t n) { ++allocs; return allocs == failAt ? 0 : malloc(n); }
+void __cdecl operator delete[](void* p) { free(p); }
+static const char* const kLine63 = "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h(63) : Memory allocation failure\n";
+typedef PKCFrallocStatic<PKCTRRedblackNode> Pool;
 int main()
 {
-    if (!Check()) { std::printf("00c23c10_TEST FAIL\n"); return 1; }
-    std::printf("01212f10_TEST PASS\n");
+    g_pfnAssertHook = Log;
+    Pool* z = new (malloc(sizeof(Pool))) Pool(0);
+    if (z->m_count != 0 || z->AvailableCount || z->WriteIndex || z->m_pData || z->FreeList || allocs || logged) goto fail;
+    {
+        Pool* a = new (malloc(sizeof(Pool))) Pool(3);
+        // every node handed to Return: the ring holds nodes 0..2 in order, all three available, the write index wrapped to 0
+        if (a->m_count != 3 || a->AvailableCount != 3 || a->WriteIndex != 0 || allocs != 2 || logged) goto fail;
+        if (a->FreeList[0] != &a->m_pData[0] || a->FreeList[1] != &a->m_pData[1] || a->FreeList[2] != &a->m_pData[2]) goto fail;
+        if ((char*)&a->m_pData[2] - (char*)a->m_pData != 0x28) goto fail;   // 20-byte nodes
+        if (a->PKCFrallocStatic<PKCTRRedblackNode>::Take() != 0) goto fail;
+    }
+    {
+        // the node allocation fails: line 63 warns, the ring is still allocated and the (null-based) node addresses are still handed to
+        // Return. A failed ring allocation (line 65) is not exercised: retail then stores through the null ring and faults, as this would.
+        failAt = allocs + 1;
+        Pool* c = new (malloc(sizeof(Pool))) Pool(2);
+        if (c->m_pData != 0 || !c->FreeList || logged != 1 || broken != 1 || destroyed != 1 || bad || strcmp(lastLog, kLine63)) goto fail;
+        if (c->AvailableCount != 2 || c->FreeList[0] != (PKCTRRedblackNode*)0 || (char*)c->FreeList[1] != (char*)0 + 20) goto fail;
+    }
+    puts("01212f10_TEST PASS");
     return 0;
+fail:
+    puts("01212f10_TEST FAIL");
+    return 1;
 }

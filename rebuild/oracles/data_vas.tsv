@@ -2935,7 +2935,7 @@ va	section	kind	evidence
 0x012B37FC	.rdata	bound	??_7CVtable_012b37fc@@6B@ (witness 00c21dc0)
 0x012B3804	.rdata	bound	??_7CVtable_012b3804@@6B@ (witness 00c22e00)
 0x012B380C	.rdata	bound	??_7CVtable_012b380c@@6B@ (witness 00c22e60)
-0x012B3820	.rdata	bound	??_7CEventSubscription_00c23c10@@6B@ (witness 00c23c10)
+0x012B3820	.rdata	bound	??_7?$PKCFrallocStatic@UPKCTRRedblackNode@@@@6B@ (witness 00c23c10)
 0x012B3840	.rdata	bound	??_7CFileVisitor@@6B@ (witness 00c21f50)
 0x012B3848	.rdata	bound	??_7CFileVisitor@@6B@ (witness 00c21fa0)
 0x012B3850	.rdata	bound	??_7CVtable_012b3850@@6B@ (witness 00c22060)

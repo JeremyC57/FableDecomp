@@ -11,9 +11,14 @@
 // Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
 //   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
 //   (was ??1PKCTRRedblackTree@@QAE@XZ).
+// Binder port (advisor kit r15, RULINGS 0x00C22A00 family kit): the seven 0x18-byte bank arrays are the shared libpk/PKCFrallocStatic.h
+//   node pools (was a local CBankArray model); their destructor 0x00C22A00 is ??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ (was
+//   ??1CBankArray@@QAE@XZ), the throw() specialisation the header declares under FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32.
 #define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+#define FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
 #include "libpk/PKCTRRedblackTree.h"
-struct CBankArray { unsigned char _b[0x18]; ~CBankArray() throw(); };     // 0x00C22A00
+#include "libpk/PKCFrallocStatic.h"   // the seven node pools: ~PKCFrallocStatic<PKCTRRedblackNode> 0x00C22A00, declared throw()
 struct CVtable_012b3a94 { unsigned char _b[0x18]; ~CVtable_012b3a94(); };     // 0x00C23BA0
 struct CVtable_012b3a9c { unsigned char _b[0x18]; ~CVtable_012b3a9c(); };     // 0x00C23FE0
 struct CVtable_012b3aa4 { unsigned char _b[0x1c]; ~CVtable_012b3aa4(); };     // 0x00C24240
@@ -35,12 +40,12 @@ struct CVSConstantSpecular : CVSConstantBase { virtual ~CVSConstantSpecular() { 
 struct CSoundEventSet {
     CVSConstantMain Main;
     CVtable_012b3a94 ResA;
-    CBankArray Bank0;
-    CBankArray Bank1;
-    CBankArray Bank2;
-    CBankArray Bank3;
-    CBankArray Bank4;
-    CBankArray Bank5;
+    PKCFrallocStatic<PKCTRRedblackNode> Bank0;
+    PKCFrallocStatic<PKCTRRedblackNode> Bank1;
+    PKCFrallocStatic<PKCTRRedblackNode> Bank2;
+    PKCFrallocStatic<PKCTRRedblackNode> Bank3;
+    PKCFrallocStatic<PKCTRRedblackNode> Bank4;
+    PKCFrallocStatic<PKCTRRedblackNode> Bank5;
     CVSConstantAmbient Ambient;
     CVSConstantDirectional Directional;
     CVSConstantPointA Point0;
@@ -48,7 +53,7 @@ struct CSoundEventSet {
     CVSConstantPointA Point2;
     CVSConstantPointB PointB;
     CVtable_012b3a9c ResC;
-    CBankArray Bank6;
+    PKCFrallocStatic<PKCTRRedblackNode> Bank6;
     CVSConstantSpot Spot;
     CVSConstantShadow Shadow;
     CVSConstantFog Fog;

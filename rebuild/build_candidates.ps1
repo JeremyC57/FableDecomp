@@ -64157,10 +64157,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22a00'
-        Module = 'CVtable_012b3820'
-        Source = '00/c2/CGraphicDataBank_ChangeScene_00c22a00.cpp'
-        TestSource = '00/c2/CGraphicDataBank_ChangeScene_00c22a00_test.cpp'
-        PassPattern = 'CHANGESCENE_OK'
+        Module = 'PKCFrallocStatic<struct_PKCTRRedblackNode>'
+        Source = '00/c2/PKCFrallocStaticPKCTRRedblackNode_PKCFrallocStatic_00c22a00.cpp'
+        TestSource = '00/c2/PKCFrallocStaticPKCTRRedblackNode_PKCFrallocStatic_00c22a00_test.cpp'
+        PassPattern = '00c22a00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23be0'
@@ -197674,9 +197674,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23c10'
-        Module = '_unattributed'
-        Source = '00/c2/unattributed_CEventSubscription00c23c10ctor_00c23c10.cpp'
-        TestSource = '00/c2/unattributed_CEventSubscription00c23c10ctor_00c23c10_test.cpp'
+        Module = 'PKCFrallocStatic<struct_PKCTRRedblackNode>'
+        Source = '00/c2/PKCFrallocStaticPKCTRRedblackNode_PKCFrallocStatic_00c23c10.cpp'
+        TestSource = '00/c2/PKCFrallocStaticPKCTRRedblackNode_PKCFrallocStatic_00c23c10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c23c10_TEST PASS'
     }
@@ -358228,9 +358228,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22920'
-        Module = 'PKCFrallocStatic<CUnprovenFrallocElement_00C22920>'
-        Source = '00/c2/PKCFrallocStaticCUnprovenFrallocElement00C22920_Return_00c22920.cpp'
-        TestSource = '00/c2/PKCFrallocStaticCUnprovenFrallocElement00C22920_Return_00c22920_test.cpp'
+        Module = 'PKCFrallocStatic<struct_PKCTRRedblackNode>'
+        Source = '00/c2/PKCFrallocStaticPKCTRRedblackNode_Return_00c22920.cpp'
+        TestSource = '00/c2/PKCFrallocStaticPKCTRRedblackNode_Return_00c22920_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c22920_TEST PASS'
     }

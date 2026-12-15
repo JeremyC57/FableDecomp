@@ -1,0 +1,12 @@
+??_7CVSConstantAmbient@@6B@ retail vftable not found
+??_7CVSConstantBase@@6B@ retail vftable not found
+??_7CVSConstantBump@@6B@ retail vftable not found
+??_7CVSConstantColour@@6B@ retail vftable not found
+??_7CVSConstantDirectional@@6B@ retail vftable not found
+??_7CVSConstantFog@@6B@ retail vftable not found
+??_7CVSConstantMain@@6B@ retail vftable not found
+??_7CVSConstantPointA@@6B@ retail vftable not found
+??_7CVSConstantPointB@@6B@ retail vftable not found
+??_7CVSConstantShadow@@6B@ retail vftable not found
+??_7CVSConstantSpot@@6B@ retail vftable not found
+GATE2 BAD

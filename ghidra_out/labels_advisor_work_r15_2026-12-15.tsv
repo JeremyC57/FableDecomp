@@ -1,0 +1,4 @@
+address	name	evidence
+00c22920	PKCFrallocStatic<PKCTRRedblackNode>::Return	advisor kit r15; string libpk\PKCFrallocStatic.h + style (element one source)
+00c22a00	PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic	advisor kit r15; string libpk\PKCFrallocStatic.h + vftable 0x012B3820 store
+00c23c10	PKCFrallocStatic<PKCTRRedblackNode>::PKCFrallocStatic	advisor kit r15; string libpk\PKCFrallocStatic.h loaded at 0x00C23C83

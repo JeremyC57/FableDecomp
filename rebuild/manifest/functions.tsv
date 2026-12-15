@@ -44821,8 +44821,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c227f0	SetMemberConst_00c227f0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c227f0.cpp
 00c22820	GetNoLevels	CTexture	__thiscall	long	1	CTexture *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTexture_GetNoLevels_00c22820.cpp
 00c22840	Return	PKCFrallocStatic<CSoundEvent>	unknown	undefined	0		0	yes	accepted									
-00c22920	Return	PKCFrallocStatic<CUnprovenFrallocElement_00C22920>	unknown	undefined	0		0	yes	accepted									
-00c22a00	~CBankArray	CBankArray	__thiscall	void	1	CGraphicDataBank *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CGraphicDataBank_ChangeScene_00c22a00.cpp
+00c22920	Return	PKCFrallocStatic<struct_PKCTRRedblackNode>	unknown	undefined	0		0	yes	accepted									
+00c22a00	~PKCFrallocStatic	PKCFrallocStatic<struct_PKCTRRedblackNode>	__thiscall	void	1	CGraphicDataBank *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CGraphicDataBank_ChangeScene_00c22a00.cpp
 00c22a20	GetNoLevels	CTexture	__thiscall	long	1	CTexture *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTexture_GetNoLevels_00c22a20.cpp
 00c22a40	Return	PKCFrallocStatic<CUnprovenFrallocElement_00C22A40>	unknown	undefined	0		0	yes	accepted									
 00c22b20	GetNoLevels	CTexture	__thiscall	long	1	CTexture *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTexture_GetNoLevels_00c22b20.cpp
@@ -44924,7 +44924,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c23ba0	~CVtable_012b3a94	CVtable_012b3a94	__thiscall	void	1	CResource *	1	yes	accepted									
 00c23be0	Take	PKCFrallocStatic<class_CSoundEvent>	__thiscall	long	3	CWorldMap *,long,long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CWorldMap_GetNextRegionOnRouteTo_00c23be0.cpp
 00c23c00	GetReadIndex	PKCFrallocStatic<class_CSoundEvent>	__thiscall	long	1	CAIStateGroup_HoverHornetQueen *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointb_00c23c00.cpp
-00c23c10	NScript_InitializeEventSubscription	_global	unknown	undefined	0		0	yes	accepted									
+00c23c10	PKCFrallocStatic	PKCFrallocStatic<struct_PKCTRRedblackNode>	unknown	undefined	0		0	yes	accepted									
 00c23dd0	Take	PKCFrallocStatic<struct_PKCTRRedblackNode>	__thiscall	long	3	CWorldMap *,long,long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CWorldMap_GetNextRegionOnRouteTo_00c23dd0.cpp
 00c23df0	GetReadIndex	PKCFrallocStatic<struct_PKCTRRedblackNode>	__thiscall	long	1	CAIStateGroup_HoverHornetQueen *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointc_00c23df0.cpp
 00c23e00	NScript_CEvent_InitializeActionParameters	_global	unknown	undefined	0		0	yes	accepted									

@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+01212f10.obj : error LNK2005: "public: __thiscall CEventSubscription_00c23c10::CEventSubscription_00c23c10(unsigned long)" (??0CEventSubscription_00c23c10@@QAE@K@Z) already defined in 00c23c10.obj
+01212f18.obj : error LNK2005: "public: __thiscall CEventSubscription_00c23c10::CEventSubscription_00c23c10(unsigned long)" (??0CEventSubscription_00c23c10@@QAE@K@Z) already defined in 00c23c10.obj
+00c1a870.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a370.obj
+01212ad0.obj : error LNK2005: "public: virtual void __thiscall PKCFrallocStatic::Push(void *)" (?Push@PKCFrallocStatic@@UAEXPAX@Z) already defined in 00c22b40.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_adv_r15\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

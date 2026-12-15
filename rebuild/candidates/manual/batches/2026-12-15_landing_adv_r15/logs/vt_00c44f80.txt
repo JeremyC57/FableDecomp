@@ -1,0 +1,4 @@
+??_7CContainerA_00c44f80@@6B@ retail vftable not found
+??_7CContainerB_00c44f80@@6B@ retail vftable not found
+??_7CRoot_00c44f80@@6B@ retail vftable not found
+GATE2 BAD

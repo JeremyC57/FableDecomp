@@ -6963,7 +6963,7 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?IsFileCopyNecessary@CFileInstaller@@QAE_NABUCFileInfoPointer@@@Z	009c4440	009c53a0
 ?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z	009c3ae0	009c53a0
 ?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z	009c3590	009c53a0
-??1CBankArray@@QAE@XZ	00c22a00	00c22520
+??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ	00c22a00	00c22520
 ??_7CVSConstantAmbient@@6B@	012b3f10	00c22520
 ??_7CVSConstantBase@@6B@	012b1ab0	00c22520
 ??_7CVSConstantBump@@6B@	012b38f0	00c22520
@@ -28985,8 +28985,7 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?Post@CMailboxQueue_00c1db60@@QAEJPAUSReply_00c1db60@@@Z	00c1dc40	00c1db60
 ?g_pfnLogSink@@3P6IXPBD@ZA	0143bb2c	00c22b40
 ??_7CEventSubscription_00c239b0@@6B@	012b3a94	00c239b0
-??_7CEventSubscription_00c23c10@@6B@	012b3820	00c23c10
-?InitEntry@CEventSubscription_00c23c10@@QAEXPAUSEntry_00c23c10@@@Z	00c22920	00c23c10
+??_7?$PKCFrallocStatic@UPKCTRRedblackNode@@@@6B@	012b3820	00c23c10
 ??0SEntry_00c23e00@@QAE@XZ	00c27af0	00c23e00
 ??1SEntry_00c23e00@@QAE@XZ	00c271d0	00c23e00
 ??_7CEventSubscription_00c23e00@@6B@	012b3a9c	00c23e00
