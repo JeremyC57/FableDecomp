@@ -1,0 +1,5 @@
+00a76c70.obj : error LNK2005: "public: virtual bool __thiscall CNavNavigableLeafNode::IsNeighbourOf(class CANavQuadTreeNode const *)const " (?IsNeighbourOf@CNavNavigableLeafNode@@UBE_NPBVCANavQuadTreeNode@@@Z) already defined in 00a76c30.obj
+00a77420.obj : error LNK2005: "private: bool __thiscall CNavSwitchableLeafNode::IsEveryUniqueIDOpen(void)const " (?IsEveryUniqueIDOpen@CNavSwitchableLeafNode@@ABE_NXZ) already defined in 00a773e0.obj
+00a78800.obj : error LNK2005: "private: bool __thiscall CNavSwitchableLeafNode::IsEveryUniqueIDOpen(void)const " (?IsEveryUniqueIDOpen@CNavSwitchableLeafNode@@ABE_NXZ) already defined in 00a773e0.obj
+00a79930.obj : error LNK2005: "public: virtual __thiscall CNavNavigableLeafNode::~CNavNavigableLeafNode(void)" (??1CNavNavigableLeafNode@@UAE@XZ) already defined in 00a76a80.obj
+00a79a30.obj : error LNK2005: "public: virtual __thiscall CNavNavigableLeafNode::~CNavNavigableLeafNode(void)" (??1CNavNavigableLeafNode@@UAE@XZ) already defined in 00a76a80.obj
