@@ -1,0 +1,4 @@
+# leaf ??$for_each@PAPAVCANavQuadTreeNode@@VCDeleteNavNode@@@std@@YI?AVCDeleteNavNode@@PAPAVCANavQuadTreeNode@@0V1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetBlockedNode@CNavQuadTree@@SIPAVCNavBlockedQuadTreeNode@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0CDeleteNavNode@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??RCDeleteNavNode@@QBEXPAVCANavQuadTreeNode@@@Z

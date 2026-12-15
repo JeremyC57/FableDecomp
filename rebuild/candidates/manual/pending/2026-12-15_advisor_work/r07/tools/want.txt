@@ -1,0 +1,6 @@
+00c64420 ?SetEAX4ContextPrimaryFXSlotID@
+00c645d0 ?SetEAX4ContextDistanceFactor@
+00c64630 ?SetEAX4ContextAirAbsorptionHF@
+00c646e0 ?SetEAX4ContextHFReference@
+00c67ae0 ?SetEAX4ContextAll@
+00c67f60 ?CommitEAX3@CEAXListener

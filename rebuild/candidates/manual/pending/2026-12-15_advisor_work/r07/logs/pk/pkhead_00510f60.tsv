@@ -1,0 +1,5 @@
+# leaf ??$__uninitialized_copy@PAVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PAV1@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CNavigationTransitionPoint@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??$_Construct@VCNavigationTransitionPoint@@V1@@std@@YIXPAVCNavigationTransitionPoint@@ABV1@@Z

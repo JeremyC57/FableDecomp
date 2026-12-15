@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	012243d0	standin	->	agree_std	1	_$E1
+MOVE	013d2d2c	agree_unverified	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

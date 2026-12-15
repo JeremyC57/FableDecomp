@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A -> ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	013d2d2c	012243d0	pass 34 r07 (RULINGS Q5 BlockedNode): private static. Ego_r + FableWin LF_STMEMBER access private in CNavQuadTree (STMEMBER.txt), Ego_d PUB32 @0; nothing supports @2

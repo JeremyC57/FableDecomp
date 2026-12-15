@@ -1,0 +1,8 @@
+== Ego_r
+TPI version 20040203 types 0x1000 .. 0x6c33a
+offset 0xc36cdc: kind 0x150e (LF_STMEMBER) attr 0x0001 access private type 0x32b01
+  field list 0x32b20 owned by ['CNavQuadTree']; member type 0x32b01 = CNavBlockedQuadTreeNode
+== FableWin
+TPI version 20040203 types 0x1000 .. 0x7f2ff
+offset 0xcc49c8: kind 0x150e (LF_STMEMBER) attr 0x0001 access private type 0x35895
+  field list 0x358b4 owned by ['CNavQuadTree']; member type 0x35895 = CNavBlockedQuadTreeNode

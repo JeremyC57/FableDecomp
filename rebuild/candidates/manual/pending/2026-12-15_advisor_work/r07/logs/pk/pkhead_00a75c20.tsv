@@ -1,0 +1,5 @@
+# leaf ??1CNavQuadTreeNode@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CANavQuadTreeNode@@UAE@XZ
+EQ_AMBIG	EQ	00a19c00	c	pickany	36	36	n	n	??_GCANavQuadTreeNode@@UAEPAXI@Z
+EQ_AMBIG	EQ	00a7d990	c	pickany	36	36	n	n	??_GCANavQuadTreeNode@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCNavQuadTreeNode@@UAEPAXI@Z

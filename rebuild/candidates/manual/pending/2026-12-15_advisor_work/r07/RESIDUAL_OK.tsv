@@ -1,0 +1,2 @@
+symbol	reason
+?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A	the remaining hits name CNavQuadTree::BlockedNode in text only: the members GetNodeAt 0x00A770B0, SetBlockedNode 0x00A76340, SaveToFile 0x00A78B20 and LoadFromFile 0x00A7AF60 use the static directly as members, 0x00A79B30 goes through GetBlockedNode(), and 0x012243B0 mentions it in a comment; every one that compiles it includes engine/CNavQuadTree.h, whose private static now emits @0 (they are owners in this kit and regrade), so no object still emits @2

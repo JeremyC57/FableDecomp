@@ -1,0 +1,16 @@
+# leaf ?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?Initialise@C2DVector@@QAEXMM@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??HC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??GC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??DC2DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??YC2DVector@@QAEABV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetSquaredMagnitude@C2DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??XC2DVector@@QAEABV0@M@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?IsNonZero@C2DVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?GFGet2DDistanceSquared@@YIMABVC2DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsNavigable@CANavQuadTreeNode@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPosition@CANavQuadTreeNode@@QBEABVC2DVector@@XZ
