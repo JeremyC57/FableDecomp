@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00880e50	split_fixable	->	agree_pdb	1	?Process@CScreenEffectPriorityStack@NScreenEffect@@QAEXXZ
+MOVE	00884e90	split_fixable	->	agree_pdb	1	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurParams@1@_N@Z
+MOVE	00884f60	split_fixable	->	agree_pdb	1	?SetRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurPositionParams@1@_N@Z
+MOVE	00884f90	split_unknown	->	agree_pdb	1	?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABVCRGBFloatColour@@_N@Z
+MOVE	00884fe0	split_fixable	->	agree_pdb	1	?SetScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXABUCScreenFilterParams@1@_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

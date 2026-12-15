@@ -1,0 +1,1 @@
+00882c90.obj : error LNK2005: "public: __thiscall NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry::CRadialBlurEntry(struct NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry const &)" (??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z) already defined in 00881690.obj

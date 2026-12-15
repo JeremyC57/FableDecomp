@@ -1,0 +1,2 @@
+id	address	finding	evidence	next
+G07-1	00881690 00882c90	0x00881690 InsertRadialBlurEntry defines ??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z out of line (strong, under #pragma auto_inline(off)) and so does its home 0x00882C90: a live LNK2005 at HEAD	this kit's owner link, both sides (LINK_owners_*_lnk2005.log); Ego_r / FableWin put both in Screen_Effect_Priority_Stack.obj	the next kit (G08, the same FULL stack header): an Option S thin row or one definition

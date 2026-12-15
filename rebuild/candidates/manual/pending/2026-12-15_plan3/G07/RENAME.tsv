@@ -1,0 +1,12 @@
+old	new	address	note
+?FrameUpdate@CScreenEffectPriorityStack@@QAEXXZ	?Process@CScreenEffectPriorityStack@NScreenEffect@@QAEXXZ	006b8640	PDB spelling
+?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurParams@@_N@Z	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurParams@1@_N@Z	006b8640	PDB spelling
+?SetRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurPositionParams@@_N@Z	?SetRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurPositionParams@1@_N@Z	006b8640	PDB spelling
+?SetDisplacementParams@CEnvironmentSpellEffectInterface@@QAEXABUCDisplacementParams@@_N@Z	?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABVCRGBFloatColour@@_N@Z	006b8640	PDB spelling
+?SetScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXABUCScreenFilterParams@@_N@Z	?SetScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXABUCScreenFilterParams@1@_N@Z	006b8640	PDB spelling
+??0CRadialBlurPositionParams@@QAE@ABU0@@Z	??0CRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@QAE@ABU01@@Z	006b8640	PDB spelling
+?GetCurrentDisplacementParams@CScreenEffectPriorityStack@@QBE?AUCDisplacementParams@@XZ	?GetCurrentDisplacementParams@CScreenEffectPriorityStack@NScreenEffect@@QBE?AVCRGBFloatColour@@XZ	006b8640	PDB spelling
+?GetCurrentRadialBlurParams@CScreenEffectPriorityStack@@QBE?AUCRadialBlurParams@@XZ	?GetCurrentRadialBlurParams@CScreenEffectPriorityStack@NScreenEffect@@QBE?AUCRadialBlurParams@CEnvironmentSpellEffectInterface@@XZ	006b8640	PDB spelling
+?GetCurrentRadialBlurPositionParams@CScreenEffectPriorityStack@@QBE?AUCRadialBlurPositionParams@@XZ	?GetCurrentRadialBlurPosParams@CScreenEffectPriorityStack@NScreenEffect@@QBE?AUCRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@XZ	006b8640	PDB spelling
+?GetCurrentScreenFilterParams@CScreenEffectPriorityStack@@QBE?AUCScreenFilterParams@@XZ	?GetCurrentScreenFilterParam@CScreenEffectPriorityStack@NScreenEffect@@QBE?AUCScreenFilterParams@CEnvironmentSpellEffectInterface@@XZ	006b8640	PDB spelling
+?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABUSColourF_00884f90@@_N@Z	?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABVCRGBFloatColour@@_N@Z	00884f90	PDB spelling (self)

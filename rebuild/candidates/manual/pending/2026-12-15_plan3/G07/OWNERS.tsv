@@ -1,0 +1,6 @@
+address	leaf
+006b8640	?FrameUpdate@CEnvironmentSpellEffectInterpolator@@QAEXXZ
+00884e90	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurParams@1@_N@Z
+00884f60	?SetRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurPositionParams@1@_N@Z
+00884f90	?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABVCRGBFloatColour@@_N@Z
+00884fe0	?SetScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXABUCScreenFilterParams@1@_N@Z

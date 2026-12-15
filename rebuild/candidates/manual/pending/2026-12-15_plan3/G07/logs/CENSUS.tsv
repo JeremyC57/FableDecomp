@@ -1,0 +1,8 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?FrameUpdate@CScreenEffectPriorityStack@@QAEXXZ	00880e50	0	-	ok
+?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurParams@@_N@Z	00884e90	0	rebuild/src/compiled/00/a7/global_linearinsert_00a70ff0.cpp;rebuild/src/compiled/00/a7/STL_insertionsort_00a71810.cpp;rebuild/src/compiled/00/88/CEnvironmentSpellEffectInterface_SetRadialBlurParams_00885070.cpp;rebuild/src/compiled/00/88/CEnvironmentSpellEffectInterface_SetRadialBlurParams_008853a0.cpp;rebuild/tests/00/88/CEnvironmentSpellEffectInterface_SetRadialBlurParams_00884e90_test.cpp;rebuild/tests/00/88/CEnvironmentSpellEffectInterface_SetRadialBlurParams_00885070_test.cpp	ok
+?SetRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@QAEXABUCRadialBlurPositionParams@@_N@Z	00884f60	0	rebuild/src/compiled/00/75/CMatrix3x4_operatorfloat_0075b6c0.cpp;rebuild/tests/00/88/CEnvironmentSpellEffectInterface_SetRadialBlurPositionParams_00884f60_test.cpp	ok
+?SetDisplacementParams@CEnvironmentSpellEffectInterface@@QAEXABUCDisplacementParams@@_N@Z	00884f90	0	-	ok
+?SetScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXABUCScreenFilterParams@@_N@Z	00884fe0	0	rebuild/src/compiled/00/88/CEnvironmentSpellEffectInterface_SetScreenFilterParams_00885420.cpp;rebuild/tests/00/88/CEnvironmentSpellEffectInterface_SetScreenFilterParams_00885420_test.cpp;rebuild/tests/00/88/CEnvironmentSpellEffectInterface_SetScreenFilterParams_00884fe0_test.cpp	ok
+?SetDisplacementMonochromeEffectColour@CEnvironmentSpellEffectInterface@@QAEXABUSColourF_00884f90@@_N@Z	00884f90	0	-	ok
+# residual binders: 0
