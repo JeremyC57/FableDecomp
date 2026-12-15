@@ -1,0 +1,9 @@
+address	leaf
+008c7400	??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0@Z
+009387c0	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
+0094b740	?Update@CAIStateGroup_SitInPub@@UAEXXZ
+0094dc40	?ThrowRocks@CAIStateGroup_TrollBase@@IAE?AW4EAIActionReturn@@XZ
+00989b50	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z
+00b1afc0	?DatabaseCopy@CPSCSpline@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+00b22530	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+00b63010	?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ

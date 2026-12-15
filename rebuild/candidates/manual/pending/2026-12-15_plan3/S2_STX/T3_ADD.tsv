@@ -1,0 +1,2 @@
+source	address	unit	reason
+plan3_S2_STX	0x00AF08D0 0x00AEE240	selection fix with the respell	the self respell to Ego_r / FableWin ??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z (proven OBJEQ_RENAME with its binder 0x00AEE240 in a scratch build) clashes with 0x00AEE560, which emits a pick-any inline copy under that name while the home is strong (shared gate 6b CLASH). Needs the S2_SUBDEF-4 route: comdat_cmp the copy against the home, then the home in pick-any form in the same kit as the respell

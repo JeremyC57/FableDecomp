@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	008c7400	split_fixable	->	agree_pdb	1	??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	009387c0	split_fixable	->	agree_pdb	1	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
+MOVE	00989b50	split_fixable	->	agree_pdb	1	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z
+MOVE	00b22530	split_fixable	->	agree_pdb	1	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

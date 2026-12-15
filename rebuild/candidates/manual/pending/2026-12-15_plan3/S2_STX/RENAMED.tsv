@@ -1,0 +1,5 @@
+old_symbol	target
+??0CCreatureAction_TrollThrowProjectile@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008c7400
+?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@QAE_NJ@Z	009387c0
+?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXJPBVC4DVector@@@Z	00989b50
+?DatabaseCopy@CPSCSplineBase@NParticleEngine@@QAEXPBVCPSCBase@2@@Z	00b22530
