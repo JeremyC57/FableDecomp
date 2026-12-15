@@ -13,6 +13,12 @@ owner	target	X	P	reason
 00d2c810	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	not edited
 00dd6440	007e7450	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	not edited
 00731bf0	00686db0	?GetPLocalSeed@CTCBase@@QAEPAKXZ	?GetPLocalSeed@CTCBase@@IBEPAKXZ	not edited
+0055fb80	0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	not edited
+00561450	0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	not edited
+005615c0	0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	not edited
+00561980	0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	not edited
+00561dc0	0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	not edited
+005621b0	0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	not edited
 00581cfd	00581cfd	?GetContextSensitiveItemGraphicIndex@CTCInventory@@QAEJJ@Z	?GetContextSensitiveItemGraphicIndex@CTCInventory@@QBEJJ@Z	not edited
 00581d4e	00581d4e	?GetContextSensitiveItemButtonIndex@CTCInventory@@QAEJJ@Z	?GetContextSensitiveItemButtonIndex@CTCInventory@@QBEJJ@Z	not edited
 0058509f	00582027	?GetQuickAccessNextFreeSlot@CTCInventory@@QAEJJ@Z	?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z	not edited

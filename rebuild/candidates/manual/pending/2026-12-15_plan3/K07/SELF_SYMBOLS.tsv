@@ -1,4 +1,3 @@
-0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	RELOCATION_MATCH	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
 00871d50	?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z	RELOCATION_MATCH	?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
 008c67a0	?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ
 009ae150	?CompileSubDefinition@CDefinitionManager@@IAEXVCCharString@@ABV2@J@Z	RELOCATION_MATCH	?CompileSubDefinition@CDefinitionManager@@IAEXVCCharString@@ABV2@J@Z

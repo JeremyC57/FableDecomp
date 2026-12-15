@@ -1,2 +1,0 @@
-00561980 GATE2 OK (owner: HEAD verdict unchanged)
-005621b0 GATE2 OK (owner: HEAD verdict unchanged)
