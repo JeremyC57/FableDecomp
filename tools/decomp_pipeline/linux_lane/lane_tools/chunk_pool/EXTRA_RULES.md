@@ -817,3 +817,13 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   census of every landed row of that unit with the body inlined, and with LEAFEQ on both rows, the strong binder still resolving, and 7b 0 gained.
   The ~1,060 unlisted aligned 5-byte jmp bodies (JMP_BODIES.tsv) are coverage, not PLAN3 naming: booked in ROADMAP, used meanwhile as evidence
   (a jmp between X's ctor and its `??_G` says `~X` is an inline forwarder); the 3 referenced ones are checked against their binders now.
+- **A retail-shaped homeless copy is booked, never placed by guess** (advisor ruling, N1 round 4, amending "Forwarder placement": its
+  "placement matters only if a row's object starts emitting an out-of-line `??1X` copy with no home"). Where both PDBs mark a destructor
+  compiler-generated and the shared header's out-of-line declaration makes binders bind `??1X` at the wrong address (the base's), the
+  binders are ported to the implicit destructor even though their objects then emit a homeless pick-any `??1X` copy, provided: a per-row
+  opt-in (only kit rows differ at 4b); every emitted copy is the retail 5-byte jmp, pick-any and IDENTICAL across emitters; no
+  self_symbols line, label or row for it; one no-home line per symbol (CENSUS_LINK NOHOME_NAMING_ITEMS style) naming the JMP_BODIES
+  candidate address as unproven. A placement still needs the three witnesses. A pilot of a run proved by a unit compile may use any landed
+  row whose object emits the run's copies in retail order; call it the witness when it need not be retail's emitter. Anchors are proved by
+  vftable reference (the ctor's vftable store; the `??_G` in its slot), not by body uniqueness. A compiler-generated ctor defined
+  user-written NODUPLICATES is a wrong-shape home and takes S2_SUBDEF-4's selection fix next to the pilot.
