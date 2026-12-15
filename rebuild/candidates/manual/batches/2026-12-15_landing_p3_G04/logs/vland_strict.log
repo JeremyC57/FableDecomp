@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008a7d60   RELOCATION_MATCH PASS   GetThingWithScriptName
+008a7e00   RELOCATION_MATCH PASS   GetRandomThingWithScriptName
+
+WINS: 2
+  008a7d60 RELOCATION_MATCH CGameScriptInterface::?GetThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@@Z
+  008a7e00 RELOCATION_MATCH CGameScriptInterface::?GetRandomThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@@Z

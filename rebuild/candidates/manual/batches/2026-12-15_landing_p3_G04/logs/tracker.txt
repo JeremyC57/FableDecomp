@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	005ed860	split_fixable	->	agree_pdb	1	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+MOVE	008a7e00	rtti_identified	->	agree_pdb	1	?GetRandomThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

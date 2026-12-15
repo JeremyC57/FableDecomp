@@ -13536,7 +13536,7 @@ address	symbol	status	leaf_given
 008a7520	?ResetAvoidRegionExits@CGameScriptInterface@@UAEXVCScriptThing@@@Z	RELOCATION_MATCH	ResetAvoidRegionExits
 008a7610	?SetTargetingDistanceOffset@CGameScriptInterface@@UAEXVCScriptThing@@M@Z	RELOCATION_MATCH	SetTargetingDistanceOffset
 008a7d60	?GetThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@@Z	RELOCATION_MATCH	GetThingWithScriptName
-008a7e00	?GetRandomThingWithScriptName@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@@Z	RELOCATION_MATCH	GetRandomThingWithScriptName
+008a7e00	?GetRandomThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetRandomThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@@Z
 008a7ec0	?EntitySetThingAsAllyOfThing@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z	RELOCATION_MATCH	EntitySetThingAsAllyOfThing
 008a7f60	?ForceShipsVisible@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?ForceShipsVisible@CGameScriptInterface@@UBEXXZ
 008a8440	?GetPerceivingHeroEntityList@CGameScriptInterface@@UBE_NAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	RELOCATION_MATCH	GetPerceivingHeroEntityList

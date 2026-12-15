@@ -1,0 +1,13 @@
+# leaf ?GetRandomThingWithScriptName@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CountedScriptImp@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CountedScriptImp@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0ScriptMethods@@QAE@XZ
+EQ	EQ	004aa840	b	pickany	66	66	n	n	??1ScriptMethods@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??_GScriptMethods@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0ThingVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1ThingVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CopyString@@QAE@XZ
+NEQ	NEQ	005ed860	a	strong	235	140	y	y	?GetAllWithScriptName@ThingSearchMethods@@QBEXABUHasScriptName@@AAUThingVector@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?RandomIndex@@YAKPAKK@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1HasScriptName@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0HasScriptName@@QAE@ABVCCharString@@@Z

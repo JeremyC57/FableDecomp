@@ -2800,8 +2800,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?g_pPlayerGui@@3PAUCPlayerGuiCalls_Retail@@A	013b8790	0089d600
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	008a12a0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008a1300
-??0CopyString@@QAE@ABVCCharString@@@Z	0099ec30	008a7e00
-?GetAllWithScriptName@ThingSearchMethods@@QBEXABUHasScriptName@@AAUThingVector@@@Z	005ed860	008a7e00
 ??0BaseIntelligentPointer@@QAE@XZ	00a01b10	008da690
 ??1BaseIntelligentPointer@@UAE@XZ	00a01c10	008da690
 ??_7IntelligentPointer@@6B@	01238c6c	008cffe0
@@ -13283,7 +13281,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FindAllMessages@CMessageEventManager@@QAEJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@PAU?$list@PAVCMessageEvent@@@@@Z	006178f0	0089ac80
 ?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCCharString@@1111KM_N2@Z	00493049	0089e540
 ?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCCharString@@111KM_N2@Z	00492fb4	0089e540
-?FindThingsWithScriptName@CThingScriptNameSearch_Retail@@QAEXABVCCharString@@AAU?$vector@PAUCThing_Retail@@@@@Z	005ed860	008a7d60
 ?__find@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z	008ab5d0	008a80f0
 ?push_back@CScriptThingVector@@QAEXABVCScriptThing@@@Z	008adf90	008a80f0
 ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	005ed860	008a8570
@@ -14110,7 +14107,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__uninitialized_copy@@YIPAUCBlurredAttitudesDef@@PAU1@00ABU__false_type@@@Z	0067c9f0	0067cc50
 ?__uninitialized_fill_n@@YIPAUCBlurredAttitudesDef@@PAU1@KABU1@ABU__false_type@@@Z	0067ca70	0067cc50
 ??1CCreatureAction_SheatheItemToInventory@@UAE@XZ	0048c950	007edcd0
-?GetScriptThing@CThing_Retail@@QAE?AVCScriptThing@@XZ	004c7e50	008a7d60
 ??0CCreatureAction_JackGetUp@@QAE@AAVCThingCreatureBase@@@Z	008c3810	008c2490
 ??1CAIStateGroupBase@@UAE@XZ	008fd288	009005ec
 ??0CCreatureAction_AlertToPlayer@N_00933cc0@@QAE@PAVCThingAICreature@@@Z	00933cc0	00933bb0
