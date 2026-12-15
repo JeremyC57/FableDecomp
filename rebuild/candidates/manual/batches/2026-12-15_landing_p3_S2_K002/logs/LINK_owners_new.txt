@@ -1,0 +1,13 @@
+rc=145 LNK2005/LNK1169 lines=12
+0042b248.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CAugmentationDef>(class CDefPointer<class CAugmentationDef const> *)const " (??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z) already defined in 005d9870.obj
+0059350c.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CStockItemDef>(class CDefPointer<class CStockItemDef const> *)const " (??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z) already defined in 005d98b0.obj
+005b1e5a.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CHeroTitleDef>(class CDefPointer<class CHeroTitleDef const> *)const " (??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z) already defined in 005d98f0.obj
+005d9830.obj : error LNK2005: "public: static bool __fastcall CTCInventoryItem::IsExpression(long)" (?IsExpression@CTCInventoryItem@@SI_NJ@Z) already defined in 005d9830.obj
+005d9870.obj : error LNK2005: "public: static bool __fastcall CTCInventoryItem::IsAugmentation(long)" (?IsAugmentation@CTCInventoryItem@@SI_NJ@Z) already defined in 005d9870.obj
+005d98b0.obj : error LNK2005: "public: static bool __fastcall CTCInventoryItem::IsStockItem(long)" (?IsStockItem@CTCInventoryItem@@SI_NJ@Z) already defined in 005d98b0.obj
+005d98f0.obj : error LNK2005: "public: static bool __fastcall CTCInventoryItem::IsHeroTitle(long)" (?IsHeroTitle@CTCInventoryItem@@SI_NJ@Z) already defined in 005d98f0.obj
+005d9930.obj : error LNK2005: "public: static bool __fastcall CTCInventoryItem::IsTrophy(long)" (?IsTrophy@CTCInventoryItem@@SI_NJ@Z) already defined in 005d9930.obj
+005d9970.obj : error LNK2005: "public: static bool __fastcall CTCInventoryItem::IsBook(long)" (?IsBook@CTCInventoryItem@@SI_NJ@Z) already defined in 005d9970.obj
+005da240.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CExpressionSubDef>(class CDefPointer<class CExpressionSubDef const> *)const " (??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z) already defined in 005d9830.obj
+005da3c0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCarriedReadableDef>(class CDefPointer<class CCarriedReadableDef const> *)const " (??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z) already defined in 005d9970.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_S2_K002\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

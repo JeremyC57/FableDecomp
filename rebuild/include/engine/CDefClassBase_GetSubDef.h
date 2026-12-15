@@ -256,4 +256,54 @@ bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* d
 #pragma optimize("", on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAUGMENTATIONDEF_SIZE_BODY
+// Opt-in (PLAN3 N2 S2_K002, 2026-12-15): the CAugmentationDef twin of the NF357 CWeaponDef block above, same device, same conditions and same
+// ordering rule; the same macro selects the engine/CDefinitionManager.h twin (S2_SIZE2) in a FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY TU. Fidelity: scaffolding, not retail. Owner row 0x0042B248 (162 B; rebuild/src/compiled/00/42/CDefClassBase_GetSubDefCAugmentationDef_0042b248.cpp:
+// optimize("y", off) / optimize("s", on); no CompilerFlags entry). The body is the template body above with T = CAugmentationDef, token for token.
+#include "engine/CAugmentationDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CAugmentationDef>(CDefPointer<const CAugmentationDef>* def)const {
+ const CSubDefInfo* psub_def_info=GetPSubDefInfo(CAugmentationDef::StatGetTypeName());
+ if(psub_def_info){
+  CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+  def->SetDynamicCast(pbase);
+  return true;
+ }
+ return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CHEROTITLEDEF_SIZE_BODY
+// Opt-in (PLAN3 N2 S2_K002, 2026-12-15): the CHeroTitleDef twin of the NF357 CWeaponDef block above, same device, same conditions and same
+// ordering rule; needs FABLE_RETAIL_CHEROTITLEDEF_TYPENAME (the inline StatGetTypeName). Fidelity: scaffolding, not retail. Owner row 0x005B1E5A (162 B; rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCHeroTitleDef_005b1e5a.cpp:
+// optimize("s", on) only; the "y" off pair here gives the same COMDAT, measured; no CompilerFlags entry). The body is the template body above with T = CHeroTitleDef, token for token.
+#include "engine/CHeroTitleDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>* def)const {
+ const CSubDefInfo* psub_def_info=GetPSubDefInfo(CHeroTitleDef::StatGetTypeName());
+ if(psub_def_info){
+  CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+  def->SetDynamicCast(pbase);
+  return true;
+ }
+ return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
 #endif

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+005d9830   RELOCATION_MATCH PASS   IsExpression
+005d9970   RELOCATION_MATCH PASS   IsBook
+005d98b0   RELOCATION_MATCH PASS   IsStockItem
+005d9870   RELOCATION_MATCH PASS   IsAugmentation
+005d98f0   RELOCATION_MATCH PASS   IsHeroTitle
+005d9930   RELOCATION_MATCH PASS   IsTrophy
+
+WINS: 6
+  005d9830 RELOCATION_MATCH CTCInventoryItem::?IsExpression@CTCInventoryItem@@SI_NJ@Z
+  005d9970 RELOCATION_MATCH CTCInventoryItem::?IsBook@CTCInventoryItem@@SI_NJ@Z
+  005d98b0 RELOCATION_MATCH CTCInventoryItem::?IsStockItem@CTCInventoryItem@@SI_NJ@Z
+  005d9870 RELOCATION_MATCH CTCInventoryItem::?IsAugmentation@CTCInventoryItem@@SI_NJ@Z
+  005d98f0 RELOCATION_MATCH CTCInventoryItem::?IsHeroTitle@CTCInventoryItem@@SI_NJ@Z
+  005d9930 RELOCATION_MATCH CTCInventoryItem::?IsTrophy@CTCInventoryItem@@SI_NJ@Z

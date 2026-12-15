@@ -1,0 +1,6 @@
+# leaf ?IsBook@CTCInventoryItem@@SI_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CThingDefPointer@$$CBVCThingDef@@@@QBEPBVCThingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCarriedReadableDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCCarriedReadableDef@@@@QAE@XZ
+NEQ	NEQ	005da3c0	a,b	pickany	27	182	y	y	??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z

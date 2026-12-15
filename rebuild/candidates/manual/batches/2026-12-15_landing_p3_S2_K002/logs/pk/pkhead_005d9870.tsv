@@ -1,0 +1,6 @@
+# leaf ?IsAugmentation@CTCInventoryItem@@SI_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CThingDefPointer@$$CBVCThingDef@@@@QBEPBVCThingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCAugmentationDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCAugmentationDef@@@@QAE@XZ
+NEQ	NEQ	0042b248	a,b	pickany	27	162	y	y	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z

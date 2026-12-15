@@ -36602,7 +36602,6 @@ _vorbis_ftoi@8	00c89be0	00c8bb20
 ??_7CReverbFilterTap@@6B@	012b958c	00c698d0
 ?Game_013b86a0@@3PAUGame@@A	013b86a0	00542140
 ?g_pGameUI@@3PAUCPlayerGui@@A	013b8790	0048f1f4
-?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	005d9830
 ?g_AutoTinyThunkObject_013bc870@@3UAutoTinyThunkTarget@@A	013bc870	0098f0e0
 ?PFrameMemoryPool_0143bac4@@3PAVCSimpleMemoryPool@@A	0143bac4	00b84470
 __imp__timeBeginPeriod@4	014404ac	00ca4d80

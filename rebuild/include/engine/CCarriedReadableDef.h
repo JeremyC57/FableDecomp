@@ -21,16 +21,22 @@ public:
     virtual void Transfer(CPersistContext&);                              // slot 18 0x007E1E30 ?Transfer@CCarriedReadableDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E157C ?Copy@CCarriedReadableDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D5EE4 ?GetSizeofClass@CCarriedReadableDef@@UAEKXZ
+#ifdef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPENAME
+    // Nested opt-in (PLAN3 N2 S2_K002): FableWin.pdb ?StatGetTypeName@CCarriedReadableDef@@SI?AVCCharString@@XZ, inline (its 47-byte body is
+    // emitted in the user object tc_inventory_item.obj; no Ego_r.pdb or Fable.exe copy); the home GetSubDef<CCarriedReadableDef> 0x005DA3C0
+    // builds the "CCarriedReadableDef" literal in place, as the landed home models it. Needs fable_string.h. No layout change.
+    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CCarriedReadableDef", -1); }
+#endif
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     long          TitleTextTag_TablePos;                     // +0x28 CDefString::TablePos
     long          BodyTextTag_TablePos;                      // +0x2c CDefString::TablePos
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCarriedReadableDef) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CCarriedReadableDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CCarriedReadableDef, TitleTextTag_TablePos) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CCarriedReadableDef, BodyTextTag_TablePos) == 0x2c);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCarriedReadableDef) == 0x30);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CCarriedReadableDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(32, offsetof(CCarriedReadableDef, TitleTextTag_TablePos) == 0x28);
+FABLE_STATIC_ASSERT_AT(33, offsetof(CCarriedReadableDef, BodyTextTag_TablePos) == 0x2c);
 #else
 #pragma pack(push, 1)
 class CCarriedReadableDef {
