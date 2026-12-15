@@ -1,0 +1,15 @@
+selection	2	2	same
+size	266	266	same
+value	0	0	same
+bytes	830bcf7c3d4044001ccb592954a15aed6e352fd8	830bcf7c3d4044001ccb592954a15aed6e352fd8	same
+relocs	9	9	same
+  reloc	+38	type 20	_malloc
+  reloc	+60	type 20	??$__uninitialized_copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@@std@@YAPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABU__false_type@0@@Z
+  reloc	+75	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+7f	type 6	??_7?$CIntelligentPointer@VCThing@@@@6B@
+  reloc	+84	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+8c	type 20	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+  reloc	+a2	type 20	??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThing@@@@IV1@@std@@YAPAV?$CIntelligentPointer@VCThing@@@@PAV1@IABV1@ABU__false_type@0@@Z
+  reloc	+bf	type 20	??$__uninitialized_copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@@std@@YAPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABU__false_type@0@@Z
+  reloc	+e8	type 20	_free
+IDENTICAL
