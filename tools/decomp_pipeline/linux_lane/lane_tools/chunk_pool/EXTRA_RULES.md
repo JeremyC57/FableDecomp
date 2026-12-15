@@ -717,3 +717,20 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   the bytes, follows proven sibling style, names the class before its members, is one name everywhere, has no placeholder shape, and
   carries a `rebuild/oracles/descriptive_names.tsv` line saying no PDB / RTTI name was found. Any later source replaces it. First use:
   `PKCCustomDrivers` for the class at vftable 0x012B2AB0.
+
+## 2026-12-15 PLAN3 owner decisions (owner, answered in session; plan: `rebuild/candidates/manual/naming/plan3/PLAN3.md` section 8)
+- **A `friend` with no PDB support is allowed with proof** (owner: "Allow, with proof"): only where the PDB proves the member's
+  access letter and the retail call from the non-member is shown, with a code comment saying so. PDBs carry no friend records, so
+  this is the only route for such calls (n08 F1: CGroundNavigatorExternalInterface -> CThing::PeekWorldMap; about 8 n06 leftovers).
+- **A respell that moves an existing LNK2005 is accepted when mapped** (owner: "Accept if mapped"): the link census compared under
+  the rename map has the same count and the right owner; the owner port that removes the clash is queued (n08 F2, 0x0063A5F0 ->
+  0x0063A7E0).
+- **`rtti_identified` (1,556 addresses) is in scope** (owner: "Include them"): PLAN3 families E1-E3.
+- **The tracker classes a `??_7` vftable name by its class name** (owner: "Change the tracker"), PDB / RTTI / descriptive /
+  stand-in, not as a compiler name (GOTCHAS 586). Expect agree_std to drop and the vftable families to grow (0x012B4E08 is the
+  first case).
+- **rtti_conflict and RTTI deleting destructors** (coordinator, the shared-header rule as written): an Option S thin row of the
+  vptr-storing unit that emits the destructor as a COMDAT equal to retail, else the subclass in a shared header; never a row-local
+  subclass (n13 held for this).
+- **Respells go in place on models rows already carry**; never a new local model; header ports stay their own queue
+  (`rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv`).
