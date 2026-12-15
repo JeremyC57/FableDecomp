@@ -1,0 +1,12 @@
+order_test.py (scripts/): two objects that define one selection-2 (pick-any) symbol with different copies, linked in both orders with
+link.exe /DLL /NOENTRY /FORCE:MULTIPLE /FORCE:UNRESOLVED /OPT:NOREF /OPT:NOICF /MAP; the map names the object whose copy the image holds.
+
+??_7?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@6B@ (a vftable, selection 2)
+AB order 00bf3250 00bf3380 -> 00bf3250.obj | rc 0
+BA order 00bf3380 00bf3250 -> 00bf3380.obj | rc 0
+??$?0VCCharString@@J@?$pair@$$CBVCCharString@@J@std@@QAE@ABU?$pair@VCCharString@@J@1@@Z (a function, selection 2)
+AB order 0043151d 00b420f0 -> 0043151d.obj | rc 0
+BA order 00b420f0 0043151d -> 00b420f0.obj | rc 0
+
+VC7.1 keeps the first copy it reads, for code and for vftables. scan2.tsv: every one of the 8,456 non-identical pick-any symbols
+(1,513 of them ??_7) has selection 2 (IMAGE_COMDAT_SELECT_ANY) in every pick-any definer; no selection 6 (largest) occurs.

@@ -27,34 +27,34 @@
        5  GetAllLeafThings<>
        5  ctor CIntelligentPointer
        5  deleting dtor CDynamicObjectHeap
-## stand-in body: 686 symbols (1 GetDef / GetSubDef, N2's)
-  cause callees: 674
+## stand-in body: 681 symbols (1 GetDef / GetSubDef, N2's)
+  cause callees: 669
   cause standin: 12
        6  deleting dtor CTheRealGuildmaster
        5  deleting dtor CLevelScriptBase
        3  deleting dtor CDummy
        3  deleting dtor CSummonerToKill
        3  vector::erase
-       2  checked_delete<>
        2  deleting dtor CBCGameMaster
        2  deleting dtor CCampHostageDoor
        2  deleting dtor CInvisibleCage
        2  deleting dtor CKG_Chief
        2  deleting dtor CMagicBarrier
        2  deleting dtor CMazeAtTavern
-## other: 151 symbols (11 GetDef / GetSubDef, N2's)
+       2  deleting dtor CMotherTorture
+## other: 156 symbols (11 GetDef / GetSubDef, N2's)
   cause codegen: 128
-  cause letters: 20
+  cause letters: 25
   cause vftable: 3
       14  CCountedPointer::ReleaseData
       10  GetDef<>
+       9  vector::push_back
        9  vector::resize
-       8  vector::push_back
        6  GetPBestThingInRoughArea<>
        5  ctor CCountedPointer
        4  GetAllThings<>
        4  __find<>
+       4  operator[] map
        4  CDynamicObjectHeap::Alloc
        3  ctor CIntelligentPointer
-       3  operator[] map
        2  ??$?0VCQuestInfoElementCounter

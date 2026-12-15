@@ -63,10 +63,10 @@ That second answer is the input for the next caller-copy rounds. GetDef / GetSub
 
 | group | symbols | causes | main families |
 |---|---|---|---|
-| **stand-in body** | 686 (1 GetDef/GetSubDef) | callees 674 (same size and bytes, different callee names), standin 12 | 653 are deleting destructors (`??_G`) of script and quest classes, whose kept copy calls a stand-in destructor name. Examples: 58 copies call `??1?$CLevelScriptBase<CQ_SunnyvaleMasterData>`, 12 `<CEmptyData>`, 7 `<CDanyalTestScriptsData>`, while the home calls `??1CScriptBase@@UAE@XZ`. Also 14 std / template members and 12 other members |
+| **stand-in body** | 681 (1 GetDef/GetSubDef) | callees 669 (same size and bytes, different callee names), standin 12 | 653 are deleting destructors (`??_G`) of script and quest classes. The kept copy calls the class's own implicit destructor (e.g. 84 call `??1?$CLevelScriptBase<T>`), while the home calls the base destructor `??1CScriptBase@@UAE@XZ` / `??1CEntityScriptBase@@UAE@XZ` directly. **This is a body difference, not a stand-in name** (`STANDIN_IDENTITY.md`). Also 14 std / template members and 12 other members |
 | **out-of-line inline body** | 447 (3) | outofline 263 (the kept copy is an out-of-line body where the home's TU inlines callees), inlined 184 (the reverse) | `vector::_M_insert_overflow` 35, `CCountedPointer::DeleteData` 30, `_Rb_tree::_M_create_node` 28, `vector::erase` 15, `map::operator[]` 14, `_Rb_tree::erase` 10, `GetAllThingsInRoughArea<>` 9 |
 | **size mode (compile flags)** | 133 (2) | flags 133 (the kept copy's TU compiles /Os or /O2 against the home's other mode) | `vector::erase` 18, `vector::_M_insert_overflow` 14, `vector::resize` 11, `vector::_M_fill_insert` 9, `_Rb_tree::_M_create_node` 4 |
-| **anything else** | 151 (11) | codegen 128 (same size, different bytes), letters 20 (the relocation names differ by access / const letters only), vftable 3 | `CCountedPointer::ReleaseData` 14, `GetDef<>` 10, `vector::resize` 9, `vector::push_back` 8, `GetPBestThingInRoughArea<>` 6 |
+| **anything else** | 156 (11) | codegen 128 (same size, different bytes), letters 25 (the relocation names differ by access / const letters only), vftable 3 | `CCountedPointer::ReleaseData` 14, `GetDef<>` 10, `vector::resize` 9, `vector::push_back` 8, `GetPBestThingInRoughArea<>` 6 |
 
 17 of the 1,417 are GetDef / GetSubDef, which are N2's to fix. They stay in the lists.
 
@@ -86,6 +86,55 @@ Those rows emit a copy without binding the home's address. For example, 0x004084
 calls GetDef. N2 builds its pairs from census binders, so it cannot see these. That is a coverage gap of the binder method, not a
 comparison bug; the coordinator passes them to N2.
 
+## Follow-on (coordinator items 1, 2, 3 and 6; no relink)
+**Catalog order (item 1).** The repo's linkorder gate and N2 use catalog order (`shared_gates.catalog_order()`, the census tree's
+build_candidates.ps1; it is not address-sorted). `catorder.py` re-sorts every definer list. The PICKANY_DIFF lists and CAUSES_NONHOME.tsv
+now carry `kept_catalog_order` and `home_kept_catalog_order`. The lists stay grouped by the address-order `home_kept`.
+- **A catalog-ordered link keeps a non-home copy for 452 symbols:** 223 of the 1,417 address-order ones, plus 229 whose address-order
+  link keeps the home's copy. The other 1,194 of the 1,417 keep the home's copy in catalog order.
+- The 452 are re-diagnosed against the catalog-kept copy in `CAUSES_NONHOME_CATALOG.tsv` / `CAUSES_RANKING_CATALOG.txt`:
+
+| group | symbols | causes |
+|---|---|---|
+| out-of-line inline body | 283 | outofline 149, inlined 134 (top: vector::_M_insert_overflow 21, CCountedPointer::DeleteData 15, CSpawnedFunc1::SuspendableProcess 15) |
+| anything else | 100 | codegen 94, letters 5, vftable 1 |
+| size mode (compile flags) | 51 | flags 51 |
+| stand-in body | 18 | callees 16, standin 2 |
+
+  1 is GetDef / GetSubDef.
+- **The kept rule is measured** (`ORDER_TEST.txt`). A two-object link in both orders keeps the first copy read, for a vftable and for a
+  function. Every definer of the 8,456 symbols is selection 2; there is no selection 6.
+- **Reproducibility fix.** The first commit's CAUSES_NONHOME.tsv grouping came from an unrecorded step; `regroup.py` now does it. One rule
+  changed: 5 lines whose differing callee names agree but for access / const letters move from callees to letters (callees 669, letters 25).
+
+**Identity check of the stand-in group (item 2): `STANDIN_IDENTITY.md`.** There is no respell. The CLevelScriptBase<T> group binds two
+different retail addresses: the `??_G` calls `~CScriptBase` 0x00CBD510 directly, and the implicit `~CLevelScriptBase<T>` are separate jmp
+thunks at 0x00CDD100..0x00CDD150. Of the 669 callee-name lines, only 5 are one address with two names.
+
+**The 5,811 with no landed home (item 3): `NOHOME_LEAF_MATCH.tsv`.** `scan2.py` hashes each copy as bytes plus relocation names, with its
+own name and the `$L` / `?A0x` tokens neutralised, and matches it against every landed row's own leaf. The filters: size 16 or more, and
+the leaf hash shared by at most 3 landed rows.
+- **810 symbols** have a copy equal to a landed leaf under another name: 424 have 1 candidate row, 243 have 2, 143 have 3 (1,530 lines).
+  5,001 have none.
+- A hit is a lead, not proof. Retail folds identical template bodies (e.g. `CDefPointer<T>` copy constructors equal
+  `CIVCountedPointer`'s, 0x0083CE60), so a name needs PDB / caller evidence per address.
+
+**The 1,860 strong-only LNK2005 symbols (item 6): `STRONG_ONLY_CAUSES.tsv`.** Each is split by how many landed rows have the symbol as
+their own leaf, and whether the bytes agree:
+
+| cause | symbols |
+|---|---|
+| one home; caller rows define a strong copy, identical bytes (a caller's local out-of-line or `template<>` definition of the home) | 1,099 |
+| one home; caller rows define a strong copy, different bytes | 225 |
+| **two or more landed rows have it as their own leaf** (one name at several addresses: naming conflicts), different bytes | 199 |
+| two or more landed rows have it as their own leaf, identical bytes (folded duplicates, or one row at the wrong address) | 183 |
+| no landed home; caller rows define it, identical | 103 |
+| no landed home; caller rows define it, different | 33 |
+| global / static data defined in 2+ rows | 18 |
+
+The 382 two-home symbols are the naming yield. Example: `??0C3DAnimationUtil@@QAE@XZ` is the leaf of 0x00C3D970, 0x00C3F660,
+0x00C3F7B0 and 0x00C573E0.
+
 ## Files
 | file | content |
 |---|---|
@@ -98,6 +147,7 @@ comparison bug; the coordinator passes them to N2.
 | `N2_JOIN.tsv` | the 137-line join |
 | `T3_ADD.tsv` | 9 lines: the 3 Process<list> homes' local list models (header port), the 4 V01 owners' vftable shape debt, and 2 naming items (V01-1 0x00419300, and 0x0087DD70) |
 | `LNK2005_FAMILIES.txt`, `tail_link.out.txt`, `tail_link_log_tail.txt` | LNK2005 families; the subset link's object counts and its last lines |
-| `scripts/` | fw.py, run.sh / run2.sh, link_all.py, memscan.py, salvage.sh, tail_link.py, lnk_parse.py, pickany.py, annotate.py, causes.py, rank.py, join2.py |
+| `CAUSES_NONHOME_CATALOG.tsv`, `CAUSES_RANKING_CATALOG.txt`, `ORDER_TEST.txt`, `STANDIN_IDENTITY.md`, `NOHOME_LEAF_MATCH.tsv`, `STRONG_ONLY_CAUSES.tsv` | the follow-on (above) |
+| `scripts/` | fw.py, run.sh / run2.sh, link_all.py, memscan.py, salvage.sh, tail_link.py, lnk_parse.py, catorder.py, scan2.py, order_test.py, regroup.py, pickany.py, annotate.py, causes.py, rank.py, join2.py |
 
 The objects (about 340 MB) are not committed; they are under `$S/names3/flink/obj` until the run folder is cleaned.

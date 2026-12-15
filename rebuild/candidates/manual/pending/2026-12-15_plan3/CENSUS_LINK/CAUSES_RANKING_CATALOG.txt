@@ -1,0 +1,60 @@
+## size mode (compile flags): 51 symbols (0 GetDef / GetSubDef, N2's)
+  cause flags: 51
+       5  vector::_M_insert_overflow
+       5  vector::erase
+       4  ctor _Vector_base
+       3  __copy<>
+       3  __copy_backward<>
+       3  _Rb_tree::_M_create_node
+       2  __destroy_aux<>
+       2  __uninitialized_copy<>
+       2  ctor pair
+       1  _Construct<>
+       1  __find_if<>
+       1  fill<>
+## out-of-line inline body: 283 symbols (0 GetDef / GetSubDef, N2's)
+  cause outofline: 149
+  cause inlined: 134
+      21  vector::_M_insert_overflow
+      15  CCountedPointer::DeleteData
+      15  CSpawnedFunc1::SuspendableProcess
+      12  vector::erase
+       9  vector::resize
+       8  __copy<>
+       6  ctor CIntelligentPointer
+       5  ctor vector
+       5  _Rb_tree::erase
+       4  _M_range_insert<>
+       4  __uninitialized_fill_n<>
+       4  operator[] map
+## stand-in body: 18 symbols (0 GetDef / GetSubDef, N2's)
+  cause callees: 16
+  cause standin: 2
+       3  __copy<>
+       3  vector::erase
+       1  ctor CCharString
+       1  ctor CScriptThing
+       1  dtor vector
+       1  dtor CNavSwitchableLeafNode
+       1  dtor CTimer
+       1  opR CMessageEventFilter_ThingSearchFilter
+       1  deleting dtor vector
+       1  deleting dtor CDspGain
+       1  deleting dtor CEnvironmentThemeSetDay
+       1  vector::_M_insert_overflow
+## other: 100 symbols (1 GetDef / GetSubDef, N2's)
+  cause codegen: 94
+  cause letters: 5
+  cause vftable: 1
+       7  __copy<>
+       6  vector::push_back
+       5  ctor pair
+       4  CCountedPointer::ReleaseData
+       3  __find<>
+       3  deleting dtor CIntelligentPointer
+       3  vector::erase
+       3  vector::resize
+       2  GetAllThingsInRoughArea<>
+       2  GetPBestThing<>
+       2  _M_find<>
+       2  __find_if<>
