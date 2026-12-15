@@ -1,0 +1,2 @@
+symbol	reason
+?Clone@CCreatureAction_PickUpTankard@@QAEPAVCCreatureAction_PickUpJug@@XZ	the only text hit, rebuild/tests/00/94/CAIStateGroupGoToPub_Drink_00948880_test.cpp line 539, is that test's own abort() stub `CCreatureActionBase* CCreatureAction_PickUpTankard::Clone() const`, i.e. the new (PDB, const virtual) spelling, not the old one

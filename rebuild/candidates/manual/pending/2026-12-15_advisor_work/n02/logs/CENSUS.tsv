@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Clone@CCreatureAction_RemoveFoodFromTable@@QAEPAVCCreatureAction_PickUpJug@@XZ	00923bb0	0	-	ok
+?Clone@CCreatureAction_PickUpTankard@@QAEPAVCCreatureAction_PickUpJug@@XZ	0094b6a0	0	rebuild/tests/00/94/CAIStateGroupGoToPub_Drink_00948880_test.cpp	ok
+?Clone@CCreatureAction_StartEatingAtTable@@QAEPAVCCreatureAction_PickUpJug@@XZ	0096d4d0	0	-	ok
+# residual binders: 0

@@ -1,0 +1,4 @@
+old_symbol	target
+?Clone@CCreatureAction_RemoveFoodFromTable@@QAEPAVCCreatureAction_PickUpJug@@XZ	00923bb0
+?Clone@CCreatureAction_PickUpTankard@@QAEPAVCCreatureAction_PickUpJug@@XZ	0094b6a0
+?Clone@CCreatureAction_StartEatingAtTable@@QAEPAVCCreatureAction_PickUpJug@@XZ	0096d4d0

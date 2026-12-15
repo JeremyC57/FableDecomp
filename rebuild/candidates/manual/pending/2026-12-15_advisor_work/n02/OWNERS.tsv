@@ -1,0 +1,4 @@
+address	leaf
+00923bb0	?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ
+0094b6a0	?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ
+0096d4d0	?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ

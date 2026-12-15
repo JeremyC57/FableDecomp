@@ -1,0 +1,2 @@
+item	finding
+00923b60,0094b350,0096d480	the deleting destructors of CCreatureAction_RemoveFoodFromTable / _PickUpTankard / _StartEatingAtTable are landed under stand-in selves (?<Class>_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z, free __fastcall); their real spellings are ??_G<Class>@@UAEPAXI@Z (vftable slot 0). Respelling them needs a model whose implicit ~CCreatureAction_PickUpThingAtTable inlines as retail (member dtor 0x00A01C10, then ~CCreatureActionBase); two shapes tried in n02 did not (out-of-line implicit call; explicit inline re-stores the vptr)
