@@ -1,0 +1,5 @@
+address	leaf
+005ea3c0	?GetBanter@CTCTavernGame@@QBEJXZ
+00692c30	?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ
+006c5630	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z
+006bf9e0	?OnCreate@CTCBuyableHouse@@UAEXXZ

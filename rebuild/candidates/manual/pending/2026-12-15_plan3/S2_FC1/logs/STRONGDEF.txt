@@ -1,0 +1,2 @@
+HEAD	00692c30 (pickany) v 0x00696130 (strong): ??$GetSubDef@VCCreatureStatsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureStatsDef@@@@@Z
+HEAD	006bf9e0 (pickany) v 0x006C1B00 (strong): ??$GetSubDef@VCBuyableHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyableHouseDef@@@@@Z
