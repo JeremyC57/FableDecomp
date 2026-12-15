@@ -22,7 +22,7 @@ address	name	set	length	note
 006224c0	CTCInventoryQuests::OpenInventoryPC	UNMATCHED	1344	landed 2026-12-14 batches/2026-12-14_landing_pass33_g01 (was: Codex pass 32 (owner 2026-12-10))
 00651273	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::vfunc_0	UNMATCHED	1681	landed 2026-12-14 batches/2026-12-14_landing_pass33_g03 (was: Codex pass 32 (owner 2026-12-10))
 00671600	CThingCreatureDef::Transfer	UNMATCHED	1456	landed 2026-12-14 batches/2026-12-14_landing_pass33_g01 (was: Codex pass 32 (owner 2026-12-10))
-00677970	CPersistTraits<CReactionFrequencyTraitsArray>::TransferIn	UNMATCHED	2272	Codex pass 32 (owner 2026-12-10)
+00677970	CPersistTraits<CReactionFrequencyTraitsArray>::TransferIn	UNMATCHED	2272	landed 2026-12-14 batches/2026-12-14_landing_pass33_g58 (was: Codex pass 32 (owner 2026-12-10))
 0068dd00	CInputProcessUseEnvironment::?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	UNMATCHED	1472	landed 2026-12-14 batches/2026-12-14_landing_pass33_g04 (was: Codex pass 32 (owner 2026-12-10))
 00698170	CGameCameraManager::?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z	UNMATCHED	704	landed 2026-12-11 batches/2026-12-11_landing_c32w_c1 (was: Codex pass 32, owner 2026-12-10)
 00699670	CGameCameraManager::UpdateHeightLimits	UNMATCHED	768	landed 2026-12-11 batches/2026-12-11_landing_c32v_r3 (was: Codex pass 32, owner 2026-12-10)

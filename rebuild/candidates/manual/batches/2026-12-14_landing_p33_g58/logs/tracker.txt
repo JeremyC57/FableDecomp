@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00677970	-	->	agree_pdb	1	?TransferIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCReactionFrequencyTraitsArray@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

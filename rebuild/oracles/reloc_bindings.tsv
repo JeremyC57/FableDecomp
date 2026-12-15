@@ -42177,3 +42177,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7CInputTypeXboxPadRightStickEvent@@6B@	012317f0	00446ef0
 ?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z	00447d90	00446ef0
 ?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z	00449320	00446ef0
+??0CReactionFrequencyTraits_ControlledCount@@QAE@KMM_N@Z	006fee20	00677970
+??0CReactionFrequencyTraits_LinearTime@@QAE@MM@Z	006ff9a0	00677970
+??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z	006fed30	00677970

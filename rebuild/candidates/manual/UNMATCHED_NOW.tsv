@@ -54,7 +54,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 005b9641	CTCInventoryClothing::DrawPreparePrimitivesForRendering	parked (in the pool)	not graded / unknown	UNMATCHED: parked	Historical match belongs to a helper. No primary match recorded.	gapscan	1455			
 005fe840	CTCInventoryMap::ConstructRegionExitMarkers	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2424v2379)	original	2384			
 00645853	NPlayerGui::CStatBar::DrawStatBox	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1160v1174)	original	1174			
-00677970	CPersistTraits<CReactionFrequencyTraitsArray>::TransferIn	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: Initializing the numeric trait locals improves instruction correspondence. Context allocation and numeric token string lifetimes still differ.	original	2272			
 0069a2a0	CGameCameraManager_UpdateMode	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1267v1452)	original	1456			
 006aa720	CThingPlayerCreature::SetPlayerCreatureActionForMelee	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1218v1212)	original	1216			
 006b97e0	CWorld_InitFactions	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1450v1438)	original	1456			

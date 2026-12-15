@@ -414623,6 +414623,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00446ef0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00677970'
+        Module = 'CPersistTraits<CReactionFrequencyTraitsArray>'
+        Source = '00/67/CPersistTraitsCReactionFrequencyTraitsArray_TransferIn_00677970.cpp'
+        TestSource = '00/67/CPersistTraitsCReactionFrequencyTraitsArray_TransferIn_00677970_test.cpp'
+        PassPattern = '00677970_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
