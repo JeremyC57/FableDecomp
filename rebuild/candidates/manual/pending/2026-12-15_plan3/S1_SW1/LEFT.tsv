@@ -1,0 +1,9 @@
+owner	target	X	P	reason
+00461b98	00461b98	?Copy@CCombatAbilityBlockLightWeaponAttackDef@@QAEXPBVCDefClassBase@@@Z	?Copy@CCombatAbilityBlockLightWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z	not edited
+00461d2c	00461d2c	?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@QAEXPBVCDefClassBase@@@Z	?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z	not edited
+004e077d	004e077d	?Copy@CGiftDef@@QAEXPBVCDefClassBase@@@Z	?Copy@CGiftDef@@UAEXPBVCDefClassBase@@@Z	not edited
+004e0a4e	004e0a4e	?Copy@CBoastingPodiumDef@@QAEXPBVCDefClassBase@@@Z	?Copy@CBoastingPodiumDef@@UAEXPBVCDefClassBase@@@Z	not edited
+004ebbf2	004ebbf2	?Copy@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z	?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z	not edited
+0068b2e0	0068b2e0	?ProcessInput@CInputProcessInventoryExperienceScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	not edited
+00691130	00691130	?ProcessInput@CInputProcessQuestCompletionUI@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	not edited
+0074dac0	0074dac0	??0CCreatureAction_RiseUp@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	residual text hit with no census proof (rebuild/src/compiled/00/94/CAIStateGroupTrollBase_ForceRiseUp_0094dbc0.cpp): table line kept

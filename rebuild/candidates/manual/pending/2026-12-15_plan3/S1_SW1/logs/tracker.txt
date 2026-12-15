@@ -1,0 +1,21 @@
+moves 18 expected 18
+
+MOVE	00459353	rtti_identified	->	agree_pdb	1	?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z
+MOVE	00469c2e	rtti_identified	->	agree_pdb	1	?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z
+MOVE	004e299b	rtti_identified	->	agree_pdb	1	?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	004e55f1	rtti_identified	->	agree_pdb	1	?Transfer@CHeroSuitDef@@UAEXAAVCPersistContext@@@Z
+MOVE	004e7e36	rtti_identified	->	agree_pdb	1	?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z
+MOVE	004e8987	rtti_identified	->	agree_pdb	1	?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z
+MOVE	004e9caa	rtti_identified	->	agree_pdb	1	?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z
+MOVE	004ea20e	rtti_identified	->	agree_pdb	1	?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z
+MOVE	004ede1b	rtti_identified	->	agree_pdb	1	?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z
+MOVE	00614da0	split_fixable	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIRegionInfo@CTCInventoryMap@@@Z
+MOVE	0066a5b0	split_fixable	->	agree_pdb	1	??0CCombatAction_GenericResponseToExplosion@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z
+MOVE	0066a690	split_fixable	->	agree_pdb	1	??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	0068b7c0	rtti_identified	->	agree_pdb	1	?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+MOVE	006ed9e0	split_fixable	->	agree_pdb	1	?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z
+MOVE	0074dac0	split_fixable	->	agree_pdb	1	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	0074dbb0	split_fixable	->	agree_pdb	1	??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	00751a90	rtti_identified	->	agree_pdb	1	?OnAppearanceClear@CTCLook@@UAEXXZ
+MOVE	007ee7e0	split_fixable	->	agree_pdb	1	??0CCreatureAction_OpenChest@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

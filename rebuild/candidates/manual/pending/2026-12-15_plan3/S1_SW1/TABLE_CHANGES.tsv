@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+add	?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	00459353	00459353	respell_batch S1_SW1: the PDB spelling, bound by 00459353
+add	?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z	00469c2e	00469c2e	respell_batch S1_SW1: the PDB spelling, bound by 00469c2e
+add	?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z	004e299b	004e299b	respell_batch S1_SW1: the PDB spelling, bound by 004e299b
+add	?Transfer@CHeroSuitDef@@UAEXAAVCPersistContext@@@Z	004e55f1	004e55f1	respell_batch S1_SW1: the PDB spelling, bound by 004e55f1
+add	?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z	004e7e36	004e7e36	respell_batch S1_SW1: the PDB spelling, bound by 004e7e36
+add	?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z	004e8987	004e8987	respell_batch S1_SW1: the PDB spelling, bound by 004e8987
+add	?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z	004e9caa	004e9caa	respell_batch S1_SW1: the PDB spelling, bound by 004e9caa
+add	?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z	004ea20e	004ea20e	respell_batch S1_SW1: the PDB spelling, bound by 004ea20e
+add	?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z	004ede1b	004ede1b	respell_batch S1_SW1: the PDB spelling, bound by 004ede1b
+add	?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068b7c0	0068b7c0	respell_batch S1_SW1: the PDB spelling, bound by 0068b7c0
+add	?OnAppearanceClear@CTCLook@@UAEXXZ	00751a90	00751a90	respell_batch S1_SW1: the PDB spelling, bound by 00751a90
