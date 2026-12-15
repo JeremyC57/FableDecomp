@@ -1,0 +1,6 @@
+# kit S2_STX (N2): four straddle B6a addresses, each self with its binder in another S2 kit
+address	family	kind	side	route	target_spelling	owner_rows	flags
+008c7400	B6a_self_signature	signature	X_self	respell_existing_model	??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0@Z	008c7400,0094dc40	
+00989b50	B6a_self_signature	signature	X_self	respell_existing_model	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z	00989b50,00b63010	
+009387c0	B6a_self_signature	signature	X_self	respell_existing_model	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z	009387c0,0094b740	
+00b22530	B6a_self_signature	signature	X_self	respell_existing_model	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b22530,00b1afc0	

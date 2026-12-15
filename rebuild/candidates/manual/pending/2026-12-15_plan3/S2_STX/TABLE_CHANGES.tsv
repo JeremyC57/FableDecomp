@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_TrollThrowProjectile@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008c7400	0094dc40	respell_batch S2_STX: every binder of this spelling is respelt (008c7400,0094dc40)
+delete	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@QAEXPBVCPSCBase@2@@Z	00b22530	00b1afc0	respell_batch S2_STX: every binder of this spelling is respelt (00b1afc0,00b22530)
+delete	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@QAE_NJ@Z	009387c0	0094b740	respell_batch S2_STX: every binder of this spelling is respelt (009387c0,0094b740)
+delete	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKPBVC4DVector@@@Z	00989b50	00b63010	respell_batch S2_STX: every binder of this spelling is respelt (00b63010)

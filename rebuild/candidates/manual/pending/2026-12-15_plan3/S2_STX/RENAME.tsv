@@ -1,0 +1,9 @@
+old	new	address	note
+??0CCreatureAction_TrollThrowProjectile@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0@Z	008c7400	the self (respell_batch)
+?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@QAE_NJ@Z	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z	009387c0	the self (respell_batch)
+?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@QAE_NJ@Z	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z	0094b740	the call / reference to 0x009387C0 (respell_batch)
+??0CCreatureAction_TrollThrowProjectile@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0@Z	0094dc40	the call / reference to 0x008C7400 (respell_batch)
+?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXJPBVC4DVector@@@Z	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z	00989b50	the self (respell_batch)
+?DatabaseCopy@CPSCSplineBase@NParticleEngine@@QAEXPBVCPSCBase@2@@Z	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b1afc0	the call / reference to 0x00B22530 (respell_batch)
+?DatabaseCopy@CPSCSplineBase@NParticleEngine@@QAEXPBVCPSCBase@2@@Z	?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b22530	the self (respell_batch)
+?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKPBVC4DVector@@@Z	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z	00b63010	the call / reference to 0x00989B50 (respell_batch)
