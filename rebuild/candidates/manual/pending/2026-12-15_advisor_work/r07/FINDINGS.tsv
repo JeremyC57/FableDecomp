@@ -10,4 +10,4 @@ naming queue	0x00C68F90	left as is	-	placeholder member name SetEffectProperty_0
 naming queue	0x0122AAD0	left as is (RULINGS: list, do not respell blind)	r07 regrades it (the atexit destructor of CNavQuadTree::BlockedNode)	its self is the propagated STL label ?Cons_val_std_allocator_std_pair_EHeroMorphType_... (label_trust candidate)	NAME_FIXES candidate
 7b	7 CSalOpenAL inline duplicates	not attempted	-	time (items 3 and 4 were put first, coordinator 2026-12-15)	owner-port kit, nf86 / nf88 form
 7c	0x00CB48A0 0x00CB2590 tests	not attempted	-	time; each test is a ~1,100-line pasted model, and the rewrite needs Win32 IMM fixtures around the included owner unit	rewrite both tests on the g61 unit
-8	0x00C22A00 libpk family	not attempted	-	waits for t01: t01 had not landed on origin by the end of this run (regenerated at bd6c9af535, commit 76a0df13d1)	after t01 lands
+8	0x00C22A00 libpk family	not attempted	-	waited for t01, which landed (242736444b) only as this run ended; no time left to build and re-gate the family on it	build the kit on origin >= 242736444b and re-gate
