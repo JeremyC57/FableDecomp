@@ -414708,6 +414708,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
         PassPattern = '005ba4e5_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0070e2a0'
+        Module = 'CAnimateThing'
+        Source = '00/70/CAnimateThing_CalcCachedAnims_0070e2a0.cpp'
+        TestSource = '00/70/CAnimateThing_CalcCachedAnims_0070e2a0_test.cpp'
+        PassPattern = '0070e2a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -45,6 +45,26 @@
 // Headers: engine/CAnimateThing.h (CALCCACHEDANIMS, PROGRESSFROMALPHA), CAnimSet.h (MESHANIM), C3DAnimationTransitionState.h
 //   (SETTERS), C3DAnimationStateAlpha.h (INDEX_CTOR), C3DAnimationBlendState.h (ADDCOMBINATIONBLEND), CAnimateThing_GetMeshBank.h
 //   (GETMESHBANK); overlay $W/hdr (README.md).
+// Option S unit (advisor kit r21, 2026-12-15): this file also holds 0x0070E2A0 CAnimateThing::CalcCachedAnims, the next function of the
+//   same retail object (Ego_r.pdb release\animate_thing.obj entries 52 / 53, FableWin.pdb debug\animate_thing.obj; retail 0x0070E2A0
+//   follows this function's 2,395 bytes and padding). The thin row CAnimateThing_CalcCachedAnims_0070e2a0.cpp includes this unit. The
+//   opt-ins below are the ones CalcCachedAnims needs beyond this function's own; with them this function's COMDAT is identical to the
+//   one HEAD's text emits (selection, bytes and all 99 relocations: kit r21 logs/COMDAT_0070d940.txt).
+#define FABLE_RETAIL_SKELETAL_POINTER_RELEASE_PASS33
+#define FABLE_RETAIL_CONST_SKELETAL_POINTER_RELEASE_PASS33
+#define FABLE_RETAIL_SKELETAL_POINTER_DTOR_PASS33
+#define FABLE_RETAIL_CONST_SKELETAL_POINTER_DTOR_PASS33
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_ACCESSORS
+#define FABLE_RETAIL_C3DANIMATIONSTATE_ACCESSORS
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_ASSERT_DEAD_ARM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SETSKELETALMORPH
+#define FABLE_RETAIL_STLP_LIST_CONST_FRONT
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
@@ -198,4 +218,29 @@ C3DAnimationBlendState CAnimateThing::CalcInterpolatedMeshAnim(const CCompleteAn
         }
     }
     return state;
+}
+
+// 0x0070E2A0 CAnimateThing::CalcCachedAnims() const (advisor kit r21; text: the Codex pass 33 unit, read as text). Retail: 618 bytes,
+//   /O2; it expands the release of the skeletal counted pointers (it calls none of 0x005BA0CC / 0x005BA0F8 / 0x005BA4E5 / 0x005BA4F1).
+#include "fable_assert.h"
+#include "fable_string.h"
+#include "engine/CTCSkeletalMorph.h"
+void CAnimateThing::CalcCachedAnims() const
+{
+    StartAnimState = CalcInterpolatedMeshAnim(CurrentAnim, DelayedAnimQueue.front(), 0.0f);
+    EndAnimState = CalcInterpolatedMeshAnim(CurrentAnim, DelayedAnimQueue.front(), 1.0f);
+#ifdef _DEBUG
+    FABLE_RETAIL_ASSERT(StartAnimState.GetCombinationBlendCount() == EndAnimState.GetCombinationBlendCount());
+    for (long c1=0; c1<StartAnimState.GetCombinationBlendCount(); ++c1) {
+        FABLE_RETAIL_ASSERT(StartAnimState.PeekCombinationBlend(c1).GetAnimationIndex()
+                            == EndAnimState.PeekCombinationBlend(c1).GetAnimationIndex());
+    }
+#endif
+    const CTCSkeletalMorph* ptc_appearance_morph;
+    if (ParentThing.PeekTC(&ptc_appearance_morph)) {
+        if (!ptc_appearance_morph->GetPSkeletalMorph().IsNull()) {
+            StartAnimState.SetSkeletalMorph(ptc_appearance_morph->GetPSkeletalMorph());
+            EndAnimState.SetSkeletalMorph(ptc_appearance_morph->GetPSkeletalMorph());
+        }
+    }
 }

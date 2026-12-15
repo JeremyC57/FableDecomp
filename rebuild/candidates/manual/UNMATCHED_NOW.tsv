@@ -55,7 +55,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 0069a2a0	CGameCameraManager_UpdateMode	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1267v1452)	original	1456			
 006aa720	CThingPlayerCreature::SetPlayerCreatureActionForMelee	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1218v1212)	original	1216			
 006b97e0	CWorld_InitFactions	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1450v1438)	original	1456			
-0070e2a0	CAnimateThing::CalcCachedAnims	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The placement of the second blend-state temporary differs across seven frame-reference sites.	original	640			(graded only in the batch STATUS, no header residue) callee-saved / scratch register choice: a use-weight tie (esi > edi
 0074a4e0	CTCCreatureGenerator::DoNavCheck	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The entity reference reload at 0074A512, loop scheduling, and the removal path differ. The direct array/position form is the closest retained port.	original	240			
 00762620	NShape::CShape::StatOnSerialise	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1182v1160)	original	1168			
 00775350	CTCShop::UpdateStock	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1971v1988)	original	2000			

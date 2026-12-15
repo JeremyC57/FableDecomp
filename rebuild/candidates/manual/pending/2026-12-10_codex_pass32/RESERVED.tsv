@@ -33,7 +33,7 @@ address	name	set	length	note
 006cddf0	CGroundNavigatorExternalInterface::?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	UNMATCHED	1056	landed 2026-12-12 batches/2026-12-12_landing_c32x_s1b (was: Codex pass 32 (owner 2026-12-10))
 006e3890	CTCTalk::PlaySpeech	UNMATCHED	544	landed 2026-12-11 batches/2026-12-11_landing_c32v_r2 (was: Codex pass 32, owner 2026-12-10)
 00701010	COpinionReactionManager::GetAttitudeOrReactionType	UNMATCHED	1408	landed 2026-12-14 batches/2026-12-14_landing_pass33_g01 (was: Codex pass 32 (owner 2026-12-10))
-0070e2a0	CAnimateThing::CalcCachedAnims	UNMATCHED	640	Codex pass 32 (owner 2026-12-10)
+0070e2a0	CAnimateThing::CalcCachedAnims	UNMATCHED	640	landed 2026-12-15 batches/2026-12-15_landing_adv_r21 (was: Codex pass 32 (owner 2026-12-10))
 00723e50	CCharacter_UpdateOrientation	UNMATCHED	320	landed 2026-12-14 batches/2026-12-14_landing_pass33_g01 (was: Codex pass 32 (owner 2026-12-10))
 0072fb70	CTCDummyVillager::FrameUpdate	UNMATCHED	1280	landed 2026-12-12 batches/2026-12-12_landing_c32x_k1n (was: Codex pass 32 (owner 2026-12-10))
 00745840	CTCPerceiveThing::CTCPerceiveThing::vfunc_11	UNMATCHED	1072	landed 2026-12-14 batches/2026-12-14_landing_pass33_g14 (was: Codex pass 32 (owner 2026-12-10))

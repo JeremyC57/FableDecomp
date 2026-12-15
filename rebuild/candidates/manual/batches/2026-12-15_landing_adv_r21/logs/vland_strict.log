@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0070e2a0   RELOCATION_MATCH PASS   CalcCachedAnims
+0070d940   RELOCATION_MATCH PASS   CalcInterpolatedMeshAnim
+
+WINS: 2
+  0070e2a0 RELOCATION_MATCH CAnimateThing::?CalcCachedAnims@CAnimateThing@@ABEXXZ
+  0070d940 RELOCATION_MATCH CAnimateThing::?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z
