@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008ac7a0   RELOCATION_MATCH PASS   GetEvent
+
+WINS: 1
+  008ac7a0 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventShotStruck@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventShotStruck@NEntityEvents@@ABVCEventFilter_None@2@@Z
