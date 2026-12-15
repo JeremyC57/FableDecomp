@@ -1,0 +1,4 @@
+old	new	address	note
+??RCThingFilter_CombatCanCollideOrInteractWithThing@@QBE_NPAVCThing@@@Z	??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0xad05d24c@@QBE_NABVCThing@@@Z	00857250	the self (Ego_r + FableWin; anonymous namespace, the PDB hash: hashes are normalised by the comparison, GOTCHAS 527 / 501)
+?RemoveLOD@C3DMeshInfo@@QAEXK_N@Z	?RemoveLOD@C3DMeshInfo@@ABEXK_N@Z	00a254a0	the call to 0x00A249A0 (Ego_r + FableWin private const; a friend with proof)
+?OnResourceLoadAborted@C3DMeshLODInfo_Methods@@QAEXXZ	?OnResourceLoadAborted@C3DMeshLODInfo@@UAEXXZ	00a254a0	the self (respell_batch)

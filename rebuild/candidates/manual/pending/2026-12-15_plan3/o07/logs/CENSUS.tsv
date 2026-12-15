@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?RemoveLOD@C3DMeshInfo@@QAEXK_N@Z	00a249a0	0	rebuild/src/compiled/00/a2/C3DMeshInfo_RemoveLOD_00a249a0.cpp;rebuild/src/compiled/00/a2/C3DMeshLODInfo_OnResourceLoaded_00a25470.cpp;rebuild/src/compiled/00/a2/C3DMeshLODInfo_UnloadResource_00a254f0.cpp	ok
+??RCThingFilter_CombatCanCollideOrInteractWithThing@@QBE_NPAVCThing@@@Z	00857250	0	rebuild/src/compiled/00/85/CFilterBind4_operator_0085b160.cpp;rebuild/src/compiled/00/85/CThingSearchTools_listCThingGameObjectCFilterBind4CThingFilterIsNo_0085b2a0.cpp;rebuild/src/compiled/00/85/CThingSearchTools_GetAllThings_0085b5b0.cpp;rebuild/tests/00/85/CThingSearchTools_listCThingGameObjectCFilterBind4CThingFilterIsNo_0085b2a0_test.cpp;rebuild/tests/00/85/CThingFilterCombatCanCollideOrInteractWithThing_operator_00857250_test.cpp	ok
+?OnResourceLoadAborted@C3DMeshLODInfo_Methods@@QAEXXZ	00a254a0	0	-	ok
+# residual binders: 0

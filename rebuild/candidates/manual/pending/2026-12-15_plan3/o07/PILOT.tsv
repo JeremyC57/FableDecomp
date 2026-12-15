@@ -1,0 +1,4 @@
+address	family	kind	route	owner_rows	outcome	proof_or_reason
+00857250	B6c_self_classmove	classmove	respell_existing_model	00857250	PASS	objeq_rename (1 line, ?A0x hashes normalised): the filter class moves into the anonymous namespace and takes const CThing&, as the landed sibling 0x008565E0; Leaf prefix `@?A0x` (GOTCHAS 527), table / self lines carry the PDB hash ad05d24c (the exe's RTTI has no type of this TU, GOTCHAS 501)
+00a249a0	B1_fixable_access	access	respell_existing_model	00a254a0	PASS	objeq_rename (2 lines, with the binder self): private const RemoveLOD with a friend with proof (owner decision): ABE in Ego_r + FableWin, retail 0x00A254A0 calls 0x00A249A0, code comment in the row
+00a254a0	(binder self)	classmove	respell_existing_model	00a254a0	PASS	the binder's self C3DMeshLODInfo::OnResourceLoadAborted (UAE, a CResource virtual) replaces the C3DMeshLODInfo_Methods stand-in, which the friend needs (friendship is not inherited)

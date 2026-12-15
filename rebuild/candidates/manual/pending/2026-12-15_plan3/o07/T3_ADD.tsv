@@ -1,0 +1,4 @@
+source	address	unit	reason
+plan3_o07	0x00582027	owner port	GetQuickAccessNextFreeSlot: the home to the pick-any form so binder 0x0058509F (same-TU copy, needed for the ecx knowledge) can take the PDB const spelling QBE (n06 access leftover)
+plan3_o07	0x00731BF0	header port	CTCSpotLight::FrameUpdate free-function stand-in calls the protected const CTCBase::GetPLocalSeed 0x00686DB0: port onto the CTCSPOTLIGHT_BASES branch with a GetPLocalSeed opt-in in engine/CTCBase.h (n06 access leftover)
+plan3_o07	0x00B2F8E0	header port	CEnginePrimitiveOcclusionManager::CheckVisibilityResult (a _Methods stand-in) calls the private CEnginePrimitiveOcclusionInfo::ClearHandles 0x00B2F8B0: declare CheckVisibilityResult in the manager header (add-only opt-in), then the friend with proof (n06 access leftover)

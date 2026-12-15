@@ -1,0 +1,3 @@
+symbol	reason
+?RemoveLOD@C3DMeshInfo@@QAEXK_N@Z	respell_batch: the text census greps `C3DMeshInfo::RemoveLOD`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A249A0
+??RCThingFilter_CombatCanCollideOrInteractWithThing@@QBE_NPAVCThing@@@Z	object truth (plan 3 kit o07): the text census greps `CThingFilter_CombatCanCollideOrInteractWithThing::operator`, which matches the filter-bind rows 0x0085B160 / 0x0085B2A0 / 0x0085B5B0 and two tests; those rows were compiled and none references this global spelling (they bind the anonymous-namespace one); the tests define their own models and link no row
