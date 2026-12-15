@@ -8,10 +8,8 @@
 // Ego_r.pdb CEventShotStruck) is copied out and the result is true.
 // Shape: the component comes out of an inline out-parameter lookup (GetTCOut), which leaves it in eax until the
 // pushes (`mov eax,[eax+4] ... mov ecx,eax`; a returned pointer loads straight into ecx). The lookup key, the event out pointer and the empty filter temporary all live in the dead `entity`
-// argument slot. That needs the two out-of-line callees as same-TU noinline stand-ins (LowerBound only reads its
-// key; GetEvent only writes its out pointer and never touches the filter, whose parameter is unnamed), as the
-// landed CAIStateGroup_ChickenPanic::IsRunnable 0x00911C20 does for the same pair; declared only, both
-// addresses escape and get frame words.
+// argument slot. That needs GetEvent's body in this unit (it is: retail compiles 0x008AC7A0 here, see Unit below), seen
+// out of line: VC7.1 then knows the out pointer and the empty filter are not captured. The LowerBound note below is unchanged.
 // Leaf: ?EntityGetShotStrikePos@CGameScriptInterface@@UBE_NABVCScriptThing@@AAVC3DVector@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -60,11 +58,12 @@ template <class T> FABLE_FORCEINLINE bool GetTCOut(CThing* thing, long kind, T**
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
 
-// The callee's model (PLAN3 o08): CTCEntityEvents is engine/CTCEntityEvents.h (flattened layout, Events +0x0c), and GetEvent is its own
-//   const member template (opt-in FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL) with the landed 0x008AC7A0 body text over the same local
-//   event-list model, so this TU's pick-any copy of ??$GetEvent@VCEventShotStruck@..@CTCEntityEvents@@QBE.. is object-identical to the
-//   home row's (was a write-only stand-in body on a row-local CTCEntityEvents model). Kept out of line here as retail calls it
-//   (`call 0x008AC7A0`): auto_inline(off) + noinline, as before.
+// Unit (PLAN3 o08): this translation unit also produces CTCEntityEvents::GetEvent<NEntityEvents::CEventShotStruck, NEntityEvents::CEventFilter_None>
+//   (0x008AC7A0, the Option S thin row that includes this file): Ego_r.pdb and FableWin.pdb both list the two functions in
+//   game_script_interface_actions.obj (Ego_r 0x008DC8A0 / 0x008EA220, FableWin 0x02A9AA40 / 0x02ACC460). CTCEntityEvents is
+//   engine/CTCEntityEvents.h (flattened layout, Events +0x0c) with its const member template (opt-in FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL);
+//   the event-list model and the body moved here from 0x008AC7A0's source (was a write-only stand-in body on a row-local CTCEntityEvents
+//   model). Kept out of line as retail calls it (`call 0x008AC7A0`): auto_inline(off) + noinline, as before.
 #define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
 #include "engine/CTCEntityEvents.h"
 
@@ -90,7 +89,8 @@ class CEventFilter_None { public:
 };
 }
 // CTCEntityEvents::Events (+0x0c): STLport list<CCountedPointer<CEventBase> > (the node pointer at +0), walked newest first through
-// STLport's reverse_iterator over the list iterator (the 0x008AC7A0 model).
+// STLport's reverse_iterator over the list iterator (`*rit` copies the base iterator and decrements the copy: that STLport form gives
+// retail's register choice in 0x008AC7A0).
 struct CEventList {
     struct SNode { SNode* _M_next; SNode* _M_prev; CCountedPointer<NEntityEvents::CEventBase> _M_data; };
     SNode* _M_node;
@@ -119,7 +119,7 @@ struct CEventList {
 static inline const CEventList& GetEventList(const CTCEntityEvents& events) { return *(const CEventList*)events.Events; }
 
 #pragma auto_inline(off)
-// The newest event of TEvent's type that passes the filter: stored to *out, true; false when none (0x008AC7A0's text).
+// The newest event of TEvent's type that passes the filter: stored to *out, true; false when none (0x008AC7A0, graded through its thin row).
 template <class TEvent, class TFilter>
 __declspec(noinline) bool CTCEntityEvents::GetEvent(TEvent** out, const TFilter& filter) const
 {

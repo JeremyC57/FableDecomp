@@ -1,0 +1,4 @@
+release\game_script_interface_actions.obj	651	008dc8a0	146	S_GPROC32	CGameScriptInterface::EntityGetShotStrikePos
+release\game_script_interface_actions.obj	965	008ea220	129	S_GPROC32	CTCEntityEvents::GetEvent<NEntityEvents::CEventShotStruck,NEntityEvents::CEventFilter_None>
+debug\game_script_interface_actions.obj	641	02a9aa40	349	S_GPROC32	CGameScriptInterface::EntityGetShotStrikePos
+debug\game_script_interface_actions.obj	1293	02acc460	328	S_GPROC32	CTCEntityEvents::GetEvent<NEntityEvents::CEventShotStruck,NEntityEvents::CEventFilter_None>

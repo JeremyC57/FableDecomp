@@ -1,2 +1,3 @@
 address	family	route	owner	result	note
-0089df70	S2_CST-6 caller copy	caller port onto GETEVENT_DECL with the home body	0089df70	PASS	the GetEvent copy is IDENTICAL to 0x008AC7A0, leaf LEAFEQ
+0089df70	S2_CST-6 caller copy	Option S unit (the GetEvent body moves here)	0089df70	PASS	LEAFEQ; the unit is the PDB object of both functions
+008ac7a0	S2_CST-6 home	Option S thin row of 0x0089DF70	008ac7a0	PASS	LEAFEQ on the unit object (126 bytes); test PASS
