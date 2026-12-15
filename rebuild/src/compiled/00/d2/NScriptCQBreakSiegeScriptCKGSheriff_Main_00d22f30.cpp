@@ -38,7 +38,7 @@ class CScriptGameResourceObjectMovieBase;
 template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 #include "engine/CWideScreenMagicPauseEntities.h"
-#include "engine/CIsThingAlive.h"
+#include "engine/CIsThingConscious.h"
 #include "engine/fable_script_cutscene.h"
 enum ETextGroupSelectionMethod { GROUP_SELECT_NONE=0 };
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
@@ -48,14 +48,16 @@ template<> std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>::~ma
 template<> std::vector<CScriptThing>::~vector();                                                    // 0x008AC970
 template<> CCountedPointer<CScriptGameResourceObjectScriptedThingBase>& CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::operator=(const CCountedPointer<CScriptGameResourceObjectScriptedThingBase>& other);   // 0x008AB1E0
 FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& CScriptGameResourceObjectScriptedThingBase::operator=(const CScriptGameResourceObjectScriptedThingBase& other) { CScriptGameResourceObjectBase::operator=(other); PImp=other.PImp; return *this; }
-inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
-inline NScript::CIsThingAlive::~CIsThingAlive() { }
+// Plan 3 kit o06 (kit n09's held port, on 0x00EF7AB0 in the pick-any form, kit o05): vtable 0x012C2FE8's predicate is NScript::CIsThingConscious
+//   (Ego_r + FableWin; slot owners 0x00CDDAB0 / 0x00CDDAE0, ??_G 0x00CDDB10, destructor 0x00EF7AB0), modelled by engine/CIsThingConscious.h; was NScript::CIsThingAlive (vtable 0x012C32F0, engine/CIsThingAlive.h), which is another class.
+inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingConscious::~CIsThingConscious() { }
 
 void NScript::CQ_BreakSiegeScript::CKG_Sheriff::Main()
 {
     {
-        CIsThingAlive alive(Me);
-        SetPredicate(alive);
+        CIsThingConscious conscious(Me);
+        SetPredicate(conscious);
     }
     Game->NewScriptFrame();
     if (IsActiveThreadTerminating())

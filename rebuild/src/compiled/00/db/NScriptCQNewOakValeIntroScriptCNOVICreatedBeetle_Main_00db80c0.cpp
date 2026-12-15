@@ -23,18 +23,11 @@ class CCPPointerInfo;
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
-struct CScriptThingFunctor_00ef7ab0 : public NScript::CPredicateBase {                  // vtable 0x012C2FE8: an is-alive functor holding a script thing
-    CScriptThing m_thing;                              // +0x04
-    CScriptThingFunctor_00ef7ab0(const CScriptThing& thing) : m_thing(thing) { }
-    ~CScriptThingFunctor_00ef7ab0() { }
-};
+// Plan 3 kit o06 (kit n09's held port, on 0x00EF7AB0 in the pick-any form, kit o05): vtable 0x012C2FE8's predicate is NScript::CIsThingConscious
+//   (Ego_r + FableWin; slot owners 0x00CDDAB0 / 0x00CDDAE0, ??_G 0x00CDDB10, destructor 0x00EF7AB0), modelled by engine/CIsThingConscious.h; was the made-up CScriptThingFunctor_00ef7ab0 over a one-slot NScript::CPredicateBase stand-in.
+#include "engine/CIsThingConscious.h"
+inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingConscious::~CIsThingConscious() { }
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
@@ -71,7 +64,7 @@ public:
 void NScript::CQ_NewOakValeIntroScript::CNOVI_CreatedBeetle::Main()
 {
     {
-        CScriptThingFunctor_00ef7ab0 functor(Me);
+        NScript::CIsThingConscious functor(Me);
         SetPredicate(functor);
     }
     Game->NewScriptFrame();

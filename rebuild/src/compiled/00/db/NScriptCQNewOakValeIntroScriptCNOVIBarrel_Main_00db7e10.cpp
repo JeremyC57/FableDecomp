@@ -25,18 +25,11 @@ class CCharString { public:
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
-struct CIsThingPredicate : public NScript::CPredicateBase {                         // vtable 0x012C2FE8: a predicate holding a script thing
-    CScriptThing Thing;                            // +0x04
-    CIsThingPredicate(const CScriptThing& thing) : Thing(thing) { }
-    ~CIsThingPredicate() { }
-};
+// Plan 3 kit o06 (kit n09's held port, on 0x00EF7AB0 in the pick-any form, kit o05): vtable 0x012C2FE8's predicate is NScript::CIsThingConscious
+//   (Ego_r + FableWin; slot owners 0x00CDDAB0 / 0x00CDDAE0, ??_G 0x00CDDB10, destructor 0x00EF7AB0), modelled by engine/CIsThingConscious.h; was a local CIsThingPredicate over a one-slot NScript::CPredicateBase stand-in.
+#include "engine/CIsThingConscious.h"
+inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingConscious::~CIsThingConscious() { }
 namespace NScript {
 class CQ_NewOakValeIntroScript {
 public:
@@ -62,7 +55,7 @@ public:
 void NScript::CQ_NewOakValeIntroScript::CNOVI_Barrel::Main()
 {
     {
-        CIsThingPredicate predicate(Me);
+        NScript::CIsThingConscious predicate(Me);
         SetPredicate(predicate);
     }
     Game->NewScriptFrame();

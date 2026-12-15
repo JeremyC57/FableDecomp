@@ -1,0 +1,7 @@
+# leaf ?Main@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00ef7ab0	b	pickany	25	84	n	n	??1CIsThingConscious@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??_GCIsThingConscious@NScript@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+# leaf ?Main@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CScriptThingFunctor_00ef7ab0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CTimer@@QAE@J@Z
+EQ	EQ	00cd4470	b,c	pickany	20	20	n	n	??1CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetTime@CTimer@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CScriptThingFunctor_00ef7ab0@@QAE@ABVCScriptThing@@@Z

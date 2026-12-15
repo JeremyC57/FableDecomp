@@ -1,0 +1,3 @@
+00d22f30 pk debt (EXTRA_RULES 2026-11-24): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0 object-identical to landed 00cdd6b0's copy
+00db7e10 pk debt (EXTRA_RULES 2026-11-24): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0 object-identical to landed 00cdd6b0's copy
+00db80c0 pk debt (EXTRA_RULES 2026-11-24): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0 object-identical to landed 00cdd6b0's copy

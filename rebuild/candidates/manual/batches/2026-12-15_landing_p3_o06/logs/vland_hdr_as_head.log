@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00d22f30   RELOCATION_MATCH PASS   Main
+00db7e10   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db7e10   RELOCATION_MATCH PASS   Main
+00db80c0   WARN SHARED_HEADER_AVAILABLE CTimer (engine/CTimer.h)
+00db80c0   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db80c0   RELOCATION_MATCH PASS   Main
+
+WINS: 3
+  00d22f30 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CKG_Sheriff::?Main@CKG_Sheriff@CQ_BreakSiegeScript@NScript@@EAEXXZ
+  00db7e10 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Barrel::?Main@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00db80c0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_CreatedBeetle::?Main@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@EAEXXZ

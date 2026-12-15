@@ -1,0 +1,9 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	11edb1d0bc26d1d00113bd2082cb855fb63c2c55	11edb1d0bc26d1d00113bd2082cb855fb63c2c55	same
+relocs	3	3	same
+  reloc	+8	type 6	??_7CIsThingConscious@NScript@@6B@
+  reloc	+d	type 20	??1CScriptThing@@UAE@XZ
+  reloc	+13	type 6	??_7CPredicateBase@NScript@@6B@
+IDENTICAL
