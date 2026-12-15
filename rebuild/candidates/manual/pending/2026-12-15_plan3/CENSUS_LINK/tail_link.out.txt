@@ -1,0 +1,4 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/names3/flink/tree2
+tail objects 5744 strong symbols reaching the tail 721 objects linked 7821
+rc=145
+rc=0

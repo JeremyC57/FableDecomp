@@ -1,0 +1,138 @@
+home	caller	n2_selection_home_caller	symbol	census_home	census_caller	join
+00410820	004085f0	2/2	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCControlsDef@@@@@Z	pickany	pickany	in_pickany_diff
+00410820	00408820	2/2	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCControlsDef@@@@@Z	pickany	pickany	in_pickany_diff
+00410890	004083e0	2/2	??$GetDef@VCConfigOptionsDefaultsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@@Z	pickany	pickany	in_pickany_diff
+004196b2	00417a58	2/1	??$GetDef@VCSoundDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042af3c	0041e6d3	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00583a92	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00583cd4	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00591b7f	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005af64e	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005b0aac	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005b3d7a	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005b43a2	2/1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042af3c	005b48a2	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005b4eba	2/1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042af3c	005b5be6	2/1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042af3c	005bd82e	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005bf77d	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005c47d5	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005c4f42	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005c574e	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005c5f11	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005c66b2	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005c8176	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005cbc36	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005d66ba	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005d94b0	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005d9aa0	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	005f4c8f	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00659164	2/1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042af3c	006700f0	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	006b0780	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	006bf9e0	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	0071da70	2/1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042af3c	007327f0	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00746860	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00750be0	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	0076c8a0	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	0076c9a0	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00772490	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00772510	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00772590	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	007744a0	2/1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042af3c	00774d20	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	007b7b60	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	007cbdc0	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	007eac10	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00801920	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042af3c	00801a50	2/1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042af3c	00811470	2/1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042af3c	008115a0	2/1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042af3c	008ed1f0	2/1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042b040	0041e6d3	2/2	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042b040	005b3c95	2/2	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042b040	005b413d	2/2	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042b040	005e4430	2/1	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042b040	00646dbd	2/1	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042b040	00706290	2/2	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042b040	00706370	2/2	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042b040	007066a0	2/2	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042b040	00706880	2/2	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042b040	00706950	2/2	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	pickany	in_pickany_diff
+0042b040	00706b50	2/1	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042b040	00846100	2/1	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042b040	00846410	2/1	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042b040	008946e0	2/1	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042b040	00894820	2/1	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042b040	00894950	2/1	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0042b040	008da0f0	2/1	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00430096	0042e204	2/2	??$GetDef@VCEngineDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineDef@@@@@Z	pickany	pickany	in_pickany_diff
+00485815	005b36e9	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	005cd33f	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	005d66ba	2/2	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	pickany	in_pickany_diff
+00485815	005f4a86	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	0061a6a0	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	00664ba0	2/2	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	pickany	in_pickany_diff
+00485815	00665e90	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	00666850	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	00667d30	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	006aebf0	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	006aeea0	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	006de8c0	2/2	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	pickany	in_pickany_diff
+00485815	006e2c00	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	006e3780	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	007079e0	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	00729410	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	007294a0	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	0072f170	2/2	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	pickany	in_pickany_diff
+00485815	00757b30	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	00757c90	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	008077b0	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	00811190	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	00811470	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	008115a0	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	008648a0	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	00864b30	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	008af850	2/2	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	pickany	in_pickany_diff
+00485815	008b7350	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	00962c10	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00485815	00963640	2/1	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+004ab840	0082d2d0	2/2	??$GetDef@VCThingBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBuildingDef@@@@@Z	pickany	pickany	in_pickany_diff
+00528760	0051fd80	2/2	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	pickany	pickany	in_pickany_diff
+005933c8	00583a92	2/2	??$GetSubDef@VCContextSensitiveItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@Z	pickany	pickany	in_pickany_diff
+005da300	005d9930	2/2	??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z	pickany	pickany	in_pickany_diff
+005ed4a0	005ea3c0	2/2	??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	pickany	pickany	in_pickany_diff
+005f81be	005f4c8f	2/2	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	pickany	pickany	in_pickany_diff
+005f81be	007eefe0	2/1	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0063f3a0	00747480	2/2	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z	pickany	pickany	in_pickany_diff
+00669580	00667450	2/1	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00669580	007317d0	2/2	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	pickany	pickany	in_pickany_diff
+00669580	0079acc0	2/1	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00669580	0079b6f0	2/1	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00669580	0079dcc0	2/2	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	pickany	pickany	in_pickany_diff
+00669580	007af0f0	2/2	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	pickany	pickany	in_pickany_diff
+00669580	007dd540	2/1	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00669580	008c9a40	2/1	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00669580	008dec80	2/1	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00669580	008eacb0	2/1	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00669640	00664d40	2/2	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	pickany	pickany	in_pickany_diff
+00669640	007363a0	2/1	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+006696b0	007355f0	2/1	??$GetSubDef@VCCombatAbilityUseProjectileWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityUseProjectileWeaponDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+00669770	00664d40	2/2	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	pickany	pickany	in_pickany_diff
+006b25e0	006b1a20	2/2	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	pickany	pickany	in_pickany_diff
+006b25e0	006b1d30	2/2	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	pickany	pickany	in_pickany_diff
+006b25e0	006b1f30	2/1	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+006b25e0	007f53b0	2/2	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	pickany	pickany	in_pickany_diff
+006d3e80	006d1e30	2/2	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	pickany	pickany	in_pickany_diff
+006d3e80	008338d0	2/2	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	pickany	pickany	in_pickany_diff
+006d3e80	00894b90	2/2	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	pickany	pickany	in_pickany_diff
+006f0f60	007355f0	2/1	??$GetSubDef@VCCombatAbilityStrafeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityStrafeDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0074d220	008c4fd0	2/1	??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0079bd80	0079acc0	2/1	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+0079bd80	008bc1a0	2/2	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	pickany	pickany	in_pickany_diff
+007d4bd0	007d3820	2/1	??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z	pickany	nodup	in_strong_list (a side is NODUPLICATES)
+007e5820	007e4e30	2/1	??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z	no_object	nodup	in_strong_list (a side is NODUPLICATES)
+0085abb0	00859660	2/2	??$GetDef@VCMeleeCombatKnockdownEffects@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@@Z	pickany	pickany	in_pickany_diff
+0085abb0	00859ef0	2/2	??$GetDef@VCMeleeCombatKnockdownEffects@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@@Z	pickany	pickany	in_pickany_diff
+00cd2a71	00cbfb7d	2/2	??$GetDef@VCCutsceneDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCutsceneDef@@@@@Z	pickany	pickany	in_pickany_diff

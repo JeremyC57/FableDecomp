@@ -1,0 +1,40 @@
+   70  GetSubDef<>
+   16  CPersistTraits::TransferBinaryIn
+   15  GetDef<>
+   10  Transfer<>
+    9  __uninitialized_copy<>
+    9  CDefClassBase::GetSubDef
+    8  Dest_val (global)
+    8  T::Get
+    8  vector::_M_insert_overflow
+    6  CTheRealGuildmaster::Alloc
+    5  GetAllThings<>
+    5  __uninitialized_fill_n<>
+    4  GetTCDriver<>
+    4  __destroy_aux<>
+    3  GetAllThingsInRoughArea<>
+    3  IS_THING_ALIVE<>
+    3  ctor CConsoleCommandLine
+    3  ctor CStringParser
+    3  opA map
+    3  opR CThingCompare_BestForTargeting2
+    3  opY CWideString
+    3  CDummy::Alloc
+    3  CSummonerToKill::Alloc
+    3  CWorldMap::ConvertWorldMapCoordsToLocalCoords
+    3  CCountedPointer::DeleteData
+    3  CThingBaseDef::GetSubDef
+    3  T::Hook
+    3  T::Init
+    3  CParticleEmitterList::Insert
+    3  MakeOne (global)
+    3  OnReadFinished (global)
+    3  CParticleSystem::ScaleParticleDimensions
+    2  TransferMap<>
+    2  __distance<>
+    2  ctor _List_base
+    2  ctor vector
+    2  ctor C3DDummyObject
+    2  ctor C3DOrientationInterpolator
+    2  ctor C3DPositionInterpolator
+    2  ctor CArenaRoundDef

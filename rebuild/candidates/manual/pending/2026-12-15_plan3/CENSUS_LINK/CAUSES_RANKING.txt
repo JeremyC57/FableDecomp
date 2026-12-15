@@ -1,0 +1,60 @@
+## size mode (compile flags): 133 symbols (2 GetDef / GetSubDef, N2's)
+  cause flags: 133
+      18  vector::erase
+      14  vector::_M_insert_overflow
+      11  vector::resize
+       9  vector::_M_fill_insert
+       4  _Rb_tree::_M_create_node
+       3  __copy<>
+       3  operator[] map
+       3  CCountedPointer::DeleteData
+       3  CVectorMap::Insert
+       3  vector::reserve
+       2  GetDef<>
+       2  __destroy_aux<>
+## out-of-line inline body: 447 symbols (3 GetDef / GetSubDef, N2's)
+  cause outofline: 263
+  cause inlined: 184
+      35  vector::_M_insert_overflow
+      30  CCountedPointer::DeleteData
+      28  _Rb_tree::_M_create_node
+      15  vector::erase
+      14  operator[] map
+      10  _Rb_tree::erase
+       9  GetAllThingsInRoughArea<>
+       8  __copy<>
+       6  ctor vector
+       5  GetAllLeafThings<>
+       5  ctor CIntelligentPointer
+       5  deleting dtor CDynamicObjectHeap
+## stand-in body: 686 symbols (1 GetDef / GetSubDef, N2's)
+  cause callees: 674
+  cause standin: 12
+       6  deleting dtor CTheRealGuildmaster
+       5  deleting dtor CLevelScriptBase
+       3  deleting dtor CDummy
+       3  deleting dtor CSummonerToKill
+       3  vector::erase
+       2  checked_delete<>
+       2  deleting dtor CBCGameMaster
+       2  deleting dtor CCampHostageDoor
+       2  deleting dtor CInvisibleCage
+       2  deleting dtor CKG_Chief
+       2  deleting dtor CMagicBarrier
+       2  deleting dtor CMazeAtTavern
+## other: 151 symbols (11 GetDef / GetSubDef, N2's)
+  cause codegen: 128
+  cause letters: 20
+  cause vftable: 3
+      14  CCountedPointer::ReleaseData
+      10  GetDef<>
+       9  vector::resize
+       8  vector::push_back
+       6  GetPBestThingInRoughArea<>
+       5  ctor CCountedPointer
+       4  GetAllThings<>
+       4  __find<>
+       4  CDynamicObjectHeap::Alloc
+       3  ctor CIntelligentPointer
+       3  operator[] map
+       2  ??$?0VCQuestInfoElementCounter
