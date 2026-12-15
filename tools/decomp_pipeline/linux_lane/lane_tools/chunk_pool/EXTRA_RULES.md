@@ -764,3 +764,10 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   any exact-name gate step compare `?A0x` leaves with the 8 hex digits normalised (objeq_rename's `N()`), while still requiring the
   `?A0x` token on both sides. Committed text carrying such a leaf (LEAFEQ names, EXPECTED_MOVES, reloc_bindings, stand-in table
   lines) holds the normalised form, never a tree-specific hash; a kit with such leaves is gated from two different root paths.
+- **A home's COMDAT selection fix and DIFFERENT caller copies** (advisor ruling, S2_SELFIX-5): a kit that changes a home's COMDAT
+  selection (NODUPLICATES -> pick-any) may not land while any landed pick-any caller copy of that symbol is comdat_cmp DIFFERENT from the
+  home. Changing the selection turns that copy's loud LNK2005 into a silent link-order pick. Such a kit takes only homes whose every
+  caller copy is IDENTICAL, absent, or strong (which stays a loud LNK2005, booked as a caller port), and proves it with its copy
+  census. The one booked exception is S2_SELFIX's 7 pairs (91e8ee42be), which are T3 caller ports marked "silent since 91e8ee42be, fix at
+  once" and are not `pick-any debt (copy)`. Until the shared gate's 6b compares copies on a selection change (tools02g), the kit's own copy
+  census is the proof.
