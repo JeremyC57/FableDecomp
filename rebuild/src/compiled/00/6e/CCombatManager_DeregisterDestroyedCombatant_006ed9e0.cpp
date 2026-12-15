@@ -1,5 +1,5 @@
-// CCombatManager::DeregisterDestroyedCombatant(CThingCreatureBase* creature) -- take a destroyed creature out of combat: as an attacker (telling its target's stealth component that the danger is over) and as an attacked combatant
-// Leaf: ?DeregisterDestroyedCombatant@CCombatManager@@QAEXPAVCThingCreatureBase@@@Z
+// CCombatManager::DeregisterDestroyedCombatant(CThingCreatureBase& creature) -- take a destroyed creature out of combat: as an attacker (telling its target's stealth component that the danger is over) and as an attacked combatant
+// Leaf: ?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z
 // Name fix (NF96 part 2, q11460): the local CTCStealth declared SetAsInDanger (CThing* source, EDangerStatus status) and bound a stand-in spelling of 0x00747B80;
 //   now the Ego_r.pdb + FableWin.pdb ?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z (engine/CTCStealth.h signature;
 //   the reference and the enum push the same words).
@@ -53,19 +53,19 @@ class CCombatManager { public:
     std::map<unsigned __int64, CCombatantInfo> Combatants;   // +0x10
     private: void DeregisterAttackingCombatant(CThingCreatureBase& creature); public:   // 0x006ED510 (Ego_r.pdb + FableWin.pdb, private)
     void DeregisterAttackedCombatant(CThingCreatureBase* creature);    // 0x006ED8C0
-    void DeregisterDestroyedCombatant(CThingCreatureBase* creature);
+    void DeregisterDestroyedCombatant(CThingCreatureBase& creature);
 };
 
-void CCombatManager::DeregisterDestroyedCombatant(CThingCreatureBase* creature)
+void CCombatManager::DeregisterDestroyedCombatant(CThingCreatureBase& creature)
 {
-    if (creature->IsInMeleeAsAttacker()) {
-        unsigned __int64 id = creature->GetUniqueID();
+    if (creature.IsInMeleeAsAttacker()) {
+        unsigned __int64 id = creature.GetUniqueID();
         CThingCreatureBase* attacked = Combatants.find(id)->second.AttackerInfo.Attacked;
-        DeregisterAttackingCombatant(*creature);
+        DeregisterAttackingCombatant(creature);
         CTCStealth* stealth;
         if (attacked->GetTC(TCI_STEALTH, &stealth))
-            stealth->SetAsInDanger(*creature, NStealth::DANGER_STATUS_NULL);
+            stealth->SetAsInDanger(creature, NStealth::DANGER_STATUS_NULL);
     }
-    if (creature->IsInMeleeAsAttacked())
-        DeregisterAttackedCombatant(creature);
+    if (creature.IsInMeleeAsAttacked())
+        DeregisterAttackedCombatant(&creature);
 }

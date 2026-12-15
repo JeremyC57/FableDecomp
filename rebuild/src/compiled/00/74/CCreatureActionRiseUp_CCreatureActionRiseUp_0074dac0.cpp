@@ -1,4 +1,5 @@
-// CCreatureAction_RiseUp::CCreatureAction_RiseUp(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 240, GetSoundPair(owner, null name)), animation "RISE_UP", target flag set
+// Leaf: ??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+// CCreatureAction_RiseUp::CCreatureAction_RiseUp(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, thing, 240, GetSoundPair(owner, null name)), animation "RISE_UP", target flag set
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0074DAC0, length 128 bytes. Vtable 0x01268C9C.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair(CThingCreatureBase*, const CCharString&) @ 0x008561A0
 // (`__fastcall`, CSoundPair returned through the hidden pointer), CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long,
@@ -35,11 +36,11 @@ public:
 class CCreatureAction_RiseUp : public CCombatActionBase { public:   // vtable 0x01268C9C
     bool m_hasTarget;                       // +0x114 (descriptive: 1 here, 0 from the one-argument overload)
     virtual void v00();
-    CCreatureAction_RiseUp(CThingCreatureBase* owner, CThing* thing);
+    CCreatureAction_RiseUp(CThingCreatureBase& owner, CThing& thing);
 };
 
-CCreatureAction_RiseUp::CCreatureAction_RiseUp(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 240, GetSoundPair(*owner, 0))
+CCreatureAction_RiseUp::CCreatureAction_RiseUp(CThingCreatureBase& owner, CThing& thing)
+    : CCombatActionBase(&owner, &thing, 240, GetSoundPair(owner, 0))
 {
     {
         CCharString name("RISE_UP", -1);

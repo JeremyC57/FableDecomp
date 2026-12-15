@@ -1,4 +1,5 @@
-// CCreatureAction_OnGenerate::CCreatureAction_OnGenerate(CThingCreatureBase*) -- base CCombatActionBase(owner, 250, GetSoundPair(owner, CCharString(0)))
+// Leaf: ??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z
+// CCreatureAction_OnGenerate::CCreatureAction_OnGenerate(CThingCreatureBase&) -- base CCombatActionBase(owner, 250, GetSoundPair(owner, CCharString(0)))
 // Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CCharString_Retail); name-only.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0074DBB0, length 79 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 (null text, -1), GetSoundPair(const CCharString&,
@@ -41,10 +42,10 @@ public:
 
 class CCreatureAction_OnGenerate : public CCombatActionBase { public:
     virtual void v00();                         // own vtable 0x01268DEC
-    CCreatureAction_OnGenerate(CThingCreatureBase* owner);
+    CCreatureAction_OnGenerate(CThingCreatureBase& owner);
 };
 
-CCreatureAction_OnGenerate::CCreatureAction_OnGenerate(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 250, GetSoundPair(*owner, static_cast<const char*>(0)))
+CCreatureAction_OnGenerate::CCreatureAction_OnGenerate(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 250, GetSoundPair(owner, static_cast<const char*>(0)))
 {
 }

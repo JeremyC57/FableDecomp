@@ -1,0 +1,7 @@
+007ee7e0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 BAD notes 0
+  0 BAD 004a9710 ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+007ee7e0.obj ??_7CCreatureAction_OpenChest@@6B@ retail 0127173c slots 1 BAD notes 0
+  0 BAD 007ee870 ?v00@CCreatureAction_OpenChest@@UAEXXZ want ?CCreatureAction_OpenChest_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 52, 1 emitted (our table is short)
+GATE2 BAD

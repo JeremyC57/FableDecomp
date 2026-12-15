@@ -1,5 +1,5 @@
 // CInputProcessInventoryTradeScreen::ProcessInput(const CInputEvent& event, CProcessedInput& processed) -- refresh the process (own virtual slot 9), then route input to the front end and the hero's inventory map (component 0x1B): pressed / held / released menu actions become front-end events, held action 0x48 queues a close-inventory game event, released d-pad actions zoom (front-end slot 38) or pan the map, mouse moves update the cursor and the wheel scrolls the menu
-// Leaf: ProcessInput
+// Leaf: ?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Flags: /GS
@@ -139,7 +139,7 @@ public:
 class CInputProcessInventoryTradeScreen : public CInputProcessGameBase {
 public:
     CMousePosition GetMousePosition(const CInputEvent& event) const { return event.Position; }
-    void ProcessInput(const CInputEvent& event, CProcessedInput& processed);
+    virtual void ProcessInput(const CInputEvent& event, CProcessedInput& processed);
 };
 
 void CInputProcessInventoryTradeScreen::ProcessInput(const CInputEvent& event, CProcessedInput& processed)

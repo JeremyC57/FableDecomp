@@ -46023,3 +46023,14 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?SetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEXKABVCEnginePrimitive@@K@Z	00bc65d0	00bc65d0
 ?AddChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEKABVCEnginePrimitive@@K@Z	00be2310	00be2310
 ?SetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEXKABVCEnginePrimitive@@K@Z	00be23f0	00be23f0
+?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	00459353	00459353
+?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z	00469c2e	00469c2e
+?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z	004e299b	004e299b
+?Transfer@CHeroSuitDef@@UAEXAAVCPersistContext@@@Z	004e55f1	004e55f1
+?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z	004e7e36	004e7e36
+?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z	004e8987	004e8987
+?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z	004e9caa	004e9caa
+?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z	004ea20e	004ea20e
+?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z	004ede1b	004ede1b
+?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068b7c0	0068b7c0
+?OnAppearanceClear@CTCLook@@UAEXXZ	00751a90	00751a90

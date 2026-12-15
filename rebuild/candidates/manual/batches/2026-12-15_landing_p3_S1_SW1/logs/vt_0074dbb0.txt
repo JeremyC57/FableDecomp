@@ -1,0 +1,5 @@
+0074dbb0.obj ??_7CCreatureAction_OnGenerate@@6B@ retail 01268dec slots 1 BAD notes 0
+  0 BAD 0074ddf0 ?v00@CCreatureAction_OnGenerate@@UAEXXZ want ?CCreatureAction_OnGenerate_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_OnGenerate@@HI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 74, 1 emitted (our table is short)
+GATE2 BAD

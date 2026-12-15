@@ -1,4 +1,5 @@
-// CCombatAction_GenericResponseToDrain::CCombatAction_GenericResponseToDrain(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 250, zeroed CSoundPair)
+// Leaf: ??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+// CCombatAction_GenericResponseToDrain::CCombatAction_GenericResponseToDrain(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, thing, 250, zeroed CSoundPair)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0066A690, oracle length 58 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -25,10 +26,10 @@ class CCombatActionBase { public:
 
 class CCombatAction_GenericResponseToDrain : public CCombatActionBase { public:
     virtual void v00();
-    CCombatAction_GenericResponseToDrain(CThingCreatureBase* owner, CThing* thing);
+    CCombatAction_GenericResponseToDrain(CThingCreatureBase& owner, CThing& thing);
 };
 
-CCombatAction_GenericResponseToDrain::CCombatAction_GenericResponseToDrain(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 250, CSoundPair())
+CCombatAction_GenericResponseToDrain::CCombatAction_GenericResponseToDrain(CThingCreatureBase& owner, CThing& thing)
+    : CCombatActionBase(&owner, &thing, 250, CSoundPair())
 {
 }

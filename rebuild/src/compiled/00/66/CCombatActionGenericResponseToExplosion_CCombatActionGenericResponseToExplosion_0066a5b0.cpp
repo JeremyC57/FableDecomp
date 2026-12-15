@@ -1,5 +1,5 @@
-// CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion(CThingCreatureBase*, CThing*, const C3DVector&, const C3DVector&) -- constructor
-// Leaf: ??0CCombatAction_GenericResponseToExplosion
+// CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion(CThingCreatureBase&, CThing&, const C3DVector&, const C3DVector&) -- constructor
+// Leaf: ??0CCombatAction_GenericResponseToExplosion@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0066A5B0, 160-byte slot (157 bytes of code).
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030,
@@ -57,14 +57,14 @@ class CCombatAction_GenericResponseToExplosion : public CCombatActionBase { publ
     float HitDir_Z;                         // +0x130
     bool FlipFacing;                        // +0x134
     virtual void v00();
-    CCombatAction_GenericResponseToExplosion(CThingCreatureBase* owner, CThing* explosion,
+    CCombatAction_GenericResponseToExplosion(CThingCreatureBase& owner, CThing& explosion,
                                              const C3DVector& pointOfHit, const C3DVector& hitDir);
 };
 
-CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion(CThingCreatureBase* owner, CThing* explosion,
+CCombatAction_GenericResponseToExplosion::CCombatAction_GenericResponseToExplosion(CThingCreatureBase& owner, CThing& explosion,
                                                                                    const C3DVector& pointOfHit, const C3DVector& hitDir)
-    : CCombatActionBase(*owner, 250, CSoundPair()),
-      PExplosion(explosion),
+    : CCombatActionBase(owner, 250, CSoundPair()),
+      PExplosion(&explosion),
       PointOfHit_X(pointOfHit.X), PointOfHit_Y(pointOfHit.Y), PointOfHit_Z(pointOfHit.Z),
       HitDir_X(hitDir.X), HitDir_Y(hitDir.Y), HitDir_Z(hitDir.Z),
       FlipFacing(false)

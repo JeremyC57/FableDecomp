@@ -3708,7 +3708,7 @@ address	symbol	status	leaf_given
 004e290e	?CTCGatherPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e2947	?CTCGatherPointRadialArea_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e2963	?Copy@CCreatureModeDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CCreatureModeDef@@UAEXPBVCDefClassBase@@@Z
-004e299b	?Copy@CParticleAttacherDef@@QAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
+004e299b	?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z
 004e29ba	??4CParticleAttachmentInfoVector@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	operator_assign
 004e2aec	?ReleaseFirstMember_004e2aec@CFirstMemberOwner_004e2aec@@QAEXXZ	RELOCATION_MATCH	?ReleaseFirstMember_004e2aec@CFirstMemberOwner_004e2aec@
 004e2b10	??_GCParticleAttacherDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCParticleAttacherDef@@UAEPAXI@Z
@@ -6272,7 +6272,7 @@ address	symbol	status	leaf_given
 006149b0	??$fill_n@PA_KI_K@std@@YIPA_KPA_KIAB_K@Z	MATCH	??$fill_n@
 00614a10	?_M_find@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@U?$allocator@J@2@@std@@QBEPAU?$_Rb_tree_node@J@2@ABJ@Z	MATCH	?_M_find@
 00614af0	?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXPAVCMemoryDataInputStream@@PAVCUIMiniMapMarker@CTCInventoryMap@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@
-00614da0	?TransferBinaryIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXPAVCMemoryDataInputStream@@PAVCUIRegionInfo@CTCInventoryMap@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@
+00614da0	?TransferBinaryIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIRegionInfo@CTCInventoryMap@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIRegionInfo@CTCInventoryMap@@@Z
 00615220	?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ	MATCH	?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ
 00615250	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 006152c0	??0list_T_0x8_006152c0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_006152c0@std@@
@@ -7142,10 +7142,10 @@ address	symbol	status	leaf_given
 0066a1c0	?OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 0066a4e0	?SetActionForMelee@CThingCreatureBase@@QAE_NH@Z	MATCH	SetActionForMelee
 0066a510	?DestroyMembers@CObject_0066a510@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
-0066a5b0	??0CCombatAction_GenericResponseToExplosion@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVC3DVector@@2@Z	RELOCATION_MATCH	??0CCombatAction_GenericResponseToExplosion
+0066a5b0	??0CCombatAction_GenericResponseToExplosion@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	RELOCATION_MATCH	??0CCombatAction_GenericResponseToExplosion@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z
 0066a650	?IsUsingAnimationMovement@CCombatAction_GenericResponseToExplosion@@UBE_NXZ	MATCH	?IsUsingAnimationMovement@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
 0066a660	?IsOverrideableByActionOfSamePriority@CCombatAction_GenericResponseToExplosion@@UBE_NXZ	MATCH	?IsOverrideableByActionOfSamePriority@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
-0066a690	??0CCombatAction_GenericResponseToDrain@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCombatAction_GenericResponseToDrain@
+0066a690	??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 0066a6f0	?vecDeletingDestructor@CThingCreatureBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0066a710	?CCombatAction_GenericResponseToDecapitation_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericResponseToDecapitation@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0066a730	?CCombatAction_GenericResponseToExplosion_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -7548,7 +7548,7 @@ address	symbol	status	leaf_given
 00689df0	?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 0068ad90	?Init@CInputProcessHeroAbilitiesScreen@@UAEXXZ	RELOCATION_MATCH	Init
 0068b2e0	?ProcessInput@CInputProcessInventoryExperienceScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
-0068b7c0	?ProcessInput@CInputProcessInventoryTradeScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
+0068b7c0	?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 0068bc20	?Init@CInputProcessInventoryQuestsScreen@@UAEXXZ	RELOCATION_MATCH	Init
 0068c6e0	?ProcessInput@CInputProcessClickPastText@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
 0068c760	?ProcessInput@CInputProcessBButtonExitMode@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
@@ -9854,12 +9854,12 @@ address	symbol	status	leaf_given
 0074d5d0	?clear@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXXZ	MATCH	?clear@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXXZ
 0074d600	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingCreatureBase@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@
 0074da00	?GetClassTypeName@CTCCreatureGenerator@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureGenerator@@UBE?AVCCharString@@XZ
-0074dac0	??0CCreatureAction_RiseUp@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_RiseUp@
+0074dac0	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 0074db40	?IsKnockdownStrike@CCreatureAction_RiseUp@@UBE_NXZ	MATCH	?IsKnockdownStrike@CCreatureAction_RiseUp@@UBE_NXZ
 0074db50	?IsBlockable@CCreatureAction_RiseUp@@UBE_NXZ	MATCH	?IsBlockable@CCreatureAction_RiseUp@@UBE_NXZ
 0074db60	?IsToEvadeAllHits@CCreatureAction_RiseUp@@UBE_NXZ	MATCH	?IsToEvadeAllHits@CCreatureAction_RiseUp@@UBE_NXZ
 0074db80	?GetAnimationTransitionInTime@CCreatureAction_RiseUp@@UBEJXZ	MATCH	?GetAnimationTransitionInTime@CCreatureAction_RiseUp@@UBEJXZ
-0074dbb0	??0CCreatureAction_OnGenerate@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_OnGenerate@
+0074dbb0	??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z
 0074dc00	?IsToEvadeAllHits@CCreatureAction_OnGenerate@@UBE_NXZ	MATCH	?IsToEvadeAllHits@CCreatureAction_OnGenerate@@UBE_NXZ
 0074dc10	?GetAnimationTransitionInTime@CCreatureAction_OnGenerate@@UBEJXZ	MATCH	?GetAnimationTransitionInTime@CCreatureAction_OnGenerate@@UBEJXZ
 0074dc20	?IsToFaceTargetAtStart@CCreatureAction_OnGenerate@@UBE_NXZ	MATCH	IsToFaceTargetAtStart
@@ -11408,7 +11408,7 @@ address	symbol	status	leaf_given
 007ee5a0	?OnInitialActivate@CTCVillageMember@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCVillageMember
 007ee660	??$GetPFirstThing@VCThingFilter_HasTC@@$$CBVCThingVillage@@@CThingSearchToolsMethods@@QAE_NABVCThingFilter_HasTC@@PAPBVCThingVillage@@@Z	RELOCATION_MATCH	GetPFirstThing
 007ee7a0	?DestroyMembers@CCreatureAction_007ee7a0@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
-007ee7e0	??0CCreatureAction_OpenChest@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	RELOCATION_MATCH	??0CCreatureAction_OpenChest@
+007ee7e0	??0CCreatureAction_OpenChest@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	RELOCATION_MATCH	??0CCreatureAction_OpenChest@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
 007ee850	?IsToHaveEmptyHands@CCreatureAction_OpenChest@@UBE_NXZ	MATCH	?IsToHaveEmptyHands@CCreatureAction_OpenChest@@UBE_NXZ
 007ee860	?IsToReplaceItemIfRemoved@CCreatureAction_OpenChest@@UBE_NXZ	MATCH	?IsToReplaceItemIfRemoved@CCreatureAction_OpenChest@@UBE_NXZ
 007ee870	?CCreatureAction_OpenChest_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -30553,3 +30553,13 @@ address	symbol	status	leaf_given
 008bcfb0	??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@AAVCThing@@AAVC3DVector@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@AAVCThing@@AAVC3DVector@@_N@Z
 008c0620	?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ
 008c4ea0	??0CCreatureAction_ScorpionCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z	RELOCATION_MATCH	??0CCreatureAction_ScorpionCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z
+00459353	?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z
+00469c2e	?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z
+004e55f1	?Transfer@CHeroSuitDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CHeroSuitDef@@UAEXAAVCPersistContext@@@Z
+004e7e36	?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z
+004e8987	?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z
+004e9caa	?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z
+004ea20e	?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z
+004ede1b	?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z
+006ed9e0	?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z
+00751a90	?OnAppearanceClear@CTCLook@@UAEXXZ	RELOCATION_MATCH	?OnAppearanceClear@CTCLook@@UAEXXZ

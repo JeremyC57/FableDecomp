@@ -1,5 +1,5 @@
-// CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferBinaryIn(CMemoryDataInputStream* stream, CUIRegionInfo* value) -- binary read of one region's shop/house counts: reset to a zeroed record, then the ten longs (TatooShops before TitleShops, as written)
-// Leaf: ?TransferBinaryIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@
+// CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferBinaryIn(CMemoryDataInputStream& stream, CUIRegionInfo& value) -- binary read of one region's shop/house counts: reset to a zeroed record, then the ten longs (TatooShops before TitleShops, as written)
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIRegionInfo@CTCInventoryMap@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00614DA0, 990 bytes, `ret 8` (traits `this` unused).
 // Ego_r.pdb: ?TransferBinaryIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@
 //   AAVCUIRegionInfo@CTCInventoryMap@@@Z and the default constructor ??0CUIRegionInfo@CTCInventoryMap@@QAE@XZ;
@@ -61,30 +61,30 @@ public:
 
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<long> {
-    FABLE_FORCEINLINE void TransferBinaryIn(CMemoryDataInputStream* stream, long* value)
+    FABLE_FORCEINLINE void TransferBinaryIn(CMemoryDataInputStream& stream, long& value)
     {
         long number;
-        static_cast<CMemoryDataInputStreamReader*>(stream)->Read(&number, sizeof(number));
-        *value = number;
+        static_cast<CMemoryDataInputStreamReader&>(stream).Read(&number, sizeof(number));
+        value = number;
     }
 };
 template <> struct CPersistTraits<CTCInventoryMap::CUIRegionInfo> {
-    void TransferBinaryIn(CMemoryDataInputStream* stream, CTCInventoryMap::CUIRegionInfo* value);
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CTCInventoryMap::CUIRegionInfo& value);
 };
 
-void CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferBinaryIn(CMemoryDataInputStream* stream,
-                                                                      CTCInventoryMap::CUIRegionInfo* value)
+void CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferBinaryIn(CMemoryDataInputStream& stream,
+                                                                      CTCInventoryMap::CUIRegionInfo& value)
 {
-    *value = CTCInventoryMap::CUIRegionInfo();
+    value = CTCInventoryMap::CUIRegionInfo();
     CPersistTraits<long> longTraits;
-    longTraits.TransferBinaryIn(stream, &value->Region);
-    longTraits.TransferBinaryIn(stream, &value->Shops);
-    longTraits.TransferBinaryIn(stream, &value->BarberShops);
-    longTraits.TransferBinaryIn(stream, &value->TatooShops);
-    longTraits.TransferBinaryIn(stream, &value->TitleShops);
-    longTraits.TransferBinaryIn(stream, &value->ShopsForSale);
-    longTraits.TransferBinaryIn(stream, &value->HousesForSale);
-    longTraits.TransferBinaryIn(stream, &value->ShopsOwned);
-    longTraits.TransferBinaryIn(stream, &value->HousesOwned);
-    longTraits.TransferBinaryIn(stream, &value->Taverns);
+    longTraits.TransferBinaryIn(stream, value.Region);
+    longTraits.TransferBinaryIn(stream, value.Shops);
+    longTraits.TransferBinaryIn(stream, value.BarberShops);
+    longTraits.TransferBinaryIn(stream, value.TatooShops);
+    longTraits.TransferBinaryIn(stream, value.TitleShops);
+    longTraits.TransferBinaryIn(stream, value.ShopsForSale);
+    longTraits.TransferBinaryIn(stream, value.HousesForSale);
+    longTraits.TransferBinaryIn(stream, value.ShopsOwned);
+    longTraits.TransferBinaryIn(stream, value.HousesOwned);
+    longTraits.TransferBinaryIn(stream, value.Taverns);
 }

@@ -1,0 +1,99 @@
+addr       parity           behav  name
+00459353   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00459353   WARN RELOC_NAME: ?Xfer_00459363@CPersistContext@@QAEXPAX@Z -> 00459363 labelled 'CPersistContext::Transfer<ECreatureAbility>'
+00459353   RELOCATION_MATCH PASS   Transfer
+00469c2e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00469c2e   WARN SHARED_HEADER_AVAILABLE CTextureReplacementDef (engine/CTextureReplacementDef.h)
+00469c2e   WARN RELOC_NAME: ?Xfer_00469c3e@CPersistContext@@QAEXPAX@Z -> 00469c3e labelled 'CPersistContext::TransferBinary_00469c3e'
+00469c2e   RELOCATION_MATCH PASS   Transfer
+004e299b   WARN SHARED_HEADER_AVAILABLE CParticleAttacherDef (engine/CParticleAttacherDef.h)
+004e299b   WARN RELOC_NAME: ?Copy_004e29ba@SubDef@@QAEXPBX@Z -> 004e29ba labelled 'CParticleMorphs::operator_assign'
+004e299b   RELOCATION_MATCH PASS   Copy
+004e55f1   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e55f1   WARN SHARED_HEADER_AVAILABLE CHeroSuitDef (engine/CHeroSuitDef.h)
+004e55f1   WARN RELOC_NAME: ?Xfer_004e5601@CPersistContext@@QAEXPAX@Z -> 004e5601 labelled 'CPersistContext::TransferMap<long, EClothingSuitPart>'
+004e55f1   RELOCATION_MATCH PASS   Transfer
+004e7e36   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e7e36   WARN SHARED_HEADER_AVAILABLE CSkeletalMorphDef (engine/CSkeletalMorphDef.h)
+004e7e36   WARN RELOC_NAME: ?Xfer_004657f2@CPersistContext@@QAEXPAX@Z -> 004657f2 labelled 'CPersistContext::TransferVector<CDefString>'
+004e7e36   RELOCATION_MATCH PASS   Transfer
+004e8987   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e8987   WARN SHARED_HEADER_AVAILABLE CContainerRewardHeroDef (engine/CContainerRewardHeroDef.h)
+004e8987   WARN RELOC_NAME: ?Xfer_004e8997@CPersistContext@@QAEXPAX@Z -> 004e8997 labelled 'CPersistContext::TransferBinary_004e8997'
+004e8987   RELOCATION_MATCH PASS   Transfer
+004e9caa   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e9caa   WARN SHARED_HEADER_AVAILABLE CParticleAttacherDef (engine/CParticleAttacherDef.h)
+004e9caa   WARN RELOC_NAME: ?Xfer_004e9cba@CPersistContext@@QAEXPAX@Z -> 004e9cba labelled 'CPersistContext::TransferBinary_004e9cba'
+004e9caa   RELOCATION_MATCH PASS   Transfer
+004ea20e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ea20e   WARN SHARED_HEADER_AVAILABLE CReplaceableMeshDef (engine/CReplaceableMeshDef.h)
+004ea20e   WARN RELOC_NAME: ?Xfer_004ea21e@CPersistContext@@QAEXPAX@Z -> 004ea21e labelled 'CPersistContext::Transfer<NGraphicAppearance::CReplaceableMeshes>'
+004ea20e   RELOCATION_MATCH PASS   Transfer
+004ede1b   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ede1b   WARN RELOC_NAME: ?Xfer_004ede2b@CPersistContext@@QAEXPAX@Z -> 004ede2b labelled 'CPersistContext::TransferVectorOfSubComponents<CMultiStaticMeshEntryDef>'
+004ede1b   RELOCATION_MATCH PASS   Transfer
+00614da0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00614da0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00614da0   RELOCATION_MATCH PASS   TransferBinaryIn
+0066a5b0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0066a5b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0066a5b0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0066a5b0   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericResponseToExplosion (engine/CCombatAction_GenericResponseToExplosion.h)
+0066a5b0   RELOCATION_MATCH PASS   CCombatAction_GenericResponseToExplosion
+0066a690   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0066a690   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0066a690   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericResponseToDrain (engine/CCombatAction_GenericResponseToDrain.h)
+0066a690   RELOCATION_MATCH PASS   CCombatAction_GenericResponseToDrain
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0068b7c0   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryTradeScreen (engine/CInputProcessInventoryTradeScreen.h)
+0068b7c0   WARN RELOC_NAME: ?GetWheelDelta@CInputEvent@@QBEMXZ -> 00a03bb0 labelled 'CInputEvent::GetMouseWheelMovement'
+0068b7c0   RELOCATION_MATCH PASS   ProcessInput
+006ed9e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006ed9e0   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+006ed9e0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+006ed9e0   RELOCATION_MATCH PASS   DeregisterDestroyedCombatant
+0074dac0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0074dac0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0074dac0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_RiseUp (engine/CCreatureAction_RiseUp.h)
+0074dac0   RELOCATION_MATCH PASS   CCreatureAction_RiseUp
+0074dbb0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0074dbb0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0074dbb0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_OnGenerate (engine/CCreatureAction_OnGenerate.h)
+0074dbb0   RELOCATION_MATCH PASS   CCreatureAction_OnGenerate
+00751a90   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00751a90   MATCH            PASS   OnAppearanceClear
+007ee7e0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+007ee7e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007ee7e0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+007ee7e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_OpenChest (engine/CCreatureAction_OpenChest.h)
+007ee7e0   WARN RELOC_NAME: ?GetRandomLoadedAnim@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z -> 006924b0 labelled 'CCreatureActionBase::GetRandomAnimFromName'
+007ee7e0   RELOCATION_MATCH PASS   CCreatureAction_OpenChest
+
+WINS: 18
+  00459353 RELOCATION_MATCH CCreatureAbilityDef::?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z
+  00469c2e RELOCATION_MATCH CTextureReplacementDef::?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z
+  004e299b RELOCATION_MATCH CParticleAttacherDef::?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z
+  004e55f1 RELOCATION_MATCH CHeroSuitDef::?Transfer@CHeroSuitDef@@UAEXAAVCPersistContext@@@Z
+  004e7e36 RELOCATION_MATCH CSkeletalMorphDef::?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z
+  004e8987 RELOCATION_MATCH CContainerRewardHeroDef::?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z
+  004e9caa RELOCATION_MATCH CParticleAttacherDef::?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z
+  004ea20e RELOCATION_MATCH CReplaceableMeshDef::?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z
+  004ede1b RELOCATION_MATCH CMultiStaticMeshDef::?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z
+  00614da0 RELOCATION_MATCH CPersistTraits<CTCInventoryMap::CUIRegionInfo>::?TransferBinaryIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIRegionInfo@CTCInventoryMap@@@Z
+  0066a5b0 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::??0CCombatAction_GenericResponseToExplosion@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z
+  0066a690 RELOCATION_MATCH CCombatAction_GenericResponseToDrain::??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  0068b7c0 RELOCATION_MATCH CInputProcessInventoryTradeScreen::?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+  006ed9e0 RELOCATION_MATCH CCombatManager::?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z
+  0074dac0 RELOCATION_MATCH CCreatureAction_RiseUp::??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  0074dbb0 RELOCATION_MATCH CCreatureAction_OnGenerate::??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z
+  00751a90 MATCH CTCLook::?OnAppearanceClear@CTCLook@@UAEXXZ
+  007ee7e0 RELOCATION_MATCH CCreatureAction_OpenChest::??0CCreatureAction_OpenChest@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z

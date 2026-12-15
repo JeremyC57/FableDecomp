@@ -1,4 +1,5 @@
-// CCreatureAction_OpenChest::CCreatureAction_OpenChest(CThingCreatureBase*, CThing*, const CCharString&) -- creature action playing a random loaded animation of the given name (speeds -1.0/1.0, silent sound pair) on the chest it holds
+// Leaf: ??0CCreatureAction_OpenChest@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
+// CCreatureAction_OpenChest::CCreatureAction_OpenChest(CThingCreatureBase&, CThing&, const CCharString&) -- creature action playing a random loaded animation of the given name (speeds -1.0/1.0, silent sound pair) on the chest it holds
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007EE7E0, length 105 bytes, `ret 0Ch`. Vtable 0x0127173C.
 // Identity: the stored vtable 0x0127173C is CCreatureAction_OpenChest (rtti-vtables.tsv); the catalog label
 //   "CCreatureAction_GetOutOfBed" is propagated. Ego_r.pdb: PChest CIntelligentPointer<CThing> at +0xb4 (PDB
@@ -47,11 +48,11 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
 class CCreatureAction_OpenChest : public CCreatureActionBase { public:   // vtable 0x0127173C
     CIntelligentPointer<CThing> PChest;     // +0xa8 (PDB +0xb4)
     virtual void v00();
-    CCreatureAction_OpenChest(CThingCreatureBase* owner, CThing* chest, const CCharString& animation);
+    CCreatureAction_OpenChest(CThingCreatureBase& owner, CThing& chest, const CCharString& animation);
 };
 
-CCreatureAction_OpenChest::CCreatureAction_OpenChest(CThingCreatureBase* owner, CThing* chest, const CCharString& animation)
-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomLoadedAnim(owner, animation), CSoundPair(), 0, 0)
-    , PChest(chest)
+CCreatureAction_OpenChest::CCreatureAction_OpenChest(CThingCreatureBase& owner, CThing& chest, const CCharString& animation)
+    : CCreatureActionBase(&owner, -1.0f, 1.0f, GetRandomLoadedAnim(&owner, animation), CSoundPair(), 0, 0)
+    , PChest(&chest)
 {
 }
