@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- (set<NScreenEffect::CScreenEffectPriorityStack::CStackEntry*>) STLport 4.6 node insert: create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
-// Leaf: ?_M_insert@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAE?AU?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@PAU_Rb_tree_node_base@2@0ABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@0@Z
+// Leaf: ?_M_insert@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@AAE?AU?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@PAU_Rb_tree_node_base@2@0ABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00883920, 179 bytes (+ int3 padding to 192), thiscall `ret 14h` (the hidden
 //   iterator result pointer first, then x, y, &v, w).
 // Identity (proven): set<NScreenEffect::CScreenEffectPriorityStack::CStackEntry*>; evidence: its callers are the set's insert_unique 0x00883FD0, called by CScreenEffectPriorityStack::InsertRadialBlurEntry 0x00881690 / InsertDisplacementEntry 0x00881780 and 0x00881C90 -- the stack's set<CStackEntry*> members (Ego_r.pdb holds three), whose equal_range is H068's 0x00884390
@@ -96,6 +96,7 @@ public:
     }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
 
+private:                // STLport 4.6 _tree.h: _M_insert is private (the shared stlport/fable_map.h and its binders spell AAE)
     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
 };
 

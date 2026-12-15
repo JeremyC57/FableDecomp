@@ -1,0 +1,12 @@
+addr       parity           behav  name
+008af120   WARN SHARED_HEADER_AVAILABLE CombatDialogueManager (engine/CombatDialogueManager.h)
+008af120   RELOCATION_MATCH PASS   _M_insert
+00990a10   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+00990a10   RELOCATION_MATCH PASS   _M_insert
+00991030   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+00991030   RELOCATION_MATCH PASS   insert_unique
+
+WINS: 3
+  008af120 RELOCATION_MATCH std::_Rb_tree<unsigned long, pair<unsigned long const, CombatDialogueManager::TSpeechGroupInfo>, _Select1st, less, allocator>::?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@2@0@Z
+  00990a10 RELOCATION_MATCH std::_Rb_tree<unsigned long, pair<unsigned long const, CThreadedFileManager::CFileObject*>, _Select1st, less, allocator>::?_M_insert@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@2@0@Z
+  00991030 RELOCATION_MATCH std::_Rb_tree::?insert_unique@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@U32@ABU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@2@@Z

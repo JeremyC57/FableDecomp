@@ -1,5 +1,5 @@
 // std::_Rb_tree<unsigned long, pair<unsigned long const, CombatDialogueManager::TSpeechGroupInfo>, _Select1st, less, allocator>::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- STLport 4.6 node insert: create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
-// Leaf: ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@
+// Leaf: ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@2@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008AF120, 191 bytes, thiscall `ret 14h` (the hidden iterator result pointer first, then x,
 //   y, &v, w).
 // Identity (proven): map<unsigned long, CombatDialogueManager::TSpeechGroupInfo>; evidence: bound ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@...; only caller the landed insert_unique 0x008AFD00 of CombatDialogueManager::SpeechGroupInfoMap (Ego_r.pdb map<unsigned long, TSpeechGroupInfo>), which names it.
@@ -89,6 +89,7 @@ public:
     }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
 
+private:                // STLport 4.6 _tree.h: _M_insert is private (the shared stlport/fable_map.h and its binders spell AAE)
     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
 };
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>

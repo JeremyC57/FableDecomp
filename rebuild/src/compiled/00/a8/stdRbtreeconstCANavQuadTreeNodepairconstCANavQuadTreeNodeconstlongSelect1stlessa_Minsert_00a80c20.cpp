@@ -1,5 +1,5 @@
 // std::_Rb_tree<const CANavQuadTreeNode*, pair<const CANavQuadTreeNode* const, long>, _Select1st, less, allocator>::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- STLport 4.6 node insert: create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
-// Leaf: ?_M_insert@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@
+// Leaf: ?_M_insert@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QBVCANavQuadTreeNode@@J@2@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A80C20, 191 bytes, thiscall `ret 14h` (the hidden iterator result pointer first, then x,
 //   y, &v, w).
 // Identity (proven): map<const CANavQuadTreeNode*, long>; evidence: only caller insert_unique 0x00A819B0 (landed under a stand-in name), called by CNavNavigableLeafNode / CNavQuadTreeNode::AddToIndexTable (FableWin.pdb ?AddToIndexTable@...@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@J...: map<const CANavQuadTreeNode*, long>) and CNavQuadTree::SaveToFile; pointer key compared unsigned (`jb`).
@@ -83,6 +83,7 @@ public:
     }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
 
+private:                // STLport 4.6 _tree.h: _M_insert is private (the shared stlport/fable_map.h and its binders spell AAE)
     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
 };
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
