@@ -1,0 +1,4 @@
+address	leaf
+00747480	?UpdateViewability@CTCStealth@@AAEXXZ
+00894b90	?SetCreatureBrain@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+00801a50	?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ
