@@ -831,3 +831,8 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   debt only when the parent is not a kit row, so a kit that re-parents rows onto a unit and also changes the parent stops on the parent's
   existing pick-any copies. The procedure (not a looser 6b): port the parent onto the shared header in a kit whose objeq passes with no map
   lines (N1_TCP0), then land the re-parenting kit directly behind it (N1_TCP).
+- **S2_SUBDEF-4 amendment: an identical-copy kit may land alone when a port blocks the home fix** (advisor ruling, 2026-12-15, S2_FC9).
+  Where a NODUPLICATES home's selection fix cannot follow because another caller's DIFFERENT copy needs a row port (0x005CC10E, blocked by
+  0x00705D40 CTCCarryable::SetAsCarriedBy), a kit that makes further caller copies IDENTICAL may land alone, provided 6b reads only HEAD
+  debt, LNK2005 does not rise, and the kit adds a T3 line for the port with the selection fix directly behind it. (27 landed TUs already
+  emitted the identical copy against that home.) Each S kit is otherwise still the next kit after its partner.

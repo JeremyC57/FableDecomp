@@ -98,7 +98,7 @@ The census's own table fixes are 3 rewitness lines with 0 status moves. Both set
 
 ## Delta at d7a0bc1bca (2026-12-15 late evening, after the PLAN3 kits through S2_CF3)
 
-The files in this folder are now the census at **d7a0bc1bca**.
+The files in this folder were the census at **d7a0bc1bca** until the next delta below.
 
 How it was run:
 - `final.sh`, with the census worktree moved from 3d3ab88ad4.
@@ -123,3 +123,30 @@ The census's table fixes went into kit K01c:
 The 6 spelling-only adds that K01 and K01b held are held again.
 
 The GetSubDef copy kits (S2_SELFIX*, S2_SIZE*, S2_TBD1, S2_CF*, S2_CFG1) move no tracker status by design: they change copies, not names.
+
+## Delta at 0892fbdc83 (2026-12-15 night, after the PLAN3 kits through N1_TCP)
+
+The files in this folder are now the census at **0892fbdc83**.
+
+How it was run:
+- `final.sh`, with the census worktree moved from d7a0bc1bca.
+- `inv.py` marked 588 cached rows stale (578 by a changed include, 5 by catalog, 5 by oracle). They were recompiled on two workers.
+
+Grades: MATCH +1 and RELOCATION_MATCH +3, the four new rows (N1_IDD 0x00A696B0 / 0x00A696C0, N1_TCP 0x0069EEB0 / 0x0069EEC0); selfs 56,811 -> 56,815.
+
+Tracker changes since d7a0bc1bca:
+
+| status | change |
+|---|---:|
+| agree_pdb | +52 |
+| split_fixable | −28 |
+| agree_unverified | −10 |
+| split_pdb_multi | −6 |
+| standin | −3 |
+| split_unknown | −1 |
+
+**The night's kits add up exactly.** The EXPECTED_MOVES of the 20 kits landed between d7a0bc1bca and 0892fbdc83 (S2_SPLIT26, K01c, S2_SPLIT26S, N1_INV1, S2_SPLIT26E, N1_IDA, N1_IDB, S2_SPLIT26M, N1_IDC, S2_SPLIT26D, S2_SPLIT26H, N1_IDD, S2_FC2S, S2_FC1, S2_FC1S, S2_FC5, S2_FC6, S2_FC7, N1_TCP0, N1_TCP) sum to 53 moves with the same net change per status, plus the four new rows. The family (c) copy kits move no status by design.
+
+Spelling classes: pdb +12, placeholder −15, unverified −39. Never-recorded addresses: 75 lines (unchanged).
+
+The census's table fixes (`fix4`): one rewitness, `?IsMapLoading@CWorldMap@@QBE_NJ@Z` at 0x004FD000, whose witness is the self (0x004FD000) rather than a binder; 0x0088E2A0 binds it (N1_IDC). It is handed to N1's next kit. 0 status moves.
