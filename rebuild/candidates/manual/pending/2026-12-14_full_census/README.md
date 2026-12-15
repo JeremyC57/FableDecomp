@@ -29,7 +29,9 @@ Of the 88 manifest functions with no catalog row (`UNLANDED_MANIFEST.tsv`, at be
 RELOCATION_MATCH, 2 MATCH), 35 are interior to another function, and 17 are pass 33 rows still held
 (`../2026-12-14_pass33_rows/RECONCILE.tsv`).
 
-Naming work at 0669736397 (addresses, object truth, then tracker): standin 7,316 / 7,912 · split_unknown 6,419 / 5,249 ·
+Naming work at 0669736397 (tracker records, object truth, then tracker; the object figures count all 65,183 records, while
+`NAMING_WORK.tsv` lists the 63,496 addresses with spelling lines: it leaves out 1,687 self-only records, 685 of them standin, so
+it shows 6,631 standin): standin 7,316 / 7,912 · split_unknown 6,419 / 5,249 ·
 split_fixable 3,801 / 3,160 · never recorded 3,633 addresses · agree_unverified 3,108 / 3,233 · agree_descriptive 2,305 / 2,460 ·
 split_pdb_multi 62 / 40 · rtti_conflict 81 / 81 · done: agree_pdb 34,913 / 34,968, agree_std 5,597 / 5,855, rtti_identified
 1,571 / 1,568. fix4 regenerated at this HEAD has no table changes (the row kits left no binding unrecorded). The never-recorded
