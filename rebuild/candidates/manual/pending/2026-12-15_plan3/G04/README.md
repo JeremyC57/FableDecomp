@@ -37,7 +37,7 @@ Their GetAllThings copies are comdat_cmp IDENTICAL to G03's home object (`logs/C
 | 6b | 0 clashes. The one new self has no other landed definer |
 | owner link | 0 LNK2005 |
 | residual census | 0, after 5 RESIDUAL_OK lines: the old names' only text hits are the rows' own host-side behaviour tests, which define their own models and are linked into no image object |
-| tracker | 1 move: 0x008A7E00 rtti_identified -> agree_pdb |
+| tracker | 2 moves: 0x008A7E00 rtti_identified -> agree_pdb, and 0x005ED860 split_fixable -> agree_pdb (G03 has landed, so the address now has one spelling) |
 
 Table: 4 deletes, each the only binder's line:
 - `FindThingsWithScriptName` at 0x005ED860;
@@ -48,15 +48,10 @@ Table: 4 deletes, each the only binder's line:
 All the new spellings are already in the table. `??_7ScriptMethods` and `CThingNative::GetScriptThing` keep their lines, because other
 landed rows still bind them.
 
-Gated at the commit in `logs/GATED_AT.txt`, before G03 landed: `KIT_G04_GATES_PASS`.
+Gated again at the commit in `logs/GATED_AT.txt`, after G03 landed (39e7a1b14f): `KIT_G04_GATES_PASS`.
 
-## Landing order
-**Land after G03.** G04 does not need G03's sources: both rows use existing header variants. The tracker does.
-- With G04 alone, 0x005ED860 still has G03's old self.
-- With both landed, 0x005ED860 has the one spelling and moves split_fixable -> agree_pdb.
-
-Whichever of the two lands second should list that move. If G03 lands first, add `005ed860 split_fixable agree_pdb` to this kit's
-EXPECTED_MOVES.tsv, or regate it. The rest of the gate does not depend on the order.
+## Landing
+After G03 (landed 39e7a1b14f). EXPECTED_MOVES lists both moves.
 
     KIT_DIR=rebuild/candidates/manual/pending/2026-12-15_plan3 TAG=adv \
       bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/c32/land_followon.sh G04 \

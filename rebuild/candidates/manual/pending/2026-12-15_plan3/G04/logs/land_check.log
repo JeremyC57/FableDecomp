@@ -1,55 +1,55 @@
-[step 0] 16:07:36 +1s
-[step 0b] 16:07:46 +11s
-[step 0e] 16:07:47 +12s
+[step 0] 16:09:54 +0s
+[step 0b] 16:10:04 +10s
+[step 0e] 16:10:05 +11s
 header snapshot: 2 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
-[step 1] 16:07:48 +13s
-[step 1e] 16:07:48 +13s
+[step 1] 16:10:06 +12s
+[step 1e] 16:10:06 +12s
 header policy: 2 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
-[step 1b] 16:07:49 +14s
+[step 1b] 16:10:07 +13s
 catalog edits 0
 oracle edits 0
 rows: 0; owners: 2
-[step 2] 16:07:50 +15s
+[step 2] 16:10:07 +13s
 catalog 0 manifest 0 oracle 0
 bounds added 0
 manifest gaps added 0 of 0
 flags bad 0
 manifest bad []
-[step 3] 16:07:51 +16s
+[step 3] 16:10:08 +14s
 table lines 4 to apply; 0 adds already in the table
 {'delete': 4} misses 0
 multi-target before 45 after 45 new []
 self_symbols lines added 0 replaced (in-place rows) 1
 descriptive lines added/replaced 0 (already present 0 )
-[step 3b] 16:07:52 +17s
+[step 3b] 16:10:08 +14s
 # residual binders: 0
-[step 4] 16:07:56 +21s
+[step 4] 16:10:12 +18s
 regrade 2 / 2 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
-[step 4b] 16:08:06 +31s
-[step 5] 16:08:06 +31s
+[step 4b] 16:10:22 +28s
+[step 5] 16:10:22 +28s
 pk_all EQ 23 NOADDR 73 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
-[step 6] 16:08:13 +38s
+[step 6] 16:10:27 +33s
 vtgate2: 2 objects with a vftable, 2 OK, 0 as recorded in VT_ACCEPT.tsv
-[step 6b] 16:08:16 +41s
-strong-definition pre-check: 2 row objects, 11 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
+[step 6b] 16:10:29 +35s
+strong-definition pre-check: 2 row objects, 13 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
 new-self check (S2_CST-2): 1 new selves (0 homes define no copy, 0 anonymous-namespace), 1 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt
-[step 7] 16:08:46 +71s
+[step 7] 16:10:55 +61s
 link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
-[step 7c] 16:08:46 +71s
-[step 7d] 16:08:47 +72s
+[step 7c] 16:10:55 +61s
+[step 7d] 16:10:56 +62s
 leaf equality 008a7d60: LEAFEQ PASS (151 bytes, 8 relocations, map 3 lines)
 leaf equality 008a7e00: LEAFEQ PASS (190 bytes, 9 relocations, map 5 lines)
-[step 7b] 16:08:49 +74s
+[step 7b] 16:10:59 +65s
 owner link: 2 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols gained 0
-[step 8] 16:08:51 +76s
-moves 1 expected 1
+[step 8] 16:11:00 +66s
+moves 2 expected 2
 addresses that gain a spelling outside EXPECTED_MOVES: 0
 T3_PORT_QUEUE lines added 0
-[step 9] 16:09:02 +87s
+[step 9] 16:11:09 +75s
 rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
 rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
 RESERVED marked 0
-[step 10] 16:09:02 +87s
-[step end] 16:09:02 +87s
-steps (s): 0=10 0b=1 0e=1 1=0 1e=1 1b=1 2=1 3=1 3b=4 4=10 4b=0 5=7 6=3 6b=30 7=0 7c=1 7d=2 7b=2 8=11 9=0 10=0 total=87
+[step 10] 16:11:10 +76s
+[step end] 16:11:10 +76s
+steps (s): 0=10 0b=1 0e=1 1=0 1e=1 1b=0 2=1 3=0 3b=4 4=10 4b=0 5=5 6=2 6b=26 7=0 7c=1 7d=3 7b=1 8=9 9=1 10=0 total=76
 KIT_G04_GATES_PASS
