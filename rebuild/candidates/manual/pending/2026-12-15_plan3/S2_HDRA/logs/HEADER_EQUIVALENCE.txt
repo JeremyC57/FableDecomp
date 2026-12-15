@@ -1,0 +1,4 @@
+header includers to check 22 via 2 headers
+header equivalence: 22 includers, 22 differ (kit rows only: yes)
+
+rows checked 22 -> differing lines in /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/rows5/lc_S2_HDRA/EQUIV.tsv

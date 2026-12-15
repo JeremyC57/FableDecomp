@@ -1,0 +1,22 @@
+action	symbol	target	witness	note
+add	?ConsolidateFreeAreas@CMemoryAllocatorFixedSize@@UAEXXZ	00a65d30	00a65d30	S2_HDRA: the PDB spelling, bound by 00a65d30
+add	?GetAllocationSize@CMemoryAllocatorFixedSize@@UAEKPAX@Z	00a65d40	00a65d40	S2_HDRA: the PDB spelling, bound by 00a65d40
+add	?GetTotalMemoryControlledByAllocator@CMemoryAllocatorFixedSize@@UAEKXZ	00a65d50	00a65d50	S2_HDRA: the PDB spelling, bound by 00a65d50
+add	?GetHeaderOverhead@CMemoryAllocatorFixedSize@@UAEKXZ	00a65d70	00a65d70	S2_HDRA: the PDB spelling, bound by 00a65d70
+add	?GetTotalMemoryAllocated@CMemoryAllocatorFixedSize@@UAEKXZ	00a65da0	00a65da0	S2_HDRA: the PDB spelling, bound by 00a65da0
+add	?GetAllocationSizeIncludingHeader@CMemoryAllocatorFixedSize@@UAEKPAX@Z	00a65de0	00a65de0	S2_HDRA: the PDB spelling, bound by 00a65de0
+add	?GetLargestFreeAreaSize@CMemoryAllocatorFixedSize@@UAEKXZ	00a65df0	00a65df0	S2_HDRA: the PDB spelling, bound by 00a65df0
+add	?GetNoFreeAreas@CMemoryAllocatorFixedSize@@UAEKXZ	00a65e20	00a65e20	S2_HDRA: the PDB spelling, bound by 00a65e20
+add	?GetNoAllocatedAreas@CMemoryAllocatorFixedSize@@UAEKXZ	00a65e50	00a65e50	S2_HDRA: the PDB spelling, bound by 00a65e50
+add	?GetFragmentation@CMemoryAllocatorFixedSize@@UAEMXZ	00a66550	00a66550	S2_HDRA: the PDB spelling, bound by 00a66550
+add	?SetMouseCursor@CMouseDX@@UAEXABVCSurface@@@Z	00ab5390	00ab5390	S2_HDRA: the PDB spelling, bound by 00ab5390
+add	?PeekPos@CMouseDX@@UBEABVC2DVector@@XZ	00ab5f00	00ab5f00	S2_HDRA: the PDB spelling, bound by 00ab5f00
+add	?SetInputOn@CMouseDX@@UAEX_N@Z	00ab5f10	00ab5f10	S2_HDRA: the PDB spelling, bound by 00ab5f10
+add	?SetRecentringOn@CMouseDX@@UAEX_N@Z	00ab5f20	00ab5f20	S2_HDRA: the PDB spelling, bound by 00ab5f20
+add	?IsRecentringOn@CMouseDX@@UBE_NXZ	00ab5f30	00ab5f30	S2_HDRA: the PDB spelling, bound by 00ab5f30
+add	?SetDrawCursor@CMouseDX@@UAEX_N@Z	00ab5f40	00ab5f40	S2_HDRA: the PDB spelling, bound by 00ab5f40
+add	?IsDrawingCursor@CMouseDX@@UBE_NXZ	00ab5f50	00ab5f50	S2_HDRA: the PDB spelling, bound by 00ab5f50
+add	?SetMouseFiltering@CMouseDX@@UAEX_N@Z	00ab5f60	00ab5f60	S2_HDRA: the PDB spelling, bound by 00ab5f60
+add	?IsLMBDown@CMouseDX@@UBE_NXZ	00ab5f70	00ab5f70	S2_HDRA: the PDB spelling, bound by 00ab5f70
+add	?IsMMBDown@CMouseDX@@UBE_NXZ	00ab5f80	00ab5f80	S2_HDRA: the PDB spelling, bound by 00ab5f80
+add	?IsRMBDown@CMouseDX@@UBE_NXZ	00ab5f90	00ab5f90	S2_HDRA: the PDB spelling, bound by 00ab5f90

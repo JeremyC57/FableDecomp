@@ -1,0 +1,23 @@
+address	family	s2_kit	outcome	proof_or_reason
+00a65d30	virtual_letter (candidate header)	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00a65d40	virtual_letter (candidate header)	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00a65d50	virtual_letter (candidate header)	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00a65d70	virtual_letter (candidate header)	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00a65da0	virtual_letter (candidate header)	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00a65de0	virtual_letter (candidate header)	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00a65df0	virtual_letter (candidate header)	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00a65e20	virtual_letter (candidate header)	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00a65e50	virtual_letter (candidate header)	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00a66550	virtual_letter (candidate header)	S2_25	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab46e0	-	-	OWNER_ONLY	includes the edited header, already the PDB spelling (GetPos, UBE); OBJEQ PASS with 0 map lines (object unchanged)
+00ab5390	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab5f00	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab5f10	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab5f20	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab5f30	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab5f40	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab5f50	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab5f60	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab5f70	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab5f80	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ
+00ab5f90	virtual_letter (candidate header)	S2_27	PASS	OBJEQ_RENAME PASS against HEAD (1 map line); header equivalence: only kit rows differ

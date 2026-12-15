@@ -1,0 +1,23 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?ConsolidateFreeAreas@CMemoryAllocatorFixedSize@@QAEXXZ	00a65d30	0	rebuild/tests/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0_test.cpp	ok
+?GetAllocationSize@CMemoryAllocatorFixedSize@@QAEKPAX@Z	00a65d40	0	rebuild/tests/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0_test.cpp	ok
+?GetTotalMemoryControlledByAllocator@CMemoryAllocatorFixedSize@@QAEKXZ	00a65d50	0	rebuild/tests/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0_test.cpp	ok
+?GetHeaderOverhead@CMemoryAllocatorFixedSize@@QAEKXZ	00a65d70	0	rebuild/tests/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0_test.cpp	ok
+?GetTotalMemoryAllocated@CMemoryAllocatorFixedSize@@QAEKXZ	00a65da0	0	rebuild/tests/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0_test.cpp	ok
+?GetAllocationSizeIncludingHeader@CMemoryAllocatorFixedSize@@QAEKPAX@Z	00a65de0	0	rebuild/tests/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0_test.cpp	ok
+?GetLargestFreeAreaSize@CMemoryAllocatorFixedSize@@QAEKXZ	00a65df0	0	rebuild/tests/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0_test.cpp	ok
+?GetNoFreeAreas@CMemoryAllocatorFixedSize@@QAEKXZ	00a65e20	0	rebuild/tests/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0_test.cpp	ok
+?GetNoAllocatedAreas@CMemoryAllocatorFixedSize@@QAEKXZ	00a65e50	0	rebuild/tests/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0_test.cpp	ok
+?GetFragmentation@CMemoryAllocatorFixedSize@@QAEMXZ	00a66550	0	rebuild/tests/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0_test.cpp	ok
+?SetMouseCursor@CMouseDX@@QAEXABVCSurface@@@Z	00ab5390	0	-	ok
+?PeekPos@CMouseDX@@QBEABVC2DVector@@XZ	00ab5f00	0	rebuild/tests/00/ab/CMouseDX_PeekPos_00ab5f00_test.cpp	ok
+?SetInputOn@CMouseDX@@QAEX_N@Z	00ab5f10	0	rebuild/tests/00/ab/CMouseDX_SetInputOn_00ab5f10_test.cpp	ok
+?SetRecentringOn@CMouseDX@@QAEX_N@Z	00ab5f20	0	rebuild/tests/00/ab/CMouseDX_SetRecentringOn_00ab5f20_test.cpp	ok
+?IsRecentringOn@CMouseDX@@QBE_NXZ	00ab5f30	0	rebuild/tests/00/ab/CMouseDX_IsRecentringOn_00ab5f30_test.cpp	ok
+?SetDrawCursor@CMouseDX@@QAEX_N@Z	00ab5f40	0	-	ok
+?IsDrawingCursor@CMouseDX@@QBE_NXZ	00ab5f50	0	-	ok
+?SetMouseFiltering@CMouseDX@@QAEX_N@Z	00ab5f60	0	-	ok
+?IsLMBDown@CMouseDX@@QBE_NXZ	00ab5f70	0	-	ok
+?IsMMBDown@CMouseDX@@QBE_NXZ	00ab5f80	0	-	ok
+?IsRMBDown@CMouseDX@@QBE_NXZ	00ab5f90	0	-	ok
+# residual binders: 0
