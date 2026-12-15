@@ -1,0 +1,25 @@
+address	head_leaf	new_leaf	map_old	map_new
+006648d0	?UnsheatheWeapon@CThingCreatureBase@@IAEXJ_N@Z	?UnsheatheWeapon@CThingCreatureBase@@IAEXJ_N@Z
+0069f9e0	?PerformAction@CCreatureAction_UnsheatheItemFromInventory@@UAEXXZ	?PerformAction@CCreatureAction_UnsheatheItemFromInventory@@UAEXXZ
+007037d0	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
+007153b0	?Update@CActionPickUpGenericBox@NTCScriptedControl@@UAEXXZ	?Update@CActionPickUpGenericBox@NTCScriptedControl@@UAEXXZ
+0078e9c0	?UnsheatheWeapon@CTCDivineWrath@@AAEXXZ	?UnsheatheWeapon@CTCDivineWrath@@AAEXXZ
+00793ec0	?UnsheatheWeapon@CTCUnholyPower@@AAEXXZ	?UnsheatheWeapon@CTCUnholyPower@@AAEXXZ
+007eb1a0	?OnActionUse@CTCActionUsePickUpGenericBox@@UAEXAAVCThing@@@Z	?OnActionUse@CTCActionUsePickUpGenericBox@@UAEXAAVCThing@@@Z
+00845ce0	?DropWeapon@CCreatureAction_DropWeapon@@SIXAAVCThing@@AAVCTCCarrying@@0@Z	?DropWeapon@CCreatureAction_DropWeapon@@SIXAAVCThing@@AAVCTCCarrying@@0@Z
+00847ac0	?Initialise@CCreatureAction_Drink@@UAEXXZ	?Initialise@CCreatureAction_Drink@@UAEXXZ
+00848500	?PerformAction@CCreatureAction_GetPlateFromCupboard@@UAEXXZ	?PerformAction@CCreatureAction_GetPlateFromCupboard@@UAEXXZ
+00848730	?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ	?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ
+00848b70	?PerformAction@CCreatureAction_PickUpGenericBox@@UAEXXZ	?PerformAction@CCreatureAction_PickUpGenericBox@@UAEXXZ
+0084a350	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ
+0084a4a0	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ
+0084a5f0	?PerformAction@CCreatureAction_PickupGameObject@@UAEXXZ	?PerformAction@CCreatureAction_PickupGameObject@@UAEXXZ
+008ba3c0	?FinishAction@CCreatureAction_CastWillEnflameSpell@@UAEXXZ	?FinishAction@CCreatureAction_CastWillEnflameSpell@@UAEXXZ
+009236c0	?Update@CAIStateGroup_ServeFood@@MAEXXZ	?Update@CAIStateGroup_ServeFood@@MAEXXZ
+009644f0	?OnReplace@CAIStateGroup_StealStealableItem@@UAEXXZ	?OnReplace@CAIStateGroup_StealStealableItem@@UAEXXZ
+00965640	?OnReplace@CAIStateGroup_RecoverStealableItem@@UAEXXZ	?OnReplace@CAIStateGroup_RecoverStealableItem@@UAEXXZ
+00966030	?OnReplace@CAIStateGroup_CarryCrateAndFollow@@UAEXXZ	?OnReplace@CAIStateGroup_CarryCrateAndFollow@@UAEXXZ
+00966cf0	?IsCarryingJug@CAIStateGroup_TavernServer@@QAE_NXZ	?IsCarryingJug@CAIStateGroup_TavernServer@@QAE_NXZ
+009687b0	?IsHoldingJug@CAIStateGroup_TavernKeeper@@QAE_NXZ	?IsHoldingJug@CAIStateGroup_TavernKeeper@@QAE_NXZ
+00663990	?CreateWeaponForThingFromDef@CThingCreatureBase@@SIXAAVCThing@@J@Z	?CreateWeaponForThingFromDef@CThingCreatureBase@@SIXAAVCThing@@J@Z
+00849f70	?PerformAction@CCreatureAction_PickUpThingAtTable@@UAEXXZ	?PerformAction@CCreatureAction_PickUpThingAtTable@@UAEXXZ
