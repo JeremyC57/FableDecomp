@@ -47466,7 +47466,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c689b0	SetSlotProperty	CEAXListener	unknown	undefined	0		0	yes	accepted									
 00c68a50	SetEnvironment	CEAXListener	unknown	undefined	0		0	yes	accepted									
 00c68d70	SetReverbAllParameters	CEAXListener	unknown	undefined	0		0	yes	accepted									
-00c68f90	SetEffectProperty_00c68f90	CEAXListener	unknown	undefined	0		0	yes	accepted									
+00c68f90	EAX4FXSlot	CEAXListener	unknown	undefined	0		0	yes	accepted									
 00c69660	CDspGain	CDspGain	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c69680	~CDspGain	CDspGain	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CChunkedFileChunk_CChunkedFileChunk_00c69680.cpp
 00c696a0	`scalar deleting destructor'	CDspGain	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c696a0.cpp

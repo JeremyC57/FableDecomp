@@ -278,9 +278,9 @@ public:
  float m_reverbDelayBase[4],m_reverbDelaySize[4],m_echoTimeBase[4],m_echoTimeSize[4];
  float m_modulationTimeBase[4],m_modulationTimeSize[4];
  unsigned char Opaque4b8[0x38];
- void ClearEvents();
+ void DeleteChangesList();
  EaxLong CommitEAX3();
- EaxLong SetEffectProperty_00c68f90(EaxULong,EaxULong,const void*,EaxULong,_CHANGES**);
+ EaxLong EAX4FXSlot(EaxULong,EaxULong,const void*,EaxULong,_CHANGES**);
  EaxLong SetReverbAllParameters(EaxULong,const EAXREVERBPROPERTIES*); // 00c68d70
  EaxLong SetEnvironment(EaxULong,EaxULong); // 00c68a50
  EaxLong SetEnvironmentSize(EaxULong,float); // 00c677c0
@@ -369,7 +369,7 @@ public:
 EaxLong CEAXBuffer::EAX4Source(EaxULong property,const void* value,EaxULong size,_CHANGES** events)
 {
  EaxLong result=-3;
- m_pContext->ClearEvents();
+ m_pContext->DeleteChangesList();
  switch(property&0x7fffffff){
  case EAXSOURCE_NONE:result=0;break;
  case EAXSOURCE_ALLPARAMETERS:
@@ -475,7 +475,7 @@ CEAXListener::~CEAXListener(){}
 CEAXBuffer::~CEAXBuffer(){}
 void* __cdecl CCodaObjectBase::operator new(size_t size){return malloc(size);}
 void __cdecl CCodaObjectBase::operator delete(void* p){free(p);}
-void CEAXListener::ClearEvents(){++Clears;m_pEvents=&ClearedEvent;}
+void CEAXListener::DeleteChangesList(){++Clears;m_pEvents=&ClearedEvent;}
 EaxLong CEAXListener::CommitEAX3(){++Commits;m_pEvents=&CommittedEvent;return CommitResult;}
 EaxLong CEAXBuffer::CommitEAX3(){return m_pContext->CommitEAX3();}
 static void ResetTest(){Clears=Commits=SetterCalls=0;SeenCase=-1;SeenSlot=SeenSize=0xffffffffUL;SeenPointer=0;SeenFlags=-1;SetterResult=CommitResult=0;memset(SeenValue,0,sizeof(SeenValue));++FixtureCases;}

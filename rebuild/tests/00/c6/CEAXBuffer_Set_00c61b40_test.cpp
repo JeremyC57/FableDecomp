@@ -4,7 +4,7 @@ struct _CHANGES { int id; };
 struct CEAXListener {
     _CHANGES* m_pEvents;
     int m_cleared;
-    void ClearEvents() { ++m_cleared; m_pEvents = 0; }
+    void DeleteChangesList() { ++m_cleared; m_pEvents = 0; }
 };
 struct CEAXBuffer {
     CEAXListener* m_pContext;
@@ -21,7 +21,7 @@ struct CEAXBuffer {
     int Set(unsigned int property, const void* value, _CHANGES** ppEvents)
     {
         int result;
-        m_pContext->ClearEvents();
+        m_pContext->DeleteChangesList();
         if (property & 0x100000) result = SetProperty(property & ~0x100000u, value, 1);
         else result = SetProperty(property, value, 0);
         *ppEvents = m_pContext->m_pEvents;

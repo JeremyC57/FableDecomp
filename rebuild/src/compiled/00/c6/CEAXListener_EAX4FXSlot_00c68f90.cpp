@@ -1,15 +1,22 @@
-// CEAXListener::SetEffectProperty_00c68f90(unsigned long,unsigned long,void const *,unsigned long,_CHANGES * *) -- dispatch reverb and FX slot updates with deferred commit.
-// Leaf: ?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
+// CEAXListener::EAX4FXSlot(unsigned long,unsigned long,void *,unsigned long,_CHANGES * *) -- dispatch reverb and FX slot updates with deferred commit.
+// Leaf: ?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z
+// Identity (naming kit n07, 2026-12-15): GameCODA 2.10 CODAApi.lib ?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z (one source: the SDK;
+//   no PDB covers the audio library). The body is the SDK member's: an EAX 4 FX-slot property set (slot < 4 indexes eax4FXSlot[], the reverb
+//   parameters only while the slot holds EAX_REVERB_EFFECT, the changes list out), and it follows the landed EAX4Context 0x00C683C0, the
+//   SDK sibling with the same (property, data, size, changes) tail. Was the placeholder SetEffectProperty_00c68f90; its first call 0x00C60410
+//   is the SDK DeleteChangesList (was the descriptive ClearEvents).
 // Pass 34 r06: the commit 0x00C67F60 is spelt as GameCODA 2.10 EAX4Translation.obj names it, CommitEAX3 (engine/CEAXListener.h
 //   FABLE_RETAIL_CEAXLISTENER_PRIMARY_FX_SLOT; was the descriptive CommitDeferredSettings).
+#define FABLE_RETAIL_CEAXBUFFER_CTOR_PASS23
+#define FABLE_RETAIL_CCODAEAX_SOURCE_BINDERS
 #define FABLE_RETAIL_CEAXLISTENER_PRIMARY_FX_SLOT
 #include "engine/CEAXListener.h"
 #include <string.h>
 #pragma intrinsic(memcmp)
-long CEAXListener::SetEffectProperty_00c68f90(unsigned long slot,unsigned long property,const void* value,unsigned long size,_CHANGES** events)
+int CEAXListener::EAX4FXSlot(unsigned long slot,unsigned long property,void* value,unsigned long size,_CHANGES** events)
 {
  long result=-3;
- ClearEvents();
+ DeleteChangesList();
  if(slot>=4)return result;
  unsigned long parameter=property&0x7fffffff;
  if(parameter<0x10000){

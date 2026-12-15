@@ -376299,8 +376299,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00c68f90'
         Module = 'CEAXListener'
-        Source = '00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90.cpp'
-        TestSource = '00/c6/CEAXListener_SetEffectProperty00c68f90_00c68f90_test.cpp'
+        Source = '00/c6/CEAXListener_EAX4FXSlot_00c68f90.cpp'
+        TestSource = '00/c6/CEAXListener_EAX4FXSlot_00c68f90_test.cpp'
         PassPattern = '00c68f90_TEST PASS'
     }
     [pscustomobject]@{

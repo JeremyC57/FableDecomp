@@ -57,7 +57,7 @@ int CCodaEAX::Create()
     if (Error == 0) {
         _CHANGES* lpChanges = 0;
         long lRoom = -10000;
-        m_pEAXListener->SetEffectProperty_00c68f90(0, EAXREVERB_ROOM, &lRoom, sizeof(long), &lpChanges);
+        m_pEAXListener->EAX4FXSlot(0, EAXREVERB_ROOM, &lRoom, sizeof(long), &lpChanges);
         ProcessChanges(lpChanges, 0);
         return 0;
     }
@@ -96,7 +96,7 @@ int CCodaEAX::CreateEAXListener()
     g_order[g_n++] = 'C'; g_envReadyAtCreate = (this == g_this) && envDefaults(m_EnvState);
     return g_createResult;
 }
-long CEAXListener::SetEffectProperty_00c68f90(unsigned long slot, unsigned long property, const void* value, unsigned long size, _CHANGES** events)
+int CEAXListener::EAX4FXSlot(unsigned long slot, unsigned long property, void* value, unsigned long size, _CHANGES** events)
 {
     g_order[g_n++] = 'S'; g_listenerThis = this; g_slot = slot; g_property = property; g_size = size;
     g_value = *(const long*)value; g_outWasNull = (*events == 0); *events = g_changes;

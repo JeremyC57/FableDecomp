@@ -32,7 +32,7 @@ extern CHardwareEAX* g_pHardwareEAX;                // 0x0143BB5C
 struct _CHANGES;
 class CEAXListener {
 public:
-    long SetEffectProperty_00c68f90(unsigned long slot, unsigned long property, const void* value, unsigned long size, _CHANGES** changes);   // 0x00C68F90
+    int EAX4FXSlot(unsigned long slot, unsigned long property, void* value, unsigned long size, _CHANGES** changes);   // 0x00C68F90 (GameCODA 2.10 CODAApi.lib ?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z; naming kit n07)
 };
 
 struct CEAXVoice;
@@ -59,7 +59,7 @@ long CEAXManager::SetListenerProperty(const void* set, unsigned long id, void* d
             m_pListenerState->Refresh();
         }
         unsigned long dirty = 0;
-        result = m_pListenerEffect->SetEffectProperty_00c68f90(0, id, data, size, (_CHANGES**)&dirty);
+        result = m_pListenerEffect->EAX4FXSlot(0, id, data, size, (_CHANGES**)&dirty);
         QueueCommit(dirty, 0);
         break;
     }

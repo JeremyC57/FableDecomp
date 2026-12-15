@@ -278,9 +278,9 @@ public:
  float m_reverbDelayBase[4],m_reverbDelaySize[4],m_echoTimeBase[4],m_echoTimeSize[4];
  float m_modulationTimeBase[4],m_modulationTimeSize[4];
  unsigned char Opaque4b8[0x38];
- void ClearEvents();
+ void DeleteChangesList();
  EaxLong CommitEAX3();
- EaxLong SetEffectProperty_00c68f90(EaxULong,EaxULong,const void*,EaxULong,_CHANGES**);
+ EaxLong EAX4FXSlot(EaxULong,EaxULong,const void*,EaxULong,_CHANGES**);
  EaxLong SetReverbAllParameters(EaxULong,const EAXREVERBPROPERTIES*); // 00c68d70
  EaxLong SetEnvironment(EaxULong,EaxULong); // 00c68a50
  EaxLong SetEnvironmentSize(EaxULong,float); // 00c677c0
@@ -364,14 +364,14 @@ public:
 };
 #endif
 
-// CEAXListener::SetEffectProperty_00c68f90(unsigned long,unsigned long,void const *,unsigned long,_CHANGES * *) -- dispatch reverb and FX slot updates with deferred commit.
-// Leaf: ?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
+// CEAXListener::EAX4FXSlot(unsigned long,unsigned long,void const *,unsigned long,_CHANGES * *) -- dispatch reverb and FX slot updates with deferred commit.
+// Leaf: ?EAX4FXSlot@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
 #include <string.h>
 #pragma intrinsic(memcmp)
-EaxLong CEAXListener::SetEffectProperty_00c68f90(EaxULong slot,EaxULong property,const void* value,EaxULong size,_CHANGES** events)
+EaxLong CEAXListener::EAX4FXSlot(EaxULong slot,EaxULong property,const void* value,EaxULong size,_CHANGES** events)
 {
  EaxLong result=-3;
- ClearEvents();
+ DeleteChangesList();
  if(slot>=4)return result;
  EaxULong parameter=property&0x7fffffff;
  if(parameter<0x10000){
@@ -496,7 +496,7 @@ CEAXListener::~CEAXListener(){}
 CEAXBuffer::~CEAXBuffer(){}
 void* __cdecl CCodaObjectBase::operator new(size_t size){return malloc(size);}
 void __cdecl CCodaObjectBase::operator delete(void* p){free(p);}
-void CEAXListener::ClearEvents(){++Clears;m_pEvents=&ClearedEvent;}
+void CEAXListener::DeleteChangesList(){++Clears;m_pEvents=&ClearedEvent;}
 EaxLong CEAXListener::CommitEAX3(){++Commits;m_pEvents=&CommittedEvent;return CommitResult;}
 EaxLong CEAXBuffer::CommitEAX3(){return m_pContext->CommitEAX3();}
 static void ResetTest(){Clears=Commits=SetterCalls=0;SeenCase=-1;SeenSlot=SeenSize=0xffffffffUL;SeenPointer=0;SeenFlags=-1;SetterResult=CommitResult=0;memset(SeenValue,0,sizeof(SeenValue));++FixtureCases;}
@@ -577,25 +577,25 @@ int main(){CEAXListener context;CEAXBuffer source;source.m_pContext=&context;Che
  for(unsigned int index=0;index<sizeof(Cases)/sizeof(Cases[0]);++index){
  const CaseRecord& c=Cases[index];
  ResetTest();property=c.property;size=c.size;value=payload.bytes;events=&InitialEvent;context.m_lastError=97;
- assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==0);assert(Clears==1&&Commits==1&&events==&CommittedEvent);assert(SetterCalls==(c.kind!=0));
+ assert(context.EAX4FXSlot(slot,property,value,size,&events)==0);assert(Clears==1&&Commits==1&&events==&CommittedEvent);assert(SetterCalls==(c.kind!=0));
  if(c.kind){assert(SeenCase==(int)c.property);if(c.kind==2||c.kind==3)assert(SeenPointer==payload.bytes);else assert(!memcmp(SeenValue,payload.bytes,c.size));if(c.kind==3)assert(SeenSize==size);if(c.kind==4)assert(SeenFlags==1);assert(SeenSlot==slot);}
  ResetTest();property=c.property|0x80000000UL;events=&InitialEvent;
- assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==(c.property>=0x10000?-3:0));assert(Clears==1&&Commits==0&&events==&InitialEvent);assert(SetterCalls==(c.property<0x10000&&c.kind!=0));
+ assert(context.EAX4FXSlot(slot,property,value,size,&events)==(c.property>=0x10000?-3:0));assert(Clears==1&&Commits==0&&events==&InitialEvent);assert(SetterCalls==(c.property<0x10000&&c.kind!=0));
  if(c.kind){
- ResetTest();property=c.property;value=0;size=c.size;events=&InitialEvent;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits&&events==&InitialEvent);
- ResetTest();value=payload.bytes;size=c.size-1;events=&InitialEvent;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits&&events==&InitialEvent);
- ResetTest();size=c.size;SetterResult=-12;events=&InitialEvent;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==-12);assert(SetterCalls==1&&!Commits&&events==&InitialEvent);
- ResetTest();CommitResult=-13;events=&InitialEvent;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==-13);assert(SetterCalls==1&&Commits==1&&events==&InitialEvent);
- ResetTest();property=c.property|0x80000000UL;SetterResult=3;events=&InitialEvent;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==(c.property>=0x10000?-3:3));assert(Commits==0&&events==&InitialEvent);
- ResetTest();property=c.property;size=c.size+16;CommitResult=5;events=&InitialEvent;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==5);assert(SetterCalls==1&&Commits==1&&events==&CommittedEvent);if(c.kind==3)assert(SeenSize==size);
+ ResetTest();property=c.property;value=0;size=c.size;events=&InitialEvent;assert(context.EAX4FXSlot(slot,property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits&&events==&InitialEvent);
+ ResetTest();value=payload.bytes;size=c.size-1;events=&InitialEvent;assert(context.EAX4FXSlot(slot,property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits&&events==&InitialEvent);
+ ResetTest();size=c.size;SetterResult=-12;events=&InitialEvent;assert(context.EAX4FXSlot(slot,property,value,size,&events)==-12);assert(SetterCalls==1&&!Commits&&events==&InitialEvent);
+ ResetTest();CommitResult=-13;events=&InitialEvent;assert(context.EAX4FXSlot(slot,property,value,size,&events)==-13);assert(SetterCalls==1&&Commits==1&&events==&InitialEvent);
+ ResetTest();property=c.property|0x80000000UL;SetterResult=3;events=&InitialEvent;assert(context.EAX4FXSlot(slot,property,value,size,&events)==(c.property>=0x10000?-3:3));assert(Commits==0&&events==&InitialEvent);
+ ResetTest();property=c.property;size=c.size+16;CommitResult=5;events=&InitialEvent;assert(context.EAX4FXSlot(slot,property,value,size,&events)==5);assert(SetterCalls==1&&Commits==1&&events==&CommittedEvent);if(c.kind==3)assert(SeenSize==size);
  }
  }
- ResetTest();property=0x7fffffffUL;size=160;value=payload.bytes;events=&InitialEvent;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==-3);assert(Clears==1&&!Commits&&!SetterCalls&&events==&InitialEvent);
+ ResetTest();property=0x7fffffffUL;size=160;value=payload.bytes;events=&InitialEvent;assert(context.EAX4FXSlot(slot,property,value,size,&events)==-3);assert(Clears==1&&!Commits&&!SetterCalls&&events==&InitialEvent);
 
  for(slot=0;slot<4;++slot){
- ResetTest();property=2;size=4;events=&InitialEvent;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==0);assert(SeenSlot==slot&&Commits==1);
- ResetTest();context.m_slots[slot].guidLoadEffect.Data1^=1;events=&InitialEvent;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==-9);assert(Clears==1&&!SetterCalls&&!Commits&&context.m_lastError==-3&&events==&InitialEvent);context.m_slots[slot].guidLoadEffect=EAX_REVERB_EFFECT;
+ ResetTest();property=2;size=4;events=&InitialEvent;assert(context.EAX4FXSlot(slot,property,value,size,&events)==0);assert(SeenSlot==slot&&Commits==1);
+ ResetTest();context.m_slots[slot].guidLoadEffect.Data1^=1;events=&InitialEvent;assert(context.EAX4FXSlot(slot,property,value,size,&events)==-9);assert(Clears==1&&!SetterCalls&&!Commits&&context.m_lastError==-3&&events==&InitialEvent);context.m_slots[slot].guidLoadEffect=EAX_REVERB_EFFECT;
  }
- ResetTest();slot=4;property=2;size=4;events=&InitialEvent;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits&&events==&InitialEvent);
- ResetTest();slot=0xffffffffUL;assert(context.SetEffectProperty_00c68f90(slot,property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits);
+ ResetTest();slot=4;property=2;size=4;events=&InitialEvent;assert(context.EAX4FXSlot(slot,property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits&&events==&InitialEvent);
+ ResetTest();slot=0xffffffffUL;assert(context.EAX4FXSlot(slot,property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits);
 puts("00c68f90_TEST PASS");return 0;}

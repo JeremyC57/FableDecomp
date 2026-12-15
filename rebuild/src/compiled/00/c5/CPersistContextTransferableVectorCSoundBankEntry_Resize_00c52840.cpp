@@ -47,7 +47,7 @@ int CCodaEAX::Create()
     if (Error == 0) {
         _CHANGES* lpChanges = 0;
         long lRoom = -10000;
-        m_pEAXListener->SetEffectProperty_00c68f90(0, EAXREVERB_ROOM, &lRoom, sizeof(long), &lpChanges);
+        m_pEAXListener->EAX4FXSlot(0, EAXREVERB_ROOM, &lRoom, sizeof(long), &lpChanges);   // 0x00C68F90 (GameCODA 2.10 name; naming kit n07)
         ProcessChanges(lpChanges, 0);
         return 0;
     }

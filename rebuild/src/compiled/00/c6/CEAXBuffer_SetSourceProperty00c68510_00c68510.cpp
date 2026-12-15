@@ -6,12 +6,13 @@
 //   call ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z, the member engine/CEAXBuffer.h declares under
 //   FABLE_RETAIL_CCODAEAX_SOURCE_PROPERTY. No PDB set names it (DESCRIPTIVE one-source:gamecoda-sdk). Was the pass 11 stand-in
 //   SetSourceProperty_00c68510; the body is unchanged.
+#define FABLE_RETAIL_CEAXBUFFER_CTOR_PASS23
 #define FABLE_RETAIL_CCODAEAX_SOURCE_PROPERTY
 #include "engine/CEAXBuffer.h"
 int CEAXBuffer::EAX4Source(unsigned long property,void* value,unsigned long size,_CHANGES** events)
 {
  int result=-3;
- m_lpEAXListener->ClearEvents();
+ m_lpEAXListener->DeleteChangesList();   // 0x00C60410 (GameCODA 2.10 name; naming kit n07)
  switch(property&0x7fffffff){
  case EAXSOURCE_NONE:result=0;break;
  case EAXSOURCE_ALLPARAMETERS:

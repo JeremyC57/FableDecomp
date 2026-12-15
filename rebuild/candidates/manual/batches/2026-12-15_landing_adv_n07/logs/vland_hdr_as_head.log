@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00c60af0   WARN SHARED_HEADER_AVAILABLE CEAXListener (engine/CEAXListener.h)
+00c60af0   RELOCATION_MATCH PASS   Reset
+00c61b40   WARN SHARED_HEADER_AVAILABLE CEAXListener (engine/CEAXListener.h)
+00c61b40   WARN SHARED_HEADER_AVAILABLE CEAXBuffer (engine/CEAXBuffer.h)
+00c61b40   RELOCATION_MATCH PASS   Set
+00c52980   WARN SHARED_HEADER_AVAILABLE CEAXListener (engine/CEAXListener.h)
+00c52980   WARN RELOC_NAME: ?SetProperty@CHardwareEAX@@QAEJPBXKPAXK@Z -> 00c3eb60 labelled 'CCodaSystem::SetEAXProperty'
+00c52980   WARN RELOC_NAME: ?SetBlock@CListenerState@@QAEXPBUSListenerBlock@@@Z -> 00c40830 labelled 'CProjectionOwner_00c40830::SetProjection'
+00c52980   WARN RELOC_NAME: ?Refresh@CListenerState@@QAEXXZ -> 00c40d10 labelled 'CCodaEnvironment::Commit'
+00c52980   RELOCATION_MATCH PASS   SetListenerProperty
+
+WINS: 3
+  00c60af0 RELOCATION_MATCH CEAXListener::?Reset@CEAXListener@@QAEJPAPAU_CHANGES@@@Z
+  00c61b40 RELOCATION_MATCH CEAXBuffer::?Set@CEAXBuffer@@QAEJKPBXPAPAU_CHANGES@@@Z
+  00c52980 RELOCATION_MATCH CEAXManager::?SetListenerProperty@CEAXManager@@QAEJPBXKPAXK@Z

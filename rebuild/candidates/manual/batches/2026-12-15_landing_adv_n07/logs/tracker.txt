@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00c60410	split_unknown	->	agree_descriptive	1	?DeleteChangesList@CEAXListener@@QAEXXZ
+MOVE	00c68f90	standin	->	agree_descriptive	1	?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -9,6 +9,7 @@
 //   GameCODA CEAXListener, vtable 0x012B9340).
 // Shape: the change list starts empty (`mov [esp+1Ch],0` between the pushes and the call), the result waits in edi over the
 //   commit, which runs whatever the setter returned.
+#define FABLE_RETAIL_CCODAEAX_SOURCE_BINDERS
 #include "engine/CEAXListener.h"
 struct CEAXVoice;
 struct CEAXManager {
@@ -21,7 +22,7 @@ struct CEAXManager {
 long CEAXManager::SetFXSlotProperty(unsigned long slot, unsigned long id, void* data, unsigned long size, CEAXVoice* voice)
 {
     _CHANGES* changes = 0;
-    long result = m_pFXSlots->SetEffectProperty_00c68f90(slot, id, data, size, &changes);
+    long result = m_pFXSlots->EAX4FXSlot(slot, id, data, size, &changes);   // 0x00C68F90 (GameCODA 2.10 CodaEAX.obj name; naming kit n07)
     QueueCommit(changes, voice);
     return result;
 }

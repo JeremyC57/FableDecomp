@@ -12,7 +12,7 @@ class CEAXListener {
 public:
     unsigned char _pad000[0x3c4];
     _CHANGES* m_pEvents;                          // +0x3c4 queued notifications
-    void ClearEvents();                            // 0x00C60410
+    void DeleteChangesList();                      // 0x00C60410 (GameCODA 2.10 EAXListener.obj; naming kit n07, was the descriptive ClearEvents)
 };
 
 class CEAXBuffer {
@@ -27,7 +27,7 @@ private:
 long CEAXBuffer::Set(unsigned long property, const void* value, _CHANGES** ppEvents)
 {
     long result;
-    m_pContext->ClearEvents();
+    m_pContext->DeleteChangesList();
     if (property & 0x100000)
         result = Set3DBuffer(property & ~0x100000, (void*)value, 1);
     else

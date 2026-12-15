@@ -20,7 +20,7 @@ public:
     unsigned long m_sourceFlags;                    // +0x3b4 sign bit: every source must re-send its properties
     unsigned char _pad3b8[0xc];                     // +0x3b8
     _CHANGES*    m_pEvents;                        // +0x3c4 queued notifications
-    void ClearEvents();                             // 0x00C60410
+    void DeleteChangesList();                       // 0x00C60410 (GameCODA 2.10 EAXListener.obj; naming kit n07, was the descriptive ClearEvents)
     long InvalidateAll();                           // 0x00C60A30
     long Reset(_CHANGES** ppEvents);
 };
@@ -28,7 +28,7 @@ public:
 long CEAXListener::Reset(_CHANGES** ppEvents)
 {
     long result = 0;
-    ClearEvents();
+    DeleteChangesList();
     if (!(m_sourceFlags & 0x80000000))
         result = InvalidateAll();
     *ppEvents = m_pEvents;

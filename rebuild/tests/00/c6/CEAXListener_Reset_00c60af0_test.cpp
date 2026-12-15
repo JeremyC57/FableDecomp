@@ -5,12 +5,12 @@ static int g_clears = 0, g_invalidates = 0; static _CHANGES g_ev;
 class CEAXListener {
 public:
     unsigned long m_sourceFlags; _CHANGES* m_pEvents;
-    void ClearEvents() { ++g_clears; m_pEvents = 0; }
+    void DeleteChangesList() { ++g_clears; m_pEvents = 0; }
     long InvalidateAll() { ++g_invalidates; m_sourceFlags |= 0x80000000; m_pEvents = &g_ev; return -7; }
     long Reset(_CHANGES** ppEvents)
     {
         long result = 0;
-        ClearEvents();
+        DeleteChangesList();
         if (!(m_sourceFlags & 0x80000000))
             result = InvalidateAll();
         *ppEvents = m_pEvents;
