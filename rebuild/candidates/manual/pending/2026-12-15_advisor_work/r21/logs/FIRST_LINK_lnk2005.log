@@ -1,0 +1,2 @@
+# kit r21 first text (pass 33 row with the row-local inline CalcInterpolatedMeshAnim) linked with the 0x0070D940 owner object, VC7.1 link /dll /noentry /force:unresolved; LNK2005 lines only
+0070d940.obj : error LNK2005: "private: class C3DAnimationBlendState __thiscall CAnimateThing::CalcInterpolatedMeshAnim(class CAnimateThing::CCompleteAnimation const &,class CAnimateThing::CDelayedAnimation const &,float)const " (?CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@1@ABVCDelayedAnimation@1@M@Z) already defined in 0070e2a0_v1.obj

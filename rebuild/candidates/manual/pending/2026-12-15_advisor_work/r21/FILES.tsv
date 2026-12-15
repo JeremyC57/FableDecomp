@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp	c05bdad962927c6db70a2d2b4c809ebb7b5f43f3	246	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r21/stage/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp	replace	136ee84409937706eb10f14d2e4c6e86f3a0c9ac
+rebuild/src/compiled/00/70/CAnimateThing_CalcCachedAnims_0070e2a0.cpp	4107e4638402060261525d7a0a50de2f340ddb90	21	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r21/stage/rebuild/src/compiled/00/70/CAnimateThing_CalcCachedAnims_0070e2a0.cpp	new row source	
+rebuild/tests/00/70/CAnimateThing_CalcCachedAnims_0070e2a0_test.cpp	c3fbff5c8a9ad799bced3e030700bdff8fa58025	638	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r21/stage/rebuild/tests/00/70/CAnimateThing_CalcCachedAnims_0070e2a0_test.cpp	new row test	

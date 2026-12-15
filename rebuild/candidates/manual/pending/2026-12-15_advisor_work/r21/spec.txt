@@ -1,0 +1,3 @@
+replace rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp
+new rebuild/src/compiled/00/70/CAnimateThing_CalcCachedAnims_0070e2a0.cpp
+new rebuild/tests/00/70/CAnimateThing_CalcCachedAnims_0070e2a0_test.cpp

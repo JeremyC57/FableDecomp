@@ -1,0 +1,38 @@
+004c2fe0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+004c3070.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00550820.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005508b0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005df5d0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dfeb0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dfed0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dfef0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dff10.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dff30.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dff50.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dff70.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dff90.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dffb0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dffd0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+005dfff0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+0070d940.obj : error LNK2005: "private: float __thiscall CAnimateThing::GetProgressFromAlpha(float,float)const " (?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z) already defined in 0070be40.obj
+0070d940.obj : error LNK2005: "public: __thiscall C3DAnimationBlendState::C3DAnimationBlendState(void)" (??0C3DAnimationBlendState@@QAE@XZ) already defined in 004c2dd0.obj
+0070d940.obj : error LNK2005: "public: class CIVCountedPointer<class C3DAnimationStateBase> __thiscall CAnimSet::GetMeshAnim(float)const " (?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z) already defined in 0070c900.obj
+0070fe30.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00710560.obj : error LNK2005: "public: void __thiscall C3DAnimationTransitionState::SetStartState(class CIVCountedPointer<class C3DAnimationStateBase> const &)" (?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z) already defined in 0070d940.obj
+0077c280.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+0099a470.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00b49ad0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00b49af0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00b8ffe0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00b90000.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bb1850.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bb1870.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bb1890.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bb6ca0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bb9960.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bbbb80.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bc2100.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bc3b20.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bc5320.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bc99c0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+00bce340.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
