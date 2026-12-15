@@ -63,13 +63,13 @@ int main()
     g_resetCalls = g_resolveCalls = g_surfaceCalls = g_enableCalls = 0;
 
     mouse->DisableCursorWarp = 0;
-    mouse->SetMouseCursor(source);
+    mouse->CMouseDX::SetMouseCursor(source);
     if (g_resetCalls != 1 || g_resolveCalls != 0 || g_copiedSurface == 0) return 1;
     if (memcmp(g_copiedSurface, &source, sizeof(CSurface)) != 0) return 2;
     delete g_copiedSurface;
 
     mouse->DisableCursorWarp = 1;
-    mouse->SetMouseCursor(source);
+    mouse->CMouseDX::SetMouseCursor(source);
     if (g_resetCalls != 2 || g_resolveCalls != 2) return 3;
     if (g_surfaceCalls != 1 || g_enableCalls != 1) return 4;
     delete g_copiedSurface;

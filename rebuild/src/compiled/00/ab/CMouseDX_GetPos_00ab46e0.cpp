@@ -1,3 +1,4 @@
+// Leaf: ?GetPos@CMouseDX@@UBEXPAVC2DVector@@@Z
 #include "candidates/mouse_dx_accessors_compiled.h"
 
 void CMouseDX::GetPos(C2DVector* output) const

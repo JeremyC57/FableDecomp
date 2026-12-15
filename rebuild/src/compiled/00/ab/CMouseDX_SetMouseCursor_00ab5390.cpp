@@ -1,3 +1,4 @@
+// Leaf: ?SetMouseCursor@CMouseDX@@UAEXABVCSurface@@@Z
 // Name fix (agentNF27, 2026-11-12, FAM10 NAME_FIXES): MouseCursor is the shared CCountedPointer<CSurface> and the call is its out-of-line
 //   Reset 0x00AB5E80, FableWin.pdb ?Reset@?$CCountedPointer@VCSurface@@@@QAEXPAVCSurface@@@Z (stores DeleteData<CSurface> 0x00AB5DF0),
 //   was the stand-in ?Reset@CCountedSurfacePointer@@; the cursor primitive gets the new surface's PD3DSurface (CSurface +4).

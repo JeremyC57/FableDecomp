@@ -15,7 +15,7 @@ int main()
     nodes[1].Next = &nodes[2];
     nodes[2].AreaCount = 5;
     allocator->ControlledAreas = &nodes[0];
-    if (allocator->GetNoAllocatedAreas() != 10) return 1;
+    if (allocator->CMemoryAllocatorFixedSize::GetNoAllocatedAreas() != 10) return 1;
     printf("FIXED_ALLOCATOR_NO_ALLOCATED_AREAS_TEST PASS\n");
     return 0;
 }

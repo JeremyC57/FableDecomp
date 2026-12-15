@@ -1,0 +1,75 @@
+[step 0] 14:02:45 +0s
+[step 0b] 14:02:53 +8s
+[step 0e] 14:02:59 +14s
+header snapshot: 40 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 14:03:00 +15s
+[step 1e] 14:03:01 +16s
+header policy: 40 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 14:03:01 +16s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 22
+[step 2] 14:03:01 +16s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 14:03:03 +18s
+table lines 21 to apply; 0 adds already in the table
+{'add': 21} misses 0
+multi-target before 45 after 45 new []
+self_symbols lines added 0 replaced (in-place rows) 21
+descriptive lines added/replaced 0 (already present 0 )
+[step 3b] 14:03:03 +18s
+# residual binders: 0
+[step 4] 14:03:18 +33s
+regrade 22 / 22 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 14:03:40 +55s
+header includers to check 22 via 2 headers
+header equivalence: 22 includers, 22 differ (kit rows only: yes)
+[step 5] 14:03:43 +58s
+pk_all EQ 0 NOADDR 1 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 14:04:30 +105s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 14:04:30 +105s
+strong-definition pre-check: 22 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
+[step 7] 14:04:31 +106s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 14:04:31 +106s
+rename equality 00a65d30: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a65d40: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a65d50: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a65d70: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a65da0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a65de0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a65df0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a65e20: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a65e50: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a66550: OBJEQ_RENAME PASS (1 map lines, 3 sections, 3 symbols)
+rename equality 00ab46e0: OBJEQ_RENAME PASS (0 map lines, 2 sections, 2 symbols)
+rename equality 00ab5390: OBJEQ_RENAME PASS (1 map lines, 3 sections, 6 symbols)
+rename equality 00ab5f00: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00ab5f10: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00ab5f20: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00ab5f30: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00ab5f40: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00ab5f50: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00ab5f60: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00ab5f70: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00ab5f80: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00ab5f90: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+[step 7d] 14:04:39 +114s
+[step 7b] 14:04:40 +115s
+owner link: 22 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols gained 0
+[step 8] 14:04:41 +116s
+moves 21 expected 21
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 14:04:51 +126s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 14:04:51 +126s
+[step end] 14:04:51 +126s
+steps (s): 0=8 0b=6 0e=1 1=1 1e=0 1b=0 2=2 3=0 3b=15 4=22 4b=3 5=47 6=0 6b=1 7=0 7c=8 7d=1 7b=1 8=10 9=0 10=0 total=126
+KIT_S2_HDRA_GATES_PASS

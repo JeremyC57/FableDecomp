@@ -112,19 +112,19 @@ extern CMouseSetCursorPosFunction FableSetCursorPos;
 class CMouseDX
 {
 public:
-    virtual void GetPos(C2DVector* output) const;
+    virtual void GetPos(C2DVector* output) const;   // PLAN3 S2_HDRA: every member here is virtual in retail (Ego_r / FableWin UAE / UBE); slot order not modelled (no row emits or calls through this vtable)
     virtual void SetPos(const C2DVector* position);
-    const C2DVector& PeekPos() const;
-    void SetInputOn(bool inputOn);
-    void SetRecentringOn(bool recentringOn);
-    bool IsRecentringOn() const;
-    void SetDrawCursor(bool drawCursor);
-    bool IsDrawingCursor() const;
-    void SetMouseFiltering(bool filtering);
-    bool IsLMBDown() const;
-    bool IsMMBDown() const;
-    bool IsRMBDown() const;
-    void SetMouseCursor(const CSurface& surface);
+    virtual const C2DVector& PeekPos() const;
+    virtual void SetInputOn(bool inputOn);
+    virtual void SetRecentringOn(bool recentringOn);
+    virtual bool IsRecentringOn() const;
+    virtual void SetDrawCursor(bool drawCursor);
+    virtual bool IsDrawingCursor() const;
+    virtual void SetMouseFiltering(bool filtering);
+    virtual bool IsLMBDown() const;
+    virtual bool IsMMBDown() const;
+    virtual bool IsRMBDown() const;
+    virtual void SetMouseCursor(const CSurface& surface);
 
     fable_u8 Unknown004[0x3410];
     float PositionX;

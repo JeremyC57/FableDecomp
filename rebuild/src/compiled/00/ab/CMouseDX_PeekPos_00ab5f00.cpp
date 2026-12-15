@@ -1,3 +1,4 @@
+// Leaf: ?PeekPos@CMouseDX@@UBEABVC2DVector@@XZ
 #include "candidates/mouse_dx_accessors_compiled.h"
 
 const C2DVector& CMouseDX::PeekPos() const

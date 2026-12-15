@@ -7,7 +7,7 @@
 int main()
 {
     CMemoryAllocatorFixedSize* allocator = 0;          // the method reads no member
-    float f = allocator->GetFragmentation();
+    float f = allocator->CMemoryAllocatorFixedSize::GetFragmentation();
     unsigned int bits; memcpy(&bits, &f, sizeof(bits));
     if (f != 0.0f || bits != 0u) { printf("FIXED_ALLOCATOR_FRAGMENTATION_TEST FAIL\n"); return 1; }
     printf("FIXED_ALLOCATOR_FRAGMENTATION_TEST PASS\n");

@@ -14,7 +14,7 @@ struct CFixedSizeAllocatorNode
 class CMemoryAllocatorFixedSize
 {
 public:
-    fable_u8 Unknown0000[0xC1C];
+    fable_u8 Unknown0004[0xC18];   // +0x04 (PLAN3 S2_HDRA: the vptr at +0x00 was this pad's first dword; the members below are virtual in retail, Ego_r / FableWin UAE)
     CFixedSizeAllocatorNode* ControlledAreas;
     fable_u8 UnknownC20[8];
     unsigned long AllocationSize;
@@ -25,16 +25,16 @@ public:
     fable_u8 UnknownC3C[8];
     unsigned long BaseControlledMemory;
 
-    void ConsolidateFreeAreas();
-    unsigned long GetAllocationSize(void* allocation);
-    unsigned long GetTotalMemoryControlledByAllocator();
-    unsigned long GetAllocationSizeIncludingHeader(void* allocation);
-    unsigned long GetHeaderOverhead();
-    unsigned long GetLargestFreeAreaSize();
-    unsigned long GetNoFreeAreas();
-    unsigned long GetNoAllocatedAreas();
-    unsigned long GetTotalMemoryAllocated();
-    float GetFragmentation();
+    virtual void ConsolidateFreeAreas();
+    virtual unsigned long GetAllocationSize(void* allocation);
+    virtual unsigned long GetTotalMemoryControlledByAllocator();
+    virtual unsigned long GetAllocationSizeIncludingHeader(void* allocation);
+    virtual unsigned long GetHeaderOverhead();
+    virtual unsigned long GetLargestFreeAreaSize();
+    virtual unsigned long GetNoFreeAreas();
+    virtual unsigned long GetNoAllocatedAreas();
+    virtual unsigned long GetTotalMemoryAllocated();
+    virtual float GetFragmentation();
 };
 
 FABLE_STATIC_ASSERT(offsetof(CFixedSizeAllocatorNode, AreaCount) == 0x04);

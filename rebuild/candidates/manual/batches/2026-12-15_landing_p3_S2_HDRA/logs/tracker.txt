@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00a65d30	rtti_identified	->	agree_pdb	1	?ConsolidateFreeAreas@CMemoryAllocatorFixedSize@@UAEXXZ
+MOVE	00a65d40	rtti_identified	->	agree_pdb	1	?GetAllocationSize@CMemoryAllocatorFixedSize@@UAEKPAX@Z
+MOVE	00a65d50	rtti_identified	->	agree_pdb	1	?GetTotalMemoryControlledByAllocator@CMemoryAllocatorFixedSize@@UAEKXZ
+MOVE	00a65d70	rtti_identified	->	agree_pdb	1	?GetHeaderOverhead@CMemoryAllocatorFixedSize@@UAEKXZ
+MOVE	00a65da0	rtti_identified	->	agree_pdb	1	?GetTotalMemoryAllocated@CMemoryAllocatorFixedSize@@UAEKXZ
+MOVE	00a65de0	rtti_identified	->	agree_pdb	1	?GetAllocationSizeIncludingHeader@CMemoryAllocatorFixedSize@@UAEKPAX@Z
+MOVE	00a65df0	rtti_identified	->	agree_pdb	1	?GetLargestFreeAreaSize@CMemoryAllocatorFixedSize@@UAEKXZ
+MOVE	00a65e20	rtti_identified	->	agree_pdb	1	?GetNoFreeAreas@CMemoryAllocatorFixedSize@@UAEKXZ
+MOVE	00a65e50	rtti_identified	->	agree_pdb	1	?GetNoAllocatedAreas@CMemoryAllocatorFixedSize@@UAEKXZ
+MOVE	00a66550	rtti_identified	->	agree_pdb	1	?GetFragmentation@CMemoryAllocatorFixedSize@@UAEMXZ
+MOVE	00ab5390	rtti_identified	->	agree_pdb	1	?SetMouseCursor@CMouseDX@@UAEXABVCSurface@@@Z
+MOVE	00ab5f00	rtti_identified	->	agree_pdb	1	?PeekPos@CMouseDX@@UBEABVC2DVector@@XZ
+MOVE	00ab5f10	rtti_identified	->	agree_pdb	1	?SetInputOn@CMouseDX@@UAEX_N@Z
+MOVE	00ab5f20	rtti_identified	->	agree_pdb	1	?SetRecentringOn@CMouseDX@@UAEX_N@Z
+MOVE	00ab5f30	rtti_identified	->	agree_pdb	1	?IsRecentringOn@CMouseDX@@UBE_NXZ
+MOVE	00ab5f40	rtti_identified	->	agree_pdb	1	?SetDrawCursor@CMouseDX@@UAEX_N@Z
+MOVE	00ab5f50	rtti_identified	->	agree_pdb	1	?IsDrawingCursor@CMouseDX@@UBE_NXZ
+MOVE	00ab5f60	rtti_identified	->	agree_pdb	1	?SetMouseFiltering@CMouseDX@@UAEX_N@Z
+MOVE	00ab5f70	rtti_identified	->	agree_pdb	1	?IsLMBDown@CMouseDX@@UBE_NXZ
+MOVE	00ab5f80	rtti_identified	->	agree_pdb	1	?IsMMBDown@CMouseDX@@UBE_NXZ
+MOVE	00ab5f90	rtti_identified	->	agree_pdb	1	?IsRMBDown@CMouseDX@@UBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

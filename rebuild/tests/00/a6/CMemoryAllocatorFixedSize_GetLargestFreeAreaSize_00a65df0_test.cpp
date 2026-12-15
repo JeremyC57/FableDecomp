@@ -15,9 +15,9 @@ int main()
     nodes[0].Next = &nodes[1];
     nodes[1].AreaCount = 7;
     allocator->ControlledAreas = &nodes[0];
-    if (allocator->GetLargestFreeAreaSize() != 64) return 1;
+    if (allocator->CMemoryAllocatorFixedSize::GetLargestFreeAreaSize() != 64) return 1;
     nodes[1].AreaCount = 8;
-    if (allocator->GetLargestFreeAreaSize() != 0) return 2;
+    if (allocator->CMemoryAllocatorFixedSize::GetLargestFreeAreaSize() != 0) return 2;
     printf("FIXED_ALLOCATOR_LARGEST_FREE_TEST PASS\n");
     return 0;
 }

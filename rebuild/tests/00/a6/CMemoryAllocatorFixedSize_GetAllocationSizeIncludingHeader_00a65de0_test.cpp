@@ -8,7 +8,7 @@ int main()
     memset(storage, 0, sizeof(storage));
     CMemoryAllocatorFixedSize* allocator = reinterpret_cast<CMemoryAllocatorFixedSize*>(storage);
     allocator->AllocationSizeIncludingHeader = 112;
-    if (allocator->GetAllocationSizeIncludingHeader(0) != 112) return 1;
+    if (allocator->CMemoryAllocatorFixedSize::GetAllocationSizeIncludingHeader(0) != 112) return 1;
     printf("FIXED_ALLOCATOR_SIZE_WITH_HEADER_TEST PASS\n");
     return 0;
 }

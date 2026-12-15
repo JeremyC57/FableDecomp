@@ -14,7 +14,7 @@ int main()
     nodes[0].Next = &nodes[1];
     nodes[1].AreaCount = 5;
     allocator->ControlledAreas = &nodes[0];
-    if (allocator->GetHeaderOverhead() != 56) return 1;
+    if (allocator->CMemoryAllocatorFixedSize::GetHeaderOverhead() != 56) return 1;
     printf("FIXED_ALLOCATOR_HEADER_OVERHEAD_TEST PASS\n");
     return 0;
 }
