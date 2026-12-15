@@ -1,0 +1,27 @@
+action	symbol	target	witness	note
+add	?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ	00940bd0	00940bd0	respell_batch S2_E2T: the PDB spelling, bound by 00940bd0
+add	?InitStateGroup@CAIStateGroup_SitForMeal@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	009454b0	009454b0	respell_batch S2_E2T: the PDB spelling, bound by 009454b0
+add	?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultForward@@UBE_NXZ	0096bf70	0096bf70	respell_batch S2_E2T: the PDB spelling, bound by 0096bf70
+add	?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultBackward@@UBE_NXZ	0096bff0	0096bff0	respell_batch S2_E2T: the PDB spelling, bound by 0096bff0
+add	?CleanupLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	0096f030	0096f030	respell_batch S2_E2T: the PDB spelling, bound by 0096f030
+add	?PeekName@CVertexShaderConstantLayout@@UBE?AVCCharString@@XZ	0098d6f0	0098d6f0	respell_batch S2_E2T: the PDB spelling, bound by 0098d6f0
+add	?IsUsingSurfaces@CGraphicDataBank@@UBE_NXZ	00a013c0	00a013c0	respell_batch S2_E2T: the PDB spelling, bound by 00a013c0
+add	?GetCurrentDestination@CNavigatorAStar@@UBEABVC3DVector@@XZ	00a224c0	00a224c0	respell_batch S2_E2T: the PDB spelling, bound by 00a224c0
+add	?GetMemoryUsage@CNavSwitchableLeafNode@@MBEKAAK000@Z	00a76550	00a76550	respell_batch S2_E2T: the PDB spelling, bound by 00a76550
+add	?GetChunkDescription@CMirroredTextureHighlightsChunk@@UBE?BVCCharString@@XZ	00a9d310	00a9d310	respell_batch S2_E2T: the PDB spelling, bound by 00a9d310
+add	?IsKeyPressed@CKeyboardDX@@UAE_NW4EInputKey@@@Z	00ab6220	00ab6220	respell_batch S2_E2T: the PDB spelling, bound by 00ab6220
+add	?GetMorphInfo@CEngineInternalPrimitiveMorphedStaticMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	00baa370	00baa370	respell_batch S2_E2T: the PDB spelling, bound by 00baa370
+add	?GetWorldPosition@CEngineInternalPrimitiveSprite@@UAE_NAAVC3DVector@@@Z	00bb16e0	00bb16e0	respell_batch S2_E2T: the PDB spelling, bound by 00bb16e0
+add	?Update@CEngineInternalPrimitiveParticleDecal@@UAEXABVCEnginePrimitive@@K@Z	00bb6ce0	00bb6ce0	respell_batch S2_E2T: the PDB spelling, bound by 00bb6ce0
+add	?Update@CEngineInternalPrimitiveParticleSprite@@UAEXABVCEnginePrimitive@@K@Z	00bbf2b0	00bbf2b0	respell_batch S2_E2T: the PDB spelling, bound by 00bbf2b0
+add	?GetWorldPosition@CEngineInternalPrimitiveParticleSprite@@UAE_NAAVC3DVector@@@Z	00bbf300	00bbf300	respell_batch S2_E2T: the PDB spelling, bound by 00bbf300
+add	?Update@CEngineInternalPrimitiveParticleSpriteGroup@@UAEXABVCEnginePrimitive@@K@Z	00bbf320	00bbf320	respell_batch S2_E2T: the PDB spelling, bound by 00bbf320
+add	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleSpriteGroup@@UAE_NJ@Z	00bbf360	00bbf360	respell_batch S2_E2T: the PDB spelling, bound by 00bbf360
+add	?Update@CEngineInternalPrimitiveParticleLine@@UAEXABVCEnginePrimitive@@K@Z	00bc3d00	00bc3d00	respell_batch S2_E2T: the PDB spelling, bound by 00bc3d00
+add	?Update@CEngineInternalPrimitiveParticleLineGroup@@UAEXABVCEnginePrimitive@@K@Z	00bc3db0	00bc3db0	respell_batch S2_E2T: the PDB spelling, bound by 00bc3db0
+add	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleLineGroup@@UAE_NJ@Z	00bc3df0	00bc3df0	respell_batch S2_E2T: the PDB spelling, bound by 00bc3df0
+add	?Update@CEngineInternalPrimitiveText@@UAEXABVCEnginePrimitive@@K@Z	00bc6810	00bc6810	respell_batch S2_E2T: the PDB spelling, bound by 00bc6810
+add	?Update@CEngineInternalPrimitive2DText@@UAEXABVCEnginePrimitive@@K@Z	00bc6860	00bc6860	respell_batch S2_E2T: the PDB spelling, bound by 00bc6860
+add	?PeekRenderInfoMeshBase@CEngineInternalPrimitiveAnimatedMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ	00bd93c0	00bd93c0	respell_batch S2_E2T: the PDB spelling, bound by 00bd93c0
+add	?GetMorphInfo@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	00bd9820	00bd9820	respell_batch S2_E2T: the PDB spelling, bound by 00bd9820
+add	?GetMorphInfo@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	00bd9a30	00bd9a30	respell_batch S2_E2T: the PDB spelling, bound by 00bd9a30

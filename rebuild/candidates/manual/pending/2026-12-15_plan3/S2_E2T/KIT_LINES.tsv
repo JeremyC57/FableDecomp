@@ -1,0 +1,28 @@
+# sweep kit S2_E2T (N2): 26 E2 rows (RTTI virtual letters) from S2_15..S2_35, cross-kit batch
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00940bd0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ	00940bd0	
+009454b0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?InitStateGroup@CAIStateGroup_SitForMeal@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	009454b0	
+0096bf70	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultForward@@UBE_NXZ	0096bf70	
+0096bff0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultBackward@@UBE_NXZ	0096bff0	
+0096f030	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CleanupLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	0096f030	
+00a013c0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsUsingSurfaces@CGraphicDataBank@@UBE_NXZ	00a013c0	
+00a224c0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetCurrentDestination@CNavigatorAStar@@UBEABVC3DVector@@XZ	00a224c0	
+00baa370	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetMorphInfo@CEngineInternalPrimitiveMorphedStaticMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	00baa370	
+00bd9820	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetMorphInfo@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	00bd9820	
+00bd9a30	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetMorphInfo@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	00bd9a30	
+00bd93c0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PeekRenderInfoMeshBase@CEngineInternalPrimitiveAnimatedMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ	00bd93c0	
+00bb16e0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetWorldPosition@CEngineInternalPrimitiveSprite@@UAE_NAAVC3DVector@@@Z	00bb16e0	
+00bbf300	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetWorldPosition@CEngineInternalPrimitiveParticleSprite@@UAE_NAAVC3DVector@@@Z	00bbf300	
+00bb6ce0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveParticleDecal@@UAEXABVCEnginePrimitive@@K@Z	00bb6ce0	
+00bbf2b0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveParticleSprite@@UAEXABVCEnginePrimitive@@K@Z	00bbf2b0	
+00bbf320	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveParticleSpriteGroup@@UAEXABVCEnginePrimitive@@K@Z	00bbf320	
+00bc3d00	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveParticleLine@@UAEXABVCEnginePrimitive@@K@Z	00bc3d00	
+00bc3db0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveParticleLineGroup@@UAEXABVCEnginePrimitive@@K@Z	00bc3db0	
+00bc6810	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveText@@UAEXABVCEnginePrimitive@@K@Z	00bc6810	
+00bc6860	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitive2DText@@UAEXABVCEnginePrimitive@@K@Z	00bc6860	
+00bbf360	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleSpriteGroup@@UAE_NJ@Z	00bbf360	
+00bc3df0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleLineGroup@@UAE_NJ@Z	00bc3df0	
+0098d6f0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PeekName@CVertexShaderConstantLayout@@UBE?AVCCharString@@XZ	0098d6f0	
+00a9d310	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetChunkDescription@CMirroredTextureHighlightsChunk@@UBE?BVCCharString@@XZ	00a9d310	
+00a76550	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetMemoryUsage@CNavSwitchableLeafNode@@MBEKAAK000@Z	00a76550	
+00ab6220	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsKeyPressed@CKeyboardDX@@UAE_NW4EInputKey@@@Z	00ab6220	

@@ -31,7 +31,7 @@ Staged and gated; nothing is landed. This is PLAN3 N1 round 5, item 1: the advis
 - `engine/CDataStream.h` `FABLE_RETAIL_CDATASTREAM_CTOR`: `protected: CDataStream();` (0x00993AF0).
 - `engine/CDataInputStream.h` `FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR`: `CDataInputStream(const unsigned char*, long, long);` (0x00993B50).
 - The header's size and offset asserts were already pinned with `FABLE_STATIC_ASSERT_AT`, so no assert moved.
-- 4b: 2,358 includers through 68 headers, and 1 differs, the kit row 0x00993B50 ("kit rows only: yes").
+- 4b: 2,360 includers through 68 headers, and 1 differs, the kit row 0x00993B50 ("kit rows only: yes").
 - **No other pending kit** lists either header, 0x00993AF0 or 0x00993B50 in its FILES.tsv or KIT.tsv. This was grepped over
   `pending/2026-12-15_plan3/*/FILES.tsv` and the S2_* KIT.tsv files.
 
@@ -57,7 +57,7 @@ Staged and gated; nothing is landed. This is PLAN3 N1 round 5, item 1: the advis
 | 3c one name, one address | 1,028 -> 1,028, widened or new 0 |
 | 3b residual census | 0 (RESIDUAL_OK.tsv, above) |
 | 4 regrade | 2 / 2 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf) |
-| 4b header equivalence | 2,358 includers, 1 differs (kit rows only) |
+| 4b header equivalence | 2,360 includers, 1 differs (kit rows only) |
 | 5 pk_all | NEQ gained 0. EQ 2, NOADDR 4, and the 4 owners' NEQ copies their HEAD objects also have (below) |
 | 6 vtgate2 | 2 objects, both as recorded in VT_ACCEPT.tsv (below) |
 | 6b | 0 clashes, 0 HEAD debt; selection change 0; new-self check: 2 new selves, 0 candidate objects |
@@ -90,7 +90,9 @@ names them.
 - **pk_all.** The unit's 30-byte `??_GCDataStream` copy is NEQ to the homes (30 against 36), as HEAD 0x00993AF0's was.
   - The callee changes: HEAD's row-local model called ~CBaseClassNonCopyable directly, and the shared header calls the out-of-line
     `??1CDataStream`.
-  - pk_all compares by symbol and size, so it counts this as the owner's HEAD NEQ, not a gain.
+  - comdat_cmp of the unit's copy against HEAD 0x00993AF0's: DIFFERENT (bytes equal, relocations differ). Step 5 still reads 0 gained: pk_all
+    marks both lines `NEQ_AMBIG` (the name has two homes, 0x00996EA0 and 0x00996ED0), and the gate's gained count reads only column-1 `NEQ`
+    lines (land_check.sh line 313), so an ambiguous-home NEQ never counts. Finding N1_DIS-1 below; main rules whether the kit lands as is.
   - CENSUS_LINK `CAUSES_NONHOME.tsv` line 455 (`??_GCDataStream`, kept copy 0x00993AF0, cause "inlined") is therefore restated: the kept
     copy is now the unit's, 30 bytes, calling `??1CDataStream@@UAE@XZ`, still a caller-first pair (catalog 19097, before the home at
     21073). Fixing it is the 0x00996ED0 route below, not this kit.
@@ -110,9 +112,11 @@ names them.
 - **Condition 1 fails.** No landed unit emits the retail 36-byte `??_GCDataInputStream`.
   - That body needs ~CDataStream inline. Under option (c), 0x00993B10 keeps its strong out-of-line definition.
   - The unit's copy is 30 bytes. Through its thin row 0x00993AF0 it sits at catalog 19097, ahead of 0x00996ED0 at 21074.
-- **Condition 2 fails.** The 0x00993B20 copy (28 B) and the unit's copy (30 B) are comdat_cmp DIFFERENT, and each is referenced by its own
-  object's `??_7CDataInputStream@@6B@`. strongdef_check's `refs()` counts any non-debug section, so 6b would stop with "referenced: fix it
-  now". The booked route (an unreferenced copy, home first) cannot cover them.
+- **Condition 2 fails on order.** The 0x00993B20 copy (28 B) and the unit's copy (30 B) differ from the retail body in size and callee.
+  The booked route needs the home to link first, and the unit's thin row 0x00993AF0 (catalog 19097) links before 0x00996ED0 (21074).
+  Each object's `??_7CDataInputStream@@6B@` names its copy through the `??_E` alias (`??_ECDataInputStream@@UAEPAXI@Z`, measured
+  relocation listing). strongdef_check's `refs()` matches `??_G` by exact name, so it would read these copies as unreferenced. 6b was not
+  run on the respell, and no 6b result is claimed.
 - The respell waits for the 0x00993B20 fix (T3 line).
 
 ## T3 lines (T3_ADD.tsv, 7 added; none struck)
@@ -123,8 +127,8 @@ names them.
    - So the size-optimised shape may not be retail's. Dropping the pragma is a kit that rereads pk_all and 6b.
 2. **0x00996EA0 `pick-any debt (copy)`:** the 28-byte `??_GCDataStream` copy from 0x00993B20. No line existed.
    - It is DIFFERENT from the home.
-   - Its only referrer is the object's own pick-any `??_7CDataStream`, which only the unreferenced pick-any `??0CDataStream@@QAE@XZ`
-     copy stores.
+   - Its only referrer is the object's own pick-any `??_7CDataStream` (slot 0 relocates to the `??_E` alias). That table is stored only
+     by the object's pick-any `??0CDataStream@@QAE@XZ` copy, which no section of the object references (measured relocation listing).
    - The home links first (21073 < 37225).
 3. **0x00996ED0 identity research:** why the respell waits (above).
 4. **0x00993AF0 no-home copy:** `??0CDataStream@@QAE@XZ`, the 8 emitters listed by address, and the fix route through
@@ -135,6 +139,15 @@ names them.
    - The landed self is a stand-in, `?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ`.
    - Ego_r proc 72 and FableWin proc 22 name it `?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ`.
    - It needs a body port.
+
+## Findings
+- **N1_DIS-1 (gate hole).** Step 5's gained count (`awk '$1=="NEQ"'`, land_check.sh line 313) skips pk_all's `NEQ_AMBIG` lines, which pk_all
+  writes when a symbol has two landed homes. Here it hides a changed kept copy: the unit's `??_GCDataStream` (catalog 19097, ahead of the
+  homes, so the full link keeps it) now calls `??1CDataStream@@UAE@XZ` where HEAD 0x00993AF0's called `~CBaseClassNonCopyable`. No T3 line
+  covers that caller-first copy yet (CENSUS_LINK CAUSES_NONHOME line 455 is the census line).
+- **N1_DIS-2 (a ruling to ask).** The 8 `??0CDataStream@@QAE@XZ` copies are three bodies (18 B x5, 35 B in 0x00995DC0, 9 B in 0x00996EA0 /
+  0x00996ED0). The respell turns their 8 loud LNK2005 lines into a silent link-order pick, the S2_SELFIX-5 pattern reached by a respell.
+- **N1_DIS-3.** pk_all reads no-home pick-any copies as NOADDR and passes them without grading (item 7's tools patch).
 
 ## Landing
 Independent of the other pending kits (no shared file).
