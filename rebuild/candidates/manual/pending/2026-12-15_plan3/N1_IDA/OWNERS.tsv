@@ -1,0 +1,7 @@
+address	leaf
+00487180	?GetFreeCamera@CPlayer_Methods@@QBE?AVCCamera@@M@Z
+0075e3f0	?EditUpdateResetSelected@CTCCameraPointScriptedSpline@@QAEXABVCCamera@@@Z
+0087ba30	?GetDefaultFOV@CScriptedControl@NCameraModes@@UBEMXZ
+0087bbf0	?OnDie@CScriptedControl@NCameraModes@@UAEXXZ
+0090f290	?CreatureWantsPlayersAttention@CAIStateGroup_MinionHasInformation@@ABE_NXZ
+009357f0	?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ

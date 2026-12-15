@@ -1,0 +1,4 @@
+# PLAN3 N1 round 3 kit N1_IDA: identity binders (K06) whose self is right and whose binder names the neighbour
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00744830	K06_identity	callee	binder	respell_existing_model	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ	0090f290,009357f0	
+00a0beb0	K06_identity	callee	binder	respell_existing_model	?GetFOV@CCamera@@QBEMXZ	0087bbf0,00487180,0075e3f0,0087ba30	

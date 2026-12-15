@@ -1,0 +1,4 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?GetHorizontalFOV@CCamera@@QBEMXZ	00a0beb0	0	rebuild/src/compiled/00/48/CPlayer_DrawFreeCamDebug_00487570.cpp;rebuild/src/compiled/00/a0/CCamera_GetHorizontalFOV_00a0be90.cpp;rebuild/src/compiled/00/a0/CCamera_GetFOV_00a0beb0.cpp;rebuild/tests/00/a0/CCamera_GetHorizontalFOV_00a0be90_test.cpp	ok
+?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	00744830	0	rebuild/src/compiled/00/74/CTCPerceiveThing_IsPlayerExtendedLineOfSight_00744870.cpp	ok
+# residual binders: 0

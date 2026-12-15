@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?GetHorizontalFOV@CCamera@@QBEMXZ	00a0beb0	0087bbf0	respell_batch N1_IDA: every binder of this spelling is respelt (00487180,0075e3f0,0087ba30,0087bbf0)
+delete	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	00744830	0090f290	respell_batch N1_IDA: every binder of this spelling is respelt (0090f290,009357f0)
