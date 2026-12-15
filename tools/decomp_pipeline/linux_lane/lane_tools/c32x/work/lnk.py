@@ -12,4 +12,4 @@ cmd = ([V.WINE] if V.WINE else []) + [str(V.VC / "bin" / "link.exe")] + V.tool_a
 r = subprocess.run(cmd, capture_output=True, text=True, errors="replace", env=e, timeout=300)
 txt = (r.stdout or "") + (r.stderr or ""); open(out / "link.log", "w").write(txt)
 dup = [l for l in txt.splitlines() if "LNK2005" in l or "LNK1169" in l]
-print(f"rc={r.returncode} LNK2005/LNK1169 lines={len(dup)}"); [print(l[:300]) for l in dup[:20]]
+print(f"rc={r.returncode} LNK2005/LNK1169 lines={len(dup)}"); [print(l) for l in dup]   # every line: kits compare these lists, and a truncated list can hide a gained clash (r14, 2026-12-15)
