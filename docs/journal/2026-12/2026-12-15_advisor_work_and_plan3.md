@@ -79,3 +79,51 @@ Not landed:
 2. tools02b: the respell_batch self-respell fix and the test fixes.
 3. N1: the S1 pilots and K02b.
 4. N2: the header-port family ranking, then the header-port kits.
+
+## Evening: PLAN3 kits, census refresh, tools02f and tools02g
+
+**Landed** (queue `$S/landq2.sh`):
+- K07, o08, o09;
+- G01-G08 (N1);
+- S2_SPS, S2_ENV, S2_RBP, S2_CTOOLS, S2_QM, S2_SQC, S2_SUBDEF (N2);
+- S2_SELFIX (91e8ee42be), S2_SELFIX2 (6a004195df), S2_SELFIX3 (83d96bfb2e), S2_SILENT7 (c573bae809), S2_SNOW (923a4bc697);
+- K01, K01b (coordinator);
+- S2_SIZE1 (07bcd40d36).
+
+**Census at 3d3ab88ad4** (1b4593eee4):
+- 690 rows recompiled.
+- +245 agree_pdb records, −99 split_fixable, 75 rtti_identified to agree_pdb.
+- The tools01 `??_7`-by-class change re-sorted about 185 vftables. 62 of them are now rtti_conflict, a new family given to N1.
+- K01b took the census's own table fixes: 1 vftable add and 3 rewitnesses, with 8 lines held.
+
+**Rulings (advisor; EXTRA_RULES):**
+- S2_SUBDEF-2: gates compare `?A0x` leaves up to the hash; committed text is normalised; such kits are gated from two root paths.
+- S2_SUBDEF-4: a caller copy identical to a NODUPLICATES home may land only if the home's selection fix is the agent's next kit.
+- S2_SELFIX-5: the S2_SELFIX landing commit's "LNK2005 47 -> 6" includes 7 lines that were silenced, not fixed. Its homes went pick-any over 7 referenced pick-any DIFFERENT caller copies.
+  - They were booked as fix-at-once T3 lines.
+  - S2_SILENT7 made all 7 IDENTICAL, and the lines are struck.
+  - New rule: no COMDAT selection fix while any pick-any DIFFERENT caller copy exists. FINDINGS_LOG has the correction.
+
+**Tools:**
+- tools02f (9a484ad0df):
+  - lmap keyed by section leaf;
+  - the respell agree_std prediction;
+  - `?A0x` normalisation in LEAFEQ, apply_table and steps 3/3b;
+  - steps 7/7b count definers gained on an existing clash (`kit/lnk_gained.py`);
+  - 6b treats a NODUPLICATES home as strong, with a HOME_FIX_NEXT booking.
+- tools02g (bd5a1182d9): 6b compares caller copies whenever a home's selection goes NODUPLICATES -> pick-any. On S2_SELFIX it names exactly the 7 silenced callers.
+
+**GetSubDef copy families** (N2, `S2_SELFIX2/logs/DIFF_CAUSES.tsv`). 191 DIFFERENT (home, caller) pairs, of which three causes explain 149:
+- (a) a size-mode home against /O2 caller copies: 44 pairs. CCarryableDef's 24 were fixed by S2_SIZE1.
+- (b) StatGetTypeName declared without an inline body: 29.
+- (c) row-local stand-in bodies: 76.
+
+**Full-link census** (N1, in progress at 69940c3a88):
+- 55,898 objects.
+- 43,092 symbols have 2+ pick-any definers. 8,456 of them have copies that are not all identical.
+- For 1,417 of those, an address-ordered link keeps a copy different from the home's.
+- 3,603 symbols have a NODUPLICATES or strong definer plus another definer.
+
+**Process notes:**
+- The N2 round 6 agent handed back with low context, and round 7 started. It commits from its own worktree only: a pull in the shared checkout during a landing made the queue log S2_SELFIX2 under S2_SNOW's hash.
+- Two coordinator slips, both harmless: a fast-forward during K01b's landing, and a dirty EXTRA_RULES edit set aside until the queue was idle.
