@@ -1,0 +1,13 @@
+regen t02: bd6c9af5358b7865e7988a15a5f3eef7913bde4b -> 9ed0ee726ce63fe98c3eddc04fe52966a067eaf1
+45 changed files; 367 with includers; 318 stale rows {'include': 309, 'catalog': 8, 'oracle': 1}
+removed 318 cache files
+  WARN leaf 'Destructor_Extended' matches no symbol in 00c44170.obj; graded the largest function
+{'anon': 13, 'audit': 77, 'anon_held': 2, 'placeholder': 63, 'vft_standin': 31, 'static': 61, 'einit': 393, 'already_in_table_as_einit': 1} adds 558
+multi-target 20 -> 45 (expected 45; fin.sh then needs MULTI=45)
+measured: 406 status moves, 36 spelling-count changes
+T02_GATES_PASS
+REGEN_OK t02 at 9ed0ee726ce63fe98c3eddc04fe52966a067eaf1: /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_truth/rebuild/candidates/manual/pending/2026-12-15_advisor_work/t02
+
+real	12m47.315s
+user	7m37.739s
+sys	3m12.611s

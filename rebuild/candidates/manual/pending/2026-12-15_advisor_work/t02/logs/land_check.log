@@ -1,0 +1,15 @@
+base 9ed0ee726ce63fe98c3eddc04fe52966a067eaf1; table sha1 as measured
+proof: 558 adds, 554 witnesses proven from the cache; 58624 catalog rows read; RELOC_CONFLICT warnings 766 before, 768 after, gained 2 (expected 2), lost 0
+descriptive_check: 2594 lines, 658 FAIL
+fidelity: 632 sample rows recompiled; 0 differ from the census cache
+linkage: 61 lines read from fresh witness objects; 0 differ
+{'add': 558} misses 0
+multi-target before 20 after 45 new ['??1A@@QAE@XZ', '??1B@@QAE@XZ', '??1CVtable_012b9584@@UAE@XZ', '??_7CCreaturePointer@@6B@', '??_7CFileVisitor@@6B@', '??_7CIntelligentPointerConstCreature@@6B@', '??_7CIntelligentPointerConstThing@@6B@', '??_7CIntelligentPointerTarget@@6B@', '??_7CIntelligentPointerThing@@6B@', '??_7CSpawnedFuncPhase3@@6B@']
+sample objects: 174; pk_all lines 858; vtgate2 objects 80
+measured delta 0 lines -> /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_truth/rebuild/candidates/manual/pending/2026-12-15_advisor_work/t02/PK_DELTA.tsv
+measured delta 0 lines -> /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_truth/rebuild/candidates/manual/pending/2026-12-15_advisor_work/t02/VT_DELTA.tsv
+descriptive_check: 2594 lines, 667 FAIL
+measured delta 11 lines -> /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_truth/rebuild/candidates/manual/pending/2026-12-15_advisor_work/t02/DESCRIPTIVE_DELTA.tsv
+multi-target 20 -> 45 (expected 45; fin.sh then needs MULTI=45)
+measured: 406 status moves, 36 spelling-count changes
+T02_GATES_PASS

@@ -1,0 +1,639 @@
+class	symbol	target	witness	binders	why
+anon	??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsRegionNode@?A0x446dd3c2@@@CThingSearchTools@@QBEXABVCThingFilter_IsRegionNode@?A0x446dd3c2@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	0091e660	0091e4b0	0091e4b0	
+audit	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	00726610	00725b70	00725b70	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+anon	??$__adjust_heap@PAU?$pair@VC3DVector@@J@std@@HU12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x4ffa957f@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x4ffa957f@@@Z	008082c0	00808cf0	00808cf0	
+anon	??$__final_insertion_sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x493d06b3@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x493d06b3@@@Z	00809e40	0080b900	0080b900	
+anon	??$__insertion_sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x2d3b9ccb@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x2d3b9ccb@@@Z	00809590	00809e40	00809e40	
+anon	??$__make_heap@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x99133d9f@@U12@H@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x99133d9f@@0PAH@Z	00808cf0	008097d0	008097d0	
+anon	??$__partial_sort@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x49d7f11c@@@std@@YIXPAU?$pair@VC3DVector@@J@0@000UCCompareTargetedPositionsForFirstPersonTargeting@?A0x49d7f11c@@@Z	0080ac10	0080b1a0	0080b1a0	
+anon	??$__unguarded_insertion_sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x2d3b9ccb@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x2d3b9ccb@@@Z	00808a30	00809e40	00809e40	
+anon	??$__unguarded_linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x0d2044cd@@@std@@YIXPAU?$pair@VC3DVector@@J@0@U10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x0d2044cd@@@Z	008074a0	00808120	00808120	
+audit	??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@0@0@Z	00475c3b	00475bf6	00475bf6	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+anon	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x5735076d@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x5735076d@@@Z	00979870	00979260	00979260	
+anon	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2c48bae3@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2c48bae3@@@Z	0097b660	0097aae0	0097aae0	
+audit	??0?$CArray@G@@QAE@ABV0@@Z	00a87090	00f3f960	00f3f960	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z	005f8578	005f9132	005f9132,005f9379	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??0CAIStateGroupBehaviourBase@@QAE@XZ	00900720	00900760	00900760,00900792,009007f9,0090085d,009026b5	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??0CAnimationEntry@@QAE@ABV0@@Z	004b73a0	0056cb40	0056cb40	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??0CComponentContainer@@QAE@J@Z	007f5370	004dce57	004dce57	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z	006a0c50	006a0c90	006a0c90,006a0cc0,006a0cf0	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??0CSoundBankEntry@@QAE@XZ	0046abc4	0046ab33	0046ab33	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??0CUnknown@@QAE@PBGPAUIUnknown@@@Z	00cacc80	00cafce0	00cafce0	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	00429160	0058301a	0058301a	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+placeholder	??1A@@QAE@XZ	0099eae0	00564870	00564870	unverified
+placeholder	??1A@@QAE@XZ	00ac1ee0	00b6d4b0	00b6d4b0	unverified
+placeholder	??1B@@QAE@XZ	0099b510	00564870	00564870	unverified
+placeholder	??1B@@QAE@XZ	00a63200	00b6d4b0	00b6d4b0	unverified
+audit	??1CCardPositionsDef@@UAE@XZ	004f9cfc	004f9c07	004f9c07,004f9df8	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??1CCharString@@QAE@XZ	0099a2e0	00918150	00918150	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+placeholder	??1CVtable_012b9584@@UAE@XZ	00c69870	00c698b0	00c698b0	placeholder
+audit	??4SVector@@QAEAAU0@ABU0@@Z	00a5e4d0	00a5e830	00a5e830	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	??RCApplyAdditionalExplosiveImpulseIfInsideRing@@QBEXPAVCThing@@@Z	0080da50	0080e5d0	0080e5d0	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??_7?$CIntelligentPointer@VCThing@@@@6B@	01237f1c	00715a70	00715a70	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	01253f18	005cc1e8	005cc1e8	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+vft_standin	??_7C3DAnimationUtil@@6B@	012b5de0	00c3f7b0	00c3f7b0	class C3DAnimationUtil is no PDB class
+vft_standin	??_7C3DAnimationUtil@@6B@	012b8e20	00c573e0	00c573e0	class C3DAnimationUtil is no PDB class
+audit	??_7CBase@@6B@	01231710	00d1fa00	00d1fa00,00d85b40,00d9f6c0,00dac4f0,00dac650,00db2a70	vftable of a PDB class (CBase) or a PDB spelling at two addresses
+audit	??_7CBase@@6B@	012b3420	00c200d0	00c200d0,00c20150,00c201d0	vftable of a PDB class (CBase) or a PDB spelling at two addresses
+audit	??_7CBaseIntelligentPointer@@6B@	012b504c	00c35170	00c35170	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??_7CCardPositionsDef@@6B@	012b263c	00c108e0	00c108e0	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+vft_standin	??_7CCreaturePointer@@6B@	0123e7d8	00666090	00666090,00693c70,007a09b0	class CCreaturePointer is no PDB class
+vft_standin	??_7CFileVisitor@@6B@	012b3848	00c21fa0	00c21fa0,00c21ff0	class CFileVisitor is no PDB class
+audit	??_7CFireEffectCreationSet@@6B@	012b8fc8	00c5d550	00c5d550	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+vft_standin	??_7CIntelligentPointer@@6B@	01237f14	00935530	00935530	class CIntelligentPointer is no PDB class
+vft_standin	??_7CIntelligentPointer@@6B@	01237f1c	005ed440	005ed440,00688eb0,006f5720,007187c0,007446b0,0074d0d0,007509d0,007e3450,007e3490,0085ab00,00860560,00860750,00860a00,00860c00,00860e20,00860e70,0087e690,0093dde0	class CIntelligentPointer is no PDB class
+vft_standin	??_7CIntelligentPointer@@6B@	0123e7e0	00843840	00843840,008438c0,0084c5f0,0084c750,00933280,0094d480,00960f80,00982320	class CIntelligentPointer is no PDB class
+vft_standin	??_7CIntelligentPointer@@6B@	0125a858	00719d50	00719d50,00719dd0,007b85f0,007eb2d0,007eb420,008d5480,009406e0	class CIntelligentPointer is no PDB class
+vft_standin	??_7CIntelligentPointer@@6B@	0125aaec	00669230	00669230,009826d0	class CIntelligentPointer is no PDB class
+vft_standin	??_7CIntelligentPointer@@6B@	0125c29c	00697c10	00697c10	class CIntelligentPointer is no PDB class
+vft_standin	??_7CIntelligentPointer@@6B@	01264bac	00812890	00812890	class CIntelligentPointer is no PDB class
+vft_standin	??_7CIntelligentPointer@@6B@	0126552c	00712c20	00712c20,00712c80,00713850	class CIntelligentPointer is no PDB class
+vft_standin	??_7CIntelligentPointer@@6B@	0127b4d8	008be820	008be820	class CIntelligentPointer is no PDB class
+vft_standin	??_7CIntelligentPointerConstCreature@@6B@	01264bac	007004b0	007004b0	class CIntelligentPointerConstCreature is no PDB class
+vft_standin	??_7CIntelligentPointerConstThing@@6B@	0123e7d8	00793d20	00793d20	class CIntelligentPointerConstThing is no PDB class
+vft_standin	??_7CIntelligentPointerCreature@@6B@	01238c6c	0096f770	0096f770	class CIntelligentPointerCreature is no PDB class
+vft_standin	??_7CIntelligentPointerTarget@@6B@	01238c6c	00954690	00954690	class CIntelligentPointerTarget is no PDB class
+vft_standin	??_7CIntelligentPointerThing@@6B@	01231c4c	0094ef90	0094ef90,009612f0,009614a0	class CIntelligentPointerThing is no PDB class
+vft_standin	??_7CIntelligentPointerThing@@6B@	01237f1c	009575c0	009575c0,0096f180,009812c0	class CIntelligentPointerThing is no PDB class
+vft_standin	??_7CIntelligentPointerThing@@6B@	0123e7d8	00937d20	00937d20,00937f70,0094e6b0,00956b00,0095e350	class CIntelligentPointerThing is no PDB class
+vft_standin	??_7CIntelligentPointerThing@@6B@	0123e7e0	00944470	00944470	class CIntelligentPointerThing is no PDB class
+vft_standin	??_7CIntelligentPointerThing@@6B@	01244344	00935ad0	00935ad0,009432c0,0094c7e0,0094c850,00967650	class CIntelligentPointerThing is no PDB class
+vft_standin	??_7CIntelligentPointerThing@@6B@	0125a858	0090fb60	0090fb60	class CIntelligentPointerThing is no PDB class
+vft_standin	??_7CIntelligentPointerThing@@6B@	0128b098	0093fbc0	0093fbc0	class CIntelligentPointerThing is no PDB class
+vft_standin	??_7CIntelligentPointerThing@@6B@	0128b0a0	00940180	00940180,00940240	class CIntelligentPointerThing is no PDB class
+vft_standin	??_7CIntelligentPointerThing@@6B@	0128b0a8	00940820	00940820	class CIntelligentPointerThing is no PDB class
+audit	??_7CIsThingAlive@NScript@@6B@	012c2fe8	00d22f30	00d22f30	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??_7CLandscapeBackgroundPatch@@6B@	012a803c	00be5e70	00be5e70,00be5fa0	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??_7CScriptDefinitionManager@@6B@	012b4f84	00c331a0	00c331a0	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??_7CScriptDefinitionManager@@6B@	012b5a84	00c3cec0	00c3cec0	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	??_7CScriptDefinitionManager@@6B@	012b5bc0	00c3f380	00c3f380	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+vft_standin	??_7CSpawnedFuncPhase3@@6B@	012e15d0	00e1f3e0	00e1f3e0	class CSpawnedFuncPhase3 is no PDB class
+vft_standin	??_7CSpawnedFuncPhase3@@6B@	012e37bc	00e38f80	00e38f80	class CSpawnedFuncPhase3 is no PDB class
+vft_standin	??_7CTBaseSingleton@@6B@	01238c50	004a7d00	004a7d00	class CTBaseSingleton is no PDB class
+vft_standin	??_7CTBaseSingleton@@6B@	0129c44c	009edb70	009edb70	class CTBaseSingleton is no PDB class
+vft_standin	??_7CTBaseSingleton@@6B@	0129c75c	009f0710	009f0710,009f1560	class CTBaseSingleton is no PDB class
+audit	??_7CTCFishingSpot@@6B@	012b5870	00c3cb30	00c3cb30	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+placeholder	??_7T@@6B@	0125b97c	0067f560	0067f560	placeholder
+placeholder	??_7T@@6B@	01288230	008ee900	008ee900	placeholder
+placeholder	??_7T@@6B@	0129d264	00c16620	00c16620	placeholder
+placeholder	??_7T@@6B@	0129e46c	00aa7580	00aa7580	placeholder
+placeholder	??_7T@@6B@	012b1a54	00c08780	00c08780	placeholder
+placeholder	??_7T@@6B@	012b1a64	00c09770	00c09770	placeholder
+placeholder	??_7T@@6B@	012b1aa0	00c09ad0	00c09ad0	placeholder
+placeholder	??_7T@@6B@	012b1aa8	00c09b10	00c09b10	placeholder
+placeholder	??_7T@@6B@	012b1ab0	00c098b0	00c098b0,00c098c0,00c098d0,00c09b60,00c09db0,00c0ef80,00c0ef90,00c0efa0,00c0f030,00c0f040,00c0f050,00c0f060,00c0f4d0,00c15150,00c15160,00c15170,00c15440,00c227b0,00c227c0,00c227d0,00c227e0,00c227f0,00c22e80,00c22e90,00c22ea0,00c22eb0,00c22ec0,00c22ed0,00c22ee0,00c24310,00c243c0,00c24470,00c2aca0,00c2acb0,00c2acc0,00c2acd0,00c2ace0,00c2acf0,00c2b170,00c2bf90,00c2bfa0,00c2c0c0,00c2dcc0,00c2f380,00c2f390,00c2f3a0,00c2f970,00c2fbc0,00c2fe10,00c30ab0,00c30bd0,00c36790,00c368b0,00c37460,00c37f40,00c38060,00c3acc0,00c3ade0,00c3b250,00c3b370,00c450f0,00c45210,00c452c0,00c469c0,00c46ae0,00c475e0,00c475f0,00c47820,00c478d0	placeholder
+placeholder	??_7T@@6B@	012b1c90	00c0a0f0	00c0a0f0,00c0a400,00c0f530,00c0f730,00c0f930,00c0fb30,00c153f0,00c154a0,00c24370,00c24420,00c244d0,00c24990,00c24b90,00c2b080,00c2b120,00c2b1d0,00c2c120,00c2de40,00c2f9d0,00c2fc20,00c2fe70,00c30c30,00c36910,00c380c0,00c3ae40,00c3b3d0,00c45270,00c46b40,00c47880,00c47930	placeholder
+placeholder	??_7T@@6B@	012b221c	00c0e580	00c0e580	placeholder
+placeholder	??_7T@@6B@	012b2238	00c0f000	00c0f000	placeholder
+placeholder	??_7T@@6B@	012b260c	00c10730	00c10730,00c10760,00c10770,00c107a0,00c107d0,00c19f00,00c19f10	placeholder
+placeholder	??_7T@@6B@	012b27e0	00c14770	00c14770	placeholder
+placeholder	??_7T@@6B@	012b2834	00c15100	00c15100	placeholder
+placeholder	??_7T@@6B@	012b2a40	00c15a40	00c15a40	placeholder
+placeholder	??_7T@@6B@	012b2db0	00c17ad0	00c17ad0	placeholder
+placeholder	??_7T@@6B@	012b2fb8	00c19f60	00c19f60,00c1b990	placeholder
+placeholder	??_7T@@6B@	012b3420	00c1ed80	00c1ed80	placeholder
+placeholder	??_7T@@6B@	012b3444	00c1edb0	00c1edb0,00c1f540	placeholder
+placeholder	??_7T@@6B@	012b37fc	00c21d80	00c21d80,00c22790	placeholder
+placeholder	??_7T@@6B@	012b3804	00c22df0	00c22df0,00c22e20	placeholder
+placeholder	??_7T@@6B@	012b380c	00c22e50	00c22e50	placeholder
+placeholder	??_7T@@6B@	012b4150	00c2ab40	00c2ab40,00c2aba0,00c45070	placeholder
+placeholder	??_7T@@6B@	012b4158	00c2abd0	00c2abd0	placeholder
+placeholder	??_7T@@6B@	012b4160	00c2ac20	00c2ac20,00c2ac70,00c37360,00c37390,00c373d0	placeholder
+placeholder	??_7T@@6B@	012b44a8	00c2bee0	00c2bee0,00c2bf30,00c2bf60	placeholder
+placeholder	??_7T@@6B@	012b465c	00c2cd40	00c2cd40,00c36690,00c37f10	placeholder
+placeholder	??_7T@@6B@	012b4964	00c2f3b0	00c2f3b0	placeholder
+placeholder	??_7T@@6B@	012b496c	00c2f3e0	00c2f3e0	placeholder
+placeholder	??_7T@@6B@	012b4974	00c2f410	00c2f410	placeholder
+placeholder	??_7T@@6B@	012b4c20	00c30a40	00c30a40	placeholder
+placeholder	??_7T@@6B@	012b4e00	00c31e80	00c31e80	placeholder
+placeholder	??_7T@@6B@	012b4f38	00c33040	00c33040,00c330e0	placeholder
+placeholder	??_7T@@6B@	012b50c4	00c366d0	00c366d0,00c36730,00c36760	placeholder
+placeholder	??_7T@@6B@	012b527c	00c37ec0	00c37ec0	placeholder
+placeholder	??_7T@@6B@	012b53a0	00c383a0	00c383a0	placeholder
+placeholder	??_7T@@6B@	012b5868	00c3e3c0	00c3e3c0,00c3e510,00c557f0,00c6ac20,00c6ac50	placeholder
+placeholder	??_7T@@6B@	012b7bac	00c450a0	00c450a0	placeholder
+placeholder	??_7T@@6B@	012b7d50	00c464f0	00c464f0	placeholder
+placeholder	??_7T@@6B@	012b7e40	00c47510	00c47510	placeholder
+placeholder	??_7T@@6B@	012b7e48	00c47560	00c47560,00c475b0	placeholder
+placeholder	??_7T@@6B@	012b80ac	00c493e0	00c493e0	placeholder
+placeholder	??_7T@@6B@	012b89c4	00c53ad0	00c53ad0	placeholder
+placeholder	??_7T@@6B@	012b93d4	00c62e10	00c62e10	placeholder
+placeholder	??_7T@@6B@	012beffc	00c73e60	00c73e60,00c73ea0,00c88890	placeholder
+placeholder	??_7T@@6B@	01301cd4	00f36c90	00f36c90	placeholder
+audit	?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	006d7490	00734c60	00734c60	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+placeholder	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da1cb	004da1cb	004da1cb	unverified
+placeholder	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da1f8	004da1f8	004da1f8	unverified
+placeholder	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da2d9	004da2d9	004da2d9	unverified
+placeholder	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da306	004da306	004da306	unverified
+placeholder	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da333	004da333	004da333	unverified
+placeholder	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da38d	004da38d	004da38d	unverified
+placeholder	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da3ba	004da3ba	004da3ba	unverified
+placeholder	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da40e	004da40e	004da40e	unverified
+placeholder	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da495	004da495	004da495	unverified
+placeholder	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	005ba7cc	005ba7cc	005ba7cc	unverified
+audit	?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	004506c0	004506c0	004506c0	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	00451b82	00451b82	00451b82	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	004857e0	004857e0	004857e0	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	004e35d4	004e35d4	004e35d4	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAUCTextTreeNode@@@Z	00579dce	00579dce	00579dce	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAUCTextTreeNode@@@Z	00593795	00593795	00593795	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z	0042fe07	0042fe07	0042fe07	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z	004da4c2	004da4c2	004da4c2	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z	0059ad64	0059ad64	0059ad64	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	004bffc0	0064bfba	0064bfba	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	006bcc10	006d7e10	006d7e10	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	0063a390	0063b0f0	0063b0f0	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+anon	?GetTargetingRangeForTargetType@?A0xbe5d2812@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z	008028d0	00802b60	00802b60	
+audit	?GetWorld@CThing@@IAEAAVCWorld@@XZ	004c7ab0	00662410	00662410,00662430	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	?InsertGrow@?$CRetailVector@PAUCListItem@@@@QAEXPAPAUCListItem@@ABQAU2@ABUSScalarTag@@K_N@Z	00436ac0	007f7810	007f7810	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+anon	?IsThingInRangeOfPound@?A0x0ea4efc5@@YI_NABVCThing@@0@Z	00961b90	00961c50	00961c50	
+anon	?JACK_POWERUP_DURATION@?A0x0d36ed46@@3JA	01388a80	008d7f10	008d7f10	
+audit	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	0074b770	0074b770	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?LowerBound@CRegionNodeMap@@QAEPAUSRegionNodeEntry@@ABJ@Z	00827b00	008286a0	008286a0	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z	009ea540	00687fd0	00687fd0	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c5920	007846b0	007846b0	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	?SortExpressionPairs@@YIXPAUSExpressionPair@@0USExpressionCompare@@@Z	008701d0	0086f680	0086f680	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCMusicEntry@@@Z	0046b545	0046b4ab	0046b4ab	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCDataOutputStreamWriter@@PBVCMusicEntry@@@Z	0046b46e	0046b422	0046b422	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	00431773	004316cf	004316cf,00432bab	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004cf810	00ae7880	00ae7880	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	00436ac0	0080eb40	0080eb40,0080ebe0	linkage in the witness object: extern_def (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?_M_lower_bound@?$map@VCCharString@@KU?$less@VCCharString@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z	0042ad34	0042d131	0042d131	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?_Push_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	004cfd80	004d04f0	004d04f0	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?_Push_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	00680460	00680750	00680750	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?__adjust_heap@@YIXPAUSKeyedLong@@JJU1@UCKeyPairCompareLess@@@Z	005f86aa	005f8d82	005f8d82	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?__copy_backward@@YIPAUSElement16@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	00768b30	0076aae0	0076aae0	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?__copy_backward@@YIPAUSKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	0071edd0	00720cb0	00720cb0	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?__pop_heap@@YIXPAUSCountedPointerPair@@00U1@UCKeyPairCompareLess@@PAH@Z	00a81f10	00a83600	00a83600	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?__unguarded_linear_insert@@YIXPAUSElement16@@U1@USKeyLess@@@Z	00769420	0076aae0	0076aae0	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?__unguarded_linear_insert@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z	0071f5e0	00720cb0	00720cb0	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAEXXZ	00cd2ddc	00cd3211	00cd3211	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?clear@CActionList@@QAEXXZ	005356a0	005359a0	005359a0	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+placeholder	?g_AutoTinyThunkObject@@3UAutoTinyThunkTarget@@A	0143bb58	00c336a0	00c336a0,00c33810,00c35980,0122ae20	unverified
+audit	?g_XAxis@@3VC3DVector@@B	013893b8	008fc430	008fc430	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?g_YAxis@@3VC3DVector@@B	013893c4	008fc430	008fc430	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?g_ZAxis@@3VC3DVector@@B	013893d0	008fc430	008fc430	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?insert@?$CList@PAVCClass@@@@QAE?AV?$CListIterator@PAVCClass@@@@V2@ABQAVCClass@@@Z	0042ab33	005794c3	005794c3	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?insert@?$map@VCCharString@@KU?$less@VCCharString@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@@2@U32@ABU?$pair@$$CBVCCharString@@K@2@@Z	0042cda6	0042d131	0042d131	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z	0074fae0	009438f0	009438f0	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	?resize@?$vector@VCMusicEntry@@@std@@QAEXI@Z	0046b65a	0046b4ab	0046b4ab	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?resize@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QAEXIABVCMusicEntry@@@Z	004e9f47	004e9f20	004e9f20	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	?resize@CExpressionPairVector@@QAEXKABUSExpressionPair@@@Z	00870040	0086f680	0086f680	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+static	?sal_levelToGain@@YAMH@Z	00c5c130	00c5ca60	00c5ca60	witness object defines it with storage class 3
+audit	@ilog2@4	00c8db60	00c8e6e0	00c8e6e0	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+audit	@ilog2@4	00c8f060	00c8f200	00c8f200	linkage in the witness object: extern_undef (a one-row TU declares a callee extern, so this does not prove external linkage)
+static	@ilog@4	00ca1790	00ca2bb0	00ca2bb0	witness object defines it with storage class 3
+static	@todB@4	00c9dd40	00c9dd60	00c9dd60	witness object defines it with storage class 3
+static	@todB@4	00c9ef70	00c9ef90	00c9ef90	witness object defines it with storage class 3
+einit	_$E2	012288b0	01219e90	01219e90	
+einit	_$E2	012288c0	01219ec0	01219ec0	
+einit	_$E2	012288d0	01219eb0	01219eb0	
+einit	_$E2	01228910	01219ee0	01219ee0	
+einit	_$E2	01228920	01219f20	01219f20	
+einit	_$E2	01228940	01219f60	01219f60	
+einit	_$E2	01228950	01219f80	01219f80	
+einit	_$E2	01228960	01219fa0	01219fa0	
+einit	_$E2	01228970	01219fc0	01219fc0	
+einit	_$E2	01228980	01219fe0	01219fe0	
+einit	_$E2	01228990	0121a000	0121a000	
+einit	_$E2	012289a0	0121a020	0121a020	
+einit	_$E2	012289b0	0121a040	0121a040	
+einit	_$E2	012289f0	0121a050	0121a050	
+einit	_$E2	01228a00	0121a070	0121a070	
+einit	_$E2	01228a10	0121a090	0121a090	
+einit	_$E2	01228a20	0121a0b0	0121a0b0	
+einit	_$E2	01228a30	0121a0d0	0121a0d0	
+einit	_$E2	01228a40	0121a0f0	0121a0f0	
+einit	_$E2	01228a50	0121a110	0121a110	
+einit	_$E2	01228a51	0121a11c	0121a11c	
+einit	_$E2	01228a5b	0121a137	0121a137	
+einit	_$E2	01228a65	0121a152	0121a152	
+einit	_$E2	01228a6f	0121a16d	0121a16d	
+einit	_$E2	01228a79	0121a188	0121a188	
+einit	_$E2	01228a83	0121a1a3	0121a1a3	
+einit	_$E2	01228a8d	0121a1be	0121a1be	
+einit	_$E2	01228a97	0121a1d9	0121a1d9	
+einit	_$E2	01228aa1	0121a1f4	0121a1f4	
+einit	_$E2	01228aab	0121a211	0121a211	
+einit	_$E2	01228ab5	0121a22e	0121a22e	
+einit	_$E2	01228abf	0121a24b	0121a24b	
+einit	_$E2	01228ac9	0121a268	0121a268	
+einit	_$E2	01228ad3	0121a285	0121a285	
+einit	_$E2	01228add	0121a2a2	0121a2a2	
+einit	_$E2	01228ae7	0121a2bf	0121a2bf	
+einit	_$E2	01228af1	0121a2dc	0121a2dc	
+einit	_$E2	01228b00	0121a2f0	0121a2f0	
+einit	_$E2	01228b10	0121a310	0121a310	
+einit	_$E2	01228b20	0121a330	0121a330	
+einit	_$E2	01228b30	0121a350	0121a350	
+einit	_$E2	01228b70	0121a360	0121a360	
+einit	_$E2	01228b98	0121a36c	0121a36c	
+einit	_$E2	01228ba2	0121a389	0121a389	
+einit	_$E2	01228bb0	0121a3a0	0121a3a0	
+einit	_$E2	01228bf0	0121a3b0	0121a3b0	
+einit	_$E2	01228c30	0121a3c0	0121a3c0	
+einit	_$E2	01228c40	0121a3e0	0121a3e0	
+einit	_$E2	01228c50	0121a400	0121a400	
+einit	_$E2	01228c60	0121a420	0121a420	
+einit	_$E2	01228ca0	0121a430	0121a430	
+einit	_$E2	01228ce0	0121a440	0121a440	
+einit	_$E2	01228d00	0121a460	0121a460	
+einit	_$E2	01228d40	0121a4f0	0121a4f0	
+einit	_$E2	01228d80	0121a580	0121a580	
+einit	_$E2	01228dc0	0121a610	0121a610	
+einit	_$E2	01228dd0	0121a630	0121a630	
+einit	_$E2	01228de0	0121a650	0121a650	
+einit	_$E2	01228df0	0121a670	0121a670	
+einit	_$E2	01228e44	0121a6ac	0121a6ac	
+einit	_$E2	01228e50	0121a6d0	0121a6d0	
+einit	_$E2	01228e60	0121a6f0	0121a6f0	
+einit	_$E2	01228e70	0121a710	0121a710	
+einit	_$E2	01228e80	0121a730	0121a730	
+einit	_$E2	01228e90	0121a750	0121a750	
+einit	_$E2	01228ea0	0121a770	0121a770	
+einit	_$E2	01228eb0	0121a790	0121a790	
+einit	_$E2	01228eba	0121a7ad	0121a7ad	
+einit	_$E2	01228ec4	0121a87b	0121a87b	
+einit	_$E2	01228ece	0121a898	0121a898	
+einit	_$E2	01228ed8	0121a7ca	0121a7ca	
+einit	_$E2	01228eec	0121a8c1	0121a8c1	
+einit	_$E2	01228ef6	0121a8de	0121a8de	
+einit	_$E2	01228f00	0121a8fb	0121a8fb	
+einit	_$E2	01228f0a	0121a918	0121a918	
+einit	_$E2	01228f14	0121a8b5	0121a8b5	
+einit	_$E2	01228f25	0121a935	0121a935	
+einit	_$E2	01228f2f	0121a952	0121a952	
+einit	_$E2	01228f39	0121a96f	0121a96f	
+einit	_$E2	01228f43	0121a98c	0121a98c	
+einit	_$E2	01228f4d	0121a9a9	0121a9a9	
+einit	_$E2	01228f57	0121a9c6	0121a9c6	
+einit	_$E2	01228f61	0121a9e3	0121a9e3	
+einit	_$E2	01228f6b	0121aa00	0121aa00	
+einit	_$E2	01228f75	0121aa1d	0121aa1d	
+einit	_$E2	01228f7f	0121aa3a	0121aa3a	
+einit	_$E2	01228f89	0121aa57	0121aa57	
+einit	_$E2	01228f93	0121aa74	0121aa74	
+einit	_$E2	01228f9d	0121aa91	0121aa91	
+einit	_$E2	01228fa7	0121aaae	0121aaae	
+einit	_$E2	01228fb1	0121aacb	0121aacb	
+einit	_$E2	01228fbb	0121aae8	0121aae8	
+einit	_$E2	01228fc5	0121ab05	0121ab05	
+einit	_$E2	01228fcf	0121ab22	0121ab22	
+einit	_$E2	01228fd9	0121ab3f	0121ab3f	
+einit	_$E2	01228fe3	0121ab5a	0121ab5a	
+einit	_$E2	01228fed	0121ab77	0121ab77	
+einit	_$E2	01228ff7	0121ab94	0121ab94	
+einit	_$E2	01229001	0121abb1	0121abb1	
+einit	_$E2	0122900b	0121abce	0121abce	
+einit	_$E2	01229015	0121abeb	0121abeb	
+einit	_$E2	0122901f	0121ac08	0121ac08	
+einit	_$E2	01229030	0121ae20	0121ae20	
+einit	_$E2	01229060	0121ae30	0121ae30	
+einit	_$E2	012290c0	0121ae40	0121ae40	
+einit	_$E2	01229120	0121ae80	0121ae80	
+einit	_$E2	01229150	005eb180	005eb180	
+einit	_$E2	01229160	005e9e70	005e9e70	
+einit	_$E2	01229170	005eb3a0	005eb3a0	
+einit	_$E2	0122917a	0121ae9c	0121ae9c	
+einit	_$E2	01229190	0121df10	0121df10	
+einit	_$E2	012291d0	0121df30	0121df30	
+einit	_$E2	012291e0	0121df50	0121df50	
+einit	_$E2	012291f0	0121df70	0121df70	
+einit	_$E2	01229200	0121df90	0121df90	
+einit	_$E2	01229210	0121dfb0	0121dfb0	
+einit	_$E2	01229240	0121dfc0	0121dfc0	
+einit	_$E2	01229250	0121dfe0	0121dfe0	
+einit	_$E2	01229260	0121e010	0121e010	
+einit	_$E2	01229270	0121e000	0121e000	
+einit	_$E2	01229280	0121e030	0121e030	
+einit	_$E2	012292e0	0121e070	0121e070	
+einit	_$E2	01229340	0121e0b0	0121e0b0	
+einit	_$E2	01229370	006b3e60	006b3e60	
+einit	_$E2	01229390	006b42f0	006b42f0	
+einit	_$E2	012293a0	0121e0c0	0121e0c0	
+einit	_$E2	012293b0	0121e0e0	0121e0e0	
+einit	_$E2	012293c0	0121e100	0121e100	
+einit	_$E2	012293d0	0121e120	0121e120	
+einit	_$E2	012293e0	0121e140	0121e140	
+einit	_$E2	012293f0	0121e160	0121e160	
+einit	_$E2	01229400	0121e180	0121e180	
+einit	_$E2	01229440	0121e190	0121e190	
+einit	_$E2	01229450	0121e1b0	0121e1b0	
+einit	_$E2	01229460	0121e1d0	0121e1d0	
+einit	_$E2	01229470	0121e1f0	0121e1f0	
+einit	_$E2	01229480	0121e260	0121e260	
+einit	_$E2	012294a0	0121e210	0121e210	
+einit	_$E2	012294c0	0121e380	0121e380	
+einit	_$E2	012294d0	0121e3a0	0121e3a0	
+einit	_$E2	012294f0	0121e3e0	0121e3e0	
+einit	_$E2	01229510	0121e3f0	0121e3f0	
+einit	_$E2	01229530	0121e410	0121e410	
+einit	_$E2	01229550	0121e420	0121e420	
+einit	_$E2	01229560	0121e440	0121e440	
+einit	_$E2	012295a0	0121e450	0121e450	
+einit	_$E2	012295e0	0121e460	0121e460	
+einit	_$E2	012295f0	0121e480	0121e480	
+einit	_$E2	01229610	0121e5c0	0121e5c0	
+einit	_$E2	01229620	0121e5e0	0121e5e0	
+einit	_$E2	01229630	0070d940	0070d940	
+einit	_$E2	01229650	0121e600	0121e600	
+einit	_$E2	01229660	0121e620	0121e620	
+einit	_$E2	01229670	0121e640	0121e640	
+einit	_$E2	01229680	0121e660	0121e660	
+einit	_$E2	01229690	0121e680	0121e680	
+einit	_$E2	012296a0	0121e6a0	0121e6a0	
+einit	_$E2	012296b0	0121e6c0	0121e6c0	
+einit	_$E2	012296c0	0121e6e0	0121e6e0	
+einit	_$E2	012296d0	0121e700	0121e700	
+einit	_$E2	012296e0	0121e720	0121e720	
+einit	_$E2	012296f0	0121e740	0121e740	
+einit	_$E2	01229700	0121e760	0121e760	
+einit	_$E2	01229710	0121e780	0121e780	
+einit	_$E2	01229720	0121e7a0	0121e7a0	
+einit	_$E2	01229730	0121e7c0	0121e7c0	
+einit	_$E2	01229740	0121e7e0	0121e7e0	
+einit	_$E2	01229750	0121e800	0121e800	
+einit	_$E2	01229760	0121e820	0121e820	
+einit	_$E2	01229770	0121e840	0121e840	
+einit	_$E2	01229780	0121e860	0121e860	
+einit	_$E2	01229790	0121e880	0121e880	
+einit	_$E2	012297a0	0121e8a0	0121e8a0	
+einit	_$E2	012297b0	0121e8c0	0121e8c0	
+einit	_$E2	012297c0	0121e8e0	0121e8e0	
+einit	_$E2	012297d0	0121e900	0121e900	
+einit	_$E2	012297e0	0121e920	0121e920	
+einit	_$E2	012297f0	0121e940	0121e940	
+einit	_$E2	01229800	0121e960	0121e960	
+einit	_$E2	01229810	0121e980	0121e980	
+einit	_$E2	01229820	0121e9a0	0121e9a0	
+einit	_$E2	01229830	0121e9c0	0121e9c0	
+einit	_$E2	01229840	0121e9e0	0121e9e0	
+einit	_$E2	01229850	0121ea00	0121ea00	
+einit	_$E2	01229860	0121ea20	0121ea20	
+einit	_$E2	01229870	0121ea40	0121ea40	
+einit	_$E2	01229880	0121ea60	0121ea60	
+einit	_$E2	01229890	0121ea80	0121ea80	
+einit	_$E2	012298a0	0121eaa0	0121eaa0	
+einit	_$E2	012298b0	0121eac0	0121eac0	
+einit	_$E2	012298c0	0121eae0	0121eae0	
+einit	_$E2	012298d0	0121eb00	0121eb00	
+einit	_$E2	012298e0	0121eb20	0121eb20	
+einit	_$E2	012298f0	0121eb40	0121eb40	
+einit	_$E2	01229900	0121eb60	0121eb60	
+einit	_$E2	01229910	0121eb80	0121eb80	
+einit	_$E2	01229920	0121eba0	0121eba0	
+einit	_$E2	01229930	0121ebc0	0121ebc0	
+einit	_$E2	01229940	0121ebe0	0121ebe0	
+einit	_$E2	01229950	0121ec00	0121ec00	
+einit	_$E2	01229960	0121ec20	0121ec20	
+einit	_$E2	01229970	0121ec40	0121ec40	
+einit	_$E2	01229980	0121ec60	0121ec60	
+einit	_$E2	01229990	0121ec80	0121ec80	
+einit	_$E2	012299b0	0121eca0	0121eca0	
+einit	_$E2	012299c0	0121ecc0	0121ecc0	
+einit	_$E2	012299d0	0121ece0	0121ece0	
+einit	_$E2	012299e0	0121ed00	0121ed00	
+einit	_$E2	012299f0	0121ed20	0121ed20	
+einit	_$E2	01229a00	0121ed40	0121ed40	
+einit	_$E2	01229a10	0121ed80	0121ed80	
+einit	_$E2	01229a20	0121ed70	0121ed70	
+einit	_$E2	01229a40	0121ed90	0121ed90	
+einit	_$E2	01229a50	0121edb0	0121edb0	
+einit	_$E2	01229a60	0121edd0	0121edd0	
+einit	_$E2	01229a70	0121edf0	0121edf0	
+einit	_$E2	01229a80	0121ee30	0121ee30	
+einit	_$E2	01229a90	0121ee50	0121ee50	
+einit	_$E2	01229aa0	0121ee70	0121ee70	
+einit	_$E2	01229ab0	0121ee20	0121ee20	
+einit	_$E2	01229ad0	0121ee90	0121ee90	
+einit	_$E2	01229ae0	0121eeb0	0121eeb0	
+einit	_$E2	01229af0	0121eed0	0121eed0	
+einit	_$E2	01229b00	0121eef0	0121eef0	
+einit	_$E2	01229b10	0121ef10	0121ef10	
+einit	_$E2	01229b20	0121ef30	0121ef30	
+einit	_$E2	01229b30	0121ef50	0121ef50	
+einit	_$E2	01229b50	0121efa0	0121efa0	
+einit	_$E2	01229b60	0121efc0	0121efc0	
+einit	_$E2	01229b70	0121efe0	0121efe0	
+einit	_$E2	01229b80	0121f000	0121f000	
+einit	_$E2	01229b8a	0121f01d	0121f01d	
+einit	_$E2	01229b94	0121f03a	0121f03a	
+einit	_$E2	01229b9e	0121f057	0121f057	
+einit	_$E2	01229ba8	0121f074	0121f074	
+einit	_$E2	01229bc0	0121f0a0	0121f0a0	
+einit	_$E2	01229bd0	0121f0c0	0121f0c0	
+einit	_$E2	01229be0	0121f0e0	0121f0e0	
+einit	_$E2	01229c40	0121f120	0121f120	
+einit	_$E2	01229ca0	0121f160	0121f160	
+einit	_$E2	01229d00	0121f1a0	0121f1a0	
+einit	_$E2	01229d60	0121f1e0	0121f1e0	
+einit	_$E2	01229dc0	0121f240	0121f240	
+einit	_$E2	01229dd0	007e4d70	007e4d70	
+einit	_$E2	01229de0	007e5ff0	007e5ff0	
+einit	_$E2	01229df0	0121f280	0121f280	
+einit	_$E2	01229e10	007e7580	007e7580	
+einit	_$E2	01229e20	0121f2d0	0121f2d0	
+einit	_$E2	01229e40	0121f3f0	0121f3f0	
+einit	_$E2	01229e60	0121f410	0121f410	
+einit	_$E2	01229e80	0121f430	0121f430	
+einit	_$E2	01229ee0	0121f470	0121f470	
+einit	_$E2	01229ef0	0121f490	0121f490	
+einit	_$E2	01229f10	0121f4b0	0121f4b0	
+einit	_$E2	01229f20	0121f4d0	0121f4d0	
+einit	_$E2	01229f30	0121f4f0	0121f4f0	
+einit	_$E2	01229f90	0121f530	0121f530	
+einit	_$E2	01229fa0	0121f550	0121f550	
+einit	_$E2	01229fb0	0121f570	0121f570	
+einit	_$E2	01229fc0	0121f590	0121f590	
+einit	_$E2	0122a010	0121f5c0	0121f5c0	
+einit	_$E2	0122a060	0121f5f0	0121f5f0	
+einit	_$E2	0122a070	0121f610	0121f610	
+einit	_$E2	0122a080	0121f640	0121f640	
+einit	_$E2	0122a090	0121f660	0121f660	
+einit	_$E2	0122a0a0	0121f680	0121f680	
+einit	_$E2	0122a100	0121f6c0	0121f6c0	
+einit	_$E2	0122a160	0121f700	0121f700	
+einit	_$E2	0122a1c0	0121f740	0121f740	
+einit	_$E2	0122a1d0	0121f760	0121f760	
+einit	_$E2	0122a1e0	0121f810	0121f810	
+einit	_$E2	0122a1f0	0121f830	0121f830	
+einit	_$E2	0122a200	0121f850	0121f850	
+einit	_$E2	0122a20a	0121f86f	0121f86f	
+einit	_$E2	0122a230	01221840	01221840	
+einit	_$E2	0122a240	01221860	01221860	
+einit	_$E2	0122a250	01221880	01221880	
+einit	_$E2	0122a260	012218a0	012218a0	
+einit	_$E2	0122a270	012218c0	012218c0	
+einit	_$E2	0122a280	012218e0	012218e0	
+einit	_$E2	0122a290	01221900	01221900	
+einit	_$E2	0122a2a0	01221920	01221920	
+einit	_$E2	0122a2b0	01221940	01221940	
+einit	_$E2	0122a2c0	01221960	01221960	
+einit	_$E2	0122a2d0	01221980	01221980	
+einit	_$E2	0122a2e0	012219a0	012219a0	
+einit	_$E2	0122a2f0	0092a3f0	0092a3f0	
+einit	_$E2	0122a300	012219c0	012219c0	
+einit	_$E2	0122a310	012219e0	012219e0	
+einit	_$E2	0122a320	01221a00	01221a00	
+einit	_$E2	0122a330	01221a20	01221a20	
+einit	_$E2	0122a340	01221a40	01221a40	
+einit	_$E2	0122a350	01221a60	01221a60	
+einit	_$E2	0122a360	01221a80	01221a80	
+einit	_$E2	0122a370	01221aa0	01221aa0	
+einit	_$E2	0122a380	01221ac0	01221ac0	
+einit	_$E2	0122a390	01221ae0	01221ae0	
+einit	_$E2	0122a3a0	01221b00	01221b00	
+einit	_$E2	0122a3b0	01221b20	01221b20	
+einit	_$E2	0122a3c0	01221b40	01221b40	
+einit	_$E2	0122a3d0	01221bb0	01221bb0	
+einit	_$E2	0122a3e0	01221bd0	01221bd0	
+einit	_$E2	0122a3f0	01221c20	01221c20	
+einit	_$E2	0122a400	01221c40	01221c40	
+einit	_$E2	0122a410	01221c60	01221c60	
+einit	_$E2	0122a420	01221c80	01221c80	
+einit	_$E2	0122a430	01221ca0	01221ca0	
+einit	_$E2	0122a440	01221cd0	01221cd0	
+einit	_$E2	0122a450	01221d00	01221d00	
+einit	_$E2	0122a460	01221d20	01221d20	
+einit	_$E2	0122a480	01223c60	01223c60	
+einit	_$E2	0122a490	01223c90	01223c90	
+einit	_$E2	0122a4a0	01223cc0	01223cc0	
+einit	_$E2	0122a4b0	01223ce0	01223ce0	
+einit	_$E2	0122a4c0	01223d00	01223d00	
+einit	_$E2	0122a4d0	01223d20	01223d20	
+einit	_$E2	0122a4e0	01223d80	01223d80	
+einit	_$E2	0122a4f0	01223d40	01223d40	
+einit	_$E2	0122a550	01223da0	01223da0	
+einit	_$E2	0122a5a0	01223dc0	01223dc0	
+einit	_$E2	0122a5b0	01223e00	01223e00	
+einit	_$E2	0122a5c0	01223e40	01223e40	
+einit	_$E2	0122a5d0	01223e80	01223e80	
+einit	_$E2	0122a5e0	01223ec0	01223ec0	
+einit	_$E2	0122a600	01223ee0	01223ee0	
+einit	_$E2	0122a610	01223fc0	01223fc0	
+einit	_$E2	0122a660	01223ef0	01223ef0	
+einit	_$E2	0122a680	01223ff0	01223ff0	
+einit	_$E2	0122a690	01224030	01224030	
+einit	_$E2	0122a6a0	01224010	01224010	
+einit	_$E2	0122a6b0	01224050	01224050	
+einit	_$E2	0122a6c0	01224070	01224070	
+einit	_$E2	0122a700	01224080	01224080	
+einit	_$E2	0122a740	01224090	01224090	
+einit	_$E2	0122a780	012240a0	012240a0	
+einit	_$E2	0122a790	01224100	01224100	
+einit	_$E2	0122a7c0	012240c0	012240c0	
+einit	_$E2	0122a820	01224140	01224140	
+einit	_$E2	0122a830	01224160	01224160	
+einit	_$E2	0122a870	01224170	01224170	
+einit	_$E2	0122a880	01224190	01224190	
+einit	_$E2	0122a890	012241b0	012241b0	
+einit	_$E2	0122a8d0	012241d0	012241d0	
+einit	_$E2	0122a8e0	012241f0	012241f0	
+einit	_$E2	0122a8f0	01224210	01224210	
+einit	_$E2	0122a900	012241c0	012241c0	
+einit	_$E2	0122a940	009f0240	009f0240	
+einit	_$E2	0122a960	01224230	01224230	
+einit	_$E2	0122a9a0	01224240	01224240	
+einit	_$E2	0122a9e0	01224250	01224250	
+einit	_$E2	0122a9f0	01224270	01224270	
+einit	_$E2	0122aa00	01224290	01224290	
+einit	_$E2	0122aa40	012242a0	012242a0	
+einit	_$E2	0122aa60	012242d0	012242d0	
+einit	_$E2	0122aa70	012242f0	012242f0	
+einit	_$E2	0122aa80	01224310	01224310	
+einit	_$E2	0122aaa0	01224320	01224320	
+einit	_$E2	0122aab0	012243c0	012243c0	
+einit	_$E2	0122aad0	012243d0	012243d0	
+einit	_$E2	0122aaf0	01224420	01224420	
+einit	_$E2	0122ab10	01224450	01224450	
+einit	_$E2	0122ab30	01224470	01224470	
+einit	_$E2	0122ab50	01224490	01224490	
+einit	_$E2	0122ab70	012244b0	012244b0	
+einit	_$E2	0122abb0	012244c0	012244c0	
+einit	_$E2	0122abf0	012244d0	012244d0	
+einit	_$E2	0122ac30	012244e0	012244e0	
+einit	_$E2	0122ac70	012244f0	012244f0	
+einit	_$E2	0122ac90	01224540	01224540	
+einit	_$E2	0122acb0	01224590	01224590	
+einit	_$E2	0122acd0	01224680	01224680	
+einit	_$E2	0122ace0	012246a0	012246a0	
+einit	_$E2	0122acf0	012246c0	012246c0	
+einit	_$E2	0122ad00	012246e0	012246e0	
+einit	_$E2	0122ad20	01224730	01224730	
+einit	_$E2	0122ad40	01224780	01224780	
+einit	_$E2	0122ad60	00b4ac10	00b4ac10	
+einit	_$E2	0122ad80	012248d0	012248d0	
+einit	_$E2	0122adb0	00bdf100	00bdf100	
+einit	_$E2	0122add0	01224b00	01224b00	
+einit	_$E2	0122ade0	01224b20	01224b20	
+einit	_$E2	0122adf0	01224b40	01224b40	
+einit	_$E2	0122ae00	01224b60	01224b60	
+einit	_$E2	0122ae10	01224b80	01224b80	
+einit	_$E2	0122ae20	01224ba0	01224ba0	
+einit	_$E2	0122ae30	01224bc0	01224bc0	
+einit	_$E2	0122ae60	01224c50	01224c50	
+einit	_$E2	0122ae6a	01224c83	01224c83	
+einit	_$E2	0122ae74	01224ca5	01224ca5	
+einit	_$E2	0122ae7e	01224c99	01224c99	
+einit	_$E2	0122aea0	01224c6d	01224c6d	
+einit	_$E2	0122aeb0	01224cd0	01224cd0	
+einit	_$E2	0122aef0	01224ce0	01224ce0	
+static	_GNullName	013d27e4	012242d0	012242d0	witness object defines it with storage class 3
+static	_MAX_ALLOWED_Z_CHANGE_FOR_RUSH_MOVE	0126cef8	007aac50	007aac50	witness object defines it with storage class 3
+static	_MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS	013bb70c	01221bf0	01221bf0	witness object defines it with storage class 3
+static	_RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS	013bb710	01221c00	01221c00	witness object defines it with storage class 3
+static	_TIME_TO_LEAVE_SHOUT_MESSAGE	013bc3a4	01223c80	01223c80	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	01436e0c	01224630	01224630	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	01436eb8	01224650	01224650	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	01436ec0	01224670	01224670	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	01437808	012247e0	012247e0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	01437810	01224800	01224800	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	01437818	01224820	01224820	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	01437834	01224860	01224860	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143783c	01224880	01224880	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	014378b0	012248a0	012248a0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143b8d4	012248f0	012248f0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143b96c	01224920	01224920	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143b974	01224940	01224940	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143b98c	01224960	01224960	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143ba98	01224990	01224990	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143baa0	012249b0	012249b0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143baa8	012249d0	012249d0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143bab0	012249f0	012249f0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143bab8	01224a10	01224a10	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143bac0	01224a30	01224a30	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143bacc	01224a50	01224a50	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143bad4	01224a70	01224a70	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143badc	01224a90	01224a90	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143bae4	01224ab0	01224ab0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143baec	01224ad0	01224ad0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_COSINE	0143baf4	01224af0	01224af0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	01436e08	01224620	01224620	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	01436eb4	01224640	01224640	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	01436ebc	01224660	01224660	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	01437804	012247d0	012247d0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143780c	012247f0	012247f0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	01437814	01224810	01224810	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	01437830	01224850	01224850	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	01437838	01224870	01224870	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	014378ac	01224890	01224890	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143b8d0	012248e0	012248e0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143b968	01224910	01224910	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143b970	01224930	01224930	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143b988	01224950	01224950	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143ba94	01224980	01224980	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143ba9c	012249a0	012249a0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143baa4	012249c0	012249c0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143baac	012249e0	012249e0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143bab4	01224a00	01224a00	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143babc	01224a20	01224a20	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143bac8	01224a40	01224a40	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143bad0	01224a60	01224a60	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143bad8	01224a80	01224a80	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143bae0	01224aa0	01224aa0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143bae8	01224ac0	01224ac0	witness object defines it with storage class 3
+static	_WATER_MESH_VERT_SPAN_SINE	0143baf0	01224ae0	01224ae0	witness object defines it with storage class 3
+audit	__aulldiv	00f3fc50	00c52e40	00c52e40	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+audit	__aullrem	00bfec30	00785b40	00785b40	a PDB-set name at two addresses (no stand-in: a template argument like `@G@@` is no single-letter class)
+static	_mult_to_stay_off_table	01383c94	007dac10	007dac10	witness object defines it with storage class 3
+static	_mult_to_stay_off_table	0138927c	008f0bd0	008f0bd0	witness object defines it with storage class 3
