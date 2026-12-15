@@ -1,0 +1,7 @@
+id	address	finding	evidence	next
+S2_02-1	00855af0	the PDB self passes its CThingCreatureBase& target as CCombatActionBase's CThing&: the row's incomplete CThingCreatureBase cannot express the upcast; a port onto engine/CThingCreatureBase.h, not an in-place respell	PILOT.tsv	header port
+S2_02-2	0085ad30	made-up ?GetSpeedVariation@CAnimationEntry@@QAE?AUCSpeedVariationHandle@@XZ bound by 0x008571C0; PDB GetComponent<CAnimComponentStrikeSpeedMultiplier>(CAnimComponentStrikeSpeedMultiplier**) (out pointer)	PILOT.tsv	binder port
+S2_02-3	00857250	the target is in an anonymous namespace with a per-TU hash (?A0xad05d24c) the build does not reproduce	PILOT.tsv	ruling on anonymous-namespace spellings
+S2_02-4	01275974 01276aec	CPhysicsLeaf<...> vftables need a three-argument template model	PILOT.tsv	template model port
+S2_02-5	-	prefix `// Leaf:` lines fail strict leaf after a self respell (LEAF_MISMATCH, counted as a regrade failure); full leaf lines fix it (as o04-2)	first S2_02 runs	write full leaf lines in respell kits
+S2_02-6	-	the residual census greps Class::Method text, so comments, local models and model-only tests of other rows hit; object truth (compile the hit rows, list their undefined symbols) cleared all six	RESIDUAL_OK.tsv	none

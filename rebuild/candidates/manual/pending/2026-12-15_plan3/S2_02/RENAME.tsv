@@ -1,0 +1,7 @@
+old	new	address	note
+??0CCreatureAction_SpiritHitResponse@@QAE@PAVCThingCreatureBase@@PBVC3DVector@@@Z	??0CCreatureAction_SpiritHitResponse@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z	00854610	plan 3 kit S2_02: the PDB self signature (Ego_r + FableWin; the table binds it here already)
+??0CCreatureAction_BlockRespond@@QAE@PAVCThingCreatureBase@@0J@Z	??0CCreatureAction_BlockRespond@@QAE@AAVCThingCreatureBase@@0J@Z	00855b50	plan 3 kit S2_02: the PDB self signature (Ego_r + FableWin; the table binds it here already)
+??0CCreatureAction_StartBlocking@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_StartBlocking@@QAE@AAVCThingCreatureBase@@@Z	00855be0	plan 3 kit S2_02: the PDB self signature (Ego_r + FableWin; the table binds it here already)
+??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@PBVCThing@@@Z	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z	00852d10	plan 3 kit S2_02: the PDB self signature (Ego_r + FableWin; the table binds it here already)
+??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@PBVCThing@@ABVC3DVector@@1JM@Z	??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z	00852d90	plan 3 kit S2_02: the PDB self signature (Ego_r + FableWin; the table binds it here already)
+??0CVirtualKeyboard@@QAE@PAUCComponent@@@Z	??0CVirtualKeyboard@@QAE@PAVCComponent@NUISystem@@@Z	00851700	plan 3 kit S2_02: the PDB self signature (Ego_r + FableWin; the table binds it here already)

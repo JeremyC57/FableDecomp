@@ -1,0 +1,24 @@
+address	family	kind	route	owner_rows	outcome	proof_or_reason
+004c12d0	B4_binder_classmove	classmove	header_test_first	00853ba0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00693030	B4_binder_classmove	classmove	header_test_first	00856ac0,00857520	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00850360	B3_binder_alias	alias	header_test_first	008503f0,00850510	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00850410	B6c_self_classmove	classmove	header_test_first	00850410	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00851700	B6a_self_signature	signature	respell_existing_model	00851700	PASS	objeq_rename (1 line): CComponent -> NUISystem::CComponent (class), the PDB / table spelling
+00851890	B6b_self_alias	alias	header_test_first	00851890,00851920	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00851920	B6b_self_alias	alias	header_test_first	00851920	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00852d10	B6a_self_signature	signature	respell_existing_model	00852d10	PASS	objeq_rename (1 line): const CThing* -> const CThing&
+00852d90	B6a_self_signature	signature	respell_existing_model	00852d90	PASS	objeq_rename (1 line): const CThing* -> const CThing&
+00854610	B6a_self_signature	signature	respell_existing_model	00854610	PASS	objeq_rename (1 line): (CThingCreatureBase&, const C3DVector&)
+00855af0	B6a_self_signature	signature	respell_existing_model	00855af0	HELD	the PDB self takes (CThingCreatureBase&, CThingCreatureBase&, long, long) and passes the second as the CThing& of CCombatActionBase 0x00857F30; the row models CThingCreatureBase as incomplete, so the upcast needs the class hierarchy (a port onto engine/CThingCreatureBase.h, not an in-place respell; no cast spelled in)
+00855b50	B6a_self_signature	signature	respell_existing_model	00855b50	PASS	objeq_rename (1 line): (CThingCreatureBase&, CThingCreatureBase&, long)
+00855be0	B6a_self_signature	signature	respell_existing_model	00855be0	PASS	objeq_rename (1 line): (CThingCreatureBase&)
+00857250	B6c_self_classmove	classmove	respell_existing_model	00857250	HELD	the target lives in an anonymous namespace (?A0xad05d24c, a per-TU hash the build does not reproduce) and takes const CThing&: needs a ruling on anonymous-namespace spellings before a respell
+0085a840	B6b_self_alias	alias	header_test_first	0085a840	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0085ab00	B6b_self_alias	alias	header_test_first	0085ab00	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0085ad30	B5_binder_other	other	respell_existing_model	008571c0	HELD	0x008571C0 binds 0x0085AD30 as the made-up ?GetSpeedVariation@CAnimationEntry@@QAE?AUCSpeedVariationHandle@@XZ (struct return); the PDB name is the template member GetComponent<CAnimComponentStrikeSpeedMultiplier>(CAnimComponentStrikeSpeedMultiplier**) (out pointer): a call-shape change with the component class, a port
+0085b250	B6b_self_alias	alias	header_test_first	0085b250	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+0085d0a0	B5_binder_other	other	header_test_first	0085ecf0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+008fb170	B4_binder_classmove	classmove	header_test_first	00850410	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+00a23ce0	B5_binder_other	other	header_test_first	00856dd0	NOT_ATTEMPTED	header_test_first: needs a header round first (PLAN3 route); not attempted in an in-place respell kit
+01275974	B7_fixable_vft_data	vft_std	respell_existing_model	00850670	HELD	CPhysicsLeaf<CPhysicsTargetModelGoTo, CPhysicsForceModelGotoOutsideSimple, CPhysicsCoordCartesian>: the row models a non-template stand-in; a template model port (three NCameraModes argument classes) was not attempted in this kit
+01276aec	B7_fixable_vft_data	vft_alias	respell_existing_model	0085ca40	HELD	CPhysicsLeaf<CPhysicsTargetModelGoTo, CPhysicsForceModelRigid, CPhysicsCoordRigid>: as 01275974

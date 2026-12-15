@@ -1,0 +1,7 @@
+address	leaf
+00854610	??0CCreatureAction_SpiritHitResponse@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z
+00855b50	??0CCreatureAction_BlockRespond@@QAE@AAVCThingCreatureBase@@0J@Z
+00855be0	??0CCreatureAction_StartBlocking@@QAE@AAVCThingCreatureBase@@@Z
+00852d10	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z
+00852d90	??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z
+00851700	??0CVirtualKeyboard@@QAE@PAVCComponent@NUISystem@@@Z

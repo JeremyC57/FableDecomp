@@ -1,0 +1,7 @@
+old_symbol	target
+??0CCreatureAction_SpiritHitResponse@@QAE@PAVCThingCreatureBase@@PBVC3DVector@@@Z	00854610
+??0CCreatureAction_BlockRespond@@QAE@PAVCThingCreatureBase@@0J@Z	00855b50
+??0CCreatureAction_StartBlocking@@QAE@PAVCThingCreatureBase@@@Z	00855be0
+??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@PBVCThing@@@Z	00852d10
+??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@PBVCThing@@ABVC3DVector@@1JM@Z	00852d90
+??0CVirtualKeyboard@@QAE@PAUCComponent@@@Z	00851700
