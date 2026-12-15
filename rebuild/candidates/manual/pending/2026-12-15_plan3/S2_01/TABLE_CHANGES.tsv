@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?AddThingNotSolidTo@CTCSolidToThing@@QAEXPAVCThing@@@Z	00770fa0	00845ce0	plan 3 kit S2_01: a stand-in spelling whose only binder (00845ce0) is respelt in this kit; the const-pointer PDB spelling ?AddThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z is the landed self
+delete	??0CEventShownItem@NEntityEvents@@QAE@PAVCThing@@0@Z	0084aee0	00845270	plan 3 kit S2_01: a stand-in spelling whose only binder (00845270) is respelt in this kit; the reference PDB spelling ??0CEventShownItem@NEntityEvents@@QAE@AAVCThing@@0@Z is the landed self
+delete	??_7CModeSleepBed@@6B@	01275760	00848db0	plan 3 kit S2_01: a stand-in spelling whose only binder (00848db0) is respelt in this kit; RTTI NCreatureMode::CModeSleepBed; the table binds ??_7CModeSleepBed@NCreatureMode@@6B@ there
+delete	??_7CSubComponentBase@@6B@	012758f4	0084fc20	plan 3 kit S2_01: a stand-in spelling whose only binder (0084fc20) is respelt in this kit; RTTI NCameraModes::CSubComponentBase; the table binds ??_7CSubComponentBase@NCameraModes@@6B@ there

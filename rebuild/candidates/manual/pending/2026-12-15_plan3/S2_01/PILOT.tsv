@@ -1,0 +1,17 @@
+address	family	kind	route	owner_rows	outcome	proof_or_reason
+00770fa0	B2_binder_signature	signature	respell_existing_model	00845ce0	PASS	objeq_rename (1 line): CThing* -> const CThing*, the landed self / PDB spelling
+0084aee0	B2_binder_signature	signature	respell_existing_model	00845270	PASS	objeq_rename (1 line): CEventShownItem(CThing&, CThing&), the landed self; call site passes *PCreature / *item
+01275760	B7_fixable_vft_data	vft_std	respell_existing_model+owner_port	00848db0,0084b7c0	PASS	leafeq (5 lines) for 0x00848DB0: the local CModeSleepBed into namespace NCreatureMode (RTTI), ctor (CThing&, name, group) as retail expands it (its COMDAT EQ retail 0x0084B7C0); that exposed a strong-v-pick-any LNK2005 with landed 0x0084B7C0, so 0x0084B7C0 moves to the pick-any form on the shared CTCCreatureModeManager::CModeBase (comdat_cmp IDENTICAL, LEAFEQ 59 / 4 v HEAD)
+012758f4	B7_fixable_vft_data	vft_std	respell_existing_model	0084fc20	PASS	objeq_rename (4 lines): the local CSubComponentBase into namespace NCameraModes (RTTI; no shared header defines the class), self ??_G respelt
+008425e0	B6a_self_signature	signature	respell_existing_model	008425e0	PASS	objeq_rename (2 lines): self and the base-ctor call take references, the PDB signatures
+00842ec0	B6a_self_signature	signature	respell_existing_model	00842ec0	PASS	objeq_rename (2 lines): the same
+00842bc0	E2_rtti_emit_letters	letters_virtual	respell_existing_model	00842bc0	PASS	objeq_rename (1 line): `virtual` (RTTI slot 52 of 0x0127173C; two PDB sets UAE)
+00848730	E2_rtti_emit_letters	letters_virtual	respell_existing_model	00848730	PASS	objeq_rename (1 line): `virtual` (RTTI slot 3 of 0x0128FBF4)
+0084a350	E2_rtti_emit_letters	letters_virtual	respell_existing_model	0084a350	PASS	objeq_rename (1 line): `virtual` (RTTI slot 3 of 0x01275504)
+0084a4a0	E2_rtti_emit_letters	letters_virtual	respell_existing_model	0084a4a0	PASS	objeq_rename (1 line): `virtual` (RTTI slot 3 of 0x01275634)
+005fa740	B5_binder_other	other	header_test_first	00842c00,00842c50	HELD	retail 0x00842C0E calls CDefString::operator!= and returns its bool: the binders' self is a void stand-in on CCreatureAction_PerformExpression_Methods (PDB ?PreventSneaking@CCreatureAction_PerformExpression@@UBE_NXZ), so the fix is a self port onto the shared header, not a callee respell
+00841a70	B6b_self_alias	alias	respell_existing_model	00841a70	LEFT	STLport vector<LHHttpDocumentParts*>::push_back self respell: the STLport families belong to N1 (PLAN3 section 4)
+00843840	B6a_self_signature	signature	respell_existing_model	00843840	HELD	the PDB ctor takes CThingAICreature&; the row models only CThingCreatureBase, and CThingAICreature has a shared header (a port, not an in-place respell; no new local model)
+00845ce0	B4_binder_classmove	classmove	header_test_first	0084a5f0	HELD	the binder calls a free DropWeapon; engine/CCreatureAction_DropWeapon.h declares no static DropWeapon, so this needs a header round (an add-only static declaration opt-in) first
+0084ba50	B2_binder_signature	signature	respell_existing_model	0084a720	LEFT	GetAllTCsInRoughArea<..., CRetailVector<CTCPerceiveThing*>> needs std::vector in the template argument: an STLport family item (N1)
+0084c4e0	E2_rtti_emit_letters	letters_virtual	respell_existing_model	0084c4e0	HELD	Clone must return CCreatureActionBase* const: the local CCreatureAction_PlayAnimation model has no CCreatureActionBase base, and the TU emits the class's vftable (implicit copy ctor), so a virtual Clone changes it: a port onto engine/CCreatureActionBase.h

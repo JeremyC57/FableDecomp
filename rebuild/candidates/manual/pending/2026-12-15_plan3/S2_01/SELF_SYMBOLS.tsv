@@ -1,0 +1,7 @@
+008425e0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@
+00842ec0	??0CCreatureAction_BlowHorn@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_BlowHorn@
+00842bc0	?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ	RELOCATION_MATCH	OnFollowUpActionFailedToAdd
+00848730	?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ
+0084a350	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ
+0084a4a0	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ
+0084fc20	??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor

@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+00848db0	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	??_7CModeSleepBed@@6B@	??_7CModeSleepBed@NCreatureMode@@6B@
+00848db0	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	??_ECModeSleepBed@@UAEPAXI@Z	??_ECModeSleepBed@NCreatureMode@@UAEPAXI@Z
+00848db0	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	??_GCModeSleepBed@@UAEPAXI@Z	??_GCModeSleepBed@NCreatureMode@@UAEPAXI@Z
+00848db0	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	?GetType@CModeSleepBed@@UBEKXZ	?GetType@CModeSleepBed@NCreatureMode@@UBEKXZ
+0084b7c0	??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@1@Z	??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@1@Z	??0CModeBase@@QAE@PAVCThing@@@Z	??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z

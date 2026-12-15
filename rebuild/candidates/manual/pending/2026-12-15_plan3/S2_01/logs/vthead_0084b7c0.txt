@@ -1,0 +1,5 @@
+0084b7c0.obj ??_7CModeSleepBed@NCreatureMode@@6B@ retail 01275760 slots 1 BAD notes 0
+  0 BAD 0084b820 ?v00@CModeSleepBed@NCreatureMode@@UAEXXZ want ?CModeSleepBed_scalar_deleting_destructor@@YIPAXPAVCModeSleepBed@NCreatureMode@@HI@Z
+  RETAIL_LONGER next dword 0084b800 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+GATE2 BAD

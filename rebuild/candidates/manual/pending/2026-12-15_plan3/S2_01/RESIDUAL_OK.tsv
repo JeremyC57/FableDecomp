@@ -1,0 +1,6 @@
+symbol	reason
+?AddThingNotSolidTo@CTCSolidToThing@@QAEXPAVCThing@@@Z	object truth (census cache): 00845ce0 was the only binder of this spelling at 0x00770FA0; the other text hits spell CTCSolidToThing::AddThingNotSolidTo with the PDB const pointer (21 rows bind ?..PBV..) or are comments
+??0CEventShownItem@NEntityEvents@@QAE@PAVCThing@@0@Z	object truth: 00845270 was the only binder; 0x0084AEE0 is the home (its self is the reference spelling) and its test; the 00845270 test is respelt in this kit
+??0CCreatureAction_BlowHorn@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	the other text hits are another overload, the copy constructor 0x0084C2C0 (and its Clone test), and 0x007EB9B0, which binds the reference spelling (census)
+?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ	the other text hits are comments (0x007153B0, 0x0073FCE0, the row test header line); no object binds the QAE spelling (census)
+??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	object truth (census cache): no landed object binds this pointer spelling at 0x008425E0; its binders 00712900, 00842df0, 00843b40 and 00914f00 bind the reference spelling, and the other text hits are other constructors of the class (0x008424F0 and the copy constructor) and pasted test models

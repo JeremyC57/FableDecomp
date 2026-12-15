@@ -1,0 +1,12 @@
+address	leaf
+00845ce0	?DropWeapon@CCreatureAction_DropWeapon@@SIXAAVCThing@@AAVCTCCarrying@@0@Z
+00845270	?PerformAction@CCreatureAction_ShowItemToThing@@UAEXXZ
+00848db0	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ
+0084fc20	??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z
+008425e0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z
+00842ec0	??0CCreatureAction_BlowHorn@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+00842bc0	?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ
+00848730	?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ
+0084a350	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ
+0084a4a0	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ
+0084b7c0	??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@1@Z

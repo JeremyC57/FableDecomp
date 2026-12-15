@@ -1,0 +1,4 @@
+address	verdict
+0084fc20	GATE2 BAD (debt): the local one-slot CSubComponentBase model, now named as its RTTI class, is checked against retail 0x012758F4 (RETAIL_LONGER, RTTI_SLOTS, ??_E copy); at HEAD the stand-in name hid it (retail vftable not found)
+00848db0	GATE2 BAD (debt): the local two-slot CModeSleepBed model, now named as its RTTI class, is checked against retail 0x01275760 (RETAIL_LONGER, RTTI_SLOTS, ??_E copy); at HEAD the stand-in name hid it
+0084b7c0	GATE2 BAD (debt, improved): the owner port puts the class on the shared CTCCreatureModeManager::CModeBase, so slot 0 is now ??_E with ??_G bytes EQ retail (30) where HEAD had a BAD v00 stand-in; the table is still short of retail 0x01275760 (RETAIL_LONGER, RTTI_SLOTS 4 v 2), the same debt as 0x00848DB0. Expected logs/vt_0084b7c0.expected; HEAD logs/vthead_0084b7c0.txt

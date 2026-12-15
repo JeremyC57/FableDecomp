@@ -1,0 +1,6 @@
+old_symbol	target
+??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	008425e0
+??0CCreatureAction_BlowHorn@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	00842ec0
+?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@QAEXXZ	00842bc0
+?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ	00848730
+??_GCSubComponentBase@@UAEPAXI@Z	0084fc20

@@ -1,0 +1,8 @@
+id	address	finding	evidence	next
+S2_01-1	00848db0	respelling a local class to its RTTI name exposes a strong-v-pick-any LNK2005 where retail inlines a ctor that has a landed out-of-line owner (0x0084B7C0)	first gate run: owner link gained 1 LNK2005	pre-check defs.sh new objects v landed strong definers
+S2_01-2	00848db0	CModeSleepBed +0x2C: two longs in 0x00848DB0 v CCountedPointer<CCreatureActionBase> PRemoveAction (PDB, 0x0084B7C0); same bytes	source	model debt
+S2_01-3	00848db0 0084fc20 0084b7c0	vtgate2 short-table debts revealed by the RTTI rename (RETAIL_LONGER, RTTI_SLOTS); 0x0084B7C0 improves (slot 0 ??_G EQ)	logs/vt_*.expected	vftable model work
+S2_01-4	0084fc20	RTTI slot 3 named as the emitted ??_G; the rest of the vftable is not modelled	logs/vt_0084fc20.expected	vftable model work
+S2_01-5	-	4 HELD and 2 LEFT pilot items	PILOT.tsv	header rounds; N1 STLport
+S2_01-6	006924b0	one address, 7 bound spellings of CCreatureActionBase::GetRandomAnimFromName; 0x00842EC0 respelt here	binders census	naming queue
+S2_01-7	004aa840	one address, 6 bound spellings of ~CScriptThing (PDB ??1CScriptThing@@UAE@XZ); 0x00D408B0 binds ??1ScriptThingCopy@@QAE@XZ	reloc_bindings.tsv; 0x00EF7AB0 check	naming queue (callee identity)

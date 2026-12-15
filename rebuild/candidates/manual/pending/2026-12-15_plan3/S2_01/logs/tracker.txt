@@ -1,0 +1,1 @@
+addresses that gain a spelling outside EXPECTED_MOVES: 0

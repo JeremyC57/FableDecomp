@@ -1,0 +1,12 @@
+address	from	to
+00770fa0	split_fixable	agree_pdb
+008425e0	split_fixable	agree_pdb
+00842bc0	rtti_identified	agree_pdb
+00842ec0	split_fixable	agree_pdb
+00848730	rtti_identified	agree_pdb
+0084a350	rtti_identified	agree_pdb
+0084a4a0	rtti_identified	agree_pdb
+0084aee0	split_fixable	agree_pdb
+0084fc20	agree_std	agree_pdb
+01275760	split_fixable	agree_pdb
+012758f4	split_fixable	agree_pdb

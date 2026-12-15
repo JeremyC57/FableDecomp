@@ -1,0 +1,16 @@
+old	new	address	note
+?AddThingNotSolidTo@CTCSolidToThing@@QAEXPAVCThing@@@Z	?AddThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z	00845ce0	plan 3 kit S2_01
+??0CEventShownItem@NEntityEvents@@QAE@PAVCThing@@0@Z	??0CEventShownItem@NEntityEvents@@QAE@AAVCThing@@0@Z	00845270	plan 3 kit S2_01
+??0CSubComponentBase@@QAE@XZ	??0CSubComponentBase@NCameraModes@@QAE@XZ	0084fc20	plan 3 kit S2_01
+??_7CSubComponentBase@@6B@	??_7CSubComponentBase@NCameraModes@@6B@	0084fc20	plan 3 kit S2_01
+??_ECSubComponentBase@@UAEPAXI@Z	??_ECSubComponentBase@NCameraModes@@UAEPAXI@Z	0084fc20	plan 3 kit S2_01
+??_GCSubComponentBase@@UAEPAXI@Z	??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z	0084fc20	plan 3 kit S2_01
+??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	008425e0	plan 3 kit S2_01
+??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	008425e0	plan 3 kit S2_01
+??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	00842ec0	plan 3 kit S2_01
+??0CCreatureAction_BlowHorn@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_BlowHorn@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00842ec0	plan 3 kit S2_01
+?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@QAEXXZ	?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ	00842bc0	plan 3 kit S2_01
+?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ	?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ	00848730	plan 3 kit S2_01
+?PerformAction@CCreatureAction_PickUpJugToFill@@QAEXXZ	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ	0084a350	plan 3 kit S2_01
+?PerformAction@CCreatureAction_PutDownJugFromFilling@@QAEXXZ	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ	0084a4a0	plan 3 kit S2_01
+?GetAnimationEntry@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z	00842ec0	plan 3 kit S2_01: the animation lookup 0x006924B0 by its PDB name (the table spelling; the stand-in keeps its line for its 5 other binders)
