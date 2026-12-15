@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0069f2b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0069f2b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0069f2b0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0069f2b0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UseObject (engine/CCreatureAction_UseObject.h)
+0069f2b0   RELOCATION_MATCH PASS   FinishAction
+006a0730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  0069f2b0 RELOCATION_MATCH CCreatureAction_UseObject::?FinishAction@CCreatureAction_UseObject@@UAEXXZ
+  006a0730 RELOCATION_MATCH CTCParamsPhysicsBase::??_GCTCParamsPhysicsBase@@UAEPAXI@Z

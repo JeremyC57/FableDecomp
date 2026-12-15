@@ -1,0 +1,3 @@
+HEAD	0069f2b0 (pickany) v 0x0049CF80 (strong): ??0CRightHandedSet@@QAE@ABV0@@Z
+HEAD	0069f2b0 (pickany) v 0x0069EE90 (strong): ??0CTCParamsBase@@QAE@XZ
+HEAD	0069f2b0 (pickany) v 0x006A06E0 (strong): ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z

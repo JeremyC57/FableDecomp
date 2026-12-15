@@ -14,21 +14,15 @@
 //   creature (AddTC's object) is a named local, so it is fetched before the argument pushes (inline it is fetched last); the name is a by-value temporary; `delete` through
 //   the virtual deleting destructor, then the pointer is cleared.
 #include "engine/C3DVector.h"
-class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+// PLAN3 N1 round 4 (kit N1_TCP): the params classes come from the shared header (Ego_r / FableWin: CTCParamsBase and
+//   CTCParamsPhysicsBase, implicit ctors / dtors except the PhysicsBase (C3DVector, CRightHandedSet) ctor). This TU expands that ctor in
+//   place (the 0x0125C818 store at 0x0069F374), so it takes the inline opt-in; its pick-any ??0CTCParamsBase / ??1CTCParamsBase /
+//   ??1CTCParamsPhysicsBase / ??_GCTCParamsBase copies are retail 0x0069EE90 / 0x0069EEB0 / 0x0069EEC0 / 0x0069EED0, in that order.
+#define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_INLINE_CTOR
+#include "engine/CTCParamsPhysicsBase.h"
 class CCharString { public:
     void* PStringData;
     ~CCharString();                                   // 0x0099EAE0
-};
-class CBaseClassNonCopyable {
-protected:
-    CBaseClassNonCopyable();                                          // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();                                         // 0x0099A300
-};
-class CTCParamsBase : public CBaseClassNonCopyable { public: };
-class CTCParamsPhysicsBase : public CTCParamsBase { public:         // vtable 0x0125C818, 0x28 bytes
-    C3DVector       Position;                         // +0x04
-    CRightHandedSet Rhs;                              // +0x10
-    CTCParamsPhysicsBase(const C3DVector& position, const CRightHandedSet& rhs) : Position(position), Rhs(rhs) { }
 };
 #define V10(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3(); virtual void v##n##4(); \
     virtual void v##n##5(); virtual void v##n##6(); virtual void v##n##7(); virtual void v##n##8(); virtual void v##n##9();
