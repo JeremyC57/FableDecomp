@@ -7,7 +7,7 @@
 //   CDefClassBase::GetSubDef<CIdleSchedulerDef> @ 0x00801670 (landed), map<EIdleStateGroup, long>::find @ 0x008014F0
 //   (landed, iterator by hidden pointer), map<EIdleStateGroup, long>::operator[] @ 0x00802190, the state group's
 //   virtual slot 11 (+0x2c, can-run test), the defs' virtual slot 1 (destroy at the last release).
-// Shape: same-TU `auto_inline(off)` stand-ins for GetDef<T> and GetSubDef<CIdleSchedulerDef> (see below) keep both def
+// Shape: the visible noinline GetDef<CThingBaseDef> size body and GETSUBDEF_BODY (PLAN3 S2_FC5; were same-TU stand-ins) keep both def
 //   objects in ebp/ebx; the thing pointer named after the two def-pointer declarations re-reads the def index for
 //   the push (`cmp word ptr [eax+8Ch],dx` ... `movzx edx,word ptr [eax+8Ch]`); the first find is an inline
 //   `Contains` with a named iterator and the second a named iterator, both read back from the frame slot that the

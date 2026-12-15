@@ -16,7 +16,7 @@ class CEngineThemeDef { public:
     virtual void Destroy() const { ++g_destroyed; }
     mutable long RefCount;
     unsigned char _pad08[0x88 - 0x08];
-    float StealthFactor;
+    float CoverValue;
 };
 template<class T> class CDefPointer { public:
     T* Object;
@@ -63,26 +63,26 @@ void CTCStealth::UpdateViewability()
         CDefPointer<const CEngineThemeDef> def;
         GetDefinitionManager()->GetDef(theme, &def);
         if (def.Object) {
-            if (def.Object->StealthFactor > 1e-4f)
+            if (def.Object->CoverValue > 1e-4f)
                 Viewable = false;
         }
     }
 }
 int main()
 {
-    static CThing thing; static CEngineThemeDef def; def.RefCount = 1; def.StealthFactor = 0.5f; g_def = &def; g_theme = 6;
+    static CThing thing; static CEngineThemeDef def; def.RefCount = 1; def.CoverValue = 0.5f; g_def = &def; g_theme = 6;
     CTCStealth tc; tc.ParentThing = &thing;
     // 1: not sneaking: viewable, no lookups
     tc.Sneaking = false; tc.Viewable = false; tc.UpdateViewability(); CHECK(tc.Viewable && g_themeCalls == 0);
     // 2: sneaking in a stealthy theme: hidden
     tc.Sneaking = true; tc.UpdateViewability(); CHECK(!tc.Viewable); CHECK(g_themeCalls == 1 && g_themePos == &g_pos); CHECK(g_getDef == 1 && g_askedIndex == 6); CHECK(def.RefCount == 1 && g_destroyed == 0);
     // 3: theme with no stealth factor: viewable
-    def.StealthFactor = 0.0f; tc.UpdateViewability(); CHECK(tc.Viewable);
-    def.StealthFactor = 1e-4f; tc.UpdateViewability(); CHECK(tc.Viewable);
+    def.CoverValue = 0.0f; tc.UpdateViewability(); CHECK(tc.Viewable);
+    def.CoverValue = 1e-4f; tc.UpdateViewability(); CHECK(tc.Viewable);
     // 4: no def for the theme
     g_def = 0; tc.Viewable = false; tc.UpdateViewability(); CHECK(tc.Viewable && g_destroyed == 0);
     // 5: a def held only by the lookup is destroyed
-    g_def = &def; def.RefCount = 0; def.StealthFactor = 2.0f; tc.UpdateViewability(); CHECK(!tc.Viewable && g_destroyed == 1);
+    g_def = &def; def.RefCount = 0; def.CoverValue = 2.0f; tc.UpdateViewability(); CHECK(!tc.Viewable && g_destroyed == 1);
     if (fails == 0) printf("00747480_TEST PASS\n"); else printf("00747480_TEST FAIL\n");
     return fails;
 }
