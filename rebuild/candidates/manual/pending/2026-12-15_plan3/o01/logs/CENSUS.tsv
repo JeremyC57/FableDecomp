@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Lookup@CThingCreatureBase@@QAEPAUCTerrainResult@@ABVC3DVector@@@Z	004c79e0	0	-	ok
+?GetHeight@CTerrainResult@@QAEMXZ	0063a300	0	-	ok
+?GetHeight_0063a390@CTerrainResult@@QAEMXZ	0063a390	0	-	ok
+# residual binders: 0

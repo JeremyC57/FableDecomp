@@ -1,0 +1,3 @@
+id	address	finding	evidence	next
+o01-1	-	A comment line added inside engine/CThing.h shifts __LINE__ for rows whose fable_assert.h inline bodies live in that header (0x008F18C0 under FABLE_RETAIL_CTHING_GETTC_ASSERT_ID_PASS32): header equivalence reports a real input change	first o01 run: EQUIV.tsv 008f18c0 src/test DIFF; the line-neutral second text passes	GOTCHAS line: keep CThing.h edits above its assert users line-neutral (trailing comments), or re-run equivalence
+o01-2	006cddf0	the pass 32 friend line FABLE_RETAIL_GROUND_AVOIDANCE_PASS32 had no proof comment; o01 adds it (the proof is the same PeekWorldMap / Creature call pattern)	CThing.h line 81	none

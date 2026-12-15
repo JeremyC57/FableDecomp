@@ -1,0 +1,5 @@
+old	new	address	note
+?Lookup@CThingCreatureBase@@QAEPAUCTerrainResult@@ABVC3DVector@@@Z	?PeekWorldMap@CThing@@IBEABVCWorldMap@@XZ	006cd9c0	the call 0x004C79E0
+?GetHeight@CTerrainResult@@QAEMXZ	?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	006cd9c0	the call 0x0063A300
+?Lookup@CThingCreatureBase@@QAEPAUCTerrainResult@@ABVC3DVector@@@Z	?PeekWorldMap@CThing@@IBEABVCWorldMap@@XZ	006cd9e0	the call 0x004C79E0
+?GetHeight_0063a390@CTerrainResult@@QAEMXZ	?GetThemeSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	006cd9e0	the call 0x0063A390

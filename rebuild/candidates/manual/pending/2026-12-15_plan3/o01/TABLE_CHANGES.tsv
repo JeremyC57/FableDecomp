@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Lookup@CThingCreatureBase@@QAEPAUCTerrainResult@@ABVC3DVector@@@Z	004c79e0	006cd9c0	plan 3 kit o01 (n08 F1): row-local stand-in for ?PeekWorldMap@CThing@@IBEABVCWorldMap@@XZ (the landed self); both binders (006cd9c0, 006cd9e0) are respelt in this kit
+delete	?GetHeight@CTerrainResult@@QAEMXZ	0063a300	006cd9c0	plan 3 kit o01 (n08 F1): row-local stand-in for ?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z (the landed self); its only binder 006cd9c0 is respelt in this kit
+delete	?GetHeight_0063a390@CTerrainResult@@QAEMXZ	0063a390	006cd9e0	plan 3 kit o01 (n08 F1): row-local stand-in for ?GetThemeSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z (the landed self); its only binder 006cd9e0 is respelt in this kit
