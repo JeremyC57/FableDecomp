@@ -1,3 +1,9 @@
+// Advisor kit r25 (2026-12-15; Codex 2026-12-15 Q1, review_only/CNavQuadTree_LoadFromFile_00a7af60.cpp read as text): this row no longer defines
+//   CNavRegion's constructor itself (a second strong copy of 0x00A78680 with its own `^` text, an LNK2005 against the owner). It takes the header's
+//   PASS32 in-class body as the owner and 0x00A7A0A0 do; the leaf's expansion is unchanged (step 7d: equal bytes and relocations) and the
+//   COMDAT it now emits is the owner's, pick-any.
+#define FABLE_RETAIL_NAV_REGION_PACK_ID_PASS32
+#define FABLE_RETAIL_ASSERT_DEAD_ARM
 // CNavQuadTree::LoadFromFile(CAFile& file, long mapIndex, const C2DBoxI& area, CASuspendableProcess& process) -- load a navigation map: regions, action points, layers of quad-tree nodes (index table resolved after loading), switchable nodes sorted and unblocked
 // Leaf: ?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z
 // Flags: /Gr
@@ -83,14 +89,6 @@
 #include "engine/CASuspendableProcess.h"
 #include "engine/C2DBoxI.h"
 #include "engine/GFGetTime.h"
-
-// The same-TU body of the landed 0x00A78680 (??0CNavRegion@@QAE@JJ@Z; expanded in the region loop below). The init-list zero gives
-// the row's store order; this text still compiles to the 0x00A78680 bytes (graded from this TU: RELOCATION_MATCH).
-CNavRegion::CNavRegion(long mapIndex, long internalIndex)
-    : MostRecentSearchID(0)
-{
-    RegionID = (mapIndex << 16) ^ (internalIndex & 0xFFFF);
-}
 
 // The same-TU body of the landed 0x00A762A0 (?GFProcessBreath@@YIXAAVCASuspendableProcess@@AAN@Z, Ego_r.pdb + FableWin.pdb; fastcall
 // through /Gr), expanded five times in the row.

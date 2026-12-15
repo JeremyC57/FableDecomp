@@ -414715,6 +414715,13 @@ $catalog = @(
         TestSource = '00/70/CAnimateThing_CalcCachedAnims_0070e2a0_test.cpp'
         PassPattern = '0070e2a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a7a0a0'
+        Module = 'CNavQuadTree'
+        Source = '00/a7/CNavQuadTree_SetUpRegions_00a7a0a0.cpp'
+        TestSource = '00/a7/CNavQuadTree_SetUpRegions_00a7a0a0_test.cpp'
+        PassPattern = '00a7a0a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00a7a0a0   WARN RELOC_NAME: ??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABU__false_type@1@@Z -> 00a80e90 labelled 'std::list<class_CCountedPointer<class_CNavRegionConnection>,_class_std::allocator<class_CCountedPointer<class_CNavRegionConnection>>>::_M_insert_dispatch<struct_std::_List_iterator<class_CCountedPointer<class_CNavRegionConnection>,_struct_std::_Const_traits<class_CCountedPointer<class_CNavRegionConnection>>>>'
+00a7a0a0   RELOCATION_MATCH PASS   SetUpRegions
+00a78680   RELOCATION_MATCH PASS   CNavRegion
+00a7af60   WARN RELOC_NAME: ??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z -> 00a827d0 labelled 'std::__destroy_aux<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*>'
+00a7af60   RELOCATION_MATCH PASS   LoadFromFile
+
+WINS: 3
+  00a7a0a0 RELOCATION_MATCH CNavQuadTree::?SetUpRegions@CNavQuadTree@@AAEXJ@Z
+  00a78680 RELOCATION_MATCH CNavRegion::??0CNavRegion@@QAE@JJ@Z
+  00a7af60 RELOCATION_MATCH CNavQuadTree::?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z

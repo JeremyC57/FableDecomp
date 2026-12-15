@@ -30547,3 +30547,4 @@ address	symbol	status	leaf_given
 005b9641	?DrawPreparePrimitivesForRendering@CTCInventoryClothing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCInventoryClothing@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 005ba4e5	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ
 0070e2a0	?CalcCachedAnims@CAnimateThing@@ABEXXZ	RELOCATION_MATCH	?CalcCachedAnims@CAnimateThing@@ABEXXZ
+00a7a0a0	?SetUpRegions@CNavQuadTree@@AAEXJ@Z	RELOCATION_MATCH	?SetUpRegions@CNavQuadTree@@AAEXJ@Z
