@@ -11,14 +11,29 @@
 // Model: engine/CSalOpenAL.h (B's header; opt-in FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_OUTOFLINE of NFB31 run eaxa makes the member a declaration for
 //   this row), reached through engine/CSalOpenALVoice.h (RN-NFB30-1: a direct include of engine/CSalOpenAL.h cannot be graded through
 //   a header overlay).
+// Owner port (advisor kit r16, RULINGS A4.2 / g52 HEAD_DUPLICATES): this row was the strong out-of-line definition (opt-in EAX3SETSOURCE_OUTOFLINE) of a
+//   CSalOpenAL inline that 2 to 12 landed audio rows also emit pick-any, a link-level duplicate (R-LNK2005-HEADER). It now takes the
+//   header's in-class body under the opt-ins those emitters use, and a scaffolding helper takes the member's address so this object
+//   emits the same pick-any COMDAT as every includer (the nf86 / nf88 form). The bytes are the same.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
 #define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
 #define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_SOURCE_FIRST
 #define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
-#define FABLE_RETAIL_CCODACONTEXT_PROCESS
-#define FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_OUTOFLINE
+#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
+#include "engine/CCodaSource.h"
 #include "engine/CSalOpenALVoice.h"
-
-int CSalOpenAL::EAX3SetSource(unsigned int source, unsigned int property, void* value, unsigned int size)
-{
-    return EAXSet(&SAL_EAX30_BufferProperties, property, source, value, size);
+namespace {   // Fidelity: scaffolding, not retail (emits the inline member's COMDAT; never called)
+typedef int (CSalOpenAL::*EAX3SetSourcePtr)(unsigned int,unsigned int,void*,unsigned int);
+EAX3SetSourcePtr AddressOfEAX3SetSource() { return &CSalOpenAL::EAX3SetSource; }
 }

@@ -13,18 +13,18 @@
 //   FABLE_RETAIL_CSALOPENAL_SOURCE_OUTOFLINE of NFB31 run ool3 turns the header inline into a declaration for this row), reached through
 //   engine/CSalOpenALVoice.h (RN-NFB30-1: the SDK emits this inline from SalOpenALVoice.obj, and a direct include of engine/CSalOpenAL.h
 //   cannot be graded through a header overlay).
+// Owner port (advisor kit r16, RULINGS A4.2 / g52 HEAD_DUPLICATES): this row was the strong out-of-line definition (opt-in SOURCE_OUTOFLINE) of a
+//   CSalOpenAL inline that 2 to 12 landed audio rows also emit pick-any, a link-level duplicate (R-LNK2005-HEADER). It now takes the
+//   header's in-class body under the opt-ins those emitters use, and a scaffolding helper takes the member's address so this object
+//   emits the same pick-any COMDAT as every includer (the nf86 / nf88 form). The bytes are the same.
 #define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
 #define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
 #define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
 #define FABLE_RETAIL_CCODACONTEXT_PROCESS
 #define FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
 #define FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
-#define FABLE_RETAIL_CSALOPENAL_SOURCE_OUTOFLINE
 #include "engine/CSalOpenALVoice.h"
-
-void CSalOpenAL::GetSourceI(unsigned int source, int param, int* value)
-{
-    if (!m_pGetSourceI)
-        m_pGetSourceI = (void (__cdecl*)(unsigned int, int, int*))GetALProcAddress("alGetSourcei");
-    m_pGetSourceI(source, param, value);
+namespace {   // Fidelity: scaffolding, not retail (emits the inline member's COMDAT; never called)
+typedef void (CSalOpenAL::*GetSourceIPtr)(unsigned int,int,int*);
+GetSourceIPtr AddressOfGetSourceI() { return &CSalOpenAL::GetSourceI; }
 }

@@ -1,0 +1,71 @@
+rc=145 LNK2005/LNK1169 lines=70
+00c4dbe0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c4dc40.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c4dc40.obj : error LNK2005: "public: int __thiscall CSalOpenAL::CheckError(void)" (?CheckError@CSalOpenAL@@QAEHXZ) already defined in 00c4dbe0.obj
+00c4dc40.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GenBuffers(unsigned int,unsigned int *)" (?GenBuffers@CSalOpenAL@@QAEXIPAI@Z) already defined in 00c4d870.obj
+00c4dc40.obj : error LNK2005: "public: void __thiscall CSalOpenAL::DeleteBuffers(unsigned int,unsigned int *)" (?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z) already defined in 00c4d8c0.obj
+00c4dc40.obj : error LNK2005: "public: void __thiscall CSalOpenAL::BufferData(unsigned int,int,void *,unsigned int,unsigned int)" (?BufferData@CSalOpenAL@@QAEXIHPAXII@Z) already defined in 00c4d910.obj
+00c4de00.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c4de00.obj : error LNK2005: "public: int __thiscall CSalOpenAL::CheckError(void)" (?CheckError@CSalOpenAL@@QAEHXZ) already defined in 00c4dbe0.obj
+00c4de00.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GenBuffers(unsigned int,unsigned int *)" (?GenBuffers@CSalOpenAL@@QAEXIPAI@Z) already defined in 00c4d870.obj
+00c4de00.obj : error LNK2005: "public: void __thiscall CSalOpenAL::DeleteBuffers(unsigned int,unsigned int *)" (?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z) already defined in 00c4d8c0.obj
+00c4de00.obj : error LNK2005: "public: void __thiscall CSalOpenAL::BufferData(unsigned int,int,void *,unsigned int,unsigned int)" (?BufferData@CSalOpenAL@@QAEXIHPAXII@Z) already defined in 00c4d910.obj
+00c4e1b0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c4e1b0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::CheckError(void)" (?CheckError@CSalOpenAL@@QAEHXZ) already defined in 00c4dbe0.obj
+00c4e1b0.obj : error LNK2005: "public: void __thiscall CSalOpenAL::BufferData(unsigned int,int,void *,unsigned int,unsigned int)" (?BufferData@CSalOpenAL@@QAEXIHPAXII@Z) already defined in 00c4d910.obj
+00c558a0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSet(struct _GUID const *,unsigned int,unsigned int,void *,unsigned int)" (?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z) already defined in 00c73380.obj
+00c564f0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSetGlobal(struct _GUID const *,unsigned int,void *,unsigned int)" (?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z) already defined in 00c56250.obj
+00c56590.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSetGlobal(struct _GUID const *,unsigned int,void *,unsigned int)" (?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z) already defined in 00c56250.obj
+00c57800.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c57800.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GenBuffers(unsigned int,unsigned int *)" (?GenBuffers@CSalOpenAL@@QAEXIPAI@Z) already defined in 00c4d870.obj
+00c57800.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceI(unsigned int,int,int)" (?SourceI@CSalOpenAL@@QAEXIHH@Z) already defined in 00c57550.obj
+00c579c0.obj : error LNK2005: "public: void __thiscall CSalOpenAL::DeleteSources(unsigned int,unsigned int *)" (?DeleteSources@CSalOpenAL@@QAEXIPAI@Z) already defined in 00c57500.obj
+00c579c0.obj : error LNK2005: "public: void __thiscall CSalOpenAL::DeleteBuffers(unsigned int,unsigned int *)" (?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z) already defined in 00c4d8c0.obj
+00c579c0.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceI(unsigned int,int,int)" (?SourceI@CSalOpenAL@@QAEXIHH@Z) already defined in 00c57550.obj
+00c57af0.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GetSourceI(unsigned int,int,int *)" (?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z) already defined in 00c575a0.obj
+00c57b60.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceQueueBuffers(unsigned int,unsigned int,unsigned int *)" (?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z) already defined in 00c57690.obj
+00c57b60.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c57b60.obj : error LNK2005: "public: void __thiscall CSalOpenAL::BufferData(unsigned int,int,void *,unsigned int,unsigned int)" (?BufferData@CSalOpenAL@@QAEXIHPAXII@Z) already defined in 00c4d910.obj
+00c57c90.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceUnqueueBuffers(unsigned int,unsigned int,unsigned int *)" (?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z) already defined in 00c576e0.obj
+00c57c90.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c57d80.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GetSourceI(unsigned int,int,int *)" (?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z) already defined in 00c575a0.obj
+00c71820.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSetGlobal(struct _GUID const *,unsigned int,void *,unsigned int)" (?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z) already defined in 00c56250.obj
+00c71820.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAX3SetGlobal(unsigned int,void *,unsigned int)" (?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z) already defined in 00c56590.obj
+00c71870.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSetGlobal(struct _GUID const *,unsigned int,void *,unsigned int)" (?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z) already defined in 00c56250.obj
+00c71870.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAX3SetGlobal(unsigned int,void *,unsigned int)" (?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z) already defined in 00c56590.obj
+00c71cf0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSetGlobal(struct _GUID const *,unsigned int,void *,unsigned int)" (?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z) already defined in 00c56250.obj
+00c71cf0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAX3SetGlobal(unsigned int,void *,unsigned int)" (?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z) already defined in 00c56590.obj
+00c72620.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceStop(unsigned int)" (?SourceStop@CSalOpenAL@@QAEXI@Z) already defined in 00c57640.obj
+00c72620.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GetSourceI(unsigned int,int,int *)" (?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z) already defined in 00c575a0.obj
+00c72620.obj : error LNK2005: "public: void __thiscall CSalOpenAL::DeleteSources(unsigned int,unsigned int *)" (?DeleteSources@CSalOpenAL@@QAEXIPAI@Z) already defined in 00c57500.obj
+00c72620.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceI(unsigned int,int,int)" (?SourceI@CSalOpenAL@@QAEXIHH@Z) already defined in 00c57550.obj
+00c72800.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GetSourceI(unsigned int,int,int *)" (?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z) already defined in 00c575a0.obj
+00c72800.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceRewind(unsigned int)" (?SourceRewind@CSalOpenAL@@QAEXI@Z) already defined in 00c725b0.obj
+00c72930.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c72930.obj : error LNK2005: "public: int __thiscall CSalOpenAL::CheckError(void)" (?CheckError@CSalOpenAL@@QAEHXZ) already defined in 00c4dbe0.obj
+00c72930.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GenSources(unsigned int,unsigned int *)" (?GenSources@CSalOpenAL@@QAEXIPAI@Z) already defined in 00c574b0.obj
+00c72a40.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c72a40.obj : error LNK2005: "public: int __thiscall CSalOpenAL::CheckError(void)" (?CheckError@CSalOpenAL@@QAEHXZ) already defined in 00c4dbe0.obj
+00c72a40.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceI(unsigned int,int,int)" (?SourceI@CSalOpenAL@@QAEXIHH@Z) already defined in 00c57550.obj
+00c72af0.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceF(unsigned int,int,float)" (?SourceF@CSalOpenAL@@QAEXIHM@Z) already defined in 00c72510.obj
+00c72c40.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c72c40.obj : error LNK2005: "public: int __thiscall CSalOpenAL::CheckError(void)" (?CheckError@CSalOpenAL@@QAEHXZ) already defined in 00c4dbe0.obj
+00c72d00.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceStop(unsigned int)" (?SourceStop@CSalOpenAL@@QAEXI@Z) already defined in 00c57640.obj
+00c72d00.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GetSourceI(unsigned int,int,int *)" (?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z) already defined in 00c575a0.obj
+00c72d00.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceI(unsigned int,int,int)" (?SourceI@CSalOpenAL@@QAEXIHH@Z) already defined in 00c57550.obj
+00c72e00.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceI(unsigned int,int,int)" (?SourceI@CSalOpenAL@@QAEXIHH@Z) already defined in 00c57550.obj
+00c73050.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourcePlay(unsigned int)" (?SourcePlay@CSalOpenAL@@QAEXI@Z) already defined in 00c575f0.obj
+00c73050.obj : error LNK2005: "public: void __thiscall CSalOpenAL::GetSourceI(unsigned int,int,int *)" (?GetSourceI@CSalOpenAL@@QAEXIHPAH@Z) already defined in 00c575a0.obj
+00c73050.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceUnqueueBuffers(unsigned int,unsigned int,unsigned int *)" (?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z) already defined in 00c576e0.obj
+00c733d0.obj : error LNK2005: "public: void * __thiscall CSalOpenAL::ALGetProcAddress(unsigned char *)" (?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z) already defined in 00c4d740.obj
+00c733d0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c733d0.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceF(unsigned int,int,float)" (?SourceF@CSalOpenAL@@QAEXIHM@Z) already defined in 00c72510.obj
+00c733d0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAX3SetSource(unsigned int,unsigned int,void *,unsigned int)" (?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z) already defined in 00c73380.obj
+00c880a0.obj : error LNK2005: "public: void * __thiscall CSalOpenAL::ALGetProcAddress(unsigned char *)" (?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z) already defined in 00c4d740.obj
+00c880a0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSetGlobal(struct _GUID const *,unsigned int,void *,unsigned int)" (?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z) already defined in 00c56250.obj
+00c880a0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAX3SetGlobal(unsigned int,void *,unsigned int)" (?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z) already defined in 00c56590.obj
+00c880a0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::GetError(void)" (?GetError@CSalOpenAL@@QAEHXZ) already defined in 00c4d960.obj
+00c880a0.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceF(unsigned int,int,float)" (?SourceF@CSalOpenAL@@QAEXIHM@Z) already defined in 00c72510.obj
+00c880a0.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAX3SetSource(unsigned int,unsigned int,void *,unsigned int)" (?EAX3SetSource@CSalOpenAL@@QAEHIIPAXI@Z) already defined in 00c73380.obj
+00c880a0.obj : error LNK2005: "public: void __thiscall CSalOpenAL::SourceFv(unsigned int,int,float *)" (?SourceFv@CSalOpenAL@@QAEXIHPAM@Z) already defined in 00c88050.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_adv_r16\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

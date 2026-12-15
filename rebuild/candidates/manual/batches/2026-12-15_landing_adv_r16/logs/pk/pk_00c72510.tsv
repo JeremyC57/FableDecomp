@@ -1,0 +1,4 @@
+# leaf ?SourceF@CSalOpenAL@@QAEXIHM@Z  source_a=yes  
+EQ	EQ	00c4d740	a,b,c	pickany	78	78	y	y	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?AddressOfSourceF@?A0x8dea71d3@@YAP8CSalOpenAL@@AEXIHM@ZXZ

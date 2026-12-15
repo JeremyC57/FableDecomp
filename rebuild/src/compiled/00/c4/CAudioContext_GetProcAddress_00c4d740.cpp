@@ -12,18 +12,29 @@
 //   calls the value just fetched (`call eax`) and overwrites the member.
 // Model: engine/CSalOpenAL.h (B's header, unchanged: it declares the member and defines it inline only under
 //   FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31, which this row leaves off), reached through engine/CSalOpenALVoice.h (RN-NFB30-1).
+// Owner port (advisor kit r16, RULINGS A4.2 / g52 HEAD_DUPLICATES): this row was the strong out-of-line definition (opt-in the class-body declaration) of a
+//   CSalOpenAL inline that 2 to 12 landed audio rows also emit pick-any, a link-level duplicate (R-LNK2005-HEADER). It now takes the
+//   header's in-class body under the opt-ins those emitters use, and a scaffolding helper takes the member's address so this object
+//   emits the same pick-any COMDAT as every includer (the nf86 / nf88 form). The bytes are the same.
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_CTOR
+#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
 #define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+#define FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
 #define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_PLAYQUEUE_PASS31
+#define FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31
+#define FABLE_RETAIL_CSALOPENAL_EAX3SETSOURCE_SOURCE_FIRST
 #define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
-#define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
+#include "engine/CCodaSource.h"
 #include "engine/CSalOpenALVoice.h"
-
-void* CSalOpenAL::ALGetProcAddress(unsigned char* name)
-{
-    if (!m_pGetProcAddress) {
-        m_pGetProcAddress = (void* (__cdecl*)(unsigned char*))::GetProcAddress(m_hModule, "alGetProcAddress");
-        if (m_bRouter)
-            m_pGetProcAddress = (void* (__cdecl*)(unsigned char*))m_pGetProcAddress((unsigned char*)"alGetProcAddress");
-    }
-    return m_pGetProcAddress(name);
+namespace {   // Fidelity: scaffolding, not retail (emits the inline member's COMDAT; never called)
+typedef void* (CSalOpenAL::*ALGetProcAddressPtr)(unsigned char*);
+ALGetProcAddressPtr AddressOfALGetProcAddress() { return &CSalOpenAL::ALGetProcAddress; }
 }
