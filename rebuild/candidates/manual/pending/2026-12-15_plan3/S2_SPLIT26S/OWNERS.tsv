@@ -1,0 +1,10 @@
+address	leaf
+004dc83e	?OnInitialActivate@CTCInterestingToVillagers@@EAEXXZ
+0072e7f0	?OnCreate@CTCActionUseBuyHouse@@UAEXXZ
+007b2a90	?OnInitialActivate@CTCGuard@@UAEXXZ
+007e8140	?OnCreate@CTCActionUseReadable@@UAEXXZ
+0077d3d0	?OnCreate@CTCHeroCentre@@UAEXXZ
+00785150	?OnCreate@CTCVolumeContainmentTracker@@UAEXXZ
+007ef700	?OnCreate@CTCDecapitation@@UAEXXZ
+007f4c80	?OnCreate@CTCHasName@@UAEXXZ
+00813b70	?OnCreate@CTCBoastingPodium@@UAEXXZ

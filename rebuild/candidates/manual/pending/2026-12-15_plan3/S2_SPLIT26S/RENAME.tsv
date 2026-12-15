@@ -1,0 +1,15 @@
+old	new	address	note
+?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	?OnInitialActivate@CTCInterestingToVillagers@@EAEXXZ	004dc83e	PLAN3 S2_SPLIT26S: the self under its Ego_r / FableWin name
+?Register@Registrar@@QAEXPAUCMemberArg@@@Z	??$GetSubDef@VCInterestingToVillagersDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@@Z	004dc83e	PLAN3 S2_SPLIT26S: the callee 0x004DC858 under its PDB name
+?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	?OnCreate@CTCActionUseBuyHouse@@UAEXXZ	0072e7f0	PLAN3 S2_SPLIT26S: the self under its Ego_r / FableWin name
+?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	?OnInitialActivate@CTCGuard@@UAEXXZ	007b2a90	PLAN3 S2_SPLIT26S: the self under its Ego_r / FableWin name
+?DoThing@SomeInner@@QAEXPAUVec3@@@Z	??$GetSubDef@VCGuardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGuardDef@@@@@Z	007b2a90	PLAN3 S2_SPLIT26S: the callee 0x007B44E0 under its PDB name
+?OnCreate@Owner@@QAEXXZ	?OnCreate@CTCActionUseReadable@@UAEXXZ	007e8140	PLAN3 S2_SPLIT26S: the self under its Ego_r / FableWin name
+?Consume@Consumer@@QAEXPAH@Z	??$GetSubDef@VCReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCReadableDef@@@@@Z	007e8140	PLAN3 S2_SPLIT26S: the callee 0x007E8200 under its PDB name
+?OnCreate@CTCHeroCentre@@QAEXXZ	?OnCreate@CTCHeroCentre@@UAEXXZ	0077d3d0	PLAN3 S2_SPLIT26S: the self under its Ego_r / FableWin name
+?OnCreate@CTCVolumeContainmentTracker@@QAEXXZ	?OnCreate@CTCVolumeContainmentTracker@@UAEXXZ	00785150	PLAN3 S2_SPLIT26S: the self under its Ego_r / FableWin name
+?OnCreate@CTCDecapitation@@QAEXXZ	?OnCreate@CTCDecapitation@@UAEXXZ	007ef700	PLAN3 S2_SPLIT26S: the self under its Ego_r / FableWin name
+?OnCreate@CTCHasName@@QAEXXZ	?OnCreate@CTCHasName@@UAEXXZ	007f4c80	PLAN3 S2_SPLIT26S: the self under its Ego_r / FableWin name
+?OnCreate@CTCBoastingPodium@@QAEXXZ	?OnCreate@CTCBoastingPodium@@UAEXXZ	00813b70	PLAN3 S2_SPLIT26S: the self under its Ego_r / FableWin name
+?BaseOnCreate@CTCActionUseBuyHouse@@QAEXXZ	?OnInitialActivate@CTCBase@@UAEXXZ	004dc83e	PLAN3 S2_SPLIT26S: the base CTCBase::OnInitialActivate 0x00686870 under its PDB name
+?OnCreate@CTCActionUseBase@@QAEXXZ	?OnInitialActivate@CTCBase@@UAEXXZ	007b2a90	PLAN3 S2_SPLIT26S: the base CTCBase::OnInitialActivate 0x00686870 under its PDB name

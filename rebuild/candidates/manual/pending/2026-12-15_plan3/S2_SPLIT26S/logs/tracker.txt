@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	004dc83e	standin	->	agree_pdb	1	?OnInitialActivate@CTCInterestingToVillagers@@EAEXXZ
+MOVE	004dc858	split_fixable	->	agree_pdb	1	??$GetSubDef@VCInterestingToVillagersDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@@Z
+MOVE	0072e7f0	standin	->	agree_pdb	1	?OnCreate@CTCActionUseBuyHouse@@UAEXXZ
+MOVE	0077d3d0	agree_unverified	->	agree_pdb	1	?OnCreate@CTCHeroCentre@@UAEXXZ
+MOVE	00785150	agree_unverified	->	agree_pdb	1	?OnCreate@CTCVolumeContainmentTracker@@UAEXXZ
+MOVE	007b2a90	standin	->	agree_pdb	1	?OnInitialActivate@CTCGuard@@UAEXXZ
+MOVE	007b44e0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCGuardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGuardDef@@@@@Z
+MOVE	007e8140	agree_unverified	->	agree_pdb	1	?OnCreate@CTCActionUseReadable@@UAEXXZ
+MOVE	007e8200	split_fixable	->	agree_pdb	1	??$GetSubDef@VCReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCReadableDef@@@@@Z
+MOVE	007ef700	agree_unverified	->	agree_pdb	1	?OnCreate@CTCDecapitation@@UAEXXZ
+MOVE	007f4c80	agree_unverified	->	agree_pdb	1	?OnCreate@CTCHasName@@UAEXXZ
+MOVE	00813b70	agree_unverified	->	agree_pdb	1	?OnCreate@CTCBoastingPodium@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,2 @@
+0072e7f0.obj : error LNK2005: "public: void __thiscall CTCActionUseBuyHouse::OnCreate(void)" (?OnCreate@CTCActionUseBuyHouse@@QAEXXZ) already defined in 004dc83e.obj
+007b2a90.obj : error LNK2005: "public: void __thiscall CTCActionUseBuyHouse::OnCreate(void)" (?OnCreate@CTCActionUseBuyHouse@@QAEXXZ) already defined in 004dc83e.obj
