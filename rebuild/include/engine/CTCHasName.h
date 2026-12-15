@@ -7,6 +7,11 @@ class CHasNameDef;
 class CTCHasName : public CTCBase {
 public:
     CWideString GetNPCShortName();
+#ifdef FABLE_RETAIL_CTCHASNAME_ONCREATE
+ // Opt-in (PLAN3 N2 S2_SPLIT26S, row 0x007F4C80): Ego_r / FableWin ?OnCreate@CTCHasName@@UAEXXZ, the CTCBase slot-4 override
+ // (??_7CTCHasName@@6B@ 0x01240AA4 slot 4). Declaration only; no layout change.
+ virtual void OnCreate();
+#endif
 #ifdef FABLE_RETAIL_TARGETING_PLAYER_TEST_PASS27
     CTCHasName(CThing& thing);
 #endif

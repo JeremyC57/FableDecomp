@@ -8,6 +8,11 @@
 class CTCActionUseReadable : public CTCActionUseBase {
 public:
     bool UsesInfoDisplay() const { return PDef->UseInfoDisplay; }
+#ifdef FABLE_RETAIL_CTCACTIONUSEREADABLE_ONCREATE
+ // Opt-in (PLAN3 N2 S2_SPLIT26S, row 0x007E8140): Ego_r / FableWin ?OnCreate@CTCActionUseReadable@@UAEXXZ, the CTCBase slot-4 override
+ // (??_7CTCActionUseReadable@@6B@ 0x0123F234 slot 4). Declaration only; no layout change.
+ virtual void OnCreate();
+#endif
 #ifdef FABLE_RETAIL_TARGETING_PLAYER_TEST_PASS27
     CTCActionUseReadable(CThing& thing);
 #endif

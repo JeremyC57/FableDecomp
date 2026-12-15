@@ -804,8 +804,7 @@ _FreeThing@4	00451b82	00453630
 ??0CTCCarriedActionUseTrophy@@QAE@AAVCThing@@@Z	004dae4d	004dc54b
 ??_7CTCSmashableWindow@@6B@	01240ba4	004dc6ba
 ??_7CTCStockItem@@6B@	01240c1c	004dc737
-?BaseOnCreate@CTCActionUseBuyHouse@@QAEXXZ	00686870	004dc83e
-?Register@Registrar@@QAEXPAUCMemberArg@@@Z	004dc858	004dc83e
+??$GetSubDef@VCInterestingToVillagersDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@@Z	004dc858	004dc83e
 ??_7CTCShotDefinitionProjectile@NThingShot@@6B@	01240ccc	004dc991
 ??1CTCShotDefinitionBase@NThingShot@@UAE@XZ	007bf2b0	004dc9d2
 ??_7CTCShotDefinitionSpreadShotProjectile@@6B@	01240d84	004dca3a
@@ -2273,8 +2272,7 @@ __CIfmod	00bfeb28	006f99b0
 ?RemoveParticles@CTCFishingSpot@@IAEXXZ	007b01c0	007b06c0
 ??_7CTCFishing@@6B@	0126d5cc	007b0800
 _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
-?DoThing@SomeInner@@QAEXPAUVec3@@@Z	007b44e0	007b2a90
-?OnCreate@CTCActionUseBase@@QAEXXZ	00686870	007b2a90
+??$GetSubDef@VCGuardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGuardDef@@@@@Z	007b44e0	007b2a90
 ?GetTimeAgoThatCrimesCanBeApologisedFor@CTCGuard@@ABEJXZ	007b29b0	007b2bf0
 ?IsHeroCriminal@CTCVillage@@QAE_NXZ	0065bfce	007b2bf0
 ?PlayerCanApologiseForCurrentCrimes@CTCVillage@@QAE_NJ@Z	0065a686	007b2bf0
@@ -2348,7 +2346,7 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??_7CTCFireheartMinigame@@6B@	012709cc	007e7640
 ?OnActionUse@CTCActionUseBase@@UAEXAAVCThing@@@Z	007eab90	007e80c0
 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	006644f0	007e80c0
-?Consume@Consumer@@QAEXPAH@Z	007e8200	007e8140
+??$GetSubDef@VCReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCReadableDef@@@@@Z	007e8200	007e8140
 ?Erase@CRetailTree_erase007e8fe0@@QAEXPAUnode@1@@Z	007e8fe0	007e99a0
 ?OnCreate@CTCActionUseBase@@UAEXXZ	007eac10	007eaf20
 ??_7CCreatureAction_PickupGameObject@@6B@	01270c3c	007eb260

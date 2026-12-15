@@ -25,6 +25,11 @@ public:
  void OnHeroEnterBoastArea(long,bool,class CThingCreatureBase&);
  void OnHeroLeaveBoastArea(long,bool,class CThingCreatureBase&);
 #endif
+#ifdef FABLE_RETAIL_CTCBOASTINGPODIUM_ONCREATE
+ // Opt-in (PLAN3 N2 S2_SPLIT26S, row 0x00813B70): Ego_r / FableWin ?OnCreate@CTCBoastingPodium@@UAEXXZ, the CTCBase slot-4 override
+ // (??_7CTCBoastingPodium@@6B@ 0x0124346C slot 4). Declaration only; no layout change.
+ virtual void OnCreate();
+#endif
  virtual void FrameUpdate();
 private:
  long GetNumberOfActiveBoastingPositions()const;

@@ -47,6 +47,11 @@ public:
 #ifdef FABLE_RETAIL_HERO_CENTRE_ACTIVATE_PASS29
     virtual void OnInitialActivate();
 #endif
+#ifdef FABLE_RETAIL_CTCHEROCENTRE_ONCREATE
+ // Opt-in (PLAN3 N2 S2_SPLIT26S, row 0x0077D3D0): Ego_r / FableWin ?OnCreate@CTCHeroCentre@@UAEXXZ, the CTCBase slot-4 override
+ // (??_7CTCHeroCentre@@6B@ 0x0126AF94 slot 4). Declaration only; no layout change.
+ virtual void OnCreate();
+#endif
     virtual bool HasFrameUpdate() const;                                 //  8 0x0077EB90
     virtual void FrameUpdate();                                          //  9 0x0077D5B0
     bool GetQuestCards(std::vector<CIntelligentPointer<CThing> >& cards) const;   // 0x0077DBC0

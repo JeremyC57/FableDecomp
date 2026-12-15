@@ -47134,9 +47134,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dc83e'
-        Module = 'CTCActionUseBuyHouse'
-        Source = '00/4d/CTCActionUseBuyHouse_OnCreate_004dc83e.cpp'
-        TestSource = '00/4d/CTCActionUseBuyHouse_OnCreate_004dc83e_test.cpp'
+        Module = 'CTCInterestingToVillagers'
+        Source = '00/4d/CTCInterestingToVillagers_OnInitialActivate_004dc83e.cpp'
+        TestSource = '00/4d/CTCInterestingToVillagers_OnInitialActivate_004dc83e_test.cpp'
         PassPattern = 'ONCREATE_OK'
     }
     [pscustomobject]@{
@@ -47296,9 +47296,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007b2a90'
-        Module = 'CTCActionUseBuyHouse'
-        Source = '00/7b/CTCActionUseBuyHouse_OnCreate_007b2a90.cpp'
-        TestSource = '00/7b/CTCActionUseBuyHouse_OnCreate_007b2a90_test.cpp'
+        Module = 'CTCGuard'
+        Source = '00/7b/CTCGuard_OnInitialActivate_007b2a90.cpp'
+        TestSource = '00/7b/CTCGuard_OnInitialActivate_007b2a90_test.cpp'
         PassPattern = 'BUYHOUSE_ONCREATE_OK'
     }
     [pscustomobject]@{

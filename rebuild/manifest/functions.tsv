@@ -6910,7 +6910,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004dc7e8	Alloc	CTCCarriedActionUseExpression	unknown	undefined	0		0	unmeasured	accepted									
 004dc805	`scalar_deleting_destructor'	CTCCarriedActionUseExpression	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CLandscapeBackgroundPatch_vectordeletingdestructor_004dc805.cpp
 004dc821	Alloc	CTCInterestingToVillagers	unknown	undefined	0		0	unmeasured	accepted									
-004dc83e	OnCreate	CTCActionUseBuyHouse	__thiscall	void	1	CTCActionUseBuyHouse *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCActionUseBuyHouse_OnCreate_004dc83e.cpp
+004dc83e	OnInitialActivate	CTCInterestingToVillagers	__thiscall	void	1	CTCActionUseBuyHouse *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCActionUseBuyHouse_OnCreate_004dc83e.cpp
 004dc858	GetSubDef<CInterestingToVillagersDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAbilityDef_const_> *	1	yes	accepted									
 004dc8fa	`scalar_deleting_destructor'	CTCInterestingToVillagers	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CLandscapeBackgroundPatch_vectordeletingdestructor_004dc8fa.cpp
 004dc916	~CTCInterestingToVillagers	CTCInterestingToVillagers	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\C3DAnimationBlendState_C3DAnimationBlendState_004dc916.cpp
@@ -22161,7 +22161,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007b2990	GetWaitForRebribeInSeconds	CTCGuard	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7b\CEngineInternalPrimitiveBase_AddChildPrimitive_007b2990.cpp
 007b29a0	IsComponentSerialisable	CTCGuard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007b29b0	GetTimeAgoThatCrimesCanBeApologisedFor	CTCGuard	__thiscall	long	1	CTCGuard *	1	yes	accepted									
-007b2a90	OnCreate	CTCActionUseBuyHouse	__thiscall	void	1	CTCActionUseBuyHouse *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7b\CTCActionUseBuyHouse_OnCreate_007b2a90.cpp
+007b2a90	OnInitialActivate	CTCGuard	__thiscall	void	1	CTCActionUseBuyHouse *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7b\CTCActionUseBuyHouse_OnCreate_007b2a90.cpp
 007b2ab0	OnDie	CTCGuard	__thiscall	void	1	CTCGuard *	1	yes	accepted									
 007b2bf0	PlayerIsCriminalAndCanApologise	CTCGuard	__thiscall	bool	1	CTCGuard *	1	yes	accepted									
 007b2c70	ReportCrime	CTCGuard	__thiscall	void	5	CTCGuard *,CTCVillage *,long,EOpinionDeedType,bool	1	yes	accepted									

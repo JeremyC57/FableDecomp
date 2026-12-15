@@ -1,5 +1,5 @@
 // CTCActionUseBuyHouse::OnCreate  @ retail 0x0072e7f0
-// Leaf: ?OnCreate@CTCActionUseBuyHouse@@QAEXXZ
+// Leaf: ?OnCreate@CTCActionUseBuyHouse@@UAEXXZ
 // Layout inferred from disasm:
 //   push esi ; mov esi,ecx            -> save this
 //   mov ecx,[esi+4]                   -> A = this->field4
@@ -10,36 +10,38 @@
 //   pop esi
 //   jmp 0x7eac10                      -> tail base::OnCreate(this)
 
+// Name fix (PLAN3 S2_SPLIT26S): the self is Ego_r.pdb / FableWin.pdb ?OnCreate@CTCActionUseBuyHouse@@UAEXXZ (release
+//   tc_action_use_buy_house.obj, 29 bytes in Ego_r), the slot-4 override (??_7CTCActionUseBuyHouse@@6B@ 0x01266A7C slot 4 = 0x0072E7F0,
+//   rtti-vtables-full.tsv); was the generated non-virtual ?OnCreate@CTCActionUseBuyHouse@@QAEXXZ, which 0x004DC83E and 0x007B2A90 also
+//   held. No engine header exists for the class, so the row keeps a local model, now on the shared engine/CTCActionUseBase.h
+//   (FABLE_RETAIL_CTCACTIONUSEBASE_ONCREATE: the base OnCreate 0x007EAC10 it tail-calls) and engine/CThing.h (ParentThing +0x04,
+//   PeekBaseDef the +0x70 word); its members are the Ego_r CTCActionUseBuyHouse ones (PDef +0x14, WaitingForConfirmation +0x18,
+//   HouseQuestion +0x1C).
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHINGBASEDEF
-#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_CTCACTIONUSEBASE_ONCREATE
+#include "fable_string.h"
+#include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"
+#include "engine/CTCActionUseBase.h"
 class CBuyHouseDef;
-struct AObj {
-    char pad[0x70];
-    CDefPointer<const CThingBaseDef> PBaseDef;   // +0x70 (Ego_r CThing::PBaseDef)
-};
-struct BaseAction {
+enum EHouseQuestion { };
+
+class CTCActionUseBuyHouse : public CTCActionUseBase {               // RTTI .?AVCTCActionUseBuyHouse@@ : CTCActionUseBase
+public:
+    virtual void OnCreate();                                         // slot 4 0x0072E7F0
+private:
+    CDefPointer<const CBuyHouseDef> PDef;                            // +0x14
+    bool WaitingForConfirmation;                                     // +0x18
+    EHouseQuestion HouseQuestion;                                    // +0x1c
 };
 
-struct CTCActionUseBuyHouse {
-    void* vtbl;        // +0
-    AObj* field4;      // +4
-    char pad[0x14 - 8];
-    CDefPointer<const CBuyHouseDef> PDef;   // +0x14 (Ego_r CTCActionUseBuyHouse::PDef)
-    void OnCreate();
-};
-
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x007EAC10 ?OnCreate@CTCActionUseBase@@UAEXXZ (was ?OnCreate@BaseAction@@QAEXXZ)
-// Name fix (PLAN3 S2_SPLIT26): the callee 0x0072EF60 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCBuyHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyHouseDef@@@@@Z
-//   (was the generated stand-in ?Sub@BObj@@QAEXPAUField14@@@Z). Letters only: the def side takes the shared headers (CDefClassBase's
-//   GetSubDef member template, declared with no body here, so this object emits no copy; CDefPointer; CThingBaseDef as the parent
-//   thing's PBaseDef at +0x70) and the +0x14 member is the Ego_r CTCActionUseBuyHouse::PDef, CDefPointer<const CBuyHouseDef>.
-class CTCActionUseBase { public: virtual void OnCreate(); };
 void CTCActionUseBuyHouse::OnCreate()
 {
-    this->field4->PBaseDef->GetSubDef(&this->PDef);
-    reinterpret_cast<CTCActionUseBase*>(((BaseAction*)this))->CTCActionUseBase::OnCreate();
+    ParentThing->PeekBaseDef().GetSubDef(&PDef);
+    CTCActionUseBase::OnCreate();
 }

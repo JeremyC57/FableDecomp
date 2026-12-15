@@ -11,6 +11,11 @@ public:
 #endif
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_DECAPITATION;}
  bool IsDecapitated()const{return Decapitated;}
+#ifdef FABLE_RETAIL_CTCDECAPITATION_ONCREATE
+ // Opt-in (PLAN3 N2 S2_SPLIT26S, row 0x007EF700): Ego_r / FableWin ?OnCreate@CTCDecapitation@@UAEXXZ, the CTCBase slot-4 override
+ // (??_7CTCDecapitation@@6B@ 0x01240534 slot 4). Declaration only; no layout change.
+ virtual void OnCreate();
+#endif
 private:
  bool Decapitated;
  CDefPointer<const CDecapitationDef> PDef;

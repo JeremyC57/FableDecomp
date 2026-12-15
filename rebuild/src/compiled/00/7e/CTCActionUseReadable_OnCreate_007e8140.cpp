@@ -1,28 +1,30 @@
-// CTCActionUseReadable::OnCreate  @ 0x007e8140
-struct Sub;
-struct Consumer;
+// CTCActionUseReadable::OnCreate() -- fetch the CReadableDef from the parent thing's base def into PDef after the base OnCreate
+// Leaf: ?OnCreate@CTCActionUseReadable@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E8140.
+// Callee: CDefClassBase::GetSubDef<CReadableDef> @ 0x007E8200 (Ego_r / FableWin ??$GetSubDef@VCReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCReadableDef@@@@@Z), on the parent thing's base def
+//   (CThing::PeekBaseDef, inline: `*PBaseDef`, the +0x70 word).
+// Name fix (PLAN3 S2_SPLIT26S): the self is Ego_r.pdb / FableWin.pdb ?OnCreate@CTCActionUseReadable@@UAEXXZ (release tc_action_use_readable.obj, 28 bytes in Ego_r), the CTCBase slot-4 override
+//   (??_7CTCActionUseReadable@@6B@ 0x0123F234 slot 4 = 0x007E8140, rtti-vtables-full.tsv; Ego_r CTCActionUseReadable::PDef +0x14, CDefPointer<CReadableDef const>); was ?OnCreate@Owner@@QAEXXZ.
+//   The callee was the generated stand-in ?Consume@Consumer@@QAEXPAH@Z (it goes with the self, as the class was wrong).
+//   The class is the shared engine/CTCActionUseReadable.h (opt-ins FABLE_RETAIL_CTCACTIONUSEBASE_ONCREATE, FABLE_RETAIL_CTCACTIONUSEREADABLE_PASS24, FABLE_RETAIL_CREADABLEDEF_USEINFO_PASS24, FABLE_RETAIL_CTCACTIONUSEREADABLE_ONCREATE); the generated local tiny-body model is gone.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTCACTIONUSEBASE_ONCREATE
+#define FABLE_RETAIL_CTCACTIONUSEREADABLE_PASS24
+#define FABLE_RETAIL_CREADABLEDEF_USEINFO_PASS24
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCACTIONUSEREADABLE_ONCREATE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTCActionUseReadable.h"
 
-struct Consumer {
-    void Consume(int* arg);   // direct thiscall target 0x7e8200
-};
-struct Sub {
-    char      pad[0x70];
-    Consumer* f70;      // +0x70
-};
-struct Owner {
-    void* f0;
-    Sub*  ParentThing;           // +4
-    char  pad[0x14 - 8];
-    int   f14;          // +0x14 (arg passed by address)
-    void  OnCreate();
-};
-
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x007EAC10 ?OnCreate@CTCActionUseBase@@UAEXXZ (was ?Base_OnCreate@Owner@@QAEXXZ)
-class CTCActionUseBase { public: virtual void OnCreate(); };
-void Owner::OnCreate()
+void CTCActionUseReadable::OnCreate()
 {
-    reinterpret_cast<CTCActionUseBase*>(this)->CTCActionUseBase::OnCreate();
-    this->ParentThing->f70->Consume(&this->f14);
+    CTCActionUseBase::OnCreate();
+    ParentThing->PeekBaseDef().GetSubDef(&PDef);
 }

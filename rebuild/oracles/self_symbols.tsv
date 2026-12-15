@@ -3338,7 +3338,7 @@ address	symbol	status	leaf_given
 004dc78f	?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z
 004dc7ac	?CTCExpression_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004dc821	?CTCInterestingToVillagers_Alloc@@YIPAVCTCInterestingToVillagers@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
-004dc83e	?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	RELOCATION_MATCH	OnCreate
+004dc83e	?OnInitialActivate@CTCInterestingToVillagers@@EAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCInterestingToVillagers@@EAEXXZ
 004dc8fa	?CTCInterestingToVillagers_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004dc96f	?Transfer@CDrunkennessDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
 004dc991	??0CTCShotDefinitionProjectile@NThingShot@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CTCShotDefinitionProjectile
@@ -9413,7 +9413,7 @@ address	symbol	status	leaf_given
 0072e560	?HandleMessage@CTCMeshAutomaticEntityCreator@@QAEXPAUCTCMessage@@@Z	RELOCATION_MATCH	HandleMessage
 0072e690	??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCActionUseBuyHouse
 0072e710	?OnActionUseDress@CTCActionUseBuyHouse@@QAEXPAVCTCBuyableHouse@@J@Z	RELOCATION_MATCH	OnActionUseDress
-0072e7f0	?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	RELOCATION_MATCH	OnCreate
+0072e7f0	?OnCreate@CTCActionUseBuyHouse@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCActionUseBuyHouse@@UAEXXZ
 0072e810	?OnActionUseRent@CTCActionUseBuyHouse@@QAEXPAVCTCBuyableHouse@@@Z	RELOCATION_MATCH	OnActionUseRent
 0072ed10	?OnActionUse@CTCActionUseBuyHouse@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	?OnActionUse@CTCActionUseBuyHouse
 0072ee30	?GlobalUpdate@CTCActionUseBuyHouse@@QAEXJ@Z	RELOCATION_MATCH	GlobalUpdate
@@ -10348,7 +10348,7 @@ address	symbol	status	leaf_given
 0077d140	??_GCTCHighlightItem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCHighlightItem
 0077d180	?OnCreate@CTCCreatureHive@@UAEXXZ	MATCH	OnCreate
 0077d3a0	?Transfer@CHeroCentreDef@@UAEXAAVCPersistContext@@@Z	MATCH	?Transfer@CHeroCentreDef@@UAEXAAVCPersistContext@@@Z
-0077d3d0	?OnCreate@CTCHeroCentre@@QAEXXZ	RELOCATION_MATCH	OnCreate
+0077d3d0	?OnCreate@CTCHeroCentre@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCHeroCentre@@UAEXXZ
 0077d3e0	?CTCHeroCentre__OnHeroCloseDoor@@YIXPAVCTCHeroCentre@@@Z	RELOCATION_MATCH	OnHeroCloseDoor
 0077d4b0	?OpenTrainingScreen@CTCHeroCentre@@QAEXXZ	RELOCATION_MATCH	OpenTrainingScreen
 0077dbc0	?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z	RELOCATION_MATCH	?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z
@@ -10440,7 +10440,7 @@ address	symbol	status	leaf_given
 00784ce0	?ScalarDeletingDestructor@CTCCreatureGroupBoastingCrowd@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00784fb0	?ListHead_InitCircular_0xc_00784fb0@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListHead_InitCircular_0xc_00784fb0
 00784fd0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
-00785150	?OnCreate@CTCVolumeContainmentTracker@@QAEXXZ	RELOCATION_MATCH	OnCreate
+00785150	?OnCreate@CTCVolumeContainmentTracker@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCVolumeContainmentTracker@@UAEXXZ
 00785cd0	?GetClassTypeName@CTCVolumeContainmentTracker@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCVolumeContainmentTracker@@UBE?AVCCharString@@XZ
 00785d00	?ListHead_InitCircular_0xc_00785d00@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListHead_InitCircular_0xc_00785d00
 00785d60	?CTCVolumeContainmentTracker_scalar_deleting_destructor@@YIPAXPAVCTCVolumeContainmentTracker@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -10827,7 +10827,7 @@ address	symbol	status	leaf_given
 007b2720	??1CTCNamedTargetBase_007b2720@@UAE@XZ	RELOCATION_MATCH	??1CTCNamedTargetBase_007b2720@
 007b2800	?OnSerialise@CTCStealableItemLocation@@QAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	OnSerialise
 007b29b0	?GetTimeAgoThatCrimesCanBeApologisedFor@CTCGuard@@ABEJXZ	RELOCATION_MATCH	?GetTimeAgoThatCrimesCanBeApologisedFor@CTCGuard@@ABEJXZ
-007b2a90	?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	RELOCATION_MATCH	OnCreate
+007b2a90	?OnInitialActivate@CTCGuard@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCGuard@@UAEXXZ
 007b2ab0	?OnDie@CTCGuard@@UAEXXZ	RELOCATION_MATCH	?OnDie@CTCGuard@@UAEXXZ
 007b2bf0	?PlayerIsCriminalAndCanApologise@CTCGuard@@QAE_NXZ	RELOCATION_MATCH	PlayerIsCriminalAndCanApologise
 007b2c70	?ReportCrime@CTCGuard@@AAEXAAVCTCVillage@@JW4EOpinionDeedType@@_N@Z	RELOCATION_MATCH	?ReportCrime@CTCGuard@@AAEXAAVCTCVillage@@JW4EOpinionDeedType@@_N@Z
@@ -11327,7 +11327,7 @@ address	symbol	status	leaf_given
 007e7ed0	??1CTCFireheartMinigame@@UAE@XZ	RELOCATION_MATCH	??1CTCFireheartMinigame
 007e7fa0	?DestroyMembers@CCreatureAction_007e7fa0@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 007e8050	??_GCCreatureAction_Read@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_Read@@UAEPAXI@Z
-007e8140	?OnCreate@Owner@@QAEXXZ	RELOCATION_MATCH	OnCreate
+007e8140	?OnCreate@CTCActionUseReadable@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCActionUseReadable@@UAEXXZ
 007e8160	?OnSerialise@CTCActionUseReadable@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise
 007e81b0	?Transfer@CReadableDef_Transfer@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
 007e8330	?Get@T@@QAEHXZ	MATCH	vfunc_1
@@ -11425,7 +11425,7 @@ address	symbol	status	leaf_given
 007eef60	?ScalarDeletingDestructor@CTCSmashableBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007eefe0	?OnCreate@CTCExpression@@UAEXXZ	RELOCATION_MATCH	OnCreate
 007ef070	?OnSerialise@CTCExpression@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise
-007ef700	?OnCreate@CTCDecapitation@@QAEXXZ	RELOCATION_MATCH	OnCreate
+007ef700	?OnCreate@CTCDecapitation@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCDecapitation@@UAEXXZ
 007efe70	?OnActionUse@CTCActionUseWallMount@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	?OnActionUse@CTCActionUseWallMount
 007eff70	?Hook@T@@QAEXH@Z	MATCH	vfunc_32
 007f02f0	?Hook@T@@QAEXH@Z	MATCH	vfunc_32
@@ -11461,7 +11461,7 @@ address	symbol	status	leaf_given
 007f3f00	?DeleteData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@SIXPAX@Z
 007f47f0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@
 007f4b60	?GetNPCNameAndFullTitle@CTCHasName@@QAE?AVCWideString@@XZ	RELOCATION_MATCH	GetNPCNameAndFullTitle
-007f4c80	?OnCreate@CTCHasName@@QAEXXZ	RELOCATION_MATCH	OnCreate
+007f4c80	?OnCreate@CTCHasName@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCHasName@@UAEXXZ
 007f4e80	?OnCreate@CTCStockItem@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCStockItem@@UAEXXZ
 007f4ed0	?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z
 007f4f40	?GetSellersBanter@CTCStockItem_Methods@@QAEKXZ	RELOCATION_MATCH	GetSellersBanter
@@ -11751,7 +11751,7 @@ address	symbol	status	leaf_given
 00813580	?_M_insert@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CB_KVCGroupMemberData@@@2@0@Z	RELOCATION_MATCH	?_M_insert@?$_Rb_tree@
 00813860	?RemoveMember@CTCCreatureGroupTag@@QAE_NPBVCThing@@@Z	RELOCATION_MATCH	RemoveMember
 008138a0	?DeactivateMember@CTCCreatureGroupTag@@QAE_NPBVCThing@@@Z	RELOCATION_MATCH	DeactivateMember
-00813b70	?OnCreate@CTCBoastingPodium@@QAEXXZ	RELOCATION_MATCH	OnCreate
+00813b70	?OnCreate@CTCBoastingPodium@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCBoastingPodium@@UAEXXZ
 008146a0	?UpperBound_CVectorMap_008146a0@CVectorMap_008146a0@@QAEPAUSEntry@@ABJ@Z	MATCH	UpperBound_CVectorMap_008146a0
 00814860	?std_list_Allocate_Node@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	std_list_Allocate_Node
 00814880	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively

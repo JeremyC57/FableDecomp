@@ -1,38 +1,25 @@
-// CTCVolumeContainmentTracker::OnCreate() -- passes the member at +0x1c by address to the method @ 0x00785010 of the object at +0x70 of the object at +0x4
-// Leaf: ?OnCreate@CTCVolumeContainmentTracker@@QAEXXZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00785150, oracle length 16 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
+// CTCVolumeContainmentTracker::OnCreate() -- fetch the CTCVolumeContainmentTrackerDef from the parent thing's base def into PDef
+// Leaf: ?OnCreate@CTCVolumeContainmentTracker@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00785150.
 // Retail bytes:  lea eax, [ecx + 0x1c] ; mov ecx, dword ptr [ecx + 4] ; mov ecx, dword ptr [ecx + 0x70] ; push eax ; call 0x785010 ; ret 
-// Tiny-body shape `RegisterWith` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-// Name fix (PLAN3 S2_SPLIT26): the callee 0x00785010 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCTCVolumeContainmentTrackerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTCVolumeContainmentTrackerDef@@@@@Z
-//   (was the generated stand-in ?Register_00785010@CRegistry@@QAEXPAUSEntry@@@Z). Letters only: the row keeps its tiny-body model; the def side takes the
-//   shared headers (CDefClassBase's GetSubDef member template, declared with no body here, so this object emits no copy and calls the
-//   home; CDefPointer; CThingBaseDef as the parent thing's PBaseDef at +0x70) and the +0x1c member is the Ego_r CTCVolumeContainmentTracker::PDef,
-//   CDefPointer<const CTCVolumeContainmentTrackerDef>.
+// Callee: CDefClassBase::GetSubDef<CTCVolumeContainmentTrackerDef> @ 0x00785010 (Ego_r / FableWin ??$GetSubDef@VCTCVolumeContainmentTrackerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTCVolumeContainmentTrackerDef@@@@@Z), on the parent thing's base def
+//   (CThing::PeekBaseDef, inline: `*PBaseDef`, the +0x70 word).
+// Name fix (PLAN3 S2_SPLIT26S): the self is Ego_r.pdb / FableWin.pdb ?OnCreate@CTCVolumeContainmentTracker@@UAEXXZ (release tc_volume_containment_tracker.obj, 19 bytes in Ego_r), the CTCBase slot-4 override
+//   (??_7CTCVolumeContainmentTracker@@6B@ 0x0126B66C slot 4 = 0x00785150, rtti-vtables-full.tsv; Ego_r CTCVolumeContainmentTracker::PDef +0x1C, CDefPointer<CTCVolumeContainmentTrackerDef const>); was ?OnCreate@CTCVolumeContainmentTracker@@QAEXXZ.
+//   The class is the shared engine/CTCVolumeContainmentTracker.h (opt-ins FABLE_RETAIL_CTCVOLUMECONTAINMENTTRACKER_UPDATE); the generated local tiny-body model is gone.
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHINGBASEDEF
-#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_CTCVOLUMECONTAINMENTTRACKER_UPDATE
+#include "fable_string.h"
+#include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"
-class CTCVolumeContainmentTrackerDef;
-
-struct COwner {
-    unsigned char _pad[0x70];
-    CDefPointer<const CThingBaseDef> PBaseDef;   // +0x70 (Ego_r CThing::PBaseDef)
-};
-
-class CTCVolumeContainmentTracker { public:
-    unsigned char _pad0[0x4];
-    COwner* m_pOwner;                      // +0x4
-    unsigned char _pad1[0x14];
-    CDefPointer<const CTCVolumeContainmentTrackerDef> PDef;   // +0x1c (Ego_r CTCVolumeContainmentTracker::PDef)
-    void OnCreate();
-};
+#include "engine/CTCVolumeContainmentTracker.h"
 
 void CTCVolumeContainmentTracker::OnCreate()
 {
-    m_pOwner->PBaseDef->GetSubDef(&PDef);
+    ParentThing->PeekBaseDef().GetSubDef(&PDef);
 }

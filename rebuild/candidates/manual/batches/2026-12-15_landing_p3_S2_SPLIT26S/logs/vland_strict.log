@@ -1,0 +1,21 @@
+addr       parity           behav  name
+004dc83e   RELOCATION_MATCH PASS   OnInitialActivate
+0072e7f0   RELOCATION_MATCH PASS   OnCreate
+007b2a90   RELOCATION_MATCH PASS   OnInitialActivate
+007e8140   RELOCATION_MATCH PASS   OnCreate
+0077d3d0   RELOCATION_MATCH PASS   OnCreate
+00785150   RELOCATION_MATCH PASS   OnCreate
+007ef700   RELOCATION_MATCH PASS   OnCreate
+007f4c80   RELOCATION_MATCH PASS   OnCreate
+00813b70   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 9
+  004dc83e RELOCATION_MATCH CTCInterestingToVillagers::?OnInitialActivate@CTCInterestingToVillagers@@EAEXXZ
+  0072e7f0 RELOCATION_MATCH CTCActionUseBuyHouse::?OnCreate@CTCActionUseBuyHouse@@UAEXXZ
+  007b2a90 RELOCATION_MATCH CTCGuard::?OnInitialActivate@CTCGuard@@UAEXXZ
+  007e8140 RELOCATION_MATCH CTCActionUseReadable::?OnCreate@CTCActionUseReadable@@UAEXXZ
+  0077d3d0 RELOCATION_MATCH CTCHeroCentre::?OnCreate@CTCHeroCentre@@UAEXXZ
+  00785150 RELOCATION_MATCH CTCVolumeContainmentTracker::?OnCreate@CTCVolumeContainmentTracker@@UAEXXZ
+  007ef700 RELOCATION_MATCH CTCDecapitation::?OnCreate@CTCDecapitation@@UAEXXZ
+  007f4c80 RELOCATION_MATCH CTCHasName::?OnCreate@CTCHasName@@UAEXXZ
+  00813b70 RELOCATION_MATCH CTCBoastingPodium::?OnCreate@CTCBoastingPodium@@UAEXXZ
