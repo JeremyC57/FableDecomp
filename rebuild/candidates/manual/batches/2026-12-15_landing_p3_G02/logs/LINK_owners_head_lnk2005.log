@@ -1,0 +1,2 @@
+007fe040.obj : error LNK2005: "public: __thiscall CCreatureAction_OnGenerate::CCreatureAction_OnGenerate(class CThingCreatureBase &)" (??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z) already defined in 0074dbb0.obj
+008a9100.obj : error LNK2005: "public: __thiscall CCreatureAction_OnGenerate::CCreatureAction_OnGenerate(class CThingCreatureBase &)" (??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z) already defined in 0074dbb0.obj

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0074dbb0   RELOCATION_MATCH PASS   CCreatureAction_OnGenerate
+
+WINS: 1
+  0074dbb0 RELOCATION_MATCH CCreatureAction_OnGenerate::??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z
