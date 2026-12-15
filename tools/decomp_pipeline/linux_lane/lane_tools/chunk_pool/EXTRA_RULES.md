@@ -734,3 +734,4 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   subclass (n13 held for this).
 - **Respells go in place on models rows already carry**; never a new local model; header ports stay their own queue
   (`rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv`).
+- **0x00A7A0A0 / 0x00A78680 hold lifted** (owner: "Lift hold, land r25"): kit r25 lands SetUpRegions with the CNavRegion constructor in the pick-any form on one header text; RULINGS line 295 no longer applies.
