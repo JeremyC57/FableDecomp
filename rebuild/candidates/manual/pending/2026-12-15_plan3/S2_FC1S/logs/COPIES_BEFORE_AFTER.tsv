@@ -1,0 +1,6 @@
+home	definer	selection	size	hash	symbol	verdict_v_home
+00696130	00692c30	2	182	f85733152ff9	??$GetSubDef@VCCreatureStatsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureStatsDef@@@@@Z	IDENTICAL
+00696130	00696130	2	182	f85733152ff9	??$GetSubDef@VCCreatureStatsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureStatsDef@@@@@Z	IDENTICAL
+006c1b00	006bf9e0	2	182	efa7ffd010ba	??$GetSubDef@VCBuyableHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyableHouseDef@@@@@Z	IDENTICAL
+006c1b00	006c14d0	2	182	efa7ffd010ba	??$GetSubDef@VCBuyableHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyableHouseDef@@@@@Z	IDENTICAL
+006c1b00	006c1b00	2	182	efa7ffd010ba	??$GetSubDef@VCBuyableHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyableHouseDef@@@@@Z	IDENTICAL

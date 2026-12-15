@@ -1,0 +1,2 @@
+id	address	finding	evidence	next
+S2_FC1S-1	00696130 006c1b00	Selection fix of NODUPLICATES GetSubDef homes whose callers' copies S2_FC1 made identical (S2_SUBDEF-4)	logs/COPIES_BEFORE_AFTER.tsv	-
