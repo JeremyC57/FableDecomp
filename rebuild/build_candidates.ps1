@@ -187856,9 +187856,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009ad350'
-        Module = '_unattributed'
-        Source = '00/9a/unattributed_FindMapValueAt78_009ad350.cpp'
-        TestSource = '00/9a/unattributed_FindMapValueAt78_009ad350_test.cpp'
+        Module = 'CDefinitionManager'
+        Source = '00/9a/CDefinitionManager_GetPDefClassInfo_009ad350.cpp'
+        TestSource = '00/9a/CDefinitionManager_GetPDefClassInfo_009ad350_test.cpp'
         PassPattern = '009ad350_TEST PASS'
     }
     [pscustomobject]@{

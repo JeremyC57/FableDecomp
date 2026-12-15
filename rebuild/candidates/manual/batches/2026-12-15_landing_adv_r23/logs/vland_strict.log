@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009ad350   RELOCATION_MATCH PASS   GetPDefClassInfo
+
+WINS: 1
+  009ad350 RELOCATION_MATCH CDefinitionManager::?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z

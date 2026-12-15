@@ -1,0 +1,2 @@
+address	name	evidence
+009ad350	CDefinitionManager::GetPDefClassInfo	advisor kit r23; Ego_r 0x00B05540 + FableWin 0x03061D20 ?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z

@@ -44374,7 +44374,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?LowerBound@CInterfaceMap_Retail@@QAEPAUSEntry@1@PBJ@Z	0040f020	008a0260
 ?LowerBound@CInterfaceMap_Retail@CThing@@QAEPAUSEntry@12@PBJ@Z	0040f020	0089ae30
 ?LowerBound@CTCMap_Retail@@QAEPAUSTCEntry_Retail@@PBJ@Z	0040f020	006cdc20
-?LowerBound_009b2230@CEntryMap@@QAEPAUSEntry@@ABK@Z	009b2230	009ad350
 ?M_00881860@Sub@@QAEXPAX0@Z	00881860	006b8390
 ?MakeNoise@CThing@@QAEXABVCCharString@@@Z	00662110	007cc4d0
 ?ManageQuestCoreMarkers@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	00dbe4e0	00dbde40
