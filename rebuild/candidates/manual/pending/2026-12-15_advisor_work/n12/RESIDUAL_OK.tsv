@@ -1,0 +1,2 @@
+symbol	reason
+??_7CLandscapeBackgroundPatch@@6B@	the kit moves the line to 0x012A803C, where its two binders 0x00BE5E70 / 0x00BE5FA0 bind it (census, object truth); no landed object binds it at 0x012B4E08 (the old witness 0x00C31F00 binds ??_7CMemoryStream@@6B@ there). Sources outside the kit name the class, not the 0x012B4E08 table

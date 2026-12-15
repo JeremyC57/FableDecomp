@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??_7CLandscapeBackgroundPatch@@6B@	012b4e08	00c31f00	naming kit n12: stale line; the witness 0x00C31F00 binds ??_7CMemoryStream@@6B@ there (census), and CLandscapeBackgroundPatch's vftable is 0x012A803C (retail RTTI .?AVCLandscapeBackgroundPatch@@); 0x012B4E08 has no RTTI
+add	??_7CLandscapeBackgroundPatch@@6B@	012a803c	00be5e70	naming kit n12: never recorded; the constructors 0x00BE5E70 / 0x00BE5FA0 store 0x012A803C (RTTI .?AVCLandscapeBackgroundPatch@@ : CLandscapeBackgroundSubNodeBase, CMovableResource)
