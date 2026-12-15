@@ -18,7 +18,7 @@
 #   3. tables: TABLE_CHANGES.tsv adds (a pair the tree already has is skipped and counted, so kits land in any order), SELF_SYMBOLS.tsv
 #      (an address already listed is skipped), DESCRIPTIVE.tsv (add; an address with a line already must carry the same symbol),
 #      LABELS.tsv -> ghidra_out/labels_advisor_work_<kit>_<day>.tsv
-#   3a SELF_SYMBOLS_DROP.tsv (n12); 3b residual-binder census
+#   3a SELF_SYMBOLS_DROP.tsv (n12); 3c (tools02i) self_multi_check: one name, one address on self_symbols and descriptive_names; 3b residual-binder census
 #   4. regrade: recheck.py --with-includers ROWS.txt, LANDVERIFY_STRICT_HEADERS=1 + LANDVERIFY_STRICT_LEAF=1 (HDR_AS_HEAD.txt rows with
 #      plain headers): every row MATCH / RELOCATION_MATCH with test PASS, no swept flag or pragma; 4b header equivalence
 #   5. pk_all --leaf on every row object: 0 NEQ, and each file's `# leaf` line names the row's own leaf
@@ -226,6 +226,10 @@ for r in rows[1:]:
     s.append('\t'.join(q[:4])); have[q[0]] = len(s) - 1; n += 1
 open(p, 'w').write('\n'.join(x for x in s if x is not None) + '\n'); print('descriptive lines added/replaced', n, '(already present', same, ')')
 PY
+# 3c. (tools02i) one name, one address: no self_symbols symbol gains an address over HEAD (the HEAD conflicts are the baseline; the
+#     kit's SELF_MULTI_OK.tsv `symbol address reason` excuses a pair), and a respelt self leaves no descriptive_names line on its old spelling
+git show HEAD:rebuild/oracles/self_symbols.tsv > $L/self_symbols_head.tsv || stop "self_symbols at HEAD"
+python3 $LC/kit/self_multi_check.py $L/self_symbols_head.tsv rebuild/oracles/self_symbols.tsv rebuild/oracles/descriptive_names.tsv $NR/SELF_MULTI_OK.tsv > $L/SELF_MULTI.txt 2>&1 || { head -20 $L/SELF_MULTI.txt; stop "self_multi_check: one name, one address (SELF_MULTI.txt)"; }; head -2 $L/SELF_MULTI.txt
 if [ "$(grep -v '^address' $NR/LABELS.tsv | grep -c .)" -gt 0 ]; then LF=ghidra_out/labels_$(basename $(dirname $N) | sed -E "s/^[0-9-]+_//")_${KIT}_$DAY.tsv; [ -f $LF ] || printf 'address\tname\tevidence\n' > $LF; grep -v '^address' $NR/LABELS.tsv | grep . >> $LF; fi
 step 3b
 # 3b. residual-binder census (lane env, tree with the kit applied): each symbol a TABLE_CHANGES.tsv replace / delete line takes off
