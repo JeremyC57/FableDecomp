@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?push_back@?$vector@PBVCThing@@@std@@QAEXABQBVCThing@@@Z	0049c450	0	-	ok
+??$_Transform@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$back_insert_iterator@V?$vector@PBVCThing@@@std@@@2@UCGetThingFromIntelligentPointer@?A0x134b0e0c@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@@std@@@0@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0V10@UCGetThingFromIntelligentPointer@?A0x134b0e0c@@@Z	007896af	0	-	ok
+??$_Transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PBVCThing@@@std@@@std@@UCGetThingFromIntelligentPointer@?A0xea701d1a@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@UCGetThingFromIntelligentPointer@?A0xea701d1a@@@Z	007896e6	0	-	ok
+# residual binders: 0

@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/78/std_Transform_007896af.cpp	0303da123f8808f3e34f030dc2d513943f12fd9c	39	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g63/stage/rebuild/src/compiled/00/78/std_Transform_007896af.cpp	replace	e7fdf8f654328841165f891480ca95716dcb087a
+rebuild/src/compiled/00/78/std_Transform_007896e6.cpp	ec3727716616b62c4e1dd0ede36df75c3c2eb30c	39	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g63/stage/rebuild/src/compiled/00/78/std_Transform_007896e6.cpp	replace	45e003113d54aa505889a597139f2097834ef8a6
+rebuild/tests/00/78/std_Transform_007896af_test.cpp	16b9308eb28cfbb4c3f51e612d5773d3a7a69e47	47	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g63/stage/rebuild/tests/00/78/std_Transform_007896af_test.cpp	replace	945f8c445d265efbbf37337c6e8fd6f07f05d570
+rebuild/tests/00/78/std_Transform_007896e6_test.cpp	774d88ee97fbb6e964f1c962ed78e8665e228857	47	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g63/stage/rebuild/tests/00/78/std_Transform_007896e6_test.cpp	replace	547ab5ce192e4adb5aa6939e6075f6c7c78f8b6f

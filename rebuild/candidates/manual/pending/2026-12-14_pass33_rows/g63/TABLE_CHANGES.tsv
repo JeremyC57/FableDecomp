@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?push_back@?$vector@PBVCThing@@@std@@QAEXABQBVCThing@@@Z	0049c450	007896af	the respelled 0x007896AF / 0x007896E6 call vector<const CThing*>::push_back on the STLport vector (allocator argument), the spelling the table already binds at 0x0049C450 (pass 33 kit g63)
