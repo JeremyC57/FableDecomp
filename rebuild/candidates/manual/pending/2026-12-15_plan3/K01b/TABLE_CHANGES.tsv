@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	01253f18	005cc1e8	PLAN3 K01b (census at 3d3ab88ad4, re-checked on HEAD): never recorded (never_in_table)
+rewitness	?FrameEnd@CEnginePrimitiveManager@@UAEXXZ	00bacda0	00b47980	PLAN3 K01b (census at 3d3ab88ad4, re-checked on HEAD): naming fix4: witness no longer binds it (00b33b50); 00b47980 bind it
+rewitness	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z	00580371	005806c4	PLAN3 K01b (census at 3d3ab88ad4, re-checked on HEAD): naming fix4: witness no longer binds it (00580371); 005806c4 bind it
+rewitness	?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63db0	00a63fc0	PLAN3 K01b (census at 3d3ab88ad4, re-checked on HEAD): naming fix4: witness no longer binds it (00a63db0); 00a63fc0 bind it
