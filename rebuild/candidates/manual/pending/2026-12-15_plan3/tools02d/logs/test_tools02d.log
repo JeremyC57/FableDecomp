@@ -1,0 +1,26 @@
+== A. strongdef_check.py new-self pass (patch 01)
+ok   A1 the applied 6b passes 0x0055FB80 (the S2_CST-2 gap)
+ok   A1 the patched 6b stops on 0x00560D00's strong copy
+ok   A2 identical pick-any copies pass (SAME)
+ok   A3 a different pick-any copy with no T3 line stops
+ok   A4 the same copy booked as T3 pick-any debt, home first in link order, passes (DEBT)
+ok   A4b a referenced different copy stops although booked
+ok   A5 a T3 line whose emitter links before the home stops
+ok   A6 --selves compiles the landed home and finds the same clash
+== B. naming_status.py RTTI type descriptors (patch 02)
+ok   B the patched tracker makes exactly the 11 measured moves
+ok   B every move is on an RTTI vftable address
+ok   B 0x0129C75C now reads rtti_other (RTTI: CTBaseSingleton<CCodeSectionManager>)
+== C. respell_batch.py --headers, K07-7, HEAD grade (patch 03)
+ok   C2 applied: the binder is proven and the tracker check mismatches (the K07-7 gap)
+ok   C2 patched: no move is predicted and the tracker check matches
+ok   C1 applied: a header change is not built
+ok   C1 patched: 22 includers of 2 headers
+ok   C1 patched: 22 rows proven, 21 moves, the tracker check matches
+ok   C1 RENAME.tsv old/new/address equal S2_HDRA's
+ok   C1 TABLE_CHANGES.tsv action/symbol/target/witness equal S2_HDRA's
+ok   C1 SELF_SYMBOLS.tsv equals S2_HDRA's (grade column included: MATCH)
+ok   C1 FILES.tsv path/sha1/kind/head_sha1 equal S2_HDRA's
+ok   C1 EXPECTED_MOVES.tsv equals S2_HDRA's
+ok   C1 every staged file equals S2_HDRA's
+TEST_TOOLS02D_OK

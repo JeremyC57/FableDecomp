@@ -1,0 +1,149 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+index a7970a342a..5b291a5b5b 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -9,8 +9,14 @@ checkout), lane env sourced (S set), FABLE_ROOT / W pointing at the worktree.
+                                                      letters, never a self const change). Writes OUT/_work/LINES.tsv (one line per
+                                                      owner row, target, wrong spelling X, target spelling P) and LEFT.tsv.
+   (the agent now edits the remaining rows by hand in the worktree: declaration rewrites, signature lines, local renames)
+-  respell_batch.py build KIT.tsv OUT [--hand HAND.tsv] [--kit-id ID] [--local-gate]
++  respell_batch.py build KIT.tsv OUT [--hand HAND.tsv] [--kit-id ID] [--local-gate] [--headers]
+                                                      every row source the worktree changed is proven or reverted, then the kit is written
++  --headers (tools02d, S2_HDRA-5): the worktree may also change shared headers (rebuild/include). Every landed row whose source or test
++                                                     includes a changed header and preprocesses differently (the gate's step 4b reading,
++                                                     lane_merge/equiv_check.py) joins the kit: its HEAD object is compiled against HEAD's
++                                                     headers, its new one against the kit's, and it must prove like any owner (a row with
++                                                     no kit pair proves with the `$L` map alone). A header cannot be reverted per row, so a
++                                                     failing includer stops the build; the headers go into FILES.tsv.
+ 
+ KIT.tsv: a PLAN3 row-range / family kit file (columns address, family, kind, side, route, target_spelling, owner_rows, flags).
+ HAND.tsv (optional): extra map lines `owner old new target` for edits whose old spelling is not the census pair's (e.g. a renamed local class).
+@@ -180,6 +186,24 @@ def objsyms(path):
+     from objeq_rename import coff
+     secs, syms = coff(path); return {s['name'] for s in syms.values()}, syms
+ 
++def header_includers(W, hdrs):
++    """tools02d: the landed rows whose source or test reaches a changed header (directly or through up to 3 including headers) and whose
++    preprocessed text differs between HEAD's include tree and the worktree's (lane_merge/equiv_check.py, as land_check step 4b reads it)"""
++    names = {os.path.basename(h) for h in hdrs}
++    for _ in range(3):
++        r = sh(['grep', '-rlE', '#include "(engine|libpk|stlport)?/?(%s)"' % '|'.join(re.escape(n) for n in names), 'rebuild/include']).stdout.split()
++        names |= {os.path.basename(x) for x in r}
++    files = set(sh(['grep', '-rlE', '#include "[^"]*(%s)"' % '|'.join(re.escape(n) for n in names), 'rebuild/src/compiled', 'rebuild/tests']).stdout.split())
++    ent = CP.catalog(ROOT); rows = sorted(ad for ad, kv in ent.items() if 'rebuild/src/compiled/' + kv['Source'] in files or 'rebuild/tests/' + kv.get('TestSource', '-') in files)
++    old = os.path.join(W, 'oldinc'); shutil.rmtree(old, ignore_errors=True); os.makedirs(old)
++    subprocess.run('git archive HEAD rebuild/include | tar -x -C %s' % old, shell=True, check=True)
++    open(os.path.join(W, 'eqrows.txt'), 'w').write('\n'.join(rows) + '\n')
++    r = sh(['python3', os.path.join(LT, 'lane_merge/equiv_check.py'), os.path.join(old, 'rebuild/include'), 'rebuild/include', os.path.join(W, 'EQUIV.tsv'), os.path.join(W, 'eqrows.txt')])
++    d = {l.split('\t')[0] for l in open(os.path.join(W, 'EQUIV.tsv')).read().splitlines() if l.strip() and not l.startswith(('address', '#'))} if os.path.exists(os.path.join(W, 'EQUIV.tsv')) else set()
++    print('--headers: %d includers of %d headers, %d differ' % (len(rows), len(names), len(d)))
++    shutil.rmtree(old, ignore_errors=True)
++    return {x.lower() for x in d}
++
+ def build(a):
+     W = os.path.join(a.out, '_work'); ent = CP.catalog(ROOT)
+     hp = json.load(open(W + '/head_pairs.json')); P_ = hp['pairs']; P_ = {k: ([tuple(x) for x in v] if isinstance(v, list) else v) for k, v in P_.items()}
+@@ -191,8 +215,12 @@ def build(a):
+     src2a = {'rebuild/src/compiled/' + kv['Source']: ad for ad, kv in ent.items()}; tst2a = {'rebuild/tests/' + kv.get('TestSource', '-'): ad for ad, kv in ent.items()}
+     changed = [l[3:] for l in git('status', '--porcelain', '--', 'rebuild/src/compiled', 'rebuild/tests').splitlines() if l[:2].strip() == 'M']
+     rows = sorted({src2a[p] for p in changed if p in src2a} | {tst2a[p] for p in changed if p in tst2a})
+-    other = [p for p in git('status', '--porcelain', '--', 'rebuild').splitlines() if p[3:] not in changed and not p[3:].startswith('rebuild/candidates/')]
+-    if other: sys.exit('build handles in-place respells of landed rows only; other changes: %s' % ' '.join(x[3:] for x in other[:5]))
++    hdrs = [l[3:] for l in git('status', '--porcelain', '--', 'rebuild/include').splitlines() if l[:2].strip() == 'M']
++    if hdrs and not a.headers: sys.exit('the worktree changes shared headers (%s): build them with --headers' % ' '.join(hdrs[:3]))
++    other = [p for p in git('status', '--porcelain', '--', 'rebuild').splitlines() if p[3:] not in changed and p[3:] not in hdrs and not p[3:].startswith('rebuild/candidates/')]
++    if other: sys.exit('build handles in-place respells of landed rows (and, with --headers, shared headers) only; other changes: %s' % ' '.join(x[3:] for x in other[:5]))
++    eqd = header_includers(W, hdrs) if hdrs else set()   # tools02d: the rows a changed header reaches (their preprocessed text differs)
++    rows = sorted(set(rows) | (eqd & set(ent))); a._hdrs = hdrs; hard = []
+     tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:]]
+     tgt_of = collections.defaultdict(set); wit = {}
+     for q in tab:
+@@ -209,6 +237,7 @@ def build(a):
+             for p in (sp, tp):
+                 if p in changed: subprocess.run(['git', 'checkout', '-q', '--', p])
+             for ln in lns or [dict(owner=o, target='-', X='-', P='-')]: left.append((ln, why))
++            if o in eqd: hard.append((o, why))   # tools02d: the header still reaches this row
+         # 0. comment lines the landing checks read (n06): a full mangled `// Leaf:` (the strict-leaf grade needs one) and a `// Flags:` line
+         #    equal to the catalog's CompilerFlags (c32book flags). Comments only: the objects do not change.
+         hself = [dict(self='y', X=old, P=new) for old, new, t in hand.get(o, []) if old == (P_.get(o + '#self') or '')]
+@@ -223,7 +252,14 @@ def build(a):
+         if gained: revert('header policy: gains ' + '; '.join(gained)); continue
+         # 2. compile HEAD and new at the row's path
+         new_txt = open(sp, 'rb').read(); h_txt = head_bytes(sp); ho, no = O + '/%s.head.obj' % o, O + '/%s.new.obj' % o
+-        open(sp, 'wb').write(h_txt); okh = cc(sp, ho, kv); open(sp, 'wb').write(new_txt)
++        hnew = {h: open(h, 'rb').read() for h in hdrs}
++        open(sp, 'wb').write(h_txt)
++        try:
++            for h in hdrs: open(h, 'wb').write(head_bytes(h))   # tools02d: the HEAD object sees HEAD's headers
++            okh = cc(sp, ho, kv)
++        finally:
++            for h in hdrs: open(h, 'wb').write(hnew[h])
++        open(sp, 'wb').write(new_txt)
+         if not okh: revert('HEAD text does not compile'); continue
+         if not cc(sp, no, kv): revert('new text does not compile'); continue
+         hs, hsy = objsyms(ho); ns, nsy = objsyms(no)
+@@ -238,7 +274,7 @@ def build(a):
+             elif not re.fullmatch(r'[0-9a-f]{8}', t or ''): ln = dict(owner=o, target='', X=old, P=new, self='n', maponly='y')
+             else: ln = dict(owner=o, target=t, X=old, P=new, self='n')
+             mp.append((old, new, ln)); seen.add((old, new))
+-        if not mp: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
++        if not mp and o not in eqd: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
+         # 4. second-target refusal and one-target X
+         bad = ''
+         for x, p, ln in mp:
+@@ -277,6 +313,8 @@ def build(a):
+             leafeq.append((o, selfm[0][0], selfm[0][1]) + (calls[0] if calls else ()))
+         for x, p, ln in mp:
+             if ln.get('self') == 'y': selfs[o] = (x, p)
++    if hard: sys.exit('--headers: the changed headers reach rows that do not prove (%s); fix the headers or the rows and build again'
++                      % '; '.join('%s: %s' % (o, w[:100]) for o, w in hard[:5]))
+     # lines of rows the agent never edited
+     for ln in L:
+         if ln['X'] != '-' and ln['owner'] not in rows and ln['owner'] not in {l[0]['owner'] for l in left}: left.append((ln, 'not edited'))
+@@ -293,13 +331,18 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
+             if not os.path.exists(p) or head_bytes(p) == open(p, 'rb').read(): continue
+             d = open(p, 'rb').read(); dst = os.path.join(out, 'stage', p); os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, 'wb').write(d)
+             files.append((p, sha(d), str(d.count(b'\n') + (0 if d.endswith(b'\n') else 1)), 'stage/' + p, 'replace', sha(head_bytes(p))))   # tools02c (S2_TSE): kit-relative, as the shared gate reads it
++    for p in getattr(a, '_hdrs', []):   # tools02d: the shared headers of a --headers build
++        d = open(p, 'rb').read(); dst = os.path.join(out, 'stage', p); os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, 'wb').write(d)
++        files.append((p, sha(d), str(d.count(b'\n') + (0 if d.endswith(b'\n') else 1)), 'stage/' + p, 'replace', sha(head_bytes(p))))
+     W = lambda fn, hdr, rows: open(os.path.join(out, fn), 'w').write(hdr + ''.join('\t'.join(r) + '\n' for r in rows))
+     W('FILES.tsv', 'staged_path\tsha1\tlines\tscratch_location\tkind\thead_sha1\n', files)
+     P_ = json.load(open(os.path.join(out, '_work', 'head_pairs.json')))['pairs']
+     W('OWNERS.tsv', 'address\tleaf\n', [(o, selfs[o][1] if o in selfs else (P_.get(o + '#self') or '')) for o in ok])
+     W('RENAME.tsv', 'old\tnew\taddress\tnote\n', [(x, p, o, ('the self' if s else ('the call / reference to 0x' + t.upper()) if t else 'a definition inside the object with no retail target (HAND, map only)') + ' (respell_batch)') for x, p, o, t, s in renames])
+     W('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', [tuple(x) for x in leafeq])
+-    W('SELF_SYMBOLS.tsv', '', [(o, p, 'RELOCATION_MATCH', p) for o, (x, p) in selfs.items()])
++    # tools02d: the self line keeps the row's HEAD grade (an objeq-equal respell does not change it; S2_HDRA's MATCH rows), else RELOCATION_MATCH
++    hgrade = {q[0]: q[2] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 2 and q[2] in ('MATCH', 'RELOCATION_MATCH')}
++    W('SELF_SYMBOLS.tsv', '', [(o, p, hgrade.get(o, 'RELOCATION_MATCH'), p) for o, (x, p) in selfs.items()])
+     W('RENAMED.tsv', 'old_symbol\ttarget\n', [(x, o) for o, (x, p) in selfs.items()])
+     # table: per (X, T) respelt
+     done = collections.defaultdict(set)
+@@ -323,6 +366,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
+     for t in sorted({t for _, t in done}):
+         r = base.get(t, {}); names = set(r.get('names') or []); P = next((l['P'] for l in L if l['target'] == t), '')
+         gone = {x for (x, tt), os_ in done.items() if tt == t and not (B.get((x, t), set()) - os_ - ({t} if x == P_.get(t + '#self') else set()))
++                and not (x == P_.get(t + '#self') and t not in selfs)   # tools02d (K07-7): the target's own self keeps x unless it is respelt here
+                 and ((x, t) not in tabset or any(c[0] == 'delete' and c[1] == x and c[2] == t for c in tch))}
+         newp = {p for x, p, o, tt, s in renames if tt == t}
+         P = P or (sorted(newp)[0] if len(newp) == 1 else '')
+@@ -403,7 +447,8 @@ def verify_moves(out, tch, selfs, pred):
+             if 'misses 0' not in r.stdout + r.stderr: return 'apply_table misses: ' + (r.stdout + r.stderr).strip()[-200:]
+         if selfs:
+             p = 'rebuild/oracles/self_symbols.tsv'; Lx = open(p, encoding='utf-8').read().rstrip('\n').split('\n')
+-            Lx = [('\t'.join([q.split('\t')[0], selfs[q.split('\t')[0]][1], 'RELOCATION_MATCH', selfs[q.split('\t')[0]][1]]) if q.split('\t')[0] in selfs else q) for q in Lx]
++            hgrade = {q[0]: q[2] for q in (l.split('\t') for l in open(os.path.join(out, 'SELF_SYMBOLS.tsv'), encoding='utf-8').read().splitlines()) if len(q) > 2}   # the grade assemble wrote
++            Lx = [('\t'.join([q.split('\t')[0], selfs[q.split('\t')[0]][1], hgrade.get(q.split('\t')[0], 'RELOCATION_MATCH'), selfs[q.split('\t')[0]][1]]) if q.split('\t')[0] in selfs else q) for q in Lx]
+             open(p, 'w', encoding='utf-8').write('\n'.join(Lx) + '\n')
+         sh(['python3', 'tools/decomp_pipeline/naming_status.py', '--out', W + '/trk1', '--dump-rec', W + '/after.json'], check=True)
+     finally:
+@@ -422,7 +467,7 @@ def verify_moves(out, tch, selfs, pred):
+ def main():
+     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=('prep', 'build')); ap.add_argument('kit'); ap.add_argument('out')
+     ap.add_argument('--auto', action='store_true'); ap.add_argument('--hand', default=''); ap.add_argument('--kit-id', default='')
+-    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
++    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+     a = ap.parse_args()
+     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
+     os.makedirs(a.out, exist_ok=True); OUTDIR[0] = a.out

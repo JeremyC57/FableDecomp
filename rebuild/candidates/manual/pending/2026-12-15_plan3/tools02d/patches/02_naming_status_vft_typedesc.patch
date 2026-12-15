@@ -1,0 +1,50 @@
+--- a/tools/decomp_pipeline/naming_status.py
++++ b/tools/decomp_pipeline/naming_status.py
+@@ -437,6 +437,24 @@
+     return _VFT_CTX["v"]
+ 
+ 
++_VFT_TD = {}
++def vft_typedescs():
++    """{vftable address: the mangled classes of its retail RTTI type descriptors} from rebuild/manifest/rtti-vtables-full.tsv (column 6, e.g.
++    `.?AV?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@` -> `?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@`).
++    Unlike rtti-vtables.tsv it keeps a template's arguments (tools02d, PLAN3 K03-2)."""
++    if "v" in _VFT_TD: return _VFT_TD["v"]
++    td = collections.defaultdict(set)
++    fp = P("rebuild", "manifest", "rtti-vtables-full.tsv")
++    if os.path.exists(fp):
++        for r in read_tsv(fp)[1:]:
++            if len(r) > 5 and r[1] and r[5][:4] in (".?AV", ".?AU"): td[r[1].lower().zfill(8)].add(_AN0.sub("?A0x", r[5][4:]))
++    _VFT_TD["v"] = td
++    return td
++
++
++_VFT_MCLASS = re.compile(r"^\?\?_7(.+?@@)6B")
++
++
+ def vft_basis(sym, addr):
+     """how a ??_7 name is classed (owner 2026-12-15, PLAN3 decision 4; GOTCHAS 586): by its CLASS name, not as a compiler name.
+     'std' (a std / STLport class), 'rtti_other' (retail RTTI at this address names another class), 'rtti' (RTTI names this class),
+@@ -448,7 +466,12 @@
+     scopes, rtti, dsc, rclasses = vft_context()
+     rn = rtti.get(addr.lower().replace("0x", "").zfill(8))
+     dn = _demangle_class(sym, sc)
+-    if rn and dn is not None and "<" not in rn and dn.startswith(rn.replace(" ", "") + "<"):
++    tds = vft_typedescs().get(addr.lower().replace("0x", "").zfill(8))
++    mc = _VFT_MCLASS.match(sym)
++    if tds and mc:   # (tools02d, K03-2) the full type descriptor at this address decides, template arguments included
++        if _AN0.sub("?A0x", mc.group(1)) not in tds: return "rtti_other"
++        rn = None   # proven by the descriptor; the argument-less rtti-vtables.tsv class is not compared again
++    elif rn and dn is not None and "<" not in rn and dn.startswith(rn.replace(" ", "") + "<"):
+         rn = None   # rtti-vtables.tsv spells a template class without its arguments: RTTI proves the template, not the instance
+     if rn and dn is not None and rn.replace(" ", "") != _AN0.sub("?A0x", dn): return "rtti_other"
+     if STANDIN.search(sym): return "standin"
+@@ -459,7 +482,7 @@
+         bsc = "@".join(bparts); bdn = "::".join(reversed(bparts))
+         if "_Retail" in bsc: return "standin"   # GOTCHAS 586: CComponentBase3_Retail and kin are stand-in classes
+         if bsc not in scopes and bdn not in rclasses: return "unverified"
+-    if rn: return "rtti"
++    if rn or (tds and mc): return "rtti"
+     if sc in scopes: return "pdb_class"
+     if sc in dsc: return "descriptive"
+     return "unverified"
