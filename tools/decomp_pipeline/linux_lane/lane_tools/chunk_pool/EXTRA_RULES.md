@@ -771,3 +771,13 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   census. The one booked exception is S2_SELFIX's 7 pairs (91e8ee42be), which are T3 caller ports marked "silent since 91e8ee42be, fix at
   once" and are not `pick-any debt (copy)`. Until the shared gate's 6b compares copies on a selection change (tools02g), the kit's own copy
   census is the proof.
+- **Referenced pick-any DIFFERENT copies that predate PLAN3** (advisor ruling, N2 round 7: 76 copies over 21 already pick-any
+  GetDef / GetSubDef homes; N1's full-link census has 8,456 such symbols): they are open copy defects. They are not `pick-any debt (copy)`,
+  which needs an unreferenced copy, and not fix-at-once, which is for a regression a landing caused. They are booked by file, the census
+  table plus one T3 line per home, struck when the home's last pair goes IDENTICAL, and fixed inside their cause families, ranked by
+  link effect:
+  1. a copy that calls different functions, which may bind the wrong overload: a naming error, triaged first;
+  2. caller-first pairs, where the caller links before its home and an address-ordered image keeps the wrong body;
+  3. home-first pairs, where the home's copy is kept.
+  Within a rank, a family that one existing opt-in fixes comes first (S2_SIZE1 pattern). An agent's cross-range claim covers only its
+  family's symbols.
