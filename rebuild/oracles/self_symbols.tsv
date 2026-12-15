@@ -13298,9 +13298,9 @@ address	symbol	status	leaf_given
 00892d80	?IsCreatureGenerationEnabledForRegion@CGameScriptInterface@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	IsCreatureGenerationEnabledForRegion
 00892e30	?SetThingHomeBuilding@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z	RELOCATION_MATCH	SetThingHomeBuilding
 00892e80	?ActivateQuest@CGameScriptInterface@@UBEXABVCCharString@@@Z	RELOCATION_MATCH	?ActivateQuest@CGameScriptInterface@@UBEXABVCCharString@@@Z
-00892ea0	?CGameScriptInterface_ActivateMultipleQuests@@YGXPBX@Z	RELOCATION_MATCH	ActivateMultipleQuests
+00892ea0	?ActivateMultipleQuests@CGameScriptInterface@@UBEXABV?$CArray@VCCharString@@@@@Z	RELOCATION_MATCH	?ActivateMultipleQuests@CGameScriptInterface@@UBEXABV?$CArray@VCCharString@@@@@Z
 00892ec0	?ActivateQuestWithoutLoadingResources@CGameScriptInterface@@UBEXABVCCharString@@@Z	RELOCATION_MATCH	?ActivateQuestWithoutLoadingResources@CGameScriptInterface@@UBEXABVCCharString@@@Z
-00892ee0	?CGameScriptInterface_ActivateMultipleQuestsWithoutLoadingResources@@YGXABUCCharStringArray@@@Z	RELOCATION_MATCH	ActivateMultipleQuestsWithoutLoadingResources
+00892ee0	?ActivateMultipleQuestsWithoutLoadingResources@CGameScriptInterface@@UBEXABV?$CArray@VCCharString@@@@@Z	RELOCATION_MATCH	?ActivateMultipleQuestsWithoutLoadingResources@CGameScriptInterface@@UBEXABV?$CArray@VCCharString@@@@@Z
 00892f00	?DeactivateQuest@CGameScriptInterface@@UBEXABVCCharString@@K@Z	RELOCATION_MATCH	?DeactivateQuest@CGameScriptInterface@@UBEXABVCCharString@@K@Z
 00892f10	?DeactivateQuestLater@CGameScriptInterface@@UBEXABVCCharString@@K@Z	RELOCATION_MATCH	?DeactivateQuestLater@CGameScriptInterface@@UBEXABVCCharString@@K@Z
 00892f40	?IsQuestActive@CGameScriptInterface@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	IsQuestActive

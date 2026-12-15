@@ -23006,8 +23006,6 @@ _IID_IMediaEvent	012aa084	00a3b9d0
 ?AddQuestRegion@CQuestManager@@QAEXABVCCharString@@PBVCRegion@@@Z	004b3900	00891820
 ?SetQuestWorldMapOffset@CQuestManager@@QAEXABVCCharString@@ABVC2DCoordI@@@Z	004af6d0	00891860
 @QuestMgr_IsHeroOnQuest@4	004b1110	00891870
-?Activate@CQuestMgr@@QAEXPBXHH@Z	004b4260	00892ea0
-?Activate@CQuestMgr@@QAEXABUCCharStringArray@@HH@Z	004b4260	00892ee0
 ?IsQuestRegistered@CQuestManager@@QBE_NABVCCharString@@@Z	004b00c0	00892f50
 ?IsQuestCompleted@CQuestManager@@QBE_NABVCCharString@@@Z	004b0fc0	00892f60
 ?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z	004af280	00892f70

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00892ea0   RELOCATION_MATCH PASS   ActivateMultipleQuests
+00892ee0   RELOCATION_MATCH PASS   ActivateMultipleQuestsWithoutLoadingResources
+
+WINS: 2
+  00892ea0 RELOCATION_MATCH CGameScriptInterface::?ActivateMultipleQuests@CGameScriptInterface@@UBEXABV?$CArray@VCCharString@@@@@Z
+  00892ee0 RELOCATION_MATCH CGameScriptInterface::?ActivateMultipleQuestsWithoutLoadingResources@CGameScriptInterface@@UBEXABV?$CArray@VCCharString@@@@@Z
