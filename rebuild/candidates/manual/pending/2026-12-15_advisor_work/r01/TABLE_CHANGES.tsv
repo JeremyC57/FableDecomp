@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0?$CArray@G@@QAE@ABV0@@Z	00a87090	00a86b30	RULINGS Q5: wrong line (a row-local declared-only CArray copy in 0x00A86B30); retail 0x00A86B30 / 0x00A86B10 call the vector<unsigned short> copy 0x00A87090 directly
+add	??0?$CArray@G@@QAE@ABV0@@Z	00a870f0	00a870f0	the 19-byte CArray<unsigned short> copy (push other ; call 0x00A87090), new row 0x00A870F0
+replace	??_ECPhysicsFacesSegmentBranch@@UAEPAXI@Z -> ??_ECPhysicsFacesSegmentBranch@@MAEPAXI@Z	00a86f60	00a85ff0	both PDBs: protected (Ego_r 0x00C0A140, FableWin 0x033E3F50 ??_E...MAE); the unit vftable slot 3

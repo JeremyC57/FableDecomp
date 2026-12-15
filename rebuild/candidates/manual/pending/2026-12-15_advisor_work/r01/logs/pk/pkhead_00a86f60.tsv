@@ -1,0 +1,7 @@
+# leaf ??_GCPhysicsFacesSegmentBranch@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIPhysicsFacesSegmentBase@@UAE@XZ
+EQ	EQ	00a85f90	c	pickany	31	31	n	n	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	59	-	n	n	??1CPhysicsFacesSegmentBranch@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIPhysicsFacesSegmentBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPhysicsFacesSegmentBranch@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?NewPhysicsFacesSegmentBranch@@YAPAUCPhysicsFacesSegmentBranch@@XZ

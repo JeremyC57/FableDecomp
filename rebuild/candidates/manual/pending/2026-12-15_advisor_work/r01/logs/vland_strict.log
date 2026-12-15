@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00a86b10   RELOCATION_MATCH PASS   CPhysicsFacesSegmentLeaf
+00a870f0   RELOCATION_MATCH PASS   CArray
+00a85ff0   RELOCATION_MATCH PASS   ~CPhysicsFacesSegmentBranch
+00a86b30   RELOCATION_MATCH PASS   CPhysicsFacesSegmentBranch
+00a86f60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00a86b10 RELOCATION_MATCH CPhysicsFacesSegmentLeaf::??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z
+  00a870f0 RELOCATION_MATCH CArray<unsigned short>::??0?$CArray@G@@QAE@ABV0@@Z
+  00a85ff0 RELOCATION_MATCH CPhysicsFacesSegmentBranch::??1CPhysicsFacesSegmentBranch@@MAE@XZ
+  00a86b30 RELOCATION_MATCH CPhysicsFacesSegmentBranch::??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z
+  00a86f60 RELOCATION_MATCH CPhysicsFacesSegmentBranch::??_GCPhysicsFacesSegmentBranch@@MAEPAXI@Z

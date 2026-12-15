@@ -1,0 +1,3 @@
+address	name	evidence
+00a86b10	CPhysicsFacesSegmentLeaf::CPhysicsFacesSegmentLeaf	advisor kit r01; Ego_r 0x00C09D00 ??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z
+00a870f0	CArray<unsigned short>::CArray	advisor kit r01; ??0?$CArray@G@@QAE@ABV0@@Z (user-written copy ctor, PDB type records); 19-byte forwarder to 0x00A87090

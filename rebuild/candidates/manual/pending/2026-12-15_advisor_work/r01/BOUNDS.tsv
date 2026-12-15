@@ -1,0 +1,2 @@
+start	length	name	evidence
+00a870f0	19	CArray<unsigned short>::CArray	pass 34 r01: manifest gap of 0x00A87090 (manifest-gaps.tsv host Vector_Copy) is its own function: 8B442404 56 50 8BF1 E8 (call 0x00A87090) 8BC6 5E C20400, then int3 padding; the CArray<unsigned short> copy constructor (user-written in both PDB type records)

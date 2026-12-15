@@ -1,0 +1,3 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00a86b10	CPhysicsFacesSegmentLeaf	CPhysicsFacesSegmentLeaf	28	8b442404568bf1508d4e04c706a4de2901e86a0500008bc65ec20400	00/a8/CPhysicsFacesSegmentLeaf_CPhysicsFacesSegmentLeaf_00a86b10.cpp	00/a8/CPhysicsFacesSegmentLeaf_CPhysicsFacesSegmentLeaf_00a86b10_test.cpp	00a86b10_TEST PASS			have
+00a870f0	CArray<unsigned short>	CArray	19	8b44240456508bf1e893ffffff8bc65ec20400	00/a8/CArray_CArray_00a870f0.cpp	00/a8/CArray_CArray_00a870f0_test.cpp	00a870f0_TEST PASS			add
