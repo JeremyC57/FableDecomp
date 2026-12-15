@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008859f0   RELOCATION_MATCH PASS   GetRenderFrameInterpolatedScreenFilterParameters
+00880e00   RELOCATION_MATCH PASS   Process
+
+WINS: 2
+  008859f0 RELOCATION_MATCH CEnvironmentSpellEffectInterface::?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentScreenFilterParameters@@M@Z
+  00880e00 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CScreenFilterProcess::?Process@CScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEXMPBUCStackEntry@23@@Z

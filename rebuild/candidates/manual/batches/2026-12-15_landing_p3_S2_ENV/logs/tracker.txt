@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00882fe0	split_fixable	->	agree_pdb	1	?LerpTo@CScreenFilterParams@CEnvironmentSpellEffectInterface@@QAE?AU12@ABU12@M@Z
+MOVE	008859f0	split_fixable	->	agree_pdb	1	?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentScreenFilterParameters@@M@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

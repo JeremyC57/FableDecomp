@@ -1,6 +1,7 @@
-// CEnvironmentSpellEffectInterface::GetRenderFrameInterpolatedScreenFilterParameters(float t) -- the screen-filter parameters for the render frame: the previous frame's filter interpolated towards the current one by t
+// CEnvironmentSpellEffectInterface::GetRenderFrameInterpolatedScreenFilterParameters(float frame_fraction) -- the screen-filter parameters for the render frame: the previous frame's filter interpolated towards the current one by frame_fraction
+// Leaf: ?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentScreenFilterParameters@@M@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008859F0, length 119 bytes.
-// Callees: CScreenFilterParams::Interpolate(const CScreenFilterParams& to, float t) @ 0x00882FE0 (thiscall on PrevFrameScreenFilterParams, hidden
+// Callees: CEnvironmentSpellEffectInterface::CScreenFilterParams::LerpTo(const CScreenFilterParams& to, float t) @ 0x00882FE0 (thiscall on PrevFrameScreenFilterParams, hidden
 // result pointer; it clamps t to [0, 1]; manifest label "InterpolateRadialBlurParams" is propagated).
 // Label correction: the manifest's "CEngineInternalPrimitive2DStaticMesh::GetObjectTransform" is a propagated name. The body sits next to
 // CEnvironmentSpellEffectInterface::GetRenderFrameInterpolatedDisplacementParameters (0x00885900), is called from CEnvironment::RenderUpdate
@@ -10,40 +11,25 @@
 // the bottom of the frame), assigned member-wise (user operator=, read from fixed frame offsets) into a second named local,
 // which goes to the caller's buffer as an 8-dword `rep movsd` (implicit bitwise copy constructor). Assigning the call result
 // directly copies it through the returned pointer in eax instead.
-class CRGBFloatColour { public:
-    float R, G, B, A;
-};
+// Name fix (PLAN3 S2_ENV): Ego_r.pdb / FableWin.pdb ?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QAE
+//   ?AUCIDrawEnvironmentScreenFilterParameters@@M@Z: non-const, returning the draw struct CIDrawEnvironmentScreenFilterParameters
+//   (engine/CIDrawEnvironmentScreenEffectParams.h), was a const method returning a row-local CScreenFilterParams. The callee is the
+//   nested CEnvironmentSpellEffectInterface::CScreenFilterParams::LerpTo (non-const, both PDBs), was a row-local const Interpolate.
+//   Ported onto engine/CEnvironmentSpellEffectInterface.h (existing opt-ins RENDERFRAME, and the screen-filter record of
+//   INSERT_FILTER_PASS30 / DELETE_ENTRIES that declares LerpTo); the second named local is the draw struct, filled member by member.
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_INSERT_FILTER_PASS30
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_DELETE_ENTRIES
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_RENDERFRAME
+#include "engine/CEnvironmentSpellEffectInterface.h"
 
-struct CScreenFilterParams {
-    float           Alpha;                   // +0x00
-    float           Saturation;              // +0x04
-    float           Contrast;                // +0x08
-    float           Brightness;              // +0x0c
-    CRGBFloatColour Tint;                    // +0x10
-    CScreenFilterParams& operator=(const CScreenFilterParams& o)
-    {
-        Alpha = o.Alpha;
-        Saturation = o.Saturation;
-        Contrast = o.Contrast;
-        Brightness = o.Brightness;
-        Tint = o.Tint;
-        return *this;
-    }
-    CScreenFilterParams Interpolate(const CScreenFilterParams& to, float t) const;   // 0x00882FE0
-};
-
-class CEnvironmentSpellEffectInterface { public:
-    unsigned char       _pad00[0x64];        // Environment, RadialBlurParams, RadialBlurPositionParams, DisplacementParams
-    CScreenFilterParams ScreenFilterParams;          // +0x64
-    unsigned char       _pad84[0xe4 - 0x84];        // PrevFrameRadialBlurParams, PrevFrameRadialBlurPositionParams, PrevFrameDisplacementParams
-    CScreenFilterParams PrevFrameScreenFilterParams; // +0xe4
-    CScreenFilterParams GetRenderFrameInterpolatedScreenFilterParameters(float t) const;
-};
-
-CScreenFilterParams CEnvironmentSpellEffectInterface::GetRenderFrameInterpolatedScreenFilterParameters(float t) const
+CIDrawEnvironmentScreenFilterParameters CEnvironmentSpellEffectInterface::GetRenderFrameInterpolatedScreenFilterParameters(float frame_fraction)
 {
-    CScreenFilterParams interpolated = PrevFrameScreenFilterParams.Interpolate(ScreenFilterParams, t);
-    CScreenFilterParams params;
-    params = interpolated;
+    CScreenFilterParams interpolated = PrevFrameScreenFilterParams.LerpTo(ScreenFilterParams, frame_fraction);
+    CIDrawEnvironmentScreenFilterParameters params;
+    params.Alpha = interpolated.Alpha;
+    params.Saturation = interpolated.Saturation;
+    params.Contrast = interpolated.Contrast;
+    params.Brightness = interpolated.Brightness;
+    params.Tint = interpolated.Tint;
     return params;
 }

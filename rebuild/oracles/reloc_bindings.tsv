@@ -6584,7 +6584,6 @@ __CItanh	00bfece2	008ee790
 ?clear@CCutsceneCastMap@@QAEXXZ	00cd3699	00e2a900
 ?InitDebugInfo@CMemoryAllocator@@QAEXPAX_NJ@Z	009f28d0	009f2a40
 ?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	007449e0	0084a720
-?Interpolate@CScreenFilterParams@@QBE?AU1@ABU1@M@Z	00882fe0	008859f0
 ?OnHeroApproachPodiumArea@CTCBoastingCrowdControl@@QAEXXZ	00783bc0	007828e0
 ??1CInitBaseClass@@UAE@XZ	0099a410	009a5800
 ?CopyFromSurface@CSurface@@QAEXPBVC2DBoxI@@ABV1@0K@Z	009f37e0	009f37e0

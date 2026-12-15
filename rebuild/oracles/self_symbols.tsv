@@ -12992,7 +12992,7 @@ address	symbol	status	leaf_given
 00885420	?SetScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXMMMMABVCRGBFloatColour@@_N@Z	MATCH	SetScreenFilterParams
 008857e0	?GetRenderFrameInterpolatedRadialBlurParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentRadialBlurParameters@@M@Z	RELOCATION_MATCH	SetAsAlliedWithFaction
 00885900	?GetRenderFrameInterpolatedDisplacementParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentDisplacementParameters@@M@Z	RELOCATION_MATCH	GetRenderFrameInterpolatedDisplacementParameters
-008859f0	?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QBE?AUCScreenFilterParams@@M@Z	RELOCATION_MATCH	GetRenderFrameInterpolatedScreenFilterParameters
+008859f0	?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentScreenFilterParameters@@M@Z	RELOCATION_MATCH	?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentScreenFilterParameters@@M@Z
 00885a80	??0CIDrawEnvironmentRadialBlurParameters@@QAE@ABU0@@Z	MATCH	??0CIDrawEnvironmentRadialBlurParameters
 00885d90	?Fill_00885d90@@YIXPAUSElement@@0ABU1@@Z	MATCH	Fill_00885d90
 00885dd0	??$uninitialized_fill_n@PAUCThemeWeight@@IU1@@std@@YIPAUCThemeWeight@@PAU1@IABU1@@Z	MATCH	??$uninitialized_fill_n@
