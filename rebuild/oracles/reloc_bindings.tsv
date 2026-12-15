@@ -2166,7 +2166,6 @@ __CIfmod	00bfeb28	006f99b0
 ?UnguardedInsertionSortAux_0076a3b0@@YIXPAUSElement16@@00USCompare@@@Z	0076a3b0	0076c1a0
 ?Callee_Do@@YIXPAUCallee@@PAXE@Z	0076c000	0076c360
 ?Inner_Do@@YIXPAUInner@@PAXE@Z	0076c1a0	0076c6b0
-?CTCEnemy_base_OnInitialActivate@@YIXPAVCTCEnemy@@@Z	00686870	0076c830
 ??_7CTCBandit@@6B@	0126a534	0076d930
 ??_7CTCWeaponTrail@@6B@	0126a5b4	0076e620
 ?InsertGrow@CRetailVector_CElement12_0076fb00@@QAEXPAUCElement12_0076fb00@@ABU2@ABUSScalarTag@@K_N@Z	00770bb0	00770cd0

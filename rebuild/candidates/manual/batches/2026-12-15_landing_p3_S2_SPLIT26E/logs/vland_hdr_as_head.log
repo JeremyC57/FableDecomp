@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0076c830   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0076c830   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0076c830   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 1
+  0076c830 RELOCATION_MATCH CTCEnemy::?OnInitialActivate@CTCEnemy@@UAEXXZ
