@@ -8,34 +8,13 @@
 //   after GetPDefClassInfo(const CCharString&) const 0x00B05200, as retail orders 0x009AD2E0 before 0x009AD350. Was the made-up
 //   `CUnattributed_009ad350::FindMapValueAt78` on a local eight-byte-value map; LowerBound 0x009B2230 steps 0x18 (a 4-byte key plus the
 //   20-byte CDefClassInfo, 0x009B2269), as the shared header's map is laid out.
-// Text: Codex's 2026-12-15 answer q6 (pending/2026-12-15_codex_answers/q6/), read as text; on engine/CDefinitionManager.h (opt-ins as the
-//   landed 0x009AD2E0, plus FABLE_RETAIL_CDEFINITIONMANAGER_CLASSINFO_QUERIES, which declares this overload).
+// Option S thin row (plan 3 kit o04, advisor ruling on o04): retail kept this body once, as the out-of-line copy of an inline, in the object
+//   that also holds 0x009AD580 GetPDefClassInfo(const CCharString&), which expands it: Ego_r.pdb .\Release\lib_definition_manager.obj
+//   entries 24 (this, 0x00B05540) and 27 (0x00B058E0), FableWin.pdb .\Debug\lib_definition_manager.obj entries 54 (0x03061D20) and 53
+//   (0x03061CF0); retail order 0x009AD350 then 0x009AD580 in the same CDefinitionManager run. The owner unit below emits this function as a
+//   pick-any COMDAT identical to the landed body (comdat_cmp; LEAFEQ v HEAD), so the row has no code of its own and no helper. 0x009AD2E0
+//   (the const overload) emits no copy; 0x009AFB90 LoadBinaryDefinitions emits the same COMDAT from engine/CDefinitionManager.h
+//   (FABLE_RETAIL_CDEFINITIONMANAGER_GETPDEFCLASSINFO_INLINE). Edits go to the owner.
 // Leaf: ?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z
 // Flags: /O2 /Oy /W3
-#define FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_CDEFSTRING_CTOR_SETSTRING
-#define FABLE_RETAIL_CSYMBOLMAP
-#define FABLE_RETAIL_CSYMBOLMAP_ADDSYMBOLDIRTY
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CDEFPOINTER_POINTER_CTOR_ADOPT
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CRESOURCE
-#define FABLE_RETAIL_CDEFINITIONMANAGER
-#define FABLE_RETAIL_CDEFINITIONMANAGER_INSTANTIATEDEF
-#define FABLE_RETAIL_CDEFINITIONMANAGER_CLASSINFO_QUERIES
-#define FABLE_RETAIL_CDEFINITIONMANAGER_GETPDEFCLASSINFO_INLINE   // plan 3 kit o04: the header's inline body (this row's text), emitted pick-any
-#include "fable_string.h"
-#include "engine/CDefString.h"
-#include "engine/CDefClassBase.h"
-#include "engine/CVectorMap.h"
-#include "engine/CDefinitionManager.h"
-namespace {   // Fidelity: scaffolding, not retail (emits the inline member's COMDAT; never called). The member is protected, so a
-              // derived helper takes its address (kit r16's free-function form cannot name it).
-struct CGetPDefClassInfoAddress : CDefinitionManager {
-    typedef CDefClassInfo* (CDefinitionManager::*Ptr)(unsigned long);
-    static Ptr Get();
-};
-CGetPDefClassInfoAddress::Ptr CGetPDefClassInfoAddress::Get() { return &CGetPDefClassInfoAddress::GetPDefClassInfo; }
-}
+#include "../src/compiled/00/9a/CDefinitionManager_GetPDefClassInfo_009ad580.cpp"

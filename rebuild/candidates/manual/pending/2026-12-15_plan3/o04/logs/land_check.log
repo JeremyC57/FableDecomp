@@ -12,10 +12,10 @@ multi-target before 45 after 45 new []
 self_symbols lines added 0 replaced (in-place rows) 0
 descriptive lines added/replaced 0 (already present 0 )
 # residual binders: 0
-regrade 3 / 3 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
-header includers to check 1757 via 19 headers
-header equivalence: 1757 includers, 2 differ (kit rows only: yes)
-pk_all EQ 27 NOADDR 102 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+regrade 4 / 4 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+header includers to check 1756 via 19 headers
+header equivalence: 1756 includers, 1 differ (kit rows only: yes)
+pk_all EQ 29 NOADDR 102 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
 vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
 link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
 rename equality 009ad580: OBJEQ_RENAME PASS (3 map lines, 10 sections, 10 symbols)
