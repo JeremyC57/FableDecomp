@@ -65,7 +65,7 @@ void CTCVolumeContainmentTracker::FrameUpdate()
         const C3DVector& pos = ParentThing->GetPos();
         if ((world->GetCameraPosition() - pos).GetSquaredMagnitude() < 100.0f)
             interval = GFFloatToLongCeil(CMainGameComponent::GetConstantFPS() * 0.8f);
-        unsigned __int64 uid = ParentThing->GetUniqueID();
+        __int64 uid = ParentThing->GetUniqueID();   // signed: retail calls __allrem 0x00BFEC30, not __aullrem 0x00BFEBB0
         if ((uid + CWorld::GetFrame()) % interval != 0)
             return;
     }

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00785b40   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00785b40   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00785b40   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00785b40   WARN SHARED_HEADER_AVAILABLE CTCVolumeContainmentTracker (engine/CTCVolumeContainmentTracker.h)
+00785b40   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  00785b40 RELOCATION_MATCH CTCVolumeContainmentTracker::?FrameUpdate@CTCVolumeContainmentTracker@@UAEXXZ

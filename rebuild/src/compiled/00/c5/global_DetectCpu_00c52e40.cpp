@@ -7,7 +7,9 @@
 //   CAudioSource::CreateProcessor 0x00C55270, the static initialiser 0x01224C20); the catalog's "InitCPUCapabilities" is a
 //   description. Callees: IsCpuidSupported's EFLAGS probe (the shared libpk/IsCpuidSupported.h), the landed
 //   CCpuInfo::GetIntelModelName 0x00C52AD0 / GetCentaurModelName 0x00C52C90, the parked GetAMDModelName 0x00C52BB0 /
-//   GetCyrixModelName 0x00C52C40, the landed MeasureCpuFrequency 0x00C52CE0 / RoundCpuSpeed 0x00C52DA0, _aulldiv 0x00F3FC50.
+//   GetCyrixModelName 0x00C52C40, the landed MeasureCpuFrequency 0x00C52CE0 / RoundCpuSpeed 0x00C52DA0, __alldiv 0x00F3FC50 (the
+//   signed divide: the frequency is divided as an __int64, so the call binds __alldiv, the toolchain_library row at 0x00F3FC50;
+//   __aulldiv is 0x00BFEE00. Advisor naming kit n01, callee-identity audit t03).
 // Retail-asm: the EFLAGS.ID probe 0x00C52EA7 (libpk/IsCpuidSupported.h) and the eight CPUID blocks 0x00C52ED4, 0x00C52F5F,
 //   0x00C52FB3, 0x00C53001, 0x00C5301E, 0x00C53039, 0x00C53055, 0x00C530EB (`cpuid`: hdr/libpk/CpuIdentify.h, family CPUID
 //   C1: VC7.1 has no __cpuid intrinsic and no C++ form emits the instruction); the row has no asm of its own.
@@ -167,7 +169,7 @@ void DetectCpu()
     }
     g_cpuFeatures = info.Features;
     if (g_cpuFeatures & 0x10)
-        g_cpuSpeedMHz = RoundCpuSpeed((long)(MeasureCpuFrequency() / 1000000));
+        g_cpuSpeedMHz = RoundCpuSpeed((long)((__int64)MeasureCpuFrequency() / 1000000));
     g_cpuHasCMOV = (g_cpuFeatures >> 15) & 1;
     g_cpuHasMMX = (g_cpuFeatures >> 23) & 1;
     g_cpuHasFXSR = (g_cpuFeatures >> 24) & 1;

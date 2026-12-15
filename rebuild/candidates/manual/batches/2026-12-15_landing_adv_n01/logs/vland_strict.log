@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c52e40   RELOCATION_MATCH PASS   DetectCpu
+
+WINS: 1
+  00c52e40 RELOCATION_MATCH _global::?DetectCpu@@YAXXZ
