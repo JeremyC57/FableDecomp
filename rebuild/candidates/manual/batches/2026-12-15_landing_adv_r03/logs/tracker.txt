@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	008099b0	agree_unverified	->	agree_std	1	??$transform@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@VCToIntelligentPointer@?A0x1491a608@@@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@0@PAPAVCThing@@0V10@VCToIntelligentPointer@?A0x1491a608@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

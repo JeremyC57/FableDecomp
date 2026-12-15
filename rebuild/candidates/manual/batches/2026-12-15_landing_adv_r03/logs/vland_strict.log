@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008099b0   RELOCATION_MATCH PASS   transform
+
+WINS: 1
+  008099b0 RELOCATION_MATCH std::??$transform@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@VCToIntelligentPointer@?A0x

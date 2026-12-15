@@ -31101,3 +31101,4 @@ address	symbol	status	leaf_given
 00a86b10	??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z	RELOCATION_MATCH	??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z
 00a870f0	??0?$CArray@G@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CArray@G@@QAE@ABV0@@Z
 00c097f0	??_GPKCCustomDrivers@@QAEPAXI@Z	RELOCATION_MATCH	??_GPKCCustomDrivers@@QAEPAXI@Z
+008099b0	??$transform@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@VCToIntelligentPointer@?A0x1491a608@@@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@0@PAPAVCThing@@0V10@VCToIntelligentPointer@?A0x1491a608@@@Z	RELOCATION_MATCH	??$transform@PAPAVCThing@@
