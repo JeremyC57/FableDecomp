@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+004083e0	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+004084b0	?GetMaxEffectsDetail@CUserProfileManager@@QBEMXZ	?GetMaxEffectsDetail@CUserProfileManager@@QBEMXZ
+00408500	?GetMaxTextureDetail@CUserProfileManager@@QBEMXZ	?GetMaxTextureDetail@CUserProfileManager@@QBEMXZ
+00408550	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ
+004085a0	?GetMaxMeshDetail@CUserProfileManager@@QBEMXZ	?GetMaxMeshDetail@CUserProfileManager@@QBEMXZ
+00664d40	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ
+0082d2d0	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuildingDef@@@@XZ	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuildingDef@@@@XZ
+00859660	?ResetMeleeCombatAbilityEffects@CCombatActionBase@@IAEXXZ	?ResetMeleeCombatAbilityEffects@CCombatActionBase@@IAEXXZ
+008bc1a0	?PerformAction@CCreatureAction_CastWillRaiseDeadSpell@@UAEXXZ	?PerformAction@CCreatureAction_CastWillRaiseDeadSpell@@UAEXXZ
+00869020	?SetAsModifiedByArmour@CHitParameters@@QAEXABVCThing@@AAV?$CDefPointer@$$CBVCArmourDef@@@@@Z	?SetAsModifiedByArmour@CHitParameters@@QAEXABVCThing@@AAV?$CDefPointer@$$CBVCArmourDef@@@@@Z

@@ -1,0 +1,14 @@
+home	copy	symbol	before	after	size_before	size_after	selection_home_copy	link_order
+00817b40	00869020	??$GetDef@VCArmourDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCArmourDef@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
+0079bd80	008bc1a0	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
+00410890	004083e0	??$GetDef@VCConfigOptionsDefaultsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
+00410890	004084b0	??$GetDef@VCConfigOptionsDefaultsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
+00410890	00408500	??$GetDef@VCConfigOptionsDefaultsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
+00410890	00408550	??$GetDef@VCConfigOptionsDefaultsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
+00410890	004085a0	??$GetDef@VCConfigOptionsDefaultsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
+0085abb0	00859660	??$GetDef@VCMeleeCombatKnockdownEffects@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
+004ab840	0082d2d0	??$GetDef@VCThingBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBuildingDef@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
+0042b040	00869020	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	DIFFERENT	IDENTICAL	116	98	2/2	home-first
+0057ff92	00869020	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	DIFFERENT	DIFFERENT	182	182	1/1	home-first
+00669770	00664d40	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	DIFFERENT	IDENTICAL	112	104	2/2	home-first
+00669640	00664d40	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
