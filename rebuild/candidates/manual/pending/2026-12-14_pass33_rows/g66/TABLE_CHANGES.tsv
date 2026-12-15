@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?Add@SPosition2D@@QAEXABUCIndexedValue@@@Z	00c46da0	00c61d10	relocation identity pair of the new row 00c61d10
+add	?GetCount@CPKArray@@QBEKXZ	00c61c60	00c61d10	relocation identity pair of the new row 00c61d10
+add	?GetRandom@CPKArray@@QAEKXZ	00c61c00	00c61d10	relocation identity pair of the new row 00c61d10
+add	?Lookup@CAmbientScene@@QAEPAUCSequenceItem@@K@Z	00c36c70	00c61d10	relocation identity pair of the new row 00c61d10

@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/c6/CAmbientEvent_Trigger_00c61d10.cpp	cd3ef8f77d9879b6aedd4a79d8ece315ada481a0	59	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g66/stage/rebuild/src/compiled/00/c6/CAmbientEvent_Trigger_00c61d10.cpp	new row source	
+rebuild/tests/00/c6/CAmbientEvent_Trigger_00c61d10_test.cpp	0d86cbe19a684b80dc5ec3e7a306685ec0e55857	278	rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g66/stage/rebuild/tests/00/c6/CAmbientEvent_Trigger_00c61d10_test.cpp	new row test	
