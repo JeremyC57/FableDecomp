@@ -1,0 +1,12 @@
+# leaf ?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CCPPointerInfo@NPlayerGui@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@$$CBVCThingPhysical@@@@QBEPBVCThingPhysical@@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??1?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@XZ
+EQ	EQ	00654b0a	a,b	pickany	44	44	y	y	??1?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QBEPAUCQuestInfoElementBar@1@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ
+NEQ	NEQ	00654b36	a,b	pickany	28	25	y	y	??$?0UCQuestInfoElementBar@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestInfoElementBar@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	y	??_GCQuestInfoElementBar@NPlayerGui@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	y	?DeleteData@?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@SIXPAX@Z
+NEQ	NEQ	0065707e	a,b	pickany	65	62	y	y	??0?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementBar@1@@Z

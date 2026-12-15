@@ -1,4 +1,5 @@
 // CQuestManager::IsActiveQuestBetweenQuestStartAndFinishScreensInRegion(const CCharString& region) -- true when a quest between its start and finish screens has a live, non-vignette quest card whose region is the given (non-empty) region
+// Leaf: ?IsActiveQuestBetweenQuestStartAndFinishScreensInRegion@CQuestManager@@QAE_NABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B1340, length 270 bytes, `ret 4`.
 // Callees: CCharString::operator!=(const char*) 0x0099E960 (the empty-region guard), GetActiveQuestCardFromScriptName
 // 0x004B0C80, CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound const 0x004365B0 (TC 0x6c, the quest card),
@@ -87,7 +88,7 @@ template <class T> struct CRetailVector {              // STLport vector (12 byt
 };
 class CTCQuestCard { public:
     bool IsVignette() const;                           // 0x007022E0
-    CCharString GetRegionName();                       // 0x007025A0
+    CCharString GetRegionName() const;                       // 0x007025A0   // naming step 3: ?GetRegionName@CTCQuestCard@@QBE?AVCCharString@@XZ (PDB access/const)
 };
 class CQuestManager { public:
     unsigned char             _pad_0x00[0x4c];

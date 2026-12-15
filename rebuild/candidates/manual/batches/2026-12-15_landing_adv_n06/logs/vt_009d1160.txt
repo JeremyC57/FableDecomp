@@ -1,0 +1,12 @@
+009d1160.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 10 BAD notes 1
+  0 BAD 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  2 BAD 0099a920 ?v02@CDiskFileWin32@@UAEXXZ want ?Close@CDiskFileWin32@@UAEXXZ;?Member599270@@YIXPAX@Z
+  3 BAD 0099a960 ?v03@CDiskFileWin32@@UAEXXZ want ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
+  4 BAD 0099aa90 ?v04@CDiskFileWin32@@UAEXXZ want ?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z;?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z
+  5 BAD 0099abf0 ?v05@CDiskFileWin32@@UAEXXZ want ?SetPosition@CDiskFileWin32@@UAEXJ@Z;?SetPosition@CDiskFileWin32_Methods@@QAEXJ@Z
+  6 BAD 0099ac90 ?v06@CDiskFileWin32@@UAEXXZ want ?MovePosition@CDiskFileWin32@@UAEXJ@Z
+  7 BAD 0099abd0 ?v07@CDiskFileWin32@@UAEXXZ want ?GetPosition@CDiskFileWin32@@UBEJXZ
+  8 BAD 0099a560 ?v08@CDiskFileWin32@@UAEXXZ want ?SetLength@CDiskFileWin32@@UAEXJ@Z
+  9 BAD 00401670 ?GetLength@CDiskFileWin32@@UAEJXZ want ?GetLength@CDiskFileWin32@@UBEJXZ
+  RETAIL_LONGER next dword 00401680 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

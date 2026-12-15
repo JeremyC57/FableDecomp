@@ -76,7 +76,7 @@ struct SElementNode {
 class CDrawQuestInfo { public:
     unsigned char _pad[0x58];
     SElementNode* Elements;                        // +0x58 STLport list header
-    long GetScriptSpriteBySymbol(const CCharString& symbol);           // 0x0064A37B
+    long GetScriptSpriteBySymbol(const CCharString& symbol) const;           // 0x0064A37B   // naming step 3: ?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z (PDB access/const)
     void AddElement(CCountedPointer<CQuestInfoElement> element);       // 0x0064A3ED
     long AddBarHealth(const CThingPhysical& thing, const CRGBColour& colour, const CCharString& symbol, float scale);
 };

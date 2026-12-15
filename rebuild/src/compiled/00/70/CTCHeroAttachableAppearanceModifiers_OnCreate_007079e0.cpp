@@ -1,5 +1,5 @@
 // CTCHeroAttachableAppearanceModifiers::OnCreate() -- applies the creature def's initial appearance modifiers (unless already loaded) plus the horns, then uploads the change
-// Leaf: OnCreate
+// Leaf: ?OnCreate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007079E0, 234 bytes; vtable 0x01264F0C slot 4 (catalogued "vfunc_4";
 // slot 4 of the CTCBase vtables is OnCreate).
 // Callees: CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>*) @ 0x00485815 (landed),
@@ -121,7 +121,7 @@ class CTCHeroAttachableAppearanceModifiers : public CTCBase { public:
     void UpdateHiddenMaterials();
     public:
                     // 0x00706510
-    void UpdateGraphics();                           // 0x007070D0
+    private: void UpdateGraphics(); public:          // 0x007070D0   // naming step 3: ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ (PDB access/const)
     void UploadChangesToGraphics()
     {
         if (Changed) {

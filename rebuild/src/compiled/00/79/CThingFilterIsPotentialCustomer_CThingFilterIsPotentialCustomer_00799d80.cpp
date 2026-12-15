@@ -1,5 +1,5 @@
 // CThingFilter_IsPotentialCustomer::CThingFilter_IsPotentialCustomer(CTCShopKeeper* shopKeeper, bool allowExistingShopper) -- remember the shop keeper, the shop's position and, for a building shop whose physics mesh has a BUILDING_BOUNDRY containment volume, the shop thing as the shopper container
-// Leaf: ??0CThingFilter_IsPotentialCustomer
+// Leaf: ??0CThingFilter_IsPotentialCustomer@@QAE@PAVCTCShopKeeper@@_N@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00799D80, length 173 bytes, `ret 8`, returns `this`.
 // Callees: CTCShopKeeper::GetShopTC @ 0x00798F50, CThing::GetPos @ 0x004C73D0, CTCPhysicsBase::GetPhysicsMesh (slot 93,
@@ -24,7 +24,7 @@ class CPhysicsMeshObject { public:
     float         Scale;                           // +0x38
     float         OO_Scale;                        // +0x3c
     virtual ~CPhysicsMeshObject();                         // 0x00A127D0
-    bool HasContainmentVolume(const CCharString& name);   // 0x00A128A0
+    bool HasContainmentVolume(const CCharString& name) const;   // 0x00A128A0   // naming step 3: ?HasContainmentVolume@CPhysicsMeshObject@@QBE_NABVCCharString@@@Z (PDB access/const)
 };
 #define FILL10(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3(); \
     virtual void v##n##4(); virtual void v##n##5(); virtual void v##n##6(); virtual void v##n##7(); \

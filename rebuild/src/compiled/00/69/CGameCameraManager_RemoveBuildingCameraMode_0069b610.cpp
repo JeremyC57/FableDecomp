@@ -1,4 +1,5 @@
 // CGameCameraManager::RemoveBuildingCameraMode() -- unless the main player is in mode 0x2f, restores the main camera set def, adds the melee mode when the observed thing is in melee, and clears ObservedThingInBuilding
+// Leaf: ?RemoveBuildingCameraMode@CGameCameraManager@@QAEXXZ
 // Naming wave 18: the global stand-in g_pEngine (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0069B610, length 64 bytes.
@@ -124,7 +125,7 @@ class CGameCameraManager { public:
     void SetUpMainCameraManagerSetDef();
     public:
             // 0x0069ADC0
-    bool IsObservedThingInMelee();                  // 0x006994F0
+    private: bool IsObservedThingInMelee() const; public:                  // 0x006994F0   // naming step 3: ?IsObservedThingInMelee@CGameCameraManager@@ABE_NXZ (PDB access/const)
     void AddMeleeCameraMode();                      // 0x0069A8B0
     void RemoveBuildingCameraMode();
 };

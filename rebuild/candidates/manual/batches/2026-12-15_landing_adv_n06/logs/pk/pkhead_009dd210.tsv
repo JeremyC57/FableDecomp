@@ -1,0 +1,13 @@
+# leaf ?Draw2DScaledGraphic@CRenderManager2D@@QAE_NABVC2DBoxF@@ABVCGraphicDataBank@@KKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer_CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTexture@CGraphicFrameData@@QBEPAVCTexture@@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1CGraphicFrameData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CGraphicFrame@@QAE@XZ
+EQ	EQ	0041bdf0	b	pickany	85	85	n	n	??_GCGraphicFrameData@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	98	-	n	n	?SetRHWForZ@@YAXAAVCTVertexRHWColSpecTex1@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCGraphicInfo@@@@QBEPBVCGraphicInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@VCGraphicInfo@@@@QBEPBVCGraphicInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	94	-	n	n	??1CGraphicFrame@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$CRetailVector@VCGraphicInfo@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CRetailVector@VCGraphicInfo@@@@QBEABVCGraphicInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?Get@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z

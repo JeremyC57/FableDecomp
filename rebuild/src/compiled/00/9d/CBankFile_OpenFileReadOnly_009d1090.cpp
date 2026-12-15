@@ -61,7 +61,7 @@ public:
     unsigned long ChangeCount;                     // +0x90
     bool FileValid;                                // +0x94
     bool UpdatingFlag;                             // +0x95
-    bool ReadFileInformation(bool validate);       // 0x009D0880
+    private: bool ReadFileInformation(bool validate); public:       // 0x009D0880   // naming step 3: ?ReadFileInformation@CBankFile@@AAE_N_N@Z (PDB access/const)
 };
 
 bool CBankFile::OpenFileReadOnly(const CWideString& filename, unsigned long flags)

@@ -1,4 +1,5 @@
 // CAnimSet::Update(const CAnimSetUpdateInfo& info) -- advance the animation set by the driver its UpdateMode selects (time, distance, or a directly supplied percentage), then roll the internal blend alphas
+// Leaf: ?Update@CAnimSet@@QAEXABUCAnimSetUpdateInfo@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0070D030, 96 bytes of code + a 4-entry jump table (112), __fastcall, ret 4.
 // Callees: CAnimSet::UpdateTimePassed(float) 0x0070C330, CAnimSet::UpdateDistanceMoved(float) 0x0070CE10,
 // CAnimSet::UpdateInternalAlphas() 0x0070C2C0 (landed).
@@ -44,9 +45,9 @@ class CAnimSet { public:
     float LastPercentageComplete;                        // +0x20
     float Speed;                                         // +0x24
     unsigned long FrameInternalAlphasUpdated;            // +0x28
-    void UpdateTimePassed(float time);                   // 0x0070C330
-    void UpdateDistanceMoved(float distance);            // 0x0070CE10
-    void UpdateInternalAlphas();                         // 0x0070C2C0
+    private: void UpdateTimePassed(float time); public:                   // 0x0070C330   // naming step 3: ?UpdateTimePassed@CAnimSet@@AAEXM@Z (PDB access/const)
+    private: void UpdateDistanceMoved(float distance); public:            // 0x0070CE10   // naming step 3: ?UpdateDistanceMoved@CAnimSet@@AAEXM@Z (PDB access/const)
+    private: void UpdateInternalAlphas(); public:                         // 0x0070C2C0   // naming step 3: ?UpdateInternalAlphas@CAnimSet@@AAEXXZ (PDB access/const)
     void Update(const CAnimSetUpdateInfo& info);
     void SetPercentageComplete(float percentage)
     {

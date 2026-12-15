@@ -60,7 +60,7 @@ inline void CResource::Touch()
 }
 
 class CBankFileAsyncData { public:
-    bool IsFinished();                     // 0x009D54E0
+    bool IsFinished() const;                     // 0x009D54E0   // naming step 3: ?IsFinished@CBankFileAsyncData@@QBE_NXZ (PDB access/const)
     bool WaitUntilFinished();              // 0x009D5B60
 };
 #include "engine/CCountedPointer.h"

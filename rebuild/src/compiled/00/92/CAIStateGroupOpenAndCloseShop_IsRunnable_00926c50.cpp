@@ -1,4 +1,5 @@
 // CAIStateGroup_OpenAndCloseShop::IsRunnable() -- a shopkeeper with a live shop and a shop-keeper component whose shop exists: mark the keeper present and read the opening hours; a shop without occupants just updates its sign (closed when shut) and is not runnable; otherwise close the sign when shut, then: with live occupants run when open, or when shut and either the shop/home position test disagrees or other people are still inside (GoToInsideFace = inside the building, Lock = false); without them run to lock up a permanently (or state-1) stocked, shut, empty shop (GoToInsideFace = the shop is home, Lock = true)
+// Leaf: ?IsRunnable@CAIStateGroup_OpenAndCloseShop@@UAE_NXZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00926C50, length 628 bytes (+ int3 padding), plain `ret` (virtual).
@@ -170,7 +171,7 @@ class CTCShop { public:
     bool IsPermanentlyStocked() const;                // 0x007721A0
 };
 class CTCShopKeeper { public:
-    CTCShop* GetShopTC();                       // 0x00798F50
+    CTCShop* GetShopTC() const;                       // 0x00798F50   // naming step 3: ?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ (PDB access/const)
     bool GetAreOtherPeopleInShop(bool flag);    // 0x00799A60
 };
 struct CTCShopSign {                            // interface 0xBD on the shop building

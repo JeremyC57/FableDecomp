@@ -79,7 +79,7 @@ class CTCGatherPointBase { public:                     // interface type 0x7B
 
 struct CAIStateGroup_UsesSeat : CAIStateGroupBase {
     unsigned char _seat[0x20];                  // +0x14 PSeat, GotSeatPos, Sitting, SeatPosIndex, SeatPos, SittingOnBench
-    bool IsSeatValid();                         // 0x00938580
+    protected: bool IsSeatValid(); public:                         // 0x00938580   // naming step 3: ?IsSeatValid@CAIStateGroup_UsesSeat@@IAE_NXZ (PDB access/const)
 };
 
 struct CAIStateGroup_MinionSitOnSeatBase : CAIStateGroup_UsesSeat {

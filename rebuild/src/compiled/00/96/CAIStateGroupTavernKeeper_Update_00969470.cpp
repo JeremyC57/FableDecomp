@@ -73,7 +73,7 @@ class CTCShop { public:
     void SetStockState(long state);             // 0x00773C00
 };
 class CTCShopKeeper { public:                          // interface 0x90
-    CTCShop* GetShopTC();                       // 0x00798F50
+    CTCShop* GetShopTC() const;                       // 0x00798F50   // naming step 3: ?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ (PDB access/const)
 };
 class CTCVillage;
 class CTCVillageMember { public:

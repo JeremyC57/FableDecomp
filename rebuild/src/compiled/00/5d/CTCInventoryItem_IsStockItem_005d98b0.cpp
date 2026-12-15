@@ -46,7 +46,7 @@ template <class T> struct CThingDefPointer {
 };
 class CTCInventoryItem {                                // static API only
 public:
-    static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0
+    private: static bool __fastcall CacheDef(long defIndex); public:                     // 0x005D94B0   // naming step 3: ?CacheDef@CTCInventoryItem@@CI_NJ@Z (PDB access/const)
     static bool __fastcall IsStockItem(long defIndex);
     static CThingDefPointer<const CThingDef> s_CachedThingDef;        // 0x013B8C14
 };

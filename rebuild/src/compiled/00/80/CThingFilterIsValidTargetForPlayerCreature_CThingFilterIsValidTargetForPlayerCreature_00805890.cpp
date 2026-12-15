@@ -1,5 +1,5 @@
 // CThingFilter_IsValidTargetForPlayerCreature::CThingFilter_IsValidTargetForPlayerCreature(CThingPlayerCreature* player, CThing* targetOnly) -- caches whether the player may steal, is a child and is carrying a weapon
-// Leaf: ??0CThingFilter_IsValidTargetForPlayerCreature
+// Leaf: ??0CThingFilter_IsValidTargetForPlayerCreature@@QAE@PAVCThingPlayerCreature@@PAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00805890, length 110 bytes (`ret 8`).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("EXPRESSION_STEAL" @ 0x0124F534),
 // CThingPlayerCreature::IsExpressionAvailable(const CCharString&) @ 0x006AC390, CCharString::~CCharString @ 0x0099EAE0,
@@ -23,7 +23,7 @@ public:
 };
 
 class CThingPlayerCreature : public CThingCreatureBase { public:
-    bool IsExpressionAvailable(const CCharString& name);   // 0x006AC390
+    bool IsExpressionAvailable(const CCharString& name) const;   // 0x006AC390   // naming step 3: ?IsExpressionAvailable@CThingPlayerCreature@@QBE_NABVCCharString@@@Z (PDB access/const)
 };
 class CTCCarrying { public:
     static bool __fastcall IsThingCarryingWeapon(const CThing& thing);   // 0x006A1540 (Ego_r/FableWin ?IsThingCarryingWeapon@CTCCarrying@@SI_NABVCThing@@@Z)

@@ -1,0 +1,33 @@
+moves 30 expected 30
+
+MOVE	004bd6e0	split_fixable	->	agree_pdb	1	?SetPrimitive@CTCGraphicAppearance@NGraphicAppearance@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z
+MOVE	005d94b0	split_fixable	->	agree_pdb	1	?CacheDef@CTCInventoryItem@@CI_NJ@Z
+MOVE	0064a37b	split_fixable	->	agree_pdb	1	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z
+MOVE	00661f90	split_fixable	->	agree_pdb	1	?GetCombatRadius@CThingCreatureBase@@QBEMXZ
+MOVE	00663b10	split_fixable	->	agree_pdb	1	?GetShotAccuracyPercentage@CThingCreatureBase@@QBEJXZ
+MOVE	006994f0	split_fixable	->	agree_pdb	1	?IsObservedThingInMelee@CGameCameraManager@@ABE_NXZ
+MOVE	006ac390	split_fixable	->	agree_pdb	1	?IsExpressionAvailable@CThingPlayerCreature@@QBE_NABVCCharString@@@Z
+MOVE	007025a0	split_fixable	->	agree_pdb	1	?GetRegionName@CTCQuestCard@@QBE?AVCCharString@@XZ
+MOVE	007070d0	split_fixable	->	agree_pdb	1	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+MOVE	0070c2c0	split_fixable	->	agree_pdb	1	?UpdateInternalAlphas@CAnimSet@@AAEXXZ
+MOVE	0070c330	split_fixable	->	agree_pdb	1	?UpdateTimePassed@CAnimSet@@AAEXM@Z
+MOVE	0070ce10	split_fixable	->	agree_pdb	1	?UpdateDistanceMoved@CAnimSet@@AAEXM@Z
+MOVE	0070e520	split_fixable	->	agree_pdb	1	?UpdateCachedAnims@CAnimateThing@@ABEXXZ
+MOVE	00788198	split_fixable	->	agree_pdb	1	?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ
+MOVE	00798f50	split_fixable	->	agree_pdb	1	?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ
+MOVE	00938580	split_fixable	->	agree_pdb	1	?IsSeatValid@CAIStateGroup_UsesSeat@@IAE_NXZ
+MOVE	00950cf0	split_fixable	->	agree_pdb	1	?UpdateStrafe@CAIStateGroup_JackDragon@@AAEXXZ
+MOVE	00951070	split_fixable	->	agree_pdb	1	?IntoGround@CAIStateGroup_JackDragon@@AAEXXZ
+MOVE	00951430	split_fixable	->	agree_pdb	1	?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ
+MOVE	00951d60	split_fixable	->	agree_pdb	1	?IntoHover@CAIStateGroup_JackDragon@@AAEXXZ
+MOVE	00951fb0	split_fixable	->	agree_pdb	1	?UpdateHover@CAIStateGroup_JackDragon@@AAEXXZ
+MOVE	00952890	split_fixable	->	agree_pdb	1	?UpdateGround@CAIStateGroup_JackDragon@@AAEXXZ
+MOVE	009d0880	split_fixable	->	agree_pdb	1	?ReadFileInformation@CBankFile@@AAE_N_N@Z
+MOVE	009d54e0	split_fixable	->	agree_pdb	1	?IsFinished@CBankFileAsyncData@@QBE_NXZ
+MOVE	009dc030	split_fixable	->	agree_pdb	1	?Add2DTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z
+MOVE	00a128a0	split_fixable	->	agree_pdb	1	?HasContainmentVolume@CPhysicsMeshObject@@QBE_NABVCCharString@@@Z
+MOVE	00a640d0	split_fixable	->	agree_pdb	1	?ReadFromParserAsSLONG@CGenericVar@@IAE_NAAVCStringParser@@@Z
+MOVE	00a64130	split_fixable	->	agree_pdb	1	?ReadFromParserAsULONG@CGenericVar@@IAE_NAAVCStringParser@@@Z
+MOVE	00a641a0	split_fixable	->	agree_pdb	1	?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z
+MOVE	00a6d670	split_fixable	->	agree_pdb	1	?GetContainmentDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

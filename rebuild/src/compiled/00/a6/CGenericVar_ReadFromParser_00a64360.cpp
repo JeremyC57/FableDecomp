@@ -1,5 +1,5 @@
 // CGenericVar::ReadFromParser(CStringParser& parser) -- read the variable's value from the parser according to its type (1 long, 2 unsigned long, 3 float, 4 bool, 5 quoted string); false for an unknown type
-// Leaf: ?ReadFromParser@CGenericVar
+// Leaf: ?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A64360, 80 bytes incl. the 5-entry jump table, `ret 4`.
 // Callees (all tail jumps but the string arm): CGenericVar::ReadFromParserAsSLONG 0x00A640D0, ReadFromParserAsULONG
 //   0x00A64130 (landed as "CGenericVar_00a64130::ReadFromParserAsSLONG": the same read into the word at +0x10, ValULONG),
@@ -24,9 +24,9 @@ class CGenericVar { public:
     unsigned long ValULONG;                        // +0x10
     bool          ValBool;                         // +0x14
     float         ValFloat;                        // +0x18
-    bool ReadFromParserAsSLONG(CStringParser& parser);    // 0x00A640D0
-    bool ReadFromParserAsULONG(CStringParser& parser);    // 0x00A64130
-    bool ReadFromParserAsFloat(CStringParser& parser);    // 0x00A641A0
+    protected: bool ReadFromParserAsSLONG(CStringParser& parser); public:    // 0x00A640D0   // naming step 3: ?ReadFromParserAsSLONG@CGenericVar@@IAE_NAAVCStringParser@@@Z (PDB access/const)
+    protected: bool ReadFromParserAsULONG(CStringParser& parser); public:    // 0x00A64130   // naming step 3: ?ReadFromParserAsULONG@CGenericVar@@IAE_NAAVCStringParser@@@Z (PDB access/const)
+    protected: bool ReadFromParserAsFloat(CStringParser& parser); public:    // 0x00A641A0   // naming step 3: ?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z (PDB access/const)
     bool ReadFromParserAsBool(CStringParser& parser);     // 0x00A64230
     bool ReadFromParserAsString(CStringParser& parser) { return parser.ReadNextItemAsQuotedString(ValString); }
     bool ReadFromParser(CStringParser& parser);

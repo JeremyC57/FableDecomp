@@ -1,4 +1,5 @@
 #pragma optimize("y", off)
+// Leaf: ?OracleSymbolPushFront@CDrawQuestInfo@NPlayerGui@@QAEXABVCCharString@@@Z
 #pragma optimize("s", on)
 // NPlayerGui::CDrawQuestInfo::OracleSymbolPushFront(const CCharString&) -- resolve the symbol to a sprite index and prepend it to the oracle-symbol list when it is a real sprite
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0064A3C7, length 38 bytes.
@@ -18,7 +19,7 @@ namespace NPlayerGui {
 class CDrawQuestInfo { public:
     unsigned char   _pad[0x40];
     CRetailLongList OracleSymbols;                 // +0x40
-    long GetScriptSpriteBySymbol(const CCharString& symbol);   // 0x0064A37B
+    long GetScriptSpriteBySymbol(const CCharString& symbol) const;   // 0x0064A37B   // naming step 3: ?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z (PDB access/const)
     void OracleSymbolPushFront(const CCharString& symbol);
 };
 

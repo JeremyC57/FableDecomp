@@ -37,7 +37,7 @@ public:
         CQuestInfoElementTick(long sprite, bool ticked, float scale);   // 0x00656C3C
         unsigned char _body[0x28 - 0x1c];
     };
-    long GetScriptSpriteBySymbol(const CCharString& symbol);   // 0x0064A37B
+    long GetScriptSpriteBySymbol(const CCharString& symbol) const;   // 0x0064A37B   // naming step 3: ?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z (PDB access/const)
     long AddTick(const CCharString& sprite, bool ticked, float scale);
 private:
     void AddElement(CCountedPointer<CQuestInfoElement> element);   // 0x0064A3ED

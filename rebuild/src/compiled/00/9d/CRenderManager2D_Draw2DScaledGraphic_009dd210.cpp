@@ -1,5 +1,5 @@
 // CRenderManager2D::Draw2DScaledGraphic(const C2DBoxF& box, const CGraphicDataBank& bank, unsigned long graphic, unsigned long frame, unsigned long flags) -- queue a bank graphic frame stretched over a screen-space box as two white triangles, nudging its UVs by 0.01 texel, flipping them for flags 0x10 / 0x20 and picking the blend mode from the flags and the frame data
-// Leaf: Draw2DScaledGraphic
+// Leaf: ?Draw2DScaledGraphic@CRenderManager2D@@QAE_NABVC2DBoxF@@ABVCGraphicDataBank@@KKK@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009DD210, length 860 bytes (ret 0x14); PDB
 // ?Draw2DScaledGraphic@CRenderManager2D@@QAE_NABVC2DBoxF@@ABVCGraphicDataBank@@KKK@Z.
 // Callees: GFVXToAX 0x009E1E10 / GFVYToAY 0x009E1E40 (__fastcall, float on the stack), CGraphicInfo::GetFrame 0x009FF8D0,
@@ -130,8 +130,8 @@ static FABLE_FORCEINLINE void SetRHWForZ(CTVertexRHWColSpecTex1& vert)
         vert.RHW = 1.0f / vert.Z;
 }
 struct CRenderManager2D {
-    void Add2DTri(const CTVertexRHWColSpecTex1& v0, const CTVertexRHWColSpecTex1& v1, const CTVertexRHWColSpecTex1& v2,
-                  long blendMode, CTexture* texture);  // 0x009DC030
+    private: void Add2DTri(const CTVertexRHWColSpecTex1& v0, const CTVertexRHWColSpecTex1& v1, const CTVertexRHWColSpecTex1& v2,
+                  long blendMode, CTexture* texture); public:  // 0x009DC030   // naming step 3: ?Add2DTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z (PDB access/const)
     bool Draw2DScaledGraphic(const C2DBoxF& box, const CGraphicDataBank& bank, unsigned long graphic, unsigned long frameIndex, unsigned long flags);
 };
 

@@ -89,7 +89,7 @@ class CTCTrapBase : public CTCBase { public:
 struct CTCMeleeTrap : CTCTrapBase {
     bool PlayingContinuous;                             // +0x60
     bool StrikeAnimation;                               // +0x61
-    void InitialiseContinuousPlay();                    // 0x00788198
+    private: void InitialiseContinuousPlay(); public:                    // 0x00788198   // naming step 3: ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ (PDB access/const)
     private:
     void UpdateAnimation();
     public:

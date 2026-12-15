@@ -1,0 +1,10 @@
+# leaf ?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?GetPrimitiveUpdateReasons@CTCGraphicAppearance@NGraphicAppearance@@QBEKXZ
+EQ	EQ	004be490	b	pickany	69	69	n	n	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DPositionInterpolator@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DOrientationInterpolator@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRightHandedSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C3DOrientationInterpolator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GC3DOrientationInterpolator@@UAEPAXI@Z

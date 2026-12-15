@@ -1,0 +1,9 @@
+# leaf ?Update@CAIStateGroup_JackDragon@@MAEXXZ  source_a=yes  
+EQ	EQ	0040f020	b	pickany	60	60	n	n	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerCreature@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerCreature@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerCreature@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCBoss@@@CThing@@QAE_NPAPAVCTCBoss@@J@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCIntelligentPointerCreature@@UAEPAXI@Z

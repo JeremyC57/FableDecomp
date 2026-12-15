@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+004be4e0.obj : error LNK2005: "public: void __thiscall NGraphicAppearance::CTCGraphicAppearance::Draw(class CEnginePrimitivePrepareInfo const &,class C3DPositionInterpolator const &,class C3DOrientationInterpolator const &)" (?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z) already defined in 004be490.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_adv_n06\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

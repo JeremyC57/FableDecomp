@@ -59,7 +59,7 @@ public:
     bool FileValid;                                // +0x94
     bool UpdatingFlag;                             // +0x95
     unsigned long Alignment;                       // +0x98
-    bool ReadFileInformation(bool validate);       // 0x009D0880
+    private: bool ReadFileInformation(bool validate); public:       // 0x009D0880   // naming step 3: ?ReadFileInformation@CBankFile@@AAE_N_N@Z (PDB access/const)
     void Close();                                  // 0x009CD850
 };
 

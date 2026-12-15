@@ -1,4 +1,5 @@
 // CAIStateGroup_OpenAndCloseShop::InitCreaturePosition() -- sync the shop building with the
+// Leaf: ?InitCreaturePosition@CAIStateGroup_OpenAndCloseShop@@UAE_NXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // shopkeeper: mark the building as having its keeper, lock/unlock its doors by the shop's opening hours and set the
 // sign component's closed flag; never repositions the creature (returns false).
@@ -168,7 +169,7 @@ class CTCShop { public:
     bool IsOpeningHours() const;                    // 0x00773950
 };
 class CTCShopKeeper { public:
-    CTCShop* GetShopTC();                       // 0x00798F50
+    CTCShop* GetShopTC() const;                       // 0x00798F50   // naming step 3: ?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ (PDB access/const)
 };
 struct CTCShopSign {                            // interface 0xBD on the shop building
     unsigned char _pad[0x0c];

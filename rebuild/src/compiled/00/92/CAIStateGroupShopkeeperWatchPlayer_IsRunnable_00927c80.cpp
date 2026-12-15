@@ -1,5 +1,6 @@
 // CAIStateGroup_ShopkeeperWatchPlayer::IsRunnable() -- allow an open shop when its live hero is close or other customers are present; retail 0x00927c80, 287 bytes. Null/dead heroes and strict-distance misses take the other-customer path. The generated state-group header is absent, so the nonvirtual adapter uses shared CAIStateGroupBase/CAIBrain/CThingAICreature/CPlayer/CTCBase headers and documented native views. The creature interface map is at +0x44 (key 0x90); bit 0 at hero +0x91 is the dead flag. Callees: LowerBound 0x40f020, GetShopTC 0x798f50, IsOpeningHours 0x773950, GetAreOtherPeopleInShop 0x799a60, GetPPlayerManager 0x8fcf90, GetMainPlayer 0x449970, GetHeroThing 0x487dc0, GetPosition 0x4c73d0, FindFreeGazePos 0x918880.
 // Leaf: ?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@QAE_NXZ
+// Flags: /Oa
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 #include <math.h>
 #include "engine/CAIStateGroupBase.h"
@@ -17,7 +18,7 @@
 
 class CTCShop;
 class CTCShopKeeper : public CTCBase { public:
-    CTCShop* GetShopTC(); // 0x00798f50
+    CTCShop* GetShopTC() const; // 0x00798f50   // naming step 3: ?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ (PDB access/const)
     bool GetAreOtherPeopleInShop(bool); // 0x00799a60
 };
 class CTCShop : public CTCBase { public: bool IsOpeningHours() const; }; // 0x00773950

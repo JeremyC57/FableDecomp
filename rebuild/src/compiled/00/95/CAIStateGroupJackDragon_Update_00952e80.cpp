@@ -124,12 +124,12 @@ struct CAIStateGroup_JackDragon : CAIStateGroupBase {
     long FrameWhenLanded;                       // +0x54
     long FramesInSnapRange;                     // +0x58
     long CurrentState;                          // +0x5c EDragonState
-    void IntoGround();                          // 0x00951070
-    void UpdateGround();                        // 0x00952890
-    void IntoHover();                           // 0x00951D60
-    void UpdateHover();                         // 0x00951FB0
-    void UpdateStrafe();                        // 0x00950CF0
-    void IntoGroundSwoop();                     // 0x00951430
+    private: void IntoGround(); public:                          // 0x00951070   // naming step 3: ?IntoGround@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
+    private: void UpdateGround(); public:                        // 0x00952890   // naming step 3: ?UpdateGround@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
+    private: void IntoHover(); public:                           // 0x00951D60   // naming step 3: ?IntoHover@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
+    private: void UpdateHover(); public:                         // 0x00951FB0   // naming step 3: ?UpdateHover@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
+    private: void UpdateStrafe(); public:                        // 0x00950CF0   // naming step 3: ?UpdateStrafe@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
+    private: void IntoGroundSwoop(); public:                     // 0x00951430   // naming step 3: ?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
     protected:
     virtual void Update();
     public:

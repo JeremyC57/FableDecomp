@@ -124,8 +124,8 @@ class CTCGraphicAppearance { public:
             return 1;
         return UpdatePrimitiveReasons;
     }
-    void SetPrimitive(const CEnginePrimitivePrepareInfo& info, const C3DPositionInterpolator& position,
-                      const C3DOrientationInterpolator& orientation);   // 0x004BD6E0
+    protected: void SetPrimitive(const CEnginePrimitivePrepareInfo& info, const C3DPositionInterpolator& position,
+                      const C3DOrientationInterpolator& orientation); public:   // 0x004BD6E0   // naming step 3: ?SetPrimitive@CTCGraphicAppearance@NGraphicAppearance@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z (PDB access/const)
     void Draw(const CEnginePrimitivePrepareInfo& info, const C3DPositionInterpolator& position,
               const C3DOrientationInterpolator& orientation);
 };

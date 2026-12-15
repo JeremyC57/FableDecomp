@@ -152,7 +152,7 @@ FABLE_FORCEINLINE bool GetDummyObject(const CThing* thing, const CCharString& na
     return appearance->GetDummyObject(name, 0, 0, position, orientation, 1.0f);
 }
 class CThingCreatureBase : public CThing { public:
-    long GetShotAccuracyPercentage();                  // 0x00663B10
+    long GetShotAccuracyPercentage() const;                  // 0x00663B10   // naming step 3: ?GetShotAccuracyPercentage@CThingCreatureBase@@QBEJXZ (PDB access/const)
 };
 class CThingObject;
 class CThingObject { public:

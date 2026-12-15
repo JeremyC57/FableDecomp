@@ -1,0 +1,6 @@
+# leaf ?IsStockItem@CTCInventoryItem@@SI_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CThingDefPointer@$$CBVCThingDef@@@@QBEPBVCThingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+NEQ	NEQ	0059350c	a,b	pickany	27	162	y	y	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
