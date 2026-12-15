@@ -1,0 +1,2 @@
+symbol	reason
+??0CDataInputStream@@QAE@PAXJJ@Z	N1_DIS: no binder can exist: retail has no call, jmp or pointer to 0x00993B50 anywhere in the image (callers.py, empty). The text hits name other CDataInputStream ctors: the objects of 0x006F9F90 and 0x009AD6E0 bind only ??0CDataInputStream@@QAE@XZ (0x00993B20), those of 0x00C3E520 and 0x00852710 bind no CDataInputStream ctor, 0x00993B20 is that ctor's own row, and the three tests link no row object

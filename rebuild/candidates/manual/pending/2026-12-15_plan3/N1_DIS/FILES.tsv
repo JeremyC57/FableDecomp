@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/CDataStream.h	849d258c5779ae1e4862892931b416665e9e3ca4	17	stage/rebuild/include/engine/CDataStream.h	replace	837964093bd293237bf2096da1b6a3f289503aa4
+rebuild/include/engine/CDataInputStream.h	3b184f3596273352bf6c0f29372bea1fd089c321	227	stage/rebuild/include/engine/CDataInputStream.h	replace	51c798c5d0c2673229a6d4436fc9e9f5f3809228
+rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	e0613a9580759adcc6d8cff3e58fd5289cb9a44b	29	stage/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	replace	544e621b58f6796770b6905fa0466de7bd61f372
+rebuild/src/compiled/00/99/CDataStream_CDataStream_00993af0.cpp	3a6716b1b79a9901bdac205026f31ff9ed1ba515	9	stage/rebuild/src/compiled/00/99/CDataStream_CDataStream_00993af0.cpp	replace	b3e08fc3b935744e0069added5afde2244ad99e1

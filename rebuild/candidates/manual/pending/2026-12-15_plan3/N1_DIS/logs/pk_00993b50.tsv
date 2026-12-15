@@ -1,0 +1,6 @@
+# leaf ??0CDataInputStream@@QAE@PBEJJ@Z  source_a=yes  
+EQ	EQ	00993af0	c	strong	18	18	n	n	??0CDataStream@@IAE@XZ
+NEQ_AMBIG	NEQ	00996ea0	c	pickany	30	36	n	n	??_GCDataStream@@UAEPAXI@Z
+NEQ_AMBIG	NEQ	00996ed0	c	pickany	30	36	n	n	??_GCDataStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPosition@CDataInputStream@@UBEKXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCDataInputStream@@UAEPAXI@Z

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?IsMapLoading@CWorldMap@@QBE_NJ@Z	004fd000	0088e2a0	N1_DIS (coordinator, census at 0892fbdc83 / 210481bd40): the witness was the self 0x004FD000; the binder is 0x0088E2A0 CGameScriptInterface::IsLevelLoaded (its object binds the name; retail call 0x0088E2E4 lies in it)

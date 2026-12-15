@@ -1,0 +1,1 @@
+gated on origin/FullDecomp 1335fb3e9f (land: the GetSubDef<CCoopSpiritDef> home emits its COMDAT pick-any, as its now-i); FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names7; KIT_N1_DIS_GATES_PASS
