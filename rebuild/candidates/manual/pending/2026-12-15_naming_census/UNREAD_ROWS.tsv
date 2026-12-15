@@ -1,0 +1,5 @@
+address	status	kind	note
+00557c10	RELOCATION_MATCH	N	RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+006818a0	RELOCATION_MATCH	N	RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+006818f0	RELOCATION_MATCH	N	RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+007e2a60	DIFFER(707v707)	N	

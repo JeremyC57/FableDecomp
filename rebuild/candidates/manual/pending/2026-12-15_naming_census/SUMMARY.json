@@ -1,0 +1,211 @@
+{
+    "grades": {
+        "LIBRARY_MATCH": 350,
+        "RELOCATION_MATCH": 46112,
+        "MATCH": 12061,
+        "DIFFER": 1,
+        "LIBRARY_UNPROVEN_LANE": 101
+    },
+    "object_status": {
+        "agree_unverified": 3099,
+        "agree_std": 5603,
+        "agree_pdb": 34984,
+        "split_fixable": 3775,
+        "split_unknown": 6404,
+        "rtti_identified": 1556,
+        "agree_descriptive": 2326,
+        "standin": 7306,
+        "rtti_conflict": 75,
+        "split_pdb_multi": 48,
+        "unmeasured": 10
+    },
+    "tracker_status": {
+        "agree_unverified": 3103,
+        "agree_std": 5595,
+        "agree_pdb": 35006,
+        "split_fixable": 3787,
+        "split_unknown": 6351,
+        "rtti_identified": 1553,
+        "agree_descriptive": 2335,
+        "standin": 7370,
+        "rtti_conflict": 75,
+        "split_pdb_multi": 39,
+        "unmeasured": 12
+    },
+    "spelling_classes": {
+        "unverified": 15202,
+        "pdb": 39065,
+        "compiler_std": 9426,
+        "placeholder": 11340,
+        "descriptive": 2347
+    },
+    "never_recorded_spellings": {
+        "pdb": 50,
+        "unverified": 140,
+        "compiler_std": 26,
+        "descriptive": 10,
+        "placeholder": 338
+    },
+    "never_recorded_addresses": 342,
+    "tracker_diff": [
+        [
+            "standin",
+            "split_unknown",
+            64
+        ],
+        [
+            "agree_pdb",
+            "-",
+            34
+        ],
+        [
+            "split_unknown",
+            "agree_std",
+            25
+        ],
+        [
+            "split_fixable",
+            "agree_pdb",
+            21
+        ],
+        [
+            "agree_std",
+            "split_unknown",
+            13
+        ],
+        [
+            "agree_unverified",
+            "split_unknown",
+            10
+        ],
+        [
+            "agree_pdb",
+            "split_fixable",
+            8
+        ],
+        [
+            "split_fixable",
+            "split_pdb_multi",
+            7
+        ],
+        [
+            "agree_descriptive",
+            "split_unknown",
+            7
+        ],
+        [
+            "split_unknown",
+            "standin",
+            6
+        ],
+        [
+            "split_unknown",
+            "agree_unverified",
+            6
+        ],
+        [
+            "standin",
+            "split_fixable",
+            5
+        ],
+        [
+            "agree_std",
+            "standin",
+            4
+        ],
+        [
+            "standin",
+            "-",
+            4
+        ],
+        [
+            "agree_std",
+            "-",
+            4
+        ],
+        [
+            "-",
+            "agree_unverified",
+            4
+        ],
+        [
+            "agree_pdb",
+            "split_pdb_multi",
+            3
+        ],
+        [
+            "-",
+            "agree_pdb",
+            3
+        ],
+        [
+            "agree_unverified",
+            "-",
+            3
+        ],
+        [
+            "split_unknown",
+            "split_fixable",
+            3
+        ],
+        [
+            "split_fixable",
+            "rtti_identified",
+            2
+        ],
+        [
+            "unmeasured",
+            "agree_std",
+            2
+        ],
+        [
+            "agree_unverified",
+            "split_fixable",
+            2
+        ],
+        [
+            "agree_descriptive",
+            "-",
+            2
+        ],
+        [
+            "agree_pdb",
+            "rtti_identified",
+            1
+        ],
+        [
+            "agree_pdb",
+            "agree_unverified",
+            1
+        ],
+        [
+            "split_unknown",
+            "agree_descriptive",
+            1
+        ],
+        [
+            "agree_descriptive",
+            "split_fixable",
+            1
+        ],
+        [
+            "split_pdb_multi",
+            "agree_pdb",
+            1
+        ],
+        [
+            "standin",
+            "agree_std",
+            1
+        ],
+        [
+            "split_fixable",
+            "agree_std",
+            1
+        ]
+    ],
+    "pairs": 42392,
+    "selfs": 56807,
+    "anon_mapped": 1299,
+    "anon_census_hash": 22
+}
