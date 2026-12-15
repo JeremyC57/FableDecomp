@@ -795,3 +795,13 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   each side of the run. A destructor is never the target of `Release` in an unwind funclet. Before calling a binder's name wrong, read the
   losing name's FableWin body. If it forwards to the winner, retail inlined it, so the binder is right and the fix is an inline forwarder
   in the shared header. A wrong self is checked with its TU's whole run of selves, and every binder of the old spelling moves in the same kit.
+- **A forwarder with its own retail body is a row** (advisor ruling, N1 round 3, 0x009FC150 / 0x00A696B0; it replaces the inline-forwarder
+  route for that case). Where the losing name of an identity pair forwards to the winner in FableWin and retail also has an out-of-line body
+  for it (e.g. a 5-byte `jmp` at the PDB's position), that body is a row under that name. When both PDBs put the forwarder and its caller in
+  one object, the caller becomes an Option S thin row of that unit, defining the forwarder out of line before itself. Three checks first:
+  1. FableWin lists the forwarder only in that object, among the unit's own functions, not in the trailing header-inline block.
+  2. Every binder of the losing spelling is in that object (object census).
+  3. The unit regrades, with the caller's LEAFEQ unchanged.
+  A forwarder that FableWin emits as a header inline instead takes its body in the shared header, with any kept retail thunk as its
+  pick-any home. Retail keeps such unreferenced bodies (the six `~CLevelScriptBase<T>` thunks), so an image scan for unlisted 5-byte jumps to
+  landed targets is part of each forwarder check.
