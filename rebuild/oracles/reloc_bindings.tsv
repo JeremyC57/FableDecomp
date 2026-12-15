@@ -2020,7 +2020,7 @@ __CIfmod	00bfeb28	006f99b0
 ?DrawPreparePrimitives@CTCInventoryBase@@QAEXPAUCViewport@@J@Z	005bc4d8	0072dac0
 ?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXPAUCTCMessage@@@Z	0072e4c0	0072e560
 ??_7CTCActionUseBuyHouse@@6B@	01266a7c	0072e690
-?Sub@BObj@@QAEXPAUField14@@@Z	0072ef60	0072e7f0
+??$GetSubDef@VCBuyHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyHouseDef@@@@@Z	0072ef60	0072e7f0
 ??_7CTCDummyVillager@@6B@	01266cdc	0072f0f0
 ?UpdateAnimation@CTCDoor_Methods@@QAEXXZ	007308f0	007311f0
 ?UpdateOpenStatusTriggerTypePerson@CTCDoor_Methods@@QAEXXZ	00730f90	007311f0
@@ -2194,7 +2194,7 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCHighlightItem@@6B@	0126af14	0077c920
 ?DoHighlightAction@CTCHighlightItem_Methods@@QAEXXZ	0077cca0	0077cde0
 ?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameTime@@@Z	0070e8b0	0077d190
-?Register_0077e430@CRegistry@@QAEXPAUSEntry@@@Z	0077e430	0077d3d0
+??$GetSubDef@VCHeroCentreDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroCentreDef@@@@@Z	0077e430	0077d3d0
 ?g_singleton_13b8790@@3PAUCSingletonTarget@@A	013b8790	0077d3e0
 ??_7CTCHeroCentre@@6B@	0126af94	0077d470
 ?PushBack@CTargetPointPairVector@@QAEXABUSTargetPointPair@@@Z	0077f130	0077f270
@@ -2202,7 +2202,7 @@ __CIfmod	00bfeb28	006f99b0
 ??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	0077f5c0
 ??_7CTCHeroGuide@@6B@	0126b0f4	00780070
 ??_7CTCFlammable@@6B@	0126b1a4	00780820
-?GetSubDef@CDefClassBase@@QAE_NPAUCFlammableDefPointer@@@Z	007815a0	00780d20
+??$GetSubDef@VCFlammableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFlammableDef@@@@@Z	007815a0	00780d20
 ?DestroyRange_007817b0@@YIXPAUSMeshElement@@0ABUCRetailAllocator@@@Z	007817b0	00781ce0
 ?InsertGrow@CRetailVector_CFirePoint@@QAEXPAUCFirePoint@@ABU2@ABUSScalarTag@@K_N@Z	00781a80	00781d30
 ??_7CTCBoastingPosition@@6B@	0126b24c	00781da0
@@ -2362,7 +2362,7 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??_7CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@6B@	01271a64	007f06d0
 ?ReturnToDesiredPos@CTCKrakenTentacle@@AAEX_N@Z	007f0f40	007f15d0
 ?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ	007f4fc0	007f5070
-?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z	007f5560	007f53a0
+??$GetSubDef@VCSoundAtmospheresDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z	007f5560	007f53a0
 ??_7CTCTargetingBase@@6B@	01271e74	007f58e0
 ?GetSubDef@CDefClassBase@@QAE_NPAPAUCSubDef@@@Z	007ea960	007f59c0
 ?push_back@CThingPointerList@@QAEXABUCIntelligentPointer@@@Z	004ba4e0	006d50c0
@@ -6467,7 +6467,7 @@ _wcsncmp	00bfeb0a	004071c0
 ?fill@@YIXPAUCBlurredAttitudesDef@@0ABU1@@Z	0067c720	0067cc50
 ?GetAtmosBlend@CGameMapCell@@QBEEJ@Z	006b74e0	0049f2d0
 ?GetGlobalEnvironmentThemeIndexFromLocal@CEnvironment@@QAEJJ@Z	006b2c60	0049f2d0
-??$GetSubDef@VCExplodingObjectDef@@@CThingDefClass@@QBE_NPAV?$CDefPointer@$$CBVCExplodingObjectDef@@@@@Z	007510d0	00750be0
+??$GetSubDef@VCExplodingObjectDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplodingObjectDef@@@@@Z	007510d0	00750be0
 ??$GetSubDef@VCExplosionDef@@@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCExplosionDef@@@@@Z	00751190	00750be0
 ?Transfer@CPersistContext@@QAEXAAUCTargetingRangeMap@@@Z	0045da65	0045d923
 ?Copy@CSmallVectorComponentEntries@@QAEXABU1@@Z	00463ae0	00463950
@@ -13085,7 +13085,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?_For_each@@YI?AVCInformTriggerOfReceptorDeath@@PAPAVCThing@@0V1@@Z	007f7b70	007f7850
 ?g_LevitationOffset@@3VC3DVector@@A	01384494	007f8220
 ?g_levitationOffset@@3VC3DVector@@A	01384494	007f8300
-?GetSubDef@CDefClassBase@@QAE_NPAPBVCParticleAttacherDef@@@Z	007f87a0	007f8890
+??$GetSubDef@VCParticleAttacherDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCParticleAttacherDef@@@@@Z	007f87a0	007f8890
 ?push_back@CParticleList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ad520	007f8890
 ?for_each@@YI?AVCKillParticle@@PAUCParticlePointer@@0V1@@Z	007f8760	007f8b60
 ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z	0070d580	007f8dc0
@@ -13122,7 +13122,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ApplyLineImpulse@@YIXPAPAVCThing@@0USIterTag@@UCLineImpulse@@@Z	0080e5d0	0080c590
 ?ApplyRingImpulse@@YIXPAPAVCThing@@0USIterTag@@UCRingImpulse@@@Z	0080e530	0080c590
 ?UpdateHitThings@CTCDExplosion@@AAEXABVC3DVector@@0@Z	0080cd40	0080d750
-?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCExplosiveTrailDef_Retail@@@@@Z	00810c80	008100a0
+??$GetSubDef@VCExplosiveTrailDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosiveTrailDef@@@@@Z	00810c80	008100a0
 ?DeleteData@@YIXPAVCEventBase@NEntityEvents@@@Z	008119a0	008113c0
 ?OnSerialise@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z	0074e240	00812370
 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	00812ca0
@@ -23883,7 +23883,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetDef@CGameDefinitionManager@NFactory007f1b70@@QAEXABUCCharString@2@AAPAUCThingBaseDef@2@@Z	00528760	007f1b70
 ?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ	0044c6b0	007f1b70
 ?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z	007f1ee0	007f1b70
-?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCSummonDef_Retail@@@@@Z	007fe5b0	007fde70
+??$GetSubDef@VCSummonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonDef@@@@@Z	007fe5b0	007fde70
 ?PickNewTargetPos@CTCNymph@@IAEXXZ	0080f270	0080fad0
 ?g_FramesPerSecondF@@3MA	013844f4	0080fad0
 ?resize@CVector3D@@QAEXIABVC3DVector@@@Z	0075c040	0080fd90
@@ -44347,10 +44347,10 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?RegisterFilter@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	00f35b10	00d83dc0
 ?RegisterFilter@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	00f35b10	00d88540
 ?Register_005da3c0@CRegistry@@QAEXPAUSEntry@@@Z	005da3c0	007e1df0
-?Register_00785010@CRegistry@@QAEXPAUSEntry@@@Z	00785010	00785150
-?Register_007efc50@CRegistry@@QAEXPAUSEntry@@@Z	007efc50	007ef700
-?Register_007f4c90@CRegistry@@QAEXPAUSEntry@@@Z	007f4c90	007f4c80
-?Register_008148c0@CRegistry@@QAEXPAUSEntry@@@Z	008148c0	00813b70
+??$GetSubDef@VCTCVolumeContainmentTrackerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTCVolumeContainmentTrackerDef@@@@@Z	00785010	00785150
+??$GetSubDef@VCDecapitationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDecapitationDef@@@@@Z	007efc50	007ef700
+??$GetSubDef@VCHasNameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHasNameDef@@@@@Z	007f4c90	007f4c80
+??$GetSubDef@VCBoastingPodiumDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBoastingPodiumDef@@@@@Z	008148c0	00813b70
 ?Release@Part@@QAEXXZ	0099eae0	004af240
 ?ReleaseCur_00429230@CCPtr@@QAEXXZ	00429230	0042943a
 ?ReleaseCur_0044f3b2@CCPtr@@QAEXXZ	0044f3b2	00461b5c

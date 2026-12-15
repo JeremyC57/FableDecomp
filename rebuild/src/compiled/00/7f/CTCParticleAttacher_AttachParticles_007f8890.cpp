@@ -1,5 +1,5 @@
 // CTCParticleAttacher::AttachParticles() -- fetch the attacher def from the owner's base def, then for every attachment create the particle at the owner and attach its emitter: to each matching dummy object / helper point of the owner's appearance, or to the owner itself when the attachment names no object; each particle is kept in ParticleList
-// Leaf: AttachParticles
+// Leaf: ?AttachParticles@CTCParticleAttacher@@QAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007F8890, 630 bytes, plain `ret`. Speed TU; the 8-byte intelligent-pointer
 //   temporaries give the `and esp,-8` frame.
@@ -75,23 +75,20 @@ struct CParticleAttachmentInfo {                       // NParticleAttachment::C
     float GenerationCutoffDistance;                    // +0x08
     bool  DummyObject;                                 // +0x0c
 };
-class CParticleAttacherDef { public:
-    unsigned char _pad00[0x28];
+// Name fix (PLAN3 S2_SPLIT26): the callee 0x007F87A0 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCParticleAttacherDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCParticleAttacherDef@@@@@Z
+//   (was the row-local ?GetSubDef@CDefClassBase@@QAE_NPAPBVCParticleAttacherDef@@@Z). Letters only: the def side takes the shared headers
+//   (CDefClassBase's GetSubDef member template, declared with no body here, so this object emits no copy; CDefPointer for the thing's
+//   +0x70 PBaseDef, its counted local copy and the Ego_r CTCParticleAttacher::PDef CDefPointer<const CParticleAttacherDef> at +0x0c;
+//   CThingBaseDef), replacing the row-local CDefClassBase / CBaseDefPointer. The local CParticleAttacherDef keeps its two vector words
+//   (+0x28 / +0x2c) on the shared CSubDefClassBase base. Leaf line completed.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CSubDefClassBase.h"
+class CParticleAttacherDef : public CSubDefClassBase { public:
     CParticleAttachmentInfo* ParticlesToAttachFirst;   // +0x28
     CParticleAttachmentInfo* ParticlesToAttachLast;    // +0x2c
-};
-
-class CDefClassBase {
-public:
-    virtual void v00();
-    virtual void DeleteThis();                         // slot 1
-    long RefCount;                                     // +0x04
-    bool GetSubDef(const CParticleAttacherDef** out);  // 0x007F87A0
-};
-struct CBaseDefPointer {
-    CDefClassBase* P;
-    CBaseDefPointer(CDefClassBase* p) : P(p) { if (P) ++P->RefCount; }
-    ~CBaseDefPointer() { if (P) { if (--P->RefCount == 0) P->DeleteThis(); } }
 };
 
 class CThing {
@@ -109,7 +106,7 @@ public:
     unsigned long         _tt0 : 3;                    // +0x6c ThingTypeFlags
     unsigned long         ThingTypeBit3 : 1;
     unsigned long         _tt4 : 28;
-    CDefClassBase*        PBaseDef;                    // +0x70
+    CDefPointer<const CThingBaseDef> PBaseDef;         // +0x70
     unsigned char         _pad74[0x91 - 0x74];
     unsigned char         m_flags91;                   // +0x91 bit 0 dead
     const C3DVector& GetPos() const;              // 0x004C73D0
@@ -147,16 +144,16 @@ public:
     void*                       m_vtable;              // +0x00
     CThing*                     ParentThing;           // +0x04
     unsigned char               _pad08[4];
-    const CParticleAttacherDef* PDef;                  // +0x0c
+    CDefPointer<const CParticleAttacherDef> PDef;      // +0x0c
     CParticleList               ParticleList;          // +0x10
     void AttachParticles();
 };
 
 void CTCParticleAttacher::AttachParticles()
 {
-    CBaseDefPointer baseDef(ParentThing->PBaseDef);
-    if (baseDef.P)
-        baseDef.P->GetSubDef(&PDef);
+    CDefPointer<const CThingBaseDef> baseDef(ParentThing->PBaseDef);
+    if (baseDef.Get())
+        baseDef->GetSubDef(&PDef);
     for (const CParticleAttachmentInfo* info = PDef->ParticlesToAttachFirst; info != PDef->ParticlesToAttachLast; ++info) {
         CCharString name = GDefStringTable.GetString(info->AttachmentObjectName);
         CThing* parent = ParentThing;

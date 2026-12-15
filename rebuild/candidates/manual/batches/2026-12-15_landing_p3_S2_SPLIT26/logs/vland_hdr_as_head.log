@@ -1,0 +1,56 @@
+addr       parity           behav  name
+0072e7f0   WARN SHARED_HEADER_AVAILABLE CTCActionUseBase (engine/CTCActionUseBase.h)
+0072e7f0   RELOCATION_MATCH PASS   OnCreate
+0077d3d0   WARN SHARED_HEADER_AVAILABLE CTCHeroCentre (engine/CTCHeroCentre.h)
+0077d3d0   RELOCATION_MATCH PASS   OnCreate
+00785150   WARN SHARED_HEADER_AVAILABLE CTCVolumeContainmentTracker (engine/CTCVolumeContainmentTracker.h)
+00785150   RELOCATION_MATCH PASS   OnCreate
+007ef700   WARN SHARED_HEADER_AVAILABLE CTCDecapitation (engine/CTCDecapitation.h)
+007ef700   RELOCATION_MATCH PASS   OnCreate
+007f4c80   WARN SHARED_HEADER_AVAILABLE CTCHasName (engine/CTCHasName.h)
+007f4c80   RELOCATION_MATCH PASS   OnCreate
+00813b70   WARN SHARED_HEADER_AVAILABLE CTCBoastingPodium (engine/CTCBoastingPodium.h)
+00813b70   RELOCATION_MATCH PASS   OnCreate
+007f53a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007f53a0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007f53a0   RELOCATION_MATCH PASS   OnInitialActivate
+007fde70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007fde70   WARN SHARED_HEADER_AVAILABLE CTCAISummon (engine/CTCAISummon.h)
+007fde70   RELOCATION_MATCH PASS   OnInitialActivate
+008100a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008100a0   WARN SHARED_HEADER_AVAILABLE CTCDExplosiveTrail (engine/CTCDExplosiveTrail.h)
+008100a0   RELOCATION_MATCH PASS   OnInitialActivate
+00780d20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00780d20   WARN SHARED_HEADER_AVAILABLE CTCFlammable (engine/CTCFlammable.h)
+00780d20   RELOCATION_MATCH PASS   OnInitialActivate
+007f8890   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+007f8890   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+007f8890   WARN SHARED_HEADER_AVAILABLE CParticleAttacherDef (engine/CParticleAttacherDef.h)
+007f8890   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007f8890   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007f8890   RELOCATION_MATCH PASS   AttachParticles
+00750be0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00750be0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00750be0   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+00750be0   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00750be0   WARN SHARED_HEADER_AVAILABLE CExplodingObjectDef (engine/CExplodingObjectDef.h)
+00750be0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00750be0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00750be0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00750be0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00750be0   WARN SHARED_HEADER_AVAILABLE CTCExplodingObject (engine/CTCExplodingObject.h)
+00750be0   RELOCATION_MATCH PASS   CTCExplodingObject
+
+WINS: 12
+  0072e7f0 RELOCATION_MATCH CTCActionUseBuyHouse::?OnCreate@CTCActionUseBuyHouse@@QAEXXZ
+  0077d3d0 RELOCATION_MATCH CTCHeroCentre::?OnCreate@CTCHeroCentre@@QAEXXZ
+  00785150 RELOCATION_MATCH CTCVolumeContainmentTracker::?OnCreate@CTCVolumeContainmentTracker@@QAEXXZ
+  007ef700 RELOCATION_MATCH CTCDecapitation::?OnCreate@CTCDecapitation@@QAEXXZ
+  007f4c80 RELOCATION_MATCH CTCHasName::?OnCreate@CTCHasName@@QAEXXZ
+  00813b70 RELOCATION_MATCH CTCBoastingPodium::?OnCreate@CTCBoastingPodium@@QAEXXZ
+  007f53a0 RELOCATION_MATCH CTCSoundAtmosphere::?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ
+  007fde70 RELOCATION_MATCH CTCAISummon::?OnInitialActivate@CTCAISummon@@UAEXXZ
+  008100a0 RELOCATION_MATCH CTCDExplosiveTrail::?OnInitialActivate@CTCDExplosiveTrail@@UAEXXZ
+  00780d20 RELOCATION_MATCH CTCFlammable::?OnInitialActivate@CTCFlammable@@UAEXXZ
+  007f8890 RELOCATION_MATCH CTCParticleAttacher::?AttachParticles@CTCParticleAttacher@@QAEXXZ
+  00750be0 RELOCATION_MATCH CTCExplodingObject::??0CTCExplodingObject@@QAE@AAVCThing@@@Z

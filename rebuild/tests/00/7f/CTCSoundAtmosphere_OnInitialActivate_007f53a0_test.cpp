@@ -6,12 +6,15 @@
 class CSoundAtmospheresDef;
 template <class T> class CDefPointer { public: T* Data; };
 static const void* g_self = 0; static void* g_out = 0; static int g_calls = 0;
-class CThingBaseDef { public: bool GetSubDef(CDefPointer<const CSoundAtmospheresDef>* out) const; };
-bool CThingBaseDef::GetSubDef(CDefPointer<const CSoundAtmospheresDef>* out) const
+// Mangled-name models (PLAN3 S2_SPLIT26): the row calls CDefClassBase::GetSubDef<CSoundAtmospheresDef> 0x007F5560 (a recording stub here) on the
+// parent thing's base def, read through its +0x70 CDefPointer<const CThingBaseDef>.
+class CDefClassBase { public: template <class T> bool GetSubDef(CDefPointer<const T>* out) const; };
+class CThingBaseDef : public CDefClassBase { };
+template <> bool CDefClassBase::GetSubDef<CSoundAtmospheresDef>(CDefPointer<const CSoundAtmospheresDef>* out) const
 {
     ++g_calls; g_self = this; g_out = out; out->Data = (const CSoundAtmospheresDef*)0x5A5A; return true;
 }
-class CThing { public: unsigned char _pad00[0x70]; CThingBaseDef* PDef; };
+class CThing { public: unsigned char _pad00[0x70]; CDefPointer<const CThingBaseDef> PDef; };
 class CTCBase { public: virtual ~CTCBase(); CThing* ParentThing; bool ToBeRemoved; bool IsInGlobalUpdateTCs; };
 class CTCSoundAtmosphere : public CTCBase {
 public:
@@ -21,7 +24,7 @@ public:
 int main()
 {
     if (offsetof(CTCSoundAtmosphere, PDef) != 0x10 || offsetof(CThing, PDef) != 0x70) { std::printf("007f53a0_TEST FAIL layout\n"); return 1; }
-    CThingBaseDef def; CThing thing; std::memset(&thing, 0, sizeof(thing)); thing.PDef = &def;
+    CThingBaseDef def; CThing thing; std::memset(&thing, 0, sizeof(thing)); thing.PDef.Data = &def;
     static unsigned char mem[sizeof(CTCSoundAtmosphere)];
     std::memset(mem, 0, sizeof(mem));
     CTCSoundAtmosphere* c = (CTCSoundAtmosphere*)mem;

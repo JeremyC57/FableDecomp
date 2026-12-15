@@ -1,0 +1,2 @@
+HEAD	0072e7f0 (strong) v 0x004DC83E (strong): ?OnCreate@CTCActionUseBuyHouse@@QAEXXZ
+HEAD	0072e7f0 (strong) v 0x007B2A90 (strong): ?OnCreate@CTCActionUseBuyHouse@@QAEXXZ

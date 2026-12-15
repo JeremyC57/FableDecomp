@@ -10,22 +10,20 @@
 //   PDef CDefPointer<const CSoundAtmospheresDef> +0x10. CThing PDef +0x70 (retail, as in the landed CTCDRumble model).
 // Callee: the def's GetSubDef<const CSoundAtmospheresDef> @ 0x007F5560 (landed; looks up the 'CSoundAtmospheresDef' sub-def
 //   index and assigns the def to the out pointer).
+// Name fix (PLAN3 S2_SPLIT26): the callee 0x007F5560 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCSoundAtmospheresDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z
+//   (was the row-local ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z). Letters only: the def side
+//   takes the shared headers (CDefClassBase's GetSubDef member template, declared with no body here, so this object emits no copy;
+//   CDefPointer; CThingBaseDef behind the thing's +0x70 def pointer), replacing the row-local CDefPointer / CThingBaseDef.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
 class CSoundAtmospheresDef;
-
-template <class T> class CDefPointer {
-public:
-    T* Data;
-};
-
-class CThingBaseDef {
-public:
-    bool GetSubDef(CDefPointer<const CSoundAtmospheresDef>* out) const;   // 0x007F5560
-};
 
 class CThing {
 public:
     unsigned char  _pad00[0x70];
-    CThingBaseDef* PDef;                                // +0x70
+    CDefPointer<const CThingBaseDef> PDef;              // +0x70 (Ego_r CThing::PBaseDef)
 };
 
 class CTCBase {

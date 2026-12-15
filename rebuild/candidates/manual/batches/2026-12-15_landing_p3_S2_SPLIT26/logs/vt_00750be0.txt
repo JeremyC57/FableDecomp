@@ -1,0 +1,7 @@
+00750be0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00750be0.obj ??_7CTCExplodingObject@@6B@ retail 01269674 slots 1 BAD notes 0
+  0 BAD 007512a0 ?v00@CTCExplodingObject@@UAEXXZ want ?CTCExplodingObject_scalar_deleting_destructor@@YIPAXPAVCTCExplodingObject@@HI@Z
+  RETAIL_LONGER next dword 00750d30 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 23, 1 emitted (our table is short)
+GATE2 BAD

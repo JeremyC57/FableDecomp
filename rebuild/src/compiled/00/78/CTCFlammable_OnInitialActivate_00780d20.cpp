@@ -1,4 +1,5 @@
 // CTCFlammable::OnInitialActivate() -- fetch the flammable def from the parent's def class (dropping the pointer when there is none), reset the burning state from it, build the fire points and ask for per-frame updates
+// Leaf: ?OnInitialActivate@CTCFlammable@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00780D20, length 94 bytes (vtable 0x0126B1A4 slot 6, the CTCBase
 // "OnInitialActivate" slot).
 // Callees: CDefClassBase::GetSubDef<CFlammableDef>(CDefPointer<..>*) @ 0x007815A0 (on the def class at +0x70 of the parent),
@@ -16,48 +17,27 @@
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"
 
-struct CDefPointee {
-    virtual void v000();
-    virtual void Destroy();                      // slot 1 (+0x04)
-    long RefCount;                               // +0x04
-    void Release()
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
-};
-
-class CFlammableDef : public CDefPointee { public:
-    unsigned char _pad[0x20];
-    long FireResistance;                         // +0x28
-};
-
-struct CFlammableDefPointer {                    // CDefPointer<CFlammableDef const>
-    CFlammableDef* Object;
-    CFlammableDef* operator->() const { return Object; }
-    CFlammableDefPointer& operator=(int)
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-        Object = 0;
-        return *this;
-    }
-};
-
-class CDefClassBase { public:
-    bool GetSubDef(CFlammableDefPointer* out);   // 0x007815A0 (GetSubDef<CFlammableDef>)
-};
+// Name fix (PLAN3 S2_SPLIT26): the callee 0x007815A0 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCFlammableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFlammableDef@@@@@Z
+//   (was the row-local ?GetSubDef@CDefClassBase@@QAE_NPAUCFlammableDefPointer@@@Z). Letters only: the def side takes the shared headers
+//   (CDefClassBase's GetSubDef member template, declared with no body here, so this object emits no copy; CThingBaseDef behind the
+//   thing's +0x70 def pointer; engine/CFlammableDef.h, FireResistance +0x28; CDefPointer, whose inline Reset(0) under
+//   FABLE_RETAIL_CDEFPOINTER_RESET is the release plus the unconditional zero store the row's local `operator=(int)` spelled),
+//   replacing the row-local CDefPointee / CFlammableDef / CFlammableDefPointer / CDefClassBase models.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CDEFPOINTER_RESET
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CFlammableDef.h"
 
 class CThing { public:
     unsigned char  _pad[0x70];
-    CDefClassBase* m_pDefClass;                  // +0x70
+    CDefPointer<const CThingBaseDef> PBaseDef;   // +0x70 (Ego_r CThing::PBaseDef)
     void SetForceFrameUpdate(bool update);       // 0x004C7C60
 };
 
 class CTCFlammable : public CTCBase { public:
-    CFlammableDefPointer PDef;                   // +0x0c
+    CDefPointer<const CFlammableDef> PDef;       // +0x0c
     unsigned char FirePoints[0xc];               // +0x10 vector<NFire::CFirePoint>
     bool          Burning;                       // +0x1c
     long          FireDamageAfterFrame;          // +0x20
@@ -74,8 +54,8 @@ public:
 
 void CTCFlammable::OnInitialActivate()
 {
-    if (!ParentThing->m_pDefClass->GetSubDef(&PDef))
-        PDef = 0;
+    if (!ParentThing->PBaseDef->GetSubDef(&PDef))
+        PDef.Reset(0);
     Burning = false;
     FireDamageAfterFrame = 0;
     FireResistance = PDef->FireResistance;

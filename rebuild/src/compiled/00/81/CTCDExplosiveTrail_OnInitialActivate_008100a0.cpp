@@ -1,5 +1,5 @@
 // CTCDExplosiveTrail::OnInitialActivate() -- fetch the explosive-trail sub-def from the parent thing's def into PDef
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCDExplosiveTrail@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008100A0, length 44 bytes (+4 int3). CTCDExplosiveTrail vtable 0x01242B4C
 // slot 6 (the CTCBase OnInitialActivate slot; manifest label "vfunc_6").
 // Callees: CDefClassBase::GetSubDef<CExplosiveTrailDef>(CDefPointer<T>*) const @ 0x00810C80 (manifest label names another
@@ -9,41 +9,21 @@
 // through GetSubDef, then its destructor drops the count and destroys on zero.
 // Layout: retail offsets -- ComponentTraps is a 4-byte STLport list (+0x1c), ThingsToIgnore a 12-byte vector (+0x20), so
 // PDef sits at +0x2c (PDB 56). No engine header for the class, so a local model.
-template <class T> class CDefPointer;
-struct CExplosiveTrailDef_Retail;
-
-struct CDefClassBase_Retail
-{
-    virtual void v00();
-    virtual void Destroy();                         // slot 1 (+0x04)
-    long m_refCount;                                // +0x04
-    bool GetSubDef(CDefPointer<CExplosiveTrailDef_Retail>* out) const;   // GetSubDef<CExplosiveTrailDef> @ 0x00810C80
-};
-
-template <class T>
-class CDefPointer
-{ public:
-    T* Object;
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_refCount; }
-    ~CDefPointer()
-    {
-        T* object = Object;
-        if (object != 0)
-        {
-            if (--object->m_refCount == 0)
-                object->Destroy();
-        }
-    }
-    T* operator->() const { return Object; }
-};
-
-struct CThingDef : CDefClassBase_Retail {};
-struct CExplosiveTrailDef_Retail : CDefClassBase_Retail {};
+// Name fix (PLAN3 S2_SPLIT26): the callee 0x00810C80 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCExplosiveTrailDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosiveTrailDef@@@@@Z
+//   (was the row-local ?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCExplosiveTrailDef_Retail@@@@@Z). Letters only: the def side takes the shared headers
+//   (CDefClassBase's GetSubDef member template, declared with no body here, so this object emits no copy; CDefPointer, whose copy
+//   constructor and destructor give the local's add-ref and release; CThingBaseDef behind the thing's +0x70 def pointer), replacing the
+//   _Retail def models; the member is the Ego_r CDefPointer<const CExplosiveTrailDef>.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
+class CExplosiveTrailDef;
 
 class CThing
 { public:
     unsigned char          _pad_0x00[0x70];
-    CDefPointer<CThingDef> PDef;                    // +0x70
+    CDefPointer<const CThingBaseDef> PBaseDef;      // +0x70 (Ego_r CThing::PBaseDef)
 };
 
 // NF486 class port (2026-11-29, R484-5 via the direct base / R483-1): the base is the shared CTCDriverBase (its engine header under the landed
@@ -60,12 +40,12 @@ class CTCDExplosiveTrail : public CTCDriverBase
     bool    Terminated;                             // +0x18
     void*   ComponentTraps;                         // +0x1c list<pair<CIntelligentPointer<CThing>,long> > (4 bytes)
     void*   ThingsToIgnore[3];                      // +0x20 vector<CIntelligentPointer<CThing> > (12 bytes)
-    CDefPointer<CExplosiveTrailDef_Retail> PDef;    // +0x2c
+    CDefPointer<const CExplosiveTrailDef> PDef;    // +0x2c
     void OnInitialActivate();
 };
 
 void CTCDExplosiveTrail::OnInitialActivate()
 {
-    CDefPointer<CThingDef> thingDef(ParentThing->PDef);
+    CDefPointer<const CThingBaseDef> thingDef(ParentThing->PBaseDef);
     thingDef->GetSubDef(&PDef);
 }

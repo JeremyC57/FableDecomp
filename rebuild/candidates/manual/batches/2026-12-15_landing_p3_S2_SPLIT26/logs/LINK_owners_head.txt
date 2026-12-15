@@ -1,0 +1,14 @@
+rc=145 LNK2005/LNK1169 lines=13
+0072e7f0.obj : error LNK2005: "public: void __thiscall CTCActionUseBuyHouse::OnCreate(void)" (?OnCreate@CTCActionUseBuyHouse@@QAEXXZ) already defined in 0072e7f0.obj
+00750be0.obj : error LNK2005: "public: __thiscall CTCExplodingObject::CTCExplodingObject(class CThing &)" (??0CTCExplodingObject@@QAE@AAVCThing@@@Z) already defined in 00750be0.obj
+0077d3d0.obj : error LNK2005: "public: void __thiscall CTCHeroCentre::OnCreate(void)" (?OnCreate@CTCHeroCentre@@QAEXXZ) already defined in 0077d3d0.obj
+00780d20.obj : error LNK2005: "public: virtual void __thiscall CTCFlammable::OnInitialActivate(void)" (?OnInitialActivate@CTCFlammable@@UAEXXZ) already defined in 00780d20.obj
+00785150.obj : error LNK2005: "public: void __thiscall CTCVolumeContainmentTracker::OnCreate(void)" (?OnCreate@CTCVolumeContainmentTracker@@QAEXXZ) already defined in 00785150.obj
+007ef700.obj : error LNK2005: "public: void __thiscall CTCDecapitation::OnCreate(void)" (?OnCreate@CTCDecapitation@@QAEXXZ) already defined in 007ef700.obj
+007f4c80.obj : error LNK2005: "public: void __thiscall CTCHasName::OnCreate(void)" (?OnCreate@CTCHasName@@QAEXXZ) already defined in 007f4c80.obj
+007f53a0.obj : error LNK2005: "public: virtual void __thiscall CTCSoundAtmosphere::OnInitialActivate(void)" (?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ) already defined in 007f53a0.obj
+007f8890.obj : error LNK2005: "public: void __thiscall CTCParticleAttacher::AttachParticles(void)" (?AttachParticles@CTCParticleAttacher@@QAEXXZ) already defined in 007f8890.obj
+007fde70.obj : error LNK2005: "public: virtual void __thiscall CTCAISummon::OnInitialActivate(void)" (?OnInitialActivate@CTCAISummon@@UAEXXZ) already defined in 007fde70.obj
+008100a0.obj : error LNK2005: "public: virtual void __thiscall CTCDExplosiveTrail::OnInitialActivate(void)" (?OnInitialActivate@CTCDExplosiveTrail@@UAEXXZ) already defined in 008100a0.obj
+00813b70.obj : error LNK2005: "public: void __thiscall CTCBoastingPodium::OnCreate(void)" (?OnCreate@CTCBoastingPodium@@QAEXXZ) already defined in 00813b70.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_S2_SPLIT26\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

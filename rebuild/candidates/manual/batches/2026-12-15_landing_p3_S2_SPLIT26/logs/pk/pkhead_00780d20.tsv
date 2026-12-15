@@ -1,0 +1,4 @@
+# leaf ?OnInitialActivate@CTCFlammable@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointee@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCFlammableDefPointer@@QBEPAVCFlammableDef@@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??4CFlammableDefPointer@@QAEAAU0@H@Z

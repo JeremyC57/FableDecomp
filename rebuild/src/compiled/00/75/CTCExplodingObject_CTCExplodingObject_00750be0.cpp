@@ -1,5 +1,5 @@
 // CTCExplodingObject::CTCExplodingObject(CThing& parent) -- constructor: CTCBase, default blast (10 damage, radius 10, 10 fire damage), no countdown, proximity trigger radius 5; then read the exploding-object def and, through its explosion thing def, the explosion's damage, radius and fire damage
-// Leaf: ??0CTCExplodingObject
+// Leaf: ??0CTCExplodingObject@@QAE@AAVCThing@@@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
@@ -19,17 +19,24 @@
 //        hand at the end (`dec [reg+4] ; jne`).
 // Layout: Ego_r.pdb CTCExplodingObject matches retail (MaxDamage +0x0C .. PDef +0x24, PProximityParticle +0x28);
 //         CExplodingObjectDef/CExplosionDef offsets are the PDB's; retail CWorld definition manager +0x10.
+// Name fix (PLAN3 S2_SPLIT26): the callee 0x007510D0 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCExplodingObjectDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplodingObjectDef@@@@@Z
+//   (was ??$GetSubDef@VCExplodingObjectDef@@@CThingDefClass@@QBE_NPAV?$CDefPointer@$$CBVCExplodingObjectDef@@@@@Z). Letters only, in place
+//   on the row's models: the bodiless member template moves from the stand-in class CThingDefClass (dropped) onto the row's CDefClassBase,
+//   which the +0x70 base def now points to. The GetSubDef<CExplosionDef> (0x00751190) and GetDef stand-in bodies are unchanged (a later
+//   kit's def-side move). Leaf line completed.
 class CThing;
 class CBaseObject;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
+template<class T> class CDefPointer;
 class CDefClassBase {
 public:
     virtual void v00();
     virtual void Destroy() const;                   // slot 1
     mutable long RefCount;                          // +0x04
+    template<class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x007510D0 for T = CExplodingObjectDef (Ego_r / FableWin ??$GetSubDef@V..@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CB..)
 };
 
 template<class T> class CDefPointer {
@@ -71,10 +78,6 @@ public:
     float TriggerRadius;                            // +0x28
     long ExplosionDef;                              // +0x2C
 };
-class CThingDefClass {                              // the thing's base def as a CDefClassBase
-public:
-    template<class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x007510D0 for T = CExplodingObjectDef
-};
 
 class CDefinitionManager {
 public:
@@ -101,7 +104,7 @@ class CWorld { public:
 class CThing {
 public:
     unsigned char _pad00[0x70];
-    CThingDefClass* PBaseDef;                       // +0x70 CDefPointer<const CThingBaseDef>::Object
+    CDefClassBase* PBaseDef;                        // +0x70 CDefPointer<const CThingBaseDef>::Object (the base def as a CDefClassBase)
 };
 
 class CTCBase {

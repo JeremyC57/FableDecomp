@@ -1,5 +1,5 @@
 // CTCAISummon::OnInitialActivate() -- run the base hook, then fetch the summon sub-def from the parent thing's def into PSummonDef
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCAISummon@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FDE70, length 54 bytes (+ int3 padding).
 // Callees: CTCBase's hook @ 0x00686870 (called non-virtually; manifest "$E2"), CDefClassBase::GetSubDef<
 // CSummonDef>(CDefPointer<T>*) const @ 0x007FE5B0 (manifest "GetSubDef<CAICreatureWillPowerIndicatorDef>" names
@@ -14,41 +14,21 @@
 // the last action and becomes a tail jump.
 // Header note: engine/CDefClassBase.h and CSummonDef.h hold flattened layouts without the counted-def
 // virtuals, so the def classes are modelled locally with a _Retail suffix.
-template <class T> class CDefPointer;
-struct CSummonDef_Retail;
-
-struct CDefClassBase_Retail
-{
-    virtual void v00();
-    virtual void Destroy();                         // slot 1 (+0x04)
-    long m_refCount;                                // +0x04
-    bool GetSubDef(CDefPointer<CSummonDef_Retail>* out) const;   // GetSubDef<CSummonDef> @ 0x007FE5B0
-};
-
-template <class T>
-class CDefPointer
-{ public:
-    T* Object;
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_refCount; }
-    ~CDefPointer()
-    {
-        T* object = Object;
-        if (object != 0)
-        {
-            if (--object->m_refCount == 0)
-                object->Destroy();
-        }
-    }
-    T* operator->() const { return Object; }
-};
-
-struct CThingDef : CDefClassBase_Retail {};
-struct CSummonDef_Retail : CDefClassBase_Retail {};
+// Name fix (PLAN3 S2_SPLIT26): the callee 0x007FE5B0 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCSummonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonDef@@@@@Z
+//   (was the row-local ?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCSummonDef_Retail@@@@@Z). Letters only: the def side takes the shared headers
+//   (CDefClassBase's GetSubDef member template, declared with no body here, so this object emits no copy; CDefPointer, whose copy
+//   constructor and destructor give the local's add-ref and release; CThingBaseDef behind the thing's +0x70 def pointer), replacing the
+//   _Retail def models; the member is the Ego_r CDefPointer<const CSummonDef>.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
+class CSummonDef;
 
 class CThing
 { public:
     unsigned char          _pad_0x00[0x70];
-    CDefPointer<CThingDef> PDef;                    // +0x70
+    CDefPointer<const CThingBaseDef> PBaseDef;      // +0x70 (Ego_r CThing::PBaseDef)
 };
 
 #pragma pack(push, 1)
@@ -61,7 +41,7 @@ class CThing
 
 class CTCAISummon : public CTCBase
 { public:
-    CDefPointer<CSummonDef_Retail> PSummonDef;             // +0x0c
+    CDefPointer<const CSummonDef> PSummonDef;             // +0x0c
     virtual void OnInitialActivate();
 };
 #pragma pack(pop)
@@ -69,6 +49,6 @@ class CTCAISummon : public CTCBase
 void CTCAISummon::OnInitialActivate()
 {
     CTCBase::OnInitialActivate();
-    CDefPointer<CThingDef> thingDef(ParentThing->PDef);
+    CDefPointer<const CThingBaseDef> thingDef(ParentThing->PBaseDef);
     thingDef->GetSubDef(&PSummonDef);
 }

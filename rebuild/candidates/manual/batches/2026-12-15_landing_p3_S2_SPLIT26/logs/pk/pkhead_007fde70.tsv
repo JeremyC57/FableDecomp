@@ -1,0 +1,4 @@
+# leaf ?OnInitialActivate@CTCAISummon@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@UCThingDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@UCThingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCThingDef@@@@QBEPAUCThingDef@@XZ
