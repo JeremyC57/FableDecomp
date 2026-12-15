@@ -73,7 +73,9 @@ extern "C" __declspec(dllimport) int __stdcall PostMessageA(HWND,UINT,WPARAM,LPA
 extern "C" __declspec(dllimport) LRESULT __stdcall SendMessageA(HWND,UINT,WPARAM,LPARAM);
 bool g_bInitialized;
 static bool g_bCandList;
-extern bool g_bReadingWindow,g_bHorizontalReading,g_bVerticalCand,g_bInsertMode,bIsSendingKeyMessage;
+extern bool g_bReadingWindow,g_bHorizontalReading,g_bInsertMode,bIsSendingKeyMessage;
+// pass 33 kit g60: ImeUi.cpp file static (DXUT `static bool g_bVerticalCand = true;`; FableWin / Ego_r S_LDATA32), spelt _g_bVerticalCand like g_hklCurrent
+static bool g_bVerticalCand = true;    // 0x013AC748
 extern DWORD g_bDisableImeCompletely,g_dwIMELevel,g_dwIMELevelSaved,g_IMECursorBytes,g_IMECursorChars;
 static DWORD g_dwCount,g_dwSelection;
 static UINT g_uCandPageSize;
@@ -498,7 +500,7 @@ struct _SkinCompStr {DWORD colorInput,colorTargetConv,colorConverted,colorTarget
 extern _SkinCompStr gSkinCompStr;
 extern IMEUI_APPEARANCE gSkinIME;
 extern CompStringAttribute g_CaretInfo;
-extern bool g_bInitialized,g_bImeEnabled,g_bCaretDraw,g_bReadingWindow,g_bHorizontalReading,g_bVerticalCand;
+extern bool g_bInitialized,g_bImeEnabled,g_bCaretDraw,g_bReadingWindow,g_bHorizontalReading;
 extern DWORD g_dwIMELevel,g_IMECursorBytes,g_IMECursorChars,g_dwCount,g_dwSelection;
 extern UINT g_uCaretBlinkLast,g_uCaretBlinkTime,g_screenWidth,g_screenHeight,g_uCandPageSize;
 extern int g_iReadingError;

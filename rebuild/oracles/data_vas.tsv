@@ -4400,7 +4400,7 @@ va	section	kind	evidence
 0x013AC468	.data	bound	_INVSQ_LOOKUP (witness 00ca3ea0)
 0x013AC5F8	.data	bound	_FROMdB_LOOKUP (witness 00ca3f00)
 0x013AC688	.data	bound	_FROMdB2_LOOKUP (witness 00ca3f00)
-0x013AC748	.data	bound	?g_bVerticalCand@@3_NA (witness 00cb37a0)
+0x013AC748	.data	bound	_g_bVerticalCand (witness 00cb37a0)
 0x013AC749	.data	bound	?g_bInsertMode@@3_NA (witness 00cb2710)
 0x013AC74C	.data	bound	?g_013ac74c@@3JA (witness 01224c40)
 0x013AC760	.data	bound	?aHotKeys@@3PAUSImeHotKey@@A (witness 00cb2b90)

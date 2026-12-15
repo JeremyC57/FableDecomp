@@ -19441,7 +19441,7 @@ __imp__lstrcpyA@8	0143fd80	00cb3420
 ?LeadByteTable@@3PAEA	0143ce08	00cb37a0
 ?_strtoul@@YAKPBDPAPADH@Z	00cb21a0	00cb37a0
 ?g_aszIndicator@@3PAPBGA	013ac74c	00cb37a0
-?g_bVerticalCand@@3_NA	013ac748	00cb37a0
+_g_bVerticalCand	013ac748	00cb37a0
 ?g_pszIndicatior@@3PBGB	0143e8c0	00cb37a0
 ?g_uCodePage@@3IA	0143e8bc	00cb37a0
 ?hklPrev@?1??CheckInputLocale@@YIXXZ@4PAUHKL__@@A	0143e8d8	00cb37a0
