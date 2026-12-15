@@ -1,0 +1,75 @@
+target	binder	old	new	result	detail
+00a249a0	00a254a0	?RemoveLOD@C3DMeshInfo@@QAEXK_N@Z	?RemoveLOD@C3DMeshInfo@@ABEXK_N@Z	FAIL	compile failed
+00950cf0	00952e80	?UpdateStrafe@CAIStateGroup_JackDragon@@QAEXXZ	?UpdateStrafe@CAIStateGroup_JackDragon@@AAEXXZ	OK	OBJEQ_RENAME PASS (1 map lines, 11 sections, 38 symbols)
+00951070	00952e80	?IntoGround@CAIStateGroup_JackDragon@@QAEXXZ	?IntoGround@CAIStateGroup_JackDragon@@AAEXXZ	OK	OBJEQ_RENAME PASS (1 map lines, 11 sections, 38 symbols)
+00951430	00952e80	?IntoGroundSwoop@CAIStateGroup_JackDragon@@QAEXXZ	?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ	OK	OBJEQ_RENAME PASS (1 map lines, 11 sections, 38 symbols)
+00951d60	00952e80	?IntoHover@CAIStateGroup_JackDragon@@QAEXXZ	?IntoHover@CAIStateGroup_JackDragon@@AAEXXZ	OK	OBJEQ_RENAME PASS (1 map lines, 11 sections, 38 symbols)
+00951fb0	00952e80	?UpdateHover@CAIStateGroup_JackDragon@@QAEXXZ	?UpdateHover@CAIStateGroup_JackDragon@@AAEXXZ	OK	OBJEQ_RENAME PASS (1 map lines, 11 sections, 38 symbols)
+00952890	00952e80	?UpdateGround@CAIStateGroup_JackDragon@@QAEXXZ	?UpdateGround@CAIStateGroup_JackDragon@@AAEXXZ	OK	OBJEQ_RENAME PASS (1 map lines, 11 sections, 38 symbols)
+00938580	0090f9c0	?IsSeatValid@CAIStateGroup_UsesSeat@@QAE_NXZ	?IsSeatValid@CAIStateGroup_UsesSeat@@IAE_NXZ	OK	OBJEQ_RENAME PASS (1 map lines, 17 sections, 22 symbols)
+0070c2c0	0070d030	?UpdateInternalAlphas@CAnimSet@@QAEXXZ	?UpdateInternalAlphas@CAnimSet@@AAEXXZ	OK	OBJEQ_RENAME PASS (1 map lines, 4 sections, 11 symbols)
+0070c330	0070d030	?UpdateTimePassed@CAnimSet@@QAEXM@Z	?UpdateTimePassed@CAnimSet@@AAEXM@Z	OK	OBJEQ_RENAME PASS (1 map lines, 4 sections, 11 symbols)
+0070ce10	0070d030	?UpdateDistanceMoved@CAnimSet@@QAEXM@Z	?UpdateDistanceMoved@CAnimSet@@AAEXM@Z	OK	OBJEQ_RENAME PASS (1 map lines, 4 sections, 11 symbols)
+0070e520	0070e6a0	?UpdateCachedAnims@CAnimateThing@@QAEXXZ	?UpdateCachedAnims@CAnimateThing@@ABEXXZ	OK	OBJEQ_RENAME PASS (1 map lines, 3 sections, 3 symbols)
+009d0880	009d1090	?ReadFileInformation@CBankFile@@QAE_N_N@Z	?ReadFileInformation@CBankFile@@AAE_N_N@Z	OK	OBJEQ_RENAME PASS (1 map lines, 10 sections, 21 symbols)
+009d0880	009d1160	?ReadFileInformation@CBankFile@@QAE_N_N@Z	?ReadFileInformation@CBankFile@@AAE_N_N@Z	OK	OBJEQ_RENAME PASS (1 map lines, 10 sections, 28 symbols)
+009d5200	00502170	?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z	?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z	SKIP	not an access/const-only difference
+009d54e0	00a262b0	?IsFinished@CBankFileAsyncData@@QAE_NXZ	?IsFinished@CBankFileAsyncData@@QBE_NXZ	OK	OBJEQ_RENAME PASS (1 map lines, 6 sections, 15 symbols)
+00859d80	00866d80	?FrameUpdate@CCombatActionBase@@QAEXXZ	?FrameUpdate@CCombatActionBase@@UAEXXZ	SKIP	not an access/const-only difference
+00859d80	008c67a0	?FrameUpdate@CCombatActionBase@@QAEXXZ	?FrameUpdate@CCombatActionBase@@UAEXXZ	SKIP	not an access/const-only difference
+00859d80	008f2e00	?FrameUpdate@CCombatActionBase@@QAEXXZ	?FrameUpdate@CCombatActionBase@@UAEXXZ	SKIP	not an access/const-only difference
+0099aa90	00b2c8e0	?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	SKIP	not an access/const-only difference
+0064a37b	0064a3c7	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@@Z	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 2 sections, 3 symbols)
+0064a37b	0064f885	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@@Z	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 13 sections, 21 symbols)
+0064a37b	0064fa0f	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@@Z	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 11 sections, 16 symbols)
+0064a37b	0064fa77	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@@Z	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 11 sections, 16 symbols)
+0064a37b	0064fadf	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@@Z	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 11 sections, 16 symbols)
+00bacda0	00b47980	?FrameEnd@CEnginePrimitiveManager@@QAEXXZ	?FrameEnd@CEnginePrimitiveManager@@UAEXXZ	SKIP	not an access/const-only difference
+00b2f8b0	00b2f8e0	?ClearHandles@CEnginePrimitiveOcclusionInfo@@QAEXXZ	?ClearHandles@CEnginePrimitiveOcclusionInfo@@AAEXXZ	FAIL	compile failed
+005955ab	00599d5c	?GetProfileNames@CFrontEndManager@NUISystem@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	DROPPED	objeq PASS, but the row defines the callee body in its own TU (a same-TU copy, pk NEQ at HEAD under the old spelling): the copy needs its own fix first
+006994f0	0069b610	?IsObservedThingInMelee@CGameCameraManager@@QAE_NXZ	?IsObservedThingInMelee@CGameCameraManager@@ABE_NXZ	OK	OBJEQ_RENAME PASS (1 map lines, 3 sections, 8 symbols)
+00a640d0	00a64360	?ReadFromParserAsSLONG@CGenericVar@@QAE_NAAVCStringParser@@@Z	?ReadFromParserAsSLONG@CGenericVar@@IAE_NAAVCStringParser@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 3 sections, 13 symbols)
+00a64130	00a64360	?ReadFromParserAsULONG@CGenericVar@@QAE_NAAVCStringParser@@@Z	?ReadFromParserAsULONG@CGenericVar@@IAE_NAAVCStringParser@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 3 sections, 13 symbols)
+00a641a0	00a64360	?ReadFromParserAsFloat@CGenericVar@@QAE_NAAVCStringParser@@@Z	?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 3 sections, 13 symbols)
+00a63cc0	00a63fc0	?ReadFromParserAsSLONG@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	?ReadFromParserAsSLONG@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	SKIP	0 declarations of ReadFromParserAsSLONG in a local class CGenericVarRef
+00a63d20	00a63fc0	?ReadFromParserAsFloat@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	?ReadFromParserAsFloat@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	SKIP	0 declarations of ReadFromParserAsFloat in a local class CGenericVarRef
+00a63ee0	00a63fc0	?ReadFromParserAsString@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	?ReadFromParserAsString@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	SKIP	0 declarations of ReadFromParserAsString in a local class CGenericVarRef
+00ab6450	00ab64e0	?SetExclusiveMode@CKeyboardDX@@QAE_N_N@Z	?SetExclusiveMode@CKeyboardDX@@UAE_N_N@Z	SKIP	not an access/const-only difference
+0081fa90	0063a5f0	?GetThemeMinCameraSizeZOffsetAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	FAIL	compile failed
+0081fa90	0063bb40	?GetThemeMinCameraSizeZOffsetAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	FAIL	compile failed
+0081fa90	0063bf20	?GetThemeMinCameraSizeZOffsetAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	FAIL	compile failed
+0081fa90	0063c230	?GetThemeMinCameraSizeZOffsetAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	FAIL	compile failed
+00820100	0063aee0	?GetThemeSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	FAIL	compile failed
+00820100	0063b0f0	?GetThemeSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	FAIL	compile failed
+00ab5710	00ab5d00	?SetExclusiveMode@CMouseDX@@QAE_N_N@Z	?SetExclusiveMode@CMouseDX@@UAE_N_N@Z	SKIP	not an access/const-only difference
+00b22670	00b1b2e0	?DatabaseSerialise@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	?DatabaseSerialise@CPSCSplineBase@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	SKIP	not an access/const-only difference
+00a6d670	00a6da40	?GetContainmentDataFromFileData@CPhysicsMesh@@QAEXABVC3DMeshFile@@@Z	?GetContainmentDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 37 sections, 51 symbols)
+00a128a0	00799d80	?HasContainmentVolume@CPhysicsMeshObject@@QAE_NABVCCharString@@@Z	?HasContainmentVolume@CPhysicsMeshObject@@QBE_NABVCCharString@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 5 sections, 11 symbols)
+009dc030	009dca80	?Add2DTri@CRenderManager2D@@QAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z	?Add2DTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 20 sections, 31 symbols)
+009dc030	009dd210	?Add2DTri@CRenderManager2D@@QAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z	?Add2DTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 19 sections, 30 symbols)
+009dc030	009dda50	?Add2DTri@CRenderManager2D@@QAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z	?Add2DTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 3 sections, 7 symbols)
+009dc030	009ddff0	?Add2DTri@CRenderManager2D@@QAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z	?Add2DTri@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@00JPAVCTexture@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 3 sections, 7 symbols)
+007e7450	00d2c810	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	SKIP	not an access/const-only difference
+007e7450	00dd6440	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	SKIP	not an access/const-only difference
+00686db0	00731bf0	?GetPLocalSeed@CTCBase@@QAEPAKXZ	?GetPLocalSeed@CTCBase@@IBEPAKXZ	FAIL	compile failed
+004bd6e0	004be490	?SetPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	?SetPrimitive@CTCGraphicAppearance@NGraphicAppearance@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 3 sections, 5 symbols)
+004bd6e0	004be4e0	?SetPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	?SetPrimitive@CTCGraphicAppearance@NGraphicAppearance@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	OK	OBJEQ_RENAME PASS (manual: the class body also holds an inline call)
+007070d0	007079e0	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	OK	OBJEQ_RENAME PASS (manual: the class body also holds an inline call)
+00582027	0058509f	?GetQuickAccessNextFreeSlot@CTCInventory@@QAEJJ@Z	?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z	FAIL	compile failed
+005d94b0	005d98b0	?CacheDef@CTCInventoryItem@@SI_NJ@Z	?CacheDef@CTCInventoryItem@@CI_NJ@Z	OK	OBJEQ_RENAME PASS (1 map lines, 7 sections, 9 symbols)
+00788198	00788555	?InitialiseContinuousPlay@CTCMeleeTrap@@QAEXXZ	?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ	OK	OBJEQ_RENAME PASS (1 map lines, 15 sections, 26 symbols)
+007025a0	004b1340	?GetRegionName@CTCQuestCard@@QAE?AVCCharString@@XZ	?GetRegionName@CTCQuestCard@@QBE?AVCCharString@@XZ	OK	OBJEQ_RENAME PASS (1 map lines, 11 sections, 17 symbols)
+00798f50	00926a10	?GetShopTC@CTCShopKeeper@@QAEPAVCTCShop@@XZ	?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ	OK	OBJEQ_RENAME PASS (1 map lines, 10 sections, 13 symbols)
+00798f50	00926b30	?GetShopTC@CTCShopKeeper@@QAEPAVCTCShop@@XZ	?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ	OK	OBJEQ_RENAME PASS (1 map lines, 10 sections, 13 symbols)
+00798f50	00926c50	?GetShopTC@CTCShopKeeper@@QAEPAVCTCShop@@XZ	?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ	OK	OBJEQ_RENAME PASS (1 map lines, 10 sections, 18 symbols)
+00798f50	00927c80	?GetShopTC@CTCShopKeeper@@QAEPAVCTCShop@@XZ	?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ	OK	OBJEQ_RENAME PASS (1 map lines, 6 sections, 15 symbols)
+00798f50	0094bb20	?GetShopTC@CTCShopKeeper@@QAEPAVCTCShop@@XZ	?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ	OK	OBJEQ_RENAME PASS (1 map lines, 23 sections, 44 symbols)
+00798f50	00969470	?GetShopTC@CTCShopKeeper@@QAEPAVCTCShop@@XZ	?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ	OK	OBJEQ_RENAME PASS (1 map lines, 21 sections, 52 symbols)
+0066bc10	0066bdf0	?GetPotentialCriteriaStrings@CTCSoundPlayer@@QAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	DROPPED	objeq PASS, but the row defines the callee body in its own TU (a same-TU copy, pk NEQ at HEAD under the old spelling): the copy needs its own fix first
+005eb9e0	008f1d40	?FrameUpdate@CTCTavernGame@@QAEXXZ	?FrameUpdate@CTCTavernGame@@UAEXXZ	SKIP	not an access/const-only difference
+008f1d40	007da360	?FrameUpdate@CTCTavernGameCardBase@@QAEXXZ	?FrameUpdate@CTCTavernGameCardBase@@UAEXXZ	SKIP	not an access/const-only difference
+0082e0e0	00502e90	?GetIsAvailableForResidency@CThingBuilding@@QBE_NXZ	?GetIsAvailableForResidency@CThingBuilding@@QAE_NXZ	SKIP	0 declarations of GetIsAvailableForResidency in a local class CThingBuilding
+00661f90	00815ba0	?GetCombatRadius@CThingCreatureBase@@QAEMXZ	?GetCombatRadius@CThingCreatureBase@@QBEMXZ	OK	OBJEQ_RENAME PASS (1 map lines, 8 sections, 11 symbols)
+00661f90	00815c40	?GetCombatRadius@CThingCreatureBase@@QAEMXZ	?GetCombatRadius@CThingCreatureBase@@QBEMXZ	OK	OBJEQ_RENAME PASS (1 map lines, 8 sections, 11 symbols)
+00663b10	008f3100	?GetShotAccuracyPercentage@CThingCreatureBase@@QAEJXZ	?GetShotAccuracyPercentage@CThingCreatureBase@@QBEJXZ	OK	OBJEQ_RENAME PASS (1 map lines, 25 sections, 46 symbols)
+006ac390	00805890	?IsExpressionAvailable@CThingPlayerCreature@@QAE_NABVCCharString@@@Z	?IsExpressionAvailable@CThingPlayerCreature@@QBE_NABVCCharString@@@Z	OK	OBJEQ_RENAME PASS (1 map lines, 3 sections, 7 symbols)
