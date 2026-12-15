@@ -1,9 +1,9 @@
-// CTextureManager::~CTextureManager() -- uninitialise, then destroy the 16 preallocated texture pools and the CBaseClass base
+// CTextureManager::~CTextureManager() -- uninitialise, then destroy the 16 preallocated texture pools and the CBaseClassNonCopyable base
 // Leaf: ??1CTextureManager@@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6A440, 136 bytes. __fastcall; called by the deleting dtor 0x00A6C000 (vtable
 //         0x0129DC5C slot 0). RENDER LAYER (texture pools).
 // Callees: free 0x00BFEA14 (vector storage); CResourceList::~CResourceList() 0x009FC5C0 (vtable 0x0129C808, the pool base;
-//          catalog "Stack<unsigned long,64>::~Stack" is wrong); CBaseClass::~CBaseClass() 0x0099A300 (tail jump); each
+//          catalog "Stack<unsigned long,64>::~Stack" is wrong); CBaseClassNonCopyable::~CBaseClassNonCopyable() 0x0099A300 (tail jump); each
 //          CManagedTextureData release through its vtable slot 1.
 // Shape: vtable store, the inlined Uninitialise() (`if (TextureBuffer) TextureBuffer = 0; Initialised = false;`), then the
 //        member array destroyed last-to-first (counter 16 in the frame, `sub edi,54h`): each pool's STLport vector of
@@ -16,12 +16,7 @@
 //         base 0x3C, Count +0x3C, MaxSize +0x40, PoolIndex +0x44, Textures +0x48 (12-byte STLport vector; PDB 16).
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* p);           // 0x00BFEA14
-namespace N_0099a300 { class CBaseClass {                               // vtable 0x01231710
-public:
-    virtual void v000();
-    CBaseClass();                                // 0x0099A2D0
-    ~CBaseClass();                               // 0x0099A300
-}; } using N_0099a300::CBaseClass;
+#include "engine/CBaseClassNonCopyable.h"       // ~CBaseClassNonCopyable 0x0099A300 (RTTI CTextureManager : CBaseClassNonCopyable)
 class CManagedTextureData { public:
     virtual void v00();
     virtual void Destroy();                      // slot 1
@@ -63,7 +58,7 @@ struct __declspec(novtable) CPreallocTexturePool : CResourceList {
     CRetailVector<CIVCountedPointer<CManagedTextureData> > Textures;   // +0x48
     FABLE_FORCEINLINE ~CPreallocTexturePool() {}
 };
-class CTextureManager : public CBaseClass {      // vtable 0x0129DC5C
+class CTextureManager : public CBaseClassNonCopyable {      // vtable 0x0129DC5C
 public:
     bool                 Initialised;            // +0x04
     unsigned long        PoolCount;              // +0x08
@@ -93,9 +88,10 @@ static int fails = 0;
 static int g_baseDtor = 0, g_destroyed = 0, g_nlist = 0;
 static void* g_listOrder[32];
 static CManagedTextureData* g_destroyedWhat[8];
-void CBaseClass::v000() { }
 CBaseClass::CBaseClass() { }
-CBaseClass::~CBaseClass() { ++g_baseDtor; }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { ++g_baseDtor; }
 void CResourceList::v00() { }
 CResourceList::~CResourceList() { g_listOrder[g_nlist++ & 31] = this; }
 void CManagedTextureData::v00() { }

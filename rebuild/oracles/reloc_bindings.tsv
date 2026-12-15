@@ -36522,7 +36522,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z	0090dee0	0090ca60
 ??0CCreatureAction_BriarRoseForcePush@@QAE@AAVCThingCreatureBase@@0@Z	009572a0	00956fe0
 ?Invoke_0098eff0@AutoTinyThunkTarget@@QAEXXZ	0098eff0	0098f0e0
-??1CBaseClass@N_0099a300@@UAE@XZ	0099a300	008f6de0
 ??1CBaseClassNonCopyable@@QAE@XZ	0099a300	00a8e040
 ??0CCharString@N_0099aed0@@QAE@XZ	0099aed0	0055de90
 ?Invoke@AutoTinyThunkTarget@@QAEXXZ	0099eae0	01228ea0
@@ -42314,7 +42313,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1C3DMeshFileXAnimatedPrimitiveBlockChunk@@UAE@XZ	00aa7480	00aa7460
 ??1C3DPrimitive2@@UAE@XZ	00a90790	00a98430
 ??1CAIStateGroup_HoverHornetQueen@@UAE@XZ	00903383	00903367
-??1CBaseClass@N_0099a300@@QAE@XZ	0099a300	006b81a0
 ??1CBase_0056e0e0@@QAE@XZ	0056e0e0	0069e6b0
 ??1CBase_0062e900@@QAE@XZ	0062e900	00868350
 ??1CChunkedFile@@UAE@XZ	00aa7df0	00a9a730

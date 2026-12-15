@@ -1,0 +1,5 @@
+# leaf ??_GCHeightMap@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CHeightMapCellVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CHeightMapCellVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??0CHeightMap@@QAE@PAVCWorld@@PAVCMap@@@Z
+NOADDR	NOADDR	-	-	strong	69	-	n	n	?NewHeightMap@@YAPAVCHeightMap@@PAVCWorld@@PAVCMap@@@Z

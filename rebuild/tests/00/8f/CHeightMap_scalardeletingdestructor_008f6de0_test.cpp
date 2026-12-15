@@ -10,9 +10,11 @@ static unsigned long* g_seedSeen = (unsigned long*)1;
 
 static void FreeBlock(void* p) { g_freed = p; g_events[g_count++] = 1; std::free(p); }
 
-namespace N_0099a300 { struct CBaseClass {
-    virtual ~CBaseClass() { g_events[g_count++] = 2; }
-}; } using N_0099a300::CBaseClass;
+#include "engine/CBaseClassNonCopyable.h"
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { g_events[g_count++] = 2; }
 
 class CWorld;
 class CMap;
@@ -27,7 +29,7 @@ struct CHeightMapCellVector {
 class CHeightMap;
 static CHeightMap* g_watched = 0;
 
-class CHeightMap : public CBaseClass { public:
+class CHeightMap : public CBaseClassNonCopyable { public:
     CWorld*              World;
     CMap*                Map;
     unsigned long*       WorldSeed;

@@ -1,7 +1,8 @@
-// CGameMap::`scalar deleting destructor'(unsigned int) -- free the map buffer, ~CBaseClass, optional delete
+// Leaf: ??_GCGameMap@@UAEPAXI@Z
+// CGameMap::`scalar deleting destructor'(unsigned int) -- free the map buffer, ~CBaseClassNonCopyable, optional delete
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B81A0, length 54 bytes.
-// Callees: free @ 0x00BFEA14 (__cdecl, result dropped: `add esp,4`), CBaseClass::~CBaseClass
-// @ 0x0099A300 (the second copy of the body storing vtable 0x01231710), operator delete
+// Callees: free @ 0x00BFEA14 (__cdecl, result dropped: `add esp,4`), CBaseClassNonCopyable::~CBaseClassNonCopyable
+// @ 0x0099A300 (it stores the CBaseClass vtable 0x01231710; RTTI CGameMap : CBaseClassNonCopyable), operator delete
 // @ 0x00BFE9BC when bit 0 of the flag is set. Vtable 0x0125D558 CGameMap (rtti-vtables.tsv);
 // the manifest's "CAInputProcess" label is propagated.
 // Shape: this class's vtable FIRST, then the buffer member's inline destructor `if (m_pData)
@@ -10,10 +11,7 @@
 // this `??_G`) is emitted because the TU constructs the object (MakeOne).
 extern "C" void __cdecl free(void* block);      // 0x00BFEA14
 
-namespace N_0099a300 { struct CBaseClass {
-    virtual void v00();
-    ~CBaseClass();                              // 0x0099A300
-}; } using N_0099a300::CBaseClass;
+#include "engine/CBaseClassNonCopyable.h"     // ~CBaseClassNonCopyable 0x0099A300
 
 struct CMapBuffer {
     void* m_pData;                              // +0x00 the map cells (malloc'd)
@@ -24,7 +22,7 @@ struct CMapBuffer {
     }
 };
 
-class CGameMap : public CBaseClass { public:
+class CGameMap : public CBaseClassNonCopyable { public:
     CMapBuffer m_cells;                         // +0x04
     virtual ~CGameMap() {}
 };

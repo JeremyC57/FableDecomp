@@ -1,0 +1,22 @@
+addr       parity           behav  name
+006b81a0   WARN SHARED_HEADER_AVAILABLE CGameMap (engine/CGameMap.h)
+006b81a0   WARN STANDIN_LEAF ??_GCGameMap@@UAEPAXI@Z (catalog CGameMap::ScalarDeletingDestructor; names another function)
+006b81a0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+008f6de0   WARN SHARED_HEADER_AVAILABLE CHeightMapCell (engine/CHeightMapCell.h)
+008f6de0   WARN SHARED_HEADER_AVAILABLE CHeightMap (engine/CHeightMap.h)
+008f6de0   WARN STANDIN_LEAF ??_GCHeightMap@@UAEPAXI@Z (catalog CHeightMap::`scalar_deleting_destructor'; names another function)
+008f6de0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a5ed00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a6a440   WARN SHARED_HEADER_AVAILABLE CManagedTextureData (engine/CManagedTextureData.h)
+00a6a440   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a6a440   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a6a440   WARN SHARED_HEADER_AVAILABLE CTextureManager (engine/CTextureManager.h)
+00a6a440   RELOCATION_MATCH PASS   ~CTextureManager
+00a6c000   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  006b81a0 RELOCATION_MATCH CGameMap::??_GCGameMap@@UAEPAXI@Z
+  008f6de0 RELOCATION_MATCH CHeightMap::??_GCHeightMap@@UAEPAXI@Z
+  00a5ed00 RELOCATION_MATCH CPixelShaderData::??_GCPixelShaderData@@UAEPAXI@Z
+  00a6a440 RELOCATION_MATCH CTextureManager::??1CTextureManager@@UAE@XZ
+  00a6c000 RELOCATION_MATCH CTextureManager::??_GCTextureManager@@UAEPAXI@Z

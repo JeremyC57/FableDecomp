@@ -1,5 +1,5 @@
 // CPixelShaderData::`scalar deleting destructor'(unsigned int flags) -- the inline destructor (release the Direct3D pixel shader at +4, delete[] the constant index array at +0x10), the out-of-line base destructor, then operator delete when bit 0 of the flags is set
-// Leaf: ??_GCPixelShaderData
+// Leaf: ??_GCPixelShaderData@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5ED00, length 63 bytes.
 // Vtables: CPixelShaderData 0x0129D58C (slot 0 is this function, rtti-vtables.tsv).
 // Callees: IDirect3DPixelShader9::Release (COM slot 2, `__stdcall`: `push eax ; call [ecx+8]`),
@@ -19,12 +19,9 @@ struct IDirect3DPixelShader9 {
     virtual unsigned long __stdcall Release();     // slot 2
 };
 
-namespace N_0099a300 { struct CBaseClass {                                // vtable 0x01231710
-    CBaseClass() { }
-    virtual ~CBaseClass();                         // 0x0099A300
-}; } using N_0099a300::CBaseClass;
+#include "engine/CBaseClassNonCopyable.h"          // ~CBaseClassNonCopyable 0x0099A300 (RTTI CPixelShaderData : CBaseClassNonCopyable)
 
-struct CPixelShaderData : CBaseClass {             // vtable 0x0129D58C
+struct CPixelShaderData : CBaseClassNonCopyable {             // vtable 0x0129D58C
     IDirect3DPixelShader9* PixelShader;            // +0x04
     unsigned long          ReferenceCount;         // +0x08
     unsigned long          ConstCount;             // +0x0c

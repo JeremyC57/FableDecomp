@@ -1,0 +1,9 @@
+# leaf ??1CTextureManager@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?DecRef@CManagedTextureData@@QAEXXZ
+EQ	EQ	00a696d0	b,c	pickany	22	22	n	n	?Uninitialise@CTextureManager@@QAEXXZ
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCManagedTextureData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_G?$CIVCountedPointer@VCManagedTextureData@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1?$CRetailVector@V?$CIVCountedPointer@VCManagedTextureData@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	??1CPreallocTexturePool@@QAE@XZ
+EQ	EQ	00a6c000	c	pickany	30	30	n	n	??_GCTextureManager@@UAEPAXI@Z

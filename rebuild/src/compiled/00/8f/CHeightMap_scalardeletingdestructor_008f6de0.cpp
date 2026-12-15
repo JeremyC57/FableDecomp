@@ -1,5 +1,5 @@
 // CHeightMap::`scalar deleting destructor'(unsigned int) -- destructor inlined: own vtable, WorldSeed cleared, the Cells vector's storage freed, then the base destructor; frees `this` when bit 0 of the flags is set
-// Leaf: ??_GCHeightMap
+// Leaf: ??_GCHeightMap@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F6DE0, length 61 bytes.
 // Callees: free @ 0x00BFEA14 (the vector storage), the base destructor @ 0x0099A300 (out of line;
 //          it only stores the root vtable 0x01231710), operator delete @ 0x00BFE9BC.
@@ -14,9 +14,7 @@
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* block);                                // 0x00BFEA14
 
-namespace N_0099a300 { struct CBaseClass {
-    virtual ~CBaseClass();                                                // 0x0099A300
-}; } using N_0099a300::CBaseClass;
+#include "engine/CBaseClassNonCopyable.h"                                // ~CBaseClassNonCopyable 0x0099A300 (RTTI CHeightMap : CBaseClassNonCopyable)
 
 class CWorld;
 class CMap;
@@ -37,7 +35,7 @@ struct CHeightMapCellVector {                                             // ret
     }
 };
 
-class CHeightMap : public CBaseClass { public:                                          // vtable 0x01288BEC
+class CHeightMap : public CBaseClassNonCopyable { public:                                          // vtable 0x01288BEC
     CWorld*              World;                                           // +0x04
     CMap*                Map;                                             // +0x08
     unsigned long*       WorldSeed;                                       // +0x0c

@@ -4,8 +4,12 @@
 static int g_freed, g_base; static void* g_freedPtr;
 void MyFree(void* p) { ++g_freed; g_freedPtr = p; }
 struct CMapBuffer { void* m_pData; ~CMapBuffer() { if (m_pData != 0) MyFree(m_pData); } };
-namespace N_0099a300 { struct CBaseClass { virtual ~CBaseClass() { ++g_base; } }; } using N_0099a300::CBaseClass;
-class CGameMap : public CBaseClass { public: CMapBuffer m_cells; virtual ~CGameMap() {} };
+#include "engine/CBaseClassNonCopyable.h"
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { ++g_base; }
+class CGameMap : public CBaseClassNonCopyable { public: CMapBuffer m_cells; virtual ~CGameMap() {} };
 int main()
 {
     int cell;
