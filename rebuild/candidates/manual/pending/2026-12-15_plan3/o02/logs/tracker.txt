@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0081fa90	split_fixable	->	agree_pdb	1	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
+MOVE	00820100	split_fixable	->	agree_pdb	1	?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

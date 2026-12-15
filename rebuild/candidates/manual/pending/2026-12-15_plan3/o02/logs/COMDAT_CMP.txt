@@ -1,0 +1,6 @@
+0063b0f0 v 0063a7e0 (new): IDENTICAL ?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
+0063b0f0 v 0063a7e0 (HEAD strong): DIFFERENT COMDAT selection 2 v 1 ?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
+0063aee0 v 0063a7e0 (new): IDENTICAL ?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
+0063aee0 v 0063a7e0 (HEAD strong): DIFFERENT COMDAT selection 2 v 1 ?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
+0063bf20 v 0063bb40 (new): IDENTICAL ?GetThemeMinCameraSizeZOffsetAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
+0063c230 v 0063bb40 (new): IDENTICAL ?GetThemeMinCameraSizeZOffsetAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z

@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+0063bb40	?GetThemeMinCameraSizeZOffsetAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	?GetThemeMinCameraSizeZOffsetAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	?GetThemeMinCameraSizeZOffsetAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
+0063a7e0	?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z

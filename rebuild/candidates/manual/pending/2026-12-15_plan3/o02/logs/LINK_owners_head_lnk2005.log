@@ -1,0 +1,4 @@
+0063bf20.obj : error LNK2005: "public: float __thiscall CWorldMap::GetThemeMinCameraSizeZOffsetAtBlock(class C2DCoordI const &)const " (?GetThemeMinCameraSizeZOffsetAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z) already defined in 0063bb40.obj
+0063c230.obj : error LNK2005: "public: float __thiscall CWorldMap::GetThemeMinCameraSizeZOffsetAtBlock(class C2DCoordI const &)const " (?GetThemeMinCameraSizeZOffsetAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z) already defined in 0063bb40.obj
+0063aee0.obj : error LNK2005: "public: float __thiscall CWorldMap::GetThemeMinCameraSizeZOffsetAt(class C2DCoordI const &)const " (?GetThemeMinCameraSizeZOffsetAt@CWorldMap@@QBEMABVC2DCoordI@@@Z) already defined in 0063a5f0.obj
+0063b0f0.obj : error LNK2005: "public: float __thiscall CWorldMap::GetThemeMinCameraSizeZOffsetAt(class C2DCoordI const &)const " (?GetThemeMinCameraSizeZOffsetAt@CWorldMap@@QBEMABVC2DCoordI@@@Z) already defined in 0063a5f0.obj

@@ -1,0 +1,3 @@
+id	address	finding	evidence	next
+o02-1	0063aee0	n08 F2 had one binder; 0x0063AEE0 IsLineOfSight inlines 0x0063A7E0 under the same wrong name (and emits the same pick-any COMDAT)	logs/OBJEQ_0063aee0.txt, LINK_owners_head_lnk2005.log	done in this kit
+o02-2	0063ab10,0063dfd0,0063a6e0,0063a660,0063a760	five more rows carry the same local CMap text with the two members public; they bind neither member, so nothing changes in their objects	grep of the local CMap block	port them onto engine/CMap.h + engine/CWorldMap.h with the rest of the 0x0063Axxx local-model family (T3: HDR_AS_HEAD family)

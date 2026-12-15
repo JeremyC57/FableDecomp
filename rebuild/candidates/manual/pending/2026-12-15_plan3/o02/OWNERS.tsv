@@ -1,0 +1,8 @@
+address	leaf
+0063a5f0	?GetThemeMinCameraSizeZOffsetAt@CWorldMap@@QBEMABVC2DCoordI@@@Z
+0063bb40	?GetThemeMinCameraSizeZOffsetAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
+0063bf20	?GetHighestThemeMinCameraSizeZOffsetInArea@CWorldMap@@QBEMABVC3DVector@@0@Z
+0063c230	?GetAverageThemeMinCameraSizeZOffsetInArea@CWorldMap@@QBEMABVC3DVector@@0@Z
+0063aee0	?IsLineOfSight@CWorldMap@@QBE_NABVC3DVector@@0@Z
+0063b0f0	?GetHighestThemeSizeZInArea@CWorldMap@@QBEMABVC3DVector@@0@Z
+0063a7e0	?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z

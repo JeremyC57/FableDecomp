@@ -1,0 +1,8 @@
+old	new	address	note
+?GetThemeMinCameraSizeZOffsetAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0063a5f0	the call 0x0081FA90 (PDB access letter)
+?GetThemeMinCameraSizeZOffsetAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0063bf20	the call 0x0081FA90 (PDB access letter)
+?GetThemeMinCameraSizeZOffsetAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0063c230	the call 0x0081FA90 (PDB access letter)
+?GetThemeSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	0063aee0	the call 0x00820100 (PDB access letter)
+?GetThemeMinCameraSizeZOffsetAt@CWorldMap@@QBEMABVC2DCoordI@@@Z	?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	0063aee0	the inlined 0x0063A7E0 (its landed self), emitted pick-any
+?GetThemeSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	0063b0f0	the call 0x00820100 (PDB access letter)
+?GetThemeMinCameraSizeZOffsetAt@CWorldMap@@QBEMABVC2DCoordI@@@Z	?GetThemeSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	0063b0f0	the inlined 0x0063A7E0 (its landed self), emitted pick-any
