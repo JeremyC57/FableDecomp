@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00a66c20   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a66c20   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00a66c20   WARN SHARED_HEADER_AVAILABLE CMaintainedEvent (engine/CMaintainedEvent.h)
+00a66c20   WARN SHARED_HEADER_AVAILABLE CMouse (engine/CMouse.h)
+00a66c20   RELOCATION_MATCH PASS   UpdateMaintainedEvents
+
+WINS: 1
+  00a66c20 RELOCATION_MATCH CMouse::?UpdateMaintainedEvents@CMouse@@IAEXXZ

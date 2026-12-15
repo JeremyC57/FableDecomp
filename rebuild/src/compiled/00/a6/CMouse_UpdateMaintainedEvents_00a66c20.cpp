@@ -4,8 +4,13 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66C20, length 688 bytes (incl. a 5-entry jump table + 27-entry byte index table), `ret`.
 // Callees: CMouse::GetPos (virtual slot 2, +8; CMouseDX's is `lea eax,[ecx+3414h]` @ 0x00AB5F00), CInputEvent::GetType @ 0x00A03B40
 //          (labelled "CWorld::DrawGetEnvironment", propagated), CInputEvent::GetMousePos @ 0x00A04380 (C2DVector of +0x18/+0x1c by hidden
-//          pointer; labelled "CMessageEventFilter_IsOriginatedByThing", propagated), CInputEvent::SetAsLeft/Right/MiddleMouseButtonHeld
+//          pointer; labelled "CMessageEventFilter_IsOriginatedByThing", propagated), CInputEvent::SetAsLeft/Middle/RightMouseButtonHeld
 //          @ 0x00A03D10 / 0x00A03DC0 / 0x00A03E70, SetAsExtraMouseButtonHeld @ 0x00A03F20, GetTickCount (import 0x0143FDFC = KERNEL32.dll!GetTickCount, held in ebx).
+// Callee identity (advisor t03 audit, kit t04, 2026-12-15): 0x00A03DC0 is SetAsMiddleMouseButtonHeld and 0x00A03E70 SetAsRightMouseButtonHeld.
+//   Two sources: the type each retail SetAs* body stores runs Left 4/5/6 (0x00A03C80..0x00A03D60), Middle 7/8/9 (0x00A03D90..0x00A03E10),
+//   Right 0xA/0xB/0xC (0x00A03E40..0x00A03EC0), and Ego_r.pdb orders the same members Left, Middle, Right (0x00B6E7E0 / 0x00B6E8A0 /
+//   0x00B6E960 for the Held three). The row's model had the two names crossed (the call bytes are relocation-masked, so it still matched);
+//   the landed sibling 0x00A66FD0 and engine/CInputEvent.h already name them this way. Bytes unchanged; the two call relocations swap names.
 // Globals: 4294967296.0f @ 0x0122DCB4, 0.001f @ 0x01266300.
 // Layout: as the landed CKeyboard::UpdateMaintainedEvents 0x00A66880: the list head pointer at +0x340c, node {next, prev, CMaintainedEvent}
 //   with the CInputEvent at node+0xc; CInputEvent (PDB 0x34): Type +0x28, CurrentTime +0x2c, StartTime +0x30.
@@ -22,8 +27,8 @@ class C2DVector { public:
 
 enum EInputEventType {
     INPUT_EVENT_LMB_HELD = 5,
-    INPUT_EVENT_RMB_HELD = 8,
-    INPUT_EVENT_MMB_HELD = 11,
+    INPUT_EVENT_MMB_HELD = 8,
+    INPUT_EVENT_RMB_HELD = 11,
     INPUT_EVENT_EXTRA_BUTTON_HELD_0 = 27,
     INPUT_EVENT_EXTRA_BUTTON_HELD_1,
     INPUT_EVENT_EXTRA_BUTTON_HELD_2,
@@ -39,8 +44,8 @@ class CInputEvent { public:                                // 0x34 bytes (PDB)
     EInputEventType GetType() const;                          // 0x00A03B40
     C2DVector GetMousePos() const;                 // 0x00A04380
     void SetAsLeftMouseButtonHeld(const C2DVector& pos, const C3DVector& movement, double startTime, double currentTime);   // 0x00A03D10
-    void SetAsRightMouseButtonHeld(const C2DVector& pos, const C3DVector& movement, double startTime, double currentTime);  // 0x00A03DC0
-    void SetAsMiddleMouseButtonHeld(const C2DVector& pos, const C3DVector& movement, double startTime, double currentTime); // 0x00A03E70
+    void SetAsMiddleMouseButtonHeld(const C2DVector& pos, const C3DVector& movement, double startTime, double currentTime); // 0x00A03DC0 (stores type 8)
+    void SetAsRightMouseButtonHeld(const C2DVector& pos, const C3DVector& movement, double startTime, double currentTime);  // 0x00A03E70 (stores type 0xB)
     void SetAsExtraMouseButtonHeld(const C2DVector& pos, const C3DVector& movement, double startTime, double currentTime, long button); // 0x00A03F20
 };
 class CMaintainedEvent { public:
@@ -86,19 +91,19 @@ void CMouse::UpdateMaintainedEvents()
             startTime = node->m_value.Event.StartTime;
             event.SetAsLeftMouseButtonHeld(pos, movement, startTime, (float)GetTickCount() * 0.001f);
             break;
-        case INPUT_EVENT_RMB_HELD:
-            startPos = event.GetMousePos();
-            movement.X = pos.X - startPos.X;
-            movement.Y = pos.Y - startPos.Y;
-            startTime = node->m_value.Event.StartTime;
-            event.SetAsRightMouseButtonHeld(pos, movement, startTime, (float)GetTickCount() * 0.001f);
-            break;
         case INPUT_EVENT_MMB_HELD:
             startPos = event.GetMousePos();
             movement.X = pos.X - startPos.X;
             movement.Y = pos.Y - startPos.Y;
             startTime = node->m_value.Event.StartTime;
             event.SetAsMiddleMouseButtonHeld(pos, movement, startTime, (float)GetTickCount() * 0.001f);
+            break;
+        case INPUT_EVENT_RMB_HELD:
+            startPos = event.GetMousePos();
+            movement.X = pos.X - startPos.X;
+            movement.Y = pos.Y - startPos.Y;
+            startTime = node->m_value.Event.StartTime;
+            event.SetAsRightMouseButtonHeld(pos, movement, startTime, (float)GetTickCount() * 0.001f);
             break;
         case INPUT_EVENT_EXTRA_BUTTON_HELD_0:
         case INPUT_EVENT_EXTRA_BUTTON_HELD_1:
