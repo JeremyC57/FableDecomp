@@ -1,5 +1,5 @@
 // CTCTavernGameCoinBase::AddNewCoin(const C2DVector& position) -- adds an owned coin (radius and density from the coin def, a fresh coin game piece), makes it the held coin at the given board position and places its mesh on the board
-// Leaf: AddNewCoin
+// Leaf: ?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC2DVector@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008EFA00, 250 bytes (`ret 4`; Ego_r.pdb `?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC3DVector@@@Z`, only X/Y are read; modelled as the C2DVector prefix: a three-float member-wise copy compiles 6 bytes longer).
@@ -28,6 +28,11 @@ class CThing;
 class CThing { };
 class CThingObject : public CThing { };              // CThingObject derives from CThing (PositionMesh takes the base)
 class C2DVector { public: float X, Y; };
+// Name fix (PLAN3 S2_SUBDEF): the callee 0x008F00F0 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z
+//   (was the row-local ?GetDef@CThingDefHolder@@QAE_NPAUCDefPointer@@@Z with a same-TU stand-in body). The def side moves onto the shared headers with the witness
+//   0x008EF520's opt-ins: engine/CTavernGameCoinBaseDef.h (FABLE_RETAIL_COIN_UPDATE_PASS27), engine/CDefPointer.h and the visible out-of-line body (the witness's `template<> inline` explicit specialization, token for token), which keeps the def in a
+//   register as the stand-in did. Its pick-any COMDAT is object-identical to the home 0x008F00F0's and the witness's. The rest of the landed
+//   model is unchanged, except the +0x70 word, now typed as the shared def pointer (the stand-in notes above describe the HEAD text).
 #include "engine/C3DVector.h"
 class CRightHandedSet { public: float m[6]; };
 
@@ -80,50 +85,34 @@ __declspec(noinline) void CCoinVector::_M_insert_overflow(Coin* position, const 
 }
 #pragma auto_inline(on)
 
-class CTavernGameCoinBaseDef { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long          m_count;                      // +0x04
-    unsigned char _pad_0x08[0x20];
-    float         CoinIDensity;                 // +0x28
-    float         CoinRadius;                   // +0x2c
-    float         CoinEdgeRestitution;          // +0x30
-    float         CoinEdgeFriction;             // +0x34
-    float         CoinSurfaceFriction;          // +0x38
-    long          CoinDefIndex;                 // +0x3c
-    void Release()
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-};
-struct CDefPointer {                            // CDefPointer<const CTavernGameCoinBaseDef>
-    CTavernGameCoinBaseDef* Object;
-    CDefPointer() : Object(0) {}
-    ~CDefPointer() { if (Object) Object->Release(); }
-    CTavernGameCoinBaseDef* operator->() const { return Object; }
-};
-
-struct CThingDefHolder {
-    bool GetDef(CDefPointer* out);              // 0x008F00F0
-};
-CTavernGameCoinBaseDef* FindRef_CThingDefHolder_GetDef_0(CThingDefHolder* holder);   // stand-in callee of the stand-in body below
-// Stand-in body (the real 0x008F00F0 is in this TU, out of line, see the landed CDefClassBase_GetSubDef008f00f0): it only
-// writes the def through the out parameter, so VC7.1 knows the caller's address-taken pointer does not escape the call.
-#pragma auto_inline(off)
-bool CThingDefHolder::GetDef(CDefPointer* out)
+#define FABLE_RETAIL_COIN_UPDATE_PASS27
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTavernGameCoinBaseDef.h"
+#include "engine/CDefinitionManager.h"
+// The witness 0x008EF520's explicit specialization, token for token (its pick-any COMDAT is object-identical to the home 0x008F00F0's).
+template<> inline bool CDefClassBase::GetSubDef<CTavernGameCoinBaseDef>(CDefPointer<const CTavernGameCoinBaseDef>* out) const
 {
-    CTavernGameCoinBaseDef* def = FindRef_CThingDefHolder_GetDef_0(this);
-    if (!def)
-        return false;
-    out->Object = def;
-    return true;
+    const CSubDefInfo* info;
+    {
+        CCharString name("CTavernGameCoinBaseDef", -1);
+        info = GetPSubDefInfo(name);
+    }
+    if (info) {
+        CDefPointer<const CTavernGameCoinBaseDef> result(PDefManager->GetPDefFromGlobalIndex(info->DefIndex));
+        *out = result;
+        return true;
+    }
+    return false;
 }
-#pragma auto_inline(on)
 
 struct CThingDefOwner {
     unsigned char    _pad_0x00[0x70];
-    CThingDefHolder* DefHolder;                 // +0x70
+    const CDefClassBase* PBaseDef;              // +0x70 (the CDefPointer<const CThingBaseDef> object word)
 };
 
 class CTCTavernGame { public:
@@ -147,8 +136,8 @@ struct CTCTavernGameCoinBase : CTCTavernGame {
 
 void CTCTavernGameCoinBase::AddNewCoin(const C2DVector& position)
 {
-    CDefPointer def;
-    ParentThing->DefHolder->GetDef(&def);
+    CDefPointer<const CTavernGameCoinBaseDef> def;
+    ParentThing->PBaseDef->GetSubDef(&def);
     Coins.push_back(Coin(def->CoinRadius, def->CoinIDensity, CreateGamePiece(def->CoinDefIndex), true));
     Held = Coins._M_finish - 1;
     Held->Pos = position;

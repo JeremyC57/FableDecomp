@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	006d3ef0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z
+MOVE	008c3510	split_fixable	->	agree_pdb	1	??$GetSubDef@VCMazeBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMazeBattleDef@@@@@Z
+MOVE	008f00f0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,6 @@
+# leaf ?EnterGame@CTCTavernGameCoinBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CDefReference@@QAE@PAVCTavernGameCoinBaseDef@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1CDefReference@@QAE@XZ
+NEQ	NEQ	008f00f0	a	strong	18	182	y	y	?GetDef@CThingDefHolder@@QAEXPAUCDefPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetCoinDef@CTCTavernGameCoinBase@@QAEXPAUCDefPointer@@@Z

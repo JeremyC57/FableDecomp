@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+008c3510.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CMazeBattleDef>(class CDefPointer<class CMazeBattleDef const> *)const " (??$GetSubDef@VCMazeBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMazeBattleDef@@@@@Z) already defined in 008c2810.obj
+008f00f0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CTavernGameCoinBaseDef>(class CDefPointer<class CTavernGameCoinBaseDef const> *)const " (??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z) already defined in 008ef390.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_S2_SUBDEF\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

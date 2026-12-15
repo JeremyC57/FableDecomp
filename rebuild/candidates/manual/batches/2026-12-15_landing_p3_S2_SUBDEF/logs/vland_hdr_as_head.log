@@ -1,0 +1,31 @@
+addr       parity           behav  name
+008fa280   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008fa280   WARN SHARED_HEADER_AVAILABLE CTCGift (engine/CTCGift.h)
+008fa280   RELOCATION_MATCH PASS   IsGiftOfType
+008c2810   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+008c2810   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+008c2810   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c2810   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008c2810   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+008c2810   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c2810   WARN SHARED_HEADER_AVAILABLE CCombatAction_WillForcePushInto (engine/CCombatAction_WillForcePushInto.h)
+008c2810   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseBase (engine/CCombatAction_GenericStrikeResponseBase.h)
+008c2810   RELOCATION_MATCH PASS   FinishAction
+008ef390   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008ef390   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+008ef390   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCoinBase (engine/CTCTavernGameCoinBase.h)
+008ef390   RELOCATION_MATCH PASS   EnterGame
+008efa00   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008efa00   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+008efa00   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+008efa00   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+008efa00   WARN SHARED_HEADER_AVAILABLE Coin (engine/Coin.h)
+008efa00   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+008efa00   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCoinBase (engine/CTCTavernGameCoinBase.h)
+008efa00   RELOCATION_MATCH PASS   AddNewCoin
+
+WINS: 4
+  008fa280 RELOCATION_MATCH CTCGift::?IsGiftOfType@CTCGift@@QAE_NW4EGiftType@@@Z
+  008c2810 RELOCATION_MATCH CCombatAction_StrikeResponseMazeDoForcePush::?FinishAction@CCombatAction_StrikeResponseMazeDoForcePush@@UAEXXZ
+  008ef390 RELOCATION_MATCH CTCTavernGameCoinBase::?EnterGame@CTCTavernGameCoinBase@@UAEXXZ
+  008efa00 RELOCATION_MATCH CTCTavernGameCoinBase::?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC2DVector@@@Z

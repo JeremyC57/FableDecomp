@@ -6145,7 +6145,6 @@ _wcscmp	00bfe94c	004fdab0
 ?_M_insert_overflow@CUpdateAreaVector@@QAEXPAUCScriptedMapBrushUpdateArea@@ABU2@ABU__false_type@@K_N@Z	00826450	00820b80
 ?FindIf_0082c720@@YI?AUCMarkerIterator@@U1@0UCIsMarkerBoundToThing@@ABUbidirectional_iterator_tag_0082a340@@@Z	0082c720	0082a340
 ?IsForSale@CTCBuyableHouse@@QBE_NXZ	006bf960	0082acd0
-?GetSubDef@CThingBaseDef@@QAE_NPAUCDefPointer_CGiftDef@@@Z	006d3ef0	008fa280
 ?FindIfCookingPot@@YI?AUSThingListIterator@@U1@0UCIsCookingPot@@@Z	00945fd0	00945a90
 ?FindIfFreeChair@@YI?AUSThingListIterator@@U1@0UCIsFreeChairInBuilding@@@Z	00946020	00945b10
 ??0CShaderResource@@QAE@XZ	00a5d870	0098b860
@@ -6788,7 +6787,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ??4CPointVector@@QAEAAU0@ABU0@@Z	0075b8d0	00762e10
 ?_M_insert_overflow@?$vector@UCThemeWeight@@@@QAEXPAUCThemeWeight@@ABU2@ABU__false_type@@K_N@Z	00889010	00886d70
 ??0Coin@@QAE@MMPAVCThing@@_N@Z	008ef200	008efa00
-?GetDef@CThingDefHolder@@QAE_NPAUCDefPointer@@@Z	008f00f0	008efa00
 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	0092e950
 ?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	00661cc0	0092e950
 ?SkipPastNewline@CStringParser@@QAEJXZ	009b9d70	009ba390
@@ -31757,7 +31755,6 @@ _kRadiansPerHz	012bed78	00c6c000
 ??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008ce040	0072caa0
 ??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008ce100	0072caa0
 ??0CCombatAction_WillForcePushInto@@QAE@AAVCThingCreatureBase@@@Z	008c38b0	008c2810
-?GetSubDef@CDefClassBase@@QBE_NAAUCMazeBattleDefPointer@@@Z	008c3510	008c2810
 ??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z	006610c7	0092d060
 ?FRAMES_BETWEEN_CHECKING_IS_STILL_VALID@?A0xba3f3c5b@@3JA	0138d2d4	009580e0
 ?GetWorkspaceSize@CCompressorZlib@@SAJXZ	00a3a7d0	009967e0
@@ -33230,7 +33227,6 @@ _ONE_OVER_360	01238e00	00878b60
 ??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z	0073fce0	00848730
 ?DropWeapon@@YIXPAVCThing@@PAVCTCCarrying@@PAVCThingCreatureBase@@@Z	00845ce0	0084a5f0
 ?EnterGameBase@CTCTavernGame@@QAEXXZ	005ec0f0	008ef390
-?GetDef@CThingDefHolder@@QAEXPAUCDefPointer@@@Z	008f00f0	008ef390
 ?SaveStackMemoryTrackerLog@CMemoryAllocator@@QAEXPBD@Z	009f2080	00415e85
 ?g_LastMemLogTime@@3NA	01375600	00415e85
 ?g_MemLogIndex@@3JA	013b86a8	00415e85

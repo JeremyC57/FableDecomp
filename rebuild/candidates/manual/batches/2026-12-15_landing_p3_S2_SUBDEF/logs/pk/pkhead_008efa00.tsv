@@ -1,0 +1,13 @@
+# leaf ?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC2DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	008f0450	a,b	strong	22	283	y	y	?_M_insert_overflow@CCoinVector@@QAEXPAVCoin@@ABV2@ABUSScalarTag@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CTavernGameCoinBaseDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer@@QBEPAVCTavernGameCoinBaseDef@@XZ
+NEQ	NEQ	008f00f0	a	strong	29	182	y	y	?GetDef@CThingDefHolder@@QAE_NPAUCDefPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?push_back@CCoinVector@@QAEXABVCoin@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1Coin@@QAE@XZ

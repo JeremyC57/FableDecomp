@@ -1,5 +1,5 @@
 // CTCGift::IsGiftOfType(EGiftType type) -- fetch the owner's CGiftDef sub-definition and compare its Type; false when the thing has no gift def
-// Leaf: IsGiftOfType
+// Leaf: ?IsGiftOfType@CTCGift@@QAE_NW4EGiftType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA280, length 83 bytes.
 // Callees: CDefClassBase::GetSubDef<CGiftDef> @ 0x006D3EF0 (it builds CCharString("CGiftDef"); manifest label
 // "GetSubDef<CAICreatureWillPowerIndicatorDef>", propagated), the def's virtual Destroy (slot 1) on the last release.
@@ -13,68 +13,30 @@
 // dereference). The thing's def is reached through a getter returning a REFERENCE to the CDefPointer member (`GetPDef()->GetSubDef`),
 // which loads ParentThing into eax and the def into ecx (`mov eax,[ecx+4] ; mov ecx,[eax+70h]`) and schedules the type compare
 // before the count load; a plain `ParentThing->PBaseDef->` chain reuses ecx for both loads.
-enum EGiftType { GIFT_TYPE_0, GIFT_TYPE_1, GIFT_TYPE_2 };
+// Name fix (PLAN3 S2_SUBDEF): the callee 0x006D3EF0 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z
+//   (was the row-local ?GetSubDef@CThingBaseDef@@QAE_NPAUCDefPointer_CGiftDef@@@Z with a same-TU stand-in body): the def side moves onto the
+//   shared engine/CGiftDef.h / CThingBaseDef.h / CDefinitionManager.h with the witness 0x00894BF0's opt-ins, its visible noinline body
+//   FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY doing the stand-in's job (the def slot does not escape). That body's pick-any COMDAT is
+//   object-identical to the home 0x006D3EF0's and the witness's. The CThing / CTCGift models stay as landed, with the +0x70 word typed
+//   CDefPointer<const CThingBaseDef> (CThing.h's member type).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CGiftDef.h"
+#include "engine/CDefinitionManager.h"
 
-struct CRefCounted {                                   // second base: the count sits at +4 behind the vptr
-    long m_count;
-};
-
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                             // slot 1
-};
-
-struct CDefBase : CDefVirtual, CRefCounted {            // CDefPointeeBase: vptr + reference count
-    void Release()
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-};
-
-class CGiftDef : public CDefBase { public:
-    unsigned char _pad_0x08[0x20];
-    EGiftType     Type;                                 // +0x28
-};
-
-struct CDefPointer_CGiftDef {
-    CGiftDef* m_pDef;
-    CDefPointer_CGiftDef() : m_pDef(0) { }
-    ~CDefPointer_CGiftDef()
-    {
-        if (m_pDef) {
-            if (--m_pDef->m_count == 0)
-                m_pDef->Destroy();
-        }
-    }
-    CGiftDef* operator->() const { return m_pDef; }
-};
-
-class CThingBaseDef { public:
-    bool GetSubDef(CDefPointer_CGiftDef* subDef);       // 0x006D3EF0 (CDefClassBase::GetSubDef<CGiftDef>)
-};
-void* FindDef_CThingBaseDef_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CThingBaseDef::GetSubDef(CDefPointer_CGiftDef* out)
-{
-    void* def = FindDef_CThingBaseDef_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-
-struct CThingBaseDefPointer {                          // CDefPointer<const CThingBaseDef> at +0x70
-    CThingBaseDef* Object;
-    CThingBaseDef* operator->() const { return Object; }
-};
 class CThing { public:
     unsigned char  _pad_0x00[0x70];
-    CThingBaseDefPointer PBaseDef;                      // +0x70 (retail)
-    const CThingBaseDefPointer& GetPDef() const { return PBaseDef; }
+    CDefPointer<const CThingBaseDef> PBaseDef;          // +0x70 (retail)
+    const CDefPointer<const CThingBaseDef>& GetPDef() const { return PBaseDef; }
 };
 
 class CTCGift { public:
@@ -85,7 +47,7 @@ class CTCGift { public:
 
 bool CTCGift::IsGiftOfType(EGiftType type)
 {
-    CDefPointer_CGiftDef def;
+    CDefPointer<const CGiftDef> def;
     if (ParentThing->GetPDef()->GetSubDef(&def))
         return def->Type == type;
     return false;

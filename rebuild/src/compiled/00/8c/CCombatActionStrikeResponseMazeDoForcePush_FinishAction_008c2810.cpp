@@ -20,43 +20,26 @@
 // Name fix (NF93 q11450, 2026-11-19): the base FinishAction 0x008663D0 is virtual (Ego_r.pdb / FableWin.pdb ?FinishAction@CCombatAction_GenericStrikeResponseBase@@UAEXXZ,
 //   slot-4 override; engine/CCombatAction_GenericStrikeResponseBase.h FINISHACTION opt-in); was the QAE spelling. Declaration only, in the landed local model.
 // Name fix (agentNF6 2026-11-10): CTCBoss::GetBossPhase 0x007AED10 is ?GetBossPhase@CTCBoss@@QBEJXZ (Ego_r.pdb / FableWin.pdb), was GetCurrentPhase / non-const.
+// Name fix (PLAN3 S2_SUBDEF): the callee 0x008C3510 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCMazeBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMazeBattleDef@@@@@Z
+//   (was the row-local ?GetSubDef@CDefClassBase@@QBE_NAAUCMazeBattleDefPointer@@@Z with a same-TU stand-in body). The def side moves onto the shared headers with the witness
+//   0x00956060's opt-ins: engine/_quarantine/CMazeBattleDef.h (FABLE_RETAIL_CMAZEBATTLEDEF; TutorialNumGetHits +0x50), engine/CDefPointer.h and the visible out-of-line body (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE), which keeps the def in a
+//   register as the stand-in did. Its pick-any COMDAT is object-identical to the home 0x008C3510's and the witness's. The rest of the landed
+//   model is unchanged, except the +0x70 word, now typed as the shared def pointer (the stand-in notes above describe the HEAD text).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CMAZEBATTLEDEF
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
 #include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/_quarantine/CMazeBattleDef.h"
 #include <math.h>
 #pragma intrinsic(sqrt)
 class CTCBase;
-class CDefPointeeBase { public:
-    virtual void v000();
-    virtual void DestroyDef();                  // slot 1 (+4)
-    long m_refCount;                            // +4
-};
-class CMazeBattleDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x50 - 0x08];
-    long TutorialNumGetHits;                    // +0x50 (PDB +0x54)
-};
-struct CMazeBattleDefPointer {                  // CDefPointer<const CMazeBattleDef>
-    CMazeBattleDef* Object;
-    CMazeBattleDefPointer() : Object(0) {}
-    ~CMazeBattleDefPointer()
-    {
-        if (Object && --Object->m_refCount == 0)
-            Object->DestroyDef();
-    }
-    CMazeBattleDef* operator->() const { return Object; }
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    bool GetSubDef(CMazeBattleDefPointer& out) const;   // 0x008C3510
-};
-void* FindDef_GetSubDef_008c3510();             // stand-in callee of the stand-in body below
-#pragma auto_inline(off)
-bool CDefClassBase::GetSubDef(CMazeBattleDefPointer& out) const
-{
-    void* def = FindDef_GetSubDef_008c3510();
-    if (!def)
-        return false;
-    *(void**)&out = def;
-    return true;
-}
-#pragma auto_inline(on)
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
@@ -81,7 +64,7 @@ class CThing { public:
     unsigned char _pad74[0x91 - 0x74];
     unsigned char m_flags91;                    // +0x91 bit 0: dead
     const C3DVector& GetPos() const;       // 0x004C73D0
-    template<class T> FABLE_FORCEINLINE bool GetSubDef(T& out) const { return PBaseDef->GetSubDef(out); }
+    template<class T> FABLE_FORCEINLINE bool GetSubDef(CDefPointer<const T>* out) const { return PBaseDef->GetSubDef(out); }
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
     {
         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
@@ -139,8 +122,8 @@ void CCombatAction_StrikeResponseMazeDoForcePush::FinishAction()
 {
     CTCBoss* boss;
     PCreature.GetPItem()->GetInterface(&boss, 0xAD);
-    CMazeBattleDefPointer battleDef;
-    PCreature.GetPItem()->GetSubDef(battleDef);
+    CDefPointer<const CMazeBattleDef> battleDef;
+    PCreature.GetPItem()->GetSubDef(&battleDef);
     CThingCreatureBase* creature = PCreature.GetPItem();
     CCombatAction_GenericStrikeResponseBase::FinishAction();
     long hits = boss->GenericCounter + 1;

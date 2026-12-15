@@ -9,51 +9,42 @@
 //         CTavernGameCoinBaseDef::ArrowDefIndex +0x40 (PDB offset holds).
 // Shape: the def getter is an inline member through ParentThing->+0x70; the taken def is copied out of the escaped out
 //        slot once into a holder (edi) whose dtor releases it (`dec [edi+4] ; jne`, no null test).
+// Name fix (PLAN3 S2_SUBDEF): the callee 0x008F00F0 is Ego_r.pdb / FableWin.pdb ??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z
+//   (was the row-local ?GetDef@CThingDefHolder@@QAEXPAUCDefPointer@@@Z with a same-TU stand-in body). The def side moves onto the shared headers with the witness
+//   0x008EF520's opt-ins: engine/CTavernGameCoinBaseDef.h (FABLE_RETAIL_COIN_UPDATE_PASS27; ArrowDefIndex +0x40), engine/CDefPointer.h and the visible out-of-line body (the witness's `template<> inline` explicit specialization, token for token), which keeps the def in a
+//   register as the stand-in did. Its pick-any COMDAT is object-identical to the home 0x008F00F0's and the witness's. The rest of the landed
+//   model is unchanged, except the +0x70 word, now typed as the shared def pointer (the stand-in notes above describe the HEAD text).
+#define FABLE_RETAIL_COIN_UPDATE_PASS27
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTavernGameCoinBaseDef.h"
+#include "engine/CDefinitionManager.h"
+
 class CThingObject;
 
-struct CDefPointee {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long m_count;                               // +0x04
-};
-class CTavernGameCoinBaseDef : public CDefPointee { public:
-    unsigned char _pad_0x08[0x38];
-    long ArrowDefIndex;                         // +0x40
-};
-struct CDefPointer {
-    CTavernGameCoinBaseDef* Object;
-    CDefPointer() : Object(0) {}
-};
-struct CDefReference {                          // holder of the taken def: releases it without re-reading the out slot
-    CTavernGameCoinBaseDef* Object;
-    CDefReference(CTavernGameCoinBaseDef* object) : Object(object) {}
-    ~CDefReference()
-    {
-        if (--Object->m_count == 0)
-            Object->Destroy();
-    }
-    CTavernGameCoinBaseDef* operator->() const { return Object; }
-};
-
-struct CThingDefHolder {
-    void GetDef(CDefPointer* out);              // 0x008F00F0
-};
-void* FindDef_CThingDefHolder_GetDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) void CThingDefHolder::GetDef(CDefPointer* out)
+// The witness 0x008EF520's explicit specialization, token for token (its pick-any COMDAT is object-identical to the home 0x008F00F0's).
+template<> inline bool CDefClassBase::GetSubDef<CTavernGameCoinBaseDef>(CDefPointer<const CTavernGameCoinBaseDef>* out) const
 {
-    void* def = FindDef_CThingDefHolder_GetDef_0();
-    if (!def)
-        return;
-    *(void**)out = def;
-    
+    const CSubDefInfo* info;
+    {
+        CCharString name("CTavernGameCoinBaseDef", -1);
+        info = GetPSubDefInfo(name);
+    }
+    if (info) {
+        CDefPointer<const CTavernGameCoinBaseDef> result(PDefManager->GetPDefFromGlobalIndex(info->DefIndex));
+        *out = result;
+        return true;
+    }
+    return false;
 }
-#pragma auto_inline(on)
+
 class CThing { public:
     unsigned char _pad_0x00[0x70];
-    CThingDefHolder* DefHolder;                 // +0x70
+    const CDefClassBase* PBaseDef;              // +0x70 (the CDefPointer<const CThingBaseDef> object word)
 };
 
 class CTCTavernGame { public:
@@ -68,7 +59,7 @@ struct CTCTavernGameCoinBase : CTCTavernGame {
     CThingObject* Arrow;                        // +0xf0
     CThingObject* Arrow1;                       // +0xf4
     CThingObject* Arrow2;                       // +0xf8
-    void GetCoinDef(CDefPointer* out) { ParentThing->DefHolder->GetDef(out); }
+    void GetCoinDef(CDefPointer<const CTavernGameCoinBaseDef>* out) { ParentThing->PBaseDef->GetSubDef(out); }
     // NF159 (q5079 family with its binders 0x007CF530 / 0x007D34A0): Ego_r.pdb 0x00914CD0 / FableWin.pdb 0x02AEC260
     //   ?EnterGame@CTCTavernGameCoinBase@@UAEXXZ (the override of CTCTavernGame slot 29; the local root is already polymorphic); was QAE.
     virtual void EnterGame();
@@ -77,10 +68,9 @@ struct CTCTavernGameCoinBase : CTCTavernGame {
 void CTCTavernGameCoinBase::EnterGame()
 {
     EnterGameBase();
-    CDefPointer out;
-    GetCoinDef(&out);
-    CDefReference def(out.Object);
-    Arrow = CreateGamePiece(def.Object->ArrowDefIndex);
-    Arrow1 = CreateGamePiece(def.Object->ArrowDefIndex);
-    Arrow2 = CreateGamePiece(def.Object->ArrowDefIndex);
+    CDefPointer<const CTavernGameCoinBaseDef> def;
+    GetCoinDef(&def);
+    Arrow = CreateGamePiece(def->ArrowDefIndex);
+    Arrow1 = CreateGamePiece(def->ArrowDefIndex);
+    Arrow2 = CreateGamePiece(def->ArrowDefIndex);
 }
