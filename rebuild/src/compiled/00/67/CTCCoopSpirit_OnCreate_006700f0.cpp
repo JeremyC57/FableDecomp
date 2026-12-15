@@ -38,45 +38,31 @@ public:
     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
-class CDefClassBase;
-template <class T> class CDefPointer { public:
-    CDefClassBase* Object;                               // the pointee as its non-const def base (engine/CDefPointer.h)
-    CDefPointer() : Object(0) { }
-};
-class CCoopSpiritDef;
-class CDefClassBase { public:
-    virtual void v00();
-    virtual void DestroySelf();                          // slot 1 (+4)
-    long RefCount;                                       // +0x04
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00670B90 GetSubDef<CCoopSpiritDef> (Ego_r / FableWin template)
-};
-class CThingBaseDef : public CDefClassBase { public: };
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef> (FableWin.pdb template)
-};
+// Copy fix (PLAN3 S2_FC2, family (c)): HEAD's same-TU stand-in bodies defined two PDB-named pick-any COMDATs with fake bytes (25 B each, over
+//   made-up FindDef callees): ??$GetSubDef@VCCoopSpiritDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCoopSpiritDef@@@@@Z (home 0x00670B90, referenced by
+//   the graded call; the home precedes this object in catalog order, so the link keeps the home's copy) and ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+//   (home 0x0042AF3C). The def side moves onto the shared engine/CCoopSpiritDef.h (its inline StatGetTypeName), CThingBaseDef.h and
+//   CDefinitionManager.h: the visible noinline FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY and the home's size-mode GetDef<CThingBaseDef> body
+//   (FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY with the REREAD SetDynamicCast) are the real bodies, and both copies are
+//   object-identical to their homes'. The thing def is held by the shared CDefPointer, whose destructor is the landed hand release.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CCoopSpiritDef.h"
+#include "engine/CDefinitionManager.h"
 class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
-void* FindDef_CDefClassBase_GetSubDef_1();   // stand-in callee of the stand-in body below
-// Stand-in bodies (the real ones are out of line in retail): they write the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 / 0x008EC870 idiom).
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_1();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-void* FindDef_CDefinitionManager_GetDef_0();
-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    void* def = FindDef_CDefinitionManager_GetDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 class C3DVector { public:
     float X, Y, Z;
     C3DVector() { }
@@ -119,9 +105,6 @@ void CTCCoopSpirit::OnCreate()
     {
         CDefPointer<const CThingBaseDef> def;
         GetDefinitionManager().GetDef(ParentThing->DefIndex, &def);
-        CDefClassBase* object = def.Object;
-        object->GetSubDef(&PCoopSpiritDef);
-        if (object != 0 && --object->RefCount == 0)
-            object->DestroySelf();
+        def->GetSubDef(&PCoopSpiritDef);
     }
 }

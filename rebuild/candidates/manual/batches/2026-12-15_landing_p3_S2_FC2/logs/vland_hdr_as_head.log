@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006700f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006700f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006700f0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006700f0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006700f0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006700f0   WARN SHARED_HEADER_AVAILABLE CTCCoopSpirit (engine/CTCCoopSpirit.h)
+006700f0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 1
+  006700f0 RELOCATION_MATCH CTCCoopSpirit::?OnCreate@CTCCoopSpirit@@EAEXXZ
