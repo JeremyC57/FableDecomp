@@ -414657,6 +414657,20 @@ $catalog = @(
         TestSource = '00/c6/CAmbientEvent_Trigger_00c61d10_test.cpp'
         PassPattern = '00c61d10_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a86b10'
+        Module = 'CPhysicsFacesSegmentLeaf'
+        Source = '00/a8/CPhysicsFacesSegmentLeaf_CPhysicsFacesSegmentLeaf_00a86b10.cpp'
+        TestSource = '00/a8/CPhysicsFacesSegmentLeaf_CPhysicsFacesSegmentLeaf_00a86b10_test.cpp'
+        PassPattern = '00a86b10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a870f0'
+        Module = 'CArray<unsigned short>'
+        Source = '00/a8/CArray_CArray_00a870f0.cpp'
+        TestSource = '00/a8/CArray_CArray_00a870f0_test.cpp'
+        PassPattern = '00a870f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

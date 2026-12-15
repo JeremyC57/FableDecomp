@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00a85ff0	agree_unverified	->	agree_pdb	1	??1CPhysicsFacesSegmentBranch@@MAE@XZ
+MOVE	00a86b10	-	->	agree_pdb	1	??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z
+MOVE	00a86f60	rtti_conflict	->	agree_pdb	1	??_GCPhysicsFacesSegmentBranch@@MAEPAXI@Z
+MOVE	00a87090	split_pdb_multi	->	split_fixable	2	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z
+MOVE	00a870f0	-	->	agree_pdb	1	??0?$CArray@G@@QAE@ABV0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

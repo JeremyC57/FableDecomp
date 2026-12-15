@@ -19907,12 +19907,12 @@ address	symbol	status	leaf_given
 00a85f90	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00a85fb0	?Sizeof@CPhysicsFacesSegmentBranch@@MBEJXZ	MATCH	?Sizeof@CPhysicsFacesSegmentBranch@@MBEJXZ
 00a85fd0	?GetNoFaces@CPhysicsFacesSegmentBranch@@MBEJXZ	MATCH	?GetNoFaces@CPhysicsFacesSegmentBranch@@MBEJXZ
-00a85ff0	??1CPhysicsFacesSegmentBranch@@UAE@XZ	RELOCATION_MATCH	??1CPhysicsFacesSegmentBranch
+00a85ff0	??1CPhysicsFacesSegmentBranch@@MAE@XZ	RELOCATION_MATCH	??1CPhysicsFacesSegmentBranch@@MAE@XZ
 00a86030	?GetPossibleCollisionSet@CPhysicsFacesSegmentBranch@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z	MATCH	?GetPossibleCollisionSet@CPhysicsFacesSegmentBranch@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z
 00a860f0	?GetNoFaces@CPhysicsFacesSegmentLeaf@@MBEJXZ	MATCH	?GetNoFaces@CPhysicsFacesSegmentLeaf@@MBEJXZ
 00a86ea0	?GetCollidedWithTriangles@CIPhysicsFacesSegmentBase@@QAEXPAVCWorldMap@@JJJJ@Z	RELOCATION_MATCH	GetCollidedWithTriangles
 00a86f10	?HasChildren@CPhysicsFacesSegmentBranch@@MBE_NXZ	MATCH	?HasChildren@CPhysicsFacesSegmentBranch@@MBE_NXZ
-00a86f60	??_GCPhysicsFacesSegmentBranch@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsFacesSegmentBranch
+00a86f60	??_GCPhysicsFacesSegmentBranch@@MAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsFacesSegmentBranch@@MAEPAXI@Z
 00a87090	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@G
 00a87110	?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ	MATCH	?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ
 00a87120	?CPhysicsFacesSegmentLeaf_scalar_deleting_destructor@@YIPAXPAUCPhysicsFacesSegmentLeaf@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -31098,3 +31098,5 @@ address	symbol	status	leaf_given
 0078891d	?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z	RELOCATION_MATCH	?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z
 00c61d10	?Trigger@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z	RELOCATION_MATCH	?Trigger@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z
 00a10310	?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z	MATCH	?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z
+00a86b10	??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z	RELOCATION_MATCH	??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z
+00a870f0	??0?$CArray@G@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CArray@G@@QAE@ABV0@@Z
