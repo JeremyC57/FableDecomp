@@ -1,5 +1,40 @@
 # Full census of the landed rows (2026-12-14), measured on be6e914ffa
 
+## Delta census at 0669736397 (2026-12-15), after the pass 33 row kits
+
+`LANDED_STATE.tsv`, `NOT_LANDED.tsv`, `NAMING_WORK.tsv` and `TRACKER_DIFF.tsv` are now measured at **0669736397**. The census
+worktree was moved from be6e914ffa to that HEAD and `tools/final.sh` recompiled every row whose source, catalog entry, oracle row
+or any `#include`d file changed: 246 stale rows (76 oracle, 16 catalog, 154 header-fed) plus every row with a changed source, 322
+compiles, 0 errors. The 46 rows the census still marked DIFFER were then regraded with the real `recheck.py` +
+`vland.py --recheck-landed` (strict leaf): 45 RELOCATION_MATCH PASS and 1 DIFFER. For those 45 the census override (`tools/ovr.json`)
+still forced the pre-fix flag or funclet probe; their lines now carry the real grade.
+
+| grade | rows |
+|---|---:|
+| RELOCATION_MATCH | 46,107 |
+| MATCH | 12,062 |
+| LIBRARY_MATCH (lib_verify proof) | 350 |
+| LIBRARY_UNPROVEN_LANE | 101 |
+| DIFFER | 1 |
+
+**Truly landed: 58,519 of 58,621 catalog rows** (37 rows added since be6e914ffa). `NOT_LANDED.tsv` now holds 102 rows:
+
+- the **101 toolchain_library stubs** this lane cannot prove (Windows import libraries and the dxsdk strmbase tree are missing; no
+  byte mismatch found);
+- **0x007E2A60** `CTCFineDialogue::GlobalUpdate`, DIFFER(707v707), on hold by the owner (assert-typedef drift).
+
+That is the predicted 149 - 39 funclets (g12) - 5 sweep-only (g11) - 2 byte-wrong (g10, g20) - 0x0065A5BB (g45) = 102.
+
+Of the 88 manifest functions with no catalog row (`UNLANDED_MANIFEST.tsv`, at be6e914ffa): 36 now have landed rows (34
+RELOCATION_MATCH, 2 MATCH), 35 are interior to another function, and 17 are pass 33 rows still held
+(`../2026-12-14_pass33_rows/RECONCILE.tsv`).
+
+Naming work at 0669736397 (addresses, object truth, then tracker): standin 7,316 / 7,912 · split_unknown 6,419 / 5,249 ·
+split_fixable 3,801 / 3,160 · never recorded 3,633 addresses · agree_unverified 3,108 / 3,233 · agree_descriptive 2,305 / 2,460 ·
+split_pdb_multi 62 / 40 · rtti_conflict 81 / 81 · done: agree_pdb 34,913 / 34,968, agree_std 5,597 / 5,855, rtti_identified
+1,571 / 1,568. The sections below are the original measurement at be6e914ffa.
+
+
 Every catalog row in `rebuild/build_candidates.ps1` (58,584 at be6e914ffa) was compiled once with its catalog flags and toolset,
 as `verify_and_land.parity_of` does. The census then read the graded function's relocations as (symbol, retail target) pairs, with
 `reloc_identity.check` and the built bytes, as the lander's `record_bindings` does. It also recorded the symbol the object defines

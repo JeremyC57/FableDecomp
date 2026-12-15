@@ -47,6 +47,13 @@ Completeness checks:
   them are not pass 33 rows. The four orphans this task named (0x004199C0, 0x007FA26C, 0x00A43E30, 0x0132D470) are reconciled here,
   and g01 dropped them from UNMATCHED_NOW.
 
+## Final state (2026-12-15, at 0669736397)
+
+All kits up to g67 are landed (journal `docs/journal/2026-12/2026-12-15_pass33_rows_and_census.md`). `RECONCILE.tsv`: 156 landed,
+22 held, 38 interior, 1 not code. Each held row carries its measured reason in column 6. g49 and g59 hold the findings of the two
+last agents. g56 (0x00EB5D50) is parked: the respell gains two copies of the existing MovieBase destructor debt, and the 2026-11-24
+rule covers new rows only. The delta census (`../2026-12-14_full_census/README.md`) measures 58,519 of 58,621 catalog rows landed.
+
 ## Landing update (2026-12-14, after g16)
 
 The coordinator landed g10 (0x00BDC510, bfbf099067), g14 (c6a9ef971e), g20 (0x00BF4570 + ClipPatch owner port + gap 0x00BF5880,
