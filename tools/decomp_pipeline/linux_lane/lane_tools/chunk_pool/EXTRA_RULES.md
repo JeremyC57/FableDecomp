@@ -754,3 +754,13 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   copy, or one whose emitter links first, is fixed at once: first by an Option S thin row of the caller's unit when both PDBs put the
   two functions in one object (o08: GetEvent<CEventShotStruck> 0x008AC7A0 into EntityGetShotStrikePos 0x0089DF70), else by a shared
   header body opt-in both rows use; a mirrored local model is the last resort, with a saved token diff and a T3 port line.
+- **A caller copy identical to a NODUPLICATES home** (advisor ruling, S2_SUBDEF-4): a pick-any caller copy that comdat_cmp
+  finds identical (bytes and relocation names) to a home whose COMDAT is NODUPLICATES may land, unlike a strong definer
+  elsewhere (which drops the row, K07), only when the home's selection fix is the very next kit of that agent, not a T3 line. That
+  kit gives the home pick-any selection with r16's address-taking helper form and proves it by regrade match, comdat_cmp identical
+  to the witness copies, and 7b showing the symbol leaves the LNK2005 set. First case: GetSubDef<CMazeBattleDef> 0x008C3510 and
+  GetSubDef<CTavernGameCoinBaseDef> 0x008F00F0.
+- **Anonymous-namespace leaves in gates** (advisor ruling, S2_SUBDEF-2): the `?A0x` hash follows the tree root path, so LEAFEQ and
+  any exact-name gate step compare `?A0x` leaves with the 8 hex digits normalised (objeq_rename's `N()`), while still requiring the
+  `?A0x` token on both sides. Committed text carrying such a leaf (LEAFEQ names, EXPECTED_MOVES, reloc_bindings, stand-in table
+  lines) holds the normalised form, never a tree-specific hash; a kit with such leaves is gated from two different root paths.
