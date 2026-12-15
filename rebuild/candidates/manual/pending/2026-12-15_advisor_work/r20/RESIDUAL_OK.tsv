@@ -1,0 +1,2 @@
+symbol	reason
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	the 8 text hits are comments in other rows (CActiveFile::OnReadFinished respells) naming their own former stand-in at their own addresses; the spelling remains the self of 26 other addresses (self_symbols.tsv), none at 0x005BC2D7, and no table line binds it there

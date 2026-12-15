@@ -1,0 +1,2 @@
+start	length	name	evidence
+005ba4e5	5	CCountedPointer<class_C3DSkeletalMorph_const>::~CCountedPointer<class_C3DSkeletalMorph_const>	advisor kit r20: manifest gap of 0x005BA48A (manifest-gaps.tsv, 12 bytes) starts with its own function: e9 e2fbffff (jmp 0x005BA0CC = ReleaseData<const C3DSkeletalMorph>), the const twin of the destructor 0x005BA4F1 (jmp 0x005BA0F8); FableWin ??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ

@@ -1,0 +1,98 @@
+# Identity evidence for kit r20 (read from Fable.exe with capstone; xref = every E8/E9 rel32 in .text and every dword in the file)
+
+## The four bodies
+005ba0cc 56                   push esi
+005ba0cd 8bf1                 mov esi, ecx
+005ba0cf 8b4604               mov eax, dword ptr [esi + 4]
+005ba0d2 85c0                 test eax, eax
+005ba0d4 7419                 je 0x5ba0ef
+005ba0d6 ff08                 dec dword ptr [eax]
+005ba0d8 8b4604               mov eax, dword ptr [esi + 4]
+005ba0db 833800               cmp dword ptr [eax], 0
+005ba0de 750f                 jne 0x5ba0ef
+005ba0e0 8b4808               mov ecx, dword ptr [eax + 8]
+005ba0e3 ff5004               call dword ptr [eax + 4]
+005ba0e6 ff7604               push dword ptr [esi + 4]
+005ba0e9 e8ce486400           call 0xbfe9bc
+005ba0ee 59                   pop ecx
+005ba0ef 832600               and dword ptr [esi], 0
+005ba0f2 83660400             and dword ptr [esi + 4], 0
+005ba0f6 5e                   pop esi
+005ba0f7 c3                   ret 
+
+005ba0f8 56                   push esi
+005ba0f9 8bf1                 mov esi, ecx
+005ba0fb 8b4604               mov eax, dword ptr [esi + 4]
+005ba0fe 85c0                 test eax, eax
+005ba100 7419                 je 0x5ba11b
+005ba102 ff08                 dec dword ptr [eax]
+005ba104 8b4604               mov eax, dword ptr [esi + 4]
+005ba107 833800               cmp dword ptr [eax], 0
+005ba10a 750f                 jne 0x5ba11b
+005ba10c 8b4808               mov ecx, dword ptr [eax + 8]
+005ba10f ff5004               call dword ptr [eax + 4]
+005ba112 ff7604               push dword ptr [esi + 4]
+005ba115 e8a2486400           call 0xbfe9bc
+005ba11a 59                   pop ecx
+005ba11b 832600               and dword ptr [esi], 0
+005ba11e 83660400             and dword ptr [esi + 4], 0
+005ba122 5e                   pop esi
+005ba123 c3                   ret 
+
+005ba4e0 5b                   pop ebx
+005ba4e1 c9                   leave 
+005ba4e2 c20400               ret 4
+005ba4e5 e9e2fbffff           jmp 0x5ba0cc
+005ba4ea 8b4104               mov eax, dword ptr [ecx + 4]
+005ba4ed 83e808               sub eax, 8
+005ba4f0 c3                   ret 
+005ba4f1 e902fcffff           jmp 0x5ba0f8
+005ba4f6 8b01                 mov eax, dword ptr [ecx]
+
+## Callers
+005b9901 call -> 005ba0cc
+005b9909 call -> 005ba0f8
+005ba4e5 jmp -> 005ba0cc
+005ba4f1 jmp -> 005ba0f8
+007874cc call -> 005ba4f1
+(no dword references to any of the four)
+
+## 0x005B9641 at its two calls
+005b98ea 8d4d60               lea ecx, [ebp + 0x60]
+005b98ed e832080000           call 0x5ba124
+005b98f2 8d4560               lea eax, [ebp + 0x60]
+005b98f5 50                   push eax
+005b98f6 8d4d1c               lea ecx, [ebp + 0x1c]
+005b98f9 e8522a4800           call 0xa3c350
+005b98fe 8d4d60               lea ecx, [ebp + 0x60]
+005b9901 e8c6070000           call 0x5ba0cc
+005b9906 8d4d68               lea ecx, [ebp + 0x68]
+005b9909 e8ea070000           call 0x5ba0f8
+005b990e 8d4d10               lea ecx, [ebp + 0x10]
+
+## 0x007874C0 (CTCSkeletalMorph scalar deleting destructor) destroying PSkeletalMorph
+007874c0 56                   push esi
+007874c1 8bf1                 mov esi, ecx
+007874c3 8d4e1c               lea ecx, [esi + 0x1c]
+007874c6 c706f4b62601         mov dword ptr [esi], 0x126b6f4
+007874cc e82030e3ff           call 0x5ba4f1
+007874d1 8d4e10               lea ecx, [esi + 0x10]
+007874d4 e867feffff           call 0x787340
+007874d9 8bce                 mov ecx, esi
+
+## Ego_r layout
+CTCSkeletalMorph	40	12	bool	Changed
+CTCSkeletalMorph	40	16	CArray<CTCSkeletalMorph::CSkeletalMorph>	Morphs
+CTCSkeletalMorph	40	32	CCountedPointer<C3DSkeletalMorph>	PSkeletalMorph
+
+## Precedent pairs in the landed table (44-byte ReleaseData, 5-byte jmp destructor)
+?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ	004291de	0041ded2
+??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ	00429c53	00563920
+?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	00429160	0041e6d3
+??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	00429b72	00563920
+?ReleaseData@?$CCountedPointer@VCMeshDataBank@@@@QAEXXZ	0042918c	0041d198
+??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ	00429bf9	005502e0
+
+## Leaf relocations at +2C1 / +2C9 and skeletal COMDAT sizes
+pass 33 text (FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA): +2c1 ?ReleaseData@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAEXXZ, +2c9 ?ReleaseData@?$CCountedPointer@VC3DSkeletalMorph@@@@QAEXXZ; ReleaseData x2 0x2c, ??1 x2 0x5
+Codex 2026-12-15 text (define dropped): +2c1 ??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ, +2c9 ??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ; ??1 x2 0x2c, no ReleaseData

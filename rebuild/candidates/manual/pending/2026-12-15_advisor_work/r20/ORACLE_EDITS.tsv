@@ -1,0 +1,7 @@
+address	field	old	new
+005ba0cc	name	CCountedPointer<class_C3DSkeletalMorph_const>::~CCountedPointer<class_C3DSkeletalMorph_const>	CCountedPointer<class_C3DSkeletalMorph_const>::ReleaseData
+005ba0f8	name	CCountedPointer<class_C3DSkeletalMorph>::~CCountedPointer<class_C3DSkeletalMorph>	CCountedPointer<class_C3DSkeletalMorph>::ReleaseData
+005ba4f1	name	_global::TailJmp__Dest_val_std__allocator_CCountedPointer_005ba4f1	CCountedPointer<class_C3DSkeletalMorph>::~CCountedPointer<class_C3DSkeletalMorph>
+005ba765	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::find_if
+005ba778	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::find_if
+005bc2d7	name	_global::StdList_Dtor_005bc2d7	std::vector<std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet> >::~vector

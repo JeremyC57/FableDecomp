@@ -1,0 +1,8 @@
+old_symbol	target
+??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	005ba0cc
+??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ	005ba0f8
+?_Dest_val@@YIXPAUAlloc@@PAUCountedPtr@@@Z	005ba4f1
+_FableUmove_005ba765@4	005ba765
+_FableUmove_005ba778@4	005ba778
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	005bc2d7
+??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	005bbfd6

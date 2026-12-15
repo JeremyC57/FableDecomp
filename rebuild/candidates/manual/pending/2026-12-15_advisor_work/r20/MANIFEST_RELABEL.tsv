@@ -1,0 +1,8 @@
+address	module	name	manifest_name_now	manifest_module_now
+005ba0cc	CCountedPointer<class_C3DSkeletalMorph_const>	ReleaseData	~CCountedPointer<class_C3DSkeletalMorph_const>	CCountedPointer<class_C3DSkeletalMorph_const>
+005ba0f8	CCountedPointer<class_C3DSkeletalMorph>	ReleaseData	~CCountedPointer<class_C3DSkeletalMorph>	CCountedPointer<class_C3DSkeletalMorph>
+005ba4f1	CCountedPointer<class_C3DSkeletalMorph>	~CCountedPointer<class_C3DSkeletalMorph>	TailJmp__Dest_val_std__allocator_CCountedPointer_005ba4f1	_global
+005ba4e5	CCountedPointer<class_C3DSkeletalMorph_const>	~CCountedPointer<class_C3DSkeletalMorph_const>	-	-
+005ba765	std	find_if	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+005ba778	std	find_if	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+005bc2d7	std::vector<std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet> >	~vector	StdList_Dtor_005bc2d7	_global

@@ -1,0 +1,28 @@
+address	field	old	new
+005ba0cc	Source	00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0cc.cpp	00/5b/CCountedPointerC3DSkeletalMorphconst_ReleaseData_005ba0cc.cpp
+005ba0cc	TestSource	00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0cc_test.cpp	00/5b/CCountedPointerC3DSkeletalMorphconst_ReleaseData_005ba0cc_test.cpp
+005ba0cc	PassPattern	PASS_005ba0cc	005ba0cc_TEST PASS
+005ba0f8	Source	00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0f8.cpp	00/5b/CCountedPointerC3DSkeletalMorph_ReleaseData_005ba0f8.cpp
+005ba0f8	TestSource	00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba0f8_test.cpp	00/5b/CCountedPointerC3DSkeletalMorph_ReleaseData_005ba0f8_test.cpp
+005ba0f8	PassPattern	PASS_005ba0f8	005ba0f8_TEST PASS
+005ba4f1	Module	_global	CCountedPointer<class_C3DSkeletalMorph>
+005ba4f1	Source	00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba4f1.cpp	00/5b/CCountedPointerC3DSkeletalMorph_CCountedPointer_005ba4f1.cpp
+005ba4f1	TestSource	00/5b/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005ba4f1_test.cpp	00/5b/CCountedPointerC3DSkeletalMorph_CCountedPointer_005ba4f1_test.cpp
+005ba4f1	PassPattern	DESTVAL_FWD_OK	005ba4f1_TEST PASS
+005ba4f1	CompilerFlags	-	/O2 /Oy /W3 /Gr /Os
+005ba765	Source	00/5b/std_Umove_005ba765.cpp	00/5b/std_find_if_005ba765.cpp
+005ba765	TestSource	00/5b/std_Umove_005ba765_test.cpp	00/5b/std_find_if_005ba765_test.cpp
+005ba765	PassPattern	UMOVE_005ba765_OK	005ba765_TEST PASS
+005ba765	CompilerFlags	-	/O2 /Oy /W3 /Gr /Os
+005ba778	Source	00/5b/std_Umove_005ba778.cpp	00/5b/std_find_if_005ba778.cpp
+005ba778	TestSource	00/5b/std_Umove_005ba778_test.cpp	00/5b/std_find_if_005ba778_test.cpp
+005ba778	PassPattern	UMOVE_005ba778_OK	005ba778_TEST PASS
+005ba778	CompilerFlags	-	/O2 /Oy /W3 /Gr /Os
+005bc2d7	Module	_global	std::vector<std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet> >
+005bc2d7	Source	00/5b/OnReadFinished_OnReadFinished_005bc2d7.cpp	00/5b/stdvectorpairCMeshInfoCEngineTextureMorphSet_vector_005bc2d7.cpp
+005bc2d7	TestSource	00/5b/OnReadFinished_OnReadFinished_005bc2d7_test.cpp	00/5b/stdvectorpairCMeshInfoCEngineTextureMorphSet_vector_005bc2d7_test.cpp
+005bc2d7	PassPattern	AUTO_TINY_005bc2d7_TEST PASS	005bc2d7_TEST PASS
+005bc2d7	CompilerFlags	-	/O2 /Oy /W3 /Gr /Os
+005bbfd6	CompilerFlags	-	/O2 /Oy /W3 /Gr /Os
+005bbf9d	CompilerFlags	-	/O2 /Oy /W3 /Gr /Os
+005bc1b0	CompilerFlags	/O2 /Oy /W3 /Os /Oy-	/O2 /Oy /W3 /Gr /Os

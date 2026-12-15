@@ -1,0 +1,11 @@
+address	from	to
+005b9641	-	agree_pdb
+005ba0f8	split_fixable	agree_pdb
+005ba4e5	-	agree_pdb
+005ba4f1	split_unknown	agree_pdb
+005ba765	standin	agree_std
+005ba778	standin	agree_std
+005bbe32	split_unknown	agree_std
+005bbfd6	agree_std	agree_pdb
+005bc29e	split_unknown	agree_std
+005bc2d7	agree_unverified	agree_pdb

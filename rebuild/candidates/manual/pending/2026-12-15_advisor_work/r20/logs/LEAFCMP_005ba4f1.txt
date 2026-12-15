@@ -1,0 +1,4 @@
+?_Dest_val@@YIXPAUAlloc@@PAUCountedPtr@@@Z size 5 diff 0 first []
+  +1 ?Alloc_destroy@@YIXPAUAlloc@@PAUCountedPtr@@@Z
+??1?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ size 5 diff 0 first []
+  +1 ?ReleaseData@?$CCountedPointer@VC3DSkeletalMorph@@@@QAEXXZ
