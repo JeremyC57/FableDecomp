@@ -10956,7 +10956,7 @@ address	name	length	bytes
 00416225	CMainGameComponent::GetCurrentServerFrame	4	8b4148c3
 00416359	CMainGameComponent::GetPPlayerInterface	4	8b4120c3
 00419036	CCountedPointer<CGraphicDataBank>::DeleteData	11	85c974068b016a01ff10c3
-0041ca3e	_global::SetMember_dword0x138_0041ca3e	13	8b442404898138010000c20400
+0041ca3e	CTCInventory::SetThingSlotToSwap	13	8b442404898138010000c20400
 00428ae7	CCountedPointer<CMeshDataBank>::DeleteData	11	85c974068b016a01ff10c3
 00428b10	CCountedPointer<NUISystem::CComponent>::DeleteData	11	85c974068b016a01ff10c3
 00429b72	CCountedPointer::~CCountedPointer	5	e9e9f5ffff
@@ -36914,7 +36914,7 @@ address	name	length	bytes
 00437670	CPlayerGui::DrawScreenFade	50	56578b7c240c8bf18b8e6801000057e8241f21008b46108b48288a417084c0740c8b8e0802000057e8dacf20005f5ec20400
 00437820	std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	12	8b89d0010000e873c72000c3
 00437950	CPlayerGui::OnHeroHit	33	d9053cba2901d9442404dae9dfe0f6c4447b0b8b89d8010000e8ee602100c20400
-004382c0	CPlayerGui::PrepareForLoad	30	518b81c40200008b91c00200006830e44300508d4c2408e83470000059c3
+004382c0	CPlayerGui::ForceClearGui	30	518b81c40200008b91c00200006830e44300508d4c2408e83470000059c3
 004382e0	CPlayerGui::SetButtonAlpha	44	8a442408d944240c84c074108b81600200008b4c2404d91c88c20c008b916c0200008b442404d91c82c20c00
 004383d0	CPlayerGui::UpdateQuestInfoIfHeroAlive	46	568bf18b4e08e8951501008d4834e86d975c0085c07415f6809100000001750c8b8ec80100005ee9321f21005ec3
 00438400	CPlayerGui::Close	54	8a44240484c0741cc7819402000001000000c7819802000000000000e80ffeffffc20400c7819402000003000000e8fdfdffffc20400

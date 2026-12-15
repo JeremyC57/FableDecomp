@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+0041c972.obj : error LNK2005: "void __fastcall CObservable_AddExclusiveObserver(struct CObservable *,int,void *)" (?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z) already defined in 0041c965.obj
+0041ca31.obj : error LNK2005: "void __fastcall CObservable_AddExclusiveObserver(struct CObservable *,void *,void *)" (?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z) already defined in 0041c994.obj
+0041ca52.obj : error LNK2005: "void __fastcall CObservable_AddExclusiveObserver(struct CObservable *,void *,void *)" (?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z) already defined in 0041c994.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_N1_INV1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+004382c0   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+004382c0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+004382c0   WARN RELOC_NAME: ??_9@$B3AE -> 0043e430 labelled 'CThingFilter_IsValid::operator()'
+004382c0   RELOCATION_MATCH PASS   ForceClearGui
+
+WINS: 1
+  004382c0 RELOCATION_MATCH CPlayerGui::?ForceClearGui@CPlayerGui@@QAEXXZ

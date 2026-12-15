@@ -234,6 +234,17 @@ public:
     EHeroExperienceStatCategory GetAbilityStatType(EHeroAbility) const;
     long GetAbilityMaximumLevelWithRenown(EHeroAbility);
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_SWAPSETTERS
+    // Opt-in (PLAN3 N1 kit N1_INV1, rows 0x0041C965 / 0x0041C972 / 0x0041C994): FableWin.pdb publics
+    // ?SetSpellToAssign@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z, ?SetSpellSlotToSwap@CTCInventoryAbilities@@QAEXJ@Z and
+    // ?SetComponentSlotToSwap@CTCInventoryAbilities@@QAEXPAVCComponent@NUISystem@@@Z, Ego_r.pdb release\ui_manager.obj procs 51-53
+    // (13 bytes each; Ego_r folds them onto CTCInventory's setters, retail keeps them apart). Out of line in retail:
+    // `mov eax,[esp+4] ; mov [ecx+0x134/0x138/0x13c],eax ; ret 4`. Inline in-class bodies, as the landed caller
+    // NUISystem::CManager::Action 0x0041E6D3 models them (its object emits pick-any copies); the home rows emit the same COMDATs.
+    void SetSpellToAssign(EHeroAbility ability) { SpellToAssign = ability; }                                     // 0x0041C965
+    void SetSpellSlotToSwap(long slot) { SpellSlotToSwap = slot; }                                                // 0x0041C972
+    void SetComponentSlotToSwap(NUISystem::CComponent* component) { PComponentSlotToSwap = component; }           // 0x0041C994
+#endif
 private:
 #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_EXPRESSIONS
     // Nested opt-in (chunk 867): ?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ

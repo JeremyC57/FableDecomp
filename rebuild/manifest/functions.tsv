@@ -694,7 +694,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0041c994	SetComponentSlotToSwap	CTCInventoryAbilities	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CObservable_AddExclusiveObserver_0041c994.cpp
 0041c9c0	`scalar deleting destructor'	CSurface	__thiscall	void *	2	CSurface *,unsigned int	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CLandscapeBackgroundPatch_vectordeletingdestructor_0041c9c0.cpp
 0041ca31	SetThingToAssign	CTCInventory	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CObservable_AddExclusiveObserver_0041ca31.cpp
-0041ca3e	SetMember_dword0x138_0041ca3e	_global	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CObservable_AddExclusiveObserver_0041ca3e.cpp
+0041ca3e	SetThingSlotToSwap	CTCInventory	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CObservable_AddExclusiveObserver_0041ca3e.cpp
 0041ca52	SetComponentSlotToSwap	CTCInventory	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CObservable_AddExclusiveObserver_0041ca52.cpp
 0041cadc	CYesNo	NUISystem::CYesNo	__thiscall	undefined	2	CTCHeroPodium *,CThing *	0	yes	accepted									
 0041cb10	ProcessEvent	NUISystem::CYesNo	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -1396,7 +1396,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004380a0	GetText	CScreenMessage	__thiscall	CWideString	1	CScreenMessage *	1	yes	accepted									
 004381b0	IsHardCoded	CScreenMessage	__thiscall	bool	1	CScreenMessage *	1	yes	accepted									
 00438230	ClearGui	CPlayerGui	__thiscall	void	1	CPlayerGui *	1	yes	accepted									
-004382c0	PrepareForLoad	CPlayerGui	__thiscall	void	1	CWorldMap *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CWorldMap_PrepareForLoad_004382c0.cpp
+004382c0	ForceClearGui	CPlayerGui	__thiscall	void	1	CWorldMap *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CWorldMap_PrepareForLoad_004382c0.cpp
 004382e0	SetButtonAlpha	CPlayerGui	__thiscall	void	4	CPlayerGui *,long,bool,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CPlayerGui_SetButtonAlpha_004382e0.cpp
 00438310	ToggleLiveGui	CPlayerGui	__thiscall	void	1	CPlayerGui *	1	yes	accepted									
 004383d0	UpdateQuestInfoIfHeroAlive	CPlayerGui	__thiscall	void	4	CGameScriptInterface *,CCharString *,long,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CGameScriptInterface_GiveHeroExpression_004383d0.cpp

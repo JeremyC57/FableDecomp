@@ -273,6 +273,16 @@ template <class T> class CCountedPointer;
 #endif
 class CTCInventory : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
 public:
+#ifdef FABLE_RETAIL_CTCINVENTORY_SWAPSETTERS
+    // Nested opt-in (PLAN3 N1 kit N1_INV1, rows 0x0041CA31 / 0x0041CA3E / 0x0041CA52): Ego_r.pdb release\ui_manager.obj procs
+    // 54-56 / FableWin.pdb publics ?SetThingToAssign@CTCInventory@@QAEXJ@Z, ?SetThingSlotToSwap@CTCInventory@@QAEXJ@Z and
+    // ?SetComponentSlotToSwap@CTCInventory@@QAEXPAVCComponent@NUISystem@@@Z (13 bytes each), out of line in retail:
+    // `mov eax,[esp+4] ; mov [ecx+0x134/0x138/0x13c],eax ; ret 4`. Inline in-class bodies, as the landed caller
+    // NUISystem::CManager::Action 0x0041E6D3 models them (its object emits pick-any copies); the home rows emit the same COMDATs.
+    void SetThingToAssign(long thing) { ThingToAssign = thing; }                                                 // 0x0041CA31
+    void SetThingSlotToSwap(long slot) { ThingSlotToSwap = slot; }                                               // 0x0041CA3E
+    void SetComponentSlotToSwap(NUISystem::CComponent* component) { PComponentSlotToSwap = component; }          // 0x0041CA52
+#endif
 #ifdef FABLE_RETAIL_INVENTORY_EXPRESSIONS_PASS26
     // Original FableWin method calls at 01EC93FF, 01EC940E and 01EC995E.
     std::map<long,NUISystem::CComponent*>& GetItemsMenuEntries() { return ItemsMenuEntries; }

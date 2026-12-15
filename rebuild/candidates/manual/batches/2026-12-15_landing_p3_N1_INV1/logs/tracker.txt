@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	0041c965	split_fixable	->	agree_pdb	1	?SetSpellToAssign@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z
+MOVE	0041c972	split_fixable	->	agree_pdb	1	?SetSpellSlotToSwap@CTCInventoryAbilities@@QAEXJ@Z
+MOVE	0041c994	split_fixable	->	agree_pdb	1	?SetComponentSlotToSwap@CTCInventoryAbilities@@QAEXPAVCComponent@NUISystem@@@Z
+MOVE	0041ca31	split_fixable	->	agree_pdb	1	?SetThingToAssign@CTCInventory@@QAEXJ@Z
+MOVE	0041ca3e	split_fixable	->	agree_pdb	1	?SetThingSlotToSwap@CTCInventory@@QAEXJ@Z
+MOVE	0041ca52	split_fixable	->	agree_pdb	1	?SetComponentSlotToSwap@CTCInventory@@QAEXPAVCComponent@NUISystem@@@Z
+MOVE	004382c0	split_pdb_multi	->	agree_pdb	1	?ForceClearGui@CPlayerGui@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

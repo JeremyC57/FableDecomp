@@ -77131,7 +77131,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0041ca3e'
-        Module = '_global'
+        Module = 'CTCInventory'
         Source = '00/41/CObservable_AddExclusiveObserver_0041ca3e.cpp'
         TestSource = '00/41/CObservable_AddExclusiveObserver_0041ca3e_test.cpp'
         PassPattern = 'PASS_0041ca3e'

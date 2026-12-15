@@ -1,22 +1,20 @@
-#include <cstdio>
+// behaviour test for 0x0041C972 CTCInventoryAbilities::SetSpellSlotToSwap
+#include <stdio.h>
+#include <string.h>
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCINVENTORYABILITIES
+#define FABLE_RETAIL_CTCINVENTORYABILITIES_SWAPSETTERS
+#include "engine/CTCInventoryAbilities.h"
 
-struct CObservable { char pad[0x138]; void* exclusiveObserver; };
 
-void __fastcall CObservable_AddExclusiveObserver(CObservable* self, int edx_unused, void* observer)
-{
-    self->exclusiveObserver = observer;
-}
-
+static unsigned char storage[sizeof(CTCInventoryAbilities)];
 int main()
 {
-    CObservable o;
-    o.exclusiveObserver = 0;
-    int dummy = 42;
-    CObservable_AddExclusiveObserver(&o, 0, &dummy);
-    if (o.exclusiveObserver == &dummy) {
-        std::printf("CObservable_0041c972_TEST PASS\n");
-        return 0;
-    }
-    std::printf("CObservable_0041c972_TEST FAIL\n");
-    return 1;
+    memset(storage, 0, sizeof(storage));
+    CTCInventoryAbilities* self = reinterpret_cast<CTCInventoryAbilities*>(storage);
+    self->SetSpellSlotToSwap(7L);
+    int ok = *reinterpret_cast<long*>(storage + 0x138) == (long)(7L);
+    printf(ok ? "CObservable_0041c972_TEST PASS\n" : "FAIL 0041c972\n");
+    return ok ? 0 : 1;
 }

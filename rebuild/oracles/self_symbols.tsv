@@ -255,12 +255,12 @@ address	symbol	status	leaf_given
 0041c820	?IsEquivalent@CP@@QBE_NPBU1@@Z	MATCH	IsEquivalent
 0041c830	?NotEqual@CP@@QBE_NPBU1@@Z	MATCH	??9?$pair@
 0041c8c5	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
-0041c965	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z	MATCH	AddExclusiveObserver
-0041c972	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z	MATCH	AddExclusiveObserver
-0041c994	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	MATCH	AddExclusiveObserver
+0041c965	?SetSpellToAssign@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z	MATCH	?SetSpellToAssign@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z
+0041c972	?SetSpellSlotToSwap@CTCInventoryAbilities@@QAEXJ@Z	MATCH	?SetSpellSlotToSwap@CTCInventoryAbilities@@QAEXJ@Z
+0041c994	?SetComponentSlotToSwap@CTCInventoryAbilities@@QAEXPAVCComponent@NUISystem@@@Z	MATCH	?SetComponentSlotToSwap@CTCInventoryAbilities@@QAEXPAVCComponent@NUISystem@@@Z
 0041c9c0	??_GCSurface@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSurface@@UAEPAXI@Z
-0041ca31	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	MATCH	AddExclusiveObserver
-0041ca52	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	MATCH	AddExclusiveObserver
+0041ca31	?SetThingToAssign@CTCInventory@@QAEXJ@Z	MATCH	?SetThingToAssign@CTCInventory@@QAEXJ@Z
+0041ca52	?SetComponentSlotToSwap@CTCInventory@@QAEXPAVCComponent@NUISystem@@@Z	MATCH	?SetComponentSlotToSwap@CTCInventory@@QAEXPAVCComponent@NUISystem@@@Z
 0041cadc	??0CYesNo@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CYesNo
 0041cb70	??0COk@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0COk@
 0041cb9d	?ProcessEvent@COk@NUISystem@@UAEXW4EEvent@2@@Z	MATCH	ProcessEvent
@@ -523,7 +523,7 @@ address	symbol	status	leaf_given
 004380a0	?GetText@CScreenMessage@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	GetText
 004381b0	?IsHardCoded@CScreenMessage@@QBE_NXZ	RELOCATION_MATCH	IsHardCoded
 00438230	?ClearGui@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ClearGui@CPlayerGui@@QAEXXZ
-004382c0	?PrepareForLoad@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	PrepareForLoad@CPlayerGui
+004382c0	?ForceClearGui@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ForceClearGui@CPlayerGui@@QAEXXZ
 00438310	?ToggleLiveGui@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ToggleLiveGui@CPlayerGui@@QAEXXZ
 00438440	?ForceClose@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	ForceClose@CPlayerGui
 00438460	?PrepareForLoad@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	PrepareForLoad
@@ -30571,3 +30571,4 @@ address	symbol	status	leaf_given
 00883640	??$Process@V?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@@CScreenEffectPriorityStack@NScreenEffect@@AAEXPAV?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAVICustomProcessInterface@01@@Z	RELOCATION_MATCH	Process
 00883750	??$Process@V?$list@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@@CScreenEffectPriorityStack@NScreenEffect@@AAEXPAV?$list@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@PAVICustomProcessInterface@01@@Z	RELOCATION_MATCH	Process
 004c6fb0	??0CMessageBase@NTCMessages@@QAE@XZ	RELOCATION_MATCH	??0CMessageBase@NTCMessages@@QAE@XZ
+0041ca3e	?SetThingSlotToSwap@CTCInventory@@QAEXJ@Z	RELOCATION_MATCH	?SetThingSlotToSwap@CTCInventory@@QAEXJ@Z

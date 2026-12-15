@@ -1,0 +1,63 @@
+[step 0] 20:36:17 +1s
+[step 0b] 20:36:24 +8s
+[step 0e] 20:36:27 +11s
+header snapshot: 14 staged sources / tests (0 new); HDR_AS_HEAD 1 rows
+[step 1] 20:36:27 +11s
+[step 1e] 20:36:27 +11s
+header policy: 14 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 20:36:28 +12s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 7
+[step 2] 20:36:28 +12s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 2 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 20:36:30 +14s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 1 replaced (in-place rows) 6
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1031, now 1028; widened or new 0
+respelt selves 7; descriptive lines left on an old spelling 0
+[step 3b] 20:36:30 +14s
+# residual binders: 0
+[step 4] 20:36:35 +19s
+regrade 7 / 7 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 20:36:47 +31s
+header includers to check 185 via 2 headers
+header equivalence: 185 includers, 6 differ (kit rows only: yes)
+[step 5] 20:36:53 +37s
+pk_all EQ 1 NOADDR 10 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 20:37:04 +48s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 20:37:04 +48s
+strong-definition pre-check: 7 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 7 new selves (0 homes define no copy, 0 anonymous-namespace), 49 candidate objects read (7 landed compiled, 0 not compilable), 6 define the self: 6 identical pick-any copies, 0 T3 pick-any debt
+[step 7] 20:38:06 +110s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 20:38:06 +110s
+rename equality 004382c0: OBJEQ_RENAME PASS (1 map lines, 7 sections, 7 symbols)
+[step 7d] 20:38:07 +111s
+leaf equality 0041c965: LEAFEQ PASS (13 bytes, 0 relocations, map 1 lines)
+leaf equality 0041c972: LEAFEQ PASS (13 bytes, 0 relocations, map 1 lines)
+leaf equality 0041c994: LEAFEQ PASS (13 bytes, 0 relocations, map 1 lines)
+leaf equality 0041ca31: LEAFEQ PASS (13 bytes, 0 relocations, map 1 lines)
+leaf equality 0041ca3e: LEAFEQ PASS (13 bytes, 0 relocations, map 1 lines)
+leaf equality 0041ca52: LEAFEQ PASS (13 bytes, 0 relocations, map 1 lines)
+[step 7b] 20:38:10 +114s
+owner link: 7 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=4; LNK2005 symbols or definers gained 0
+[step 8] 20:38:10 +114s
+moves 7 expected 7
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 20:38:19 +123s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 20:38:19 +123s
+[step end] 20:38:19 +123s
+steps (s): 0=7 0b=3 0e=0 1=0 1e=1 1b=0 2=2 3=0 3b=5 4=12 4b=6 5=11 6=0 6b=62 7=0 7c=1 7d=3 7b=0 8=9 9=0 10=0 total=123
+KIT_N1_INV1_GATES_PASS

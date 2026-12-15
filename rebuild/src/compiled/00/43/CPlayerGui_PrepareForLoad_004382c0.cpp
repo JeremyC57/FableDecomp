@@ -1,21 +1,19 @@
-// CPlayerGui::PrepareForLoad() -- tells every GUI illustrator (CDrawBase) to clear its primitives before a load
-// Leaf: PrepareForLoad@CPlayerGui
-// Retail: Fable.exe @ 0x004382C0, 30 bytes. Catalog label CWorldMap::PrepareForLoad is wrong: CWorldMap is 0xfc bytes, and the
-// only caller CQuestManager::UpdateUI_QuestMenu 0x0056AEAD calls it on [0x013B8790], the same object it hands to
-// CPlayerGui 0x00438400 just before. Ego_r.pdb ?PrepareForLoad@CPlayerGui@@QAEXXZ.
+// CPlayerGui::ForceClearGui() -- tells every GUI illustrator (CDrawBase) to clear its primitives
+// Leaf: ?ForceClearGui@CPlayerGui@@QAEXXZ
+// Retail: Fable.exe @ 0x004382C0, 30 bytes. Ego_r.pdb ?ForceClearGui@CPlayerGui@@QAEXXZ (release\player_gui.obj proc 71, 0x0044B0F0,
+// 35 bytes) / FableWin.pdb 0x01A7CAC0; the landed caller CTCBoastUI::Activate 0x0056AD40 binds this name here (0x0056AEAD, on a
+// fresh read of the CPlayerGui singleton word, right after Close 0x00438400). Ego_r orders ClearGui 0x0044B060 / ForceClearGui
+// 0x0044B0F0 / PrepareForLoad 0x0044B120 and retail puts this body right after the landed ClearGui 0x00438230; PrepareForLoad is
+// the 136-byte 0x00438460 (bound so by CWorld 0x004A0220). Respelt (PLAN3 N1 kit N1_INV1) from ?PrepareForLoad@CPlayerGui@@QAEXXZ,
+// the self of 0x00438460 too (engine/CPlayerGui.h FABLE_RETAIL_CPLAYERGUI_CLOSE note; the NAME_FIX it records).
 // Body: std::for_each(Illustrators.begin(), Illustrators.end(), std::mem_fun(&NPlayerGui::CDrawBase::ClearPrimitives)) --
 // STLport for_each 0x0043F310 is __fastcall (hidden return slot in ecx, first in edx, last and the functor on the stack);
 // 0x0043E430 is the compiler's vcall thunk for CDrawBase slot 1 (`mov eax,[ecx] ; jmp [eax+4]`; base body is a bare `ret`).
-// Corrected (rename1, 2026-10-24): CDrawBase has no virtual destructor -- its vtables are two slots long (e.g.
-//   CDrawMoney 0x0125A544, CDrawMiniMap 0x0125A634): slot 0 = ClearPrimitivesIfNecessary (landed per-class overrides
-//   0x00646567, 0x00645829, 0x00643DE5; PDB ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ) and slot 1 =
-//   ClearPrimitives (landed CDrawMiniMap override 0x00644660, the empty base 0x00442760; PDB
-//   ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ). The earlier comments called slot 0 a virtual destructor and
-//   slot 1 an inferred "PrepareForLoad"; bytes are unchanged (no vtable is emitted here).
-// Renamed (rename1, 2026-10-24) from the catalog name CWorldMap::PrepareForLoad (this source, its symbol and the ps1
-//   Module already said CPlayerGui).
+// CDrawBase has no virtual destructor -- its vtables are two slots long (e.g. CDrawMoney 0x0125A544, CDrawMiniMap 0x0125A634):
+//   slot 0 = ClearPrimitivesIfNecessary (PDB ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ) and slot 1 =
+//   ClearPrimitives (landed CDrawMiniMap override 0x00644660, the empty base 0x00442760; PDB ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ).
 // Layout: Illustrators (STLport vector<NPlayerGui::CDrawBase*>) at retail +0x2c0 (Ego_r.pdb +0x2d0); engine/CPlayerGui.h has
-// the PDB offsets, so the class is modelled locally as in ForceOpen 0x004374D0.
+// the PDB offsets, so the class is modelled locally as in ForceOpen 0x004374D0 (in-place respell of that model; T3 header port).
 namespace NPlayerGui {
 class CDrawBase {
 public:
@@ -48,9 +46,9 @@ class CPlayerGui {
 public:
     unsigned char                         _pad00[0x2c0];
     std::vector<NPlayerGui::CDrawBase*>   Illustrators;  // +0x2c0
-    void PrepareForLoad();
+    void ForceClearGui();
 };
-void CPlayerGui::PrepareForLoad()
+void CPlayerGui::ForceClearGui()
 {
     std::for_each(Illustrators.begin(), Illustrators.end(), std::mem_fun(&NPlayerGui::CDrawBase::ClearPrimitives));
 }

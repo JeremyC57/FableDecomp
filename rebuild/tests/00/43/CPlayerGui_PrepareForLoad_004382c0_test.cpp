@@ -1,4 +1,4 @@
-// behaviour test for 0x004382C0
+// behaviour test for 0x004382C0 CPlayerGui::ForceClearGui
 #include <stdio.h>
 namespace NPlayerGui {
 class CDrawBase {
@@ -34,9 +34,9 @@ class CPlayerGui {
 public:
     unsigned char                         _pad00[0x2c0];
     std::vector<NPlayerGui::CDrawBase*>   Illustrators;  // +0x2c0
-    void PrepareForLoad();
+    void ForceClearGui();
 };
-void CPlayerGui::PrepareForLoad()
+void CPlayerGui::ForceClearGui()
 {
     std::for_each(Illustrators.begin(), Illustrators.end(), std::mem_fun(&NPlayerGui::CDrawBase::ClearPrimitives));
 }
@@ -46,7 +46,7 @@ int main()
 {
     NPlayerGui::CDrawBase a; CDrawDerived b; NPlayerGui::CDrawBase* arr[2] = { &a, &b };
     static CPlayerGui g; g.Illustrators._M_start = arr; g.Illustrators._M_finish = arr + 2;
-    g.PrepareForLoad();
+    g.ForceClearGui();
     int ok = a.Prepared == 1 && b.Prepared == 10;
     printf(ok ? "004382c0_TEST PASS\n" : "004382c0_TEST FAIL\n");
     return ok ? 0 : 1;

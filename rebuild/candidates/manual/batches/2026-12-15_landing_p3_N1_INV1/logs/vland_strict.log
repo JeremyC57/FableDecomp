@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0041c965   MATCH            PASS   SetSpellToAssign
+0041c972   MATCH            PASS   SetSpellSlotToSwap
+0041c994   MATCH            PASS   SetComponentSlotToSwap
+0041ca31   MATCH            PASS   SetThingToAssign
+0041ca3e   MATCH            PASS   SetThingSlotToSwap
+0041ca52   MATCH            PASS   SetComponentSlotToSwap
+
+WINS: 6
+  0041c965 MATCH CTCInventoryAbilities::?SetSpellToAssign@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z
+  0041c972 MATCH CTCInventoryAbilities::?SetSpellSlotToSwap@CTCInventoryAbilities@@QAEXJ@Z
+  0041c994 MATCH CTCInventoryAbilities::?SetComponentSlotToSwap@CTCInventoryAbilities@@QAEXPAVCComponent@NUISystem@@@Z
+  0041ca31 MATCH CTCInventory::?SetThingToAssign@CTCInventory@@QAEXJ@Z
+  0041ca3e MATCH CTCInventory::?SetThingSlotToSwap@CTCInventory@@QAEXJ@Z
+  0041ca52 MATCH CTCInventory::?SetComponentSlotToSwap@CTCInventory@@QAEXPAVCComponent@NUISystem@@@Z
