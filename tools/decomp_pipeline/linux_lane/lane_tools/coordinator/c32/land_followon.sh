@@ -14,6 +14,11 @@ waitlock() { for i in $(seq 1 60); do [ -e .git/index.lock ] || return 0; sleep 
 stop() { echo "CHAIN_STOP $*"; waitlock; git reset -q -- $B ghidra_out 2>/dev/null; git checkout -q -- $TOUCH $BOOK rebuild/COVERAGE.json rebuild/COVERAGE.md README.md 2>/dev/null
   git clean -fdq rebuild/src rebuild/tests ghidra_out $B 2>/dev/null; [ -z "$(git status --porcelain -- $TOUCH $B)" ] || echo "RESTORE_INCOMPLETE: check git status"; exit 1; }
 [ -f $N/land_check.sh ] || { echo "no land_check.sh in $N"; exit 1; }
+# (tools02 G1) one shared kit gate: the kit's land_check.sh is the two-line stub (coordinator/kit/land_check.stub.sh), a byte copy of
+# coordinator/kit/land_check.sh (a kit built before tools02 was applied), or a fork listed in coordinator/kit/LEGACY_FORKS.txt; any other fork
+# carries exceptions nobody reviewed (RULINGS A4.0) and stops here unless the coordinator sets ALLOW_KIT_FORK=1
+KG=$C/../kit; if [ -d $KG ] && [ "${ALLOW_KIT_FORK:-0}" != 1 ] && ! cmp -s $N/land_check.sh $KG/land_check.stub.sh && ! cmp -s $N/land_check.sh $KG/land_check.sh \
+  && ! grep -qP "^$(sha1sum $N/land_check.sh | cut -c1-40)\t" $KG/LEGACY_FORKS.txt; then echo "CHAIN_STOP $N/land_check.sh is a new fork (use coordinator/kit/land_check.stub.sh)"; exit 1; fi
 [ -z "$(git status --porcelain -- $TOUCH $BOOK)" ] || { echo "CHAIN_STOP dirty tree under the landing paths"; exit 1; }
 bash $N/land_check.sh $L > $S/land_${T}_$G.log 2>&1 || { tail -15 $S/land_${T}_$G.log; stop "land_check"; }
 grep -qE '_GATES_PASS$' $S/land_${T}_$G.log || { tail -15 $S/land_${T}_$G.log; stop "land_check did not report its gates passed"; }

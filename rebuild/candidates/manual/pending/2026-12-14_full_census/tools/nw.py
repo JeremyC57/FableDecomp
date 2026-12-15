@@ -122,6 +122,10 @@ def sclass(s, t):
     if s2 in pdb: return 'pdb:' + '+'.join(sorted(psets.get(s2, ())))
     if descr.get(t) == s2: return 'descriptive'
     if NS.STANDIN.search(s2) or NS.address_standin(s2, t): return 'placeholder'
+    vb = NS.vft_basis(s2, t) if hasattr(NS, 'vft_basis') else None   # tools02: a ??_7 is classed by its class (owner 2026-12-15, PLAN3 decision 4)
+    if vb in ('rtti', 'pdb_class'): return 'pdb:vft_' + vb
+    if vb == 'descriptive': return 'descriptive'
+    if vb in ('rtti_other', 'unverified'): return 'unverified'
     if NS.is_std(s2) or (s2.startswith('?') and s2 == NS.lib_proven_at(t)): return 'compiler_std'
     return 'unverified'
 by_t = collections.defaultdict(lambda: collections.defaultdict(set))
