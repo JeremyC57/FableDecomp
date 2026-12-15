@@ -27,6 +27,7 @@
 //   erase(iterator) inline (STLport _tree.h: _Rebalance_for_erase 0x0042A34E, free, --count).
 #define FABLE_RETAIL_CTCHEROSTATS_MARRIAGE
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_INLINE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // PLAN3 S2_FC6: the re-reading SetDynamicCast (owner 0x0066C340): the out-of-line GetDef<CBrainDef> copy is the home 0x006D3E80's 104 B (was 112 B)
 #define FABLE_RETAIL_CTCHEROSTATS_LOVERS
 #define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
 #define FABLE_RETAIL_CTCWIFE_MARRY

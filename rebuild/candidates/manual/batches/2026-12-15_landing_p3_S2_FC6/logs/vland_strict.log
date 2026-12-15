@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006d1e30   RELOCATION_MATCH PASS   FrameUpdate
+008338d0   RELOCATION_MATCH PASS   InitialiseFromDef
+
+WINS: 2
+  006d1e30 RELOCATION_MATCH CTCWife::?FrameUpdate@CTCWife@@UAEXXZ
+  008338d0 RELOCATION_MATCH CThingAICreature::?InitialiseFromDef@CThingAICreature@@IAEXXZ
