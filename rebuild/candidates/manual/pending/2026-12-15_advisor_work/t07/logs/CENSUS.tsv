@@ -1,0 +1,13 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Get@CSampleMap@@QAEPAXI@Z	00c3b160	0	-	ok
+?SetCategory@CSoundPlayParameters@@QAEXI@Z	00c1bc00	0	-	ok
+?SetDelay@CSoundPlayParameters@@QAEXI@Z	00c1bbd0	0	-	ok
+?SetPan@CSoundPlayParameters@@QAEXM@Z	00c1bb60	0	-	ok
+?SetFrequencyScale@CSoundPlayParameters@@QAEXM@Z	00c1bc70	0	-	ok
+?SetVolume@CSoundPlayParameters@@QAEXM@Z	00c1bb20	0	-	ok
+?SetFadeIn@CSoundPlayParameters@@QAEXG@Z	00c1bbe0	0	-	ok
+?SetGroup@CSoundPlayParameters@@QAEXG@Z	00c1bbf0	0	rebuild/src/compiled/00/c1/CThing_CThingSetCurrentMapNumberd_00c1bc00.cpp;rebuild/tests/00/c2/CSoundPlayParameterOverride_ApplyTo_00c20580_test.cpp;rebuild/tests/00/c1/PKCCustomDrivers_Add16BitDriver_00c16310_test.cpp;rebuild/tests/00/c1/PKCCustomDrivers_PKCCustomDrivers_00c16580_test.cpp;rebuild/tests/00/c1/PKCCustomDrivers_PKCCustomDrivers_00c165a0_test.cpp;rebuild/tests/00/c1/PKCCustomDrivers_RemoveDriver_00c164b0_test.cpp	ok
+?CreateDriver@CScriptHost@@QAEPAXPAXABUCSoundPlayParameters@@@Z	00c0e870	0	rebuild/src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp;rebuild/tests/00/c1/PKCCustomDrivers_Add16BitDriver_00c16310_test.cpp;rebuild/tests/00/c1/PKCCustomDrivers_PKCCustomDrivers_00c16580_test.cpp;rebuild/tests/00/c1/PKCCustomDrivers_PKCCustomDrivers_00c165a0_test.cpp;rebuild/tests/00/c1/PKCCustomDrivers_RemoveDriver_00c164b0_test.cpp	ok
+?Add@CDriverMap@@QAEXPAUCLoadLog@@PAXI@Z	00c3ab50	0	-	ok
+?SetLooped@CSoundPlayParameters@@QAEX_N@Z	00c1bc10	0	-	ok
+# residual binders: 0

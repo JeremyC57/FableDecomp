@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00c3ab50	split_unknown	->	standin	1	?Add@CIndexMap_00c3ab50@@QAEXPAVCLoadLog@@PAXK@Z
+MOVE	00c3b160	split_unknown	->	standin	1	?Get@CIndexMap_00c3b160@@QAEPAXK@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

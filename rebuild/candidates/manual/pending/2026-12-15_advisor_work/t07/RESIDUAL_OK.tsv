@@ -1,0 +1,3 @@
+symbol	reason
+?SetGroup@CSoundPlayParameters@@QAEXG@Z	every hit is the other overload SetGroup(unsigned int) (0x00C1BC00 self and its includer tests, ?SetGroup@CSoundPlayParameters@@QAEXI@Z); no landed source spells the unsigned short overload after this kit
+?CreateDriver@CScriptHost@@QAEPAXPAXABUCSoundPlayParameters@@@Z	every hit is the owner spelling CreateDriver(CSample*, const CSoundPlayParameters&) returning CDriver* (0x00C0E870 self and the PKCCustomDrivers tests); the void* overload was 0x00C2E2B0 local model only

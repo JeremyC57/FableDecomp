@@ -1,0 +1,14 @@
+old	new
+?Get@CSampleMap@@QAEPAXI@Z	?Get@CIndexMap_00c3b160@@QAEPAXK@Z
+?SetCategory@CSoundPlayParameters@@QAEXI@Z	?SetGroup@CSoundPlayParameters@@QAEXI@Z
+?SetDelay@CSoundPlayParameters@@QAEXI@Z	?SetLoopCount@CSoundPlayParameters@@QAEXH@Z
+?SetLoopEnd@CSoundPlayParameters@@QAEXI@Z	?SetMaxDist@CSoundPlayParameters@@QAEXM@Z
+?SetLoopStart@CSoundPlayParameters@@QAEXI@Z	?SetMinDist@CSoundPlayParameters@@QAEXM@Z
+?SetPan@CSoundPlayParameters@@QAEXM@Z	?SetPitchVar@CSoundPlayParameters@@QAEXM@Z
+?SetFrequencyScale@CSoundPlayParameters@@QAEXM@Z	?SetProbability@CSoundPlayParameters@@QAEXM@Z
+?SetVolume@CSoundPlayParameters@@QAEXM@Z	?SetGain@CSoundPlayParameters@@QAEXM@Z
+?SetFadeIn@CSoundPlayParameters@@QAEXG@Z	?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z
+?SetGroup@CSoundPlayParameters@@QAEXG@Z	?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z
+?CreateDriver@CScriptHost@@QAEPAXPAXABUCSoundPlayParameters@@@Z	?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z
+?Add@CDriverMap@@QAEXPAUCLoadLog@@PAXI@Z	?Add@CIndexMap_00c3ab50@@QAEXPAVCLoadLog@@PAXK@Z
+?SetLooped@CSoundPlayParameters@@QAEX_N@Z	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z
