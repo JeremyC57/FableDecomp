@@ -1,0 +1,3 @@
+00cb2590.obj : error LNK2005: "long __fastcall ImeUi_ProcessMessage(struct HWND__ *,unsigned int,unsigned int,long,bool *)" (?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z) already defined in 00cb48a0.obj
+00cb2590.obj : error LNK2005: "void __fastcall ImeUi_RenderUI(bool,bool)" (?ImeUi_RenderUI@@YIX_N0@Z) already defined in 00cb48a0.obj
+00cb2590.obj : error LNK2005: "bool g_bInitialized" (?g_bInitialized@@3_NA) already defined in 00cb48a0.obj

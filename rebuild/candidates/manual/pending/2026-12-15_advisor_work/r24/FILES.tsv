@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/cb/global_ImeUiProcessMessage_00cb48a0.cpp	8f86a0557258e41c198b6ecb3541b834f1ffe615	881	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r24/stage/rebuild/src/compiled/00/cb/global_ImeUiProcessMessage_00cb48a0.cpp	replace	0aab7d74a75b7c702c650ff2369f66543b4b3c14
+rebuild/tests/00/cb/global_ImeUiProcessMessage_00cb48a0_test.cpp	f59112508bd70855094c22802794700f37ac0648	186	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r24/stage/rebuild/tests/00/cb/global_ImeUiProcessMessage_00cb48a0_test.cpp	replace	accdb4ebea42936dbd9dd17f839ccac8a818e27b
+rebuild/tests/00/cb/global_ComposeCandidateLine_00cb2590_test.cpp	a7109addb4845c6121dafbc58b33f59a3f316a00	199	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r24/stage/rebuild/tests/00/cb/global_ComposeCandidateLine_00cb2590_test.cpp	replace	6bfd81333d7d5919f8eb5730e800b988383fb818

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00cb48a0   RELOCATION_MATCH PASS   ImeUi_ProcessMessage
+00cb2590   RELOCATION_MATCH PASS   ComposeCandidateLine
+
+WINS: 2
+  00cb48a0 RELOCATION_MATCH _global::?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z
+  00cb2590 RELOCATION_MATCH _global::?ComposeCandidateLine@@YIXPAGHPBG@Z

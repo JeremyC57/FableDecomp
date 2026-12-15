@@ -1,0 +1,3 @@
+replace rebuild/src/compiled/00/cb/global_ImeUiProcessMessage_00cb48a0.cpp
+replace rebuild/tests/00/cb/global_ImeUiProcessMessage_00cb48a0_test.cpp
+replace rebuild/tests/00/cb/global_ComposeCandidateLine_00cb2590_test.cpp
