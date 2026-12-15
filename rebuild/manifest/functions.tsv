@@ -26463,7 +26463,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00885420	SetScreenFilterParams	CEnvironmentSpellEffectInterface	__thiscall	void	7	CEnvironmentSpellEffectInterface *,float,float,float,float,CRGBFloatColour *,bool	1	yes	accepted									
 008854a0	InterpolateRadialBlurParams	CEnvironmentSpellEffectInterface	__fastcall	CRadialBlurParams	3	float,CRadialBlurParams *,CRadialBlurParams *	1	yes	accepted									
 00885680	InterpolateRadialBlurPositionParams	CEnvironmentSpellEffectInterface	__fastcall	CRadialBlurPositionParams	3	float,CRadialBlurPositionParams *,CRadialBlurPositionParams *	1	yes	accepted									
-008857e0	SetAsAlliedWithFaction	_global	__thiscall	void	2	CFaction *,CFaction *	1	yes	accepted									
+008857e0	GetRenderFrameInterpolatedRadialBlurParameters	CEnvironmentSpellEffectInterface	__thiscall	void	2	CFaction *,CFaction *	1	yes	accepted									
 00885900	GetRenderFrameInterpolatedDisplacementParameters	CEnvironmentSpellEffectInterface	__thiscall	CIDrawEnvironmentDisplacementParameters	2	CEnvironmentSpellEffectInterface *,float	1	yes	accepted									
 008859f0	GetRenderFrameInterpolatedScreenFilterParameters	CEnvironmentSpellEffectInterface	__thiscall	bool	2	CEngineInternalPrimitive2DStaticMesh *,CMatrix3x4 *	1	yes	accepted									
 00885a80	CIDrawEnvironmentRadialBlurParameters	CIDrawEnvironmentRadialBlurParameters	__thiscall	void	2	CPreTransposedBoneMatrix *,CMatrix3x4 *	1	yes	accepted									

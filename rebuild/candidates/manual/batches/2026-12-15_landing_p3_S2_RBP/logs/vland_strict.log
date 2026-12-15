@@ -1,0 +1,13 @@
+addr       parity           behav  name
+008857e0   RELOCATION_MATCH PASS   GetRenderFrameInterpolatedRadialBlurParameters
+008853a0   RELOCATION_MATCH PASS   SetRadialBlurParams
+008854a0   RELOCATION_MATCH PASS   InterpolateRadialBlurParams
+00885680   RELOCATION_MATCH PASS   InterpolateRadialBlurPositionParams
+00885a80   MATCH            PASS   CIDrawEnvironmentRadialBlurParameters
+
+WINS: 5
+  008857e0 RELOCATION_MATCH CEnvironmentSpellEffectInterface::?GetRenderFrameInterpolatedRadialBlurParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentRadialBlurParameters@@M@Z
+  008853a0 RELOCATION_MATCH CEnvironmentSpellEffectInterface::?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXMMMMMM_N@Z
+  008854a0 RELOCATION_MATCH CEnvironmentSpellEffectInterface::?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCRadialBlurParams@1@MABU21@0@Z
+  00885680 RELOCATION_MATCH CEnvironmentSpellEffectInterface::?InterpolateRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@SI?AUCRadialBlurPositionParams@1@MABU21@0@Z
+  00885a80 MATCH CIDrawEnvironmentRadialBlurParameters::??0CIDrawEnvironmentRadialBlurParameters@@QAE@ABU0@@Z

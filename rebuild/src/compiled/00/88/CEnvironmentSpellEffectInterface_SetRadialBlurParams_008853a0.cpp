@@ -7,12 +7,10 @@
 // Callees: the vector overload @ 0x00885070 (on `this`, ecx passed straight through: the strength vector by address, a, the radius vector by address, b, c, d, e).
 // Shape: a 0x18-byte frame holding the two temporaries (the radius splat at the bottom, the strength splat above it), built as dword copies of the argument
 // slots, then the seven pushes last-first; `add esp,18h ; ret 1Ch`.
-#include "engine/C3DVector.h"
-
-class CEnvironmentSpellEffectInterface { public:
-    void SetRadialBlurParams(const C3DVector& strength, float a, const C3DVector& radius, float b, float c, float d, bool e);   // 0x00885070
-    void SetRadialBlurParams(float strength, float a, float radius, float b, float c, float d, bool e);
-};
+// Header port (PLAN3 S2_RBP): the row-local CEnvironmentSpellEffectInterface model goes; both overloads come from
+//   engine/CEnvironmentSpellEffectInterface.h (opt-in SETRADIALBLURPARAMS).
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_SETRADIALBLURPARAMS
+#include "engine/CEnvironmentSpellEffectInterface.h"
 
 void CEnvironmentSpellEffectInterface::SetRadialBlurParams(float strength, float a, float radius, float b, float c, float d, bool e)
 {

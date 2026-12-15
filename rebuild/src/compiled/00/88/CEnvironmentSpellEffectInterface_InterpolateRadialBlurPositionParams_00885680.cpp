@@ -14,24 +14,11 @@
 //   through C3DVector's inline operator* (float) / operator+ (temporaries; the right operand evaluated first, the sums
 //   copied dword-wise into a named result local) or a plain copy of `to`'s centre; `return result;` is the memberwise
 //   user copy constructor (the two track kinds straight from the registers that held them for the compares).
-enum ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION { ENVIRONMENT_RADIAL_BLUR_TRACK_NONE };
-
-#include "engine/C3DVector.h"
-
-class CEnvironmentSpellEffectInterface {
-public:
-    struct CRadialBlurPositionParams {                          // PDB, 0x20 bytes
-        C3DVector                              AreaCenter;      // +0x00
-        C3DVector                              BlurCenter;      // +0x0C
-        ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION AreaTrackPos;    // +0x18
-        ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION BlurTrackPos;    // +0x1C
-        CRadialBlurPositionParams() { }
-        CRadialBlurPositionParams(const CRadialBlurPositionParams& o)
-            : AreaCenter(o.AreaCenter), BlurCenter(o.BlurCenter), AreaTrackPos(o.AreaTrackPos), BlurTrackPos(o.BlurTrackPos) { }
-    };
-    static CRadialBlurPositionParams __fastcall InterpolateRadialBlurPositionParams(float t, const CRadialBlurPositionParams& from,
-                                                                                   const CRadialBlurPositionParams& to);
-};
+// Header port (PLAN3 S2_RBP): the row-local enum / class models go; the record and the static come from
+//   engine/CEnvironmentSpellEffectInterface.h (opt-ins RADIALBLUR_CTORS, RADIALBLUR_INTERPOLATE).
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_RADIALBLUR_CTORS
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_RADIALBLUR_INTERPOLATE
+#include "engine/CEnvironmentSpellEffectInterface.h"
 
 CEnvironmentSpellEffectInterface::CRadialBlurPositionParams __fastcall
 CEnvironmentSpellEffectInterface::InterpolateRadialBlurPositionParams(float t, const CRadialBlurPositionParams& from,

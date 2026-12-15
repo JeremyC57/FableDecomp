@@ -22,12 +22,12 @@ struct CIDrawEnvironmentRadialBlurParameters {
     C3DVector                               AreaCenter;          // +0x0c
     CRGBFloatColour                         ThresholdColour;     // +0x18
     CRGBFloatColour                         IntensityColour;     // +0x28
-    float                                   Length;              // +0x38
-    float                                   Fade;                // +0x3c
-    float                                   Range;               // +0x40
-    float                                   Twist;               // +0x44
+    float Length; float Fade; float Range; float Twist;          // +0x38 / +0x3c / +0x40 / +0x44 (one line, so the opt-in below is line-neutral)
     ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION  BlurTrackPos;        // +0x48
     ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION  AreaTrackPos;        // +0x4c
+#ifdef FABLE_RETAIL_CIDRAWENVIRONMENTRADIALBLURPARAMETERS_CTORS
+    CIDrawEnvironmentRadialBlurParameters() {} CIDrawEnvironmentRadialBlurParameters(const CIDrawEnvironmentRadialBlurParameters& other);   // PLAN3 S2_RBP: FableWin.pdb ??0..@QAE@XZ 0x0244D6B0 (inline, empty) / @QAE@ABU0@@Z 0x02A57720 = retail 0x00885A80 (out of line)
+#endif
 };
 struct CIDrawEnvironmentDisplacementParameters {
     CRGBFloatColour                         MonochromeEffectColour; // +0x00

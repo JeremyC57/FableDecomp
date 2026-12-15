@@ -2658,8 +2658,8 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?clear@list_T_00883c80@std@@QAEXXZ	00882c00	00883c80
 ?Erase@CRetailTree_erase00882bc0@@QAEXPAUnode@1@@Z	00882bc0	00883d60
 ??0CIDrawEnvironmentRadialBlurParameters@@QAE@ABU0@@Z	00885a80	008857e0
-?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurParams@@MABU2@0@Z	008854a0	008857e0
-?InterpolateRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurPositionParams@@MABU2@0@Z	00885680	008857e0
+?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCRadialBlurParams@1@MABU21@0@Z	008854a0	008857e0
+?InterpolateRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@SI?AUCRadialBlurPositionParams@1@MABU21@0@Z	00885680	008857e0
 ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z	00886160	008861d0
 ?RebalanceWeights@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ	00886200	00887a30
 ?RestoreDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ	00887380	00887a30

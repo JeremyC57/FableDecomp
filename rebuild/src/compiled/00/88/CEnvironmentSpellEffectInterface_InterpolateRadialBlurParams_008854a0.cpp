@@ -11,29 +11,13 @@
 //   (in that order) are written straight into a named result local, the colours go through CRGBFloatColour's inline
 //   operator* (float) and operator+ (temporaries, the sums copied dword-wise), and `return result;` is the implicit
 //   bitwise copy (12-dword `rep movsd`; VC7.1 has no NRVO).
-class CRGBFloatColour {
-public:
-    float R, G, B, A;
-    CRGBFloatColour() { }
-    CRGBFloatColour(float r, float g, float b, float a) : R(r), G(g), B(b), A(a) { }
-    CRGBFloatColour operator*(float f) const { return CRGBFloatColour(R * f, G * f, B * f, A * f); }
-    CRGBFloatColour operator+(const CRGBFloatColour& o) const { return CRGBFloatColour(R + o.R, G + o.G, B + o.B, A + o.A); }
-};
-
-class CEnvironmentSpellEffectInterface {
-public:
-    struct CRadialBlurParams {                      // PDB, 0x30 bytes
-        CRGBFloatColour ThresholdColour;            // +0x00
-        CRGBFloatColour IntensityColour;            // +0x10
-        float           Length;                     // +0x20
-        float           Fade;                       // +0x24
-        float           Range;                      // +0x28
-        float           Twist;                      // +0x2C
-        CRadialBlurParams() { }                     // PDB user default ctor (non-POD: hidden result pointer in ecx)
-    };
-    static CRadialBlurParams __fastcall InterpolateRadialBlurParams(float t, const CRadialBlurParams& from,
-                                                                   const CRadialBlurParams& to);
-};
+// Header port (PLAN3 S2_RBP): the row-local CRGBFloatColour / class models go; the record and the static come from
+//   engine/CEnvironmentSpellEffectInterface.h (opt-ins RADIALBLUR_CTORS, RADIALBLUR_INTERPOLATE), the colour operators * (float) and + from
+//   engine/CRGBFloatColour.h (opt-in FABLE_RETAIL_CRGBFLOATCOLOUR).
+#define FABLE_RETAIL_CRGBFLOATCOLOUR
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_RADIALBLUR_CTORS
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_RADIALBLUR_INTERPOLATE
+#include "engine/CEnvironmentSpellEffectInterface.h"
 
 CEnvironmentSpellEffectInterface::CRadialBlurParams __fastcall
 CEnvironmentSpellEffectInterface::InterpolateRadialBlurParams(float t, const CRadialBlurParams& from, const CRadialBlurParams& to)

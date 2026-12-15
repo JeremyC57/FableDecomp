@@ -237984,8 +237984,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008857e0'
         Module = 'CEnvironmentSpellEffectInterface'
-        Source = '00/88/CEnvironmentSpellEffectInterface_SetAsAlliedWithFaction_008857e0.cpp'
-        TestSource = '00/88/CEnvironmentSpellEffectInterface_SetAsAlliedWithFaction_008857e0_test.cpp'
+        Source = '00/88/CEnvironmentSpellEffectInterface_GetRenderFrameInterpolatedRadialBlurParameters_008857e0.cpp'
+        TestSource = '00/88/CEnvironmentSpellEffectInterface_GetRenderFrameInterpolatedRadialBlurParameters_008857e0_test.cpp'
         PassPattern = '008857e0_TEST PASS'
     }
     [pscustomobject]@{

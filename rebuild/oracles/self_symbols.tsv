@@ -12990,10 +12990,10 @@ address	symbol	status	leaf_given
 00885210	?SetRadialBlurCenterAreaScreenPos@CEnvironmentSpellEffectInterface@@QAEXABVC2DVector@@_N@Z	MATCH	SetRadialBlurCenterAreaScreenPos
 008853a0	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXMMMMMM_N@Z	RELOCATION_MATCH	?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXMMMMMM_N@Z
 00885420	?SetScreenFilterParams@CEnvironmentSpellEffectInterface@@QAEXMMMMABVCRGBFloatColour@@_N@Z	MATCH	SetScreenFilterParams
-008857e0	?GetRenderFrameInterpolatedRadialBlurParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentRadialBlurParameters@@M@Z	RELOCATION_MATCH	SetAsAlliedWithFaction
+008857e0	?GetRenderFrameInterpolatedRadialBlurParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentRadialBlurParameters@@M@Z	RELOCATION_MATCH	?GetRenderFrameInterpolatedRadialBlurParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentRadialBlurParameters@@M@Z
 00885900	?GetRenderFrameInterpolatedDisplacementParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentDisplacementParameters@@M@Z	RELOCATION_MATCH	GetRenderFrameInterpolatedDisplacementParameters
 008859f0	?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentScreenFilterParameters@@M@Z	RELOCATION_MATCH	?GetRenderFrameInterpolatedScreenFilterParameters@CEnvironmentSpellEffectInterface@@QAE?AUCIDrawEnvironmentScreenFilterParameters@@M@Z
-00885a80	??0CIDrawEnvironmentRadialBlurParameters@@QAE@ABU0@@Z	MATCH	??0CIDrawEnvironmentRadialBlurParameters
+00885a80	??0CIDrawEnvironmentRadialBlurParameters@@QAE@ABU0@@Z	MATCH	??0CIDrawEnvironmentRadialBlurParameters@@QAE@ABU0@@Z
 00885d90	?Fill_00885d90@@YIXPAUSElement@@0ABU1@@Z	MATCH	Fill_00885d90
 00885dd0	??$uninitialized_fill_n@PAUCThemeWeight@@IU1@@std@@YIPAUCThemeWeight@@PAU1@IABU1@@Z	MATCH	??$uninitialized_fill_n@
 00885e60	?CopyBackward_SElement12_00885e60@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	CopyBackward_SElement12_00885e60

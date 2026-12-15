@@ -14,8 +14,25 @@ enum ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION {ENVIRONMENT_RADIAL_BLUR_TRACK_POSIT
 #endif
 class CEnvironmentSpellEffectInterface {
 public:
+ // Retail opt-in (PLAN3 S2_RBP, row 0x008857E0): the PDB special members of the two radial-blur records, empty / memberwise and inlined in
+ // retail. FableWin.pdb ??0CRadialBlurParams@CEnvironmentSpellEffectInterface@@QAE@XZ (0x0246CC40), ??0CRadialBlurPositionParams@..@@QAE@XZ
+ // (0x0246CE70) and @QAE@ABU01@@Z (0x0246D380); Ego_d Environment_Spell_Effect_Interpolator.obj carries both default constructors. With
+ // them the records are returned through the hidden result pointer in ecx, as 0x008854A0 / 0x00885680 return them.
+#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_RADIALBLUR_CTORS
+ struct CRadialBlurParams {
+  CRadialBlurParams() {}
+  CRGBFloatColour ThresholdColour,IntensityColour;float Length,Fade,Range,Twist;
+ };
+ struct CRadialBlurPositionParams {
+  CRadialBlurPositionParams() {}
+  CRadialBlurPositionParams(const CRadialBlurPositionParams& o)
+   : AreaCenter(o.AreaCenter), BlurCenter(o.BlurCenter), AreaTrackPos(o.AreaTrackPos), BlurTrackPos(o.BlurTrackPos) {}
+  C3DVector AreaCenter,BlurCenter;ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION AreaTrackPos,BlurTrackPos;
+ };
+#else
  struct CRadialBlurParams {CRGBFloatColour ThresholdColour,IntensityColour;float Length,Fade,Range,Twist;};
  struct CRadialBlurPositionParams {C3DVector AreaCenter,BlurCenter;ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION AreaTrackPos,BlurTrackPos;};
+#endif
  struct CDisplacementParams {CRGBFloatColour MonochromeEffectColour;};
 #ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_INSERT_FILTER_PASS30
  struct CScreenFilterParams {
@@ -47,6 +64,20 @@ public:
  CIDrawEnvironmentRadialBlurParameters GetRenderFrameInterpolatedRadialBlurParameters(float frame_fraction);       // 0x008857E0
  CIDrawEnvironmentDisplacementParameters GetRenderFrameInterpolatedDisplacementParameters(float frame_fraction);   // 0x00885900
  CIDrawEnvironmentScreenFilterParameters GetRenderFrameInterpolatedScreenFilterParameters(float frame_fraction);   // 0x008859F0
+#endif
+#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_RADIALBLUR_INTERPOLATE
+ // Retail opt-in (PLAN3 S2_RBP, row 0x008857E0 GetRenderFrameInterpolatedRadialBlurParameters): Ego_r.pdb 0x008C4F90 / 0x008C5150 and
+ // FableWin.pdb 0x02A57250 / 0x02A57460, public static __fastcall (`SI`), retail 0x008854A0 / 0x00885680 (hidden result pointer in ecx,
+ // `from` in edx, t and `to` on the stack). Declarations only; needs the RADIALBLUR_CTORS records.
+ static CRadialBlurParams __fastcall InterpolateRadialBlurParams(float t, const CRadialBlurParams& from, const CRadialBlurParams& to);   // 0x008854A0
+ static CRadialBlurPositionParams __fastcall InterpolateRadialBlurPositionParams(float t, const CRadialBlurPositionParams& from,
+                                                                                const CRadialBlurPositionParams& to);                // 0x00885680
+#endif
+#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_SETRADIALBLURPARAMS
+ // Retail opt-in (PLAN3 S2_RBP, row 0x008853A0): Ego_r.pdb 0x008C4AD0 / 0x008C4E00 and FableWin.pdb 0x02A56BD0 / 0x02A56B30, the two
+ // SetRadialBlurParams overloads, retail 0x00885070 (vectors) and 0x008853A0 (floats, splat into vectors). Declarations only.
+ void SetRadialBlurParams(const C3DVector& strength, float a, const C3DVector& radius, float b, float c, float d, bool e);   // 0x00885070
+ void SetRadialBlurParams(float strength, float a, float radius, float b, float c, float d, bool e);                       // 0x008853A0
 #endif
 #ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_SETRADIALBLURCENTERWORLDPOS
  // Retail opt-in (NF201, 2026-11-20, row 0x0079C750 CTCBulletTime::PlayCreatureOnHitEffect): Ego_r.pdb 0x008C4B60 + FableWin.pdb 0x02A56CC0
