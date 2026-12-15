@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	005d9830	PLAN3 N2 S2_K002: a row-local stand-in spelling of the cached thing def 0x013B8C14; its six census binders (0x005D9830 0x005D9870 0x005D98B0 0x005D98F0 0x005D9930 0x005D9970) now bind ?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A (bound at 0x013B8C14 already, witness 0x005D9B90)

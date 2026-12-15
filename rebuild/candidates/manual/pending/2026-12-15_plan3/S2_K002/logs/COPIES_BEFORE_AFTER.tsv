@@ -1,0 +1,7 @@
+home	def_class	caller	before	after	after_v_head_home
+005da240	CExpressionSubDef	005d9830	DIFFERENT	IDENTICAL	selection only
+005da3c0	CCarriedReadableDef	005d9970	DIFFERENT	IDENTICAL	selection only
+0059350c	CStockItemDef	005d98b0	DIFFERENT	IDENTICAL	selection only
+0042b248	CAugmentationDef	005d9870	DIFFERENT	IDENTICAL	selection only
+005b1e5a	CHeroTitleDef	005d98f0	DIFFERENT	IDENTICAL	selection only
+005da300	CTrophyDef	005d9930	DIFFERENT	IDENTICAL	IDENTICAL

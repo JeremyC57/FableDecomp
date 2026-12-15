@@ -1,0 +1,2 @@
+symbol	reason
+?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	PLAN3 N2 S2_K002: the text-scan hit 0x01229030 (StaticDestruction::Destroy_s_CachedThingDef, source + test) names CTCInventoryItem::s_CachedThingDef with another type, so its object binds another decorated spelling, ?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCThingBaseDef@@@@A, which keeps its own reloc_bindings line (witness 01229030). No landed object outside the kit binds this U?$CThingDefPointer spelling (census binders: the six kit rows only)

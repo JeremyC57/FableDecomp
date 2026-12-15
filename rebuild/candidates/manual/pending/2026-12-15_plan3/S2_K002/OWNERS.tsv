@@ -1,0 +1,7 @@
+address	leaf
+005d9830	?IsExpression@CTCInventoryItem@@SI_NJ@Z
+005d9970	?IsBook@CTCInventoryItem@@SI_NJ@Z
+005d98b0	?IsStockItem@CTCInventoryItem@@SI_NJ@Z
+005d9870	?IsAugmentation@CTCInventoryItem@@SI_NJ@Z
+005d98f0	?IsHeroTitle@CTCInventoryItem@@SI_NJ@Z
+005d9930	?IsTrophy@CTCInventoryItem@@SI_NJ@Z
