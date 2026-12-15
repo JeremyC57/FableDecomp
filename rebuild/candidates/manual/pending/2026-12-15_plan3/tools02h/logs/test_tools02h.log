@@ -1,0 +1,18 @@
+== A. apply_table, FABLE_ROOT = another checkout
+ok   A unpatched writes the other checkout (the bug)
+ok   A patched refuses (exit 1, refusal text)
+ok   A patched leaves both tables unchanged
+== B-E. apply_table, patched
+ok   B FABLE_ROOT_FORCE=1 writes the other checkout
+ok   C FABLE_ROOT unset writes the cwd checkout
+ok   D FABLE_ROOT = the cwd checkout writes it
+ok   E FABLE_ROOT = a plain scratch tree writes it (the tools02f D form)
+== F. apply_rows
+ok   F unpatched copies into the other checkout (the bug)
+ok   F patched refuses and copies nothing
+ok   F patched, FABLE_ROOT = cwd checkout, copies into it
+== G. respell_batch exports the worktree root
+ok   G unpatched leaves FABLE_ROOT on the other checkout
+ok   G patched sets FABLE_ROOT and W to the worktree
+ok   G patched verify_moves passes FABLE_ROOT=ROOT to apply_table
+TEST_TOOLS02H_OK

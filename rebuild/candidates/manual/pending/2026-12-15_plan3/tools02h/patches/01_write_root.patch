@@ -1,0 +1,83 @@
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/lane_root.py b/tools/decomp_pipeline/linux_lane/lane_tools/lane_root.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/lane_root.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/lane_root.py	2026-12-15 18:40:47.411596450 +0000
+@@ -0,0 +1,27 @@
++#!/usr/bin/env python3
++"""lane_root.py (tools02h, V01-2): the checkout a lane tool WRITES into.
++
++`source $S/wine/env.sh` exports FABLE_ROOT=/home/user/FableDecomp (the shared checkout), so a tool run from a worktree after it, and a
++tool that defaulted to that path, wrote the shared rebuild/oracles/reloc_bindings.tsv (V01, 2026-12-15). A writer now takes the git
++toplevel of the current directory. FABLE_ROOT may name the same checkout, or a directory that is no git checkout (a scratch copy a test
++builds); a FABLE_ROOT that is another checkout is refused unless FABLE_ROOT_FORCE=1.
++
++  write_root(tool)   the root to write into, or exit 2 with the reason"""
++import os, subprocess, sys
++
++def toplevel(d=None):
++    try: r = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True, cwd=d)
++    except (OSError, ValueError): return None
++    return os.path.realpath(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip() else None
++
++def write_root(tool):
++    top = toplevel(); env = os.environ.get('FABLE_ROOT', '')
++    if env:
++        e = os.path.realpath(env); etop = toplevel(e) if os.path.isdir(e) else None
++        if top and etop and etop != top and os.environ.get('FABLE_ROOT_FORCE') != '1':
++            sys.exit('%s: FABLE_ROOT=%s is another checkout than the current directory\'s (%s); refusing to write there. Export '
++                     'FABLE_ROOT=%s after sourcing env.sh (it resets FABLE_ROOT to the shared checkout), or set FABLE_ROOT_FORCE=1 to write into '
++                     'FABLE_ROOT on purpose.' % (tool, env, top, top))
++        if not top or etop != top: return e    # a scratch tree (no git checkout), or forced
++    if top: return top
++    sys.exit('%s: the current directory is no git checkout and FABLE_ROOT is unset' % tool)
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_rows.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_rows.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_rows.py	2026-12-15 18:40:27.109797124 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_rows.py	2026-12-15 18:40:47.435293755 +0000
+@@ -2,7 +2,9 @@
+ """Coordinator: copy a hand-back's rows/<addr>.cpp (and rows/<addr>_test.cpp) over the landed files, found BY ADDRESS in
+ rebuild/build_candidates.ps1 (never by a remembered path).   apply_rows.py <handback>/rows [--dry]"""
+ import os, re, sys, shutil
+-R = os.environ.get('FABLE_ROOT', '/home/user/FableDecomp')
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++import lane_root   # noqa: E402  (tools02h: never the shared checkout by default)
++R = lane_root.write_root('apply_rows.py'); print('rows into', R)
+ cat = open(R + '/rebuild/build_candidates.ps1', encoding='utf-8', errors='replace').read()
+ src, tst = {}, {}
+ for m in re.finditer(r"Address = '([0-9a-fA-F]{8})'(.*?)\n\s*\}", cat, re.S):
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_table.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_table.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_table.py	2026-12-15 18:40:27.097797123 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_table.py	2026-12-15 18:40:47.435187900 +0000
+@@ -7,7 +7,10 @@
+ import os, re, sys
+ AN = re.compile(r'\?A0x[0-9a-f]{8}'); NA = lambda s: AN.sub('?A0x', s)   # (tools02f) anonymous-namespace hashes follow the build path
+ from collections import defaultdict
+-R = os.environ.get('FABLE_ROOT', '/home/user/FableDecomp'); p = R + '/rebuild/oracles/reloc_bindings.tsv'
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++import lane_root   # noqa: E402  (tools02h: never the shared checkout by default)
++R = lane_root.write_root('apply_table.py'); p = R + '/rebuild/oracles/reloc_bindings.tsv'
++print('table', p)
+ t = open(p).read(); assert t.endswith('\n')
+ L = t.split('\n')[:-1]; hdr = L[0]; rows = [l.split('\t') for l in L[1:]]
+ def multi(rs):
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-15 18:40:27.117797125 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-15 18:40:47.435471233 +0000
+@@ -451,7 +451,7 @@
+     keep = {p: open(p, 'rb').read() for p in ('rebuild/oracles/reloc_bindings.tsv', 'rebuild/oracles/self_symbols.tsv')}
+     try:
+         if tch:
+-            r = sh(['python3', os.path.join(LT, 'naming_batch/apply_table.py'), tf])
++            r = sh(['python3', os.path.join(LT, 'naming_batch/apply_table.py'), tf], env=dict(os.environ, FABLE_ROOT=ROOT))   # tools02h: the worktree's table
+             if 'misses 0' not in r.stdout + r.stderr: return 'apply_table misses: ' + (r.stdout + r.stderr).strip()[-200:]
+         if selfs:
+             p = 'rebuild/oracles/self_symbols.tsv'; Lx = open(p, encoding='utf-8').read().rstrip('\n').split('\n')
+@@ -478,6 +478,10 @@
+     ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+     a = ap.parse_args()
+     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
++    # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,
++    # pk_all, the tracker) must read and write the worktree, so FABLE_ROOT / W are this worktree for all of them
++    if os.path.realpath(os.environ.get('FABLE_ROOT', ROOT)) != os.path.realpath(ROOT): print('respell_batch: FABLE_ROOT %s -> %s (the worktree)' % (os.environ.get('FABLE_ROOT'), ROOT))
++    os.environ['FABLE_ROOT'] = os.environ['W'] = ROOT
+     os.makedirs(a.out, exist_ok=True); OUTDIR[0] = a.out
+     prep(a) if a.mode == 'prep' else build(a)
+ 
