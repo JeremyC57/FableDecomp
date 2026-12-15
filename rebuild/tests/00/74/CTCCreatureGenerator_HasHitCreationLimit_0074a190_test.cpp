@@ -9,15 +9,15 @@ struct CRetailList_Creature {
         return n;
     }
 };
-static long g_GeneratedCreatureLimit = -1;
-static long g_GeneratedCreatureCount = 0;
+static long RegionCreationLimit = -1;
+static long RegionCreationCount = 0;
 class CTCCreatureGenerator { public:
     CRetailList_Creature CreatedCreatures; long ActiveCreatureLimit; long TotalGenerationLimit; long CreationCount;
     bool HasHitCreationLimit() const
     {
         if (ActiveCreatureLimit != -1 && CreatedCreatures.size() >= (unsigned long)ActiveCreatureLimit)
             return true;
-        if (g_GeneratedCreatureLimit != -1 && g_GeneratedCreatureCount >= g_GeneratedCreatureLimit)
+        if (RegionCreationLimit != -1 && RegionCreationCount >= RegionCreationLimit)
             return true;
         if (TotalGenerationLimit != -1 && CreationCount >= TotalGenerationLimit)
             return true;
@@ -32,11 +32,11 @@ int main()
     if (g.HasHitCreationLimit()) { std::printf("0074a190_TEST FAIL\n"); return 1; }
     g.ActiveCreatureLimit = 2;
     if (!g.HasHitCreationLimit()) { std::printf("0074a190_TEST FAIL\n"); return 1; }
-    g.ActiveCreatureLimit = -1; g_GeneratedCreatureLimit = 5; g_GeneratedCreatureCount = 4;
+    g.ActiveCreatureLimit = -1; RegionCreationLimit = 5; RegionCreationCount = 4;
     if (g.HasHitCreationLimit()) { std::printf("0074a190_TEST FAIL\n"); return 1; }
-    g_GeneratedCreatureCount = 5;
+    RegionCreationCount = 5;
     if (!g.HasHitCreationLimit()) { std::printf("0074a190_TEST FAIL\n"); return 1; }
-    g_GeneratedCreatureLimit = -1; g.TotalGenerationLimit = 51;
+    RegionCreationLimit = -1; g.TotalGenerationLimit = 51;
     if (g.HasHitCreationLimit()) { std::printf("0074a190_TEST FAIL\n"); return 1; }
     g.TotalGenerationLimit = 50;
     if (!g.HasHitCreationLimit()) { std::printf("0074a190_TEST FAIL\n"); return 1; }

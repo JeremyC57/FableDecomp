@@ -1,5 +1,9 @@
 // 0074b2b0 CTCCreatureGenerator::CreateCreatures
-// Flags: none
+// Option S unit (PLAN3 G02 / G06): part of retail tc_creature_generator.obj (both PDBs). The owner holds, in retail address order,
+//   HasHitCreationLimit 0x0074A190, CreateCreaturesUndead 0x0074AF50 and CreateCreatures 0x0074B2B0; thin rows 0x0074A190, 0x0074AF50
+//   and 0x0074DBB0 (the CCreatureAction_OnGenerate constructor this unit emits from its header) include this file and grade its copies.
+//   HasHitCreationLimit is defined once, here, before both callers, so neither reloads ecx after the call (retail's codegen) and
+//   the symbol has one strong definition. Region statics: engine/CTCCreatureGenerator.h FABLE_RETAIL_CTCCREATUREGENERATOR_REGIONCREATIONCOUNT.
 #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 #define FABLE_RETAIL_CCREATUREACTIONBASE_PRECEEDING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
@@ -56,7 +60,7 @@
 #define FABLE_RETAIL_CTCSHAPEMANAGER
 #define FABLE_RETAIL_CTCCREATUREGENERATOR
 #define FABLE_RETAIL_CTCCREATUREGENERATOR_UNDEAD
-#define FABLE_RETAIL_CTCCREATUREGENERATOR_HASHITCREATIONLIMIT_DEFINITION
+#define FABLE_RETAIL_CTCCREATUREGENERATOR_REGIONCREATIONCOUNT
 #include "rebuild_abi.h"
 #include "engine/CSoundPair.h"
 class CAnimationEntry;
@@ -81,6 +85,7 @@ class CAnimationEntry;
 #define FABLE_RETAIL_KRAKEN_ROAR
 #include "engine/CCombatActionBase.h"
 #undef FABLE_RETAIL_KRAKEN_ROAR
+#include "engine/CCreatureAction_UndeadIdleUnderground.h"
 #include "engine/CTCShapeManager.h"
 #include "engine/CTCGeneratedCreature.h"
 #include "engine/CTCCreatureGenerator.h"
@@ -94,6 +99,63 @@ class CAnimationEntry;
 #include "rebuild_abi.h"
 #include "engine/CSoundPair.h"
 #include "engine/CCreatureAction_OnGenerate.h"
+// 0x0074A190 (Option S thin row of this unit): the definition precedes its callers CreateCreaturesUndead / CreateCreatures, as in retail,
+// so VC7.1 knows the callee leaves ecx alone and does not reload `this` for the PeekWorld call that follows (no `mov ecx,esi`,
+// 0x0074AF6B..0x0074AF8A and 0x0074B310..0x0074B327). Three sequential `if (limit != -1 && count >= limit) return true;` tests share the
+// `mov al,1` tail; the list size is the STLport distance loop compared unsigned (`jae`); the region count is compared from memory (`jge`).
+bool CTCCreatureGenerator::HasHitCreationLimit() const
+{
+    if (GenParams.ActiveCreatureLimit != -1 && CreatedCreatures.size() >= (unsigned long)GenParams.ActiveCreatureLimit)
+        return true;
+    if (RegionCreationLimit != -1 && RegionCreationCount >= RegionCreationLimit)
+        return true;
+    if (GenParams.TotalGenerationLimit != -1 && CreationCount >= GenParams.TotalGenerationLimit)
+        return true;
+    return false;
+}
+
+// 0x0074AF50 (Option S thin row of this unit; its notes are in the thin row).
+void CTCCreatureGenerator::CreateCreaturesUndead(CThingCreatureBase* triggerer)
+{
+    if (CreatureFamilies.size() <= 0 || HasHitCreationLimit())
+        return;
+    UndeadTriggered = true;
+    long index = GFRandom(CreatureFamilies.size(), PeekWorld().GetWorldSeed());
+    CDefPointer<const CCreatureGenerationFamilyDef> family;
+    GetDefinitionManager().GetDef(CreatureFamilies.at(index), &family);
+    for (std::vector<long>::const_iterator it = family->Creatures.begin(); it != family->Creatures.end(); ++it) {
+        CDefPointer<const CThingCreatureDef> thing_def;
+        if (GetParentThing().PeekDefinitionManager().GetDef(*it, &thing_def)) {
+            CDefPointer<const CCreatureDef> creature_def;
+            if (thing_def->GetSubDef(&creature_def) && PeekWorld().IsCreatureGenerationEnabledForGroup(creature_def->CreatureGroup)) {
+                C3DVector pos;
+                if (triggerer) {
+                    if (!GetUndeadGenerationPoint(*triggerer, pos))
+                        break;
+                } else {
+                    pos = GetParentThing().GetPos();
+                    if (PExclusionArea && PExclusionArea->IsPosInAnyShape(pos))
+                        break;
+                }
+                CThingAICreatureInit init(0, 0, false, GenParams.ScriptNameOfAllGeneratedCreatures);
+                CThingAICreature* creature = CThingAICreature::Create(*it, pos, GetParentThing().GetPlayerNumber(), init);
+                if (!creature || creature->IsDead())
+                    break;
+                CTCGeneratedCreature* generated = static_cast<CTCGeneratedCreature*>(creature->AddTC("CTCGeneratedCreature", false, 0));
+                generated->SetGenerator(GetParentThing());
+                if (IS_THING_ALIVE(triggerer))
+                    creature->SetCurrentAction(CCreatureAction_UndeadIdleUnderground(*creature));
+                CreatedCreatures.push_back(creature);
+                ++RegionCreationCount;
+                ++CreationCount;
+                if (HasHitCreationLimit())
+                    break;
+            }
+        }
+    }
+}
+
+// 0x0074B2B0, the owner row.
 void CTCCreatureGenerator::CreateCreatures(CThingCreatureBase* pTriggerer)
 {
     if (GetParentThing().HasTC(TCI_CREATURE_GENERATOR_CREATOR))
@@ -144,7 +206,7 @@ void CTCCreatureGenerator::CreateCreatures(CThingCreatureBase* pTriggerer)
                     pcreatedcreature->SetCurrentAction(CCreatureAction_OnGenerate(*pcreatedcreature));
                 }
                 CreatedCreatures.push_back(pcreatedcreature);
-                ++g_GeneratedCreatureCount;
+                ++RegionCreationCount;
                 ++CreationCount;
                 if (HasHitCreationLimit()) break;
             }

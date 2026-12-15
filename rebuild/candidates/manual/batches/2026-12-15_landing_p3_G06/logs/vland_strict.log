@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0074a100   RELOCATION_MATCH PASS   GetNumGeneratedCreatures
+0074a190   RELOCATION_MATCH PASS   HasHitCreationLimit
+0074af50   WARN RELOC_NAME: ??1CThingAICreatureInit@@QAE@XZ -> 004fad50 labelled 'std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>'
+0074af50   RELOCATION_MATCH PASS   CreateCreaturesUndead
+0074b2b0   WARN RELOC_NAME: ??1CThingAICreatureInit@@QAE@XZ -> 004fad50 labelled 'std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>'
+0074b2b0   RELOCATION_MATCH PASS   CreateCreatures
+0074dbb0   RELOCATION_MATCH PASS   CCreatureAction_OnGenerate
+
+WINS: 5
+  0074a100 RELOCATION_MATCH CTCCreatureGenerator::?GetNumGeneratedCreatures@CTCCreatureGenerator@@QBEJXZ
+  0074a190 RELOCATION_MATCH CTCCreatureGenerator::?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ
+  0074af50 RELOCATION_MATCH CTCCreatureGenerator::?CreateCreaturesUndead@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z
+  0074b2b0 RELOCATION_MATCH CTCCreatureGenerator::?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z
+  0074dbb0 RELOCATION_MATCH CCreatureAction_OnGenerate::??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z

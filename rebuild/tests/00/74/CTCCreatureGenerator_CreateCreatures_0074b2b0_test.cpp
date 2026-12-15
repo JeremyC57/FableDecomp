@@ -6,7 +6,7 @@ enum ETCInterfaceType { TCI_CREATURE_GENERATOR_CREATOR };
 struct C3DVector { int X; C3DVector(int x=0):X(x){} };
 struct Trace { int hive, undead, rng, defs, subs, nav, live, made, initLive, errors, kind[4], pos[4], slot[4]; } tr;
 static int scenario, rarity;
-static long g_GeneratedCreatureCount;
+static long RegionCreationCount;
 struct CTCCreatureHive { void Open(){++tr.hive;} } hive;
 struct CTCCreatureNavigation {
     bool IsAbleToNavigateFromPosToPos(const C3DVector& start,const C3DVector& end,float tolerance)const {
@@ -128,7 +128,7 @@ void CTCCreatureGenerator::CreateCreatures(CThingCreatureBase* pTriggerer)
                     pcreatedcreature->SetCurrentAction(CCreatureAction_OnGenerate(*pcreatedcreature));
                 }
                 CreatedCreatures.push_back(pcreatedcreature);
-                ++g_GeneratedCreatureCount;
+                ++RegionCreationCount;
                 ++CreationCount;
                 if (HasHitCreationLimit()) break;
             }
@@ -138,7 +138,7 @@ void CTCCreatureGenerator::CreateCreatures(CThingCreatureBase* pTriggerer)
 
 static bool exercise(unsigned g,int bits,int filters)
 {
-    scenario=bits;rarity=filters;memset(&tr,0,sizeof(tr));world.seed=0;g_GeneratedCreatureCount=4;
+    scenario=bits;rarity=filters;memset(&tr,0,sizeof(tr));world.seed=0;RegionCreationCount=4;
     CTCCreatureGenerator generator;generator.CreationCount=0;generator.limit=(bits&8)?0:((bits&1024)?1:4);
     generator.DoNavCheckOnGeneration=(bits&32)!=0;
     generator.parent.pos=C3DVector(72);hero.pos=C3DVector(90);CThingCreatureBase trigger;trigger.pos=C3DVector(31);
@@ -160,7 +160,7 @@ static bool exercise(unsigned g,int bits,int filters)
         }
     }
     if(tr.errors||tr.live||tr.initLive||tr.hive!=int(!(bits&1)&&(bits&2))||tr.undead!=int(active&&g==4)||
-       tr.made!=made||generator.CreationCount!=made||g_GeneratedCreatureCount!=4+made||generator.CreatedCreatures.size()!=unsigned(made)||
+       tr.made!=made||generator.CreationCount!=made||RegionCreationCount!=4+made||generator.CreatedCreatures.size()!=unsigned(made)||
        tr.nav!=navigationChecks||tr.defs!=reads||tr.subs!=subs||tr.rng!=picks+(active?2:0))return false;
     for(int k=0;k<made;++k){int i=expected[k];if(tr.slot[k]!=i||tr.pos[i]!=positions[k]||tr.kind[i]!=(g==1?1:(g==2 && (bits&256)?2:0))||spawned[i].flags!=3||generator.CreatedCreatures[k]!=spawned+i)return false;}
     return true;

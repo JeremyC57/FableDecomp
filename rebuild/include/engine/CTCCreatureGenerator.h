@@ -96,6 +96,18 @@ public:
     void SetAsActive(bool active);
 #endif
     bool HasHitCreationLimit() const;                        // 0x0074A190
+#ifdef FABLE_RETAIL_CTCCREATUREGENERATOR_REGIONCREATIONCOUNT
+    // Opt-in (PLAN3 G06, the tc_creature_generator unit 0x0074B2B0): the two class statics HasHitCreationLimit 0x0074A190 reads, as Ego_d
+    // spells them (protected, `1JA`): ?RegionCreationCount@CTCCreatureGenerator@@1JA 0x013BAD54 (also bound by FrameUpdate 0x0074C130,
+    // which declares it through FABLE_RETAIL_GENERATOR_FRAME_PASS29 above) and ?RegionCreationLimit@CTCCreatureGenerator@@1JA 0x013824A8
+    // (the class's only other static; its address is the limit HasHitCreationLimit compares the count with). Declarations only.
+protected:
+#ifndef FABLE_RETAIL_GENERATOR_FRAME_PASS29
+    static long RegionCreationCount;                         // 0x013BAD54
+#endif
+    static long RegionCreationLimit;                         // 0x013824A8 (-1 = none)
+public:
+#endif
 #ifdef FABLE_RETAIL_CTCCREATUREGENERATOR_GETNUMGENERATEDCREATURES
     // NF41 opt-in (2026-11-16, row 0x0074A100): Ego_r.pdb 0x0075C1D0 / FableWin.pdb 0x02519000
     // ?GetNumGeneratedCreatures@CTCCreatureGenerator@@QBEJXZ (public const). Declaration only.
@@ -150,25 +162,6 @@ protected:
     CTCShapeManager* PExclusionArea;                         // +0xa4
 };
 FABLE_STATIC_ASSERT_AT(87, sizeof(CTCCreatureGenerator) == 0xa8);
-#if defined(FABLE_RETAIL_CTCCREATUREGENERATOR_HASHITCREATIONLIMIT_DEFINITION) && defined(FABLE_RETAIL_CTCCREATUREGENERATOR_UNDEAD)
-// Opt-in (agentC36, row 0x0074AF50): the DEFINITION of HasHitCreationLimit (the text of the landed row 0x0074A190; a plain
-// non-inline member definition, so only the one TU that models CTCCreatureGenerator.cpp may define this), as in the retail TU, where it
-// is compiled before its callers CreateCreaturesUndead 0x0074AF50 / CreateCreatures 0x0074B2B0: VC7.1 has then seen that the callee
-// leaves ecx alone and does not reload `this` for the PeekWorld call that follows (`call 0x0074A190 ; ... ; call 0x00686A80` with no
-// `mov ecx,esi`, 0x0074AF6B..0x0074AF8A and 0x0074B310..0x0074B327). An `inline __declspec(noinline)` body does NOT give this.
-extern long g_GeneratedCreatureLimit;                        // 0x013824A8
-extern long g_GeneratedCreatureCount;                        // 0x013BAD54
-bool CTCCreatureGenerator::HasHitCreationLimit() const
-{
-    if (GenParams.ActiveCreatureLimit != -1 && CreatedCreatures.size() >= (unsigned long)GenParams.ActiveCreatureLimit)
-        return true;
-    if (g_GeneratedCreatureLimit != -1 && g_GeneratedCreatureCount >= g_GeneratedCreatureLimit)
-        return true;
-    if (GenParams.TotalGenerationLimit != -1 && CreationCount >= GenParams.TotalGenerationLimit)
-        return true;
-    return false;
-}
-#endif
 #else // flattened Ego_r layout (the landed default)
 #include <stddef.h>
 #include "rebuild_abi.h"

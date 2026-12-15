@@ -2138,8 +2138,6 @@ __CIfmod	00bfeb28	006f99b0
 ?IntrosortLoop_007496b0@@YIXPAUSElement4@@00JUSCompare@@@Z	007496b0	00749740
 ?UnguardedInsertionSortAux_00748c10@@YIXPAUSElement4@@00USCompare@@@Z	00748c10	00749740
 ??$GetSubDef@VCCreatureGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureGeneratorDef@@@@@Z	0074d160	00749ea0
-?g_GeneratedCreatureCount@@3JA	013bad54	0074af50
-?g_GeneratedCreatureLimit@@3JA	013824a8	0074a190
 ?helper_4e8a87@EWBlock@@QAEPAUEWeaponClass@@PAU2@PAPAU2@@Z	004e8a87	0074ddb0
 ??_7CCreatureAction_UndeadRiseUp@@6B@	01268f44	0074df80
 ??_7CTCContainerRewardHero@@6B@	01269424	0074e6b0
@@ -46070,3 +46068,4 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?ReadFromParserAsString@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63ee0	00a63fc0
 ??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z	00939a50	0093b640
 ?_M_insert@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QBVCANavQuadTreeNode@@J@2@0@Z	00a80c20	00a80c20
+?RegionCreationLimit@CTCCreatureGenerator@@1JA	013824a8	0074a190

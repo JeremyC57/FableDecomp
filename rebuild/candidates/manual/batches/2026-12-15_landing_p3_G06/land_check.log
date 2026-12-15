@@ -1,0 +1,60 @@
+[step 0] 16:45:52 +0s
+[step 0b] 16:46:00 +8s
+[step 0e] 16:46:07 +15s
+header snapshot: 6 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 16:46:08 +16s
+[step 1e] 16:46:08 +16s
+header policy: 6 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 16:46:09 +17s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 5
+[step 2] 16:46:09 +17s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 16:46:10 +18s
+table lines 3 to apply; 0 adds already in the table
+{'delete': 2, 'add': 1} misses 0
+multi-target before 45 after 45 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 1 (already present 0 )
+[step 3b] 16:46:11 +19s
+# residual binders: 0
+[step 4] 16:46:13 +21s
+regrade 5 / 5 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 16:46:34 +42s
+header includers to check 32 via 1 headers
+header equivalence: 32 includers, 1 differ (kit rows only: yes)
+[step 5] 16:46:37 +45s
+pk_all EQ 102 NOADDR 363 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 16:46:48 +56s
+vtgate2: 4 objects with a vftable, 4 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 16:46:52 +60s
+strong-definition pre-check: 5 row objects, 48 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt
+[step 7] 16:46:58 +66s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 16:46:58 +66s
+[step 7d] 16:46:58 +66s
+leaf equality 0074a100: LEAFEQ PASS (137 bytes, 5 relocations, map 1 lines)
+leaf equality 0074a190: LEAFEQ PASS (75 bytes, 2 relocations, map 2 lines)
+leaf equality 0074af50: LEAFEQ PASS (856 bytes, 39 relocations, map 2 lines)
+leaf equality 0074b2b0: LEAFEQ PASS (1208 bytes, 54 relocations, map 12 lines)
+leaf equality 0074dbb0: LEAFEQ PASS (79 bytes, 5 relocations, map 1 lines)
+[step 7b] 16:47:06 +74s
+owner link: 5 new owner objects + 17 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=6; LNK2005 symbols gained 0
+[step 8] 16:47:17 +85s
+moves 1 expected 1
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 1
+[step 9] 16:47:27 +95s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 16:47:27 +95s
+[step end] 16:47:27 +95s
+steps (s): 0=8 0b=7 0e=1 1=0 1e=1 1b=0 2=1 3=1 3b=2 4=21 4b=3 5=11 6=4 6b=6 7=0 7c=0 7d=8 7b=11 8=10 9=0 10=0 total=95
+KIT_G06_GATES_PASS

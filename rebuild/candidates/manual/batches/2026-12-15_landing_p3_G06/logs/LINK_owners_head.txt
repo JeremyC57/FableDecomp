@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+0074a190.obj : error LNK2005: "public: bool __thiscall CTCCreatureGenerator::HasHitCreationLimit(void)const " (?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ) already defined in 0074a100.obj
+0074af50.obj : error LNK2005: "public: bool __thiscall CTCCreatureGenerator::HasHitCreationLimit(void)const " (?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ) already defined in 0074a100.obj
+0074b2b0.obj : error LNK2005: "public: bool __thiscall CTCCreatureGenerator::HasHitCreationLimit(void)const " (?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ) already defined in 0074a100.obj
+0074dbb0.obj : error LNK2005: "public: bool __thiscall CTCCreatureGenerator::HasHitCreationLimit(void)const " (?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ) already defined in 0074a100.obj
+0074dbb0.obj : error LNK2005: "protected: void __thiscall CTCCreatureGenerator::CreateCreatures(class CThingCreatureBase *)" (?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z) already defined in 0074b2b0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_G06\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

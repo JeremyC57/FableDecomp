@@ -1,54 +1,15 @@
-// CTCCreatureGenerator::HasHitCreationLimit() const -- true when the generator's live creatures reach its active-creature limit, when the world-wide generated-creature count reaches the global limit, or when it has created its total generation limit (each limit -1 = none)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0074A190, length 75 bytes (+ int3 padding).
-// Callees: none. Globals: the global generated-creature limit long @ 0x013824A8 (-1 = none) and the
-// current count long @ 0x013BAD54.
-// Layout: engine/CTCCreatureGenerator.h (Ego_r.pdb) is 0x10/0x1c bytes high here (retail CArray 0xc,
-// STLport list 4, vectors 12), so the model is local: CreatedCreatures +0x18 (STLport list: the sentinel
-// node pointer), GenParams.ActiveCreatureLimit +0x3c, GenParams.TotalGenerationLimit +0x40, CreationCount +0x84.
-// Shape: three sequential `if (limit != -1 && count >= limit) return true;` tests sharing the `mov al,1`
-// tail; the list size is the STLport distance loop (`++first` before `++n`) compared unsigned (`jae`)
-// against the long limit; the global count is compared from memory against the limit in eax (`jge`).
-struct SCreatureNode {                                      // STLport _List_node<CIntelligentPointer<CThing> >
-    SCreatureNode* Next;
-    SCreatureNode* Prev;
-};
-
-struct CRetailList_Creature {                               // STLport list: the sentinel pointer only
-    SCreatureNode* Node;
-    unsigned long size() const
-    {
-        unsigned long n = 0;
-        for (SCreatureNode* first = Node->Next; first != Node; ) {
-            first = first->Next;
-            ++n;
-        }
-        return n;
-    }
-};
-
-extern long g_GeneratedCreatureLimit;                       // 0x013824A8
-                       // 0x013BAD54
-
-// Naming (NF481 gen): 0x013BAD54 ?RegionCreationCount@CTCCreatureGenerator@@1JA (was ?g_GeneratedCreatureCount@@3JA, DATA)
-class CTCCreatureGenerator { public:
-    void*                __vftable;                         // +0x00
-    unsigned char        _pad04[0x14];                      // +0x04 CTCBase, CreatureFamilies
-    CRetailList_Creature CreatedCreatures;                  // +0x18
-    unsigned char        _pad1c[0x20];                      // +0x1c CreatureTriggerers, GenParams head
-    long                 ActiveCreatureLimit;               // +0x3c GenParams.ActiveCreatureLimit
-    long                 TotalGenerationLimit;              // +0x40 GenParams.TotalGenerationLimit
-    unsigned char        _pad44[0x40];                      // +0x44
-    long                 CreationCount;                     // +0x84
-    bool HasHitCreationLimit() const;
-protected: static long RegionCreationCount;  /* NF481: PDB member added to the row's model */ };
-
-bool CTCCreatureGenerator::HasHitCreationLimit() const
-{
-    if (ActiveCreatureLimit != -1 && CreatedCreatures.size() >= (unsigned long)ActiveCreatureLimit)
-        return true;
-    if (g_GeneratedCreatureLimit != -1 && CTCCreatureGenerator::RegionCreationCount >= g_GeneratedCreatureLimit)
-        return true;
-    if (TotalGenerationLimit != -1 && CreationCount >= TotalGenerationLimit)
-        return true;
-    return false;
-}
+// Leaf: ?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ
+// CTCCreatureGenerator::HasHitCreationLimit() const -- true when the generator's live creatures reach its active-creature limit, when the
+// region-wide generated-creature count reaches the region limit, or when it has created its total generation limit (each limit -1 = none)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0074A190, length 75 bytes (+ int3 padding). Callees: none.
+// Name: Ego_r.pdb 0x0075BD70 / FableWin.pdb 0x0251ACE0 ?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ (public const).
+// Globals: the class statics ?RegionCreationLimit@CTCCreatureGenerator@@1JA 0x013824A8 (-1 = none) and
+//   ?RegionCreationCount@CTCCreatureGenerator@@1JA 0x013BAD54 (Ego_d; engine/CTCCreatureGenerator.h FABLE_RETAIL_CTCCREATUREGENERATOR_REGIONCREATIONCOUNT).
+// Layout: engine/CTCCreatureGenerator.h UNDEAD: CreatedCreatures +0x18 (STLport list), GenParams.ActiveCreatureLimit +0x3c,
+//   GenParams.TotalGenerationLimit +0x40, CreationCount +0x84.
+// TU (PLAN3 G06): both PDBs list this function in tc_creature_generator.obj with its callers CreateCreaturesUndead 0x0074AF50 and
+//   CreateCreatures 0x0074B2B0, whose codegen needs its definition earlier in the same TU (no `mov ecx,esi` before PeekWorld). This row is
+//   an Option S thin row of that unit (owner 0x0074B2B0), included below with no code of its own; the body is in the owner, in retail
+//   address order. Its former standalone body on a local model, and the header opt-in the two callers used, were three more strong
+//   definitions of the same symbol (an LNK2005 among the four objects).
+#include "../src/compiled/00/74/CTCCreatureGenerator_CreateCreatures_0074b2b0.cpp"
