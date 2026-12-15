@@ -1,6 +1,5 @@
 // CTCTavernGame::CameraUseCameraPoint(const CCharString& name) -- find the world things with this script name; if the first is a live camera point, hand the camera manager a tavern-game script module that goes to the point's start position looking along its look direction
 // Leaf: ?CameraUseCameraPoint@CTCTavernGame@@QAEXABVCCharString@@@Z
-// Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005EBFA0, 327 bytes, thiscall `ret 4`. Ego_r.pdb / FableWin.pdb
 //   ?CameraUseCameraPoint@CTCTavernGame@@QAEXABVCCharString@@@Z (public); the landed CTCTavernGameShoveHaPenny::EnterGame 0x007CF530 calls it.
 // Callees (landed spellings): CCharString(const CCharString&) 0x0099EC30 (the filter's Name, built in the dead name argument slot),
@@ -30,6 +29,9 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #define FABLE_RETAIL_CTCTAVERNGAME
 #define FABLE_RETAIL_CTCTAVERNGAME_CAMERAPOINT
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
@@ -40,17 +42,12 @@
 #include "engine/CTCBase.h"
 #include "engine/CWorld.h"
 #include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_HasScriptName.h"     // Ego_r.pdb CThingFilter_HasScriptName (Name +0x0), operator() 0x006A7E30
 #include "engine/CAIGameCameraBase.h"
 #include "engine/CGameCameraManager.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CTCTavernGame.h"
 
-class CThingFilter_HasScriptName {
-public:
-    CCharString Name;
-    CThingFilter_HasScriptName(const CCharString& name) : Name(name) { }
-    bool operator()(const CThing& thing) const;    // 0x006A7E30
-};
 
 enum ECameraPointType { CAMERA_POINT_SCRIPTED = 6 };   // enumerator name descriptive
 class CTCCameraPointDefinitionBase : public CTCBase {

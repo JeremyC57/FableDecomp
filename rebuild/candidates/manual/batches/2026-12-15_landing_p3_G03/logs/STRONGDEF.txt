@@ -1,0 +1,4 @@
+SAME	0x005ED860 new self (pickany) v 0x005EBFA0 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@ [comdat_cmp IDENTICAL]
+SAME	0x005ED860 new self (pickany) v 0x008A8570 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@ [comdat_cmp IDENTICAL]
+SAME	0x005ED860 new self (pickany) v 0x00921990 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@ [comdat_cmp IDENTICAL]
+SAME	0x005ED860 new self (pickany) v 0x00922010 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@ [comdat_cmp IDENTICAL]

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+005ed860   RELOCATION_MATCH PASS   GetAllThings
+005ebfa0   RELOCATION_MATCH PASS   CameraUseCameraPoint
+008a8570   RELOCATION_MATCH PASS   GetAllThingsWithScriptName
+
+WINS: 3
+  005ed860 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  005ebfa0 RELOCATION_MATCH CTCTavernGame::?CameraUseCameraPoint@CTCTavernGame@@QAEXABVCCharString@@@Z
+  008a8570 RELOCATION_MATCH CGameScriptInterface::?GetAllThingsWithScriptName@CGameScriptInterface@@UBEJABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z

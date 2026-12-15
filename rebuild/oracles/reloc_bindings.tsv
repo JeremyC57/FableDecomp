@@ -44649,7 +44649,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?_M_insert@_Rb_tree@std@@AAE?AU_Rb_tree_iterator@2@PAU_Rb_tree_node@2@0ABQAV?$CBasicString@D@@0@Z	004316cf	00431606
 ?_M_insert_dispatch@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU_List_iterator@2@U_List_const_iterator@2@1ABU__false_type@2@@Z	005152c0	005199e0
 ?_M_insert_overflow@?$CArray@K@@QAEXPAKABKABU__true_type@@I_N@Z	00464ace	00abcaf0
-?_M_insert_overflow@?$CResultVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABU__true_type@@K_N@Z	00436ac0	005ed860
 ?_M_insert_overflow@?$CResultVector@PAVCThingMarker@@@@QAEXPAPAVCThingMarker@@ABQAV2@ABU__true_type@@K_N@Z	00436ac0	00799fb0
 ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJABJABU__true_type@2@I_N@Z	00440990	006dc2e0
 ?_M_insert_overflow@?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@IAEXPAPAVCThingVillage@@ABQAV3@ABU__true_type@2@I_N@Z	006d4320	006d4600
