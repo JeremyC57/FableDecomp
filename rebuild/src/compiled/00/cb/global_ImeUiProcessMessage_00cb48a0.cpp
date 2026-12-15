@@ -59,18 +59,27 @@ typedef tagCANDIDATELIST* LPCANDIDATELIST;
 #define IMEID_CHS_VER41 0x04010804
 #define IMEID_CHS_VER42 0x04020804
 #define IMEID_CHS_VER53 0x05030804
+// Advisor kit r24 (2026-12-15, RULINGS A4.4; text: Codex's 2026-12-15 answer q7, read as text): the behaviour tests of this row and of its
+// thin row 0x00CB2590 include this unit once, defining FABLE_TEST_IMEUI_PLATFORM, which drops the import attribute from the platform
+// declarations so the tests' typed __stdcall fixtures link in their place. Without the define (every production build) the declarations
+// are the __declspec(dllimport) ones as before: the production object is unchanged (logs: whole-object equality v HEAD).
+#ifdef FABLE_TEST_IMEUI_PLATFORM
+#define FABLE_IMEUI_IMPORT
+#else
+#define FABLE_IMEUI_IMPORT __declspec(dllimport)
+#endif
 extern "C" HIMC __stdcall ImmGetContext(HWND);
 extern "C" int __stdcall ImmReleaseContext(HWND,HIMC);
 extern "C" HWND __stdcall ImmGetDefaultIMEWnd(HWND);
 extern "C" int __stdcall ImmGetConversionStatus(HIMC,DWORD*,DWORD*);
 extern "C" int __stdcall ImmSetConversionStatus(HIMC,DWORD,DWORD);
-extern "C" __declspec(dllimport) int __stdcall lstrlenW(const unsigned short*);
-extern "C" __declspec(dllimport) unsigned short* __stdcall lstrcpyW(unsigned short*,const unsigned short*);
-extern "C" __declspec(dllimport) unsigned short* __stdcall lstrcatW(unsigned short*,const unsigned short*);
-extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int);
-extern "C" __declspec(dllimport) HWND __stdcall GetFocus();
-extern "C" __declspec(dllimport) int __stdcall PostMessageA(HWND,UINT,WPARAM,LPARAM);
-extern "C" __declspec(dllimport) LRESULT __stdcall SendMessageA(HWND,UINT,WPARAM,LPARAM);
+extern "C" FABLE_IMEUI_IMPORT int __stdcall lstrlenW(const unsigned short*);
+extern "C" FABLE_IMEUI_IMPORT unsigned short* __stdcall lstrcpyW(unsigned short*,const unsigned short*);
+extern "C" FABLE_IMEUI_IMPORT unsigned short* __stdcall lstrcatW(unsigned short*,const unsigned short*);
+extern "C" FABLE_IMEUI_IMPORT short __stdcall GetAsyncKeyState(int);
+extern "C" FABLE_IMEUI_IMPORT HWND __stdcall GetFocus();
+extern "C" FABLE_IMEUI_IMPORT int __stdcall PostMessageA(HWND,UINT,WPARAM,LPARAM);
+extern "C" FABLE_IMEUI_IMPORT LRESULT __stdcall SendMessageA(HWND,UINT,WPARAM,LPARAM);
 bool g_bInitialized;
 static bool g_bCandList;
 extern bool g_bReadingWindow,g_bHorizontalReading,g_bInsertMode,bIsSendingKeyMessage;
@@ -508,9 +517,9 @@ extern HKL g_hklCurrent;
 extern TCHAR g_szCompositionString[256],g_szCandidate[10][256],g_szReadingString[32],g_szMultiLineCompString[256];
 extern BYTE g_szCompAttrString[256];
 extern void (__fastcall* ImeUiCallback_DrawRect)(int,int,int,int,DWORD);
-extern "C" __declspec(dllimport) int __stdcall lstrlenW(const unsigned short*);
-extern "C" __declspec(dllimport) unsigned short* __stdcall lstrcpyW(unsigned short*,const unsigned short*);
-extern "C" __declspec(dllimport) DWORD __stdcall GetTickCount();
+extern "C" FABLE_IMEUI_IMPORT int __stdcall lstrlenW(const unsigned short*);
+extern "C" FABLE_IMEUI_IMPORT unsigned short* __stdcall lstrcpyW(unsigned short*,const unsigned short*);
+extern "C" FABLE_IMEUI_IMPORT DWORD __stdcall GetTickCount();
 void __fastcall DrawImeIndicator();
 #define COUNTOF(a) (sizeof(a)/sizeof(a[0]))
 #define IMEID_LANG(x) ((x)&0xffff)
@@ -522,7 +531,11 @@ void __fastcall DrawImeIndicator();
 #define ATTR_INPUT_ERROR 4
 #define MAX_CANDLIST 10
 #define POSITION_UNINITIALIZED 0
+#if defined(FABLE_TEST_IMEUI_PLATFORM) && !defined(_MSC_VER)
+#define TEXT(x) FixtureText(x)
+#else
 #define TEXT(x) L##x
+#endif
 static void DrawCaret(DWORD x,DWORD y,DWORD height)
 {
  if(g_bCaretDraw) ImeUiCallback_DrawRect(x,y+gSkinIME.caretYMargin,x+gSkinIME.caretWidth,
@@ -865,3 +878,4 @@ void __fastcall ImeUi_RenderUI(bool bDrawCompAttr,bool bDrawOtherUi)
 
  }
 }
+#undef FABLE_IMEUI_IMPORT
