@@ -1,0 +1,5 @@
+old	new	address	note
+?GetSubDef@CThingBaseDef@@QAE_NPAUCDefPointer_CGiftDef@@@Z	??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z	008fa280	PLAN3 S2_SUBDEF: the callee 0x006D3EF0 under its PDB name (witness 0x00894BF0)
+?GetSubDef@CDefClassBase@@QBE_NAAUCMazeBattleDefPointer@@@Z	??$GetSubDef@VCMazeBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMazeBattleDef@@@@@Z	008c2810	PLAN3 S2_SUBDEF: the callee 0x008C3510 under its PDB name (witness 0x00956060)
+?GetDef@CThingDefHolder@@QAEXPAUCDefPointer@@@Z	??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z	008ef390	PLAN3 S2_SUBDEF: the callee 0x008F00F0 under its PDB name (witness 0x008EF520)
+?GetDef@CThingDefHolder@@QAE_NPAUCDefPointer@@@Z	??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z	008efa00	PLAN3 S2_SUBDEF: the callee 0x008F00F0 under its PDB name (witness 0x008EF520)

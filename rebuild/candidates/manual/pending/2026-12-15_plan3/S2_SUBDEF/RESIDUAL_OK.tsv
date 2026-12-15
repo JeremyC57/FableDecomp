@@ -1,0 +1,5 @@
+symbol	reason
+?GetSubDef@CThingBaseDef@@QAE_NPAUCDefPointer_CGiftDef@@@Z	no census binder or table line remains after the kit; text hits only in comments
+?GetSubDef@CDefClassBase@@QBE_NAAUCMazeBattleDefPointer@@@Z	no census binder or table line remains after the kit; text hits only in comments
+?GetDef@CThingDefHolder@@QAEXPAUCDefPointer@@@Z	no census binder or table line remains after the kit; text hits only in comments
+?GetDef@CThingDefHolder@@QAE_NPAUCDefPointer@@@Z	no census binder or table line remains after the kit; text hits only in comments

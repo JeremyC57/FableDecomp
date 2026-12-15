@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+008fa280	?IsGiftOfType@CTCGift@@QAE_NW4EGiftType@@@Z	?IsGiftOfType@CTCGift@@QAE_NW4EGiftType@@@Z	?GetSubDef@CThingBaseDef@@QAE_NPAUCDefPointer_CGiftDef@@@Z	??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z
+008c2810	?FinishAction@CCombatAction_StrikeResponseMazeDoForcePush@@UAEXXZ	?FinishAction@CCombatAction_StrikeResponseMazeDoForcePush@@UAEXXZ	?GetSubDef@CDefClassBase@@QBE_NAAUCMazeBattleDefPointer@@@Z	??$GetSubDef@VCMazeBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMazeBattleDef@@@@@Z
+008ef390	?EnterGame@CTCTavernGameCoinBase@@UAEXXZ	?EnterGame@CTCTavernGameCoinBase@@UAEXXZ	?GetDef@CThingDefHolder@@QAEXPAUCDefPointer@@@Z	??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z
+008efa00	?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC2DVector@@@Z	?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC2DVector@@@Z	?GetDef@CThingDefHolder@@QAE_NPAUCDefPointer@@@Z	??$GetSubDef@VCTavernGameCoinBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@@Z

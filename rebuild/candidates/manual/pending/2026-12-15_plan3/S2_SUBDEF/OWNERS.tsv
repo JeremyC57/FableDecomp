@@ -1,0 +1,5 @@
+address	leaf
+008fa280	?IsGiftOfType@CTCGift@@QAE_NW4EGiftType@@@Z
+008c2810	?FinishAction@CCombatAction_StrikeResponseMazeDoForcePush@@UAEXXZ
+008ef390	?EnterGame@CTCTavernGameCoinBase@@UAEXXZ
+008efa00	?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC2DVector@@@Z
