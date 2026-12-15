@@ -1,0 +1,5 @@
+home	definer	selection	size	hash	symbol	verdict_v_home
+0059346a	00583cd4	2	162	831f3edf5df9	??$GetSubDef@VCLightDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCLightDef@@@@@Z	IDENTICAL
+0059346a	0059346a	2	162	831f3edf5df9	??$GetSubDef@VCLightDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCLightDef@@@@@Z	IDENTICAL
+0059346a	00583cd4	2	19	1aa4c659a2eb	?StatGetTypeName@CLightDef@@SI?AVCCharString@@XZ	IDENTICAL
+0059346a	0059346a	2	19	1aa4c659a2eb	?StatGetTypeName@CLightDef@@SI?AVCCharString@@XZ	IDENTICAL
