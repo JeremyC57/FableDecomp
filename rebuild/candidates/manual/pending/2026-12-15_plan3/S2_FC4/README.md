@@ -4,7 +4,7 @@ Staged and gated; nothing landed. N2 round 10, family (c), continuing S2_FC1 / S
 - 2 landed rows change their sources (tests unchanged): 0x00583A92 CTCInventory::UseContextSensitiveItem and 0x00583CD4 CTCInventory::RemoveItemFromInventory.
 - 1 shared def header gains an add-only opt-in: CLightDef.h, `FABLE_RETAIL_CLIGHTDEF_TYPENAME_INLINE`. The declaration sits in the retail class and the inline body after it. Evidence: FableWin.pdb `?StatGetTypeName@CLightDef@@SI?AVCCharString@@XZ`, 41 B in the user object debug\tc_inventory.obj, no Ego_r / Fable.exe copy. Step 4b: 10 includers, only the kit row differs.
 - No table, catalog or tracker change (0 moves); selves unchanged.
-- T3: no queue line names these homes.
+- T3: fixes `S2_K002 0x005933C8 open copy defect (pick-any)` (its one referenced caller copy, 0x00583A92, is now IDENTICAL). `S2_K002 0x0042AF3C` stays open: 2 of its 37 copies (0x00583A92, 0x00583CD4) are now IDENTICAL. No queue line names 0x0059346A.
 - No excl10 address, no N1 / K02 / K02b / n13 row.
 - Gated on origin/FullDecomp 5422fdbfae. The run ends with `KIT_S2_FC4_GATES_PASS`.
 
