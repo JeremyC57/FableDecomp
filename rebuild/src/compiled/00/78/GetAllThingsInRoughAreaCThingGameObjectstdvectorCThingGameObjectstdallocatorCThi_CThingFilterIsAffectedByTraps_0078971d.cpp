@@ -1,10 +1,12 @@
-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 #define FABLE_RETAIL_MELEE_TRAP_SEARCH_COPIES_PASS33
 #define FABLE_RETAIL_CFILTER_BIND4_FORCEINLINE
 #define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
 #define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
 #define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
 // Leaf: ??$GetAllThingsInRoughArea@VCThingGameObject@@V?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0xedf0dd2a@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNotList@@VCThingFilter_IsAbleToBeAttacked@?A0xedf0dd2a@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsAffectedByTraps@3@@@AAV?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z
+// Re-measured (pass 34 r04, RULINGS 2026-12-15 Q4 / A4.7): without FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY, under the catalog flags /Gr /Os, the leaf
+//   is RELOCATION_MATCH and the vector<CThingGameObject*>::_M_insert_overflow copy the row now emits is EQ at 0x00788FFC (137 B, pk_all); the
+//   retail header body is visible in retail's TU, so the declaration-only device is dropped.
 // Flags: /Gr /Os
 // Ego_d and FableWin identify the trap search and its private filters in tc_trap.obj.
 // Fidelity: vector<CThingGameObject*>::_M_insert_overflow stays declaration-only; its retail copy is the landed row 0x00788FFC.

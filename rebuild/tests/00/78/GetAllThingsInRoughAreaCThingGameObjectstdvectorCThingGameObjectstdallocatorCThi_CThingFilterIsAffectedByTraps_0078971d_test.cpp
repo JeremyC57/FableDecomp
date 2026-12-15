@@ -3,18 +3,8 @@
 #include <cstdlib>
 #include <cstring>
 #include "0078971d.cpp"
-// The row keeps vector<CThingGameObject*>::_M_insert_overflow declaration-only (its owner is the landed 0x00788FFC row);
-// the test supplies the STLport growth body so push_back links.
-namespace std {
-template<class _Tp,class _Alloc> void vector<_Tp,_Alloc>::_M_insert_overflow(iterator position,const _Tp& x,const __true_type&,size_type fillLength,bool atEnd) {
-    const size_type oldSize=size();const size_type len=oldSize+(max)(oldSize,fillLength);
-    _Tp* newStart=this->_M_end_of_storage.allocate(len);
-    _Tp* newFinish=(_Tp*)__copy_trivial(this->_M_start,position,newStart);
-    newFinish=fill_n(newFinish,fillLength,x);
-    if(!atEnd) newFinish=(_Tp*)__copy_trivial(position,this->_M_finish,newFinish);
-    _M_clear();_M_set(newStart,newFinish,newStart+len);
-}
-}
+// The row now emits vector<CThingGameObject*>::_M_insert_overflow itself (STLport body, re-measured EQ at 0x00788FFC; advisor kit r04),
+// so the test supplies no growth body.
 
 
 template<class T> union Storage {unsigned long align;unsigned char bytes[sizeof(T)];T* get(){return reinterpret_cast<T*>(bytes);}};
