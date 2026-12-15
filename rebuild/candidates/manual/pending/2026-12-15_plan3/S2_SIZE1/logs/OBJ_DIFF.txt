@@ -1,0 +1,49 @@
+# comdats.py HEAD-object v kit-object, per row (selection, size, value, sha1 of bytes+relocs, symbol); only lines that differ are printed
+== 006648d0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 0069f9e0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 007037d0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 007153b0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 0078e9c0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00793ec0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 007eb1a0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00845ce0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00847ac0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00848500
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00848730
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00848b70
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 0084a350
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 0084a4a0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 0084a5f0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 008ba3c0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 009236c0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 009644f0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00965640
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00966030
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00966cf0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 009687b0
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00663990
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+== 00849f70
+(2, 182, 0, 'c307625311a9')	(2, 162, 0, 'c6579eb23e78')	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
