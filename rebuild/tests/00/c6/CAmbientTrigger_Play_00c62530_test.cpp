@@ -69,9 +69,8 @@ struct CPKVoiceParams {
 struct CSoundEventManager {
     long Play(long soundID, long flags, const CPKVoiceParams* params);   // 0x00C13140
 };
-struct CRegisteredItem;
-struct CRegistryLayer_00c383d0 {
-    CRegisteredItem* Add(CRegisteredItem* item, bool flagA, bool flagB);   // 0x00C383D0
+struct CAmbientDef {
+    CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);   // 0x00C383D0
 };
 struct CAmbientOwner_00c62530 {
     unsigned char _pad[0xc];
@@ -82,7 +81,7 @@ struct CAmbientOwner_00c62530 {
 class CAmbientSource {
 public:
     CAmbientOwner_00c62530*  m_pOwner;                  // +0x00
-    CRegistryLayer_00c383d0* m_pLayer;                  // +0x04
+    CAmbientDef*             Definition;                // +0x04
     float GetVolume();                                  // 0x00C46F40
 };
 class CHandleTable;
@@ -122,7 +121,7 @@ void CAmbientTrigger::Play(CAmbientSource* source)
     params.SetMinDistance(m_pSound->Range.GetMinimum() - distance);
     params.SetMaxDistance(m_pSound->Range.GetMaximum() - distance);
     params.SetScale(1.0f);
-    source->m_pLayer->Add((CRegisteredItem*)&params, true, true);
+    source->Definition->ApplyTo(params, true, true);
     m_handle = ((CSoundEventManager*)GetHandleTable(source))->Play((long)m_pSound, 0, &params);
 }
 
@@ -142,7 +141,7 @@ static long g_playSound = 0, g_playFlags = -1;
 long CSoundEventManager::Play(long soundID, long flags, const CPKVoiceParams* params)
 { g_playSound = soundID; g_playFlags = flags; std::memcpy(&g_played, params, sizeof(g_played)); return 42; }
 static int g_adds = 0;
-CRegisteredItem* CRegistryLayer_00c383d0::Add(CRegisteredItem* item, bool a, bool b) { if (a && b) ++g_adds; return item; }
+CPKVoiceParams& CAmbientDef::ApplyTo(CPKVoiceParams& params, bool a, bool b) { if (a && b) ++g_adds; return params; }
 static float g_volume = 0.5f;
 float CAmbientSource::GetVolume() { return g_volume; }
 static CSoundEventManager g_system;
@@ -156,8 +155,8 @@ int main()
     def.Range.MinimumWord = 10; def.Range.MaximumWord = 50;
     CAmbientOwner_00c62530 owner; std::memset(&owner, 0, sizeof owner);
     owner.m_id = 77; owner.m_position = C3DVector(100, 200, 300);
-    CRegistryLayer_00c383d0 layer;
-    CAmbientSource source; source.m_pOwner = &owner; source.m_pLayer = &layer;
+    CAmbientDef layer;
+    CAmbientSource source; source.m_pOwner = &owner; source.Definition = &layer;
     CAmbientTrigger trigger; std::memset(&trigger, 0, sizeof trigger);
     trigger.m_pSound = &def; trigger.m_handle = 5;
 

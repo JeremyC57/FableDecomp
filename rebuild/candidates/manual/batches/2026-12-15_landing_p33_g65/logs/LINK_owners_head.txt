@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00c10a30.obj : error LNK2005: "public: __thiscall CPKVoiceParams::CPKVoiceParams(void)" (??0CPKVoiceParams@@QAE@XZ) already defined in 00c62530.obj
+00c62350.obj : error LNK2005: "float __cdecl SetLungedThisFrame(void)" (?SetLungedThisFrame@@YAMXZ) already defined in 00c62530.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p33_g65\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

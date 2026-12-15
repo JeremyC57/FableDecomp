@@ -14,7 +14,7 @@
 //   passes this in ecx, so it is a thiscall member that ignores this, as CAmbientTrigger::GetHandleTable 0x00C62440 --
 //   the landed `__stdcall GetHandleTable_00c62150(long)` / CTools::GetWorld spellings are wrong, NAME_FIXES.tsv); member
 //   ctors 0x00C203A0 / 0x00C20390 and setters SetScale (float) / SetFilter_00c20440 (long) of the landed
-//   CPKVoiceParams model; CRegistryLayer_00c383d0::Add 0x00C383D0 (item, false, true);
+//   CPKVoiceParams model; CAmbientDef::ApplyTo 0x00C383D0 (params, false, true);
 //   CSoundEventManager::Play 0x00C13140; the sound system's virtual slots 27 (+0x6C, position) and 25
 //   (+0x64, volume).
 // Shape: the volume is fetched once (homed in the dead argument slot); `if (volume <= 0.0f)` gives `test ah,41h ; jp`
@@ -74,9 +74,8 @@ struct CHandleOwner_00c62180 {
     long          m_handle;                             // +0x4
     void ReleaseHandle(SContext_00c62500* context);     // 0x00C62180
 };
-struct CRegisteredItem;
-struct CRegistryLayer_00c383d0 {
-    CRegisteredItem* Add(CRegisteredItem* item, bool flagA, bool flagB);   // 0x00C383D0
+struct CAmbientDef {
+    CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);   // 0x00C383D0 (descriptive, pass 33 kit g65)
 };
 struct CAmbientOwner_00c62530 {
     unsigned char _pad[0xc];
@@ -87,7 +86,7 @@ struct CAmbientOwner_00c62530 {
 class CAmbientSource {
 public:
     CAmbientOwner_00c62530*  m_pOwner;                  // +0x00
-    CRegistryLayer_00c383d0* m_pLayer;                  // +0x04
+    CAmbientDef*             Definition;                // +0x04
     float GetVolume();                                  // 0x00C46F40
 };
 class CAmbientChannel {
@@ -113,7 +112,7 @@ void CAmbientChannel::Update(CAmbientSource* source)
         params.m_priority = 1;
         params.SetScale(1.0f);
         params.SetFilter_00c20440(-1);
-        source->m_pLayer->Add((CRegisteredItem*)&params, false, true);
+        source->Definition->ApplyTo(params, false, true);
         params.m_links.m_position = source->m_pOwner->m_position;
         params.m_links.m_flag = 0;
         m_handle = ((CSoundEventManager*)GetHandleTable(source))->Play(m_soundId, 0, &params);

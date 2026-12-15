@@ -214956,7 +214956,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c7b0'
-        Module = 'CRegistryLayer_00c2c7b0'
+        Module = 'CAmbientBankLayer'
         Source = '00/c2/CRegistryLayer00c2c7b0_Add_00c2c7b0.cpp'
         TestSource = '00/c2/CRegistryLayer00c2c7b0_Add_00c2c7b0_test.cpp'
         PassPattern = '00c2c7b0_TEST PASS'
@@ -306439,7 +306439,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c383d0'
-        Module = 'CRegistryLayer_00c383d0'
+        Module = 'CAmbientDef'
         Source = '00/c3/CRegistryLayer00c383d0_Add_00c383d0.cpp'
         TestSource = '00/c3/CRegistryLayer00c383d0_Add_00c383d0_test.cpp'
         PassPattern = '00c383d0_TEST PASS'

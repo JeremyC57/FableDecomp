@@ -1,0 +1,3 @@
+address	name	evidence
+00c383d0	CAmbientDef::ApplyTo	descriptive (style), pass 33 kit g65: ?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+00c2c7b0	CAmbientBankLayer::ApplyTo	descriptive (style), pass 33 kit g65: ?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z

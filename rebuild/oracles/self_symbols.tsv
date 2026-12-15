@@ -23353,7 +23353,7 @@ address	symbol	status	leaf_given
 00c2c730	?GetAddr@T@@QAEPAUSub@@XZ	MATCH	sub_00c2c730
 00c2c740	?sub_00c2c740@CClass_00c2c740@@UAEXPAUCObject_00c38550@@@Z	RELOCATION_MATCH	sub_00c2c740
 00c2c750	?Register@CParticleProgram_00c2c750@@QAEXXZ	RELOCATION_MATCH	Register_00c2c750
-00c2c7b0	?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	RELOCATION_MATCH	Add@CRegistryLayer_00c2c7b0
+00c2c7b0	?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	RELOCATION_MATCH	?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
 00c2c7e0	?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z	RELOCATION_MATCH	CreateParryBlockEvent
 00c2c8f0	?HandleBlockParryEvent@CCombat_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	RELOCATION_MATCH	Combat_HandleBlockParryEvent
 00c2c970	?Query@CHTE_Executioner_00c2c970@@QAEJXZ	RELOCATION_MATCH	Query_00c2c970
@@ -23678,7 +23678,7 @@ address	symbol	status	leaf_given
 00c38360	?CTCInventoryBase_GetSelectedCategory@@YI_NPAUCTCInventoryBase@@0@Z	MATCH	GetSelectedCategory
 00c38380	?GetAssignedInputsPassive@@YI_NPAUPair@@0@Z	MATCH	GetAssignedInputsPassive
 00c383b0	??_GCVtable_012b53a0@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00c383d0	?Add@CRegistryLayer_00c383d0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	RELOCATION_MATCH	?Add@CRegistryLayer_00c383d0@@
+00c383d0	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z	RELOCATION_MATCH	?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
 00c38400	?GetAddr@T@@QAEPAUSub@@XZ	MATCH	sub_00c38400
 00c38410	?Register@CParticleProgram_00c38410@@QAEXXZ	RELOCATION_MATCH	Register_00c38410
 00c38470	??1CConstraintRepeat_00c38470@@QAE@XZ	RELOCATION_MATCH	??1CConstraintRepeat_00c38470@

@@ -45428,7 +45428,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2c730	sub_00c2c730	_global	unknown	undefined	0		0			discovered	gapscan							
 00c2c740	sub_00c2c740	_unattributed	unknown	undefined	0		0			discovered	gapscan							
 00c2c750	Register_00c2c750	_unattributed	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
-00c2c7b0	Add	CRegistryLayer_00c2c7b0	__thiscall	void	2	CTCInventoryClothing *,long	1	yes	accepted									
+00c2c7b0	ApplyTo	CAmbientBankLayer	__thiscall	void	2	CTCInventoryClothing *,long	1	yes	accepted									
 00c2c7e0	CreateParryBlockEvent	_global	unknown	undefined	0		0	yes	accepted									
 00c2c8f0	Combat_HandleBlockParryEvent	_global	unknown	undefined	0		0	yes	accepted									
 00c2c970	Query_00c2c970	_unattributed	__thiscall	void	1	CHTE_Executioner *	1	yes	accepted									
@@ -46059,7 +46059,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c38380	GetAssignedInputsPassive	CUserProfileManager	__thiscall	vector<CActionInputControl,std::allocator<CActionInputControl>_> *	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CUserProfileManager_GetAssignedInputsPassive_00c38380.cpp
 00c383a0	SetMemberConst_00c383a0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c383a0.cpp
 00c383b0	ScalarDeletingDestructor	CVtable_012b53a0	unknown	undefined	0		0			discovered	gapscan							
-00c383d0	Add	CRegistryLayer_00c383d0	unknown	undefined	0		0	yes	accepted									
+00c383d0	ApplyTo	CAmbientDef	unknown	undefined	0		0	yes	accepted									
 00c38400	sub_00c38400	_global	unknown	undefined	0		0			discovered	gapscan							
 00c38410	Register_00c38410	_unattributed	__thiscall	void	2	CParticleProgram *,ulong	1	yes	accepted									
 00c38470	~CConstraintRepeat_00c38470	_unattributed	unknown	undefined	0		0	yes	accepted									

@@ -12,7 +12,7 @@
 //   C3DVector::GetMagnitude 0x00C25970, operator+ 0x00C257E0 (__fastcall, hidden result in ecx); the 0x50-byte play
 //   parameter block of the landed CSoundLoop_00c37840::Update 0x00C37840 (member ctors CMessageListOwner_00c203a0
 //   0x00C203A0 and SEventRecord 0x00C20390, inline scalar initialisers) and its setters 0x00C20480 / 0x00C204A0 /
-//   0x00C20420 (float arguments: `fstp [esp]`); CRegistryLayer_00c383d0::Add 0x00C383D0 (item, true, true);
+//   0x00C20420 (float arguments: `fstp [esp]`); CAmbientDef::ApplyTo 0x00C383D0 (params, true, true);
 //   CSoundEventManager::Play 0x00C13140 (sound, 0, &params) on the table GetHandleTable returns.
 // Same-TU helpers (stand-ins, not graded here): the random point in a sphere 0x00C62370 (static, retail's private
 //   convention: the hidden result pointer in esi, the radius on the stack, `ret 4` -- VC7.1 gives a same-TU
@@ -86,9 +86,8 @@ struct CPKVoiceParams {
 struct CSoundEventManager {
     long Play(long soundID, long flags, const CPKVoiceParams* params);   // 0x00C13140
 };
-struct CRegisteredItem;
-struct CRegistryLayer_00c383d0 {
-    CRegisteredItem* Add(CRegisteredItem* item, bool flagA, bool flagB);   // 0x00C383D0
+struct CAmbientDef {
+    CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);   // 0x00C383D0 (descriptive, pass 33 kit g65)
 };
 struct CAmbientOwner_00c62530 {
     unsigned char _pad[0xc];
@@ -99,7 +98,7 @@ struct CAmbientOwner_00c62530 {
 class CAmbientSource {
 public:
     CAmbientOwner_00c62530*  m_pOwner;                  // +0x00
-    CRegistryLayer_00c383d0* m_pLayer;                  // +0x04
+    CAmbientDef*             Definition;                // +0x04
     float GetVolume();                                  // 0x00C46F40
 };
 class CHandleTable;
@@ -139,6 +138,6 @@ void CAmbientTrigger::Play(CAmbientSource* source)
     params.SetMinDistance(m_pSound->Range.GetMinimum() - distance);
     params.SetMaxDistance(m_pSound->Range.GetMaximum() - distance);
     params.SetScale(1.0f);
-    source->m_pLayer->Add((CRegisteredItem*)&params, true, true);
+    source->Definition->ApplyTo(params, true, true);
     m_handle = ((CSoundEventManager*)GetHandleTable(source))->Play((long)m_pSound, 0, &params);
 }

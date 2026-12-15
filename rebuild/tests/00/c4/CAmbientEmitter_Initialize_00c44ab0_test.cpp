@@ -9,7 +9,7 @@ static int fails = 0;
 // Leaf: Initialize
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C44AB0, 134 bytes (`ret`).
 // Callees: the snapshot's two out-of-line part ctors @ 0x00C203A0 (0x1c bytes) / 0x00C20390 (0x10 bytes) (catalog labels
-// "CAtmosProcess" / "CNavigationLayer" are propagated), the input source's GetSnapshot(out, 0, 0) @ 0x00C383D0
+// "CAtmosProcess" / "CNavigationLayer" are propagated), the definition's CAmbientDef::ApplyTo(out, false, false) @ 0x00C383D0
 // (returns `out`, `ret 0Ch`), the snapshot's GetPressed(long) @ 0x00C27BC0, CAmbientEmitter::GetVolume @ 0x00C44A90
 // (float), the renderer call (float, long) @ 0x00C0B420.
 // Names are descriptive (no PDB layout for this CAmbientEmitter). GetPressed returns a 16-bit mask (`or ax,word ptr [esi+4]`):
@@ -17,6 +17,7 @@ static int fails = 0;
 // Shape: one 0x50-byte frame record with an inline ctor (the two part ctors plus integer zero stores sharing edi and
 // two 1.0f immediates; the stores after the second part ctor sink below the next call's pushes); the renderer call's
 // arguments evaluate right to left (GetPressed, then GetVolume) and the owner chain is fetched last.
+#include "libpk/CPKVoiceParams.h"
 struct CSnapshotPartA {                     // 0x1c bytes
     unsigned char _body[0x1c];
     CSnapshotPartA();                       // 0x00C203A0
@@ -47,8 +48,8 @@ struct SInputSnapshot {                     // 0x50 bytes
     unsigned short GetPressed(long index);  // 0x00C27BC0 (returns the 16-bit pressed mask in ax)
 };
 
-struct CInputSource {
-    SInputSnapshot& GetSnapshot(SInputSnapshot& out, long a, long b);   // 0x00C383D0
+struct CAmbientDef {
+    CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);   // 0x00C383D0
 };
 struct CCursorRenderer {
     void Render(float turn, unsigned short pressed);  // 0x00C0B420
@@ -61,7 +62,7 @@ struct COwner  { CChain0* m_p; };
 
 struct CAmbientEmitter {
     COwner*       m_pOwner;                 // +0x00
-    CInputSource* m_pInput;                 // +0x04
+    CAmbientDef*  Definition;               // +0x04
     float GetVolume();                  // 0x00C44A90
     void Initialize();
 };
@@ -69,7 +70,7 @@ struct CAmbientEmitter {
 void CAmbientEmitter::Initialize()
 {
     SInputSnapshot snapshot;
-    m_pInput->GetSnapshot(snapshot, 0, 0);
+    Definition->ApplyTo(reinterpret_cast<CPKVoiceParams&>(snapshot), false, false);
     m_pOwner->m_p->m_p->m_p->m_p->m_pRenderer->Render(GetVolume(), snapshot.GetPressed(0));
 }
 
@@ -79,7 +80,7 @@ static int g_partA = 0, g_partB = 0;
 CSnapshotPartA::CSnapshotPartA() { ++g_partA; }
 CSnapshotPartB::CSnapshotPartB() { ++g_partB; a = b = c = 0; d = 0; }
 static SInputSnapshot* g_snap = 0; static long g_sa = -1, g_sb = -1;
-SInputSnapshot& CInputSource::GetSnapshot(SInputSnapshot& out, long a, long b) { g_snap = &out; g_sa = a; g_sb = b; out.m_44 = 0x5; return out; }
+CPKVoiceParams& CAmbientDef::ApplyTo(CPKVoiceParams& params, bool a, bool b) { SInputSnapshot& out = reinterpret_cast<SInputSnapshot&>(params); g_snap = &out; g_sa = a; g_sb = b; out.m_44 = 0x5; return params; }
 static long g_pressIndex = -1;
 unsigned short SInputSnapshot::GetPressed(long index) { g_pressIndex = index; return (unsigned short)(m_44 | 0x100); }
 static int g_turnCalls = 0;
@@ -90,7 +91,7 @@ int main()
 {
     static CCursorRenderer renderer; static CChain3 c3; c3.m_pRenderer = &renderer; static CChain2 c2; c2.m_p = &c3;
     static CChain1 c1; c1.m_p = &c2; static CChain0 c0; c0.m_p = &c1; static COwner owner; owner.m_p = &c0;
-    static CInputSource input; CAmbientEmitter cursor; cursor.m_pOwner = &owner; cursor.m_pInput = &input;
+    static CAmbientDef input; CAmbientEmitter cursor; cursor.m_pOwner = &owner; cursor.Definition = &input;
     cursor.Initialize();
     CHECK(g_partA == 1 && g_partB == 1); CHECK(g_snap != 0); CHECK(g_sa == 0 && g_sb == 0); CHECK(g_pressIndex == 0);
     CHECK(g_turnCalls == 1); CHECK(g_renderer == &renderer); CHECK(g_turn == 0.75f); CHECK(g_pressed == 0x105);

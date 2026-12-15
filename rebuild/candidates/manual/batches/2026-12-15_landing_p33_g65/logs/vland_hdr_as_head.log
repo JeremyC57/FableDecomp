@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00c62530   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00c62530   WARN SHARED_HEADER_AVAILABLE CPKVoiceParams (libpk/CPKVoiceParams.h)
+00c62530   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c62530   WARN RELOC_NAME: ?GetVolume@CAmbientSource@@QAEMXZ -> 00c46f40 labelled 'TurnToPointer'
+00c62530   WARN RELOC_NAME: ??0SEventRecord@@QAE@XZ -> 00c20390 labelled 'CSoundPosition::CSoundPosition'
+00c62530   WARN RELOC_NAME: ?GetMinimum@CUnprovenPackedParameterRange@@QBEMXZ -> 00c1ba60 labelled 'CSoundPlayParameters::GetLoopStart'
+00c62530   WARN RELOC_NAME: ?GetMaximum@CUnprovenPackedParameterRange@@QBEMXZ -> 00c1ba70 labelled 'CSoundPlayParameters::GetLoopEnd'
+00c62530   WARN RELOC_NAME: ?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z -> 00c62440 labelled 'CRegion::SetMiniMapRegionExitTextOffsetY'
+00c62530   RELOCATION_MATCH PASS   Play
+00c621b0   WARN SHARED_HEADER_AVAILABLE CPKVoiceParams (libpk/CPKVoiceParams.h)
+00c621b0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c621b0   WARN RELOC_NAME: ?GetVolume@CAmbientSource@@QAEMXZ -> 00c46f40 labelled 'TurnToPointer'
+00c621b0   WARN RELOC_NAME: ??0SEventRecord@@QAE@XZ -> 00c20390 labelled 'CSoundPosition::CSoundPosition'
+00c621b0   WARN RELOC_NAME: ?SetFilter_00c20440@CPKVoiceParams@@QAEXJ@Z -> 00c20440 labelled 'CSoundPlayParameterOverride::SetLoopCount'
+00c621b0   WARN RELOC_NAME: ?GetHandleTable@CAmbientChannel@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z -> 00c62150 labelled 'CTools::GetWorld'
+00c621b0   RELOCATION_MATCH PASS   Update
+
+WINS: 2
+  00c62530 RELOCATION_MATCH CAmbientTrigger::?Play@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+  00c621b0 RELOCATION_MATCH CAmbientChannel::?Update@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z

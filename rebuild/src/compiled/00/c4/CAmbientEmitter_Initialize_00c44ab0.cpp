@@ -1,9 +1,9 @@
 // CAmbientEmitter::Initialize() -- take an input snapshot from the cursor's input source, then hand the pointer turn (GetVolume) and the snapshot's pressed state for 0 to the renderer object at the end of the cursor's owner chain
-// Leaf: Initialize
+// Leaf: ?Initialize@CAmbientEmitter@@QAEXXZ
 // Vendor naming V2 (plan phase 1, one address, one name): 0x00C203A0 ??0CMessageListOwner_00c203a0@@QAE@XZ (was ??0CSnapshotPartA@@QAE@XZ); 0x00C20390 ??0SEventRecord@@QAE@XZ (was ??0CSnapshotPartB@@QAE@XZ); 0x00C0B420 ?Apply@CTarget@@QAEXMG@Z (was ?Render@CCursorRenderer@@QAEXMG@Z)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C44AB0, 134 bytes (`ret`).
 // Callees: the snapshot's two out-of-line part ctors @ 0x00C203A0 (0x1c bytes) / 0x00C20390 (0x10 bytes) (catalog labels
-// "CAtmosProcess" / "CNavigationLayer" are propagated), the input source's GetSnapshot(out, 0, 0) @ 0x00C383D0
+// "CAtmosProcess" / "CNavigationLayer" are propagated), the definition's CAmbientDef::ApplyTo(out, false, false) @ 0x00C383D0
 // (returns `out`, `ret 0Ch`), the snapshot's GetPressed(long) @ 0x00C27BC0, CAmbientEmitter::GetVolume @ 0x00C44A90
 // (float), the renderer call (float, long) @ 0x00C0B420.
 // Names are descriptive (no PDB layout for this CAmbientEmitter). GetPressed returns a 16-bit mask (`or ax,word ptr [esi+4]`):
@@ -11,6 +11,7 @@
 // Shape: one 0x50-byte frame record with an inline ctor (the two part ctors plus integer zero stores sharing edi and
 // two 1.0f immediates; the stores after the second part ctor sink below the next call's pushes); the renderer call's
 // arguments evaluate right to left (GetPressed, then GetVolume) and the owner chain is fetched last.
+#include "libpk/CPKVoiceParams.h"   // CAmbientDef::ApplyTo (0x00C383D0) takes the voice record
 struct CMessageListOwner_00c203a0 {                     // 0x1c bytes
     unsigned char _body[0x1c];
     CMessageListOwner_00c203a0();                       // 0x00C203A0
@@ -41,8 +42,9 @@ struct SInputSnapshot {                     // 0x50 bytes
     unsigned short GetPressed(long index);  // 0x00C27BC0 (returns the 16-bit pressed mask in ax)
 };
 
-struct CInputSource {
-    SInputSnapshot& GetSnapshot(SInputSnapshot& out, long a, long b);   // 0x00C383D0
+// The 0x50-byte snapshot is the libpk voice record CPKVoiceParams (0x00C383D0 fills it); this row still models its layout locally.
+struct CAmbientDef {
+    CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);   // 0x00C383D0 (descriptive, pass 33 kit g65)
 };
 struct CTarget {
     void Apply(float turn, unsigned short pressed);  // 0x00C0B420
@@ -55,7 +57,7 @@ struct COwner  { CChain0* m_p; };
 
 struct CAmbientEmitter {
     COwner*       m_pOwner;                 // +0x00
-    CInputSource* m_pInput;                 // +0x04
+    CAmbientDef*  Definition;               // +0x04
     float GetVolume() const;                // 0x00C44A90 ?GetVolume@CAmbientEmitter@@QBEMXZ (chunk 687, descriptive; naming wave 20: `this` is the libpk ambient emitter, the member name Initialize stays descriptive)
     void Initialize();
 };
@@ -63,6 +65,6 @@ struct CAmbientEmitter {
 void CAmbientEmitter::Initialize()
 {
     SInputSnapshot snapshot;
-    m_pInput->GetSnapshot(snapshot, 0, 0);
+    Definition->ApplyTo(reinterpret_cast<CPKVoiceParams&>(snapshot), false, false);
     m_pOwner->m_p->m_p->m_p->m_p->m_pRenderer->Apply(GetVolume(), snapshot.GetPressed(0));
 }
