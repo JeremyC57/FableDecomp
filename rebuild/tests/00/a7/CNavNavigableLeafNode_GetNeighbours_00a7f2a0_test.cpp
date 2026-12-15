@@ -1,2 +1,13 @@
+// Behaviour test for 0x00A7F2A0 CNavNavigableLeafNode::GetNeighbours() (advisor kit r11): the row unit is included (no pasted copy). The
+// non-virtual call on leaf-shaped storage must return the Neighbours member's address (+0x14), for two different leaves.
 #include <stdio.h>
-int main(){ printf("OK_00a7f2a0"); return 0; }
+#include "../src/compiled/00/a7/CNavNavigableLeafNode_GetNeighbours_00a7f2a0.cpp"
+int main()
+{
+    static double a[sizeof(CNavNavigableLeafNode) / sizeof(double) + 1], b[sizeof(CNavNavigableLeafNode) / sizeof(double) + 1];
+    CNavNavigableLeafNode* x = (CNavNavigableLeafNode*)a; CNavNavigableLeafNode* y = (CNavNavigableLeafNode*)b;
+    int ok = x->CNavNavigableLeafNode::GetNeighbours() == &x->Neighbours && (char*)&x->Neighbours == (char*)a + 0x14
+          && y->CNavNavigableLeafNode::GetNeighbours() == &y->Neighbours && ReferenceGetNeighbours(*x) == &x->Neighbours;
+    printf(ok ? "OK_00a7f2a0\n" : "FAIL_00a7f2a0\n");
+    return ok ? 0 : 1;
+}

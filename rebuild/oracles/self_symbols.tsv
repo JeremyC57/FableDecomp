@@ -19737,7 +19737,7 @@ address	symbol	status	leaf_given
 00a758e0	?ScalarDeletingDestructor@CContainmentVolume@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a75a80	?CNavNavigableLeafNode_GetRegion@@YIHPBE@Z	MATCH	GetRegion
 00a75a90	?GetPreferabilityCost@CNavNavigableLeafNode@@UBEEXZ	MATCH	?GetPreferabilityCost@CNavNavigableLeafNode@@UBEEXZ
-00a75b40	?CNavNavigableLeafNode_GetLeafNodeAt@@YIPAXPAXHH@Z	MATCH	GetLeafNodeAt
+00a75b40	?GetLeafNodeAt@CNavNavigableLeafNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z	MATCH	?GetLeafNodeAt@CNavNavigableLeafNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
 00a75b50	?RemoveRegionZero@CNavNavigableLeafNode@@MAE_NXZ	MATCH	?RemoveRegionZero@CNavNavigableLeafNode@@MAE_NXZ
 00a75be0	?GetRegionID@CNavSwitchableLeafNode_Methods@@QAEJXZ	MATCH	GetRegionID
 00a75f10	?SetUpNeighboursWithLeaf@CNavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAVCANavQuadTreeNode@@@Z	RELOCATION_MATCH	?SetUpNeighboursWithLeaf@CNavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAVCANavQuadTreeNode@@@Z
@@ -19814,9 +19814,9 @@ address	symbol	status	leaf_given
 00a7f060	??$__unguarded_insertion_sort_aux@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@V12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@00V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	RELOCATION_MATCH	??$__unguarded_insertion_sort_aux@
 00a7f0f0	?_Adjust_heap@FableHeap_00a7f0f0@@YIXPAUSKeyedFlag@1@JJU21@USKeyLess@1@@Z	RELOCATION_MATCH	_Adjust_heap
 00a7f1a0	?_Adjust_heap@FableHeap_00a7f1a0@@YIXPAUSKeyedValue@1@JJU21@USKeyLess@1@@Z	RELOCATION_MATCH	_Adjust_heap
-00a7f290	?M@C_00a7f290@@QAEPAXXZ	MATCH	GetNeighbours
-00a7f2a0	?M@C_00a7f2a0@@QAEPAXXZ	MATCH	GetNeighbours
-00a7f2b0	?CNavNavigableLeafNode_GetNodeType@@YIHXZ	MATCH	GetNodeType
+00a7f290	?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	MATCH	?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+00a7f2a0	?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	MATCH	?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+00a7f2b0	?GetNodeType@CNavNavigableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ	MATCH	?GetNodeType@CNavNavigableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
 00a7f3e0	??0list_T_0x8_00a7f3e0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00a7f3e0@std@@
 00a7f450	??0list_T_0xc_00a7f450@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_00a7f450@std@@
 00a7f4b0	?StdList_DefaultCtor_a7f4b0@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	StdList_DefaultCtor_a7f4b0

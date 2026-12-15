@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00a7f2a0   MATCH            PASS   GetNeighbours
+00a7f290   MATCH            PASS   GetNeighbours
+00a7f2b0   MATCH            PASS   GetNodeType
+00a75b40   MATCH            PASS   GetLeafNodeAt
+
+WINS: 4
+  00a7f2a0 MATCH CNavNavigableLeafNode::?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+  00a7f290 MATCH CNavNavigableLeafNode::?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+  00a7f2b0 MATCH CNavNavigableLeafNode::?GetNodeType@CNavNavigableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
+  00a75b40 MATCH CNavNavigableLeafNode::?GetLeafNodeAt@CNavNavigableLeafNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
