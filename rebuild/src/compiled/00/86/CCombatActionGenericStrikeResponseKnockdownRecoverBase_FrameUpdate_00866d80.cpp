@@ -54,7 +54,7 @@ class CCombatActionBase { public:
     long TotalTime,ActionTime,AnimDelayTime,FramesRunning;
     unsigned char _beforeMovementInterrupt[0xbc];bool MovementEventInterruptActive;
     unsigned char _combatTail[0x37];
-    void FrameUpdate(); //direct qualified base call0x00859D80; unused later virtual slots omitted
+    virtual void FrameUpdate(); //direct qualified base call0x00859D80; unused later virtual slots omitted
 };
 class CCombatAction_GenericStrikeResponseKnockdownRecoverBase:public CCombatActionBase { public:
     bool CanBeHit,Flip;

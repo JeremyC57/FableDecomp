@@ -1,5 +1,5 @@
 // CEngineLightingManager::FrameEnd(long frame) -- end of frame: give every light-lookup-grid link back to its object heap, clear the small-object grid, free every queued local and shadowed spot light to their heaps and empty both lists, then the primitive-manager base FrameEnd
-// Leaf: FrameEnd@CEngineLightingManager
+// Leaf: ?FrameEnd@CEngineLightingManager@@UAEXJ@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B47980, 457 bytes (+int3 padding), `ret 4`; slot 2 of CEngineLightingManager's SECOND
 //   vtable 0x012A223C (the primary one, 0x012A2274, is CEnginePrimitiveManager's).
 // Callees: CDynamicObjectHeapBase::RefCountedRelease 0x00F36CA0 (x3, the inlined heap Free on the last allocation),
@@ -63,7 +63,7 @@ class CEnginePrimitiveManager { public:
     virtual void v00();
     void* Engine;                                  // +0x04
     bool  Enabled;                                 // +0x08
-    void FrameEnd();                               // 0x00BACDA0
+    virtual void FrameEnd();                       // 0x00BACDA0
 };
 struct CEngineFrameListener {                      // secondary base at +0x0c
     virtual void v00();

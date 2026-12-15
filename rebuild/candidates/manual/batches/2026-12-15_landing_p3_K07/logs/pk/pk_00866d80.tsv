@@ -1,0 +1,6 @@
+# leaf ?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+EQ	EQ	00c25970	b,c	pickany	33	33	n	n	?GetMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?GetInterface@Creature@@QAE_NPAPAVCTCCreatureModeManager@@J@Z

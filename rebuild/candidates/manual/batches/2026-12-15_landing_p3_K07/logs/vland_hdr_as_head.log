@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00866d80   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00866d80   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+00866d80   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+00866d80   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00866d80   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseKnockdownRecoverBase (engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h)
+00866d80   RELOCATION_MATCH PASS   FrameUpdate
+00871d50   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00871d50   RELOCATION_MATCH PASS   UpdateCageRadius
+008c67a0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+008c67a0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c67a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_TrollThrowProjectile (engine/CCreatureAction_TrollThrowProjectile.h)
+008c67a0   RELOCATION_MATCH PASS   FrameUpdate
+009ae150   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+009ae150   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+009ae150   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+009ae150   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+009ae150   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009ae150   RELOCATION_MATCH PASS   CompileSubDefinition
+00a63db0   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00a63db0   WARN SHARED_HEADER_AVAILABLE CParsedItem (engine/CParsedItem.h)
+00a63db0   WARN SHARED_HEADER_AVAILABLE CGenericVar (engine/CGenericVar.h)
+00a63db0   RELOCATION_MATCH PASS   ReadFromParserAsBool
+00a63fc0   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00a63fc0   WARN SHARED_HEADER_AVAILABLE CParsedItem (engine/CParsedItem.h)
+00a63fc0   WARN SHARED_HEADER_AVAILABLE CGenericVar (engine/CGenericVar.h)
+00a63fc0   RELOCATION_MATCH PASS   ReadFromParser
+00b1b2e0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00b1b2e0   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b1b2e0   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b1b2e0   WARN SHARED_HEADER_AVAILABLE CPSCSpline (engine/CPSCSpline.h)
+00b1b2e0   RELOCATION_MATCH PASS   DatabaseSerialise
+00b47980   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00b47980   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00b47980   RELOCATION_MATCH PASS   FrameEnd
+
+WINS: 8
+  00866d80 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverBase::?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEXXZ
+  00871d50 RELOCATION_MATCH NCameraModes::CStringAndCageBase::?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+  008c67a0 RELOCATION_MATCH CCreatureAction_TrollThrowProjectile::?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ
+  009ae150 RELOCATION_MATCH CDefinitionManager::?CompileSubDefinition@CDefinitionManager@@IAEXVCCharString@@ABV2@J@Z
+  00a63db0 RELOCATION_MATCH CGenericVarRef::?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
+  00a63fc0 RELOCATION_MATCH CGenericVarRef::?ReadFromParser@CGenericVarRef@@QAE_NAAVCStringParser@@@Z
+  00b1b2e0 RELOCATION_MATCH NParticleEngine::CPSCSpline::?DatabaseSerialise@CPSCSpline@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  00b47980 RELOCATION_MATCH CEngineLightingManager::?FrameEnd@CEngineLightingManager@@UAEXJ@Z

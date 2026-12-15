@@ -1,0 +1,16 @@
+# leaf ?CompileSubDefinition@CDefinitionManager@@QAEXVCCharString@@ABV2@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?AddRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefClassBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefClassBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CParentDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CParentDefPointer@@QAE@PAVCDefClassBase@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CParentDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4CParentDefPointer@@QAEAAU0@ABUCDefPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4CParentDefPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCParentDefPointer@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?GetPParentDefFromGlobalIndex@CDefinitionManager@@QAE?AUCParentDefPointer@@J@Z
+NEQ	NEQ	004046b0	b	pickany	5	62	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ

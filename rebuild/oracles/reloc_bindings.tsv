@@ -13815,7 +13815,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DatabaseCopy@CPSCSplineBase@NParticleEngine@@QAEXPBVCPSCBase@2@@Z	00b22530	00b1afc0
 ?WriteBinary@CPSCSplineBase@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	00b21630	00b1aff0
 ?GetPointAtPos@CPSCSplineBase@NParticleEngine@@QAEXAAUCParticleUpdateParameters@@PAVC3DVector@@MM@Z	00b21940	00b1b030
-?DatabaseSerialise@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	00b22670	00b1b2e0
 ??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z	00a56aa0	00b21530
 ?WriteBinary@CSplinePosParamData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z	00b20b10	00b21630
 ?WriteBinary@CSplineRandomOffsetData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z	00b20630	00b21630
@@ -33829,7 +33828,6 @@ __imp__SetCursorPos@8	014403a0	00ab4700
 ?GenerateMipmaps@CTexture@@QAEXKK@Z	009f9e60	00b2c4e0
 ?SetTextureManager@CGraphicDataBank@@QAEXABV?$CCountedPointer@VCTextureManager@@@@@Z	009fd870	00b2c4e0
 ?WriteTextureToBank@CEngineSurfaceCompositionManager@@AAEXAAVCTexture@@AAVCGraphicDataBank@@K_N@Z	00b2bd80	00b2c4e0
-?FrameEnd@CEnginePrimitiveManager@@QAEXXZ	00bacda0	00b47980
 ?RefCountedRelease@CDynamicObjectHeapBase@@QAEXXZ	00f36ca0	00b47980
 ?dwRet@?1??GetImeId@@YGKI@Z@4PAKA	0143e8c8	00cb28f0
 ?hklPrev@?1??GetImeId@@YGKI@Z@4PAUHKL__@@A	0143e8d0	00cb28f0
@@ -44149,7 +44147,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?FinishAction@Base@@UAEXXZ	00694430	0087e840
 ?ForceAbilityLevelTo@CTCInventoryAbilities_Retail@@QAEXJJ@Z	005eef84	005f3eca
 ?FrameUpdate@CCard@@QAEXABVC3DVector@@ABVCRightHandedSet@@@Z	008f06f0	008f1d40
-?FrameUpdate@CCombatActionBase@@QAEXXZ	00859d80	00866d80
+?FrameUpdate@CCombatActionBase@@QAEXXZ	00859d80	008f2e00
 ?FrameUpdate@CModeBase@NCreatureMode@@UAEXXZ	0073ac50	008e1670
 ?FrameUpdate@CTCTavernGame@@QAEXXZ	005eb9e0	008f1d40
 ?FreeMemory@CEngineSubPrimitive2DViewport@@QAEXXZ	00beb550	00be2520
@@ -44379,10 +44377,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0b70	00df0a50
 ?Read3DVector@CMemoryDataInputStream@@QAE?AVC3DVector@@XZ	009950f0	00a2f2d0
 ?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z	00a64230	00a64360
-?ReadFromParserAsBool@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	00a63db0	00a63fc0
-?ReadFromParserAsFloat@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	00a63d20	00a63fc0
-?ReadFromParserAsSLONG@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	00a63cc0	00a63fc0
-?ReadFromParserAsString@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	00a63ee0	00a63fc0
 ?Receive@CTarget@@QAEXJ@Z	00c361f0	00c36c90
 ?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAEJXZ	0083efe0	0055fb80
 ?ReceiveResponseHeaders@LHHttp2@LHNetworkLib@@QAEJXZ	00840740	0055fb80
@@ -46086,3 +46080,8 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?UpdateTimePassed@CAnimSet@@AAEXM@Z	0070c330	0070d030
 ?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z	00a85e40	00a7a8d0
 ?reserve@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXI@Z	00a85a60	00a7a8d0
+?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	008c67a0	008c67a0
+?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63db0	00a63db0
+?ReadFromParserAsSLONG@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63cc0	00a63fc0
+?ReadFromParserAsFloat@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63d20	00a63fc0
+?ReadFromParserAsString@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63ee0	00a63fc0

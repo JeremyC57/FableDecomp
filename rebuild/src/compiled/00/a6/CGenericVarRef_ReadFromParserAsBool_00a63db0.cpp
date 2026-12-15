@@ -1,5 +1,5 @@
 // CGenericVarRef::ReadFromParserAsBool
-// Leaf: ReadFromParserAsBool
+// Leaf: ?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
 #include "fable_compiler.h"
 #include "fable_string.h"
 #define CStringParser CStringParserDonor
@@ -16,7 +16,7 @@ FABLE_FORCEINLINE CCharString::operator const char*()const{return !storage_?Empt
 extern "C" int __cdecl _stricmp(const char*,const char*); // MSVCR71.dll IAT014400EC via00BFEBA8
 FABLE_FORCEINLINE bool operator==(const CCharString&a,const CCharString&b){return _stricmp(a,b)==0;}
 class CGenericVar { public:CGenericVar();long Padding;long Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;bool ReadFromParserAsBool(CStringParser&);}; // actual ctor PDB030A8B30; bool+14h
-struct CGenericVarRef {CGenericVarRef(bool&);long Type;union{bool*ValBool;void*Value;};bool ReadFromParserAsBool(CStringParser&);bool ReadFromParserAsSLONG(CStringParser&);bool ReadFromParserAsFloat(CStringParser&);bool ReadFromParserAsString(CStringParser&);bool ReadFromParser(CStringParser&);}; // actual bool-ref ctor PDB018A3D80
+struct CGenericVarRef {CGenericVarRef(bool&);long Type;union{bool*ValBool;void*Value;};private:bool ReadFromParserAsBool(CStringParser&);bool ReadFromParserAsSLONG(CStringParser&);bool ReadFromParserAsFloat(CStringParser&);bool ReadFromParserAsString(CStringParser&);public:bool ReadFromParser(CStringParser&);}; // actual bool-ref ctor PDB018A3D80
 
 bool CGenericVarRef::ReadFromParserAsBool(CStringParser& parser){
  CParsedItem item;

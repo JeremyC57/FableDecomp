@@ -1,5 +1,5 @@
 // CCreatureAction_TrollThrowProjectile::FrameUpdate() -- fade the carried projectile in: raise ShotAlpha by 16 a frame up to 255 (snapped to 255 once the troll's hands are empty), push it to the shot's graphic appearance while the shot exists and is not being deleted, then the combat-action frame update
-// Leaf: ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@QAEXXZ
+// Leaf: ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C67A0, length 192 bytes (plain `ret`, virtual).
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (PCreature +8, PShot three times), CVectorMap::LowerBound 0x0040F020
@@ -44,7 +44,7 @@ class CCombatActionBase { public:
     unsigned char           _pad04[4];
     CIntelligentPointer<CThing> PCreature;          // +0x08
     unsigned char           _pad10[0x114 - 0x10];
-    void FrameUpdate();                         // 0x00859D80
+    virtual void FrameUpdate();                 // 0x00859D80
 };
 
 class CCreatureAction_TrollThrowProjectile : public CCombatActionBase { public:

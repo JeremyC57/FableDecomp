@@ -17303,7 +17303,7 @@ address	symbol	status	leaf_given
 009ad4a0	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
 009ad510	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
 009ad580	?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPDefClassInfo@CDefinitionManager@@
-009ae150	?CompileSubDefinition@CDefinitionManager@@QAEXVCCharString@@ABV2@J@Z	RELOCATION_MATCH	CompileSubDefinition
+009ae150	?CompileSubDefinition@CDefinitionManager@@IAEXVCCharString@@ABV2@J@Z	RELOCATION_MATCH	?CompileSubDefinition@CDefinitionManager@@IAEXVCCharString@@ABV2@J@Z
 009ae6b0	?ClearDefsForRecompile@CDefinitionManager@@IAEXABVCCharString@@@Z	RELOCATION_MATCH	?ClearDefsForRecompile@CDefinitionManager@@IAEXABVCCharString@@@Z
 009b0170	?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z	RELOCATION_MATCH	?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z
 009b02e0	??1CDefinitionManager@@QAE@XZ	RELOCATION_MATCH	??1CDefinitionManager@
@@ -19141,7 +19141,7 @@ address	symbol	status	leaf_given
 00a63890	?CreateCRC@CFontBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CFontBankStateBlock@@UAEKXZ
 00a63b30	??_GCFontDataBank@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFontDataBank
 00a63c00	?PrintToString@CGenericVarRef@@QBEXAAVCCharString@@@Z	RELOCATION_MATCH	PrintToString
-00a63db0	?ReadFromParserAsBool@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	ReadFromParserAsBool
+00a63db0	?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
 00a63fc0	?ReadFromParser@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	ReadFromParser
 00a641a0	?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z
 00a64230	?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	ReadFromParserAsBool
@@ -30563,3 +30563,5 @@ address	symbol	status	leaf_given
 004ede1b	?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z
 006ed9e0	?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z
 00751a90	?OnAppearanceClear@CTCLook@@UAEXXZ	RELOCATION_MATCH	?OnAppearanceClear@CTCLook@@UAEXXZ
+00871d50	?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z	RELOCATION_MATCH	?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+008c67a0	?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ

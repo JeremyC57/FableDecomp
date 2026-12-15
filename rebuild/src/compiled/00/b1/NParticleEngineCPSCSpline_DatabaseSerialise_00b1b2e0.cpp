@@ -31,7 +31,7 @@ class CPSCBase { public:
 
 class CPSCSplineBase : public CPSCBase { public:
     unsigned char _body[0x34 - 0x0c];       // +0x0c SplineAnimSpeed, Spline, the two counted data pointers
-    void DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo& info);   // 0x00B22670
+    virtual void DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo& info);   // 0x00B22670
 };
 
 class CPSCSpline : public CPSCSplineBase { public:        // vtable 0x012A0934

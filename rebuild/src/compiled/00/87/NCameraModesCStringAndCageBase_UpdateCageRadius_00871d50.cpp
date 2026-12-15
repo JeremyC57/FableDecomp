@@ -1,5 +1,5 @@
 // NCameraModes::CStringAndCageBase::UpdateCageRadius(C3DVector&) const -- when the camera position is inside the cage radius (2D) around the observed thing, push it out onto the radius and return true
-// Leaf: ?UpdateCageRadius@CStringAndCageBase@NCameraModes@@QBE_NAAVC3DVector@@@Z
+// Leaf: ?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Grade: RELOCATION_MATCH (near-miss retry agent901) -- squared XY distance summed in statement order (`distSq = offset.X * offset.X; distSq += offset.Y * offset.Y;`) so VC7.1 squares the spilled X first as retail
 // Retail 0x00871D50, 0xE3 bytes, __fastcall `ret 4`, bool in al. PDB (Ego_r):
@@ -37,7 +37,7 @@ public:
     float CurrentHeightOffset;                             // +0xb0
     float CurrentStringLength;                             // +0xb4
     float CurrentCageRadius;                               // +0xb8
-    bool UpdateCageRadius(C3DVector& pos) const;
+    private: bool UpdateCageRadius(C3DVector& pos) const; public:   // naming (PDB access / const): ?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
 };
 bool CStringAndCageBase::UpdateCageRadius(C3DVector& pos) const
 {

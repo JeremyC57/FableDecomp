@@ -1,5 +1,5 @@
 // CDefinitionManager::CompileSubDefinition(CCharString text, const CCharString& subName, long parentIndex) -- compile the text of sub def `subName` of parent def `parentIndex`: reuse the parent's existing sub def, move it over from another parent (remove it there, instantiate it here, hand it the old parent), or instantiate a new one; then persist the text into it through a string parser + persist context and mark it compiled
-// Leaf: CompileSubDefinition
+// Leaf: ?CompileSubDefinition@CDefinitionManager@@IAEXVCCharString@@ABV2@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AE150, length 568 bytes, `ret 0Ch` (text by value, destroyed here).
 // Callees: CDefinitionManager::LoadDef @ 0x009AD6E0 (GetPDefFromGlobalIndex inlined), InstantiateSubDef @ 0x009ADAE0
 //          (CDefPointer by value), parent def vslots 13 (+0x34 RemoveSubDef) / 15 (+0x3c GetPSubDefInfo), sub def vslots
@@ -147,7 +147,7 @@ public:                 // 0x009AD6E0
         LoadDef(globalIndex);
         return InstantiatedDefs[globalIndex]->PDef.Object;
     }
-    void CompileSubDefinition(CCharString text, const CCharString& subName, long parentIndex);
+    protected: void CompileSubDefinition(CCharString text, const CCharString& subName, long parentIndex); public:   // naming (PDB access / const): ?CompileSubDefinition@CDefinitionManager@@IAEXVCCharString@@ABV2@J@Z
 };
 
 void CDefinitionManager::CompileSubDefinition(CCharString text, const CCharString& subName, long parentIndex)
