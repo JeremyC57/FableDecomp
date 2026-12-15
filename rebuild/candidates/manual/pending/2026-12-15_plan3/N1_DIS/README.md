@@ -31,7 +31,7 @@ Staged and gated; nothing is landed. This is PLAN3 N1 round 5, item 1: the advis
 - `engine/CDataStream.h` `FABLE_RETAIL_CDATASTREAM_CTOR`: `protected: CDataStream();` (0x00993AF0).
 - `engine/CDataInputStream.h` `FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR`: `CDataInputStream(const unsigned char*, long, long);` (0x00993B50).
 - The header's size and offset asserts were already pinned with `FABLE_STATIC_ASSERT_AT`, so no assert moved.
-- 4b: 2,358 includers through 68 headers, and 1 differs, the kit row 0x00993B50 ("kit rows only: yes").
+- 4b: 2,360 includers through 68 headers, and 1 differs, the kit row 0x00993B50 ("kit rows only: yes").
 - **No other pending kit** lists either header, 0x00993AF0 or 0x00993B50 in its FILES.tsv or KIT.tsv. This was grepped over
   `pending/2026-12-15_plan3/*/FILES.tsv` and the S2_* KIT.tsv files.
 
@@ -57,7 +57,7 @@ Staged and gated; nothing is landed. This is PLAN3 N1 round 5, item 1: the advis
 | 3c one name, one address | 1,028 -> 1,028, widened or new 0 |
 | 3b residual census | 0 (RESIDUAL_OK.tsv, above) |
 | 4 regrade | 2 / 2 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf) |
-| 4b header equivalence | 2,358 includers, 1 differs (kit rows only) |
+| 4b header equivalence | 2,360 includers, 1 differs (kit rows only) |
 | 5 pk_all | NEQ gained 0. EQ 2, NOADDR 4, and the 4 owners' NEQ copies their HEAD objects also have (below) |
 | 6 vtgate2 | 2 objects, both as recorded in VT_ACCEPT.tsv (below) |
 | 6b | 0 clashes, 0 HEAD debt; selection change 0; new-self check: 2 new selves, 0 candidate objects |
