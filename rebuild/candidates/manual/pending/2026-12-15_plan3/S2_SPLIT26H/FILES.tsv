@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/CDrunkennessDef.h	2220680c1380df70e8ddc227ce4fb3c197690e07	28	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_SPLIT26H/stage/rebuild/include/engine/CDrunkennessDef.h	add	
+rebuild/include/engine/CRumbleDef.h	bfc8ee9ca3a0f8a6e8d1fbd6a328abb567a52f97	33	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_SPLIT26H/stage/rebuild/include/engine/CRumbleDef.h	add	
+rebuild/src/compiled/00/7b/CTCDrunkenness_CTCDrunkenness_007bb800.cpp	a7563c1524a1b27ffe00083c2b13bbca889baee2	90	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_SPLIT26H/stage/rebuild/src/compiled/00/7b/CTCDrunkenness_CTCDrunkenness_007bb800.cpp	replace	eec41011700924f0ed786205b5ac7e0f3de899f0
+rebuild/src/compiled/00/7f/CTCDRumble_OnInitialActivate_007f1930.cpp	c96928eb0929c805f213a226c8ab901e628d6c5a	159	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_SPLIT26H/stage/rebuild/src/compiled/00/7f/CTCDRumble_OnInitialActivate_007f1930.cpp	replace	c807bc74d99844ff4e28b895b07acf2c79c312bc

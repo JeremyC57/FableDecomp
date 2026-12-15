@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+007bb800	??0CTCDrunkenness@@QAE@AAVCThing@@@Z	??0CTCDrunkenness@@QAE@AAVCThing@@@Z	?GetSubDef@CDefClassBase@@QAE_NPAUCDrunkennessDefPointer@@@Z	??$GetSubDef@VCDrunkennessDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDrunkennessDef@@@@@Z
+007f1930	?OnInitialActivate@CTCDRumble@@QAEXXZ	?OnInitialActivate@CTCDRumble@@UAEXXZ	?OnInitialActivate@CTCDRumble@@QAEXXZ	?OnInitialActivate@CTCDRumble@@UAEXXZ
+007f1930	?OnInitialActivate@CTCDRumble@@QAEXXZ	?OnInitialActivate@CTCDRumble@@UAEXXZ	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z	??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z
