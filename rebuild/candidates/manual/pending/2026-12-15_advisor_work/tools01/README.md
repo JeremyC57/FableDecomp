@@ -1,7 +1,7 @@
 # Advisor tools01: lander and gate patches (RULINGS A3.4, A1.3, A1.5, A4.1, A4.3)
 
 Patches and tests only; nothing in `tools/` changes until the coordinator applies them. Each patch is a unified diff against
-origin/FullDecomp at 2026-12-15 (bd6c9af535). Apply with `git apply -p1 tools01/patches/<n>.patch` from the repo root; all four
+origin/FullDecomp at 2026-12-15 (bd6c9af535; the four files are unchanged through a6a50bba0a). Apply with `git apply -p1 tools01/patches/<n>.patch` from the repo root; all four
 `git apply --check` clean there.
 
 | patch / file | ruling | change |
@@ -21,12 +21,15 @@ The script builds a mirror tools tree (symlinks, with the four files copied and 
 
 | test | positive (today) | negative |
 |---|---|---|
-| A3.4 (`test_a34.py`) | STANDIN copy equals naming_status'; per-TU / static / stand-in second targets written and flagged; over every census pair of every catalog row, no row landed by the pass 33 or follow-on kits is refused (the 176 refused pairs over 233 rows are t03's audit input); funclet pairs equal the census cache on 4 EH rows | an external non-placeholder name at a second target is refused |
+| A3.4 (`test_a34.py`) | 18 checks: STANDIN copy equals naming_status'; per-TU / stand-in second targets written and flagged; a storage-class-3 datum of 0x007AAC50's freshly compiled object (`_MAX_ALLOWED_Z_CHANGE_FOR_RUSH_MOVE`) flagged at a second target with its object; over every census pair of every catalog row, no row landed by the pass 33 or follow-on kits is refused (171 refused pairs over 230 rows at 2026-12-15 HEAD after t01, the t03 audit input); funclet pairs of 4 freshly compiled EH rows (0x01210DF0, 0x01210EB9, 0x01210ED1, 0x012114F4) equal the census cache | an external non-placeholder name at a second target is refused; the same static without its object is refused (linkage unproven) |
 | PK_DEBT (g45 0x0065A5BB HasTC) | `PK_DEBT_OK` (COMDAT IDENTICAL with emitter 0x0065A41C, T3 booked) | emitter 0x004118C0: DIFFERENT (size 8 v 58); empty T3: no booking |
 | land_check.py hook | `pk_debt_ok` books g45's copy | refuses the wrong emitter |
 | link order | today passes against the baseline | a planted emitter before its home row fails |
 | vtgate2 | self-tests; g44's 0x00447A40 reads GATE2 OK without its VT_ACCEPT line (HEAD vtgate2 reads BAD) | self-test controls |
-| objeq_rename | t04's respelt row equals its HEAD object under the swap map | same pair without the map fails |
+| objeq_rename | t04's respelt row equals the row as committed before t04 landed (`git show` at the kit's commit) under the swap map | same pair without the map fails |
+
+Only `coordinator/vtgate2.py` is patched; the two byte-identical copies under `lane_tools/agent_kits/beh66/` and `agent_kits/def56/`
+are agent-kit snapshots and are left as they are.
 
 On the 58 objects of today's landed kits that define a vftable, patched vtgate2 gives the same verdict as HEAD for 57. The other,
 0x00447A40, goes BAD -> OK, so g44's VT_ACCEPT line can go.

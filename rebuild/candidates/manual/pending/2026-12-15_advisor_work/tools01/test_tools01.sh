@@ -23,8 +23,11 @@ src = re.search(r"Source = '([^']+)'", m.group(1)).group(1); fl = re.search(r"Co
 print(src, ' '.join(f for f in (fl.group(1).split() if fl else []) if f not in ('/O2', '/Oy', '/W3')), sep='\t')
 PY
 ); python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$(echo "$line" | cut -f1) $out $(echo "$line" | cut -f2) > $out.log 2>&1; }
-# 1. A3.4 lander (record_bindings / second_target / funclet pairs)
-A34_STATIC_OBJ= A34_FUNCLET_OBJS=${A34_FUNCLET_OBJS:-} python3 $N/test_a34.py $M/tools/decomp_pipeline $S/census/cache > $T/a34.txt 2>&1 && pass "A3.4 lander: $(grep -c '^OK' $T/a34.txt) checks ($(grep 'census pairs' $T/a34.txt | sed 's/^ *//'))" || { cat $T/a34.txt; fail "A3.4"; }
+# 1. A3.4 lander (record_bindings / second_target / funclet pairs): a static-data witness (0x007AAC50 defines a storage-class-3
+#    datum) and four EH funclet rows, compiled here with their catalog flags
+cc 007aac50 $T/007aac50.obj || fail "compile 007aac50"; : > $T/funclet_objs.tsv
+for a in 01210df0 01210eb9 01210ed1 012114f4; do cc $a $T/$a.obj && printf '%s\t-\t%s\n' $a $T/$a.obj >> $T/funclet_objs.tsv || fail "compile $a"; done
+A34_STATIC_OBJ=$T/007aac50.obj A34_FUNCLET_OBJS=$T/funclet_objs.tsv python3 $N/test_a34.py $M/tools/decomp_pipeline $S/census/cache > $T/a34.txt 2>&1 && pass "A3.4 lander: $(grep -c '^OK' $T/a34.txt) checks, $(grep -c '^OK   2 static' $T/a34.txt) static, $(grep -c '^OK   4 funclet pairs' $T/a34.txt) funclet rows ($(grep 'census pairs' $T/a34.txt | sed 's/^ *//'))" || { cat $T/a34.txt; fail "A3.4"; }
 # 2. PK_DEBT with comdat_cmp (g45: 0x0065A5BB's HasTC copy v the landed emitter 0x0065A41C)
 SYM='?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z'; for a in 0065a5bb 0065a41c 004118c0; do cc $a $T/$a.obj || fail "compile $a"; done
 P=rebuild/candidates/manual/pending/2026-12-14_pass33_rows/g45; T3=rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv
@@ -54,7 +57,10 @@ python3 $MC/vtgate2.py --selftest > $T/vt_self.txt 2>&1 && pass "vtgate2 selftes
 cc 00447a40 $T/00447a40.obj && v=$(python3 $MC/vtgate2.py $T/00447a40.obj 2>&1 | tail -1); [ "$v" = "GATE2 OK" ] && pass "vtgate2 g44 0x00447A40: $v (HEAD vtgate2: $(python3 $CO/vtgate2.py $T/00447a40.obj 2>&1 | tail -1))" || fail "vtgate2 g44: $v"
 # 5. compare under a new name (A4.3): the t04 swap, HEAD object v the respelt row, with and without the map
 K=rebuild/candidates/manual/pending/2026-12-15_advisor_work/t04
-if [ -d $K ]; then cc 00a66c20 $T/head_a66c20.obj; F=$(awk -F'\t' 'NR>1 && $1 ~ /src\/compiled/{print $1; exit}' $K/FILES.tsv)
+if [ -d $K ]; then F=$(awk -F'\t' 'NR>1 && $1 ~ /src\/compiled/{print $1; exit}' $K/FILES.tsv)
+  # the row as it was when the kit was committed (before t04 landed), compiled with the row's catalog flags (none)
+  KC=$(git log --format=%H --diff-filter=A -1 -- $K/FILES.tsv); git show $KC:$F > $T/head_a66c20.cpp || fail "pre-landing text of $F"
+  python3 -I $LT/c32x/fx/cc.py $T/head_a66c20.cpp $T/head_a66c20.obj > $T/head_a66c20.log 2>&1 || fail "compile the pre-landing row"
   python3 -I $LT/c32x/fx/cc.py $K/stage/$F $T/new_a66c20.obj > $T/new_a66c20.log 2>&1 || fail "compile the t04 staged row"
   python3 $MC/objeq_rename.py $T/head_a66c20.obj $T/new_a66c20.obj $K/RENAME.tsv > $T/rn1.txt && pass "objeq_rename t04 with the swap map: $(tail -1 $T/rn1.txt)" || { cat $T/rn1.txt; fail "objeq_rename t04"; }
   python3 $MC/objeq_rename.py $T/head_a66c20.obj $T/new_a66c20.obj > $T/rn2.txt && fail "objeq_rename t04 without a map passed" || pass "objeq_rename negative (no map): $(tail -1 $T/rn2.txt)"; fi

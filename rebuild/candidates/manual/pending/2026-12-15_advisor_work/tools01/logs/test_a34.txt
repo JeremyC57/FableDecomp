@@ -8,6 +8,13 @@ OK   2 record ??1A@@QAE@XZ @00400010 got written, want written
 OK   2 record ??1A@@QAE@XZ @00400020 got flagged, want flagged
 OK   2 record ??_7CConsoleCommandBase_Retail@@6B@ @01200000 got flagged, want flagged
 OK   2 record ??_7CCreatureAction_ScreamerIntoAggressive@?A0x6cb @01300000 got flagged, want flagged
-   census pairs 185207; refused pairs 176 over 233 rows; flagged {'flag:standin': 196, 'flag:per_tu': 393} (no objects here: static data reads as refused)
+OK   2 static _MAX_ALLOWED_Z_CHANGE_FOR_RUSH_MOVE at a second target with its object flagged [('_MAX_ALLOWED_Z_CHANGE_FOR_RUSH_MOVE', 22020112)] refused []
+OK   2 static _MAX_ALLOWED_Z_CHANGE_FOR_RUSH_MOVE at a second target without an object (refused: linkage unproven) 
+   census pairs 185105; refused pairs 171 over 230 rows; flagged {'flag:standin': 196, 'flag:per_tu': 393} (no objects here: static data reads as refused)
 OK   3 no row of the 2026-12-14 pass 33 / follow-on kits is refused 
+OK   4 funclet pairs 01210df0 2 v 2
+OK   4 funclet pairs 01210eb9 2 v 2
+OK   4 funclet pairs 01210ed1 2 v 2
+OK   4 funclet pairs 012114f4 2 v 2
+OK   4 at least one funclet row read 
 TEST_A34_OK
