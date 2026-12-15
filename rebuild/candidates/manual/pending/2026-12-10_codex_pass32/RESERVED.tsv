@@ -157,7 +157,7 @@ address	name	set	length	note
 00c371c0	CTCTavernGame_OnStateUpdate	UNMATCHED	256	landed 2026-12-12 batches/2026-12-12_landing_c32x_s4a (was: Codex pass 32 (owner 2026-12-10))
 00c425e0	Hero_ProcessExperienceBlockParry	UNMATCHED	224	landed 2026-12-12 batches/2026-12-12_landing_c32x_s2b (was: Codex pass 32 (owner 2026-12-10))
 00c461e0	CMatrix::CMatrix::InterpolateViewport	UNMATCHED	256	landed 2026-12-14 batches/2026-12-14_landing_pass33_g05 (was: Codex pass 32 (owner 2026-12-10))
-00c61d10	CAmbientEvent::Trigger	UNMATCHED	592	Codex pass 32 (owner 2026-12-10)
+00c61d10	CAmbientEvent::Trigger	UNMATCHED	592	landed 2026-12-15 batches/2026-12-15_landing_pass33_g66 (was: Codex pass 32 (owner 2026-12-10))
 00c64420	CEaxContext::SetPrimaryFXSlotID	UNMATCHED	432	Codex pass 32 (owner 2026-12-10)
 00c69a70	NScript::CQ_GuildTrainingSkillScript::NScript::CQ_GuildTrainingSkillScript::AllocateMemory	UNMATCHED	240	landed 2026-12-11 batches/2026-12-11_landing_c32v_r2 (was: Codex pass 32, owner 2026-12-10)
 00c6ad10	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	UNMATCHED	96	landed 2026-12-14 batches/2026-12-14_landing_pass33_g52 (was: Codex pass 32 (owner 2026-12-10))

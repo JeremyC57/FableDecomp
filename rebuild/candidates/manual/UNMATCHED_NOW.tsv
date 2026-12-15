@@ -111,7 +111,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00c52c40	CEngineInternalPrimitiveParticleGroup::GetRenderLayerMask	parked (in the pool)	not graded / unknown	UNMATCHED: parked	codex pass24 PARKED: The CPUID model selection uses the other available CPU operand from 0x00C52C40.	original	80			
 00c5b7c0	_gapscan::sub_00c5b7c0	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 1330 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv.	gapscan	1344			
 00c5e4e0	_gapscan::sub_00c5e4e0	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	336			
-00c61d10	CAmbientEvent::Trigger	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	592			
 00c64420	CEaxContext::SetPrimaryFXSlotID	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	432			
 00c6dba0	CVtable_012bed90::Process	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	704			
 00c6e8f0	CVtable_012bedb8::Process	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	688			

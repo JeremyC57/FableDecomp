@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c61d10   RELOCATION_MATCH PASS   Trigger
+
+WINS: 1
+  00c61d10 RELOCATION_MATCH CAmbientEvent::?Trigger@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z

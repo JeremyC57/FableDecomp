@@ -414650,6 +414650,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
         PassPattern = '0078891d_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c61d10'
+        Module = 'CAmbientEvent'
+        Source = '00/c6/CAmbientEvent_Trigger_00c61d10.cpp'
+        TestSource = '00/c6/CAmbientEvent_Trigger_00c61d10_test.cpp'
+        PassPattern = '00c61d10_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

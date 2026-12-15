@@ -42182,3 +42182,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ	007898cc	0078891d
 ?GetAllTrailsLastWeaponTrailPoints@CTCWeaponTrail@@QBEXAAV?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@@Z	0076ea60	0078891d
 ?ProcessPossibleStrike@CTCMeleeTrap@@AAEXMMABU?$pair@VC3DVector@@V1@@std@@0AAVCThing@@@Z	00788617	0078891d
+?Add@SPosition2D@@QAEXABUCIndexedValue@@@Z	00c46da0	00c61d10
+?GetCount@CPKArray@@QBEKXZ	00c61c60	00c61d10
+?GetRandom@CPKArray@@QAEKXZ	00c61c00	00c61d10
+?Lookup@CAmbientScene@@QAEPAUCSequenceItem@@K@Z	00c36c70	00c61d10
