@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+006b0780	?OnCreate@CTCPhysicsBase@@UAEXXZ	?OnCreate@CTCPhysicsBase@@UAEXXZ
+005bf77d	?GetResurrectionItemInInventory@CTCInventoryBase@NInventory@@QAEPAVCThing@@XZ	?GetResurrectionItemInInventory@CTCInventoryBase@NInventory@@QAEPAVCThing@@XZ

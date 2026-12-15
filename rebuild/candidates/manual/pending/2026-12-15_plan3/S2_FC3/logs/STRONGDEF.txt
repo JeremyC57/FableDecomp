@@ -1,0 +1,2 @@
+HEAD	006b0780 (pickany) v 0x006B0FA0 (strong): ??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z
+HEAD	005bf77d (pickany) v 0x005C0CFB (strong): ??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z
