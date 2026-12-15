@@ -45997,3 +45997,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z	00bb9960	00bb8690
 ??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z	00bc2100	00bc1420
 ??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z	00bc5320	00bc4cd0
+?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z	008954a0	008954a0
+?GetScriptingStateGroup@CGameScriptInterface@@UAE?AW4EScriptingStateGroups@@VCScriptThing@@@Z	008a37b0	008a37b0
+?SetKillSelfAndStealableItemAfterReachingDestination@CGameScriptInterface@@UAEXVCScriptThing@@_N@Z	008a5ff0	008a5ff0

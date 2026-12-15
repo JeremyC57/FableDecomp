@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	008954a0	rtti_identified	->	agree_pdb	1	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z
+MOVE	008a37b0	rtti_identified	->	agree_pdb	1	?GetScriptingStateGroup@CGameScriptInterface@@UAE?AW4EScriptingStateGroups@@VCScriptThing@@@Z
+MOVE	008a5ff0	rtti_identified	->	agree_pdb	1	?SetKillSelfAndStealableItemAfterReachingDestination@CGameScriptInterface@@UAEXVCScriptThing@@_N@Z
+MOVE	008ad050	split_fixable	->	agree_pdb	1	??$ForEachMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@UCGameScriptInterface_MsgOnLevelLoaded_Callback@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@ABUCGameScriptInterface_MsgOnLevelLoaded_Callback@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

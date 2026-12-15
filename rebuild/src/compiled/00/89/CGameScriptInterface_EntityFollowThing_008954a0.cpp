@@ -1,5 +1,5 @@
 // CGameScriptInterface::EntityFollowThing(const CScriptThing& follower, const CScriptThing& target, float distance, bool keepUp) const -- when both script things are alive, let the follower follow the hero and post an EXPRESSION_FOLLOW "expression performed to" event from the target to the follower's entity-event component
-// Leaf: EntityFollowThing
+// Leaf: ?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008954A0, length 274 bytes (+ int3 padding), `ret 10h`.
 // Signature from Ego_r.pdb: ?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z.
@@ -101,7 +101,7 @@ struct CGameScriptInterface_Base {
     virtual void EntitySetAsAllowedToFollowHero(const CScriptThing& thing, bool allowed) const;   // slot 235 (+0x3ac)
 };
 class CGameScriptInterface : public CGameScriptInterface_Base { public:
-    void EntityFollowThing(const CScriptThing& follower, const CScriptThing& target, float distance, bool keepUp) const;
+    virtual void EntityFollowThing(const CScriptThing& follower, const CScriptThing& target, float distance, bool keepUp) const;   // virtual (RTTI slot, UBE; plan 3 kit S2_05)
 };
 
 // Same-TU stand-ins for the two callees that receive the def slot's address (bodies are not the retail ones).

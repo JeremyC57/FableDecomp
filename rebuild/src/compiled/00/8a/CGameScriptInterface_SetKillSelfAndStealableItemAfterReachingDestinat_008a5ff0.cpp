@@ -1,5 +1,7 @@
-// CGameScriptInterface::SetKillSelfAndStealableItemAfterReachingDestination(CScriptThing, unsigned char) -- GetThing through the counted pointer, TC 0xaa from the thing's TC map (+0x44, inlined find), store the argument at +0x6b; CScriptThing destroyed inline
+// CGameScriptInterface::SetKillSelfAndStealableItemAfterReachingDestination(CScriptThing, bool) -- GetThing through the counted pointer, TC 0xaa from the thing's TC map (+0x44, inlined find), store the argument at +0x6b; CScriptThing destroyed inline
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the non-template local CCountedPointer holds a CScriptEntity* (its first member): it is CCountedPointer<CScriptEntity>; the local CCountedPointer members m_pData->Data, m_pInfo->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+// Leaf: ?SetKillSelfAndStealableItemAfterReachingDestination@CGameScriptInterface@@UAEXVCScriptThing@@_N@Z
+// Name (plan 3 kit S2_05): Ego_r / FableWin, a virtual taking bool (was unsigned char; the byte store is the same).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008A5FF0, oracle length 218 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -79,14 +81,14 @@ class CThing { public:
 
 struct STC_6b {
     unsigned char _pad[0x6b];
-    unsigned char m_6b;              // +0x6b
+    bool m_6b;                       // +0x6b
 };
 
 class CGameScriptInterface { public:
-    void SetKillSelfAndStealableItemAfterReachingDestination(CScriptThing thing, unsigned char value);
+    virtual void SetKillSelfAndStealableItemAfterReachingDestination(CScriptThing thing, bool value);
 };
 
-void CGameScriptInterface::SetKillSelfAndStealableItemAfterReachingDestination(CScriptThing thing, unsigned char value)
+void CGameScriptInterface::SetKillSelfAndStealableItemAfterReachingDestination(CScriptThing thing, bool value)
 {
     if (!thing.GetThing())
         return;                            // the parameter's destructor is inlined here too

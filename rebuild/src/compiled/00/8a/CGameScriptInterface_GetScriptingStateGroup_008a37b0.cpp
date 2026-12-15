@@ -1,5 +1,8 @@
 // CGameScriptInterface::GetScriptingStateGroup(CScriptThing) -- 0 unless the counted pointer resolves a thing; else the dword at +0x38 of TC 0xaa (thing's TC map +0x44, inlined find); CScriptThing destroyed inline
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the non-template local CCountedPointer holds a CScriptEntity* (its first member): it is CCountedPointer<CScriptEntity>; the local CCountedPointer members m_pData->Data, m_pInfo->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+// Leaf: ?GetScriptingStateGroup@CGameScriptInterface@@UAE?AW4EScriptingStateGroups@@VCScriptThing@@@Z
+// Name (plan 3 kit S2_05): Ego_r / FableWin, a virtual returning EScriptingStateGroups (engine/EScriptingStateGroups.h); the TC at 0xaa is
+//   CTCAIScratchpad, whose Ego_r member ScriptingStateGroup sits at +0x38 (was an unsigned long stand-in member).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008A37B0, oracle length 238 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -17,6 +20,7 @@ class CTCBase;
 enum ETCInterfaceType { TC_FIRST = 0 };
 
 #include "engine/CCountedPointer.h"
+#include "engine/EScriptingStateGroups.h"
 
 struct CScriptEntity {
     virtual void _slot00();
@@ -77,17 +81,17 @@ class CThing { public:
 
 struct STC_38 {
     unsigned char _pad[0x38];
-    unsigned long m_38;                 // +0x38
+    EScriptingStateGroups ScriptingStateGroup;   // +0x38 (CTCAIScratchpad, Ego_r name)
 };
 
 class CGameScriptInterface { public:
-    unsigned long GetScriptingStateGroup(CScriptThing thing);
+    virtual EScriptingStateGroups GetScriptingStateGroup(CScriptThing thing);
 };
 
-unsigned long CGameScriptInterface::GetScriptingStateGroup(CScriptThing thing)
+EScriptingStateGroups CGameScriptInterface::GetScriptingStateGroup(CScriptThing thing)
 {
     if (!thing.GetThing())
-        return 0;
+        return ESSG_NONE;
     CThing* pThing = thing.GetThing();
-    return ((STC_38*)pThing->GetTC((ETCInterfaceType)0xaa))->m_38;
+    return ((STC_38*)pThing->GetTC((ETCInterfaceType)0xaa))->ScriptingStateGroup;
 }

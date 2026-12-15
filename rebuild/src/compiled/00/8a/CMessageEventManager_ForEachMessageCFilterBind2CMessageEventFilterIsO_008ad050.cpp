@@ -1,5 +1,7 @@
 // CMessageEventManager::ForEachMessage<CFilter_Bind2<CMessageEventFilter_IsOfType,CMessageEventFilter_OccuredBetween>,CGameScriptInterface_MsgOnLevelLoaded_Callback>(const Filter& filter, Callback& callback) -- run the callback on every queued message that passes both filters and count them; the callback appends each loaded level's script name
-// Leaf: ForEachMessage
+// Leaf: ??$ForEachMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@UCGameScriptInterface_MsgOnLevelLoaded_Callback@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@ABUCGameScriptInterface_MsgOnLevelLoaded_Callback@@@Z
+// Name (plan 3 kit S2_05): Ego_r / FableWin: a const member returning `const long` (`?BJ`) that takes the callback by const reference
+//   (its operator() is const: it appends through the list pointer).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AD050, length 202 bytes (`ret 8`).
 // Callees: CMessageEventFilter_IsOfType::operator() @ 0x006AF1C0 (labelled CMessageEventFilter_HasExtraData), CMessageEventFilter_OccuredBetween::
 // operator() @ 0x006AF180, CWorld::PeekWorldMap (vtable slot 13), CWorldMap::GetLevelScriptName(long) @ 0x004FCFC0, malloc @ 0x00BFEA0E
@@ -50,8 +52,8 @@ template<class T> struct CList {                // retail one-pointer list (no s
     };
     struct SProxy { node* _M_data; SProxy(node* p) : _M_data(p) {} };
     SProxy head;
-    iterator begin() { return iterator(head._M_data->next); }
-    iterator end() { return iterator(head._M_data); }
+    iterator begin() const { return iterator(head._M_data->next); }
+    iterator end() const { return iterator(head._M_data); }
     node* create_node(const T& value)
     {
         node* n = (node*)malloc(sizeof(node));
@@ -73,15 +75,15 @@ template<class T> struct CList {                // retail one-pointer list (no s
 struct CGameScriptInterface_MsgOnLevelLoaded_Callback {
     CWorld*             World;
     CList<CCharString>* LevelNames;
-    void operator()(const CMessageEvent& message) { LevelNames->push_back(World->PeekWorldMap()->GetLevelScriptName(message.ExtraData)); }
+    void operator()(const CMessageEvent& message) const { LevelNames->push_back(World->PeekWorldMap()->GetLevelScriptName(message.ExtraData)); }
 };
 class CMessageEventManager { public:
     CWorld*              World;                 // +0x00
     CList<CMessageEvent> Messages;              // +0x04
-    template<class Filter, class Callback> long ForEachMessage(const Filter& filter, Callback& callback);
+    template<class Filter, class Callback> const long ForEachMessage(const Filter& filter, const Callback& callback) const;
 };
 
-template<class Filter, class Callback> long CMessageEventManager::ForEachMessage(const Filter& filter, Callback& callback)
+template<class Filter, class Callback> const long CMessageEventManager::ForEachMessage(const Filter& filter, const Callback& callback) const
 {
     long count = 0;
     for (CList<CMessageEvent>::iterator it = Messages.begin(); it != Messages.end(); ++it) {
@@ -93,6 +95,6 @@ template<class Filter, class Callback> long CMessageEventManager::ForEachMessage
     }
     return count;
 }
-template long CMessageEventManager::ForEachMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>,
+template const long CMessageEventManager::ForEachMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>,
     CGameScriptInterface_MsgOnLevelLoaded_Callback>(const CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>&,
-    CGameScriptInterface_MsgOnLevelLoaded_Callback&);
+    const CGameScriptInterface_MsgOnLevelLoaded_Callback&) const;
