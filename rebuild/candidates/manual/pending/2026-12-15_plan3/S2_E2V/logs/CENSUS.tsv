@@ -1,0 +1,15 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?GetCurrentStateGroupType@CGameScriptThing@@QAEJXZ	008d0470	0	-	ok
+?DrawBlockGetSizeZAt@CMap@@QAEMJJJ@Z	008f7800	0	rebuild/src/compiled/00/8f/CMap_DrawGetSizeZAt_008f7630.cpp	ok
+?InitCreaturePosition@CAIStateGroup_GazeAtWork@@QAE_NXZ	00918b50	0	rebuild/tests/00/91/CAIStateGroupGazeAtWork_InitCreaturePosition_00918b50_test.cpp	ok
+?InitCreaturePosition@CAIStateGroup_SitForMeal@@QAE_NXZ	00945cb0	0	rebuild/tests/00/94/CAIStateGroupSitForMeal_InitCreaturePosition_00945cb0_test.cpp	ok
+?OnReplace@CAIStateGroup_BoastingCrowdMember@@QAEXXZ	0095ebf0	0	rebuild/tests/00/95/CAIStateGroupBoastingCrowdMember_OnReplace_0095ebf0_test.cpp	ok
+?GetDefault@CMeshBankStateBlock@@QAEXPAUCBankStateBlock_00a23a30@@@Z	00a23a30	0	rebuild/tests/00/b3/CEngineResourceManager_SetupEditorAnimation_00b3bc90_test.cpp	ok
+?Render@CEngineResourceManager@@QAEXPAUSRenderRequest_00b3b7c0@@@Z	00b3b7c0	0	rebuild/src/compiled/00/9f/CGraphicDataBank_SetReduceSizeFrameDelay_009fd100.cpp	ok
+?Render@CEngineScreenEffectGlowRenderer@@QAEXPBX@Z	00b619b0	0	rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_ReleaseGlowTextures_00b5ec90.cpp	ok
+?GetBoundingBoxTransform@CEngineInternalPrimitiveOcclusionGroup@@QAE_NAAVCMatrix3x4@@@Z	00bacbd0	0	-	ok
+?GetChildPrimitive@CEngineInternalPrimitiveChanger@@QAEPAVCEngineInternalPrimitiveBase@@K@Z	00bc55b0	0	-	ok
+?GetAsOcclusionPrimitive@CEngineInternalPrimitiveChanger@@UAEPAUCEngineInternalPrimitiveVtable@@XZ	00bc57f0	0	-	ok
+?GetChildPrimitive@CEngineInternalPrimitiveGroup@@QAEPAVCEngineInternalPrimitiveBase@@K@Z	00bc61c0	0	-	ok
+?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEPAVCEngineInternalPrimitiveBase@@K@Z	00be1df0	0	-	ok
+# residual binders: 0

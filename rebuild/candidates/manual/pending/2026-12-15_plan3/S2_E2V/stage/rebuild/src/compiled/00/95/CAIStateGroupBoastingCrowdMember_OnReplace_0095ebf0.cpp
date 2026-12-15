@@ -1,0 +1,71 @@
+// CAIStateGroup_BoastingCrowdMember::OnReplace() -- when the boaster is alive and has a crowd component (interface 0x74), tells that component this creature has left the crowd
+// Leaf: ?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+// Name fix (PLAN3 S2_E2V, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_BoastingCrowdMember); the local model
+//   declares it protected virtual (the base model already has its vptr, so nothing moves).
+// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+// Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- HasInterface + the ternary GetTC model on a GetPItem() thing local: the crowd loads straight into ecx before the creature argument
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0095EBF0, length 107 bytes.
+// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three times on the boaster pointer at +0x14),
+// CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface, interface 0x74 = bitset
+// word 3 bit 20 -> `test dword ptr [eax+2Ch],100000h`), the component's virtual slot 29 (+0x74) taking PBrain->Creature.
+// Shape: the same guard chain as IsStillValid (0x0095E870) as nested ifs falling to the shared epilogue; the
+// component goes straight from the map entry into ecx and the creature argument is loaded after it.
+// Model: local (no engine header for this class).
+class CTCBase;
+class CAIBrain;
+
+#define FABLE_RETAIL_CTHING
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+class CBaseObject;
+class CBaseObjectPointer;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+
+
+struct CTCBoastingCrowd {                       // interface 0x74
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+    virtual void RemoveCrowdMember(CThing* creature);  // slot 29 (+0x74)
+};
+
+class CAIBrain;
+struct CTCBoastingCrowd;
+class CAIBrain { public:
+    unsigned char _pad[0x18];
+    CThing* Creature;                           // +0x18
+};
+
+class CAIStateGroupBase { public:
+    virtual ~CAIStateGroupBase();
+    CAIBrain* PBrain;                           // +0x04
+    long ScriptAIPriority;                      // +0x08
+    void* Name_PStringData;                     // +0x0c
+    unsigned char Terminated;                   // +0x10
+    unsigned char Priority;                     // +0x11
+    unsigned char Enabled;                      // +0x12
+    unsigned char _pad_0x13;
+};
+
+struct CAIStateGroup_BoastingCrowdMember : CAIStateGroupBase {
+    CIntelligentPointer<CThing> PBoaster;           // +0x14
+protected:
+    virtual void OnReplace();
+};
+
+void CAIStateGroup_BoastingCrowdMember::OnReplace()
+{
+    if (PBoaster.Get() != 0 && !PBoaster.Get()->IsDead()) {
+        CThing* boaster = PBoaster.Get();
+        if (boaster->HasTC(TCI_CREATURE_GROUP_BOASTING_CROWD)) {
+            CTCBoastingCrowd* crowd = ((CTCBoastingCrowd*)&boaster->GetTC(TCI_CREATURE_GROUP_BOASTING_CROWD));
+            crowd->RemoveCrowdMember(PBrain->Creature);
+        }
+    }
+}

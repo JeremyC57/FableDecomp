@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+add	?GetCurrentStateGroupType@CGameScriptThing@@UBE?AW4EAIStateGroupType@@XZ	008d0470	008d0470	respell_batch S2_E2V: the PDB spelling, bound by 008d0470
+add	?DrawBlockGetSizeZAt@CMap@@UBEMKKM@Z	008f7800	008f7800	respell_batch S2_E2V: the PDB spelling, bound by 008f7800
+add	?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ	00918b50	00918b50	respell_batch S2_E2V: the PDB spelling, bound by 00918b50
+add	?InitCreaturePosition@CAIStateGroup_SitForMeal@@MAE_NXZ	00945cb0	00945cb0	respell_batch S2_E2V: the PDB spelling, bound by 00945cb0
+add	?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	0095ebf0	0095ebf0	respell_batch S2_E2V: the PDB spelling, bound by 0095ebf0
+add	?GetDefault@CMeshBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	00a23a30	00a23a30	respell_batch S2_E2V: the PDB spelling, bound by 00a23a30
+add	?Render@CEngineResourceManager@@UAEXABVCEngineComponentRenderParams@@@Z	00b3b7c0	00b3b7c0	respell_batch S2_E2V: the PDB spelling, bound by 00b3b7c0
+add	?Render@CEngineScreenEffectGlowRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	00b619b0	00b619b0	respell_batch S2_E2V: the PDB spelling, bound by 00b619b0
+add	?GetBoundingBoxTransform@CEngineInternalPrimitiveOcclusionGroup@@UAE_NAAVCMatrix3x4@@@Z	00bacbd0	00bacbd0	respell_batch S2_E2V: the PDB spelling, bound by 00bacbd0
+add	?GetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z	00bc55b0	00bc55b0	respell_batch S2_E2V: the PDB spelling, bound by 00bc55b0
+add	?GetAsOcclusionPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ	00bc57f0	00bc57f0	respell_batch S2_E2V: the PDB spelling, bound by 00bc57f0
+add	?GetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z	00bc61c0	00bc61c0	respell_batch S2_E2V: the PDB spelling, bound by 00bc61c0
+add	?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z	00be1df0	00be1df0	respell_batch S2_E2V: the PDB spelling, bound by 00be1df0
