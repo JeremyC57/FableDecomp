@@ -1,0 +1,3 @@
+home	definer	selection_head	selection_kit	size	hash	symbol	verdict_v_home
+0066fa10	0066fa10	1	2	19	d797b580dc4d	?StatGetTypeName@CCoopSpiritDef@@SI?AVCCharString@@XZ	the home (bytes and relocations unchanged)
+0066fa10	00670b90	2	2	19	d797b580dc4d	?StatGetTypeName@CCoopSpiritDef@@SI?AVCCharString@@XZ	IDENTICAL
