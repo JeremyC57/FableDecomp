@@ -1,0 +1,2 @@
+SAME	0x006B0FA0 selection 1 -> 2 (pickany) v 0x006B0780 (pickany): ??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005C0CFB selection 1 -> 2 (pickany) v 0x005BF77D (pickany): ??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z [comdat_cmp IDENTICAL]

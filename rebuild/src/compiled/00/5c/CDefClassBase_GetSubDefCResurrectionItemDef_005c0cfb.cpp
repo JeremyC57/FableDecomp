@@ -17,6 +17,9 @@
 //   GetPSubDefInfo; the manager's CDefPointer<CDefClassBase> temporary converts (template ctor, addref) into a local
 //   CDefPointer<const CDefClassBase> and is released (the `mov edi,[eax+4] ; dec edi` shape); SetDynamicCast<const
 //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
+// Selection fix (PLAN3 S2_FC3S, advisor ruling S2_SUBDEF-4): the explicit specialization is now `inline` with an address-taking scaffolding
+//   helper (r16's form), so this object emits the COMDAT pick-any (selection 2) as every caller copy does; HEAD emitted it NODUPLICATES (an
+//   out-of-line explicit specialization), which a link with any caller copy rejected (LNK2005). Bytes and relocations unchanged.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
@@ -40,7 +43,7 @@ protected:
     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
 };
 
-template <>
+template <> inline
 bool CDefClassBase::GetSubDef<CResurrectionItemDef>(CDefPointer<const CResurrectionItemDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CResurrectionItemDef::StatGetTypeName());
@@ -50,4 +53,8 @@ bool CDefClassBase::GetSubDef<CResurrectionItemDef>(CDefPointer<const CResurrect
         return true;
     }
     return false;
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline specialization's pick-any COMDAT, as its callers' copies; never called; r16's form)
+typedef bool (CDefClassBase::*GetSubDefCResurrectionItemDefPtr)(CDefPointer<const CResurrectionItemDef>*) const;
+GetSubDefCResurrectionItemDefPtr AddressOfGetSubDefCResurrectionItemDef() { return &CDefClassBase::GetSubDef<CResurrectionItemDef>; }
 }

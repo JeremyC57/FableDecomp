@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006b0fa0   WARN SHARED_HEADER_AVAILABLE CPhysicsDef (engine/CPhysicsDef.h)
+006b0fa0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006b0fa0   RELOCATION_MATCH PASS   GetSubDef<CPhysicsDef>
+005c0cfb   WARN SHARED_HEADER_AVAILABLE CResurrectionItemDef (engine/CResurrectionItemDef.h)
+005c0cfb   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005c0cfb   RELOCATION_MATCH PASS   GetSubDef<CResurrectionItemDef>
+
+WINS: 2
+  006b0fa0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z
+  005c0cfb RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z
