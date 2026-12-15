@@ -252,6 +252,12 @@ public:
 public:
     long GetFineAmountForCurrentCrimes();                    // 0x0065A41C
 #endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_REGIONLEAVINGDURATION
+    // Opt-in (pass 33 rows kit g45, row 0x0065A5BB): Ego_r.pdb 0x0069BFC6 + FableWin.pdb 0x02166124
+    // ?GetRegionLeavingDurationForCurrentCrimes@CTCVillage@@QAEJXZ (public, non-const). Declaration only: no layout change.
+public:
+    long GetRegionLeavingDurationForCurrentCrimes();         // 0x0065A5BB
+#endif
 #ifdef FABLE_RETAIL_CTCVILLAGE_WITNESSEDCRIME
     // e09 opt-in (row 0x007993F0 CTCShopKeeper::WitnessedCrime): Ego_r.pdb / FableWin.pdb ?HasCrimeBeenReported@CTCVillage@@QAE_NJ@Z
     // (retail 0x0065914B, landed), ?ReportCrime@CTCVillage@@QAEXJ@Z (0x0065CB6B) and ?StartSecuritySweep@CTCVillage@@QAEX_N@Z (0x00659C32,

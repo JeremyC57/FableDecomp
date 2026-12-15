@@ -245111,6 +245111,7 @@ $catalog = @(
         Module = 'CTCVillage'
         Source = '00/65/CTCVillage_GetRegionLeavingDurationForCurrentCrimes_0065a5bb.cpp'
         TestSource = '00/65/CTCVillage_GetRegionLeavingDurationForCurrentCrimes_0065a5bb_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '0065a5bb_TEST PASS'
     }
     [pscustomobject]@{

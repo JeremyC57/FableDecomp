@@ -1,11 +1,6 @@
 // CTCVillage::GetRegionLeavingDurationForCurrentCrimes() -- the longest knowledge life, in frames, of the hero's deeds recorded as crimes against this village (0 when there is no hero)
-// Leaf: GetRegionLeavingDurationForCurrentCrimes
-// Plan phase 5 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the local map's pointer members first/last are the header CArray base's begin() / end() (STLport vector start +0 / finish +4); the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed.
-// Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
-// Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
-// Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+// Leaf: ?GetRegionLeavingDurationForCurrentCrimes@CTCVillage@@QAEJXZ
+// Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065A5BB, 203 bytes (plain `ret`, `leave`): frame-pointer size TU,
 // `#pragma optimize("y", off)` + `#pragma optimize("s", on)` (`and [ebp-4],0`, `push 51h ; pop edi`).
 // Callees: CWorld::PeekMyPlayer() const 0x0049D9D0 (on CMainGameComponent::Get() 0x013B86A0 +0x24); CPlayer::GetPControlledCreature()
@@ -21,120 +16,85 @@
 //        keeps end() in ebx; the effects def is a temporary whose null-tested destructor releases it and clears its
 //        pointer (the store survives because the compare follows; `__forceinline`, this size TU otherwise calls it out
 //        of line); its frame word is the lookup key's.
+// Re-author (pass 33 rows kit g45, 2026-12-14, census 0x0065A5BB): onto the shared engine headers of its landed sibling 0x0065A41C
+//   CTCVillage::GetFineAmountForCurrentCrimes (same TU: the crime-set walk, the deed log, PeekPDeedEffectsDef); the row-local CThing /
+//   CPlayer / CWorld / CMainGameComponent / COpinionDeedEffectsDef / CDefPointer / COpinionDeed / CTCHeroOpinionDeedLog / SNode / CTCVillage
+//   models (10 classes; HEADER_POLICY under strict headers) are gone. engine/CTCVillage.h gains the add-only declaration opt-in
+//   FABLE_RETAIL_CTCVILLAGE_REGIONLEAVINGDURATION (Ego_r 0x0069BFC6 / FableWin 0x02166124). The census found the row matches only with the
+//   verify_and_land /EHsc sweep (the CDefPointer temporary's destructor is an EH state): the flag is on the `// Flags:` line and in the catalog.
+//   Existing size / speed owner scaffolding (EXTRA_RULES 2026-11-20; each block resets with optimize("", on) before this row's own pragmas):
+//   FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27 (the 0x004292C0 _M_increment copy, 48 -> 44 B, EQ) and
+//   FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER (the 0x0040F020 LowerBound copy, 64 -> 60 B, EQ); the leaf is unchanged by either.
+// Pick-any: debt under EXTRA_RULES 2026-11-24 (coordinator ruling for this row): this TU emits ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+//   (0x004118C0) as an 8-byte `add ecx,20h ; jmp std::bitset<274>::test` copy where retail's is 58 bytes (test expanded). Not leaf-called
+//   (the leaf expands HasTC and calls test 0x00410DE0 itself, which needs FABLE_RETAIL_STLP_BITSET_TEST_DECL and forces this copy shape).
+//   The copy is object-identical (selection, bytes, relocation symbols) to the one landed 0x0065A41C emits (kit g45 logs/COMDAT_CMP.txt);
+//   the probes that fail to fix it are recorded in pass 33 g49 (FABLE_RETAIL_CTHING_HASTC_FORCEINLINE: copy still emitted;
+//   FABLE_RETAIL_TARGET_INFO_PASS30 + ..._HASTC_SPEED_OWNER_PASS27 without the test declaration: HasTC EQ but the leaf DIFF(202v203)).
+//   Queued in naming/T3_PORT_QUEUE.tsv (0x004118C0, emitters 0x0065A41C, 0x0065A5BB).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DEEDS
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CTCVILLAGE_MIRROREDCRIMES
+#define FABLE_RETAIL_CTCVILLAGE_REGIONLEAVINGDURATION
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CWorld.h"
+#include "engine/CPlayer.h"
+#include "engine/CWorldMap.h"
+#include "engine/CRegion.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTCHeroStats.h"
+#include "engine/CTCHeroOpinionDeedLog.h"
+#include "engine/COpinionDeed.h"
+#include "engine/COpinionDeedEffectsDef.h"
+#include "engine/CTCVillage.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-class CTCBase;
-
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#include "engine/CVectorMap.h"
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    unsigned char _pad00[0x20];
-    std::bitset<274>       m_present;                    // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    bool HasTC(long type) const { return m_present.test(type); }
-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(type);
-        if (it == map->end() || interfaceType < it->first)
-            it = map->end();
-        return it->second;
-    }
-};
-class CThingPlayerCreature : public CThing { };
-
-class CPlayer { public:
-    CThingPlayerCreature* GetPControlledCreature() const;                     // 0x00487DC0
-};
-class CWorld {
-public:
-    CPlayer const* PeekMyPlayer() const;   // 0x0049D9D0 (Ego_r.pdb ?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ)
-private:           // 0x0049D9D0
-};
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-private:
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    unsigned char _pad[0x24];
-    CWorld*       World;                        // +0x24
-};
-
-struct CRefCounted {
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-};
-class COpinionDeedEffectsDef : public CDefVirtual, public CRefCounted { public:
-    unsigned char _pad_0x08[0x34];
-    long KnowledgeLifeInSeconds;                // +0x3c
-    FABLE_FORCEINLINE void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    FABLE_FORCEINLINE ~CDefPointer()
-    {
-        if (Object) {
-            Object->ReleaseTemporary();
-            Object = 0;
-        }
-    }
-};
-class COpinionDeed { public:
-    long DeedType;                              // +0x00 EOpinionDeedType
-};
-class CTCHeroOpinionDeedLog { public:
-    COpinionDeed* GetDeedFromHandle(long handle);   // 0x006C58F0
-    CDefPointer<COpinionDeedEffectsDef> GetDeedEffectsDef(long deedType);   // 0x006C5630
-};
-
-struct SNode {                                  // STLport _Rb_tree_node<long>
-    long   _M_color;
-    SNode* _M_parent;
-    SNode* _M_left;
-    SNode* _M_right;
-    long   _M_value_field;                      // +0x10
-};
-SNode* __cdecl Successor(SNode* node);          // 0x004292C0
-
-class CTCVillage { public:
-    unsigned char _pad_0x00[0x64];
-    SNode*        PlayersCrimes;                // +0x64 set<long> header node
-    long GetRegionLeavingDurationForCurrentCrimes();
-};
 
 long CTCVillage::GetRegionLeavingDurationForCurrentCrimes()
 {
     long longest = 0;
-    CThing* hero = ((CPlayer*)((CWorld*)(CMainGameComponent::Get()->World))->PeekMyPlayer())->GetPControlledCreature();
+    CThingPlayerCreature* hero = CMainGameComponent::Get()->PeekWorld().PeekMyPlayer()->GetPControlledCreature();
     if (hero) {
-        CTCHeroOpinionDeedLog* log;
-        if (hero->HasTC(0x51))
-            log = (CTCHeroOpinionDeedLog*)hero->GetTC(0x51);
-        SNode* end = PlayersCrimes;
-        for (SNode* it = end->_M_left; it != end; it = Successor(it)) {
-            COpinionDeed* deed = log->GetDeedFromHandle(it->_M_value_field);
+        CTCHeroOpinionDeedLog* deed_log;
+        hero->GetTC(&deed_log);
+        std::set<long>::iterator end = PlayersCrimes.end();
+        for (std::set<long>::iterator it = PlayersCrimes.begin(); it != end; ++it) {
+            const COpinionDeed* deed = deed_log->GetDeedFromHandle(*it);
             if (deed) {
-                long duration = log->GetDeedEffectsDef(deed->DeedType).Object->KnowledgeLifeInSeconds * CMainGameComponent::GetConstantFPS();
+                long duration = deed_log->PeekPDeedEffectsDef(deed->DeedType)->KnowledgeLifeInSeconds * CMainGameComponent::GetConstantFPS();
                 if (duration > longest)
                     longest = duration;
             }

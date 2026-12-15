@@ -7092,7 +7092,7 @@ address	symbol	status	leaf_given
 00659c7e	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABUCLongVector@@0@Z	RELOCATION_MATCH	?AddCrateTasksFromAndTo@CTCVillage
 00659ea9	?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z	RELOCATION_MATCH	?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z
 0065a1fd	?IsHeroMurderer@CTCVillage@@QAE_NXZ	RELOCATION_MATCH	IsHeroMurderer
-0065a5bb	?GetRegionLeavingDurationForCurrentCrimes@CTCVillage@@QAEJXZ	NOT_GRADED	GetRegionLeavingDurationForCurrentCrimes
+0065a5bb	?GetRegionLeavingDurationForCurrentCrimes@CTCVillage@@QAEJXZ	RELOCATION_MATCH	?GetRegionLeavingDurationForCurrentCrimes@CTCVillage@@QAEJXZ
 0065a686	?PlayerCanApologiseForCurrentCrimes@CTCVillage@@QAE_NJ@Z	RELOCATION_MATCH	PlayerCanApologiseForCurrentCrimes
 0065a7a9	?RemoveTimedoutCrimes@CTCVillage@@QAEXXZ	RELOCATION_MATCH	RemoveTimedoutCrimes
 0065a852	?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ	RELOCATION_MATCH	?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ
