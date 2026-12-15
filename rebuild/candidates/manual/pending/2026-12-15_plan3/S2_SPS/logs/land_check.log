@@ -1,0 +1,66 @@
+[step 0] 15:25:01 +0s
+[step 0b] 15:25:10 +9s
+[step 0e] 15:25:13 +12s
+header snapshot: 6 staged sources / tests (0 new); HDR_AS_HEAD 1 rows
+[step 1] 15:25:13 +12s
+[step 1e] 15:25:13 +12s
+header policy: 6 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 15:25:14 +13s
+catalog edits 0
+oracle edits 2
+rows: 0; owners: 6
+[step 2] 15:25:14 +13s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 15:25:16 +15s
+table lines 4 to apply; 0 adds already in the table
+{'delete': 3, 'replace': 1} misses 0
+multi-target before 45 after 45 new []
+self_symbols lines added 1 replaced (in-place rows) 4
+descriptive lines added/replaced 0 (already present 0 )
+[step 3b] 15:25:16 +15s
+# residual binders: 0
+[step 4] 15:25:21 +20s
+regrade 6 / 6 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 15:25:35 +34s
+[step 5] 15:25:35 +34s
+008808e0 pk debt (EXTRA_RULES 2026-11-24): ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004294e2 object-identical to landed 00881690's copy
+008808e0 pk debt (EXTRA_RULES 2026-11-24): ??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z @ 00882c90 object-identical to landed 00881690's copy
+00882d00 pk debt (EXTRA_RULES 2026-11-24): ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004294e2 object-identical to landed 00881690's copy
+00882d00 pk debt (EXTRA_RULES 2026-11-24): ??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z @ 00882c90 object-identical to landed 00881690's copy
+00880920 pk debt (EXTRA_RULES 2026-11-24): ??_GCRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z @ 008826f0 object-identical to landed 00880e50's copy
+00880920 pk debt (EXTRA_RULES 2026-11-24): ??_GCDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z @ 00882720 object-identical to landed 00880e50's copy
+00880920 pk debt (EXTRA_RULES 2026-11-24): ??_GCScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z @ 00882750 object-identical to landed 00880e50's copy
+pk_all EQ 52 NOADDR 219 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 7; PK_DEBT copies object-identical to the landed emitter's: 7)
+[step 6] 15:25:50 +49s
+vtgate2: 6 objects with a vftable, 1 OK, 5 as recorded in VT_ACCEPT.tsv
+[step 6b] 15:26:02 +61s
+strong-definition pre-check: 6 row objects, 25 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link) (STRONGDEF.txt)
+new-self check (S2_CST-2): 5 new selves (0 homes define no copy), 23 candidate objects read (0 landed compiled, 0 not compilable), 4 define the self: 4 identical pick-any copies, 0 T3 pick-any debt
+[step 7] 15:26:18 +77s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 15:26:18 +77s
+[step 7d] 15:26:19 +78s
+leaf equality 008808e0: LEAFEQ PASS (31 bytes, 2 relocations, map 2 lines)
+leaf equality 00882d00: LEAFEQ PASS (31 bytes, 2 relocations, map 2 lines)
+leaf equality 00880900: LEAFEQ PASS (31 bytes, 2 relocations, map 2 lines)
+leaf equality 00880920: LEAFEQ PASS (31 bytes, 2 relocations, map 2 lines)
+leaf equality 00884bc0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00884d40: LEAFEQ PASS (72 bytes, 3 relocations, map 1 lines)
+[step 7b] 15:26:23 +82s
+owner link: 6 new owner objects + 5 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=4; LNK2005 symbols gained 0
+[step 8] 15:26:27 +86s
+moves 8 expected 8
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 5
+[step 9] 15:26:37 +96s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 15:26:37 +96s
+[step end] 15:26:37 +96s
+steps (s): 0=9 0b=3 0e=0 1=0 1e=1 1b=0 2=2 3=0 3b=5 4=14 4b=0 5=15 6=12 6b=16 7=0 7c=1 7d=4 7b=4 8=10 9=0 10=0 total=96
+KIT_S2_SPS_GATES_PASS

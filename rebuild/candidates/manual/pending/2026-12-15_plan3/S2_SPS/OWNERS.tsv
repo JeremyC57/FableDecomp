@@ -1,0 +1,7 @@
+address	leaf
+008808e0	??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00882d00	??_GCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00880900	??_GCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00880920	??_GICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00884bc0	??_GCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00884d40	??0CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z

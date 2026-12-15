@@ -1,0 +1,11 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+??_7CStackEntry@@6B@	01277ff0	0	-	ok
+??_7ICustomProcessInterface@@6B@	01278000	0	-	ok
+?CScreenFilterEntry_dtor@@YIXPAUCScreenFilterEntry@@@Z	00884b60	0	-	ok
+??_ECStackEntry@@UAEPAXI@Z	008808e0	0	-	ok
+??_GCStackEntry@@UAEPAXI@Z	008808e0	0	-	ok
+??_GCStackEntry@@UAEPAXI@Z	00880900	0	-	ok
+??_GCStackEntry@@UAEPAXI@Z	00882d00	0	-	ok
+??_GICustomProcessInterface@@UAEPAXI@Z	00880920	0	-	ok
+?CScreenFilterEntry_scalar_deleting_destructor@@YIPAXPAUCScreenFilterEntry@@HI@Z	00884bc0	0	-	ok
+# residual binders: 0

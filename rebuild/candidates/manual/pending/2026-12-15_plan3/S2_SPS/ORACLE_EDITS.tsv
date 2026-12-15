@@ -1,0 +1,3 @@
+address	field	old	new
+00880920	name	ICustomProcessInterface::ScalarDeletingDestructor	NScreenEffect::CScreenEffectPriorityStack::ICustomProcessInterface::`scalar deleting destructor'
+00884bc0	name	NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::`scalar_deleting_destructor'	NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::`scalar deleting destructor'

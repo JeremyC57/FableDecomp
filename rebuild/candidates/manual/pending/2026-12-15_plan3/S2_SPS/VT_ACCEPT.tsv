@@ -1,0 +1,6 @@
+address	verdict
+008808e0	GATE2 BAD: the verdict of the parent unit HEAD object, line for line (struct entry vftables: vtgate2 looks up only .?AV type descriptors, retail spells these .?AU; 0x00880920 also its parent 0x00880E50 Process tables)
+00882d00	GATE2 BAD: the verdict of the parent unit HEAD object, line for line (struct entry vftables: vtgate2 looks up only .?AV type descriptors, retail spells these .?AU; 0x00880920 also its parent 0x00880E50 Process tables)
+00880900	GATE2 BAD: the verdict of the parent unit HEAD object, line for line (struct entry vftables: vtgate2 looks up only .?AV type descriptors, retail spells these .?AU; 0x00880920 also its parent 0x00880E50 Process tables)
+00880920	GATE2 BAD: the verdict of the parent unit HEAD object, line for line (struct entry vftables: vtgate2 looks up only .?AV type descriptors, retail spells these .?AU; 0x00880920 also its parent 0x00880E50 Process tables)
+00884bc0	GATE2 BAD: the verdict of the parent unit HEAD object, line for line (struct entry vftables: vtgate2 looks up only .?AV type descriptors, retail spells these .?AU; 0x00880920 also its parent 0x00880E50 Process tables)

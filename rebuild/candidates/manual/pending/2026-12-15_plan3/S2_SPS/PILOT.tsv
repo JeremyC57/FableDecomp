@@ -1,0 +1,8 @@
+address	family	route	owner	result	note
+008808e0	CScreenEffectPriorityStack nested entries (S2_04 line 01277ff0)	Option S thin row of InsertRadialBlurEntry 0x00881690	008808e0	PASS	LEAFEQ 31 bytes (vftable pair mapped); ??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@
+00882d00	same	Option S thin row of 0x00881690	00882d00	PASS	LEAFEQ 31 bytes; ??_GCRadialBlurEntry@.. (RTTI 0x01278050 slot 0)
+00880900	same	Option S thin row of InsertDisplacementEntry 0x00881780	00880900	PASS	LEAFEQ 31 bytes; ??_GCDisplacementMonochromeEffectColourEntry@.. (RTTI 0x01277FF8 slot 0)
+00880920	same (S2_04 line 01278000)	Option S thin row of Process 0x00880E50	00880920	PASS	LEAFEQ 31 bytes; ??_GICustomProcessInterface@.. (RTTI 0x01278000 slot 0)
+00884bc0	same (S2_04 line 00884b60)	Option S thin row of InsertScreenFilterEntry 0x00881C90	00884bc0	PASS	LEAFEQ 30 bytes (dtor callee pair mapped); ??_GCScreenFilterEntry@.. (RTTI 0x01278060 slot 0)
+00884d40	referenced DIFFERENT copy of 0x008808E0's new self	in place on the row's own model: ~CStackEntry inline and empty	00884d40	PASS	LEAFEQ 72 bytes (own leaf unchanged); its ??_GCStackEntry copy 30 -> 31 bytes, IDENTICAL
+00883530 00883640 00883750 00883920	same family (Process<list<..>>, _Rb_tree::_M_insert)	-	-	LEFT	STLport container spellings over the nested entries: N1's STLport family, not touched
