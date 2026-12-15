@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00892f80   RELOCATION_MATCH PASS   SetQuestAsCompleted
+00892fd0   RELOCATION_MATCH PASS   SetQuestAsFailed
+
+WINS: 2
+  00892f80 RELOCATION_MATCH CGameScriptInterface::?SetQuestAsCompleted@CGameScriptInterface@@UBEXABVCCharString@@_N11@Z
+  00892fd0 RELOCATION_MATCH CGameScriptInterface::?SetQuestAsFailed@CGameScriptInterface@@UBEXABVCCharString@@_NABVCWideString@@1@Z

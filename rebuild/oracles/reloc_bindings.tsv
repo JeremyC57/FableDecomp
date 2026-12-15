@@ -23009,9 +23009,6 @@ _IID_IMediaEvent	012aa084	00a3b9d0
 ?IsQuestRegistered@CQuestManager@@QBE_NABVCCharString@@@Z	004b00c0	00892f50
 ?IsQuestCompleted@CQuestManager@@QBE_NABVCCharString@@@Z	004b0fc0	00892f60
 ?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z	004af280	00892f70
-?Notify@CQuestMgr@@QAEXHDHH@Z	004b1d30	00892f80
-?Reload@CQuestMgr@@QAEXH@Z	004b0160	00892f80
-?SetQuestProgress@CGameScriptInterface_Methods@@QAEXM@Z	006e71f0	00892f80
 ?GetActiveExclusiveQuestName@CQuestManager@@QBEABVCCharString@@XZ	004b0540	00893030
 ?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEABVCCharString@@J@Z	004af3c0	00893610
 ?GetActiveQuestCardFromScriptName@QuestManagerMethods@@QBEPAUCThingNative@@ABVCCharString@@@Z	004b0c80	00896a30
@@ -33386,7 +33383,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?Scale@X_006e11f0@@3MB	0125fedc	006e11f0
 ?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A	013b8a1c	006e11f0
 ?FailAllActiveQuests@CQuestManager@@QAEXXZ	004b2ad0	00891520
-?applyFloat@CGameScriptInterface_Methods@@QAEXM@Z	006e71f0	00892fd0
 ?AcquireSeller@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IAEXXZ	0091a9b0	0091a390
 ?HasSeller@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QBE_NXZ	0091a630	0091a390
 ?g_minSecondsBetweenBuys@@3KA	0138c694	0091a390

@@ -13307,7 +13307,7 @@ address	symbol	status	leaf_given
 00892f50	?IsQuestRegistered@CGameScriptInterface@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	IsQuestRegistered
 00892f60	?IsQuestCompleted@CGameScriptInterface@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	IsQuestCompleted
 00892f70	?IsQuestFailed@CGameScriptInterface@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	IsQuestFailed
-00892f80	?CGameScriptInterface_SetQuestAsCompleted@@YIXPAVCGameScriptInterface@@HHDHH@Z	RELOCATION_MATCH	SetQuestAsCompleted
+00892f80	?SetQuestAsCompleted@CGameScriptInterface@@UBEXABVCCharString@@_N11@Z	RELOCATION_MATCH	?SetQuestAsCompleted@CGameScriptInterface@@UBEXABVCCharString@@_N11@Z
 00893020	?SetQuestAsPersistent@CGameScriptInterface@@UBEXABVCCharString@@_N@Z	RELOCATION_MATCH	?SetQuestAsPersistent@CGameScriptInterface@@UBEXABVCCharString@@_N@Z
 00893030	?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ	RELOCATION_MATCH	?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ
 00893040	?GetActiveGossipCategoriesSize@CGameScriptInterface@@UAEHXZ	RELOCATION_MATCH	?GetActiveGossipCategoriesSize@CGameScriptInterface@@UAEHXZ

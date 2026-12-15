@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	004b0160	split_fixable	->	agree_pdb	1	?OnQuestFinishScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z
+MOVE	004b1d30	split_fixable	->	agree_pdb	1	?SetQuestAsCompleted@CQuestManager@@QAE_NABVCCharString@@_N11@Z
+MOVE	006e71f0	split_fixable	->	agree_pdb	1	?Rest@CGameScriptInterface@@IBEXM@Z
+MOVE	00892f80	rtti_identified	->	agree_pdb	1	?SetQuestAsCompleted@CGameScriptInterface@@UBEXABVCCharString@@_N11@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

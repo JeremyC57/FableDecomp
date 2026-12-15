@@ -1,71 +1,31 @@
 #include <cstdio>
-
-static int g_notifyCount = 0;
-static int g_reloadCount = 0;
-static float g_lastProgress = 0.0f;
-static int g_lastNotifyA0 = 0;
-
-struct CQuestMgr {
-    void Notify(int questName, char showScreen, int updateLogbook, int showQuestCompleteScreen);
-    void Reload(int questName);
-};
-
-void CQuestMgr::Notify(int questName, char showScreen, int updateLogbook, int showQuestCompleteScreen) {
-    (void)showScreen; (void)updateLogbook; (void)showQuestCompleteScreen;
-    g_notifyCount++;
-    g_lastNotifyA0 = questName;
-}
-void CQuestMgr::Reload(int questName) {
-    (void)questName;
-    g_reloadCount++;
-}
-
-CQuestMgr g_mgrObj;
-CQuestMgr* g_questMgr = &g_mgrObj;
-char g_someFlag = 1;
-
-class CGameScriptInterface { public:
-    void SetQuestProgress(float v);
-};
-void CGameScriptInterface::SetQuestProgress(float v) {
-    g_lastProgress = v;
-}
-
-void __fastcall CGameScriptInterface_SetQuestAsCompleted(CGameScriptInterface* self, int edx_ignore, int questName, char showScreen, int updateLogbook, int showQuestCompleteScreen)
+// Test models with the row's mangled names (linked against the row object): the singleton slot 0x013B89FC, the private static
+// CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (TestPClass() is a test-only accessor), CQuestManager::SetQuestAsCompleted (0x004B1D30)
+// and OnQuestFinishScreenDisplayed (0x004B0160) as recording stubs, NGlobalConsole::GEnableRegionLockingSaveSystem (0x01375741), the protected
+// const CGameScriptInterface::Rest (0x006E71F0, a recording stub) and the script method itself, called non-virtually on test storage.
+class CCharString;
+class CQuestManager { public: bool SetQuestAsCompleted(const CCharString&, bool, bool, bool); bool OnQuestFinishScreenDisplayed(const CCharString&); };
+template<class T> class CCountedPointer { public: T* Data; void* Info; };
+template<class T> class CTBaseSingletonNoDefaultAlloc { static CCountedPointer<T> PClass; public: static CCountedPointer<T>& TestPClass() { return PClass; } };
+template<class T> CCountedPointer<T> CTBaseSingletonNoDefaultAlloc<T>::PClass;
+namespace NGlobalConsole { bool GEnableRegionLockingSaveSystem = true; }
+class CGameScriptInterface { public: virtual void SetQuestAsCompleted(const CCharString&, bool, bool, bool) const; protected: void Rest(float) const; };
+static const void* seen_this; static const void* seen_q; static int seen_a = -1, seen_b = -1, seen_c = -1, n_done, n_finish, n_rest; static float seen_rest;
+bool CQuestManager::SetQuestAsCompleted(const CCharString& q, bool a, bool b, bool c) { seen_this = this; seen_q = &q; seen_a = a; seen_b = b; seen_c = c; ++n_done; return true; }
+bool CQuestManager::OnQuestFinishScreenDisplayed(const CCharString& q) { if (this == seen_this && &q == seen_q) ++n_finish; return true; }
+void CGameScriptInterface::Rest(float t) const { seen_rest = t; ++n_rest; }
+int main()
 {
-    g_questMgr->Notify(questName, showScreen, updateLogbook, showQuestCompleteScreen);
-    if (!showScreen && g_someFlag) {
-        g_questMgr->Reload(questName);
-    }
-    self->SetQuestProgress(1.0f);
-}
-
-int main() {
-    CGameScriptInterface obj;
-
-    // Case 1: a1 != 0 -> Notify only, no Reload
-    g_notifyCount = g_reloadCount = 0; g_lastProgress = 0.0f;
-    CGameScriptInterface_SetQuestAsCompleted(&obj, 0, 111, 1, 222, 333);
-    if (g_notifyCount != 1) { std::printf("FAIL notify1\n"); return 1; }
-    if (g_lastNotifyA0 != 111) { std::printf("FAIL a0_1\n"); return 1; }
-    if (g_reloadCount != 0) { std::printf("FAIL reload1\n"); return 1; }
-    if (g_lastProgress != 1.0f) { std::printf("FAIL prog1\n"); return 1; }
-
-    // Case 2: a1 == 0, flag set -> Notify + Reload
-    g_notifyCount = g_reloadCount = 0; g_lastProgress = 0.0f;
-    CGameScriptInterface_SetQuestAsCompleted(&obj, 0, 444, 0, 555, 666);
-    if (g_notifyCount != 1) { std::printf("FAIL notify2\n"); return 1; }
-    if (g_reloadCount != 1) { std::printf("FAIL reload2\n"); return 1; }
-    if (g_lastNotifyA0 != 444) { std::printf("FAIL a0_2\n"); return 1; }
-    if (g_lastProgress != 1.0f) { std::printf("FAIL prog2\n"); return 1; }
-
-    // Case 3: a1 == 0, flag clear -> Notify only, no Reload
-    g_someFlag = 0;
-    g_notifyCount = g_reloadCount = 0; g_lastProgress = 0.0f;
-    CGameScriptInterface_SetQuestAsCompleted(&obj, 0, 777, 0, 0, 0);
-    if (g_reloadCount != 0) { std::printf("FAIL reload3\n"); return 1; }
-    if (g_lastProgress != 1.0f) { std::printf("FAIL prog3\n"); return 1; }
-
-    std::printf("CGameScriptInterface_00892f80_TEST PASS\n");
-    return 0;
+    static int mgr[4]; int name[2] = {7, 8}; int gsi[2] = {0, 0};
+    CTBaseSingletonNoDefaultAlloc<CQuestManager>::TestPClass().Data = reinterpret_cast<CQuestManager*>(mgr);
+    const CGameScriptInterface* s = reinterpret_cast<const CGameScriptInterface*>(gsi);
+    const CCharString& q = *reinterpret_cast<const CCharString*>(name);
+    s->CGameScriptInterface::SetQuestAsCompleted(q, true, false, true);          // screen shown: no finish-screen report
+    if (n_done != 1 || seen_this != mgr || seen_q != name || seen_a != 1 || seen_b != 0 || seen_c != 1 || n_finish != 0 || n_rest != 1 || seen_rest != 1.0f) { printf("FAIL 1\n"); return 1; }
+    s->CGameScriptInterface::SetQuestAsCompleted(q, false, true, false);         // no screen, flag set: finish-screen report
+    if (n_done != 2 || seen_a != 0 || seen_b != 1 || seen_c != 0 || n_finish != 1 || n_rest != 2) { printf("FAIL 2\n"); return 1; }
+    NGlobalConsole::GEnableRegionLockingSaveSystem = false;
+    s->CGameScriptInterface::SetQuestAsCompleted(q, false, false, false);        // no screen, flag clear: no report
+    if (n_done != 3 || n_finish != 1 || n_rest != 3) { printf("FAIL 3\n"); return 1; }
+    printf("CGameScriptInterface_00892f80_TEST PASS\n"); return 0;
 }
