@@ -16,7 +16,8 @@
 //   the def's Destroy (vtable slot 1) when the local copy's release drops the last reference.
 // Copy fix (PLAN3 S2_FC1, family (c)): HEAD's same-TU stand-in explicit specialisation defined the PDB-named pick-any COMDAT
 //   ??$GetDef@VCOpinionDeedEffectsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@@Z with fake bytes (25 B, over a
-//   made-up FindDef callee), and this object precedes the home 0x006C76B0 in catalog order, so the link kept the fake body. The def side moves
+//   made-up FindDef callee), referenced by the graded call (the home 0x006C76B0 precedes this object in catalog order, so the
+//   link keeps the home's copy; an open copy defect of the 2026-12-15 ruling). The def side moves
 //   onto the shared engine/COpinionDeedEffectsDef.h, CDefPointer.h and CDefinitionManager.h, whose visible noinline
 //   FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY is the real body: the copy is object-identical to the home's.
 #define FABLE_RETAIL_BASE_OBJECT

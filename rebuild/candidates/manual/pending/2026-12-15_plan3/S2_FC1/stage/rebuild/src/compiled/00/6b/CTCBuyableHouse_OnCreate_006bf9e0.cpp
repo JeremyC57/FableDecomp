@@ -19,8 +19,8 @@
 //   IsBuyableWithoutSignpost +0x49; CTCBuildingContents (0x21) VC6 list head +0x0c.
 #include "fable_compiler.h"
 // Copy fix (PLAN3 S2_FC1, family (c)): HEAD's same-TU stand-in bodies defined two PDB-named pick-any COMDATs with fake bytes (25 B each, over
-//   made-up FindDef callees): ??$GetSubDef@VCBuyableHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyableHouseDef@@@@@Z (home 0x006C1B00, which
-//   this object precedes in catalog order, so the link kept the fake body) and ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+//   made-up FindDef callees): ??$GetSubDef@VCBuyableHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyableHouseDef@@@@@Z (home 0x006C1B00, referenced by
+//   the graded call; the home precedes this object in catalog order, so the link keeps the home's copy) and ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
 //   (home 0x0042AF3C). The def side moves onto the shared engine/CBuyableHouseDef.h (its inline StatGetTypeName; Price / Rent the STLport vectors),
 //   CThingBaseDef.h and CDefinitionManager.h: the visible noinline FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY and the home's size-mode
 //   GetDef<CThingBaseDef> body (..._GETDEF_CTHINGBASEDEF_SIZE_BODY with the REREAD SetDynamicCast) are the real bodies, both object-identical to
