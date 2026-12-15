@@ -1,0 +1,2 @@
+linkorder: 177 pick-any debt lines; 24 (home, emitter) pairs with the emitter linked first, 24 in the baseline; 0 home rows with a new one; 0 homes not landed
+linkorder: 2 pick-any debt lines; 0 (home, emitter) pairs with the emitter linked first, 0 in the baseline; 0 home rows with a new one; 0 homes not landed

@@ -1,0 +1,12 @@
+self	other_landed_object	comdat_cmp
+008ac7a0	0089df70	DIFFERENT size 126 v 23 ??$GetEvent@VCEventShotStruck@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QB
+0094f890	-	no other landed object defines the self
+00953000	-	no other landed object defines the self
+00953090	-	no other landed object defines the self
+0095d920	-	no other landed object defines the self
+0096bb70	-	no other landed object defines the self
+009223a0	00922010	DIFFERENT size 153 v 140 ??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_HasScriptName
+0093b640	0093ab70	DIFFERENT relocations differ: +59 ??RCIsNearCampfireWithSpace@@QBE_NPBVCThing@@@Z v ??RCIsNearCampfireWithSpac
+0093f930	0093ef30	IDENTICAL ??$GetPBestThing@VCThingFilter_In2DRange@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTo
+00941450	-	no other landed object defines the self
+00986d90	00984f60	IDENTICAL ??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsAlliedWithFaction@@

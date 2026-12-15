@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/89/CGameScriptInterface_EntityGetShotStrikePos_0089df70.cpp: new local class CEventBase (no shared header)
+NOTE	rebuild/src/compiled/00/89/CGameScriptInterface_EntityGetShotStrikePos_0089df70.cpp: new local class CEventList (no shared header)
+NOTE	rebuild/src/compiled/00/89/CGameScriptInterface_EntityGetShotStrikePos_0089df70.cpp: new local class SNode (no shared header)
+NOTE	rebuild/src/compiled/00/89/CGameScriptInterface_EntityGetShotStrikePos_0089df70.cpp: new local class const_iterator (no shared header)
+NOTE	rebuild/src/compiled/00/89/CGameScriptInterface_EntityGetShotStrikePos_0089df70.cpp: new local class reverse_iterator (no shared header)

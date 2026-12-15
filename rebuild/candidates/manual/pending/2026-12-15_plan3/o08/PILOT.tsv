@@ -1,0 +1,2 @@
+address	family	route	owner	result	note
+0089df70	S2_CST-6 caller copy	caller port onto GETEVENT_DECL with the home body	0089df70	PASS	the GetEvent copy is IDENTICAL to 0x008AC7A0, leaf LEAFEQ
