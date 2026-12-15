@@ -1,0 +1,5 @@
+00a698b0	src	DIFF		rebuild/src/compiled/00/a6/CTextureManager_FrameEnd_00a698b0.cpp
+00a696b0	src	DIFF		rebuild/src/compiled/00/a6/CPreallocTexturePool_FrameEnd_00a696b0.cpp
+00a696b0	test	DIFF		rebuild/tests/00/a6/CPreallocTexturePool_FrameEnd_00a696b0_test.cpp
+00a696c0	src	DIFF		rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTextureCount_00a696c0.cpp
+00a696c0	test	DIFF		rebuild/tests/00/a6/CPreallocTexturePool_GetTextureCount_00a696c0_test.cpp

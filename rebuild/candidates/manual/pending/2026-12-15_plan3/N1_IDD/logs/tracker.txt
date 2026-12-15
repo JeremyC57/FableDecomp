@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	009fc150	split_pdb_multi	->	agree_pdb	1	?FrameEnd@CResourceList@@QAEXXZ
+MOVE	00a696b0	-	->	agree_pdb	1	?FrameEnd@CPreallocTexturePool@@QAEXXZ
+MOVE	00a696c0	-	->	agree_pdb	1	?GetTextureCount@CPreallocTexturePool@@QBEKXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

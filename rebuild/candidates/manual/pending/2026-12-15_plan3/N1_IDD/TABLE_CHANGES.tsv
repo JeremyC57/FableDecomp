@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?FrameEnd@CPreallocTexturePool@@QAEXXZ	009fc150	00a698b0	N1_IDD: the only binder (0x00A698B0) now binds ?FrameEnd@CResourceList@@QAEXXZ there; the name moves to its own body 0x00A696B0 (self)

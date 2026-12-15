@@ -1,0 +1,4 @@
+id	address	finding
+N1_IDD-1	00a698b0	respell_batch --headers cannot prove an owner row that newly includes the changed header (it is read as an includer with no kit map: objeq fails with 0 map lines), and it stops on 0x00A6A670 whose // Flags: line holds an Inline-budget comment; the kit was assembled by hand and the shared gate proves it
+N1_IDD-2	00a6a670	the first gate stopped at 4b: the opt-in block moved the plain __LINE__ assert of CPreallocTexturePool.h; pinned as FABLE_STATIC_ASSERT_AT(34, ...) (rebuild_abi.h, pin_asserts.py)
+N1_IDD-3	00a698b0	the first regrade read LEAF_MISMATCH: the unit object now starts with the pool members, so the row needs its // Leaf: line

@@ -1,0 +1,7 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/a6/CTextureManager_FrameEnd_00a698b0.cpp	204c7c140d906fe57e7313870b8493daf4f4e1be	61	stage/rebuild/src/compiled/00/a6/CTextureManager_FrameEnd_00a698b0.cpp	replace	c3591fda4f7bf8d63c93ec85c41b3054bbef303f
+rebuild/include/engine/CPreallocTexturePool.h	03f28b8ec5cd3f07594255efcf5cd6dfa645a799	42	stage/rebuild/include/engine/CPreallocTexturePool.h	replace	6932ef640cb76e12d239d7a0a1a8096fb5010bf6
+rebuild/src/compiled/00/a6/CPreallocTexturePool_FrameEnd_00a696b0.cpp	4c6b3de6636fd464f72744e32caef251ae1b0ca8	11	stage/rebuild/src/compiled/00/a6/CPreallocTexturePool_FrameEnd_00a696b0.cpp	new row source	
+rebuild/tests/00/a6/CPreallocTexturePool_FrameEnd_00a696b0_test.cpp	8e981fb361d2278341486b4df15a17a593c85661	30	stage/rebuild/tests/00/a6/CPreallocTexturePool_FrameEnd_00a696b0_test.cpp	new row test	
+rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTextureCount_00a696c0.cpp	e7772b7a830f7aa2103ae2e884bb8f6427ec1fea	7	stage/rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTextureCount_00a696c0.cpp	new row source	
+rebuild/tests/00/a6/CPreallocTexturePool_GetTextureCount_00a696c0_test.cpp	d00bf08b3870fec37e9e823475be71e85283a747	30	stage/rebuild/tests/00/a6/CPreallocTexturePool_GetTextureCount_00a696c0_test.cpp	new row test	

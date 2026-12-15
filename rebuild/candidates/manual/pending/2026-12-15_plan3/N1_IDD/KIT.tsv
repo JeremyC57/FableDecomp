@@ -1,0 +1,3 @@
+# PLAN3 N1 round 3 kit N1_IDD: CPreallocTexturePool::FrameEnd / GetTextureCount get their retail bodies 0x00A696B0 / 0x00A696C0 (new rows, Option S of 0x00A698B0)
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009fc150	K06_identity	callee	binder	forwarder_row_option_s	?FrameEnd@CResourceList@@QAEXXZ	00a698b0	

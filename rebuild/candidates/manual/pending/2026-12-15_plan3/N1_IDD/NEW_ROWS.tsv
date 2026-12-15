@@ -1,0 +1,3 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00a696b0	CPreallocTexturePool	FrameEnd	5	e99b2af9ff	00/a6/CPreallocTexturePool_FrameEnd_00a696b0.cpp	00/a6/CPreallocTexturePool_FrameEnd_00a696b0_test.cpp	00a696b0_TEST PASS			add
+00a696c0	CPreallocTexturePool	GetTextureCount	4	8b413cc3	00/a6/CPreallocTexturePool_GetTextureCount_00a696c0.cpp	00/a6/CPreallocTexturePool_GetTextureCount_00a696c0_test.cpp	00a696c0_TEST PASS			add
