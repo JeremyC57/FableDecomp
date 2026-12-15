@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/74/CTCStealth_UpdateViewability_00747480.cpp	7f302946b2bb977ceba83702a93805c9ddfecf82	75	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC5/stage/rebuild/src/compiled/00/74/CTCStealth_UpdateViewability_00747480.cpp	replace	5b5b60902b590a0dc7c6fe6f9596f4f0e219625b
+rebuild/src/compiled/00/89/CGameScriptInterface_SetCreatureBrain_00894b90.cpp	1927894066b455b02580b84548681eb6a7545d98	60	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC5/stage/rebuild/src/compiled/00/89/CGameScriptInterface_SetCreatureBrain_00894b90.cpp	replace	274922b781710edd01d9d683b44aec3dc28cb6fa
+rebuild/src/compiled/00/80/CTCIdleScheduler_ChooseNewIdle_00801a50.cpp	6d0a65e27dcfa3e0d761e684f047fbde04b0ed45	166	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC5/stage/rebuild/src/compiled/00/80/CTCIdleScheduler_ChooseNewIdle_00801a50.cpp	replace	781b16f245b1d9fa95848312a68f60be189f6394

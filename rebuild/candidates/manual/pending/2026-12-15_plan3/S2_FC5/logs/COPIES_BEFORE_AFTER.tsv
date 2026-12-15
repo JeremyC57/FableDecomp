@@ -1,0 +1,6 @@
+home	definer	selection	size	hash	symbol	verdict_v_home
+0042af3c	00801a50	2	98	e56672cd39e3	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	IDENTICAL
+0063f3a0	00747480	2	108	c3706f98d915	??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z	IDENTICAL
+006d3e80	00894b90	2	104	e3c4b031fc91	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	IDENTICAL
+00801670	00801a50	2	182	fa4b5ea21a00	??$GetSubDef@VCIdleSchedulerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCIdleSchedulerDef@@@@@Z	IDENTICAL
+00801670	00801a50	2	19	301af6adba0e	?StatGetTypeName@CIdleSchedulerDef@@SI?AVCCharString@@XZ	IDENTICAL

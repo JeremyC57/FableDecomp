@@ -1,0 +1,5 @@
+id	address	finding	evidence	next
+S2_FC5-1	00747480	The landed model's StealthFactor (+0x88) is Ego_r CEngineThemeDef CoverValue (Ego_r +0x8C, retail 4 below)	engine/CEngineThemeDef.h MinimapTheme +0x90; 0x007F0300 MaterialDef +0x8C	-
+S2_FC5-2	006d3e80	The by-name GetDef<T> copy is 104 B (retail) with GETDEF_NAME_BODY + GETDEF_NAME_ORIGINAL_PASS26 + SETDYNAMICCAST_REREAD; 112 B without REREAD. nf346 tried REREAD on another body text	logs/COPIES_BEFORE_AFTER.tsv	the same opt-ins should fix 0x006D1E30 / 0x008338D0 (S2_K002 0x006D3E80)
+S2_FC5-3	00801a50	Two strong same-TU stand-in copies (GetDef<CThingBaseDef>, GetSubDef<CIdleSchedulerDef>) become pick-any IDENTICAL copies	logs/COPIES_BEFORE_AFTER.tsv; nf360	-
+S2_FC5-4	006b1f30 007317d0 007363a0	Set aside as row ports, not copy fixes (T3_ADD)	T3_ADD.tsv	port
