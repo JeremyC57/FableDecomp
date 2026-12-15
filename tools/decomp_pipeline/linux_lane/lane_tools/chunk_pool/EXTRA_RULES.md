@@ -735,3 +735,11 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
 - **Respells go in place on models rows already carry**; never a new local model; header ports stay their own queue
   (`rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv`).
 - **0x00A7A0A0 / 0x00A78680 hold lifted** (owner: "Lift hold, land r25"): kit r25 lands SetUpRegions with the CNavRegion constructor in the pick-any form on one header text; RULINGS line 295 no longer applies.
+- **Unreferenced non-identical pick-any copies of an inline virtual destructor** (advisor ruling on 0x00EF7AB0
+  `~CIsThingConscious`, owner-delegated): VC7.1 emits an out-of-line `??1` copy in every unit that destroys the object by value
+  (a temporary or a named local), even when every use is inlined; only `new`-only units emit none (measured probe, kit o05). When
+  such a copy is referenced by nothing but its own `.debug$F` record, cannot be removed without changing the graded leaf, and is
+  not comdat_cmp IDENTICAL to the home, the home may still take the pick-any form as an interim fix: one T3 `pick-any debt (copy)`
+  line per emitter, gated by `shared_gates.py linkorder` (the home ahead of every emitter in catalog order), LEAFEQ on the home's
+  retail bytes, and a README note that an address-ordered link would keep an emitter's body instead. The 2026-11-24 debt rule's
+  condition 1 is replaced, for this case only, by the "no referrer" proof (every relocation to the copy listed).
