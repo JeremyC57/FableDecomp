@@ -1,0 +1,2 @@
+symbol	reason
+?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	still the landed self of 0x006D7490 (Ego_r + FableWin), where its one binder 0x00734C60 binds it (census, object truth: 0x00734C60 -> 0x006D7490 and, before this kit, 0x00839940 -> 0x006D7550 were the only binders). The listed sources name it through the engine/CTCHeroExperience.h opt-in declaration or are 0x006D7490 itself; none binds 0x006D7550

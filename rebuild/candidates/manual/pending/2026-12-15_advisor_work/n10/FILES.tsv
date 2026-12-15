@@ -1,0 +1,7 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/CTCHeroExperience.h	ac38da26afc4a756d2e23ce211dadba074cc6911	349	rebuild/candidates/manual/pending/2026-12-15_advisor_work/n10/stage/rebuild/include/engine/CTCHeroExperience.h	replace	3d9df33f754b1b532467124b8195ca535cd23ff8
+rebuild/src/compiled/00/83/CThingGameObject_OnHit_00839940.cpp	586bf1ef5bd91ac812a054f5c272d9c45d4b9a7d	467	rebuild/candidates/manual/pending/2026-12-15_advisor_work/n10/stage/rebuild/src/compiled/00/83/CThingGameObject_OnHit_00839940.cpp	replace	53b6b98134073d21f955517d707afa6d359361ac
+rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsBlocked_006d7550.cpp	6e25075ed0121a2b6065fd13b24dd3d112a59b67	36	rebuild/candidates/manual/pending/2026-12-15_advisor_work/n10/stage/rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsBlocked_006d7550.cpp	add	
+rebuild/tests/00/6d/CTCHeroExperience_SetAsBlocked_006d7550_test.cpp	9dd1338995a62a3561335fd18c1bc6d7c7260ca2	44	rebuild/candidates/manual/pending/2026-12-15_advisor_work/n10/stage/rebuild/tests/00/6d/CTCHeroExperience_SetAsBlocked_006d7550_test.cpp	add	
+rebuild/src/compiled/00/6d/CTCHeroExperience_AddSuccessfulBlockParry_006d7550.cpp	e568ac53275d21febb4b00eda50e1054febcd8e6	0	-	delete	e568ac53275d21febb4b00eda50e1054febcd8e6
+rebuild/tests/00/6d/CTCHeroExperience_AddSuccessfulBlockParry_006d7550_test.cpp	bb14d3731d9b75d861f258e423c863b26a6c21f7	0	-	delete	bb14d3731d9b75d861f258e423c863b26a6c21f7

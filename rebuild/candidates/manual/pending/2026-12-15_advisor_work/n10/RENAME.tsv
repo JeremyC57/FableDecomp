@@ -1,0 +1,6 @@
+old	new	address	note
+?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	?SetAsBlocked@CTCHeroExperience@@QAEXXZ	006d7550	the self
+?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	?SetAsBlocked@CTCHeroExperience@@QAEXXZ	00839940	the call 0x006D7550
+$L21083	$L21084	00839940	compiler-local label renumbered by the added opt-in declaration
+$L21223	$L21224	00839940	compiler-local label renumbered by the added opt-in declaration
+$L24280	$L24281	00839940	compiler-local label renumbered by the added opt-in declaration
