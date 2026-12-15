@@ -1,0 +1,68 @@
+addr       parity           behav  name
+00babb50   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00babb50   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00babb50   WARN SHARED_HEADER_AVAILABLE CVertexBufferBase (engine/CVertexBufferBase.h)
+00babb50   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00babb50   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00babb50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerOcclusionBase (engine/CEnginePrimitiveManagerOcclusionBase.h)
+00babb50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerRepeatedZSprites (engine/CEnginePrimitiveManagerRepeatedZSprites.h)
+00babb50   WARN RELOC_NAME: ?RegisterEnable@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCCharString@@@Z -> 00bacd80 labelled 'CEnginePrimitiveManager::AddEnableConsoleVariable'
+00babb50   RELOCATION_MATCH PASS   CEnginePrimitiveManagerRepeatedZSprites
+00bacf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bacf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerSprites (engine/CEnginePrimitiveManagerSprites.h)
+00bacf70   RELOCATION_MATCH PASS   CEnginePrimitiveManagerSprites
+00bad040   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bad040   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DSprites (engine/CEnginePrimitiveManager2DSprites.h)
+00bad040   RELOCATION_MATCH PASS   CEnginePrimitiveManager2DSprites
+00bb6a30   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bb6a30   RELOCATION_MATCH PASS   CEnginePrimitiveManagerWeatherMask
+00bb6e00   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bb6e00   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00bb6e00   WARN SHARED_HEADER_AVAILABLE CVertexBufferBase (engine/CVertexBufferBase.h)
+00bb6e00   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00bb6e00   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00bb6e00   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bb6e00   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerParticleDecalGroup (engine/CEnginePrimitiveManagerParticleDecalGroup.h)
+00bb6e00   RELOCATION_MATCH PASS   CEnginePrimitiveManagerParticleDecalGroup
+00bba480   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bba480   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00bba480   WARN SHARED_HEADER_AVAILABLE CVertexBufferBase (engine/CVertexBufferBase.h)
+00bba480   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00bba480   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00bba480   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bba480   RELOCATION_MATCH PASS   CEnginePrimitiveManagerDecal
+00bbeaf0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bbeaf0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerParticleSpriteTrailGroup (engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h)
+00bbeaf0   RELOCATION_MATCH PASS   CEnginePrimitiveManagerParticleSpriteTrailGroup
+00bc4d90   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bc4d90   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00bc4d90   WARN SHARED_HEADER_AVAILABLE CVertexBufferBase (engine/CVertexBufferBase.h)
+00bc4d90   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00bc4d90   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00bc4d90   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bc4d90   WARN SHARED_HEADER_AVAILABLE CEngineParticleConstantBlock (engine/CEngineParticleConstantBlock.h)
+00bc4d90   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerParticleLineGroup (engine/CEnginePrimitiveManagerParticleLineGroup.h)
+00bc4d90   RELOCATION_MATCH PASS   CEnginePrimitiveManagerParticleLineGroup
+00bc6b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bc6b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerText (engine/CEnginePrimitiveManagerText.h)
+00bc6b50   RELOCATION_MATCH PASS   CEnginePrimitiveManagerText
+00bc7e90   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bc7e90   RELOCATION_MATCH PASS   CEnginePrimitiveManagerLines
+00bb18e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb9980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbbba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 13
+  00babb50 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bacf70 RELOCATION_MATCH CEnginePrimitiveManagerSprites::??0CEnginePrimitiveManagerSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bad040 RELOCATION_MATCH CEnginePrimitiveManager2DSprites::??0CEnginePrimitiveManager2DSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bb6a30 RELOCATION_MATCH CEnginePrimitiveManagerWeatherMask::??0CEnginePrimitiveManagerWeatherMask@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bb6e00 RELOCATION_MATCH CEnginePrimitiveManagerParticleDecalGroup::??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bba480 RELOCATION_MATCH CEnginePrimitiveManagerDecal::??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bbeaf0 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z
+  00bc4d90 RELOCATION_MATCH CEnginePrimitiveManagerParticleLineGroup::??0CEnginePrimitiveManagerParticleLineGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bc6b50 RELOCATION_MATCH CEnginePrimitiveManagerText::??0CEnginePrimitiveManagerText@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bc7e90 RELOCATION_MATCH CEnginePrimitiveManagerLines::??0CEnginePrimitiveManagerLines@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bb18e0 RELOCATION_MATCH CEnginePrimitiveManager2DSprites::??_GCEnginePrimitiveManager2DSprites@@UAEPAXI@Z
+  00bb9980 RELOCATION_MATCH CEnginePrimitiveManagerParticleDecalGroup::??_GCEnginePrimitiveManagerParticleDecalGroup@@UAEPAXI@Z
+  00bbbba0 RELOCATION_MATCH CEnginePrimitiveManagerDecal::??_GCEnginePrimitiveManagerDecal@@UAEPAXI@Z

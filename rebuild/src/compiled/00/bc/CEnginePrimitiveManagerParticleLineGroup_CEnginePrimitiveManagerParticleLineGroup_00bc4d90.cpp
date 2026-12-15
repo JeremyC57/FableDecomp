@@ -1,5 +1,7 @@
-// CEnginePrimitiveManagerParticleLineGroup::CEnginePrimitiveManagerParticleLineGroup(CEngineSceneArray* scenes) -- constructs the particle line group manager: sizes the point-light vertex shader table to five, looks up the line-group vertex shaders and the sprite-group pixel shaders by name, then builds the buffers
-// Leaf: ??0CEnginePrimitiveManagerParticleLineGroup
+// CEnginePrimitiveManagerParticleLineGroup::CEnginePrimitiveManagerParticleLineGroup(CArray<CEngineScene*>& scenes) -- constructs the particle line group manager: sizes the point-light vertex shader table to five, looks up the line-group vertex shaders and the sprite-group pixel shaders by name, then builds the buffers
+// Leaf: ??0CEnginePrimitiveManagerParticleLineGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+// Name fix (PLAN3 S2_PMC, Ego_r.pdb / FableWin.pdb): this constructor and its base constructor CEnginePrimitiveManager 0x00BACDB0 take the scene list as
+//   `CArray<CEngineScene*>&` (both PDB sets for both); the row passed a stand-in pointer of the same width, so the bytes are unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC4D90, length 1345 bytes (`ret 4`, no EH frame). Vtable 0x012A6590.
 // Callees: CEnginePrimitiveManager ctor @ 0x00BACDB0, CVertexShader() @ 0x00A62FB0, CPixelShader() @ 0x00A5EC00, CBaseClassNonCopyable() @ 0x0099A2F0,
 //   CIndexBuffer() @ 0x00AC1EC0, vector<CVertexShader>::resize @ 0x00B6CBD0 (catalogued "std::vector::erase"; the call site passes
@@ -29,6 +31,8 @@
 #include "engine/CShaderResource.h"
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 struct CEngineSceneArray;
+template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+class CEngineScene;
 class CBaseClassNonCopyable {
 protected:
     virtual ~CBaseClassNonCopyable();   // 0x0099A300
@@ -66,7 +70,7 @@ class CIndexBuffer { public:                              // 0x14 bytes
 class CEnginePrimitiveManager { public:                   // 0x0c bytes
     virtual ~CEnginePrimitiveManager();
     unsigned char _body[0x8];
-    CEnginePrimitiveManager(CEngineSceneArray* scenes);   // 0x00BACDB0
+    CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
 };
 struct CEngineParticleConstantBlock { unsigned char _body[0x10]; };
 
@@ -79,7 +83,7 @@ class CEnginePrimitiveManagerParticleLineGroup : public CEnginePrimitiveManager 
     CVertexBufferWin32 VertexBuffer;               // +0x38
     CIndexBuffer       IndexBuffer;                // +0x6c
     CEngineParticleConstantBlock ConstantBlock[30];    // +0x80
-    CEnginePrimitiveManagerParticleLineGroup(CEngineSceneArray* scenes);
+    CEnginePrimitiveManagerParticleLineGroup(CArray<CEngineScene*>& scenes);
     virtual ~CEnginePrimitiveManagerParticleLineGroup();
     private:
     void BuildBuffers();
@@ -87,7 +91,7 @@ class CEnginePrimitiveManagerParticleLineGroup : public CEnginePrimitiveManager 
                            // 0x00BC3E10
 };
 
-CEnginePrimitiveManagerParticleLineGroup::CEnginePrimitiveManagerParticleLineGroup(CEngineSceneArray* scenes)
+CEnginePrimitiveManagerParticleLineGroup::CEnginePrimitiveManagerParticleLineGroup(CArray<CEngineScene*>& scenes)
     : CEnginePrimitiveManager(scenes)
 {
     VertexShadersLinePointLights.resize(5);

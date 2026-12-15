@@ -1,0 +1,11 @@
+00bc7e90.obj ??_7CEnginePrimitiveManagerLines@@6B@ retail 012a6990 slots 1 BAD notes 1
+  0 BAD 00bc99e0 ??_ECEnginePrimitiveManagerLines@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00bc7e50 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 7, 1 emitted (our table is short)
+00bc7e90.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 BAD notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00bc7e90.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+GATE2 BAD

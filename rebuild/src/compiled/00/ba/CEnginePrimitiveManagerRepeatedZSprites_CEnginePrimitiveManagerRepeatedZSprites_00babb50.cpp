@@ -1,5 +1,7 @@
 // CEnginePrimitiveManagerRepeatedZSprites::CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>* scenes) -- constructs the repeated z-sprite manager: looks up its vertex shader and its two pixel shaders by name, registers the EnableZSprites switch, builds the quad buffers, then allocates the dynamic texture page, the 256x256 billboard texture and z-buffer surface and sets the stipple / control-point defaults
-// Leaf: ??0CEnginePrimitiveManagerRepeatedZSprites
+// Leaf: ??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+// Name fix (PLAN3 S2_PMC, Ego_r.pdb / FableWin.pdb): this constructor and its base constructor CEnginePrimitiveManagerOcclusionBase 0x00B90270 take the scene list as
+//   `CArray<CEngineScene*>&` (both PDB sets for both); the row passed a stand-in pointer of the same width, so the bytes are unchanged.
 // Naming wave 25: CPixelFormat::Initialise 0x009E3830 is ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z (Ego_r.pdb; no constructor:
 //   the body returns nothing), the format a _D3DFORMAT; a CPixelFormat built from a format is the inline constructor calling it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BABB50, length 770 bytes (`ret 4`, no EH frame).
@@ -46,6 +48,8 @@
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 
 struct CEngineSceneArray;
+template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+class CEngineScene;
 class CBaseClassNonCopyable {
 protected:
     virtual ~CBaseClassNonCopyable();   // 0x0099A300
@@ -105,7 +109,7 @@ class C3DMeshInfo;
 struct CEnginePrimitiveManagerOcclusionBase {      // 0x20 bytes
     virtual ~CEnginePrimitiveManagerOcclusionBase();
     unsigned char _body[0x1c];
-    CEnginePrimitiveManagerOcclusionBase(CEngineSceneArray* scenes);   // 0x00B90270
+    CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& scenes);   // 0x00B90270
     void RegisterEnable(const CCharString& name);  // 0x00BACD80
 };
 
@@ -125,12 +129,12 @@ class CEnginePrimitiveManagerRepeatedZSprites : public CEnginePrimitiveManagerOc
     float              VerticalControlPointWeightingFactor;   // +0xb8
     float              ControlPointWeightingPower; // +0xbc
     C3DMeshInfo*       CurrentRenderedMesh;        // +0xc0
-    CEnginePrimitiveManagerRepeatedZSprites(CEngineSceneArray* scenes);
+    CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>& scenes);
     virtual ~CEnginePrimitiveManagerRepeatedZSprites();
     void BuildBuffers();                           // 0x00BAA6A0
 };
 
-CEnginePrimitiveManagerRepeatedZSprites::CEnginePrimitiveManagerRepeatedZSprites(CEngineSceneArray* scenes)
+CEnginePrimitiveManagerRepeatedZSprites::CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>& scenes)
     : CEnginePrimitiveManagerOcclusionBase(scenes)
 {
     VertexShader = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)17)->GetVertexShader("VSHADER_ZSPRITE");

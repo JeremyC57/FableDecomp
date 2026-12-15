@@ -10,7 +10,9 @@
 // Layout: engine/CEnginePrimitiveManager2DSprites.h offsets (VertexShader2DSprite +0x0C, VertexShader2DClockSprite +0x14,
 //   PixelShader2DClockSprite +0x1C, PixelShader2DClockSpriteAdditive +0x24, Indices +0x2C), restated locally as in the landed
 //   destructor 0x00BB1900 because the header's members are opaque and declare no constructors.
-// Leaf: ??0CEnginePrimitiveManager2DSprites
+// Leaf: ??0CEnginePrimitiveManager2DSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+// Name fix (PLAN3 S2_PMC, Ego_r.pdb / FableWin.pdb): this constructor and its base constructor CEnginePrimitiveManager 0x00BACDB0 take the scene list as
+//   `CArray<CEngineScene*>&` (both PDB sets for both); the row passed a stand-in pointer of the same width, so the bytes are unchanged.
 // Shape: each lookup passes the literal to a `const CCharString&` parameter (implicit conversion: the name temporary
 //   lands in the dead argument slot; an explicit CCharString(...) swaps it with the result spill) through an INLINE
 //   resource accessor (the global and the +0x2A40 load are read before the pushes), calls the getter into a by-value
@@ -33,11 +35,13 @@
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 
 struct CEngineSceneArray;
+template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+class CEngineScene;
 class CEnginePrimitiveManager { public:
     virtual ~CEnginePrimitiveManager();
     CEngineSceneArray* SceneList;                  // +0x04
     bool               Enable;                     // +0x08
-    CEnginePrimitiveManager(CEngineSceneArray* scenes);   // 0x00BACDB0
+    CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80 ?AddEnableConsoleVariable@CEnginePrimitiveManager@@QAEXABVCCharString@@@Z (Ego_r / FableWin; the donor 2DSprites ctor calls it; self Leaf)
 };
 
@@ -47,11 +51,11 @@ class CEnginePrimitiveManager2DSprites : public CEnginePrimitiveManager { public
     CPixelShader   PixelShader2DClockSprite;       // +0x1C
     CPixelShader   PixelShader2DClockSpriteAdditive;   // +0x24
     unsigned short Indices[6];                     // +0x2C
-    CEnginePrimitiveManager2DSprites(CEngineSceneArray* scenes);
+    CEnginePrimitiveManager2DSprites(CArray<CEngineScene*>& scenes);
     virtual ~CEnginePrimitiveManager2DSprites();
 };
 
-CEnginePrimitiveManager2DSprites::CEnginePrimitiveManager2DSprites(CEngineSceneArray* scenes)
+CEnginePrimitiveManager2DSprites::CEnginePrimitiveManager2DSprites(CArray<CEngineScene*>& scenes)
     : CEnginePrimitiveManager(scenes)
 {
     VertexShader2DSprite = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)16)->GetVertexShader("VSHADER_2D_SPRITE");

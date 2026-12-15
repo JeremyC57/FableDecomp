@@ -4369,7 +4369,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CEngineInternalPrimitiveOcclusionGroup@@6B@	012a5364	00bacc00
 ??1CEngineInternalPrimitiveOcclusionBase@@QAE@XZ	00b9c660	00bacd50
 ?RealCtor@EgoPairMorphImpl@@QAEXXZ	00b94d30	00bacdd0
-??0CEnginePrimitiveManager@@QAE@PAX@Z	00bacdb0	00bacf70
 ??_7CEnginePrimitiveManagerSprites@@6B@	012a55b4	00bacf70
 ??_7CEngineInternalPrimitiveSprite@@6B@	012a5444	00bacf90
 ??_7CEngineInternalPrimitive2DClockSprite@@6B@	012a5534	00bacfd0
@@ -29338,7 +29337,6 @@ _wcscpy	00bfed76	00999850
 ?UpdateObjectSpaceFogTransform@CShaderRenderManager@@AAEXXZ	00989540	00ba1b00
 ?UpdateObjectSpaceLighting@CShaderRenderManager@@AAEXK@Z	00989cb0	00ba1b00
 ?UpdateWorldSpaceTextureTransform@CShaderRenderManager@@AAEXXZ	009894b0	00ba1b00
-??0CEnginePrimitiveManagerOcclusionBase@@QAE@PAUCEngineSceneArray@@@Z	00b90270	00babb50
 ??_7CEnginePrimitiveManagerRepeatedZSprites@@6B@	012a5314	00babb50
 ?AllocateDepthBufferSurface@CGPUScratchBufferTextureManager@@QAEJJABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@@Z	00f37390	00babb50
 ?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@QAEXXZ	00baa6a0	00babb50
@@ -29346,7 +29344,6 @@ _wcscpy	00bfed76	00999850
 ??0CEnginePrimitiveOcclusionInfo@@QAE@XZ	00b2fa90	00babf70
 ??0CEngineSubPrimitiveOcclusionTest@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	00b98b10	00babf70
 ?_M_insert_overflow@?$CVector@PAVCEngineInternalPrimitiveBase@@@@QAEXPAPAVCEngineInternalPrimitiveBase@@ABQAV2@ABU__true_type@@I_N@Z	00bac720	00babf70
-??0CEnginePrimitiveManager@@QAE@PAUCEngineSceneArray@@@Z	00bacdb0	00bad040
 ??_7CEnginePrimitiveManager2DSprites@@6B@	012a5664	00bad040
 ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveSprite@@QAEXM@Z	00b8fd40	00bad670
 ??_7CEnginePrimitiveManagerParticleDecalGroup@@6B@	012a5998	00bb6e00

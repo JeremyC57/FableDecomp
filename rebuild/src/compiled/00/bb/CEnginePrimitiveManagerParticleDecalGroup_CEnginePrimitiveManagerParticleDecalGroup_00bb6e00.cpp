@@ -1,5 +1,7 @@
-// CEnginePrimitiveManagerParticleDecalGroup::CEnginePrimitiveManagerParticleDecalGroup(CEngineSceneArray* scenes) -- constructs the particle decal group manager: shader / vertex buffer / index buffer members, registers EnableGroupDecals, fills the point-light shader index table and looks up its landscape / mesh decal vertex and pixel shaders by name
-// Leaf: ??0CEnginePrimitiveManagerParticleDecalGroup
+// CEnginePrimitiveManagerParticleDecalGroup::CEnginePrimitiveManagerParticleDecalGroup(CArray<CEngineScene*>& scenes) -- constructs the particle decal group manager: shader / vertex buffer / index buffer members, registers EnableGroupDecals, fills the point-light shader index table and looks up its landscape / mesh decal vertex and pixel shaders by name
+// Leaf: ??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+// Name fix (PLAN3 S2_PMC, Ego_r.pdb / FableWin.pdb): this constructor and its base constructor CEnginePrimitiveManager 0x00BACDB0 take the scene list as
+//   `CArray<CEngineScene*>&` (both PDB sets for both); the row passed a stand-in pointer of the same width, so the bytes are unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BB6E00, length 1841 bytes (`ret 4`, no EH frame).
 // Callees: CEnginePrimitiveManager ctor @ 0x00BACDB0, CVertexShader() @ 0x00A62FB0 (eh-free array loops), CPixelShader() @ 0x00A5EC00,
 //   CBaseClassNonCopyable() @ 0x0099A2F0, CIndexBuffer() @ 0x00AC1EC0, RegisterEnable @ 0x00BACD80, CCharString @ 0x0099EBF0 / ~ @ 0x0099EAE0,
@@ -23,6 +25,8 @@
 #include "engine/CShaderResource.h"
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 struct CEngineSceneArray;
+template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+class CEngineScene;
 class CBaseClassNonCopyable {
 protected:
     virtual ~CBaseClassNonCopyable();   // 0x0099A300
@@ -60,7 +64,7 @@ class CIndexBuffer { public:                              // 0x14 bytes
 class CEnginePrimitiveManager { public:                   // 0x0c bytes
     virtual ~CEnginePrimitiveManager();
     unsigned char _body[0x8];
-    CEnginePrimitiveManager(CEngineSceneArray* scenes);   // 0x00BACDB0
+    CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80
 };
 
@@ -80,11 +84,11 @@ class CEnginePrimitiveManagerParticleDecalGroup : public CEnginePrimitiveManager
     CIndexBuffer       LandscapeDecalIndexBuffer;               // +0xc8
     CVertexBufferWin32 MeshDecalVertexBuffer;                   // +0xdc
     CIndexBuffer       MeshDecalIndexBuffer;                    // +0x110
-    CEnginePrimitiveManagerParticleDecalGroup(CEngineSceneArray* scenes);
+    CEnginePrimitiveManagerParticleDecalGroup(CArray<CEngineScene*>& scenes);
     virtual ~CEnginePrimitiveManagerParticleDecalGroup();
 };
 
-CEnginePrimitiveManagerParticleDecalGroup::CEnginePrimitiveManagerParticleDecalGroup(CEngineSceneArray* scenes)
+CEnginePrimitiveManagerParticleDecalGroup::CEnginePrimitiveManagerParticleDecalGroup(CArray<CEngineScene*>& scenes)
     : CEnginePrimitiveManager(scenes)
 {
     AddEnableConsoleVariable("EnableGroupDecals");

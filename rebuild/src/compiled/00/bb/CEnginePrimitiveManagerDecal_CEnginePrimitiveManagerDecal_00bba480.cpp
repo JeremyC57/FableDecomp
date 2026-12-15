@@ -1,5 +1,7 @@
-// CEnginePrimitiveManagerDecal::CEnginePrimitiveManagerDecal(CEngineSceneArray* scenes) -- constructs the decal manager: mesh / landscape decal buffers and shader members, registers EnableDecals, fills the point-light shader index table and looks up the decal vertex and pixel shaders by name
-// Leaf: ??0CEnginePrimitiveManagerDecal
+// CEnginePrimitiveManagerDecal::CEnginePrimitiveManagerDecal(CArray<CEngineScene*>& scenes) -- constructs the decal manager: mesh / landscape decal buffers and shader members, registers EnableDecals, fills the point-light shader index table and looks up the decal vertex and pixel shaders by name
+// Leaf: ??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+// Name fix (PLAN3 S2_PMC, Ego_r.pdb / FableWin.pdb): this constructor and its base constructor CEnginePrimitiveManager 0x00BACDB0 take the scene list as
+//   `CArray<CEngineScene*>&` (both PDB sets for both); the row passed a stand-in pointer of the same width, so the bytes are unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBA480, length 1952 bytes (`ret 4`, no EH frame). Vtable 0x012A5B6C.
 // Callees: as the particle decal group constructor 0x00BB6E00 (same shader names except PSHADER_TEXTURE_DIFFUSE for the landscape and
 //   mesh decal pixel shaders and the EnableDecals switch).
@@ -21,6 +23,8 @@
 #include "engine/CShaderResource.h"
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 struct CEngineSceneArray;
+template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+class CEngineScene;
 class CBaseClassNonCopyable {
 protected:
     virtual ~CBaseClassNonCopyable();   // 0x0099A300
@@ -58,7 +62,7 @@ class CIndexBuffer { public:                              // 0x14 bytes
 class CEnginePrimitiveManager { public:                   // 0x0c bytes
     virtual ~CEnginePrimitiveManager();
     unsigned char _body[0x8];
-    CEnginePrimitiveManager(CEngineSceneArray* scenes);   // 0x00BACDB0
+    CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
     void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80
 };
 
@@ -78,11 +82,11 @@ class CEnginePrimitiveManagerDecal : public CEnginePrimitiveManager { public:   
     CPixelShader       MeshDecalStencilClearPixelShader;        // +0xd4
     CVertexBufferWin32 LandscapeDecalVertexBuffer;              // +0xdc
     CIndexBuffer       LandscapeDecalIndexBuffer;               // +0x110
-    CEnginePrimitiveManagerDecal(CEngineSceneArray* scenes);
+    CEnginePrimitiveManagerDecal(CArray<CEngineScene*>& scenes);
     virtual ~CEnginePrimitiveManagerDecal();
 };
 
-CEnginePrimitiveManagerDecal::CEnginePrimitiveManagerDecal(CEngineSceneArray* scenes)
+CEnginePrimitiveManagerDecal::CEnginePrimitiveManagerDecal(CArray<CEngineScene*>& scenes)
     : CEnginePrimitiveManager(scenes)
 {
     AddEnableConsoleVariable("EnableDecals");
