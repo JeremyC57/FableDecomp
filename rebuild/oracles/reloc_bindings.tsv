@@ -44420,7 +44420,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Release_00a01c10@Part@@QAEXXZ	00a01c10	0073cf70
 ?RemoveAcceptedBoastsForScript@CQuestManager@@QAEXVCCharString@@@Z	004b0030	005e78f0
 ?RemoveItem@CItem_Methods@@QAEXJ@Z	005bf00b	005bf24a
-?RemoveLOD@C3DMeshInfo@@QAEXK_N@Z	00a249a0	00a254a0
 ?Render@CIME@NUISystem@@QAEXXZ	00404c00	0042df9e
 ?RequestClose@CTCQuickAccessMenu@@QAEXXZ	00625920	00584a73
 ?Reset@?$CCountedPointer@VCIEngine@@@@QAEXPAVCIEngine@@@Z	0042fd04	0042e204
@@ -45976,3 +45975,4 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?SuspendableProcess@CAIBrain@@EAEXXZ	0088b7a0	0088b7a0
 ?GiveHeroExpression@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z	0088fc60	0088fc60
 ?FastForwardTimeTo@CGameScriptInterface@@UBEXMM@Z	0088fe90	0088fe90
+?OnResourceLoadAborted@C3DMeshLODInfo@@UAEXXZ	00a254a0	00a254a0

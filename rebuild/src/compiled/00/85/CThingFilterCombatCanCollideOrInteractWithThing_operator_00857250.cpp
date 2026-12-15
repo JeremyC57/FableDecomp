@@ -1,5 +1,8 @@
-// CThingFilter_CombatCanCollideOrInteractWithThing::operator()(CThing* thing) const -- the combat variant of the collide/interact filter: creatures and dead creatures can be excluded, both sides' solid-to-thing components must accept each other, and a thing passes with a colliding/interacting physics component, as a dead creature, or when melee strikes can hit it
-// Leaf: ??RCThingFilter_CombatCanCollideOrInteractWithThing
+// (anonymous namespace)::CThingFilter_CombatCanCollideOrInteractWithThing::operator()(const CThing& thing) const -- the combat variant of the collide/interact filter: creatures and dead creatures can be excluded, both sides' solid-to-thing components must accept each other, and a thing passes with a colliding/interacting physics component, as a dead creature, or when melee strikes can hit it
+// Leaf: ??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0xad05d24c@@QBE_NABVCThing@@@Z
+// Name (Ego_r.pdb and FableWin.pdb): ??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0xad05d24c@@QBE_NABVCThing@@@Z; the leaf above is a
+//   prefix because the anonymous-namespace hash is per TU (GOTCHAS 527; the exe's RTTI has no type of this TU, so the PDB hash stands in
+//   the table, GOTCHAS 501), as the landed sibling 0x008565E0 CThingFilter_CombatIsStrikeToStrike (plan 3 kit o07).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00857250, 312 bytes (+2 int3), `ret 4`, bool in al.
 // Callees: CInterfaceMap::LowerBound const @ 0x004365B0 (TC 0x4d twice, TC 0x77), CTCSolidToThing::IsSolidToThing(const
@@ -64,26 +67,28 @@ public:
     }
 };
 
-struct CThingFilter_CombatCanCollideOrInteractWithThing {
+namespace {
+class CThingFilter_CombatCanCollideOrInteractWithThing {
+public:
     CTCPhysicsBase* TCPhysics;                  // +0x00
     bool ExcludeCreatures;                      // +0x04
     bool ExcludeDeadCreatures;                  // +0x05
-    bool operator()(CThing* thing) const;
+    bool operator()(const CThing& thing) const;
 };
 
-bool CThingFilter_CombatCanCollideOrInteractWithThing::operator()(CThing* thing) const
+bool CThingFilter_CombatCanCollideOrInteractWithThing::operator()(const CThing& thing) const
 {
-    CTCPhysicsBase* physics = thing->PhysicsTC;
-    if (ExcludeCreatures && (thing->ThingTypeFlags & 8))
+    CTCPhysicsBase* physics = thing.PhysicsTC;
+    if (ExcludeCreatures && (thing.ThingTypeFlags & 8))
         return false;
-    if (ExcludeDeadCreatures && (thing->ThingTypeFlags & 0x80))
+    if (ExcludeDeadCreatures && (thing.ThingTypeFlags & 0x80))
         return false;
     if (TCPhysics->ParentThing->HasTC(0x4d)) {
-        if (!TCPhysics->ParentThing->GetTC<CTCSolidToThing>(0x4d)->IsSolidToThing(thing))
+        if (!TCPhysics->ParentThing->GetTC<CTCSolidToThing>(0x4d)->IsSolidToThing(&thing))
             return false;
     }
-    if (thing->HasTC(0x4d)) {
-        CTCSolidToThing* solid = thing->GetTC<CTCSolidToThing>(0x4d);
+    if (thing.HasTC(0x4d)) {
+        CTCSolidToThing* solid = thing.GetTC<CTCSolidToThing>(0x4d);
         CThing* parent = TCPhysics->ParentThing;
         if (!solid->IsSolidToThing(parent))
             return false;
@@ -92,9 +97,10 @@ bool CThingFilter_CombatCanCollideOrInteractWithThing::operator()(CThing* thing)
         if (physics->GetCollidesWithThings() || physics->GetInteractsWithThings())
             return true;
     }
-    if (thing->ThingTypeFlags & 0x80)
+    if (thing.ThingTypeFlags & 0x80)
         return true;
-    if (thing->HasTC(0x77) && thing->GetTC<CTCMeleeHittable>(0x77)->CanBeHitByMeleeStrike())
+    if (thing.HasTC(0x77) && thing.GetTC<CTCMeleeHittable>(0x77)->CanBeHitByMeleeStrike())
         return true;
     return false;
 }
+}   // namespace

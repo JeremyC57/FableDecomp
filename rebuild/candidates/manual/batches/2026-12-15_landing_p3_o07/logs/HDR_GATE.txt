@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/a2/C3DMeshLODInfo_OnResourceLoadAborted_00a254a0.cpp: 1 declarations added to the local model of C3DMeshInfo, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DMeshLODInfo_OnResourceLoadAborted_00a254a0.cpp: 1 declarations added to the local model of C3DMeshLODInfo, which has a shared header

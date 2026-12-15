@@ -12508,7 +12508,7 @@ address	symbol	status	leaf_given
 00857150	?IsActionWithStrikeEventHelperName@CCombatActionBase@@MBE_NXZ	RELOCATION_MATCH	?IsActionWithStrikeEventHelperName@CCombatActionBase@@MBE_NXZ
 008571a0	?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ	RELOCATION_MATCH	?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ
 00857220	?IsBlockable@CCombatActionBase@@MBE_NXZ	RELOCATION_MATCH	?IsBlockable@CCombatActionBase@@MBE_NXZ
-00857250	??RCThingFilter_CombatCanCollideOrInteractWithThing@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_CombatCanCollideOrInteractWithThing
+00857250	??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0xad05d24c@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0x
 008574d0	?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	SetCombatAnimation
 008579d0	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	RELOCATION_MATCH	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ
 00857b70	?ProcessPlayerControl@CCombatActionBase@@IAEXXZ	RELOCATION_MATCH	?ProcessPlayerControl@CCombatActionBase@@IAEXXZ
@@ -18511,7 +18511,7 @@ address	symbol	status	leaf_given
 00a24f90	?Reset@CPhysicsMeshInfo@@EAEXXZ	MATCH	Reset
 00a24fc0	?UnloadResource@CMeshData@CPhysicsMeshInfo@@UAE_NXZ	MATCH	UnloadResource
 00a25470	?OnResourceLoaded@C3DMeshLODInfo@@QAEXXZ	RELOCATION_MATCH	OnResourceLoaded
-00a254a0	?OnResourceLoadAborted@C3DMeshLODInfo_Methods@@QAEXXZ	RELOCATION_MATCH	OnResourceLoadAborted
+00a254a0	?OnResourceLoadAborted@C3DMeshLODInfo@@UAEXXZ	RELOCATION_MATCH	?OnResourceLoadAborted@C3DMeshLODInfo@@UAEXXZ
 00a259f0	?OnResourceLoaded@CAnimationData@C3DAnimationInfo@@UAEXXZ	RELOCATION_MATCH	?OnResourceLoaded@
 00a25a70	?CanUnload@CAnimationData@@QAE_NXZ	RELOCATION_MATCH	CanUnload
 00a25ae0	?UnloadResource@CAnimationData@@UAE_NXZ	RELOCATION_MATCH	UnloadResource

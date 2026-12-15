@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00857250	split_fixable	->	agree_pdb	1	??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0xad05d24c@@QBE_NABVCThing@@@Z
+MOVE	00a249a0	split_fixable	->	agree_pdb	1	?RemoveLOD@C3DMeshInfo@@ABEXK_N@Z
+MOVE	00a254a0	rtti_identified	->	agree_pdb	1	?OnResourceLoadAborted@C3DMeshLODInfo@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

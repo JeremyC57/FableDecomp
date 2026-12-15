@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00857250   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00857250   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+00857250   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00857250   WARN STANDIN_LEAF ??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0x92203b7a@@QBE_NABVCThing@@@Z (catalog CThingFilter_CombatCanCollideOrInteractWithThing::operator; names another function)
+00857250   RELOCATION_MATCH PASS   operator
+00a254a0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a254a0   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+00a254a0   WARN SHARED_HEADER_AVAILABLE C3DMeshLODInfo (engine/C3DMeshLODInfo.h)
+00a254a0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+00a254a0   RELOCATION_MATCH PASS   OnResourceLoadAborted
+
+WINS: 2
+  00857250 RELOCATION_MATCH CThingFilter_CombatCanCollideOrInteractWithThing::??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0xad05d24c@@QBE_NABVCThing@@@Z
+  00a254a0 RELOCATION_MATCH C3DMeshLODInfo::?OnResourceLoadAborted@C3DMeshLODInfo@@UAEXXZ
