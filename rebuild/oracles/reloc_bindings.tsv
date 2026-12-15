@@ -6237,7 +6237,7 @@ _wcsrchr	00bfedb2	009a5340
 ?SetPOwner@CTCOwnedEntity@@QAEXPAVCThing@@@Z	007e8590	0071b380
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	0072c230
 ?GFGetValPositionInLimitsLooping@@YI_NMMMMMPAM@Z	00778610	007786f0
-?GetSubDef@CDefClassBase@@QAE_NPAUCFadeDefPointer@@@Z	00778900	007786f0
+??$GetSubDef@VCTimeAppearanceFadeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@@Z	00778900	007786f0
 ?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z	004bfac0	007786f0
 ??_7CTCTavernTable@@6B@	0126dbb4	007b8710
 ?ResumeForCutscene@CTCGhostSword@@QAEXXZ	007c54f0	0072bec0
@@ -12910,7 +12910,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?_Destroy@FableIVVector_00739bc0@@YIXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@0ABU__false_type@1@@Z	00738c20	00739bc0
 ?__uninitialized_copy@FableIVVector_00739bc0@@YIPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@PBU21@0PAU21@ABU__false_type@1@@Z	00737190	00739bc0
 ??0CModeDragonFireBeam@@QAE@PAVCThing@@@Z	008d8620	0073a540
-??$GetSubDef@VCCreatureModeDef@@@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCCreatureModeDef@@@@@Z	0073dbe0	0073af60
+??$GetSubDef@VCCreatureModeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureModeDef@@@@@Z	0073dbe0	0073af60
 ?LowerBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEPBU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z	0073d210	0073da50
 ?UpperBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEPBU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z	0073d250	0073da50
 ??0CAnimFilterOf3Groups@@QAE@ABVCCharString@@00@Z	0073e0d0	0073e2f0
@@ -13049,7 +13049,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z	008f4cb0	007ddcc0
 ?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z	0075c040	0075b000
 ?StartTeleporting@CTCTeleporter@@QAEXPAVCThingPlayerCreature@@@Z	007dff90	007df6a0
-?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@@Z	007e1230	007e0e70
+??$GetSubDef@VCAICreatureWillPowerIndicatorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAICreatureWillPowerIndicatorDef@@@@@Z	007e1230	007e0e70
 ??0CTCBase@@QAE@AAVCThing@@@Z	00686800	007e1ac0
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z	007e1d30	007e1eb0
 ??$GetSubDef@VCWillResponseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWillResponseDef@@@@@Z	007e47d0	007e3c70
@@ -22751,7 +22751,7 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?DeleteData@?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@SIXPAX@Z	007180c0	007137d0
 ?IsPhysicsPushableByHero@NCreatureMode@@YI_NABVCThing@@@Z	0085fd70	00726340
 ?OnHeroPush@CThingAICreature@@QAEXABVCThing@@MABVC3DVector@@@Z	008328d0	00726340
-?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureModeDef@@@@@Z	0073dbe0	0073afc0
+??$GetSubDef@VCCreatureModeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureModeDef@@@@@Z	0073dbe0	0073afc0
 ?GetHeightZBelowPos@CWorldMap@@QBEMABVC3DVector@@@Z	0063e480	0074a260
 ?IsAbleToNavigateFromPosToPos@CTCCreatureNavigation@@QBE_NABVC3DVector@@0M@Z	006cb620	0074a260
 ?IsPosInAnyShape@CTCShapeManager@@QBE_NABVC3DVector@@@Z	00760870	0074a260
@@ -29440,7 +29440,7 @@ _wcscpy	00bfed76	00999850
 ?CameraUseCameraPoint@CTCTavernGame@@QAEXABVCCharString@@@Z	005ebfa0	007d7fd0
 ?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	005ea9b0	007d7fd0
 ?EnterGame@CTCTavernGame@@QAEXXZ	005ec0f0	007d7fd0
-?GetSubDef@CDefClassBaseT@@QBE_NPAV?$CDefPointer@$$CBVCKrakenTentacleDef@@@@@Z	007f16b0	007f08b0
+??$GetSubDef@VCKrakenTentacleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCKrakenTentacleDef@@@@@Z	007f16b0	007f08b0
 ?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z	0081fb00	0081fcc0
 ?Died@CTCWife@@QAEXXZ	006d0020	00832e60
 ?Murdered@CTCWife@@QAEXXZ	006d00a0	00832e60

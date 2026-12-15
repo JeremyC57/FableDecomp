@@ -24,6 +24,11 @@ public:
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     float         RechargeTime;                              // +0x28
+#ifdef FABLE_RETAIL_CAICREATUREWILLPOWERINDICATORDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_SPLIT26D): FableWin.pdb ?StatGetTypeName@CAICreatureWillPowerIndicatorDef@@SI?AVCCharString@@XZ (public static fastcall; its 47-byte body is
+// emitted in the user object debug\tc_aicreature_will_power_indicator.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body at the end.
+public: static CCharString FABLE_FASTCALL StatGetTypeName();
+#endif
 #ifdef FABLE_RETAIL_CAICREATUREWILLPOWERINDICATORDEF_ALLOC
 // Opt-in (agent DEF5, 2026-12-06, row 0x004D926A CAICreatureWillPowerIndicatorDef::Alloc): the static allocator ?Alloc@CAICreatureWillPowerIndicatorDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
 // Declaration only (elaborated `class`: needs no include); no layout change.
@@ -57,4 +62,9 @@ FABLE_STATIC_ASSERT_AT(29, offsetof(CAICreatureWillPowerIndicatorDef, __vftable)
 FABLE_STATIC_ASSERT_AT(30, offsetof(CAICreatureWillPowerIndicatorDef, RechargeTime) == 0x28);
 #endif // FABLE_RETAIL_CAICREATUREWILLPOWERINDICATORDEF_VIRTUAL_MODEL
 
+#ifdef FABLE_RETAIL_CAICREATUREWILLPOWERINDICATORDEF_TYPENAME_INLINE
+// The inline body (S2_SIZE2's out-of-class form), so a TU that instantiates GetSubDef<CAICreatureWillPowerIndicatorDef> builds the "CAICreatureWillPowerIndicatorDef" literal in place
+// as the home 0x007E1230 does. Needs fable_string.h (CCharString complete). Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CAICreatureWillPowerIndicatorDef::StatGetTypeName(){return CCharString("CAICreatureWillPowerIndicatorDef",-1);}
+#endif
 #endif // FABLE_ENGINE_CAICREATUREWILLPOWERINDICATORDEF_H

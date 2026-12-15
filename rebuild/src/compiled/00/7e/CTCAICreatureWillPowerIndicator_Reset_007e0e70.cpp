@@ -1,4 +1,5 @@
 // CTCAICreatureWillPowerIndicator::Reset(float) -- restart the recharge timer (a negative time means the def's RechargeTime, 5 s without a def) and kill the power-up emitter
+// Leaf: ?Reset@CTCAICreatureWillPowerIndicator@@QAEXM@Z
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E0E70, length 168 bytes (+ int3 padding).
@@ -13,6 +14,30 @@
 // by an inline holder taken from the out pointer once, so its object stays in eax on both arms (the null-def
 // arm knows it is zero); `(long)(time * fps)` loads the integer global first; the emitter test is the inline
 // IsThingAlive (GetPItem, null test, Dead bit 0x91) before the third GetPItem call for Kill(true).
+// Name fix (PLAN3 S2_SPLIT26D): the callee 0x007E1230 is Ego_r.pdb / FableWin.pdb
+//   ??$GetSubDef@VCAICreatureWillPowerIndicatorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAICreatureWillPowerIndicatorDef@@@@@Z (was the
+//   row-local ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@@Z with a same-TU stand-in body over a made-up
+//   FindDef callee). The def side moves onto the shared engine/CAICreatureWillPowerIndicatorDef.h (VIRTUAL_MODEL, RechargeTime +0x28, and the
+//   inline StatGetTypeName under ..._TYPENAME_INLINE), CThingBaseDef.h and CDefinitionManager.h, whose visible noinline
+//   FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY does the stand-in's job (the def slot does not escape); its pick-any COMDAT is object-identical to the
+//   home 0x007E1230's. The CDefPointer destructor is the landed hand release (null test, decrement, slot-1 Delete). The CThing / CTCAICreature...
+//   models stay as landed, with the +0x70 word typed CDefPointer<const CThingBaseDef> (CThing.h's member type).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CAICREATUREWILLPOWERINDICATORDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAICREATUREWILLPOWERINDICATORDEF_TYPENAME_INLINE
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CAICreatureWillPowerIndicatorDef.h"
+#include "engine/CDefinitionManager.h"
+
 class CThing { public:
     unsigned char _pad00[0x91];
     unsigned char Flags91;                      // +0x91 bit 0 Dead
@@ -39,49 +64,9 @@ public:
 #pragma pack(pop)
 inline bool IsThingAlive(const CIntelligentPointer<CThing>& p) { return p.GetPItem() && !p.GetPItem()->IsDead(); }
 
-class CDefPointeeBase { public:
-    virtual void Destroy();                     // slot 0
-    virtual void Delete();                      // slot 1 (+0x04)
-    long m_refCount;                            // +0x04
-    void Release() { if (--m_refCount == 0) Delete(); }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-template <class T> struct CDefHolder {          // the def taken out of the out pointer, released at scope end
-    T* Object;
-    CDefHolder(T* object) : Object(object) { }
-    ~CDefHolder()
-    {
-        if (Object)
-            Object->Release();
-    }
-    T* operator->() const { return Object; }
-};
-class CAICreatureWillPowerIndicatorDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x28 - 0x08];
-    float RechargeTime;                         // +0x28
-};
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<CAICreatureWillPowerIndicatorDef>* out) const;   // 0x007E1230
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CAICreatureWillPowerIndicatorDef>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 struct CThingWithDef {
     unsigned char  _pad00[0x70];
-    CDefClassBase* PDef;                        // +0x70
+    CDefPointer<const CThingBaseDef> PBaseDef;          // +0x70 (retail; CThing.h's member type)
 };
 class CMainGameComponent {
 protected:
@@ -106,15 +91,12 @@ public:
 void CTCAICreatureWillPowerIndicator::Reset(float time)
 {
     if (time < 0.0f) {
-        CDefPointer<CAICreatureWillPowerIndicatorDef> out;
-        CDefClassBase* thingDef = ParentThing->PDef;
-        if (thingDef != 0 && thingDef->GetSubDef(&out))
-            time = out.Object->RechargeTime;
+        CDefPointer<const CAICreatureWillPowerIndicatorDef> def;
+        const CThingBaseDef* thingDef = ParentThing->PBaseDef.Get();
+        if (thingDef != 0 && thingDef->GetSubDef(&def))
+            time = def->RechargeTime;
         else
             time = 5.0f;
-        CAICreatureWillPowerIndicatorDef* def = out.Object;
-        if (def && --def->m_refCount == 0)
-            def->Delete();
     }
     Timer = (long)(time * CMainGameComponent::GetConstantFPS());
     PoweredUp = false;

@@ -1,0 +1,7 @@
+# leaf ?FrameUpdate@CTCTimeAppearanceFade@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00778610	a,b	strong	60	221	y	y	?GFGetValPositionInLimitsLooping@@YI_NMMMMMPAM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CTimeAppearanceFadeDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFadeDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CFadeDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCFadeDefPointer@@QBEPAVCTimeAppearanceFadeDef@@XZ
+NEQ	NEQ	00778900	a	strong	29	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAUCFadeDefPointer@@@Z

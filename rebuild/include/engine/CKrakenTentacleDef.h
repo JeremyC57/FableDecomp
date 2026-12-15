@@ -28,6 +28,11 @@ public:
     float         TentacleExplosionRadius;                   // +0x54
     float         TentacleObstructionRadiusMin;              // +0x58
     float         TentacleObstructionRadiusMax;              // +0x5c
+#ifdef FABLE_RETAIL_CKRAKENTENTACLEDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_SPLIT26D): FableWin.pdb ?StatGetTypeName@CKrakenTentacleDef@@SI?AVCCharString@@XZ (public static fastcall; its 47-byte body is
+// emitted in the user object debug\tc_kraken_tentacle.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body at the end.
+public: static CCharString FABLE_FASTCALL StatGetTypeName();
+#endif
 #ifdef FABLE_RETAIL_CKRAKENTENTACLEDEF_ALLOC
 // Opt-in (agent DEF5, 2026-12-06, row 0x004D9224 CKrakenTentacleDef::Alloc): the static allocator ?Alloc@CKrakenTentacleDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
 // Declaration only (elaborated `class`: needs no include); no layout change.
@@ -95,5 +100,10 @@ FABLE_STATIC_ASSERT_AT(54, offsetof(CKrakenTentacleDef, TentacleExplosionRadius)
 FABLE_STATIC_ASSERT_AT(55, offsetof(CKrakenTentacleDef, TentacleObstructionRadiusMin) == 0x58);
 FABLE_STATIC_ASSERT_AT(56, offsetof(CKrakenTentacleDef, TentacleObstructionRadiusMax) == 0x5c);
 
+#endif
+#ifdef FABLE_RETAIL_CKRAKENTENTACLEDEF_TYPENAME_INLINE
+// The inline body (S2_SIZE2's out-of-class form), so a TU that instantiates GetSubDef<CKrakenTentacleDef> builds the "CKrakenTentacleDef" literal in place
+// as the home 0x007F16B0 does. Needs fable_string.h (CCharString complete). Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CKrakenTentacleDef::StatGetTypeName(){return CCharString("CKrakenTentacleDef",-1);}
 #endif
 #endif // FABLE_ENGINE_CKRAKENTENTACLEDEF_H

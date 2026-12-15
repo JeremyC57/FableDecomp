@@ -1,0 +1,7 @@
+# leaf ?Reset@CTCAICreatureWillPowerIndicator@@QAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NEQ	NEQ	007e1230	a	strong	25	182	y	y	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?IsThingAlive@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z

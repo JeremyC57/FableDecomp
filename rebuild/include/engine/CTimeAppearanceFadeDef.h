@@ -28,6 +28,11 @@ public:
     float         FadeInEnd;                                 // +0x2c
     float         FadeOutStart;                              // +0x30
     float         FadeOutEnd;                                // +0x34
+#ifdef FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_SPLIT26D): FableWin.pdb ?StatGetTypeName@CTimeAppearanceFadeDef@@SI?AVCCharString@@XZ (public static fastcall; its 47-byte body is
+// emitted in the user object debug\tc_time_appearance_fade.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body at the end.
+public: static CCharString FABLE_FASTCALL StatGetTypeName();
+#endif
 #ifdef FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_ALLOC
 // Opt-in (agent DEF5, 2026-12-06, row 0x004D84C8 CTimeAppearanceFadeDef::Alloc): the static allocator ?Alloc@CTimeAppearanceFadeDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
 // Declaration only (elaborated `class`: needs no include); no layout change.
@@ -70,4 +75,9 @@ FABLE_STATIC_ASSERT_AT(35, offsetof(CTimeAppearanceFadeDef, FadeOutStart) == 0x3
 FABLE_STATIC_ASSERT_AT(36, offsetof(CTimeAppearanceFadeDef, FadeOutEnd) == 0x34);
 #endif // FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_VIRTUAL_MODEL
 
+#ifdef FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_TYPENAME_INLINE
+// The inline body (S2_SIZE2's out-of-class form), so a TU that instantiates GetSubDef<CTimeAppearanceFadeDef> builds the "CTimeAppearanceFadeDef" literal in place
+// as the home 0x00778900 does. Needs fable_string.h (CCharString complete). Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CTimeAppearanceFadeDef::StatGetTypeName(){return CCharString("CTimeAppearanceFadeDef",-1);}
+#endif
 #endif // FABLE_ENGINE_CTIMEAPPEARANCEFADEDEF_H

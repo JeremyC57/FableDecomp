@@ -1,5 +1,5 @@
 // CTCKrakenTentacle::OnInitialActivate() -- fetch the tentacle def, end the ripple effect, spawn the "DRIP" special effect attached at the tentacle's "TARGET_CURSOR_POINT", spawn the "MEETS_WATER" effect as the new ripple effect attached at "EFFECT_WATER", then run the base OnInitialActivate
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCKrakenTentacle@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007F08B0, 593 bytes, plain `ret`. Vtable 0x012407BC (CTCKrakenTentacle) slot 6.
@@ -10,6 +10,13 @@
 //   CTCBase::OnInitialActivate @ 0x00686870 (empty base body).
 // Model: the landed sibling CTCKrakenTentacle::DoDieFX 0x007F0B10 (its second half is this function's tail).
 // Data: 0x01271D0C "DRIP", 0x012651BC "TARGET_CURSOR_POINT", 0x01271D00 "MEETS_WATER", 0x01271CF0 "EFFECT_WATER".
+// Name fix (PLAN3 S2_SPLIT26D): the call at 0x007F16B0 is Ego_r.pdb / FableWin.pdb
+//   ??$GetSubDef@VCKrakenTentacleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCKrakenTentacleDef@@@@@Z (was the row-local stand-in class member
+//   ?GetSubDef@CDefClassBaseT@@QBE_NPAV?$CDefPointer@$$CBVCKrakenTentacleDef@@@@@Z). The member template is the shared one, its body the TU's
+//   visible noinline CDefClassBase_GetSubDef.h body (as for GetSubDef<CSpecialEffectsDef> here), over the shared engine/CKrakenTentacleDef.h
+//   (FABLE_RETAIL_CTCKRAKENTENTACLE_TRACK_PASS26) with the inline StatGetTypeName (FABLE_RETAIL_CKRAKENTENTACLEDEF_TYPENAME_INLINE, FableWin.pdb);
+//   the pick-any copy it instantiates is object-identical to the home 0x007F16B0's. The CDefClassBaseT stand-in class is dropped; the
+//   counted def copy (CDefCopy) now holds the shared CDefClassBase.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CTCBASE                                 // agentNF19: the virtual CTCBase model (slot 6 OnInitialActivate 0x00686870)
 #include "engine/CTCBase.h"
@@ -32,6 +39,9 @@
 #include "engine/CDefClassBase.h"
 #include "engine/CDefPointer.h"
 #include "engine/CSpecialEffectsDef.h"
+#define FABLE_RETAIL_CTCKRAKENTENTACLE_TRACK_PASS26          // the retail CKrakenTentacleDef on CSubDefClassBase
+#define FABLE_RETAIL_CKRAKENTENTACLEDEF_TYPENAME_INLINE
+#include "engine/CKrakenTentacleDef.h"
 #include "engine/CDefClassBase_GetSubDef.h"
 
 
@@ -101,10 +111,6 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { 
 };
 #pragma pack(pop)
 
-class CKrakenTentacleDef;
-struct CDefClassBaseT : CDefClassBase {
-    bool GetSubDef(CDefPointer<const CKrakenTentacleDef>* out) const;   // GetSubDef<CKrakenTentacleDef> 0x007F16B0
-};
 template <class T> struct CDefCopy {
     T* Object;
     CDefCopy(T* object) : Object(object) { if (Object) ++Object->IVRefCount; }
@@ -112,7 +118,7 @@ template <class T> struct CDefCopy {
     T* operator->() const { return Object; }
 };
 struct CThingWithDef : CThing {
-    CDefCopy<CDefClassBaseT> GetDef() const { return CDefCopy<CDefClassBaseT>((CDefClassBaseT*)PDef); }
+    CDefCopy<CDefClassBase> GetDef() const { return CDefCopy<CDefClassBase>(PDef); }
 };
 
 class CTCKrakenTentacle : public CTCBase { public:

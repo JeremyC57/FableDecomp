@@ -1,0 +1,32 @@
+addr       parity           behav  name
+0073af60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0073af60   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0073af60   RELOCATION_MATCH PASS   SetupDefaultMode
+0073afc0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+0073afc0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0073afc0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0073afc0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0073afc0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0073afc0   RELOCATION_MATCH PASS   SetupInitialMode
+007786f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007786f0   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+007786f0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007786f0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007786f0   RELOCATION_MATCH PASS   FrameUpdate
+007e0e70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007e0e70   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007e0e70   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007e0e70   WARN SHARED_HEADER_AVAILABLE CTCAICreatureWillPowerIndicator (engine/CTCAICreatureWillPowerIndicator.h)
+007e0e70   RELOCATION_MATCH PASS   Reset
+007f08b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007f08b0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+007f08b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007f08b0   WARN SHARED_HEADER_AVAILABLE CTCKrakenTentacle (engine/CTCKrakenTentacle.h)
+007f08b0   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 5
+  0073af60 RELOCATION_MATCH CTCCreatureModeManager::?SetupDefaultMode@CTCCreatureModeManager@@AAEXXZ
+  0073afc0 RELOCATION_MATCH CTCCreatureModeManager::?SetupInitialMode@CTCCreatureModeManager@@AAEXXZ
+  007786f0 RELOCATION_MATCH CTCTimeAppearanceFade::?FrameUpdate@CTCTimeAppearanceFade@@UAEXXZ
+  007e0e70 RELOCATION_MATCH CTCAICreatureWillPowerIndicator::?Reset@CTCAICreatureWillPowerIndicator@@QAEXM@Z
+  007f08b0 RELOCATION_MATCH CTCKrakenTentacle::?OnInitialActivate@CTCKrakenTentacle@@UAEXXZ

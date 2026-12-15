@@ -1,4 +1,5 @@
 // CTCCreatureModeManager::SetupInitialMode() -- from the creature's CCreatureModeDef: enter the weapon mode when the creature carries something in its primary slot, swap an idle front mode for a random available idle mode, then enter the def's initial mode
+// Leaf: ?SetupInitialMode@CTCCreatureModeManager@@AAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0073AFC0, 271 bytes (+ int3 padding).
 // Callees: CDefClassBase::GetSubDef<CCreatureModeDef>(CDefPointer<const CCreatureModeDef>*) @ 0x0073DBE0 (manifest
@@ -19,65 +20,33 @@
 //   out pointer's address as escaping and gives the GetInterface key its own frame word (`sub esp,8`, this/holder swap
 //   edi<->ebx); with the stand-in the key reuses the out pointer's `push ecx` word as in retail.
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
+// Name fix (PLAN3 S2_SPLIT26D): the callee 0x0073DBE0 is Ego_r.pdb / FableWin.pdb
+//   ??$GetSubDef@VCCreatureModeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureModeDef@@@@@Z (was the row-local ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureModeDef@@@@@Z with a
+//   same-TU stand-in body over a made-up FindDef_CDefClassBase_GetSubDef callee). The def side moves onto the shared engine/CCreatureModeDef.h (the inline
+//   StatGetTypeName under FABLE_RETAIL_CCREATUREMODEDEF_TYPENAME_INLINE, FableWin.pdb), CThingBaseDef.h and CDefinitionManager.h, whose visible
+//   noinline FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY does the stand-in's job (the out slot does not escape); its pick-any COMDAT is
+//   object-identical to the home 0x0073DBE0's. The CThing / CTCCreatureModeManager models stay as landed, with the +0x70 word typed
+//   CDefPointer<const CThingBaseDef> (CThing.h's member type).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CCREATUREMODEDEF_TYPENAME_INLINE
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CCreatureModeDef.h"
+#include "engine/CDefinitionManager.h"
 class CTCBase;
 class CThing;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CDefPointeeBase { public:
-    virtual void Destroy();                     // slot 0
-    virtual void Delete();                      // slot 1 (+0x04)
-    long m_refCount;                            // +0x04
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-template <class T> struct CDefHolder {          // a counted def reference released at scope end
-    T* Object;
-    CDefHolder(T* object) : Object(object) { }
-    ~CDefHolder()
-    {
-        if (Object && --Object->m_refCount == 0)
-            Object->Delete();
-    }
-    T* operator->() const { return Object; }
-};
-template <class T> struct CDefCopy {            // CDefPointer copy of a raw def: AddRef on construction
-    T* Object;
-    CDefCopy(T* object) : Object(object) { if (Object) ++Object->m_refCount; }
-    ~CDefCopy()
-    {
-        if (Object && --Object->m_refCount == 0)
-            Object->Delete();
-    }
-    T* operator->() const { return Object; }
-};
-class CCreatureModeDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x2c - 0x08];
-    long  InitialCreatureMode;                  // +0x2c
-    long  DefaultWeaponCreatureMode;            // +0x30
-    long* AvailableIdleModes_first;             // +0x34 vector<long>
-    long* AvailableIdleModes_last;              // +0x38
-    long* AvailableIdleModes_end;               // +0x3c
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    bool GetSubDef(CDefPointer<CCreatureModeDef>* out);   // 0x0073DBE0
-};
-void* FindDef_CDefClassBase_GetSubDef();      // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 / 0x00744ED0 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CCreatureModeDef>* out)
-{
-    void* def = FindDef_CDefClassBase_GetSubDef();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 class CTCCarrying { public:
 public:
     CThing* GetThingInPrimarySlot() const;   // 0x006A1440
@@ -87,7 +56,7 @@ class CThing { public:
     unsigned long  m_presentBits[9];            // +0x20
     CInterfaceMap  m_interfaces;                // +0x44
     unsigned char  _pad54[0x1c];
-    CDefClassBase* PDef;                        // +0x70
+    CDefPointer<const CThingBaseDef> PDef;      // +0x70 (retail PBaseDef; CThing.h's member type)
     unsigned long HasTC(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
     template<class T> FABLE_FORCEINLINE T* GetTC(long wanted) const
     {
@@ -135,20 +104,18 @@ private:
 
 void CTCCreatureModeManager::SetupInitialMode()
 {
-    CDefCopy<CDefClassBase> thingDef(ParentThing->PDef);
-    CDefPointer<CCreatureModeDef> out;
-    if (thingDef.Object) {
-        bool found = thingDef->GetSubDef(&out);
-        CDefHolder<CCreatureModeDef> def(out.Object);
-        if (found) {
+    CDefPointer<const CThingBaseDef> thingDef(ParentThing->PDef);
+    CDefPointer<const CCreatureModeDef> def;
+    if (thingDef.Get()) {
+        if (thingDef->GetSubDef(&def)) {
             if (ParentThing->HasTC(0x46)) {
                 if (ParentThing->GetTC<CTCCarrying>(0x46)->GetThingInPrimarySlot())
                     AddMode(def->DefaultWeaponCreatureMode);
             }
-            if (FrontMode()->CanBeReplacedByIdleMode() && def->AvailableIdleModes_first != def->AvailableIdleModes_last) {
+            if (FrontMode()->CanBeReplacedByIdleMode() && !def->AvailableIdleModes.empty()) {
                 RemoveMode(FrontMode()->GetType());
-                unsigned long count = def->AvailableIdleModes_last - def->AvailableIdleModes_first;
-                AddMode(def->AvailableIdleModes_first[GFRandom(count, GetWorld().GetWorldSeed())]);
+                unsigned long count = def->AvailableIdleModes.size();
+                AddMode(def->AvailableIdleModes[GFRandom(count, GetWorld().GetWorldSeed())]);
             }
             if (def->InitialCreatureMode)
                 AddMode(def->InitialCreatureMode);

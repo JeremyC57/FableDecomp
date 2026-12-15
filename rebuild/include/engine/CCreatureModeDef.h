@@ -26,6 +26,11 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CCREATUREMODEDEF_TYPENAME_INLINE
+// Opt-in (PLAN3 N2 S2_SPLIT26D): FableWin.pdb ?StatGetTypeName@CCreatureModeDef@@SI?AVCCharString@@XZ (public static fastcall; its 47-byte body is
+// emitted in the user object debug\tc_creature_mode_manager.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body at the end.
+public: static CCharString FABLE_FASTCALL StatGetTypeName();
+#endif
 #ifdef FABLE_RETAIL_CCREATUREMODEDEF_ALLOC
 // Opt-in (agent DEF5, 2026-12-06, row 0x004E0B4B CCreatureModeDef::Alloc): the static allocator ?Alloc@CCreatureModeDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
 // Declaration only (elaborated `class`: needs no include); no layout change.
@@ -35,4 +40,9 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 FABLE_STATIC_ASSERT_AT(19, offsetof(CCreatureModeDef, DefaultCreatureMode) == 0x28);
 FABLE_STATIC_ASSERT_AT(20, offsetof(CCreatureModeDef, AvailableIdleModes) == 0x34);
 FABLE_STATIC_ASSERT_AT(21, sizeof(CCreatureModeDef) == 0x40);
+#ifdef FABLE_RETAIL_CCREATUREMODEDEF_TYPENAME_INLINE
+// The inline body (S2_SIZE2's out-of-class form), so a TU that instantiates GetSubDef<CCreatureModeDef> builds the "CCreatureModeDef" literal in place
+// as the home 0x0073DBE0 does. Needs fable_string.h (CCharString complete). Declarations above unchanged.
+inline CCharString FABLE_FASTCALL CCreatureModeDef::StatGetTypeName(){return CCharString("CCreatureModeDef",-1);}
+#endif
 #endif // FABLE_ENGINE_CCREATUREMODEDEF_RETAIL_H

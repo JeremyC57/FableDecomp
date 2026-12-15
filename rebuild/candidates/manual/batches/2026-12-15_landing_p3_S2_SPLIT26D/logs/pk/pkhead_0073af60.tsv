@@ -1,0 +1,8 @@
+# leaf ?SetupDefaultMode@CTCCreatureModeManager@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCThingBaseDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@VCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCThingBaseDef@@@@QBEPAVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCCreatureModeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@VCCreatureModeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCCreatureModeDef@@@@QBEPAVCCreatureModeDef@@XZ
+NEQ	NEQ	0073dbe0	a	pickany	51	182	y	y	??$GetSubDef@VCCreatureModeDef@@@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCCreatureModeDef@@@@@Z
