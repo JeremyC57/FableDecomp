@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/CLightDef.h	e77f4b29be88a748919552fa7d7dcb774e146151	116	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC4/stage/rebuild/include/engine/CLightDef.h	replace	826d214b131480f7914e28187233fd132dec2df5
+rebuild/src/compiled/00/58/CTCInventory_UseContextSensitiveItem_00583a92.cpp	cb0cfa244e8ceeab3a4fca9991f97558517d12af	189	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC4/stage/rebuild/src/compiled/00/58/CTCInventory_UseContextSensitiveItem_00583a92.cpp	replace	9b553601f48d5adbb7062f228907859ea4431e7f
+rebuild/src/compiled/00/58/CTCInventory_RemoveItemFromInventory_00583cd4.cpp	192a39d2fa5aafc3e9effa84ab31e143c1d3e28c	135	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_FC4/stage/rebuild/src/compiled/00/58/CTCInventory_RemoveItemFromInventory_00583cd4.cpp	replace	bb228ca98e4cce3cc6d86d31ff57d309630a078e
