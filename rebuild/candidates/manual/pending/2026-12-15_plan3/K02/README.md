@@ -77,6 +77,7 @@ All on origin/FullDecomp 81f3f9a4fa (tools02 applied at 6908de24e9; first passed
 - owner link (7b): 0 LNK2005 gained. The HEAD rows' objects showed 20 LNK2005 lines among themselves (the generated copies defined one
   base name strongly); the thin rows show none;
 - tracker: moves 21 = EXPECTED_MOVES 21, no address gains a spelling; booking.
+
 ## Moves, tables, order
 - `EXPECTED_MOVES.tsv`: the 21 addresses rtti_conflict -> agree_pdb (measured at 818dea7b18, after tools02's ??_7 change).
 - `reloc_bindings.tsv`: 21 adds (`??_G<Class>` at each address, witness the parent unit, whose vftable binds it); no delete (no old self had a
