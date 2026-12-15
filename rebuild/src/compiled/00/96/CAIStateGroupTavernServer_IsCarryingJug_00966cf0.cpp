@@ -28,6 +28,7 @@ class CTCBase;
 #include "fable_string.h"
 #include "engine/CDefPointer.h"
 #include "engine/CCarryableDef.h"
+#define FABLE_RETAIL_CCARRYABLEDEF_OWNER_PASS33   // PLAN3 N2 size-mode opt-in: the GetSubDef<CCarryableDef> pick-any copy takes the home 0x005CC10E's size-mode body (162 B; was the /O2 182 B body)
 #include "engine/CDefClassBase_GetSubDef.h"
 
 // A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted

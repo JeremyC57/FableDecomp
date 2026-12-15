@@ -1,7 +1,6 @@
 // CCreatureAction_GetPlateFromCupboard::PerformAction() -- create the plate thing (ItemDefIndex) at the cupboard for the creature's
 //   player, put it in the creature's carry slot named by the plate's carryable def, and add creature mode 5
 // Leaf: ?PerformAction@CCreatureAction_GetPlateFromCupboard@@UAEXXZ
-// Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00848500, 275 bytes, __thiscall, plain `ret`. No retail vtable or call reaches it (no RTTI for the
 //   class in Fable.exe); Ego_r.pdb 0x005235F0 / FableWin.pdb 0x01DD4D20 ?PerformAction@CCreatureAction_GetPlateFromCupboard@@UAEXXZ (virtual).
 // Callees: CCharString(const char*, long) 0x0099EBF0 ("" 0x0122D70E) / ~CCharString 0x0099EAE0; CBaseIntelligentPointer::GetPItem
@@ -40,6 +39,7 @@
 #include "fable_string.h"
 #include "engine/CDefPointer.h"
 #include "engine/CCarryableDef.h"
+#define FABLE_RETAIL_CCARRYABLEDEF_OWNER_PASS33   // PLAN3 N2 size-mode opt-in: the GetSubDef<CCarryableDef> pick-any copy takes the home 0x005CC10E's size-mode body (162 B; was the /O2 182 B body)
 #include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThingCreatureBase.h"

@@ -39,6 +39,7 @@ class CRightHandedSet { public:
 #include "engine/CDefPointer.h"
 #include "engine/CCarryableDef.h"
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CWEAPONDEF_SIZE_BODY   // NF357: GetSubDef<CWeaponDef> pick-any copy = size-mode owner 0x0042B1A6 (scaffolding, not retail)
+#define FABLE_RETAIL_CCARRYABLEDEF_OWNER_PASS33   // PLAN3 N2 size-mode opt-in: the GetSubDef<CCarryableDef> pick-any copy takes the home 0x005CC10E's size-mode body (162 B; was the /O2 182 B body)
 #include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CWeaponDef.h"
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)

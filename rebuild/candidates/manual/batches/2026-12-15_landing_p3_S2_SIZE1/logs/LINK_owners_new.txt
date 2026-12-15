@@ -1,0 +1,27 @@
+rc=145 LNK2005/LNK1169 lines=26
+005cc10e.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCarryableDef>(class CDefPointer<class CCarryableDef const> *)const " (??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z) already defined in 006648d0.obj
+00663990.obj : error LNK2005: "public: static void __fastcall CThingCreatureBase::CreateWeaponForThingFromDef(class CThing &,long)" (?CreateWeaponForThingFromDef@CThingCreatureBase@@SIXAAVCThing@@J@Z) already defined in 00663990.obj
+006648d0.obj : error LNK2005: "protected: void __thiscall CThingCreatureBase::UnsheatheWeapon(long,bool)" (?UnsheatheWeapon@CThingCreatureBase@@IAEXJ_N@Z) already defined in 006648d0.obj
+0069f9e0.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_UnsheatheItemFromInventory::PerformAction(void)" (?PerformAction@CCreatureAction_UnsheatheItemFromInventory@@UAEXXZ) already defined in 0069f9e0.obj
+007037d0.obj : error LNK2005: "protected: virtual void __thiscall CThingObject::OnCollision(enum ECollideType,class C3DVector const &,class C3DVector const &,class CThing *)" (?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z) already defined in 007037d0.obj
+007153b0.obj : error LNK2005: "public: virtual void __thiscall NTCScriptedControl::CActionPickUpGenericBox::Update(void)" (?Update@CActionPickUpGenericBox@NTCScriptedControl@@UAEXXZ) already defined in 007153b0.obj
+0078e9c0.obj : error LNK2005: "private: void __thiscall CTCDivineWrath::UnsheatheWeapon(void)" (?UnsheatheWeapon@CTCDivineWrath@@AAEXXZ) already defined in 0078e9c0.obj
+00793ec0.obj : error LNK2005: "private: void __thiscall CTCUnholyPower::UnsheatheWeapon(void)" (?UnsheatheWeapon@CTCUnholyPower@@AAEXXZ) already defined in 00793ec0.obj
+007eb1a0.obj : error LNK2005: "public: virtual void __thiscall CTCActionUsePickUpGenericBox::OnActionUse(class CThing &)" (?OnActionUse@CTCActionUsePickUpGenericBox@@UAEXAAVCThing@@@Z) already defined in 007eb1a0.obj
+00845ce0.obj : error LNK2005: "public: static void __fastcall CCreatureAction_DropWeapon::DropWeapon(class CThing &,class CTCCarrying &,class CThing &)" (?DropWeapon@CCreatureAction_DropWeapon@@SIXAAVCThing@@AAVCTCCarrying@@0@Z) already defined in 00845ce0.obj
+00847ac0.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_Drink::Initialise(void)" (?Initialise@CCreatureAction_Drink@@UAEXXZ) already defined in 00847ac0.obj
+00848500.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_GetPlateFromCupboard::PerformAction(void)" (?PerformAction@CCreatureAction_GetPlateFromCupboard@@UAEXXZ) already defined in 00848500.obj
+00848730.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_PickUpGoods::PerformAction(void)" (?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ) already defined in 00848730.obj
+00848b70.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_PickUpGenericBox::PerformAction(void)" (?PerformAction@CCreatureAction_PickUpGenericBox@@UAEXXZ) already defined in 00848b70.obj
+00849f70.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_PickUpThingAtTable::PerformAction(void)" (?PerformAction@CCreatureAction_PickUpThingAtTable@@UAEXXZ) already defined in 00849f70.obj
+0084a350.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_PickUpJugToFill::PerformAction(void)" (?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ) already defined in 0084a350.obj
+0084a4a0.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_PutDownJugFromFilling::PerformAction(void)" (?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ) already defined in 0084a4a0.obj
+0084a5f0.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_PickupGameObject::PerformAction(void)" (?PerformAction@CCreatureAction_PickupGameObject@@UAEXXZ) already defined in 0084a5f0.obj
+008ba3c0.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_CastWillEnflameSpell::FinishAction(void)" (?FinishAction@CCreatureAction_CastWillEnflameSpell@@UAEXXZ) already defined in 008ba3c0.obj
+009236c0.obj : error LNK2005: "protected: virtual void __thiscall CAIStateGroup_ServeFood::Update(void)" (?Update@CAIStateGroup_ServeFood@@MAEXXZ) already defined in 009236c0.obj
+009644f0.obj : error LNK2005: "public: virtual void __thiscall CAIStateGroup_StealStealableItem::OnReplace(void)" (?OnReplace@CAIStateGroup_StealStealableItem@@UAEXXZ) already defined in 009644f0.obj
+00965640.obj : error LNK2005: "public: virtual void __thiscall CAIStateGroup_RecoverStealableItem::OnReplace(void)" (?OnReplace@CAIStateGroup_RecoverStealableItem@@UAEXXZ) already defined in 00965640.obj
+00966030.obj : error LNK2005: "public: virtual void __thiscall CAIStateGroup_CarryCrateAndFollow::OnReplace(void)" (?OnReplace@CAIStateGroup_CarryCrateAndFollow@@UAEXXZ) already defined in 00966030.obj
+00966cf0.obj : error LNK2005: "public: bool __thiscall CAIStateGroup_TavernServer::IsCarryingJug(void)" (?IsCarryingJug@CAIStateGroup_TavernServer@@QAE_NXZ) already defined in 00966cf0.obj
+009687b0.obj : error LNK2005: "public: bool __thiscall CAIStateGroup_TavernKeeper::IsHoldingJug(void)" (?IsHoldingJug@CAIStateGroup_TavernKeeper@@QAE_NXZ) already defined in 009687b0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_S2_SIZE1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

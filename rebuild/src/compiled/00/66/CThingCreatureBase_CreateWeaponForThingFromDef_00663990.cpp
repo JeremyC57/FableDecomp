@@ -6,7 +6,7 @@
 // Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CThing::GetPos 0x004C73D0,
 //   CThingObject::Create 0x00703210, CVectorMap::LowerBound 0x0040F020 (inline GetTC: 0x13 weapons inventory, 0x1A inventory
 //   item, 0x46 carrying), CTCInventoryItem::AddToInventory 0x005D8D50, CTCInventoryWeapons::SetThingAsActiveWeapon 0x005CB2B0,
-//   CDefClassBase::GetSubDef<CCarryableDef> 0x005CC10E (the shared template body, out of line), CTCCarrying::RemoveThingInCarrySlot
+//   CDefClassBase::GetSubDef<CCarryableDef> 0x005CC10E (engine/CDefClassBase_GetSubDef.h, out of line), CTCCarrying::RemoveThingInCarrySlot
 //   0x006A16A0 / GetThingInCarrySlot 0x006A11F0 / PutThingInCarrySlot 0x006A1F80.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -43,23 +43,9 @@
 #include "engine/CCarryableDef.h"
 #include "engine/CDefinitionManager.h"
 
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-#endif
-template <class T>
-bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(T::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CCARRYABLEDEF_OWNER_PASS33   // PLAN3 N2 size-mode opt-in: the GetSubDef<CCarryableDef> pick-any copy takes the home 0x005CC10E's size-mode body (162 B; was the /O2 182 B body)
+#include "engine/CDefClassBase_GetSubDef.h"   // PLAN3 N2: the shared template body (was a row-local copy under auto_inline(off))
 
 void CThingCreatureBase::CreateWeaponForThingFromDef(CThing& thing, long defIndex)
 {

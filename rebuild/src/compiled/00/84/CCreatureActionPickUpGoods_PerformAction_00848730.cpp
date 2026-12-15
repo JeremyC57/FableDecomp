@@ -38,6 +38,7 @@ class CTCBase;
 #include "fable_string.h"
 #include "engine/CDefPointer.h"
 #include "engine/CCarryableDef.h"
+#define FABLE_RETAIL_CCARRYABLEDEF_OWNER_PASS33   // PLAN3 N2 size-mode opt-in: the GetSubDef<CCarryableDef> pick-any copy takes the home 0x005CC10E's size-mode body (162 B; was the /O2 182 B body)
 #include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/ETCInterfaceType.h"                        // the shared enum (CTCCreatureModeManager.h needs TCI_ENTITY_MODE_MANAGER)
 #include "engine/CVectorMap.h"

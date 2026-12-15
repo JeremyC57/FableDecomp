@@ -1,0 +1,164 @@
+addr       parity           behav  name
+006648d0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+006648d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006648d0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+006648d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006648d0   RELOCATION_MATCH PASS   UnsheatheWeapon
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UnsheatheItemFromInventory (engine/CCreatureAction_UnsheatheItemFromInventory.h)
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+0069f9e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DropWeapon (engine/CCreatureAction_DropWeapon.h)
+0069f9e0   RELOCATION_MATCH PASS   PerformAction
+007037d0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+007037d0   RELOCATION_MATCH PASS   OnCollision
+007153b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007153b0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+007153b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+007153b0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+007153b0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PickUpGenericBox (engine/CCreatureAction_PickUpGenericBox.h)
+007153b0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007153b0   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+007153b0   RELOCATION_MATCH PASS   Update
+0078e9c0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0078e9c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0078e9c0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0078e9c0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+0078e9c0   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+0078e9c0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+0078e9c0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0078e9c0   WARN SHARED_HEADER_AVAILABLE CTCDivineWrath (engine/CTCDivineWrath.h)
+0078e9c0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+0078e9c0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DropWeapon (engine/CCreatureAction_DropWeapon.h)
+0078e9c0   WARN RELOC_NAME: ?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ -> 0073a840 labelled 'CTCCreatureModeManager::RestartCurrentMode'
+0078e9c0   RELOCATION_MATCH PASS   UnsheatheWeapon
+00793ec0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00793ec0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00793ec0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00793ec0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00793ec0   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+00793ec0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+00793ec0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00793ec0   WARN SHARED_HEADER_AVAILABLE CTCUnholyPower (engine/CTCUnholyPower.h)
+00793ec0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+00793ec0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DropWeapon (engine/CCreatureAction_DropWeapon.h)
+00793ec0   WARN RELOC_NAME: ?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ -> 0073a840 labelled 'CTCCreatureModeManager::RestartCurrentMode'
+00793ec0   RELOCATION_MATCH PASS   UnsheatheWeapon
+007eb1a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007eb1a0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007eb1a0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+007eb1a0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+007eb1a0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007eb1a0   WARN SHARED_HEADER_AVAILABLE CTCActionUseBase (engine/CTCActionUseBase.h)
+007eb1a0   RELOCATION_MATCH PASS   OnActionUse
+00845ce0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00845ce0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00845ce0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00845ce0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00845ce0   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+00845ce0   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+00845ce0   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+00845ce0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00845ce0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DropWeapon (engine/CCreatureAction_DropWeapon.h)
+00845ce0   RELOCATION_MATCH PASS   DropWeapon
+00847ac0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00847ac0   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+00847ac0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00847ac0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00847ac0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00847ac0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00847ac0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_Drink (engine/CCreatureAction_Drink.h)
+00847ac0   RELOCATION_MATCH PASS   Initialise
+00848730   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00848730   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00848730   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00848730   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PickUpGoods (engine/CCreatureAction_PickUpGoods.h)
+00848730   RELOCATION_MATCH PASS   PerformAction
+0084a350   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0084a350   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+0084a350   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0084a350   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0084a350   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PickUpJugToFill (engine/CCreatureAction_PickUpJugToFill.h)
+0084a350   RELOCATION_MATCH PASS   PerformAction
+0084a4a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0084a4a0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0084a4a0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+0084a4a0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0084a4a0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0084a4a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PutDownJugFromFilling (engine/CCreatureAction_PutDownJugFromFilling.h)
+0084a4a0   RELOCATION_MATCH PASS   PerformAction
+0084a5f0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0084a5f0   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+0084a5f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0084a5f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0084a5f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0084a5f0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+0084a5f0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PickupGameObject (engine/CCreatureAction_PickupGameObject.h)
+0084a5f0   RELOCATION_MATCH PASS   PerformAction
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_CastWillEnflameSpell (engine/CCreatureAction_CastWillEnflameSpell.h)
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+008ba3c0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DropWeapon (engine/CCreatureAction_DropWeapon.h)
+008ba3c0   WARN RELOC_NAME: ?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ -> 0073a840 labelled 'CTCCreatureModeManager::RestartCurrentMode'
+008ba3c0   RELOCATION_MATCH PASS   FinishAction
+009236c0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CTCTavernTable (engine/CTCTavernTable.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ServeFood (engine/CAIStateGroup_ServeFood.h)
+009236c0   WARN RELOC_NAME: ?NotifyFoodServed@CTCTavernTable@@QAEXJPAVCThing@@@Z -> 007b85f0 labelled 'CSeatTable_007b85f0::SetOccupant'
+009236c0   WARN RELOC_NAME: ??0CCreatureAction_PutDownTankard@@QAE@PAVCThingCreatureBase@@@Z -> 00922f50 labelled 'CCreatureAction_AddFoodToTable::CCreatureAction_AddFoodToTable'
+009236c0   RELOCATION_MATCH PASS   Update
+00966cf0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00966cf0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00966cf0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00966cf0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00966cf0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00966cf0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TavernServer (engine/CAIStateGroup_TavernServer.h)
+00966cf0   RELOCATION_MATCH PASS   IsCarryingJug
+009687b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009687b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+009687b0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009687b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009687b0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+009687b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TavernKeeper (engine/CAIStateGroup_TavernKeeper.h)
+009687b0   RELOCATION_MATCH PASS   IsHoldingJug
+00849f70   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 18
+  006648d0 RELOCATION_MATCH CThingCreatureBase::?UnsheatheWeapon@CThingCreatureBase@@IAEXJ_N@Z
+  0069f9e0 RELOCATION_MATCH CCreatureAction_UnsheatheItemFromInventory::?PerformAction@CCreatureAction_UnsheatheItemFromInventory@@UAEXXZ
+  007037d0 RELOCATION_MATCH CThingObject::?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
+  007153b0 RELOCATION_MATCH NTCScriptedControl::CActionPickUpGenericBox::?Update@CActionPickUpGenericBox@NTCScriptedControl@@UAEXXZ
+  0078e9c0 RELOCATION_MATCH CTCDivineWrath::?UnsheatheWeapon@CTCDivineWrath@@AAEXXZ
+  00793ec0 RELOCATION_MATCH CTCUnholyPower::?UnsheatheWeapon@CTCUnholyPower@@AAEXXZ
+  007eb1a0 RELOCATION_MATCH CTCActionUsePickUpGenericBox::?OnActionUse@CTCActionUsePickUpGenericBox@@UAEXAAVCThing@@@Z
+  00845ce0 RELOCATION_MATCH CCreatureAction_DropWeapon::?DropWeapon@CCreatureAction_DropWeapon@@SIXAAVCThing@@AAVCTCCarrying@@0@Z
+  00847ac0 RELOCATION_MATCH CCreatureAction_Drink::?Initialise@CCreatureAction_Drink@@UAEXXZ
+  00848730 RELOCATION_MATCH CCreatureAction_PickUpGoods::?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ
+  0084a350 RELOCATION_MATCH CCreatureAction_PickUpJugToFill::?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ
+  0084a4a0 RELOCATION_MATCH CCreatureAction_PutDownJugFromFilling::?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ
+  0084a5f0 RELOCATION_MATCH CCreatureAction_PickupGameObject::?PerformAction@CCreatureAction_PickupGameObject@@UAEXXZ
+  008ba3c0 RELOCATION_MATCH CCreatureAction_CastWillEnflameSpell::?FinishAction@CCreatureAction_CastWillEnflameSpell@@UAEXXZ
+  009236c0 RELOCATION_MATCH CAIStateGroup_ServeFood::?Update@CAIStateGroup_ServeFood@@MAEXXZ
+  00966cf0 RELOCATION_MATCH CAIStateGroup_TavernServer::?IsCarryingJug@CAIStateGroup_TavernServer@@QAE_NXZ
+  009687b0 RELOCATION_MATCH CAIStateGroup_TavernKeeper::?IsHoldingJug@CAIStateGroup_TavernKeeper@@QAE_NXZ
+  00849f70 RELOCATION_MATCH CCreatureAction_PickUpThingAtTable::?PerformAction@CCreatureAction_PickUpThingAtTable@@UAEXXZ

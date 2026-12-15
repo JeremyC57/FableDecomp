@@ -16,6 +16,7 @@
 #include "fable_string.h"
 #include "engine/CDefPointer.h"
 #include "engine/CCarryableDef.h"
+#define FABLE_RETAIL_CCARRYABLEDEF_OWNER_PASS33   // PLAN3 N2 size-mode opt-in: the GetSubDef<CCarryableDef> pick-any copy takes the home 0x005CC10E's size-mode body (162 B; was the /O2 182 B body)
 #include "engine/CDefClassBase_GetSubDef.h"
 // Native combat action projection: base70 genuine slots; combat adds11 =81 slots.
 // BaseA8 and Combat114; PDB baseB4/Combat12C. See actual headers and raw vtable audit.

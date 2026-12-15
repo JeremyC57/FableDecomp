@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00848500   RELOCATION_MATCH PASS   PerformAction
+00848b70   RELOCATION_MATCH PASS   PerformAction
+009644f0   RELOCATION_MATCH PASS   OnReplace
+00965640   RELOCATION_MATCH PASS   OnReplace
+00966030   RELOCATION_MATCH PASS   OnReplace
+00663990   RELOCATION_MATCH PASS   CreateWeaponForThingFromDef
+
+WINS: 6
+  00848500 RELOCATION_MATCH CCreatureAction_GetPlateFromCupboard::?PerformAction@CCreatureAction_GetPlateFromCupboard@@UAEXXZ
+  00848b70 RELOCATION_MATCH CCreatureAction_PickUpGenericBox::?PerformAction@CCreatureAction_PickUpGenericBox@@UAEXXZ
+  009644f0 RELOCATION_MATCH CAIStateGroup_StealStealableItem::?OnReplace@CAIStateGroup_StealStealableItem@@UAEXXZ
+  00965640 RELOCATION_MATCH CAIStateGroup_RecoverStealableItem::?OnReplace@CAIStateGroup_RecoverStealableItem@@UAEXXZ
+  00966030 RELOCATION_MATCH CAIStateGroup_CarryCrateAndFollow::?OnReplace@CAIStateGroup_CarryCrateAndFollow@@UAEXXZ
+  00663990 RELOCATION_MATCH CThingCreatureBase::?CreateWeaponForThingFromDef@CThingCreatureBase@@SIXAAVCThing@@J@Z
