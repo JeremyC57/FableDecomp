@@ -122,7 +122,7 @@ class CTCInventoryWeapons { public:
     long PreviouslyWieldedRangedWeaponDefIndex;       // +0x16c
 };
 class CTCSolidToThing { public:
-    void AddThingNotSolidTo(CThing* thing);           // 0x00770FA0
+    void AddThingNotSolidTo(const CThing* thing);     // 0x00770FA0 ?AddThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z (Ego_r + FableWin; plan 3 kit S2_01: was CThing*)
 };
 class CTCCreatureModeManager { public:
     void RemoveMode(unsigned long mode);                       // 0x0073ABA0

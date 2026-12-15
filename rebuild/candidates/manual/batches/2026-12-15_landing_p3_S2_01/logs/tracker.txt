@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	00770fa0	split_fixable	->	agree_pdb	1	?AddThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z
+MOVE	008425e0	split_fixable	->	agree_pdb	1	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z
+MOVE	00842bc0	rtti_identified	->	agree_pdb	1	?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ
+MOVE	00842ec0	split_fixable	->	agree_pdb	1	??0CCreatureAction_BlowHorn@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	00848730	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ
+MOVE	0084a350	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ
+MOVE	0084a4a0	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ
+MOVE	0084aee0	split_fixable	->	agree_pdb	1	??0CEventShownItem@NEntityEvents@@QAE@AAVCThing@@0@Z
+MOVE	0084fc20	agree_std	->	agree_pdb	1	??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z
+MOVE	01275760	split_fixable	->	agree_pdb	1	
+MOVE	012758f4	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

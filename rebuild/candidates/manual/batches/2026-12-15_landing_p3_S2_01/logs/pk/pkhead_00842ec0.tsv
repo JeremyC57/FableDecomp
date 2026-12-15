@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_BlowHorn@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z  source_a=yes  
+EQ	EQ	004a96f0	b	pickany	32	32	n	n	??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCIntelligentPointerThing@@UAEPAXI@Z

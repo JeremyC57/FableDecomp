@@ -43,7 +43,7 @@ struct CEventBase { };
 namespace NEntityEvents {
 class CEventShownItem : public CEventBase { public:           // 0x18 bytes
     unsigned char _pad[0x18];
-    CEventShownItem(CThing* shower, CThing* item);   // 0x0084AEE0
+    CEventShownItem(CThing& shower, CThing& item);   // 0x0084AEE0 (plan 3 kit S2_01: the PDB / landed-self reference signature, as the row)
 };
 }
 using NEntityEvents::CEventShownItem;
@@ -72,13 +72,13 @@ void CCreatureAction_ShowItemToThing::PerformAction()
         && PItem.GetPItem() && !(PItem.GetPItem()->m_deleteFlags & 1)) {
         CTCEntityEvents* events;
         if (PTarget.GetPItem()->GetInterface(&events, 0x42)) {
-            events->AddEvent(new CEventShownItem(PCreature, PItem.GetPItem()));
+            events->AddEvent(new CEventShownItem(*PCreature, *PItem.GetPItem()));
         }
     }
 }
 
 static CThing* g_shower = 0; static CThing* g_item = 0; static CEventBase* g_added = 0; static int g_adds = 0;
-NEntityEvents::CEventShownItem::CEventShownItem(CThing* shower, CThing* item) { g_shower = shower; g_item = item; }
+NEntityEvents::CEventShownItem::CEventShownItem(CThing& shower, CThing& item) { g_shower = &shower; g_item = &item; }
 void CTCEntityEvents::AddEvent(CEventBase* e) { g_added = e; ++g_adds; }
 CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
 {

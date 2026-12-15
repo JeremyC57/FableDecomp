@@ -30,7 +30,7 @@ class CEventBase { public: };
 namespace NEntityEvents {
 class CEventShownItem : public NEntityEvents::CEventBase { public:           // 0x18 bytes
     unsigned char _pad[0x18];
-    CEventShownItem(CThing* shower, CThing* item);   // 0x0084AEE0
+    CEventShownItem(CThing& shower, CThing& item);   // 0x0084AEE0 ??0CEventShownItem@NEntityEvents@@QAE@AAVCThing@@0@Z (landed self; plan 3 kit S2_01: was CThing*)
 };
 }
 using NEntityEvents::CEventShownItem;
@@ -59,7 +59,7 @@ void CCreatureAction_ShowItemToThing::PerformAction()
         && PItem.GetPItem() && !((CThing*)PItem.GetPItem())->IsDead()) {
         CTCEntityEvents* events;
         if (((CThing*)PTarget.GetPItem())->GetTC(TCI_ENTITY_EVENTS, &events)) {
-            events->AddEvent(new CEventShownItem(PCreature, ((CThing*)PItem.GetPItem())));
+            events->AddEvent(new CEventShownItem(*PCreature, *((CThing*)PItem.GetPItem())));
         }
     }
 }

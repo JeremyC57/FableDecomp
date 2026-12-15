@@ -9,13 +9,18 @@
 // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
 // inline destructor is re-emitted in every translation unit that needs it, which is why 72
 // byte-identical copies exist; this file is the copy at this address.
+// Leaf: ??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z
+// Plan 3 kit S2_01: NCameraModes::CSubComponentBase, the RTTI class at vftable 0x012758F4 (.?AVCSubComponentBase@NCameraModes@@), which
+//   engine/NCameraModes_CBase.h forward-declares (no shared header defines it); was a global stand-in of the same name.
+namespace NCameraModes {
 struct CSubComponentBase {
     virtual ~CSubComponentBase() { }
 };
+}
 
 // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 // unit that constructs the object; this helper is that construction, nothing more.
 void* MakeOne()
 {
-    return new CSubComponentBase;
+    return new NCameraModes::CSubComponentBase;
 }

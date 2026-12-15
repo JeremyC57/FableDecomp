@@ -2556,7 +2556,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCreatureAction_PutDownJugFromFilling@@6B@	01275634	0084cb40
 ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ	00661aa0	0084d8b0
 ?ForEachReset@@YI?AUCCallResetMFInSubComponent@@PAUCCountedSubComponent@@0U1@@Z	0084f280	0084dfe0
-??_7CSubComponentBase@@6B@	012758f4	0084fc20
 ?base_helper_850280@@YIXPAX@Z	00850280	00850310
 ??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z	008fb170	00850410
 ??_7CPhysicsForceModelBase@@6B@	0127592c	00850410
@@ -23166,7 +23165,6 @@ _MusicFadeTimes	0137fae8	006bd9b0
 ?GetPlayer@CPlayerManager@@QBEPBVCPlayer@@J@Z	00449910	0083c690
 ?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z	0083cfa0	0083cc10
 ??_7CEventOpenedChest@NEntityEvents@@6B@	01274258	008448e0
-??0CEventShownItem@NEntityEvents@@QAE@PAVCThing@@0@Z	0084aee0	00845270
 ?SetHasInformation@CThingAICreature@@QAEX_N000@Z	00830eb0	00846660
 ?Initialise@CCombatActionBase@@UAEXXZ	00857520	00855430
 ??_7CEventMissedStrike@@6B@	01277874	0087cb10
@@ -24365,7 +24363,6 @@ __aullrem	00bfebb0	00770e80
 ?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	00556810	00557000
 ?IsCurfewTime@CTCVillage@@QBE_NXZ	00658db3	00658e73
 ?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	00839080	007037d0
-?AddThingNotSolidTo@CTCSolidToThing@@QAEXPAVCThing@@@Z	00770fa0	00845ce0
 ?BlendInLevel@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@ABV32@MABVCEnvironmentThemeResourcePallette@2@@Z	008886e0	008889c0
 ?GetLevelTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXAAVCBlendedEnvironmentTheme@2@MABVCEnvironmentThemeResourcePallette@2@@Z	008884d0	008889c0
 ?PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ	0092a3f0	0092b110
@@ -32946,7 +32943,6 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00964230	00964360
 ?FormatNumberWithSeparators@@YIXJPAG@Z	00a0dac0	009c7a60
 _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
-??_7CModeSleepBed@@6B@	01275760	00848db0
 ?StartGetInBedAnimation@CTCBed@@QAEXJJ@Z	007469c0	00848db0
 ??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z	00868220	008676a0
 ??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z	008ac3f0	008a08a0

@@ -1,0 +1,5 @@
+00848db0.obj ??_7CModeSleepBed@NCreatureMode@@6B@ retail 01275760 slots 2 BAD notes 1
+  0 BAD 0084b820 ??_ECModeSleepBed@NCreatureMode@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 008d6cb0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 2 emitted (our table is short)
+GATE2 BAD

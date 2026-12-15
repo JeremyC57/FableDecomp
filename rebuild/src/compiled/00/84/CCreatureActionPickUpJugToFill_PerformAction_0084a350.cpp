@@ -2,7 +2,7 @@
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
-// Leaf: ?PerformAction@CCreatureAction_PickUpJugToFill@@QAEXXZ
+// Leaf: ?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ
 // agentNF25b (2026-11-12): on engine/CDefClassBase_GetSubDef.h / CCarryableDef.h (GetSubDef<CCarryableDef> const, no-inline opt-in); the
 //   +0x30 slot is Ego_r CCarryableDef::PassiveCarrySlot, read into a named local before the call (the earlier made-up inline getter
 //   GetFillCarrySlot() gave the same bytes; the plain inline read did not).
@@ -78,7 +78,7 @@ class CCreatureActionBase { public:                          // retail sizeof 0x
 };
 class CCreatureAction_PickUpJugToFill : public CCreatureActionBase { public:
     CBaseIntelligentPointer PJug;                     // +0xa8
-    void PerformAction();
+    virtual void PerformAction();   // virtual: RTTI slot of this class's vftable, Ego_r ?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ (plan 3 kit S2_01)
 };
 
 void CCreatureAction_PickUpJugToFill::PerformAction()

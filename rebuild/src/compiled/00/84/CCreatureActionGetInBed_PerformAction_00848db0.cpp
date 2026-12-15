@@ -1,4 +1,4 @@
-// CCreatureAction_GetInBed::PerformAction() -- push a new NCreatureMode::CModeSleepBed(creature, AnimGroup, SleepAnimName) onto the creature's mode manager, then when the bed is alive and has a CTCBed component start its get-in animation (BedGetInAnim, BedSleepAnim) or, with no animation, just mark the bed as occupied
+// CCreatureAction_GetInBed::PerformAction() -- push a new NCreatureMode::CModeSleepBed(creature, SleepAnimName, AnimGroup) onto the creature's mode manager, then when the bed is alive and has a CTCBed component start its get-in animation (BedGetInAnim, BedSleepAnim) or, with no animation, just mark the bed as occupied
 // Leaf: ?PerformAction@CCreatureAction_GetInBed@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00848DB0, length 343 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface 0x31 =
@@ -68,15 +68,18 @@ class CAnimFilterOfGroup { public:                     // 12 bytes
     CAnimFilterOfGroup(const CCharString& group);   // 0x0073E8F0
 };
 #include "engine/CTCCreatureModeManager.h"
+namespace NCreatureMode {   // plan 3 kit S2_01: RTTI .?AVCModeSleepBed@NCreatureMode@@ at vftable 0x01275760 (was a global stand-in)
 struct CModeSleepBed : CTCCreatureModeManager::CModeBase {   // retail sizeof 0x34, vtable 0x01275760
     CAnimFilterOfGroup AnimFilter;              // +0x1c
     CCharString SleepAnimName;                  // +0x28
     long GetInAnim;                             // +0x2c
     long SleepAnim;                             // +0x30
-    CModeSleepBed(CThing* creature, const CCharString& group, const CCharString& animName)
-        : CTCCreatureModeManager::CModeBase(*creature), AnimFilter(group), SleepAnimName(animName), GetInAnim(0), SleepAnim(0) {}
+    CModeSleepBed(CThing& creature, const CCharString& animName, const CCharString& group)   // 0x0084B7C0 ??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@1@Z: retail builds AnimFilter from the third argument
+        : CTCCreatureModeManager::CModeBase(creature), AnimFilter(group), SleepAnimName(animName), GetInAnim(0), SleepAnim(0) {}
     virtual unsigned long GetType() const;
 };
+}
+using NCreatureMode::CModeSleepBed;
 class CTCBed { public:
     unsigned char _pad[0xc];
     bool Empty;                                 // +0x0c
@@ -87,7 +90,7 @@ void CCreatureAction_GetInBed::PerformAction()
 {
     CTCCreatureModeManager* modeManager;
     PCreature.Get()->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager);
-    CModeSleepBed* mode = new CModeSleepBed(PCreature.Get(), AnimGroup, SleepAnimName);
+    CModeSleepBed* mode = new CModeSleepBed(*PCreature.Get(), SleepAnimName, AnimGroup);
     modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(mode));
     if (IS_THING_ALIVE(PBed)) {
         CThing* bedThing = PBed.Get();

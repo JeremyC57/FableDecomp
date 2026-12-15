@@ -1,4 +1,5 @@
 // CCreatureAction_BlowHorn::CCreatureAction_BlowHorn(CThingCreatureBase*, CThing*) -- base CCreatureActionBase(owner, -1.0, 1.0, the owner's "BLOW_KNOTHOLE_HORN" animation, the owner's "HORN_BLOW" sound pair, 0, 0), PObjectToUse = the horn thing
+// Leaf: ??0CCreatureAction_BlowHorn@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00842EC0, length 163 bytes (+ int3 padding), `ret 8`. Vtable 0x0127428C;
 // PObjectToUse is a CIntelligentPointer<CThing> (vtable 0x01238C6C) at retail +0xa8 (PDB +0xb4).
@@ -42,12 +43,17 @@ class CThingCreatureBase { public:
     virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88();
     virtual CSoundPair GetSoundPair(const CCharString& name);   // slot 89 (+0x164)
 };
-CAnimationEntry* __fastcall GetAnimationEntry(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
 
 class CCreatureActionBase { public:                    // retail sizeof 0xa8
     virtual void v00();
     unsigned char _body[0xa8 - 4];
-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+protected:
+    // 0x006924B0, the animation lookup: plan 3 kit S2_01 calls it by its PDB name (Ego_r + FableWin
+    //   ?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z, the table's spelling at
+    //   0x006924B0); was the free stand-in ?GetAnimationEntry@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z (same bytes).
+    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);
+public:
+    CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z (Ego_r; plan 3 kit S2_01: was pointers)
 };
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -60,11 +66,11 @@ struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPoi
 class CCreatureAction_BlowHorn : public CCreatureActionBase { public:   // vtable 0x0127428C
     CIntelligentPointerThing PObjectToUse;     // +0xa8 (PDB +0xb4)
     virtual void v00();
-    CCreatureAction_BlowHorn(CThingCreatureBase* owner, CThing* horn);
+    CCreatureAction_BlowHorn(CThingCreatureBase& owner, CThing& horn);
 };
 
-CCreatureAction_BlowHorn::CCreatureAction_BlowHorn(CThingCreatureBase* owner, CThing* horn)
-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetAnimationEntry(owner, "BLOW_KNOTHOLE_HORN"), owner->GetSoundPair("HORN_BLOW"), 0, 0)
-    , PObjectToUse(horn)
+CCreatureAction_BlowHorn::CCreatureAction_BlowHorn(CThingCreatureBase& owner, CThing& horn)   // plan 3 kit S2_01: references, the PDB signature (Ego_r ??0CCreatureAction_BlowHorn@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z)
+    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, "BLOW_KNOTHOLE_HORN"), owner.GetSoundPair("HORN_BLOW"), 0, 0)
+    , PObjectToUse(&horn)
 {
 }

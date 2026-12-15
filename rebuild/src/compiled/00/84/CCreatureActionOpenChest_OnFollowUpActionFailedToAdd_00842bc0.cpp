@@ -1,4 +1,5 @@
 // CCreatureAction_OpenChest::OnFollowUpActionFailedToAdd() -- post the "chest opened" message (type 72, radius 30, at the origin) to the world's message manager
+// Leaf: ?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00842BC0, length 61 bytes.
 // Callees: CCreatureActionBase::GetWorld @ 0x00692940 (thiscall on the unchanged ecx), CMessageEventManager::AddMessage @ 0x00687540 on the world's manager at +0x60 (result dropped).
 // Shape: a 12-byte frame for the zero vector built by its inline constructor; the message's eight arguments pushed right to left; no base call.
@@ -28,7 +29,7 @@ protected:
 public:
 };
 class CCreatureAction_OpenChest : public CCreatureActionBase { public:
-    void OnFollowUpActionFailedToAdd();
+    virtual void OnFollowUpActionFailedToAdd();   // virtual: RTTI slot of this class's vftable, Ego_r ?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ (plan 3 kit S2_01)
 };
 
 void CCreatureAction_OpenChest::OnFollowUpActionFailedToAdd()

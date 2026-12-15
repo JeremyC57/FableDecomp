@@ -12216,7 +12216,7 @@ address	symbol	status	leaf_given
 008424d0	?PerformAction@CCreatureAction_LookThroughWindow@@UAEXXZ	RELOCATION_MATCH	PerformAction
 008424f0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z
 00842570	??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@
-008425e0	??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@
+008425e0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@
 00842710	?PerformAction@CCreatureAction_PlayAnimation@@UAEXXZ	MATCH	?PerformAction@CCreatureAction_PlayAnimation@@UAEXXZ
 00842720	?IsMovementUsingPhysics@CCreatureAction_PlayAnimation@@UBE_NXZ	MATCH	?IsMovementUsingPhysics@CCreatureAction_PlayAnimation@@UBE_NXZ
 00842730	?IsUsingAnimationMovement@CCreatureAction_PlayAnimation@@UBE_NXZ	MATCH	?IsUsingAnimationMovement@CCreatureAction_PlayAnimation@@UBE_NXZ
@@ -12225,10 +12225,10 @@ address	symbol	status	leaf_given
 00842a00	?PerformAction@CCreatureAction_ActivateQuest@@UAEXXZ	MATCH	?PerformAction@CCreatureAction_ActivateQuest@@UAEXXZ
 00842a10	?IsActionReadyForInterruption@CCreatureAction_ActivateQuest@@UBE_NXZ	MATCH	?IsActionReadyForInterruption@CCreatureAction_ActivateQuest@@UBE_NXZ
 00842b60	?FinishAction@CCreatureAction_OpenChest@@UAEXXZ	RELOCATION_MATCH	FinishAction
-00842bc0	?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@QAEXXZ	RELOCATION_MATCH	OnFollowUpActionFailedToAdd
+00842bc0	?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ	RELOCATION_MATCH	OnFollowUpActionFailedToAdd
 00842d40	?PerformAction@CCreatureAction_ShopkeeperGetOut@@UAEXXZ	RELOCATION_MATCH	PerformAction
 00842e80	?PerformAction@CCreatureAction_UseSwitch@@UAEXXZ	RELOCATION_MATCH	PerformAction
-00842ec0	??0CCreatureAction_BlowHorn@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_BlowHorn@
+00842ec0	??0CCreatureAction_BlowHorn@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_BlowHorn@
 00842f70	?Initialise@CCreatureAction_GiveItemToThing@@UAEXXZ	RELOCATION_MATCH	Initialise
 008430b0	??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z	RELOCATION_MATCH	??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z
 00843470	??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z
@@ -12384,7 +12384,7 @@ address	symbol	status	leaf_given
 0084f4d0	??0C3DFrustrum@?A0x431e9ded@@QAE@ABVC3DVector@@0@Z	MATCH	??0C3DFrustrum@
 0084fab0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
 0084fbf0	?Hook@T@@QAEXXZ	MATCH	vfunc_1
-0084fc20	??_GCSubComponentBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0084fc20	??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0084fd10	?Get@T@@QAEHXZ	MATCH	vfunc_2
 008501e0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 00850280	?clear@?$list@U?$pair@JU?$list@J@std@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$list@U?$pair@JV?$list@J
@@ -28918,7 +28918,7 @@ address	symbol	status	leaf_given
 00902021	?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ
 0058578b	?OpenInventory@CTCInventory@@UAEXXZ	RELOCATION_MATCH	?OpenInventory@CTCInventory@@UAEXXZ
 0056ad40	?Activate@CTCBoastUI@@QAEXXZ	RELOCATION_MATCH	?Activate@CTCBoastUI@@QAEXXZ
-00848730	?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ
+00848730	?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ
 00742710	?Alloc@CModeCarryingGoodsStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeCarryingGoodsStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 00744250	?Alloc@CModeHoverNormal@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeHoverNormal@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 00744160	?Alloc@CModeWalkInAllDirections@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeWalkInAllDirections@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
@@ -30548,3 +30548,5 @@ address	symbol	status	leaf_given
 005ba4e5	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QAE@XZ
 0070e2a0	?CalcCachedAnims@CAnimateThing@@ABEXXZ	RELOCATION_MATCH	?CalcCachedAnims@CAnimateThing@@ABEXXZ
 00a7a0a0	?SetUpRegions@CNavQuadTree@@AAEXJ@Z	RELOCATION_MATCH	?SetUpRegions@CNavQuadTree@@AAEXJ@Z
+0084a350	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ
+0084a4a0	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ

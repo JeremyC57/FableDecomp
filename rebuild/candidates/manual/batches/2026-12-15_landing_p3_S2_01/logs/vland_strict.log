@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0084fc20   WARN STANDIN_LEAF ??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z (catalog CSubComponentBase::ScalarDeletingDestructor; names another function)
+0084fc20   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+
+WINS: 1
+  0084fc20 RELOCATION_MATCH CSubComponentBase::??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z
