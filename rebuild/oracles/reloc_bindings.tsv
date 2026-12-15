@@ -35080,7 +35080,7 @@ __real@0000000000000000	0122ed70	00b260b0
 ??E?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@std@@QAEAAU01@XZ	006da040	00839940
 ??E?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@2@@std@@QAEAAU01@XZ	006da0b0	00839940
 ?AddPossibleWoundGivenStrikePoint@CTCWound@@QAE_NABVC3DVector@@@Z	00757f90	00839940
-?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	006d7550	00839940
+?SetAsBlocked@CTCHeroExperience@@QAEXXZ	006d7550	00839940
 ?AddSuccessfulStrikeWithHitParams@CTCHeroExperience@@QAEXABVCHitParameters@@@Z	006d8d00	00839940
 ?CreateEffectOnHit@NThingHelpers@@YIXABVCThing@@ABVCHitParameters@@ABVCWorldMap@@M@Z	00839420	00839940
 ?GetExplosionType@CTCWeapon@@QBEJXZ	005da830	00839940

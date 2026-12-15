@@ -8638,7 +8638,7 @@ address	symbol	status	leaf_given
 006d7430	?GetNextExperienceFallbackMultiplier@CTCHeroExperience@@ABEJXZ	RELOCATION_MATCH	?GetNextExperienceFallbackMultiplier@CTCHeroExperience@@ABEJXZ
 006d7490	?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	RELOCATION_MATCH	AddSuccessfulBlockParry
 006d74b0	?GetNextFlourishLevel@CTCHeroExperience@@ABEJXZ	RELOCATION_MATCH	?GetNextFlourishLevel@CTCHeroExperience@@ABEJXZ
-006d7550	?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	RELOCATION_MATCH	AddSuccessfulBlockParry
+006d7550	?SetAsBlocked@CTCHeroExperience@@QAEXXZ	RELOCATION_MATCH	?SetAsBlocked@CTCHeroExperience@@QAEXXZ
 006d7570	?OnRegionLoad@CTCHeroExperience@@QAEXXZ	RELOCATION_MATCH	OnRegionLoad
 006d75c0	?GetSoundCriteriaStringFromMap@?A0x1d734613@@YI_NABV?$map@JVCDefString@@@std@@JAAVCCharString@@@Z	RELOCATION_MATCH	?GetSoundCriteriaStringFromMap@
 006d7640	?PlayCombatMultiplierSound@?A0x13b4fd5c@@YIXAAVCThing@@ABV?$map@JVCDefString@@@std@@J@Z	RELOCATION_MATCH	?PlayCombatMultiplierSound@

@@ -47953,8 +47953,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '006d7550'
         Module = 'CTCHeroExperience'
-        Source = '00/6d/CTCHeroExperience_AddSuccessfulBlockParry_006d7550.cpp'
-        TestSource = '00/6d/CTCHeroExperience_AddSuccessfulBlockParry_006d7550_test.cpp'
+        Source = '00/6d/CTCHeroExperience_SetAsBlocked_006d7550.cpp'
+        TestSource = '00/6d/CTCHeroExperience_SetAsBlocked_006d7550_test.cpp'
         PassPattern = 'BLOCKPARRY_OK'
     }
     [pscustomobject]@{

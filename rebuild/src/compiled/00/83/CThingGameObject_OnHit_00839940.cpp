@@ -47,6 +47,7 @@
 #define FABLE_RETAIL_HITLOCATIONS_BOUND
 #define FABLE_RETAIL_CTCPERCEIVETHING
 #define FABLE_RETAIL_CTCHEROEXPERIENCE
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_SETASBLOCKED
 #define FABLE_RETAIL_CTCHEROEXPERIENCE_BREAKDOORS
 #define FABLE_RETAIL_CTCWEAPON
 #define FABLE_RETAIL_CTCBERSERK_HIT_EFFECT
@@ -272,7 +273,7 @@ void CThingGameObject::OnHit(CHitParameters& hit_params)
     if (hit_params.IsBlocked()) {
         CTCHeroExperience* ptc_hero_experience;
         if (GetTC(&ptc_hero_experience))
-            ptc_hero_experience->AddSuccessfulBlockParry();
+            ptc_hero_experience->SetAsBlocked();   // 0x006D7550 (naming kit n10; was AddSuccessfulBlockParry, which is 0x006D7490)
     } else {
         if (IsToNegateAllHits()) {
             hit_params.SetHitNegated(true);

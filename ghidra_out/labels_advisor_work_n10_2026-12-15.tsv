@@ -1,0 +1,2 @@
+address	name	evidence
+006d7550	CTCHeroExperience::SetAsBlocked	naming kit n10; Ego_r 0x00588C00 / FableWin 0x01EF3C20 ?SetAsBlocked@CTCHeroExperience@@QAEXXZ: the function before OnRegionLoad in both PDBs and in retail; caller OnHit on a blocked hit

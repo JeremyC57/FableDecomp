@@ -61,6 +61,11 @@ void AddExperience(long);
 #ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
 public:
 void AddSuccessfulBlockParry();void SetAsHit();void AddSuccessfulStrikeWithHitParams(const CHitParameters&);
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_SETASBLOCKED
+// Nested opt-in (naming kit n10, row 0x00839940 CThingGameObject::OnHit): Ego_r 0x00588C00 / FableWin 0x01EF3C20
+// ?SetAsBlocked@CTCHeroExperience@@QAEXXZ (retail 0x006D7550, landed). Declaration only.
+void SetAsBlocked();
+#endif
 #endif
 public:
 #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_TOTALSTAT
