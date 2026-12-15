@@ -12,3 +12,4 @@ home	copy	symbol	before	after	size_before	size_after	selection_home_copy	link_or
 0057ff92	00869020	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	DIFFERENT	DIFFERENT	182	182	1/1	home-first
 00669770	00664d40	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	DIFFERENT	IDENTICAL	112	104	2/2	home-first
 00669640	00664d40	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	DIFFERENT	IDENTICAL	116	108	2/2	home-first
+-	0082d2d0	??$GetDef@VCSimBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSimBuildingDef@@@@@Z	no other definer	no other definer	116	108	-/2	-
