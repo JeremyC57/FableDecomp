@@ -1,0 +1,4 @@
+old	new	address	note
+??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0x646e14a3@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIXPAPAVCThing@@0UCThingFilter_IsThrownByExplosion@?A0x646e14a3@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@Z	??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0x646e14a3@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0UCThingFilter_IsThrownByExplosion@?A0x646e14a3@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z	0080e5d0	the self (template instance named by its functor)
+??RCApplyAdditionalExplosiveImpulseIfInsideRing@@QBEXPAVCThing@@@Z	??RCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@QBEXPAVCThing@@@Z	0080e5d0	the functor call 0x0080DA50
+?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z	007846b0	the call 0x006C5920
