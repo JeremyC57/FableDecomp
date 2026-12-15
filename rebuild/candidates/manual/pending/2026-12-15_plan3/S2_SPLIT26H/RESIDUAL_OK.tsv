@@ -1,0 +1,4 @@
+symbol	reason
+?GetSubDef@CDefClassBase@@QAE_NPAUCDrunkennessDefPointer@@@Z	its only binder 0x007BB800 takes the PDB name; the table line is replaced; text hits only in comments and the row's standalone test model
+?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z	its only binder 0x007F1930 takes the PDB name; the table line is replaced; text hits only in comments
+?OnInitialActivate@CTCDRumble@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments

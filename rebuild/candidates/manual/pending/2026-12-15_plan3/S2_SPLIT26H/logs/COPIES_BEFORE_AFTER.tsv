@@ -1,0 +1,3 @@
+home	def_class	caller	symbol	before	after	detail
+007bb920	CDrunkennessDef	007bb800	??$GetSubDef@VCDrunkennessDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDrunkennessDef@@@@@Z	NOCOPY (HEAD: the strong stand-in ?GetSubDef@CDefClassBase@@QAE_NPAUCDrunkennessDefPointer@@@Z, 25 B)	IDENTICAL	sel 2, 182 B, f973b579796c in the kit object and the home 0x007BB920 (HEAD object; comdats.py bytes + relocation names)
+007f1ee0	CRumbleDef	007f1930	??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z	NOCOPY (HEAD: the strong stand-in ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z, 29 B)	IDENTICAL	sel 2, 182 B, aa41bc7b0df6 in the kit object and the home 0x007F1EE0
