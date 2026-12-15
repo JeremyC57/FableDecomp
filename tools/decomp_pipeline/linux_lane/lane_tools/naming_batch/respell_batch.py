@@ -157,7 +157,8 @@ def normalize_comments(o, sp, kv, lns, P_):
     m = re.search(r'^// Leaf:[ \t]*(\S*)[^\n]*$', txt, re.M)
     if want.startswith('?'):
         if not m: txt = '// Leaf: %s\n' % want + txt
-        elif m.group(1) != want and (not m.group(1).startswith('?') or want.startswith(m.group(1))): txt = txt[:m.start(1)] + want + txt[m.end(1):]   # a plain or cut-short Leaf
+        elif m.group(1) != want and (not m.group(1).startswith('?') or want.startswith(m.group(1)) or (selfm and m.group(1) == selfm[0].get('X'))):
+            txt = txt[:m.start(1)] + want + txt[m.end(1):]   # a plain or cut-short Leaf, or (tools02c, S1_SW1) the full old self of a self respell
     cf = kv.get('CompilerFlags', ''); f = re.search(r'^// Flags:\s*(.*?)\s*$', txt, re.M)
     if _flagstrip(f.group(1) if f else '') != _flagstrip(cf):
         if f: return 'the source // Flags: line differs from the catalog CompilerFlags (%s v %s): hand' % (f.group(1), cf)
@@ -210,7 +211,7 @@ def build(a):
             for ln in lns or [dict(owner=o, target='-', X='-', P='-')]: left.append((ln, why))
         # 0. comment lines the landing checks read (n06): a full mangled `// Leaf:` (the strict-leaf grade needs one) and a `// Flags:` line
         #    equal to the catalog's CompilerFlags (c32book flags). Comments only: the objects do not change.
-        hself = [dict(self='y', P=new) for old, new, t in hand.get(o, []) if old == (P_.get(o + '#self') or '')]
+        hself = [dict(self='y', X=old, P=new) for old, new, t in hand.get(o, []) if old == (P_.get(o + '#self') or '')]
         why = normalize_comments(o, sp, kv, lns + hself, P_)
         if why: revert(why); continue
         # 1. header policy
@@ -291,7 +292,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
         for p in ('rebuild/src/compiled/' + kv['Source'], 'rebuild/tests/' + kv.get('TestSource', '-')):
             if not os.path.exists(p) or head_bytes(p) == open(p, 'rb').read(): continue
             d = open(p, 'rb').read(); dst = os.path.join(out, 'stage', p); os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, 'wb').write(d)
-            files.append((p, sha(d), str(d.count(b'\n') + (0 if d.endswith(b'\n') else 1)), os.path.join(os.path.relpath(out, ROOT), 'stage', p), 'replace', sha(head_bytes(p))))
+            files.append((p, sha(d), str(d.count(b'\n') + (0 if d.endswith(b'\n') else 1)), 'stage/' + p, 'replace', sha(head_bytes(p))))   # tools02c (S2_TSE): kit-relative, as the shared gate reads it
     W = lambda fn, hdr, rows: open(os.path.join(out, fn), 'w').write(hdr + ''.join('\t'.join(r) + '\n' for r in rows))
     W('FILES.tsv', 'staged_path\tsha1\tlines\tscratch_location\tkind\thead_sha1\n', files)
     P_ = json.load(open(os.path.join(out, '_work', 'head_pairs.json')))['pairs']
