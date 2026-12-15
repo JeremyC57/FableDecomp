@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0122aad0   RELOCATION_MATCH PASS   BlockedNode''
+00c27bc0   RELOCATION_MATCH PASS   GetGainSendFaders
+
+WINS: 2
+  0122aad0 RELOCATION_MATCH CNavQuadTree::_$E2
+  00c27bc0 RELOCATION_MATCH CSoundPlayParameterOverride::?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z

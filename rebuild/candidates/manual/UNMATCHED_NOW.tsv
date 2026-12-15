@@ -37,7 +37,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00c3d7b0	CVtable_012b5a80::~CVtable_012b5a80	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00c5e420	CVtable_012b90e8::CVtable_012b90e8	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00c5e480	CVtable_012b90ec::CVtable_012b90ec	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
-0122aad0	`dynamic atexit destructor for 'CNavQuadTree::BlockedNode''	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 0122ac70	CTCInventoryItem::ClearCachedDefs	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 0122ac90	CTCInventoryItem::ClearCachedDefs	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 0122acb0	CTCInventoryItem::ClearCachedDefs	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				

@@ -16840,10 +16840,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122aad0'
-        Module = 'Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs'
-        Source = '01/22/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_0122aad0.cpp'
-        TestSource = '01/22/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_0122aad0_test.cpp'
-        PassPattern = 'AUTO_TINY_0122aad0_TEST PASS'
+        Module = 'CNavQuadTree'
+        Source = '01/22/CNavQuadTree_dynamicatexitdestructorBlockedNode_0122aad0.cpp'
+        TestSource = '01/22/CNavQuadTree_dynamicatexitdestructorBlockedNode_0122aad0_test.cpp'
+        PassPattern = '0122aad0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01229e40'
@@ -306331,8 +306331,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00c27bc0'
         Module = 'CSoundPlayParameterOverride'
-        Source = '00/c2/CMaskedChickenSign_GetWordC_00c27bc0.cpp'
-        TestSource = '00/c2/CMaskedChickenSign_GetWordC_00c27bc0_test.cpp'
+        Source = '00/c2/CSoundPlayParameterOverride_GetGainSendFaders_00c27bc0.cpp'
+        TestSource = '00/c2/CSoundPlayParameterOverride_GetGainSendFaders_00c27bc0_test.cpp'
         PassPattern = '00c27bc0_TEST PASS'
     }
     [pscustomobject]@{
