@@ -1,0 +1,65 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
+@@ -59,6 +59,34 @@
+         if ins.address<x<ins.address+ins.size: return True,'inside `%s %s` at %08x (sweep from entry %08x)'%(ins.mnemonic,ins.op_str,ins.address,e)
+         a+=ins.size
+     return False,'instruction boundary (sweep from entry %08x)'%e
++# A4.1 (advisor 2026-12-15, RULINGS Q4 g44): a retail table ends at the first dword that is not a MANIFEST function start (a
++# rebuild/manifest/functions.tsv start, a boundary-starts.tsv start, a manifest-gaps.tsv gap start, or a catalog row address, the
++# interior rows): RETAIL_LONGER only when the next dword IS one. The byte heuristics above (after CC / C3 / C2 xx 00, labels,
++# binding addresses) still decide whether a SLOT is code; they no longer extend a table. Cross-check (second source): the
++# RTTI manifest rebuild/manifest/rtti-vtables.tsv (a subset of each table's slots) may list no code slot past the emitted count
++# (slots whose dword is no code are its scanner reading on into following data, e.g. 0x012318C8 slot 8 = 0x00730041 "As").
++MAN=set()
++for f,c in (('functions.tsv',0),('boundary-starts.tsv',0),('manifest-gaps.tsv',4)):
++    for l in open(W+'/rebuild/manifest/'+f,errors='replace'):
++        q=l.rstrip('\n').split('\t')
++        if len(q)>c and re.match(r'^[0-9a-fA-F]{8}$',q[c].strip()): MAN.add(int(q[c],16))
++for l in open(W+'/rebuild/oracles/auto-re-candidates.tsv',errors='replace'):
++    q=l.split('\t',1)[0].strip()
++    if re.match(r'^[0-9a-fA-F]{8}$',q): MAN.add(int(q,16))
++RTV={}
++for l in open(W+'/rebuild/manifest/rtti-vtables.tsv',errors='replace'):
++    q=l.rstrip('\n').split('\t')
++    if len(q)>3 and re.match(r'^[0-9a-fA-F]{8}$',q[1]) and q[2].isdigit(): RTV.setdefault(int(q[1],16),{})[int(q[2])]=int(q[3],16)
++def rtti_slots(rv):
++    """the highest slot + 1 the RTTI manifest lists for the table at rv with a code address (it lists a subset of slots, and its
++    scanner reads on into following data, whose dwords are no code); None when it lists none"""
++    d={k:v for k,v in RTV.get(rv,{}).items() if v in MAN or is_code(v)}
++    return max(d)+1 if d else None
++def table_end(nx):
++    """(ends, line): the dword after the emitted slots ends the retail table unless it is a manifest function start"""
++    if nx in MAN: return False,'RETAIL_LONGER next dword %08x is a manifest function start'%nx
++    if TXT[0]<=nx<TXT[1]: return True,'END next dword %08x is in .text but no manifest function start (A4.1)%s'%(nx,' [heuristic start: after CC / C3 / C2, or a label]' if is_code(nx) else '')
++    return True,''
+ def retail_vft(mangled):
+     td=b'.?AV'+mangled.encode()+b'\0'; out=[]; p=E.find(td)
+     while p>=0:
+@@ -115,6 +143,10 @@
+     chk('004cbfb1 mid (inside sub esp,8)',mid_instruction(0x004cbfb1)[0],True)
+     far=[x for x in FNS if x>0x00500000 and x-FNS[FNS.index(x)-1]>MIDCAP+0x10][:1]
+     chk('%08x+0x%x beyond cap -> fail'%(far[0]-0x10 if far else 0,0),mid_instruction(far[0]-1)[0] if far else False,False)
++    # A4.1 controls: 0x012318C8 (CInputTypeMouseButtonEvent, 8 slots; then UTF-16 "As" = 0x00730041) ends; a manifest start does not
++    chk('A4.1 00730041 (string after 012318c8) ends the table',table_end(0x00730041)[0],True)
++    chk('A4.1 00447ab0 (a manifest start) is RETAIL_LONGER',table_end(0x00447ab0)[0],False)
++    chk('A4.1 RTTI manifest code slots of 012318c8 end at 8 (slots 8 / 12 are the string)',rtti_slots(0x012318c8),8)
+     print('SELFTEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
+ bad=0
+ for o in sys.argv[1:]:
+@@ -150,11 +182,11 @@
+             nb+=not ok
+             if not ok or 'NOTE' in why or '??_G' in why: lines.append(f'  {k} {"OK" if ok else "BAD"} {a} {s} {why}')
+         nx=struct.unpack('<I',rd(rv+4*nslot,4))[0]
+-        if is_code(nx): nb+=1; lines.append('  RETAIL_LONGER next dword %08x is a code address (function entry, or after CC / C3 / C2 xx 00)'%nx)
+-        elif TXT[0]<=nx<TXT[1]:
+-            mid,why=mid_instruction(nx)
+-            if mid: lines.append('  END next dword %08x is in .text but proven mid-instruction: %s'%(nx,why))
+-            else: nb+=1; lines.append('  RETAIL_LONGER next dword %08x is in .text and not proven mid-instruction (%s): fail'%(nx,why))
++        ends,why=table_end(nx)
++        if not ends: nb+=1; lines.append('  '+why)
++        elif why: lines.append('  '+why)
++        rs=rtti_slots(rv)
++        if rs is not None and rs>nslot: nb+=1; lines.append('  RTTI_SLOTS the RTTI manifest lists a code slot %d, %d emitted (our table is short)'%(rs-1,nslot))
+         bad+=nb
+         print(f'{os.path.basename(o)} {vs} retail {rv:08x} slots {nslot} {"OK" if not nb else "BAD"} notes {nn}')
+         print('\n'.join(lines)) if lines else None

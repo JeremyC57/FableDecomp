@@ -1,0 +1,13 @@
+OK   1 STANDIN copy equals naming_status.STANDIN 
+OK   2 record ?ZzNewSymbolForTest@CTest@@QAEXXZ @00400000 got written, want written
+OK   2 record ?GetPDefFromClassIndex@CDefinitionManager@@QBE?AV? @009ade10 got skipped, want skipped
+OK   2 record ?GetPDefFromClassIndex@CDefinitionManager@@QBE?AV? @009ade20 got refused, want refused
+OK   2 record _$E2 @0122ae50 got flagged, want flagged
+OK   2 record ?$S1@?1??Foo@CTest@@QAEXXZ@4IA @01400000 got written, want written
+OK   2 record ??1A@@QAE@XZ @00400010 got written, want written
+OK   2 record ??1A@@QAE@XZ @00400020 got flagged, want flagged
+OK   2 record ??_7CConsoleCommandBase_Retail@@6B@ @01200000 got flagged, want flagged
+OK   2 record ??_7CCreatureAction_ScreamerIntoAggressive@?A0x6cb @01300000 got flagged, want flagged
+   census pairs 185207; refused pairs 176 over 233 rows; flagged {'flag:standin': 196, 'flag:per_tu': 393} (no objects here: static data reads as refused)
+OK   3 no row of the 2026-12-14 pass 33 / follow-on kits is refused 
+TEST_A34_OK
