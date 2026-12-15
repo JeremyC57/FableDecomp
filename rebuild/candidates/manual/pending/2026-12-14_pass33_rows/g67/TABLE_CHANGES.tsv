@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z -> ?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z	00a10310	00a10390	PDB spelling (Ego_r + FableWin, native wchar_t) of 0x00A10310, NAME_FIXES g59 (pass 33 kit g67)

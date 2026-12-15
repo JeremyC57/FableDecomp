@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+delete	00a10310	?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z	best-evidence:pdb-name-wchar-mangling	was:?WordWrap_FindNonWhiteSpaceForward@@YIPBGPBG@Z now the exact Ego_r / FableWin spelling (native wchar_t), a PDB name (pass 33 kit g67)
