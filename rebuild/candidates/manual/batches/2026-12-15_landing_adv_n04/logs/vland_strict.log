@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0064bfba   WARN RELOC_NAME: ?GetHasInformation@CThingAICreature@@QBE_NXZ -> 008300d0 labelled 'CTCPhysicsStandard::CanCollideWithLandscape'
+0064bfba   RELOCATION_MATCH PASS   Draw
+
+WINS: 1
+  0064bfba RELOCATION_MATCH NPlayerGui::CDrawHighlightingTargetingCursor::?Draw@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

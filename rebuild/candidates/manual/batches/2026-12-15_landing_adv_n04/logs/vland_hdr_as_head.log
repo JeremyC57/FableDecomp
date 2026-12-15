@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0080e5d0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0080e5d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0080e5d0   WARN STANDIN_LEAF ??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0xafc07ebe@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0UCThingFilter_IsThrownByExplosion@?A0xafc07ebe@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z (catalog _global::ForEachIf<std::_Vector_iterator<std::_Vector_val<CThing*,std::allocator<CThing*>_>_>,_anon_41ACE303::ForEachIf<std::_Vector_iterator<std::_Vector_val<CThing*,std::allocator<CThing*>_>_>,_anon_41ACE303::CThingFilter_IsThrownByExplosion,CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>; names another function)
+0080e5d0   RELOCATION_MATCH PASS   CThingFilter_IsThrownByExplosion,CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>
+007846b0   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+007846b0   WARN RELOC_NAME: ?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z -> 00700780 labelled 'COpinionReactionManager::AttachOpinionSource'
+007846b0   RELOCATION_MATCH PASS   OnHeroLeaveBoastingArea
+
+WINS: 2
+  0080e5d0 RELOCATION_MATCH _global::??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0x
+  007846b0 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?OnHeroLeaveBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ

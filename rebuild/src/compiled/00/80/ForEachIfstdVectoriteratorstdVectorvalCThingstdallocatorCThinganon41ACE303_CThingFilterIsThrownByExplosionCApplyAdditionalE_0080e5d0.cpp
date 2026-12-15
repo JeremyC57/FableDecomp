@@ -1,5 +1,5 @@
-// ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideRing>(first, last, pred, func) -- for every thing in [first, last) that is alive and whose creature-mode manager's current mode is type 0x42, apply the explosive-impulse functor
-// Leaf: ??$ForEachIf
+// ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>(first, last, pred, func) -- for every thing in [first, last) that is alive and whose creature-mode manager's current mode is type 0x42, apply the explosive-impulse functor
+// Leaf: ??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0x
 // Retail: Fable.exe @ 0x0080E5D0, 158 bytes, `__fastcall` (first in ecx, last in edx), `ret 20h` (the empty filter's 4-byte slot +
 // the 0x1c-byte functor by value). Caller CTCDExplosion::UpdateExplosiveAdditionalImpulse.
 // Identity: byte-identical (modulo the functor callee and its size) to the landed twin 0x0080E530; the same model ported (retry12)
@@ -8,11 +8,16 @@
 // `first`, the count and then `it = first` (a distinct loop variable), which is what produces it.
 // Callees: CTCCreatureModeManager::GetCurrentMode 0x0073A6E0 (manifest "CPixelShader::CountReferences" is propagated; named by
 // the landed CCreatureAction_BeStunned::Initialise 0x008EDA10), the mode's virtual slot 1 (its type),
-// CApplyAdditionalExplosiveImpulseIfInsideRing::operator()(CThing*) const 0x0080DA50.
+// CApplyAdditionalExplosiveImpulseIfInsideSmearedLine::operator()(CThing*) const 0x0080DA50.
 // Layout: CThing interface bits +0x20 (type 0x31 = bit 17 of +0x24), interface CVectorMap first/last +0x44/+0x48, Dead +0x91 bit 0.
 // Shape: the anonymous-namespace filter is a `__forceinline` operator() written as one `&&` guard on `return true`; HasTC is
 // `if (bits & mask) return true; return false;` (a `!= 0` return gives `shr ; test cl,1`); GetTC is the `__forceinline` inline
 // lower_bound walk (last, then first, the count, then `it = first`) with the `it == last || type < it->type` miss test.
+// Name fix (naming kit n04, 2026-12-15): the functor is CApplyAdditionalExplosiveImpulseIfInsideSmearedLine, not ...Ring. Two sources:
+//   its operator() 0x0080DA50 is the landed self ??RCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@QBEXPAVCThing@@@Z (Ego_r + FableWin
+//   order SmearedLine 0x00809720 then Ring 0x00809860 = retail 0x0080DA50 / 0x0080DB70; the Ring body 0x0080DB70 tests two radii
+//   +0xC / +0x10), and the functor passed by value is 0x1C bytes = SmearedLine's two C3DVectors + radius (PDB ctor ABVC3DVector@@0M),
+//   while Ring's (ABVC3DVector@@MM) is the twin 0x0080E530's 0x14. Bytes unchanged.
 // Name fix (agentNF6 2026-11-10): CTCCreatureModeManager::GetCurrentMode 0x0073A6E0 is ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ (Ego_r.pdb / FableWin.pdb; engine/CTCCreatureModeManager.h): const, returns a reference to the nested CTCCreatureModeManager::CModeBase.
 #include "fable_compiler.h"
 class CTCBase;
@@ -76,8 +81,8 @@ struct CThingFilter_IsThrownByExplosion {
 };
 }
 
-class CApplyAdditionalExplosiveImpulseIfInsideRing { public:   // 0x1c bytes by value
-    float m_data[7];
+class CApplyAdditionalExplosiveImpulseIfInsideSmearedLine { public:   // 0x1c bytes by value
+    float m_data[7];                        // the PDB constructor (const C3DVector&, const C3DVector&, float): two points and a radius
     void operator()(CThing* thing) const;   // 0x0080DA50
 };
 
@@ -87,5 +92,5 @@ template <class It, class Pred, class Func> void __fastcall ForEachIf(It first, 
         if (pred(*first))
             func(*first);
 }
-template void __fastcall ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideRing>(
-    CThing** first, CThing** last, CThingFilter_IsThrownByExplosion pred, CApplyAdditionalExplosiveImpulseIfInsideRing func);
+template void __fastcall ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>(
+    CThing** first, CThing** last, CThingFilter_IsThrownByExplosion pred, CApplyAdditionalExplosiveImpulseIfInsideSmearedLine func);

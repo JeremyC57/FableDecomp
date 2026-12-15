@@ -279721,7 +279721,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0080e5d0'
-        Module = 'ForEachIf<std::_Vector_iterator<std::_Vector_val<CThing*,std::allocator<CThing*>_>_>,_anon_41ACE303'
+        Module = '_global'
         Source = '00/80/ForEachIfstdVectoriteratorstdVectorvalCThingstdallocatorCThinganon41ACE303_CThingFilterIsThrownByExplosionCApplyAdditionalE_0080e5d0.cpp'
         TestSource = '00/80/ForEachIfstdVectoriteratorstdVectorvalCThingstdallocatorCThinganon41ACE303_CThingFilterIsThrownByExplosionCApplyAdditionalE_0080e5d0_test.cpp'
         PassPattern = '0080e5d0_TEST PASS'

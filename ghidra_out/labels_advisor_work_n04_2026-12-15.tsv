@@ -1,0 +1,2 @@
+address	name	evidence
+0080e5d0	ForEachIf<CThing**,CThingFilter_IsThrownByExplosion,CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>	naming kit n04: the functor is SmearedLine (callee 0x0080DA50 = landed PDB self; functor 0x1C bytes)

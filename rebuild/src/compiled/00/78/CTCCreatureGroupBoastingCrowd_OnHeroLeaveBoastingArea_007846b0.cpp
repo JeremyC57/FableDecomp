@@ -1,7 +1,7 @@
 // CTCCreatureGroupBoastingCrowd::OnHeroLeaveBoastingArea() -- the hero left the boasting area: after a boast the crowd
 // goes to well/ill wishes (7/8), otherwise to "annoyed, no boasting" (9) while the quest manager still has boasts, or
 // dies (0); the remaining opinion sources clear after 30..60 seconds
-// Leaf: OnHeroLeaveBoastingArea
+// Leaf: ?OnHeroLeaveBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
@@ -39,7 +39,10 @@ enum EOpinionPostDeedType { };                   // Ego_r.pdb enum (values used 
 class CFaction;
 class CThingAICreature;
 class CTCHeroOpinionDeedLog { public:
-    void RemoveDeed(long handle);                            // 0x006C5920
+    // 0x006C5920 (naming kit n04): Ego_r.pdb + FableWin.pdb ?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z, the landed self
+    // there. Body: stamps the deed's frame, clears its +0x21 flag and unlinks the handle from OpinionDeedsSearchingForWitnesses; the full
+    // RemoveDeed (map erase + delete) is 0x006C59E0. Retail order = FableWin's: StillSearching, Decriminalise 0x006C59A0, RemoveDeed.
+    void RemoveDeedStillSearchingForWitnesses(long handle);   // 0x006C5920
     long PostDeed(EOpinionDeedType type, const C3DVector& position, const CThing* thing, CThingAICreature* creature,
                   EOpinionPostDeedType postType, bool b1, bool b2, const CFaction* faction, bool b3, long l1);   // 0x006C6990 Ego_r.pdb / FableWin.pdb (engine/CTCHeroOpinionDeedLog.h)
 };
@@ -108,7 +111,7 @@ void CTCCreatureGroupBoastingCrowd::EnterCrowdState(long state)
     if (CurrentOpinionDeedHandle != -1) {
         CTCHeroOpinionDeedLog* log;
         if (PHero.Get() && !PHero.Get()->IsDead() && PHero.Get()->GetTC(TCI_HERO_OPINION_DEED_LOG, &log))
-            log->RemoveDeed(CurrentOpinionDeedHandle);
+            log->RemoveDeedStillSearchingForWitnesses(CurrentOpinionDeedHandle);
         CurrentOpinionDeedHandle = -1;
     }
     CCharString sourceName("");
