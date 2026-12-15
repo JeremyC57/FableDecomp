@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Notify@CQuestMgr@@QAEXHDHH@Z	004b1d30	00892f80	PLAN3 S2_SQC: a row-local stand-in of CQuestManager::SetQuestAsCompleted (its PDB name is bound at 0x004B1D30 already, witness 0x0061AC60); its only binder 0x00892F80 takes the PDB name
+delete	?Reload@CQuestMgr@@QAEXH@Z	004b0160	00892f80	PLAN3 S2_SQC: a row-local stand-in of CQuestManager::OnQuestFinishScreenDisplayed (PDB name bound at 0x004B0160, witness 0x0061AC60); its only binder 0x00892F80 takes the PDB name
+delete	?SetQuestProgress@CGameScriptInterface_Methods@@QAEXM@Z	006e71f0	00892f80	PLAN3 S2_SQC: a local stand-in of the protected const CGameScriptInterface::Rest (PDB name bound at 0x006E71F0, witness 0x0088E520); its only binder 0x00892F80 calls Rest
+delete	?applyFloat@CGameScriptInterface_Methods@@QAEXM@Z	006e71f0	00892fd0	PLAN3 S2_SQC: the same Rest stand-in in 0x00892FD0, which calls Rest

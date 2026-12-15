@@ -1,0 +1,8 @@
+NOTE	rebuild/tests/00/89/CGameScriptInterface_SetQuestAsCompleted_00892f80_test.cpp: gains SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_SetQuestAsCompleted_00892f80_test.cpp: gains SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_SetQuestAsCompleted_00892f80_test.cpp: gains SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_SetQuestAsCompleted_00892f80_test.cpp: 1 declarations added to the local model of CGameScriptInterface, which has a shared header
+NOTE	rebuild/tests/00/89/CGameScriptInterface_SetQuestAsFailed_00892fd0_test.cpp: gains SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_SetQuestAsFailed_00892fd0_test.cpp: gains SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_SetQuestAsFailed_00892fd0_test.cpp: gains SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_SetQuestAsFailed_00892fd0_test.cpp: 1 declarations added to the local model of CGameScriptInterface, which has a shared header

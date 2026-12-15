@@ -1,0 +1,3 @@
+address	leaf
+00892f80	?SetQuestAsCompleted@CGameScriptInterface@@UBEXABVCCharString@@_N11@Z
+00892fd0	?SetQuestAsFailed@CGameScriptInterface@@UBEXABVCCharString@@_NABVCWideString@@1@Z

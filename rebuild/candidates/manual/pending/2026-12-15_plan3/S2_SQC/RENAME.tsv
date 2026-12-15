@@ -1,0 +1,6 @@
+old	new	address	note
+?CGameScriptInterface_SetQuestAsCompleted@@YIXPAVCGameScriptInterface@@HHDHH@Z	?SetQuestAsCompleted@CGameScriptInterface@@UBEXABVCCharString@@_N11@Z	00892f80	PLAN3 S2_SQC: the self (Ego_r / FableWin, CGameScriptInterface slot 288)
+?Notify@CQuestMgr@@QAEXHDHH@Z	?SetQuestAsCompleted@CQuestManager@@QAE_NABVCCharString@@_N11@Z	00892f80	PLAN3 S2_SQC: the callee 0x004B1D30 under its PDB name
+?Reload@CQuestMgr@@QAEXH@Z	?OnQuestFinishScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z	00892f80	PLAN3 S2_SQC: the callee 0x004B0160 under its PDB name
+?SetQuestProgress@CGameScriptInterface_Methods@@QAEXM@Z	?Rest@CGameScriptInterface@@IBEXM@Z	00892f80	PLAN3 S2_SQC: the callee 0x006E71F0 under its PDB name
+?applyFloat@CGameScriptInterface_Methods@@QAEXM@Z	?Rest@CGameScriptInterface@@IBEXM@Z	00892fd0	PLAN3 S2_SQC: the callee 0x006E71F0 under its PDB name

@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00892f80	?CGameScriptInterface_SetQuestAsCompleted@@YIXPAVCGameScriptInterface@@HHDHH@Z	?SetQuestAsCompleted@CGameScriptInterface@@UBEXABVCCharString@@_N11@Z	?Notify@CQuestMgr@@QAEXHDHH@Z	?SetQuestAsCompleted@CQuestManager@@QAE_NABVCCharString@@_N11@Z
+00892f80	?CGameScriptInterface_SetQuestAsCompleted@@YIXPAVCGameScriptInterface@@HHDHH@Z	?SetQuestAsCompleted@CGameScriptInterface@@UBEXABVCCharString@@_N11@Z	?Reload@CQuestMgr@@QAEXH@Z	?OnQuestFinishScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z
+00892f80	?CGameScriptInterface_SetQuestAsCompleted@@YIXPAVCGameScriptInterface@@HHDHH@Z	?SetQuestAsCompleted@CGameScriptInterface@@UBEXABVCCharString@@_N11@Z	?SetQuestProgress@CGameScriptInterface_Methods@@QAEXM@Z	?Rest@CGameScriptInterface@@IBEXM@Z
+00892fd0	?SetQuestAsFailed@CGameScriptInterface@@UBEXABVCCharString@@_NABVCWideString@@1@Z	?SetQuestAsFailed@CGameScriptInterface@@UBEXABVCCharString@@_NABVCWideString@@1@Z	?applyFloat@CGameScriptInterface_Methods@@QAEXM@Z	?Rest@CGameScriptInterface@@IBEXM@Z

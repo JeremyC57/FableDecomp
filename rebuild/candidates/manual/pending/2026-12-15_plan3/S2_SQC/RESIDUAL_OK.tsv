@@ -1,0 +1,6 @@
+symbol	reason
+?Notify@CQuestMgr@@QAEXHDHH@Z	no census binder or table line remains after the kit; text hits only in comments
+?Reload@CQuestMgr@@QAEXH@Z	the same
+?SetQuestProgress@CGameScriptInterface_Methods@@QAEXM@Z	the same
+?applyFloat@CGameScriptInterface_Methods@@QAEXM@Z	the same
+?CGameScriptInterface_SetQuestAsCompleted@@YIXPAVCGameScriptInterface@@HHDHH@Z	the old self of 0x00892F80: no census binder; text hits only in comments

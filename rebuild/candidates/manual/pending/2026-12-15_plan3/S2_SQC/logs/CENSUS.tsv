@@ -1,0 +1,7 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Notify@CQuestMgr@@QAEXHDHH@Z	004b1d30	0	-	ok
+?Reload@CQuestMgr@@QAEXH@Z	004b0160	0	-	ok
+?SetQuestProgress@CGameScriptInterface_Methods@@QAEXM@Z	006e71f0	0	-	ok
+?applyFloat@CGameScriptInterface_Methods@@QAEXM@Z	006e71f0	0	-	ok
+?CGameScriptInterface_SetQuestAsCompleted@@YIXPAVCGameScriptInterface@@HHDHH@Z	00892f80	0	-	ok
+# residual binders: 0
