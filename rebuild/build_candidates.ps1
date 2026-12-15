@@ -21172,10 +21172,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007898cc'
-        Module = '_global'
+        Module = 'std::vector<class_std::vector<struct_std::pair<class_C3DVector,_class_C3DVector>,_class_std::allocator<struct_std::pair<class_C3DVector,_class_C3DVector>>>,_class_std::allocator<class_std::vector<struct_std::pair<class_C3DVector,_class_C3DVector>,_class_std::allocator<struct_std::pair<class_C3DVector,_class_C3DVector>>>>>'
         Source = '00/78/CActiveFile_OnReadFinished_007898cc.cpp'
         TestSource = '00/78/CActiveFile_OnReadFinished_007898cc_test.cpp'
-        PassPattern = 'AUTO_TINY_007898cc_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
+        PassPattern = '007898cc_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007894ef'
@@ -273703,10 +273704,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0078971d'
-        Module = 'GetAllThingsInRoughArea<CThingGameObject,std::vector<CThingGameObject*,std::allocator<CThingGameObject*>_>,CFilter_Bind4<CThingFilter_IsNotList,_anon_EDF0DD2A::CThingFilter_IsAbleToBeAttacked,std::unary_negate<CThingFilter_HasTC>,_anon_EDF0DD2A'
+        Module = 'CThingSearchTools'
         Source = '00/78/GetAllThingsInRoughAreaCThingGameObjectstdvectorCThingGameObjectstdallocatorCThi_CThingFilterIsAffectedByTraps_0078971d.cpp'
         TestSource = '00/78/GetAllThingsInRoughAreaCThingGameObjectstdvectorCThingGameObjectstdallocatorCThi_CThingFilterIsAffectedByTraps_0078971d_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /Os'
         PassPattern = '0078971d_TEST PASS'
     }
     [pscustomobject]@{

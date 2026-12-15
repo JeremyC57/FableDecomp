@@ -1,16 +1,15 @@
-#pragma optimize("s", on)
-// Leaf: OnReadFinished
-struct AutoTinyActiveFile
-{
-    void* resource;
-    void* reader;
-};
-extern void __fastcall AutoTinyFinishRead_00770670(void* resource, void* reader, char* status);
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
-{
-    char status;
-    AutoTinyFinishRead_00770670(self->resource, self->reader, &status);
-    if (self->resource != 0)
-        free(self->resource);
-}
+// Leaf: ??1?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ
+// Flags: /Gr /Os
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "engine/C3DVector.h"
+#include "stlport/fable_containers.h"
+typedef std::pair<C3DVector, C3DVector> PointPair;
+typedef std::vector<PointPair> Trail;
+typedef std::vector<Trail> TrailLists;
+
+template TrailLists::~vector();

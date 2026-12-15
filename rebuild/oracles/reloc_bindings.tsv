@@ -14685,7 +14685,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AutoTinyFinishRead_005f939f@@YIXPAX0PAD@Z	005f939f	005f9f14
 ?AutoTinyFinishRead_00440bd0@@YIXPAX0PAD@Z	00440bd0	006568cf
 ?CActiveFile_Base_00742290@@YIXPAUCActiveFile@@@Z	00742290	00743250
-?AutoTinyFinishRead_00770670@@YIXPAX0PAD@Z	00770670	007898cc
+??$__destroy_aux@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@0@0ABU__false_type@0@@Z	00770670	007898cc
 ?Release_007b3b50@T@@QAEXPAX0@Z	007b3b50	007b3fa0
 ?Release_00913690@T@@QAEXPAX0@Z	00913690	009137c0
 ?CActiveSound_Destruct@@YIXPAX@Z	0099a300	00aac7f0
@@ -32065,7 +32065,7 @@ _sc_fDefaultLongReverbInputDelay	012bf138	00c78150
 ?GetMapwhoArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z	00436500	0078971d
 ?erase@?$RetailVector@PAVCThingMap@NThingMap@@@@QAEPAPAVCThingMap@NThingMap@@PAPAV23@0@Z	00436a80	0078971d
 ?g_NoMapwhoLevels@NThingMap@@3JA	013ba848	0078971d
-??RCThingFilter_IsAffectedByTraps@@QBE_NABVCThing@@@Z	007892ea	0078971d
+??RCThingFilter_IsAffectedByTraps@?A0xedf0dd2a@@QBE_NABVCThing@@@Z	007892ea	0078971d
 ??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z	006a7eb0	0078971d
 ?IsAbleToBeAttacked@NCreatureMode@@YI_NABVCThing@@@Z	0085fb30	0078971d
 ?push_back@ThingVector@@QAEXABQAVCThingGameObject@@@Z	0078915c	0078971d

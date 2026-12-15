@@ -1,0 +1,18 @@
+# leaf ?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	strong	166	-	n	n	?_M_insert_overflow@ThingVector@@QAEXPAPAVCThingGameObject@@ABQAV2@ABUFalseType@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	y	??0C2DBoxI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Width@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Height@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??RCThingFilter_IsAbleToBeAttacked@@QBE_NABVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??RFilters@@QBE_NABVCThingGameObject@@@Z
+NEQ	NEQ	00436500	a,b	strong	75	66	y	y	?GetMapwhoArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?clear@?$RetailVector@PAVCThingMap@NThingMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$RetailVector@PAVCThingMap@NThingMap@@@@QBEAAPAVCThingMap@NThingMap@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Eiterator@?$RetailVector@PAVCThingMap@NThingMap@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9iterator@?$RetailVector@PAVCThingMap@NThingMap@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0iterator@?$RetailVector@PAVCThingMap@NThingMap@@@@QAE@PAPAVCThingMap@NThingMap@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$IsThingOfType@VCThingGameObject@@@@YA_NPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$RetailVector@PAVCThingMap@NThingMap@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?end@?$RetailVector@PAVCThingMap@NThingMap@@@@QBE?AUiterator@1@XZ
