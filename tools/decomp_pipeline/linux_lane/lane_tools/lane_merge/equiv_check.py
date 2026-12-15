@@ -3,7 +3,8 @@ gcc cpp against both include trees and report the rows whose preprocessed text d
 input, so the row's bytes cannot have changed; only the differing rows need a real VC7.1 recheck. Never raises."""
 import os,re,subprocess,sys,hashlib
 from concurrent.futures import ThreadPoolExecutor
-S=os.environ['S']; old,new,out=sys.argv[1:4]; only=set(open(sys.argv[4]).read().split()) if len(sys.argv)>4 else None
+S=os.environ['S']; old,new,out=sys.argv[1:4]; old,new=os.path.abspath(old),os.path.abspath(new)   # a relative tree lets gcc drop the -I duplicate of the absolute -idirafter dir, so __FILE__ keeps the absolute prefix and replace(tree,'TREE') misses it (pass 33 g45 false DIFF)
+only=set(open(sys.argv[4]).read().split()) if len(sys.argv)>4 else None
 stub=S+'/stubinc_equiv'; os.makedirs(stub,exist_ok=True)
 bc=open('rebuild/build_candidates.ps1',encoding='utf-8',errors='replace').read(); rows=[]
 for m in re.finditer(r"\[pscustomobject\]@\{(.*?)\n\s*\}",bc,re.S):

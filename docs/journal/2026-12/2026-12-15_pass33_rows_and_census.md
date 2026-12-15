@@ -39,9 +39,24 @@ flag / funclet probe on 45 rows; the real grader passes all 45.
 - Owner: 13 compile-order rows (object mode), 0x007E2A60.
 - Ruling: 0x00A7A0A0 (2026-12-08).
 - Tried and failed: 0x0070E2A0 and 0x005B9641 (CCountedPointer<C3DSkeletalMorph> destructor forwarders), 0x00A86B10 (CArray copy
-  line; STLport clear() memmove), 0x00C64420 (callers fail strict headers; Option S hold), 0x00C16580 (three placeholder names).
-- Behind a family respell, not attempted: 0x00A7A8D0, 0x00C22A00.
+  line; STLport clear() memmove).
+- Measured, prerequisite not attempted: 0x00C64420 (re-author its landed callers onto strict headers; one is an Option S hold),
+  0x00C16580 (one name for a class with three placeholder names), 0x00A7A8D0 and 0x00C22A00 (family respells).
 - 0x00C16580 and 0x00C22A00 are landed catalog rows (MATCH / RELOCATION_MATCH); only their in-place respell waits.
 
 Parked for the owner: g56 (0x00EB5D50), and g63's naming choice (STLport `std::transform`, as landed 0x0080EC50, where Ego_r says
 `std::_Transform` and FableWin `std::_Transform1`, both Dinkumware).
+
+## Gate exceptions written into kit land_check.sh files
+
+g44 VT_ACCEPT (RETAIL_LONGER false positive, checked against retail), g45 PK_DEBT (the 2026-11-24 rule; excused only with a passing
+comdat_cmp), g52 HEAD_DUPLICATES (CSalOpenAL inline clashes HEAD already has), g57 compare-under-new-name (a HEAD NEQ copy the kit
+respells), g61 a test that does not link the row object (as 0x00CB48A0's own test), g65 HDR_AS_HEAD (two touched rows that are
+HEADER_POLICY at HEAD too).
+
+## Owner decisions this round raises
+
+- g45 v g56: 0x0065A5BB landed under the 2026-11-24 debt rule (it already had a catalog row, and the excused copy is not
+  leaf-called); g56 (0x00EB5D50, a respell of a landed row) was parked because the rule speaks of new rows. One ruling covers both.
+- g63 / g64 landed although the two PDB sets disagree (the brief said stop): STLport `std::transform`, as landed 0x0080EC50, where
+  Ego_r and FableWin give Dinkumware names. Reversible by a respell kit.

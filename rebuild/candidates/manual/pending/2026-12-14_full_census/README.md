@@ -32,7 +32,12 @@ RELOCATION_MATCH, 2 MATCH), 35 are interior to another function, and 17 are pass
 Naming work at 0669736397 (addresses, object truth, then tracker): standin 7,316 / 7,912 · split_unknown 6,419 / 5,249 ·
 split_fixable 3,801 / 3,160 · never recorded 3,633 addresses · agree_unverified 3,108 / 3,233 · agree_descriptive 2,305 / 2,460 ·
 split_pdb_multi 62 / 40 · rtti_conflict 81 / 81 · done: agree_pdb 34,913 / 34,968, agree_std 5,597 / 5,855, rtti_identified
-1,571 / 1,568. The sections below are the original measurement at be6e914ffa.
+1,571 / 1,568. fix4 regenerated at this HEAD has no table changes (the row kits left no binding unrecorded). The never-recorded
+list is `NEVER_RECORDED_AT_HEAD.tsv` (3,937 spellings: 3,745 never in any table version, 192 removed earlier); adding its
+non-conflicting lines (3,308; 629 held because the symbol is at another target) moves 2,192 addresses
+(`NEVER_RECORDED_MOVES_AT_HEAD.tsv`). The manifest has 58,673 functions: 58,621 with catalog rows, 35 interior, 17 held; two more
+held rows (0x00D0FE80, 0x00D109F0, compile-order) are outside the manifest. The sections below are the original measurement at
+be6e914ffa.
 
 
 Every catalog row in `rebuild/build_candidates.ps1` (58,584 at be6e914ffa) was compiled once with its catalog flags and toolset,
