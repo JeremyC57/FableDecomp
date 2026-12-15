@@ -30474,7 +30474,8 @@ $catalog = @(
         PassPattern = 'CGameScriptInterface_0089a2d0_TEST PASS'
     }
     [pscustomobject]@{
-        Address = '0066fa10'; Module = 'CCoopSpiritDef'
+        Address = '0066fa10'
+        Module = 'CCoopSpiritDef'
         Source = '00/66/CCharString_ConstructCCoopSpiritDef_0066fa10.cpp'
         TestSource = '00/66/CCharString_ConstructCCoopSpiritDef_0066fa10_test.cpp'
         PassPattern = '0066fa10_TEST PASS'

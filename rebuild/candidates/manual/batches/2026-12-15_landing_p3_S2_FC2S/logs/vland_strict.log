@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0066fa10   RELOCATION_MATCH PASS   StatGetTypeName
+
+WINS: 1
+  0066fa10 RELOCATION_MATCH CCoopSpiritDef::?StatGetTypeName@CCoopSpiritDef@@SI?AVCCharString@@XZ
