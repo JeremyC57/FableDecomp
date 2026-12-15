@@ -747,3 +747,10 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   its HEAD self and the graded `??_G` row); the relocation listing cross-checked with the shared COFF reader; and a README note
   that an address-ordered link would take both the `??_G` and the `??1` from an emitter. The 2026-11-24 debt rule's condition 1
   is replaced, for this case only, by this referrer proof.
+- **A respell that gives a self the name its callers already bind** (advisor rulings, S2_CST-2 / S2_CST-6 / o08): every landed
+  object that defines or binds the new self is compiled and linked with the kit (OWNER_DEFINERS until the shared gate's 6b does it),
+  and every pick-any copy is compared with comdat_cmp. A strong definition elsewhere drops the row. A DIFFERENT copy is booked as
+  `pick-any debt (copy)` under `shared_gates.py linkorder` only if it is unreferenced and the home links first. A referenced DIFFERENT
+  copy, or one whose emitter links first, is fixed at once: first by an Option S thin row of the caller's unit when both PDBs put the
+  two functions in one object (o08: GetEvent<CEventShotStruck> 0x008AC7A0 into EntityGetShotStrikePos 0x0089DF70), else by a shared
+  header body opt-in both rows use; a mirrored local model is the last resort, with a saved token diff and a T3 port line.
