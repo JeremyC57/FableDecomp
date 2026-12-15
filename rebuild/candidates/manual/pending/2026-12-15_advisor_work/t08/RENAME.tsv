@@ -1,0 +1,2 @@
+old	new
+?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ

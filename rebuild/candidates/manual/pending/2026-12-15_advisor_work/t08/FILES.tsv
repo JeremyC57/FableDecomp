@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/8d/CGameScriptThing_IsAwareOfHero_008d0ba0.cpp	58ff26489446e399964d26e93355dba10f976f6e	68	rebuild/candidates/manual/pending/2026-12-15_advisor_work/t08/stage/rebuild/src/compiled/00/8d/CGameScriptThing_IsAwareOfHero_008d0ba0.cpp	replace	491777139151ac0d9b3691c5bbb6c4f5f8488767
+rebuild/tests/00/8d/CGameScriptThing_IsAwareOfHero_008d0ba0_test.cpp	7a380767794bae220091c553a3568377fec3068a	102	rebuild/candidates/manual/pending/2026-12-15_advisor_work/t08/stage/rebuild/tests/00/8d/CGameScriptThing_IsAwareOfHero_008d0ba0_test.cpp	replace	22cc838bb95eafdb2fb049e51e336ea7eff36a2c
