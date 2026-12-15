@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Activate@CQuestMgr@@QAEXPBXHH@Z	004b4260	00892ea0	PLAN3 S2_QM: a row-local stand-in of CQuestManager::ActivateMultipleQuests (its PDB name is bound at 0x004B4260 already, witness 0x004B4A10); its only binder 0x00892EA0 takes the PDB name
+delete	?Activate@CQuestMgr@@QAEXABUCCharStringArray@@HH@Z	004b4260	00892ee0	PLAN3 S2_QM: the same stand-in in 0x00892EE0

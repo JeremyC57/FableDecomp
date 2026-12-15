@@ -1,0 +1,6 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Activate@CQuestMgr@@QAEXPBXHH@Z	004b4260	0	-	ok
+?Activate@CQuestMgr@@QAEXABUCCharStringArray@@HH@Z	004b4260	0	-	ok
+?CGameScriptInterface_ActivateMultipleQuests@@YGXPBX@Z	00892ea0	0	-	ok
+?CGameScriptInterface_ActivateMultipleQuestsWithoutLoadingResources@@YGXABUCCharStringArray@@@Z	00892ee0	0	-	ok
+# residual binders: 0

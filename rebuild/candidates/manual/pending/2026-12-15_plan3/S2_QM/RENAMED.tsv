@@ -1,0 +1,3 @@
+old_symbol	target
+?CGameScriptInterface_ActivateMultipleQuests@@YGXPBX@Z	00892ea0
+?CGameScriptInterface_ActivateMultipleQuestsWithoutLoadingResources@@YGXABUCCharStringArray@@@Z	00892ee0

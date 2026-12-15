@@ -1,0 +1,5 @@
+old	new	address	note
+?CGameScriptInterface_ActivateMultipleQuests@@YGXPBX@Z	?ActivateMultipleQuests@CGameScriptInterface@@UBEXABV?$CArray@VCCharString@@@@@Z	00892ea0	PLAN3 S2_QM: the self (Ego_r 0x008D0030 + FableWin)
+?Activate@CQuestMgr@@QAEXPBXHH@Z	?ActivateMultipleQuests@CQuestManager@@QAE_NABV?$CArray@VCCharString@@@@_N1@Z	00892ea0	PLAN3 S2_QM: the callee 0x004B4260 under its PDB name
+?CGameScriptInterface_ActivateMultipleQuestsWithoutLoadingResources@@YGXABUCCharStringArray@@@Z	?ActivateMultipleQuestsWithoutLoadingResources@CGameScriptInterface@@UBEXABV?$CArray@VCCharString@@@@@Z	00892ee0	PLAN3 S2_QM: the self (Ego_r 0x008D0070 + FableWin)
+?Activate@CQuestMgr@@QAEXABUCCharStringArray@@HH@Z	?ActivateMultipleQuests@CQuestManager@@QAE_NABV?$CArray@VCCharString@@@@_N1@Z	00892ee0	PLAN3 S2_QM: the callee 0x004B4260 under its PDB name

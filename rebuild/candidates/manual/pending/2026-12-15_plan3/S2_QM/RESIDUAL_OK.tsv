@@ -1,0 +1,5 @@
+symbol	reason
+?Activate@CQuestMgr@@QAEXPBXHH@Z	no census binder or table line remains; text hits only in comments
+?Activate@CQuestMgr@@QAEXABUCCharStringArray@@HH@Z	the same
+?CGameScriptInterface_ActivateMultipleQuests@@YGXPBX@Z	the old self of 0x00892EA0: no census binder; text hits only in comments
+?CGameScriptInterface_ActivateMultipleQuestsWithoutLoadingResources@@YGXABUCCharStringArray@@@Z	the old self of 0x00892EE0: no census binder; text hits only in comments

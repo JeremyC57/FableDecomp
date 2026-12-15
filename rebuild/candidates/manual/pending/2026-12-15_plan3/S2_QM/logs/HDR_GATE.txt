@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/89/CGameScriptInterface_ActivateMultipleQuests_00892ea0_test.cpp: gains SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_ActivateMultipleQuests_00892ea0_test.cpp: gains SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_ActivateMultipleQuestsWithoutLoadingResources_00892ee0_test.cpp: gains SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_ActivateMultipleQuestsWithoutLoadingResources_00892ee0_test.cpp: gains SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)

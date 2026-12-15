@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00892ea0	?CGameScriptInterface_ActivateMultipleQuests@@YGXPBX@Z	?ActivateMultipleQuests@CGameScriptInterface@@UBEXABV?$CArray@VCCharString@@@@@Z	?Activate@CQuestMgr@@QAEXPBXHH@Z	?ActivateMultipleQuests@CQuestManager@@QAE_NABV?$CArray@VCCharString@@@@_N1@Z
+00892ee0	?CGameScriptInterface_ActivateMultipleQuestsWithoutLoadingResources@@YGXABUCCharStringArray@@@Z	?ActivateMultipleQuestsWithoutLoadingResources@CGameScriptInterface@@UBEXABV?$CArray@VCCharString@@@@@Z	?Activate@CQuestMgr@@QAEXABUCCharStringArray@@HH@Z	?ActivateMultipleQuests@CQuestManager@@QAE_NABV?$CArray@VCCharString@@@@_N1@Z
