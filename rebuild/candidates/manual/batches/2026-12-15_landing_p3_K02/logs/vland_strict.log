@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00429a45   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004a9260   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004c3cd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005508b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dfeb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dfed0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dfef0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dff10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dff30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dff50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dff70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dff90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dffb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dffd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005dfff0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0070fe30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a3a360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a7d990   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb9960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc2100   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc5320   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 21
+  00429a45 RELOCATION_MATCH CAnimFilterNoGroup::??_GCAnimFilterNoGroup@@UAEPAXI@Z
+  004a9260 RELOCATION_MATCH CGameNavigatorManagerExternalInterface::??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z
+  004c3cd0 RELOCATION_MATCH C3DAnimationBlendState::??_GC3DAnimationBlendState@@UAEPAXI@Z
+  005508b0 RELOCATION_MATCH C3DAnimationState::??_GC3DAnimationState@@UAEPAXI@Z
+  005dfeb0 RELOCATION_MATCH CAnimComponentFlags::??_GCAnimComponentFlags@@UAEPAXI@Z
+  005dfed0 RELOCATION_MATCH CAnimComponentTransitionInTime::??_GCAnimComponentTransitionInTime@@UAEPAXI@Z
+  005dfef0 RELOCATION_MATCH CAnimComponentDelayTime::??_GCAnimComponentDelayTime@@UAEPAXI@Z
+  005dff10 RELOCATION_MATCH CAnimComponentCombatHandedness::??_GCAnimComponentCombatHandedness@@UAEPAXI@Z
+  005dff30 RELOCATION_MATCH CAnimComponentCombatComboChain::??_GCAnimComponentCombatComboChain@@UAEPAXI@Z
+  005dff50 RELOCATION_MATCH CAnimComponentCombatRecoil::??_GCAnimComponentCombatRecoil@@UAEPAXI@Z
+  005dff70 RELOCATION_MATCH CAnimComponentCombatMisc::??_GCAnimComponentCombatMisc@@UAEPAXI@Z
+  005dff90 RELOCATION_MATCH CAnimComponentCombatFlourishTargetOffset::??_GCAnimComponentCombatFlourishTargetOffset@@UAEPAXI@Z
+  005dffb0 RELOCATION_MATCH CAnimComponentFollowingOnAnim::??_GCAnimComponentFollowingOnAnim@@UAEPAXI@Z
+  005dffd0 RELOCATION_MATCH CAnimComponentSetCreatureMode::??_GCAnimComponentSetCreatureMode@@UAEPAXI@Z
+  005dfff0 RELOCATION_MATCH CAnimComponentFollowingOnAnimFilter::??_GCAnimComponentFollowingOnAnimFilter@@UAEPAXI@Z
+  0070fe30 RELOCATION_MATCH C3DAnimationStateAlpha::??_GC3DAnimationStateAlpha@@UAEPAXI@Z
+  00a3a360 RELOCATION_MATCH CWADBankStateBlock::??_GCWADBankStateBlock@@UAEPAXI@Z
+  00a7d990 RELOCATION_MATCH CNavBlockedQuadTreeNode::??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z
+  00bb9960 RELOCATION_MATCH CEngineInternalPrimitiveParticleDecal::??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z
+  00bc2100 RELOCATION_MATCH CEngineInternalPrimitiveParticleSprite::??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z
+  00bc5320 RELOCATION_MATCH CEngineInternalPrimitiveParticleLine::??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z

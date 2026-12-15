@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00429a45	rtti_conflict	->	agree_pdb	1	??_GCAnimFilterNoGroup@@UAEPAXI@Z
+MOVE	004a9260	rtti_conflict	->	agree_pdb	1	??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z
+MOVE	004c3cd0	rtti_conflict	->	agree_pdb	1	??_GC3DAnimationBlendState@@UAEPAXI@Z
+MOVE	005508b0	rtti_conflict	->	agree_pdb	1	??_GC3DAnimationState@@UAEPAXI@Z
+MOVE	005dfeb0	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentFlags@@UAEPAXI@Z
+MOVE	005dfed0	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentTransitionInTime@@UAEPAXI@Z
+MOVE	005dfef0	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentDelayTime@@UAEPAXI@Z
+MOVE	005dff10	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentCombatHandedness@@UAEPAXI@Z
+MOVE	005dff30	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentCombatComboChain@@UAEPAXI@Z
+MOVE	005dff50	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentCombatRecoil@@UAEPAXI@Z
+MOVE	005dff70	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentCombatMisc@@UAEPAXI@Z
+MOVE	005dff90	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentCombatFlourishTargetOffset@@UAEPAXI@Z
+MOVE	005dffb0	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentFollowingOnAnim@@UAEPAXI@Z
+MOVE	005dffd0	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentSetCreatureMode@@UAEPAXI@Z
+MOVE	005dfff0	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentFollowingOnAnimFilter@@UAEPAXI@Z
+MOVE	0070fe30	rtti_conflict	->	agree_pdb	1	??_GC3DAnimationStateAlpha@@UAEPAXI@Z
+MOVE	00a3a360	rtti_conflict	->	agree_pdb	1	??_GCWADBankStateBlock@@UAEPAXI@Z
+MOVE	00a7d990	rtti_conflict	->	agree_pdb	1	??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z
+MOVE	00bb9960	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z
+MOVE	00bc2100	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z
+MOVE	00bc5320	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

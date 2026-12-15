@@ -1,0 +1,12 @@
+selection	2	2	same
+size	237	237	same
+value	0	0	same
+bytes	87f720a5e69c26c1ae817e4963c13164d33e6cbb	87f720a5e69c26c1ae817e4963c13164d33e6cbb	same
+relocs	6	6	same
+  reloc	+34	type 20	_malloc
+  reloc	+50	type 20	??$__uninitialized_copy@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@PAU12@@std@@YAPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+8d	type 20	??$__uninitialized_fill_n@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@IU12@@std@@YAPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  reloc	+ae	type 20	??$__uninitialized_copy@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@PAU12@@std@@YAPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+c4	type 20	??$__destroy_aux@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@std@@YAXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@0ABU__false_type@0@@Z
+  reloc	+d3	type 20	_free
+IDENTICAL

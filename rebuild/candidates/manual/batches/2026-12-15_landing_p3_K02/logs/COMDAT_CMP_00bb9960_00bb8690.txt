@@ -1,0 +1,11 @@
+selection	2	2	same
+size	72	72	same
+value	0	0	same
+bytes	36909db172381374da7cfe7bf2f4c0bf0cc75d71	36909db172381374da7cfe7bf2f4c0bf0cc75d71	same
+relocs	5	5	same
+  reloc	+8	type 20	_free
+  reloc	+18	type 20	_free
+  reloc	+24	type 20	_free
+  reloc	+33	type 6	??_7CIVCountedPointeeBase@@6B@
+  reloc	+3b	type 20	??3@YAXPAX@Z
+IDENTICAL

@@ -1,0 +1,4 @@
+004a9260.obj ??_7CNavigatorManagerExternalInterface@@6B@ retail 01238b8c slots 1 BAD notes 0
+  0 OK 0049cdd0 ??_ECNavigatorManagerExternalInterface@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
