@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?FindThingsWithScriptName@CThingScriptNameSearch_Retail@@QAEXABVCCharString@@AAU?$vector@PAUCThing_Retail@@@@@Z	005ed860	008a7d60	G04: 0x008A7D60 binds the PDB spelling (already in the table)
+delete	?GetAllWithScriptName@ThingSearchMethods@@QBEXABUHasScriptName@@AAUThingVector@@@Z	005ed860	008a7e00	G04: 0x008A7E00 binds the PDB spelling (already in the table)
+delete	??0CopyString@@QAE@ABVCCharString@@@Z	0099ec30	008a7e00	G04: its only binder 0x008A7E00 binds ??0CCharString@@QAE@ABV0@@Z
+delete	?GetScriptThing@CThing_Retail@@QAE?AVCScriptThing@@XZ	004c7e50	008a7d60	G04: its only binder 0x008A7D60 binds ?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ

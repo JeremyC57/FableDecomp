@@ -1,0 +1,7 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?FindThingsWithScriptName@CThingScriptNameSearch_Retail@@QAEXABVCCharString@@AAU?$vector@PAUCThing_Retail@@@@@Z	005ed860	0	rebuild/tests/00/8a/CGameScriptInterface_GetThingWithScriptName_008a7d60_test.cpp	ok
+?GetAllWithScriptName@ThingSearchMethods@@QBEXABUHasScriptName@@AAUThingVector@@@Z	005ed860	0	rebuild/tests/00/8a/CGameScriptInterface_GetRandomThingWithScriptName_008a7e00_test.cpp	ok
+??0CopyString@@QAE@ABVCCharString@@@Z	0099ec30	0	rebuild/tests/00/8a/CGameScriptInterface_GetRandomThingWithScriptName_008a7e00_test.cpp	ok
+?GetScriptThing@CThing_Retail@@QAE?AVCScriptThing@@XZ	004c7e50	0	rebuild/tests/00/8a/CGameScriptInterface_GetAllCreaturesInAreaWithScriptName_008a86c0_test.cpp;rebuild/tests/00/8a/CGameScriptInterface_GetAllThingsWithDefNameByDistanceFrom_008a9c40_test.cpp;rebuild/tests/00/89/CGameScriptInterface_ShowOnScreenMessage_00892810_test.cpp;rebuild/tests/00/89/CGameScriptInterface_ShowOnScreenMessage_00892780_test.cpp;rebuild/tests/00/89/CGameScriptInterface_GetFormattedString_00891340_test.cpp;rebuild/tests/00/89/CGameScriptInterface_HeroQuitFireheartMinigame_00895cf0_test.cpp;rebuild/tests/00/89/CGameScriptInterface_EntitySetAsCollidableToThings_00891120_test.cpp;rebuild/tests/00/89/CGameScriptInterface_EntityUnsetAsOpinionSource_00890a80_test.cpp	ok
+?GetRandomThingWithScriptName@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@@Z	008a7e00	0	rebuild/tests/00/8a/CGameScriptInterface_GetRandomThingWithScriptName_008a7e00_test.cpp	ok
+# residual binders: 0

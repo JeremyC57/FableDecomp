@@ -1,0 +1,6 @@
+symbol	reason
+?FindThingsWithScriptName@CThingScriptNameSearch_Retail@@QAEXABVCCharString@@AAU?$vector@PAUCThing_Retail@@@@@Z	G04: the only hit is the row's own behaviour test (a host-side simulation that defines its own models; no object of the image binds it); no table line is left
+?GetAllWithScriptName@ThingSearchMethods@@QBEXABUHasScriptName@@AAUThingVector@@@Z	G04: the only hit is the row's own behaviour test (a host-side simulation that defines its own models; no object of the image binds it); no table line is left
+??0CopyString@@QAE@ABVCCharString@@@Z	G04: the only hit is the row's own behaviour test (a host-side simulation that defines its own models; no object of the image binds it); no table line is left
+?GetRandomThingWithScriptName@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@@Z	G04: the only hit is the row's own behaviour test (a host-side simulation that defines its own models; no object of the image binds it); no table line is left
+?GetScriptThing@CThing_Retail@@QAE?AVCScriptThing@@XZ	G04: the only hit is the row's own behaviour test (a host-side simulation that defines its own models; no object of the image binds it); no table line is left
