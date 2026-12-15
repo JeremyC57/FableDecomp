@@ -1,0 +1,15 @@
+== A. synthetic
+ok   A1 no change passes (HEAD baseline 1 conflict)
+ok   A2 a respell onto a name another address has stops
+ok   A3 a HEAD conflict that gains an address stops
+ok   A4 SELF_MULTI_OK.tsv excuses the pair
+ok   A5 a respell that leaves descriptive_names on the old spelling stops
+ok   A6 the same respell with the descriptive line deleted passes
+== B. real tables
+ok   B1 V01's landing stops on 0x004C6FB0's descriptive line
+ok   B1 and on no other address
+ok   B2 the tip against itself passes and prints the baseline
+self_symbols symbols at 2+ addresses: HEAD 1032, now 1032; widened or new 0
+== C. land_check.sh
+ok   C step 3c runs after the descriptive step and before 3b, and stops the chain
+TEST_TOOLS02I_OK
