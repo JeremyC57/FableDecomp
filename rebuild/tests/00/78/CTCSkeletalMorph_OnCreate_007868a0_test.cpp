@@ -1,4 +1,4 @@
-// Behaviour test for 007868a0: body copied from src/007868a0.cpp (CTCSkeletalMorph::vfunc_4 / OnCreate), callees stubbed.
+// Behaviour test for 007868a0: body copied from src/007868a0.cpp (CTCSkeletalMorph::OnCreate, Ego_r / FableWin ?OnCreate@CTCSkeletalMorph@@UAEXXZ), the def side and callees stubbed.
 #include <cstdio>
 #include <cstring>
 static int fails = 0;
@@ -54,10 +54,10 @@ class CTCSkeletalMorph { public:
     CThing* ParentThing;
     void AddMorph(long tag, const CCharString& name, float weight) { if (g_addMorph < 4) { g_tags[g_addMorph] = tag; g_names[g_addMorph] = name.PStringData; g_weights[g_addMorph] = weight; } ++g_addMorph; }
     void CalculateSkeletalMorph() { ++g_calculate; CHECK(g_addMorph >= 0); }
-    void vfunc_4();
+    virtual void OnCreate();
 };
 
-void CTCSkeletalMorph::vfunc_4()
+void CTCSkeletalMorph::OnCreate()
 {
     CDefClassBase* thingDef = ParentThing->PDef;
     if (thingDef) {
@@ -83,15 +83,15 @@ int main()
     long ids[2] = { 3, 5 }; morph.SkeletalMorphs._M_start = ids; morph.SkeletalMorphs._M_finish = ids + 2;
     CTCSkeletalMorph m; m.ParentThing = &thing;
     // no thing def: nothing happens
-    thing.PDef = 0; m.vfunc_4(); CHECK(g_getSubDef == 0 && g_calculate == 0);
+    thing.PDef = 0; m.OnCreate(); CHECK(g_getSubDef == 0 && g_calculate == 0);
     // no skeletal morph sub-def: no morphs, no recalculation
-    thing.PDef = &classDef; g_morphDef = 0; m.vfunc_4(); CHECK(g_getSubDef == 1 && g_addMorph == 0 && g_calculate == 0 && g_deleted == 0);
+    thing.PDef = &classDef; g_morphDef = 0; m.OnCreate(); CHECK(g_getSubDef == 1 && g_addMorph == 0 && g_calculate == 0 && g_deleted == 0);
     // two morphs listed: both added under the SKEL tag at full weight, then recalculated; the def released
-    g_morphDef = &morph; m.vfunc_4();
+    g_morphDef = &morph; m.OnCreate();
     CHECK(g_addMorph == 2 && g_getString == 2 && g_strDtors >= 2); CHECK(g_tags[0] == 0x534b454c && g_tags[1] == 0x534b454c); CHECK(g_names[0] == (void*)48 && g_names[1] == (void*)80);
     CHECK(g_weights[0] == 1.0f && g_weights[1] == 1.0f && g_calculate == 1); CHECK(morph.m_refCount == 1 && g_deleted == 0);
     // an empty list still recalculates; a def held only by the lookup is deleted
-    morph.SkeletalMorphs._M_finish = ids; morph.m_refCount = 0; m.vfunc_4(); CHECK(g_addMorph == 2 && g_calculate == 2 && g_deleted == 1);
+    morph.SkeletalMorphs._M_finish = ids; morph.m_refCount = 0; m.OnCreate(); CHECK(g_addMorph == 2 && g_calculate == 2 && g_deleted == 1);
     if (fails == 0) printf("007868a0_TEST PASS\n"); else printf("007868a0_TEST FAIL\n");
     return fails;
 }

@@ -136,7 +136,7 @@ class CTCCarrying { public:
     bool    ToBeRemoved;                                // +0x08
     bool    IsInGlobalUpdateTCs;                        // +0x09
     CCarrySlotMap CarrySlots;                           // +0x0c
-    void OnCreate();
+    virtual void OnCreate();                            // slot 4 (Ego_r / FableWin ?OnCreate@CTCCarrying@@UAEXXZ)
 };
 
 void CTCCarrying::OnCreate()

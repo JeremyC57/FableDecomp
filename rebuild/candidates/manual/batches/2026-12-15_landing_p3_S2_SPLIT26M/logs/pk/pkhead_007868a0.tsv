@@ -1,0 +1,5 @@
+# leaf ?vfunc_4@CTCSkeletalMorph@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CDefStringArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACDefStringArray@@QBEJK@Z
+NEQ	NEQ	00787060	a	strong	25	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSkeletalMorphDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCSkeletalMorphDef@@@@QAE@XZ

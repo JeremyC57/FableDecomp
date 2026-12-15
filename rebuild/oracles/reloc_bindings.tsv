@@ -13001,7 +13001,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ClearOpinionSource@COpinionReactionManager@@QAEXPAVCThing@@_N@Z	007008c0	00784bd0
 ?_M_insert_overflow@?$CArray@VCSkeletalMorph@CTCSkeletalMorph@@@@QAEXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV23@ABU__false_type@@K_N@Z	00787380	00786670
 ?AddSkeletalMorph@CTCSkeletalMorph@@QAEXJABVCCharString@@M@Z	00786670	007868a0
-?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSkeletalMorphDef@@@@@Z	00787060	007868a0
+??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z	00787060	007868a0
 ?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ	0048da30	00787c1b
 ??0CTCTrapBase@@QAE@AAVCThing@@@Z	0078918d	00787ddc
 ?SetProjectileWeaponLoaded@CTCWeapon@@QAEX_NPAVCThing@@@Z	005dac50	0078b6b0

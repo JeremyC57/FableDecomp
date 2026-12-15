@@ -1,0 +1,13 @@
+addr       parity           behav  name
+006a2540   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CCarryingDef (engine/CCarryingDef.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+006a2540   WARN RELOC_NAME: ?SortCarrySlots@@YIXPAUCCarrySlot@@0UCKeyPairCompareLess@@@Z -> 006a3f20 labelled '_global::Sort_SElement12_006a3f20'
+006a2540   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 1
+  006a2540 RELOCATION_MATCH CTCCarrying::?OnCreate@CTCCarrying@@UAEXXZ

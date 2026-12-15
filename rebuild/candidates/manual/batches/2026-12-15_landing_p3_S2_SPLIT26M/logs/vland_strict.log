@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007868a0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 1
+  007868a0 RELOCATION_MATCH CTCSkeletalMorph::?OnCreate@CTCSkeletalMorph@@UAEXXZ

@@ -1,4 +1,5 @@
 // CTCCarrying::OnCreate() -- create one empty carry slot per slot type the thing's CCarryingDef makes available, then re-sort the slot map
+// Leaf: ?OnCreate@CTCCarrying@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A2540, 312 bytes, plain `ret` (VC7.1 aligns the frame itself, `and esp,-8`,
 //   for the 8-byte intelligent-pointer temporaries).
 // Callees: CDefClassBase::GetSubDef<CCarryingDef>(CDefPointer*) @ 0x006A2FA0 (manifest "GetSubDef<CAICreatureWillPower
@@ -15,6 +16,13 @@
 //   through the inline CVectorMap::Add (an STLport push_back of the pair: placement copy or _M_insert_overflow with the
 //   __false_type tag, then Dirty = true) with the null pointer temporary built at the call site; then the inline
 //   SortIfDirty (sort, Dirty = false).
+// Name fix (PLAN3 S2_SPLIT26M): the self is Ego_r.pdb / FableWin.pdb ?OnCreate@CTCCarrying@@UAEXXZ (release tc_carrying.obj, 379 bytes in
+//   Ego_r; debug tc_carrying.obj in FableWin), the CTCBase slot-4 override (??_7CTCCarrying@@6B@ 0x012433F4 slot 4 = 0x006A2540,
+//   rtti-vtables-full.tsv); was the non-virtual ?OnCreate@CTCCarrying@@QAEXXZ. Letters only, in place on the landed model (the member is
+//   declared virtual after the model's slot-0 placeholder; no layout or byte change). The def side stays as landed: CDefClassBase.h
+//   forward-declares the template CKeyPairCompareLess<K, V>, which cannot coexist with the non-template CKeyPairCompareLess that the bound
+//   stand-in callee ?SortCarrySlots@@YIXPAUCCarrySlot@@0UCKeyPairCompareLess@@@Z (0x006A3F20) names, so the GetSubDef<CCarryingDef> home
+//   0x006A2FA0 waits for the CTCCarrying header port (T3_PORT_QUEUE).
 #include "fable_compiler.h"
 static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
 class CThing;
@@ -135,7 +143,7 @@ class CTCCarrying { public:
     bool    ToBeRemoved;                                // +0x08
     bool    IsInGlobalUpdateTCs;                        // +0x09
     CCarrySlotMap CarrySlots;                           // +0x0c
-    void OnCreate();
+    virtual void OnCreate();                            // slot 4, the CTCBase::OnCreate override
 };
 
 void CTCCarrying::OnCreate()

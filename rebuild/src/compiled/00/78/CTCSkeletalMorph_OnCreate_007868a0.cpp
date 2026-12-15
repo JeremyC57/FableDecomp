@@ -1,94 +1,58 @@
 // CTCSkeletalMorph::OnCreate() (vtable slot 4) -- when the thing has a def with a skeletal-morph sub-def, add every listed morph by name at full weight under the 'SKEL' tag, then recalculate the skeletal morph
-// Leaf: vfunc_4
+// Leaf: ?OnCreate@CTCSkeletalMorph@@UAEXXZ
 // Retail: Fable.exe 0x007868A0, 159 bytes (plain `ret`). Vtable 0x0126B6F4 (CTCSkeletalMorph) slot 4 (manifest "vfunc_4";
 // slot 4 on CTC classes is OnCreate).
 // Callees: CDefClassBase::GetSubDef<CSkeletalMorphDef>(CDefPointer*) @ 0x00787060 (manifest
 // "GetSubDef<CAICreatureWillPowerIndicatorDef>", byte twin), CDefStringTable::GetString(CDefString) @ 0x009D49B0 on the
-// global table OBJECT @ 0x013CA828 (CCharString through the hidden pointer), CTCSkeletalMorph::AddMorph(long tag,
-// const CCharString& name, float weight) @ 0x00786670 (manifest "Vector_PushBack_TextureMorph"; name unverified),
+// global table OBJECT @ 0x013CA828 (CCharString through the hidden pointer; CDefString's inline conversion), CTCSkeletalMorph::AddSkeletalMorph(long id,
+// const CCharString& name, float strength) @ 0x00786670 (Ego_r ?AddSkeletalMorph@CTCSkeletalMorph@@QAEXJABVCCharString@@M@Z, landed),
 // ~CCharString @ 0x0099EAE0, CTCSkeletalMorph::CalculateSkeletalMorph() @ 0x00786700, the def's virtual slot 1.
 // Layout: the parent thing's def pointer +0x70; CSkeletalMorphDef (Ego_r.pdb 0x38): SkeletalMorphs (CArray<CDefString>,
 // 4-byte ids) +0x28.
-// Shape: the sub-def out pointer starts null in the `push ecx` word and is read into esi after the call; each name
-// string reuses that dead word; unsigned index against size() recomputed each pass; the def is released by hand.
-class CCharString { public:
-    void* PStringData;
-    ~CCharString();                                 // 0x0099EAE0
-};
-class CDefStringTable {
-public:
-    CCharString GetString(long) const;   // 0x009D49B0
-};
-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)            // 0x013CA828
-class CDefPointeeBase { public:
-    virtual void Destroy();                         // slot 0
-    virtual void Delete();                          // slot 1 (+0x04)
-    long m_refCount;                                // +0x04
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-struct CDefStringArray {                            // CArray<CDefString>
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-    long* begin() const { return _M_start; }
-    unsigned long size() const { return _M_finish - _M_start; }
-    long operator[](unsigned long n) const { return _M_start[n]; }
-};
-class CSkeletalMorphDef : public CDefPointeeBase { public:
-    unsigned char   _pad08[0x28 - 0x08];
-    CDefStringArray SkeletalMorphs;                 // +0x28
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    bool GetSubDef(CDefPointer<CSkeletalMorphDef>* out);   // 0x00787060
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CSkeletalMorphDef>* out)
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-class CThing { public:
-    unsigned char  _pad00[0x70];
-    CDefClassBase* PDef;                            // +0x70
-};
-class CTCSkeletalMorph { public:                           // vtable 0x0126B6F4
-    virtual void v00();
-    CThing* ParentThing;                            // +0x04 (CTCBase)
-    void AddSkeletalMorph(long tag, const CCharString& name, float weight);   // 0x00786670
-    private:
-    void CalculateSkeletalMorph() const;
-    public:
-                  // 0x00786700
-    void vfunc_4();
-};
+// Shape: the sub-def CDefPointer starts null in the `push ecx` word and is read into esi after the call; each name
+// string (the CDefString conversion temporary) reuses that dead word; unsigned index against size() recomputed each pass; the
+// CDefPointer's destructor releases the def on both paths.
+// Name fix (PLAN3 S2_SPLIT26M): the self is Ego_r.pdb / FableWin.pdb ?OnCreate@CTCSkeletalMorph@@UAEXXZ (release tc_skeletal_morph.obj, 207 bytes
+//   in Ego_r), the CTCBase slot-4 override (??_7CTCSkeletalMorph@@6B@ 0x0126B6F4 slot 4 = 0x007868A0, rtti-vtables-full.tsv); was the
+//   placeholder ?vfunc_4@CTCSkeletalMorph@@QAEXXZ. The callee 0x00787060 is Ego_r / FableWin
+//   ??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z (was the row-local stand-in
+//   ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSkeletalMorphDef@@@@@Z with a same-TU stand-in body). The class is the shared
+//   engine/CTCSkeletalMorph.h (OnCreate under FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33, AddSkeletalMorph / CalculateSkeletalMorph
+//   under _RANDOM_PASS26 / _GETTER_PASS32); the def side is engine/CSkeletalMorphDef.h (SkeletalMorphs +0x28, the inline StatGetTypeName)
+//   with the visible noinline FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY doing the stand-in's job (the def slot does not escape). That
+//   body's pick-any COMDAT is object-identical to the home 0x00787060's (logs/COPIES_BEFORE_AFTER.tsv). The local models are gone.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_HASBASEDEF
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
+#define FABLE_RETAIL_CTCSKELETALMORPH_RANDOM_PASS26
+#define FABLE_RETAIL_CTCSKELETALMORPH_GETTER_PASS32
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CSkeletalMorphDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTCSkeletalMorph.h"
 
-void CTCSkeletalMorph::vfunc_4()
+void CTCSkeletalMorph::OnCreate()
 {
-    CDefClassBase* thingDef = ParentThing->PDef;
-    if (thingDef) {
-        CDefPointer<CSkeletalMorphDef> out;
-        bool found = thingDef->GetSubDef(&out);
-        CSkeletalMorphDef* def = out.Object;
-        if (found) {
-            for (unsigned long i = 0; i < def->SkeletalMorphs.size(); ++i) {
-                {
-                    CCharString name = GDefStringTable.GetString(def->SkeletalMorphs[i]);
-                    AddSkeletalMorph(0x534b454c, name, 1.0f);
-                }
-            }
+    if (ParentThing->HasBaseDef()) {
+        CDefPointer<const CSkeletalMorphDef> p_def;
+        if (ParentThing->PeekBaseDef().GetSubDef(&p_def)) {
+            for (unsigned long i = 0; i < p_def->SkeletalMorphs.size(); ++i)
+                AddSkeletalMorph(0x534b454c, p_def->SkeletalMorphs[i], 1.0f);
             CalculateSkeletalMorph();
         }
-        if (def && --def->m_refCount == 0)
-            def->Delete();
     }
 }
