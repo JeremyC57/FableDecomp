@@ -414678,6 +414678,14 @@ $catalog = @(
         TestSource = '00/c6/CEAXListener_SetEAX4ContextPrimaryFXSlotID_00c64420_test.cpp'
         PassPattern = '00c64420_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a7a8d0'
+        Module = 'CNavQuadTree'
+        Source = '00/a7/CNavQuadTree_Initialise_00a7a8d0.cpp'
+        TestSource = '00/a7/CNavQuadTree_Initialise_00a7a8d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00a7a8d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
