@@ -1,0 +1,40 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+index e160a71401..24955445a9 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -165,7 +165,7 @@ def normalize_comments(o, sp, kv, lns, P_):
+         if not m: txt = '// Leaf: %s\n' % want + txt
+         elif m.group(1) != want and (not m.group(1).startswith('?') or want.startswith(m.group(1)) or (selfm and m.group(1) == selfm[0].get('X'))):
+             txt = txt[:m.start(1)] + want + txt[m.end(1):]   # a plain or cut-short Leaf, or (tools02c, S1_SW1) the full old self of a self respell
+-    cf = kv.get('CompilerFlags', ''); f = re.search(r'^// Flags:\s*(.*?)\s*$', txt, re.M)
++    cf = kv.get('CompilerFlags', ''); f = re.search(r'^// Flags:[ \t]*(.*?)[ \t]*$', txt, re.M)   # (N1_TOOLS2) one line: an empty `// Flags:` must not read the next comment line
+     if _flagstrip(f.group(1) if f else '') != _flagstrip(cf):
+         if f: return 'the source // Flags: line differs from the catalog CompilerFlags (%s v %s): hand' % (f.group(1), cf)
+         m = re.search(r'^// Leaf:[^\n]*\n', txt, re.M); i = m.end() if m else 0
+@@ -269,9 +269,14 @@ def build(a):
+         if not okh: revert('HEAD text does not compile'); continue
+         if not cc(sp, no, kv): revert('new text does not compile'); continue
+         hs, hsy = objsyms(ho); ns, nsy = objsyms(no)
++        # (N1_TOOLS2, N1_IDD-1) an X the new object still names only because it now DEFINES it (every entry has a section; at HEAD it was an
++        # undefined reference) counts as respelt: the kit moved the losing name's body into this unit (EXTRA_RULES "A forwarder with its
++        # own retail body is a row", Option S), and the row's binding at the target is P
++        dfn = lambda sy, x: [s['sec'] > 0 for s in sy.values() if s['name'] == x]
++        moved = lambda x: x in ns and all(dfn(nsy, x)) and not any(dfn(hsy, x))
+         mp = []; seen = set()
+         for ln in lns:
+-            if ln['X'] in hs and ln['P'] in ns and ln['X'] not in ns and (ln['X'], ln['P']) not in seen: mp.append((ln['X'], ln['P'], ln)); seen.add((ln['X'], ln['P']))
++            if ln['X'] in hs and ln['P'] in ns and (ln['X'] not in ns or moved(ln['X'])) and (ln['X'], ln['P']) not in seen: mp.append((ln['X'], ln['P'], ln)); seen.add((ln['X'], ln['P']))
+         for old, new, t in hand.get(o, []):
+             if (old, new) in seen: continue
+             # tools02b (S2_04-1): a HAND line whose old symbol is the owner's own self (census, at HEAD) is the self respell, whatever its target
+@@ -313,6 +318,10 @@ def build(a):
+         hk = sh(['python3', '-I', '-B', pk, ho, o, '--leaf=' + hl, '--tsv']).stdout; nk = sh(['python3', '-I', '-B', pk, no, o, '--leaf=' + nl, '--tsv']).stdout
+         neq = lambda txt, m: {(q[2], m.get(q[-1], q[-1])) for q in (l.split('\t') for l in txt.splitlines()) if q and q[0] == 'NEQ' and len(q) > 2}
+         gained = sorted(neq(nk, {}) - neq(hk, {}))   # not mapped: a NEQ copy the respell renames counts as gained (n06's reading of the gate)
++        # (N1_TOOLS2) a moved X (its body now defined here) is read by pk_all against X's HEAD address, the target it no longer names; its
++        # own retail address is a new row of the kit, which the shared gate's step 5 grades with the kit's SELF_SYMBOLS applied
++        mvd = {x for x, p, ln in mp if moved(x)}
++        gained = [g for g in gained if g[1] not in mvd]
+         if gained: revert('pk_all: NEQ pick-any copy %s @ %s in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)' % (gained[0][1][:70], gained[0][0])); continue
+         ok.append(o)
+         for x, p, ln in mp:
