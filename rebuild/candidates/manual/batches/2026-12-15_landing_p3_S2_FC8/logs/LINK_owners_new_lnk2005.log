@@ -1,0 +1,1 @@
+006cd2f0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCreatureNavigationDef>(class CDefPointer<class CCreatureNavigationDef const> *)const " (??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z) already defined in 006cdb50.obj

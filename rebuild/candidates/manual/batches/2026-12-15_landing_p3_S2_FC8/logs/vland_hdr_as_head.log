@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006cdb50   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006cdb50   WARN SHARED_HEADER_AVAILABLE CGroundNavigatorExternalInterface (engine/CGroundNavigatorExternalInterface.h)
+006cdb50   RELOCATION_MATCH PASS   GetMinPathCost
+006cdb90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006cdb90   WARN SHARED_HEADER_AVAILABLE CGroundNavigatorExternalInterface (engine/CGroundNavigatorExternalInterface.h)
+006cdb90   RELOCATION_MATCH PASS   GetMaxPathCost
+
+WINS: 2
+  006cdb50 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetMinPathCost@CGroundNavigatorExternalInterface@@UBEMXZ
+  006cdb90 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetMaxPathCost@CGroundNavigatorExternalInterface@@UBEMXZ

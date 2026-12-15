@@ -1,0 +1,7 @@
+# leaf ?GetMinPathCost@CGroundNavigatorExternalInterface@@UBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCreatureNavigationDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefHolder@$$CBVCCreatureNavigationDef@@@@QAE@PBVCCreatureNavigationDef@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$CDefHolder@$$CBVCCreatureNavigationDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefHolder@$$CBVCCreatureNavigationDef@@@@QBEPBVCCreatureNavigationDef@@XZ
+NEQ	NEQ	006cd2f0	a,b	pickany	25	182	y	y	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z
