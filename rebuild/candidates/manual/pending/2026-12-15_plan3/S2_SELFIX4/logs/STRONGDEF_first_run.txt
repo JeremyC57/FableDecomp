@@ -1,4 +1,4 @@
-# First S2_SELFIX4 gate run (4 homes, origin 90d349365d), step 6b CHAIN_STOP; the CLASH lines as the gate printed them
+# First S2_SELFIX4 gate run (4 homes, origin 90d349365d), step 6b CHAIN_STOP: its 8 CLASH lines, rewritten from logs/CALLER_COPIES_ALL4.tsv in the gate's format (the gate log was overwritten by the 2-home run; it printed the Shot symbol truncated)
 CLASH	0x005B1EFC selection 1 -> 2 (pickany) v 0x005D93B0 (strong): ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
 CLASH	0x005B1EFC selection 1 -> 2 (pickany) v 0x0071C2D0 (strong): ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
 CLASH	0x005B1EFC selection 1 -> 2 (pickany) v 0x0071C360 (strong): ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z [tools02g: a landed object defines the symbol strongly]
