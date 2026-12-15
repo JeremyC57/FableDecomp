@@ -1,0 +1,6 @@
+SAME	0x0041C965 new self (pickany) v 0x0041E6D3 (pickany): ?SetSpellToAssign@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C972 new self (pickany) v 0x0041E6D3 (pickany): ?SetSpellSlotToSwap@CTCInventoryAbilities@@QAEXJ@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C994 new self (pickany) v 0x0041E6D3 (pickany): ?SetComponentSlotToSwap@CTCInventoryAbilities@@QAEXPAVCComponent@NUISystem@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0041CA31 new self (pickany) v 0x0041E6D3 (pickany): ?SetThingToAssign@CTCInventory@@QAEXJ@Z [comdat_cmp IDENTICAL]
+SAME	0x0041CA3E new self (pickany) v 0x0041E6D3 (pickany): ?SetThingSlotToSwap@CTCInventory@@QAEXJ@Z [comdat_cmp IDENTICAL]
+SAME	0x0041CA52 new self (pickany) v 0x0041E6D3 (pickany): ?SetComponentSlotToSwap@CTCInventory@@QAEXPAVCComponent@NUISystem@@@Z [comdat_cmp IDENTICAL]
