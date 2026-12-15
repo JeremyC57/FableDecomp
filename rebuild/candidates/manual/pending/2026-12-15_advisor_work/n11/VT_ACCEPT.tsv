@@ -1,0 +1,2 @@
+address	verdict
+0122aad0	GATE2 BAD: the thin row object is 0x012243D0's unit, whose row-local CANavQuadTreeNode / CNavBlockedQuadTreeNode models emit 1-slot tables (the parent's own verdict; retail 23 / RTTI 22 slots); no text of this row enters the final link (OPTION_S one object per TU). HEAD's free function used the shared nav headers and emitted the full table. T3 line: port 0x012243D0 onto engine/CNavQuadTree.h / CNavBlockedQuadTreeNode.h (nav kit N1); logs/vt_0122aad0.expected

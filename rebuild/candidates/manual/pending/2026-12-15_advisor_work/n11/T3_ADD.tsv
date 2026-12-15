@@ -1,0 +1,2 @@
+source	address	unit	reason
+adv_n11	0x012243D0	header port	the BlockedNode dynamic initializer (and, through Option S, its _$E2 0x0122AAD0) models CBaseClassNonCopyable / CANavQuadTreeNode / CNavBlockedQuadTreeNode locally: its object emits 1-slot vftables 0x0129CBBC / 0x0129DD3C (vtgate2 RETAIL_LONGER / RTTI_SLOTS); port onto engine/CNavQuadTree.h + engine/CNavBlockedQuadTreeNode.h with the BlockedNode storage spelling decided (RULINGS Q5, nav kit N1)

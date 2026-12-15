@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	0122aad0	split_unknown	->	standin	1	_$E2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
