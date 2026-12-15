@@ -1,0 +1,16 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Register@Registrar@@QAEXPAUCMemberArg@@@Z	004dc858	0	-	ok
+?DoThing@SomeInner@@QAEXPAUVec3@@@Z	007b44e0	0	-	ok
+?Consume@Consumer@@QAEXPAH@Z	007e8200	0	-	ok
+?BaseOnCreate@CTCActionUseBuyHouse@@QAEXXZ	00686870	0	-	ok
+?OnCreate@CTCActionUseBase@@QAEXXZ	00686870	0	rebuild/src/compiled/00/7e/CTCActionUseTorch_OnCreate_007eaf20.cpp;rebuild/src/compiled/00/7e/CTCActionUseBase_OnCreate_007eac10.cpp;rebuild/tests/00/7e/CTCActionUseTorch_OnCreate_007eaf20_test.cpp;rebuild/tests/00/7e/CTCActionUseBase_OnCreate_007eac10_test.cpp	ok
+?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	004dc83e	0	rebuild/src/compiled/00/51/CLevelFilesVector_PushBackEmpty_0051b620.cpp;rebuild/src/compiled/00/59/global_popheapaux_0059474e.cpp;rebuild/src/compiled/00/c1/CLockedFlagOwner00c11180_SetFlagBit1_00c11180.cpp;rebuild/src/compiled/00/c1/CLockedFlagOwner00c111c0_SetFlagBit0_00c111c0.cpp;rebuild/tests/00/72/CTCActionUseBuyHouse_OnCreate_0072e7f0_test.cpp	ok
+?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	0072e7f0	0	rebuild/src/compiled/00/51/CLevelFilesVector_PushBackEmpty_0051b620.cpp;rebuild/src/compiled/00/59/global_popheapaux_0059474e.cpp;rebuild/src/compiled/00/c1/CLockedFlagOwner00c11180_SetFlagBit1_00c11180.cpp;rebuild/src/compiled/00/c1/CLockedFlagOwner00c111c0_SetFlagBit0_00c111c0.cpp;rebuild/tests/00/72/CTCActionUseBuyHouse_OnCreate_0072e7f0_test.cpp	ok
+?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	007b2a90	0	rebuild/src/compiled/00/51/CLevelFilesVector_PushBackEmpty_0051b620.cpp;rebuild/src/compiled/00/59/global_popheapaux_0059474e.cpp;rebuild/src/compiled/00/c1/CLockedFlagOwner00c11180_SetFlagBit1_00c11180.cpp;rebuild/src/compiled/00/c1/CLockedFlagOwner00c111c0_SetFlagBit0_00c111c0.cpp;rebuild/tests/00/72/CTCActionUseBuyHouse_OnCreate_0072e7f0_test.cpp	ok
+?OnCreate@Owner@@QAEXXZ	007e8140	0	-	ok
+?OnCreate@CTCHeroCentre@@QAEXXZ	0077d3d0	0	-	ok
+?OnCreate@CTCVolumeContainmentTracker@@QAEXXZ	00785150	0	-	ok
+?OnCreate@CTCDecapitation@@QAEXXZ	007ef700	0	-	ok
+?OnCreate@CTCHasName@@QAEXXZ	007f4c80	0	-	ok
+?OnCreate@CTCBoastingPodium@@QAEXXZ	00813b70	0	-	ok
+# residual binders: 0

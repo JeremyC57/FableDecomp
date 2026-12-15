@@ -1,0 +1,15 @@
+symbol	reason
+?Register@Registrar@@QAEXPAUCMemberArg@@@Z	its only binder 0x004DC83E takes the PDB name; the table line is replaced; text hits only in comments
+?DoThing@SomeInner@@QAEXPAUVec3@@@Z	its only binder 0x007B2A90 takes the PDB name; the table line is replaced; text hits only in comments
+?Consume@Consumer@@QAEXPAH@Z	its only binder 0x007E8140 takes the PDB name; the table line is replaced; text hits only in comments
+?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?OnCreate@Owner@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?OnCreate@CTCHeroCentre@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?OnCreate@CTCVolumeContainmentTracker@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?OnCreate@CTCDecapitation@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?OnCreate@CTCHasName@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?OnCreate@CTCBoastingPodium@@QAEXXZ	the old self: no address holds it after the kit; text hits only in comments
+?BaseOnCreate@CTCActionUseBuyHouse@@QAEXXZ	its only binder 0x004DC83E takes the PDB name; the table line is deleted; text hits only in comments
+?OnCreate@CTCActionUseBase@@QAEXXZ	its only binder 0x007B2A90 takes the PDB name; the table line is deleted; text hits only in comments

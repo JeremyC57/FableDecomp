@@ -1,0 +1,3 @@
+id	address	finding	evidence	next
+S2_SPLIT26S-1	007ef700 007f4c80 00813b70 0077d3d0 007b2a90 007e8140	Six shared class headers gain a declaration-only opt-in for the PDB virtual (CTCDecapitation / CTCHasName / CTCBoastingPodium / CTCHeroCentre ::OnCreate, CTCGuard::OnInitialActivate, CTCActionUseReadable::OnCreate); every assert there is pinned _AT, so no includer's text changes	4b: 39 includers, only kit rows differ	-
+S2_SPLIT26S-2	00686870 0076c830	CTCBase::OnInitialActivate stays split_fixable: its last stand-in binder is 0x0076C830, a free __fastcall ?CTCEnemy_base_OnInitialActivate@@YIXPAVCTCEnemy@@@Z	census NAMING_WORK at d7a0bc1bca	a member-call respell of 0x0076C830 (below 0x00840000; coordinator's call)

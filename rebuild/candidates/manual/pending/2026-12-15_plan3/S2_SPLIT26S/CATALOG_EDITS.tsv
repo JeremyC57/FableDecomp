@@ -1,0 +1,7 @@
+address	field	old	new
+004dc83e	Module	CTCActionUseBuyHouse	CTCInterestingToVillagers
+004dc83e	Source	00/4d/CTCActionUseBuyHouse_OnCreate_004dc83e.cpp	00/4d/CTCInterestingToVillagers_OnInitialActivate_004dc83e.cpp
+004dc83e	TestSource	00/4d/CTCActionUseBuyHouse_OnCreate_004dc83e_test.cpp	00/4d/CTCInterestingToVillagers_OnInitialActivate_004dc83e_test.cpp
+007b2a90	Module	CTCActionUseBuyHouse	CTCGuard
+007b2a90	Source	00/7b/CTCActionUseBuyHouse_OnCreate_007b2a90.cpp	00/7b/CTCGuard_OnInitialActivate_007b2a90.cpp
+007b2a90	TestSource	00/7b/CTCActionUseBuyHouse_OnCreate_007b2a90_test.cpp	00/7b/CTCGuard_OnInitialActivate_007b2a90_test.cpp

@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+004dc83e	CTCInterestingToVillagers	OnInitialActivate	OnCreate	CTCActionUseBuyHouse
+007b2a90	CTCGuard	OnInitialActivate	OnCreate	CTCActionUseBuyHouse

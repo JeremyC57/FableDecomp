@@ -1,0 +1,13 @@
+address	from	to
+004dc83e	standin	agree_pdb
+004dc858	split_fixable	agree_pdb
+0072e7f0	standin	agree_pdb
+0077d3d0	agree_unverified	agree_pdb
+00785150	agree_unverified	agree_pdb
+007b2a90	standin	agree_pdb
+007b44e0	split_fixable	agree_pdb
+007e8140	agree_unverified	agree_pdb
+007e8200	split_fixable	agree_pdb
+007ef700	agree_unverified	agree_pdb
+007f4c80	agree_unverified	agree_pdb
+00813b70	agree_unverified	agree_pdb
