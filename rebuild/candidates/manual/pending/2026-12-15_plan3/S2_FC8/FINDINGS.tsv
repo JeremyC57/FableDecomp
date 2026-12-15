@@ -1,2 +1,2 @@
 id	address	finding	evidence	next
-S2_FC8-1	006cdb50 006cdb90	Two stand-in GetSubDef<CCreatureNavigationDef> copies become IDENTICAL; the CDefHolder no-null-test helper is unneeded once the body is visible (self bytes unchanged)	logs/CENSUS.tsv	S2_FC8S
+S2_FC8-1	006cdb50 006cdb90	Two stand-in GetSubDef<CCreatureNavigationDef> copies become IDENTICAL; the CDefHolder no-null-test helper is unneeded once the body is visible (self bytes unchanged)	logs/COPIES_BEFORE_AFTER.tsv	S2_FC8S

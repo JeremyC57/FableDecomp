@@ -1,6 +1,6 @@
 # Plan 3 kit S2_FC8: CGroundNavigatorExternalInterface::GetMinPathCost / GetMaxPathCost replace referenced fake stand-in GetSubDef copies with the home's real body
 
-Staged and gated; nothing landed. Gated on origin/FullDecomp 93005b12f8; the run ends with `KIT_S2_FC8_GATES_PASS`. N2 round 10, family (c), rank 3 (home-first).
+Staged and gated; nothing landed. Gated on origin/FullDecomp 0892fbdc83; the run ends with `KIT_S2_FC8_GATES_PASS`. N2 round 10, family (c), rank 3 (home-first).
 The home 0x006CD2F0 is NODUPLICATES, so **S2_FC8S (its selection fix) must follow this kit directly** (S2_SUBDEF-4).
 
 - 2 landed rows change (sources only; tests unchanged): 0x006CDB50 GetMinPathCost and 0x006CDB90 GetMaxPathCost, the vtable slot 18 / 19 twins.
@@ -17,7 +17,7 @@ The home 0x006CD2F0 is NODUPLICATES, so **S2_FC8S (its selection fix) must follo
 | 0x006CDB50 | pick-any 25 B stand-in 9ebeacb76a09 | 182 B 89889cd03c92, IDENTICAL to the home |
 | 0x006CDB90 | pick-any 25 B stand-in 9ebeacb76a09 | 182 B 89889cd03c92, IDENTICAL |
 
-Census, with this kit applied: all 23 landed TUs that name CCreatureNavigationDef compiled (excl10 left out). The definers are 0x006CD2F0 (NODUPLICATES), and 0x006CDB50, 0x006CDB90 and 0x00918B90 (all pick-any), all IDENTICAL (`logs/CENSUS.tsv`).
+Copy census (`logs/COPIES_BEFORE_AFTER.tsv`; `logs/CENSUS.tsv` is the gate's residual census), with this kit applied: all 23 landed TUs that name CCreatureNavigationDef compiled (excl10 left out). The definers are 0x006CD2F0 (NODUPLICATES), and 0x006CDB50, 0x006CDB90 and 0x00918B90 (all pick-any), all IDENTICAL (`logs/COPIES_BEFORE_AFTER.tsv`).
 
 ## T3
 - No line is fixed.

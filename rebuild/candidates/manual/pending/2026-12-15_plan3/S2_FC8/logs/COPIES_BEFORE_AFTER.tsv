@@ -1,0 +1,9 @@
+object	sel	size	hash	symbol
+006cd2f0	1	182	89889cd03c92	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z
+006cd2f0	2	19	2af86130205e	?StatGetTypeName@CCreatureNavigationDef@@SI?AVCCharString@@XZ
+006cdb50	2	182	89889cd03c92	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z
+006cdb50	2	19	2af86130205e	?StatGetTypeName@CCreatureNavigationDef@@SI?AVCCharString@@XZ
+006cdb90	2	182	89889cd03c92	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z
+006cdb90	2	19	2af86130205e	?StatGetTypeName@CCreatureNavigationDef@@SI?AVCCharString@@XZ
+00918b90	2	182	89889cd03c92	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z
+00918b90	2	19	2af86130205e	?StatGetTypeName@CCreatureNavigationDef@@SI?AVCCharString@@XZ
