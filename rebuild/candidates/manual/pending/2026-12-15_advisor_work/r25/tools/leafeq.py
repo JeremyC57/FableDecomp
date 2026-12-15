@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""leafeq.py <head.obj> <new.obj> <head_leaf> <new_leaf> [RENAME.tsv] : the graded function's COMDAT only (naming kits n02+, for ports
+whose class model changes, so the whole-object objeq_rename does not apply): the section defining <head_leaf> in HEAD and the one
+defining <new_leaf> in the new object have equal size, characteristics and raw bytes, and equal relocations (offset, type, target name
+after the map; the leaf pair itself is mapped). PASS / FAIL on the last line."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from objeq_rename import coff, N
+h, n, hl, nl = sys.argv[1:5]
+mp = {hl: nl}
+if len(sys.argv) > 5:
+    for l in open(sys.argv[5]).read().splitlines():
+        q = l.split('\t')
+        if len(q) > 1 and q[0] != 'old': mp[q[0]] = q[1]
+def leafsec(path, leaf):
+    secs, syms = coff(path)
+    d = [s for s in syms.values() if s['name'] == leaf and s['sec'] > 0]
+    assert len(d) == 1, (path, leaf, len(d))
+    s = secs[d[0]['sec'] - 1]
+    rel = [(o, t, N(syms[i]['name'])) for o, i, t in s['rel']]
+    return s, rel
+hs, hr = leafsec(h, hl); ns, nr = leafsec(n, nl)
+bad = []
+if (hs['size'], hs['ch'], hs['raw']) != (ns['size'], ns['ch'], ns['raw']): bad.append('section size / characteristics / bytes differ')
+hr2 = [(o, t, mp.get(x, x)) for o, t, x in hr]
+if hr2 != nr: bad.append('relocations differ: %s' % [(a, b) for a, b in zip(hr2, nr) if a != b][:4])
+for b in bad: print(b)
+print('LEAFEQ', 'FAIL' if bad else 'PASS', f'({hs["size"]} bytes, {len(hr)} relocations, map {len(mp)} lines)')
+sys.exit(1 if bad else 0)

@@ -1,0 +1,70 @@
+# Kit r25 probes (advisor, 2026-12-15). VC7.1 cl 13.10.3077 via the lane's cc.py, origin/FullDecomp 2479e4f671 (+ kit sources; the final gate ran on 88ef04724c + r22).
+# "staged:" = compiled from this kit's stage texts; "HEAD:" = compiled from the landed texts of 0x00A78680 / 0x00A7AF60.
+
+## 1. The CNavRegion(long,long) COMDAT each object emits (tools/comdat_cmp.py: selection, size, raw bytes, relocations)
+== staged:00a78680.obj HEAD:own.obj
+selection	2	1	DIFF
+size	62	62	same
+value	0	0	same
+bytes	a0c38494bbbbde54537191b168d59a990eae914d	a0c38494bbbbde54537191b168d59a990eae914d	same
+relocs	1	1	same
+  reloc	+d	type 20	_malloc
+DIFFERENT
+== staged:00a78680.obj staged:00a7af60.obj
+selection	2	2	same
+size	62	62	same
+value	0	0	same
+bytes	a0c38494bbbbde54537191b168d59a990eae914d	a0c38494bbbbde54537191b168d59a990eae914d	same
+relocs	1	1	same
+  reloc	+d	type 20	_malloc
+IDENTICAL
+== staged:00a78680.obj staged:00a7a0a0.obj
+selection	2	2	same
+size	62	62	same
+value	0	0	same
+bytes	a0c38494bbbbde54537191b168d59a990eae914d	a0c38494bbbbde54537191b168d59a990eae914d	same
+relocs	1	1	same
+  reloc	+d	type 20	_malloc
+IDENTICAL
+== staged:00a7af60.obj HEAD:lff.obj
+selection	2	1	DIFF
+size	62	62	same
+value	0	0	same
+bytes	a0c38494bbbbde54537191b168d59a990eae914d	a0c38494bbbbde54537191b168d59a990eae914d	same
+relocs	1	1	same
+  reloc	+d	type 20	_malloc
+DIFFERENT
+== HEAD:own.obj HEAD:lff.obj
+selection	1	1	same
+size	62	62	same
+value	0	0	same
+bytes	a0c38494bbbbde54537191b168d59a990eae914d	a0c38494bbbbde54537191b168d59a990eae914d	same
+relocs	1	1	same
+  reloc	+d	type 20	_malloc
+IDENTICAL
+
+Reading: the three kit objects emit one identical COMDAT: 62 bytes, sha1 a0c38494..., one relocation (_malloc at +0x0D), selection 2 (pick-any).
+HEAD's owner and HEAD's LoadFromFile emit the same bytes and relocation with selection 1 (nodup), i.e. two strong copies.
+
+## 2. Links of just the ctor definers (VC7.1 link.exe, lnk.py; LNK2005 lines). The "kit" objects here were compiled from the stage texts
+##    before their comments were written (same code; section 1 shows the final stage objects emit the same COMDAT)
+-- lk_head: rc=145 LNK2005/LNK1169 lines=2
+   objects: HEAD owner 0x00A78680 + HEAD LoadFromFile 0x00A7AF60
+   hlff.obj : error LNK2005: "public: __thiscall CNavRegion::CNavRegion(long,long)" (??0CNavRegion@@QAE@JJ@Z) already defined in hown.obj
+-- lk_strongown: rc=145 LNK2005/LNK1169 lines=3
+   objects: HEAD (strong) owner + kit LoadFromFile + kit SetUpRegions
+   lff.obj : error LNK2005: "public: __thiscall CNavRegion::CNavRegion(long,long)" (??0CNavRegion@@QAE@JJ@Z) already defined in hown.obj
+   sur.obj : error LNK2005: "public: __thiscall CNavRegion::CNavRegion(long,long)" (??0CNavRegion@@QAE@JJ@Z) already defined in hown.obj
+-- lk_pickany: rc=0 LNK2005/LNK1169 lines=0
+   objects: kit owner (pick-any form) + kit LoadFromFile + kit SetUpRegions
+
+## 3. Who defines ??0CNavRegion@@QAE@JJ@Z among the landed rows
+Census: every landed row whose source names CNavRegion or CNavQuadTree, or whose self symbol is any symbol the three kit objects
+define (255 candidates, 253 compiled, 147 define at least one such symbol: logs/DEFINER_CENSUS.tsv). Those 147 were compiled again and
+checked for the constructor symbol alone (logs/DEFINER_CENSUS_ctor.tsv): 0 of 147. No landed source defines
+FABLE_RETAIL_NAV_REGION_PACK_ID_PASS32 (grep). So the constructor's definers are exactly 0x00A78680, 0x00A7AF60 and the new 0x00A7A0A0,
+and all three are in the gate's row link (DEFINERS.txt adds the two owners to the 147).
+
+## 4. Leaves (strict regrade, logs/land_check.log)
+0x00A78680 62 B, 0x00A7AF60 2,503 B, 0x00A7A0A0 1,222 B: MATCH / RELOCATION_MATCH with test PASS; LEAFEQ v HEAD: 0x00A78680 PASS (62 B,
+1 relocation), 0x00A7AF60 PASS (2,503 B, 76 relocations).

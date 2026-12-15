@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a78680	??0CNavRegion@@QAE@JJ@Z	??0CNavRegion@@QAE@JJ@Z
+00a7af60	?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z	?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z

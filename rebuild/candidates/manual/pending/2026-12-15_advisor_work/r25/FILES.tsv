@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/a7/CNavRegion_CNavRegion_00a78680.cpp	cd0d71bcc34205726a92a7c0fafdddab402e1202	23	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r25/stage/rebuild/src/compiled/00/a7/CNavRegion_CNavRegion_00a78680.cpp	replace	d3d0151bccb64c7e88caa5896f0385ce2659328c
+rebuild/src/compiled/00/a7/CNavQuadTree_LoadFromFile_00a7af60.cpp	5fda5ad1f008eb5b6c06aac562766b0f5324a0b3	209	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r25/stage/rebuild/src/compiled/00/a7/CNavQuadTree_LoadFromFile_00a7af60.cpp	replace	f12f18fe1923e262da5692f25bbeb6532dfd9459
+rebuild/src/compiled/00/a7/CNavQuadTree_SetUpRegions_00a7a0a0.cpp	1e6afa8f75aa30bc20d035e5fcf5f8ff0f9e996f	67	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r25/stage/rebuild/src/compiled/00/a7/CNavQuadTree_SetUpRegions_00a7a0a0.cpp	new row source	
+rebuild/tests/00/a7/CNavQuadTree_SetUpRegions_00a7a0a0_test.cpp	30bb029914a0100684aae53470d6d3f2bcca57fa	239	rebuild/candidates/manual/pending/2026-12-15_advisor_work/r25/stage/rebuild/tests/00/a7/CNavQuadTree_SetUpRegions_00a7a0a0_test.cpp	new row test	
