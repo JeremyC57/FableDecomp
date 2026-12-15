@@ -1,0 +1,4 @@
+008a8570   RELOCATION_MATCH PASS   GetAllThingsWithScriptName
+00865b30   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseKnockdownRecoverBase (engine/CCombatAction_Ge
+00865b30   MATCH            PASS   IsToEvadeAllHits
+00a76490   MATCH            PASS   AddNavigableNodeNeighbouringSwitchableNodeToRegion
