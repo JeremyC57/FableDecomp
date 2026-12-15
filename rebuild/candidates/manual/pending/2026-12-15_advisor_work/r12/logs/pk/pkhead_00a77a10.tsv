@@ -1,0 +1,7 @@
+# leaf ?SaveToFile@CNavNavigableLeafNode@@MBEXAAVCAFile@@ABU?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	15	-	n	n	?WriteLong@@YAXAAVCAFile@@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEPAPBVCANavQuadTreeNode@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?end@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEPAPBVCANavQuadTreeNode@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?size@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??R?$less@PBVCANavQuadTreeNode@@@std@@QBE_NABQBVCANavQuadTreeNode@@0@Z
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	?find@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QBEPBU?$pair@QBVCANavQuadTreeNode@@J@2@ABQBVCANavQuadTreeNode@@@Z

@@ -1,0 +1,5 @@
+# leaf ?AddToIndexTable@CNavQuadTreeNode@@UBEXAAJAAU?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?insert@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@Uiterator@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_N@2@ABU?$pair@QBVCANavQuadTreeNode@@J@2@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$?0PBVCNavQuadTreeNode@@J@?$pair@QBVCANavQuadTreeNode@@J@std@@QAE@ABU?$pair@PBVCNavQuadTreeNode@@J@1@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@PBVCNavQuadTreeNode@@J@std@@QAE@ABQBVCNavQuadTreeNode@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$make_pair@PBVCNavQuadTreeNode@@J@std@@YA?AU?$pair@PBVCNavQuadTreeNode@@J@0@ABQBVCNavQuadTreeNode@@ABJ@Z

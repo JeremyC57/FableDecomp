@@ -1,0 +1,10 @@
+old_symbol	target
+?MakeRegion@CNavNavigableLeafNode@@UAE_NPBVCNavRegion@@AAU?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a77b00
+?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@UAE_NPBVCNavRegion@@AAU?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a76490
+?SetUpNeighboursWithLeaf@CNavNavigableLeafNode@@UAEXJPAVCANavQuadTreeNode@@@Z	00a76b90
+?SaveToFile@CNavNavigableLeafNode@@MBEXAAVCAFile@@ABU?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	00a77a10
+?AddToIndexTable@CNavQuadTreeNode@@UBEXAAJAAU?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	00a789f0
+?ConvertIndexesToPointers@CNavQuadTreeNode@@UAEXAAV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z	00a77ca0
+?SaveToFile@CNavSwitchableLeafNode@@QBEXAAVCAFile@@ABU?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	00a77c30
+??$find@J@?$_Rb_tree@JU?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@1@ABJ@Z	00a7f880
+?find@?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@2@ABJ@Z	00a80500

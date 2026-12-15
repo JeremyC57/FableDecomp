@@ -1,0 +1,17 @@
+00a7a8d0.obj ??_7CANavQuadTreeNode@@6B@ retail 0129cbbc slots 23 BAD notes 1
+  0 BAD 00a19c00 ??_ECANavQuadTreeNode@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00a7a8d0.obj ??_7CNavNavigableLeafNode@@6B@ retail 0129dda4 slots 23 BAD notes 0
+  0 OK 00a80340 ??_ECNavNavigableLeafNode@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00a7f2a0 ?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ want ?M@C_00a7f2a0@@QAEPAXXZ
+  2 BAD 00a7f290 ?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ want ?M@C_00a7f290@@QAEPAXXZ
+  6 BAD 00a7f2b0 ?GetNodeType@CNavNavigableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ want ?CNavNavigableLeafNode_GetNodeType@@YIHXZ
+  11 BAD 00a75b40 ?GetLeafNodeAt@CNavNavigableLeafNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z want ?CNavNavigableLeafNode_GetLeafNodeAt@@YIPAXPAXHH@Z
+  12 BAD 00a77b00 ?MakeRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z want ?MakeRegion@CNavNavigableLeafNode;?MakeRegion@CNavNavigableLeafNode@@UAE_NPBVCNavRegion@@AAU?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  13 BAD 00a76490 ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z want ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavNavigableLeafNode@@UAE_NPBVCNavRegion@@AAU?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  16 BAD 00a76b90 ?SetUpNeighboursWithLeaf@CNavNavigableLeafNode@@MAEXW4ENavQuadTreeNeighbours@@PAVCANavQuadTreeNode@@@Z want ?SetUpNeighboursWithLeaf@CNavNavigableLeafNode@@UAEXJPAVCANavQuadTreeNode@@@Z
+  21 BAD 00a77a10 ?SaveToFile@CNavNavigableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z want ?SaveToFile@CNavNavigableLeafNode;?SaveToFile@CNavNavigableLeafNode@@MBEXAAVCAFile@@ABU?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std
+00a7a8d0.obj ??_7CNavQuadTreeNode@@6B@ retail 0129dcd4 slots 23 BAD notes 0
+  0 OK 00a7d900 ??_ECNavQuadTreeNode@@UAEPAXI@Z ??_G bytes EQ (30)
+  20 BAD 00a789f0 ?AddToIndexTable@CNavQuadTreeNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z want ?AddToIndexTable@CNavQuadTreeNode;?AddToIndexTable@CNavQuadTreeNode@@UBEXAAJAAU?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@st
+  22 BAD 00a77ca0 ?ConvertIndexesToPointers@CNavQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z want ?ConvertIndexesToPointers@CNavQuadTreeNode@@UAEXAAV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z;ConvertIndexesToPointers
+GATE2 BAD

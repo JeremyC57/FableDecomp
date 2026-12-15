@@ -1,0 +1,5 @@
+row	attempt	text	VC7.1 result
+00a77a10	1	shared CNavNavigableLeafNode.h + CAFile.h + CNavRegion.h + fable_map.h defaults; the neighbour walk on Start / Size	DIFFER 205 v 226: _Rb_tree::find const is declared only by default and called out of line (retail expands the lower-bound walk)
+00a77a10	2	as 1 + FABLE_RETAIL_STLP_TREE_CONSTFIND (inline const find)	DIFFER 224 v 226: retail copies begin() into a second register for end() (mov ebx,[esi+14h] ; mov edx,ebx ; lea eax,[edx+ecx*4]); the shared CSmallVector has no const begin() / end(), and the Start / Size spelling folds the copy. Stopped here (two-failure rule); the row keeps its local model with the PDB spelling
+00a789f0	1	shared CNavQuadTreeNode.h, BUILD_PASS30 + LOADSLOTS	SRC_FAIL: the children's protected AddToIndexTable needs the friend
+00a789f0	2	as 1 + FABLE_RETAIL_CANAVQUADTREENODE_FRIENDNODE	RELOCATION_MATCH

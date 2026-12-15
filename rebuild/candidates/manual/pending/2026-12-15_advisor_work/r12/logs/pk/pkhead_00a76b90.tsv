@@ -1,0 +1,2 @@
+# leaf ?SetUpNeighboursWithLeaf@CNavNavigableLeafNode@@UAEXJPAVCANavQuadTreeNode@@@Z  source_a=yes  
+EQ	EQ	00a7dbf0	b,c	pickany	51	51	n	n	?push_back@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXABQBVCANavQuadTreeNode@@@Z
