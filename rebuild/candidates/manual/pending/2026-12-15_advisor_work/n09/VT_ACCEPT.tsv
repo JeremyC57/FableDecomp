@@ -1,0 +1,9 @@
+address	verdict
+00d1e3e0	GATE2 BAD as at HEAD: the only changed line is the renamed vftable (??_7CIsThingConscious@NScript@@6B@ retail vftable not found: vtgate2 finds retail tables by RTTI, and NScript predicates have none); logs/vt_00d1e3e0.expected
+00d68810	GATE2 BAD as at HEAD: the only changed line is the renamed vftable (??_7CIsThingConscious@NScript@@6B@ retail vftable not found: vtgate2 finds retail tables by RTTI, and NScript predicates have none); logs/vt_00d68810.expected
+00dc7100	GATE2 BAD as at HEAD: the only changed line is the renamed vftable (??_7CIsThingConscious@NScript@@6B@ retail vftable not found: vtgate2 finds retail tables by RTTI, and NScript predicates have none); logs/vt_00dc7100.expected
+00dc72a0	GATE2 BAD as at HEAD: the only changed line is the renamed vftable (??_7CIsThingConscious@NScript@@6B@ retail vftable not found: vtgate2 finds retail tables by RTTI, and NScript predicates have none); logs/vt_00dc72a0.expected
+00e0cff0	GATE2 BAD as at HEAD: the only changed line is the renamed vftable (??_7CIsThingConscious@NScript@@6B@ retail vftable not found: vtgate2 finds retail tables by RTTI, and NScript predicates have none); logs/vt_00e0cff0.expected
+00e16a80	GATE2 BAD as at HEAD: the only changed line is the renamed vftable (??_7CIsThingConscious@NScript@@6B@ retail vftable not found: vtgate2 finds retail tables by RTTI, and NScript predicates have none); logs/vt_00e16a80.expected
+00e16c40	GATE2 BAD as at HEAD: the only changed line is the renamed vftable (??_7CIsThingConscious@NScript@@6B@ retail vftable not found: vtgate2 finds retail tables by RTTI, and NScript predicates have none); logs/vt_00e16c40.expected
+00e386e0	GATE2 BAD as at HEAD: the only changed line is the renamed vftable (??_7CIsThingConscious@NScript@@6B@ retail vftable not found: vtgate2 finds retail tables by RTTI, and NScript predicates have none); logs/vt_00e386e0.expected

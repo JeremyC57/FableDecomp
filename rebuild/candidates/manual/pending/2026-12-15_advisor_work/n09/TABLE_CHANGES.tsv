@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??_7CIsThingConscious@@6B@	012c2fe8	00e16a80	naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's; all eight binders now spell the class in NScript

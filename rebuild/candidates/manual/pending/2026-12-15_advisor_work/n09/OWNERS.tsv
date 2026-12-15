@@ -1,0 +1,9 @@
+address	leaf
+00d1e3e0	?Main@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@EAEXXZ
+00d68810	?Main@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@EAEXXZ
+00dc7100	?Main@CStartGravekeeperCutsceneMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+00dc72a0	?Main@CUndeadSpawnCutscene@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+00e0cff0	?Main@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ
+00e16a80	?Main@CWB_ScaredVillager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+00e16c40	?Main@CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+00e386e0	?Main@CChestHidingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ
