@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0059346a   WARN SHARED_HEADER_AVAILABLE CLightDef (engine/CLightDef.h)
+0059346a   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0059346a   RELOCATION_MATCH PASS   GetSubDef<CLightDef>
+
+WINS: 1
+  0059346a RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCLightDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCLightDef@@@@@Z

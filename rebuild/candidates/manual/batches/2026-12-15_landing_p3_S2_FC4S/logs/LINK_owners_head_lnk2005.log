@@ -1,0 +1,1 @@
+00583cd4.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CLightDef>(class CDefPointer<class CLightDef const> *)const " (??$GetSubDef@VCLightDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCLightDef@@@@@Z) already defined in 0059346a.obj
