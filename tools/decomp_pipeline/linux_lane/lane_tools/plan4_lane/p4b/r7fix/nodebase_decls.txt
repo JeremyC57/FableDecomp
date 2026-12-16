@@ -1,0 +1,258 @@
+rebuild/src/compiled/00/42/mapCCharString_operator_0042d131.cpp:77:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;        // 0x0042AD34
+rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCComponent_Mlowerbound_0042ae90.cpp:63:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCComponent_Mlowerbound_0042ae90.cpp:68:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstlong_Mlowerbound_0042ad91.cpp:63:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstlong_Mlowerbound_0042ad91.cpp:68:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/42/stdRbtreeNUISystemCManagerEUsedKeyspairconstNUISystemCManagerEUsedKeyslong_insertunique_0042c1c1.cpp:198:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad34.cpp:65:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad34.cpp:69:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad34.cpp:82:template _Rb_tree_node_base* _MapTree::_M_lower_bound(const CCharString&) const;
+rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ae58.cpp:67:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ae58.cpp:71:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ae58.cpp:84:template _Rb_tree_node_base* _MapTree::_M_lower_bound(const CCharString&) const;
+rebuild/src/compiled/00/42/stdRbtree_Mupperbound_0042aeb5.cpp:61:    _Base_ptr _M_upper_bound(const _Key& __k) const;
+rebuild/src/compiled/00/42/stdRbtree_Mupperbound_0042aeb5.cpp:64:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+rebuild/src/compiled/00/42/stdRbtree_Mupperbound_0042aeb5.cpp:78:template _Rb_tree_node_base* _MapTree::_M_upper_bound(const _MapKey&) const;
+rebuild/src/compiled/00/42/stdRbtree_insertunique_0042c300.cpp:198:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/42/stdmapCCharStringCCountedPointerNUISystemCComponent_operator_0042d45d.cpp:79:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;        // 0x0042AE58
+rebuild/src/compiled/00/42/stdmapNUISystemCManagerEUsedKeyslong_operator_0042d201.cpp:45:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;
+rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_0047547d.cpp:84:    _Base_ptr _M_lower_bound(const Key& k) const;
+rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_0047547d.cpp:88:typename _Rb_tree<Key, Value, Compare>::_Base_ptr _Rb_tree<Key, Value, Compare>::_M_lower_bound(const Key& k) const
+rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_00475d07.cpp:86:    _Base_ptr _M_lower_bound(const Key& k) const;
+rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_00475d07.cpp:90:typename _Rb_tree<Key, Value, Compare>::_Base_ptr _Rb_tree<Key, Value, Compare>::_M_lower_bound(const Key& k) const
+rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_004754c6.cpp:82:    _Base_ptr _M_upper_bound(const Key& k) const;
+rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_004754c6.cpp:86:typename _Rb_tree<Key, Value, Compare>::_Base_ptr _Rb_tree<Key, Value, Compare>::_M_upper_bound(const Key& k) const
+rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_00475d50.cpp:84:    _Base_ptr _M_upper_bound(const Key& k) const;
+rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_00475d50.cpp:88:typename _Rb_tree<Key, Value, Compare>::_Base_ptr _Rb_tree<Key, Value, Compare>::_M_upper_bound(const Key& k) const
+rebuild/src/compiled/00/47/stdRbtree_equalrange_00475453.cpp:69:    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x0047547D (own COMDAT)
+rebuild/src/compiled/00/47/stdRbtree_equalrange_00475453.cpp:72:    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x004754C6 (own COMDAT)
+rebuild/src/compiled/00/47/stdRbtree_equalrange_00475cdd.cpp:70:    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x00475D07 (own COMDAT)
+rebuild/src/compiled/00/47/stdRbtree_equalrange_00475cdd.cpp:73:    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x00475D50 (own COMDAT)
+rebuild/src/compiled/00/47/stdRbtree_insertunique_0047c8c0.cpp:208:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/4b/stdRbtree_Mlowerbound_004b9d00.cpp:21:template std::_Rb_tree_node_base* std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_M_lower_bound(const CCharString&) const;
+rebuild/src/compiled/00/4b/stdRbtree_Mupperbound_004b9d50.cpp:21:template std::_Rb_tree_node_base* std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_M_upper_bound(const CCharString&) const;
+rebuild/src/compiled/00/4c/stdRbtree_equalrange_004c4080.cpp:51:    _Base_ptr _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/4c/stdRbtree_equalrange_004c4080.cpp:62:    _Base_ptr _M_upper_bound(const _Key& __k) const
+rebuild/src/compiled/00/4c/stdRbtree_insertunique_004c4d50.cpp:195:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/4c/stdRbtree_insertunique_004c5480.cpp:197:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/4c/stdRbtree_insertunique_004c6bc0.cpp:199:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/51/STLmap_operator_00519230.cpp:73:    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const;          // 0x0047547D
+rebuild/src/compiled/00/51/stdRbtree_insertunique_00516af0.cpp:223:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/51/stdRbtree_insertunique_0051b1e0.cpp:196:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/51/stdmapCThingBuildinglistCThingAICreature_operator_0051bf90.cpp:161:    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/52/CNPCNameMapTree_Mlowerbound_00528610.cpp:41:    _Rb_tree_node_base* _M_lower_bound(const unsigned __int64& k) const;
+rebuild/src/compiled/00/52/CNPCNameMapTree_Mlowerbound_00528610.cpp:44:_Rb_tree_node_base* CNPCNameMapTree::_M_lower_bound(const unsigned __int64& k) const
+rebuild/src/compiled/00/52/STLRbtreeunsignedint64pairconstunsignedint64CThingSelect1stlessunsignedint64_equalrange_0052a010.cpp:61:    _Rb_tree_node_base* _M_lower_bound(const unsigned __int64& k) const
+rebuild/src/compiled/00/52/STLRbtreeunsignedint64pairconstunsignedint64CThingSelect1stlessunsignedint64_equalrange_0052a010.cpp:72:    _Rb_tree_node_base* _M_upper_bound(const unsigned __int64& k) const
+rebuild/src/compiled/00/52/STLmapunsignedint64pairCCharStringCWideString_operator_0052b8b0.cpp:78:    _Rb_tree_node_base* _M_lower_bound(const unsigned __int64& k) const;   // 0x00528610
+rebuild/src/compiled/00/52/stdRbtree_insertunique_0052a2d0.cpp:193:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/55/stdRbtree_insertunique_005537f0.cpp:190:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/55/stdRbtree_insertunique_00553c50.cpp:190:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/56/stdRbtree_insertunique_00568230.cpp:193:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/56/stdRbtree_insertunique_00568ad0.cpp:190:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/56/stdRbtree_insertunique_0056a370.cpp:196:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/57/stdRbtree_Mlowerbound_0057fe4a.cpp:80:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/57/stdRbtree_Mlowerbound_0057fe4a.cpp:84:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/57/stdRbtree_Mlowerbound_0057fe4a.cpp:97:template _Rb_tree_node_base* _MapTree::_M_lower_bound(const CCharString&) const;
+rebuild/src/compiled/00/57/stdRbtreeunsignedlongpairconstunsignedlongV_Mupperbound_0057fed6.cpp:42:    _Base_ptr _M_upper_bound(const K& k) const
+rebuild/src/compiled/00/58/stdRbtree_equalrange_00580b2f.cpp:69:    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x0057FEB1 (own COMDAT)
+rebuild/src/compiled/00/58/stdRbtree_equalrange_00580b2f.cpp:72:    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x0057FED6 (own COMDAT)
+rebuild/src/compiled/00/58/stdmapCCharStringMirroredCriminalStatus_operator_005812df.cpp:98:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;              // 0x0057FE4A
+rebuild/src/compiled/00/59/map_operator_00594a08.cpp:66:    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const;          // 0x0059339A
+rebuild/src/compiled/00/59/stdRbtreeCDateAndTimeCDateWideStringPairlessCDateAndTime_Mlowerbound_0059339a.cpp:57:    _Base_ptr _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/59/stdRbtree_insertunique_005940ec.cpp:198:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/59/stdRbtree_insertunique_0059b35c.cpp:199:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/59/stdmap_operator_005949c3.cpp:53:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;              // 0x00593375
+rebuild/src/compiled/00/59/stdmap_operator_0059b5d7.cpp:54:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;              // 0x0059AF83
+rebuild/src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp:147:template<> std::_Rb_tree_node_base* ItemsTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
+rebuild/src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp:150:template<> std::_Rb_tree_node_base* ItemsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
+rebuild/src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp:154:template<> std::_Rb_tree_node_base* TitlesTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
+rebuild/src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp:157:template<> std::_Rb_tree_node_base* TitlesTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
+rebuild/src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp:161:template<> std::_Rb_tree_node_base* ListsTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
+rebuild/src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp:164:template<> std::_Rb_tree_node_base* ListsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
+rebuild/src/compiled/00/5b/STLmap_operator_005bbc4e.cpp:51:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;         // 0x005BACEC
+rebuild/src/compiled/00/5b/stdRbtreeEClothingSuitPartpairconstEClothingSuitPartbool_insertunique_005bb85a.cpp:199:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCList_Mlowerbound_005b1da0.cpp:63:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCList_Mlowerbound_005b1da0.cpp:68:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconststdpairlonglong_Mlowerbound_005b1d38.cpp:63:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconststdpairlonglong_Mlowerbound_005b1d38.cpp:68:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18aa.cpp:59:    _Base_ptr _M_upper_bound(const _Key& __k) const;
+rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18aa.cpp:63:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18aa.cpp:77:template _Rb_tree_node_base* _MapTree::_M_upper_bound(const _MapKey&) const;
+rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18d7.cpp:59:    _Base_ptr _M_upper_bound(const _Key& __k) const;
+rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18d7.cpp:63:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18d7.cpp:77:template _Rb_tree_node_base* _MapTree::_M_upper_bound(const _MapKey&) const;
+rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b2263.cpp:69:    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x005B1D38 (own COMDAT)
+rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b2263.cpp:72:    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x005B18AA (own COMDAT)
+rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b22e5.cpp:69:    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x005B1DA0 (own COMDAT)
+rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b22e5.cpp:72:    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x005B18D7 (own COMDAT)
+rebuild/src/compiled/00/5b/stdRbtree_equalrange_005bb5c5.cpp:69:    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x005BAD11 (own COMDAT)
+rebuild/src/compiled/00/5b/stdRbtree_equalrange_005bb5c5.cpp:72:    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x005BAD36 (own COMDAT)
+rebuild/src/compiled/00/5b/stdRbtree_insertunique_005b2a37.cpp:198:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/5b/stdRbtree_insertunique_005bb5ef.cpp:199:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/5b/stdRbtreelongpairconstlongCEnginePrimitiveHandle_insertunique_005bbe32.cpp:199:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/5b/stdmapNUISystemCComponentNUISystemCComponent_operator_005b3167.cpp:46:    _Base_ptr _M_lower_bound(const _Key& __k) const;      // 0x0042AE90
+rebuild/src/compiled/00/5c/stdRbtree_Mupperbound_005cbf72.cpp:59:    _Base_ptr _M_upper_bound(const _Key& __k) const;
+rebuild/src/compiled/00/5c/stdRbtree_Mupperbound_005cbf72.cpp:63:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+rebuild/src/compiled/00/5c/stdRbtree_Mupperbound_005cbf72.cpp:77:template _Rb_tree_node_base* _MapTree::_M_upper_bound(const _MapKey&) const;
+rebuild/src/compiled/00/5c/stdRbtree_equalrange_005cc2d6.cpp:71:    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x0042AD91 (own COMDAT)
+rebuild/src/compiled/00/5c/stdRbtree_equalrange_005cc2d6.cpp:74:    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x005CBF72 (own COMDAT)
+rebuild/src/compiled/00/5d/stdRbtree_Mupperbound_005d8446.cpp:59:    _Base_ptr _M_upper_bound(const _Key& __k) const;
+rebuild/src/compiled/00/5d/stdRbtree_Mupperbound_005d8446.cpp:63:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+rebuild/src/compiled/00/5d/stdRbtree_Mupperbound_005d8446.cpp:77:template _Rb_tree_node_base* _MapTree::_M_upper_bound(const _MapKey&) const;
+rebuild/src/compiled/00/5d/stdRbtree_equalrange_005d8676.cpp:69:    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x005D84F2 (own COMDAT)
+rebuild/src/compiled/00/5d/stdRbtree_equalrange_005d8676.cpp:72:    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x005D8446 (own COMDAT)
+rebuild/src/compiled/00/5d/stdRbtreeunsignedlongstdpairunsignedlongconstlongstdSelect1ststdpairunsignedlong_Mlowerbound_005d84f2.cpp:71:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/5d/stdRbtreeunsignedlongstdpairunsignedlongconstlongstdSelect1ststdpairunsignedlong_Mlowerbound_005d84f2.cpp:76:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/5d/stdmapunsignedlonglong_operator_005d8933.cpp:44:    _Base_ptr _M_lower_bound(const _Key& __k) const;      // 0x005D84F2
+rebuild/src/compiled/00/5e/stdRbtree_insertunique_005e93e0.cpp:192:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/5e/stdmaplongunsignedlong_operator_005e9760.cpp:42:    _Base_ptr _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/5f/stdRbtreeCTCInventoryAbilitiesEUISpellCategorypairconstCTCInventoryAbilitiesEUIS_insertunique_005f9714.cpp:199:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/5f/stdRbtree_insertunique_005f9853.cpp:199:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/5f/stdmap_operator_005f9e60.cpp:57:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;              // 0x005F8992
+rebuild/src/compiled/00/5f/stdmap_operator_005f9ea5.cpp:54:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;              // 0x005F89B7
+rebuild/src/compiled/00/61/stdRbtree_insertunique_00617520.cpp:203:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/61/stdRbtree_insertunique_00617d50.cpp:192:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/61/stdmapCHeroLogBookCHeroLogBookEntryECategoryNUISystemCComponent_operator_00618be0.cpp:50:    _Base_ptr _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/6d/global_GetSoundCriteriaStringFromMap_006d75c0.cpp:94:    _Rb_tree_node_base* _M_lower_bound(const K& k) const
+rebuild/src/compiled/00/6d/global_PlayCombatMultiplierSound_006d7640.cpp:96:    _Rb_tree_node_base* _M_lower_bound(const K& k) const
+rebuild/src/compiled/00/72/stdRbtree_insertunique_00720960.cpp:227:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/73/CTCCombat_OnKnockDown_007340b0.cpp:102:    _Rb_tree_node_base* _M_lower_bound(const long& k) const
+rebuild/src/compiled/00/73/CTCCombat_OnKnockDown_007340b0.cpp:113:    _Rb_tree_node_base* _M_upper_bound(const long& k) const
+rebuild/src/compiled/00/73/CTCCombat_SetBlockBroken_00733f70.cpp:106:    _Rb_tree_node_base* _M_lower_bound(const long& k) const
+rebuild/src/compiled/00/73/CTCCombat_SetBlockBroken_00733f70.cpp:117:    _Rb_tree_node_base* _M_upper_bound(const long& k) const
+rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp:92:    _Rb_tree_node_base* _M_lower_bound(const long& k) const
+rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp:103:    _Rb_tree_node_base* _M_upper_bound(const long& k) const
+rebuild/src/compiled/00/76/stdRbtree_insertunique_0076a700.cpp:199:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/77/stdRbtree_insertunique_00777ba0.cpp:197:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/79/DivineWrathCreatureMap_operator_007934f0.cpp:80:    _Rb_tree_node_base* _M_lower_bound(const key_type& k) const
+rebuild/src/compiled/00/79/UnholyPowerCreatureMap_operator_00798330.cpp:80:    _Rb_tree_node_base* _M_lower_bound(const key_type& k) const
+rebuild/src/compiled/00/79/stdRbtree_insertunique_00792c40.cpp:195:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/79/stdRbtree_insertunique_00797f40.cpp:195:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/7a/stdRbtreeCCharStringpairconstCCharStringbool_erase_007ade60.cpp:105:    _Base_ptr _M_lower_bound(const key_type& __k) const;        // 0x007ACBB0
+rebuild/src/compiled/00/7a/stdRbtreeCCharStringpairconstCCharStringbool_erase_007ade60.cpp:108:    _Base_ptr _M_upper_bound(const key_type& __k) const;        // 0x007ACD30
+rebuild/src/compiled/00/7a/stdRbtreeCCharStringstdpairconstCCharStringstdvectorCCharString_insertunique_007ae870.cpp:216:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/7e/stdRbtree_insertunique_007e9de0.cpp:192:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/80/stdmapEIdleStateGrouplong_operator_00802190.cpp:43:    _Base_ptr _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/81/stdRbtreeunsignedint64stdpairconstunsignedint64CGroupMemberData_equalrange_00813530.cpp:115:    _Rb_tree_node_base* _M_lower_bound(const Key& k) const;  // 0x00813200
+rebuild/src/compiled/00/81/stdRbtreeunsignedint64stdpairconstunsignedint64CGroupMemberData_equalrange_00813530.cpp:116:    _Rb_tree_node_base* _M_upper_bound(const Key& k) const
+rebuild/src/compiled/00/82/map_operator_0082fb90.cpp:60:    _Rb_tree_node_base* _M_lower_bound(const _Key& k) const;   // 0x0082F0D0
+rebuild/src/compiled/00/82/stdRbtree_insertunique_0082f930.cpp:204:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/83/stdRbtree_equalrange_00835740.cpp:47:    _Base_ptr _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/83/stdRbtree_equalrange_00835740.cpp:58:    _Base_ptr _M_upper_bound(const _Key& __k) const
+rebuild/src/compiled/00/88/stdRbtree_insertunique_00884830.cpp:201:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae420.cpp:105:    _Base_ptr _M_lower_bound(const key_type& __k) const;        // 0x007ACC00
+rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae420.cpp:108:    _Base_ptr _M_upper_bound(const key_type& __k) const;        // 0x008ABD80
+rebuild/src/compiled/00/98/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mupperbound_0098fca0.cpp:123:    _Base_ptr _M_upper_bound(const _Key& __k) const;
+rebuild/src/compiled/00/98/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mupperbound_0098fca0.cpp:128:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+rebuild/src/compiled/00/98/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mupperbound_0098fca0.cpp:143:template _Rb_tree_node_base* _PendingTree::_M_upper_bound(const CThreadedFileManager::CPendingObjectSortKey&) const;
+rebuild/src/compiled/00/99/STLmap_operator_00991350.cpp:108:    _Rb_tree_node_base* _M_lower_bound(const Key& k) const;    // 0x009901D0
+rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeypairconstCThreadedFileManagerC_erase_00990cd0.cpp:105:    _Base_ptr _M_lower_bound(const key_type& __k) const;        // 0x009901D0
+rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeypairconstCThreadedFileManagerC_erase_00990cd0.cpp:108:    _Base_ptr _M_upper_bound(const key_type& __k) const;        // 0x0098FCA0
+rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mlowerbound_009901d0.cpp:124:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mlowerbound_009901d0.cpp:129:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mlowerbound_009901d0.cpp:144:template _Rb_tree_node_base* _PendingTree::_M_lower_bound(const CThreadedFileManager::CPendingObjectSortKey&) const;
+rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairconstCThreadedFileManag_equalrange_009906b0.cpp:50:    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x009901D0
+rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairconstCThreadedFileManag_equalrange_009906b0.cpp:51:    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x0098FCA0
+rebuild/src/compiled/00/99/stdRbtree_insertunique_00991030.cpp:191:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/9a/stdRbtreeCCharStringstdpairconstCCharStringCCharString_insertunique_009abdb0.cpp:216:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/9a/stdRbtree_insertunique_009ab870.cpp:230:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/9b/stdRbtree_insertunique_009b6580.cpp:196:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/9c/stdRbtreeCDisplayModeDescCDisplayModeDescIdentitylessallocator_insertunique_009c2800.cpp:203:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/9d/stdRbtree_Mupperbound_009d2b50.cpp:83:    _Base_ptr _M_upper_bound(const _Key& __k) const;
+rebuild/src/compiled/00/9d/stdRbtree_Mupperbound_009d2b50.cpp:86:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+rebuild/src/compiled/00/9d/stdRbtree_equalrange_009d7c80.cpp:48:    _Base_ptr _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/9d/stdRbtree_equalrange_009d7c80.cpp:59:    _Base_ptr _M_upper_bound(const _Key& __k) const
+rebuild/src/compiled/00/9d/stdRbtree_insertunique_009d4380.cpp:223:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/9e/stdRbtree_insertunique_009ef4d0.cpp:189:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/9f/stdRbtree_insertunique_009f1180.cpp:204:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/a2/STLmap_operator_00a2e290.cpp:146:    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const;          // 0x00A2AC30
+rebuild/src/compiled/00/a2/STLmapunsignedlongCCountedPointerC3DAnimation2_operator_00a2d810.cpp:66:    _Rb_tree_node_base* _M_lower_bound(const key_type& k) const
+rebuild/src/compiled/00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_insertunique_00a2def0.cpp:216:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/a2/stdRbtree_insertunique_00a2ccf0.cpp:194:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/a6/STLmap_operator_00a617e0.cpp:90:    _Rb_tree_node_base* _M_lower_bound(const Key& k) const;               // 0x00A609C0
+rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp:183:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_RemapGroups_00ac97d0.cpp:299:    _Base_ptr _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/ad/STLRbtree_Mcopy_00ad3230.cpp:179:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/STLRbtree_Mcopy_00ad3500.cpp:177:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/STLRbtree_Mcopy_00ad43a0.cpp:178:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/STLRbtree_Minsert_00ad42c0.cpp:180:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/STLRbtree_Minsert_00ad4540.cpp:178:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/STLRbtree_Mlowerbound_00ad24f0.cpp:172:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/STLRbtree_Mlowerbound_00ad24f0.cpp:205:template TPairContractionMapTree::_Base_ptr TPairContractionMapTree::_M_lower_bound(const TVertexPairKey&) const;
+rebuild/src/compiled/00/ad/STLRbtree_erase_00ad3c30.cpp:174:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/STLRbtree_insertunique_00ad4720.cpp:201:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/STL_copy_00ad48f0.cpp:174:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/STLinsertiterator_operator_00ad4810.cpp:173:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/STLmap_operator_00ad6420.cpp:50:    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/ad/STLmap_operator_00ad6740.cpp:74:    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const;          // 0x00AD24F0
+rebuild/src/compiled/00/ad/STLmap_operator_00adbff0.cpp:59:    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/ad/stdRbtree_insertunique_00ad28e0.cpp:188:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/stdRbtree_insertunique_00ad5630.cpp:202:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/stdRbtreeunsignedlongstdpairconstunsignedlongQuadricOptimiserInternalsCContracti_insertunique_00ad52a0.cpp:207:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/ad/stdRbtreeunsignedlongstdpairconstunsignedlongfloatstdSelect1ststdpairconstunsign_insertunique_00ad5030.cpp:205:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/b2/STLmap_operator_00b2f5e0.cpp:127:    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const;          // 0x00B2E830
+rebuild/src/compiled/00/b2/stdRbtree_insertunique_00b2f240.cpp:202:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/b9/STLRbtree_Mcopy_00b97980.cpp:172:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/b9/STLRbtree_Minsert_00b96d70.cpp:179:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/b9/stdRbtree_insertunique_00b97370.cpp:196:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/b9/stdRbtree_insertunique_00b975e0.cpp:194:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/b9/stdRbtree_insertunique_00b985d0.cpp:201:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/bd/STLRbtree_Mcopy_00bd8b30.cpp:179:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/bd/stdRbtree_insertunique_00bd8dc0.cpp:198:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/be/CEngineStaticMapFileBlockManager_DeleteUnusedBlocks_00be04f0.cpp:200:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/src/compiled/00/cd/STLmap_operator_00cd39b1.cpp:73:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;        // 0x00CD2884
+rebuild/src/compiled/00/cd/STLmap_operator_00cd3d2e.cpp:101:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;              // 0x00CD28BC (STLport 4.6 _tree.h: private)
+rebuild/src/compiled/00/cd/stdRbtree_Mlowerbound_00cd2884.cpp:65:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/cd/stdRbtree_Mlowerbound_00cd2884.cpp:69:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/cd/stdRbtree_Mlowerbound_00cd2884.cpp:82:template _Rb_tree_node_base* _MapTree::_M_lower_bound(const CCharString&) const;
+rebuild/src/compiled/00/cd/stdRbtree_Mlowerbound_00cd28bc.cpp:65:    _Base_ptr _M_lower_bound(const _Key& __k) const;
+rebuild/src/compiled/00/cd/stdRbtree_Mlowerbound_00cd28bc.cpp:69:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/src/compiled/00/cd/stdRbtree_Mlowerbound_00cd28bc.cpp:82:template _Rb_tree_node_base* _MapTree::_M_lower_bound(const CCharString&) const;
+rebuild/src/compiled/00/cd/stdRbtree_insertunique_00cd34c5.cpp:204:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/tests/00/42/mapCCharString_operator_0042d131_test.cpp:71:    _Rb_tree_node_base* _M_lower_bound(const K& k) const
+rebuild/tests/00/42/stdRbtreeNUISystemCComponentstdpairNUISystemCComponentconstNUISystemCComponentst_equalrange_0042c058_test.cpp:35:    _Base_ptr _M_lower_bound(const K& k) const;          // 0x0042AE90
+rebuild/tests/00/42/stdRbtreeNUISystemCComponentstdpairNUISystemCComponentconstNUISystemCComponentst_equalrange_0042c058_test.cpp:36:    _Base_ptr _M_upper_bound(const K& k) const;          // 0x0042AEB5
+rebuild/tests/00/42/stdRbtreeNUISystemCComponentstdpairNUISystemCComponentconstNUISystemCComponentst_equalrange_0042c058_test.cpp:51:template <> std::_Rb_tree_node_base* Tree::_M_lower_bound(NUISystem::CComponent* const& k) const { g_lk = k; g_order = g_order * 10 + 1; return (std::_Rb_tree_node_base*)0x100; }
+rebuild/tests/00/42/stdRbtreeNUISystemCComponentstdpairNUISystemCComponentconstNUISystemCComponentst_equalrange_0042c058_test.cpp:52:template <> std::_Rb_tree_node_base* Tree::_M_upper_bound(NUISystem::CComponent* const& k) const { g_uk = k; g_order = g_order * 10 + 2; return (std::_Rb_tree_node_base*)0x200; }
+rebuild/tests/00/42/stdmapNUISystemCComponentlong_operator_0042d1b7_test.cpp:37:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;
+rebuild/tests/00/42/stdmapNUISystemCComponentlong_operator_0042d1b7_test.cpp:59:template <class K, class T, class C> std::_Rb_tree_node_base* std::map<K, T, C>::_M_lower_bound(const K& k) const
+rebuild/tests/00/42/stdmapNUISystemCManagerEUsedKeyslong_operator_0042d201_test.cpp:37:    _Rb_tree_node_base* _M_lower_bound(const K& k) const;
+rebuild/tests/00/42/stdmapNUISystemCManagerEUsedKeyslong_operator_0042d201_test.cpp:58:template <class K, class T, class C> std::_Rb_tree_node_base* std::map<K, T, C>::_M_lower_bound(const K& k) const
+rebuild/tests/00/52/CNPCNameMapTree_Mlowerbound_00528610_test.cpp:25:    _Rb_tree_node_base* _M_lower_bound(const u64& k) const;
+rebuild/tests/00/52/CNPCNameMapTree_Mlowerbound_00528610_test.cpp:27:_Rb_tree_node_base* CNPCNameMapTree::_M_lower_bound(const u64& k) const
+rebuild/tests/00/52/STLRbtreeunsignedint64pairconstunsignedint64CThingSelect1stlessunsignedint64_equalrange_0052a010_test.cpp:56:    _Rb_tree_node_base* _M_lower_bound(const u64& k) const          // out of line in retail (0x00528650)
+rebuild/tests/00/52/STLRbtreeunsignedint64pairconstunsignedint64CThingSelect1stlessunsignedint64_equalrange_0052a010_test.cpp:68:    _Rb_tree_node_base* _M_upper_bound(const u64& k) const
+rebuild/tests/00/52/STLmapunsignedint64pairCCharStringCWideString_operator_0052b8b0_test.cpp:74:    _Rb_tree_node_base* _M_lower_bound(const u64& k) const      // stub for 0x00528610 (the real walk)
+rebuild/tests/00/57/stdRbtreeunsignedlongpairconstunsignedlongV_Mupperbound_0057fed6_test.cpp:35:    _Base_ptr _M_upper_bound(const K& k) const
+rebuild/tests/00/59/map_operator_00594a08_test.cpp:57:    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const;          // 0x0059339A
+rebuild/tests/00/59/map_operator_00594a08_test.cpp:83:template <> _Rb_tree_node_base* TMap::_M_lower_bound(const CDateAndTime& k) const
+rebuild/tests/00/5b/STLmaplongCEnginePrimitiveHandleSTLlesslong_insert_005bbf9d_test.cpp:31:    _Rb_tree_node_base* _M_lower_bound(const K&) const;
+rebuild/tests/00/73/CTCCombat_ClearCombatVariables_007334f0_test.cpp:71:    _Rb_tree_node_base* _M_lower_bound(const long& k) const
+rebuild/tests/00/73/CTCCombat_ClearCombatVariables_007334f0_test.cpp:79:    _Rb_tree_node_base* _M_upper_bound(const long& k) const
+rebuild/tests/00/73/CTCCombat_GetCombatAbilityData_00733620_test.cpp:71:    _Rb_tree_node_base* _M_lower_bound(const long& k) const
+rebuild/tests/00/73/CTCCombat_GetCombatAbilityData_00733620_test.cpp:79:    _Rb_tree_node_base* _M_upper_bound(const long& k) const
+rebuild/tests/00/73/CTCCombat_OnKnockDown_007340b0_test.cpp:71:    _Rb_tree_node_base* _M_lower_bound(const long& k) const
+rebuild/tests/00/73/CTCCombat_OnKnockDown_007340b0_test.cpp:79:    _Rb_tree_node_base* _M_upper_bound(const long& k) const
+rebuild/tests/00/73/CTCCombat_SetBlockBroken_00733f70_test.cpp:71:    _Rb_tree_node_base* _M_lower_bound(const long& k) const
+rebuild/tests/00/73/CTCCombat_SetBlockBroken_00733f70_test.cpp:79:    _Rb_tree_node_base* _M_upper_bound(const long& k) const
+rebuild/tests/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10_test.cpp:71:    _Rb_tree_node_base* _M_lower_bound(const long& k) const
+rebuild/tests/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10_test.cpp:79:    _Rb_tree_node_base* _M_upper_bound(const long& k) const
+rebuild/tests/00/79/DivineWrathCreatureMap_operator_007934f0_test.cpp:77:    _Rb_tree_node_base* _M_lower_bound(const key_type& k) const
+rebuild/tests/00/79/UnholyPowerCreatureMap_operator_00798330_test.cpp:77:    _Rb_tree_node_base* _M_lower_bound(const key_type& k) const
+rebuild/tests/00/82/map_operator_0082fb90_test.cpp:61:    _Rb_tree_node_base* _M_lower_bound(const _Key& k) const;   // 0x0082F0D0
+rebuild/tests/00/98/CThreadedFileManager_CloseAllStreamsForFile_0098e7d0_test.cpp:119:_Rb_tree_node_base* _Rb_tree<K,V,KeyOfValue,Compare,A>::_M_lower_bound(const K& key) const
+rebuild/tests/00/98/CThreadedFileManager_CloseAllStreamsForFile_0098e7d0_test.cpp:130:_Rb_tree_node_base* _Rb_tree<K,V,KeyOfValue,Compare,A>::_M_upper_bound(const K& key) const
+rebuild/tests/00/98/CThreadedFileManager_RemoveObjectFromPendingMap_0098e770_test.cpp:109:_Rb_tree_node_base* _Rb_tree<K,V,KeyOfValue,Compare,A>::_M_lower_bound(const K& key) const
+rebuild/tests/00/98/CThreadedFileManager_RemoveObjectFromPendingMap_0098e770_test.cpp:119:_Rb_tree_node_base* _Rb_tree<K,V,KeyOfValue,Compare,A>::_M_upper_bound(const K& key) const
+rebuild/tests/00/9b/STLmap_operator_009b7bc0_test.cpp:69:    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const
+rebuild/tests/00/9e/CSymbolMap_RemoveSymbolsOfGroupType_009e5360_test.cpp:123:    _Base_ptr _M_lower_bound(const _Key& __k) const;                  // 0x004B9D00
+rebuild/tests/00/9e/CSymbolMap_RemoveSymbolsOfGroupType_009e5360_test.cpp:124:    _Base_ptr _M_upper_bound(const _Key& __k) const;                  // 0x004B9D50
+rebuild/tests/00/9e/CSymbolMap_RemoveSymbolsOfGroupType_009e5360_test.cpp:209:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+rebuild/tests/00/9e/CSymbolMap_RemoveSymbolsOfGroupType_009e5360_test.cpp:214:_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+rebuild/tests/00/a2/STLmapunsignedlongCCountedPointerC3DAnimation2_operator_00a2d810_test.cpp:87:    _Rb_tree_node_base* _M_lower_bound(const key_type& k) const
+rebuild/tests/00/a6/STLmap_operator_00a617e0_test.cpp:83:    _Rb_tree_node_base* _M_lower_bound(const Key& k) const                   // 0x00A609C0
+rebuild/tests/00/ad/stdRbtree_insertunique_00ad5630_test.cpp:229:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/tests/00/ad/stdRbtreeunsignedlongstdpairconstunsignedlongQuadricOptimiserInternalsCContracti_insertunique_00ad52a0_test.cpp:220:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/tests/00/ad/stdRbtreeunsignedlongstdpairconstunsignedlongfloatstdSelect1ststdpairconstunsign_insertunique_00ad5030_test.cpp:219:    _Base_ptr _M_lower_bound(const key_type& __k) const;
+rebuild/tests/00/b2/stdRbtree_insertunique_00b2f240_test.cpp:229:    _Base_ptr _M_lower_bound(const key_type& __k) const;

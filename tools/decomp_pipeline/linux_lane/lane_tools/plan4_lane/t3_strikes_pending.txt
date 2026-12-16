@@ -85,3 +85,7 @@ IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
 2026-12-16 22:39: B r8 handed back (snapshot a763f918a1, now incl. port/*.cpp). C6-R2 + R7c recorded. Disk 87% (9.3G free). TODO next idle gap: HANDOFF (census d08e568148, R11b..C6-R2, restart recovery = switchq.sh line + census rerun); never-rename grep in AGENT_A_BRIEF/PLAN4.
 2026-12-16 22:42: P4A_R11B1 landed ca5a8a88d8 (1st since census d08e568148).
 2026-12-16 22:57: disk 92% -> freed landed-kit working copies (rows4/lc_* dirs, replay/* dirs, names3/flink/obj+t69, tools2/gate_old); logs/TSVs kept.
+2026-12-16 23:00: R7d/R7e/F1-H2 + HANDOFF e80d1d030f; snapshot with proof TSVs 3a24606280. Disk 89%.
+2026-12-16 23:09: P4A_R11B3 landed d1eabe81db after restart recovery (2nd since census d08e568148).
+2026-12-16 23:16: P4B_STL2 989933165d queued (12 moves; C6 10/29 drafted = 34%). AFTER: strike P4B_STL4 T3 line '0x00990DC0 0x009901D0' (grep). 3 buildable thunks 0x01229B40/0x0122AD00/0x0122AD20 fold into next pair/ANC kit.
+2026-12-16 23:18: P4A_R11B4 e0eff0716f queued (9 moves + 5 name corrections + 2 PC relabels; STANDIN_LEAF gone).
