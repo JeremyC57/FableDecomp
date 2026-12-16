@@ -1,0 +1,4 @@
+# kit S2_STY (N2 round 12): two straddle B6a selves of CAIStateGroup_MinionReactToPlayerInteraction with their one wrong binder (IsRunnable)
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0092ecd0	B6a_self_signature	signature	X_self	respell_existing_model	?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z	0092ecd0,00930a70	
+0092ed40	B6a_self_signature	signature	X_self	respell_existing_model	?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z	0092ed40,00930a70	

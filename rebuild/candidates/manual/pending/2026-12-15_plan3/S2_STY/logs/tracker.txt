@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0092ecd0	split_fixable	->	agree_pdb	1	?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z
+MOVE	0092ed40	split_fixable	->	agree_pdb	1	?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

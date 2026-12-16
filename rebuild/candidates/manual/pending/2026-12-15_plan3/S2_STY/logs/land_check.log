@@ -1,0 +1,60 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_rows15 HEAD=f9dc91a594
+[step 0] 01:00:37 +1s
+[step 0b] 01:00:45 +9s
+[step 0e] 01:00:47 +11s
+header snapshot: 3 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 01:00:47 +11s
+[step 1e] 01:00:47 +11s
+header policy: 3 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 01:00:48 +12s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 3
+[step 2] 01:00:48 +12s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 01:00:49 +13s
+table lines 6 to apply; 0 adds already in the table
+{'delete': 4, 'add': 2} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 2 replaced (in-place rows) 0
+descriptive lines added/replaced 2 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1028, now 1028; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+[step 3b] 01:00:50 +14s
+# residual binders: 0
+[step 4] 01:00:53 +17s
+regrade 3 / 3 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 01:01:02 +26s
+[step 5] 01:01:02 +26s
+pk_all EQ 1 NOADDR 15 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 01:01:08 +32s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 01:01:08 +32s
+strong-definition pre-check: 3 row objects, 1 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 6 candidate objects read (2 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt
+[step 7] 01:01:16 +40s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 01:01:16 +40s
+rename equality 0092ecd0: OBJEQ_RENAME PASS (3 map lines, 8 sections, 9 symbols)
+rename equality 0092ed40: OBJEQ_RENAME PASS (1 map lines, 5 sections, 7 symbols)
+rename equality 00930a70: OBJEQ_RENAME PASS (2 map lines, 12 sections, 24 symbols)
+[step 7d] 01:01:19 +43s
+[step 7b] 01:01:19 +43s
+owner link: 3 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 01:01:20 +44s
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 3
+[step 9] 01:01:30 +54s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 01:01:30 +54s
+[step end] 01:01:30 +54s
+steps (s): 0=8 0b=2 0e=0 1=0 1e=1 1b=0 2=1 3=1 3b=3 4=9 4b=0 5=6 6=0 6b=8 7=0 7c=3 7d=0 7b=1 8=10 9=0 10=0 total=54
+KIT_S2_STY_GATES_PASS

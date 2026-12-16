@@ -1,0 +1,4 @@
+address	leaf
+0092ecd0	?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z
+0092ed40	?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z
+00930a70	?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ

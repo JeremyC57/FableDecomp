@@ -1,0 +1,3 @@
+owner	old	new	target
+0092ecd0	?s_tooFarDistanceSquared@?1??IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPBVCThing@@@Z@4MB	?s_tooFarDistanceSquared@?1??IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z@4MB	013bb6b8
+0092ecd0	?$S1@?1??IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPBVCThing@@@Z@4IA	?$S1@?1??IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z@4IA	013bb6bc
