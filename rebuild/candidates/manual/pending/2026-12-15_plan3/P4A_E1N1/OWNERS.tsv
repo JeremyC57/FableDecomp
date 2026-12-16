@@ -1,0 +1,7 @@
+address	leaf
+00ba92b0	??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z
+00bd86a0	??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z
+00bd8680	??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z
+00ba1ac0	??0CEnginePrimitiveManager2DStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bd1f30	??0CEnginePrimitiveManager2DAnimatedMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bd1ef0	??0CEnginePrimitiveManagerAnimatedMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z

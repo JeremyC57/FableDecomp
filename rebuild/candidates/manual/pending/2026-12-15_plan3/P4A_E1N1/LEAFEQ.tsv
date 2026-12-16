@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+00ba92b0	?ScalarDeletingDestructor@CEnginePrimitiveManager2DStaticMeshes@@QAEPAXI@Z	??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z	?Dtor@CEnginePrimitiveManager2DStaticMeshes@@QAEXXZ	??1CEnginePrimitiveManagerStaticMeshesBase@@UAE@XZ
+00ba1ac0	??0CEnginePrimitiveManager2DStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManager2DStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bd86a0	?ScalarDeletingDestructor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEPAXI@Z	??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z	?Dtor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEXXZ	??1CEnginePrimitiveManagerAnimatedMeshesBase@@UAE@XZ
+00bd1f30	??0CEnginePrimitiveManager2DAnimatedMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManager2DAnimatedMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bd8680	?CEnginePrimitiveManagerAnimatedMeshes_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerAnimatedMeshes@@HI@Z	??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z	?CEnginePrimitiveManagerAnimatedMeshes_dtor@@YIXPAVCEnginePrimitiveManagerAnimatedMeshes@@@Z	??1CEnginePrimitiveManagerAnimatedMeshesBase@@UAE@XZ
+00bd1ef0	??0CEnginePrimitiveManagerAnimatedMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerAnimatedMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
