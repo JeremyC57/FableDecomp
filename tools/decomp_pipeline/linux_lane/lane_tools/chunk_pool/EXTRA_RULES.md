@@ -982,4 +982,8 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
     own current name is a consistency check, not proof. No anonymous-namespace hash is asserted from a PDB (retail's RTTI hashes
     differ from the PDBs' TPI hashes). The mechanism that closes such records is a measured tools change, counted apart in the
     tracker.
+  - R11, PDB-hint placement: a name present in both PDB name sets proves the spelling exists, not which retail address holds it.
+    Placement needs two sources: both PDBs' object order (name-blind: the bracket ordinal gives the proc, then it is compared with the
+    hint), or one PDB's order plus an independent check (a vftable slot of the hint's RTTI class, or a caller match through an
+    agree_pdb caller's proc in the other PDB). A size or `ret N` fit is a filter, not a source.
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
