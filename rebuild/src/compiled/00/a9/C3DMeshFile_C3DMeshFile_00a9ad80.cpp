@@ -31,7 +31,7 @@
 
 class CHandleBasedMemoryPool;
 class CScratchBuffer;
-extern CScratchBuffer g_ScratchBuffer;               // 0x013CB498
+extern CScratchBuffer GScratchBuffer;               // 0x013CB498
 
 struct CTemporaryBuffer {                            // 0x18 bytes (Ego_r.pdb)
     CTemporaryBuffer(unsigned long size, CHandleBasedMemoryPool* pool, CScratchBuffer* scratch);   // 0x00A98860
@@ -81,7 +81,7 @@ CCountedPointer<C3DMeshFile> C3DMeshFileLoader::LoadMeshFileCompressed(const voi
         return LoadMeshFile(stream);
     }
     unsigned long decompressedSize = *(const unsigned long*)data;
-    CTemporaryBuffer buffer(decompressedSize + 3, &pool, &g_ScratchBuffer);
+    CTemporaryBuffer buffer(decompressedSize + 3, &pool, &GScratchBuffer);
     unsigned char* dst = (unsigned char*)buffer.Data;
     unsigned long outLength = decompressedSize;
     lzo1x_decompress_asm_fast((const unsigned char*)data + 4, size - 4, dst, &outLength, 0);

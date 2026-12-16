@@ -1,0 +1,2 @@
+01228930	013b83d0	?GGame@@3VCGame@@A	added
+0122a9e0	013cb2f8	?GInkeyBuffer@@3VCInkeyBuffer@@A	added

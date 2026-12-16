@@ -1,0 +1,17 @@
+??$?0VC3DAnimFileRootChunk@@@?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@ABV?$CCountedPointer@VC3DAnimFileRootChunk@@@@@Z
+??0?$CCountedPointer@VC3DAnimFile@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VC3DAnimFile@@@@QAE@PAVC3DAnimFile@@@Z
+??0?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAE@PAVC3DAnimFileRootChunk@@@Z
+??0?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@PAVCChunkedFileSuperChunk@@@Z
+??0C3DAnimFileRootChunk@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CCountedPointer@VC3DAnimFile@@@@QAE@XZ
+??1?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAE@XZ
+??1?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@XZ
+??1CDataInputStream@@UAE@XZ
+??1CMemoryDataInputStream@@UAE@XZ
+??C?$CCountedPointer@VC3DAnimFileRootChunk@@@@QBEPAVC3DAnimFileRootChunk@@XZ
+??D?$CCountedPointer@VC3DAnimFile@@@@QBEAAVC3DAnimFile@@XZ
+??_GC3DAnimFileRootChunk@@UAEPAXI@Z
+?SetFileComment@CChunkedFile@@QAEXABVCCharString@@@Z
+?SetVersion@CChunkedFile@@QAEXK@Z

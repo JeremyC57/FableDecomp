@@ -1,9 +1,9 @@
 // C3DAnimation2::InitialiseAnimationInstance(C3DAnimation2& shared_anim, const C3DMesh2& mesh, bool fit_to_mesh, float* out_match) -- make this animation an instance of the shared one: copy its frame count, rate and stats, register in its instance list, build the sequences in the scratch buffer, then move them into a movable-resource block (or the allocator's own memory); out_match gets the matched-sequence ratio; false when the resource allocation fails
-// Leaf: ?InitialiseAnimationInstance@
+// Leaf: ?InitialiseAnimationInstance@C3DAnimation2@@QAE_NAAV1@ABVC3DMesh2@@_NPAM@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A50C20, 611 bytes, thiscall `ret 10h`; lib_3d_animation_2.obj (Ego_r index 57).
 // Callees: _Rb_tree<CCharString,pair<const CCharString,float>,...>::operator= 0x00A54A90 (TimingEvents), CBaseIntelligentPointer ctor
 //   0x00A01B10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90 / dtor 0x00A01C10 (CIntelligentPointer<C3DAnimation2> vtable 0x0129D50C),
-//   malloc 0x00BFEA0E (list node), CScratchBuffer::Lock 0x009F4980 / Unlock 0x009F49A0 on g_ScratchBuffer 0x013CB498 (GetByteSize
+//   malloc 0x00BFEA0E (list node), CScratchBuffer::Lock 0x009F4980 / Unlock 0x009F49A0 on GScratchBuffer 0x013CB498 (GetByteSize
 //   inline: NoBytes +0x10), CSimpleMemoryPool SetMemoryPool 0x00A5C7E0 / CalculateMemoryAllocatedByClient 0x00A5C850 / Reset
 //   0x00A5C790 / SetCapacity 0x00A5C5C0 / Allocate 0x00A5C910, InitialiseAnimationSequences 0x00A50510,
 //   CMovableResourceMemoryPool::AllocateResource 0x00A62E40, CHandleBasedMemoryPool::GetPointerFromHandle 0x00A026B0,
@@ -58,7 +58,7 @@ private:
     bool           Locked;                                   // +0x0c
     long           NoBytes;                                  // +0x10
 };
-extern CScratchBuffer g_ScratchBuffer;                       // 0x013CB498
+extern CScratchBuffer GScratchBuffer;                       // 0x013CB498
 bool C3DAnimation2::InitialiseAnimationInstance(C3DAnimation2& shared_anim, const C3DMesh2& mesh, bool fit_to_mesh, float* out_match)
 {
     CScopedLockFlagBool lock(LockedFromMemMemoryRelocation);
@@ -73,8 +73,8 @@ bool C3DAnimation2::InitialiseAnimationInstance(C3DAnimation2& shared_anim, cons
     shared_anim.InstanceList.push_back(CIntelligentPointer<C3DAnimation2>(this));
     {
         void* temp_buffer = 0;
-        g_ScratchBuffer.Lock(&temp_buffer);
-        unsigned long buffer_size = g_ScratchBuffer.GetByteSize();
+        GScratchBuffer.Lock(&temp_buffer);
+        unsigned long buffer_size = GScratchBuffer.GetByteSize();
         Allocator->SetMemoryPool(temp_buffer, buffer_size);
         unsigned long matches = 0;
         InitialiseAnimationSequences(shared_anim, mesh, fit_to_mesh, matches);
@@ -82,7 +82,7 @@ bool C3DAnimation2::InitialiseAnimationInstance(C3DAnimation2& shared_anim, cons
         unsigned long temp_size = Allocator->CalculateMemoryAllocatedByClient();
         if (MemoryPool) {
             if (!MemoryPool->AllocateResource(&MemoryHandle, this, temp_size, 0)) {
-                g_ScratchBuffer.Unlock();
+                GScratchBuffer.Unlock();
                 return false;
             }
             void* dest_buffer = MemoryPool->GetPointerFromHandle(MemoryHandle);
@@ -96,7 +96,7 @@ bool C3DAnimation2::InitialiseAnimationInstance(C3DAnimation2& shared_anim, cons
             memcpy(dest_buffer, temp_buffer, temp_size);
             RelocateData(0, temp_buffer, dest_buffer, temp_size);
         }
-        g_ScratchBuffer.Unlock();
+        GScratchBuffer.Unlock();
         if (out_match)
             *out_match = (float)matches / (float)std::max(SequenceCount, 1UL);
         return true;

@@ -1,0 +1,25 @@
+# leaf ??0C3DMeshFile@@AAE@ABV?$CCountedPointer@VC3DMeshFileRootChunk@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetVersion@CChunkedFile@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?SetFileComment@CChunkedFile@@QAEXABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0C3DMeshFileRootChunk@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMemoryDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DMeshFileRootChunk@@@@QBEPAVC3DMeshFileRootChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VC3DMeshFile@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DMeshFile@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VC3DMeshFile@@@@QBEAAVC3DMeshFile@@XZ
+EQ	EQ	00a99fd0	a2,b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z
+EQ	EQ	00a9cb20	a2,b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z
+EQ	EQ	00a9cb50	a2,b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0VC3DMeshFileRootChunk@@@?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@ABV?$CCountedPointer@VC3DMeshFileRootChunk@@@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GC3DMeshFileRootChunk@@UAEPAXI@Z
+EQ	EQ	00a9d2a0	c	pickany	30	30	n	y	??_GC3DMeshFile@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@PAVCChunkedFileSuperChunk@@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAE@PAVC3DMeshFileRootChunk@@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VC3DMeshFile@@@@QAE@PAVC3DMeshFile@@@Z
+EQ	EQ	00a9ad80	c	strong	210	210	n	n	??0C3DMeshFile@@QAE@XZ
+EQ	EQ	00a9b640	a2,b,c	strong	244	244	n	n	?LoadMeshFile@C3DMeshFileLoader@@QAE?AV?$CCountedPointer@VC3DMeshFile@@@@AAVCDataInputStream@@@Z
+EQ	EQ	00a9b740	b,c	strong	250	250	n	n	?LoadMeshFileCompressed@C3DMeshFileLoader@@QAE?AV?$CCountedPointer@VC3DMeshFile@@@@PBXKAAVCHandleBasedMemoryPool@@@Z

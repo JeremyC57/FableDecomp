@@ -52,7 +52,7 @@ public:
     bool Lock(void** buffer);                            // 0x009F4980
     void Unlock();                                       // 0x009F49A0
 };
-extern CScratchBuffer g_ScratchBuffer;                   // 0x013CB498
+extern CScratchBuffer GScratchBuffer;                   // 0x013CB498
 class CGameEventPackageSet {
 public:
     long CompressIntoBuffer(unsigned char* buffer) const;   // 0x009F19A0
@@ -76,11 +76,11 @@ public:
 void CMainGameComponent::AddEventPackageSetToSave(const CGameEventPackageSet* set)
 {
     void* buffer;
-    if (g_ScratchBuffer.Lock(&buffer))
+    if (GScratchBuffer.Lock(&buffer))
     {
         long size = set->CompressIntoBuffer((unsigned char*)buffer);
         EventPackageFile.Write(&size, 4, NULL);
         EventPackageFile.Write(buffer, size, NULL);
-        g_ScratchBuffer.Unlock();
+        GScratchBuffer.Unlock();
     }
 }

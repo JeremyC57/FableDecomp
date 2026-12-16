@@ -48,7 +48,7 @@ private:
     bool           Locked;                                   // +0x0c
     long           NoBytes;                                  // +0x10
 };
-extern CScratchBuffer g_ScratchBuffer;                       // 0x013CB498
+extern CScratchBuffer GScratchBuffer;                       // 0x013CB498
 bool C3DAnimation2::InitialiseAnimationInstance(C3DAnimation2& shared_anim, const C3DMesh2& mesh, bool fit_to_mesh, float* out_match)
 {
     CScopedLockFlagBool lock(LockedFromMemMemoryRelocation);
@@ -63,8 +63,8 @@ bool C3DAnimation2::InitialiseAnimationInstance(C3DAnimation2& shared_anim, cons
     shared_anim.InstanceList.push_back(CIntelligentPointer<C3DAnimation2>(this));
     {
         void* temp_buffer = 0;
-        g_ScratchBuffer.Lock(&temp_buffer);
-        unsigned long buffer_size = g_ScratchBuffer.GetByteSize();
+        GScratchBuffer.Lock(&temp_buffer);
+        unsigned long buffer_size = GScratchBuffer.GetByteSize();
         Allocator->SetMemoryPool(temp_buffer, buffer_size);
         unsigned long matches = 0;
         InitialiseAnimationSequences(shared_anim, mesh, fit_to_mesh, matches);
@@ -72,7 +72,7 @@ bool C3DAnimation2::InitialiseAnimationInstance(C3DAnimation2& shared_anim, cons
         unsigned long temp_size = Allocator->CalculateMemoryAllocatedByClient();
         if (MemoryPool) {
             if (!MemoryPool->AllocateResource(&MemoryHandle, this, temp_size, 0)) {
-                g_ScratchBuffer.Unlock();
+                GScratchBuffer.Unlock();
                 return false;
             }
             void* dest_buffer = MemoryPool->GetPointerFromHandle(MemoryHandle);
@@ -86,7 +86,7 @@ bool C3DAnimation2::InitialiseAnimationInstance(C3DAnimation2& shared_anim, cons
             memcpy(dest_buffer, temp_buffer, temp_size);
             RelocateData(0, temp_buffer, dest_buffer, temp_size);
         }
-        g_ScratchBuffer.Unlock();
+        GScratchBuffer.Unlock();
         if (out_match)
             *out_match = (float)matches / (float)std::max(SequenceCount, 1UL);
         return true;
@@ -106,7 +106,7 @@ static unsigned char g_scratch[64]; static int g_locked = 0;
 CScratchBuffer::~CScratchBuffer() { }
 bool CScratchBuffer::Lock(void** buffer) { Log('L'); Buffer = g_scratch; NoBytes = sizeof(g_scratch); Locked = true; g_locked = 1; *buffer = Buffer; return true; }
 void CScratchBuffer::Unlock() { Log('U'); Locked = false; g_locked = 0; }
-CScratchBuffer g_ScratchBuffer;
+CScratchBuffer GScratchBuffer;
 
 // CSimpleMemoryPool doubles.
 static void* g_setMem[2]; static unsigned long g_setSize[2]; static int g_setN = 0;

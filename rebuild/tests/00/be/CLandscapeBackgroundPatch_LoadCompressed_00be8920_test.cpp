@@ -14,7 +14,7 @@
 #undef protected
 
 class CScratchBuffer { public: int Unused; };
-CScratchBuffer g_ScratchBuffer;
+CScratchBuffer GScratchBuffer;
 namespace NEngineInternal { CEngineLandscapeRenderer* GPLandscapeRenderer; }
 
 static unsigned char g_tempData[64];
@@ -95,7 +95,7 @@ int main()
     in.SourceChunkBytesRemaining = 16; in.StreamSource = (const unsigned char*)words;
     if (!patch->LoadCompressed(*(CMemoryDataInputStream*)&in, 1.25f, -2.5f)) return Fail(1);
     if (g_overflowCalls != 0 || g_tempCtors != 1 || g_tempSize != 11) return Fail(2);
-    if (g_tempPool != g_pool || g_tempScratch != &g_ScratchBuffer) return Fail(3);
+    if (g_tempPool != g_pool || g_tempScratch != &GScratchBuffer) return Fail(3);
     if (g_lzoCalls != 1 || g_lzoSrc != (const unsigned char*)words + 8 || g_lzoLen != 4 || g_lzoDst != g_tempData || g_lzoSeenOut != 11) return Fail(4);
     if (g_setPosCalls != 1 || g_setPos != 12 || in.StreamPos != 12) return Fail(5);
     if (g_subCtors != 1 || g_subData != g_tempData || g_subSize != 8) return Fail(6);

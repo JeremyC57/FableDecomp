@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/01/22/global_GlobalMethodTailThunk01228930_01228930_test.cpp: new local class StaticStringModel (no shared header)
+NOTE	rebuild/tests/01/22/global_GlobalMethodTailThunk0122a9e0_0122a9e0_test.cpp: new local class StaticStringModel (no shared header)

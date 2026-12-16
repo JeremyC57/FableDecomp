@@ -41,7 +41,7 @@ extern "C" int __cdecl lzo1x_decompress_asm_fast(const unsigned char* src, unsig
 #include "engine/CMemoryDataInputStream.h"
 class CHandleBasedMemoryPool;
 class CScratchBuffer;
-extern CScratchBuffer g_ScratchBuffer;                       // 0x013CB498
+extern CScratchBuffer GScratchBuffer;                       // 0x013CB498
 struct CTemporaryBuffer {                                    // 0x18 bytes
     CTemporaryBuffer(unsigned long size, CHandleBasedMemoryPool* pool, CScratchBuffer* scratch);   // 0x00A98860
     virtual ~CTemporaryBuffer();                             // 0x00A98910 (Ego_r + FableWin UAE; the one slot of vftable 0x0129DFD8)
@@ -117,7 +117,7 @@ bool CLocalDetailCacheMap::CObjectCacheGroupCollection::LoadContents(CEngineStat
         CMemoryDataInputStream stream(blocks->GetBlockData(FileBlockPos) + OffsetIntoFileBlock, FileBlockSize - OffsetIntoFileBlock);
         long uncompressedSize = stream.ReadSLONG();
         long compressedSize = stream.ReadSLONG();
-        CTemporaryBuffer buffer(uncompressedSize + 3, g_pEngineGlobals_01436ea8->LocalDetailPool->HandlePool, &g_ScratchBuffer);
+        CTemporaryBuffer buffer(uncompressedSize + 3, g_pEngineGlobals_01436ea8->LocalDetailPool->HandlePool, &GScratchBuffer);
         unsigned int written = uncompressedSize + 3;
         lzo1x_decompress_asm_fast(stream.ReadConstData(compressedSize), compressedSize, buffer.GetData(), &written, 0);
         CMemoryDataInputStream contents(buffer.GetData(), uncompressedSize);

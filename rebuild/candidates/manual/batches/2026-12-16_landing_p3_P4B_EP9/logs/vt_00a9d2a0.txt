@@ -1,0 +1,5 @@
+00a9d2a0.obj ??_7C3DMeshFile@@6B@ retail 0129e0d8 slots 1 OK notes 0
+  0 OK 00a9d2a0 ??_EC3DMeshFile@@UAEPAXI@Z ??_G bytes EQ (30)
+00a9d2a0.obj ??_7C3DMeshFileRootChunk@@6B@ retail 0129e090 slots 11 OK notes 0
+  0 OK 00a9ce20 ??_EC3DMeshFileRootChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

@@ -6549,7 +6549,6 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ?erase@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@PAV3@0@Z	00412450	00412b20
 ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	00414c90
 ?InitFromCompressedBuffer@CGameEventPackageSet@@QAEXPBE@Z	009f1ac0	00416148
-?g_ScratchBuffer@@3VCScratchBuffer@@A	013cb498	00416148
 ?CompressIntoBuffer@CGameEventPackageSet@@QBEJPAE@Z	009f19a0	004161a7
 ?AddFrameTime@CFrameRateSmoother@@QAEXN@Z	0049b9e0	00416202
 ?GetSmoothedTime@CFrameRateSmoother@@QBENXZ	0049b990	00416219
@@ -16569,7 +16568,6 @@ __setdefaultprecision	0040135c	00401067
 ??$_Construct@VCHeroSoulsWaveDef@@V1@@std@@YIXPAVCHeroSoulsWaveDef@@ABV1@@Z	00f26f00	00f28bd0
 ?CUnprovenGlobal_013CA8A8@@3VCVertexShaderConstantLayoutEmpty@@A	013ca8a8	01224140
 ?GInkeyBuffer@@3VCInkeyBuffer@@A	013cb2f8	01224250
-?CUnprovenGlobal_013CB498@@3VCScratchBuffer@@A	013cb498	01224270
 ?g_CUnprovenAngle_012a1140@@3NB	012a1140	01224600
 ?g_CUnprovenCosThreshold_01436e04@@3MA	01436e04	01224600
 ?g_CUnprovenScale_012a1138@@3MB	012a1138	01224600
@@ -28126,7 +28124,7 @@ _GExtraFramesToWaitBeforeProgressRender	01378880	004a3740
 ??4?$CCountedPointer@VCVertexBufferWin32@@@@QAEAAV0@ABV0@@Z	00b8ebc0	00b8dcd0
 ?Reset@?$CCountedPointer@VCVertexBufferWin32@@@@QAEXPAVCVertexBufferWin32@@@Z	00b8ec10	00b8dcd0
 ?insert@?$vector@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@V?$allocator@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAEPAU?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@2@PAU32@ABU32@@Z	00b8f950	00b8dcd0
-?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B	013babd0	00683c10
+?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B	013babd0	0121e480
 ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z	00681500	00683c10
 ?GetBlurredAttitude@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@W42@@Z	00700120	00683c10
 ?GetThingOpinionOfPlayer@COpinionReactionManager@@QBEMABVCThing@@W4EOpinion@@@Z	00701750	00683c10
@@ -36240,7 +36238,7 @@ _COS_45	013bad6c	0121ee10
 ?SaveEventPackage@CInputManager@@IAEXXZ	009f53c0	009f57a0
 ?SetAsCharPressed@CInputEvent@@QAEXGN@Z	00a03cb0	009f57a0
 ?SetAsCharReleased@CInputEvent@@QAEXGN@Z	00a03ce0	009f57a0
-?GScratchBuffer@@3VCScratchBuffer@@A	013cb498	0122a9f0
+?GScratchBuffer@@3VCScratchBuffer@@A	013cb498	01224270
 ?g_KeyRedefinerFlag@@3EA	013b864f	00408820
 ?Erase_00696970@CRetailTree@@QAEXPAUSNode@@@Z	00696970	012292e0
 ?Erase@CRetailTree@@QAEXPAUSNode@@@Z	007ae0e0	01229d00

@@ -1,0 +1,48 @@
+addr       parity           behav  name
+01224270   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+01224270   WARN RELOC_NAME: _$E2 -> 0122a9f0 labelled '`dynamic atexit destructor for 'GScratchBuffer'`'
+01224270   RELOCATION_MATCH PASS   `dynamic initializer for 'GScratchBuffer''
+004161a7   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+004161a7   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+004161a7   WARN SHARED_HEADER_AVAILABLE CGameEventPackageSet (engine/CGameEventPackageSet.h)
+004161a7   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004161a7   RELOCATION_MATCH PASS   AddEventPackageSetToSave
+00416148   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00416148   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+00416148   WARN SHARED_HEADER_AVAILABLE CGameEventPackageSet (engine/CGameEventPackageSet.h)
+00416148   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00416148   RELOCATION_MATCH PASS   GetEventPackageSetFromSave
+009a6610   WARN SHARED_HEADER_AVAILABLE CInputManagerInit (engine/CInputManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDisplayManagerInit (engine/CDisplayManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CSystemManagerInit (engine/CSystemManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDeviceResetCallback (engine/CDeviceResetCallback.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CMeshBankManager (engine/CMeshBankManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009a6610   RELOCATION_MATCH PASS   Initialise
+009a60d0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009a60d0   WARN SHARED_HEADER_AVAILABLE CDeviceResetCallback (engine/CDeviceResetCallback.h)
+009a60d0   WARN SHARED_HEADER_AVAILABLE CMeshBankManager (engine/CMeshBankManager.h)
+009a60d0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009a60d0   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+009a60d0   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009a60d0   RELOCATION_MATCH PASS   Uninitialise
+00bde860   WARN SHARED_HEADER_AVAILABLE CMovableResourceMemoryPool (engine/CMovableResourceMemoryPool.h)
+00bde860   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bde860   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bde860   WARN SHARED_HEADER_AVAILABLE CLocalDetailCacheMap (engine/CLocalDetailCacheMap.h)
+00bde860   WARN RELOC_NAME: ?Allocate@CMovableResourceMemoryPool@@QAEPAXIPAVCMovableResource@@@Z -> 00bd9af0 labelled 'CEngineLandscapeMemoryManager::AllocVirtual'
+00bde860   RELOCATION_MATCH PASS   LoadContents
+009f4a30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  01224270 RELOCATION_MATCH StaticInitialization::_$E1
+  004161a7 RELOCATION_MATCH CMainGameComponent::?AddEventPackageSetToSave@CMainGameComponent@@IAEXPBVCGameEventPackageSet@@@Z
+  00416148 RELOCATION_MATCH CMainGameComponent::?GetEventPackageSetFromSave@CMainGameComponent@@IAE_NPAVCGameEventPackageSet@@@Z
+  009a6610 RELOCATION_MATCH CSystemManager::?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
+  009a60d0 RELOCATION_MATCH CSystemManager::?Uninitialise@CSystemManager@@QAEXXZ
+  00bde860 RELOCATION_MATCH CLocalDetailCacheMap::CObjectCacheGroupCollection::?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+  009f4a30 RELOCATION_MATCH CScratchBuffer::??_GCScratchBuffer@@UAEPAXI@Z

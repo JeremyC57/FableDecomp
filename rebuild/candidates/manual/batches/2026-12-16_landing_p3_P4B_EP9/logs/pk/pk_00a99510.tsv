@@ -1,0 +1,25 @@
+# leaf ?LoadAnimFileCompressed@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VC3DAnimFile@@@@PBXKAAVCHandleBasedMemoryPool@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetVersion@CChunkedFile@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?SetFileComment@CChunkedFile@@QAEXABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0C3DAnimFileRootChunk@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMemoryDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DAnimFileRootChunk@@@@QBEPAVC3DAnimFileRootChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VC3DAnimFile@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DAnimFile@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VC3DAnimFile@@@@QBEAAVC3DAnimFile@@XZ
+EQ	EQ	00a99fd0	a2,b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z
+EQ	EQ	00a99fe0	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z
+EQ	EQ	00a9a000	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0VC3DAnimFileRootChunk@@@?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@ABV?$CCountedPointer@VC3DAnimFileRootChunk@@@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GC3DAnimFileRootChunk@@UAEPAXI@Z
+EQ	EQ	00a98f40	a2,b,c	strong	94	94	n	y	??0C3DAnimFile@@AAE@ABV?$CCountedPointer@VC3DAnimFileRootChunk@@@@@Z
+EQ	EQ	00a9a730	c	pickany	30	30	n	y	??_GC3DAnimFile@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@PAVCChunkedFileSuperChunk@@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAE@PAVC3DAnimFileRootChunk@@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VC3DAnimFile@@@@QAE@PAVC3DAnimFile@@@Z
+EQ	EQ	00a98e60	c	strong	210	210	n	n	??0C3DAnimFile@@QAE@XZ
+EQ	EQ	00a99420	a,b,c	strong	226	226	y	y	?LoadAnimFile@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VC3DAnimFile@@@@AAVCDataInputStream@@@Z

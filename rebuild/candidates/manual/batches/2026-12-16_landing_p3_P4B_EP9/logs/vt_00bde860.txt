@@ -1,0 +1,9 @@
+00bde860.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 1 BAD notes 0
+  0 BAD 009d5110 ?v00@CMovableResource@@UAEXXZ want ??_ECMovableResource@@UAEPAXI@Z;??_GCMovableResource@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+00bde860.obj ??_7CObjectTypeCollection@CLocalDetailCacheMap@@6B@ retail 012a7d9c slots 1 BAD notes 0
+  0 BAD 00bdf9b0 ?v00@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXXZ want ??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00bddde0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 1 emitted (our table is short)
+GATE2 BAD

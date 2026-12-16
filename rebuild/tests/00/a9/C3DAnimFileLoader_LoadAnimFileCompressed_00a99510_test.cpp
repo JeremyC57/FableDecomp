@@ -18,7 +18,7 @@
 #pragma ALT("??0CTemporaryBuffer@@QAE@KPAVCHandleBasedMemoryPool@@PAVCScratchBuffer@@@Z", "@TempBufCtor@20")
 #pragma ALT("??1CTemporaryBuffer@@UAE@XZ", "@TempBufDtor@8")
 #pragma ALT("?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z", "@LoadChunked@16")
-#pragma ALT("?g_ScratchBuffer@@3VCScratchBuffer@@A", "_g_scratch")
+#pragma ALT("?GScratchBuffer@@3VCScratchBuffer@@A", "_g_scratch")
 #pragma ALT("?CreateNewInstance@C3DAnimFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ", "_UnusedSlot")
 #pragma ALT("?GetChunkDescription@C3DAnimFileRootChunk@@UBE?BVCCharString@@XZ", "_UnusedSlot")
 #pragma ALT("?ReadFromFile@C3DAnimFileRootChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z", "_UnusedSlot")

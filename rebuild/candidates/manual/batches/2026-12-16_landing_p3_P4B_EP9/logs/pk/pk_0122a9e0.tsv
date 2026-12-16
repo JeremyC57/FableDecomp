@@ -1,0 +1,5 @@
+# leaf _$E2  source_a=yes  
+EQ	EQ	009f49b0	c	pickany	18	18	n	n	??0CInkeyBuffer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CInkeyBuffer@@UAE@XZ
+EQ	EQ	009f49e0	c	pickany	30	30	n	n	??_GCInkeyBuffer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	32	-	n	n	_$E1

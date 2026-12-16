@@ -1,0 +1,5 @@
+# leaf ??_GCScratchBuffer@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	009f4a00	c	pickany	18	18	n	n	??0CScratchBuffer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScratchBuffer@@UAE@XZ
+NOADDR	NOADDR	-	-	static	32	-	n	n	_$E1
+NOADDR	NOADDR	-	-	static	10	-	n	n	_$E2

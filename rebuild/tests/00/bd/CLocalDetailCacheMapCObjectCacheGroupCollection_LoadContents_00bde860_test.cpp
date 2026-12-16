@@ -103,7 +103,7 @@ public:
 };
 class CHandleBasedMemoryPool;
 class CScratchBuffer;
-extern CScratchBuffer g_ScratchBuffer;                       // 0x013CB498
+extern CScratchBuffer GScratchBuffer;                       // 0x013CB498
 struct CTemporaryBuffer {                                    // 0x18 bytes
     CTemporaryBuffer(unsigned long size, CHandleBasedMemoryPool* pool, CScratchBuffer* scratch);   // 0x00A98860
     ~CTemporaryBuffer();                                     // 0x00A98910
@@ -180,7 +180,7 @@ bool CLocalDetailCacheMap::CObjectCacheGroupCollection::LoadContents(CEngineStat
         CMemoryDataInputStream stream(blocks->GetBlockData(FileBlockPos) + OffsetIntoFileBlock, FileBlockSize - OffsetIntoFileBlock);
         long uncompressedSize = stream.ReadLong();
         long compressedSize = stream.ReadLong();
-        CTemporaryBuffer buffer(uncompressedSize + 3, g_pEngineGlobals_01436ea8->LocalDetailPool->HandlePool, &g_ScratchBuffer);
+        CTemporaryBuffer buffer(uncompressedSize + 3, g_pEngineGlobals_01436ea8->LocalDetailPool->HandlePool, &GScratchBuffer);
         unsigned int written = uncompressedSize + 3;
         lzo1x_decompress_asm_fast(stream.GetDataAndSkip(compressedSize), compressedSize, buffer.GetData(), &written, 0);
         CMemoryDataInputStream contents(buffer.GetData(), uncompressedSize);
@@ -212,7 +212,7 @@ bool CLocalDetailCacheMap::CObjectCacheGroupCollection::LoadContents(CEngineStat
 class CScratchBuffer { public: int dummy; };
 class CLocalDetailCacheMap::CObjectTypeCollectionPalette { public: int dummy; };
 static CLocalDetailCacheMap::CObjectTypeCollectionPalette g_palette;
-CScratchBuffer g_ScratchBuffer;
+CScratchBuffer GScratchBuffer;
 static CEngineGlobals g_globals; CEngineGlobals* g_pEngineGlobals_01436ea8 = &g_globals;
 static CMovableResourceMemoryPool g_pool; static CHandleBasedMemoryPool* g_handlePool = (CHandleBasedMemoryPool*)0x1234;
 static int g_allocs, g_allocFailAt, g_lzss, g_loads, g_unloads, g_addRequests, g_releaseRequests, g_bufferCtor, g_bufferDtor, g_streamCtor, g_streamDtor;
@@ -300,7 +300,7 @@ int main()
         CHECK(f.Run() == true);
         CHECK(g_addRequests == 1 && g_addPos == 0x40 && g_addSize == 40 && !g_addPriority);
         CHECK(g_releaseRequests == 1 && g_releasePos == 0x40 && !f.group.Loading);
-        CHECK(g_bufferCtor == 1 && g_bufferDtor == 1 && g_bufferSize == 12 + 3 && g_bufferPool == g_handlePool && g_bufferScratch == &g_ScratchBuffer);
+        CHECK(g_bufferCtor == 1 && g_bufferDtor == 1 && g_bufferSize == 12 + 3 && g_bufferPool == g_handlePool && g_bufferScratch == &GScratchBuffer);
         CHECK(g_lzss == 1 && g_lzssSrc == g_block + 16 && g_lzssSrcLen == 12 && g_lzssDstLen != 0 && *g_lzssDstLen == 12);
         CHECK(g_streamCtor == 2 && g_streamDtor == 2);
         CHECK(g_allocs == 2 && g_allocOwner == &f.group);

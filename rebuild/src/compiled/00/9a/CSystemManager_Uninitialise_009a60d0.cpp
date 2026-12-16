@@ -1,6 +1,7 @@
 // CSystemManager::Uninitialise() -- tears the system layer down: releases the manager counted pointers, the global
 // drive manager and the global registered-entry table, unhooks the mesh bank from the display's reset callbacks,
 // shuts the scratch buffer, destroys the owned window, deletes the critical section and drops the init count.
+// Leaf: ?Uninitialise@CSystemManager@@QAEXXZ
 // Retail 0x009A60D0, 0x29B bytes. Callees: CInitBaseClass::IsValid 0x0099A330 (`return Valid;`, the
 // manifest label CTCInventoryBase::GetCanItemBeQuickAssigned is propagated), CInitBaseClass::Uninitialise 0x0099A360
 // (tail jump), CDisplayManager::RemoveDeviceResetCallback 0x009BF5A0 (label LSocketServer::CloseSocket is
@@ -72,7 +73,7 @@ namespace NStreamingFontBankGlobals {
 extern unsigned long g_HeadPendingLoadedGlyphs;        // 0x013C5A74
 extern unsigned long g_TailPendingLoadedGlyphs;        // 0x013C5A78
 }
-extern CScratchBuffer g_ScratchBuffer;                 // 0x013CB498
+extern CScratchBuffer GScratchBuffer;                 // 0x013CB498
 extern unsigned char g_SystemInitialiseCount;          // 0x013CA608
 
 class CSystemManager : public CInitBaseClass {
@@ -127,8 +128,8 @@ void CSystemManager::Uninitialise()
         if (PDisplayManager.Data)
             PDisplayManager.Data->RemoveDeviceResetCallback(PMeshBankManager.Data ? &PMeshBankManager.Data->ResetCallback : 0);
         PMeshBankManager.Release();
-        if (((CInitBaseClass*)&g_ScratchBuffer)->IsValid())
-            g_ScratchBuffer.Uninitialise();
+        if (((CInitBaseClass*)&GScratchBuffer)->IsValid())
+            GScratchBuffer.Uninitialise();
         LibDebugManager.Release();
         PDisplayManager.Release();
         if (AttachedToExternalWindow)

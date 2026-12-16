@@ -1,0 +1,17 @@
+??$?0VC3DMeshFileRootChunk@@@?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@ABV?$CCountedPointer@VC3DMeshFileRootChunk@@@@@Z
+??0?$CCountedPointer@VC3DMeshFile@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VC3DMeshFile@@@@QAE@PAVC3DMeshFile@@@Z
+??0?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAE@PAVC3DMeshFileRootChunk@@@Z
+??0?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@PAVCChunkedFileSuperChunk@@@Z
+??0C3DMeshFileRootChunk@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CCountedPointer@VC3DMeshFile@@@@QAE@XZ
+??1?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAE@XZ
+??1?$CCountedPointer@VCChunkedFileSuperChunk@@@@QAE@XZ
+??1CDataInputStream@@UAE@XZ
+??1CMemoryDataInputStream@@UAE@XZ
+??C?$CCountedPointer@VC3DMeshFileRootChunk@@@@QBEPAVC3DMeshFileRootChunk@@XZ
+??D?$CCountedPointer@VC3DMeshFile@@@@QBEAAVC3DMeshFile@@XZ
+??_GC3DMeshFileRootChunk@@UAEPAXI@Z
+?SetFileComment@CChunkedFile@@QAEXABVCCharString@@@Z
+?SetVersion@CChunkedFile@@QAEXK@Z

@@ -14,7 +14,7 @@
 //   long) 0x00994930, CLandscapeBackgroundPatch::Load 0x00BE7D70, ~CDataStream 0x00993B10; globals NEngineInternal::GPLandscapeRenderer
 //   0x01436EA8 (MemoryManager +0x6B0, VirtualMemPool +0x08) and the scratch buffer 0x013CB498.
 // CTemporaryBuffer has no shared header: modelled locally as the landed 0x00A9AD80 / 0x00BDE860 rows do (Ego_r.pdb layout, 0x18 bytes),
-//   with FableWin's inline ?GetBuffer@CTemporaryBuffer@@QAEPAXXZ. The scratch buffer keeps the landed spelling g_ScratchBuffer (the PDB
+//   with FableWin's inline ?GetBuffer@CTemporaryBuffer@@QAEPAXXZ. The scratch buffer keeps the landed spelling GScratchBuffer (the PDB
 //   name is GScratchBuffer: NAME_FIXES.tsv).
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
@@ -35,7 +35,7 @@ extern "C" int lzo1x_decompress_asm_fast(const unsigned char* src, unsigned long
                                          unsigned char* dst, unsigned long* dst_len, void* wrkmem);   // 0x00C069D0
 
 class CScratchBuffer;
-extern CScratchBuffer g_ScratchBuffer;               // 0x013CB498
+extern CScratchBuffer GScratchBuffer;               // 0x013CB498
 struct CTemporaryBuffer {                            // 0x18 bytes (Ego_r.pdb)
     CTemporaryBuffer(unsigned long size, CHandleBasedMemoryPool* pool, CScratchBuffer* scratch);   // 0x00A98860
     virtual ~CTemporaryBuffer();                     // 0x00A98910
@@ -52,7 +52,7 @@ bool CLandscapeBackgroundPatch::LoadCompressed(CMemoryDataInputStream& stream, f
     long uncompressed_size = stream.ReadSLONG();
     long compressed_size = stream.ReadSLONG();
     CTemporaryBuffer temp_buffer(uncompressed_size + 3,
-                                 NEngineInternal::GPLandscapeRenderer->MemoryManager->VirtualMemPool, &g_ScratchBuffer);
+                                 NEngineInternal::GPLandscapeRenderer->MemoryManager->VirtualMemPool, &GScratchBuffer);
     unsigned long output_size = uncompressed_size + 3;
     lzo1x_decompress_asm_fast(stream.ReadConstData(compressed_size), compressed_size,
                               (unsigned char*)temp_buffer.GetBuffer(), &output_size, 0);

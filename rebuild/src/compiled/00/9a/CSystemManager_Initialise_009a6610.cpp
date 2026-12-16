@@ -136,7 +136,7 @@ extern "C" __declspec(dllimport) void* __stdcall ConvertThreadToFiber(void* para
 extern "C" __declspec(dllimport) long __stdcall CoInitialize(void* reserved);                        // [0x01440644]
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(_RTL_CRITICAL_SECTION* cs); // [0x0143FEE4]
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();                                // [0x0143FD6C]
-extern CScratchBuffer g_ScratchBuffer;             // 0x013CB498
+extern CScratchBuffer GScratchBuffer;             // 0x013CB498
 extern unsigned char g_SystemInitialiseCount;      // 0x013CA608
 bool __cdecl DefaultErrorFunc(long code);          // 0x009A5260
 void __fastcall GFInitMaths();                     // 0x00A0DB60 (NF334: Ego_r + FableWin ?GFInitMaths@@YIXXZ)
@@ -259,7 +259,7 @@ long CSystemManager::Initialise(const CSystemManagerInit& init)
         }
         GetCurrentProcess();
         if (init.ScratchBufferSize > 0)
-            g_ScratchBuffer.Initialise(init.ScratchBufferSize);
+            GScratchBuffer.Initialise(init.ScratchBufferSize);
         if (init.Flags & 4) {
             CDisplayManagerInit displayInit(init.DisplayManagerInit);
             displayInit.WindowHandle = ApplicationWinHandle;

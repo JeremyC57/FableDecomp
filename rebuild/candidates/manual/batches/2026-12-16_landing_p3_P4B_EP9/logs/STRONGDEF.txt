@@ -1,0 +1,4 @@
+HEAD	01228930 (pickany) v 0x00413200 (strong): ??0CGame@@QAE@XZ [the landed parent unit 0x01219F00 carries it]
+HEAD	0122a9e0 (pickany) v 0x009F49B0 (strong): ??0CInkeyBuffer@@QAE@XZ [the landed parent unit 0x01224250 carries it]
+HEAD	01224270 (pickany) v 0x009F4A00 (strong): ??0CScratchBuffer@@QAE@XZ
+HEAD	009f4a30 (pickany) v 0x009F4A00 (strong): ??0CScratchBuffer@@QAE@XZ

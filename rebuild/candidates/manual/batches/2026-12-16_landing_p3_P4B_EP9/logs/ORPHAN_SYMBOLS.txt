@@ -1,0 +1,2 @@
+?CUnprovenGlobal_013CB498@@3VCScratchBuffer@@A	013cb498
+?g_ScratchBuffer@@3VCScratchBuffer@@A	013cb498

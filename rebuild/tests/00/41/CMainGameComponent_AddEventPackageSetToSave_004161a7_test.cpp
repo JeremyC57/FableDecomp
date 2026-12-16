@@ -43,7 +43,7 @@ public:
     bool Lock(void** buffer);                            // 0x009F4980
     void Unlock();                                       // 0x009F49A0
 };
-extern CScratchBuffer g_ScratchBuffer;                   // 0x013CB498
+extern CScratchBuffer GScratchBuffer;                   // 0x013CB498
 class CGameEventPackageSet {
 public:
     long CompressIntoBuffer(unsigned char* buffer) const;   // 0x009F19A0
@@ -67,12 +67,12 @@ public:
 void CMainGameComponent::AddEventPackageSetToSave(const CGameEventPackageSet* set)
 {
     void* buffer;
-    if (g_ScratchBuffer.Lock(&buffer))
+    if (GScratchBuffer.Lock(&buffer))
     {
         long size = set->CompressIntoBuffer((unsigned char*)buffer);
         EventPackageFile.Write(&size, 4, NULL);
         EventPackageFile.Write(buffer, size, NULL);
-        g_ScratchBuffer.Unlock();
+        GScratchBuffer.Unlock();
     }
 }
 
@@ -94,7 +94,7 @@ bool CDiskFileWin32::IsOpen() const { return false; }
 static unsigned char g_buf[64]; static bool g_lockOk; static int g_locks, g_unlocks;
 bool CScratchBuffer::Lock(void** buffer) { ++g_locks; if (!g_lockOk) return false; *buffer = g_buf; return true; }
 void CScratchBuffer::Unlock() { ++g_unlocks; }
-CScratchBuffer g_ScratchBuffer;
+CScratchBuffer GScratchBuffer;
 long CGameEventPackageSet::CompressIntoBuffer(unsigned char* buffer) const { buffer[0] = 0xab; return 17; }
 struct CMainGameComponent_Test : CMainGameComponent {
     void Run(const CGameEventPackageSet* s) { AddEventPackageSetToSave(s); }

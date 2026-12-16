@@ -1,0 +1,17 @@
+??$max@K@std@@YAABKABK0@Z
+??0?$_List_iterator@V?$CIntelligentPointer@VC3DAnimation2@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CScopedLockFlagBool@@QAE@AA_N@Z
+??1?$CIntelligentPointer@VC3DAnimation2@@@@UAE@XZ
+??1CScopedLockFlagBool@@QAE@XZ
+??4?$CCountedPointer@VC3DAnimationSequence@@@@QAEAAV0@ABV0@@Z
+??4?$multimap@VCCharString@@MU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAEAAV01@ABV01@@Z
+??C?$CCountedPointer@VCSimpleMemoryPool@@@@QBEPAVCSimpleMemoryPool@@XZ
+??_G?$CIntelligentPointer@VC3DAnimation2@@@@UAEPAXI@Z
+?GetByteSize@CScratchBuffer@@QBEJXZ
+?ReleaseData@?$CCountedPointer@VC3DAnimationSequence@@@@QAEXXZ
+?SetPointer@?$CIntelligentPointer@VC3DAnimation2@@@@AAEXPBVC3DAnimation2@@@Z
+?_M_create_node@?$list@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@VC3DAnimation2@@@@@2@ABV?$CIntelligentPointer@VC3DAnimation2@@@@@Z
+?allocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@VC3DAnimation2@@@@@2@IPBX@Z
+?end@?$list@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VC3DAnimation2@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@2@XZ
+?insert@?$list@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VC3DAnimation2@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@2@U32@ABV?$CIntelligentPointer@VC3DAnimation2@@@@@Z
+?push_back@?$list@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VC3DAnimation2@@@@@Z

@@ -1,15 +1,11 @@
-// GlobalMethodTailThunk_0122a9e0() -- the atexit destructor of the static GInkeyBuffer: destroy the CInkeyBuffer at 0x013CB2F8
-// Leaf: ?GlobalMethodTailThunk_0122a9e0@@YIXXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0122A9E0: `mov ecx,offset GInkeyBuffer ; jmp` the CInitBaseClass destructor 0x0099A410
-//   (CInkeyBuffer's implicit destructor is its base's; Ego_r and FableWin name this function `dynamic atexit destructor for
-//   'GInkeyBuffer'`, the initializer 0x01224250 registers it).
-// Datum: engine/CInkeyBuffer.h `extern CInkeyBuffer GInkeyBuffer;` (Ego_d PUB32 ?GInkeyBuffer@@3VCInkeyBuffer@@A; the initializer
-//   0x01224250 defines it). The qualified base-destructor call is the direct `jmp` (CInkeyBuffer's own implicit destructor would
-//   also emit its ??_G / ??1 COMDATs into this object).
-#include <stddef.h>                                     // wchar_t (VC7.1 default: unsigned short) for engine/CInkeyBuffer.h
-#include "engine/CInkeyBuffer.h"
-void __fastcall GlobalMethodTailThunk_0122a9e0()
-{
-    GInkeyBuffer.CInitBaseClass::~CInitBaseClass();
-}
-// Naming (NF496, 2026-11-29): datum ?g_AutoTinyThunkObject_013cb2f8@@3UAutoTinyThunkTarget@@A -> ?GInkeyBuffer@@3VCInkeyBuffer@@A (Ego_d PUB32; Ego_r / FableWin initializer and atexit destructor names; engine/CInkeyBuffer.h) and callee ?Invoke_0099a410@AutoTinyThunkTarget@@QAEXXZ -> ??1CInitBaseClass@@UAE@XZ (0x0099A410's PDB spelling; virtual through CBaseClass's virtual destructor): the stand-in AutoTinyThunkTarget model is replaced by the shared header; the object is the same two instructions under the two renames.
+// `dynamic atexit destructor for 'GInkeyBuffer'' -- destroys the static GInkeyBuffer at exit (??1CInitBaseClass@@UAE@XZ)
+// Leaf: _$E2
+// Retail: Fable.exe @ 0x0122A9E0, 10 bytes: b9 f8 b2 3c 01 e9 26 fa 76 ff (the `_$E2` the initializer row 0x01224250 registers with _atexit).
+// Name: Ego_r.pdb .\Release\lib_global_data.obj proc 5 / FableWin.pdb .\Debug\lib_global_data.obj proc 9: `dynamic atexit destructor for 'GInkeyBuffer'' (two PDBs; the objects agree).
+//   The static: ?GInkeyBuffer@@3VCInkeyBuffer@@A (0x013CB2F8), defined by the initializer row's TU.
+// Initializer / atexit pair unit (kit P4B_EP9; PLAN4 ruling R1; EXTRA_RULES "static initializer / atexit pairs"; the NF234 precedent
+//   0x0121A2DC / 0x01228AF1): VC7.1 emits a static's atexit destructor only in the TU that defines the static, so this row is an Option S
+//   thin row of the initializer 0x01224250's unit: it includes that file below and has no code of its own. In a per-row link both objects
+//   define the static (the static-pair rule's known LNK2005); in the one-object-per-unit link they are one object.
+//   Was a stand-in (?GlobalMethodTailThunk_0122a9e0@@YIXXZ, ??1CInitBaseClass@@UAE@XZ, ?GInkeyBuffer@@3VCInkeyBuffer@@A).
+#include "../src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CB2F8_01224250.cpp"

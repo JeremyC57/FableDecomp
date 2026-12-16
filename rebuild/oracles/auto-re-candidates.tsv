@@ -2083,7 +2083,7 @@ address	name	length	bytes
 012288c0	`dynamic atexit destructor for 'CUserProfileManager::m_strProfileName''	10	b9547d3b01e9462c77ff
 01228910	`dynamic atexit destructor for 'RelaunchSaveGameName''	10	b95c7d3b01e9f62b77ff
 01228920	`dynamic atexit destructor for 'GVersionString''	10	b9e0853b01e9b66177ff
-01228930	`dynamic atexit destructor for 'GGame'`	10	b9d0833b01e9d61a77ff
+01228930	`dynamic atexit destructor for 'GGame''	10	b9d0833b01e9d61a77ff
 01228940	`dynamic atexit destructor for 'GInputFileName''	10	b95c863b01e9c62b77ff
 01228950	`dynamic atexit destructor for 'GEventPackageFileName''	10	b960863b01e9b62b77ff
 01228960	`dynamic atexit destructor for 'GPacketFileName''	10	b964863b01e9a62b77ff
@@ -50984,7 +50984,7 @@ address	name	length	bytes
 00f35910	std::__copy_backward_ptrs<CHeroSoulsRoundDef *, CHeroSoulsRoundDef *>	92	538bda568bf32bf1b893244992f7ee03d6c1fa058bc2c1e81f03c285c0578b7c24107e30558bef8d732c2beb8bd88bff83ee388d46d483ef38508bcfe8bfc54fff8b4efc894f28568d0c2ee86022ffff4b75dd5d8bc75f5e5bc20800
 01224140	_gapscan::sub_01224140	32	b9a8a83c01e8469376ff6820a82201c705a8a83c01b0b92901e85ed11dff59c3
 01224250	`dynamic initializer for 'GInkeyBuffer''	32	b9f8b23c01e8b66077ff68e0a92201c705f8b23c0184c72901e84ed01dff59c3
-01224270	_gapscan::sub_01224270	32	b998b43c01e8966077ff68f0a92201c70598b43c0190c72901e82ed01dff59c3
+01224270	`dynamic initializer for 'GScratchBuffer''	32	b998b43c01e8966077ff68f0a92201c70598b43c0190c72901e82ed01dff59c3
 01224450	_gapscan::sub_01224450	29	68001000006a00b9b02d3d01e80f8183ff6810ab2201e851ce1dff59c3
 01224470	_gapscan::sub_01224470	29	68001000006a00b9cc2d3d01e8ef8083ff6830ab2201e831ce1dff59c3
 01224490	_gapscan::sub_01224490	29	68001000006a00b9e82d3d01e8cf8083ff6850ab2201e811ce1dff59c3
