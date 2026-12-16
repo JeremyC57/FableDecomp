@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0CRetailVector_0082c620@@QAE@ABU0@@Z	0082c620	0082cac0	respell_batch N1_K6P: every binder of this spelling is respelt (0082cac0)
+delete	??0CRetailVector_0082c8a0@@QAE@ABU0@@Z	0082c8a0	0082cac0	respell_batch N1_K6P: every binder of this spelling is respelt (0082cac0)
+add	??0?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@ABV01@@Z	0082c8a0	0082cac0	respell_batch N1_K6P: the PDB spelling, bound by 0082cac0

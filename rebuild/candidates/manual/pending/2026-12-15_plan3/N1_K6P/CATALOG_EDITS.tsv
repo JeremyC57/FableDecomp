@@ -1,0 +1,4 @@
+address	field	old	new
+0082cac0	Module	CEditPrimitiveStats	CMinimapData
+0082cac0	Source	00/82/CEditPrimitiveStats_CEditPrimitiveStats_0082cac0.cpp	00/82/CMinimapData_CMinimapData_0082cac0.cpp
+0082cac0	TestSource	00/82/CEditPrimitiveStats_CEditPrimitiveStats_0082cac0_test.cpp	00/82/CMinimapData_CMinimapData_0082cac0_test.cpp

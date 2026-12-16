@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+0082cac0	??0CEditPrimitiveStats@@QAE@ABV0@@Z	??0CMinimapData@@QAE@ABV0@@Z	??0CRetailVector_0082c620@@QAE@ABU0@@Z	??0?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAE@ABV01@@Z
+0082cac0	??0CEditPrimitiveStats@@QAE@ABV0@@Z	??0CMinimapData@@QAE@ABV0@@Z	??0CRetailVector_0082c8a0@@QAE@ABU0@@Z	??0?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@ABV01@@Z

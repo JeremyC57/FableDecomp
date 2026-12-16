@@ -1,0 +1,4 @@
+address	from	to
+0082c620	split_fixable	agree_pdb
+0082c8a0	split_fixable	agree_pdb
+0082cac0	split_pdb_multi	split_fixable

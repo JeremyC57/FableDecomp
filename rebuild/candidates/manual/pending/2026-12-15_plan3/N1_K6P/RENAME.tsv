@@ -1,0 +1,4 @@
+old	new	address	note
+??0CEditPrimitiveStats@@QAE@ABV0@@Z	??0CMinimapData@@QAE@ABV0@@Z	0082cac0	the self (respell_batch)
+??0CRetailVector_0082c620@@QAE@ABU0@@Z	??0?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAE@ABV01@@Z	0082cac0	the call / reference to 0x0082C620 (respell_batch)
+??0CRetailVector_0082c8a0@@QAE@ABU0@@Z	??0?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@ABV01@@Z	0082cac0	the call / reference to 0x0082C8A0 (respell_batch)
