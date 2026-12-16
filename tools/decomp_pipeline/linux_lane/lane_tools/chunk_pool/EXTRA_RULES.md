@@ -1003,4 +1003,7 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
     the PDB and retail vftable show no new slot, the vftable-emitting row is an owner in the kit, vtgate2 is unchanged or improves,
     and 4b covers transitive includers. A header that puts a virtual on a different class than the PDB is a naming finding (T3
     unit / identity), not an add-only claim.
+  - R11b: a sole RTTI vftable slot owner (address only in that slot of that class's hierarchy, every base different there, the
+    slot's meaning anchored by an agree_pdb row outside the unit, no contradiction in the proof table) plus a name in both PDB
+    sets is two-source placement.
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
