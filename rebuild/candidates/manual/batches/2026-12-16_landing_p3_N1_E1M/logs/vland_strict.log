@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00900776   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009007ab   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009007dd   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090080f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900841   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900873   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009008a5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009026cb   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00900776 RELOCATION_MATCH CAIStateGroup_MazeRangedCombat::??_GCAIStateGroup_MazeRangedCombat@@UAEPAXI@Z
+  009007ab RELOCATION_MATCH CAIStateGroup_MazeDefensiveMeleeCombat::??_GCAIStateGroup_MazeDefensiveMeleeCombat@@UAEPAXI@Z
+  009007dd RELOCATION_MATCH CAIStateGroup_MazeShieldedChase::??_GCAIStateGroup_MazeShieldedChase@@UAEPAXI@Z
+  0090080f RELOCATION_MATCH CAIStateGroup_MazeTutorialBattle::??_GCAIStateGroup_MazeTutorialBattle@@UAEPAXI@Z
+  00900841 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleTeleport::??_GCAIStateGroup_MazeTutorialBattleTeleport@@UAEPAXI@Z
+  00900873 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleRespondToLightning::??_GCAIStateGroup_MazeTutorialBattleRespondToLightning@@UAEPAXI@Z
+  009008a5 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleUseShield::??_GCAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z
+  009026cb RELOCATION_MATCH CAIStateGroup_MazeTeleport::??_GCAIStateGroup_MazeTeleport@@UAEPAXI@Z
