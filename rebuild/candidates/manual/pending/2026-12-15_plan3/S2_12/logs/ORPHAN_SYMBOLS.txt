@@ -1,0 +1,2 @@
+??RCThingFilter_IsValidGossipee@@QBE_NPAVCThingAICreature@@@Z	0090c900
+?AddAsUser@CTCGatherPointBase@@QAE_NPAVCThing@@@Z	007ffeb0

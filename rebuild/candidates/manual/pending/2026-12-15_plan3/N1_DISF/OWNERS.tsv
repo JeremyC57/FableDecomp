@@ -1,0 +1,4 @@
+address	leaf
+00996f00	??_GCDataOutputStream@@UAEPAXI@Z
+00996f30	??_GCFileDataOutputStream@@UAEPAXI@Z
+009971a0	??_GCFileDataInputStream@@UAEPAXI@Z

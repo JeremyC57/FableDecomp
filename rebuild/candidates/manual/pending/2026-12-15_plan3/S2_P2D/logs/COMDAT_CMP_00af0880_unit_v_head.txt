@@ -1,0 +1,7 @@
+# FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_rows17 (origin 4cd9e77855 text). The unit object (0x00AEE560, which the thin row includes) v the HEAD standalone 0x00AF0880 object
+selection	1	2	DIFF
+size	79	79	same
+value	0	0	same
+bytes	4702658964d23b80b821613aef7ed6bea2a801ac	4702658964d23b80b821613aef7ed6bea2a801ac	same
+relocs	0	0	same
+DIFFERENT

@@ -1,0 +1,6 @@
+# FableWin.pdb, object exactly 'Debug\particle_emitter.obj', procs 44-48 (object, index, va, size, name)
+Debug\particle_emitter.obj 44 02f0a5d0 22 NParticleEngine::CParticleEmitter::IsVisible
+Debug\particle_emitter.obj 45 02f0a5f0 885 NParticleEngine::CParticleEmitter::Initialise
+Debug\particle_emitter.obj 46 02f0aa50 94 CEnginePrimitive2DParticleGroup::CEnginePrimitive2DParticleGroup
+Debug\particle_emitter.obj 47 02f0aad0 110 CEnginePrimitiveParticleGroup::CEnginePrimitiveParticleGroup
+Debug\particle_emitter.obj 48 02f0ab60 289 NParticleEngine::CParticleEmitter::StartFrame

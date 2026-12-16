@@ -1,0 +1,3 @@
+00996f00	??0CDataOutputStream@@QAE@XZ	listed: unbooked, unreached
+00996f30	??0CFileDataOutputStream@@QAE@XZ	listed: unbooked, unreached
+009971a0	??0CFileDataInputStream@@QAE@XZ	listed: unbooked, unreached

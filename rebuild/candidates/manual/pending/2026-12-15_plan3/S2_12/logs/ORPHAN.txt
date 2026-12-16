@@ -1,0 +1,5 @@
+orphan check: 2 symbols lose their last address
+orphan check: 13 landed candidate objects
+orphan check: symbol cache 12 hits, 1 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??RCThingFilter_IsValidGossipee@@QBE_NPAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddAsUser@CTCGatherPointBase@@QAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

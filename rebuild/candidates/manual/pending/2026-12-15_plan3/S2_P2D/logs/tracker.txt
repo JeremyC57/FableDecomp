@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00af0880	split_fixable	->	agree_pdb	1	??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

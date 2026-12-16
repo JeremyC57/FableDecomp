@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	007ffeb0	split_fixable	->	agree_pdb	1	?AddAsUser@CTCGatherPointBase@@QAE_NABVCThing@@@Z
+MOVE	0090c900	split_fixable	->	agree_pdb	1	??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

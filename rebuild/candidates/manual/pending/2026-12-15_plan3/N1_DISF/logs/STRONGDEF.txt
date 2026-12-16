@@ -1,0 +1,4 @@
+HEAD	00996f00 (pickany) v 0x00993E00 (strong): ??0CDataOutputStream@@QAE@XZ
+HEAD	00996f00 (pickany) v 0x00993B10 (strong): ??1CDataStream@@UAE@XZ
+HEAD	00996f30 (pickany) v 0x00993B10 (strong): ??1CDataStream@@UAE@XZ
+HEAD	009971a0 (pickany) v 0x00993B10 (strong): ??1CDataStream@@UAE@XZ

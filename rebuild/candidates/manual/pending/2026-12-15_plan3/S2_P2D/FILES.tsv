@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/ae/CParticleEmitter_Initialise_00aee240.cpp	1b45856e76bfb69a22d820a02fca5e056ecf7c86	171	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_P2D/stage/rebuild/src/compiled/00/ae/CParticleEmitter_Initialise_00aee240.cpp	replace	f31c218616358f238eca3b064703c27b7de07d05
+rebuild/src/compiled/00/af/CEnginePrimitive2DParticleGroup_CEnginePrimitive2DParticleGroup_00af0880.cpp	b04df07e71133e455246d72dc6bc7bbde9a4ee79	16	rebuild/candidates/manual/pending/2026-12-15_plan3/S2_P2D/stage/rebuild/src/compiled/00/af/CEnginePrimitive2DParticleGroup_CEnginePrimitive2DParticleGroup_00af0880.cpp	replace	2edf5a486e52b786d1c46390d804de8bd7feb40d
