@@ -1,0 +1,3 @@
+emitters in the N1_K6O probe (125) missing from the patched 3d: 0
+graded leaf rows calling the copy (16) missing: 0
+patched 3d definers: 226 (101 beyond the opt-in probe)

@@ -1,0 +1,121 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names10
+[step 0] 05:18:50 +0s
+[step 0b] 05:18:56 +6s
+[step 0e] 05:19:01 +11s
+header snapshot: 39 staged sources / tests (0 new); HDR_AS_HEAD 26 rows
+[step 1] 05:19:02 +12s
+[step 1e] 05:19:02 +12s
+header policy: 39 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 05:19:03 +13s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 36
+[step 2] 05:19:03 +13s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 05:19:05 +15s
+table lines 2 to apply; 0 adds already in the table
+{'delete': 2} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1027, now 1027; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+[step 3d] 05:19:05 +15s
+orphan check: 2 symbols lose their last address
+orphan check: operator ??MCCharString@@QBE_NABV0@@Z: 32706 class-token rows, 486 define or spell it (preprocessed text)
+orphan check: operator ??MSymbolString@@QBE_NABU0@@Z: 1 class-token rows, 0 define or spell it (preprocessed text)
+orphan check: 483 landed candidate objects
+orphan check: symbol cache 395 hits, 88 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??MCCharString@@QBE_NABV0@@Z: 226 landed objects define or reference it, 226 not cleared
+  ??MSymbolString@@QBE_NABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+??MCCharString@@QBE_NABV0@@Z	00428494	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	0042aab3	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	0042bd4a	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	0042c940	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	0042cc98	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	0042cf69	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	0042d131	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	0042d45d	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004316cf	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004636cf	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	0047547d	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004754c6	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	00475861	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004758e3	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004759ad	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	00475d07	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	00475d50	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	00490be0	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004abc70	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004ac380	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b27f0	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b39b0	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b3a20	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b4e30	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b4f30	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b5500	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b9370	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b9480	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b9540	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b9750	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b97d0	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b9850	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b9d00	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b9d50	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004b9fb0	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004ba080	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004ba180	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004bab30	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004bb810	defines	ORPHAN
+??MCCharString@@QBE_NABV0@@Z	004dd80b	defines	ORPHAN
+step 3d: orphaned spellings: 226 landed objects outside the kit still define or reference a symbol whose address the kit removes (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/names10/g_k6o_t5/ORPHANS.tsv); the stop is taken after step 5
+[step 3b] 05:22:40 +230s
+# residual binders: 0
+[step 4] 05:22:42 +232s
+regrade 36 / 36 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 05:23:12 +262s
+[step 5] 05:23:12 +262s
+009e5120 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e51c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e67c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e6c20 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e6c80 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e6db0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e6fa0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e7b40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e7d30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6efd0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6f0f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6f1d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6f290 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6f2f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6f5b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6f610 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6f690 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6f6f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6fa20 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a6fb40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a70f40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a72300 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a72380 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a72fa0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a730e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cb7d60 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cb8960 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cba190 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cba1f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cba620 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cba9b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cbac70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cbb860 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cbc3c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cbd0f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cbdad0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 16 NOADDR 164 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 3; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step stop] 05:24:35 +345s
+CHAIN_STOP orphaned spellings: 226 landed objects outside the kit still define or reference a symbol whose address the kit removes (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/names10/g_k6o_t5/ORPHANS.tsv); pk NEQ 0; no-home pick-any copies gained that stop: 0

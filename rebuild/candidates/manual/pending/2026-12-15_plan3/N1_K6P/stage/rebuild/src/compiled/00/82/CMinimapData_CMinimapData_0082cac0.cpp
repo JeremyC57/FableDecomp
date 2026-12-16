@@ -29,4 +29,6 @@
 #include "engine/CTexture.h"
 #include "engine/CSurface.h"
 #include "engine/CMinimapData.h"
+// Fidelity: scaffolding, not retail: this explicit instantiation only makes the TU emit the implicit CMinimapData copy constructor
+//   (retail emits it from the unit that uses it; exit: 0x0082CAC0 becomes a thin row of that unit once 0x0082CEA0 or 0x0082CD80 is ported).
 template void std::_Construct<CMinimapData, CMinimapData>(CMinimapData*, const CMinimapData&);

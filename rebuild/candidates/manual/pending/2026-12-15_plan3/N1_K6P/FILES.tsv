@@ -1,5 +1,5 @@
 staged_path	sha1	lines	scratch_location	kind	head_sha1
-rebuild/src/compiled/00/82/CMinimapData_CMinimapData_0082cac0.cpp	818fa6d50f03c0e8c67cc5edcae5b6a841c7b453	32	stage/rebuild/src/compiled/00/82/CMinimapData_CMinimapData_0082cac0.cpp	add	
+rebuild/src/compiled/00/82/CMinimapData_CMinimapData_0082cac0.cpp	a9dbc388fe9bbf12f5eb1a8299872acbc6949660	34	stage/rebuild/src/compiled/00/82/CMinimapData_CMinimapData_0082cac0.cpp	add	
 rebuild/tests/00/82/CMinimapData_CMinimapData_0082cac0_test.cpp	60701dbfb169beac444f68ec2ccbbb19492eae24	10	stage/rebuild/tests/00/82/CMinimapData_CMinimapData_0082cac0_test.cpp	add	
 rebuild/src/compiled/00/82/CEditPrimitiveStats_CEditPrimitiveStats_0082cac0.cpp	796c5b84b2dce6e533275a5cbff5915f9d81917d	0	-	delete	796c5b84b2dce6e533275a5cbff5915f9d81917d
 rebuild/tests/00/82/CEditPrimitiveStats_CEditPrimitiveStats_0082cac0_test.cpp	60701dbfb169beac444f68ec2ccbbb19492eae24	0	-	delete	60701dbfb169beac444f68ec2ccbbb19492eae24

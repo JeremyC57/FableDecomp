@@ -1,0 +1,5 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names10
+ok   A operator codes give their class (patched)
+ok   A ??0 / ??1 / ??_G / ??_7 / members / literals / global new unchanged
+ok   A unpatched gives no token for ??M (the N1_K6O miss)
+TEST_N1_TOOLS5_OK
