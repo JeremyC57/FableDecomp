@@ -17108,8 +17108,8 @@ address	symbol	status	leaf_given
 00996970	?CallWithSelf@CCallWithSelf_Retail@@QAEXPAUCCallTarget_009964e0@@PAX@Z	RELOCATION_MATCH	pair_unsigned_long,class_CAnimationEntry_&_
 00996990	??0CCompressedMemoryDataInputStream_Retail@@QAE@PBXJJ@Z	RELOCATION_MATCH	??0CCompressedMemoryDataInputStream
 00996a40	?OpenMemorySource@CCompressedMemoryDataInputStream_Retail@@QAEXPBXJJ@Z	RELOCATION_MATCH	OpenMemorySource
-00996af0	??0CMemoryDataOutputStream@@QAE@XZ	RELOCATION_MATCH	??0CMemoryDataOutputStream@
-00996be0	?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z	RELOCATION_MATCH	ReadString
+00996af0	??0CMemoryDataOutputStream@@QAE@XZ	RELOCATION_MATCH	??0CMemoryDataOutputStream@@QAE@XZ
+00996be0	?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z	RELOCATION_MATCH	?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z
 00996cc0	?Write@CMemoryDataOutputStream@@UAEXPBXJ@Z	RELOCATION_MATCH	?Write@CMemoryDataOutputStream@@UAEXPBXJ@Z
 00996d80	??1CNamedDataStream@@UAE@XZ	RELOCATION_MATCH	??1CNamedDataStream@
 00996ea0	??_GCDataStream@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDataStream@@UAEPAXI@Z
@@ -30685,3 +30685,8 @@ address	symbol	status	leaf_given
 004df3e6	?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	RELOCATION_MATCH	?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z
 0074db70	?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ	RELOCATION_MATCH	?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ
 0049cdd0	??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z	RELOCATION_MATCH	??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z
+00993e00	??0CDataOutputStream@@QAE@XZ	RELOCATION_MATCH	??0CDataOutputStream@@QAE@XZ
+00996b30	??1CMemoryDataOutputStream@@UAE@XZ	RELOCATION_MATCH	??1CMemoryDataOutputStream@@UAE@XZ
+00995e70	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ	MATCH	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ
+00996f00	??_GCDataOutputStream@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDataOutputStream@@UAEPAXI@Z
+009973c0	??_GCMemoryDataOutputStream@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMemoryDataOutputStream@@UAEPAXI@Z

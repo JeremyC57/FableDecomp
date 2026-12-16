@@ -33579,7 +33579,6 @@ __beginthread	00bfed3a	0098f3a0
 ??0CACompressor@@QAE@J@Z	00a3aea0	00996990
 ??_7CCompressorZlib@@6B@	01245974	00996990
 ??_7CMemoryDataOutputStream@@6B@	0129a788	00996af0
-?ReadWithChunking@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z	009964e0	00996be0
 ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	009b05f0	009b08c0
 ?LoadBinaryDefinitions@CDefinitionManager@@QAE_NAAVCDataInputStream@@@Z	009afb90	009b08c0
 ?RemoveUnusedMemory@CDefinitionManager@@IAEXXZ	009ae5f0	009b08c0

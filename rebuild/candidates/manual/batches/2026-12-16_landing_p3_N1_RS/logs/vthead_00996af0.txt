@@ -1,0 +1,10 @@
+00996af0.obj ??_7CDataOutputStream@@6B@ retail 0129a6e0 slots 2 BAD notes 0
+  0 BAD 00996f00 ?v00@CBaseClassNonCopyable@@UAEXXZ want ??_ECDataOutputStream@@UAEPAXI@Z;??_GCDataOutputStream@@UAEPAXI@Z
+  1 BAD 00bfea08 ?v01@CDataOutputStream@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00996af0.obj ??_7CMemoryDataOutputStream@@6B@ retail 0129a788 slots 2 BAD notes 0
+  0 BAD 009973c0 ?v00@CBaseClassNonCopyable@@UAEXXZ want ??_GCMemoryDataOutputStream@@UAEPAXI@Z
+  1 BAD 00994b10 ?v01@CMemoryDataOutputStream@@UAEXXZ want ?SetPosition@CMemoryDataOutputStream@@UAEXK@Z
+  RETAIL_LONGER next dword 009945b0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 2 emitted (our table is short)
+GATE2 BAD

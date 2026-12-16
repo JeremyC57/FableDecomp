@@ -1,0 +1,12 @@
+# leaf ??1CMemoryDataOutputStream@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?_Destroy@std@@YAXPAD0@Z
+EQ	EQ	00993b10	b,c	pickany	11	11	n	n	??1CDataStream@@UAE@XZ
+EQ	EQ	00996ea0	c	pickany	36	36	n	y	??_GCDataStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CDataOutputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@D@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@D@std@@QAEXPADI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@D@@QAE@XZ
+EQ	EQ	009973c0	c	pickany	68	68	n	y	??_GCMemoryDataOutputStream@@UAEPAXI@Z

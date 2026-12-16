@@ -1,0 +1,3 @@
+# leaf ?PeekData@CMemoryDataOutputStream@@QBEPBXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@DV?$allocator@D@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetAsCArray@?$CArray@D@@QBEPBDXZ

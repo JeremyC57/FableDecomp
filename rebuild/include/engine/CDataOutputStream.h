@@ -12,7 +12,14 @@ class C3DVector;
 class CRGBColour;
 class CDataOutputStream : public CDataStream {
 public:
+#ifdef FABLE_RETAIL_CDATAOUTPUTSTREAM_CTOR
+    // Per-TU opt-in (kit N1_RS, the lib_data_stream unit 0x00993B50): Ego_r / FableWin ??0CDataOutputStream@@QAE@XZ, out of line at
+    //   0x00993E00 (lib_data_stream.obj Release proc 14). The destructor is then implicit, as retail's is: Ego_r has no ??1CDataOutputStream,
+    //   and 0x00996BE0 / 0x00996B30 store no 0x0129A6E0 on destruction. Other TUs keep the out-of-line declaration.
+    CDataOutputStream();                                     // 0x00993E00
+#else
     virtual ~CDataOutputStream();
+#endif
     virtual void Write(const void* data, long size) = 0;
 #ifdef FABLE_RETAIL_CDATAOUTPUTSTREAM_WRITESTREAM
     // Retail opt-in (chunk Q2, row 0x004C84B0 CThing::SaveBinary): Ego_r.pdb ?Write@CDataOutputStream@@QAEXABVCMemoryDataOutputStream@@@Z
@@ -52,7 +59,7 @@ public:
 private:
     CCharString NewLine;                                     // +0x04
 };
-FABLE_STATIC_ASSERT(sizeof(CDataOutputStream) == 0x8);
+FABLE_STATIC_ASSERT_AT(55, sizeof(CDataOutputStream) == 0x8);
 #endif // FABLE_ENGINE_CDATAOUTPUTSTREAM_H
 #else
 #ifndef FABLE_ENGINE_CDATAOUTPUTSTREAM_H
@@ -94,9 +101,9 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CDataOutputStream) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CDataOutputStream, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CDataOutputStream, NewLine_PStringData) == 0x4);
+FABLE_STATIC_ASSERT_AT(97, sizeof(CDataOutputStream) == 0x8);
+FABLE_STATIC_ASSERT_AT(98, offsetof(CDataOutputStream, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(99, offsetof(CDataOutputStream, NewLine_PStringData) == 0x4);
 
 #endif // FABLE_ENGINE_CDATAOUTPUTSTREAM_H
 #endif // FABLE_RETAIL_CDATAOUTPUTSTREAM

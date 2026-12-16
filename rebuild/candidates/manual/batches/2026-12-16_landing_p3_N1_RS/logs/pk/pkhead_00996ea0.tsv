@@ -1,0 +1,14 @@
+# leaf ??_GCDataStream@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00993af0	c	strong	18	18	n	n	??0CDataStream@@IAE@XZ
+EQ	EQ	00993b10	b,c	strong	11	11	n	n	??1CDataStream@@UAE@XZ
+EQ	EQ	00993b20	b,c	strong	35	35	n	n	??0CDataInputStream@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00405fa0	nohome	pickany	4	4	n	n	?GetPosition@CDataInputStream@@UBEKXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDataInputStream@@UAE@XZ
+EQ	EQ	00993b50	c	strong	49	49	n	n	??0CDataInputStream@@QAE@PBEJJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z
+EQ	EQ	00996ed0	c	pickany	36	36	n	n	??_GCDataInputStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ
+EQ	EQ	00995dc0	c	strong	44	44	n	n	??0CCompressedMemoryDataInputStream@@QAE@XZ
+EQ	EQ	00995df0	c	strong	52	52	n	n	??1CCompressedMemoryDataInputStream@@UAE@XZ
+EQ	EQ	00997240	c	pickany	73	73	n	n	??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z

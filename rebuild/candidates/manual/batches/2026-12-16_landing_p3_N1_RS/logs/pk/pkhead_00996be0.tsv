@@ -1,0 +1,13 @@
+# leaf ?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z  source_a=yes  
+EQ	EQ	00993b10	b,c	pickany	11	11	n	n	??1CDataStream@@UAE@XZ
+EQ	EQ	00996ea0	c	pickany	36	36	n	y	??_GCDataStream@@UAEPAXI@Z
+EQ	EQ	00993e50	b,c	pickany	15	15	n	n	?WriteUBYTE@CDataOutputStream@@QAEXE@Z
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00996be0	pickany	18	-	n	n	??0CDataStream@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CDataOutputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0SByteBuffer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetData@SByteBuffer@@QAEPAEXZ
+NEQ	NEQ	00996b30	b,c	pickany	47	47	n	n	??1CMemoryDataOutputStream@@UAE@XZ
+NEQ	NEQ	009973c0	c	pickany	68	68	n	y	??_GCMemoryDataOutputStream@@UAEPAXI@Z
+EQ	EQ	00993e00	c	pickany	33	33	n	n	??0CDataOutputStream@@QAE@XZ
+EQ	EQ	00996f00	c	pickany	46	46	n	y	??_GCDataOutputStream@@UAEPAXI@Z
+EQ	EQ	00996af0	b,c	pickany	53	53	n	n	??0CMemoryDataOutputStream@@QAE@XZ

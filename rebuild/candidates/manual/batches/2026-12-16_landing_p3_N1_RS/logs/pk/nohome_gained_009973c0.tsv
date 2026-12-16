@@ -1,0 +1,13 @@
+??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z
+??0?$CArray@D@@QAE@XZ
+??0?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z
+??0?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z
+??0?$allocator@D@std@@QAE@ABV01@@Z
+??0?$allocator@D@std@@QAE@XZ
+??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z
+??0?$vector@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z
+??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ
+??1CDataInputStream@@UAE@XZ
+?GetAsCArray@?$CArray@D@@QBEPBDXZ
+?GetPosition@CDataInputStream@@UBEKXZ
+?size@?$vector@DV?$allocator@D@std@@@std@@QBEIXZ

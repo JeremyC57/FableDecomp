@@ -1,46 +1,9 @@
-// CMemoryDataOutputStream::`scalar deleting destructor'(unsigned int) -- free the data buffer, destroy the inherited NewLine string, the inlined CDataStream destructor stores its vtable and calls the root base destructor, flag-tested delete
+// CMemoryDataOutputStream::`scalar deleting destructor'(unsigned int) -- ~CMemoryDataOutputStream inlined (free the data buffer, NewLine, the CDataStream vtable store and the root base destructor), flag-tested delete
 // Leaf: ??_GCMemoryDataOutputStream@@UAEPAXI@Z
-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-// Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x009973C0, 68 bytes, thiscall, `ret 4`.
-// Identity: slot 0 of the CMemoryDataOutputStream vtable 0x0129A788 (rtti-vtables.tsv); the second vptr store 0x0129A69C is
-//   CDataStream's (its own deleting destructor 0x00996EA0 stores it before the same base call). The catalog label
-//   CWaterPatchMesh::`scalar_deleting_destructor' is propagated.
-// Callees: free 0x00BFEA14 (Data is a CArray<char> over the malloc allocator), ~CCharString 0x0099EAE0 (NewLine, +0x04),
-//   ~CBaseClassNonCopyable 0x0099A300 (out of line: stores the root vtable), operator delete 0x00BFE9BC.
-// Layout: Ego_r.pdb CDataOutputStream (vptr, NewLine +0x04) and CMemoryDataOutputStream (Data +0x08, CurrentPosition)
-//   with the 12-byte retail CArray (PDB 16), as the landed constructor 0x00996AF0 models it. No engine/ headers.
-// Shape: CMemoryDataOutputStream's user-declared destructor stores its vptr; CDataOutputStream declares none, so its
-//   generated destructor drops its vtable reset and only runs ~CCharString; CDataStream's inline `virtual ~CDataStream() {}`
-//   stores its vtable before the out-of-line root destructor. The out-of-line ~CMemoryDataOutputStream defined in the TU
-//   emits the vtable, and VC7.1 inlines it into the deleting destructor.
-#include <stdlib.h>
-class CCharString {
-public:
-    void* PStringData;
-    ~CCharString();                                      // 0x0099EAE0
-};
-#include "engine/CArray.h"
-class CBaseClassNonCopyable {
-public:
-    protected:
-    virtual ~CBaseClassNonCopyable();                    // 0x0099A300
-    public:
-};
-class CDataStream : public CBaseClassNonCopyable {      // vtable 0x0129A69C
-public:
-    virtual ~CDataStream() {}
-};
-class CDataOutputStream : public CDataStream {           // vtable 0x0129A6E0
-public:
-    CCharString NewLine;                                 // +0x04
-};
-class CMemoryDataOutputStream : public CDataOutputStream {   // vtable 0x0129A788
-public:
-    virtual ~CMemoryDataOutputStream();
-    CArray<char>  Data;                                  // +0x08
-    unsigned long CurrentPosition;                       // +0x14
-};
-CMemoryDataOutputStream::~CMemoryDataOutputStream()
-{
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009973C0, 68 bytes, thiscall, `ret 4`; free 0x00BFEA14, ~CCharString 0x0099EAE0, ~CBaseClassNonCopyable 0x0099A300,
+//   operator delete 0x00BFE9BC; slot 0 of vtable 0x0129A788.
+// Identity: Ego_r.pdb ??_GCMemoryDataOutputStream@@UAEPAXI@Z (lib_data_stream.obj Release proc 120) and FableWin.pdb the same (Debug proc 109).
+// TU: Option S thin row of 0x00993B50 CDataInputStream::CDataInputStream(const unsigned char*, long, long), the lib_data_stream unit
+//   (kits N1_DIS, N1_RS), which emits it pick-any through the CMemoryDataOutputStream vtable that proc 92 stores, with proc 93 inlined. Kit N1_RS moved the body from a row-local model into the unit; the spelling is unchanged.
+//   Included below with no code of its own.
+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
