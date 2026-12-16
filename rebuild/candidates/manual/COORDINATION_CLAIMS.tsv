@@ -2491,3 +2491,8 @@ date	account	item	kind	status	note
 2026-12-16	A	engine/CThingDeadCreature.h	header	claimed	PLAN4 agent A round 9, kit P4A_C7H (ruling C7-H1): guarded add-only PDB member declaration(s)
 2026-12-16	A	stlport/fable_containers.h	header	claimed	PLAN4 agent B round 8, C6 vector pilot P4B_STL2: first pass on the unmodified header (C5-R1); any edit goes to the coordinator first
 2026-12-16	A	engine/CTCActivationTrigger.h	header	claimed	PLAN4 agent A round 11, F1 shared-header vptr row 0x0077B0D0 (ruling F1-H1): guarded opt-in overriding an existing base slot only
+2026-12-16	A	engine/CGameEventPackageSet.h	header	done	P4A_C7H landed dea8dee613 (guarded opt-in)
+2026-12-16	A	engine/CEnginePrimitiveManagerRepeatedZSprites.h	header	done	P4A_C7H landed dea8dee613 (guarded opt-in)
+2026-12-16	A	engine/CEnginePrimitiveRenderer2D.h	header	released	P4A_C7H landed dea8dee613 without touching it (rows T3 or kept local models)
+2026-12-16	A	engine/CAIStateGroup_ApprenticeHero.h	header	released	P4A_C7H landed dea8dee613 without touching it (rows T3 or kept local models)
+2026-12-16	A	engine/CThingDeadCreature.h	header	released	P4A_C7H landed dea8dee613 without touching it (rows T3 or kept local models)
