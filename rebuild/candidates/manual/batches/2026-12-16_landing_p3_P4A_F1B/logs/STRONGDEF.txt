@@ -1,0 +1,4 @@
+HEAD	00703590 (pickany) v 0x004C2110 (strong): ??0C3DOrientationInterpolator@@QAE@XZ
+HEAD	00703590 (pickany) v 0x004C20D0 (strong): ??0C3DPositionInterpolator@@QAE@XZ
+HEAD	00830260 (strong) v 0x004978A0 (strong): ?GFFloatRandom@@YIMMPAK@Z
+HEAD	00a10720 (pickany) v 0x00A102B0 (strong): ?WordWrap_CanBreakLineAt@@YI_NPBG0@Z

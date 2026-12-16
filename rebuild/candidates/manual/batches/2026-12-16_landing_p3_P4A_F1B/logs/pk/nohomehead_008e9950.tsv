@@ -1,0 +1,6 @@
+??$GetInterface@VCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@J@Z
+??$GetTC@VCTCWeapon@@@CThing@@QBEPBVCTCWeapon@@J@Z
+?HasTC@CThing@@QBE_NJ@Z
+?IsDead@CThing@@QBE_NXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

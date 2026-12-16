@@ -1,5 +1,5 @@
-// CThreadedFileManager::AddObject(const CThreadedFileObjectDesc& desc, CThreadedFile* file) -- under the lock, create a file object for the request with the next UID and a fresh OVERLAPPED block, register it in the UID map and in its device/priority pending queue, wake the loader thread and return the UID
-// Leaf: ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z
+// CThreadedFileManager::AddObject(const CThreadedFileObjectDesc& desc, CThreadedFile& file) -- under the lock, create a file object for the request with the next UID and a fresh OVERLAPPED block, register it in the UID map and in its device/priority pending queue, wake the loader thread and return the UID
+// Leaf: ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@AAVCThreadedFile@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0098F0F0, length 239 bytes (`ret 8`; 240 with padding).
 // Callees: EnterCriticalSection / LeaveCriticalSection / GlobalAlloc / SetEvent (IAT 0x0143FE0C / 0x0143FE10 /
 // 0x0143FDD4 / 0x0143FDE0), operator new @ 0x00BFEA1A, map<unsigned long, CFileObject*>::operator[] @ 0x009913D0
@@ -73,10 +73,10 @@ class CThreadedFileManager { public:
     _RTL_CRITICAL_SECTION CriticalSection;         // +0x14c
     void*                 Event;                   // +0x164
     unsigned long         NextObjectUID;           // +0x168
-    unsigned long AddObject(const CThreadedFileObjectDesc& desc, CThreadedFile* file);
+    unsigned long AddObject(const CThreadedFileObjectDesc& desc, CThreadedFile& file);   // Ego_r + FableWin: CThreadedFile&
 };
 
-unsigned long CThreadedFileManager::AddObject(const CThreadedFileObjectDesc& desc, CThreadedFile* file)
+unsigned long CThreadedFileManager::AddObject(const CThreadedFileObjectDesc& desc, CThreadedFile& file)
 {
     EnterCriticalSection(&CriticalSection);
     unsigned long uid = NextObjectUID;
@@ -85,7 +85,7 @@ unsigned long CThreadedFileManager::AddObject(const CThreadedFileObjectDesc& des
     CFileObject* object = new CFileObject;
     object->UID = uid;
     object->Desc = desc;
-    object->PFile = file;
+    object->PFile = &file;
     object->PManager = this;
     object->LoadingStatus = 0;
     object->Overlapped = GlobalAlloc(0x40, 0x14);

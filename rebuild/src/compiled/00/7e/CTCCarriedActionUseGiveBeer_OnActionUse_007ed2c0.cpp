@@ -1,5 +1,5 @@
 // CTCCarriedActionUseGiveBeer::OnActionUse(CThing& user) [Ego_r.pdb; was vfunc_28(CThingAICreature*)] -- an idle creature uses carried beer: give it to a targeted drinker (type 2 target with the drinker interface 0xC3, which also gets 1.0 drunkenness), else drink it itself
-// Leaf: OnActionUse
+// Leaf: ?OnActionUse@CTCCarriedActionUseGiveBeer@@UAEXAAVCThing@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail 0x007ED2C0, 352 bytes, `ret 4` (vtable slot 10, +0x28; catalogued as vfunc_28).
@@ -59,7 +59,7 @@ class CCreatureAction_GiveItemToThing : public CCreatureActionBase { public:   /
 class CCreatureAction_Drink : public CCreatureActionBase { public:        // 0xb8 bytes, implicit destructor
     CBaseIntelligentPointer PItem;                          // +0xa8
     CBaseIntelligentPointer PDrink;                         // +0xb0
-    CCreatureAction_Drink(CThingCreatureBase* drinker, CThing* drink);   // 0x00843510
+    CCreatureAction_Drink(CThingCreatureBase& drinker, CThing& drink);   // 0x00843510 (Ego_r + FableWin: references)
 };
 // Name fix (naming agent NF21, 2026-11-11): both callees are CThingCreatureBase members (Ego_r.pdb / FableWin.pdb):
 //   ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z and ?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ.
@@ -119,5 +119,5 @@ void CTCCarriedActionUseGiveBeer::OnActionUse(CThing& thing)
         }
     }
     CThing* drink = ParentThing;
-    user->SetCurrentAction(CCreatureAction_Drink(user, drink));
+    user->SetCurrentAction(CCreatureAction_Drink(*user, *drink));
 }

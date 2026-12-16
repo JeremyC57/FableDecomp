@@ -1,5 +1,5 @@
 // CBankFileAsyncEntry::BeginReadDataAutoAlloc(unsigned long start, unsigned long size, EThreadedFilePriority priority) -- start an async read of `size` entry bytes from `start` into pool memory: non-cached banks round the start down to the alignment (the skip is remembered), the read and allocation sizes are aligned; returns the counted data object
-// Leaf: BeginReadDataAutoAlloc
+// Leaf: ?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D6100, length 235 bytes (+5 int3), ret 0x10 (hidden CCountedPointer result).
 // Callees: CBankFile::GetAlignment() @ 0x009CBB80 (catalog "CWorld::DrawGetEnvironment", propagated), CBankFile::Align
 // @ 0x009CBB90, operator new @ 0x00BFEA1A (the 0x48-byte data, the 12-byte count block), CBankFileAsyncData::CBankFileAsyncData
@@ -64,8 +64,8 @@ public:
     CBankFileAsync* m_pBank;                       // +0x04
     unsigned long   m_index;                       // +0x08
     unsigned long   m_alignedSize;                 // +0x0c
-    void SetupRead(unsigned long start, CBankFileAsyncData* data, unsigned long readSize, unsigned long allocSize,
-                   unsigned long skip, EThreadedFilePriority priority);   // 0x009D5970
+    private: void SetupRead(unsigned long start, CBankFileAsyncData& data, unsigned long readSize, unsigned long allocSize,
+                   unsigned long skip, EThreadedFilePriority priority); public:   // Ego_r + FableWin: private, CBankFileAsyncData&   // 0x009D5970
     CCountedPointer<CBankFileAsyncData> BeginReadDataAutoAlloc(unsigned long start, unsigned long size, EThreadedFilePriority priority);
 };
 
@@ -85,6 +85,6 @@ CCountedPointer<CBankFileAsyncData> CBankFileAsyncEntry::BeginReadDataAutoAlloc(
     unsigned long readSize = skip + size;
     unsigned long allocSize = m_pBank->Align(readSize);
     CCountedPointer<CBankFileAsyncData> data(new CBankFileAsyncData(size, skip, m_pBank->LoadingMemoryPool.GetPtr(), *m_pBank));
-    SetupRead(alignedStart, data.GetPtr(), readSize, allocSize, skip, priority);
+    SetupRead(alignedStart, *data.GetPtr(), readSize, allocSize, skip, priority);
     return data;
 }

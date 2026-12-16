@@ -7,7 +7,8 @@
 // re-pushed from the argument slot (`ret 4`). The base is modelled locally.
 // Leaf: ?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
 // Name fix (PLAN3 S2_STX, Ego_r.pdb / FableWin.pdb ?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z, as 0x0090F740 / 0x00945BD0
-//   bind it): protected, taking the enum EMovementType (MS forward enum, int-sized); the callee MoveToSeat 0x009385F0 keeps its HEAD spelling.
+//   bind it): protected, taking the enum EMovementType (MS forward enum, int-sized); the callee MoveToSeat 0x009385F0 takes its PDB spelling too
+//   (P4A_F1B: ?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z).
 enum EMovementType;                                // MS forward enum (int-sized)
 
 class CAIStateGroupBase { public:
@@ -16,7 +17,7 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_UsesSeat : CAIStateGroupBase {
-    bool MoveToSeat(long movementType);             // 0x009385F0
+protected: bool MoveToSeat(EMovementType movementType); public:   // 0x009385F0 (Ego_r + FableWin: protected, EMovementType)
     // Name fix (NF239, 2026-11-22, CODEXP27 L88): protected in Ego_r + FableWin (?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ, the self
     //   row 0x00938380's leaf); was public (QAE).
 protected:

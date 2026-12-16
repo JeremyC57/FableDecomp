@@ -1,5 +1,5 @@
-// CAIFilter_ShouldStillBeWorkingInWarehouse::operator()() -- true while the crate and the warehouse are live, a carried crate still has a put-down task, the crate accepts the warehouse and the village (if any) is in its work hours
-// Leaf: ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UAE_NXZ
+// CAIFilter_ShouldStillBeWorkingInWarehouse::operator()() const -- true while the crate and the warehouse are live, a carried crate still has a put-down task, the crate accepts the warehouse and the village (if any) is in its work hours
+// Leaf: ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009444E0, length 117 bytes (vtable 0x01292A8C slot 0).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (re-fetched at every use, five calls),
 // CTCVillage::IsThereACratePutDownTask @ 0x00658E09, CTCVillage::IsWorkTime @ 0x00658B20 (manifest
@@ -43,10 +43,10 @@ struct CAIFilter_ShouldStillBeWorkingInWarehouse {
     CTCVillage*             m_pVillage;                 // +0x04
     CIntelligentPointer<CCrateThing> m_pCrate;                   // +0x08
     CIntelligentPointer<CCrateThing> m_pWarehouse;               // +0x10
-    virtual bool operator()();
+    virtual bool operator()() const;                     // Ego_r + FableWin ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ
 };
 
-bool CAIFilter_ShouldStillBeWorkingInWarehouse::operator()()
+bool CAIFilter_ShouldStillBeWorkingInWarehouse::operator()() const
 {
     if (m_pCrate.GetPItem() != 0 && m_pWarehouse.GetPItem() != 0) {
         if (!m_pCrate.GetPItem()->m_bCarried || m_pVillage->IsThereACratePutDownTask()) {

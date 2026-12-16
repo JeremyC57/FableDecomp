@@ -1,4 +1,5 @@
-// CTCCarryable::GetCarriedPositionInfo(C3DPositionInterpolator* position, C3DOrientationInterpolator* orientation, float time) -- fills both interpolators' start values from the carry pose, copies them to the end values and returns the pose query's result
+// CTCCarryable::GetCarriedPositionInfo(C3DPositionInterpolator& position, C3DOrientationInterpolator& orientation, float time) const -- fills both interpolators' start values from the carry pose, copies them to the end values and returns the pose query's result
+// Leaf: ?GetCarriedPositionInfo@CTCCarryable@@QBE_NAAVC3DPositionInterpolator@@AAVC3DOrientationInterpolator@@M@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00705B00, length 96 bytes.
 // Callees: CTCCarryable::GetCarriedPositionInfo(C3DVector*, CRightHandedSet*, bool, float) @ 0x007055D0 (manifest,
@@ -30,13 +31,13 @@ class C3DOrientationInterpolator { public:
 class CTCCarryable { public:
     virtual void v00();
     bool GetCarriedPositionInfo(C3DVector& position, CRightHandedSet& orientation, bool forceUpdate, float time) const;   // 0x007055D0
-    bool GetCarriedPositionInfo(C3DPositionInterpolator* position, C3DOrientationInterpolator* orientation, float time);
+    bool GetCarriedPositionInfo(C3DPositionInterpolator& position, C3DOrientationInterpolator& orientation, float time) const;   // Ego_r + FableWin
 };
 
-bool CTCCarryable::GetCarriedPositionInfo(C3DPositionInterpolator* position, C3DOrientationInterpolator* orientation, float time)
+bool CTCCarryable::GetCarriedPositionInfo(C3DPositionInterpolator& position, C3DOrientationInterpolator& orientation, float time) const
 {
-    bool result = GetCarriedPositionInfo(position->StartPosition, orientation->StartOrientation, false, time);
-    position->EndPosition = position->StartPosition;
-    orientation->EndOrientation = orientation->StartOrientation;
+    bool result = GetCarriedPositionInfo(position.StartPosition, orientation.StartOrientation, false, time);
+    position.EndPosition = position.StartPosition;
+    orientation.EndOrientation = orientation.StartOrientation;
     return result;
 }

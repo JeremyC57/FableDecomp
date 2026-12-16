@@ -1,5 +1,5 @@
 // CThingObject::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) -- after the CThingPhysical preparation: prepare the weapon trail (interface 0x4C, when trails are shown) and the two draw-preparing components (0x54, 0xCF); take the render position and orientation interpolators from the carry pose when the object is being carried (pushing them into the physics component and updating attached particles, 0xD8) or else from the physics component; then let the graphic appearance prepare itself with them
-// Leaf: DrawPreparePrimitivesForRendering
+// Leaf: ?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Callees: CThingPhysical::DrawPreparePrimitivesForRendering @ 0x006A64D0 (non-virtual), CVectorMap::LowerBound const @ 0x004365B0 /
@@ -44,7 +44,7 @@ class CTCWeaponTrail { public:
 class CTCCarryable { public:
     unsigned char _pad00[0x10];
     void* Carrier;                                      // +0x10
-    bool GetCarriedPositionInfo(C3DPositionInterpolator* position, C3DOrientationInterpolator* orientation, float time);   // 0x00705B00
+    bool GetCarriedPositionInfo(C3DPositionInterpolator& position, C3DOrientationInterpolator& orientation, float time) const;   // 0x00705B00
 };
 class CTCParticleAttachmentTracker { public:
     void UpdateAttachedParticles(float time);           // 0x0071A9C0
@@ -142,7 +142,7 @@ bool CThingObject::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepa
         C3DOrientationInterpolator orientation;
         CTCCarryable* carryable;
         if (self->PickInterface(&carryable, 0x47) && carryable->Carrier) {
-            carryable->GetCarriedPositionInfo(&position, &orientation, info.Time);
+            carryable->GetCarriedPositionInfo(position, orientation, info.Time);
             PhysicsTC->SetRenderPosition(&position.EndPosition);
             PhysicsTC->SetRenderOrientation(&orientation.EndOrientation);
             CTCParticleAttachmentTracker* tracker;

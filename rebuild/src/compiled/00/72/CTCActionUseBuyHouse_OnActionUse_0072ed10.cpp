@@ -1,5 +1,5 @@
 // CTCActionUseBuyHouse::OnActionUse(CThing& user) [Ego_r.pdb virtual] -- after the base handling, when this object belongs (interface 0x33) to a living house that is buyable (0xD5) and the main player's hero has stats (4), run the main-sign or the dress-sign purchase flow with the hero's money
-// Leaf: ?OnActionUse@CTCActionUseBuyHouse
+// Leaf: ?OnActionUse@CTCActionUseBuyHouse@@UAEXAAVCThing@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0072ED10, 278 bytes (+8 int3 padding), `ret 4`; CTCActionUseBuyHouse vtable 0x01266A7C
 //   slot 28 (the catalog's "vfunc_28"; chunk 160: the vfunc_28 rows are OnActionUse(CThing&)).
@@ -125,7 +125,7 @@ public:
     CDefPointer<const CBuyHouseDef> PDef;       // +0x14
     bool           WaitingForConfirmation;      // +0x18
     EHouseQuestion HouseQuestion;               // +0x1c
-    void OnActionUseMain(CTCBuyableHouse* house, long money);    // 0x0072E940
+private: void OnActionUseMain(const CTCBuyableHouse& house, long money); public:   // 0x0072E940 (Ego_r + FableWin: private, const reference)
     void OnActionUseDress(CTCBuyableHouse* house, long money);   // 0x0072E710
     virtual void OnActionUse(CThing& user);   // Ego_r.pdb (UAE; RTTI slot 28, was OnActionUse(CThing&))
 };
@@ -145,7 +145,7 @@ void CTCActionUseBuyHouse::OnActionUse(CThing& user)
                 if (hero && hero->HasTC(4)) {
                     CTCHeroStats* stats = hero->GetTC<CTCHeroStats>(4);
                     if (PDef->Main)
-                        OnActionUseMain(house, stats->Money);
+                        OnActionUseMain(*house, stats->Money);
                     else
                         OnActionUseDress(house, stats->Money);
                 }

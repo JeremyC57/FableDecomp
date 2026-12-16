@@ -1,5 +1,5 @@
-// CTCActionUseBuyHouse::OnActionUseMain(CTCBuyableHouse* house, long money) -- unless the hero's buy-house tutorial takes over, ask the hero to buy the house (or tell him he cannot afford it) or to sell it
-// Leaf: ?OnActionUseMain@CTCActionUseBuyHouse@@QAEXPAVCTCBuyableHouse@@J@Z
+// CTCActionUseBuyHouse::OnActionUseMain(const CTCBuyableHouse& house, long money) -- unless the hero's buy-house tutorial takes over, ask the hero to buy the house (or tell him he cannot afford it) or to sell it
+// Leaf: ?OnActionUseMain@CTCActionUseBuyHouse@@AAEXABVCTCBuyableHouse@@J@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
@@ -98,10 +98,11 @@ public:
     unsigned char  _pad08[0x18 - 0x08];
     bool           WaitingForConfirmation;                   // +0x18
     EHouseQuestion HouseQuestion;                            // +0x1c
-    void OnActionUseMain(CTCBuyableHouse* house, long money);
+private:
+    void OnActionUseMain(const CTCBuyableHouse& house, long money);   // Ego_r + FableWin: private, const reference
 };
 
-void CTCActionUseBuyHouse::OnActionUseMain(CTCBuyableHouse* house, long money)
+void CTCActionUseBuyHouse::OnActionUseMain(const CTCBuyableHouse& house, long money)
 {
     CThing* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     if (hero && !hero->IsDead()) {
@@ -112,27 +113,27 @@ void CTCActionUseBuyHouse::OnActionUseMain(CTCBuyableHouse* house, long money)
     HouseQuestion = HOUSE_QUESTION_BUY;
     CWideString text;
     bool confirm = true;
-    if (!house->OwnedByPlayer) {
-        long price = house->GetPrice();
+    if (!house.OwnedByPlayer) {
+        long price = house.GetPrice();
         if (price != -1 && price <= money) {
-            if (house->MaxDressLevel > 0)
+            if (house.MaxDressLevel > 0)
                 text += CMainGameComponent::Get()->GetTextBank()->GetTextBySymbol("TEXT_GUI_BUYABLE_HOUSE_MARITAL_HOME_BUY");
             else
                 text += CMainGameComponent::Get()->GetTextBank()->GetTextBySymbol("TEXT_GUI_BUYABLE_HOUSE_BUY");
         } else {
-            if (house->MaxDressLevel > 0)
+            if (house.MaxDressLevel > 0)
                 text += CMainGameComponent::Get()->GetTextBank()->GetTextBySymbol("TEXT_GUI_BUYABLE_HOUSE_MARITAL_HOME_CANNOT_AFFORD");
             else
                 text += CMainGameComponent::Get()->GetTextBank()->GetTextBySymbol("TEXT_GUI_BUYABLE_HOUSE_CANNOT_AFFORD");
             confirm = false;
         }
     } else {
-        if (house->MaxDressLevel > 0)
+        if (house.MaxDressLevel > 0)
             text = CMainGameComponent::Get()->GetTextBank()->GetTextBySymbol("TEXT_GUI_BUYABLE_HOUSE_MARITAL_HOME_SELL");
         else
             text = CMainGameComponent::Get()->GetTextBank()->GetTextBySymbol("TEXT_GUI_BUYABLE_HOUSE_SELL");
     }
-    NGameText::ConstructString(text, house->GetPrice());
+    NGameText::ConstructString(text, house.GetPrice());
     if (text != L"") {
         if (confirm) {
             WaitingForConfirmation = true;

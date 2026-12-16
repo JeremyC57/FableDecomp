@@ -1,4 +1,5 @@
 // C3DMeshStats::LoadBinary(CMemoryDataInputStream*) -- read name, animated flag, bounds and the five counts, allocate the buffers, bulk-read helper/dummy/name blocks, then load every mesh volume and generator
+// Leaf: ?LoadBinary@C3DMeshStats@@QAE_NAAVCMemoryDataInputStream@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A2F2D0, 1136 bytes, ret 4.
 // Callees: stream vtable slot 6 (+0x18) ReadNullTerminatedString (hidden CCharString result), slot 4 (+0x10)
@@ -67,7 +68,7 @@ class C3DHelperPoint { public: unsigned char _data[0x14]; };
 class C3DDummyObject { public: unsigned char _data[0x38]; };
 class C3DMeshVolume { public:
     unsigned char _data[0xc];
-    bool LoadBinary(CMemoryDataInputStream* in, CMovableResourceMemoryPool* pool);   // 0x00A2E860
+    bool LoadBinary(CMemoryDataInputStream& in, CMovableResourceMemoryPool* pool);   // 0x00A2E860 (Ego_r + FableWin: CMemoryDataInputStream&)
 };
 class C3DGeneratorObject { public:
     unsigned char _data[0x40];
@@ -153,7 +154,7 @@ bool C3DMeshStats::LoadBinary(CMemoryDataInputStream& in)
     MeshVolumes.resize(numVolumes);
     for (unsigned long i = 0; i < MeshVolumes.size(); ++i) {
         MeshVolumes[i].Key = in.ReadULong();
-        if (!MeshVolumes[i].Value.LoadBinary((&in), MemoryPool))
+        if (!MeshVolumes[i].Value.LoadBinary(in, MemoryPool))
             return false;
     }
     MeshVolumes.Sorted = false;

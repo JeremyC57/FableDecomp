@@ -1,0 +1,26 @@
+moves 23 expected 23
+
+MOVE	004175e5	agree_unverified	->	agree_pdb	1	?Shutdown@CMainGameComponent@@IAEXXZ
+MOVE	006116c0	agree_unverified	->	agree_pdb	1	?ConstructScreen@CTCInventoryMap@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+MOVE	00662850	agree_unverified	->	agree_pdb	1	?PeekPMaterial@CThingCreatureBase@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
+MOVE	006c0810	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCBuyableHouse@@UAEXAAVCPersistContext@@_N@Z
+MOVE	006ca120	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCHero@@UAEXAAVCPersistContext@@_N@Z
+MOVE	006e0470	agree_unverified	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCDParticleEmitter@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	00705b00	agree_unverified	->	agree_pdb	1	?GetCarriedPositionInfo@CTCCarryable@@QBE_NAAVC3DPositionInterpolator@@AAVC3DOrientationInterpolator@@M@Z
+MOVE	0072a620	agree_unverified	->	agree_pdb	1	?GlobalUpdate@CTCActionUseBuyOrSteal@@UAEX_N@Z
+MOVE	0072e940	agree_unverified	->	agree_pdb	1	?OnActionUseMain@CTCActionUseBuyHouse@@AAEXABVCTCBuyableHouse@@J@Z
+MOVE	007de530	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCWallMount@@UAEXAAVCPersistContext@@_N@Z
+MOVE	00830260	agree_unverified	->	agree_pdb	1	?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z
+MOVE	00843510	agree_unverified	->	agree_pdb	1	??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	008c4f50	agree_unverified	->	agree_pdb	1	??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	008e9850	agree_unverified	->	agree_pdb	1	?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@AAEXPBVCThing@@@Z
+MOVE	009385f0	agree_unverified	->	agree_pdb	1	?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
+MOVE	009444e0	agree_unverified	->	agree_pdb	1	??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ
+MOVE	0098f0f0	agree_unverified	->	agree_pdb	1	?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@AAVCThreadedFile@@@Z
+MOVE	009d52d0	agree_unverified	->	agree_pdb	1	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+MOVE	009d5970	agree_unverified	->	agree_pdb	1	?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z
+MOVE	00a10720	agree_unverified	->	agree_descriptive	1	?WordWrap_TokenizeW@@YIHPBGPAPAG@Z
+MOVE	00a241e0	agree_unverified	->	agree_pdb	1	?SetXboxMemoryPool@CMeshDataBank@@QAEXV?$CCountedPointer@VCXboxBufferMemoryPool@@@@_N@Z
+MOVE	00a2e860	agree_unverified	->	agree_pdb	1	?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+MOVE	00bfb210	agree_unverified	->	agree_pdb	1	?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,5 +1,5 @@
-// CLocalDetailPrimitiveMeshZSpriteBatch::Load(CDataInputStream* stream) -- read the bounding box and sphere, the object count, allocate the 0x4c-byte objects from the landscape memory manager and read each one's matrix, scale and 16-byte block, then allocate and bulk-read the 16-byte z-sprite entries; false when either allocation fails
-// Leaf: ?Load@CLocalDetailPrimitiveMeshZSpriteBatch
+// CLocalDetailPrimitiveMeshZSpriteBatch::Load(CDataInputStream& stream) -- read the bounding box and sphere, the object count, allocate the 0x4c-byte objects from the landscape memory manager and read each one's matrix, scale and 16-byte block, then allocate and bulk-read the 16-byte z-sprite entries; false when either allocation fails
+// Leaf: ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BFB210, length 896 bytes (+ int3 padding), `ret 4` (primitive vtable slot 8,
 //   the catalog's "vfunc_8"; CObjectTypeCollection::Load 0x00BDE680 calls slot 8 as Load(stream)).
@@ -89,28 +89,28 @@ struct CLocalDetailPrimitiveMeshZSpriteBatch {
     CObject*          Objects;                                       // +0x38
     CObjectEntry*     ZSpriteEntries;                                // +0x3c
     long              ObjectCount;                                   // +0x40
-    bool Load(CDataInputStream* stream);
+    virtual bool Load(CDataInputStream& stream);   // Ego_r + FableWin ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z (RTTI slot 8)
 };
 
-bool CLocalDetailPrimitiveMeshZSpriteBatch::Load(CDataInputStream* stream)
+bool CLocalDetailPrimitiveMeshZSpriteBatch::Load(CDataInputStream& stream)
 {
-    stream->Read(BoundingBox);
-    stream->Read(BoundingSphere);
-    ObjectCount = stream->ReadLong();
+    stream.Read(BoundingBox);
+    stream.Read(BoundingSphere);
+    ObjectCount = stream.ReadLong();
     CEngineLandscapeMemoryManager* manager = g_pEngineLandscape->MemoryManager;
     Objects = manager->AllocArrayOfObjects<CObject>(ObjectCount, this);
     if (Objects == 0)
         return false;
     for (long i = 0; i < ObjectCount; ++i) {
-        stream->Read(Objects[i].Matrix);
+        stream.Read(Objects[i].Matrix);
         float scale;
-        stream->Read(scale);
+        stream.Read(scale);
         Objects[i].Scale = scale;
-        stream->Read(Objects[i].Block);
+        stream.Read(Objects[i].Block);
     }
     ZSpriteEntries = manager->AllocArray<CObjectEntry>(ObjectCount, this);
     if (ZSpriteEntries == 0)
         return false;
-    stream->Read(ZSpriteEntries, ObjectCount * sizeof(CObjectEntry));
+    stream.Read(ZSpriteEntries, ObjectCount * sizeof(CObjectEntry));
     return true;
 }

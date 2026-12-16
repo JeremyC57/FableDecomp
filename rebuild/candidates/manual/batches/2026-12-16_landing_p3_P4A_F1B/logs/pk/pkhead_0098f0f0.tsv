@@ -1,0 +1,4 @@
+# leaf ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CThreadedFileObjectDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CFileObject@CThreadedFileManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPendingObjectSortKey@CThreadedFileManager@@QAE@PAVCFileObject@1@@Z

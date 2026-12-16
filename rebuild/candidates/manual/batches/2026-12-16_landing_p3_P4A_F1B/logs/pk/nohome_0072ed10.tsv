@@ -1,0 +1,7 @@
+??$GetInterface@VCTCOwnedEntity@@@CThing@@QAE_NPAPAVCTCOwnedEntity@@J@Z
+??$GetTC@VCTCBuyableHouse@@@CThing@@QAEPAVCTCBuyableHouse@@J@Z
+??$GetTC@VCTCHeroStats@@@CThing@@QAEPAVCTCHeroStats@@J@Z
+??C?$CDefPointer@$$CBVCBuyHouseDef@@@@QBEPBVCBuyHouseDef@@XZ
+?HasTC@CThing@@QBE_NJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

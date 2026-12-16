@@ -55,8 +55,8 @@ public:
     CBankFileAsync* m_pBank;                       // +0x04
     unsigned long   m_index;                       // +0x08
     unsigned long   m_alignedSize;                 // +0x0c
-    void SetupRead(unsigned long start, CBankFileAsyncData* data, unsigned long readSize, unsigned long allocSize,
-                   unsigned long skip, EThreadedFilePriority priority);   // 0x009D5970
+    private: void SetupRead(unsigned long start, CBankFileAsyncData& data, unsigned long readSize, unsigned long allocSize,
+                   unsigned long skip, EThreadedFilePriority priority); public:   // Ego_r + FableWin: private, CBankFileAsyncData&   // 0x009D5970
     CCountedPointer<CBankFileAsyncData> BeginReadData(unsigned long start, void* buffer, unsigned long size,
                                                       unsigned long bufferSize, EThreadedFilePriority priority);
 };
@@ -65,6 +65,6 @@ CCountedPointer<CBankFileAsyncData> CBankFileAsyncEntry::BeginReadData(unsigned 
                                                                        unsigned long bufferSize, EThreadedFilePriority priority)
 {
     CCountedPointer<CBankFileAsyncData> data(new CBankFileAsyncData(buffer, size, *m_pBank));
-    SetupRead(start, data.GetPtr(), size, bufferSize, 0, priority);
+    SetupRead(start, *data.GetPtr(), size, bufferSize, 0, priority);
     return data;
 }

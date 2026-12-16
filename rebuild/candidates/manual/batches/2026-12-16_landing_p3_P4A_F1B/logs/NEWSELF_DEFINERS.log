@@ -1,0 +1,27 @@
+orphan check: 23 symbols to census (--symbols)
+orphan check: operator ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ: 4 class-token rows, 4 define or spell it (preprocessed text)
+orphan check: 11841 landed candidate objects
+orphan check: symbol cache 11841 hits, 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@AAVCThreadedFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructScreen@CTCInventoryMap@@UAEPAVCComponent@NUISystem@@PAV23@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCDParticleEmitter@@UAEXABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCarriedPositionInfo@CTCCarryable@@QBE_NAAVC3DPositionInterpolator@@AAVC3DOrientationInterpolator@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GlobalUpdate@CTCActionUseBuyOrSteal@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnActionUseMain@CTCActionUseBuyHouse@@AAEXABVCTCBuyableHouse@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCBuyableHouse@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCHero@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCWallMount@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekPMaterial@CThingCreatureBase@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@AAEXPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetXboxMemoryPool@CMeshDataBank@@QAEXV?$CCountedPointer@VCXboxBufferMemoryPool@@@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Shutdown@CMainGameComponent@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?WordWrap_TokenizeW@@YIHPBGPAPAG@Z: 0 landed objects define or reference it, 0 not cleared

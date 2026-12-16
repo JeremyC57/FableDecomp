@@ -1,4 +1,5 @@
 // CBankFileAsyncData::SetupBuffer(bool) -- take the bank lock and acquire the read buffer from the movable pool or fallback allocator
+// Leaf: ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
 // Flags: /d2inlT78
 // Inline-budget: /d2inlT78 (EXTRA_RULES 2026-11-08 preference 2; replaces the nf140 force-inline opt-in on
 //   Allocate in engine/CMemoryAllocator.h) -- retail expands the header inline CMemoryAllocator::Allocate here; at the
@@ -55,6 +56,10 @@ class CBankFileAsyncData { public:
     bool BufferLocked; // +0x45
     bool AllowRestart; // +0x46
     bool Aborted; // +0x47
+private:
+    // Ego_r + FableWin ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z: private; retail CBankFileAsyncEntry::SetupRead 0x009D5970 (another class)
+    //   calls it, so the PDB class grants that class friendship.
+    friend class CBankFileAsyncEntry;
     bool SetupBuffer(bool allocate);
 };
 bool CBankFileAsyncData::SetupBuffer(bool allocate)

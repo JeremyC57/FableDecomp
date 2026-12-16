@@ -1,0 +1,7 @@
+# leaf ?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0SCountBlock@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetPtr@?$CCountedPointer@VCMovableResourceMemoryPool@@@@QBEPAVCMovableResourceMemoryPool@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetPtr@?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@PAVCBankFileAsyncData@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@ABV0@@Z
+NEQ	NEQ	009a4400	b	pickany	40	53	n	n	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ

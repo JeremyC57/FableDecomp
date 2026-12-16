@@ -1,6 +1,9 @@
 // WordWrap_TokenizeW(const unsigned short* text, unsigned short** tokens) -- split text at the line-break opportunities: copy each token into a new buffer, or count them
 // Shape (retry1): parked as an "LTCG custom convention (char in ax)" gap; the word-wrap module's character classes are file statics, so the TU holds IsNonBeginningChar / IsNonEndingChar / IsEastAsianChar as `static __declspec(noinline)` bodies (the Ego_r PDB lists them as local procs) with their caller WordWrap_CanBreakLineAt, and VC7.1 /O2 passes the character in ax itself. Here WordWrap_CanBreakLineAt is defined `inline` in the TU (retail inlines it into the tokenizer), and the cursor / tokenStart / count locals are declared in that order (tokenStart's register copy precedes the count store).
-// Leaf: ?WordWrap_TokenizeW@@YIJPBGPAPAG@Z
+// Leaf: ?WordWrap_TokenizeW@@YIHPBGPAPAG@Z
+// Name (P4A_F1B): Ego_r + FableWin ?WordWrap_TokenizeW@@YIHPB_WPAPA_W@Z (int result). The row's catalog flags carry no /Zc:wchar_t, so the
+//   wchar_t parameters build as `unsigned short` (`G`); the spelling is the PDB name in VC7.1's default wchar_t mangling
+//   (descriptive_names basis pdb-name-wchar-mangling, the 0x00A5FAC0 precedent).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A10720, length 222 bytes (+ int3 padding).
 // Callees: MSVCR71 wcslen @ 0x00BFED94, operator new @ 0x00BFEA1A (scalar, the array new binds to it), wcsncpy @ 0x00BFEB04,
 // IsEastAsianChar 0x00A10240, IsNonBeginningChar 0x00A0FE80, IsNonEndingChar 0x00A10170 (inlined CanBreakLineAt).
@@ -59,7 +62,7 @@ inline bool __fastcall WordWrap_CanBreakLineAt(const unsigned short* text, const
         && !IsNonBeginningChar(*text) && !IsNonEndingChar(text[-1]);
 }
 
-long __fastcall WordWrap_TokenizeW(const unsigned short* text, unsigned short** tokens)
+int __fastcall WordWrap_TokenizeW(const unsigned short* text, unsigned short** tokens)
 {
     if (text == 0)
         return 0;

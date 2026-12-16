@@ -1,5 +1,5 @@
-// C3DMeshVolume::LoadBinary(CMemoryDataInputStream* in, CMovableResourceMemoryPool* pool) -- read the name, create the containment volume and load it
-// Leaf: ?LoadBinary@C3DMeshVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+// C3DMeshVolume::LoadBinary(CMemoryDataInputStream& in, CMovableResourceMemoryPool* pool) -- read the name, create the containment volume and load it
+// Leaf: ?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2E860, oracle length 89 bytes.
 // Name fix (PLAN3 S2_CVR, FableWin.pdb + Ego_r.pdb CCountedPointer<CContainmentVolume>::Reset, as 0x00A2E9A0 binds it): the Reset call 0x00A31640
 //   binds ?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z through engine/CCountedPointer.h (Reset and DeleteData
@@ -44,12 +44,12 @@ class CContainmentVolume { public:
 class C3DMeshVolume { public:
     CCharString     Name;                  // +0
     CCountedPointer<CContainmentVolume> ConvexVolume;   // +4
-    bool LoadBinary(CMemoryDataInputStream* in, CMovableResourceMemoryPool* pool);
+    bool LoadBinary(CMemoryDataInputStream& in, CMovableResourceMemoryPool* pool);   // Ego_r + FableWin: CMemoryDataInputStream&
 };
 
-bool C3DMeshVolume::LoadBinary(CMemoryDataInputStream* in, CMovableResourceMemoryPool* pool)
+bool C3DMeshVolume::LoadBinary(CMemoryDataInputStream& in, CMovableResourceMemoryPool* pool)
 {
-    Name = in->ReadString();
+    Name = in.ReadString();
     ConvexVolume.Reset(new CContainmentVolume);
-    return ConvexVolume.Data->LoadBinary(in, pool);
+    return ConvexVolume.Data->LoadBinary(&in, pool);
 }

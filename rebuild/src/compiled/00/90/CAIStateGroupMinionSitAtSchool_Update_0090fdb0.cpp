@@ -37,6 +37,7 @@ FABLE_FORCEINLINE float C3DVector::GetMagnitude() const { return (float)sqrt(X *
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
+#include "engine/EMovementType.h"                  // MoveToSeat's PDB parameter type
 class CSoundPair { public:
     long m_first;
     long m_second;
@@ -119,7 +120,7 @@ public:
 };
 struct CAIStateGroup_UsesSeat : CAIStateGroupBase {
     CIntelligentPointer<CThing> PSeat;              // +0x14
-    bool MoveToSeat(long movementType);         // 0x009385F0
+    protected: bool MoveToSeat(EMovementType movementType); public:   // 0x009385F0 (Ego_r + FableWin: protected, EMovementType)
     // Name fix (NF239, 2026-11-22, CODEXP27 L88): SitInSeat is protected in Ego_r + FableWin (?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ,
     //   the self row 0x00938380's leaf); was public (QAE).
 protected:
@@ -148,13 +149,13 @@ void CAIStateGroup_MinionSitAtSchool::Update()
     endTime = (float)stagger * PeekWorld().PTimeOfDay->StaggerStep + endTime;
     if (endTime > 1.0f)
         endTime = endTime - 1.0f;
-    long movement = 5;
+    EMovementType movement = AI_MOVEMENT_RUNNING;
     CThing* seat = PSeat.Get();
     if (seat && !seat->IsDead()) {
         const CThing* creature = GetCreature();
         const CThing* item = PSeat.Get();
         if ((item->GetPos() - creature->GetPos()).GetMagnitude() < 10.0f)
-            movement = 3;
+            movement = AI_MOVEMENT_WALKING;
     }
     if (MoveToSeat(movement) && SitInSeat()) {
         long nextHand = CWorld::GetFrame() + RandomFrames(40);

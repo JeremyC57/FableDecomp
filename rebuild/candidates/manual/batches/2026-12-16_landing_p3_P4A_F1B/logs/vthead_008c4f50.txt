@@ -1,0 +1,5 @@
+008c4f50.obj ??_7CCreatureAction_ScorpionChargeStrike@@6B@ retail 01281184 slots 1 BAD notes 0
+  0 BAD 008c5cb0 ?v00@CCreatureAction_ScorpionChargeStrike@@UAEXXZ want ?CCreatureAction_ScorpionChargeStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionChargeStrike@@HI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 82, 1 emitted (our table is short)
+GATE2 BAD

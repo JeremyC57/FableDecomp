@@ -1,0 +1,26 @@
+orphan check: 21 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16302 live self addresses added)
+orphan check: 21 symbols lose their last address
+orphan check: operator ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UAE_NXZ: 4 class-token rows, 4 define or spell it (preprocessed text)
+orphan check: 11837 landed candidate objects
+orphan check: symbol cache 11837 hits, 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_Drink@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ScorpionChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructScreen@CTCInventoryMap@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCDParticleEmitter@@QAEPAVCBaseObject@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCarriedPositionInfo@CTCCarryable@@QAE_NPAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GlobalUpdate@CTCActionUseBuyOrSteal@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE_NPAVCDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadBinary@C3DMeshVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnActionUseMain@CTCActionUseBuyHouse@@QAEXPAVCTCBuyableHouse@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCBuyableHouse@@QAEXPAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCHero@@QAEXPAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCWallMount@@QAEXPAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekPMaterial@CThingCreatureBase@@QAEXPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Shutdown@CMainGameComponent@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,5 @@
+00944470.obj ??_7CAIFilter_ShouldStillBeWorkingInWarehouse@@6B@ retail 01292a8c slots 1 BAD notes 0
+  0 BAD 009444e0 ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UAE_NXZ want ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ
+??_7CIntelligentPointerCrate@@6B@ retail vftable not found
+??_7CIntelligentPointerThing@@6B@ retail vftable not found
+GATE2 BAD

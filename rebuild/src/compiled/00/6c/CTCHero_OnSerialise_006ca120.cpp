@@ -1,4 +1,5 @@
-// CTCHero::OnSerialise(CPersistContext*, long) -- persists the last equipped weapon's remapped UID and the hero title def by name
+// CTCHero::OnSerialise(CPersistContext&, bool) -- persists the last equipped weapon's remapped UID and the hero title def by name
+// Leaf: ?OnSerialise@CTCHero@@UAEXAAVCPersistContext@@_N@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CA120, 608 bytes, `ret 8`.
 // Callees: CBaseIntelligentPointer::GetPItem() const @ 0x00A01B50, CThing::IsLevelLess() const @ 0x004C7930,
@@ -134,19 +135,19 @@ public:
     CBaseIntelligentPointer LastWeaponEquipped;     // +0x1D
     unsigned char _pad25[3];
     unsigned __int64 LastWeaponEquippedID;          // +0x28
-    void OnSerialise(CPersistContext* context, long version);
+    virtual void OnSerialise(CPersistContext& context, bool);   // Ego_r + FableWin ?OnSerialise@CTCHero@@UAEXAAVCPersistContext@@_N@Z (RTTI slot 1)
 };
 
-void CTCHero::OnSerialise(CPersistContext* context, long)
+void CTCHero::OnSerialise(CPersistContext& context, bool)
 {
-    if (context->IsSaving()) {
+    if (context.IsSaving()) {
         LastWeaponEquippedID = 0;
         if (((CThing*)LastWeaponEquipped.GetPItem()) && !(((CThing*)LastWeaponEquipped.GetPItem())->Flags91 & 1)) {
             CThing* weapon = ((CThing*)LastWeaponEquipped.GetPItem());
             unsigned __int64 uid = weapon->UID;
             LastWeaponEquippedID = GetThingManager().RemapUIDForSerialisation(true, Thing->IsLevelLess(), Thing->LevelIndex, uid);
         }
-        context->Transfer<unsigned __int64>("LastWeaponEquippedID", LastWeaponEquippedID, 0);
+        context.Transfer<unsigned __int64>("LastWeaponEquippedID", LastWeaponEquippedID, 0);
         CCharString defName("");
         CDefPointer<const CDefClassBase> def = GetDefinitionManager().GetPDefFromGlobalIndex(HeroTitleObjectDef);
         if (def.Object)
@@ -154,13 +155,13 @@ void CTCHero::OnSerialise(CPersistContext* context, long)
             CCharString name = GDefStringTable.GetString(def->GetDefName().Index);
             defName = name;
         }
-        context->Transfer("hero_title_object_def_name", defName, EmptyString());
+        context.Transfer("hero_title_object_def_name", defName, EmptyString());
     } else {
-        context->Transfer<unsigned __int64>("LastWeaponEquippedID", LastWeaponEquippedID, 0);
+        context.Transfer<unsigned __int64>("LastWeaponEquippedID", LastWeaponEquippedID, 0);
         if (LastWeaponEquippedID)
             LastWeaponEquippedID = GetThingManager().RemapUIDForSerialisation(false, Thing->IsLevelLess(), Thing->LevelIndex, LastWeaponEquippedID);
         CCharString defName("");
-        context->Transfer("hero_title_object_def_name", defName, EmptyString());
+        context.Transfer("hero_title_object_def_name", defName, EmptyString());
         HeroTitleObjectDef = GetDefinitionManager().GetDefGlobalIndexFromName(defName);
         PHeroTitleSubDef = 0;
     }

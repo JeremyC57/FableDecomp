@@ -82,7 +82,7 @@ struct CModeStrafe : CModeBase {           // vtable 0x01268588
     bool          LastUsable;              // +0x28
     unsigned char _filter[0x0c];           // +0x2c CAnimFilterOfGroup
     long          ActiveWeapon;            // +0x38
-    void SetChangeOfWeapon(CThing* weapon);   // 0x008E9850
+    private: void SetChangeOfWeapon(const CThing* weapon); public:   // 0x008E9850 (Ego_r + FableWin: private, const CThing*)
     private:
     void UpdateWeaponState();
     public:

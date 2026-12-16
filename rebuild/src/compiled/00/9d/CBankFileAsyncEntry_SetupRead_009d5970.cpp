@@ -1,6 +1,6 @@
-// CBankFileAsyncEntry::SetupRead(unsigned long start, CBankFileAsyncData* data, unsigned long size, unsigned long, unsigned long, EThreadedFilePriority priority) -- start reading `size` bytes of the entry from `start` into the data's buffer: synchronously when async is disabled (marks it finished), else by queueing a load descriptor on the bank's threaded file (aligned size for non-cached banks)
+// CBankFileAsyncEntry::SetupRead(unsigned long start, CBankFileAsyncData& data, unsigned long size, unsigned long, unsigned long, EThreadedFilePriority priority) -- start reading `size` bytes of the entry from `start` into the data's buffer: synchronously when async is disabled (marks it finished), else by queueing a load descriptor on the bank's threaded file (aligned size for non-cached banks)
 // Retry 10b (getsw sweep, FIXES B-15): the buffer is read through an inline getter `GetBuffer()`; the plain member read gives the parked register/scheduling difference.
-// Leaf: SetupRead
+// Leaf: ?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D5970, length 191 bytes (+1 int3), ret 0x18 (arguments 4 and 5 unused).
 // Callees: CBankFileAsyncData::SetupBuffer(bool) @ 0x009D52D0, CBankFile::GetEntryDataOffset(unsigned long) @ 0x009CC270,
@@ -57,6 +57,8 @@ public:
     CBankFileAsync* BankFile;                      // +0x28
     CThreadedFileObjectDesc LoadDesc;              // +0x2c
     bool Finished;                                 // +0x44
+private:
+    friend class CBankFileAsyncEntry;              // Ego_r + FableWin: SetupBuffer is private (AAE) and CBankFileAsyncEntry::SetupRead calls it
     bool SetupBuffer(bool synchronous);            // 0x009D52D0
 };
 
@@ -66,37 +68,38 @@ public:
     CBankFileAsync* m_pBank;                       // +0x04
     unsigned long   m_index;                       // +0x08
     unsigned long   m_alignedSize;                 // +0x0c
-    void SetupRead(unsigned long start, CBankFileAsyncData* data, unsigned long size, unsigned long, unsigned long,
-                   EThreadedFilePriority priority);
+private:
+    void SetupRead(unsigned long start, CBankFileAsyncData& data, unsigned long size, unsigned long, unsigned long,
+                   EThreadedFilePriority priority);   // Ego_r + FableWin: private, CBankFileAsyncData&
 };
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x009CC270 ?GetEntryDataOffset@CBankFile@@QBEKK@Z (was ?GetEntryDataOffset@CBankFileAsync@@QBEKK@Z)
 class CBankFile { public: unsigned long GetEntryDataOffset(unsigned long) const; };
-void CBankFileAsyncEntry::SetupRead(unsigned long start, CBankFileAsyncData* data, unsigned long size, unsigned long,
+void CBankFileAsyncEntry::SetupRead(unsigned long start, CBankFileAsyncData& data, unsigned long size, unsigned long,
                                     unsigned long, EThreadedFilePriority priority)
 {
     if (m_pBank->DisableAsync) {
-        data->SetupBuffer(true);
-        m_pBank->ReadData(reinterpret_cast<const CBankFile*>(m_pBank)->GetEntryDataOffset(m_index) + start, data->GetBuffer(), size);
-        data->Finished = true;
+        data.SetupBuffer(true);
+        m_pBank->ReadData(reinterpret_cast<const CBankFile*>(m_pBank)->GetEntryDataOffset(m_index) + start, data.GetBuffer(), size);
+        data.Finished = true;
         return;
     }
-    CThreadedFileObjectDesc& desc = data->LoadDesc;
+    CThreadedFileObjectDesc& desc = data.LoadDesc;
     unsigned long readSize;
     if (m_pBank->NonCached) {
-        desc.PDst = data->GetBuffer();
+        desc.PDst = data.GetBuffer();
         desc.FilePos = reinterpret_cast<const CBankFile*>(m_pBank)->GetEntryDataOffset(m_index) + start;
         readSize = m_pBank->Align(size);
     } else {
-        desc.PDst = data->GetBuffer();
+        desc.PDst = data.GetBuffer();
         desc.FilePos = reinterpret_cast<const CBankFile*>(m_pBank)->GetEntryDataOffset(m_index) + start;
         readSize = size;
     }
     desc.Size = readSize;
-    desc.PCallback = data;
+    desc.PCallback = &data;
     desc.Priority = priority;
     desc.QueueWhenFinished = false;
-    data->ThreadedFileUID = data->BankFile->ThreadedFile.Data->AddObject(desc);
+    data.ThreadedFileUID = data.BankFile->ThreadedFile.Data->AddObject(desc);
 }

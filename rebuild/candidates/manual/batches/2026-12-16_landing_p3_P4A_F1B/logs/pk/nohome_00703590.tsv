@@ -1,0 +1,14 @@
+??$GetInterface@VCTCParticleAttachmentTracker@@@CThingPhysical@@QAE_NPAPAVCTCParticleAttachmentTracker@@J@Z
+??$GetInterface@VCTCWeaponTrail@@@CThingPhysical@@QBE_NPAPAVCTCWeaponTrail@@J@Z
+??$PickInterface@UCTCDrawPreparer@@@CThingPhysical@@QAE_NPAPAUCTCDrawPreparer@@J@Z
+??$PickInterface@VCTCCarryable@@@CThingPhysical@@QBE_NPAPAVCTCCarryable@@J@Z
+??0C3DOrientationInterpolator@@QAE@XZ
+??0C3DPositionInterpolator@@QAE@XZ
+??0C3DVector@@QAE@XZ
+??0CRightHandedSet@@QAE@XZ
+??1C3DOrientationInterpolator@@UAE@XZ
+??1C3DPositionInterpolator@@UAE@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

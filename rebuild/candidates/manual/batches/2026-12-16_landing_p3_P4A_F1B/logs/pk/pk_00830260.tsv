@@ -1,0 +1,2 @@
+# leaf ?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z  source_a=yes  
+NEQ	NEQ	004978a0	a,b,c	strong	54	113	y	y	?GFFloatRandom@@YIMMPAK@Z

@@ -1,5 +1,5 @@
-// CAIStateGroup_UsesSeat::MoveToSeat(long movement) -- walk to the seat position while the seat stays valid, then turn to face the seat
-// Leaf: MoveToSeat
+// CAIStateGroup_UsesSeat::MoveToSeat(EMovementType movement) -- walk to the seat position while the seat stays valid, then turn to face the seat
+// Leaf: ?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
@@ -67,10 +67,11 @@ struct CAIStateGroup_UsesSeat : CAIStateGroupBase {
     C3DVector SeatPos;                          // +0x24
     bool SittingOnBench;                        // +0x30
     CThingCreature* GetCreature() const { return PBrain->PCreature; }
-    bool MoveToSeat(long movement);
+protected:
+    bool MoveToSeat(EMovementType movement);    // Ego_r + FableWin: protected, EMovementType
 };
 
-bool CAIStateGroup_UsesSeat::MoveToSeat(long movement)
+bool CAIStateGroup_UsesSeat::MoveToSeat(EMovementType movement)
 {
     if (((CThing*)PSeat.GetPItem()) == 0 || !IsSeatValid())
         return false;
@@ -88,7 +89,7 @@ bool CAIStateGroup_UsesSeat::MoveToSeat(long movement)
         do {
             if (((CThing*)PSeat.GetPItem()) == 0 || !IsSeatValid())
                 return false;
-            result = AIAction_MoveToPos((EAIActionRepeat)(2), SeatPos, reached, (EMovementType)(movement), true, true, 0, true, 0.0f);
+            result = AIAction_MoveToPos((EAIActionRepeat)(2), SeatPos, reached, movement, true, true, 0, true, 0.0f);
         } while (result == 4);
     }
     if (result != 2)

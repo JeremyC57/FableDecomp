@@ -1,7 +1,7 @@
 // CCreatureAction_ScorpionCharge::FinishAction() -- base FinishAction; let a live target's 0x93 shield react to the
 // scorpion again; then, if the target still lives, either keep charging the remaining distance or (out of distance /
 // barely moved) drop component 0xC8 and strike
-// Leaf: ?FinishAction@CCreatureAction_ScorpionCharge
+// Leaf: ?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Layout: retail CCombatActionBase is 0x114 (Ego_r.pdb 0x12c): ChargeDistance +0x114, StartPos +0x118 (PDB +0x12c/+0x130);
@@ -58,7 +58,7 @@ class CCreatureAction_ScorpionCharge : public CCombatActionBase { public:
 };
 class CCreatureAction_ScorpionChargeStrike : public CCombatActionBase { public:
     unsigned char _pad114[0x10];
-    CCreatureAction_ScorpionChargeStrike(CThingCreatureBase* owner, CThing* target);   // 0x008C4F50
+    CCreatureAction_ScorpionChargeStrike(CThingCreatureBase& owner, CThing& target);   // 0x008C4F50 (Ego_r + FableWin: references)
 };
 inline void DebugLine(const C3DVector& from, const C3DVector& to) { }
 
@@ -83,7 +83,7 @@ void CCreatureAction_ScorpionCharge::FinishAction()
         } else {
             GetCreature()->RemoveTC((ETCInterfaceType)(0xc8));
             if (!GetCreature()->IsAbortingCurrentAction())
-                GetCreature()->SetCurrentAction(CCreatureAction_ScorpionChargeStrike(GetCreature(), PTarget.Get()));
+                GetCreature()->SetCurrentAction(CCreatureAction_ScorpionChargeStrike(*GetCreature(), *PTarget.Get()));
         }
     }
 }

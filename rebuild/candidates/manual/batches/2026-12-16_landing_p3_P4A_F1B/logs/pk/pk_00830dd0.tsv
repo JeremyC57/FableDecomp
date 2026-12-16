@@ -1,0 +1,7 @@
+# leaf ?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+EQ	EQ	00834cd0	c	pickany	31	31	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterAnyGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterAnyGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCAnimFilterAnyGroup@@UAEPAXI@Z

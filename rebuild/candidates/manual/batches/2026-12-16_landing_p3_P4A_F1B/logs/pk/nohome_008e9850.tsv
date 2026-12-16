@@ -1,0 +1,8 @@
+??$GetTC@VCTCWeapon@@@CThing@@QBEPBVCTCWeapon@@J@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetLength@?$CBasicString@D@@QBEKXZ
+?GetMeshBank@CWorld@@QAEPAVCMeshDataBank@@XZ
+?HasTC@CThing@@QBE_NJ@Z
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

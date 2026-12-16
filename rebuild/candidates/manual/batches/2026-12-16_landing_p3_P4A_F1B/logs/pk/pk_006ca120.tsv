@@ -1,0 +1,7 @@
+# leaf ?OnSerialise@CTCHero@@UAEXAAVCPersistContext@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?EmptyString@@YA?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefClassBase@@QBEXXZ
+EQ	EQ	004aef50	b,c	pickany	22	22	n	n	?IsSaving@CPersistContext@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEAAV0@PBVCHeroTitleDef@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ

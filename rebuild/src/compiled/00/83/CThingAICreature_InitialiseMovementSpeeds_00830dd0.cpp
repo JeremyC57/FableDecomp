@@ -1,5 +1,5 @@
 // CThingAICreature::InitialiseMovementSpeeds() -- the flying speed comes from the STANDARD_FLY animation when the creature has one in any group (else zero); when the creature def's speed variation is positive the walking, jogging, running and flying speeds are each randomised
-// Leaf: InitialiseMovementSpeeds
+// Leaf: ?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00830DD0, 212 bytes (+12 int3). `ret`.
 // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 (x2, "STANDARD_FLY" @ 0x0125ABD4), CThingCreatureBase::HasAnim
@@ -43,7 +43,7 @@ class CThingAICreature : public CThingCreatureBase { public:
     float         MaxRunningSpeed;                   // +0x1c0
     float         MaxFlyingSpeed;                    // +0x1c4
     void InitialiseMovementSpeed(float* speed, const CCharString& name);   // 0x00663510 (CThingCreatureBase)
-    void RandomiseMovementSpeed(float* speed);       // 0x00830260
+protected: void RandomiseMovementSpeed(float& speed); public:   // 0x00830260 (Ego_r + FableWin: protected, float&)
     void InitialiseMovementSpeeds();
 };
 void CThingAICreature::InitialiseMovementSpeeds()
@@ -61,9 +61,9 @@ void CThingAICreature::InitialiseMovementSpeeds()
         MaxFlyingSpeed = 0.0f;
     }
     if (m_pSpeedSource->SpeedVariation > DELTA_NOTIONAL_ZERO) {
-        RandomiseMovementSpeed(&MaxWalkingSpeed);
-        RandomiseMovementSpeed(&MaxJoggingSpeed);
-        RandomiseMovementSpeed(&MaxRunningSpeed);
-        RandomiseMovementSpeed(&MaxFlyingSpeed);
+        RandomiseMovementSpeed(MaxWalkingSpeed);
+        RandomiseMovementSpeed(MaxJoggingSpeed);
+        RandomiseMovementSpeed(MaxRunningSpeed);
+        RandomiseMovementSpeed(MaxFlyingSpeed);
     }
 }

@@ -1,0 +1,12 @@
+# leaf ??_GCMainGameComponent@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??1CGameComponent@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	y	??_GCGameComponent@@UAEPAXI@Z
+NEQ	NEQ	00403700	c	pickany	5	53	n	n	??1?$CCountedPointer@VCDataBank@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCPlayerManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCGamePlayerInterface@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCWorld@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCDisplayEngine@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CCountedPointer@VCLUA@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+EQ	EQ	004194b5	b	pickany	5	5	n	n	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+EQ	EQ	00418b7a	a,b	strong	193	193	y	y	??1CMainGameComponent@@UAE@XZ

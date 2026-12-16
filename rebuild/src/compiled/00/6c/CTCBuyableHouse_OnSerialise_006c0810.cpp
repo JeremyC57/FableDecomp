@@ -1,5 +1,5 @@
-// CTCBuyableHouse::OnSerialise(CPersistContext* context, bool full) -- persist the house state (wife, ownership flags, rent day, dress level, money bags); on load/save of money bags fold the real bags into VirtualMoneyBags first
-// Leaf: OnSerialise
+// CTCBuyableHouse::OnSerialise(CPersistContext& context, bool full) -- persist the house state (wife, ownership flags, rent day, dress level, money bags); on load/save of money bags fold the real bags into VirtualMoneyBags first
+// Leaf: ?OnSerialise@CTCBuyableHouse@@UAEXAAVCPersistContext@@_N@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90). Spellings unified: 0088ae40: ?GFSerialisePointer@@YIXPAVCPersistContext@@PBDPAUCBaseIntelligentPointer@@K@Z -> ?GFSerialisePointer@@YIXPAVCPersistContext@@PBDPAVCBaseIntelligentPointer@@K@Z
 // Retail 0x006C0810, 352 bytes, `ret 8`.
 // Callees: GFSerialisePointer(CPersistContext*, const char*, CIntelligentPointer<CThing>*, ulong) 0x0088AE40 (`__fastcall`),
@@ -29,7 +29,7 @@ void __fastcall GFSerialisePointer(CPersistContext& context, const char* name, C
 class CDefPointeeBase;
 class CTCBuyableHouse {
 public:
-    void*                   __vftable;                  // +0x00
+    // +0x00 vptr (CTCBase): OnSerialise is virtual (RTTI slot 1)
     CThing*                 ParentThing;                // +0x04
     unsigned char           _pad08[4];
     CDefPointeeBase*        PDef;                       // +0x0c
@@ -56,36 +56,36 @@ public:
     void DestroyMoneyBags(bool giveToHero);
     public:
              // 0x006C0580
-    void OnSerialise(CPersistContext* context, bool full);
+    virtual void OnSerialise(CPersistContext& context, bool full);   // Ego_r + FableWin ?OnSerialise@CTCBuyableHouse@@UAEXAAVCPersistContext@@_N@Z (RTTI slot 1)
 };
 
-void CTCBuyableHouse::OnSerialise(CPersistContext* context, bool full)
+void CTCBuyableHouse::OnSerialise(CPersistContext& context, bool full)
 {
-    GFSerialisePointer(*context, "WifeLivingHere", WifeLivingHere, ParentThing->GetCurrentMapNumber());
-    context->Transfer("OwnedByPlayer", OwnedByPlayer, false);
-    context->Transfer("IsScripted", IsScripted, false);
-    context->Transfer("Rented", Rented, false);
-    context->Transfer("DayNextRentIsDue", DayNextRentIsDue, 0L);
-    context->Transfer("CurrentDressLevel", CurrentDressLevel, 0L);
+    GFSerialisePointer(context, "WifeLivingHere", WifeLivingHere, ParentThing->GetCurrentMapNumber());
+    context.Transfer("OwnedByPlayer", OwnedByPlayer, false);
+    context.Transfer("IsScripted", IsScripted, false);
+    context.Transfer("Rented", Rented, false);
+    context.Transfer("DayNextRentIsDue", DayNextRentIsDue, 0L);
+    context.Transfer("CurrentDressLevel", CurrentDressLevel, 0L);
     if (full)
-        context->Transfer("HasPreviouslyBeenBuyable", HasPreviouslyBeenBuyable, false);
+        context.Transfer("HasPreviouslyBeenBuyable", HasPreviouslyBeenBuyable, false);
     if (CurrentDressLevel == -1)
         CurrentDressLevel = 0;
-    if (context->Mode != 1 && context->Mode != 3) {
+    if (context.Mode != 1 && context.Mode != 3) {
         if (DaySomeoneWillMoveIn == 0)
             DaySomeoneWillMoveIn = 0x7fffffff;
         if (DayNextRentIsDue == 0)
             DayNextRentIsDue = 0x7fffffff;
     }
-    bool folding = context->Mode == 1 || context->Mode == 3;
+    bool folding = context.Mode == 1 || context.Mode == 3;
     if (folding) {
         if (Rented) {
             VirtualMoneyBags += CountMoneyBags();
             DestroyMoneyBags(false);
         }
-        context->Transfer("VirtualMoneyBags", VirtualMoneyBags, 0L);
+        context.Transfer("VirtualMoneyBags", VirtualMoneyBags, 0L);
     } else {
-        context->Transfer("VirtualMoneyBags", VirtualMoneyBags, 0L);
+        context.Transfer("VirtualMoneyBags", VirtualMoneyBags, 0L);
     }
-    context->Transfer("IsResidential", IsResidential, true);
+    context.Transfer("IsResidential", IsResidential, true);
 }

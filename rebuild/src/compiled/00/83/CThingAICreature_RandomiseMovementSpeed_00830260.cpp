@@ -1,4 +1,5 @@
-// CThingAICreature::RandomiseMovementSpeed(float* speed) -- perturb a movement speed by a random amount up to the def's variation fraction, seeded by the creature's unique id; the sign comes from a second hash of the seed
+// CThingAICreature::RandomiseMovementSpeed(float& speed) -- perturb a movement speed by a random amount up to the def's variation fraction, seeded by the creature's unique id; the sign comes from a second hash of the seed
+// Leaf: ?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00830260, 82 bytes. Callees: GFFloatRandom(float range, unsigned long* seed)
 // Header: engine/CThingAICreature.h exists but names nothing at these offsets (all `_pad_*`, PDB offsets that
 // sit 0x30 above retail at the tail), so the class is modelled locally like the landed 0x00833BA0.
@@ -20,7 +21,8 @@ class CThingAICreature { public:
     unsigned long m_uniqueIdLow;                     // +0x18 CThing::UniqueID (low word)
     unsigned char _pad1c[0xe0 - 0x1c];
     CCreatureDef* m_pCreatureDef;                    // +0xe0
-    void RandomiseMovementSpeed(float* speed);
+protected:
+    void RandomiseMovementSpeed(float& speed);       // Ego_r + FableWin: protected, float&
 };
 
 // R&D I-3 sweep: a same-TU auto_inline(off) GFFloatRandom (advances only the seed it is given) lets the seed local stay in
@@ -32,11 +34,11 @@ float __fastcall GFFloatRandom(float range, unsigned long* seed)
     return range * (float)((*seed >> 16) & 0x7fff) / 32768.0f;
 }
 #pragma auto_inline(on)
-void CThingAICreature::RandomiseMovementSpeed(float* speed)
+void CThingAICreature::RandomiseMovementSpeed(float& speed)
 {
     unsigned long seed = m_uniqueIdLow;
-    float delta = GFFloatRandom(*speed * m_pCreatureDef->m_speedVariation, &seed);
+    float delta = GFFloatRandom(speed * m_pCreatureDef->m_speedVariation, &seed);
     if (!(GFROR13(seed * 0x24a1 + 0x24df) & 1))
         delta = -delta;
-    *speed = delta + *speed;
+    speed = delta + speed;
 }

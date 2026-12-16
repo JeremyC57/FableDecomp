@@ -1,0 +1,1 @@
+004197b3.obj : error LNK2005: "public: virtual __thiscall CMainGameComponent::~CMainGameComponent(void)" (??1CMainGameComponent@@UAE@XZ) already defined in 00418b7a.obj

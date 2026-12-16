@@ -1,4 +1,5 @@
-// CCreatureAction_ScorpionChargeStrike::CCreatureAction_ScorpionChargeStrike(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, GetSoundPair(owner, SWORD_SWING)), then the name CHARGE_STRIKE through the setter @ 0x008574D0
+// CCreatureAction_ScorpionChargeStrike::CCreatureAction_ScorpionChargeStrike(CThingCreatureBase&, CThing&) -- base CCombatActionBase(owner, thing, 150, GetSoundPair(owner, SWORD_SWING)), then the name CHARGE_STRIKE through the setter @ 0x008574D0
+// Leaf: ??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C4F50, oracle length 124 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -40,11 +41,11 @@ public:
 
 class CCreatureAction_ScorpionChargeStrike : public CCombatActionBase { public:
     virtual void v00();
-    CCreatureAction_ScorpionChargeStrike(CThingCreatureBase* owner, CThing* thing);
+    CCreatureAction_ScorpionChargeStrike(CThingCreatureBase& owner, CThing& thing);   // Ego_r + FableWin: references
 };
 
-CCreatureAction_ScorpionChargeStrike::CCreatureAction_ScorpionChargeStrike(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 150, GetSoundPair(*owner, "SWORD_SWING"))
+CCreatureAction_ScorpionChargeStrike::CCreatureAction_ScorpionChargeStrike(CThingCreatureBase& owner, CThing& thing)
+    : CCombatActionBase(&owner, &thing, 150, GetSoundPair(owner, "SWORD_SWING"))
 {
     {
         CCharString name("CHARGE_STRIKE", -1);      // scoped named local (a bare temporary would reuse eax, GOTCHAS)

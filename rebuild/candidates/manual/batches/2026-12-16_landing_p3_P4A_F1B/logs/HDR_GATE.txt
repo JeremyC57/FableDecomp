@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/9d/CBankFileAsyncData_SetupBuffer_009d52d0.cpp: 1 declarations added to the local model of CBankFileAsyncData, which has a shared header
+NOTE	rebuild/src/compiled/00/9d/CBankFileAsyncEntry_SetupRead_009d5970.cpp: 1 declarations added to the local model of CBankFileAsyncData, which has a shared header

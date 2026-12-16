@@ -139,7 +139,7 @@ public:
  virtual bool IsEditorActive()const; //slot9 004197b0
  virtual void OnPreDeviceReset(); //secondary0 00415e83
  virtual bool OnPostDeviceReset(); //secondary1 004175da
- void Shutdown(); //004175e5
+ protected: void Shutdown(); public: //004175e5 (Ego_r + FableWin: protected, IAE)
 };
 #ifdef _MSC_VER
 FABLE_STATIC_ASSERT(sizeof(CDiskFileWin32)==sizeof(CDiskFileWin32Donor));

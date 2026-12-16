@@ -1,4 +1,5 @@
 // CBankFileAsyncData::WaitUntilFinished() -- block until this asynchronous read has completed: unless async reads are off or the read already finished, set up the buffer, kick the bank's pending requests, drop the bank lock and wait on the threaded file for this read
+// Leaf: ?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009D5B60, 130 bytes (+14 int3), __fastcall, no arguments, returns bool.
 // Callees: CCriticalSectionLock::CCriticalSectionLock(CRITICAL_SECTION*, bool) 0x00A62920, ~CCriticalSectionLock
 // 0x00A629A0, CCriticalSectionLock::Unlock 0x00A62960, CBankFileAsyncData::SetupBuffer(bool) 0x009D52D0, the
@@ -54,7 +55,7 @@ class CBankFileAsyncData { public:
     bool                        Finished;         // +0x44
     bool                        m_dataLocked;     // +0x45
     bool                        m_completionPending; // +0x46
-    bool SetupBuffer(bool block);                 // 0x009D52D0
+    private: bool SetupBuffer(bool block); public: // 0x009D52D0 (Ego_r + FableWin: private)
     bool WaitUntilFinished();
 };
 

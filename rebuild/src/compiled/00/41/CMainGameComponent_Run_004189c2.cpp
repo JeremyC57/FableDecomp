@@ -1,4 +1,5 @@
 // CMainGameComponent::Run(CGameComponent** next) -- run the main game: start the clocks and event-package I/O, set the presentation interval (or touch the current region), apply the user profile, then loop system update / world tick / frame-time bookkeeping until Quit; hand back the next component, shut down and remember this component
+// Leaf: ?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail 0x004189C2, 438 bytes, `ret 4` after `leave`. PDB ?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z.
 // Callees: the client's empty 0x004AE9C0, __fastcall GFGetTime 0x009E1BC0, GetCurrentGameTime 0x00416231, the two
@@ -142,7 +143,7 @@ class CMainGameComponent : public CGameComponent {
     void UpdateForcedTickSpeed();                  // 0x00417747
     void UpdateRegular();                          // 0x004162B5
     protected: void UpdateAverageFrameDuration(double duration); public:         // 0x00416202
-    void Shutdown();                               // 0x004175E5
+    protected: void Shutdown(); public:            // 0x004175E5 (Ego_r + FableWin: protected, IAE)
     bool Run(CGameComponent** next);
 };
 

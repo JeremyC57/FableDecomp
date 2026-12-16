@@ -1,0 +1,4 @@
+00944470.obj ??_7CAIFilter_ShouldStillBeWorkingInWarehouse@@6B@ retail 01292a8c slots 1 OK notes 0
+??_7CIntelligentPointerCrate@@6B@ retail vftable not found
+??_7CIntelligentPointerThing@@6B@ retail vftable not found
+GATE2 BAD

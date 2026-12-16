@@ -1,0 +1,8 @@
+# leaf ?IsNonBeginningChar@@YA_NG@Z  source_a=yes  leaf RELOC hard: RELOC_IDENTITY: symbol ?IsEastAsianChar@@YA_NG@Z bound to 0244c4da, 9aa1023e
+EQ	EQ	00a10170	a2	static	197	197	n	n	?IsNonEndingChar@@YA_NG@Z
+EQ	NOREAD	fe497d61	a	static	197	-	n	n	?IsNonEndingChar@@YA_NG@Z
+EQ	EQ	00a10240	a2	static	105	105	n	n	?IsEastAsianChar@@YA_NG@Z
+EQ	NOREAD	0244c4da	a	static	105	-	n	n	?IsEastAsianChar@@YA_NG@Z
+EQ	NOREAD	9aa1023e	a	static	105	-	n	n	?IsEastAsianChar@@YA_NG@Z
+EQ	EQ	00a102b0	c	pickany	92	92	n	n	?WordWrap_CanBreakLineAt@@YI_NPBG0@Z
+NOADDR	NOADDR	-	-	strong	222	-	n	n	?WordWrap_TokenizeW@@YIJPBGPAPAG@Z

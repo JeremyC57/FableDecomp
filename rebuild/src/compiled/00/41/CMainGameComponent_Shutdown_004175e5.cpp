@@ -1,5 +1,5 @@
 // CMainGameComponent::Shutdown() -- tear the game component down: stop the sound system, shut the network session, drop the global game/server hooks, uninitialise the event-package machinery and console, then release every owned subsystem pointer and clear the definition manager
-// Leaf: ?Shutdown@CMainGameComponent@@QAEXXZ
+// Leaf: ?Shutdown@CMainGameComponent@@IAEXXZ
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004175E5, length 354 bytes (unaligned TU), tail `jmp`.
 // Sound manager (agentSND2, 2026-11-10): PSoundManager of engine/CASoundManager.h -- slot 16 StopAllSounds, slot 18 StopMusic(0),
@@ -150,7 +150,7 @@ public:
 
     protected: void UninitEventPackageLoading(); public:                // 0x004160A6
     protected: void UninitEventPackageSaving(); public:                 // 0x00416122
-    void Shutdown();
+    protected: void Shutdown(); public:                         // Ego_r + FableWin ?Shutdown@CMainGameComponent@@IAEXXZ
 };
 
 void CMainGameComponent::Shutdown()

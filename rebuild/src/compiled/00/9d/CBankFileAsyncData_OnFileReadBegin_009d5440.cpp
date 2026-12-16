@@ -58,7 +58,7 @@ class CBankFileAsyncData { public:
     bool                        m_finished;       // +0x44
     bool                        m_dataLocked;     // +0x45
     bool                        m_completionPending; // +0x46
-    bool SetupBuffer(bool allocate);                                    // 0x009D52D0
+    private: bool SetupBuffer(bool allocate); public:                   // 0x009D52D0 (Ego_r + FableWin: private)
     virtual bool OnFileReadBegin(void** ppBuffer, EThreadedFilePriority priority);     // 0x009D5440
 };
 
