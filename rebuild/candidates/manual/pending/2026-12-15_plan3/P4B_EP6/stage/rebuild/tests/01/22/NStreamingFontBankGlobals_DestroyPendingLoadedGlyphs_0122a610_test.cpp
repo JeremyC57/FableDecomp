@@ -1,0 +1,15 @@
+// Behaviour model of NStreamingFontBankGlobals::`dynamic atexit destructor for 'g_PendingLoadedGlyphs'' (row 0x0122A610, _$E2): the static array that the
+// initializer 0x01223FC0 constructs is destroyed at exit, element by element from the last to the first (retail's 32-byte loop). Self-contained
+// model of the shape (the row object is the initializer's TU, an Option S thin row; its leaf bytes and relocations are graded against retail).
+#include <cstdio>
+static int g_order[3]; static int g_count = 0;
+struct StaticStringModel { int id; ~StaticStringModel() { if (g_count < 3) g_order[g_count] = id; ++g_count; } };
+static StaticStringModel g_array[3] = { {0}, {1}, {2} };
+int main()
+{
+    int ok = (g_count == 0);
+    for (StaticStringModel* p = g_array + 3; p != g_array; ) { --p; p->~StaticStringModel(); }   // what `_$E2` does at exit
+    ok = ok && g_count == 3 && g_order[0] == 2 && g_order[1] == 1 && g_order[2] == 0;
+    std::printf(ok ? "0122a610_TEST PASS\n" : "0122a610_TEST FAIL\n");
+    return ok ? 0 : 1;
+}

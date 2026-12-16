@@ -1,0 +1,6 @@
+0122a610	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ	listed: unbooked, unreached
+0122a610	??0PendingLoadedGlyph@@QAE@XZ	listed: unbooked, unreached
+0122a610	??1PendingLoadedGlyph@@QAE@XZ	listed: unbooked, unreached
+01223fc0	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ	listed: unbooked, unreached
+01223fc0	??0PendingLoadedGlyph@@QAE@XZ	listed: unbooked, unreached
+01223fc0	??1PendingLoadedGlyph@@QAE@XZ	listed: unbooked, unreached

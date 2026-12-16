@@ -1,0 +1,7 @@
+address	field	old	new
+0122a20a	name	CAIBrain::DestroyStateGroupInfo	`dynamic atexit destructor for 'CAIBrain::StateGroupInfo''
+0122ae74	name	_global::AtexitDtor_CCharString_at_0143e91c_0122ae74	`dynamic atexit destructor for 'GlobalConsoleCutsceneName''
+0122ae6a	name	_global::AtexitDtor_CCharString_at_0143e908_0122ae6a	`dynamic atexit destructor for 'HACK_GameInfoString''
+0122a610	name	NStreamingFontBankGlobals::DestroyPendingLoadedGlyphs	NStreamingFontBankGlobals::`dynamic atexit destructor for 'g_PendingLoadedGlyphs''
+0122ae60	name	_global::AtexitDtor_CCharString_at_0143e8ec_0122ae60	`dynamic atexit destructor for 'CScriptThing::NullString''
+012294d0	name	`dynamic atexit destructor for 'CTCTrophy::InstructionsText'` (the TU-local _$E2 of row 0x0121E3A0's TU; never bind _$E names)	`dynamic atexit destructor for 'CTCTrophy::InstructionsText''

@@ -1,0 +1,3 @@
+symbol	reason
+?InstructionsText@CTCTrophy@@2PAVCCharString@@A	access and const respell (public 2PAV..A -> private const 0QBV..@@B): the one outside file is the initializer row's self-contained test 0x0121E3A0, which names the identifier in its own model only (no landed object binds the old spelling; step 3b counts 0 objects)
+?NullString@CScriptThing@@2VCCharString@@A	access-letter respell (public 2 -> protected 1): the outside files name the identifier only (comments and the protected binders, which already bind ?NullString@CScriptThing@@1VCCharString@@A through the header opt-in; census: every binder but 0x01224C50 spells 1)

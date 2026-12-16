@@ -1,0 +1,8 @@
+datum	initializer	thunk	datum_symbol	destructor	name	X
+013bb008	0121f86f	0122a20a	?StateGroupInfo@CAIBrain@@0QBVCAIStateGroupInfo@@B	??1CAIStateGroupInfo@@QAE@XZ	pdb	CAIBrain::StateGroupInfo
+0143e91c	01224ca5	0122ae74	?GlobalConsoleCutsceneName@@3VCCharString@@A	??1CCharString@@QAE@XZ	pdb	GlobalConsoleCutsceneName
+0143e90c	01224c99	0122ae7e	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	inline destructor (no call)	pdb	pGlobalScriptDef
+0143e908	01224c83	0122ae6a	?HACK_GameInfoString@@3VCWideString@@A	??1CWideString@@QAE@XZ	pdb	HACK_GameInfoString
+013c82f8	01223fc0	0122a610	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A	??3@YAXPAX@Z	pdb	NStreamingFontBankGlobals::g_PendingLoadedGlyphs
+0143e8ec	01224c50	0122ae60	?NullString@CScriptThing@@1VCCharString@@A	??1CCharString@@QAE@XZ	pdb	CScriptThing::NullString
+013bab84	0121e3a0	012294d0	?InstructionsText@CTCTrophy@@0QBVCCharString@@B	??1CCharString@@QAE@XZ	pdb	CTCTrophy::InstructionsText

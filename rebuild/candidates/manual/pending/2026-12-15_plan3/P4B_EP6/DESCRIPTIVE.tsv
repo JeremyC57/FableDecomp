@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+delete	0143e908	?g_ScriptFormattedText@@3VCWideString@@A	-	was:?g_ScriptFormattedText@@3VCWideString@@A P4B_EP6: retired; the name is HACK_GameInfoString (Ego_r + FableWin `dynamic initializer for 'HACK_GameInfoString'` in dene_scripting_tools.obj, placed by .CRT$XCU order with the row's own name withheld, R10; Ego_d PUB32 data symbol, one PDB)

@@ -1,0 +1,13 @@
+old	new	address	note
+?g_ScriptFormattedText@@3VCWideString@@A	?HACK_GameInfoString@@3VCWideString@@A	00cbfb7d	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+?g_ScriptFormattedText@@3VCWideString@@A	?HACK_GameInfoString@@3VCWideString@@A	00e64fb0	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+?g_ScriptFormattedText@@3VCWideString@@A	?HACK_GameInfoString@@3VCWideString@@A	00e81b40	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+?g_ScriptFormattedText@@3VCWideString@@A	?HACK_GameInfoString@@3VCWideString@@A	01224c83	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A	01223fc0	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+?InstructionsText@CTCTrophy@@2PAVCCharString@@A	?InstructionsText@CTCTrophy@@0QBVCCharString@@B	0121e3a0	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+??0?$CCountedPointer@VCGlyphBlock@@@@QAE@XZ	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ	01223fc0	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+??1?$CCountedPointer@VCGlyphBlock@@@@QAE@XZ	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ	01223fc0	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+??0SPendingLoadedGlyph@NStreamingFontBankGlobals@@QAE@XZ	??0PendingLoadedGlyph@@QAE@XZ	01223fc0	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+??1SPendingLoadedGlyph@NStreamingFontBankGlobals@@QAE@XZ	??1PendingLoadedGlyph@@QAE@XZ	01223fc0	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+?InstructionsText@CTCTrophy@@2PAVCCharString@@A	?InstructionsText@CTCTrophy@@0QBVCCharString@@B	006deee0	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)
+?NullString@CScriptThing@@2VCCharString@@A	?NullString@CScriptThing@@1VCCharString@@A	01224c50	P4B_EP6: datum respell onto the PDB spelling (pool 3 identity / R10)

@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+0122a20a	_$E2	_$E2		?StateGroupInfo@CAIBrain@@0QBVCAIStateGroupInfo@@B
+0122a20a	_$E2	_$E2	??1CAIStateGroupInfo@@QAE@XZ	??1CAIStateGroupInfo@@QAE@XZ
+0122ae74	?GlobalMethodTailThunk_0122ae74@@YIXXZ	_$E2	?g_AutoTinyThunkObject_0143e91c@@3UAutoTinyThunkTarget@@A	?GlobalConsoleCutsceneName@@3VCCharString@@A
+0122ae74	?GlobalMethodTailThunk_0122ae74@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+0122ae7e	_$E2	_$E2		?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A
+0122ae6a	?GlobalMethodTailThunk_0122ae6a@@YIXXZ	_$E2	?g_AutoTinyThunkObject_0143e908@@3UAutoTinyThunkTarget@@A	?HACK_GameInfoString@@3VCWideString@@A
+0122ae6a	?GlobalMethodTailThunk_0122ae6a@@YIXXZ	_$E2	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ	??1CWideString@@QAE@XZ
+0122a610	_$E2	_$E2	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A
+0122a610	_$E2	_$E2	??3@YAXPAX@Z	??3@YAXPAX@Z
+0122ae60	?GlobalMethodTailThunk_0122ae60@@YIXXZ	_$E2	?g_AutoTinyThunkObject_0143e8ec@@3UAutoTinyThunkTarget@@A	?NullString@CScriptThing@@1VCCharString@@A
+0122ae60	?GlobalMethodTailThunk_0122ae60@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+012294d0	?CreateCRC@@YIXXZ	_$E2	?g_AutoTinyReverseLoopObjects_013bab84@@3PAUAutoTinyReverseLoopTarget@@A	?InstructionsText@CTCTrophy@@0QBVCCharString@@B
+012294d0	?CreateCRC@@YIXXZ	_$E2	?Invoke@AutoTinyReverseLoopTarget@@QAEXXZ	??1CCharString@@QAE@XZ

@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?g_AutoTinyThunkObject_0143e91c@@3UAutoTinyThunkTarget@@A	0143e91c	0122ae74	P4B_EP6: the stand-in thunk row 0x0122AE74 was the last binder; it now compiles the initializer 0x01224CA5's TU and binds ?GlobalConsoleCutsceneName@@3VCCharString@@A
+delete	?g_AutoTinyThunkObject_0143e908@@3UAutoTinyThunkTarget@@A	0143e908	0122ae6a	P4B_EP6: the stand-in thunk row 0x0122AE6A was the last binder; it now compiles the initializer 0x01224C83's TU and binds ?HACK_GameInfoString@@3VCWideString@@A
+delete	?g_AutoTinyThunkObject_0143e8ec@@3UAutoTinyThunkTarget@@A	0143e8ec	0122ae60	P4B_EP6: the stand-in thunk row 0x0122AE60 was the last binder; it now compiles the initializer 0x01224C50's TU and binds ?NullString@CScriptThing@@1VCCharString@@A
+delete	?g_AutoTinyReverseLoopObjects_013bab84@@3PAUAutoTinyReverseLoopTarget@@A	013bab84	012294d0	P4B_EP6: the stand-in thunk row 0x012294D0 was the last binder; it now compiles the initializer 0x0121E3A0's TU and binds ?InstructionsText@CTCTrophy@@0QBVCCharString@@B
+delete	?g_ScriptFormattedText@@3VCWideString@@A	0143e908	00e64fb0	P4B_EP6: every binder (0x00CBFB7D, 0x00E64FB0, 0x00E81B40, 0x01224C83) was respelt onto the PDB name HACK_GameInfoString
+delete	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A	013c82f8	0122a610	P4B_EP6: the initializer 0x01223FC0 now spells the PDB symbol (shared engine/PendingLoadedGlyph.h) and the thunk 0x0122A610 is its thin row
+delete	?InstructionsText@CTCTrophy@@2PAVCCharString@@A	013bab84	0121e3a0	P4B_EP6: both binders (0x0121E3A0, 0x006DEEE0) take the PDB private const spelling (CTCTrophy.h opt-in)
+delete	?NullString@CScriptThing@@2VCCharString@@A	0143e8ec	01224c50	P4B_EP6: the initializer 0x01224C50 now spells the protected static as every other binder does
+add	?HACK_GameInfoString@@3VCWideString@@A	0143e908	01224c83	P4B_EP6: the PDB name of the datum (R10 identity; Ego_d PUB32, one PDB), bound by 0x00E64FB0 / 0x00E81B40 / 0x00CBFB7D / 0x01224C83 after the respell
+add	?InstructionsText@CTCTrophy@@0QBVCCharString@@B	013bab84	0121e3a0	P4B_EP6: Ego_d PUB32 (one PDB): private static const array; bound by 0x006DEEE0 and 0x0121E3A0 after the respell

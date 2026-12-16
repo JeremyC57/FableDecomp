@@ -1,0 +1,70 @@
+FABLE_ROOT=$S/wt_p4b3 AT=6c30571c44
+[step 0] 15:31:24 +0s
+[step 0b] 15:31:35 +11s
+[step 0e] 15:32:10 +46s
+header snapshot: 22 staged sources / tests (0 new); HDR_AS_HEAD 1 rows
+[step 1] 15:32:11 +47s
+include_gate: 22 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 7 src/compiled include(s) checked in 37 file(s)
+[step 1e] 15:32:15 +51s
+header policy: 22 staged sources / tests, 0 gained warnings, 7 notes (HDR_GATE.txt)
+[step 1b] 15:32:15 +51s
+catalog edits 0
+oracle edits 6
+rows: 0; owners: 18
+[step 2] 15:32:16 +52s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 15:32:17 +53s
+table lines 10 to apply; 0 adds already in the table
+{'delete': 8, 'add': 2} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1026, now 1026; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+[step dry8] 15:32:18 +54s
+moves 14
+MOVE	0121e3a0	standin	->	agree_std	1	_$E1
+MOVE	01224c83	standin	->	agree_std	1	_$E1
+MOVE	01224ca5	standin	->	agree_std	1	_$E1
+MOVE	012294d0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a610	standin	->	agree_std	1	_$E2
+MOVE	0122ae60	split_unknown	->	agree_std	1	_$E2
+MOVE	0122ae6a	split_unknown	->	agree_std	1	_$E2
+MOVE	0122ae74	split_unknown	->	agree_std	1	_$E2
+MOVE	0122ae7e	standin	->	agree_std	1	_$E2
+MOVE	013bab84	split_unknown	->	agree_pdb	1	
+MOVE	013c82f8	split_fixable	->	agree_pdb	1	
+MOVE	0143e8ec	split_fixable	->	agree_pdb	1	
+MOVE	0143e908	split_unknown	->	agree_pdb	1	
+MOVE	0143e91c	split_fixable	->	agree_pdb	1	
+gain_spelling 0
+REC	013bb008	agree_pdb	1	->	agree_pdb	1	?StateGroupInfo@CAIBrain@@0QBVCAIStateGroupInfo@@B (0121f86f)
+REC	0121f86f	agree_std	1	->	agree_std	1	_$E1 (self)
+REC	0122a20a	agree_std	1	->	agree_std	1	_$E2 (0121f86f,self)
+REC	0143e91c	split_fixable	2	->	agree_pdb	1	?GlobalConsoleCutsceneName@@3VCCharString@@A (00f01480)
+REC	01224ca5	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122ae74	split_unknown	2	->	agree_std	1	_$E2 (01224ca5,self)
+REC	0143e90c	agree_pdb	1	->	agree_pdb	1	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A (00cbeeb0)
+REC	01224c99	standin	1	->	standin	1	_$E1 (self)
+REC	0122ae7e	standin	1	->	agree_std	1	_$E2 (01224c99,self)
+REC	0143e908	split_unknown	2	->	agree_pdb	1	?HACK_GameInfoString@@3VCWideString@@A (01224c83)
+REC	01224c83	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122ae6a	split_unknown	2	->	agree_std	1	_$E2 (01224c83,self)
+REC	013c82f8	split_fixable	2	->	agree_pdb	1	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A (009a2000)
+REC	01223fc0	standin	1	->	standin	1	_$E1 (self)
+REC	0122a610	standin	1	->	agree_std	1	_$E2 (01223fc0,self)
+REC	013bab84	split_unknown	2	->	agree_pdb	1	?InstructionsText@CTCTrophy@@0QBVCCharString@@B (0121e3a0)
+REC	0121e3a0	standin	1	->	agree_std	1	_$E1 (self)
+REC	012294d0	split_unknown	2	->	agree_std	1	_$E2 (0121e3a0,self)
+REC	0143e8ec	split_fixable	3	->	agree_pdb	1	?NullString@CScriptThing@@1VCCharString@@A (00e39140)
+REC	01224c50	standin	1	->	standin	1	_$E1 (self)
+REC	0122ae60	split_unknown	2	->	agree_std	1	_$E2 (01224c50,self)
+REC	00cbfb7d	split_fixable	4	->	split_fixable	4	?RunCutsceneMacro@@YIXABVCCharString@@AAUCCutsceneCastMap@@PAUCCutsceneFlagMap@@PAUCCutsceneArgMap@@_N4@Z (00d823a0) || ?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourc
+REC	00e64fb0	agree_pdb	1	->	agree_pdb	1	?Main@CChickenMaster@CV_ChickenKickingScript@NScript@@EAEXXZ (self)
+REC	00e81b40	agree_pdb	1	->	agree_pdb	1	?GetBiggestFishWeight@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEMXZ (00e80f10,self)
+REC	006deee0	agree_pdb	1	->	agree_pdb	1	?GlobalUpdate@CTCTrophy@@UAEX_N@Z (self)
+DRY_DONE
