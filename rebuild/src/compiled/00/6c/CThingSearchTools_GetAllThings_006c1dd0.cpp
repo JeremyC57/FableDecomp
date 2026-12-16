@@ -1,145 +1,35 @@
-// CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) [TThing = CThing, TContainer = std::vector<CThing*>, TFilter = CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>] -- append every scan-visible thing passing both filters to the result vector
-// Leaf: GetAllThings
+// CThingSearchTools::GetAllThings(const TFilter& filter_func, TContainer& things) const [TThing = CThing, TContainer = std::vector<CThing*>, TFilter = CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>] -- append every scan-visible thing passing both filters
+// Leaf: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006C1DD0, 158 bytes (+ int3 padding to 160) (`ret 8`).
-// Callees: PeekAllThings 0x0049C770, CThingFilter_HasTC::operator() 0x006A80A0, CThingFilter_InMap::operator() 0x006A7930,
-// vector<CThing*>::_M_insert_overflow 0x00436AC0.
-// Model: CThingSearchTools from engine/CThingSearchTools.h (`this` is only passed through to the list getter);
-// CThing, the thing lists, the result container and the filters are local retail-layout models.
-// Shape: scan test, then the type-mask test (mask copied into a local), then the filter on the thing reference.
-// A vector push takes a by-value ThingCast<T> temporary (homed in the dead argument slot and shared with the
-// __true_type tag: the same-TU noinline overflow stand-in shows VC7.1 the tag is never read); a list push
-// inserts before end() reading end()->prev once; an intelligent-pointer push builds a named temporary.
+// Identity: Ego_r.pdb (0x006F9EE0) / FableWin.pdb (tc_buyable_house.obj) ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@...@V?$CFilter_Bind2@
+//   VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEX...@Z, the public const member template of CThingSearchTools; the
+//   landed caller 0x006C0B20 (CTCBuyableHouse::FindPosToCreateNewVillager) already binds it here (reloc_bindings). Was the made-up
+//   CThingSearchToolsMethods::GetAllThings<CThing, CResultVector<CThing*>, ..> with a same-TU CResultVector::_M_insert_overflow stand-in,
+//   whose spelling G03 (39e7a1b14f) removed from 0x00436AC0 (PLAN3 N4_FIX1, pre-3d orphan sweep).
+// Callees: CThingSearchTools::PeekClassList 0x0049C770, CThingFilter_HasTC::operator() 0x006A80A0, CThingFilter_InMap::operator() 0x006A7930,
+//   STLport vector<CThing*>::_M_insert_overflow 0x00436AC0.
+// Model (G03's route, as 0x005ED860): the shared engine/CThingSearchTools.h body (FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY + _EGOD),
+//   CThing's scan test through IsAlive (FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE), CThing::StatGetTypeFlags (FABLE_RETAIL_CTHING_STATTYPEFLAGS)
+//   and the out-of-line HasTC filter operator (FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE): the opt-ins with which 0x006C0B20's pick-any copy
+//   of this instance equals retail 0x006C1DD0. The instance is emitted by the explicit instantiation below.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
 #include "engine/CThingSearchTools.h"
-#include <stdlib.h>
+#include "engine/CThingFilter_HasTC.h"
+#include "engine/CThingFilter_InMap.h"
+#include "engine/CFilter_Bind2.h"
 
-inline void* operator new(unsigned int, void* where) { return where; }
-struct __true_type { __true_type() {} };
-
-// ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
-// Retail CThing sits 0x10 below the PDB from ThingTypeFlags on: UsingComponents +0x20 [PDB +0x20],
-// ThingTypeFlags +0x6c [PDB +0x7c], the state bit byte +0x91 [PDB +0xa1] = Dead 0x01,
-// IncludeInThingScans 0x04, Activated 0x08, InLimbo 0x20.
-class CThing { public:
-    enum { ThingTypeMask = 0 };                       // every thing matches the CThing type mask
-    unsigned char _pad_0x00[0x20];
-    unsigned char UsingComponents[0x24];              // +0x20 bitset<274> of present thing components
-    unsigned char _pad_0x44[0x6c - 0x44];
-    unsigned long ThingTypeFlags;                     // +0x6c THING_TYPE_* inheritance bits
-    unsigned char _pad_0x70[0x91 - 0x70];
-    unsigned char StateBits;                          // +0x91 Dead / IncludeInThingScans / Activated / InLimbo
-
-    // CThing::IsIncludedInThingScans (out of line at 0x0048BC40), inlined here.
-    bool IsIncludedInThingScans() const
-    {
-        unsigned char f = StateBits;
-        unsigned char nf = ~f;
-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
-            return true;
-        return false;
-    }
-};
-
-// The type test: the mask is copied into a local first, so the CThing (mask 0) test folds late and
-// keeps retail's `xor dl,dl ; jne`, and a byte-sized mask compares through the low byte.
-template <class T> inline bool IsThingOfType(const CThing* thing)
-{
-    unsigned long mask = T::ThingTypeMask;
-    return (thing->ThingTypeFlags & mask) == mask;
-}
-
-// The thing as the searched type, returned by value (a fresh temporary for push_back's const T&).
-template <class T> inline T* ThingCast(CThing* thing) { return (T*)thing; }
-
-// The thing manager's lists: std::list<CThing*> (STLport: the node pointer at +0, node = next, prev, value).
-struct CThingList {
-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
-    SNode* m_pHead;
-    struct iterator {
-        SNode* m_pNode;
-        iterator(SNode* node) : m_pNode(node) {}
-        CThing* operator*() const { return m_pNode->m_value; }
-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
-    };
-    iterator begin() { return iterator(m_pHead->m_pNext); }
-    iterator end() { return iterator(m_pHead); }
-};
-
-// The result: STLport vector<T*>; the overflow path is out of line (a same-TU stand-in below, so VC7.1 knows it
-// never reads the __true_type tag and homes the tag and the pushed value in the dead argument slot as retail does).
-template <class T> struct CResultVector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    void _M_insert_overflow(T* position, const T& x, const __true_type&, unsigned long fill_len, bool atend);   // 0x00436AC0
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) void CResultVector<T>::_M_insert_overflow(T* position, const T& x, const __true_type&, unsigned long fill_len, bool atend)
-{
-    if (atend && fill_len == 1)
-        _M_finish = position + (x != 0);
-}
-#pragma auto_inline(on)
-
-class CThingFilter_HasTC { public:
-    long Type;                                       // ETCInterfaceType
-    bool operator()(const CThing& thing) const;       // 0x006A80A0
-};
-class CThingFilter_InMap { public:
-    long MapNumber;
-    bool operator()(const CThing& thing) const;       // 0x006A7930
-};
-template <class A, class B> class CFilter_Bind2 { public:     // both filters, held by reference
-    const A& First;
-    const B& Second;
-    template <class T> bool operator()(const T& thing) const { return First(thing) && Second(thing); }
-};
-template <class A, class B, class C> class CFilter_Bind3 { public:
-    const A& First;
-    const B& Second;
-    const C& Third;
-    template <class T> bool operator()(const T& thing) const { return First(thing) && Second(thing) && Third(thing); }
-};
-template <class A, class B, class C, class D, class E> class CFilter_Bind5 { public:
-    const A& First;
-    const B& Second;
-    const C& Third;
-    const D& Fourth;
-    const E& Fifth;
-    template <class T> FABLE_FORCEINLINE bool operator()(const T& thing) const
-    { return First(thing) && Second(thing) && Third(thing) && Fourth(thing) && Fifth(thing); }
-};
-template <class A> class CFilter_Not { public:               // the negated filter, held by reference
-    const A& Filter;
-    template <class T> bool operator()(const T& thing) const { return !Filter(thing); }
-};
-
-struct CThingSearchToolsMethods : CThingSearchTools {
-    CThingList* PeekAllThings();                      // 0x0049C770: &ThingManager->(all-things list at +0x18)
-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
-};
-
-// Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
-template <class TThing, class TContainer, class TFilter>
-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
-{
-    CThingList* things = PeekAllThings();
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (thing->IsIncludedInThingScans() && IsThingOfType<TThing>(thing) && filter(*(TThing*)thing))
-            result.push_back(ThingCast<TThing>(thing));
-    }
-}
-
-template void CThingSearchToolsMethods::GetAllThings<CThing, CResultVector<CThing*>, CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap> >(const CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>&, CResultVector<CThing*>&);
+template void CThingSearchTools::GetAllThings<CThing, std::vector<CThing*>, CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap> >(const CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>&, std::vector<CThing*>&) const;

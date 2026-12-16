@@ -8216,7 +8216,7 @@ address	symbol	status	leaf_given
 006c1bc0	?CTCBuyableHouse_scalar_deleting_destructor@@YIPAXPAVCTCBuyableHouse@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006c1be0	??1CTCBuyableHouse@@QAE@XZ	RELOCATION_MATCH	??1CTCBuyableHouse
 006c1c70	??$count_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@VHasBuildingAsWork@@@std@@YGJU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@@0@0VHasBuildingAsWork@@@Z	RELOCATION_MATCH	count_if
-006c1dd0	??$GetAllThings@VCThing@@U?$CResultVector@PAVCThing@@@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAU?$CResultVector@PAVCThing@@@@@Z	RELOCATION_MATCH	GetAllThings
+006c1dd0	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 006c1e70	??4?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	RELOCATION_MATCH	??4?$back_insert_iterator@
 006c26b0	??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z	RELOCATION_MATCH	??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z
 006c2710	?ProcessHoverAnimQueue@CLevelLoader@@QAEXXZ	RELOCATION_MATCH	ProcessHoverAnimQueue
@@ -30684,3 +30684,4 @@ address	symbol	status	leaf_given
 004df3c6	?IsMovementBlockedAt@CObstacleNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	RELOCATION_MATCH	?IsMovementBlockedAt@CObstacleNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
 004df3e6	?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	RELOCATION_MATCH	?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z
 0074db70	?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ	RELOCATION_MATCH	?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ
+0049cdd0	??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z	RELOCATION_MATCH	??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z

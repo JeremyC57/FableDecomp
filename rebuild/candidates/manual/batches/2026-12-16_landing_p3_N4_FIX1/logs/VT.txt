@@ -1,0 +1,2 @@
+00ac56f0 GATE2 BAD
+006e11f0 GATE2 OK (owner: HEAD verdict unchanged)

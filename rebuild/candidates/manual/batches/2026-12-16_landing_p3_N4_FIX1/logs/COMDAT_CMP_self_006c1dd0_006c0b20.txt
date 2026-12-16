@@ -1,0 +1,10 @@
+selection	2	2	same
+size	158	158	same
+value	0	0	same
+bytes	8f5e62086c4746f56656d8ee2a43fa3433e7db57	8f5e62086c4746f56656d8ee2a43fa3433e7db57	same
+relocs	4	4	same
+  reloc	+3	type 20	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ
+  reloc	+48	type 20	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z
+  reloc	+55	type 20	??RCThingFilter_InMap@@QBE_NABVCThing@@@Z
+  reloc	+87	type 20	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+IDENTICAL

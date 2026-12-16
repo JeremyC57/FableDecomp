@@ -33,7 +33,11 @@ void __cdecl operator delete[](void*);
 namespace X_006e11f0 {
 struct C3DVector {float X,Y,Z;FABLE_FORCEINLINE C3DVector(){}FABLE_FORCEINLINE C3DVector(const C3DVector&a):X(a.X),Y(a.Y),Z(a.Z){}};struct CRightHandedSet {C3DVector Up,Forward;FABLE_FORCEINLINE CRightHandedSet(){}FABLE_FORCEINLINE CRightHandedSet(const CRightHandedSet&a):Up(a.Up),Forward(a.Forward){}};extern CRightHandedSet DefaultAxes;
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-struct CBaseClassNonCopyable:CBaseClass {__declspec(noinline) CBaseClassNonCopyable();__declspec(noinline) virtual ~CBaseClassNonCopyable();};
+// PLAN3 N4_FIX1 (pre-3d orphan sweep, N1_TCP follow-on): the stand-in X_006e11f0::CBaseClassNonCopyable is the shared ::CBaseClassNonCopyable
+//   (engine/CBaseClassNonCopyable.h, through engine/CTCParamsPhysicsBase.h): its local copy still emitted calls to the removed stand-in
+//   ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ from the params classes' destructors; they now reach the PDB protected
+//   ??0CBaseClassNonCopyable@@IAE@XZ / ??1CBaseClassNonCopyable@@MAE@XZ (0x0099A2F0 / 0x0099A300), as the leaf already does.
+using ::CBaseClassNonCopyable;
 // Method-only virtual dispatch view of actual flattened CTCPhysicsBase, not an original class reconstruction.
 struct CTCPhysicsBaseVirtualSlots {virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void ConstructFromParams(const ::CTCParamsPhysicsBase&)=0;};
 #pragma pack(push,1)

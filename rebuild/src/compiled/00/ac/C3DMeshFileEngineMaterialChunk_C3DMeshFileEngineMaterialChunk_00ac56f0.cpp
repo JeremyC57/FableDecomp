@@ -1,7 +1,11 @@
 // C3DMeshFileEngineMaterialChunk::C3DMeshFileEngineMaterialChunk() -- base chunk "EMTL", MaterialIndex 0, default Name, every map index/flag zero, four false flags
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Leaf: ??0C3DMeshFileEngineMaterialChunk@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC56F0, length 80 bytes.
 // Callees: 0x00AA8360 CChunkedFileSuperChunk ctor, 0x0099E4B0 CCharString::CCharString()
+// Name fix (PLAN3 N4_FIX1, S2_E2X follow-on): vftable slot 2 is the self of 0x00AC51D0, which S2_E2X respelt to the two-PDB
+//   ?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ (const CCharString); this model's slot-2 base and override
+//   take the same return type, so the vftable no longer names the removed ?AV spelling.
 //
 // ---- shared retail model for the C3DMeshFile*Chunk family (TLC Fable.exe) -----------------------
 // The PDB header rebuild/include/engine/<Class>.h comes from Ego_r.pdb, a later build in which the
@@ -36,7 +40,7 @@ class CDataOutputStream { public:
 class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
     virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
     virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
+    virtual const CCharString GetChunkInfo() const;              // slot 2
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -74,7 +78,7 @@ class C3DMeshFileEngineMaterialChunk : public CChunkedFileSuperChunk { public:
     bool                   DegenerateTriangles;      // +0x53   sizeof == 0x54
     C3DMeshFileEngineMaterialChunk();
     CCharString GetName() const { return Name; }
-    CCharString GetChunkInfo() const;
+    virtual const CCharString GetChunkInfo() const;
 };
 
 C3DMeshFileEngineMaterialChunk::C3DMeshFileEngineMaterialChunk()
