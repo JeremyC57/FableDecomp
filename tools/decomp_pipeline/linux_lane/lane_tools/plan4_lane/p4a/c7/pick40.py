@@ -1,6 +1,6 @@
 # pick40.py PROOF OUT : the C7A table: tier A first, then B; one row per address (its best hint); header declaration status; files to touch
 import re, os, sys
-S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'; W=S+'/wt_p4a7'
+S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'; W=S+'/wt_p4a8'
 L=[l.rstrip('\n').split('\t') for l in open(sys.argv[1])][1:]
 rank={'A':0,'A!':1,'B':2,'B!':3}
 best={}
