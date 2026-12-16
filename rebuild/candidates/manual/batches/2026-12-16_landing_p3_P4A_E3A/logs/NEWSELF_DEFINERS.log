@@ -1,0 +1,17 @@
+orphan check: 14 symbols to census (--symbols)
+orphan check: 149 landed candidate objects
+orphan check: symbol cache 149 hits, 0 compiled ($S/orphan_cache)
+  ?GetConstantFPS@CObstacleNavigatorExternalInterface@@UBEJXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Match@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEMABVCOpinionSet@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Match@CReactionMatch_SecondaryAxisMRShifted@@UAEMABVCOpinionSet@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryIn@CReactionMatch_MRPyramid@@UAEXAAVCMemoryDataInputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CReactionMatch_MRPyramid@@UBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted@@UBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShifted@@UBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared

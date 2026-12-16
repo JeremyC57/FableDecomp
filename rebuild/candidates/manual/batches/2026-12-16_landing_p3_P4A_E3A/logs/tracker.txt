@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	004df48c	rtti_identified	->	agree_pdb	1	?GetConstantFPS@CObstacleNavigatorExternalInterface@@UBEJXZ
+MOVE	004df4a3	rtti_identified	->	agree_pdb	1	?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ
+MOVE	006feb50	rtti_identified	->	agree_pdb	1	?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShifted@@UBEXAAVCDataOutputStream@@@Z
+MOVE	006febc0	rtti_identified	->	agree_pdb	1	?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted@@UBEXAAVCDataOutputStream@@@Z
+MOVE	006fec30	rtti_identified	->	agree_pdb	1	?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z
+MOVE	006feca0	rtti_identified	->	agree_pdb	1	?TransferBinaryOut@CReactionMatch_MRPyramid@@UBEXAAVCDataOutputStream@@@Z
+MOVE	006ff540	rtti_identified	->	agree_pdb	1	?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
+MOVE	006ff810	rtti_identified	->	agree_pdb	1	?TransferBinaryIn@CReactionMatch_MRPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
+MOVE	00700180	rtti_identified	->	agree_pdb	1	?Match@CReactionMatch_SecondaryAxisMRShifted@@UAEMABVCOpinionSet@@@Z
+MOVE	00700200	rtti_identified	->	agree_pdb	1	?Match@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEMABVCOpinionSet@@@Z
+MOVE	007002a0	rtti_identified	->	agree_pdb	1	?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z
+MOVE	00700320	rtti_identified	->	agree_pdb	1	?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z
+MOVE	008d0fb0	rtti_identified	->	agree_pdb	1	?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+MOVE	008d1130	rtti_identified	->	agree_pdb	1	?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

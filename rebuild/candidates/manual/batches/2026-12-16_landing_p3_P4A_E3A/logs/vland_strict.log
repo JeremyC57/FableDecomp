@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004df48c   RELOCATION_MATCH PASS   GetConstantFPS
+004df4a3   RELOCATION_MATCH PASS   GetForwardNavigationWidthExtension
+
+WINS: 2
+  004df48c RELOCATION_MATCH CObstacleNavigatorExternalInterface::?GetConstantFPS@CObstacleNavigatorExternalInterface@@UBEJXZ
+  004df4a3 RELOCATION_MATCH CObstacleNavigatorExternalInterface::?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ

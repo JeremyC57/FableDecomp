@@ -1,0 +1,13 @@
+?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z	007002a0
+?Match@CReactionMatch_MRPyramidRetail@@QAEMABVCOpinionSet@@@Z	00700320
+?Match@CReactionMatch_SecondaryAxisCentredMRShiftedRetail@@QAEMABVCOpinionSet@@@Z	00700200
+?Match@CReactionMatch_SecondaryAxisMRShiftedRetail@@QAEMABVCOpinionSet@@@Z	00700180
+?MsgIsHitBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z	008d0fb0
+?MsgIsHitByWithWeapon@CGameScriptThingMethods@@QBE_NABVCCharString@@0@Z	008d1130
+?TransferBinaryIn@CReactionMatch_AsymmetricPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	006ff540
+?TransferBinaryIn@CReactionMatch_MRPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	006ff810
+?TransferBinaryOut@CReactionMatch_AsymmetricPyramidRetail@@QBEXAAVCDataOutputStream@@@Z	006fec30
+?TransferBinaryOut@CReactionMatch_AsymmetricPyramid_TransferBinaryOut@@QBEXAAVCDataOutputStream@@@Z	006fec30
+?TransferBinaryOut@CReactionMatch_MRPyramid_TransferBinaryOut@@QBEXAAVCDataOutputStream@@@Z	006feca0
+?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShiftedRetail@@QBEXAAVCDataOutputStream@@@Z	006febc0
+?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShiftedRetail@@QBEXAAVCDataOutputStream@@@Z	006feb50

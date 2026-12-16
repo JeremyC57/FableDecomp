@@ -1,0 +1,46 @@
+addr       parity           behav  name
+006feb50   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006feb50   RELOCATION_MATCH PASS   TransferBinaryOut
+006febc0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006febc0   RELOCATION_MATCH PASS   TransferBinaryOut
+006fec30   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006fec30   RELOCATION_MATCH PASS   TransferBinaryOut
+006ff540   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+006ff540   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+006ff540   RELOCATION_MATCH PASS   TransferBinaryIn
+00700180   RELOCATION_MATCH PASS   Match
+00700200   RELOCATION_MATCH PASS   Match
+00700320   RELOCATION_MATCH PASS   Match
+007002a0   RELOCATION_MATCH PASS   Match
+008d0fb0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d0fb0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d0fb0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+008d0fb0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+008d0fb0   RELOCATION_MATCH PASS   MsgIsHitBy
+008d1130   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CFilter_Bind4 (engine/CFilter_Bind4.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d1130   RELOCATION_MATCH PASS   MsgIsHitByWithWeapon
+006feca0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006feca0   RELOCATION_MATCH PASS   TransferBinaryOut
+006ff810   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+006ff810   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+006ff810   RELOCATION_MATCH PASS   TransferBinaryIn
+
+WINS: 12
+  006feb50 RELOCATION_MATCH CReactionMatch_SecondaryAxisMRShifted::?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShifted@@UBEXAAVCDataOutputStream@@@Z
+  006febc0 RELOCATION_MATCH CReactionMatch_SecondaryAxisCentredMRShifted::?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted@@UBEXAAVCDataOutputStream@@@Z
+  006fec30 RELOCATION_MATCH CReactionMatch_AsymmetricPyramid::?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z
+  006ff540 RELOCATION_MATCH CReactionMatch_AsymmetricPyramid::?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
+  00700180 RELOCATION_MATCH CReactionMatch_SecondaryAxisMRShifted::?Match@CReactionMatch_SecondaryAxisMRShifted@@UAEMABVCOpinionSet@@@Z
+  00700200 RELOCATION_MATCH CReactionMatch_SecondaryAxisCentredMRShifted::?Match@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEMABVCOpinionSet@@@Z
+  00700320 RELOCATION_MATCH CReactionMatch_MRPyramid::?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z
+  007002a0 RELOCATION_MATCH CReactionMatch_AsymmetricPyramid::?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z
+  008d0fb0 RELOCATION_MATCH CGameScriptThing::?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d1130 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z
+  006feca0 RELOCATION_MATCH CReactionMatch_MRPyramid::?TransferBinaryOut@CReactionMatch_MRPyramid@@UBEXAAVCDataOutputStream@@@Z
+  006ff810 RELOCATION_MATCH CReactionMatch_MRPyramid::?TransferBinaryIn@CReactionMatch_MRPyramid@@UAEXAAVCMemoryDataInputStream@@@Z

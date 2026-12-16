@@ -1,0 +1,17 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16349 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 10 landed candidate objects
+orphan check: symbol cache 10 hits, 0 compiled ($S/orphan_cache)
+  ?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Match@CReactionMatch_MRPyramidRetail@@QAEMABVCOpinionSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Match@CReactionMatch_SecondaryAxisCentredMRShiftedRetail@@QAEMABVCOpinionSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Match@CReactionMatch_SecondaryAxisMRShiftedRetail@@QAEMABVCOpinionSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MsgIsHitBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MsgIsHitByWithWeapon@CGameScriptThingMethods@@QBE_NABVCCharString@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CReactionMatch_AsymmetricPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CReactionMatch_MRPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CReactionMatch_AsymmetricPyramidRetail@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CReactionMatch_AsymmetricPyramid_TransferBinaryOut@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CReactionMatch_MRPyramid_TransferBinaryOut@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShiftedRetail@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShiftedRetail@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

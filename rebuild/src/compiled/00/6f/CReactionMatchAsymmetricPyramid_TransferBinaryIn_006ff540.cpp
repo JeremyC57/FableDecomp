@@ -8,8 +8,15 @@
 // the inlined CMemoryDataInputStream::Read of the landed CReactionMatch_MRPyramid::TransferBinaryIn 0x006FF810
 // (64-bit position range check, chunk fast path, overflow reader); the inlined locals share the dead
 // stream-argument slot (two named locals in the body take a second frame word, push ecx). The last read's fast path is tail-duplicated.
-// Leaf: TransferBinaryIn@CReactionMatch_AsymmetricPyramid
+// Leaf: ?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
 #include "fable_compiler.h"
+// Naming (P4A_E3A, E3 pilot): the self moves onto the RTTI class: ?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
+//   (slot 3 of 0x0125B718; retail RTTI .?AVCReactionMatch_AsymmetricPyramid@@; Ego_r + FableWin name sets), the virtual of
+//   engine/CReactionMatch_AsymmetricPyramid.h under FABLE_RETAIL_CREACTIONMATCH_ASYMMETRICPYRAMID_CLASS (was the row-local subclass
+//   CReactionMatch_AsymmetricPyramid_TransferBinaryIn of the flat layout, self
+//   ?TransferBinaryIn@CReactionMatch_AsymmetricPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z, and a row-local CReactionMatch
+//   declaring the base override). The base call is the header class's CReactionMatch::TransferBinaryIn (0x006FEFB0, same spelling).
+#define FABLE_RETAIL_CREACTIONMATCH_ASYMMETRICPYRAMID_CLASS
 #include "engine/CReactionMatch_AsymmetricPyramid.h"
 
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
@@ -44,22 +51,14 @@ class CMemoryDataInputStream : public CDataInputStream { public:
     FABLE_FORCEINLINE void ReadValue(long& out) { long value; Read(&value, sizeof(value)); out = value; }
 };
 
-struct CReactionMatch_TransferBinaryIn {
-};
-
-struct CReactionMatch_AsymmetricPyramid_TransferBinaryIn : CReactionMatch_AsymmetricPyramid {
-    void TransferBinaryIn(CMemoryDataInputStream& stream);
-};
-
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x006FEFB0 ?TransferBinaryIn@CReactionMatch@@UAEXAAVCMemoryDataInputStream@@@Z (was ?TransferBinaryIn@CReactionMatch_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z)
-class CReactionMatch { public: virtual void TransferBinaryIn(CMemoryDataInputStream&); };
-void CReactionMatch_AsymmetricPyramid_TransferBinaryIn::TransferBinaryIn(CMemoryDataInputStream& stream)
+void CReactionMatch_AsymmetricPyramid::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
-    reinterpret_cast<CReactionMatch*>(reinterpret_cast<CReactionMatch_TransferBinaryIn*>(this))->CReactionMatch::TransferBinaryIn(stream);
-    stream.ReadValue(*(long*)XAxisOpinionType);
-    stream.ReadValue(*(long*)YAxisOpinionType);
+    CReactionMatch::TransferBinaryIn(stream);
+    stream.ReadValue(*(long*)&XAxisOpinionType);
+    stream.ReadValue(*(long*)&YAxisOpinionType);
     stream.ReadValue(XCentre);
     stream.ReadValue(NegInvXRadius);
     stream.ReadValue(PosInvXRadius);

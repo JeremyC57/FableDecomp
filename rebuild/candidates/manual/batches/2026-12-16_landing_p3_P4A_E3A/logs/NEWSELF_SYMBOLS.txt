@@ -1,0 +1,14 @@
+?GetConstantFPS@CObstacleNavigatorExternalInterface@@UBEJXZ
+?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ
+?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z
+?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z
+?Match@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEMABVCOpinionSet@@@Z
+?Match@CReactionMatch_SecondaryAxisMRShifted@@UAEMABVCOpinionSet@@@Z
+?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z
+?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
+?TransferBinaryIn@CReactionMatch_MRPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
+?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z
+?TransferBinaryOut@CReactionMatch_MRPyramid@@UBEXAAVCDataOutputStream@@@Z
+?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted@@UBEXAAVCDataOutputStream@@@Z
+?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShifted@@UBEXAAVCDataOutputStream@@@Z

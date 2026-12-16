@@ -8,7 +8,15 @@
 // Shape: the explicit `Base::TransferBinaryOut(stream)` first (stream loaded into edi before `this` moves to esi),
 // then the three floats in declaration order. The base call is reached through a shell over the base layout
 // because the generated headers are plain layout structs with no inheritance.
-// Leaf: TransferBinaryOut@CReactionMatch_MRPyramid
+// Leaf: ?TransferBinaryOut@CReactionMatch_MRPyramid@@UBEXAAVCDataOutputStream@@@Z
+// Naming (P4A_E3A, E3 pilot): the self moves onto the RTTI class: ?TransferBinaryOut@CReactionMatch_MRPyramid@@UBEXAAVCDataOutputStream@@@Z (slot 4 of 0x0125B730;
+//   retail RTTI .?AVCReactionMatch_MRPyramid@@; Ego_r + FableWin name sets), the virtual of engine/CReactionMatch_MRPyramid.h under
+//   FABLE_RETAIL_CREACTIONMATCH_MRPYRAMID_CLASS (was the row-local subclass CReactionMatch_MRPyramid_TransferBinaryOut, self ?TransferBinaryOut@CReactionMatch_MRPyramid_TransferBinaryOut@@QBEXAAVCDataOutputStream@@@Z).
+//   The base call is now the header class's CReactionMatch_AsymmetricPyramid::TransferBinaryOut (?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z, 0x006FEC30,
+//   the landed row's self after this kit; was the row-local CReactionMatch_AsymmetricPyramid_TransferBinaryOut spelling). The row keeps its local
+//   CDataOutputStream model (the T3 nf318 / nf321 attempts moved onto the shared stream header and graded DIFFER).
+#define FABLE_RETAIL_CREACTIONMATCH_ASYMMETRICPYRAMID_CLASS
+#define FABLE_RETAIL_CREACTIONMATCH_MRPYRAMID_CLASS
 #include "engine/CReactionMatch_AsymmetricPyramid.h"
 #include "engine/CReactionMatch_MRPyramid.h"
 
@@ -16,17 +24,9 @@ class CDataOutputStream { public:
     void WriteFloat(float value);                       // 0x00993EE0
 };
 
-struct CReactionMatch_AsymmetricPyramid_TransferBinaryOut : CReactionMatch_AsymmetricPyramid {
-    void TransferBinaryOut(CDataOutputStream& stream) const;    // 0x006FEC30
-};
-
-struct CReactionMatch_MRPyramid_TransferBinaryOut : CReactionMatch_MRPyramid {
-    void TransferBinaryOut(CDataOutputStream& stream) const;
-};
-
-void CReactionMatch_MRPyramid_TransferBinaryOut::TransferBinaryOut(CDataOutputStream& stream) const
+void CReactionMatch_MRPyramid::TransferBinaryOut(CDataOutputStream& stream) const
 {
-    reinterpret_cast<const CReactionMatch_AsymmetricPyramid_TransferBinaryOut*>(this)->TransferBinaryOut(stream);
+    CReactionMatch_AsymmetricPyramid::TransferBinaryOut(stream);
     stream.WriteFloat(ScarinessShift);
     stream.WriteFloat(AgreeablenessShift);
     stream.WriteFloat(AttractivenessShift);

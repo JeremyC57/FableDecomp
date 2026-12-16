@@ -273178,7 +273178,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008d0fb0'
-        Module = 'CGameScriptThingMethods'
+        Module = 'CGameScriptThing'
         Source = '00/8d/CGameScriptThingMethods_MsgIsHitBy_008d0fb0.cpp'
         TestSource = '00/8d/CGameScriptThingMethods_MsgIsHitBy_008d0fb0_test.cpp'
         PassPattern = '008d0fb0_TEST PASS'

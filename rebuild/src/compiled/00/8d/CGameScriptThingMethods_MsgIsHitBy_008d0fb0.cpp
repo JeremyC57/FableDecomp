@@ -1,5 +1,5 @@
 // CGameScriptThing::MsgIsHitBy(const CCharString& attackerScriptName) const -- whether the live thing got a "hit by" entity event (TC 0x42) since the running quest script's last frame: from anyone for an empty name, else from a thing with that script name
-// Leaf: MsgIsHitBy
+// Leaf: ?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pQuestManager (0x013B89FC) is the private static CCountedPointer<CQuestManager>
@@ -17,7 +17,6 @@
 //   filter copies the name into the dead name slot and the GetEvent result is kept in bl across its destructor.
 #include "fable_compiler.h"
 #include <string.h>
-#include "engine/CGameScriptThing.h"
 #include "engine/CSpawnedFuncBase.h"
 #pragma pack(push, 1)
 template <class T> class CBasicString { public:                               // CBasicString<char>, 13 bytes
@@ -101,9 +100,12 @@ template <class F> FABLE_FORCEINLINE bool HasHitEvent(const CTCEntityEventsNativ
     return events->GetEvent(&event, filter);
 }
 
-struct CGameScriptThingMethods : CGameScriptThing {
-    bool MsgIsHitBy(const CCharString& attackerScriptName) const;
-};
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptThing.h"
 
 extern "C" int StandInSink(int, int);
 #pragma auto_inline(off)
@@ -118,9 +120,9 @@ bool CTCEntityEventsNative::GetEvent(CEventHitBy** out, const CInFramesFilter& f
     return *out != 0;
 }
 #pragma auto_inline(on)
-bool CGameScriptThingMethods::MsgIsHitBy(const CCharString& attackerScriptName) const
+bool CGameScriptThing::MsgIsHitBy(const CCharString& attackerScriptName) const
 {
-    const PointerView* p = reinterpret_cast<const PointerView*>(PThing);
+    const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
     if (((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem()) && !(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())->LifeFlags & 1)) {
         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);

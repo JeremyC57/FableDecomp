@@ -7,8 +7,16 @@
 // Shape: the inlined CMemoryDataInputStream::Read of the landed CReactionMatch_Sphere::TransferBinaryIn 0x00701990 (64-bit
 // position range check, chunk fast path, overflow reader) three times into one float local homed in the dead stream-argument
 // slot, each followed by one store of the local to its member.
-// Leaf: TransferBinaryIn@CReactionMatch_MRPyramid
+// Leaf: ?TransferBinaryIn@CReactionMatch_MRPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
 #include "fable_compiler.h"
+// Naming (P4A_E3A, E3 pilot): the self moves onto the RTTI class: ?TransferBinaryIn@CReactionMatch_MRPyramid@@UAEXAAVCMemoryDataInputStream@@@Z (slot 3 of 0x0125B730;
+//   retail RTTI .?AVCReactionMatch_MRPyramid@@; Ego_r + FableWin name sets), the virtual of engine/CReactionMatch_MRPyramid.h under
+//   FABLE_RETAIL_CREACTIONMATCH_MRPYRAMID_CLASS (was the row-local subclass CReactionMatch_MRPyramid_TransferBinaryIn, self ?TransferBinaryIn@CReactionMatch_MRPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z).
+//   The base call is now the header class's CReactionMatch_AsymmetricPyramid::TransferBinaryIn (?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z, 0x006FF540,
+//   the landed row's self after this kit; was the row-local CReactionMatch_AsymmetricPyramid_TransferBinaryIn spelling). The row keeps its local
+//   CMemoryDataInputStream model (the T3 nf318 / nf321 attempts moved onto the shared stream header and graded DIFFER).
+#define FABLE_RETAIL_CREACTIONMATCH_ASYMMETRICPYRAMID_CLASS
+#define FABLE_RETAIL_CREACTIONMATCH_MRPYRAMID_CLASS
 #include "engine/CReactionMatch_AsymmetricPyramid.h"
 #include "engine/CReactionMatch_MRPyramid.h"
 
@@ -42,17 +50,9 @@ class CMemoryDataInputStream : public CDataInputStream { public:
     }
 };
 
-struct CReactionMatch_AsymmetricPyramid_TransferBinaryIn : CReactionMatch_AsymmetricPyramid {
-    void TransferBinaryIn(CMemoryDataInputStream& stream);     // 0x006FF540
-};
-
-struct CReactionMatch_MRPyramid_TransferBinaryIn : CReactionMatch_MRPyramid {
-    void TransferBinaryIn(CMemoryDataInputStream& stream);
-};
-
-void CReactionMatch_MRPyramid_TransferBinaryIn::TransferBinaryIn(CMemoryDataInputStream& stream)
+void CReactionMatch_MRPyramid::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
-    reinterpret_cast<CReactionMatch_AsymmetricPyramid_TransferBinaryIn*>(this)->TransferBinaryIn(stream);
+    CReactionMatch_AsymmetricPyramid::TransferBinaryIn(stream);
     float value;
     stream.Read(&value, sizeof(value));
     ScarinessShift = value;

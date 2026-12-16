@@ -12788,10 +12788,10 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__pop_heap@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@00U1@UCKeyPairCompareLess@@PAJ@Z	006fbfd0	006fcea0
 ??$__destroy_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0ABU__false_type@@@Z	006fb8a0	006fd330
 ??0CCamera@@QAE@ABVC3DVector@@00MM@Z	00a0c130	006fd8c0
-?TransferBinaryOut@CReactionMatch_AsymmetricPyramid_TransferBinaryOut@@QBEXAAVCDataOutputStream@@@Z	006fec30	006feca0
+?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z	006fec30	006feca0
 ?TransferBinaryIn@CReactionMatch_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	006fefb0	006ff040
-?TransferBinaryIn@CReactionMatch_AsymmetricPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	006ff540	006ff810
-?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z	007002a0	00700320
+?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z	006ff540	006ff810
+?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z	007002a0	00700320
 ?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerReactionDef@@@Z	00701c90	007004b0
 ?PushNewSourceDef@CTCOpinionSource@@QAE_NABVCCharString@@@Z	00771620	00700780
 ?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z	007020d0	00701990

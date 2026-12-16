@@ -7,8 +7,19 @@
 // +0x28, AgreeablenessShift +0x2c, AttractivenessShift +0x30; opinion values 2, 3, 4 are scaled by them.
 // Shape: the result is a named float local (in the dead argument slot) clamped through an inline reference
 // Clamp(v, lo, hi) whose 0.0f/1.0f temporaries live in the frame (`lea eax,[esp] ; fld [eax]`).
-// Leaf: Match@CReactionMatch_MRPyramid
+// Leaf: ?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+// Naming (P4A_E3A, E3 pilot): the self moves onto the RTTI class: ?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z (slot 1 of
+//   0x0125B730; retail RTTI .?AVCReactionMatch_MRPyramid@@; Ego_r + FableWin name sets), the virtual of engine/CReactionMatch_MRPyramid.h
+//   under FABLE_RETAIL_CREACTIONMATCH_MRPYRAMID_CLASS (was the row-local model CReactionMatch_MRPyramidRetail, self
+//   ?Match@CReactionMatch_MRPyramidRetail@@QAEMABVCOpinionSet@@@Z).
+// TU (P4A_E3A): retail 0x007002A0 CReactionMatch_AsymmetricPyramid::Match (123 bytes) ends right before this function and is compiled in
+//   the same translation unit: this body keeps `this` in ecx across the call to it (no save), which VC7.1 does only for a callee whose
+//   body it has in the TU. Its body below (under auto_inline(off), as before) is now the header class's virtual
+//   ?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z, and 0x007002A0 is an Option S thin row that includes this file (was
+//   the row-local model CReactionMatch_AsymmetricPyramidRetail, one body in each of the two objects).
+#define FABLE_RETAIL_CREACTIONMATCH_ASYMMETRICPYRAMID_CLASS
+#define FABLE_RETAIL_CREACTIONMATCH_MRPYRAMID_CLASS
 #include "engine/CReactionMatch_AsymmetricPyramid.h"
 #include "engine/CReactionMatch_MRPyramid.h"
 
@@ -18,23 +29,8 @@ class COpinionSet { public:
     CArray<float> OpinionValues;                        // +0x00
 };
 
-struct CReactionMatch_AsymmetricPyramidRetail {
-    virtual void v00();
-    long  ReactionType;                                 // +0x04
-    long  XAxisOpinionType;                             // +0x08 EOpinion
-    long  YAxisOpinionType;                             // +0x0c EOpinion
-    float XCentre;                                      // +0x10
-    float NegInvXRadius;                                // +0x14
-    float PosInvXRadius;                                // +0x18
-    float YCentre;                                      // +0x1c
-    float NegInvYRadius;                                // +0x20
-    float PosInvYRadius;                                // +0x24
-    float Match(const COpinionSet& opinions);
-};
-FABLE_STATIC_ASSERT(sizeof(CReactionMatch_AsymmetricPyramidRetail) == sizeof(CReactionMatch_AsymmetricPyramid));
-
 #pragma auto_inline(off)
-float CReactionMatch_AsymmetricPyramidRetail::Match(const COpinionSet& opinions)
+float CReactionMatch_AsymmetricPyramid::Match(const COpinionSet& opinions)
 {
     const float& x = opinions.OpinionValues[XAxisOpinionType];
     float dx;
@@ -54,14 +50,6 @@ float CReactionMatch_AsymmetricPyramidRetail::Match(const COpinionSet& opinions)
 }
 #pragma auto_inline(on)
 
-struct CReactionMatch_MRPyramidRetail : CReactionMatch_AsymmetricPyramidRetail {
-    float ScarinessShift;                               // +0x28
-    float AgreeablenessShift;                           // +0x2c
-    float AttractivenessShift;                          // +0x30
-    float Match(const COpinionSet& opinions);
-};
-FABLE_STATIC_ASSERT(sizeof(CReactionMatch_MRPyramidRetail) == sizeof(CReactionMatch_MRPyramid));
-
 inline const float& Clamp(const float& v, const float& lo, const float& hi)
 {
     if (v < lo)
@@ -71,9 +59,9 @@ inline const float& Clamp(const float& v, const float& lo, const float& hi)
     return v;
 }
 
-float CReactionMatch_MRPyramidRetail::Match(const COpinionSet& opinions)
+float CReactionMatch_MRPyramid::Match(const COpinionSet& opinions)
 {
-    float r = CReactionMatch_AsymmetricPyramidRetail::Match(opinions);
+    float r = CReactionMatch_AsymmetricPyramid::Match(opinions);
     r += opinions.OpinionValues[2] * ScarinessShift;
     r += opinions.OpinionValues[3] * AgreeablenessShift;
     r += opinions.OpinionValues[4] * AttractivenessShift;

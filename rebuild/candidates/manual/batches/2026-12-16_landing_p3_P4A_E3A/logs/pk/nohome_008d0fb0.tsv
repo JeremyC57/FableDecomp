@@ -1,0 +1,10 @@
+??0?$CFilter_Bind2@UCIsEventCreatedAfter@@UCIsEventCreatedBeforeOrOn@@@@QAE@ABUCIsEventCreatedAfter@@ABUCIsEventCreatedBeforeOrOn@@@Z
+??0?$CFilter_Bind3@UCIsEventCreatedAfter@@UCIsEventCreatedBeforeOrOn@@UCIsHitEventHitByThingWithScriptName@@@@QAE@ABUCIsEventCreatedAfter@@ABUCIsEventCreatedBeforeOrOn@@ABUCIsHitEventHitByThingWithScriptName@@@Z
+??0CIsEventCreatedAfter@@QAE@J@Z
+??0CIsEventCreatedBeforeOrOn@@QAE@J@Z
+??0CIsHitEventHitByThingWithScriptName@@QAE@ABVCCharString@@@Z
+??1CIsHitEventHitByThingWithScriptName@@QAE@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?CurrentFrame@@YAJPAUActiveQuest@@@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?LastFrame@@YAJPAUActiveQuest@@@Z

@@ -6,7 +6,11 @@
 // CentreOnAxis +0xc, RadiusOnAxis +0x10, MShiftZero +0x14, MShiftWeight +0x18, RShiftZero +0x1c, RShiftWeight +0x20.
 // The generated header models the vptr as a plain member, so this TU uses a polymorphic retail model with the
 // same names and size. Shape: stream in edi, `this` in esi, eight writes in member order.
-// Leaf: TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted
+// Leaf: ?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted@@UBEXAAVCDataOutputStream@@@Z
+// Naming (P4A_E3A, E3 pilot): the self moves onto the RTTI class: ?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted@@UBEXAAVCDataOutputStream@@@Z (slot 4 of 0x0125B700; retail RTTI .?AVCReactionMatch_SecondaryAxisCentredMRShifted@@; Ego_r +
+//   FableWin name sets), the virtual of engine/CReactionMatch_SecondaryAxisCentredMRShifted.h under FABLE_RETAIL_CREACTIONMATCH_SECONDARYAXISCENTREDMRSHIFTED_CLASS (was the row-local polymorphic model
+//   CReactionMatch_SecondaryAxisCentredMRShiftedRetail, self ?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShiftedRetail@@QBEXAAVCDataOutputStream@@@Z). Same layout and member names; the body is unchanged.
+#define FABLE_RETAIL_CREACTIONMATCH_SECONDARYAXISCENTREDMRSHIFTED_CLASS
 #include "engine/CReactionMatch_SecondaryAxisCentredMRShifted.h"
 
 class CDataOutputStream { public:
@@ -15,21 +19,8 @@ public:
     void WriteSLONG(long);   // 0x00993EB0
 };
 
-struct CReactionMatch_SecondaryAxisCentredMRShiftedRetail {
-    virtual void v00();
-    long  ReactionType;                                 // +0x04 EOpinionReactionType
-    long  Axis;                                         // +0x08 EOpinion
-    float CentreOnAxis;                                           // +0x0c
-    float RadiusOnAxis;                                           // +0x10
-    float MShiftZero;                                   // +0x14
-    float MShiftWeight;                                 // +0x18
-    float RShiftZero;                                   // +0x1c
-    float RShiftWeight;                                 // +0x20
-    void TransferBinaryOut(CDataOutputStream& stream) const;
-};
-FABLE_STATIC_ASSERT(sizeof(CReactionMatch_SecondaryAxisCentredMRShiftedRetail) == sizeof(CReactionMatch_SecondaryAxisCentredMRShifted));
 
-void CReactionMatch_SecondaryAxisCentredMRShiftedRetail::TransferBinaryOut(CDataOutputStream& stream) const
+void CReactionMatch_SecondaryAxisCentredMRShifted::TransferBinaryOut(CDataOutputStream& stream) const
 {
     stream.WriteSLONG(ReactionType);
     stream.WriteSLONG(Axis);

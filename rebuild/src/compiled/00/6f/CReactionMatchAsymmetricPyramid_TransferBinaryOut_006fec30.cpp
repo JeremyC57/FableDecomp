@@ -8,7 +8,11 @@
 // member and the enums as byte arrays, so this TU uses a polymorphic retail model with the same names and size.
 // Shape: stream kept in edi, `this` in esi, nine writes in member order (the CReactionMatch base's ReactionType
 // first, written inline).
-// Leaf: TransferBinaryOut@CReactionMatch_AsymmetricPyramid
+// Leaf: ?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z
+// Naming (P4A_E3A, E3 pilot): the self moves onto the RTTI class: ?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z (slot 4 of 0x0125B718; retail RTTI .?AVCReactionMatch_AsymmetricPyramid@@; Ego_r +
+//   FableWin name sets), the virtual of engine/CReactionMatch_AsymmetricPyramid.h under FABLE_RETAIL_CREACTIONMATCH_ASYMMETRICPYRAMID_CLASS (was the row-local polymorphic model
+//   CReactionMatch_AsymmetricPyramidRetail, self ?TransferBinaryOut@CReactionMatch_AsymmetricPyramidRetail@@QBEXAAVCDataOutputStream@@@Z). Same layout and member names; the body is unchanged.
+#define FABLE_RETAIL_CREACTIONMATCH_ASYMMETRICPYRAMID_CLASS
 #include "engine/CReactionMatch_AsymmetricPyramid.h"
 
 class CDataOutputStream { public:
@@ -17,22 +21,8 @@ public:
     void WriteSLONG(long);   // 0x00993EB0
 };
 
-struct CReactionMatch_AsymmetricPyramidRetail {
-    virtual void v00();
-    long  ReactionType;                                 // +0x04 EOpinionReactionType
-    long  XAxisOpinionType;                             // +0x08 EOpinion
-    long  YAxisOpinionType;                             // +0x0c EOpinion
-    float XCentre;                                      // +0x10
-    float NegInvXRadius;                                // +0x14
-    float PosInvXRadius;                                // +0x18
-    float YCentre;                                      // +0x1c
-    float NegInvYRadius;                                // +0x20
-    float PosInvYRadius;                                // +0x24
-    void TransferBinaryOut(CDataOutputStream& stream) const;
-};
-FABLE_STATIC_ASSERT(sizeof(CReactionMatch_AsymmetricPyramidRetail) == sizeof(CReactionMatch_AsymmetricPyramid));
 
-void CReactionMatch_AsymmetricPyramidRetail::TransferBinaryOut(CDataOutputStream& stream) const
+void CReactionMatch_AsymmetricPyramid::TransferBinaryOut(CDataOutputStream& stream) const
 {
     stream.WriteSLONG(ReactionType);
     stream.WriteSLONG(XAxisOpinionType);

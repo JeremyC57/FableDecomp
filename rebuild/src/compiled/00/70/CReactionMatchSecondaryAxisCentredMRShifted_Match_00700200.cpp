@@ -7,9 +7,13 @@
 // Shape: the closeness `1 - |v - centre| / radius` stays on the FPU (`fcom` then `fstp st(0) ; fld 0` for the
 // floor); the sum is a named float local (dead argument slot, `fstp ; fld`) clamped through an inline reference
 // Clamp(v, lo, hi) whose 0.0f/1.0f temporaries live in the frame.
-// Leaf: Match@CReactionMatch_SecondaryAxisCentredMRShifted
+// Leaf: ?Match@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEMABVCOpinionSet@@@Z
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 #include <math.h>
+// Naming (P4A_E3A, E3 pilot): the self moves onto the RTTI class: ?Match@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEMABVCOpinionSet@@@Z (slot 1 of 0x0125B700; retail RTTI .?AVCReactionMatch_SecondaryAxisCentredMRShifted@@; Ego_r +
+//   FableWin name sets), the virtual of engine/CReactionMatch_SecondaryAxisCentredMRShifted.h under FABLE_RETAIL_CREACTIONMATCH_SECONDARYAXISCENTREDMRSHIFTED_CLASS (was the row-local polymorphic model
+//   CReactionMatch_SecondaryAxisCentredMRShiftedRetail, self ?Match@CReactionMatch_SecondaryAxisCentredMRShiftedRetail@@QAEMABVCOpinionSet@@@Z). Same layout and member names; the body is unchanged.
+#define FABLE_RETAIL_CREACTIONMATCH_SECONDARYAXISCENTREDMRSHIFTED_CLASS
 #include "engine/CReactionMatch_SecondaryAxisCentredMRShifted.h"
 
 #include "engine/CArray.h"
@@ -18,19 +22,6 @@ class COpinionSet { public:
     CArray<float> OpinionValues;                        // +0x00
 };
 
-struct CReactionMatch_SecondaryAxisCentredMRShiftedRetail {
-    virtual void v00();
-    long  ReactionType;                                 // +0x04 EOpinionReactionType
-    long  Axis;                                         // +0x08 EOpinion
-    float CentreOnAxis;                                 // +0x0c
-    float RadiusOnAxis;                                 // +0x10
-    float MShiftZero;                                   // +0x14
-    float MShiftWeight;                                 // +0x18
-    float RShiftZero;                                   // +0x1c
-    float RShiftWeight;                                 // +0x20
-    float Match(const COpinionSet& opinions);
-};
-FABLE_STATIC_ASSERT(sizeof(CReactionMatch_SecondaryAxisCentredMRShiftedRetail) == sizeof(CReactionMatch_SecondaryAxisCentredMRShifted));
 
 inline const float& Clamp(const float& v, const float& lo, const float& hi)
 {
@@ -41,7 +32,7 @@ inline const float& Clamp(const float& v, const float& lo, const float& hi)
     return v;
 }
 
-float CReactionMatch_SecondaryAxisCentredMRShiftedRetail::Match(const COpinionSet& opinions)
+float CReactionMatch_SecondaryAxisCentredMRShifted::Match(const COpinionSet& opinions)
 {
     float closeness = 1.0f - (float)fabs(opinions.OpinionValues[Axis] - CentreOnAxis) / RadiusOnAxis;
     if (closeness < 0.0f)

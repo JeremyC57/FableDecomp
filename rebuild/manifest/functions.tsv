@@ -29098,7 +29098,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008d0ba0	IsAwareOfHero	CGameScriptThing	__thiscall	bool	1	CGameScriptThing *	1	yes	accepted									
 008d0c50	MsgIsTriggeredBy	CGameScriptThing	__thiscall	bool	2	CGameScriptThing *,CCharString *	1	yes	accepted									
 008d0e00	MsgIsUsedBy	CGameScriptThing	__thiscall	bool	2	CGameScriptThing *,CCharString const &	1	yes	accepted									
-008d0fb0	MsgIsHitBy	CGameScriptThingMethods	__thiscall	bool	2	CGameScriptThing *,CCharString const &	1	yes	accepted									
+008d0fb0	MsgIsHitBy	CGameScriptThing	__thiscall	bool	2	CGameScriptThing *,CCharString const &	1	yes	accepted									
 008d1130	MsgIsHitByWithWeapon	CGameScriptThing	__thiscall	bool	3	CGameScriptThing *,CCharString const &,CCharString const &	1	yes	accepted									
 008d1330	MsgIsHitByWithFlourish	CGameScriptThing	__thiscall	bool	2	CGameScriptThing *,CCharString *	1	yes	accepted									
 008d1440	MsgIsHitByWithDecapitate	CGameScriptThing	__thiscall	bool	2	CGameScriptThing *,CCharString *	1	yes	accepted									
