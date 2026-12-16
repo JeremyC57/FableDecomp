@@ -1,0 +1,11 @@
+009000f2	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+0090010e	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+009004e0	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+009004e0	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ	listed: unbooked, unreached
+009004e0	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	booked addr EQ (004d6915, reached)
+00900517	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+00900517	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ	listed: unbooked, unreached
+00900517	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	booked addr EQ (004d6915, unreached)
+00900533	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+00900533	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ	listed: unbooked, unreached
+00900533	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	booked addr EQ (004d6915, unreached)

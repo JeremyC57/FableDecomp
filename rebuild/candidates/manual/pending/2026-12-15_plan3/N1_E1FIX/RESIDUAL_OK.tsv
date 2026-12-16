@@ -1,0 +1,2 @@
+symbol	reason
+??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z	N1_E1FIX: the PDB name stays bound at 0x009000F2 on purpose: the 0x009000BC ctor unit (unchanged, HEAD) stores the vftable whose slot 0 it is and emits its pick-any copy (reloc_bindings 009000f2 / 009000bc, N1_E1C); only the self of 0x009000F2 reverts to the stand-in (fallback B, T3 n1_e1fix 0x009000F2)

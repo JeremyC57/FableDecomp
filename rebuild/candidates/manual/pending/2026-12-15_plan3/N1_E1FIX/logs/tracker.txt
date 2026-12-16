@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	009000f2	agree_pdb	->	split_fixable	2	?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
