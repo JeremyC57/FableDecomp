@@ -26,7 +26,7 @@ struct COpinionSourceParams {                                // 4 bytes, left un
     COpinionSourceParams() { }
 };
 class COpinionReactionManager { public:
-    void ClearOpinionSource(CThing* source, bool immediately);   // 0x007008C0
+    void ClearOpinionSource(CThing& source, bool immediately);   // 0x007008C0
     bool AddOpinionSource(CThing* source, const CCharString& name, const COpinionSourceParams& params);   // 0x00700780
 };
 class CWorld { public:
@@ -105,7 +105,7 @@ void CTCCreatureGroupBoastingCrowd::EnterCrowdState(long state)
         return;
     if (HeroOpinionSourcesPushed > 0) {
         COpinionReactionManager* manager = GetWorld().POpinionReactionManager;
-        manager->ClearOpinionSource(PHero.Get(), true);
+        manager->ClearOpinionSource(*PHero.Get(), true);
         --HeroOpinionSourcesPushed;
     }
     if (CurrentOpinionDeedHandle != -1) {

@@ -1,5 +1,5 @@
 // CTCCreatureGroupBoastingCrowd::~CTCCreatureGroupBoastingCrowd() -- while its hero is still alive: leave the crowd states, clear every opinion source the crowd pushed on the hero, and drop the hero's boast (interface 0x73); then the hero pointer and the creature-group base go
-// Leaf: ??1CTCCreatureGroupBoastingCrowd
+// Leaf: ??1CTCCreatureGroupBoastingCrowd@@UAE@XZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00784BD0, 196 bytes (plain `ret`). Vtable 0x0126B5DC.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CTCCreatureGroupBoastingCrowd::EnterCrowdState(long) @ 0x00784260,
@@ -25,7 +25,7 @@ class CBaseObjectPointer;
 #include "engine/CIntelligentPointer.h"
 
 class COpinionReactionManager { public:
-    void ClearOpinionSource(CThing* thing, bool flag);  // 0x007008C0
+    void ClearOpinionSource(CThing& thing, bool flag);  // 0x007008C0
 };
 class CWorld { public:
     unsigned char            _pad00[0x74];
@@ -72,7 +72,7 @@ CTCCreatureGroupBoastingCrowd::~CTCCreatureGroupBoastingCrowd()
         EnterCrowdState(0);
         while (HeroOpinionSourcesPushed > 0) {
             COpinionReactionManager* manager = GetWorld().OpinionReactionManager;
-            manager->ClearOpinionSource(PHero.Get(), true);
+            manager->ClearOpinionSource(*PHero.Get(), true);
             --HeroOpinionSourcesPushed;
         }
         CThing* hero = PHero.Get();

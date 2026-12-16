@@ -1,5 +1,5 @@
-// CTCSpecialAbilities::ToggleUsingAbility(long ability) -- for ability 4, cancel the thing's active physical-shield spell move; true when one was cancelled
-// Leaf: ToggleUsingAbility
+// CTCSpecialAbilities::ToggleUsingAbility(EHeroAbility ability) -- for ability 4, cancel the thing's active physical-shield spell move; true when one was cancelled
+// Leaf: ?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NW4EHeroAbility@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0072AC90, length 93 bytes (`ret 4`; caller 0x005EEAE8).
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020, the shield component's active test
@@ -21,13 +21,14 @@ class CTCPhysicalShieldSpell { public:
     void CancelMove();                                      // 0x0079E300
 };
 
+enum EHeroAbility;   // MS forward enum (PDB parameter type)
 class CTCSpecialAbilities { public:
     void*   __vftable;                                      // +0x00
     CThing* ParentThing;                                    // +0x04
-    bool ToggleUsingAbility(long ability);
+    bool ToggleUsingAbility(EHeroAbility ability);
 };
 
-bool CTCSpecialAbilities::ToggleUsingAbility(long ability)
+bool CTCSpecialAbilities::ToggleUsingAbility(EHeroAbility ability)
 {
     if (ability == 4) {
         CTCPhysicalShieldSpell* shield;

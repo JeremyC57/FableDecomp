@@ -1,3 +1,4 @@
+// Leaf: ?CTCInterestingToVillagers_Alloc@@YIPAVCTCInterestingToVillagers@@PAVCThing@@@Z
 #pragma optimize("s",on)
 // CTCInterestingToVillagers::Alloc(CThing&) -- factory: new CTCInterestingToVillagers(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DC821, oracle length 29 bytes.
@@ -13,10 +14,10 @@ class CThing;
 
 class CTCInterestingToVillagers { public:
     unsigned char _body[0x10];       // sizeof(CTCInterestingToVillagers) = 0x10
-    CTCInterestingToVillagers(CThing* owner);                   // 0x004DB0CA
+    CTCInterestingToVillagers(CThing& owner);                   // 0x004DB0CA
 };
 
 CTCInterestingToVillagers* __fastcall CTCInterestingToVillagers_Alloc(CThing* owner)
 {
-    return new CTCInterestingToVillagers(owner);
+    return new CTCInterestingToVillagers(*owner);
 }

@@ -1,5 +1,5 @@
 // CSubtitleRenderer::CSubtitleRenderer(CGraphicDataBank*) -- subtitle renderer constructor: CBase root, empty strings and text queue, 9 + 3 primitive handles, empty embedded lists, default flags, two fade timers
-// Leaf: ??0CSubtitleRenderer
+// Leaf: ??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z
 // Retail 0x0049166E, 327 bytes, `ret 4`, no EH frame. Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0 (root vtable 0x0129A7C4),
 // CWideString::CWideString() 0x0099AED0 (labelled CCharString), queue<CSetTextInfo>::queue 0x00494168 (labelled
 // CGameEvent::AddUBYTE), vector<CEnginePrimitiveHandle>::vector(size_type) 0x00485D30 (labelled map::operator[]),
@@ -101,12 +101,12 @@ class CSubtitleRenderer : public CBaseClassNonCopyable { public:
     bool                                  UpdateTimer;                      // +0xe7
     CFadeTimer                            SkipCutsceneTimer;                // +0xe8
     CFadeTimer                            ButtonPulseTimer;                 // +0x104
-    CSubtitleRenderer(CGraphicDataBank* graphics);
+    CSubtitleRenderer(const CGraphicDataBank& graphics);
 };
 
-CSubtitleRenderer::CSubtitleRenderer(CGraphicDataBank* graphics)
+CSubtitleRenderer::CSubtitleRenderer(const CGraphicDataBank& graphics)
     : TextCharactersShowing(0), TextGroupHasEntriesRemaining(false), TextGroupIndex(-1),
-      Button1Alpha(0xff), Button2Alpha(0xff), DisplayFlags(0), PFont(0), Graphics(graphics),
+      Button1Alpha(0xff), Button2Alpha(0xff), DisplayFlags(0), PFont(0), Graphics(const_cast<CGraphicDataBank*>(&graphics)),
       MaxDisplayTime(0.0f), TextTimer(0.0f), PlayerModeAdded(0),
       PrimitiveHandles(9), ButtonPrimitiveHandles(3),
       PausedGame(false), AllCharactersDisplayed(false), InCutscene(false), CutsceneSkipped(false),

@@ -1,5 +1,5 @@
 // CPersistContext::Transfer<CIntelligentPointer<CThing>>(const char* name, CIntelligentPointer<CThing>& value, const CIntelligentPointer<CThing>& defaultValue) -- persist one thing pointer: CRC-check the key, then by mode reset to the default, binary save / load through CPersistTraits, text save, or text load (seeding the default first when asked)
-// Leaf: Transfer
+// Leaf: ??$Transfer@V?$CIntelligentPointer@VCThing@@@@@CPersistContext@@QAEXPBDAAV?$CIntelligentPointer@VCThing@@@@ABV1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006C9A10, 264 bytes + 20-byte jump table, `ret 0Ch`. Called from 0x006C9CB5.
 // Callees: CPersistContext::CheckCRC 0x00404500, CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10,
 //   ~CBaseIntelligentPointer 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90,
@@ -33,7 +33,7 @@ class CThing;
 template <class T> struct CPersistTraits {
     T DefaultVal;
     void TransferBinaryOut(CDataOutputStream* stream, const T& value);      // 0x006C52D0 for this T
-    void TransferBinaryIn(CMemoryDataInputStream* stream, T& value);        // 0x006C8780 for this T
+    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);        // 0x006C8780 for this T
 };
 
 class CPersistContext_TransferableComponentGenericType { public:
@@ -74,7 +74,7 @@ void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue
         traits.TransferBinaryOut(PSaveStream, value);
         break;
     case 2:
-        traits.TransferBinaryIn(PLoadStream, value);
+        traits.TransferBinaryIn(*PLoadStream, value);
         break;
     case 1: {
         CPersistContext_TransferableComponent<T> item(value);

@@ -1,3 +1,4 @@
+// Leaf: ?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z
 // NInventory::CTCInventoryBase::AddItemToInventory(CThing& item, bool silent, bool fromShop, long price, bool noTutorials) -- a hero-title item sets the owner's title instead; otherwise the item goes into the category matching its identifier and OnItemAdded is raised; true when added
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail 0x005BF654, 297 bytes, `ret 14h`. Frame-pointer size TU: optimize("s", on).
@@ -182,7 +183,7 @@ class CTCInventoryItem { public:                            // interface type 0x
 };
 namespace NInventory {
 class CCategory { public:
-    bool AddItem(CThing* thing, bool silent, long price);   // 0x005BF5A4
+    bool AddItem(CThing& thing, bool silent, long price);   // 0x005BF5A4
 };
 }
 NInventory::CCategory* __fastcall FindCategory(NInventory::CCategory* first, NInventory::CCategory* last, long ident);   // 0x005C08D3
@@ -311,7 +312,7 @@ bool CTCInventoryBase::AddItemToInventory(CThing& item, bool silent, bool fromSh
         CTCInventoryItem* inventoryItem = 0;
         constItem->GetInterface(&inventoryItem, 0x1a);
         CCategory* category = FindCategory(m_categoriesFirst, m_categoriesLast, inventoryItem->GetCategoryIdentifier());
-        if (category->AddItem(&item, silent, price)) {
+        if (category->AddItem(item, silent, price)) {
             OnItemAdded(item.DefIndex, fromShop, noTutorials);
             return true;
         }

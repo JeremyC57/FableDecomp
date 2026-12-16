@@ -1,5 +1,5 @@
 // CThing::OnInitialActivate() -- tell the quest manager, advance the initialisation stage, activate every component, and join the render list if drawable
-// Leaf: ?OnInitialActivate@CThing
+// Leaf: ?OnInitialActivate@CThing@@UAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pThingManager (0x013B8A1C) is the private static CThing::PCurrentThingManager, read through the inline
 //   static accessor GetPCurrentThingManager() as retail code outside CThing does (name-only: the bytes are unchanged).
@@ -36,7 +36,7 @@ class CQuestManager { public:
     void OnActivateEntity(CThing& thing);        // 0x004AFA60 (Ego_r / FableWin ?OnActivateEntity@CQuestManager@@QAEXAAVCThing@@@Z)
 };
 class CThingManager { public:
-    void AddToRenderList(CThing* thing);         // 0x0051DF80
+    void AddToRenderList(CThing& thing);         // 0x0051DF80
 };
 struct CInterfaceEntry { long type; CTCBase* component; };
 struct CInterfaceVector {                        // CVectorMap: STLport vector<pair<ETCInterfaceType, CTCBase*> > + comparator
@@ -91,5 +91,5 @@ void CThing::OnInitialActivate()
             component->OnInitialActivate();
     }
     if (DrawIsDrawable())
-        CThing::GetPCurrentThingManager()->AddToRenderList(this);
+        CThing::GetPCurrentThingManager()->AddToRenderList(*this);
 }

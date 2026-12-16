@@ -1,5 +1,5 @@
 // CTCFlammable::ExtinguishFire() -- reset every fire point, stop the parent's fire sound, reset the burning state from the def, rebuild the fire points and clear the parent as an opinion source
-// Leaf: ExtinguishFire
+// Leaf: ?ExtinguishFire@CTCFlammable@@QAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 //
 // Retail 0x00780C80, 145 bytes (plain `ret`). Ego_r.pdb `?ExtinguishFire@CTCFlammable@@QAEXXZ`. Callees:
@@ -72,7 +72,7 @@ class CThing { public:
 };
 
 class COpinionReactionManager { public:
-    void ClearOpinionSource(CThing* source, bool immediately);   // 0x007008C0
+    void ClearOpinionSource(CThing& source, bool immediately);   // 0x007008C0
 };
 
 class CWorld { public:
@@ -126,5 +126,5 @@ void CTCFlammable::ExtinguishFire()
     InitFirePoints();
     CThing* thing = ParentThing;
     CWorld* world = (&GetWorld());
-    world->POpinionReactionManager->ClearOpinionSource(thing, true);
+    world->POpinionReactionManager->ClearOpinionSource(*thing, true);
 }

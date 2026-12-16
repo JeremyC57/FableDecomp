@@ -1,5 +1,5 @@
-// CThingFilter_NoiseCanBeHeardFromPosition::operator()(CThing* thing) const -- a noise-making thing passes when its distance from the listening position is within the smaller of the listener's hearing range and the thing's noise radius
-// Leaf: ??RCThingFilter_NoiseCanBeHeardFromPosition
+// CThingFilter_NoiseCanBeHeardFromPosition::operator()(const CThing& thing) const -- a noise-making thing passes when its distance from the listening position is within the smaller of the listener's hearing range and the thing's noise radius
+// Leaf: ??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation); local free operator- removed (the header member operator- is the same inline member-wise computation).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A8240, length 178 bytes, `ret 4`, bool in al.
@@ -49,14 +49,14 @@ public:
 class CThingFilter_NoiseCanBeHeardFromPosition { public:
     C3DVector Position;                         // +0x00
     float ListenersHearingRange;                // +0x0c
-    bool operator()(CThing* thing) const;
+    bool operator()(const CThing& thing) const;
 };
 
-bool CThingFilter_NoiseCanBeHeardFromPosition::operator()(CThing* thing) const
+bool CThingFilter_NoiseCanBeHeardFromPosition::operator()(const CThing& thing) const
 {
-    if (thing->HasTC(0x37)) {
-        CTCNoiseMaker_37* noise = thing->GetTC<CTCNoiseMaker_37>(0x37);
-        float distanceSquared = (thing->GetPos() - Position).GetSquaredMagnitude();
+    if (thing.HasTC(0x37)) {
+        CTCNoiseMaker_37* noise = thing.GetTC<CTCNoiseMaker_37>(0x37);
+        float distanceSquared = (thing.GetPos() - Position).GetSquaredMagnitude();
         float radius = noise->NoiseRadius;
         float range = Min(radius, ListenersHearingRange);
         return distanceSquared <= range * range;

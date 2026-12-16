@@ -1,5 +1,5 @@
 // CTCCreatureGroupBoastingCrowd::OnHeroAttackCrowdMember() -- the hero attacked a crowd member: schedule clearing the remaining opinion sources 0.5..1 minutes ahead and, unless the crowd is already hostile (state 10), pop one pushed hero opinion source, drop the pending opinion deed from the hero's deed log, push the "hero attacked crowd" opinion source onto the hero and enter state 10
-// Leaf: OnHeroAttackCrowdMember
+// Leaf: ?OnHeroAttackCrowdMember@CTCCreatureGroupBoastingCrowd@@QAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -39,7 +39,7 @@ class CTCHeroOpinionDeedLog { public:                  // interface 0x51
 };
 class CTCOpinionSource;
 class COpinionReactionManager { public:
-    void ClearOpinionSource(CThing* thing, bool flag);                                      // 0x007008C0
+    void ClearOpinionSource(CThing& thing, bool flag);                                      // 0x007008C0
     bool AttachOpinionSource(CThing* thing, const CCharString& name, CTCOpinionSource** source);   // 0x00700780
 };
 class CWorld { public:
@@ -92,7 +92,7 @@ void CTCCreatureGroupBoastingCrowd::OnHeroAttackCrowdMember()
         return;
     if (HeroOpinionSourcesPushed > 0) {
         COpinionReactionManager* manager = GetWorld().OpinionReactionManager;
-        manager->ClearOpinionSource(PHero.Get(), true);
+        manager->ClearOpinionSource(*PHero.Get(), true);
         --HeroOpinionSourcesPushed;
     }
     if (CurrentOpinionDeedHandle != -1) {

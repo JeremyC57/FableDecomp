@@ -1,4 +1,5 @@
-// CTCInventoryExperience::UpdateExperienceSpendPool(long pool, long amount) -- moves `amount` of pending experience spend between a category pool and the general pool (index 3): a positive amount is taken from the category first, then from the general pool, then the remainder is split; a negative amount refunds the general pool up to its initial value and pushes the overflow back into the category
+// Leaf: ?UpdateExperienceSpendPool@CTCInventoryExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z
+// CTCInventoryExperience::UpdateExperienceSpendPool(EHeroExperienceStatCategory pool, long amount) -- moves `amount` of pending experience spend between a category pool and the general pool (index 3): a positive amount is taken from the category first, then from the general pool, then the remainder is split; a negative amount refunds the general pool up to its initial value and pushes the overflow back into the category
 // Retry 10b (combined sweeps): the pool vector is read through an inline `begin()` accessor (FIXES B-15) and the category entry is a const REFERENCE to its address (`ExperienceSpendInfo* const& category = &pool.begin()[index];`, B-12): retail's read-modify-write keeps (`mov ebx,[edi] ; cmp ; ... sub [edi]`) instead of the forwarded compare value.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0056EF6F, length 206 bytes. Size TU (`#pragma optimize("s", on)`: `and dword ptr [edx+eax],0`).
 // Callees: none. Model: the retail ExperienceSpendValuesPool vector at +0x1E0 (12-byte STLport vector of 12-byte {current, initial,
@@ -20,12 +21,13 @@ struct SSpendInfoVector {
     ExperienceSpendInfo* _M_finish;
     ExperienceSpendInfo* _M_end_of_storage;
 };
+enum EHeroExperienceStatCategory;   // MS forward enum (PDB parameter type)
 class CTCInventoryExperience { public:
     unsigned char _pad_000[0x1E0];
     SSpendInfoVector ExperienceSpendValuesPool;     // +0x1E0
-    void UpdateExperienceSpendPool(long pool, long amount);
+    void UpdateExperienceSpendPool(EHeroExperienceStatCategory pool, long amount);
 };
-void CTCInventoryExperience::UpdateExperienceSpendPool(long pool, long amount)
+void CTCInventoryExperience::UpdateExperienceSpendPool(EHeroExperienceStatCategory pool, long amount)
 {
     if (amount > 0) {
         ExperienceSpendInfo* const& category = &ExperienceSpendValuesPool.begin()[pool];

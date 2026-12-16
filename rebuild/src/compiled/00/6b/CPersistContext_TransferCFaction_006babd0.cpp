@@ -1,5 +1,5 @@
 // CPersistContext::Transfer<CFaction>(const char* name, CFaction& value, const CFaction& defaultValue) -- persist one CFaction member: CRC-check the key, then by mode text load (seeding the default first when asked), text save, binary load, binary save, or reset to the default
-// Leaf: Transfer
+// Leaf: ??$Transfer@VCFaction@@@CPersistContext@@QAEXPBDAAVCFaction@@ABV1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006BABD0, 272 bytes incl. the 5-entry jump table, `ret 0Ch`.
 // Callees: CPersistContext::CheckCRC 0x00404500, CFaction::CFaction 0x006BA420, CFaction::~CFaction 0x006BA6D0, CFaction::operator= 0x006BA0D0, CPersistTraits<CFaction>::TransferBinaryOut 0x006BA030 and TransferBinaryIn 0x006BA8B0, CPersistContext::TransferObjectSaveText 0x009BAD60 and
 //   TransferObjectLoadText 0x009BBA40 (both take the CPersistContext_TransferableComponent<CFaction> wrapper, vtable 0x0125D560).
@@ -41,7 +41,7 @@ template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CFaction> {
     CFaction DefaultVal;                          // +0x00
     void TransferBinaryOut(CDataOutputStream& stream, const CFaction& value);   // 0x006BA030
-    void TransferBinaryIn(CMemoryDataInputStream* stream, CFaction* value);     // 0x006BA8B0
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CFaction& value);     // 0x006BA8B0
 };
 
 class CPersistContext_TransferableComponentGenericType { public:
@@ -80,7 +80,7 @@ void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue
         traits.TransferBinaryOut(*PSaveStream, value);
         break;
     case 2: {
-        traits.TransferBinaryIn(PLoadStream, &value);
+        traits.TransferBinaryIn(*PLoadStream, value);
         break;
     }
     case 1: {

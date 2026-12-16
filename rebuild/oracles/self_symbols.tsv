@@ -2070,7 +2070,7 @@ address	symbol	status	leaf_given
 004908da	?SetCutsceneActionMode@CSubtitleRenderer@@QAEX_NABVCCharString@@@Z	RELOCATION_MATCH	SetCutsceneActionMode
 00490927	?IsAllowedToSetText@CSubtitleRenderer@@QBE_N_N@Z	RELOCATION_MATCH	?IsAllowedToSetText@CSubtitleRenderer@@QBE_N_N@Z
 00490a22	?IsInInteractiveState@CSubtitleRenderer@@QBE_NXZ	RELOCATION_MATCH	?IsInInteractiveState@CSubtitleRenderer@@QBE_NXZ
-0049166e	??0CSubtitleRenderer@@QAE@PAVCGraphicDataBank@@@Z	RELOCATION_MATCH	??0CSubtitleRenderer
+0049166e	??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z	RELOCATION_MATCH	??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z
 004930d7	?Update@CSubtitleRenderer@@QAEX_N@Z	RELOCATION_MATCH	Update
 004933e6	?PrepareForLoad@CSubtitleRenderer@@QAEXXZ	RELOCATION_MATCH	?PrepareForLoad@CSubtitleRenderer@@QAEXXZ
 00493503	?allocate@CRetailAllocator_20@@QAEPAUelement@1@KPBX@Z	RELOCATION_MATCH	allocate
@@ -5074,7 +5074,7 @@ address	symbol	status	leaf_given
 0056ead6	?ExtractParenthesis@CSliderAnimator@@QAE?AVCWideString@@PAVCText@NUISystem@@@Z	RELOCATION_MATCH	ExtractParenthesis
 0056ed08	?GetExperienceStatCategoryName@CTCInventoryExperience@@QAE?AVCWideString@@J@Z	RELOCATION_MATCH	GetExperienceStatCategoryName
 0056edd2	?GetExperienceAbilityColour@CTCInventoryExperience@@QAE?AVCRGBFloatColour@@W4EHeroAbility@@@Z	RELOCATION_MATCH	GetExperienceAbilityColour
-0056ef6f	?UpdateExperienceSpendPool@CTCInventoryExperience@@QAEXJJ@Z	MATCH	UpdateExperienceSpendPool
+0056ef6f	?UpdateExperienceSpendPool@CTCInventoryExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	MATCH	?UpdateExperienceSpendPool@CTCInventoryExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z
 0056f03d	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ	MATCH	ResetExperienceSpendValues
 0056f177	?GetExperienceStatPic@CTCInventoryExperience@@QAEPAVCComponent@NUISystem@@W4EHeroTrainableStatType@@@Z	RELOCATION_MATCH	GetExperienceStatPic
 0056f26f	?GetExperienceStatName@CTCInventoryExperience@@QAE?AVCWideString@@J@Z	RELOCATION_MATCH	GetExperienceStatName
@@ -6089,7 +6089,7 @@ address	symbol	status	leaf_given
 005edea3	?GetAbilityMaximumLevel@CTCInventoryAbilities_Retail@@QAEJJ@Z	RELOCATION_MATCH	GetAbilityMaximumLevel
 005edf08	?IsAbilityAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	MATCH	IsAbilityAvailable@CTCInventoryAbilities
 005edf33	?GetButtonAbilityIsSetTo@CTCInventoryAbilities_Retail@@QAE_NJPAJ@Z	MATCH	GetButtonAbilityIsSetTo
-005edff7	?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMH@Z	RELOCATION_MATCH	GetAbilityMoralityCostFactor
+005edff7	?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMW4EHeroAbility@@@Z	RELOCATION_MATCH	?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMW4EHeroAbility@@@Z
 005ee02e	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	RELOCATION_MATCH	IsAbilityPotentiallyAvailable
 005ee0e7	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities_Retail@@QAEX_N@Z	RELOCATION_MATCH	SetAllAbilitiesAsAvailable
 005ee146	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities_Retail@@QBEJXZ	MATCH	GetNumAssignedReceivedAbilities
@@ -7968,7 +7968,7 @@ address	symbol	status	leaf_given
 006a80a0	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_HasTC
 006a80e0	??RCThingFilter_IsPerceivingThing@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsPerceivingThing
 006a81f0	??RCThingFilter_NoiseCameFromThing@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_NoiseCameFromThing
-006a8240	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_NoiseCanBeHeardFromPosition
+006a8240	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z
 006a8300	??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z
 006a8370	??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NABVCThing@@@Z
 006a8450	??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z
@@ -8896,7 +8896,7 @@ address	symbol	status	leaf_given
 006fe640	?std_list_ctor@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	std_list_ctor
 006fe660	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 006fe6e0	?std_list_ctor@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	std_list_ctor
-006feae0	?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXJ_N@Z	MATCH	LogDeedReactionPlayingSpeech
+006feae0	?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z	MATCH	?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z
 006feb50	?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShiftedRetail@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	TransferBinaryOut@CReactionMatch_SecondaryAxisMRShifted
 006febc0	?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShiftedRetail@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted
 006fec30	?TransferBinaryOut@CReactionMatch_AsymmetricPyramidRetail@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	TransferBinaryOut@CReactionMatch_AsymmetricPyramid
@@ -8921,7 +8921,7 @@ address	symbol	status	leaf_given
 007002a0	?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z	RELOCATION_MATCH	Match@CReactionMatch_AsymmetricPyramid
 00700320	?Match@CReactionMatch_MRPyramidRetail@@QAEMABVCOpinionSet@@@Z	RELOCATION_MATCH	Match@CReactionMatch_MRPyramid
 007003a0	?TransferBinaryOut@CReactionMatch_Sphere@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?TransferBinaryOut@CReactionMatch_Sphere@@UBEXAAVCDataOutputStream@@@Z
-007004b0	??0COpinionReactionManager@@QAE@PAVCWorld@@@Z	RELOCATION_MATCH	COpinionReactionManager
+007004b0	??0COpinionReactionManager@@QAE@ABVCWorld@@@Z	RELOCATION_MATCH	??0COpinionReactionManager@@QAE@ABVCWorld@@@Z
 00700820	?AttachOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@JPAPAVCTCOpinionSource@@@Z	RELOCATION_MATCH	AttachOpinionSource
 00700940	?LogReaction@COpinionReactionManager@@QAEXJPAVCThing@@_N@Z	RELOCATION_MATCH	LogReaction
 007009d0	?GetHeroStatsInOpinionFormat@COpinionReactionManager@@QBEMW4EOpinion@@@Z	RELOCATION_MATCH	GetHeroStatsInOpinionFormat
@@ -9380,7 +9380,7 @@ address	symbol	status	leaf_given
 0072aaa0	?SetupMultiArrow@CTCSpecialAbilities@@AAE_NXZ	RELOCATION_MATCH	?SetupMultiArrow@CTCSpecialAbilities@@AAE_NXZ
 0072ab40	?OnSerialise@CTCSpecialAbilities@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	OnSerialise
 0072abd0	?FadeOrKillEffect@CTCSpecialAbilities@@SIXAAV?$CIntelligentPointer@VCThing@@@@@Z	RELOCATION_MATCH	FadeOrKillEffect
-0072ac90	?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NJ@Z	RELOCATION_MATCH	ToggleUsingAbility
+0072ac90	?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NW4EHeroAbility@@@Z	RELOCATION_MATCH	?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NW4EHeroAbility@@@Z
 0072af30	?IsAbleToUseAnyAbility@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z	RELOCATION_MATCH	IsAbleToUseAnyAbility
 0072b0d0	?SetupPhysicalShieldSpell@CTCSpecialAbilities@@AAE_NXZ	RELOCATION_MATCH	?SetupPhysicalShieldSpell@CTCSpecialAbilities@@AAE_NXZ
 0072b160	?SetupTurncoatSpell@CTCSpecialAbilities@@AAE_NXZ	RELOCATION_MATCH	?SetupTurncoatSpell@CTCSpecialAbilities@@AAE_NXZ
@@ -12014,7 +12014,7 @@ address	symbol	status	leaf_given
 0082b630	?InitialiseEnemyMarkers@CMiniMapDisplay@@IAEXXZ	RELOCATION_MATCH	?InitialiseEnemyMarkers@CMiniMapDisplay@@IAEXXZ
 0082b750	?UpdateMarkersNow@CMiniMapDisplay@@QAEXXZ	RELOCATION_MATCH	UpdateMarkersNow
 0082b7c0	?UpdateMarkers@CMiniMapDisplay@@QAEX_N@Z	RELOCATION_MATCH	UpdateMarkers
-0082ba00	?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXPAVCRegion@@@Z	RELOCATION_MATCH	InitialiseOnRegionLoad
+0082ba00	?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXABVCRegion@@@Z	RELOCATION_MATCH	?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXABVCRegion@@@Z
 0082be60	?DrawMap@CMiniMapDisplay@@QAEXAAVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z	RELOCATION_MATCH	DrawMap
 0082c060	_Forward	RELOCATION_MATCH	_Forward
 0082c4c0	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABVCThing@@J_N@Z	RELOCATION_MATCH	??0CMarkerInfo

@@ -1,5 +1,5 @@
-// COpinionReactionManager::COpinionReactionManager(CWorld* world) -- construct the opinion reaction manager: fetch its definition, then copy every reaction type's attitude condition, targeting condition, pre-reaction delay and flags out of the definition's maps (defaults when absent), and clear the blocking state and the speech table
-// Leaf: COpinionReactionManager
+// COpinionReactionManager::COpinionReactionManager(const CWorld& world) -- construct the opinion reaction manager: fetch its definition, then copy every reaction type's attitude condition, targeting condition, pre-reaction delay and flags out of the definition's maps (defaults when absent), and clear the blocking state and the speech table
+// Leaf: ??0COpinionReactionManager@@QAE@ABVCWorld@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007004B0, 704 bytes (`ret 4`).
 // Callees: malloc 0x00BFEA0E (the two list header nodes), CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10,
 //   CDefinitionManager::GetDef<COpinionReactionManagerDef>(const CCharString&, CDefPointer*) 0x00701C90, __ftol2 0x00BFEA70.
@@ -129,11 +129,11 @@ public:
     CIntelligentPointerThing PThingOpinionSource;    // +0x714
     CRetailList2           OpinionSourcesList;       // +0x71c
     CIntelligentPointerConstCreature DebugCreature;  // +0x720
-    COpinionReactionManager(CWorld* world);
+    COpinionReactionManager(const CWorld& world);
 };
 
-COpinionReactionManager::COpinionReactionManager(CWorld* world)
-    : World(world)
+COpinionReactionManager::COpinionReactionManager(const CWorld& world)
+    : World(const_cast<CWorld*>(&world))
 {
     World->DefinitionManager->GetDef(REACTION_MANAGER_DEF_INSTANTIATION_NAME, &PDef);
     for (long i = 0; i < 79; ++i) {

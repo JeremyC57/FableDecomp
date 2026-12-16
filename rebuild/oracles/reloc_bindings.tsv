@@ -6015,7 +6015,6 @@ __imp__realloc	01440054	00c90fc0
 ?UninitializedCopy@@YIPAUCElement8@@PBU1@0PAU1@ABU__false_type@@@Z	005654b0	00568d40
 ?_M_clear@CElement8Vector@@QAEXXZ	00568a90	00568d40
 ?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_K@Z	0051ed80	00438ff0
-?GiveTutorialForCategory@CTCHero@@QAE_NJ_N@Z	006c9fa0	0057c2e6
 ?g_regionNameFadeTime@@3MB	0125a0e4	00639930
 ?GetQuickAccessItemDef@CTCInventory@@QAE?AUCDefPointer@@J@Z	00581ddb	0064b5c1
 ?g_bBettingInputEnabled@@3_NA	013bae1d	007e5680
@@ -6743,7 +6742,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?DoMission@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ	00ea1090	00e9fcd0
 ?WatchForTermination@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ	00e9fef0	00e9fcd0
 ??0CInterfaceVector@@QAE@ABU0@@Z	004cc290	004c97b0
-?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z	0051df80	004c97b0
 ??4CTestQuestVector@@QAEAAU0@ABU0@@Z	00624a30	0061a8a0
 ?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCRetailList@@@Z	006d7080	006d7120
 ?DestroyRange@@YIXPAUCDefPointer@@0ABUSAllocatorTag@@@Z	00738c20	00736590
@@ -12976,7 +12974,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?OnHeroEnteringArea@CTCBoastingArea@@AAEXAAVCThing@@@Z	007827d0	007828e0
 ?OnHeroLeavingArea@CTCBoastingArea@@AAEXAAVCThing@@@Z	00782860	00782a90
 ??$?RVCThingVillage@@@CThingCompare_Nearest@@QBEPAVCThingVillage@@PAV1@0@Z	0048b160	00783110
-?ClearOpinionSource@COpinionReactionManager@@QAEXPAVCThing@@_N@Z	007008c0	00784bd0
 ?_M_insert_overflow@?$CArray@VCSkeletalMorph@CTCSkeletalMorph@@@@QAEXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV23@ABU__false_type@@K_N@Z	00787380	00786670
 ?AddSkeletalMorph@CTCSkeletalMorph@@QAEXJABVCCharString@@M@Z	00786670	007868a0
 ??$GetSubDef@VCSkeletalMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSkeletalMorphDef@@@@@Z	00787060	007868a0
@@ -42212,7 +42209,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CTCGraphicAppearanceStaticMesh@@QAE@PAVCThing@@@Z	0077b9b0	004d4428
 ??0CTCGraphicAppearanceStaticMeshFadeOutOnProximity@@QAE@PAVCThing@@@Z	0077be40	004d4458
 ??0CTCHasName@@QAE@AAVCThing@@@Z	004db543	004dcf15
-??0CTCInterestingToVillagers@@QAE@PAVCThing@@@Z	004db0ca	004dc821
 ??0CTCInventoryMap@@QAE@AAVCThing@@@Z	00606d20	004d2f13
 ??0CTCInventoryQuests@@QAE@AAVCThing@@@Z	0061a420	004d30a8
 ??0CTCNamedUserActionPoints@@QAE@AAVCThing@@@Z	004e0398	004e23ff
@@ -43013,7 +43009,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7Cwelcome_guy@Cbandit_level_cutsceneScript@NScript@@6B@	012f6a70	00efaa60
 ??_7IAudioStream@@6B@	012beffc	00c885c0
 ?Add@Sub@@QAEXPAH@Z	0042cde0	0042d437
-?AddItem@CCategory@NInventory@@QAE_NPAVCThing@@_NJ@Z	005bf5a4	005bf654
 ?AddMeleeCameraMode@CGameCameraManager@@QAEXXZ	0069a8b0	0069b610
 ?AddObserver@CObservable@@QAEXPAX@Z	00c25e20	00c11780
 ?AddObserver_00c25e50@CObservable@@QAEXPAX@Z	00c25e50	00c117f0
@@ -44395,8 +44390,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Transfer@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z	00452045	00451d28
 ?Transfer@PKSerialiseCParser@@QAE_NPAXK@Z	00c31b30	00c31b50
 ?TransferBinary@CPersistContext@@QAEXPAJ@Z	00431102	004558df
-?TransferBinaryIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCMemoryDataInputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c8780	006c9a10
-?TransferBinaryIn@?$CPersistTraits@VCFaction@@@@QAEXPAVCMemoryDataInputStream@@PAVCFaction@@@Z	006ba8b0	006babd0
 ?TransferBinaryIn@CDefString@@QAEXAAUCMemoryDataInputStreamReader@@@Z	0044fc00	00465852
 ?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCDataOutputStream@@ABV?$CIntelligentPointer@VCThing@@@@@Z	006c52d0	006c9a10
 ?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	00678250	0067bfb0
@@ -46126,3 +46119,5 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?SetSwitchableNodesAsBlocked@CNavQuadTree@@QAEX_K_N@Z	00a79240	00a15470
 ?Process@CLoadingQueue_00a23b00@@QAEX_NN@Z	009fc410	00a23b00
 ?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXABVC3DMesh2@@@Z	00a8e5c0	00a89380
+??0CTCInterestingToVillagers@@QAE@AAVCThing@@@Z	004db0ca	004dc821
+?TransferBinaryIn@?$CPersistTraits@VCFaction@@@@QAEXAAVCMemoryDataInputStream@@AAVCFaction@@@Z	006ba8b0	006babd0

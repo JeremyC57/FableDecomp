@@ -1,6 +1,5 @@
-// Flags: 
-// Leaf: ?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXPAVCRegion@@@Z
-// CMiniMapDisplay::InitialiseOnRegionLoad(CRegion* region) -- pick the region's minimap graphic, flag the prison-courtyard / execution-tree special maps, size the region minimap for the world map and remember the region
+// Leaf: ?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXABVCRegion@@@Z
+// CMiniMapDisplay::InitialiseOnRegionLoad(const CRegion& region) -- pick the region's minimap graphic, flag the prison-courtyard / execution-tree special maps, size the region minimap for the world map and remember the region
 // Naming wave 18: the global stand-in g_pGame (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0082BA00, length 233 bytes (`ret 4`).
@@ -78,10 +77,10 @@ class CMiniMapDisplay { public:
     CRegionMinimap RegionMinimap;               // +0x54
     CRegion*       PRegion;                     // +0xb8
     bool           UpdateRequired;              // +0xbc
-    void InitialiseOnRegionLoad(CRegion* region);
+    void InitialiseOnRegionLoad(const CRegion& region);
 };
 
-void CMiniMapDisplay::InitialiseOnRegionLoad(CRegion* region)
+void CMiniMapDisplay::InitialiseOnRegionLoad(const CRegion& region)
 {
     if (CMainGameComponent::Get()->IsLevelPersistent())
         return;
@@ -91,7 +90,7 @@ void CMiniMapDisplay::InitialiseOnRegionLoad(CRegion* region)
     MiniMapIsHeadsmansHillNorth = false;
     MiniMapIsHeadsmansHillSouth = false;
     CCharStringLongMap& graphics = def->MiniMapGraphics;
-    SGraphicNode* found = reinterpret_cast<SGraphicNode*>(reinterpret_cast<const std::map<CCharString,long>*>(&graphics)->find(region->MiniMapGraphic)._M_node);
+    SGraphicNode* found = reinterpret_cast<SGraphicNode*>(reinterpret_cast<const std::map<CCharString,long>*>(&graphics)->find(region.MiniMapGraphic)._M_node);
     if (found != graphics.end()) {
         MiniMapGraphic = found->Value;
         SGraphicNode* courtyard;
@@ -111,7 +110,7 @@ void CMiniMapDisplay::InitialiseOnRegionLoad(CRegion* region)
     }
     CWorldMap* map = CMainGameComponent::Get()->World->PeekWorldMap();
     RegionMinimap.Initialise();
-    RegionMinimap.InitialiseRegionMinimapSize(map, region);
-    PRegion = region;
+    RegionMinimap.InitialiseRegionMinimapSize(map, const_cast<CRegion*>(&region));
+    PRegion = const_cast<CRegion*>(&region);
     UpdateRequired = true;
 }

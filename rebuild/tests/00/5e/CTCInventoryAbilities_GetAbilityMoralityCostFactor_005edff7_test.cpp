@@ -5,16 +5,17 @@
 #include <cstdio>
 struct AbilityEntry { void* a; void* ability; };
 struct AbilityObj { char pad[0x90]; float costFactor; };
+enum EHeroAbility;   // MS forward enum (the row's PDB parameter type)
 class CTCInventoryAbilities { public:
     char pad[0x160];
     AbilityEntry* table;
-    float GetAbilityMoralityCostFactor(int index);
+    float GetAbilityMoralityCostFactor(EHeroAbility index);
 };
 int main()
 {
     static CTCInventoryAbilities inv; static AbilityObj ab; AbilityEntry entries[2];
     ab.costFactor = 2.5f; entries[0].a = 0; entries[0].ability = 0; entries[1].a = 0; entries[1].ability = &ab; inv.table = entries;
-    float r0 = inv.GetAbilityMoralityCostFactor(0), r1 = inv.GetAbilityMoralityCostFactor(1);
+    float r0 = inv.GetAbilityMoralityCostFactor((EHeroAbility)0), r1 = inv.GetAbilityMoralityCostFactor((EHeroAbility)1);
     if (r0 != 0.0f || r1 != 2.5f) { std::printf("BAD %f %f\n", r0, r1); return 1; }
     std::printf("OK_0x005edff7\n");
     return 0;

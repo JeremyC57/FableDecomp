@@ -20,7 +20,7 @@
 #include "fable_compiler.h"
 #include "engine/CThing.h"
 class COpinionReactionManager { public:
-    void ClearOpinionSource(CThing* source, bool immediately);   // 0x007008C0
+    void ClearOpinionSource(CThing& source, bool immediately);   // 0x007008C0
 };
 class CWorld { public:
     unsigned char _pad00[0x74];
@@ -90,7 +90,7 @@ void CTCCreatureGroupBoastingCrowd::FrameUpdate()
         FrameToClearRemainingOpinionSources = 0;
         while (HeroOpinionSourcesPushed > 0) {
             COpinionReactionManager* manager = GetWorld().POpinionReactionManager;
-            manager->ClearOpinionSource(PHero.Get(), true);
+            manager->ClearOpinionSource(*PHero.Get(), true);
             --HeroOpinionSourcesPushed;
         }
         EnterCrowdState(0);

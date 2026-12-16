@@ -1,5 +1,5 @@
 // CTCHeroStats::SetMorality(long) -- clamps and applies a morality change, with tutorial, GUI, event, sound and morph updates
-// Leaf: SetMorality
+// Leaf: ?SetMorality@CTCHeroStats@@QAEXJ@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed.
@@ -112,8 +112,9 @@ class CEventMoralityChanged : public NEntityEvents::CEventBase { public:        
 };
 }
 
+enum ETutorialCategory;   // MS forward enum (PDB parameter type)
 class CTCHero { public:
-    bool GiveTutorialForCategory(long category, bool force);   // 0x006C9FA0
+    bool GiveTutorialForCategory(ETutorialCategory category, bool force);   // 0x006C9FA0
 };
 class CTCEntityEvents { public:
     void AddEvent(NEntityEvents::CEventBase* event);                // 0x008113C0
@@ -182,7 +183,7 @@ void CTCHeroStats::SetMorality(long morality)
     if (change != 0) {
         CTCHero* hero;
         if (ParentThing->GetInterfacePick(&hero, 0x29) && hero)
-            hero->GiveTutorialForCategory(0x19, false);
+            hero->GiveTutorialForCategory((ETutorialCategory)0x19, false);
         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().AddMoralityChange(change);
         if (((CThingCreatureBase*)ParentThing)->IsChild()) {
             long maxChild = GetHeroStatsDef()->MaxChildMorality;

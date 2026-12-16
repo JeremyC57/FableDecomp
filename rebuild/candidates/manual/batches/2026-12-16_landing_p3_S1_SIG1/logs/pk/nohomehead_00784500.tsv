@@ -1,0 +1,7 @@
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?BoastsEmpty@CQuestManager@@QBE_NXZ
+?CurrentStateIsOffPodiumType@CTCCreatureGroupBoastingCrowd@@QAE_NXZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?IsDead@CThing@@QBE_NXZ
+?IsHeroAlive@CTCCreatureGroupBoastingCrowd@@QBE_NXZ
