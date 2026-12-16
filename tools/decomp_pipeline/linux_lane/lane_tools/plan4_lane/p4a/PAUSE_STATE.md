@@ -1,29 +1,43 @@
-# PLAN4 agent A: state, round 11 (2026-12-16; paused between kits at handback)
+# PLAN4 agent A: state, round 12 (2026-12-16; paused between kits at handback)
 
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round10.md .. _round2.
-Worktree wt_p4a11 removed at handback. To resume: fetch, `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a12 origin/FullDecomp`, then
-`sed s/wt_p4a11/wt_p4a12/` on gate11.sh -> gate12.sh, vft2/env11.sh -> env12.sh, and in c7a/f1a/c7h/home/f1b/f1v cmpall.sh (env11 -> env12).
-f1v/cmpall.sh reads HEAD sources from /home/user/FableDecomp (shared checkout, read only): switch it to the worktree if the shared tree lags.
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round11.md .. _round2.
+Worktree wt_p4a12 removed at handback. To resume: fetch, `git worktree add --detach $S/wt_p4a13 origin/FullDecomp`, then
+`sed s/wt_p4a12/wt_p4a13/` on gate12.sh -> gate13.sh and vft2/env12.sh -> env13.sh, and point r11b1|r11b3/cmpall.sh at env13. Also fix W in
+r11b*/edit.py and in r12/*.py (they read wt_p4a12).
 
 ## Committed this round
 | kit | commit | gate | tracker moves | state |
 |---|---|---|---|---|
-| P4A_C7H | 4580dc146a | PASS run 4 at 7e167ba37f | 6 (5 split_unknown -> agree_pdb; 0x009E4AE0 -> agree_unverified, R6b) | pushed; reported to main |
-| P4A_F1C | a127e72e68 | PASS run 3 at 44cc653b39 | 10 (9 agree_unverified -> agree_pdb; 0x006AF700 split_unknown -> split_fixable) | pushed; reported to main |
+| P4A_R11B1 | 37be1ba698 | PASS run 2 at 0d90d0cb08 | 31 agree_unverified -> agree_pdb (R11b base anchors) | pushed; reported |
+| P4A_R11B3 | 4171353b3a | PASS run 5 at 37be1ba698 | 18 agree_unverified -> agree_pdb, plus 2 name corrections (PC swap) | pushed; reported |
 
-Tools: c7h/stage.py and f1v/stage.py (f1b/stage.py with NEW changed; f1v adds cfg/leafeq_extra.tsv for a binder with several callee remaps).
-Lessons: (1) step 2 checks a `// Flags:` line against the catalog for every owner (0x004AEAA0 had none). (2) An owner can ride unchanged
-(0x004D43B9, F1-H1 condition 2). (3) A base-line respell with the self left a stand-in moves the self to split_fixable (0x006AF700).
-(4) The orphan cache does not list every object (0x004D43B9 not cached): compile the class's rows to census a vftable emitter.
+## R11b family tools (no build), in $S/p4a/r12
+- slotcount.py: R11b four tests over the r11 proof tables -> SLOT_COUNT.tsv, pass_kinds.tsv, pass_flags.tsv.
+- calib.py: R11c calibration -> CALIB.tsv.
+- intro.py / virt.py: TPI introducing virtuals / all methods -> intro_egor|fw.tsv, meth_egor|fw.tsv, from $S/p4a/vft1/pdb/*.tpi.
+- tpiwit.py: R11d TPI anchor + witness -> TPI_WIT.tsv.
+- shiftcount.py: R11d item 5 count.
+- xref.py: retail E8/E9 + absolute refs (needs FABLE_EXE from wine/env.sh).
+- Kit build: r11b1|r11b3/{edit.py (letters-only respell), stage.py, cmpall.sh, cfg/}.
+- Lesson 1: rtti.tsv has one bogus entry, CTCBase slot 28 = 0x00646E45 (the string "End"). Drop it.
+- Lesson 2: a QAE -> UAE respell must remove a row-local `void* __vftable` word. A pad-only or empty local base needs `virtual ~Base();`,
+  otherwise base calls get `this+4`. The flat engine/CTCBase.h branch takes the existing FABLE_RETAIL_CTCBASE opt-in.
+- Lesson 3: a respelt self whose TU carries same-TU stand-in bodies can NEQ them (0x007E9410, nf299 stay-off set): screen for nf299.
+- Lesson 4: residual census flags standalone tests that mention the old method text: RESIDUAL_OK line.
 
-## Open questions for the coordinator
-- 0x00759900 is in F1C as agree_pdb on tier C (no object-order placement) plus the RTTI vftable 0x0126996C slot 3. Accept, or drop
-  the ConstructFromParams unit (both rows plus the base line) to T3?
-- Strikes for F1B T3 lines 3223, 3224, 3225, 3231 and 3234, which F1C closes.
-
-## Next (in order)
-1. 0x007F77C0 (CTCActivationReceptorBase.h) under the F1-H1 override test. It may ride with a later kit; F1C did not open it.
-2. The F1B T3 unit 0x008CFF60 + 0x008D4740 + 0x00704A80. The other F1B T3 lines (0x00A91180 / 0x00A92740 cascades, 0x005D9430 CDefPointer port,
-   0x0055D4D0 CTCBase retail, 0x007234C0 sar/shr, 0x00965F30, 0x00948D40 identity) need their own routes.
-3. The C7H / F1C T3 residues: 0x00857F30 (base ctor self plus binder 0x0066A690) and 0x006AF700 (CTCPhysicsBase.h opt-in, 1371 includers: claim first).
-4. Then the next PLAN4 A-lane family per KIT_QUEUE.
+## Open / next (in order)
+1. P4A_R11B2: 19 + 1 base-anchored signature / split rows (pass_kinds.tsv kind `signature` with anchor base; plus 0x008ED2B0 with binder 0x0074E240).
+   F1B-style: parameter types change (P -> A, J -> _N, PAU -> PAV).
+2. P4A_R11B4 (ruling NAME-R1: it also carries the PC swap rows' catalog / manifest / label relabel, as in EP8's kit; find which field
+   STANDIN_LEAF reads, and the warning must be gone after the kit): the CTCBase slot-2 OnRemove family (17 rows; R11d item 3 checks done: no direct callers, both PDBs declare a virtual OnRemove).
+   - 12 are `extern "C"` forwarder stand-ins `jmp FinalCleanup`. Port each onto the landed OnKill pattern (0x0078FD40:
+     `void CTCX::OnRemove() { FinalCleanup(); }`). That also clears each FinalCleanup target's split (the 0x0078FAF0 kind, `_ForwardTarget_` binder).
+   - 5 are empty `ret` bodies, agree_pdb under the FinalCleanup name.
+   - 1 is descriptive (0x007E5CC0).
+   - Headers declaring OnRemove already: CTCDivineWrath, CTCUnholyPower, CTCPhysicalShieldSpell, CTCFireballSpell, CTCMultiStrike.
+     Others need an override-only opt-in (F1-H1 test) or a row-local model.
+3. The remaining sibling-anchored signature rows (20) -> after R11B2, same route.
+4. T3 lines added this round: 0x007E9410 (R11B1) and 0x007E9360 (R11B3), both nf299.
+5. TPI no-witness rows (0x00548790, 0x00550BE0, 0x0059A238, 0x00658020) and 6 CTC shifted rows stay descriptive (R11d).
+6. Round 11 queue, untouched this round: 0x007F77C0 (CTCActivationReceptorBase.h, F1-H1), F1B unit 0x008CFF60, T3 leftovers 0x00857F30 / 0x006AF700
+   (the latter needs a CTCPhysicsBase.h claim: ask first), then KIT_QUEUE.

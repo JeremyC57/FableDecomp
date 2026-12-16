@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?FrameUpdate@CModeDragonHover@NCreatureMode@@QAEXXZ -> ?FrameUpdate@CModeDragonHover@NCreatureMode@@UAEXXZ	008db460	008e0780	P4A_R11B3: the PDB spelling (Ego_r + FableWin name sets); placement R11b + R11c (derived anchor 0x008E0780 ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ at CModeDragonHover vftable slot 3)
