@@ -1,0 +1,14 @@
+address	leaf
+008f2e00	?FrameUpdate@CCreatureAction_DragonFlight@@UAEXXZ
+00927c80	?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@UAE_NXZ
+0092a8a0	?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+0093afc0	?OnReplace@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ
+00941210	?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ
+00941550	?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ
+00945620	?Cleanup@CAIStateGroup_SitForMeal@@UAEXXZ
+009624d0	?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ
+0096a7a0	?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ
+009cbc50	?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+00a5b260	?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+00bad8a0	?Update@CEngineInternalPrimitive2DSprite@@UAEXABVCEnginePrimitive@@K@Z
+00bcbc00	?Update@CEngineInternalPrimitiveSpriteTrail@@UAEXABVCEnginePrimitive@@K@Z

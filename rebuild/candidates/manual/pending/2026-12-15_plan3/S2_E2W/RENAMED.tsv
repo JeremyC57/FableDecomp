@@ -1,0 +1,14 @@
+old_symbol	target
+?FrameUpdate@CCreatureAction_DragonFlight@@QAEXXZ	008f2e00
+?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@QAE_NXZ	00927c80
+?PracticeSkills@CAIStateGroup_ApprenticeHero@@QAE_NXZ	0092a8a0
+?OnReplace@CAIStateGroup_BanditSitRoundCampfire@@QAEXXZ	0093afc0
+?IsRunnable@CAIStateGroup_KidWatchHopscotch@@QAE_NXZ	00941210
+?OnActivate@CAIStateGroup_KidPlayHopscotch@@QAEXXZ	00941550
+?Cleanup@CAIStateGroup_SitForMeal@@QAEXXZ	00945620
+?Update@CAIStateGroup_IceTrollPoundGroundAttack@@QAEXXZ	009624d0
+?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@QAE_NXZ	0096a7a0
+?GetLastModifiedTime@CBankFile@@QAE?AVCDateAndTime@@ABVCCharString@@@Z	009cbc50
+?Open@CCachedFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	00a5b260
+?Update@CEngineInternalPrimitive2DSprite@@QAEXABVCEnginePrimitive@@K@Z	00bad8a0
+?Update@CEngineInternalPrimitiveSpriteTrail@@QAEXABVCEnginePrimitive@@K@Z	00bcbc00

@@ -1,0 +1,16 @@
+# sweep kit S2_E2W (N2 round 12): 13 E2 rows (RTTI virtual letters) and the one wrong binder of 0x00859D80, cross-kit batch 4
+address	family	kind	side	route	target_spelling	owner_rows	flags
+008f2e00	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?FrameUpdate@CCreatureAction_DragonFlight@@UAEXXZ	008f2e00	
+00941550	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	00941550	
+00927c80	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@UAE_NXZ	00927c80	
+00945620	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Cleanup@CAIStateGroup_SitForMeal@@UAEXXZ	00945620	
+00941210	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	00941210	
+0096a7a0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ	0096a7a0	
+00bad8a0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitive2DSprite@@UAEXABVCEnginePrimitive@@K@Z	00bad8a0	
+00bcbc00	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveSpriteTrail@@UAEXABVCEnginePrimitive@@K@Z	00bcbc00	
+0093afc0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnReplace@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ	0093afc0	
+0092a8a0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ	0092a8a0	
+009624d0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ	009624d0	
+00a5b260	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	00a5b260	
+009cbc50	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	009cbc50	
+00859d80	B1_fixable_access	access	binder	respell_existing_model	?FrameUpdate@CCombatActionBase@@UAEXXZ	008f2e00	

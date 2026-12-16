@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	?FrameUpdate@CCombatActionBase@@QAEXXZ	00859d80	008f2e00	respell_batch S2_E2W: every binder of this spelling is respelt (008f2e00)
+add	?FrameUpdate@CCreatureAction_DragonFlight@@UAEXXZ	008f2e00	008f2e00	respell_batch S2_E2W: the PDB spelling, bound by 008f2e00
+add	?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@UAE_NXZ	00927c80	00927c80	respell_batch S2_E2W: the PDB spelling, bound by 00927c80
+add	?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ	0092a8a0	0092a8a0	respell_batch S2_E2W: the PDB spelling, bound by 0092a8a0
+add	?OnReplace@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ	0093afc0	0093afc0	respell_batch S2_E2W: the PDB spelling, bound by 0093afc0
+add	?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	00941210	00941210	respell_batch S2_E2W: the PDB spelling, bound by 00941210
+add	?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	00941550	00941550	respell_batch S2_E2W: the PDB spelling, bound by 00941550
+add	?Cleanup@CAIStateGroup_SitForMeal@@UAEXXZ	00945620	00945620	respell_batch S2_E2W: the PDB spelling, bound by 00945620
+add	?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ	009624d0	009624d0	respell_batch S2_E2W: the PDB spelling, bound by 009624d0
+add	?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ	0096a7a0	0096a7a0	respell_batch S2_E2W: the PDB spelling, bound by 0096a7a0
+add	?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	009cbc50	009cbc50	respell_batch S2_E2W: the PDB spelling, bound by 009cbc50
+add	?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	00a5b260	00a5b260	respell_batch S2_E2W: the PDB spelling, bound by 00a5b260
+add	?Update@CEngineInternalPrimitive2DSprite@@UAEXABVCEnginePrimitive@@K@Z	00bad8a0	00bad8a0	respell_batch S2_E2W: the PDB spelling, bound by 00bad8a0
+add	?Update@CEngineInternalPrimitiveSpriteTrail@@UAEXABVCEnginePrimitive@@K@Z	00bcbc00	00bcbc00	respell_batch S2_E2W: the PDB spelling, bound by 00bcbc00
