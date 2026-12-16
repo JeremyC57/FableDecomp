@@ -1,0 +1,5 @@
+007ab450.obj ??_7CScriptModuleCameraOnAStick@NCameraModes@@6B@ retail 0126cf04 slots 1 BAD notes 0
+  0 BAD 007ab4b0 ?v00@CScriptModuleCameraOnAStick@NCameraModes@@UAEXXZ want ?CScriptModuleCameraOnAStick_scalar_deleting_destructor@@YIPAXPAUCScriptModuleCameraOnAStick@@HI@Z
+  RETAIL_LONGER next dword 00852400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 7, 1 emitted (our table is short)
+GATE2 BAD

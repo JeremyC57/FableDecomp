@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+add	?GetSizeofClass@CConfigOptionsDefaultsDef@@UAEKXZ	00434280	00434280	respell_batch S1_SIG3: the PDB spelling, bound by 00434280
+add	?Copy@CCombatAbilityGetHitCounterAttackDef@@UAEXPBVCDefClassBase@@@Z	00453f3f	00453f3f	respell_batch S1_SIG3: the PDB spelling, bound by 00453f3f
+add	?Copy@CGuildMasterDef@@UAEXPBVCDefClassBase@@@Z	00454248	00454248	respell_batch S1_SIG3: the PDB spelling, bound by 00454248
+add	?Copy@CVillagerInteractionsDef@@UAEXPBVCDefClassBase@@@Z	0045e620	0045e620	respell_batch S1_SIG3: the PDB spelling, bound by 0045e620
+add	?DrawGetEnvironment@CWorld@@UBEPBVCIDrawEnvironment@@XZ	0049e350	0049e350	respell_batch S1_SIG3: the PDB spelling, bound by 0049e350
+add	?IsMovementBlockedAt@CObstacleNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	004df3c6	004df3c6	respell_batch S1_SIG3: the PDB spelling, bound by 004df3c6
+add	?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df3cb	004df3cb	respell_batch S1_SIG3: the PDB spelling, bound by 004df3cb
+add	?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	004df3e6	004df3e6	respell_batch S1_SIG3: the PDB spelling, bound by 004df3e6
+add	?PeekNavigatorRadius@CObstacleNavigatorExternalInterface@@UBEM_N@Z	004df3eb	004df3eb	respell_batch S1_SIG3: the PDB spelling, bound by 004df3eb
+add	?Copy@CCarryingDef@@UAEXPBVCDefClassBase@@@Z	004e1ddc	004e1ddc	respell_batch S1_SIG3: the PDB spelling, bound by 004e1ddc
+add	?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z	004e249b	004e249b	respell_batch S1_SIG3: the PDB spelling, bound by 004e249b
+add	?GetMapPos@CWorldMap@@UBE?AVC2DCoordI@@J@Z	004fc690	004fc690	respell_batch S1_SIG3: the PDB spelling, bound by 004fc690
+add	?OnCreateClass@CThingManager@@MAEXAAVCClass@@@Z	005202f0	005202f0	respell_batch S1_SIG3: the PDB spelling, bound by 005202f0
+add	?OnDeleteClass@CThingManager@@MAEXAAVCClass@@@Z	005215f0	005215f0	respell_batch S1_SIG3: the PDB spelling, bound by 005215f0
+add	?RegisterTimer@CGameScriptInterface@@UAEJXZ	006e79e0	006e79e0	respell_batch S1_SIG3: the PDB spelling, bound by 006e79e0
+add	?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ	0074db70	0074db70	respell_batch S1_SIG3: the PDB spelling, bound by 0074db70

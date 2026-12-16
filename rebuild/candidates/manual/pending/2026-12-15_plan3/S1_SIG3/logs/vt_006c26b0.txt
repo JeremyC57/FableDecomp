@@ -1,0 +1,5 @@
+006c26b0.obj ??_7CLevelLoader@@6B@ retail 0125d9b0 slots 1 BAD notes 0
+  0 BAD 006c2e90 ?v00@CLevelLoaderBase_00a44740@@UAEXXZ want ?CLevelLoader_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00a44880 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+GATE2 BAD

@@ -1,0 +1,2 @@
+HEAD	005eadc0 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	005eaf30 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
