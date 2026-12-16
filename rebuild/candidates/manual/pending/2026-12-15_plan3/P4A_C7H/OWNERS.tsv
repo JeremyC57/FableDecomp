@@ -1,0 +1,14 @@
+address	leaf
+007edb80	?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z
+007edbe0	?OnActionUse@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z
+007edcd0	?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z
+007dff90	?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z
+007df6a0	?DoEffect@CTCWallMountEffects@@AAEXXZ
+007e00d0	?FrameUpdate@CTCTeleporter@@UAEXXZ
+009e4ae0	?DriveExists@CDriveManager@@QAE?AW4EDriveReturn@@G@Z
+009f16f0	?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z
+004aeaa0	?GetLocalGameEventPackageSet@CNetworkClient@@AAE_NPAVCGameEventPackageSet@@@Z
+00b4a670	?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXAAVCEngineInternalPrimitiveBase@@@Z
+00b324a0	?SetPersistentPrimitive@CEnginePrimitiveRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K_N@Z
+00baa6a0	?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ
+00babb50	??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
