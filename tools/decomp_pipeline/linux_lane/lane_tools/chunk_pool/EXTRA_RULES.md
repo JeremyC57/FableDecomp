@@ -916,3 +916,11 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   or renames, deletes or replaces its source, grep every landed source and test for an `#include` of that file, case-insensitively.
   Each includer is carried into the kit as an owner and regraded (it must stay EQ), or the row is dropped from the kit. Includes name
   their target in exact case. E1 screens (`screen.py`) drop a row with a landed includer that the kit does not carry.
+- **Reached pick-any copy that differs from its retail home only by optimisation mode (advisor interim ruling, 2026-12-16,
+  N1_E1FIX).** Example: ctor unit 0x009000BC (/Os) emits `??_G?$CIntelligentPointer<...>` through slot 0 of the vftable its ctor
+  stores, as 28 B ending `pop ecx`. The retail home 0x004A9710 is the 30 B /O2 body from another object. No N1_TOOLS3 booking
+  clears it (an addr booking grades NEQ; an emitter booking clears only unreached copies; a changed copy is not HEAD debt).
+  Until a shape is ruled on with N4's counts: thin rows whose parent source is unchanged go ahead. An edited unit that gains or
+  changes such a reached copy gets no booking and no flag tuning, only one T3 line naming the shape, and the agent moves on. The
+  candidate rule to measure is K6O's rule extended to reached copies: a landed emitter on the same shared header grades EQ at the
+  home, the copies have the same relocation list, and the unit shows a visible optimisation cause.
