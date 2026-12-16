@@ -1,0 +1,5 @@
+# leaf ??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsValidGossipee@@@@QBE_NABVCMessageEvent@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTypeFlags@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetTypeFlags@CThingAICreature@@SIKXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$IsThingOfType@VCThingAICreature@@@@YA_NPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$GetTypedPItem@VCThingAICreature@@@?$CIntelligentPointer@VCThing@@@@QBEPAVCThingAICreature@@XZ

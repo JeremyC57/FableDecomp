@@ -1,6 +1,8 @@
 // CAIStateGroup_MinionSitOnSeatBase::IsRunnable() -- when it is time to sit and an owner object exists, join the owner's gather point (if the group uses one), pick a seat from the owner and check the seat is valid.
 // Grade: RELOCATION_MATCH -- (1) same-TU LowerBound body + a ternary-pick FindTC fed into a free __forceinline wrapper AddAsUserTo(gp, user) (component lands in ecx before the creature argument, as 0072af30); (2) the body nested inside `if (IsTimeToSit()) { if (GetPOwnerObject(&owner)) { ... } } return false;` so every false exit shares the trailing `xor al,al` block
 // Leaf: ?IsRunnable@CAIStateGroup_MinionSitOnSeatBase@@MAE_NXZ
+// Name fix (PLAN3 S2_12, Ego_r.pdb + FableWin.pdb ?AddAsUser@CTCGatherPointBase@@QAE_NABVCThing@@@Z): 0x007FFEB0 takes the user by const
+//   reference (was a pointer; same code).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0090F9C0, length 148 bytes (+ int3 padding). Vtable slot 11.
 // Callees: this class's virtuals slot 14 (+0x38, bool "is it sit time"), slot 16 GetPOwnerObject(CThing**) (+0x40,
@@ -74,7 +76,7 @@ long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPr
 unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
 
 class CTCGatherPointBase { public:                     // interface type 0x7B
-    bool AddAsUser(CThing* user);               // 0x007FFEB0
+    bool AddAsUser(const CThing& user);         // 0x007FFEB0
 };
 
 struct CAIStateGroup_UsesSeat : CAIStateGroupBase {
@@ -92,7 +94,7 @@ struct CAIStateGroup_MinionSitOnSeatBase : CAIStateGroup_UsesSeat {
     protected: virtual bool IsRunnable(); public:
 };
 
-FABLE_FORCEINLINE bool AddAsUserTo(CTCGatherPointBase* gatherPoint, CThing* user) { return gatherPoint->AddAsUser(user); }
+FABLE_FORCEINLINE bool AddAsUserTo(CTCGatherPointBase* gatherPoint, CThing* user) { return gatherPoint->AddAsUser(*user); }
 
 bool CAIStateGroup_MinionSitOnSeatBase::IsRunnable()
 {

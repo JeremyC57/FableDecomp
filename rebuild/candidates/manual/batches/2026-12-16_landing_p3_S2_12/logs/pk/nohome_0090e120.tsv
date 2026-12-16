@@ -1,0 +1,4 @@
+??$GetTypedPItem@VCThingAICreature@@@?$CIntelligentPointer@VCThing@@@@QBEPAVCThingAICreature@@XZ
+??$IsThingOfType@VCThingAICreature@@@@YA_NPBVCThing@@@Z
+?GetTypeFlags@CThing@@QBEKXZ
+?StatGetTypeFlags@CThingAICreature@@SIKXZ

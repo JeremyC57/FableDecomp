@@ -1,5 +1,7 @@
 // CMessageEventFilter_ThingSearchFilter<CThingFilter_IsValidGossipee>::operator()(const CMessageEvent&) const -- pass a message whose originator is a creature that is a valid gossipee
 // Leaf: ??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsValidGossipee@@@@QBE_NABVCMessageEvent@@@Z
+// Name fix (PLAN3 S2_12, Ego_r.pdb + FableWin.pdb ??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z): the filter 0x0090C900
+//   takes the creature by const reference (was a pointer; same code).
 // Retail: Fable.exe @ 0x0090E120, 69 bytes, thiscall `ret 4`, bool in al.
 // Identity (proven): its two callers, 0x0090E2B3 (in the uncatalogued 0x0090E1F0) and 0x0090EBC2 (in the uncatalogued
 // 0x0090EB70), are FindMostRecentMessage-shaped walks that inline IsOfType and the In2DRange thing filter (0x006A76B0) and
@@ -44,7 +46,7 @@ public:
 };
 class CThingFilter_IsValidGossipee {
 public:
-    bool operator()(CThingAICreature* creature) const;     // 0x0090C900
+    bool operator()(const CThingAICreature& creature) const;   // 0x0090C900
 };
 template <class F> class CMessageEventFilter_ThingSearchFilter {
 public:
@@ -57,7 +59,7 @@ template <class F> bool CMessageEventFilter_ThingSearchFilter<F>::operator()(con
     CThingAICreature* creature = message.POriginator.GetTypedPItem<CThingAICreature>();
     if (!creature)
         return false;
-    return (*Filter)(creature);
+    return (*Filter)(*creature);
 }
 
 template bool CMessageEventFilter_ThingSearchFilter<CThingFilter_IsValidGossipee>::operator()(const CMessageEvent&) const;

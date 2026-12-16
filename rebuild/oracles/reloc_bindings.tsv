@@ -42411,7 +42411,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??RCInsertNameInSet@@QBEXPBVCThing@@@Z	004ad3d0	004ad890
 ??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThing@@@Z	006a75d0	00982450
 ??RCThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook@@QBE_NABVCThing@@@Z	00518dc0	00618e60
-??RCThingFilter_IsValidGossipee@@QBE_NPAVCThingAICreature@@@Z	0090c900	0090e120
 ??_7?$CIntelligentPointer@$$CBVCThingPhysical@@@@6B@	0125a294	00655145
 ??_7?$CIntelligentPointer@VCThingTrackNode@@@@6B@	0125a89c	0065e15d
 ??_7?$CIntelligentPointer@VCVillageTaskCrowd@@@@6B@	0128b0b8	008fea01
@@ -43033,7 +43032,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7Cwelcome_guy@Cbandit_level_cutsceneScript@NScript@@6B@	012f6a70	00efaa60
 ??_7IAudioStream@@6B@	012beffc	00c885c0
 ?Add@Sub@@QAEXPAH@Z	0042cde0	0042d437
-?AddAsUser@CTCGatherPointBase@@QAE_NPAVCThing@@@Z	007ffeb0	0090f9c0
 ?AddItem@CCategory@NInventory@@QAE_NPAVCThing@@_NJ@Z	005bf5a4	005bf654
 ?AddMeleeCameraMode@CGameCameraManager@@QAEXXZ	0069a8b0	0069b610
 ?AddObserver@CObservable@@QAEXPAX@Z	00c25e20	00c11780
