@@ -14233,10 +14233,10 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose_Destruct@@YIXPAX@Z	008fd8d7	008ff9d6
 ?CAIStateGroup_LightHomeCandle_Destruct@@YIXPAX@Z	008fdc43	0090002f
 ?CAIStateGroup_LightWorkCandle_Destruct@@YIXPAX@Z	008fdc43	00900060
-??1CAIStateGroup_WanderAroundShops@@UAE@XZ	0090010e	0090010e
+??1CAIStateGroup_WanderAroundShops@@UAE@XZ	0090010e	009000f2
 ?CAIStateGroup_TrollBase_Destruct@@YIXPAX@Z	008fddaa	00900384
 ?CAIStateGroup_EarthTroll_Destruct@@YIXPAX@Z	008fddaa	009003b6
-??1CAIStateGroup_BalverineCornered@@UAE@XZ	00900533	00900533
+??1CAIStateGroup_BalverineCornered@@UAE@XZ	00900533	00900517
 ?CAIStateGroup_NymphFloatAround_Destruct@@YIXPAX@Z	009005ec	009005d0
 ??1CAIStateGroup_JackDragon@@UAE@XZ	009006dd	009006c1
 ?CAIStateGroup_MazeRangedCombat_Destruct@@YIXPAX@Z	008fdf0f	00900776

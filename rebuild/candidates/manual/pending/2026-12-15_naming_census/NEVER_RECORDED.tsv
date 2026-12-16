@@ -51,7 +51,6 @@ never_in_table	?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCMemory
 never_in_table	?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCDataOutputStreamWriter@@PBVCMusicEntry@@@Z	0046b46e	0046b422	0046b422	-
 never_in_table	?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	00431773	004316cf	004316cf,00432bab	-
 never_in_table	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004cf810	00ae7880	00ae7880	-
-removed_earlier	?_M_insert_overflow@?$CResultVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABU__true_type@@K_N@Z	00436ac0	006c1dd0	006c1dd0	c5d905d774
 never_in_table	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	00436ac0	0080eb40	0080eb40,0080ebe0	-
 never_in_table	?_M_lower_bound@?$map@VCCharString@@KU?$less@VCCharString@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z	0042ad34	0042d131	0042d131	-
 never_in_table	?_Push_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	004cfd80	004d04f0	004d04f0	-

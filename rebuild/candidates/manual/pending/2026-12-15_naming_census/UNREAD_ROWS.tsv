@@ -3,5 +3,3 @@ address	status	kind	note
 006818a0	RELOCATION_MATCH	N	RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
 006818f0	RELOCATION_MATCH	N	RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
 007e2a60	DIFFER(707v707)	N	
-0090010e	DIFFER(52v27)	N	LEAF_NOT_GRADED leaf=??1CAIStateGroup_WanderAroundShops@@UAE@XZ graded=??0CAIStateGroup_WanderAroundShops@@QAE@XZ;RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
-00900533	DIFFER(52v27)	N	LEAF_NOT_GRADED leaf=??1CAIStateGroup_BalverineCornered@@UAE@XZ graded=??0CAIStateGroup_BalverineCornered@@QAE@XZ;RELOC_UNCHECKED: no object block of the retail length (multi-block TU)

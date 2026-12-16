@@ -253,3 +253,22 @@ Spelling classes: pdb +217, unverified −384, placeholder −11, compiler_std �
 - gains 0x0041DB84, where the tracker reads split_fixable and the objects read agree_pdb. The tables still witness the `long` ShowErrorMessage spelling (`QAEXJ@Z`) at 0x0041CFB2. T3 nf300 and plan3_S1_01 track it; strike them once a table line follows the objects.
 
 The census's table fixes (`fix4`), applied in this commit: two rewitness lines. `??1CAIStateGroup_GoToPub@@UAE@XZ` at 0x008FDCCA moves to witness 0x009001D6, and `??1CHeroCombatDef@@UAE@XZ` at 0x00458B9D moves to 0x00458B81. In both, the old witness became an E1 thin row that no longer binds the symbol. Multi-target 44 → 44.
+
+## Delta at 11ea29ee38 (2026-12-16, after N4_FIX1, S1_ECS, N1_RS and N1_E1FIX)
+
+The files in this folder are now the census at **11ea29ee38**.
+
+How it was run: `final.sh`, with the census worktree moved from be1e7e2ca5. `inv.py` marked 3,878 cached rows stale (3,876 by a changed include, 2 by catalog; 23 changed files, 4,050 with includers).
+
+**Grades:** DIFFER −2, RELOCATION_MATCH +2. The only grade changes are 0x0090010E and 0x00900533, which go from DIFFER(52v27) back to RELOCATION_MATCH: N1_E1FIX repaired them. Selfs 56,815 (+2). No other row changed grade, so the four kits landed before the includer gate broke nothing.
+
+Tracker changes since be1e7e2ca5: agree_pdb +1, split_fixable −1. **The kits add up exactly.** Their 3 EXPECTED_MOVES lines have the same net change:
+- N4_FIX1: 0x006C1DD0 split_fixable → agree_pdb;
+- S1_ECS: 0x00784260 split_fixable → agree_pdb;
+- N1_E1FIX: 0x009000F2 agree_pdb → split_fixable.
+
+N1_RS moves nothing by design.
+
+`TRACKER_DIFF.tsv` gains one line, at 0x009000F2: the tracker reads split_fixable and the objects read rtti_identified. N1_E1FIX restored the stand-in self `?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z`, while N1_E1C's `??_G` table line, witnessed by 0x009000BC, stays true. T3 n1_e1fix 0x009000F2 covers it.
+
+The census's table fixes (`fix4`), applied in this commit: two rewitness lines. `??1CAIStateGroup_WanderAroundShops@@UAE@XZ` at 0x0090010E moves to witness 0x009000F2, and `??1CAIStateGroup_BalverineCornered@@UAE@XZ` at 0x00900533 moves to 0x00900517. The thin rows now define those destructors through their parents' objects rather than binding them, and the parents' `??_G` are the binders. Multi-target 44 → 44.
