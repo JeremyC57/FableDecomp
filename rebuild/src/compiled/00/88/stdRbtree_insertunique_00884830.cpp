@@ -6,6 +6,7 @@
 // Label: the manifest's "RBTree_InsertOrFind" is propagated across byte-identical bodies (family H003: seven rows that differ only in
 //   their call displacements; retail has no identical-code folding, so each address is one instantiation); this is STLport
 //   4.6 `_Rb_tree::insert_unique(iterator, const value_type&)` with an unsigned (pointer / unsigned long) key at node +0x10.
+// Respelt (P4B_STL4): _M_insert takes STLport 4.6.2's private access letter (Q -> A), as its widened self 0x008843F0 is spelt.
 // Callees (this instantiation): insert_unique(v) @ 0x00884560 (pair result through a hidden pointer), _M_insert @ 0x008843F0,
 //   iterator operator++ @ 0x008827C0 / operator-- @ 0x00882E00 (out of line, thiscall on the iterator).
 // Model: agent951's G028 (the landed /O2 twin 0x00AD5030, map<unsigned long, float>) verbatim, retyped: STLport 4.6 _Rb_tree /
@@ -190,7 +191,9 @@ public:
     iterator begin() { return iterator(_M_leftmost()); }
     iterator end() { return iterator(_M_header._M_data); }
 
+private:                                               // STLport 4.6.2 _tree.h: _M_insert is private (P4B_STL4, R7 port class)
     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+public:
     _Link_type _M_copy(_Link_type __x, _Link_type __p);
     pair<iterator, bool> insert_unique(const value_type& __x);
     iterator insert_unique(iterator __position, const value_type& __x);

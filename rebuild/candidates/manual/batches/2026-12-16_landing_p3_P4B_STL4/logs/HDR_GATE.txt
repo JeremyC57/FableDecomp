@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/88/STLRbtree_Mcreatenode_008840d0.cpp: new local class _Nonconst_traits (no shared header)
+NOTE	rebuild/src/compiled/00/88/STLRbtree_Mclonenode_00884120.cpp: new local class _Nonconst_traits (no shared header)
+NOTE	rebuild/src/compiled/00/88/STLRbtree_Minsert_008843f0.cpp: new local class _Nonconst_traits (no shared header)
+NOTE	rebuild/src/compiled/00/88/STLRbtree_Mcopy_00884490.cpp: new local class _Nonconst_traits (no shared header)

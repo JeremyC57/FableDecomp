@@ -1,0 +1,6 @@
+SAME	0x008840D0 new self (pickany) v 0x00884120 (pickany): ?_M_create_node@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScr [comdat_cmp IDENTICAL]
+SAME	0x008840D0 new self (pickany) v 0x00884490 (pickany): ?_M_create_node@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScr [comdat_cmp IDENTICAL]
+SAME	0x00884120 new self (pickany) v 0x00884490 (pickany): ?_M_clone_node@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScre [comdat_cmp IDENTICAL]
+HEAD	0076aff0 (pickany) v 0x007688E0 (strong): ??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z
+HEAD	0076aff0 (pickany) v 0x00765CC0 (strong): ??0CObjectAugmentationSoundSet@@QAE@XZ
+HEAD	0076aff0 (pickany) v 0x00768FA0 (strong): ??0CObjectAugmentationSoundSet@@QAE@XZ

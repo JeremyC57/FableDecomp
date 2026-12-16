@@ -1,5 +1,9 @@
 // std::_Rb_tree::_M_clone_node(_Link_type x) -- copy one node of the screen-filter bypass map (value and colour; children cleared) for _M_copy
-// Leaf: ?_M_clone_node@
+// Leaf: ?_M_clone_node@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@PAU32@@Z
+// Widened in place (P4B_STL4, PLAN4 ruling C5-R1, the STL3 follow-on): the port onto the shared stlport/fable_map.h is not usable here
+//   (its tree is the 0x008843F0 instance, whose header port is NEQ at 0x008840D0; this TU's inline _M_create_node copy must carry the same spelling as the widened 0x008840D0), so the row-local model keeps its body and takes STLport 4.6.2's spelling: _Rb_tree_iterator<V, _Nonconst_traits<V> >
+//   and the fifth parameter class _Alloc = allocator<V>. LEAFEQ PASS against HEAD.
+//   Was ?_M_clone_node@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@PAU32@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00884120, length 94 bytes (`ret 4`).
 // Identity: `map<CThing*, CThingGraphicByPassFlagState>` = NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry
 //   ::reset (Ego_r.pdb); caller: the first clone of _M_copy 0x00884490 (its loop clone is inlined). The catalog label
@@ -51,6 +55,7 @@ public:
 typedef NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::CThingGraphicByPassFlagState CByPassState;
 
 namespace std {
+template <class _Tp> class allocator;
 template <class _T1, class _T2>
 struct pair {
     typedef _T1 first_type;
@@ -84,8 +89,8 @@ public:
 };
 typedef _Rb_global<bool> _Rb_global_inst;
 
-template <class _Value>
-struct _Rb_tree_iterator {
+template <class _Value> struct _Nonconst_traits { };
+template <class _Value, class _Traits> struct _Rb_tree_iterator {
     _Rb_tree_node_base* _M_node;
     _Rb_tree_iterator() { }
     _Rb_tree_iterator(_Rb_tree_node_base* __x) { _M_node = __x; }
@@ -93,7 +98,7 @@ struct _Rb_tree_iterator {
     _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
 };
 
-template <class _Key, class _Value, class _KeyOfValue, class _Compare>
+template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
 class _Rb_tree {
 public:
     typedef _Rb_tree_node<_Value> _Node;
@@ -101,7 +106,7 @@ public:
     typedef _Rb_tree_node_base* _Base_ptr;
     typedef _Value value_type;
     typedef _Key key_type;
-    typedef _Rb_tree_iterator<_Value> iterator;
+    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
 
     _Node* _M_header;                                   // +0 (the alloc proxy's data: the header node)
     unsigned int _M_node_count;                         // +4
@@ -139,17 +144,17 @@ struct less {
 
 
 namespace std {
-template <class _Key, class _Value, class _KeyOfValue, class _Compare>
-inline typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare>::_Link_type
-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare>::_M_create_node(const value_type& __x)
+template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+inline typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type
+_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_create_node(const value_type& __x)
 {
     _Link_type __tmp = _M_allocate();
     _Construct(&__tmp->_M_value_field, __x);
     return __tmp;
 }
-template <class _Key, class _Value, class _KeyOfValue, class _Compare>
-typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare>::_Link_type
-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare>::_M_clone_node(_Link_type __x)
+template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type
+_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_clone_node(_Link_type __x)
 {
     _Link_type __tmp = _M_create_node(__x->_M_value_field);
     __tmp->_M_color = __x->_M_color;
