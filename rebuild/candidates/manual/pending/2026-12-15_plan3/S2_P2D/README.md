@@ -10,12 +10,12 @@ kit gate (stub `land_check.sh`).
 - The parent 0x00AEE560 does not change. No header, catalog, label or descriptive change. No test changes.
 - `reloc_bindings.tsv`: 1 delete (the binder spelling at 0x00AF0880, witness 0x00AEE240). `self_symbols.tsv`: 1 added (0x00AF0880 had no line).
 - No excl10 address, no CENSUS_LINK/TWO_HOMES_TRIAGE.tsv address. No other pending kit's FILES.tsv names these rows.
-- Gated on origin/FullDecomp 4cd9e77855 (`logs/GATED_AT.txt`). The run ends with `KIT_S2_P2D_GATES_PASS` (`logs/land_check.log`).
+- Gated (regated after a comment fix) on origin/FullDecomp 1a2e3aa81d (`logs/GATED_AT.txt`). The run ends with `KIT_S2_P2D_GATES_PASS` (`logs/land_check.log`).
 
 ## Name
 `??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z`, **one PDB**: FableWin.pdb `Debug\particle_emitter.obj`
-proc 46. Ego_r.pdb has no out-of-line copy of it (its build expands the constructor at every site). The landed row's old comment called it an Ego_r name;
-the thin row's text now says FableWin.
+proc 46. Ego_r.pdb lists no proc for it (`egor_obj_functions.tsv`), and `egor_pdb_names.tsv`, `egor_publics_noproc.tsv` and `egod_carved_names.tsv` have no
+line for it. The landed row's old comment called it an Ego_r name; the thin row's text now says FableWin only.
 
 ## Header-inline and the 2D-before-3D order (three witnesses)
 1. **FableWin object order** (`logs/FABLEWIN_PROCS_44_48.txt`, object matched exactly; `tcd_particle_emitter.obj` excluded): proc 45 Initialise, proc 46
