@@ -51,3 +51,10 @@ FINDINGS (E1U, agent A r6): the 117 'unlisted' E1 emitters were a grading-tool g
 IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
 2026-12-16 18:3x: EP8 landed c4f356919d (6th landing since census 40f2a809a0; census due at 8). DN1 rev1 applied 83c0917605 then corrected 41897b5eba (R6b, 87 held restored). Rulings R6b/C5-R1 ad6372ff3e. B round 6 handed back; snapshot eaaab995a2; B round 7 spawned (wt_p4b7), first check strongdef on 0x0122A9E0/0x0122A9F0 -> for_A. A told to hold the three homes until B's result.
 2026-12-16 18:28: P4A_C7A a3e31c6dff queued (10 moves, gated at 9450fae584)
+2026-12-16 18:30: A round 8 handed back (snapshot 2b948622ee); A round 9 spawned wt_p4a9 (C7B, F1A, homes vtgate2 after EP9). B r7 strongdef: homes not a blocker; B builds P4B_EP9 (3 pairs).
+2026-12-16 18:40: C7A landed 66550c8a86. Census refresh13 started at f8a416642e (7 landings since 40f2a809a0: E3D E3E EP7 MIX1 STL1 EP8 C7A; expected moves 16+11+51+8+28+5+10=129). HOLD new kits (queue_kit.py KIT hold) until FINAL_OK.
+2026-12-16 18:43: census f8a416642e committed f06e93d4cb: 129 moves = kits exactly; TRACKER_DIFF 248 (+0x0121E480 4w gap; -0x0042951B/0x0042955B). Hold lifted. Next census after 8 more landings.
+2026-12-16 18:54: P4B_EP9 de6564ded8 queued (5 moves, gated at f06e93d4cb; closes 0x0121E480 4w gap). Thunk 0x0122A9F0 follows parents-first.
+  tools idea (B r7): strongdef 6b could judge a thin row by its kit-row parent's HEAD object (would let thunk+parent ride one kit). Low priority; parents-first works.
+2026-12-16 19:01: P4B_EP9 landed 641c2ebe6e (1st since census f8a416642e). A and B told.
+2026-12-16 19:08: P4A_F1A 0bf15a0f89 queued (30 moves, letters-only).
