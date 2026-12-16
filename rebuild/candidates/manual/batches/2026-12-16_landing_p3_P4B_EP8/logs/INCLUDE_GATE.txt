@@ -1,0 +1,2 @@
+includer	012295f0	rebuild/src/compiled/01/22/global_CreateCRC_012295f0.cpp	../src/compiled/01/21/COpinionReactionManager_EAttitudeStrings_0121e480.cpp	rebuild/src/compiled/01/21/COpinionReactionManager_EAttitudeStrings_0121e480.cpp	carried
+include_gate: 7 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 12 file(s)

@@ -46,6 +46,8 @@
 #define FABLE_RETAIL_CGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_EDITOR
+#define FABLE_RETAIL_CLEVELLOADER
+#define FABLE_RETAIL_CLEVELLOADER_GLOBALSECTION     // CLevelLoader::GlobalSectionName 0x013BAB0C (declaration only)
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CMemoryDataOutputStream.h"
@@ -62,6 +64,7 @@
 #include "engine/CWorld.h"
 #include "engine/CMainGameComponent.h"
 #include "engine/NProgressDisplay.h"
+#include "engine/CLevelLoader.h"
 
 // The binary readers of this TU's traits (landed 0x004CBC70 / 0x00403EB0), called out of line; their bodies are visible as in the
 // landed SaveBinary of this TU.
@@ -92,10 +95,11 @@ template<> inline void CPersistContext::Transfer<bool>(bool& val) {
     }
 }
 
-// The section name every thing starts with: a by-value copy of the global CCharString 0x013BAB0C ("NULL"; descriptive names, as the
-// landed CThing::ConstructFromParams 0x004CA010 of this TU spells them).
-extern CCharString g_DefaultSerialisationSectionName;   // 0x013BAB0C
-inline CCharString GetDefaultSerialisationSectionName() { return g_DefaultSerialisationSectionName; }
+// The section name every thing starts with: a by-value copy of CLevelLoader::GlobalSectionName 0x013BAB0C ("NULL"; Ego_d PUB32
+// ?GlobalSectionName@CLevelLoader@@2VCCharString@@A, defined by its initializer 0x0121E160; engine/CLevelLoader.h). The by-value copy
+// keeps this TU's local inline helper: Ego_r's inline GetGlobalSectionName is __fastcall, and this object emits the helper's pick-any
+// body unreferenced, so switching to it would change that body's bytes (cdecl hidden-pointer form), not only names.
+inline CCharString GetDefaultSerialisationSectionName() { return CLevelLoader::GlobalSectionName; }
 
 // 0x004C7A70 (landed), the same TU: expanded here (the manager's Component +0x1C read in place).
 const CMainGameComponent& CThing::PeekComponent() const

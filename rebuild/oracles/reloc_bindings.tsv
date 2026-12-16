@@ -18466,7 +18466,6 @@ __01forward@24	00ca0ba0	00ca1060
 ?Alloc@CGamesmasterOracleMarker@COracleMinigameTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00f00a10	00effe10
 ?Alloc@COracleGamesmaster@COracleMinigameTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00f00000	00effe10
 ?Alloc@COracleSpectator@COracleMinigameTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00f00bb0	00effe10
-?AttitudeStrings@COpinionReactionManager@@2PAVCCharString@@A	013babd0	0121e480
 ?BlockNames@CTCFireheartMinigame@@2PAY03VCCharString@@A	013baeb0	0121f2d0
 ?CreateScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@ABVCThing@@@Z	00704860	004c7e90
 ?HasScriptThing@CGameScriptThingManager@@QAE_NABVCThing@@@Z	00704790	004c7e90
@@ -25649,7 +25648,6 @@ _SplineRandomSeed	013999c4	00b206b0
 ?resize@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXI@Z	0049b7f0	00b3c5d0
 ?InitFromThingInfo@CThing@@AAE_NABVCSerialiseInfo@1@@Z	004c7f40	004ca390
 ?ThingTypeToTypeFlags@CThingManager@@QBEKJ@Z	0051e580	004ca390
-?g_DefaultSerialisationSectionName@@3VCCharString@@A	013bab0c	004caa00
 ?$S1@?1??GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z@4IA	01437828	00b665e0
 ?ClearRenderTarget@CRenderManager2D@@QAEXABVCRGBColour@@K@Z	009d8cf0	00b665e0
 ?RefreshD3DTransforms@CEngineCamera@@QAEXXZ	00b2fc50	00b665e0
@@ -44628,7 +44626,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyOptionalObject_013d2828@@3PAXA	013d2828	0122aa80
 ?g_AutoTinyOptionalObject_013d2d1c@@3PAXA	013d2d1c	0122aab0
 ?g_AutoTinyOptionalObject_013d2d48@@3PAXA	013d2d48	0122aaf0
-?g_AutoTinyReverseLoopObjects_013babd0@@3PAUAutoTinyReverseLoopTarget@@A	013babd0	012295f0
 ?g_AutoTinyReverseLoopObjects_013baeb0@@3PAUAutoTinyReverseLoopTarget@@A	013baeb0	01229e20
 ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A	013bb768	0122a460
 ?g_AutoTinyThunkObject_013b86f4@@3UAutoTinyThunkTarget@@A	013b86f4	012289f0
@@ -44688,7 +44685,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013ba894@@3UAutoTinyThunkTarget@@A	013ba894	01229240
 ?g_AutoTinyThunkObject_013ba898@@3UAutoTinyThunkTarget@@A	013ba898	01229250
 ?g_AutoTinyThunkObject_013ba89c@@3UAutoTinyThunkTarget@@A	013ba89c	01229270
-?g_AutoTinyThunkObject_013bab0c@@3UAutoTinyThunkTarget@@A	013bab0c	012293f0
 ?g_AutoTinyThunkObject_013bab18@@3UAutoTinyThunkTarget@@A	013bab18	01229440
 ?g_AutoTinyThunkObject_013bab1c@@3UAutoTinyThunkTarget@@A	013bab1c	01229450
 ?g_AutoTinyThunkObject_013bab28@@3UAutoTinyThunkTarget@@A	013bab28	01229460

@@ -1,0 +1,4 @@
+HEAD	004ca390 (pickany) v 0x0043314A (strong): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+HEAD	004ca390 (strong) v 0x004C7A70 (strong): ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ
+HEAD	004ca390 (strong) v 0x00403EB0 (pickany): ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z
+HEAD	004caa00 (strong) v 0x004C7A70 (strong): ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ

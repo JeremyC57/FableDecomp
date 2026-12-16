@@ -73,6 +73,8 @@
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CLEVELLOADER
+#define FABLE_RETAIL_CLEVELLOADER_GLOBALSECTION     // CLevelLoader::GlobalSectionName 0x013BAB0C (declaration only)
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CStringParser.h"
@@ -90,6 +92,7 @@
 #include "engine/CPlayer.h"
 #include "engine/CThingPlayerCreature.h"
 #include "engine/NProgressDisplay.h"
+#include "engine/CLevelLoader.h"
 
 // Row-local template bodies (the landed CThingTrackNode::ConstructFromLevelScript 0x00837E40 precedent): fable_string.h declares
 // CBasicString<T>::Compare 0x00411570 and operator==(const T*) 0x004115A0; retail's TU holds their bodies (operator== is still called
@@ -110,10 +113,11 @@ template<class T> inline bool CBasicString<T>::operator==(const T* text) const
 // to 1); nothing in Fable.exe writes it (no other reference, no data pointer). No PDB data symbol: descriptive name.
 extern bool g_bResetUIDsOnLoad;                         // 0x013B8636
 
-// The section name every thing starts with: a by-value copy of the global CCharString 0x013BAB0C ("NULL"; the descriptive spelling of
-// the landed CThing::ConstructFromParams 0x004CA010 of this TU).
-extern CCharString g_DefaultSerialisationSectionName;   // 0x013BAB0C
-inline CCharString GetDefaultSerialisationSectionName() { return g_DefaultSerialisationSectionName; }
+// The section name every thing starts with: a by-value copy of CLevelLoader::GlobalSectionName 0x013BAB0C ("NULL"; Ego_d PUB32
+// ?GlobalSectionName@CLevelLoader@@2VCCharString@@A, defined by its initializer 0x0121E160; engine/CLevelLoader.h). The by-value copy
+// keeps this TU's local inline helper: Ego_r's inline GetGlobalSectionName is __fastcall, and this object emits the helper's pick-any
+// body unreferenced, so switching to it would change that body's bytes (cdecl hidden-pointer form), not only names.
+inline CCharString GetDefaultSerialisationSectionName() { return CLevelLoader::GlobalSectionName; }
 
 // Ego_r.pdb / FableWin.pdb ?IsLevelLess@CThing@@QBE_NXZ, inline in this TU (the landed CThing::Save 0x004C9120 body): the PBaseDef null
 // test, then LevelLess (bit 3 of def +0x41), 0x004CAD87..0x004CAD98.

@@ -15,17 +15,17 @@
 //   the implicit conversion), element 0 first, then `push offset $E2 ; call _atexit ; pop ecx`.
 // Callees: CCharString(const char*, long) 0x0099EBF0 (??0CCharString@@QAE@PBDJ@Z), _atexit 0x004012BC.
 // Data: the 18 pooled literals 0x0125496C ("NONE"), 0x01264C38 .. 0x01264BB0; the static member array at 0x013BABD0 (data
-//   symbol ?AttitudeStrings@COpinionReactionManager@@2PAVCCharString@@A: public static assumed, no PDB data-symbol dump).
-class CCharStringData;
-class CCharString { public:
-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
-    ~CCharString();                                      // 0x0099EAE0
-    CCharStringData* PStringData;
-};
-class COpinionReactionManager { public:
-    static CCharString AttitudeStrings[18];              // 0x013BABD0
-};
-CCharString COpinionReactionManager::AttitudeStrings[18] = {
+//   symbol ?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B: the private static const array of engine/COpinionReactionManager.h,
+//   Ego_d PUB32 and the spelling every landed binder uses, 0x00683C10 .. 0x00985F40; was the assumed public ...@@2PAVCCharString@@A).
+#define FABLE_RETAIL_GREETING_PASS23                // COpinionReactionManager::AttitudeStrings (private static const)
+#define FABLE_RETAIL_CCHARSTRING                    // CCharString(const char*, long length = -1) 0x0099EBF0
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/EOpinion.h"
+#include "engine/EOpinionAttitudeType.h"
+class CTCOpinionSource;
+#include "engine/COpinionReactionManager.h"
+const CCharString COpinionReactionManager::AttitudeStrings[18] = {
     "NONE", "RESPECT", "AWE", "DISDAIN", "FEAR", "FRIENDLY", "WORSHIP", "RIDICULOUS", "OFFENSIVE",
     "AGREEABLE", "UGLY", "ATTRACTED", "LOVE", "LOVE", "LIKE", "NEUTRAL", "DISLIKE", "HATE"
 };

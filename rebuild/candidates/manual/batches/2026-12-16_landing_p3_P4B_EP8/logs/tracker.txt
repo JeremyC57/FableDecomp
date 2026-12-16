@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0121e160	standin	->	agree_std	1	_$E1
+MOVE	012293f0	split_unknown	->	agree_std	1	_$E2
+MOVE	012295f0	split_unknown	->	agree_std	1	_$E2
+MOVE	013bab0c	split_fixable	->	agree_pdb	1	
+MOVE	013babd0	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

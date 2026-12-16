@@ -2180,7 +2180,7 @@ address	name	length	bytes
 012293c0	`anonymous namespace'::`dynamic atexit destructor for 'MAIN_OWNED_SIGN_POST_DEF_NAME''	10	b900ab3b01e9165777ff
 012293d0	`anonymous namespace'::`dynamic atexit destructor for 'MAIN_RENT_SIGN_POST_DEF_NAME''	10	b904ab3b01e9065777ff
 012293e0	`dynamic atexit destructor for 'CLevelLoader::LoadAllSectionName''	10	b908ab3b01e9f65677ff
-012293f0	_global::AtexitDtor_CCharString_at_013bab0c_012293f0	10	b90cab3b01e9e65677ff
+012293f0	`dynamic atexit destructor for 'CLevelLoader::GlobalSectionName''	10	b90cab3b01e9e65677ff
 01229440	_global::AtexitDtor_CCharString_at_013bab18_01229440	10	b918ab3b01e9965677ff
 01229450	_global::AtexitDtor_CCharString_at_013bab1c_01229450	10	b91cab3b01e9865677ff
 01229460	_global::AtexitDtor_CCharString_at_013bab28_01229460	10	b928ab3b01e9765677ff
@@ -2397,7 +2397,7 @@ address	name	length	bytes
 01229480	CFontBankStateBlock::CreateCRC	32	5657be80ab3b01bf100000008d64240083ee048bcee8465677ff4f75f35f5ec3
 012294a0	`dynamic atexit destructor for 'CTCWife::CourtingAdviceGroupNames''	32	5657be40ab3b01bf040000008d64240083ee048bcee8265677ff4f75f35f5ec3
 012294d0	`dynamic atexit destructor for 'CTCTrophy::InstructionsText''	32	5657be8cab3b01bf020000008d64240083ee048bcee8f65577ff4f75f35f5ec3
-012295f0	CFontBankStateBlock::CreateCRC	32	5657be18ac3b01bf120000008d64240083ee048bcee8d65477ff4f75f35f5ec3
+012295f0	`dynamic atexit destructor for 'COpinionReactionManager::AttitudeStrings''	32	5657be18ac3b01bf120000008d64240083ee048bcee8d65477ff4f75f35f5ec3
 01229df0	`dynamic atexit destructor for 'CTCOracleMinigame::SymbolStrings''	32	5657bea4ae3b01bf040000008d64240083ee048bcee8d64c77ff4f75f35f5ec3
 01229e20	CFontBankStateBlock::CreateCRC	32	5657bef0ae3b01bf100000008d64240083ee048bcee8a64c77ff4f75f35f5ec3
 0122a460	CFontBankStateBlock::CreateCRC	32	5657bec0c33b01bf4f0000008d64240083ee288bcee8664677ff4f75f35f5ec3

@@ -1,0 +1,2 @@
+012293f0	013bab0c	?GlobalSectionName@CLevelLoader@@2VCCharString@@A	added
+012295f0	013babd0	?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B	added

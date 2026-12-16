@@ -1,0 +1,17 @@
+addr       parity           behav  name
+012293f0   RELOCATION_MATCH PASS   GlobalSectionName''
+0121e160   WARN RELOC_NAME: _$E2 -> 012293f0 labelled '`dynamic atexit destructor for 'CLevelLoader::GlobalSectionName'''
+0121e160   RELOCATION_MATCH PASS   GlobalSectionName
+012295f0   RELOCATION_MATCH PASS   AttitudeStrings''
+0121e480   WARN RELOC_NAME: _$E2 -> 012295f0 labelled '`dynamic atexit destructor for 'COpinionReactionManager::AttitudeStrings'''
+0121e480   RELOCATION_MATCH PASS   `dynamic initializer'
+004ca390   RELOCATION_MATCH PASS   ConstructFromBinarySave
+004caa00   RELOCATION_MATCH PASS   ConstructFromLevelScript
+
+WINS: 6
+  012293f0 RELOCATION_MATCH _global::_$E2
+  0121e160 RELOCATION_MATCH _static_init::_$E1
+  012295f0 RELOCATION_MATCH _global::_$E2
+  0121e480 RELOCATION_MATCH COpinionReactionManager::_$E1
+  004ca390 RELOCATION_MATCH CThing::?ConstructFromBinarySave@CThing@@UAEXAAVCMemoryDataInputStream@@ABVCSerialiseInfo@1@@Z
+  004caa00 RELOCATION_MATCH CThing::?ConstructFromLevelScript@CThing@@UAE_NPBD@Z

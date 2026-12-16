@@ -1,0 +1,1 @@
+004caa00.obj : error LNK2005: "public: class CMainGameComponent const & __thiscall CThing::PeekComponent(void)const " (?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ) already defined in 004ca390.obj
