@@ -1,0 +1,20 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?AVCCharString@@XZ	00ac51d0	0	-	ok
+?GetCurrentScriptPriority@CGameScriptThing@@QBEJXZ	008d0ac0	0	-	ok
+?OnFileReadBegin@CBankFileAsyncData@@QAE_NPAPAXK@Z	009d5440	0	rebuild/tests/00/9f/CGraphicInfoFrame_UploadToVolumeTexture_009fdba0_test.cpp	ok
+?EventScanStart@CJoystick@@UAE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	009e4230	0	rebuild/src/compiled/00/a6/CKeyboard_EventScanStart_00a667c0.cpp;rebuild/src/compiled/00/4d/global_linearinsert_004d1000.cpp;rebuild/tests/00/9f/CInputManager_Update_009f57a0_test.cpp;rebuild/tests/00/9e/CJoystick_EventScanNext_009e4280_test.cpp	ok
+?Set@CGraphicBankStateBlock@@QAEXABV1@@Z	009fd020	0	rebuild/tests/00/9f/CGraphicBankStateBlock_Set_009fd020_test.cpp	ok
+?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileSuperChunk@@XZ	00aa9da0	0	-	ok
+?GetKeyName@CKeyboardDX@@QAE_NJAAVCWideString@@@Z	00ab6180	0	rebuild/tests/00/ab/CKeyboardDX_GetKeyName_00ab6180_test.cpp	ok
+?GetChunkInfo@C3DMeshFileTrianglesChunk@@UBE?AVCCharString@@XZ	00abbe90	0	rebuild/tests/00/ab/C3DMeshFileTrianglesChunk_GetChunkInfo_00abbe90_test.cpp	ok
+?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileSuperChunk@@XZ	00abd0d0	0	rebuild/tests/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_CopyTo_00acc490_test.cpp	ok
+?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?AVCCharString@@XZ	00ac51d0	0	-	ok
+?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileSuperChunk@@XZ	00ac66e0	0	rebuild/tests/00/ac/C3DMeshFileClothChunk_ReadFromFile_00ac6750_test.cpp	ok
+?FrameEnd@CEngineLightingManager@@UAEXJ@Z	00b47980	0	rebuild/src/compiled/00/b4/CArray_DeleteAndClear_00b49fe0.cpp;rebuild/src/compiled/00/b4/CArray_DeleteAndClear_00b4a060.cpp;rebuild/tests/00/b4/CEngineLightingManager_FrameEnd_00b47980_test.cpp	ok
+?RenderPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@JAAVCEngineSubPrimitiveChain@@@Z	00babf70	0	rebuild/src/compiled/00/ba/stdvector_Minsertoverflow_00bac720.cpp;rebuild/tests/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderPrimitive_00babf70_test.cpp	ok
+?Update@CEngineInternalPrimitiveParticleMeshGroup@@QAEXABUSParticleMeshGroupUpdate@@K@Z	00bc2400	0	rebuild/src/compiled/00/a2/CMeshDataBank_PeekParticleMesh_00a242a0.cpp	ok
+?RenderPrimitive@CEnginePrimitiveChangerManager@@QAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	00bc5970	0	rebuild/tests/00/bc/CEnginePrimitiveChangerManager_RenderPrimitive_00bc5970_test.cpp	ok
+?RenderPrimitive@CEnginePrimitiveGroupManager@@UAEJAAVCEngineInternalPrimitiveBase@@JAAVCEngineSubPrimitiveChain@@@Z	00bc6340	0	rebuild/tests/00/bc/CEnginePrimitiveGroupManager_RenderPrimitive_00bc6340_test.cpp	ok
+?RenderSubPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEXAAVCEngineSubPrimitiveBase@@J@Z	00bcd490	0	rebuild/tests/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0_test.cpp	ok
+?SetAnimation@CEngineInternalPrimitiveAnimatedMesh@@QAEXABUSAnimationState@@@Z	00bcfc50	0	-	ok
+# residual binders: 0

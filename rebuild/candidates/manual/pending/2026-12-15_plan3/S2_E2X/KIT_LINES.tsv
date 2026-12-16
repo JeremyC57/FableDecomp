@@ -1,0 +1,19 @@
+# sweep kit S2_E2X (N2 round 12): E2 rows (RTTI virtual letters and PDB types), cross-kit batch 5
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00ac51d0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	00ac51d0	
+00abbe90	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetChunkInfo@C3DMeshFileTrianglesChunk@@UBE?BVCCharString@@XZ	00abbe90	
+00aa9da0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa9da0	
+00ac66e0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ	00ac66e0	
+00abd0d0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ	00abd0d0	
+008d0ac0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetCurrentScriptPriority@CGameScriptThing@@UBE?AW4EScriptAIPriority@@XZ	008d0ac0	
+00ab6180	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetKeyName@CKeyboardDX@@UBE_NW4EInputKey@@AAVCWideString@@@Z	00ab6180	
+009d5440	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z	009d5440	
+00bc5970	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?RenderPrimitive@CEnginePrimitiveChangerManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	00bc5970	
+00bc6340	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?RenderPrimitive@CEnginePrimitiveGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	00bc6340	
+00babf70	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?RenderPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	00babf70	
+00bcd490	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?RenderSubPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bcd490	
+009e4230	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?EventScanStart@CJoystick@@MBE_NPAVCInputEventScanInfo@@PAVCInputEvent@@@Z	009e4230	
+009fd020	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Set@CGraphicBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	009fd020	
+00bcfc50	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?SetAnimation@CEngineInternalPrimitiveAnimatedMesh@@UAEXABVCEnginePrimitiveAnimation@@@Z	00bcfc50	
+00bc2400	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CEngineInternalPrimitiveParticleMeshGroup@@UAEXABVCEnginePrimitive@@K@Z	00bc2400	
+00b47980	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?FrameEnd@CEngineLightingManager@@UAEXABVCEngineComponentParams@@@Z	00b47980	

@@ -1,0 +1,13 @@
+00ac66e0.obj ??_7C3DMeshFileClothChunk@@6B@ retail 0129f008 slots 11 BAD notes 0
+  0 OK 00ac69d0 ??_EC3DMeshFileClothChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00ac69b0 ?v1@CChunkedFileSuperChunk@@UAEXXZ want ?GetChunkDescription@C3DMeshFileClothChunk@@UBE?BVCCharString@@XZ
+  2 BAD 00ac62b0 ?GetChunkInfo@CChunkedFileSuperChunk@@UBE?AVCCharString@@XZ want ?GetChunkInfo@C3DMeshFileClothChunk@@UBE?BVCCharString@@XZ
+  3 BAD 00aa76a0 ?v3@CChunkedFileSuperChunk@@UAEXXZ want ?IsSuperChunk@CChunkedFileSuperChunk@@UBEHXZ
+  4 BAD 00aa7610 ?v4@CChunkedFileSuperChunk@@UAEXXZ want ?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+  5 BAD 00aa76c0 ?v5@CChunkedFileSuperChunk@@UAEXXZ want ?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z
+  6 BAD 00aa76b0 ?v6@CChunkedFileSuperChunk@@UAEXXZ want ?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z
+  7 BAD 00ac6750 ?v7@CChunkedFileSuperChunk@@UAEXXZ want ?ReadFromFile@C3DMeshFileClothChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  8 BAD 00ac6600 ?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z want ?WriteToFile@C3DMeshFileClothChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  9 BAD 00ac66e0 ?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileSuperChunk@@XZ want ?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ
+  10 BAD 00aa8460 ?InitNewInstance@CChunkedFileSuperChunk@@UBEPAV1@PAV1@@Z want ?InitNewInstance@CChunkedFileSuperChunk_Retail@@QBEPAUCChunkedFileChunk_Retail@@PAU2@@Z
+GATE2 BAD

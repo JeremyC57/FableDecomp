@@ -1,0 +1,4 @@
+address	verdict
+00aa9da0	GATE2 BAD, the HEAD verdict with slot 9 corrected: the self ?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ now equals the slot-9 PDB name (was UBEPAVCChunkedFileSuperChunk@@XZ, BAD); slots 1-8 and 10 are unchanged from HEAD (the local retail model of the chunk base)
+00abd0d0	GATE2 BAD, the HEAD verdict with slot 9 corrected: the self ?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ now equals the slot-9 PDB name (was UBEPAVCChunkedFileSuperChunk@@XZ, BAD); every other slot is unchanged from HEAD (the local retail model of the chunk base)
+00ac66e0	GATE2 BAD, the HEAD verdict with slot 9 corrected: the self ?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ now equals the slot-9 PDB name (was UBEPAVCChunkedFileSuperChunk@@XZ, BAD); every other slot is unchanged from HEAD (the local retail model of the chunk base)

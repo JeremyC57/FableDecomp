@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?AVCCharString@@XZ	00ac51d0	00ac56f0	respell_batch S2_E2X: every binder of this spelling is respelt (00ac51d0)
+add	?GetCurrentScriptPriority@CGameScriptThing@@UBE?AW4EScriptAIPriority@@XZ	008d0ac0	008d0ac0	respell_batch S2_E2X: the PDB spelling, bound by 008d0ac0
+add	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z	009d5440	009d5440	respell_batch S2_E2X: the PDB spelling, bound by 009d5440
+add	?EventScanStart@CJoystick@@MBE_NPAVCInputEventScanInfo@@PAVCInputEvent@@@Z	009e4230	009e4230	respell_batch S2_E2X: the PDB spelling, bound by 009e4230
+add	?Set@CGraphicBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	009fd020	009fd020	respell_batch S2_E2X: the PDB spelling, bound by 009fd020
+add	?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa9da0	00aa9da0	respell_batch S2_E2X: the PDB spelling, bound by 00aa9da0
+add	?GetKeyName@CKeyboardDX@@UBE_NW4EInputKey@@AAVCWideString@@@Z	00ab6180	00ab6180	respell_batch S2_E2X: the PDB spelling, bound by 00ab6180
+add	?GetChunkInfo@C3DMeshFileTrianglesChunk@@UBE?BVCCharString@@XZ	00abbe90	00abbe90	respell_batch S2_E2X: the PDB spelling, bound by 00abbe90
+add	?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ	00abd0d0	00abd0d0	respell_batch S2_E2X: the PDB spelling, bound by 00abd0d0
+add	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	00ac51d0	00ac51d0	respell_batch S2_E2X: the PDB spelling, bound by 00ac51d0
+add	?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ	00ac66e0	00ac66e0	respell_batch S2_E2X: the PDB spelling, bound by 00ac66e0
+add	?FrameEnd@CEngineLightingManager@@UAEXABVCEngineComponentParams@@@Z	00b47980	00b47980	respell_batch S2_E2X: the PDB spelling, bound by 00b47980
+add	?RenderPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	00babf70	00babf70	respell_batch S2_E2X: the PDB spelling, bound by 00babf70
+add	?Update@CEngineInternalPrimitiveParticleMeshGroup@@UAEXABVCEnginePrimitive@@K@Z	00bc2400	00bc2400	respell_batch S2_E2X: the PDB spelling, bound by 00bc2400
+add	?RenderPrimitive@CEnginePrimitiveChangerManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	00bc5970	00bc5970	respell_batch S2_E2X: the PDB spelling, bound by 00bc5970
+add	?RenderPrimitive@CEnginePrimitiveGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	00bc6340	00bc6340	respell_batch S2_E2X: the PDB spelling, bound by 00bc6340
+add	?RenderSubPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bcd490	00bcd490	respell_batch S2_E2X: the PDB spelling, bound by 00bcd490
+add	?SetAnimation@CEngineInternalPrimitiveAnimatedMesh@@UAEXABVCEnginePrimitiveAnimation@@@Z	00bcfc50	00bcfc50	respell_batch S2_E2X: the PDB spelling, bound by 00bcfc50
