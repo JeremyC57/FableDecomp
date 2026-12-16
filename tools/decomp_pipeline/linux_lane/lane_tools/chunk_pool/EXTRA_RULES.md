@@ -854,3 +854,13 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   `??_E` (Ego_r + FableWin) / `??_G` (Ego_d) split, noting both spellings; it is not a plain one-PDB name. The letters-only follow-on is
   piloted on one row; if 6b stops, the fix is declaration-only (reference the unit's strong home), never a looser 6b, and it removes the
   stale `??0CDataStream@@QAE@XZ emitter:` booking. One build round; on failure, a T3 line and on to groups O/F/W/T.
+  **Amendment (advisor, 2026-12-16, N1 round 7 probe):** the nf378 rows do block. Standalone on the shared header 0x00995DC0 compiles
+  to 29 B with CDataInputStream() out of line (retail 44 B, inlined; only same-TU inlining, proc 87 after proc 3, reproduces it), so it
+  folds into N1_DIS; its `??_7` slot 0 then reaches `??_GCCompressedMemoryDataInputStream`, which grades EQ to 0x00997240 (73 B) only
+  with the dtor body (proc 88, 0x00995DF0) in the unit. N1_DIS therefore carries 8 thin rows of the 0x00993B50 unit: 0x00993AF0,
+  0x00993B10, 0x00993B20, 0x00996EA0, 0x00996ED0, 0x00995DC0, 0x00995DF0, 0x00997240 (the last three respelt to the PDB
+  CCompressedMemoryDataInputStream names). This supersedes "0x00995DF0 fixes its own model like its 13 siblings" for these rows.
+  Before the build round: list every landed row still naming a `CCompressedMemoryDataInputStream_Retail` symbol and whether 0x0129A758
+  ends with two spellings (cheap binders join; otherwise a T3 + EXPECTED_MOVES line, never silently worse than HEAD); run step 3d on
+  the full removed set (a further row joins only if both PDBs put it in lib_data_stream.obj and every leaf stays EQ in proc order, else
+  stop and book it); step 4b shows only kit rows differ (guarded, declaration-only header opt-in). nf378 lines are struck after landing.
