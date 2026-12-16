@@ -1,0 +1,12 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 22878 landed candidate objects
+orphan check: symbol cache 22878 hits, 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_GenericAimProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_GenericFireProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructFromParams@CTCPhysicsRigidBody@@UAEXABVCTCParamsBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructFromParams@CTCPhysicsStandard@@UAEXABVCTCParamsBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CTCClock@@UAEXABVCTCBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCActivationTrigger@@MAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCOwnedEntity@@MAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QuitMidGame@CTCTavernGameSpotTheAddition@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

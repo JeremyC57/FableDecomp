@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	006af700	split_unknown	->	split_fixable	2	?ConstructFromParams@CTCPhysicsBase_Methods@@QAEXABUCTCPhysicsBaseParams@@@Z
+MOVE	00723570	agree_unverified	->	agree_pdb	1	?ConstructFromParams@CTCPhysicsStandard@@UAEXABVCTCParamsBase@@@Z
+MOVE	007327b0	agree_unverified	->	agree_pdb	1	?Copy@CTCClock@@UAEXABVCTCBase@@@Z
+MOVE	00759900	agree_unverified	->	agree_pdb	1	?ConstructFromParams@CTCPhysicsRigidBody@@UAEXABVCTCParamsBase@@@Z
+MOVE	0077b0d0	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCActivationTrigger@@MAEXAAVCPersistContext@@_N@Z
+MOVE	007d8140	agree_unverified	->	agree_pdb	1	?QuitMidGame@CTCTavernGameSpotTheAddition@@UAEXXZ
+MOVE	007e8460	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCOwnedEntity@@MAEXAAVCPersistContext@@_N@Z
+MOVE	008bfa60	agree_unverified	->	agree_pdb	1	??0CCreatureAction_GenericFireProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008bfac0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008bfb20	agree_unverified	->	agree_pdb	1	??0CCreatureAction_GenericAimProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

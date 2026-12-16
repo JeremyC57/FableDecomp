@@ -30,15 +30,15 @@ class CCombatActionBase { public:
 
 class CCreatureAction_GenericAimProjectileWeapon : public CCombatActionBase { public:
     unsigned char _body[0x110];             // sizeof = 0x114
-    CCreatureAction_GenericAimProjectileWeapon(CThingCreatureBase* owner, CThing* target);   // 0x008BFB20
+    CCreatureAction_GenericAimProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFB20 (Ego_r + FableWin AAV, 0)
 };
 class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase { public:
     unsigned char _body[0x110];
-    CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase* owner, CThing* target);  // 0x008BFA60
+    CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFA60 (Ego_r + FableWin AAV, 0)
 };
 class CCreatureAction_GenericLoadProjectileWeapon : public CCombatActionBase { public:
     unsigned char _body[0x110];
-    CCreatureAction_GenericLoadProjectileWeapon(CThingCreatureBase* owner, CThing* target);  // 0x008BFAC0
+    CCreatureAction_GenericLoadProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFAC0 (Ego_r + FableWin AAV, 0)
 };
 
 struct CCountedPointer {
@@ -80,11 +80,11 @@ struct CCombatSequence_GenericRangedAttack : CCombatSequenceBase {
 void CCombatSequence_GenericRangedAttack::OnCreate()
 {
     CCountedPointer action;
-    action = new CCreatureAction_GenericAimProjectileWeapon(GetCreature(), GetTarget());
+    action = new CCreatureAction_GenericAimProjectileWeapon(*GetCreature(), *(CThingCreatureBase*)GetTarget());
     PushAction(*(CCombatAction*)&(action));
-    action = new CCreatureAction_GenericFireProjectileWeapon(GetCreature(), GetTarget());
+    action = new CCreatureAction_GenericFireProjectileWeapon(*GetCreature(), *(CThingCreatureBase*)GetTarget());
     PushAction(*(CCombatAction*)&(action));
-    action = new CCreatureAction_GenericLoadProjectileWeapon(GetCreature(), GetTarget());
+    action = new CCreatureAction_GenericLoadProjectileWeapon(*GetCreature(), *(CThingCreatureBase*)GetTarget());
     PushAction(*(CCombatAction*)&(action));
     CCombatSequenceBase::OnCreate();
 }

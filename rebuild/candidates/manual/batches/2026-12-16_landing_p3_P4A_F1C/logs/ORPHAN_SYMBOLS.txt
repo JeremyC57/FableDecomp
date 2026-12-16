@@ -1,0 +1,9 @@
+??0CCreatureAction_GenericAimProjectileWeapon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfb20
+??0CCreatureAction_GenericFireProjectileWeapon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfa60
+??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfac0
+?ConstructFromParams@CTCPhysicsBase@@UAEXPAVCTCParamsBase@@@Z	006af700
+?ConstructFromParams@CTCPhysicsRigidBody@@UAEXPAVCTCParamsBase@@@Z	00759900
+?ConstructFromParams@CTCPhysicsStandard@@UAEXPAVCTCParamsBase@@@Z	00723570
+?Copy@CTCClock@@QAEXPBV1@@Z	007327b0
+?OnSerialise@CTCOwnedEntity@@QAEXAAVCPersistContext@@_N@Z	007e8460
+?QuitMidGame@CTCTavernGameSpotTheAddition@@QAEXXZ	007d8140

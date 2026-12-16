@@ -1,4 +1,7 @@
-// CCreatureAction_GenericFireProjectileWeapon::CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
+// CCreatureAction_GenericFireProjectileWeapon::CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
+// Leaf: ??0CCreatureAction_GenericFireProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+// PDB: Ego_r.pdb + FableWin.pdb ??0CCreatureAction_GenericFireProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z (both parameters CThingCreatureBase&; the base is
+//   ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z, Ego_r). R11 tier B + CALLMATCH 0x00906050.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BFA60, oracle length 58 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -20,15 +23,15 @@ class CSoundPair { public:
 
 class CCombatActionBase { public:
     virtual void v00();
-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+    CCombatActionBase(CThingCreatureBase& owner, CThing& thing, long actionCode, const CSoundPair& sound);   // 0x00857F30 (Ego_r.pdb AAV / AAV)
 };
 
 class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase { public:
     virtual void v00();
-    CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase* owner, CThing* thing);
+    CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target);
 };
 
-CCreatureAction_GenericFireProjectileWeapon::CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 150, CSoundPair())
+CCreatureAction_GenericFireProjectileWeapon::CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target)
+    : CCombatActionBase(owner, (CThing&)target, 150, CSoundPair())
 {
 }

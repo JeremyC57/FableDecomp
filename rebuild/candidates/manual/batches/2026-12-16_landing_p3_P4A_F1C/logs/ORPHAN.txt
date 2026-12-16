@@ -1,0 +1,13 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16297 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 22881 landed candidate objects
+orphan check: symbol cache 22881 hits, 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_GenericAimProjectileWeapon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_GenericFireProjectileWeapon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructFromParams@CTCPhysicsBase@@UAEXPAVCTCParamsBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructFromParams@CTCPhysicsRigidBody@@UAEXPAVCTCParamsBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructFromParams@CTCPhysicsStandard@@UAEXPAVCTCParamsBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CTCClock@@QAEXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCOwnedEntity@@QAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QuitMidGame@CTCTavernGameSpotTheAddition@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

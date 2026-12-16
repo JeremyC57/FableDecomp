@@ -1,9 +1,11 @@
-// CTCPhysicsRigidBody::ConstructFromParams(CTCParamsBase* params) -- base CTCPhysicsBase construction from the params (position), then the params' orientation set copied into RHSet and OldRHSet
-// Leaf: ConstructFromParams
+// CTCPhysicsRigidBody::ConstructFromParams(const CTCParamsBase& params) -- base CTCPhysicsBase construction from the params (position), then the params' orientation set copied into RHSet and OldRHSet
+// Leaf: ?ConstructFromParams@CTCPhysicsRigidBody@@UAEXABVCTCParamsBase@@@Z
+// PDB: Ego_r.pdb + FableWin.pdb ?ConstructFromParams@CTCPhysicsRigidBody@@UAEXABVCTCParamsBase@@@Z (const reference; the base
+//   ?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z, both PDBs).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00759900, 99 bytes. CTCPhysicsRigidBody vtable 0x0126996C slot 3 (catalog "vfunc_3"; the
 //   CTCPhysicsBase slot-3 body 0x006AF700 is labelled CTCPhysicsBase::ConstructFromParams).
-// Callees: CTCPhysicsBase::ConstructFromParams(CTCParamsBase*) @ 0x006AF700 (called non-virtually).
+// Callees: CTCPhysicsBase::ConstructFromParams(const CTCParamsBase&) @ 0x006AF700 (called non-virtually).
 // Layout: engine/CTCPhysicsRigidBody.h (PDB, 16-byte vectors) with retail 12-byte STLport vectors: CollisionNormal +0x40,
 //   CollidingVertexIndex +0x4c, Collidors +0x58, PPhysicsMeshInfo +0x64, RHSet +0x68 (PDB +0x74), OldRHSet +0x80 (PDB +0x8c).
 //   The physics params: Position +0x04 (read by the base), RHSet +0x10 (CRightHandedSet: Up, Forward).
@@ -19,7 +21,7 @@ struct CTCParamsPhysics : CTCParamsBase {
 };
 class CTCPhysicsBase { public:
     virtual void v000(); virtual void v001(); virtual void v002();
-    virtual void ConstructFromParams(CTCParamsBase* params);   // slot 3 (+0xc): 0x006AF700
+    virtual void ConstructFromParams(const CTCParamsBase& params);   // slot 3 (+0xc): 0x006AF700
     unsigned char _pad04[0x3c];                 // +0x04 CTCBase body .. Moving bits (+0x3c)
 };
 struct CTCPhysicsRigidBody : CTCPhysicsBase {
@@ -29,13 +31,13 @@ struct CTCPhysicsRigidBody : CTCPhysicsBase {
     void*           PPhysicsMeshInfo;           // +0x64
     CRightHandedSet RHSet;                      // +0x68
     CRightHandedSet OldRHSet;                   // +0x80
-    virtual void ConstructFromParams(CTCParamsBase* params);
+    virtual void ConstructFromParams(const CTCParamsBase& params);
 };
 
-void CTCPhysicsRigidBody::ConstructFromParams(CTCParamsBase* params)
+void CTCPhysicsRigidBody::ConstructFromParams(const CTCParamsBase& params)
 {
     CTCPhysicsBase::ConstructFromParams(params);
-    CTCParamsPhysics* physicsParams = static_cast<CTCParamsPhysics*>(params);
-    RHSet = physicsParams->RHSet;
-    OldRHSet = physicsParams->RHSet;
+    const CTCParamsPhysics& physicsParams = static_cast<const CTCParamsPhysics&>(params);
+    RHSet = physicsParams.RHSet;
+    OldRHSet = physicsParams.RHSet;
 }

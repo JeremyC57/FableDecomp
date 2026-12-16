@@ -12836,7 +12836,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__pop_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@00U1@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@PAH@Z	00720610	00721960
 ?sort_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	007214a0	00721960
 ?_M_insert_overflow@CDefPointerVector@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV2@ABU__false_type@@I_N@Z	005b3275	00721d30
-?ConstructFromParams@CTCPhysicsBase@@UAEXPAVCTCParamsBase@@@Z	006af700	00723570
+?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z	006af700	00723570
 ?SetThingStandingOn@CTCPhysicsBase@@QAEXPAV1@@Z	006af6d0	00723630
 ??0CTCPhysicsBase@@QAE@AAVCThing@@@Z	006b0730	00723fd0
 ??$__find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@0@@Z	00724a90	00724240
@@ -13287,9 +13287,9 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CActionTurnToFacePosition@NTCScriptedControl@@QAE@ABVC3DVector@@M@Z	007185d0	00904cd0
 ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	008b8590	00904f60
 ??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z	008cd0d0	00905550
-??0CCreatureAction_GenericAimProjectileWeapon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfb20	00906050
-??0CCreatureAction_GenericFireProjectileWeapon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfa60	00906050
-??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfac0	00906050
+??0CCreatureAction_GenericAimProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z	008bfb20	00906050
+??0CCreatureAction_GenericFireProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z	008bfa60	00906050
+??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z	008bfac0	00906050
 ??0CCreatureAction_GenericLeaderCommand@@QAE@AAVCThingCreatureBase@@0@Z	008bfb80	00906150
 ?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z	00905fd0	00906050
 ??0CCreatureAction_MidAttackSide@@QAE@AAVCThingCreatureBase@@0@Z	008b8200	009062a0

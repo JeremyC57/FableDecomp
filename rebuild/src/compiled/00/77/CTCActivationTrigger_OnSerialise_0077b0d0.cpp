@@ -1,5 +1,5 @@
 // CTCActivationTrigger::OnSerialise(CPersistContext& context, bool) -- persist the receptor's thing UID: saving takes it from the linked receptor (0 when none) and remaps it for the save; loading remaps a non-zero saved UID back
-// Leaf: ?OnSerialise@CTCActivationTrigger@@QAEXAAVCPersistContext@@_N@Z
+// Leaf: ?OnSerialise@CTCActivationTrigger@@MAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0077B0D0, length 232 bytes (+ int3 padding), `ret 8`.
 // Callees: CThing::IsLevelLess @ 0x004C7930, CTCBase::GetThingManager @ 0x00686AE0 (`mov eax,[0x013B8A1C] ; ret`),
 // CThingManager::RemapUIDForSerialisation(bool, bool, long, unsigned __int64) @ 0x0051E210 (edx:eax result),
@@ -12,17 +12,15 @@
 // Shape: the save and load arms each have their own Transfer (the default is a `0` literal bound to the const reference,
 // zeroed after the pushes); the zero register ebx serves the null UID, the default and the load-arm `> 0` test (unsigned
 // 64-bit: `ja`/`jbe`); the UID is assigned from the receptor first, then remapped in place.
-#define CTCBase CTCBaseLayout
+// F1-H1 (P4A): the class is the shared engine/CTCActivationTrigger.h (FABLE_RETAIL_CTCACTIVATIONTRIGGER_PASS32) with its guarded
+// OnSerialise opt-in (protected virtual, the CTCBase slot-1 override; Ego_r.pdb + FableWin.pdb
+// ?OnSerialise@CTCActivationTrigger@@MAEXAAVCPersistContext@@_N@Z), on CTCBase's polymorphic retail branch; was a row-local model on CTCBaseLayout.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCACTIVATIONTRIGGER_PASS32
+#define FABLE_RETAIL_CTCACTIVATIONTRIGGER_ONSERIALISE
 #include "engine/CTCBase.h"
-#undef CTCBase
-class CThingManager;
-
-class CTCBase : public CTCBaseLayout
-{
-protected:
-    CThingManager& GetThingManager();   // 0x00686AE0
-};
 #include "engine/CThing.h"
+#include "engine/CTCActivationTrigger.h"
 class CThingManager { public:
     unsigned __int64 RemapUIDForSerialisation(bool saving, bool levelLess, unsigned long level, unsigned __int64 uid) const;   // 0x0051E210 (Ego_r / FableWin ?RemapUIDForSerialisation@CThingManager@@QBE_K_N0K_K@Z)
 };
@@ -37,13 +35,6 @@ class CTCActivationReceptorBase {
 public:
     virtual void v00();
     CThing* ParentThing;                        // +0x04
-};
-class CTCActivationTrigger : public CTCBase {   // a real base keeps the vptr word 4 bytes wide next to the __int64
-public:
-    CTCActivationReceptorBase* PTCReceptor;     // +0x0c
-    unsigned __int64 ReceptorUID;               // +0x10
-    bool    Activated;                          // +0x18
-    void OnSerialise(CPersistContext& context, bool);
 };
 
 void CTCActivationTrigger::OnSerialise(CPersistContext& context, bool)

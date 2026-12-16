@@ -1,0 +1,5 @@
+004d43b9.obj ??_7CTCActivationTrigger@@6B@ retail 0123bbac slots 1 BAD notes 0
+  0 OK 004d8655 ??_ECTCActivationTrigger@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 0077b0d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 30, 1 emitted (our table is short)
+GATE2 BAD

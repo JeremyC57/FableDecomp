@@ -1,0 +1,9 @@
+??0CCreatureAction_GenericAimProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+??0CCreatureAction_GenericFireProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+?ConstructFromParams@CTCPhysicsRigidBody@@UAEXABVCTCParamsBase@@@Z
+?ConstructFromParams@CTCPhysicsStandard@@UAEXABVCTCParamsBase@@@Z
+?Copy@CTCClock@@UAEXABVCTCBase@@@Z
+?OnSerialise@CTCActivationTrigger@@MAEXAAVCPersistContext@@_N@Z
+?OnSerialise@CTCOwnedEntity@@MAEXAAVCPersistContext@@_N@Z
+?QuitMidGame@CTCTavernGameSpotTheAddition@@UAEXXZ

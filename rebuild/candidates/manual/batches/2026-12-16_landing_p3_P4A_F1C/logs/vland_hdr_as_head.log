@@ -1,0 +1,56 @@
+addr       parity           behav  name
+007e8460   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+007e8460   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007e8460   RELOCATION_MATCH PASS   OnSerialise
+007d8140   RELOCATION_MATCH PASS   QuitMidGame
+0077b0d0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0077b0d0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0077b0d0   WARN SHARED_HEADER_AVAILABLE CTCActivationReceptorBase (engine/CTCActivationReceptorBase.h)
+0077b0d0   RELOCATION_MATCH PASS   OnSerialise
+004d43b9   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004d43b9   WARN SHARED_HEADER_AVAILABLE CTCActivationTrigger (engine/CTCActivationTrigger.h)
+004d43b9   RELOCATION_MATCH PASS   CTCActivationTrigger
+007327b0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007327b0   WARN SHARED_HEADER_AVAILABLE CTCClock (engine/CTCClock.h)
+007327b0   MATCH            PASS   Copy
+008bfa60   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bfa60   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bfa60   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GenericFireProjectileWeapon (engine/CCreatureAction_GenericFireProjectileWeapon.h)
+008bfa60   RELOCATION_MATCH PASS   CCreatureAction_GenericFireProjectileWeapon
+008bfac0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bfac0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bfac0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GenericLoadProjectileWeapon (engine/CCreatureAction_GenericLoadProjectileWeapon.h)
+008bfac0   RELOCATION_MATCH PASS   CCreatureAction_GenericLoadProjectileWeapon
+008bfb20   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bfb20   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bfb20   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GenericAimProjectileWeapon (engine/CCreatureAction_GenericAimProjectileWeapon.h)
+008bfb20   RELOCATION_MATCH PASS   CCreatureAction_GenericAimProjectileWeapon
+00906050   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GenericAimProjectileWeapon (engine/CCreatureAction_GenericAimProjectileWeapon.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GenericFireProjectileWeapon (engine/CCreatureAction_GenericFireProjectileWeapon.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GenericLoadProjectileWeapon (engine/CCreatureAction_GenericLoadProjectileWeapon.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCombatSequence_GenericRangedAttack (engine/CCombatSequence_GenericRangedAttack.h)
+00906050   RELOCATION_MATCH PASS   OnCreate
+00723570   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00723570   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00723570   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+00723570   RELOCATION_MATCH PASS   ConstructFromParams
+00759900   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00759900   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00759900   WARN SHARED_HEADER_AVAILABLE CTCPhysicsRigidBody (engine/CTCPhysicsRigidBody.h)
+00759900   RELOCATION_MATCH PASS   ConstructFromParams
+
+WINS: 11
+  007e8460 RELOCATION_MATCH CTCOwnedEntity::?OnSerialise@CTCOwnedEntity@@MAEXAAVCPersistContext@@_N@Z
+  007d8140 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?QuitMidGame@CTCTavernGameSpotTheAddition@@UAEXXZ
+  0077b0d0 RELOCATION_MATCH CTCActivationTrigger::?OnSerialise@CTCActivationTrigger@@MAEXAAVCPersistContext@@_N@Z
+  004d43b9 RELOCATION_MATCH CTCActivationTrigger::??0CTCActivationTrigger@@QAE@AAVCThing@@@Z
+  007327b0 MATCH CTCClock::?Copy@CTCClock@@UAEXABVCTCBase@@@Z
+  008bfa60 RELOCATION_MATCH CCreatureAction_GenericFireProjectileWeapon::??0CCreatureAction_GenericFireProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+  008bfac0 RELOCATION_MATCH CCreatureAction_GenericLoadProjectileWeapon::??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+  008bfb20 RELOCATION_MATCH CCreatureAction_GenericAimProjectileWeapon::??0CCreatureAction_GenericAimProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+  00906050 RELOCATION_MATCH CCombatSequence_GenericRangedAttack::?OnCreate@CCombatSequence_GenericRangedAttack@@UAEXXZ
+  00723570 RELOCATION_MATCH CTCPhysicsStandard::?ConstructFromParams@CTCPhysicsStandard@@UAEXABVCTCParamsBase@@@Z
+  00759900 RELOCATION_MATCH CTCPhysicsRigidBody::?ConstructFromParams@CTCPhysicsRigidBody@@UAEXABVCTCParamsBase@@@Z
