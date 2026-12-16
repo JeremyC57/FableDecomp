@@ -1,0 +1,7 @@
+78:[step 6b] 05:56:23 +269s
+79-strong-definition pre-check: 20 row objects, 22 self hits compiled, 1 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+80-selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+81-new-self check (S2_CST-2): 9 new selves (0 homes define no copy, 0 anonymous-namespace), 185 candidate objects read (14 landed compiled, 0 not compilable), 1 define the self: 0 identical pick-any copies, 0 T3 pick-any debt
+82-0x0064CC11 new self (strong) v 0x0065431D (strong): ??0CStatBase@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z [S2_CST-2: a landed object defines the new self]
+83-[step stop] 05:57:14 +320s
+84-CHAIN_STOP strong-definition pre-check: a row object defines another landed row's self, or a landed object defines a new self of the kit, and one side is strong or the pick-any copies differ (an LNK2005 or a silent copy before the link)

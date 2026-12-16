@@ -1,0 +1,9 @@
+old_symbol	target
+??0CSubtitleRenderer@@QAE@PAVCGraphicDataBank@@@Z	0049166e
+?UpdateExperienceSpendPool@CTCInventoryExperience@@QAEXJJ@Z	0056ef6f
+?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMH@Z	005edff7
+??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NPAVCThing@@@Z	006a8240
+?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXJ_N@Z	006feae0
+??0COpinionReactionManager@@QAE@PAVCWorld@@@Z	007004b0
+?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NJ@Z	0072ac90
+?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXPAVCRegion@@@Z	0082ba00

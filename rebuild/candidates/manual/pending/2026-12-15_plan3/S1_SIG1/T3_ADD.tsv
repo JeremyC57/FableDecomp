@@ -1,0 +1,3 @@
+source	address	unit	reason
+plan3_S1_SIG1	0x0042E3CE	self respell	?InstallationComplete@@YI_NXZ (Ego_r + FableWin): the row returns int 0 / 1 and matches retail; spelt bool (return false / true) the object differs (objeq_rename FAIL, 3 sections), so the bool return needs a body that compiles to the retail int-shaped bytes (one build round, S1_SIG1)
+plan3_S1_SIG1	0x0064CC11	strong definer elsewhere	??0CStatBase@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z (Ego_r + FableWin): landed 0x0065431D already defines that spelling strongly (gate 6b, S1_SIG1 run 3: a landed object defines the new self), so the self respell of 0x0064CC11 (const CPlayerGuiDef&, objeq-equal) is dropped; 0x0065431D's copy must go first (declaration-only, the user-written ctor rule), then the respell

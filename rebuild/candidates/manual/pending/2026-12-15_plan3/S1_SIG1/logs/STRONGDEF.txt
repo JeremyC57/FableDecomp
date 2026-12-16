@@ -1,0 +1,1 @@
+HEAD	005bf654 (strong) v 0x005B1E5A (strong): ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z

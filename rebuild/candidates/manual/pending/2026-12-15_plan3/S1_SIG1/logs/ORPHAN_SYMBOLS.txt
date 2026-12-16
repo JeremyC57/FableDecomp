@@ -1,0 +1,15 @@
+??0COpinionReactionManager@@QAE@PAVCWorld@@@Z	007004b0
+??0CSubtitleRenderer@@QAE@PAVCGraphicDataBank@@@Z	0049166e
+??0CTCInterestingToVillagers@@QAE@PAVCThing@@@Z	004db0ca
+??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NPAVCThing@@@Z	006a8240
+?AddItem@CCategory@NInventory@@QAE_NPAVCThing@@_NJ@Z	005bf5a4
+?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z	0051df80
+?ClearOpinionSource@COpinionReactionManager@@QAEXPAVCThing@@_N@Z	007008c0
+?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMH@Z	005edff7
+?GiveTutorialForCategory@CTCHero@@QAE_NJ_N@Z	006c9fa0
+?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXPAVCRegion@@@Z	0082ba00
+?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXJ_N@Z	006feae0
+?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NJ@Z	0072ac90
+?TransferBinaryIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCMemoryDataInputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c8780
+?TransferBinaryIn@?$CPersistTraits@VCFaction@@@@QAEXPAVCMemoryDataInputStream@@PAVCFaction@@@Z	006ba8b0
+?UpdateExperienceSpendPool@CTCInventoryExperience@@QAEXJJ@Z	0056ef6f

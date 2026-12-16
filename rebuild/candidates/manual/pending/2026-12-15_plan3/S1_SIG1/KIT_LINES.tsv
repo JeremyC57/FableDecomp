@@ -1,0 +1,19 @@
+# N3 S1_SIG1: signature respell_existing_model lines (pointer->reference, long/int->enum, bool return) across S1_02..S1_46
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042e3ce	B6a_self_signature	signature	X_self	respell_existing_model	?InstallationComplete@@YI_NXZ	0042e3ce	
+0049166e	B6a_self_signature	signature	X_self	respell_existing_model	??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z	0049166e	
+0051df80	B2_binder_signature	signature	P_self	respell_existing_model	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z	004c97b0	
+004db0ca	B2_binder_signature	signature	P_self	respell_existing_model	??0CTCInterestingToVillagers@@QAE@AAVCThing@@@Z	004dc821	
+0056ef6f	B6a_self_signature	signature	X_self	respell_existing_model	?UpdateExperienceSpendPool@CTCInventoryExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	0056ef6f	
+006c9fa0	B2_binder_signature	signature	P_self	respell_existing_model	?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z	0057c2e6	
+005bf5a4	B2_binder_signature	signature	P_self	respell_existing_model	?AddItem@CCategory@NInventory@@QAE_NAAVCThing@@_NJ@Z	005bf654	
+005edff7	B6a_self_signature	signature	X_self	respell_existing_model	?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMW4EHeroAbility@@@Z	005edff7	
+0064cc11	B6a_self_signature	signature	X_self	respell_existing_model	??0CStatBase@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	0064cc11	
+006a8240	B6a_self_signature	signature	X_self	respell_existing_model	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z	006a8240	
+006ba8b0	B2_binder_signature	signature	P_self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@VCFaction@@@@QAEXAAVCMemoryDataInputStream@@AAVCFaction@@@Z	006babd0	
+006c8780	B2_binder_signature	signature	P_self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCMemoryDataInputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c9a10	
+006feae0	B6a_self_signature	signature	X_self	respell_existing_model	?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z	006feae0	
+007004b0	B6a_self_signature	signature	X_self	respell_existing_model	??0COpinionReactionManager@@QAE@ABVCWorld@@@Z	007004b0	
+0072ac90	B6a_self_signature	signature	X_self	respell_existing_model	?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NW4EHeroAbility@@@Z	0072ac90	
+007008c0	B2_binder_signature	signature	P_self	respell_existing_model	?ClearOpinionSource@COpinionReactionManager@@QAEXAAVCThing@@_N@Z	00780c80,00784500,007846b0,007849c0,00784bd0	
+0082ba00	B6a_self_signature	signature	X_self	respell_existing_model	?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXABVCRegion@@@Z	0082ba00	

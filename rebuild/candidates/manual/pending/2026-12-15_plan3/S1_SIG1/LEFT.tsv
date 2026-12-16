@@ -1,0 +1,3 @@
+owner	target	X	P	reason
+0042e3ce	0042e3ce	?InstallationComplete@@YIHXZ	?InstallationComplete@@YI_NXZ	objeq_rename and leafeq fail: OBJEQ_RENAME FAIL (1 map lines, 3 sections, 5 symbols)
+0064cc11	0064cc11	??0CStatBase@NPlayerGui@@QAE@PAVCPlayerGuiDef@@@Z	??0CStatBase@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	FAIL (gate 6b): landed 0x0065431D defines the PDB spelling strongly; dropped (T3_ADD)

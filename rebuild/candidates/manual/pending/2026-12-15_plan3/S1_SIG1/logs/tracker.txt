@@ -1,0 +1,18 @@
+moves 15 expected 15
+
+MOVE	0049166e	split_fixable	->	agree_pdb	1	??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z
+MOVE	004db0ca	split_fixable	->	agree_pdb	1	??0CTCInterestingToVillagers@@QAE@AAVCThing@@@Z
+MOVE	0051df80	split_fixable	->	agree_pdb	1	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z
+MOVE	0056ef6f	split_fixable	->	agree_pdb	1	?UpdateExperienceSpendPool@CTCInventoryExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z
+MOVE	005bf5a4	split_fixable	->	agree_pdb	1	?AddItem@CCategory@NInventory@@QAE_NAAVCThing@@_NJ@Z
+MOVE	005edff7	split_fixable	->	agree_pdb	1	?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMW4EHeroAbility@@@Z
+MOVE	006a8240	split_fixable	->	agree_pdb	1	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z
+MOVE	006ba8b0	split_fixable	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@VCFaction@@@@QAEXAAVCMemoryDataInputStream@@AAVCFaction@@@Z
+MOVE	006c8780	split_fixable	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCMemoryDataInputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z
+MOVE	006c9fa0	split_fixable	->	agree_pdb	1	?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z
+MOVE	006feae0	split_fixable	->	agree_pdb	1	?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z
+MOVE	007004b0	split_fixable	->	agree_pdb	1	??0COpinionReactionManager@@QAE@ABVCWorld@@@Z
+MOVE	007008c0	split_fixable	->	agree_pdb	1	?ClearOpinionSource@COpinionReactionManager@@QAEXAAVCThing@@_N@Z
+MOVE	0072ac90	split_fixable	->	agree_pdb	1	?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NW4EHeroAbility@@@Z
+MOVE	0082ba00	split_fixable	->	agree_pdb	1	?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXABVCRegion@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

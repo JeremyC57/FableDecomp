@@ -1,0 +1,19 @@
+orphan check: 15 symbols lose their last address
+orphan check: operator ??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NPAVCThing@@@Z: 3 class-token rows, 3 define or spell it (preprocessed text)
+orphan check: 23223 landed candidate objects
+orphan check: symbol cache 23223 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0COpinionReactionManager@@QAE@PAVCWorld@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSubtitleRenderer@@QAE@PAVCGraphicDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCInterestingToVillagers@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddItem@CCategory@NInventory@@QAE_NPAVCThing@@_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearOpinionSource@COpinionReactionManager@@QAEXPAVCThing@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GiveTutorialForCategory@CTCHero@@QAE_NJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXPAVCRegion@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCMemoryDataInputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCFaction@@@@QAEXPAVCMemoryDataInputStream@@PAVCFaction@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateExperienceSpendPool@CTCInventoryExperience@@QAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared

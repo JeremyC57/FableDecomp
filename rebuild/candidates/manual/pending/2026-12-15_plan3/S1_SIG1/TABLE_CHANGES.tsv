@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	??0CTCInterestingToVillagers@@QAE@PAVCThing@@@Z	004db0ca	004dc821	respell_batch S1_SIG1: every binder of this spelling is respelt (004dc821)
+delete	?AddItem@CCategory@NInventory@@QAE_NPAVCThing@@_NJ@Z	005bf5a4	005bf654	respell_batch S1_SIG1: every binder of this spelling is respelt (005bf654)
+delete	?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z	0051df80	004c97b0	respell_batch S1_SIG1: every binder of this spelling is respelt (004c97b0)
+delete	?ClearOpinionSource@COpinionReactionManager@@QAEXPAVCThing@@_N@Z	007008c0	00784bd0	respell_batch S1_SIG1: every binder of this spelling is respelt (00780c80,00784500,007846b0,007849c0,00784bd0)
+delete	?GiveTutorialForCategory@CTCHero@@QAE_NJ_N@Z	006c9fa0	0057c2e6	respell_batch S1_SIG1: every binder of this spelling is respelt (0057c2e6)
+delete	?TransferBinaryIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCMemoryDataInputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c8780	006c9a10	respell_batch S1_SIG1: every binder of this spelling is respelt (006c9a10)
+delete	?TransferBinaryIn@?$CPersistTraits@VCFaction@@@@QAEXPAVCMemoryDataInputStream@@PAVCFaction@@@Z	006ba8b0	006babd0	respell_batch S1_SIG1: every binder of this spelling is respelt (006babd0)
+add	??0CTCInterestingToVillagers@@QAE@AAVCThing@@@Z	004db0ca	004dc821	respell_batch S1_SIG1: the PDB spelling, bound by 004dc821
+add	?TransferBinaryIn@?$CPersistTraits@VCFaction@@@@QAEXAAVCMemoryDataInputStream@@AAVCFaction@@@Z	006ba8b0	006babd0	respell_batch S1_SIG1: the PDB spelling, bound by 006babd0
