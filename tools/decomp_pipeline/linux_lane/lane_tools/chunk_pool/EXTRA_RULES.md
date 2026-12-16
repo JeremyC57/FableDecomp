@@ -995,4 +995,8 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   - C7-H1, header claims for PDB-hint rows: a guarded add-only declaration, exactly the PDB's spelling and access, in a small
     header kit; each header drops out on its own (T3 line) if an includer changes or a row is NEQ. A new virtual is never an
     add-only claim (vftable unit kit). A binder model whose size contradicts the hint's class goes to the identity list first.
+  - 6B-R1: step 6b does not excuse a thin row whose parent is changed in the same kit; land the parent first. (A future rule may
+    excuse it only where the kit's staged parent object emits the same symbol and the parent's own verdict is HEAD debt.)
+  - C6-R1: an STL pilot's first pass uses the unmodified shared stlport header even when the header is claimed; a header edit is a
+    coordinator question with its includer count.
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
