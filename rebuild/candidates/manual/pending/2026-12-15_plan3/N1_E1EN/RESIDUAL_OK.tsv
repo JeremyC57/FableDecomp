@@ -1,0 +1,2 @@
+symbol	reason
+??1CEnginePrimitiveManager2DSprites@@UAE@XZ	N1_E1EN: the spelling stays the self of 0x00BB1900 (its own row and test define it there, the retail ~CEnginePrimitiveManager2DSprites); 0x00BC7B20 only drops it, and its unchanged self-contained test names the old class in a local model; the census (object truth) shows no landed row binds it at 0x00BC7B20

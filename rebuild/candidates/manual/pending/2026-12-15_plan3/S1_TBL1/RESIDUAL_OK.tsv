@@ -1,0 +1,2 @@
+symbol	reason
+?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z	respell_batch: the text census greps `CTCTalk::PlaySpeech`, which also matches 9 other landed rows and 5 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006E3B10

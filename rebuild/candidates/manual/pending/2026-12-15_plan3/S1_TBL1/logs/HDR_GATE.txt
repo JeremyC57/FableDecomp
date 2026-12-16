@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/01/22/CTCOracleMinigame_dynamicatexitdestructorfornotextentry_01229de0.cpp: 1 declarations added to the local model of CTCTalk, which has a shared header

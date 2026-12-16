@@ -1,0 +1,1 @@
+HEAD	01229de0 (strong) v 0x007E5FF0 (strong): ?GetTextWithNarrator@CTCOracleMinigame@@QAE?AVCWideString@@K@Z

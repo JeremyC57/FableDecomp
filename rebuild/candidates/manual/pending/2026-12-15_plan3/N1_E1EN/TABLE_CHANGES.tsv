@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?Dtor@CEnginePrimitiveManagerParticleGroup@@QAEXXZ	0099a300	00bbd660	N1_E1EN: 0x00BBD660 becomes a thin row of 0x00BBBF40; no other landed row binds ?Dtor@CEnginePrimitiveManagerParticleGroup@@QAEXXZ at 0x0099A300
+add	??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z	00bbd660	00bbbf40	N1_E1EN: the RTTI deleting destructor, bound by the vftable store of 0x00BBBF40
+delete	?Dtor@CEnginePrimitiveChangerManager@@QAEXXZ	0099a300	00bc5e10	N1_E1EN: 0x00BC5E10 becomes a thin row of 0x00BC5570; no other landed row binds ?Dtor@CEnginePrimitiveChangerManager@@QAEXXZ at 0x0099A300
+add	??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z	00bc5e10	00bc5570	N1_E1EN: the RTTI deleting destructor, bound by the vftable store of 0x00BC5570
+delete	?CEnginePrimitive2DViewportManager_dtor@@YIXPAVCEnginePrimitive2DViewportManager@@@Z	0099a300	00be25d0	N1_E1EN: 0x00BE25D0 becomes a thin row of 0x00BE1E20; no other landed row binds ?CEnginePrimitive2DViewportManager_dtor@@YIXPAVCEnginePrimitive2DViewportManager@@@Z at 0x0099A300
+add	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z	00be25d0	00be1e20	N1_E1EN: the RTTI deleting destructor, bound by the vftable store of 0x00BE1E20
+delete	?Dtor@CEngineWaterSettings@@QAEXXZ	0099a300	00bea760	N1_E1EN: 0x00BEA760 becomes a thin row of 0x00BE9920; no other landed row binds ?Dtor@CEngineWaterSettings@@QAEXXZ at 0x0099A300
+add	??_GCEngineWaterSettings@@UAEPAXI@Z	00bea760	00be9920	N1_E1EN: the RTTI deleting destructor, bound by the vftable store of 0x00BE9920
+delete	?CEnginePrimitiveManagerText_dtor@@YIXPAVCEnginePrimitiveManagerText@@@Z	00bc7b20	00bc7b00	N1_E1EN: 0x00BC7B00 becomes a thin row of 0x00BC6B50; no other landed row binds this stand-in at 0x00BC7B20
+add	??_GCEnginePrimitiveManagerText@@UAEPAXI@Z	00bc7b00	00bc6b50	N1_E1EN: the RTTI deleting destructor, bound by the vftable store of 0x00BC6B50

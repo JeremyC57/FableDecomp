@@ -1,0 +1,10 @@
+address	leaf
+00bbbf40	??0CEnginePrimitiveManagerParticleGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bbd660	??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z
+00bc5570	??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bc5e10	??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z
+00be25d0	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z
+00be9920	??0CEngineWaterSettings@@QAE@XZ
+00bea760	??_GCEngineWaterSettings@@UAEPAXI@Z
+00bc7b00	??_GCEnginePrimitiveManagerText@@UAEPAXI@Z
+00bc7b20	??1CEnginePrimitiveManagerText@@UAE@XZ

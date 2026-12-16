@@ -1,0 +1,17 @@
+# tracker dry run (land_check steps 0-3 + naming_status on the applied tree, tip 2c0936ade1)
+moves 6
+MOVE	00bbd660	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z
+MOVE	00bc5e10	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z
+MOVE	00bc7b00	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerText@@UAEPAXI@Z
+MOVE	00bc7b20	split_fixable	->	agree_pdb	1	??1CEnginePrimitiveManagerText@@UAE@XZ
+MOVE	00be25d0	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z
+MOVE	00bea760	rtti_identified	->	agree_pdb	1	??_GCEngineWaterSettings@@UAEPAXI@Z
+gain_spelling 0
+REC	00bc7b20	split_fixable	2	->	agree_pdb	1	??1CEnginePrimitiveManagerText@@UAE@XZ (self)
+REC	00bb1900	agree_pdb	1	->	agree_pdb	1	??1CEnginePrimitiveManager2DSprites@@UAE@XZ (00bb18e0,self)
+REC	0099a300	split_fixable	57	->	split_fixable	53	??1CBaseClassNonCopyable@@MAE@XZ (0049dd50,00561980,00719120,self) || ??1CBaseClassNonCopyable@@QAE@XZ (00a8e040) || ??1CBaseClassNonCopyable@@UAE@XZ (009e5c90) || ?BaseDtor_0099a300@@YIXPAX@Z (004016
+REC	00bbd660	rtti_identified	1	->	agree_pdb	1	??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z (00bbbf40,self)
+REC	00bc5e10	rtti_identified	1	->	agree_pdb	1	??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z (00bc5570,self)
+REC	00be25d0	rtti_identified	1	->	agree_pdb	1	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z (00be1e20,self)
+REC	00bea760	rtti_identified	1	->	agree_pdb	1	??_GCEngineWaterSettings@@UAEPAXI@Z (00be9920,self)
+REC	00bc7b00	rtti_identified	1	->	agree_pdb	1	??_GCEnginePrimitiveManagerText@@UAEPAXI@Z (00bc6b50,self)

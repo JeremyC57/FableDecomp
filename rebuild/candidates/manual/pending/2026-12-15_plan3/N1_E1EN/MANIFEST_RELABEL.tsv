@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+00bbd660	CEnginePrimitiveManagerParticleGroup	`scalar deleting destructor'	`scalar_deleting_destructor'	CEnginePrimitiveManagerParticleGroup
+00bc5e10	CEnginePrimitiveChangerManager	`scalar deleting destructor'	`scalar_deleting_destructor'	CEnginePrimitiveChangerManager
+00be25d0	CEnginePrimitive2DViewportManager	`scalar deleting destructor'	`scalar_deleting_destructor'	CEnginePrimitive2DViewportManager
+00bea760	CEngineWaterSettings	`scalar deleting destructor'	`scalar_deleting_destructor'	CEngineWaterSettings
+00bc7b00	CEnginePrimitiveManagerText	`scalar deleting destructor'	`scalar_deleting_destructor'	CEnginePrimitiveManagerText
+00bc7b20	CEnginePrimitiveManagerText	~CEnginePrimitiveManagerText	~CEnginePrimitiveManager2DSprites	CEnginePrimitiveManager2DSprites

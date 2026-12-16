@@ -1,0 +1,11 @@
+# N1 round 12 hand definer census of the 6 new selves (orphan_check.py --symbols, patch 01 tree with the kit applied, tip 2c0936ade1)
+symbol	row	use	verdict
+??1CEnginePrimitiveManagerText@@UAE@XZ	00bc6b50	defines	ORPHAN
+??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z	00be1e20	defines	ORPHAN
+??_GCEnginePrimitiveManagerText@@UAEPAXI@Z	00bc6b50	defines	ORPHAN
+# comdat_cmp of each outside definer's copy against the kit's own thin-row objects (catalog flags)
+??1CEnginePrimitiveManagerText@@UAE@XZ 00bc6b50 v 00bc7b20: IDENTICAL
+??1CEnginePrimitiveManagerText@@UAE@XZ 00bc6b50 v 00bc7b00: IDENTICAL
+??_GCEnginePrimitiveManagerText@@UAEPAXI@Z 00bc6b50 v 00bc7b00: IDENTICAL
+??_GCEnginePrimitiveManagerText@@UAEPAXI@Z 00bc6b50 v 00bc7b20: IDENTICAL
+??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z 00be1e20 v 00be25d0: IDENTICAL

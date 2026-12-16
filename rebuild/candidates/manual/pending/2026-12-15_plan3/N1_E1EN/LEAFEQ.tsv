@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+00bbbf40	??0CEnginePrimitiveManagerParticleGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerParticleGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bbd660	?ScalarDeletingDestructor@CEnginePrimitiveManagerParticleGroup@@QAEPAXI@Z	??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z	?Dtor@CEnginePrimitiveManagerParticleGroup@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ
+00bc5570	??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bc5e10	?ScalarDeletingDestructor@CEnginePrimitiveChangerManager@@QAEPAXI@Z	??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z	?Dtor@CEnginePrimitiveChangerManager@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ
+00be25d0	?CEnginePrimitive2DViewportManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitive2DViewportManager@@HI@Z	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z	?CEnginePrimitive2DViewportManager_dtor@@YIXPAVCEnginePrimitive2DViewportManager@@@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00be9920	??0CEngineWaterSettings@@QAE@XZ	??0CEngineWaterSettings@@QAE@XZ
+00bea760	?ScalarDeletingDestructor@CEngineWaterSettings@@QAEPAXI@Z	??_GCEngineWaterSettings@@UAEPAXI@Z	?Dtor@CEngineWaterSettings@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ
+00bc7b00	?CEnginePrimitiveManagerText_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerText@@HI@Z	??_GCEnginePrimitiveManagerText@@UAEPAXI@Z	?CEnginePrimitiveManagerText_dtor@@YIXPAVCEnginePrimitiveManagerText@@@Z	??1CEnginePrimitiveManagerText@@UAE@XZ
+00bc7b20	??1CEnginePrimitiveManager2DSprites@@UAE@XZ	??1CEnginePrimitiveManagerText@@UAE@XZ
