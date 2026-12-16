@@ -1,0 +1,3 @@
+SAME	0x006CD2F0 selection 1 -> 2 (pickany) v 0x006CDB50 (pickany): ??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x006CD2F0 selection 1 -> 2 (pickany) v 0x006CDB90 (pickany): ??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x006CD2F0 selection 1 -> 2 (pickany) v 0x00918B90 (pickany): ??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z [comdat_cmp IDENTICAL]

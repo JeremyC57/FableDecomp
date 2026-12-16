@@ -1,0 +1,9 @@
+home	definer	selection	size	hash	symbol	verdict_v_home
+006cd2f0	006cd2f0	2	182	89889cd03c92	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z	IDENTICAL
+006cd2f0	006cdb50	2	182	89889cd03c92	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z	IDENTICAL
+006cd2f0	006cdb90	2	182	89889cd03c92	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z	IDENTICAL
+006cd2f0	00918b90	2	182	89889cd03c92	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z	IDENTICAL
+006cd2f0	006cd2f0	2	19	2af86130205e	?StatGetTypeName@CCreatureNavigationDef@@SI?AVCCharString@@XZ	IDENTICAL
+006cd2f0	006cdb50	2	19	2af86130205e	?StatGetTypeName@CCreatureNavigationDef@@SI?AVCCharString@@XZ	IDENTICAL
+006cd2f0	006cdb90	2	19	2af86130205e	?StatGetTypeName@CCreatureNavigationDef@@SI?AVCCharString@@XZ	IDENTICAL
+006cd2f0	00918b90	2	19	2af86130205e	?StatGetTypeName@CCreatureNavigationDef@@SI?AVCCharString@@XZ	IDENTICAL

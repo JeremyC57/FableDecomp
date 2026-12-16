@@ -1,0 +1,2 @@
+id	address	finding	evidence	next
+S2_FC8S-1	006cd2f0	Selection fix of the NODUPLICATES home whose caller copies S2_FC8 made identical (S2_SUBDEF-4)	logs/COPIES_BEFORE_AFTER.tsv	-
