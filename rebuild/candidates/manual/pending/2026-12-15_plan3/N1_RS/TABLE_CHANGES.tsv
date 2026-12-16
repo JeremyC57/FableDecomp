@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?ReadWithChunking@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z	009964e0	00996be0	N1_RS: 0x00996BE0 was its only binder (the line names it as the witness; source grep: no other landed source or test declares CDataInputStream::ReadWithChunking) and, as a thin row of the 0x00993B50 unit, now binds the PDB ?CopyTo@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z (Ego_r lib_data_stream.obj proc 105), whose line 009964e0 / 00ae3c30 already exists

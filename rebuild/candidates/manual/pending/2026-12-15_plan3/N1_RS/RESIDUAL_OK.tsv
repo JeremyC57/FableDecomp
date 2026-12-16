@@ -1,0 +1,2 @@
+symbol	reason
+?ReadWithChunking@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z	N1_RS: the text hits name another class: 0x009964E0 and its test define CDataInputStreamReader::ReadWithChunking (the stand-in self ?ReadWithChunking@CDataInputStreamReader@@QAEXAAVCDataOutputStream@@K@Z, T3_ADD n1_rs 0x009964E0); 0x009CD330 names it in a comment only (its object binds ?CopyTo@CDataInputStream@@QAEXAAVCFileDataOutputStream@@K@Z)

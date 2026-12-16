@@ -1,0 +1,19 @@
+# PLAN3 N1 round 10 kit N1_RS: 0x00996BE0 ReadString and the five lib_data_stream functions it inlines (procs 14, 16, 92, 93, 94), plus the two deleting destructors the unit then emits, join the 0x00993B50 unit as Option S thin rows
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00993b50	lib_data_stream	self	self	unit_owner_port_leafeq	??0CDataInputStream@@QAE@PBEJJ@Z	00993b50	existing unit row (regrade: its object changes)
+00993af0	lib_data_stream	self	self	option_s_thin_leafeq	??0CDataStream@@IAE@XZ	00993af0	existing unit row (regrade: its object changes)
+00993b10	lib_data_stream	self	self	option_s_thin_leafeq	??1CDataStream@@UAE@XZ	00993b10	existing unit row (regrade: its object changes)
+00993b20	lib_data_stream	self	self	option_s_thin_leafeq	??0CDataInputStream@@QAE@XZ	00993b20	existing unit row (regrade: its object changes)
+00996ea0	lib_data_stream	self	self	option_s_thin_leafeq	??_GCDataStream@@UAEPAXI@Z	00996ea0	existing unit row (regrade: its object changes)
+00996ed0	lib_data_stream	self	self	option_s_thin_leafeq	??_GCDataInputStream@@UAEPAXI@Z	00996ed0	existing unit row (regrade: its object changes)
+00995dc0	lib_data_stream	self	self	option_s_thin_leafeq	??0CCompressedMemoryDataInputStream@@QAE@XZ	00995dc0	existing unit row (regrade: its object changes)
+00995df0	lib_data_stream	self	self	option_s_thin_leafeq	??1CCompressedMemoryDataInputStream@@UAE@XZ	00995df0	existing unit row (regrade: its object changes)
+00997240	lib_data_stream	self	self	option_s_thin_leafeq	??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z	00997240	existing unit row (regrade: its object changes)
+00993e00	lib_data_stream	self	self	option_s_thin_leafeq	??0CDataOutputStream@@QAE@XZ	00993e00	joins the unit; unchanged spelling
+00993e50	lib_data_stream	self	self	option_s_thin_leafeq	?WriteUBYTE@CDataOutputStream@@QAEXE@Z	00993e50	joins the unit; unchanged spelling
+00996af0	lib_data_stream	self	self	option_s_thin_leafeq	??0CMemoryDataOutputStream@@QAE@XZ	00996af0	joins the unit; unchanged spelling
+00996b30	lib_data_stream	self	self	option_s_thin_leafeq	??1CMemoryDataOutputStream@@UAE@XZ	00996b30	joins the unit; unchanged spelling
+00995e70	lib_data_stream	self	self	option_s_thin_leafeq	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ	00995e70	joins the unit; unchanged spelling
+00996be0	lib_data_stream	self	self	option_s_thin_leafeq	?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z	00996be0	joins the unit; unchanged spelling
+00996f00	lib_data_stream	self	self	option_s_thin_leafeq	??_GCDataOutputStream@@UAEPAXI@Z	00996f00	joins the unit; unchanged spelling
+009973c0	lib_data_stream	self	self	option_s_thin_leafeq	??_GCMemoryDataOutputStream@@UAEPAXI@Z	009973c0	joins the unit; unchanged spelling

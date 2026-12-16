@@ -1,0 +1,1 @@
+12f6a614a32b91f35a13a1c4de2a6da2e774de6b docs: EXTRA_RULES settles a same-object inlined member by unit membership, as for header-inline constructors
