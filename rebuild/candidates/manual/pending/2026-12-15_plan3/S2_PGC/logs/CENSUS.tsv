@@ -1,0 +1,4 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+??0CEnginePrimitiveParticleGroup@@QAE@MPBVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	00af08d0	0	rebuild/tests/00/ae/CParticleEmitter_PreparePrimitives_00aee560_test.cpp	ok
+??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1J111@Z	00af08d0	0	rebuild/tests/00/ae/CParticleEmitter_PreparePrimitives_00aee560_test.cpp	ok
+# residual binders: 0
