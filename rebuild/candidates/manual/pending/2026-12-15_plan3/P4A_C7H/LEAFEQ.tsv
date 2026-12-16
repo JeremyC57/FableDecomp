@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+007edb80	?IsWallMountTargeted@CTCCarriedActionUseFish@@QAE_NPAVCThing@@@Z	?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z		
+007edbe0	?OnActionUse@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z	?OnActionUse@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z	?IsWallMountTargeted@CTCCarriedActionUseFish@@QBE_NABVCThing@@@Z	?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z
+007edcd0	?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z	?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z	?IsWallMountTargeted@CTCCarriedActionUseFish@@QAE_NPAVCThingCreatureBase@@@Z	?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z
+007dff90	?StartTeleporting@CTCTeleporter@@QAEXPAVCThing@@@Z	?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z		
+007df6a0	?DoEffect@CTCWallMountEffects@@AAEXXZ	?DoEffect@CTCWallMountEffects@@AAEXXZ	?StartTeleporting@CTCTeleporter@@QAEXPAVCThingPlayerCreature@@@Z	?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z
+007e00d0	?FrameUpdate@CTCTeleporter@@UAEXXZ	?FrameUpdate@CTCTeleporter@@UAEXXZ	?StartTeleporting@CTCTeleporter@@QAEXPAVCThingPlayerCreature@@@Z	?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z
+009e4ae0	?DriveExists@CDriveManager@@QAEJG@Z	?DriveExists@CDriveManager@@QAE?AW4EDriveReturn@@G@Z		
+009f16f0	?AddPackage@CGameEventPackageSet_Methods@@QAEXPBVCGameEventPackage@@@Z	?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z		
+004aeaa0	?GetLocalGameEventPackageSet@CNetworkClient@@AAE_NPAVCGameEventPackageSet@@@Z	?GetLocalGameEventPackageSet@CNetworkClient@@AAE_NPAVCGameEventPackageSet@@@Z	?AddPackage@CGameEventPackageSet@@QAEXPAVCGameEventPackage@@@Z	?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z
+00b4a670	?CEnginePrimitiveRenderer2D_AddPrimitive@@YIXPAVCEnginePrimitiveRenderer2D@@HPAVCEngineInternalPrimitiveBase@@@Z	?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXAAVCEngineInternalPrimitiveBase@@@Z		
+00b324a0	?SetPersistentPrimitive@CEnginePrimitiveRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K_N@Z	?SetPersistentPrimitive@CEnginePrimitiveRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K_N@Z	?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXPAVCEngineInternalPrimitiveBase@@@Z	?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXAAVCEngineInternalPrimitiveBase@@@Z
+00baa6a0	?BuildBuffers@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXXZ	?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ		
+00babb50	??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@QAEXXZ	?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ

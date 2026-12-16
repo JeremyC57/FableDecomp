@@ -1,0 +1,6 @@
+007edb80	?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z	RELOCATION_MATCH	?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z
+007dff90	?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z	RELOCATION_MATCH	?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z
+009e4ae0	?DriveExists@CDriveManager@@QAE?AW4EDriveReturn@@G@Z	RELOCATION_MATCH	?DriveExists@CDriveManager@@QAE?AW4EDriveReturn@@G@Z
+009f16f0	?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z	MATCH	?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z
+00b4a670	?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXAAVCEngineInternalPrimitiveBase@@@Z	RELOCATION_MATCH	?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXAAVCEngineInternalPrimitiveBase@@@Z
+00baa6a0	?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ	RELOCATION_MATCH	?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ
