@@ -3924,7 +3924,7 @@ address	name	length	bytes
 00907fa0	CCreatureAction_TrollWhackGroundBase::GetEffectName	5	32c0c20400
 00993ba0	CDataInputStream::NeedsBufferedRead	5	32c0c20400
 009ea530	CConsole::ProcessInput	5	32c0c20400
-009ea540	_global::ReturnFalse_ret4_009ea540	5	32c0c20400
+009ea540	CConsole::ProcessBindKeyInput	5	32c0c20400
 00a19b70	CANavQuadTreeNode::IsNeighbourOf	5	32c0c20400
 00b23330	CIEngine::SetVideoOptions	5	32c0c20400
 00b28c40	CEngineComponent::LoadNewScene	5	32c0c20400
@@ -10653,7 +10653,7 @@ address	name	length	bytes
 00437990	CPlayerGui::AddHitByMelee	11	8b8950010000e9f1c32000
 004379a0	CPlayerGui::OnEventUnsheatheWeapon	11	8b89e8010000e97bcb2000
 004379b0	CPlayerGui::OnEventAttack	11	8b89e8010000e9cccb2000
-004379c0	_global::Forward_MoveCursor_via0x240_004379c0	11	8b8940020000e9a5fa2100
+004379c0	CPlayerGui::UpdateMouseCursor	11	8b8940020000e9a5fa2100
 004379d0	CPlayerGui::SetNPCNameDisplay	11	8b8948020000e955f82100
 004379e0	CPlayerGui::ShowScreenshotMessage	11	8b8948020000e995f82100
 00437a00	CPlayerGui::IsShowingScreenshotMessage	11	8b8948020000e935f82100
@@ -15456,8 +15456,8 @@ address	name	length	bytes
 007499b0	CTCNoise::GetInterfaceType	6	b837000000c3
 007499e0	CTCNoise::HasFrameUpdate	3	b001c3
 00749b30	CTCCupboard::OnCreate	1	c3
-00749c80	sub_00749c80	5	e96bffffff
-00749c90	sub_00749c90	5	e95bffffff
+00749c80	CTCCupboard::StartGetItemFromAnimation	5	e96bffffff
+00749c90	CTCCupboard::StartPutItemInAnimation	5	e95bffffff
 00749ca0	CTCCupboard::FrameUpdate	5	e99bfeffff
 0074d9f0	CTCCreatureGenerator::GetInterfaceType	6	b83d000000c3
 0074da20	CTCCreatureGenerator::IsComponentSerialisable	3	b001c3

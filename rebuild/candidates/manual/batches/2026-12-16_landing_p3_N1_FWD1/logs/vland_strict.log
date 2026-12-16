@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004379c0   RELOCATION_MATCH PASS   UpdateMouseCursor
+00749c80   RELOCATION_MATCH PASS   StartGetItemFromAnimation
+00749c90   RELOCATION_MATCH PASS   StartPutItemInAnimation
+009ea540   MATCH            PASS   ProcessBindKeyInput
+
+WINS: 4
+  004379c0 RELOCATION_MATCH CPlayerGui::?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z
+  00749c80 RELOCATION_MATCH CTCCupboard::?StartGetItemFromAnimation@CTCCupboard@@QAEXJ@Z
+  00749c90 RELOCATION_MATCH CTCCupboard::?StartPutItemInAnimation@CTCCupboard@@QAEXJ@Z
+  009ea540 MATCH CConsole::?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z

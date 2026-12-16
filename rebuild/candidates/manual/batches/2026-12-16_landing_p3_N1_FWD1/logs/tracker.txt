@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	004379c0	split_unknown	->	agree_pdb	1	?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z
+MOVE	00657470	split_fixable	->	agree_pdb	1	?MoveCursor@CDrawMouseCursor@NPlayerGui@@QAEXABVC2DVector@@@Z
+MOVE	00749bf0	split_fixable	->	agree_pdb	1	?StartAnimation@CTCCupboard@@AAEXJ@Z
+MOVE	00749c80	standin	->	agree_pdb	1	?StartGetItemFromAnimation@CTCCupboard@@QAEXJ@Z
+MOVE	00749c90	standin	->	agree_pdb	1	?StartPutItemInAnimation@CTCCupboard@@QAEXJ@Z
+MOVE	009ea540	agree_unverified	->	agree_pdb	1	?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -9829,8 +9829,8 @@ address	symbol	status	leaf_given
 00749b30	?OnCreate@CTCCupboard@@UAEXXZ	MATCH	OnCreate
 00749b40	?UpdateAnimation@CTCCupboard@@AAEXXZ	RELOCATION_MATCH	?UpdateAnimation@CTCCupboard@@AAEXXZ
 00749bf0	?StartAnimation@CTCCupboard@@AAEXJ@Z	RELOCATION_MATCH	?StartAnimation@CTCCupboard@@AAEXJ@Z
-00749c80	_Forward	RELOCATION_MATCH	sub_00749c80
-00749c90	_Forward	RELOCATION_MATCH	sub_00749c90
+00749c80	?StartGetItemFromAnimation@CTCCupboard@@QAEXJ@Z	RELOCATION_MATCH	?StartGetItemFromAnimation@CTCCupboard@@QAEXJ@Z
+00749c90	?StartPutItemInAnimation@CTCCupboard@@QAEXJ@Z	RELOCATION_MATCH	?StartPutItemInAnimation@CTCCupboard@@QAEXJ@Z
 00749d70	?SetAlwaysCreateCreaturesOnTrigger@CTCCreatureGenerator@@QAEX_N@Z	MATCH	SetAlwaysCreateCreaturesOnTrigger
 00749dd0	?SetAsActive@CTCCreatureGenerator@@QAEX_N@Z	MATCH	SetAsActive
 00749e40	?CloneFromCreator@CTCCreatureGenerator@@QAEXABV1@@Z	RELOCATION_MATCH	CloneFromCreator
@@ -30692,3 +30692,5 @@ address	symbol	status	leaf_given
 009973c0	??_GCMemoryDataOutputStream@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMemoryDataOutputStream@@UAEPAXI@Z
 009004e0	??0CAIStateGroup_BalverineCornered@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_BalverineCornered@@QAE@XZ
 006b8550	?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@ABVC3DVector@@M1MMM@Z	RELOCATION_MATCH	?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@ABVC3DVector@@M1MMM@Z
+004379c0	?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z	RELOCATION_MATCH	?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z
+009ea540	?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z	RELOCATION_MATCH	?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z

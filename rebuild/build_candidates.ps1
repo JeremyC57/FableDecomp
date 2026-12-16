@@ -27660,7 +27660,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009ea540'
-        Module = '_global'
+        Module = 'CConsole'
         Source = '00/9e/CThingFilterIsUnconscious_operator_009ea540.cpp'
         TestSource = '00/9e/CThingFilterIsUnconscious_operator_009ea540_test.cpp'
         PassPattern = 'AUTO_TINY_009ea540_TEST PASS'
@@ -75010,7 +75010,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004379c0'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004379c0.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004379c0_test.cpp'
         PassPattern = 'PASS_004379c0'
@@ -101806,14 +101806,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00749c80'
-        Module = '_gapscan'
+        Module = 'CTCCupboard'
         Source = '00/74/gapscan_sub00749c80_00749c80.cpp'
         TestSource = '00/74/gapscan_sub00749c80_00749c80_test.cpp'
         PassPattern = 'PASS_00749c80'
     }
     [pscustomobject]@{
         Address = '00749c90'
-        Module = '_gapscan'
+        Module = 'CTCCupboard'
         Source = '00/74/gapscan_sub00749c90_00749c90.cpp'
         TestSource = '00/74/gapscan_sub00749c90_00749c90_test.cpp'
         PassPattern = 'PASS_00749c90'

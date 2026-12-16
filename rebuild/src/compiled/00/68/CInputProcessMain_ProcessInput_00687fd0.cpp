@@ -1,5 +1,5 @@
 // CInputProcessMain::ProcessInput(const CInputEvent& event, CProcessedInput& processed) -- on a press of action 0x35 in normal play (world load status 0 or 9, nothing pending, no auto-save banner) take a quick photojournal screenshot (without the HUD while Shift is held) and mark the input handled; otherwise make the console on first use, let it see the event unless it is open, and on a non-type-1 event steer the player GUI's mouse cursor for action 0x47
-// Leaf: ProcessInput
+// Leaf: ?ProcessInput@CInputProcessMain@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 // NF64 (round 7, q10652): the local IsEventButtonPressed redeclaration on the derived class is gone; the calls bind the Ego_r.pdb +
 //   FableWin.pdb protected const CInputProcessGameBase member the header declares (FABLE_RETAIL_INPUTPROCESS_ZTARGET).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -15,15 +15,15 @@
 //   CGamePlayerInterface::GetMouseMovement 0x004458F0); CPlayerManager::GetMainPlayer 0x00449970; CPlayer::GetPControlledCreature
 //   0x00487DC0; the component map LowerBound 0x0040F020; GetAsyncKeyState (import 0x014402CC);
 //   CTCPhotojournalCapture::TakeQuickScreenshotNoHud 0x0055D490 / TakeQuickScreenshot 0x0055D180; operator new 0x00BFEA1A,
-//   CConsole ctor 0x009ECD80, CCountedPointer<CConsole>::Reset 0x00413520, CConsole::Get 0x00414C90, CConsole::ProcessInput
-//   0x009EA540 (a `xor al,al` stub); CPlayerGui::MoveCursor 0x004379C0; CProcessedInput::SetAsPerformedEvent 0x00A0D390.
+//   CConsole ctor 0x009ECD80, CCountedPointer<CConsole>::Reset 0x00413520, CConsole::Get 0x00414C90, CConsole::ProcessBindKeyInput
+//   0x009EA540 (a `xor al,al` stub; N1_FWD1: was spelt ProcessInput, which is 0x009EA530: Ego_r.pdb / FableWin.pdb call ProcessBindKeyInput here); CPlayerGui::UpdateMouseCursor 0x004379C0 (N1_FWD1: was the made-up MoveCursor); CProcessedInput::SetAsPerformedEvent 0x00A0D390.
 // Layout: the main game component singleton 0x013B86A0 (PPlayerManager +0x1c, PWorld +0x24 as Ego_r.pdb CMainGameComponent);
 //   CWorld RegionLoadStatus +0x104 and SaveGameLoadStatus +0xf8 (engine/CWorld.h, retail STLport 4.6 offsets; the landed
 //   CDrawMiniMap::Update 0x0064401C reads the same +0x104 region-load stage); g_bAutoSaveProgressShown
 //   0x013B89C1 and the player GUI 0x013B8790 as the landed sources name them; the console counted pointer 0x013CAA40 and
 //   CConsole +0x78 open flag (descriptive) as the landed CInputProcessConsole::ProcessInput 0x00687F80; CThing component bits
 //   +0x20 / map +0x44 as the landed CInputProcessQuickAccessMenu::ProcessInput 0x00690FD0 (kind 0x10E = word 8 bit 14).
-// Shape: the mouse movement is a NAMED C2DVector local (retail re-takes its address with `lea` for MoveCursor); passing the
+// Shape: the mouse movement is a NAMED C2DVector local (retail re-takes its address with `lea` for UpdateMouseCursor); passing the
 //   call result straight through pushes the returned pointer instead.
 #include "fable_compiler.h"
 extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int key);
@@ -103,7 +103,7 @@ public:
     static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ (inline)
 };
 class CPlayerGui { public:
-    void MoveCursor(const C2DVector& movement);    // 0x004379C0
+    void UpdateMouseCursor(const C2DVector& movement);   // 0x004379C0 (Ego_r / FableWin ?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z)
 };
 class CConsole { public:                                  // vtable 0x0129C600, 0x9c bytes
     virtual void v00();
@@ -111,7 +111,7 @@ class CConsole { public:                                  // vtable 0x0129C600, 
     bool          IsOpen;                          // +0x78 (descriptive)
     unsigned char _body[0x9c - 0x79];
     CConsole();                                    // 0x009ECD80
-    bool ProcessInput(const CInputEvent& event);   // 0x009EA540
+    bool ProcessBindKeyInput(const CInputEvent& event);   // 0x009EA540
 };
 template <class T> class CTBaseSingleton {
 public:
@@ -163,7 +163,7 @@ void CInputProcessMain::ProcessInput(const CInputEvent& event, CProcessedInput& 
         g_pConsole.Reset(new CConsole());
     if (g_pConsole.m_pObject->IsOpen)
         return;
-    if (CTBaseSingleton<CConsole>::Get().ProcessInput(event))
+    if (CTBaseSingleton<CConsole>::Get().ProcessBindKeyInput(event))
         processed.SetAsPerformedEvent();
     if (event.GetType() == 1)
         return;
@@ -171,6 +171,6 @@ void CInputProcessMain::ProcessInput(const CInputEvent& event, CProcessedInput& 
         IsEventGameAction(GAME_ACTION_INTERACT, event);
     else if (IsEventGameAction(GAME_ACTION_MOVE_MOUSE_ON_GUI, event)) {
         C2DVector movement = GetMouseMovement(event);
-        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().MoveCursor(movement);
+        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().UpdateMouseCursor(movement);
     }
 }

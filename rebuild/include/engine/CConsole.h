@@ -27,6 +27,12 @@ public:
 #ifdef FABLE_RETAIL_FRONTEND_INPUT_PASS33
     bool ProcessInput(const CInputEvent& event);
 #endif
+#ifdef FABLE_RETAIL_CCONSOLE_PROCESSBINDKEYINPUT
+    // Opt-in (N1_FWD1, 2026-12-16, row 0x009EA540): declaration only, no layout change. Ego_r.pdb + FableWin.pdb
+    // ?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z (lib_console2.obj, after ProcessInput in FableWin's order); retail is the
+    // 5-byte `xor al,al / ret 4` stub; its only caller, CInputProcessMain::ProcessInput 0x00687FD0, reaches it at 0x00688106.
+    bool ProcessBindKeyInput(const CInputEvent& event);
+#endif
 #ifdef FABLE_RETAIL_CCONSOLE_ACTIVE
     // Opt-in (agent DEF, 2026-12-06, rows 0x006344C0 CPlayer::InitModeConsole / 0x0062A110 CWorld::EAConsoleToggleState): FableWin.pdb
     // ?IsActive@CConsole@@QBE_NXZ (display_engine.obj, 20 bytes at /Od) and ?SetActive@CConsole@@QAEX_N@Z (player_modes.obj, 25 bytes): one PDB

@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004379c0.cpp: new local class CDrawMouseCursor (no shared header)
+NOTE	rebuild/src/compiled/00/74/gapscan_sub00749c80_00749c80.cpp: new local class CTCCupboard (no shared header)
+NOTE	rebuild/src/compiled/00/74/gapscan_sub00749c90_00749c90.cpp: new local class CTCCupboard (no shared header)

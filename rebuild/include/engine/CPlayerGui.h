@@ -416,6 +416,12 @@ public:
     // +0x1e8, the OnEventAttack 0x004379B0 form). No other opt-in of this header declares it. Declaration only.
     void OnEventUnsheatheWeapon();                                       // 0x004379A0
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_UPDATEMOUSECURSOR_DECL
+    // N1_FWD1 opt-in (2026-12-16, N1 round 12): add-only, non-virtual, Ego_r.pdb 0x0044A6A0 (player_gui.obj proc 46) + FableWin.pdb 0x01A80900
+    // (proc 131) ?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z, out of line in retail at 0x004379C0 (`mov ecx,[ecx+240h] ; jmp 0x00657470`,
+    // PDrawMouseCursor +0x240, NPlayerGui::CDrawMouseCursor::MoveCursor). No other opt-in of this header declares it. Declaration only.
+    void UpdateMouseCursor(const C2DVector& movement);                   // 0x004379C0
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_HP16_DECLS
     // HP16 opt-in (2026-11-29, HP14 item 3 sub-shapes; RHP15-6: a new opt-in, not HP13_DECLS): Ego_r.pdb 0x0044A5D0 / FableWin.pdb 0x01A80130
     // ?AddMoralityChange@CPlayerGui@@QAEXJ@Z (public, non-virtual), out of line in retail at 0x00437930 (`mov ecx,[ecx+1a8h]` PDrawStatUpdates,

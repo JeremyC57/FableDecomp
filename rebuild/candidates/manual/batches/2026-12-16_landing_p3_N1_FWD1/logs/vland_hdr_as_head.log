@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00687fd0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CTCPhotojournalCapture (engine/CTCPhotojournalCapture.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00687fd0   WARN SHARED_HEADER_AVAILABLE CInputProcessMain (engine/CInputProcessMain.h)
+00687fd0   WARN RELOC_NAME: ?GetMouseMovement@CInputProcessMain@@QAE?AVC2DVector@@ABVCInputEvent@@@Z -> 00687d20 labelled 'NScript::GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>'
+00687fd0   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 1
+  00687fd0 RELOCATION_MATCH CInputProcessMain::?ProcessInput@CInputProcessMain@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
