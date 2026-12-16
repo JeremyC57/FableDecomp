@@ -1,6 +1,6 @@
 // CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float duration, ScreenEffectPriority priority, const C3DVector& thresholdColour, float length, const C3DVector& intensityColour, float fade, float range, float twist) -- build a radial-blur parameter block (opaque colours from the two vectors) and forward to the block overload
 // Grade: RELOCATION_MATCH (near-miss retry agent901) -- the parameter block stores Fade before Length (statement order), so VC7.1 loads Fade into eax and Length into edx as retail
-// Leaf: ?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@@ABVC3DVector@@M1MMM@Z
+// Leaf: ?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@ABVC3DVector@@M1MMM@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B8550, length 123 bytes (+ int3 padding), `ret 20h`.
 // Callees: CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float, ScreenEffectPriority, const CRadialBlurParams&)
@@ -21,7 +21,8 @@ class CRGBFloatColour { public:
     CRGBFloatColour(float r, float g, float b, float a) : R(r), G(g), B(b), A(a) { }
 };
 
-enum ScreenEffectPriority { SCREEN_EFFECT_PRIORITY_DEFAULT = 0 };
+enum ScreenEffectPriority { SCREEN_EFFECT_PRIORITY_DEFAULT = 0 };   // the landed callee 0x006B84E0 binding keeps this spelling
+namespace NScreenEffect { enum ScreenEffectPriority; }               // MS forward enum (Ego_r + FableWin, this row's own parameter)
 
 // CEnvironmentSpellEffectInterface::CRadialBlurParams (0x30 bytes, PDB layout Ego_r.pdb)
 struct CRadialBlurParams {
@@ -36,11 +37,12 @@ struct CRadialBlurParams {
 
 class CEnvironmentSpellEffectInterpolator { public:
     void* RadialBlurFadeTo(float duration, ScreenEffectPriority priority, const CRadialBlurParams& params);   // 0x006B84E0
-    void* RadialBlurFadeTo(float duration, ScreenEffectPriority priority, const C3DVector& thresholdColour, float length,
+    void* RadialBlurFadeTo(float duration, NScreenEffect::ScreenEffectPriority priority, const C3DVector& thresholdColour, float length,
                            const C3DVector& intensityColour, float fade, float range, float twist);
 };
 
-void* CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float duration, ScreenEffectPriority priority, const C3DVector& thresholdColour, float length,
+// Naming (N3 S1_SIG4): Ego_r + FableWin ?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@ABVC3DVector@@M1MMM@Z.
+void* CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float duration, NScreenEffect::ScreenEffectPriority priority, const C3DVector& thresholdColour, float length,
                                                            const C3DVector& intensityColour, float fade, float range, float twist)
 {
     CRadialBlurParams params;
@@ -56,5 +58,5 @@ void* CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float duration, Scre
     params.ThresholdColour.G = thresholdColour.Y;
     params.ThresholdColour.B = thresholdColour.Z;
     params.ThresholdColour.A = 1.0f;
-    return RadialBlurFadeTo(duration, priority, params);
+    return RadialBlurFadeTo(duration, (ScreenEffectPriority)priority, params);
 }

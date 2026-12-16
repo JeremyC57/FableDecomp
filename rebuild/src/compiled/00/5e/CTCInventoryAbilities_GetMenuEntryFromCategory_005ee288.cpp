@@ -1,5 +1,5 @@
 // CTCInventoryAbilities::GetMenuEntryFromCategory(EUISpellCategory, CComponent*) const -- finds the attack / surround / physical spells menu entry (PC or console name) under a list
-// Leaf: GetMenuEntryFromCategory
+// Leaf: ?GetMenuEntryFromCategory@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@W4EUISpellCategory@1@PAV23@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
 //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
@@ -30,10 +30,13 @@ class CCharString { public:
     ~CCharString();
 };
 
-struct CComponent {                                  // NUISystem::CComponent
+namespace NUISystem {
+class CComponent { public:                           // NUISystem::CComponent
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual CComponent* FindChild(CCharString name); // slot 3 (+0x0C)
 };
+}
+using NUISystem::CComponent;
 
 #include "engine/CCountedPointer.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
@@ -46,20 +49,21 @@ class CPlayerGui : public CPlayerGuiDonor {
 };
 
 
-enum EUISpellCategory {
-    UI_SPELL_CATEGORY_ATTACK   = 0,
-    UI_SPELL_CATEGORY_SURROUND = 1,
-    UI_SPELL_CATEGORY_PHYSICAL = 2
-};
-
 class CTCInventoryAbilities { public:
+    enum EUISpellCategory {                          // nested (both PDBs: W4EUISpellCategory@1@)
+        UI_SPELL_CATEGORY_ATTACK   = 0,
+        UI_SPELL_CATEGORY_SURROUND = 1,
+        UI_SPELL_CATEGORY_PHYSICAL = 2
+    };
     void* __vftable;                                 // +0x00
     void* ParentThing;                               // +0x04 CTCBase
 
-    CComponent* GetMenuEntryFromCategory(EUISpellCategory category, CComponent* list) const;
+    CComponent* GetMenuEntryFromCategory(EUISpellCategory category, CComponent* list);
 };
 
-CComponent* CTCInventoryAbilities::GetMenuEntryFromCategory(EUISpellCategory category, CComponent* list) const
+// Naming (N3 S1_SIG4): Ego_r + FableWin ?GetMenuEntryFromCategory@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@W4EUISpellCategory@1@PAV23@@Z
+// (non-const, NUISystem::CComponent, the enum nested in the class).
+CComponent* CTCInventoryAbilities::GetMenuEntryFromCategory(EUISpellCategory category, CComponent* list)
 {
     switch (category) {
     case UI_SPELL_CATEGORY_ATTACK:

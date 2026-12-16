@@ -1,5 +1,5 @@
 // NPlayerGui::CAutoPickupBar::CAutoPickupBar(CStatBarInfo* info) -- CStatBase(info), own vtable, an empty pickup list, current def index / count 0, both timers 0
-// Leaf: ??0CAutoPickupBar
+// Leaf: ??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006543FF, length 57 bytes; frame-pointer size TU (`push ebp ; mov ebp,esp`,
 // pass-through `push dword ptr [ebp+8]`, `and dword ptr [..],0` integer zeroes, `fldz ; fstp` float zeroes):
 // `optimize("y",off)` + `("s",on)` like the landed NPlayerGui::CMultiStatBar constructor 0x006543AF.
@@ -15,6 +15,7 @@
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 struct CStatBarInfo;
+class CPlayerGuiDef;
 
 namespace NPlayerGui {
 
@@ -38,11 +39,13 @@ class CAutoPickupBar : public CStatBase { public:                         // vta
     long                   CurrentCount;                    // +0x70
     float                  CurrentTimeLeft;                 // +0x74
     float                  WaitingTimeLeft;                 // +0x78
-    CAutoPickupBar(CStatBarInfo* info);
+    CAutoPickupBar(const CPlayerGuiDef& def);
 };
 
-CAutoPickupBar::CAutoPickupBar(CStatBarInfo* info)
-    : CStatBase(info)
+// Naming (N3 S1_SIG4): Ego_r + FableWin ??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z; the base call keeps its landed CStatBase(CStatBarInfo*)
+// binding at 0x0065431D (that constructor's identity is its own question), so the def is passed as that pointer.
+CAutoPickupBar::CAutoPickupBar(const CPlayerGuiDef& def)
+    : CStatBase((CStatBarInfo*)&def)
     , Pickups()
     , CurrentDefIndex(0)
     , CurrentCount(0)

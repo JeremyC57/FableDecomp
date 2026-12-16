@@ -1,5 +1,5 @@
 // CPlayer::LocateCharacterStartHolySite(CThing** site) -- picks the holy site the character starts at: the one script-named by the start holy site name when no respawn point is set, else the site nearest the respawn position
-// Leaf: ?LocateCharacterStartHolySite@CPlayer@@
+// Leaf: ?LocateCharacterStartHolySite@CPlayer@@ABE_NPAPBVCThingHolySite@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00488B20, 494 bytes, `ret 4`.
 // Callees: the /Gr (__fastcall) template copy 0x0048D5C0 (hidden result in ecx; copies the list's things whose +0xD4 flag
 //   is set onto back_inserter(sites)), CWideString::ToCharString 0x0099B2C0 / GetAsCharArray() 0x0099AF10 on the
@@ -179,18 +179,23 @@ inline _InputIter find_if(_InputIter __first, _InputIter __last, _Predicate __pr
 }
 }
 
+class CThingHolySite;
 bool __fastcall IsThingScriptNamed(CThing* thing, CCharString name);   // 0x0048BC70
 
 class CPlayer { public:
     unsigned char  _pad00[0x20];
     CThingManager* ThingManager;                   // +0x20
     unsigned char  _pad24[0xe8 - 0x24];
-    C3DVector      RespawnPos;                     // +0xe8 (CThingRespawnInfo)
+    mutable C3DVector RespawnPos;                  // +0xe8 (CThingRespawnInfo; written by the const LocateCharacterStartHolySite, PDB ABE)
     bool           RespawnValid;                   // +0xf4
-    bool LocateCharacterStartHolySite(CThing** site);
+private:
+    bool LocateCharacterStartHolySite(const CThingHolySite** site) const;
+public:
 };
 
-bool CPlayer::LocateCharacterStartHolySite(CThing** site)
+// Naming (N3 S1_SIG4): Ego_r + FableWin ?LocateCharacterStartHolySite@CPlayer@@ABE_NPAPBVCThingHolySite@@@Z (private const; the holy sites
+// are read as the CThing each one starts with).
+bool CPlayer::LocateCharacterStartHolySite(const CThingHolySite** site) const
 {
     CThingListOwner* owner = ThingManager->Owner;
     CRetailVector<CThing*> sites;
@@ -198,7 +203,7 @@ bool CPlayer::LocateCharacterStartHolySite(CThing** site)
     if (!RespawnValid) {
         CThing** found = std::find_if(sites.begin(), sites.end(), std::bind2nd(std::ptr_fun(&IsThingScriptNamed), ((CWideString*)&GForceStartingHolySite)->ToCharString()));
         if (found != sites.end()) {
-            *site = *found;
+            *site = (const CThingHolySite*)*found;
             return true;
         }
         CCharString message;
@@ -216,7 +221,7 @@ bool CPlayer::LocateCharacterStartHolySite(CThing** site)
         }
     }
     if (best) {
-        *site = best;
+        *site = (const CThingHolySite*)best;
         return true;
     }
     return false;

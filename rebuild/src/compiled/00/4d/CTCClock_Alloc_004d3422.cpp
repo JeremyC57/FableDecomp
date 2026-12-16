@@ -1,3 +1,4 @@
+// Leaf: ?CTCClock_Alloc@@YIPAVCTCClock@@J@Z
 #pragma optimize("s",on)
 // CTCClock::Alloc(CThing&) -- factory: new CTCClock(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3422, oracle length 29 bytes.
@@ -10,12 +11,14 @@
 // argument, returning the new object (or null). One of 338 bodies of this shape; the class
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 
+class CThing;
 class CTCClock { public:
     unsigned char _body[0x14];       // sizeof(CTCClock) = 0x14
-    CTCClock(long owner);                   // 0x00732780
+    // Naming (N3 S1_SIG4): Ego_r + FableWin ??0CTCClock@@QAE@AAVCThing@@@Z (the registered constructor).
+    CTCClock(CThing& owner);                   // 0x00732780
 };
 
 CTCClock* __fastcall CTCClock_Alloc(long owner)
 {
-    return new CTCClock(owner);
+    return new CTCClock(*(CThing*)owner);
 }

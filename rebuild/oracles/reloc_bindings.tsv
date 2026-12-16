@@ -292,7 +292,6 @@ _FreeThing@4	00451b82	00453630
 ??_7CSoundThemeDef@@6B@	01233824	00455eac
 ??_7CThingNoiseDef@@6B@	0123388c	00455ef0
 ??_7?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@6B@	012338fc	00455f3c
-?TransferSubComponentLoadText@CPersistContext@@QAEXPBDAAVCPersistContext_TransferableSubComponentBase@@@Z	009bbcc0	00455f3c
 ?TransferSubComponentSaveText@CPersistContext@@QAEXPBDAAVCPersistContext_TransferableSubComponentBase@@@Z	009bada0	00455f3c
 ??_7CCreatureGenerationFamilyDef@@6B@	0123390c	00455fca
 ??_7CHeroStatsDef@@6B@	012339dc	004560e1
@@ -8052,7 +8051,6 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCDataOutputStreamWriter@@PBVCMusicEntry@@@Z	004e9d34	004e9ce8
 ?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCMusicEntry@@@Z	004e9e0b	004e9d71
 ?resize@?$vector@VCMusicEntry@@@std@@QAEXI@Z	004e9f20	004e9d71
-?TransferBinaryOut@CExplosionRing@@QBEXAAUCDataOutputStreamWriter@@@Z	004eb1d9	004eb1a8
 ?TransferBinaryIn@CExplosionRing@@QAEXAAUCMemoryDataInputStreamReader@@@Z	004eb2b8	004eb219
 ?resize@?$vector@VCExplosionRing@@@std@@QAEXIABVCExplosionRing@@@Z	004eb41f	004eb219
 ??$_Construct@VCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@ABV1@@Z	004ebdf1	004ebca9
@@ -12044,7 +12042,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?TransferBinary@CPersistContext@@QAEXPAU?$CRetailVector@VCSoundBankEntry@@@@@Z	0046aa63	0046a9ce
 ?GFSerialiseVectorBinaryIn_CBrainBehaviou_0046ab33@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	0046ab33	0046aa63
 ?GFSerialiseVectorBinaryOut_CBrainBehavio_0046aa91@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	0046aa91	0046aa63
-?TransferBinaryOut@?$CPersistTraits@VCSoundBankEntry@@@@QBEXAAUCDataOutputStreamWriter@@PBVCSoundBankEntry@@@Z	0046aaf0	0046aa91
 ?TransferBinaryIn@?$CPersistTraits@VCSoundBankEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCSoundBankEntry@@@Z	0046abd6	0046ab33
 ?resize@?$vector@VCSoundBankEntry@@@std@@QAEXI@Z	0046aca8	0046ab33
 ?GFSerialiseVectorBinaryIn_CRGBColour_0046b03a@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	0046b03a	0046afc6
@@ -42120,11 +42117,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CTCActivationTrigger@@QAE@AAVCThing@@@Z	004d43b9	004d8638
 ??0CTCCameraCollision@@QAE@PAVCThing@@@Z	007eebe0	004db024
 ??0CTCCameraCollision@N_007e3020@@QAE@PAVCThing@@@Z	007e3020	004d6209
-??0CTCCameraPointTrack@@QAE@J@Z	004d3af4	004d8264
-??0CTCClock@@QAE@J@Z	00732780	004d3422
-??0CTCCombatLeader@@QAE@PAVCPlayerGuiDef@@@Z	004d4eef	004d8942
 ??0CTCContainerRewardHero@@QAE@PAVCThing@@@Z	0074e6b0	004d37c6
-??0CTCCreatedEntity@@QAE@PAVCInputProcessGameBaseInit@@@Z	004d7de2	004daf4b
 ??0CTCCreatureHitNotification@@QAE@AAVCThing@@@Z	004e7f9f	004ea695
 ??0CTCCreatureHive@@QAE@AAVCThing@@@Z	004d45c7	004d86b7
 ??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z	004de700	004e0984
@@ -42160,7 +42153,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z	004d483f	004d877c
 ??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z	004debd4	004e1006
 ??0CTCTavernGameMaster@@QAE@AAVCThing@@@Z	004d5b2c	004d908d
-??0CTCTavernTankard@@QAE@PAVCInputProcessGameBaseInit@@@Z	004d8b3c	004db124
 ??0CTCUndeadSoul@@QAE@AAVCThing@@@Z	004d2ddb	004d7ae9
 ??0CThemeWeightVector@@QAE@ABU0@@Z	006b58f0	00889300
 ??0CVectorC3DVector@@QAE@ABU0@@Z	006f0810	00953df0
@@ -44165,7 +44157,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?PhaseOne@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ	00ea1630	00ea1090
 ?PlayCutscene@CQ_SummoningTheShipScript@NScript@@QAEXVCCharString@@@Z	00df3e50	00df36e0
 ?PlaySound@CTCPhysicalShieldSpell@@QAEKABVCCharString@@_N@Z	0079de00	0079e520
-?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z	006e3b10	007e5ff0
+?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z	006e3b10	01229de0
 ?PostAttackStuff@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	00dbeb20	00dbde40
 ?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0b70	00df0a50
 ?Read3DVector@CMemoryDataInputStream@@QAE?AVC3DVector@@XZ	009950f0	00a2f2d0
@@ -46236,3 +46228,11 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?OnDeleteClass@CThingManager@@MAEXAAVCClass@@@Z	005215f0	005215f0
 ?RegisterTimer@CGameScriptInterface@@UAEJXZ	006e79e0	006e79e0
 ?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ	0074db70	0074db70
+?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z	009bbcc0	00455f3c
+?TransferBinaryOut@?$CPersistTraits@VCSoundBankEntry@@@@QAEXAAVCDataOutputStream@@ABVCSoundBankEntry@@@Z	0046aaf0	0046aa91
+??0CTCClock@@QAE@AAVCThing@@@Z	00732780	004d3422
+??0CTCCameraPointTrack@@QAE@AAVCThing@@@Z	004d3af4	004d8264
+??0CTCCombatLeader@@QAE@AAVCThing@@@Z	004d4eef	004d8942
+??0CTCCreatedEntity@@QAE@AAVCThing@@@Z	004d7de2	004daf4b
+??0CTCTavernTankard@@QAE@AAVCThing@@@Z	004d8b3c	004db124
+?TransferBinaryOut@CExplosionRing@@QAEXAAVCDataOutputStream@@@Z	004eb1d9	004eb1a8

@@ -1,0 +1,107 @@
+addr       parity           behav  name
+00438cb0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00438cb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00438cb0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00438cb0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00438cb0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00438cb0   RELOCATION_MATCH PASS   DrawInventory
+00455f3c   WARN SHARED_HEADER_AVAILABLE CTCNoiseDef (engine/CTCNoiseDef.h)
+00455f3c   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00455f3c   RELOCATION_MATCH PASS   TransferSubComponent
+0046aa91   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+0046aa91   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0046aa91   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0046aa91   WARN RELOC_NAME: ??0CSoundBankEntry@@QAE@XZ -> 0046aade labelled 'C3DGroup2::C3DGroup2'
+0046aa91   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut
+00488b20   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00488b20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00488b20   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00488b20   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00488b20   WARN RELOC_NAME: ??$CopyHolySites@USThingListIterator@@U?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@@@YI?AU?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@USThingListIterator@@0U0@@Z -> 0048d5c0 labelled '_global::CopyFlaggedThings'
+00488b20   RELOCATION_MATCH PASS   LocateCharacterStartHolySite
+0048dba6   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0048dba6   MATCH            PASS   SetVWindowsForDeprecatedDrawInterface
+004d3422   WARN SHARED_HEADER_AVAILABLE CTCClock (engine/CTCClock.h)
+004d3422   RELOCATION_MATCH PASS   Alloc
+004d8942   WARN SHARED_HEADER_AVAILABLE CTCCombatLeader (engine/CTCCombatLeader.h)
+004d8942   RELOCATION_MATCH PASS   Alloc
+004daf4b   WARN SHARED_HEADER_AVAILABLE CTCCreatedEntity (engine/CTCCreatedEntity.h)
+004daf4b   RELOCATION_MATCH PASS   Alloc
+004db124   WARN SHARED_HEADER_AVAILABLE CTCTavernTankard (engine/CTCTavernTankard.h)
+004db124   RELOCATION_MATCH PASS   Alloc
+004eb1a8   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+004eb1a8   WARN SHARED_HEADER_AVAILABLE CExplosionRing (engine/CExplosionRing.h)
+004eb1a8   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut
+0051ebd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0051ebd0   WARN SHARED_HEADER_AVAILABLE ThingLList (engine/ThingLList.h)
+0051ebd0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0051ebd0   MATCH            PASS   RenderUpdateThings
+005ee288   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005ee288   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005ee288   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+005ee288   RELOCATION_MATCH PASS   GetMenuEntryFromCategory
+00654392   WARN SHARED_HEADER_AVAILABLE CStatBase (engine/NPlayerGui_CStatBase.h)
+00654392   WARN SHARED_HEADER_AVAILABLE CCrimeStatBar (engine/NPlayerGui_CCrimeStatBar.h)
+00654392   WARN RELOC_NAME: ??0CStatBase@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z -> 0065431d labelled 'NPlayerGui::CStatBar::CStatBar'
+00654392   RELOCATION_MATCH PASS   CCrimeStatBar
+006543af   WARN SHARED_HEADER_AVAILABLE CStatBase (engine/NPlayerGui_CStatBase.h)
+006543af   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+006543af   WARN SHARED_HEADER_AVAILABLE CMultiStatBar (engine/NPlayerGui_CMultiStatBar.h)
+006543af   WARN RELOC_NAME: ??0CStatBase@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z -> 0065431d labelled 'NPlayerGui::CStatBar::CStatBar'
+006543af   WARN RELOC_NAME: ??0CRetailList_StatUpdate@NPlayerGui@@QAE@ABUCRetailAllocator@1@@Z -> 00655ba9 labelled 'std_list_allocate_sentinel_0x14_2'
+006543af   RELOCATION_MATCH PASS   CMultiStatBar
+006543ff   WARN SHARED_HEADER_AVAILABLE CStatBase (engine/NPlayerGui_CStatBase.h)
+006543ff   WARN SHARED_HEADER_AVAILABLE CAutoPickupBar (engine/NPlayerGui_CAutoPickupBar.h)
+006543ff   WARN RELOC_NAME: ??0CStatBase@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z -> 0065431d labelled 'NPlayerGui::CStatBar::CStatBar'
+006543ff   WARN RELOC_NAME: ??0CRetailList_AutoPickup@NPlayerGui@@QAE@ABUCRetailAllocator@1@@Z -> 00655be9 labelled 'std_list_allocate_sentinel_0x14_3'
+006543ff   RELOCATION_MATCH PASS   CAutoPickupBar
+006778a0   WARN SHARED_HEADER_AVAILABLE CReactionFrequencyTraits (engine/CReactionFrequencyTraits.h)
+006778a0   WARN SHARED_HEADER_AVAILABLE CReactionFrequencyTraitsArray (engine/CReactionFrequencyTraitsArray.h)
+006778a0   RELOCATION_MATCH PASS   TransferBinaryIn
+006b8550   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+006b8550   WARN SHARED_HEADER_AVAILABLE CEnvironmentSpellEffectInterpolator (engine/CEnvironmentSpellEffectInterpolator.h)
+006b8550   RELOCATION_MATCH PASS   RadialBlurFadeTo
+006db0f0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006db0f0   WARN SHARED_HEADER_AVAILABLE CHeroStatIncreaseData (engine/CHeroStatIncreaseData.h)
+006db0f0   RELOCATION_MATCH PASS   TransferBinaryOut
+0074a260   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0074a260   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+0074a260   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0074a260   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0074a260   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0074a260   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0074a260   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+0074a260   WARN SHARED_HEADER_AVAILABLE CTCShapeManager (engine/CTCShapeManager.h)
+0074a260   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0074a260   WARN SHARED_HEADER_AVAILABLE CTCCreatureGenerator (engine/CTCCreatureGenerator.h)
+0074a260   RELOCATION_MATCH PASS   GetUndeadGenerationPoint
+007e5ff0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007e5ff0   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+007e5ff0   WARN SHARED_HEADER_AVAILABLE CTCOracleMinigame (engine/CTCOracleMinigame.h)
+007e5ff0   WARN RELOC_NAME: _$E2 -> 01229de0 labelled 'CTCOracleMinigame::GetTextWithNarrator'::`2'::`dynamic atexit destructor for 'no_text_entry'''
+007e5ff0   RELOCATION_MATCH PASS   GetTextWithNarrator
+008110a0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008110a0   RELOCATION_MATCH PASS   CEventHitThing
+
+WINS: 21
+  00438cb0 RELOCATION_MATCH CPlayerGui::?DrawInventory@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00455f3c RELOCATION_MATCH CPersistContext::??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z
+  0046aa91 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCSoundBankEntry@@@std@@@Z
+  00488b20 RELOCATION_MATCH CPlayer::?LocateCharacterStartHolySite@CPlayer@@ABE_NPAPBVCThingHolySite@@@Z
+  0048dba6 MATCH CSubtitleRenderer::?SetVWindowsForDeprecatedDrawInterface@CSubtitleRenderer@@QAEXABVC2DBoxF@@0@Z
+  004d3422 RELOCATION_MATCH CTCClock::?CTCClock_Alloc@@YIPAVCTCClock@@J@Z
+  004d8942 RELOCATION_MATCH CTCCombatLeader::?CTCCombatLeader_Alloc@@YIPAVCTCCombatLeader@@PAVCPlayerGuiDef@@@Z
+  004daf4b RELOCATION_MATCH CTCCreatedEntity::?CTCCreatedEntity_Alloc@@YIPAVCTCCreatedEntity@@PAVCInputProcessGameBaseInit@@@Z
+  004db124 RELOCATION_MATCH CTCTavernTankard::?CTCTavernTankard_Alloc@@YIPAVCTCTavernTankard@@PAVCInputProcessGameBaseInit@@@Z
+  004eb1a8 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCExplosionRing@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCExplosionRing@@@std@@@Z
+  0051ebd0 MATCH CThingManager::?RenderUpdateThings@CThingManager@@QAEXPBVCInterpolationInfo@@@Z
+  005ee288 RELOCATION_MATCH CTCInventoryAbilities::?GetMenuEntryFromCategory@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@W4EUISpellCategory@1@PAV23@@Z
+  00654392 RELOCATION_MATCH NPlayerGui::CCrimeStatBar::??0CCrimeStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+  006543af RELOCATION_MATCH NPlayerGui::CMultiStatBar::??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+  006543ff RELOCATION_MATCH NPlayerGui::CAutoPickupBar::??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+  006778a0 RELOCATION_MATCH CPersistTraits<CReactionFrequencyTraitsArray>::?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCMemoryDataInputStream@@AAVCReactionFrequencyTraitsArray@@@Z
+  006b8550 RELOCATION_MATCH CEnvironmentSpellEffectInterpolator::?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@ABVC3DVector@@M1MMM@Z
+  006db0f0 RELOCATION_MATCH CPersistTraits<CHeroStatIncreaseData>::?TransferBinaryOut@?$CPersistTraits@VCHeroStatIncreaseData@@@@QAEXAAVCDataOutputStream@@ABVCHeroStatIncreaseData@@@Z
+  0074a260 RELOCATION_MATCH CTCCreatureGenerator::?GetUndeadGenerationPoint@CTCCreatureGenerator@@IAE_NABVCThingCreatureBase@@AAVC3DVector@@@Z
+  007e5ff0 RELOCATION_MATCH CTCOracleMinigame::?GetTextWithNarrator@CTCOracleMinigame@@QAE?AVCWideString@@K@Z
+  008110a0 RELOCATION_MATCH NEntityEvents::CEventHitThing::??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z

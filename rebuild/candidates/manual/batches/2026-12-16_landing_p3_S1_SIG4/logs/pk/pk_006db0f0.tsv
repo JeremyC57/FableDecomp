@@ -1,0 +1,9 @@
+# leaf ?TransferBinaryOut@?$CPersistTraits@VCHeroStatIncreaseData@@@@QAEXAAVCDataOutputStream@@ABVCHeroStatIncreaseData@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?size@?$map@W4EHeroExperienceStatCategory@@M@std@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_Rb_tree_iterator@W4EHeroExperienceStatCategory@@M@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$_Rb_tree_iterator@W4EHeroExperienceStatCategory@@M@std@@QBEPAU?$_Rb_tree_node@W4EHeroExperienceStatCategory@@M@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@W4EHeroExperienceStatCategory@@M@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NEQ	NEQ	004292c0	b,c	pickany	54	44	n	n	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$map@W4EHeroExperienceStatCategory@@M@std@@QBE?AU?$_Rb_tree_iterator@W4EHeroExperienceStatCategory@@M@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@W4EHeroExperienceStatCategory@@M@std@@QBE?AU?$_Rb_tree_iterator@W4EHeroExperienceStatCategory@@M@2@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??E?$_Rb_tree_iterator@W4EHeroExperienceStatCategory@@M@std@@QAEAAU01@XZ

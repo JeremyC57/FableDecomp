@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004d8264   RELOCATION_MATCH PASS   Alloc
+00530260   MATCH            PASS   Draw
+
+WINS: 2
+  004d8264 RELOCATION_MATCH CTCCameraPointTrack::?CTCCameraPointTrack_Alloc@@YIPAVCTCCameraPointTrack@@J@Z
+  00530260 MATCH NUISystem::CComponent::?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z

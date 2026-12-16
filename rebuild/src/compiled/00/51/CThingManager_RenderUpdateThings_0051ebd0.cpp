@@ -1,5 +1,5 @@
 // CThingManager::RenderUpdateThings(const CRenderUpdateContext& context) -- for update lists 1..15 whose list record enables rendering, runs the two render-update virtuals on every living, render-updated thing of the list
-// Leaf: RenderUpdateThings
+// Leaf: ?RenderUpdateThings@CThingManager@@QAEXPBVCInterpolationInfo@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0051EBD0, length 124 bytes (`ret 4`, + int3 padding).
 // Callees: CThing vtable 0x01239ABC slot 21 (+0x54, 0x004C7460 -- manifest "CThingFilter_IsUnconscious::operator()" is a propagated
 // byte-twin label) and slot 26 (+0x68, 0x004CD1D0), both taking the context argument.
@@ -8,13 +8,13 @@
 // render-updated).
 // Shape: `for (long i = 1; i < 16; ++i)` strength-reduced into two cursors (ebx = i*20, ebp = i*8, `cmp ebx,140h`); `this` is
 // spilled to the frame across the inner walk; the next link is read before the flag tests.
-class CRenderUpdateContext;
+class CInterpolationInfo;
 class CThing {
 public:
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020();
-    virtual void RenderUpdate(const CRenderUpdateContext& context);       // slot 21 (+0x54)
+    virtual void RenderUpdate(const CInterpolationInfo* context);       // slot 21 (+0x54)
     virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025();
-    virtual void RenderUpdatePost(const CRenderUpdateContext& context);   // slot 26 (+0x68)
+    virtual void RenderUpdatePost(const CInterpolationInfo* context);   // slot 26 (+0x68)
     unsigned char _pad04[0x88 - 0x04];
     CThing*       m_pNextUpdate;                // +0x88
     unsigned char _pad8c[0x91 - 0x8c];
@@ -37,10 +37,11 @@ class CThingManager { public:
     SUpdateListRecord* m_pUpdateListRecords;    // +0x04
     unsigned char      _pad08[0x8c - 0x08];
     ThingLList*        UpdateLists;             // +0x8c
-    void RenderUpdateThings(const CRenderUpdateContext& context);
+    void RenderUpdateThings(const CInterpolationInfo* context);
 };
 
-void CThingManager::RenderUpdateThings(const CRenderUpdateContext& context)
+// Naming (N3 S1_SIG4): Ego_r + FableWin ?RenderUpdateThings@CThingManager@@QAEXPBVCInterpolationInfo@@@Z.
+void CThingManager::RenderUpdateThings(const CInterpolationInfo* context)
 {
     for (long i = 1; i < 16; ++i) {
         if (m_pUpdateListRecords[i].m_bRender) {

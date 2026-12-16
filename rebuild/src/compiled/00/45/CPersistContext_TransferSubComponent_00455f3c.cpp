@@ -1,6 +1,6 @@
 // CPersistContext::TransferSubComponent(const char* name, CTCNoiseDef& value) -- CRC-check the key, then text-load (mode 0) or text-save (mode 1) the sub-component through a TransferableSubComponent wrapper, otherwise let the component transfer itself in binary
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00455F3C, length 100 bytes.
-// Leaf: TransferSubComponent
+// Leaf: ??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z
 // Callees: CPersistContext::CheckCRC @ 0x00404500, TransferSubComponentLoadText @ 0x009BBCC0, TransferSubComponentSaveText
 // @ 0x009BADA0, the component's virtual binary transfer (slot 18, `call [eax+48h]`, the context pushed).
 // Layout: CPersistContext (Ego_r.pdb, 0x2c bytes; no engine header): mode +0x18 (0 text load, 1 text save, 2/3 binary).
@@ -34,13 +34,17 @@ public:
     virtual void v00();
 };
 
+class CPersistContext_TransferableSubComponentGenericType;   // the PDB parameter type (the item is passed as its generic-type view)
 class CPersistContext {
 public:
     unsigned char _pad00[0x18];
     long          Mode;                            // +0x18
     unsigned char _pad1c[0x10];
     protected: void CheckCRC(const char* name); public:               // 0x00404500
-    void TransferSubComponentLoadText(const char* name, CPersistContext_TransferableSubComponentBase& item);   // 0x009BBCC0
+protected:
+    // Naming (N3 S1_SIG4): Ego_r + FableWin ?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
+    void TransferSubComponentLoadText(const char* name, CPersistContext_TransferableSubComponentGenericType& item);   // 0x009BBCC0
+public:
     void TransferSubComponentSaveText(const char* name, CPersistContext_TransferableSubComponentBase& item);   // 0x009BADA0
     template <class T> void TransferSubComponent(const char* name, T& value);
 };
@@ -57,7 +61,7 @@ void CPersistContext::TransferSubComponent(const char* name, T& value)
         TransferSubComponentSaveText(name, item);
     } else {
         CPersistContext_TransferableSubComponent<T> item(value);
-        TransferSubComponentLoadText(name, item);
+        TransferSubComponentLoadText(name, (CPersistContext_TransferableSubComponentGenericType&)item);
     }
 }
 

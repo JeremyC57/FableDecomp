@@ -1,3 +1,4 @@
+// Leaf: ?DrawInventory@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 // CPlayerGui::DrawInventory(CDrawWorld* world) -- for the controlled hero (alive), ask each inventory-screen component it carries (interface types 0x11, 0x12, 0x13, 0x6f, 0x16, 0x19, 0x17, 0x14, 0x18, 0x15, 0x1b, 0xc6, 0xfc, 0x10e) to draw itself
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438CB0, length 832 bytes, `ret 4`.
@@ -8,10 +9,11 @@
 // Shape: the key shares the dead argument slot (the argument lives in ebx); the presence test is the raw bitset word
 // AND mask in the `if` (a bool-returning `!= 0` helper gives `shr ; test al,1`); the entry pick is one ternary.
 #include "fable_compiler.h"
+class CEnginePrimitivePrepareInfo;
 class CTCBase { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
-    virtual void DrawInventory(void* world);               // slot 11 (+0x2c) (descriptive)
+    virtual void DrawInventory(const CEnginePrimitivePrepareInfo& world);   // slot 11 (+0x2c) (descriptive)
 };
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
@@ -41,12 +43,13 @@ class CPlayer { public:
 class CPlayerGui { public:
     unsigned char   _pad000[8];
     CPlayerManager* PlayerManager;                         // +0x08
-    void DrawInventory(void* world);
+    void DrawInventory(const CEnginePrimitivePrepareInfo& world);
 };
 
 #define DRAW_TC(t) if (hero->m_presentBits[(t) >> 5] & (1UL << ((t) & 31))) hero->GetInterface(t)->DrawInventory(world)
 
-void CPlayerGui::DrawInventory(void* world)
+// Naming (N3 S1_SIG4): Ego_r + FableWin ?DrawInventory@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z.
+void CPlayerGui::DrawInventory(const CEnginePrimitivePrepareInfo& world)
 {
     CThing* hero = PlayerManager->GetMainPlayer().GetPControlledCreature();
     if (!hero || (hero->m_statusFlags & 1))

@@ -51,11 +51,14 @@ private: public:
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-enum EDialogueLayer { DIALOGUE_LAYER_0 = 0 };
+namespace NSpeechGainManager { enum EDialogueLayer { DIALOGUE_LAYER_0 = 0 }; }   // Ego_r + FableWin W4EDialogueLayer@NSpeechGainManager@@
+using NSpeechGainManager::EDialogueLayer;
+using NSpeechGainManager::DIALOGUE_LAYER_0;
 class CTCTalk { public:
     unsigned char _base[0x38];
     CCharString   DialogueVoice;                        // +0x38
-    long PlaySpeech(unsigned long textId, EDialogueLayer layer, bool a, bool b);   // 0x006E3B10
+    enum ESpeechPlaybackResult;                    // MS forward enum, nested (N3 S1_SIG4)
+    ESpeechPlaybackResult PlaySpeech(unsigned long textId, EDialogueLayer layer, bool a, bool b);   // 0x006E3B10 (Ego_r + FableWin ?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KW4EDialogueLayer@NSpeechGainManager@@_N1@Z)
     CCharString GetDialogueVoice() const { return DialogueVoice; }
 };
 class CTCOracleMinigame : public CTCOracleMinigameDonor {

@@ -1,3 +1,4 @@
+// Leaf: ?CTCCombatLeader_Alloc@@YIPAVCTCCombatLeader@@PAVCPlayerGuiDef@@@Z
 #pragma optimize("s",on)
 // CTCCombatLeader::Alloc(CThing&) -- factory: new CTCCombatLeader(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8942, oracle length 29 bytes.
@@ -11,12 +12,14 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CPlayerGuiDef;
 
+class CThing;
 class CTCCombatLeader { public:
     unsigned char _body[0x14];       // sizeof(CTCCombatLeader) = 0x14
-    CTCCombatLeader(CPlayerGuiDef* owner);                   // 0x004D4EEF
+    // Naming (N3 S1_SIG4): Ego_r + FableWin ??0CTCCombatLeader@@QAE@AAVCThing@@@Z (the registered constructor).
+    CTCCombatLeader(CThing& owner);                   // 0x004D4EEF
 };
 
 CTCCombatLeader* __fastcall CTCCombatLeader_Alloc(CPlayerGuiDef* owner)
 {
-    return new CTCCombatLeader(owner);
+    return new CTCCombatLeader(*(CThing*)owner);
 }

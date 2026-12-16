@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetMenuEntryFromCategory_005ee288.cpp: 1 declarations added to the local model of CTCInventoryAbilities, which has a shared header
+NOTE	rebuild/src/compiled/00/7e/CTCOracleMinigame_GetTextWithNarrator_007e5ff0.cpp: 1 declarations added to the local model of CTCTalk, which has a shared header

@@ -1,7 +1,7 @@
 // CTCCreatureGenerator::GetUndeadGenerationPoint(CThing* creature, C3DVector* out) -- up to three tries: pick a random point
 // 1.5 .. GenerationRadius in front of the creature, turned by a random angle, that is on the map, passable, outside the
 // exclusion area, on the ground within 1 unit of the creature's height and (when it navigates) reachable; true when found
-// Leaf: GetUndeadGenerationPoint
+// Leaf: ?GetUndeadGenerationPoint@CTCCreatureGenerator@@IAE_NABVCThingCreatureBase@@AAVC3DVector@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 //
 // Retail 0x0074A260, 630 bytes (`ret 8`, 8-aligned frame).
@@ -86,17 +86,24 @@ protected:
     CWorld& GetWorld() const;   // 0x00686A70
 };
 
+class CThingCreatureBase;
 class CTCCreatureGenerator : public CTCBase { public:
     CThing*          ParentThing;                            // +0x04
     unsigned char    _pad08[0x28 - 0x08];
     float            GenerationRadius;                       // +0x28 GenParams
     unsigned char    _pad2c[0xa4 - 0x2c];
     CTCShapeManager* PExclusionArea;                         // +0xa4
-    bool GetUndeadGenerationPoint(CThing* creature, C3DVector* out);
+protected:
+    bool GetUndeadGenerationPoint(const CThingCreatureBase& creatureBase, C3DVector& outPoint);
+public:
 };
 
-bool CTCCreatureGenerator::GetUndeadGenerationPoint(CThing* creature, C3DVector* out)
+// Naming (N3 S1_SIG4): Ego_r + FableWin ?GetUndeadGenerationPoint@CTCCreatureGenerator@@IAE_NABVCThingCreatureBase@@AAVC3DVector@@@Z (protected,
+// references); the creature is read through the CThing it starts with.
+bool CTCCreatureGenerator::GetUndeadGenerationPoint(const CThingCreatureBase& creatureBase, C3DVector& outPoint)
 {
+    CThing* creature = (CThing*)&creatureBase;
+    C3DVector* out = &outPoint;
     CTCCreatureNavigation* navigation = 0;
     if (creature->HasTC(7))
         navigation = creature->GetTCConst<CTCCreatureNavigation>(7);

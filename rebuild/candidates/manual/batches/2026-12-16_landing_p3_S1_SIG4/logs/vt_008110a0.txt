@@ -1,0 +1,6 @@
+008110a0.obj ??_7CEventHitThing@NEntityEvents@@6B@ retail 01272390 slots 1 BAD notes 0
+  0 BAD 00811d10 ?v00@CEventHitThing@NEntityEvents@@UAEXXZ want ??_GCEventBase_Derived_00811d10@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00811d00 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+??_7CIntelligentPointer@@6B@ retail vftable not found
+GATE2 BAD

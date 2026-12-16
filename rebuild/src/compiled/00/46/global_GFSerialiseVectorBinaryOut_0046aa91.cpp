@@ -1,5 +1,5 @@
 // GFSerialiseVectorBinaryOut(CDataOutputStream& stream, vector<CSoundBankEntry>& value) -- write the element count, then every sound-bank entry through its traits
-// Leaf: GFSerialiseVectorBinaryOut
+// Leaf: ??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCSoundBankEntry@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0046AA91, 77 bytes, `ret` (__fastcall: the stream in ecx, the vector in edx).
 // Identity: the catalog's <CBrainBehaviour> is propagated (CBrainBehaviour is 12 bytes). The 0x14 stride and the callees
 //   identify CSoundBankEntry (Ego_r.pdb ??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@...): the traits writer 0x0046AAF0 is the
@@ -51,7 +51,8 @@ public:
 }
 template <class T> struct CPersistTraits {
     T DefaultVal;
-    void TransferBinaryOut(CDataOutputStreamWriter& stream, const T* value) const;   // 0x0046AAF0
+    // Naming (N3 S1_SIG4): Ego_r + FableWin ?TransferBinaryOut@?$CPersistTraits@VCSoundBankEntry@@@@QAEXAAVCDataOutputStream@@ABVCSoundBankEntry@@@Z
+    void TransferBinaryOut(CDataOutputStream& stream, const T& value);   // 0x0046AAF0
 };
 template <class T>
 void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std::vector<T>& value)
@@ -60,6 +61,6 @@ void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std:
     long count = value.size();
     stream.WriteSLONG(count);
     for (long i = 0; i < count; ++i)
-        traits.TransferBinaryOut(stream, &value[i]);
+        traits.TransferBinaryOut(stream, value[i]);
 }
 template void __fastcall GFSerialiseVectorBinaryOut<CSoundBankEntry>(CDataOutputStreamWriter& stream, std::vector<CSoundBankEntry>& value);

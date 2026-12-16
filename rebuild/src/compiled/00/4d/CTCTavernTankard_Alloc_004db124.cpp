@@ -1,3 +1,4 @@
+// Leaf: ?CTCTavernTankard_Alloc@@YIPAVCTCTavernTankard@@PAVCInputProcessGameBaseInit@@@Z
 #pragma optimize("s",on)
 // CTCTavernTankard::Alloc(CThing&) -- factory: new CTCTavernTankard(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DB124, oracle length 29 bytes.
@@ -11,12 +12,14 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CInputProcessGameBaseInit;
 
+class CThing;
 class CTCTavernTankard { public:
     unsigned char _body[0x3c];       // sizeof(CTCTavernTankard) = 0x3c
-    CTCTavernTankard(CInputProcessGameBaseInit* owner);                   // 0x004D8B3C
+    // Naming (N3 S1_SIG4): Ego_r + FableWin ??0CTCTavernTankard@@QAE@AAVCThing@@@Z (the registered constructor).
+    CTCTavernTankard(CThing& owner);                   // 0x004D8B3C
 };
 
 CTCTavernTankard* __fastcall CTCTavernTankard_Alloc(CInputProcessGameBaseInit* owner)
 {
-    return new CTCTavernTankard(owner);
+    return new CTCTavernTankard(*(CThing*)owner);
 }

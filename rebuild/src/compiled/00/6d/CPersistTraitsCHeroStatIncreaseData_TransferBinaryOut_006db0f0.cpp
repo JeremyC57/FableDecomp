@@ -1,5 +1,5 @@
 // CPersistTraits<CHeroStatIncreaseData>::TransferBinaryOut(CDataOutputStream& stream, const CHeroStatIncreaseData& value) -- write the stat-increase map's size, then every (stat category, increase) entry in key order
-// Leaf: ?TransferBinaryOut@
+// Leaf: ?TransferBinaryOut@?$CPersistTraits@VCHeroStatIncreaseData@@@@QAEXAAVCDataOutputStream@@ABVCHeroStatIncreaseData@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006DB0F0, length 125 bytes (+ int3 padding), thiscall `ret 8` (`this` =
 // the traits object, unused). Identity from the landed GFSerialiseMapBinaryOut<CHeroStatIncreaseData,EDamageAttribute>
 // 0x006DC450, whose model declares exactly this member ("native6DB0F0/PDB58AD90, void thiscall(stream&, const data&),
@@ -90,11 +90,14 @@ class CHeroStatIncreaseData { public:
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CHeroStatIncreaseData> {
     CHeroStatIncreaseData DefaultVal;
-    void TransferBinaryOut(COutputStreamMethods& stream, const CHeroStatIncreaseData& value) const;
+    void TransferBinaryOut(CDataOutputStream& dataStream, const CHeroStatIncreaseData& value);
 };
 
-void CPersistTraits<CHeroStatIncreaseData>::TransferBinaryOut(COutputStreamMethods& stream, const CHeroStatIncreaseData& value) const
+// Naming (N3 S1_SIG4): Ego_r + FableWin ?TransferBinaryOut@?$CPersistTraits@VCHeroStatIncreaseData@@@@QAEXAAVCDataOutputStream@@ABVCHeroStatIncreaseData@@@Z
+// (non-const); the writes go through the row's methods view of the same stream.
+void CPersistTraits<CHeroStatIncreaseData>::TransferBinaryOut(CDataOutputStream& dataStream, const CHeroStatIncreaseData& value)
 {
+    COutputStreamMethods& stream = static_cast<COutputStreamMethods&>(dataStream);
     stream.WriteSLONG(value.StatIncreases.size());
     for (std::map<EHeroExperienceStatCategory, float>::const_iterator it = value.StatIncreases.begin();
          it != value.StatIncreases.end(); ++it) {

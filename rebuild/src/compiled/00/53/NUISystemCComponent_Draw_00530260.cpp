@@ -1,3 +1,4 @@
+// Leaf: ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z
 // NUISystem::CComponent::Draw(CIEngine&, CEnginePrimitiveHandle*, long, long*, CComponent*) -- work out this component's render layer (its own Layer, plus the caller's layer unless it is independent or layer-independent) and draw every child it owns (or that is a bastard child) and that is not drawn from a viewport, first from Children and then from ChildrenToDelete
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00530260, 387 bytes (400 with padding). Vtable 0x0124608C slot 2 (also
 // inherited by NUISystem::CYesNo 0x0122F884).
@@ -12,11 +13,11 @@
 // retail `cmp esi,eax` operand order.
 // Layout: local model -- NUISystem::CComponent has no engine header; the PDB layout (fable_types.h) shifted
 // to retail as in the landed 0x005339B0 / 0x0052F3E0 rows: Children +0xb0, ChildrenToDelete +0xbc, Layer +0x12f.
+class CIEngine;                              // Ego_r + FableWin: global classes (N3 S1_SIG4)
+class CEnginePrimitiveHandle;
 namespace NUISystem {
 
 class CComponent;
-struct CIEngine;
-struct CEnginePrimitiveHandle;
 struct CCountedComponentPointer {           // CCountedPointer<NUISystem::CComponent>
     CComponent* Object;
     void*       Info;

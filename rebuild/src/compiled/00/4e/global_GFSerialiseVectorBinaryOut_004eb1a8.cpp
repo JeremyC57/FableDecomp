@@ -1,5 +1,5 @@
 // _global::GFSerialiseVectorBinaryOut(CDataOutputStream& stream, vector<CExplosionRing>& value) -- write the element count, then every explosion ring through its own TransferBinaryOut
-// Leaf: GFSerialiseVectorBinaryOut
+// Leaf: ??$GFSerialiseVectorBinaryOut@VCExplosionRing@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCExplosionRing@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EB1A8, 49 bytes, `ret` (__fastcall: the stream in ecx, the vector in edx).
 // Identity: the save arm of the CPersistContext vector transfer at 0x004EB17A.. (load arm: GFSerialiseVectorBinaryIn
 //   <CExplosionRing> @ 0x004EB219, this chunk); the 16-byte stride (`sar esi,4`, Ego_r.pdb CExplosionRing {float RingRadius,
@@ -33,7 +33,7 @@ public:
     long  NumExplosions;                                    // +0x04
     float AngleOffset;                                      // +0x08
     float SecondsBeforeSpawnNewRing;                        // +0x0c
-    void TransferBinaryOut(CDataOutputStreamWriter& stream) const;   // 0x004EB1D9
+    void TransferBinaryOut(CDataOutputStream& stream);   // 0x004EB1D9 (N3 S1_SIG4: Ego_r + FableWin ?TransferBinaryOut@CExplosionRing@@QAEXAAVCDataOutputStream@@@Z)
 };
 namespace std {
 template <class T> class vector {
@@ -48,7 +48,7 @@ public:
 }
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CExplosionRing> {
-    FABLE_FORCEINLINE void TransferBinaryOut(CDataOutputStreamWriter& stream, const CExplosionRing* value) const
+    FABLE_FORCEINLINE void TransferBinaryOut(CDataOutputStreamWriter& stream, CExplosionRing* value) const
     {
         value->TransferBinaryOut(stream);
     }

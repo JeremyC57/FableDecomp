@@ -1,0 +1,4 @@
+# leaf ?Draw@CComponent@NUISystem@@UAEXAAUCIEngine@2@PAUCEnginePrimitiveHandle@2@JPAJPAV12@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCCountedComponentPointer@NUISystem@@QBEPAVCComponent@1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CComponentPointerVector@NUISystem@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACComponentPointerVector@NUISystem@@QAEAAUCCountedComponentPointer@1@I@Z

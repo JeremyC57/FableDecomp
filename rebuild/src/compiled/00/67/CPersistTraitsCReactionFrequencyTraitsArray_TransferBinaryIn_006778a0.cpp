@@ -1,3 +1,4 @@
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCMemoryDataInputStream@@AAVCReactionFrequencyTraitsArray@@@Z
 // CPersistTraits<CReactionFrequencyTraitsArray>::TransferBinaryIn(CDataInputStream*, CReactionFrequencyTraitsArray*) -- read each of the 2 x 79 frequency-trait slots: its type, a new traits object of that type (none for type 0) that reads its own data
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006778A0, 199 bytes (+ int3 padding), `ret 8` (__fastcall, the empty traits `this` is unused).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the inline Read's slow path),
@@ -48,13 +49,17 @@ class CReactionFrequencyTraitsArray { public:
     CReactionFrequencyTraits* LowHigh[2][79];       // +0x000
 };
 
+class CMemoryDataInputStream;
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CReactionFrequencyTraitsArray> {
-    void TransferBinaryIn(CDataInputStream* stream, CReactionFrequencyTraitsArray* value);
+    void TransferBinaryIn(CMemoryDataInputStream& memoryStream, CReactionFrequencyTraitsArray& value);
 };
 
-void CPersistTraits<CReactionFrequencyTraitsArray>::TransferBinaryIn(CDataInputStream* stream, CReactionFrequencyTraitsArray* value)
+// Naming (N3 S1_SIG4): Ego_r + FableWin ?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCMemoryDataInputStream@@AAVCReactionFrequencyTraitsArray@@@Z;
+// the body reads the same stream through its CDataInputStream view.
+void CPersistTraits<CReactionFrequencyTraitsArray>::TransferBinaryIn(CMemoryDataInputStream& memoryStream, CReactionFrequencyTraitsArray& value)
 {
+    CDataInputStream* stream = (CDataInputStream*)&memoryStream;
     for (int i = 0; i < 2; ++i) {
         for (int j = 0; j < 79; ++j) {
             CReactionFrequencyTraits* traits = 0;
@@ -64,7 +69,7 @@ void CPersistTraits<CReactionFrequencyTraitsArray>::TransferBinaryIn(CDataInputS
                 if (traits != 0)
                     traits->TransferBinaryIn(stream);
             }
-            value->LowHigh[i][j] = traits;
+            value.LowHigh[i][j] = traits;
         }
     }
 }

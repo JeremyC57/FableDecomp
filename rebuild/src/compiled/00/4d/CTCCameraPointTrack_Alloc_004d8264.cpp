@@ -1,3 +1,4 @@
+// Leaf: ?CTCCameraPointTrack_Alloc@@YIPAVCTCCameraPointTrack@@J@Z
 #pragma optimize("s",on)
 // CTCCameraPointTrack::Alloc(CThing&) -- factory: new CTCCameraPointTrack(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8264, oracle length 29 bytes.
@@ -10,12 +11,14 @@
 // argument, returning the new object (or null). One of 338 bodies of this shape; the class
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 
+class CThing;
 class CTCCameraPointTrack { public:
     unsigned char _body[0x54];       // sizeof(CTCCameraPointTrack) = 0x54
-    CTCCameraPointTrack(long owner);                   // 0x004D3AF4
+    // Naming (N3 S1_SIG4): Ego_r + FableWin ??0CTCCameraPointTrack@@QAE@AAVCThing@@@Z (the registered constructor).
+    CTCCameraPointTrack(CThing& owner);                   // 0x004D3AF4
 };
 
 CTCCameraPointTrack* __fastcall CTCCameraPointTrack_Alloc(long owner)
 {
-    return new CTCCameraPointTrack(owner);
+    return new CTCCameraPointTrack(*(CThing*)owner);
 }
