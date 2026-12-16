@@ -1,0 +1,4 @@
+address	leaf
+00aee240	?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z
+00af08d0	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z
+00aee560	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z
