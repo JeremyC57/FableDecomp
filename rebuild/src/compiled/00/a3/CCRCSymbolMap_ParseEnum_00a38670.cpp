@@ -95,9 +95,9 @@ class CPersistContext { public:                               // 0x2c bytes
 #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
 #include "engine/CPersistTraits.h"
 class CCRCSymbolMap { public:
-    static CWideString CurrentFilename;                                             // 0x013D27E8
     void AddSymbolDirty(const CCharString& name, long value);                       // 0x00A385A0
 protected:
+    static CWideString CurrentFilename;                                             // 0x013D27E8 (protected, as the definition row 0x012242F0 spells it; kit P4B_EP5)
     void Error(const CWideString& file, long line, const char* format, ...);        // 0x00A381D0
     bool ParseEnum(CStringParser& parser, const CCharString& wantedName);
 };

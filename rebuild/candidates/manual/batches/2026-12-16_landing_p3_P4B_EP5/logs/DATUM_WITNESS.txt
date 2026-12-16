@@ -1,0 +1,9 @@
+012288b0	013b7cd8	?gIME@@3VCIME@NUISystem@@A	added
+012297f0	013bac98	?BUILDING_BOUNDRY@@3VCCharString@@B	added
+0122a4c0	013bc470	?SingletonInstance@CShaderRenderManager@@0V1@A	added
+0122a790	013ca878	?LogFile@NProfileTimer@@3VCDiskFileWin32@@A	refreshed (row_sha1)
+01229860	013bacb4	?SHOT_CREATION_DUMMY@@3VCCharString@@B	added
+01229870	013bacb8	?SHOT_CREATION_POINT@@3VCCharString@@B	added
+01229920	013bace4	?ST_HEAD_TURN_H@@3VCCharString@@B	added
+01229930	013bace8	?ST_HEAD_TURN_V@@3VCCharString@@B	added
+0122aa70	013d27e8	?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A	added

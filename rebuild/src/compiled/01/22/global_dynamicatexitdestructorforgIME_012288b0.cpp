@@ -1,15 +1,11 @@
-// `dynamic atexit destructor for 'gIME''() -- destroy the global NUISystem::CIME object gIME at exit (its inline destructor: Shutdown)
+// `dynamic atexit destructor for 'gIME'' -- destroys the static gIME at exit (?Shutdown@CIME@NUISystem@@QAEXXZ)
 // Leaf: _$E2
-// Retail: Fable.exe (TLC, VC7.1) @ 0x012288B0, 10 bytes: `mov ecx,0x013B7CD8 ; jmp 0x004051C0`. Registered with atexit by the dynamic
-//   initializer 0x01219E90 (`push 0x012288B0 ; call atexit`), whose TU emits this function as its `_$E2`.
-// Identity (proven): Ego_r.pdb 0x0101B2F0 / FableWin.pdb 0x0400E790 `dynamic atexit destructor for 'gIME'' (the initializer is Ego_r
-//   0x0100C240 / FableWin 0x03FDDF10); 0x004051C0 is the landed ?Shutdown@CIME@NUISystem@@QAEXXZ (Ego_r / FableWin), which retail's
-//   inline ~CIME expands to (FableWin.pdb keeps ??1CIME@NUISystem@@QAE@XZ out of line at 0x018BE950).
-// agentNF193 (q4133, "likewise 0x012288B0 for gIME"): the landed stand-in (GlobalMethodTailThunk_012288b0 on a local AutoTinyThunkTarget,
-//   g_AutoTinyThunkObject_013b7cd8 / Invoke_004051c0) is replaced by the definition of the global on the shared header, the same source
-//   as the landed initializer 0x01219E90 (the compiler emits both functions from this one definition). The global is also defined by
-//   that initializer row (the known initializer / atexit-destructor LNK2005, EXTRA_RULES 2026-11-20).
-#define FABLE_RETAIL_CIME
-#include "fable_ime.h"
-
-NUISystem::CIME gIME;                                     // 0x013B7CD8
+// Retail: Fable.exe @ 0x012288B0, 10 bytes: b9 d8 7c 3b 01 e9 06 c9 1d ff (the `_$E2` the initializer row 0x01219E90 registers with _atexit).
+// Name: Ego_r.pdb release\IME.obj proc 38 / FableWin.pdb debug\IME.obj proc 57: `dynamic atexit destructor for 'gIME'' (two PDBs; the objects agree).
+//   The static: ?gIME@@3VCIME@NUISystem@@A (0x013B7CD8), defined by the initializer row's TU.
+// Initializer / atexit pair unit (kit P4B_EP5; PLAN4 ruling R1; EXTRA_RULES "static initializer / atexit pairs"; the NF234 precedent
+//   0x0121A2DC / 0x01228AF1): VC7.1 emits a static's atexit destructor only in the TU that defines the static, so this row is an Option S
+//   thin row of the initializer 0x01219E90's unit: it includes that file below and has no code of its own. In a per-row link both objects
+//   define the static (the static-pair rule's known LNK2005); in the one-object-per-unit link they are one object.
+//   Was a stand-in (_$E2, ?Shutdown@CIME@NUISystem@@QAEXXZ, ?gIME@@3VCIME@NUISystem@@A).
+#include "../src/compiled/01/21/global_dynamicinitializerforgIME_01219e90.cpp"

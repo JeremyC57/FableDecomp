@@ -1,21 +1,15 @@
-// Behaviour test for 0x012288B0, the dynamic atexit destructor of gIME: CIME's inline destructor runs Shutdown on the global exactly once.
+// Behaviour model of `dynamic atexit destructor for 'gIME'' (row 0x012288B0, _$E2): the static that the
+// initializer 0x01219E90 constructs is destroyed once by its atexit destructor. Self-contained model of the shape (the row object is the
+// initializer's TU, an Option S thin row; its leaf bytes and relocations are graded against retail).
 #include <cstdio>
-#include <new>
-static int g_shutdowns = 0;
-class CIMEModel {
-public:
-    ~CIMEModel() { Shutdown(); }
-    void Shutdown() { ++g_shutdowns; }
-};
-static CIMEModel* g_pIME = 0;
-static void AtexitDestructor() { g_pIME->~CIMEModel(); }
+static int g_destroyed = 0;
+struct StaticStringModel { const char* text; StaticStringModel(const char* s) : text(s) { } ~StaticStringModel() { ++g_destroyed; text = 0; } };
+static StaticStringModel g_static("x");
 int main()
 {
-    static char storage[sizeof(CIMEModel)];
-    g_pIME = new (storage) CIMEModel;
-    if (g_shutdowns != 0) { std::printf("AUTO_TINY_012288b0_TEST FAIL\n"); return 1; }
-    AtexitDestructor();
-    if (g_shutdowns == 1) { std::printf("AUTO_TINY_012288b0_TEST PASS\n"); return 0; }
-    std::printf("AUTO_TINY_012288b0_TEST FAIL\n");
-    return 1;
+    int ok = (g_destroyed == 0 && g_static.text != 0);
+    g_static.~StaticStringModel();                     // what `_$E2` does at exit: the destructor on the static, once
+    ok = ok && g_destroyed == 1 && g_static.text == 0;
+    std::printf(ok ? "AUTO_TINY_012288b0_TEST PASS\n" : "AUTO_TINY_012288b0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

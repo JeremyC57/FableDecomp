@@ -1,0 +1,2 @@
+01219e90.obj : error LNK2005: "class NUISystem::CIME gIME" (?gIME@@3VCIME@NUISystem@@A) already defined in 012288b0.obj
+01224100.obj : error LNK2005: "class CDiskFileWin32 NProfileTimer::LogFile" (?LogFile@NProfileTimer@@3VCDiskFileWin32@@A) already defined in 0122a790.obj

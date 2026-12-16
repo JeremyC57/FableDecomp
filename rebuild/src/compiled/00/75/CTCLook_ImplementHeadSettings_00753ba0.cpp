@@ -41,8 +41,8 @@ public:
 enum { HEAD_ANIM_HORIZONTAL = 11, HEAD_ANIM_VERTICAL = 12 };
 class CCharString;
 enum ECreatureAnim;                                  // MS forward enum (Ego_r.pdb)
-extern CCharString g_CCharString_013bace4;           // 0x013BACE4 Ego_r.pdb initializer order: ST_HEAD_TURN_H (spelling of the landed definition row 0x0121EBA0)
-extern CCharString g_CCharString_013bace8;           // 0x013BACE8 Ego_r.pdb initializer order: ST_HEAD_TURN_V (spelling of the landed definition row 0x0121EBC0)
+extern const CCharString ST_HEAD_TURN_H;             // 0x013BACE4 Ego_r / FableWin `dynamic initializer for 'ST_HEAD_TURN_H'`; the spelling of the landed definition row 0x0121EBA0 (?ST_HEAD_TURN_H@@3VCCharString@@B; kit P4B_EP5)
+extern const CCharString ST_HEAD_TURN_V;             // 0x013BACE8 Ego_r / FableWin `dynamic initializer for 'ST_HEAD_TURN_V'`; the spelling of the landed definition row 0x0121EBC0 (?ST_HEAD_TURN_V@@3VCCharString@@B; kit P4B_EP5)
 
 class CTCLook { public:
     unsigned char _pad00[0x04];
@@ -78,7 +78,7 @@ void CTCLook::ImplementHeadSettings()
         animation.RemoveCombinationAnimsOfType(HEAD_ANIM_VERTICAL);
         animation.RemoveCombinationAnimsOfType(HEAD_ANIM_HORIZONTAL);
     } else {
-        UpdateHeadCreatureAnim(g_CCharString_013bace8, (ECreatureAnim)HEAD_ANIM_VERTICAL, &animation);
-        UpdateHeadCreatureAnim(g_CCharString_013bace4, (ECreatureAnim)HEAD_ANIM_HORIZONTAL, &animation);
+        UpdateHeadCreatureAnim(ST_HEAD_TURN_V, (ECreatureAnim)HEAD_ANIM_VERTICAL, &animation);
+        UpdateHeadCreatureAnim(ST_HEAD_TURN_H, (ECreatureAnim)HEAD_ANIM_HORIZONTAL, &animation);
     }
 }

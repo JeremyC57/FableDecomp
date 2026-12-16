@@ -1,0 +1,10 @@
+?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A	013d27e8
+?SHOT_CREATION_DUMMY@@3VCCharString@@A	013bacb4
+?SHOT_CREATION_POINT@@3VCCharString@@A	013bacb8
+?g_AutoTinyThunkObject_013bacb4@@3UAutoTinyThunkTarget@@A	013bacb4
+?g_AutoTinyThunkObject_013bacb8@@3UAutoTinyThunkTarget@@A	013bacb8
+?g_AutoTinyThunkObject_013bace4@@3UAutoTinyThunkTarget@@A	013bace4
+?g_AutoTinyThunkObject_013bace8@@3UAutoTinyThunkTarget@@A	013bace8
+?g_AutoTinyThunkObject_013d27e8@@3UAutoTinyThunkTarget@@A	013d27e8
+?g_CCharString_013bace4@@3VCCharString@@A	013bace4
+?g_CCharString_013bace8@@3VCCharString@@A	013bace8

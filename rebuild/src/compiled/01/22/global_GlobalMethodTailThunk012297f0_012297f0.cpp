@@ -1,18 +1,11 @@
-// `dynamic atexit destructor for 'BUILDING_BOUNDRY'' -- the destructor thunk the initializer 0x0121E940 registers with atexit:
-//   runs the out-of-line ~CCharString on the global const CCharString BUILDING_BOUNDRY (0x013BAC98)
-// Leaf: ?GlobalMethodTailThunk_012297f0@@YIXXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x012297F0, 10 bytes: `mov ecx,0x013BAC98 ; jmp 0x0099EAE0` (??1CCharString@@QAE@XZ).
-// Naming (NF183, 2026-11-20, q4256): the AutoTinyThunkTarget / g_AutoTinyThunkObject_013bac98 stand-in moved onto fable_string.h:
-//   0x013BAC98 is ?BUILDING_BOUNDRY@@3VCCharString@@B (Ego_d.pdb public; Ego_r.pdb + FableWin.pdb `dynamic initializer for
-//   'BUILDING_BOUNDRY'' / `dynamic atexit destructor for 'BUILDING_BOUNDRY''; the landed initializer 0x0121E940 defines it and pushes
-//   this thunk to _atexit), and the jump target 0x0099EAE0 is CCharString's destructor. The thunk's own leaf (a free stand-in for
-//   the compiler-generated `_$E` destructor, which only the TU defining the static emits) is unchanged. The qualified destructor call
-//   keeps VC7.1 from emitting a ??_GCCharString scalar deleting destructor COMDAT (the unqualified spelling defines one; same bytes).
-#include "fable_string.h"      // ~CCharString @ 0x0099EAE0
-
-extern const CCharString BUILDING_BOUNDRY;               // 0x013BAC98 ?BUILDING_BOUNDRY@@3VCCharString@@B
-
-void __fastcall GlobalMethodTailThunk_012297f0()
-{
-    BUILDING_BOUNDRY.CCharString::~CCharString();
-}
+// `dynamic atexit destructor for 'BUILDING_BOUNDRY'' -- destroys the static BUILDING_BOUNDRY at exit (??1CCharString@@QAE@XZ)
+// Leaf: _$E2
+// Retail: Fable.exe @ 0x012297F0, 10 bytes: b9 98 ac 3b 01 e9 e6 52 77 ff (the `_$E2` the initializer row 0x0121E940 registers with _atexit).
+// Name: Ego_r.pdb release\external_name_definitions.obj proc 79 / FableWin.pdb debug\external_name_definitions.obj proc 79: `dynamic atexit destructor for 'BUILDING_BOUNDRY'' (two PDBs; the objects agree).
+//   The static: ?BUILDING_BOUNDRY@@3VCCharString@@B (0x013BAC98), defined by the initializer row's TU.
+// Initializer / atexit pair unit (kit P4B_EP5; PLAN4 ruling R1; EXTRA_RULES "static initializer / atexit pairs"; the NF234 precedent
+//   0x0121A2DC / 0x01228AF1): VC7.1 emits a static's atexit destructor only in the TU that defines the static, so this row is an Option S
+//   thin row of the initializer 0x0121E940's unit: it includes that file below and has no code of its own. In a per-row link both objects
+//   define the static (the static-pair rule's known LNK2005); in the one-object-per-unit link they are one object.
+//   Was a stand-in (?GlobalMethodTailThunk_012297f0@@YIXXZ, ??1CCharString@@QAE@XZ, ?BUILDING_BOUNDRY@@3VCCharString@@B).
+#include "../src/compiled/01/21/staticinit_BUILDINGBOUNDRY_0121e940.cpp"

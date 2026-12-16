@@ -1,0 +1,3 @@
+includer	01229920	rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229920_01229920.cpp	../src/compiled/01/21/staticinit_STHEADTURNH_0121eba0.cpp	rebuild/src/compiled/01/21/staticinit_STHEADTURNH_0121eba0.cpp	carried
+includer	01229930	rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229930_01229930.cpp	../src/compiled/01/21/staticinit_STHEADTURNV_0121ebc0.cpp	rebuild/src/compiled/01/21/staticinit_STHEADTURNV_0121ebc0.cpp	carried
+include_gate: 25 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 9 src/compiled include(s) checked in 44 file(s)

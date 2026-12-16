@@ -1,0 +1,7 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0CAFile@@QAE@XZ
+NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+EQ	EQ	00415c30	b,c	pickany	30	30	n	n	??0CDiskFileWin32@@QAE@XZ
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	49	-	n	n	_$E1

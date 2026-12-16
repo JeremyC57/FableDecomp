@@ -18689,7 +18689,6 @@ _crc_table	012af780	00c059d0
 ?ReleaseSounds@CAmbientEmitter@@QAEXXZ	00c44b80	00c44f80
 ??ACCutsceneCastMap@Row00e80d60@@QAEAAUCScriptGameResourceObjectScriptedThingBase@1@ABVCCharString@@@Z	00cd3d2e	00e80d60
 ?RunCutsceneMacro@Row00e80d60@@YIXABVCCharString@@PAUCCutsceneCastMap@1@HPAUCCutsceneArgMap@1@HH@Z	00cbfb7d	00e80d60
-?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A	013d27e8	00a39010
 ?DeallocateMemory@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAEXXZ	00a39900	00a39010
 ?DeallocateUnusedMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ	00a39a00	00a39010
 ?ParseBuffer@CCRCSymbolMap@@IAE_NPBDABVCCharString@@@Z	00a38e50	00a39010
@@ -22960,8 +22959,6 @@ _IID_IMediaEvent	012aa084	00a3b9d0
 ??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z	006d3ef0	00894bf0
 ??$GetSubDef@VCDegradableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDegradableDef@@@@@Z	008ecda0	008ec870
 ??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	006b2660	006b1d30
-?SHOT_CREATION_DUMMY@@3VCCharString@@A	013bacb4	007bf000
-?SHOT_CREATION_POINT@@3VCCharString@@A	013bacb8	007bf000
 ?GetTargetingRange@?A0x9ec1c2cb@@YIMABVCTargetingDef@@W4ETargetingType@@@Z	00802890	008028d0
 ?GetTargetingRange@CTCWeapon@@QBEJXZ	005da890	008028d0
 ??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z	004c3000	004c04c0
@@ -28478,8 +28475,6 @@ __imp__GetUserDefaultLCID@0	0143fe58	00a0d980
 ?g_HeadPosCacheTolerance@@3MA	013826a0	00752000
 ?InitialiseHeadAnims@CTCLook@@AAEXXZ	00752640	00753ba0
 ?UpdateHeadCreatureAnim@CTCLook@@AAEXABVCCharString@@W4ECreatureAnim@@PAVCAnimateThing@@@Z	00752f30	00753ba0
-?g_CCharString_013bace4@@3VCCharString@@A	013bace4	00753ba0
-?g_CCharString_013bace8@@3VCCharString@@A	013bace8	00753ba0
 ?find@CStockMap@@QBE?AUiterator@1@ABJ@Z	00777170	007726b0
 ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
 ?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	007d0850
@@ -36322,7 +36317,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ?ArenaIntroduction@CQ_CinemaTestScript@NScript@@QAEXXZ	00f02210	00f02170
 ?g_InvalidSoundHandle@@3KA	0129d25c	0078ebf0
 ?g_InvalidSoundHandle@@3KB	0129d25c	0066b370
-?g_AutoTinyThunkObject_013bace8@@3UAutoTinyThunkTarget@@A	013bace8	01229930
 ?g_AutoTinyThunkObject_013bca28@@3UAutoTinyThunkTarget@@A	013bca28	0122a5a0
 _Unlink_0042a34e	0042a34e	00519560
 ??0CPSCBase@@QAE@XZ	0042d9e0	00f344c0
@@ -44717,9 +44711,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013bab80@@3UAutoTinyThunkTarget@@A	013bab80	012294c0
 ?g_AutoTinyThunkObject_013babb0@@3UAutoTinyThunkTarget@@A	013babb0	01229550
 ?g_AutoTinyThunkObject_013babc8@@3UAutoTinyThunkTarget@@A	013babc8	012295e0
-?g_AutoTinyThunkObject_013bacb4@@3UAutoTinyThunkTarget@@A	013bacb4	01229860
-?g_AutoTinyThunkObject_013bacb8@@3UAutoTinyThunkTarget@@A	013bacb8	01229870
-?g_AutoTinyThunkObject_013bace4@@3UAutoTinyThunkTarget@@A	013bace4	01229920
 ?g_AutoTinyThunkObject_013bad28@@3UAutoTinyThunkTarget@@A	013bad28	012299b0
 ?g_AutoTinyThunkObject_013bad2c@@3UAutoTinyThunkTarget@@A	013bad2c	012299c0
 ?g_AutoTinyThunkObject_013bad30@@3UAutoTinyThunkTarget@@A	013bad30	012299d0
@@ -44810,7 +44801,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013caa4c@@3UAutoTinyThunkTarget@@A	013caa4c	0122a8e0
 ?g_AutoTinyThunkObject_013caa50@@3UAutoTinyThunkTarget@@A	013caa50	0122a8f0
 ?g_AutoTinyThunkObject_013d27e4@@3UAutoTinyThunkTarget@@A	013d27e4	0122aa60
-?g_AutoTinyThunkObject_013d27e8@@3UAutoTinyThunkTarget@@A	013d27e8	0122aa70
 ?g_AutoTinyThunkObject_013d2834@@3UAutoTinyThunkTarget@@A	013d2834	0122aaa0
 ?g_AutoTinyThunkObject_0143bafc@@3UAutoTinyThunkTarget@@A	0143bafc	0122add0
 ?g_AutoTinyThunkObject_0143bb14@@3UAutoTinyThunkTarget@@A	0143bb14	0122ade0

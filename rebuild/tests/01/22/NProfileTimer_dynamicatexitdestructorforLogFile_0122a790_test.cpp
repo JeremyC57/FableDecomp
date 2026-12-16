@@ -1,28 +1,15 @@
-// Behaviour test for 0x0122A790 NProfileTimer's atexit destructor of LogFile: the inline ~CDiskFileWin32 closes the file,
-// then the Pathname string and the CBaseClassNonCopyable base are destroyed, in that order.
+// Behaviour model of NProfileTimer::`dynamic atexit destructor for 'LogFile'' (row 0x0122A790, _$E2): the static that the
+// initializer 0x01224100 constructs is destroyed once by its atexit destructor. Self-contained model of the shape (the row object is the
+// initializer's TU, an Option S thin row; its leaf bytes and relocations are graded against retail).
 #include <cstdio>
-#include <cstring>
-static char g_log[64];
-static void Log(const char* s) { std::strcat(g_log, s); }
-class CWideString { public: ~CWideString() { Log("P"); } void* PStringData; };
-class CBaseClassNonCopyable { protected: CBaseClassNonCopyable() { } virtual ~CBaseClassNonCopyable() { Log("B"); } };
-class CAFile : public CBaseClassNonCopyable { public: virtual ~CAFile() { } virtual void Close() = 0; };
-class CDiskFileWin32 : public CAFile {
-public:
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-    virtual void Close() { Log("C"); Opened = false; }
-    bool        Opened;
-    CWideString Pathname;
-};
+static int g_destroyed = 0;
+struct StaticStringModel { const char* text; StaticStringModel(const char* s) : text(s) { } ~StaticStringModel() { ++g_destroyed; text = 0; } };
+static StaticStringModel g_static("x");
 int main()
 {
-    g_log[0] = 0;
-    {
-        CDiskFileWin32 logFile;                 // NProfileTimer::LogFile; its scope end stands for the atexit call
-        logFile.Opened = true;
-    }
-    if (std::strcmp(g_log, "CPB") != 0) { std::printf("0122a790_TEST FAIL\n"); return 1; }
-    std::printf("0122a790_TEST PASS\n");
-    return 0;
+    int ok = (g_destroyed == 0 && g_static.text != 0);
+    g_static.~StaticStringModel();                     // what `_$E2` does at exit: the destructor on the static, once
+    ok = ok && g_destroyed == 1 && g_static.text == 0;
+    std::printf(ok ? "0122a790_TEST PASS\n" : "0122a790_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

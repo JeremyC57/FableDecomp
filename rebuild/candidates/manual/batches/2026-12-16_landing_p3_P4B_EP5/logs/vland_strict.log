@@ -1,0 +1,44 @@
+addr       parity           behav  name
+012288b0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'gIME''
+01219e90   WARN RELOC_NAME: _$E2 -> 012288b0 labelled '`dynamic atexit destructor for 'gIME'''
+01219e90   RELOCATION_MATCH PASS   `dynamic initializer for 'gIME'' (object symbol _$E1 of its TU)
+012297f0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'BUILDING_BOUNDRY''
+0121e940   WARN RELOC_NAME: _$E2 -> 012297f0 labelled '`dynamic atexit destructor for 'BUILDING_BOUNDRY'''
+0121e940   RELOCATION_MATCH PASS   BUILDING_BOUNDRY
+0122a4c0   RELOCATION_MATCH PASS   SingletonInstance''
+01223d00   WARN RELOC_NAME: _$E2 -> 0122a4c0 labelled '`dynamic atexit destructor for 'CShaderRenderManager::SingletonInstance'''
+01223d00   RELOCATION_MATCH PASS   `dynamic initializer for 'SingletonInstance''
+0122a790   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'LogFile''
+01229860   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SHOT_CREATION_DUMMY''
+0121ea20   WARN RELOC_NAME: _$E2 -> 01229860 labelled '`dynamic atexit destructor for 'SHOT_CREATION_DUMMY'''
+0121ea20   RELOCATION_MATCH PASS   SHOT_CREATION_DUMMY
+01229870   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SHOT_CREATION_POINT''
+0121ea40   WARN RELOC_NAME: _$E2 -> 01229870 labelled '`dynamic atexit destructor for 'SHOT_CREATION_POINT'''
+0121ea40   RELOCATION_MATCH PASS   SHOT_CREATION_POINT
+01229920   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'ST_HEAD_TURN_H''
+0121eba0   WARN RELOC_NAME: _$E2 -> 01229920 labelled '`dynamic atexit destructor for 'ST_HEAD_TURN_H'''
+0121eba0   RELOCATION_MATCH PASS   ST_HEAD_TURN_H
+01229930   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'ST_HEAD_TURN_V''
+0121ebc0   WARN RELOC_NAME: _$E2 -> 01229930 labelled '`dynamic atexit destructor for 'ST_HEAD_TURN_V'''
+0121ebc0   RELOCATION_MATCH PASS   ST_HEAD_TURN_V
+0122aa70   RELOCATION_MATCH PASS   CurrentFilename''
+007bf000   RELOCATION_MATCH PASS   GetCreatureFirePosAndOrientation
+
+WINS: 17
+  012288b0 RELOCATION_MATCH _global::_$E2
+  01219e90 RELOCATION_MATCH _global::_$E1
+  012297f0 RELOCATION_MATCH _global::_$E2
+  0121e940 RELOCATION_MATCH _static_init::_$E1
+  0122a4c0 RELOCATION_MATCH _global::_$E2
+  01223d00 RELOCATION_MATCH CShaderRenderManager::_$E1
+  0122a790 RELOCATION_MATCH NProfileTimer::_$E2
+  01229860 RELOCATION_MATCH _global::_$E2
+  0121ea20 RELOCATION_MATCH _static_init::_$E1
+  01229870 RELOCATION_MATCH _global::_$E2
+  0121ea40 RELOCATION_MATCH _static_init::_$E1
+  01229920 RELOCATION_MATCH _global::_$E2
+  0121eba0 RELOCATION_MATCH _static_init::_$E1
+  01229930 RELOCATION_MATCH _global::_$E2
+  0121ebc0 RELOCATION_MATCH _static_init::_$E1
+  0122aa70 RELOCATION_MATCH _global::_$E2
+  007bf000 RELOCATION_MATCH NThingShot::?GetCreatureFirePosAndOrientation@NThingShot@@YIXABVCThing@@AAVC3DVector@@AAVCRightHandedSet@@@Z

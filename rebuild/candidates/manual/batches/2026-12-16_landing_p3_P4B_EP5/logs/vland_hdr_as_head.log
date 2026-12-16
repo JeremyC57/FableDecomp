@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00753ba0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+00753ba0   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+00753ba0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00753ba0   RELOCATION_MATCH PASS   ImplementHeadSettings
+00a39010   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a39010   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+00a39010   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a39010   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a39010   WARN SHARED_HEADER_AVAILABLE CCRCSymbolMap (engine/CCRCSymbolMap.h)
+00a39010   RELOCATION_MATCH PASS   LoadFromFile
+00a38670   WARN SHARED_HEADER_AVAILABLE CParsedItem (engine/CParsedItem.h)
+00a38670   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00a38670   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00a38670   WARN SHARED_HEADER_AVAILABLE CCRCSymbolMap (engine/CCRCSymbolMap.h)
+00a38670   RELOCATION_MATCH PASS   ParseEnum
+01219f00   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+01219f00   WARN SHARED_HEADER_AVAILABLE CGame (engine/CGame.h)
+01219f00   WARN RELOC_NAME: _$E2 -> 01228930 labelled '`dynamic atexit destructor for 'GGame'`'
+01219f00   RELOCATION_MATCH PASS   `dynamic initializer for 'GGame'`
+01224100   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+01224100   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+01224100   WARN RELOC_NAME: _$E2 -> 0122a790 labelled 'NProfileTimer::`dynamic atexit destructor for 'LogFile'''
+01224100   RELOCATION_MATCH PASS   $E_LogFile
+012242f0   WARN SHARED_HEADER_AVAILABLE CCRCSymbolMap (engine/CCRCSymbolMap.h)
+012242f0   WARN RELOC_NAME: _$E2 -> 0122aa70 labelled '`dynamic atexit destructor for 'CCRCSymbolMap::CurrentFilename'''
+012242f0   RELOCATION_MATCH PASS   CurrentFilename
+0122a790   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'LogFile''
+0122aa70   RELOCATION_MATCH PASS   CurrentFilename''
+
+WINS: 8
+  00753ba0 RELOCATION_MATCH CTCLook::?ImplementHeadSettings@CTCLook@@AAEXXZ
+  00a39010 RELOCATION_MATCH CCRCSymbolMap::?LoadFromFile@CCRCSymbolMap@@QAE_NABVCWideString@@ABVCCharString@@@Z
+  00a38670 RELOCATION_MATCH CCRCSymbolMap::?ParseEnum@CCRCSymbolMap@@IAE_NAAVCStringParser@@ABVCCharString@@@Z
+  01219f00 RELOCATION_MATCH StaticInitialization::_$E1
+  01224100 RELOCATION_MATCH NProfileTimer::_$E1
+  012242f0 RELOCATION_MATCH _static_init::_$E1
+  0122a790 RELOCATION_MATCH NProfileTimer::_$E2
+  0122aa70 RELOCATION_MATCH _global::_$E2

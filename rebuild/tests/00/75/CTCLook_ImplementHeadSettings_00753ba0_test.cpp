@@ -23,8 +23,8 @@ extern "C" void __fastcall NF420_Row(void* self, int edx);
 #pragma comment(linker, "/alternatename:@NF420_Row@8=?ImplementHeadSettings@CTCLook@@AAEXXZ")   // the row function, called through the shim
 // Row-object externals this test does not model (generated): a call reaches a trap that prints FAIL and exits; a data
 // symbol reads a zeroed buffer.
-#pragma comment(linker, "/alternatename:?g_CCharString_013bace4@@3VCCharString@@A=_NF420TrapData")
-#pragma comment(linker, "/alternatename:?g_CCharString_013bace8@@3VCCharString@@A=_NF420TrapData")
+#pragma comment(linker, "/alternatename:?ST_HEAD_TURN_H@@3VCCharString@@B=_NF420TrapData")
+#pragma comment(linker, "/alternatename:?ST_HEAD_TURN_V@@3VCCharString@@B=_NF420TrapData")
 int main()
 {
     static unsigned char parent[0x50]; static unsigned char look[0xd0]; *(void**)(look + 4) = parent; look[0xcc] = 1;

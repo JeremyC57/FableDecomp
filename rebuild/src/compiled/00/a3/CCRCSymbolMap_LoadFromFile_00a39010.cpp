@@ -19,7 +19,7 @@
 //   generated engine/CDiskFileWin32.h is a flat pack(1) layout without the vtable; NOTES.md header debt).
 // Shape: Clear and UpdateDirty are plain members defined earlier in the file (retail keeps both out of line and inlines
 //   them here); the result flag is a stack bool set only on success; the buffer is the real STLport vector<char>.
-//   CurrentFilename's access is unproven (no PDB data-symbol dump): written public.
+//   CurrentFilename is protected, as its definition row 0x012242F0 (the Ego_r dynamic initializer) spells it (kit P4B_EP5).
 extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -163,11 +163,11 @@ class CCRCSymbolMap : public CBaseClassNonCopyable { public:      // vtable 0x01
     mutable CVectorMap<unsigned long, long> SLONGMap;   // +0x04
     std::set<unsigned long>                 NamesUsed;  // +0x14
     bool                                    CheckForDuplicateSymbols;   // +0x20
-    static CWideString CurrentFilename;                 // 0x013D27E8
     void Clear();
     void UpdateDirty() const;
     bool LoadFromFile(const CWideString& filename, const CCharString& enumName);
 protected:
+    static CWideString CurrentFilename;                 // 0x013D27E8 (protected: the definition row 0x012242F0 spells ?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A; kit P4B_EP5)
     bool ParseBuffer(const char* buffer, const CCharString& enumName);   // 0x00A38E50
 };
 

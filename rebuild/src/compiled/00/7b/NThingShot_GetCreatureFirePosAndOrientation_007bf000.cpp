@@ -47,8 +47,8 @@
 #include "engine/CTCWeapon.h"
 #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
 
-extern CCharString SHOT_CREATION_DUMMY;                       // 0x013BACB4
-extern CCharString SHOT_CREATION_POINT;                       // 0x013BACB8
+extern const CCharString SHOT_CREATION_DUMMY;                 // 0x013BACB4 (const: the definition row 0x0121EA20 and both PDBs, ?SHOT_CREATION_DUMMY@@3VCCharString@@B; kit P4B_EP5)
+extern const CCharString SHOT_CREATION_POINT;                 // 0x013BACB8 (const: the definition row 0x0121EA40, ?SHOT_CREATION_POINT@@3VCCharString@@B; kit P4B_EP5)
 
 namespace NThingShot {
 void __fastcall GetCreatureFirePosAndOrientation(const CThing& creature, C3DVector& pos, CRightHandedSet& orientation)

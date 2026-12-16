@@ -2216,15 +2216,15 @@ address	name	length	bytes
 012297c0	`dynamic atexit destructor for 'ACTION_LATEST_START_TIME''	10	b98cac3b01e9165377ff
 012297d0	`dynamic atexit destructor for 'ACTION_PAUSE_ON_THIS_FRAME''	10	b990ac3b01e9065377ff
 012297e0	`dynamic atexit destructor for 'NAVIGATION_TRANSITION_POINT''	10	b994ac3b01e9f65277ff
-012297f0	_global::AtexitDtor_CCharString_at_013bac98_012297f0	10	b998ac3b01e9e65277ff
+012297f0	`dynamic atexit destructor for 'BUILDING_BOUNDRY''	10	b998ac3b01e9e65277ff
 01229800	`dynamic atexit destructor for 'ACTION_POINT''	10	b99cac3b01e9d65277ff
 01229810	`dynamic atexit destructor for 'ACTION_POINT_01''	10	b9a0ac3b01e9c65277ff
 01229820	`dynamic atexit destructor for 'ACTION_POINT_SWAB_01''	10	b9a4ac3b01e9b65277ff
 01229830	`dynamic atexit destructor for 'ACTION_POINT_SWAB_02''	10	b9a8ac3b01e9a65277ff
 01229840	`dynamic atexit destructor for 'ACTION_POINT_ADJUST_01''	10	b9acac3b01e9965277ff
 01229850	`dynamic atexit destructor for 'ACTION_POINT_BED_START_NAME''	10	b9b0ac3b01e9865277ff
-01229860	_global::AtexitDtor_CCharString_at_013bacb4_01229860	10	b9b4ac3b01e9765277ff
-01229870	_global::AtexitDtor_CCharString_at_013bacb8_01229870	10	b9b8ac3b01e9665277ff
+01229860	`dynamic atexit destructor for 'SHOT_CREATION_DUMMY''	10	b9b4ac3b01e9765277ff
+01229870	`dynamic atexit destructor for 'SHOT_CREATION_POINT''	10	b9b8ac3b01e9665277ff
 01229880	`dynamic atexit destructor for 'WEAPON_SCABBARD_POS''	10	b9bcac3b01e9565277ff
 01229890	`dynamic atexit destructor for 'CHIMNEY_FOCUS_START_NAME''	10	b9c0ac3b01e9465277ff
 012298a0	`dynamic atexit destructor for 'OBJECT_GROUP_PREFIX''	10	b9c4ac3b01e9365277ff
@@ -2235,8 +2235,8 @@ address	name	length	bytes
 012298f0	`dynamic atexit destructor for 'CUT_SCENE_EVENT_PREFIX''	10	b9d8ac3b01e9e65177ff
 01229900	`dynamic atexit destructor for 'STAB_POS''	10	b9dcac3b01e9d65177ff
 01229910	`dynamic atexit destructor for 'COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT''	10	b9e0ac3b01e9c65177ff
-01229920	_global::AtexitDtor_CCharString_at_013bace4_01229920	10	b9e4ac3b01e9b65177ff
-01229930	_global::AtexitDtor_CCharString_at_013bace8_01229930	10	b9e8ac3b01e9a65177ff
+01229920	`dynamic atexit destructor for 'ST_HEAD_TURN_H''	10	b9e4ac3b01e9b65177ff
+01229930	`dynamic atexit destructor for 'ST_HEAD_TURN_V''	10	b9e8ac3b01e9a65177ff
 01229940	`dynamic atexit destructor for 'CARRY_SLOT_LEFT_HAND''	10	b9ecac3b01e9965177ff
 01229950	`dynamic atexit destructor for 'CARRY_SLOT_RIGHT_HAND''	10	b9f0ac3b01e9865177ff
 01229960	`dynamic atexit destructor for 'CARRY_SLOT_PRIMARY_SHEATHE''	10	b9f4ac3b01e9765177ff
@@ -2355,7 +2355,7 @@ address	name	length	bytes
 0122a9e0	`dynamic atexit destructor for 'GInkeyBuffer''	10	b9f8b23c01e926fa76ff
 0122a9f0	`dynamic atexit destructor for 'GScratchBuffer'`	10	b998b43c01e916fa76ff
 0122aa60	_global::AtexitDtor_CCharString_at_013d27e4_0122aa60	10	b9e4273d01e9764077ff
-0122aa70	_global::AtexitDtor_CCharString_at_013d27e8_0122aa70	10	b9e8273d01e9960a77ff
+0122aa70	`dynamic atexit destructor for 'CCRCSymbolMap::CurrentFilename''	10	b9e8273d01e9960a77ff
 0122aaa0	_global::Static_SortTreeRecursively_on_013d2834_0122aaa0	10	b934283d01e946d481ff
 0122acd0	`dynamic atexit destructor for 'SeaStaticMapBankFileName''	10	b9c46e4301e9063e77ff
 0122ace0	`dynamic atexit destructor for 'WaterStaticMapBankFileName''	10	b9c86e4301e9f63d77ff
@@ -53368,7 +53368,7 @@ address	name	length	bytes
 00a9d270	C3DMeshFileEngineMaterialChunk::~C3DMeshFileEngineMaterialChunk	43	568bf18b4e3485c97411ff490475058b01ff5004c74634000000008d4e30e84d18f0ff8bce5ee9f5b10000
 00b0ca90	NParticleEngine::CPSCUpdateNormal::~CPSCUpdateNormal	60	568bf157c7061cfc2901e891fcffff8dbe9c0000008bcfe8842b00008b3f85ff740957e85c1f0f0083c4048d4e14e81d20e9ff5f8bce5ee934d8e8ff
 00e839f0	NScript::CV_FisticuffsClubScript::CFisticuffsMember::~CFisticuffsMember	45	568bf18d4e2ce8e5b0b1ff8d4e28e8ddb0b1ff8b0df8e843018b56248b0152ff90600100008bce5ee923210b00
-0122a790	NProfileTimer::`dynamic atexit destructor for 'LogFile'' (TU-local _$E2 of the 0x01224100 TU)	40	b978a83c01c70578a83c016cd02201e87c0177ffb990a83c01e8620d77ffb978a83c01e948fb76ff
+0122a790	NProfileTimer::`dynamic atexit destructor for 'LogFile''	40	b978a83c01c70578a83c016cd02201e87c0177ffb990a83c01e8620d77ffb978a83c01e948fb76ff
 00729a50	CTCActionUseScriptedHook::~CTCActionUseScriptedHook	54	568bf1c7064c662601e892d3f5ff8d4e44e87a5027008d4e40e8725027008d4e38e89a812d008d4e20e892812d008bce5ee9aacdf5ff
 00729ca0	CTCActionUseScriptedHook::GetRegionEntranceDisplayName	75	5356578bf1e876d0f5ff8bf88b1f8d4e20e89a7e2d008bc8e813d7d9ff508bcfff5340508bcee855d0f5ff8bc8e8be24ddff508bcee846d0f5ff8bc8e89f24ddff5f5e8bc85be93522f9ff
 007a66f0	NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::~CTCGraphicAppearanceReplaceableMesh	79	568bf18b4604578d7e0cc7067ccb2601c70760cb2601f680910000000175098b486457e8e898d1ff8b4e1c85c97411ff490475058b01ff5004c7461c00000000c70770a125015f8bce5ee9f100eeff

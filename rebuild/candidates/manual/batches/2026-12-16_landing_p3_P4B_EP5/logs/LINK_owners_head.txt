@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+01219e90.obj : error LNK2005: "class NUISystem::CIME gIME" (?gIME@@3VCIME@NUISystem@@A) already defined in 012288b0.obj
+01224100.obj : error LNK2005: "class CDiskFileWin32 NProfileTimer::LogFile" (?LogFile@NProfileTimer@@3VCDiskFileWin32@@A) already defined in 0122a790.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_P4B_EP5\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
