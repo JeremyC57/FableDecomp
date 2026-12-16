@@ -1,0 +1,11 @@
+??0CModeDragonFireBeam@@QAE@PAVCThing@@@Z	008d8620
+??0CModeScorpionKingExhausted@@QAE@PAVCThing@@@Z	008d82b0
+??0CScreenMessage@@QAE@ABVCWideString@@JJ@Z	00438020
+??0CScriptScreenText@@QAE@ABU0@@Z	0043f490
+??0CTCGraphicAppearanceMultipleStaticMeshes@@QAE@PAVCThing@@@Z	007e14c0
+?CModeDragonFireBeam_Alloc@@YIPAUCModeDragonFireBeam@@PAVCThing@@@Z	0073a540
+?CModeScorpionKingExhausted_Alloc@@YIPAUCModeScorpionKingExhausted@@PAVCThing@@@Z	0073a290
+?CTCGraphicAppearanceMultipleStaticMeshes_Alloc@@YIPAUCTCGraphicAppearanceMultipleStaticMeshes@@PAVCThing@@@Z	004d5e44
+?GetCreatureFireAtPos@@YI?AVC3DVector@@PAVCThing@@@Z	007bedf0
+?GetText@CScreenMessage@@QBE?AVCWideString@@XZ	004380a0
+?IsHardCoded@CScreenMessage@@QBE_NXZ	004381b0

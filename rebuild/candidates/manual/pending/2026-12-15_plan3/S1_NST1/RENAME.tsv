@@ -1,0 +1,12 @@
+old	new	address	note
+??0CScreenMessage@@QAE@ABVCWideString@@JJ@Z	??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z	00438020	the self (respell_batch)
+?GetText@CScreenMessage@@QBE?AVCWideString@@XZ	?GetText@CScreenMessage@NPlayerGui@@QBE?AVCWideString@@XZ	004380a0	the self (respell_batch)
+?IsHardCoded@CScreenMessage@@QBE_NXZ	?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ	004381b0	the self (respell_batch)
+??0CScriptScreenText@@QAE@ABU0@@Z	??0CScriptScreenText@NPlayerGui@@QAE@ABV01@@Z	0043f490	the self (respell_batch)
+?CTCGraphicAppearanceMultipleStaticMeshes_Alloc@@YIPAUCTCGraphicAppearanceMultipleStaticMeshes@@PAVCThing@@@Z	?Alloc@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z	004d5e44	the self (respell_batch)
+??0CTCGraphicAppearanceMultipleStaticMeshes@@QAE@PAVCThing@@@Z	??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@PAVCThing@@@Z	004d5e44	the call / reference to 0x007E14C0 (respell_batch)
+?CModeScorpionKingExhausted_Alloc@@YIPAUCModeScorpionKingExhausted@@PAVCThing@@@Z	?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	0073a290	the self (respell_batch)
+??0CModeScorpionKingExhausted@@QAE@PAVCThing@@@Z	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z	0073a290	the call / reference to 0x008D82B0 (respell_batch)
+?CModeDragonFireBeam_Alloc@@YIPAUCModeDragonFireBeam@@PAVCThing@@@Z	?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	0073a540	the self (respell_batch)
+??0CModeDragonFireBeam@@QAE@PAVCThing@@@Z	??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z	0073a540	the call / reference to 0x008D8620 (respell_batch)
+?GetCreatureFireAtPos@@YI?AVC3DVector@@PAVCThing@@@Z	?GetCreatureFireAtPos@NThingShot@@YI?AVC3DVector@@ABVCThing@@@Z	007bedf0	the self (respell_batch)

@@ -1,0 +1,15 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16422 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 337 landed candidate objects
+orphan check: symbol cache 337 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CModeDragonFireBeam@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeScorpionKingExhausted@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScreenMessage@@QAE@ABVCWideString@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptScreenText@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCGraphicAppearanceMultipleStaticMeshes@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeDragonFireBeam_Alloc@@YIPAUCModeDragonFireBeam@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeScorpionKingExhausted_Alloc@@YIPAUCModeScorpionKingExhausted@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCGraphicAppearanceMultipleStaticMeshes_Alloc@@YIPAUCTCGraphicAppearanceMultipleStaticMeshes@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCreatureFireAtPos@@YI?AVC3DVector@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetText@CScreenMessage@@QBE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsHardCoded@CScreenMessage@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared

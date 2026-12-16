@@ -1,0 +1,13 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+??0CModeDragonFireBeam@@QAE@PAVCThing@@@Z	008d8620	0	rebuild/src/compiled/00/8e/NCreatureModeCModeDragonHover_CModeDragonHover_008e31a0.cpp;rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_CModeDragonFireBeam_008d86e0.cpp;rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_CModeDragonFireBeam_008d8620.cpp;rebuild/src/compiled/00/8f/CCreatureActionDragonFireBeamInto_Initialise_008f41d0.cpp;rebuild/tests/00/8d/NCreatureModeCModeDragonFireBeam_CModeDragonFireBeam_008d86e0_test.cpp;rebuild/tests/00/8d/NCreatureModeCModeDragonFireBeam_CModeDragonFireBeam_008d8620_test.cpp	ok
+??0CModeScorpionKingExhausted@@QAE@PAVCThing@@@Z	008d82b0	0	rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingExhausted_CModeScorpionKingExhausted_008d82b0.cpp	ok
+??0CTCGraphicAppearanceMultipleStaticMeshes@@QAE@PAVCThing@@@Z	007e14c0	0	rebuild/src/compiled/00/ca/CAppearance00caddc0_Rebuild_00caddc0.cpp;rebuild/src/compiled/00/7e/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_CTCGraphicAppearanceMultipleStaticMeshes_007e14c0.cpp	ok
+??0CScreenMessage@@QAE@ABVCWideString@@JJ@Z	00438020	0	-	ok
+?GetText@CScreenMessage@@QBE?AVCWideString@@XZ	004380a0	0	rebuild/tests/00/43/CScreenMessage_GetText_004380a0_test.cpp	ok
+?IsHardCoded@CScreenMessage@@QBE_NXZ	004381b0	0	rebuild/tests/00/43/CScreenMessage_IsHardCoded_004381b0_test.cpp	ok
+??0CScriptScreenText@@QAE@ABU0@@Z	0043f490	0	rebuild/src/compiled/00/43/CPlayerGui_AddScriptScreenText_0043a2a0.cpp	ok
+?CTCGraphicAppearanceMultipleStaticMeshes_Alloc@@YIPAUCTCGraphicAppearanceMultipleStaticMeshes@@PAVCThing@@@Z	004d5e44	0	-	ok
+?CModeScorpionKingExhausted_Alloc@@YIPAUCModeScorpionKingExhausted@@PAVCThing@@@Z	0073a290	0	-	ok
+?CModeDragonFireBeam_Alloc@@YIPAUCModeDragonFireBeam@@PAVCThing@@@Z	0073a540	0	-	ok
+?GetCreatureFireAtPos@@YI?AVC3DVector@@PAVCThing@@@Z	007bedf0	0	-	ok
+# residual binders: 0
