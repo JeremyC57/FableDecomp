@@ -10775,8 +10775,8 @@ address	symbol	status	leaf_given
 007ac8f0	?UninitCopy_CElement4_0099ec30_007ac8f0@@YIPAUCElement4_0099ec30@@PAU1@00UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitCopy_CElement4_0099ec30_007ac8f0
 007ac970	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 007aca30	?Construct_PairCharStringBool_007aca30@@YIXPAUCCharStringBoolPair@@ABU1@@Z	RELOCATION_MATCH	Construct_PairCharStringBool_007aca30
-007acaa0	?CAIScratchpadDef_scalar_deleting_destructor@@YIPAXPAVCAIScratchpadDef@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007acac0	??1CDefPointeeBase_Derived_007acac0@@UAE@XZ	RELOCATION_MATCH	??1CDefPointeeBase_Derived_007acac0@
+007acaa0	??_GCAIScratchpadDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIScratchpadDef@@UAEPAXI@Z
+007acac0	??1CAIScratchpadDef@@UAE@XZ	RELOCATION_MATCH	??1CAIScratchpadDef@@UAE@XZ
 007acb30	??1?$CDefPointer@$$CBVCAIScratchpadDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCAIScratchpadDef@@@@QAE@XZ
 007acb50	??0_Rb_tree_base_node0x18_007acb50@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x18_007acb50@std@@
 007acb80	??0_Rb_tree_base_node0x20_007acb80@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x20_007acb80@std@@

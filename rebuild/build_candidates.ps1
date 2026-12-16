@@ -203437,7 +203437,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007acac0'
-        Module = 'CDefPointeeBase_Derived_007acac0'
+        Module = 'CAIScratchpadDef'
         Source = '00/7a/CDefPointeeBaseDerived007acac0_CDefPointeeBaseDerived007acac0_007acac0.cpp'
         TestSource = '00/7a/CDefPointeeBaseDerived007acac0_CDefPointeeBaseDerived007acac0_007acac0_test.cpp'
         PassPattern = '007acac0_TEST PASS'

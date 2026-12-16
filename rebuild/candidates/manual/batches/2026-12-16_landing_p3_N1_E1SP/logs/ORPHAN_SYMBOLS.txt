@@ -1,0 +1,3 @@
+??1CDefPointeeBase_Derived_007acac0@@UAE@XZ	007acac0
+?CAIScratchpadDef_dtor@@YIXPAVCAIScratchpadDef@@@Z	007acac0
+?CAIScratchpadDef_scalar_deleting_destructor@@YIPAXPAVCAIScratchpadDef@@HI@Z	007acaa0

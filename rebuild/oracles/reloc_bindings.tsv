@@ -42977,7 +42977,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?C3DMeshFileXLoader_dtor@@YIXPAVC3DMeshFileXLoader@@@Z	00a9a900	00aa7440
 ?C3DSkeletalMorph_dtor@@YIXPAVC3DSkeletalMorph@@@Z	00a44eb0	00a47020
 ?CAIBrain_dtor@@YIXPAVCAIBrain@@@Z	0088bbe0	0088cf00
-?CAIScratchpadDef_dtor@@YIXPAVCAIScratchpadDef@@@Z	007acac0	007acaa0
 ?CAIStateGroup_GazeAtHome_dtor@@YIXPAUCAIStateGroup_GazeAtHome@@@Z	00918150	00918f70
 ?CAIStateGroup_GazeAtWork_dtor@@YIXPAUCAIStateGroup_GazeAtWork@@@Z	00918150	00918f90
 ?CAIStateGroup_GazeOutside_dtor@@YIXPAUCAIStateGroup_GazeOutside@@@Z	00918150	00918f30
@@ -46236,3 +46235,4 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ	0073e2f0	0073e2f0
 ?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z	00784920	00783c50
 ?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z	00783c50	00783c50
+??_GCAIScratchpadDef@@UAEPAXI@Z	007acaa0	007abb30

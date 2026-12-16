@@ -22029,8 +22029,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007ac970	Decrement	CRetailTreeIterator	unknown	undefined	0		0	yes	accepted									
 007ac9e0	erase	std::_Rb_tree<CUnprovenKey_007ac9e0,CUnprovenValue_007ac9e0,CUnprovenKeyOfValue_007ac9e0,std::less<CUnprovenKey_007ac9e0>,std::allocator<CUnprovenValue_007ac9e0> >	unknown	undefined	0		0	yes	accepted									
 007aca30	Construct_PairCharStringBool_007aca30	_global	__fastcall	void	3	allocator<std::pair<CCharString_const_,bool>_> *,pair<CCharString_const_,bool> *,pair<class_CCharString_const_,bool> *	1	yes	accepted									
-007acaa0	`scalar_deleting_destructor'	CAIScratchpadDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7a\CLandscapeBackgroundPatch_vectordeletingdestructor_007acaa0.cpp
-007acac0	~CDefPointeeBase_Derived_007acac0	CDefPointeeBase_Derived_007acac0	__thiscall	void	1	CHeroMorphDef *	1	yes	accepted									
+007acaa0	`scalar deleting destructor'	CAIScratchpadDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7a\CLandscapeBackgroundPatch_vectordeletingdestructor_007acaa0.cpp
+007acac0	~CAIScratchpadDef	CAIScratchpadDef	__thiscall	void	1	CHeroMorphDef *	1	yes	accepted									
 007acb30	~CDefPointer	CDefPointer<const CAIScratchpadDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7a\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007acb30.cpp
 007acb50	_Rb_tree_base	std::_Rb_tree_base<node0x18_007acb50>	unknown	undefined	0		0	yes	review-low									
 007acb80	_Rb_tree_base	std::_Rb_tree_base<node0x20_007acb80>	unknown	undefined	0		0	yes	review-low									

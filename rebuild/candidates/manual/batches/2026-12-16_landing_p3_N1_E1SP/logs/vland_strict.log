@@ -1,0 +1,7 @@
+addr       parity           behav  name
+007acaa0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007acac0   RELOCATION_MATCH PASS   ~CAIScratchpadDef
+
+WINS: 2
+  007acaa0 RELOCATION_MATCH CAIScratchpadDef::??_GCAIScratchpadDef@@UAEPAXI@Z
+  007acac0 RELOCATION_MATCH CAIScratchpadDef::??1CAIScratchpadDef@@UAE@XZ
