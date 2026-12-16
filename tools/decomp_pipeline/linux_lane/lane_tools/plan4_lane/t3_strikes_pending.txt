@@ -89,3 +89,7 @@ IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
 2026-12-16 23:09: P4A_R11B3 landed d1eabe81db after restart recovery (2nd since census d08e568148).
 2026-12-16 23:16: P4B_STL2 989933165d queued (12 moves; C6 10/29 drafted = 34%). AFTER: strike P4B_STL4 T3 line '0x00990DC0 0x009901D0' (grep). 3 buildable thunks 0x01229B40/0x0122AD00/0x0122AD20 fold into next pair/ANC kit.
 2026-12-16 23:18: P4A_R11B4 e0eff0716f queued (9 moves + 5 name corrections + 2 PC relabels; STANDIN_LEAF gone).
+2026-12-16 23:23: B r9 handed back (snapshot 83e8af2919, incl r7fix lists). fable_map.h claimed + coordination heads-up + R7f 22e03b9618. B r10 spawned wt_p4b10 (R7FIX first report before build). Census due BEFORE R7FIX is queued (idle gap) and after it lands.
+2026-12-16 23:30: OWNER: usage nearly out. Do NOT launch new agents. When A r13 + B r10 finish: land their kits, push progress and tools (backup_lane.sh), update HANDOFF. Both told to finish in-hand work only and hand back. (B r9 resumed by a misaddressed message; stopped at once.)
+2026-12-16 23:39: STL2 landed f1567a4cd2, R11B4 landed 62b2e50e40 (3rd, 4th since census). STL4 T3 line struck.
+2026-12-16 23:41: B r10 R7FIX report: 77 owners objeq_rename 77/77, control identical, compiles cheap (~2 min full kit), tracker moves 0 (spelling-only), no other header; NOT gated (needs tip with STL2 f1567a4cd2). Next session: follow p4b/PAUSE_STATE.md. Tool gap: --headers misses Option S thin rows that include another row's TU (4 rows).
