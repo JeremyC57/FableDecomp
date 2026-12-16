@@ -1,0 +1,9 @@
+77:[step 6b] 04:25:41 +124s
+78-strong-definition pre-check: 19 row objects, 2 self hits compiled, 3 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+79-selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+80-new-self check (S2_CST-2): 10 new selves (0 homes define no copy, 0 anonymous-namespace), 596 candidate objects read (416 landed compiled, 0 not compilable), 5 define the self: 2 identical pick-any copies, 0 T3 pick-any debt
+81-0x00403E40 new self (pickany) v 0x00416832 (pickany): ?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z [comdat_cmp DIFFERENT and referenced in 0x00416832 (.text section 9): fix it now, an Option S thin row of the caller unit or a shared header body]
+82-0x00403E40 new self (pickany) v 0x0042E98F (pickany): ?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z [comdat_cmp DIFFERENT and referenced in 0x0042E98F (.text section 18): fix it now, an Option S thin row of the caller unit or a shared header body]
+83-0x0041956C new self (pickany) v 0x004174F1 (pickany): ??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEng [comdat_cmp DIFFERENT and referenced in 0x004174F1 (.text section 15): fix it now, an Option S thin row of the caller unit or a shared header body]
+84-[step stop] 04:27:51 +254s
+85-CHAIN_STOP strong-definition pre-check: a row object defines another landed row's self, or a landed object defines a new self of the kit, and one side is strong or the pick-any copies differ (an LNK2005 or a silent copy before the link)

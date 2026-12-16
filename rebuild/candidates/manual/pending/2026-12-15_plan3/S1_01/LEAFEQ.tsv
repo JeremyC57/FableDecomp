@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00403db0	?Reset@CCountedPointer_00403630@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z
+0040f4a0	?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXI@Z	?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z
+004131d0	?Dest_val@@YIXPAUCStringRecord_004131d0@@@Z	??1CMainGameComponentInit@@QAE@XZ

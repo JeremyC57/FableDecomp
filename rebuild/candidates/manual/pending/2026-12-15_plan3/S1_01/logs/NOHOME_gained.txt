@@ -1,0 +1,2 @@
+00403db0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+0040f4a0	?_M_create_nodes@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXPAPAW4ETutorialCategory@@0@Z	listed: unbooked, unreached

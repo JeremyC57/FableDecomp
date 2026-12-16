@@ -1,0 +1,19 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+??0CMemoryFile@@QAE@ABVCWideString@@JK@Z	009e97b0	0	rebuild/src/compiled/00/51/CMemoryFile_CMemoryFile_005177e0.cpp;rebuild/src/compiled/00/40/CUserProfileManager_Save_0040a740.cpp;rebuild/src/compiled/00/9e/CMemoryFile_CMemoryFile_009e99c0.cpp;rebuild/src/compiled/00/9e/CMemoryFile_CMemoryFile_009e97b0.cpp;rebuild/src/compiled/00/9e/CMemoryFile_Clone_009e97f0.cpp;rebuild/tests/00/9e/CMemoryFile_CMemoryFile_009e99c0_test.cpp	ok
+?CreateDirectoryW@CDriveManager@@QAEJABVCWideString@@@Z	009e4da0	0	rebuild/src/compiled/00/9e/CDriveManager_CreateDirectoryW_009e4da0.cpp;rebuild/tests/00/40/global_CreateSaveGame_00406e30_test.cpp;rebuild/tests/00/9e/CDriveManager_CreateDirectoryW_009e4da0_test.cpp	ok
+?Dtor@CGame@@QAEXXZ	0099a410	0	-	ok
+?Dtor@CNetworkServer@@QAEXXZ	0099a410	0	-	ok
+?GetSoundDirectory@@YI?AVCWideString@@XZ	0041a2b0	0	-	ok
+?Initialise@CConsole@@QAEXJJPAX@Z	009ed190	0	rebuild/src/compiled/00/42/CNewFrontendGameComponent_Init_0042f75e.cpp;rebuild/src/compiled/00/41/global_InitialiseConsoleVariables_00413c50.cpp;rebuild/src/compiled/00/9e/CConsole_SetConsoleHelpWindowColour_009eaae0.cpp;rebuild/src/compiled/00/9e/CConsoleCommandParameters_CConsoleCommandParameters_009ebb80.cpp;rebuild/src/compiled/00/9e/CConsole_ConsoleRunStringBinding_009ecd40.cpp;rebuild/src/compiled/00/9e/CConsole_ConsoleRunScript_009ecb70.cpp;rebuild/src/compiled/00/9e/CConsole_ConsoleAddKeyBinding_009ecc70.cpp;rebuild/src/compiled/00/9e/CConsole_Initialise_009ed190.cpp	ok
+?TransferBinaryIn@CActionInputControl@@QAEXAAUCMemoryDataInputStreamReader@@@Z	00410120	0	rebuild/src/compiled/00/99/CDataInputStream_Read2DVector_00995030.cpp;rebuild/src/compiled/00/41/CActionInputControl_TransferBinaryIn_00410120.cpp;rebuild/tests/00/41/global_GFSerialiseVectorBinaryInCActionInputControl_00412c70_test.cpp	ok
+?UninitialiseParticles@@YAXXZ	00aebea0	0	-	ok
+?g_primitiveVTableOrData@@3PAEA	013b7cd8	0	-	ok
+_g_FableImeEnabled_013B7CD8	013b7cd8	0	-	ok
+___setdefaultprecision	0040135c	0	-	ok
+?Reset@CCountedPointer_00403630@@QAEXPAX@Z	00403db0	0	rebuild/src/compiled/00/40/CTBaseSingletonCFileInstaller_Get_00404440.cpp	ok
+?CEngineInternalPrimitiveBase_AddChildPrimitive@@YIKPAVCEngineInternalPrimitiveBase@@PAX@Z	004067b0	0	-	ok
+?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXI@Z	0040f4a0	0	-	ok
+?Dest_val@@YIXPAUCStringRecord_004131d0@@@Z	004131d0	0	-	ok
+?FableGetDefaultLanguageName_00415530@@YI?AVCCharString@@XZ	00415530	0	-	ok
+?CDisplayEngineInit@@YIPAXPAUDisplayEngineState@@@Z	00419270	0	-	ok
+# residual binders: 0

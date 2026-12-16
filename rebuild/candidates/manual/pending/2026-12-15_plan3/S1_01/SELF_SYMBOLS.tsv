@@ -1,0 +1,7 @@
+0040135c	__setdefaultprecision	RELOCATION_MATCH	__setdefaultprecision
+00403db0	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z
+004067b0	?GetMaxSaveSlots@CUserProfileManager@@QBEJXZ	MATCH	?GetMaxSaveSlots@CUserProfileManager@@QBEJXZ
+0040f4a0	?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z	RELOCATION_MATCH	?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z
+004131d0	??1CMainGameComponentInit@@QAE@XZ	RELOCATION_MATCH	??1CMainGameComponentInit@@QAE@XZ
+00415530	?GetLanguageFolder@NLocalisation@@YI?AVCCharString@@XZ	RELOCATION_MATCH	?GetLanguageFolder@NLocalisation@@YI?AVCCharString@@XZ
+00419270	??0CDisplayEngineInit@@QAE@XZ	MATCH	??0CDisplayEngineInit@@QAE@XZ

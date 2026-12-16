@@ -1,0 +1,58 @@
+address	family	kind	route	owner_rows	outcome	proof_or_reason
+00401296	B6d_self_other	other	respell_existing_model	00401296	FAIL	FAIL (one build round): respelt to _onexit, the regrade bytes match but the test exe fails (rc=1): the test links the static LIBC, whose own atexit start-up registrations reach the row's _onexit; resetting the counters in main did not fix it (T3_ADD)
+004012bc	B6d_self_other	other	respell_existing_model	004012bc	FAIL	FAIL (gate run 3, owner link): the respelt row defines _atexit while it still references __onexit (0x00401296 keeps ___onexit), so the CRT member that defines both (msvcrt.lib / LIBC.lib atonexit/onexit.obj: __onexit _atexit) is pulled and the link gains LNK2005 _atexit (LIBC.lib(onexit.obj) : error LNK2005: _atexit already defined in 004012bc.obj). It must move with 0x00401296 (T3_ADD)
+0040135c	B6d_self_other	other	respell_existing_model	0040135c	PASS	objeq_rename (1 line): the self __setdefaultprecision -> _setdefaultprecision (C __setdefaultprecision; Library: fp8.obj); the test calls the new name
+00401400	B6d_self_other	other	respell_existing_model	00401400	HELD	HELD (not built): ??_I (`vector destructor iterator`) is a compiler helper name no C++ source can spell; it needs a ruling on a compiler-emitted row (no landed ??_H / ??_I precedent)
+00403db0	B6b_self_alias	alias	header_test_first	00403db0	PASS	leafeq: the self onto engine/CCountedPointer.h, the header Reset explicitly instantiated (S2_CVR recipe, RELEASEDATA + DELETEDATA_DECL_ONLY)
+00403e40	B6c_self_classmove	classmove	header_test_first	00403e40	FAIL	FAIL (gate step 6b): the shared-header Reset<NGameText::CDataBank> (S2_CVR recipe) is leafeq-equal to retail, but as the new pick-any home it is comdat_cmp DIFFERENT from the referenced copies 0x00416832 and 0x0042E98F emit (fix-at-once rule: Option S thin row of a caller unit or a shared header body) (T3_ADD)
+004048e0	B6d_self_other	other	header_test_first	004048e0	HELD	HELD (not built): engine/CRGBColour.h has CRGBColour() { } inline; retail 0x004048E0 is that header inline's out-of-line copy (FableWin only), the S2_PGC header-inline / Option S route
+00404f40	B6d_self_other	other	header_test_first	00404f40	HELD	HELD (not built): fable_ime.h declares no CIME::Enable(bool); needs an add-only declaration opt-in (header round) and the port off the free CIME_Enable stand-in
+004051c0	B5_binder_other	other	header_test_first	00405650	HELD	HELD (not built): binder 0x00405650 calls the field-free NativeCIME::Reset adapter because fable_ime.h's default branch declares no Shutdown; needs an add-only declaration in that branch (header round)
+00406770	B6d_self_other	other	header_test_first	00406770	HELD	HELD (not built): engine/CUserProfileManager.h declares no DeleteTempSavesForProfile(const CWideString&); needs an add-only declaration opt-in (header round)
+004067b0	B6d_self_other	other	header_test_first	004067b0	PASS	objeq_rename (1 line): the self onto engine/CUserProfileManager.h (SAVELIST), `return 0x32;` (was CEngineInternalPrimitiveBase_AddChildPrimitive)
+00406880	B6d_self_other	other	header_test_first	00406880	HELD	HELD (not built): the return type is const std::vector<CDisplayModeDesc>&; the header's DISPLAYMODES branch would need checking with the STLport model (header round)
+00406e30	C4_unknown_onto_descriptive	respell_onto_registered	respell_existing_model	00406f70	SCOPE_OUT	K07 (owner row 0x00406F70 is in K07)
+00407360	B6d_self_other	other	header_test_first	00407360	HELD	HELD (not built): engine/CUserProfileManager.h's SAVELIST branch declares GetSaveSlotFileName but models no SaveGameNames vector at +0xC0; needs a layout opt-in (header round)
+00407370	B5_binder_other	other	header_test_first	00408360	HELD	HELD (identity): binder row 0x00408360 is booked T3 flatten1 identity research (another address claims its ForceClose spelling)
+004082d0	B5_binder_other	other	header_test_first	0040d350	SCOPE_OUT	K06 (owner row 0x0040D350 is in K06)
+00408360	B6d_self_other	other	header_test_first	00408360	HELD	HELD (identity): T3 flatten1 identity research (another address claims ?ForceClose@CPlayerGui@@QAEXXZ)
+0040e1e0	B6a_self_signature	signature	respell_existing_model	0040e1e0	HELD	HELD (not built): the target is a protected static member template of CPersistContext that engine/CPersistContext.h does not declare; needs a guarded add-only opt-in and the port off the row-local CCharString (header round)
+0040f4a0	C5_unknown_std_only	std_key_letters	respell_existing_model	0040f4a0	PASS	leafeq: `protected:` on the row-local STLport _Deque_base::_M_initialize_map (QAE -> IAE)
+0040fef0	B5_binder_other	other	header_test_first	00412d20	SCOPE_OUT	N1_STLport (same file as 0x00412D20)
+00410120	B2_binder_signature	signature	respell_existing_model	00412c70	PASS	objeq_rename (1 line): binder 0x00412C70 declares TransferBinaryIn(CMemoryDataInputStream&) on its local CActionInputControl model
+00411980	B6d_self_other	other	respell_existing_model	00411980	SCOPE_OUT	N1_STLport
+004121d0	B6b_self_alias	alias	respell_existing_model	004121d0	SCOPE_OUT	N1_STLport
+00412d20	B6d_self_other	other	respell_existing_model	00412d20	SCOPE_OUT	N1_STLport
+004131d0	B6b_self_alias	alias	header_test_first	004131d0	PASS	leafeq: the self onto engine/CMainGameComponentInit.h, the out-of-line ~CMainGameComponentInit() (was a free Dest_val on a local record); catalog / manifest / label respelt
+00413590	B4_binder_classmove	classmove	header_test_first	00414ce0	FAIL	FAIL with its owner row 0x00414CE0 (see that line)
+00414ce0	B6c_self_classmove	classmove	header_test_first	00414ce0	FAIL	FAIL (one build round): the shared-header port (CCodeSectionManager.h + CTBaseSingleton<T>::Get, explicit instantiation, RESET_CAMERA_DECL) gives Get the same 66 bytes, but the object also emits unreferenced pick-any IsNull / operator* COMDATs, so objeq_rename fails (3 map lines, so leafeq cannot take it) (T3_ADD)
+00414f30	B6b_self_alias	alias	header_test_first	00414f30	SCOPE_OUT	vft_coupled (class rename CConsoleCommandBase_Retail -> CConsoleCommandBase moves its ??_7 by construction)
+00415530	B6b_self_alias	alias	respell_existing_model	00415530	PASS	objeq_rename (1 line): the self NLocalisation::GetLanguageFolder, declared in fable_language.h (the header changes; its one includer is the row); catalog / manifest / label respelt
+00415890	B6b_self_alias	alias	respell_existing_model	00415890	SCOPE_OUT	N2_GetDef (GetDef family, passed to N2)
+004159a0	B6b_self_alias	alias	header_test_first	004159a0	HELD	HELD (not built): 4 landed rows define CGameEvent() inline (FABLE_RETAIL_CGAMEEVENT_DEFAULT_CONSTRUCTOR_PASS26); an out-of-line home next to those copies is the user-written-ctor / header-inline ruling (S2_PGC route)
+0041915a	B3_binder_alias	alias	header_test_first	004175e5	NOT_ATTEMPTED	NOT ATTEMPTED: the binder row 0x004175E5 spent its build round on its three other lines; this one binds through the stand-in CCountedPointer41915a / g_GlobalCountedPointer global (a CCountedPointer.h port)
+00419270	B6d_self_other	other	respell_existing_model	00419270	PASS	objeq_rename (1 line): the free stand-in becomes the CDisplayEngineInit constructor on its row-local model (no shared header)
+0041956c	B6b_self_alias	alias	header_test_first	0041956c	FAIL	FAIL (gate step 6b): the shared-header CCountedPointer<NParticleEngine::CAEnvironmentInteraction>(T*) is leafeq-equal to retail, but as the new pick-any home it is comdat_cmp DIFFERENT from the referenced copy 0x004174F1 emits (fix-at-once rule) (T3_ADD)
+0041971e	B6b_self_alias	alias	respell_existing_model	0041971e	SCOPE_OUT	N1_STLport
+0041a2b0	B5_binder_other	other	respell_existing_model	00418c3b	PASS	objeq_rename: binder 0x00418C3B declares NResourceDirectoryNames::GetSoundDir
+0041c760	B6d_self_other	other	header_test_first	0041c760	SCOPE_OUT	vft_coupled (the self is a ??_G)
+0041ce6a	B6d_self_other	other	header_test_first	0041ce6a	HELD	HELD (not built): a self port onto engine/NUISystem_CManager.h (FABLE_RETAIL_CMANAGER_ERRORMESSAGE declares ClearErrorMessage) needs m_pErrorMessage's CComponent slot 48 (+0xC0) member and its delete; a port, not a respell
+0041db84	B2_binder_signature	signature	respell_existing_model	0041e61b	FAIL	binder respelt (0x0041E61B now binds the PDB spelling) but the address stays open: 0x0041CFB2 GetTextBySymbol defines ?ShowErrorMessage@CManager@NUISystem@@QAEXJ@Z as a same-TU stand-in body (gate step 3d); the table line stays, re-witnessed to 0x0041CFB2 (T3_ADD)
+0099a410	B5_binder_other	other	header_test_first	00413230,00415e67	PASS	objeq_rename: binders 0x00413230 / 0x00415E67 call CInitBaseClass::~CInitBaseClass by qualified name on engine/CInitBaseClass.h (virtual through CBaseClass: UAE)
+0099a920	B5_binder_other	other	header_test_first	004016b0	SCOPE_OUT	K06 (owner row 0x004016B0 is in K06)
+0099f600	B3_binder_alias	alias	respell_existing_model	00401c00	NOT_ATTEMPTED	NOT ATTEMPTED: binder 0x00401C00 builds the result through an explicit result pointer in a macro (extern "C" FableCharStringAppendCString_0099F600); operator+ returning by value changes how the temporary is placed, so it is a port, not a respell
+009e4da0	B2_binder_signature	signature	respell_existing_model	00406e30	PASS	objeq_rename: binder 0x00406E30 declares EDriveReturn CreateDirectoryW (MS forward enum; the compare casts to long)
+009e9390	B5_binder_other	other	header_test_first	00412020,004120c0	SCOPE_OUT	K06 (owner rows 0x00412020 / 0x004120C0 are in K06)
+009e97b0	B2_binder_signature	signature	respell_existing_model	00418c3b	PASS	objeq_rename: binder 0x00418C3B declares CMemoryFile(const CWideString&, FileAccessType, unsigned long)
+009ed190	B2_binder_signature	signature	respell_existing_model	004175e5	PASS	objeq_rename: binder 0x004175E5 declares Initialise(char, EInputKey, const CFontBank*) (MS forward enum)
+009f4cf0	B5_binder_other	other	header_test_first	00416268	HELD	HELD (not built): binder 0x00416268 casts the input manager to the stand-in CLoader (T3 nf374); a port onto engine/CInputManager.h
+009f5e10	B3_binder_alias	alias	header_test_first	0041627f	HELD	HELD (not built): binder 0x0041627F casts the input manager to the stand-in CLoader (T3 nf372); a port onto engine/CInputManager.h
+00aebea0	B5_binder_other	other	respell_existing_model	004175e5	PASS	objeq_rename: binder 0x004175E5 declares NParticleEngine::Uninitialise (__fastcall)
+0122d06c	B7_fixable_vft_data	vft_other	header_test_first	004016b0	SCOPE_OUT	N1_vft
+0122e0fc	B7_fixable_vft_data	vft_alias	header_test_first	00412020,004120c0	SCOPE_OUT	N1_vft
+0122e638	B7_fixable_vft_data	vft_alias	header_test_first	00414f30	SCOPE_OUT	N1_vft
+0122f5a4	B7_fixable_vft_data	vft_std	respell_existing_model	0041b800	SCOPE_OUT	N1_vft
+0122f5ac	B7_fixable_vft_data	vft_std	respell_existing_model	0041b800	SCOPE_OUT	N1_vft
+0122f5d4	B7_fixable_vft_data	vft_std	respell_existing_model	0041b800	SCOPE_OUT	N1_vft
+013b7cd8	B7_fixable_vft_data	data_other	respell_existing_model	00404a80,00405350	PASS	objeq_rename: binders 0x00404A80 / 0x00405350 reference gIME (Ego_d, one PDB) instead of two stand-in data names; declaration only, no definition or initializer
+013caa68	B7_fixable_vft_data	data_other	header_test_first	00414ce0	FAIL	FAIL with its owner row 0x00414CE0 (see that line); reference-only respell held

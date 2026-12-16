@@ -1,0 +1,1 @@
+LIBC.lib(onexit.obj) : error LNK2005: _atexit already defined in 004012bc.obj

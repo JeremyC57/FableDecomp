@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	??0CMemoryFile@@QAE@ABVCWideString@@JK@Z	009e97b0	00418c3b	respell_batch S1_01: every binder of this spelling is respelt (00418c3b)
+delete	?CreateDirectoryW@CDriveManager@@QAEJABVCWideString@@@Z	009e4da0	00406e30	respell_batch S1_01: every binder of this spelling is respelt (00406e30)
+delete	?Dtor@CGame@@QAEXXZ	0099a410	00413230	respell_batch S1_01: every binder of this spelling is respelt (00413230)
+delete	?Dtor@CNetworkServer@@QAEXXZ	0099a410	00415e67	respell_batch S1_01: every binder of this spelling is respelt (00415e67)
+delete	?GetSoundDirectory@@YI?AVCWideString@@XZ	0041a2b0	00418c3b	respell_batch S1_01: every binder of this spelling is respelt (00418c3b)
+delete	?Initialise@CConsole@@QAEXJJPAX@Z	009ed190	004175e5	respell_batch S1_01: every binder of this spelling is respelt (004175e5)
+rewitness	?ShowErrorMessage@CManager@NUISystem@@QAEXJ@Z	0041db84	0041cfb2	S1_01: the witness 0x0041E61B is respelt; 0x0041CFB2 (GetTextBySymbol) still defines this spelling as a same-TU stand-in body of 0x0041DB84 (gate step 3d), so the line stays (T3_ADD)
+delete	?TransferBinaryIn@CActionInputControl@@QAEXAAUCMemoryDataInputStreamReader@@@Z	00410120	00412c70	respell_batch S1_01: every binder of this spelling is respelt (00412c70)
+delete	?UninitialiseParticles@@YAXXZ	00aebea0	004175e5	respell_batch S1_01: every binder of this spelling is respelt (004175e5)
+delete	?g_primitiveVTableOrData@@3PAEA	013b7cd8	00404a80	respell_batch S1_01: every binder of this spelling is respelt (00404a80)
+delete	_g_FableImeEnabled_013B7CD8	013b7cd8	00405350	respell_batch S1_01: every binder of this spelling is respelt (00405350)
+add	?CreateDirectoryW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	009e4da0	00406e30	respell_batch S1_01: the PDB spelling, bound by 00406e30
+add	?TransferBinaryIn@CActionInputControl@@QAEXAAVCMemoryDataInputStream@@@Z	00410120	00412c70	respell_batch S1_01: the PDB spelling, bound by 00412c70
+add	?Uninitialise@NParticleEngine@@YIXXZ	00aebea0	004175e5	respell_batch S1_01: the PDB spelling, bound by 004175e5
+add	?GetSoundDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a2b0	00418c3b	respell_batch S1_01: the PDB spelling, bound by 00418c3b
+add	?ShowErrorMessage@CManager@NUISystem@@QAEXW4ERRORMESSAGE_TYPE@@@Z	0041db84	0041e61b	respell_batch S1_01: the PDB spelling, bound by 0041e61b

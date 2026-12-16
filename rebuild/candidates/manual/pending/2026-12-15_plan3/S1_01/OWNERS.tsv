@@ -1,0 +1,17 @@
+address	leaf
+0040135c	__setdefaultprecision
+00403db0	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z
+00404a80	?Get@CIME@NUISystem@@SIAAV12@XZ
+00405350	?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z
+004067b0	?GetMaxSaveSlots@CUserProfileManager@@QBEJXZ
+00406e30	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z
+0040f4a0	?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z
+00412c70	??$GFSerialiseVectorBinaryIn@VCActionInputControl@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@VCActionInputControl@@@@@Z
+004131d0	??1CMainGameComponentInit@@QAE@XZ
+00413230	?ScalarDeletingDestructor@CGame@@QAEPAXI@Z
+00415530	?GetLanguageFolder@NLocalisation@@YI?AVCCharString@@XZ
+00415e67	?ScalarDeletingDestructor@CNetworkServer@@QAEPAXI@Z
+004175e5	?Shutdown@CMainGameComponent@@QAEXXZ
+00418c3b	?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ
+00419270	??0CDisplayEngineInit@@QAE@XZ
+0041e61b	?ShowErrorMessageOnInstance@CManager@NUISystem@@SIXJ@Z

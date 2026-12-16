@@ -1,0 +1,3 @@
+address	field	old	new
+004131d0	Module	_global	CMainGameComponentInit
+00415530	Module	_global	NLocalisation
