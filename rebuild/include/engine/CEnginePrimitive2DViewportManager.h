@@ -17,7 +17,12 @@ class CGraphicDataBank;
 class CEnginePrimitive2DViewportManager : public CEnginePrimitiveManager {
 public:
     CEnginePrimitive2DViewportManager(CArray<CEngineScene*>&);
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER_IMPLICIT_DTOR
     virtual ~CEnginePrimitive2DViewportManager();
+#else
+    // Opt-in (kit N1_E1P0): Ego_r.pdb / FableWin.pdb type records mark ~CEnginePrimitive2DViewportManager `public virtual compiler-generated`;
+    // a unit that defines this leaves it implicit (retail ??_G 0x00BE25D0 calls ~CBaseClassNonCopyable 0x0099A300). T3 exit: flip the default.
+#endif
     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&,EEngineRenderLayer,CEngineSubPrimitiveChain&);

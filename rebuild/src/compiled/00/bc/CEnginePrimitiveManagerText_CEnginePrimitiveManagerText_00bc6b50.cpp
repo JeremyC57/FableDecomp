@@ -8,21 +8,27 @@
 // CEngineResourceManager::VShaderResources[bank] (retail +0x29C0 + 8*bank, FableWin.pdb inline GetVShaderResource) and the pixel one
 // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
 // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
+// Kit N1_E1P0 (PLAN3 E1, round 11; parent-first, EXTRA_RULES N1_TCP-2): both PDBs' type records mark ~CEnginePrimitiveManagerText, ~CEnginePrimitiveManager and
+//   ~CEnginePrimitiveRenderUtil `public virtual compiler-generated`. The model now declares none of them: CEnginePrimitiveManager sits on the shared
+//   engine/CEnginePrimitiveRenderUtil.h (opt-in FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR, which leaves its destructor implicit) over
+//   CBaseClassNonCopyable. So this unit emits ??1CEnginePrimitiveManagerText (EQ at 0x00BC7B20) and ??_GCEnginePrimitiveManagerText (EQ at 0x00BC7B00),
+//   which call ~CBaseClassNonCopyable 0x0099A300 as retail does; both become Option S thin rows of this unit in the follow-on kit N1_E1EN. The constructor's bytes are unchanged.
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
 #include "fable_string.h"
 #include "engine/CVertexShader.h"
 #include "engine/CPixelShader.h"
 #include "engine/CEngineResourceManager.h"
 #include "engine/CShaderResource.h"
+#include "engine/CEnginePrimitiveRenderUtil.h"
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 
 struct CEngineSceneArray;
 template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
 class CEngineScene;
-class CEnginePrimitiveManager { public:
-    virtual ~CEnginePrimitiveManager();
+class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil { public:
     CEngineSceneArray* SceneList;                  // +0x04
     bool               Enable;                     // +0x08
     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
@@ -35,7 +41,6 @@ class CEnginePrimitiveManagerText : public CEnginePrimitiveManager { public:   /
     CPixelShader   PixelShaderText;                // +0x1C
     CPixelShader   PixelShaderTextShadow;          // +0x24
     CEnginePrimitiveManagerText(CArray<CEngineScene*>& scenes);
-    virtual ~CEnginePrimitiveManagerText();
 };
 
 CEnginePrimitiveManagerText::CEnginePrimitiveManagerText(CArray<CEngineScene*>& scenes)

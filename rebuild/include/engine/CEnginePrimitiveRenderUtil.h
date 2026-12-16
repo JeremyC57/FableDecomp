@@ -254,7 +254,12 @@ public:
     void SetupOutlineSmoothStencilStates(const CEngineMeshEffectOutline& effect, float mesh_scale);
 #endif
     CEnginePrimitiveRenderUtil() { }                                     // ??0CEnginePrimitiveRenderUtil@@QAE@XZ
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
     virtual ~CEnginePrimitiveRenderUtil();                               // slot 0  ??1CEnginePrimitiveRenderUtil@@UAE@XZ
+#else
+    // Opt-in (kit N1_E1P0): Ego_r.pdb / FableWin.pdb type records mark ~CEnginePrimitiveRenderUtil `public virtual compiler-generated`, so a unit
+    // that defines this leaves it implicit (it inlines to ~CBaseClassNonCopyable 0x0099A300, as in retail's ??_G bodies). T3 exit: flip the default.
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_ANIMATEDMESH
     // Opt-in (chunk 4010 scout, row 0x00BD3070 CEnginePrimitiveManagerAnimatedMeshesBase::RenderMeshPrimitive). Out of line in retail
     // (Ego_r.pdb + FableWin.pdb spellings; retail addresses from the manifest labels, the two SetupOutline*States told apart by body:

@@ -1,0 +1,7 @@
+# leaf ??0CEnginePrimitive2DViewportManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxF@@QAE@XZ
+EQ	EQ	00987670	b,c	pickany	3	3	n	n	??0C4DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Reset@C2DAlphaMaskInfo@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0C2DAlphaMaskInfo@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00be25d0	nohome	pickany	30	30	n	y	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z
