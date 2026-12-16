@@ -10,7 +10,8 @@
 #   0. tracker baseline (naming_status --dump-rec) of the tree as it is
 #   0e (tools02) header-policy snapshot: the shared-header warnings (verify_and_land.shared_header_redefinitions + GENERIC_STRUCT) of the
 #      HEAD text of every staged row source / test; a new row listed in HDR_AS_HEAD.txt stops the run
-#   1. staged files (FILES.tsv, sha1 checked; read from <kit>/stage/<path>); the row sources and tests carry no __asm / naked / _emit
+#   1. staged files (FILES.tsv, sha1 checked; read from <kit>/stage/<path>); the row sources and tests carry no __asm / naked / _emit,
+#      and a staged shared header spells asm only as an ASM_RULES helper (kit/asm_policy.py, N1_TOOLS4)
 #   1e (tools02) header-policy stop: a staged row source with a warning class its HEAD text lacks stops the run, HDR_AS_HEAD or not (a test: note)
 #      (the n13 hole); a new local class with no shared header, or a member added to a headered local model, is a note (HDR_GATE.txt)
 #   2. new rows: tools/apply_new_rows.py NEW_ROWS.tsv (catalog CRLF, CompilerFlags, manifest line for new starts, oracle), BOUNDS.tsv
@@ -101,6 +102,7 @@ step 0e
 python3 $KT/hdr_gate.py snap $NR $L/hdr_snap.json || stop "header policy (new row in HDR_AS_HEAD.txt)"
 step 1
 # 1. files
+asmp=""
 while IFS=$'\t' read -r p sha n loc kind old; do
   [ "$p" = staged_path ] && continue
   if [ "${kind:-}" = delete ]; then [ -f "$p" ] || stop "deleted path missing: $p"; [ "$(sha1sum $p | cut -c1-40)" = "$old" ] || stop "deleted path is not the HEAD text the kit was built on: $p"; rm "$p"; continue; fi   # (advisor kits) a renamed file's old path
@@ -108,8 +110,13 @@ while IFS=$'\t' read -r p sha n loc kind old; do
   else [ -e "$p" ] && stop "staged path exists already: $p"; fi
   src="$NR/stage/$p"; [ -f "$src" ] || src="$loc"   # (tools02) the kit's own stage/ copy; column 4 names the folder the kit was built in
   mkdir -p "$(dirname $p)"; cp "$src" "$p" || stop "copy $p"; [ "$(sha1sum $p | cut -c1-40)" = "$sha" ] || stop "sha1 $p"
-  grep -nE '__asm|\bnaked\b|\b_emit\b' "$p" && stop "banned text in $p"
+  asmp="$asmp $p"
 done < $NR/FILES.tsv
+# (N1_TOOLS4) __asm / naked / _emit: kit/asm_policy.py keeps step 1's grep for row sources, tests and every file outside rebuild/include
+# (ASM_RULES rule 5); a shared header passes when its asm code is an ASM_RULES helper (Retail-asm-helper + purity's evidence rule, the
+# asm only in the branch FABLE_PORTABLE switches off, a FABLE_PORTABLE twin, a rebuild/tests/portable dual-path test) or the mention is a
+# comment. Run after the loop, so a header and its new portable test staged by one kit are both in the tree.
+[ -z "$asmp" ] || python3 -I $LC/kit/asm_policy.py --root . $asmp || stop "banned text (asm_policy.py; ASM_RULES)"
 step 1e
 # 1e. (tools02) header-policy stop: a staged row source (tests: a note) whose text gains a shared-header warning its HEAD text lacks (HDR_AS_HEAD or not)
 python3 $KT/hdr_gate.py check $NR $L/hdr_snap.json || stop "header policy: a row gains a SHARED_HEADER_AVAILABLE / GENERIC_STRUCT warning it lacks at HEAD"
