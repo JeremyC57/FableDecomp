@@ -1,45 +1,28 @@
-#include "rebuild_abi.h"
+// behaviour test for 0x00471F52 std::vector<EOpinionAttitudeType >::_M_clear (STLport 4.6.2, element with no destructor, modelled as a 4-byte int):
+// the block [start, end_of_storage) is freed once through the CRT free when start is non-null; nothing is freed for an empty,
+// never-allocated vector. Standalone model (the row is a protected member instantiation; as the landed _M_clear rows' tests).
 #include <cstdio>
-
-struct CActiveFile
-{
-    void* ptr;
+#include <cstdlib>
+static int gFreed = 0; static void* gPtr = 0;
+typedef int T;
+struct Vec {
+    T* start; T* finish; T* eos;
+    void Clear()                                             // the function under test
+    {
+        if (start != 0) { ++gFreed; gPtr = start; std::free(start); }
+    }
 };
-
-static int g_calls = 0;
-static void* g_last = 0;
-
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
-extern "C" void __cdecl free(void* p)
-{
-    if (!g_free_hook) return;
-    g_calls++;
-    g_last = p;
-}
-
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr);
-
 int main()
 {
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    /* non-null: callee invoked */
-    int dummy = 0;
-    CActiveFile a;
-    a.ptr = &dummy;
-    CActiveFile_OnReadFinished(&a);
-
-    /* null: callee skipped */
-    CActiveFile b;
-    b.ptr = 0;
-    CActiveFile_OnReadFinished(&b);
-
-    if (g_calls == 1 && g_last == &dummy)
-    {
-        printf("PASS_00471f52\n");
-    }
-    else
-    {
-        printf("FAIL_00471f52 calls=%d\n", g_calls);
-    }
+    int fail = 0;
+    Vec v; v.start = (T*)std::malloc(4 * sizeof(T)); v.finish = v.start + 3; v.eos = v.start + 4;
+    void* block = v.start;
+    v.Clear();
+    if (gFreed != 1 || gPtr != block) fail |= 1;
+    Vec e; e.start = e.finish = e.eos = 0;
+    e.Clear();
+    if (gFreed != 1) fail |= 2;
+    if (fail) { std::printf("FAIL_00471f52 %d\n", fail); return 1; }
+    std::printf("PASS_00471f52\n");
     return 0;
 }

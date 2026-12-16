@@ -1,0 +1,6 @@
+??$_Destroy@PAW4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@0@Z
+??$_Destroy@W4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@@Z
+??$__destroy@PAW4EWeaponClass@@W41@@std@@YAXPAW4EWeaponClass@@00@Z
+??$__destroy_aux@PAW4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@W4EWeaponClass@@@std@@QAEXPAW4EWeaponClass@@I@Z

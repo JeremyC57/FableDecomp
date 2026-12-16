@@ -1,0 +1,10 @@
+?_M_clear@?$vector@KV?$allocator@K@std@@@std@@IAEXXZ
+?_M_clear@?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@IAEXXZ
+?_M_clear@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@IAEXXZ
+?_M_clear@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXXZ
+?_M_clear@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXXZ
+?_M_clear@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@IAEXXZ
+?_M_clear@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@IAEXXZ
+?_M_clear@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@IAEXXZ
+?_M_clear@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@IAEXXZ
+?_M_clear@?$vector@_NV?$allocator@_N@std@@@std@@IAEXXZ

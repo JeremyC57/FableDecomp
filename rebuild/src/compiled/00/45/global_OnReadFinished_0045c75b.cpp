@@ -1,30 +1,11 @@
+// Leaf: ?_M_clear@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@IAEXXZ
+// 0x0045C75B std::vector<ECreatureGeneratorGenerateType >::_M_clear (STLport 4.6.2 _vector.h, protected): the element needs no destructor, so it frees the block through the allocator when _M_start is non-null.
+// Port (P4B_STL2, PLAN4 rulings C6-R1 / C6-R2 / C5-R1): the row-local stand-in model is replaced by the explicit instantiation on
+//   the unmodified shared stlport/fable_containers.h (no opt-in); element type ECreatureGeneratorGenerateType from the callers
+//   (census canonical spelling). LEAFEQ PASS against HEAD (same bytes and relocations under the respell map), 0 gained NEQ.
+//   Was ?OnReadFinished_0045c75b@@YIXPAUCActiveFile@@@Z.
 #include "rebuild_abi.h"
-// Leaf: OnReadFinished
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureGenerationFamilyDef.h"
 
-// OnReadFinished @ 0x0045c75b (CActiveFile), __fastcall modeled as __fastcall.
-// Disasm:
-//   mov eax,[ecx]      ; load this->m_ptr (+0x00)
-//   test eax,eax
-//   je  end            ; skip if null
-//   push eax
-//   call <cdecl>       ; callee(this->m_ptr)
-//   pop  ecx           ; 1-arg cdecl stack cleanup
-// end:
-//   ret
-
-struct CActiveFile
-{
-    void* m_ptr; // +0x00
-};
-
-// cdecl callee; caller pushes the arg and cleans it (pop ecx).
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-void FABLE_FASTCALL OnReadFinished_0045c75b(CActiveFile* thisptr)
-{
-    void* p = thisptr->m_ptr;
-    if (p)
-    {
-        free(p);
-    }
-}
+template void std::vector<ECreatureGeneratorGenerateType >::_M_clear();

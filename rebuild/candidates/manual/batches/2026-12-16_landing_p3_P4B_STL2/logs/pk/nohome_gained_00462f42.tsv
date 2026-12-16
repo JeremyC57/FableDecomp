@@ -1,0 +1,5 @@
+??$_Destroy@PA_N@std@@YAXPA_N0@Z
+??$__destroy@PA_N_N@std@@YAXPA_N00@Z
+??$__destroy_aux@PA_N@std@@YAXPA_N0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+?deallocate@?$allocator@_N@std@@QAEXPA_NI@Z

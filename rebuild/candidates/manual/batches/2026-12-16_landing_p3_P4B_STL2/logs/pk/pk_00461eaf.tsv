@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@W4EActionRegisteredType@@@std@@QAEXPAW4EActionRegisteredType@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4EActionRegisteredType@@@std@@YAXPAW4EActionRegisteredType@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAW4EActionRegisteredType@@@std@@YAXPAW4EActionRegisteredType@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAW4EActionRegisteredType@@W41@@std@@YAXPAW4EActionRegisteredType@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAW4EActionRegisteredType@@@std@@YAXPAW4EActionRegisteredType@@0@Z

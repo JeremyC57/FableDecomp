@@ -1,0 +1,6 @@
+??$_Destroy@PAVCHeroSoulsCreatureDef@@@std@@YAXPAVCHeroSoulsCreatureDef@@0@Z
+??$_Destroy@VCHeroSoulsCreatureDef@@@std@@YAXPAVCHeroSoulsCreatureDef@@@Z
+??$__destroy@PAVCHeroSoulsCreatureDef@@V1@@std@@YAXPAVCHeroSoulsCreatureDef@@00@Z
+??$__destroy_aux@PAVCHeroSoulsCreatureDef@@@std@@YAXPAVCHeroSoulsCreatureDef@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCHeroSoulsCreatureDef@@@std@@QAEXPAVCHeroSoulsCreatureDef@@I@Z

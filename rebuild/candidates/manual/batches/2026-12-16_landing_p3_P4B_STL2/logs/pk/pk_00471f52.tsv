@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@W4EOpinionAttitudeType@@@std@@QAEXPAW4EOpinionAttitudeType@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4EOpinionAttitudeType@@@std@@YAXPAW4EOpinionAttitudeType@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAW4EOpinionAttitudeType@@@std@@YAXPAW4EOpinionAttitudeType@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAW4EOpinionAttitudeType@@W41@@std@@YAXPAW4EOpinionAttitudeType@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAW4EOpinionAttitudeType@@@std@@YAXPAW4EOpinionAttitudeType@@0@Z

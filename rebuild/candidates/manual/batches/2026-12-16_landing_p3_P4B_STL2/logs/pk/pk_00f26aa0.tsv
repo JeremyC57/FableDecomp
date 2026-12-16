@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCArenaWaveDef@@@std@@QAEXPAVCArenaWaveDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCArenaWaveDef@@@std@@YAXPAVCArenaWaveDef@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCArenaWaveDef@@@std@@YAXPAVCArenaWaveDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCArenaWaveDef@@V1@@std@@YAXPAVCArenaWaveDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCArenaWaveDef@@@std@@YAXPAVCArenaWaveDef@@0@Z

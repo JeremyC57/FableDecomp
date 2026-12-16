@@ -1,0 +1,10 @@
+# leaf ?_M_clear@?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@UParticleAndEndPoints@@@std@@QAEXPAUParticleAndEndPoints@@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1BasicParticleAndEndPoints@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1ParticleAndEndPoints@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GParticleAndEndPoints@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@UParticleAndEndPoints@@@std@@YAXPAUParticleAndEndPoints@@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__destroy_aux@PAUParticleAndEndPoints@@@std@@YAXPAUParticleAndEndPoints@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__destroy@PAUParticleAndEndPoints@@U1@@std@@YAXPAUParticleAndEndPoints@@00@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Destroy@PAUParticleAndEndPoints@@@std@@YAXPAUParticleAndEndPoints@@0@Z

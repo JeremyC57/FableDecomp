@@ -1,0 +1,6 @@
+??$_Destroy@PAW4EActionRegisteredType@@@std@@YAXPAW4EActionRegisteredType@@0@Z
+??$_Destroy@W4EActionRegisteredType@@@std@@YAXPAW4EActionRegisteredType@@@Z
+??$__destroy@PAW4EActionRegisteredType@@W41@@std@@YAXPAW4EActionRegisteredType@@00@Z
+??$__destroy_aux@PAW4EActionRegisteredType@@@std@@YAXPAW4EActionRegisteredType@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@W4EActionRegisteredType@@@std@@QAEXPAW4EActionRegisteredType@@I@Z

@@ -1,0 +1,6 @@
+??$_Destroy@PAVCArenaWaveDef@@@std@@YAXPAVCArenaWaveDef@@0@Z
+??$_Destroy@VCArenaWaveDef@@@std@@YAXPAVCArenaWaveDef@@@Z
+??$__destroy@PAVCArenaWaveDef@@V1@@std@@YAXPAVCArenaWaveDef@@00@Z
+??$__destroy_aux@PAVCArenaWaveDef@@@std@@YAXPAVCArenaWaveDef@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCArenaWaveDef@@@std@@QAEXPAVCArenaWaveDef@@I@Z

@@ -7189,7 +7189,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00471f52'
-        Module = '_global'
+        Module = 'std::vector'
         Source = '00/47/global_OnReadFinished_00471f52.cpp'
         TestSource = '00/47/global_OnReadFinished_00471f52_test.cpp'
         PassPattern = 'PASS_00471f52'
@@ -7518,14 +7518,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00461eaf'
-        Module = '_global'
+        Module = 'std::vector'
         Source = '00/46/global_OnReadFinished_00461eaf.cpp'
         TestSource = '00/46/global_OnReadFinished_00461eaf_test.cpp'
         PassPattern = 'PASS_461eaf_OK'
     }
     [pscustomobject]@{
         Address = '00462595'
-        Module = '_global'
+        Module = 'std::vector'
         Source = '00/46/global_OnReadFinished_00462595.cpp'
         TestSource = '00/46/global_OnReadFinished_00462595_test.cpp'
         PassPattern = 'OK_00462595'
@@ -7539,7 +7539,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00462f42'
-        Module = '_global'
+        Module = 'std::vector'
         Source = '00/46/global_OnReadFinished_00462f42.cpp'
         TestSource = '00/46/global_OnReadFinished_00462f42_test.cpp'
         PassPattern = 'OK_462f42'
@@ -7700,7 +7700,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045bce4'
-        Module = '_global'
+        Module = 'std::vector'
         Source = '00/45/global_OnReadFinished_0045bce4.cpp'
         TestSource = '00/45/global_OnReadFinished_0045bce4_test.cpp'
         PassPattern = 'PASS_0045bce4'
@@ -7728,7 +7728,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045c75b'
-        Module = '_global'
+        Module = 'std::vector'
         Source = '00/45/global_OnReadFinished_0045c75b.cpp'
         TestSource = '00/45/global_OnReadFinished_0045c75b_test.cpp'
         PassPattern = 'OK_0045c75b'
@@ -156539,14 +156539,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f26110'
-        Module = 'CRetailVector_poly0x38'
+        Module = 'std::vector'
         Source = '00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f26110.cpp'
         TestSource = '00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f26110_test.cpp'
         PassPattern = '00f26110_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00f26aa0'
-        Module = 'CRetailVector_poly0x3c'
+        Module = 'std::vector'
         Source = '00/f2/CRetailVectorpoly0x3c_CRetailVectorpoly0x3c_00f26aa0.cpp'
         TestSource = '00/f2/CRetailVectorpoly0x3c_CRetailVectorpoly0x3c_00f26aa0_test.cpp'
         PassPattern = '00f26aa0_TEST PASS'
@@ -156574,7 +156574,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f273b0'
-        Module = 'CRetailVector_poly0x34'
+        Module = 'std::vector'
         Source = '00/f2/CRetailVectorpoly0x34_CRetailVectorpoly0x34_00f273b0.cpp'
         TestSource = '00/f2/CRetailVectorpoly0x34_CRetailVectorpoly0x34_00f273b0_test.cpp'
         PassPattern = '00f273b0_TEST PASS'
@@ -173265,7 +173265,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0076b1a0'
-        Module = 'CRetailVector_SPairCMember_0099eae020'
+        Module = 'std::vector'
         Source = '00/76/CRetailVectorSPairCMember0099eae020_CRetailVectorSPairCMember0099eae020_0076b1a0.cpp'
         TestSource = '00/76/CRetailVectorSPairCMember0099eae020_CRetailVectorSPairCMember0099eae020_0076b1a0_test.cpp'
         PassPattern = '0076b1a0_TEST PASS'

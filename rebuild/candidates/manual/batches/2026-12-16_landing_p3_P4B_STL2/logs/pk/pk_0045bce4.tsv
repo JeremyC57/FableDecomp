@@ -1,0 +1,6 @@
+# leaf ?_M_clear@?$vector@KV?$allocator@K@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@K@std@@QAEXPAKI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAKK@std@@YAXPAK00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAK@std@@YAXPAK0@Z

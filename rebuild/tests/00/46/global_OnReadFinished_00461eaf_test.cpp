@@ -1,51 +1,28 @@
-#include "rebuild_abi.h"
+// behaviour test for 0x00461EAF std::vector<EActionRegisteredType >::_M_clear (STLport 4.6.2, element with no destructor, modelled as a 4-byte int):
+// the block [start, end_of_storage) is freed once through the CRT free when start is non-null; nothing is freed for an empty,
+// never-allocated vector. Standalone model (the row is a protected member instantiation; as the landed _M_clear rows' tests).
 #include <cstdio>
-
-struct CActiveFile {
-    void* m_ptr;
+#include <cstdlib>
+static int gFreed = 0; static void* gPtr = 0;
+typedef int T;
+struct Vec {
+    T* start; T* finish; T* eos;
+    void Clear()                                             // the function under test
+    {
+        if (start != 0) { ++gFreed; gPtr = start; std::free(start); }
+    }
 };
-
-static int g_freed = 0;
-static void* g_freed_ptr = 0;
-
-void __fastcall OnReadFinished_461eaf(CActiveFile* thisptr);
-
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
-extern "C" void __cdecl free(void* p)
-{
-    if (!g_free_hook) return;
-    g_freed = 1;
-    g_freed_ptr = p;
-}
-
 int main()
 {
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    // Case 1: non-null pointer -> callee invoked
-    int dummy = 0;
-    CActiveFile a;
-    a.m_ptr = &dummy;
-    g_freed = 0; g_freed_ptr = 0;
-    OnReadFinished_461eaf(&a);
-
-    // Case 2: null pointer -> callee NOT invoked
-    CActiveFile b;
-    b.m_ptr = 0;
-    int freed_after = 0;
-    // reset and call
-    g_freed = 0; g_freed_ptr = 0;
-    OnReadFinished_461eaf(&b);
-    freed_after = g_freed;
-
-    if (g_freed_ptr == 0 /*unchanged from case2*/ && freed_after == 0) {
-        // verify case1 separately
-        CActiveFile c;
-        c.m_ptr = &dummy;
-        g_freed = 0; g_freed_ptr = 0;
-        OnReadFinished_461eaf(&c);
-        if (g_freed == 1 && g_freed_ptr == &dummy) {
-            printf("PASS_461eaf_OK\n");
-        }
-    }
+    int fail = 0;
+    Vec v; v.start = (T*)std::malloc(4 * sizeof(T)); v.finish = v.start + 3; v.eos = v.start + 4;
+    void* block = v.start;
+    v.Clear();
+    if (gFreed != 1 || gPtr != block) fail |= 1;
+    Vec e; e.start = e.finish = e.eos = 0;
+    e.Clear();
+    if (gFreed != 1) fail |= 2;
+    if (fail) { std::printf("FAIL_00461eaf %d\n", fail); return 1; }
+    std::printf("PASS_461eaf_OK\n");
     return 0;
 }

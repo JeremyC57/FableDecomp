@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCArenaCreatureDef@@@std@@QAEXPAVCArenaCreatureDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCArenaCreatureDef@@@std@@YAXPAVCArenaCreatureDef@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCArenaCreatureDef@@@std@@YAXPAVCArenaCreatureDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCArenaCreatureDef@@V1@@std@@YAXPAVCArenaCreatureDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCArenaCreatureDef@@@std@@YAXPAVCArenaCreatureDef@@0@Z

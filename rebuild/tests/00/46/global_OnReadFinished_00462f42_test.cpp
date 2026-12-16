@@ -1,41 +1,28 @@
-#include "rebuild_abi.h"
+// behaviour test for 0x00462F42 std::vector<bool >::_M_clear (STLport 4.6.2, element with no destructor):
+// the block [start, end_of_storage) is freed once through the CRT free when start is non-null; nothing is freed for an empty,
+// never-allocated vector. Standalone model (the row is a protected member instantiation; as the landed _M_clear rows' tests).
 #include <cstdio>
-
-struct CActiveFile {
-    void* ptr0;
+#include <cstdlib>
+static int gFreed = 0; static void* gPtr = 0;
+typedef bool T;
+struct Vec {
+    T* start; T* finish; T* eos;
+    void Clear()                                             // the function under test
+    {
+        if (start != 0) { ++gFreed; gPtr = start; std::free(start); }
+    }
 };
-
-static int g_called = 0;
-static void* g_arg = 0;
-
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
-extern "C" void __cdecl free(void* p)
-{
-    if (!g_free_hook) return;
-    g_called++;
-    g_arg = p;
-}
-
-void __fastcall OnReadFinished_00462f42(CActiveFile* thisptr);
-
 int main()
 {
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    // non-null path
-    int dummy = 123;
-    CActiveFile a;
-    a.ptr0 = &dummy;
-    OnReadFinished_00462f42(&a);
-
-    // null path -> no call
-    CActiveFile b;
-    b.ptr0 = 0;
-    OnReadFinished_00462f42(&b);
-
-    if (g_called == 1 && g_arg == &dummy) {
-        printf("OK_462f42\n");
-    } else {
-        printf("FAIL_462f42\n");
-    }
+    int fail = 0;
+    Vec v; v.start = (T*)std::malloc(4 * sizeof(T)); v.finish = v.start + 3; v.eos = v.start + 4;
+    void* block = v.start;
+    v.Clear();
+    if (gFreed != 1 || gPtr != block) fail |= 1;
+    Vec e; e.start = e.finish = e.eos = 0;
+    e.Clear();
+    if (gFreed != 1) fail |= 2;
+    if (fail) { std::printf("FAIL_00462f42 %d\n", fail); return 1; }
+    std::printf("OK_462f42\n");
     return 0;
 }

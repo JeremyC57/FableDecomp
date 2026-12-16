@@ -1,20 +1,11 @@
+// Leaf: ?_M_clear@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@IAEXXZ
+// 0x00462595 std::vector<EWeaponClass >::_M_clear (STLport 4.6.2 _vector.h, protected): the element needs no destructor, so it frees the block through the allocator when _M_start is non-null.
+// Port (P4B_STL2, PLAN4 rulings C6-R1 / C6-R2 / C5-R1): the row-local stand-in model is replaced by the explicit instantiation on
+//   the unmodified shared stlport/fable_containers.h (no opt-in); element type EWeaponClass from the callers
+//   (census canonical spelling). LEAFEQ PASS against HEAD (same bytes and relocations under the respell map), 0 gained NEQ.
+//   Was ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z.
 #include "rebuild_abi.h"
-// Leaf: OnReadFinished
+#include "stlport/fable_containers.h"
+#include "engine/EWeaponClass.h"
 
-struct CActiveFile
-{
-    void* m_ptr; /* +0x00 */
-};
-
-/* cdecl callee taking the pointer (relocation-masked target) */
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-/* __fastcall accessor modeled as free __fastcall(thisptr) */
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr)
-{
-    void* p = thisptr->m_ptr;   /* mov eax,[ecx] */
-    if (p != 0)                 /* test eax,eax / je */
-    {
-        free(p); /* push eax / call / pop ecx */
-    }
-}
+template void std::vector<EWeaponClass >::_M_clear();

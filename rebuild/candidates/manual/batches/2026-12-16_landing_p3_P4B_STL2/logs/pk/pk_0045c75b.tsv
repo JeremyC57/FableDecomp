@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@W4ECreatureGeneratorGenerateType@@@std@@QAEXPAW4ECreatureGeneratorGenerateType@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4ECreatureGeneratorGenerateType@@@std@@YAXPAW4ECreatureGeneratorGenerateType@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAW4ECreatureGeneratorGenerateType@@@std@@YAXPAW4ECreatureGeneratorGenerateType@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAW4ECreatureGeneratorGenerateType@@W41@@std@@YAXPAW4ECreatureGeneratorGenerateType@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAW4ECreatureGeneratorGenerateType@@@std@@YAXPAW4ECreatureGeneratorGenerateType@@0@Z

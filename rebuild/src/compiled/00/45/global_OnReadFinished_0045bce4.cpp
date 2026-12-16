@@ -1,22 +1,10 @@
+// Leaf: ?_M_clear@?$vector@KV?$allocator@K@std@@@std@@IAEXXZ
+// 0x0045BCE4 std::vector<unsigned long >::_M_clear (STLport 4.6.2 _vector.h, protected): the element needs no destructor, so it frees the block through the allocator when _M_start is non-null.
+// Port (P4B_STL2, PLAN4 rulings C6-R1 / C6-R2 / C5-R1): the row-local stand-in model is replaced by the explicit instantiation on
+//   the unmodified shared stlport/fable_containers.h (no opt-in); element type unsigned long from the callers
+//   (census canonical spelling). LEAFEQ PASS against HEAD (same bytes and relocations under the respell map), 0 gained NEQ.
+//   Was ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z.
 #include "rebuild_abi.h"
-// Leaf: OnReadFinished
+#include "stlport/fable_containers.h"
 
-// 0x0045bce4 CActiveFile::OnReadFinished
-// Loads this->m_ptr (offset 0); if non-null, passes it to a cdecl free
-// function (result discarded), then returns.
-
-struct CActiveFile
-{
-    void* m_ptr; // +0x00
-};
-
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr)
-{
-    void* p = thisptr->m_ptr;
-    if (p != 0)
-    {
-        free(p);
-    }
-}
+template void std::vector<unsigned long >::_M_clear();

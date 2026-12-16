@@ -1,0 +1,13 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 25761 landed candidate objects
+orphan check: symbol cache 25759 hits, 2 compiled ($S/orphan_cache)
+  ?_M_clear@?$vector@KV?$allocator@K@std@@@std@@IAEXXZ: 30 landed objects define or reference it, 30 not cleared
+  ?_M_clear@?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@IAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?_M_clear@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?_M_clear@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?_M_clear@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?_M_clear@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?_M_clear@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?_M_clear@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?_M_clear@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?_M_clear@?$vector@_NV?$allocator@_N@std@@@std@@IAEXXZ: 6 landed objects define or reference it, 6 not cleared

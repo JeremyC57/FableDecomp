@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/45/global_OnReadFinished_0045bce4_test.cpp: new local class Vec (no shared header)
+NOTE	rebuild/tests/00/45/global_OnReadFinished_0045c75b_test.cpp: new local class Vec (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_00461eaf_test.cpp: new local class Vec (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_00462595_test.cpp: new local class Vec (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_00462f42_test.cpp: new local class Vec (no shared header)
+NOTE	rebuild/tests/00/47/global_OnReadFinished_00471f52_test.cpp: new local class Vec (no shared header)
