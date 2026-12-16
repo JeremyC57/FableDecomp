@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00af0880   MATCH            PASS   CEnginePrimitive2DParticleGroup
+
+WINS: 1
+  00af0880 MATCH CEnginePrimitive2DParticleGroup::??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z

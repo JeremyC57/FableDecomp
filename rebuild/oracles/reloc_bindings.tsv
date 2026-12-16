@@ -13733,7 +13733,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ClearAllDecals@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	00af58d0	00aed1e0
 ?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NPAVC3DBoundingSphere@@MPAUCParticleUpdateParameters@2@@Z	00af3fb0	00aed2f0
 ?GetPosition@CParticleEmitter@NParticleEngine@@QBE?AVC3DVector@@XZ	006e1b10	00aed2f0
-??0CEnginePrimitiveParticleGroup2D@@QAE@JABVCMatrix3x4@@ABVC2DVector@@_N2@Z	00af0880	00aee240
 ?Initialise@CParticleSystem@NParticleEngine@@QAE_NPAVCIEngine@@PAUCParticleUpdateParameters@2@PAVCEnginePrimitiveHandle@@@Z	00af4010	00aee240
 ?ClearAllPrimitives@CParticleSystem@@QAEXPAVCEnginePrimitiveHandle@@@Z	00af4320	00aee940
 ?InsertGrow@?$CRetailVector@V?$CCountedPointer@VCGuiVarTransferBase@@@@@@QAEXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@ABV2@ABUSScalarTag@@K_N@Z	00af0fa0	00aeef40

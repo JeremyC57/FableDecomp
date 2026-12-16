@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00aee240   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveParticleGroup (engine/CEnginePrimitiveParticleGroup.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aee240   RELOCATION_MATCH PASS   Initialise
+
+WINS: 1
+  00aee240 RELOCATION_MATCH CParticleEmitter::?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z

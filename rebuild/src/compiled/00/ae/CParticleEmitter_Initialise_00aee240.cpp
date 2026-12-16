@@ -2,9 +2,12 @@
 // Leaf: ?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z
 // Name fix (PLAN3 S2_PGC, Ego_r.pdb + FableWin.pdb ??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z):
 //   the 3D group constructor 0x00AF08D0 takes the bounding sphere by const reference (was a const pointer, `PBV`; same code).
+// Name fix (PLAN3 S2_P2D, one PDB: FableWin.pdb Debug\particle_emitter.obj proc 46 ??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z,
+//   the 0x00AF0880 self's spelling): the 2D group class is CEnginePrimitive2DParticleGroup and its layer the forward enum EEngine2DLayer
+//   (was the invented CEnginePrimitiveParticleGroup2D taking long; same code).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AEE240, 791 bytes (+ int3 padding), `ret 4`.
-// Callees: CEnginePrimitiveParticleGroup2D(long, const CMatrix3x4&, const C2DVector&, bool, bool) 0x00AF0880 (label
+// Callees: CEnginePrimitive2DParticleGroup(EEngine2DLayer, const CMatrix3x4&, const C2DVector&, bool, bool) 0x00AF0880 (label
 //   "C3DMeshFileBoneChunk::SetLocalizationMatrix" is wrong), CEnginePrimitiveParticleGroup(float, const C3DBoundingSphere&,
 //   bool, bool, EEngineEffectWaterStage, bool, bool, bool) 0x00AF08D0, the engine's virtual slot 23 (+0x5c, AddPrimitive
 //   group), CParticleSystem::Initialise 0x00AF4010. 1.0f 0x0122DED8; CMatrix3x4::SetInverse is inline.
@@ -56,9 +59,10 @@ struct CEnginePrimitiveParticleGroup : CEnginePrimitive {
     unsigned char _body0c[0x20];
     CEnginePrimitiveParticleGroup(float distance, const C3DBoundingSphere& sphere, bool screenDisplacement, bool readZBuffer, EEngineEffectWaterStage waterStage, bool zBufferWritable, bool clipToWeatherMask, bool enableDithering);   // 0x00AF08D0
 };
-struct CEnginePrimitiveParticleGroup2D : CEnginePrimitive {
+enum EEngine2DLayer;                                   // MS forward enum (int-sized), the PDB parameter type
+struct CEnginePrimitive2DParticleGroup : CEnginePrimitive {
     unsigned char _body0c[0x40];
-    CEnginePrimitiveParticleGroup2D(long layer, const CMatrix3x4& transform, const C2DVector& position, bool screenDisplacement, bool readZBuffer);   // 0x00AF0880
+    CEnginePrimitive2DParticleGroup(EEngine2DLayer layer, const CMatrix3x4& transform, const C2DVector& position, bool screenDisplacement, bool readZBuffer);   // 0x00AF0880
 };
 class CEnginePrimitiveHandle { public:
     void* __vftable;
@@ -144,7 +148,7 @@ bool CParticleEmitter::Initialise(CIEngine* engine)
             CMatrix3x4 inverse;
             inverse.SetInverse(Transform);
             engine->AddPrimitive(&PrimitiveGroupHandle,
-                &CEnginePrimitiveParticleGroup2D(Emitter2DLayer, inverse,
+                &CEnginePrimitive2DParticleGroup(static_cast<EEngine2DLayer>(Emitter2DLayer), inverse,
                     C2DVector(PositionInterpolator.StartPosition.X, PositionInterpolator.StartPosition.Y),
                     IsScreenDisplacement, ReadZBuffer), 0x42);
         } else {
