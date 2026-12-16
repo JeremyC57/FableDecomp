@@ -1,61 +1,62 @@
-# Agent B (PLAN4 round 2): state at the pause (2026-12-16, about 14:10 UTC)
+# Agent B (PLAN4 round 3): state at the pause (2026-12-16, about 16:05 UTC)
 
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: `$S/p4b/`. Round 1's note: `PAUSE_STATE_round1.md`.
-Stopped between kits (context). Nothing is half-done. The worktree `$S/wt_p4b` is removed.
+S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: `$S/p4b/`. Earlier notes: `PAUSE_STATE_round2.md`,
+`PAUSE_STATE_round1.md`. Stopped between kits (context). Nothing is half-done. The worktree `$S/wt_p4b3` is removed.
 
-## Committed this round (kit folders only, pushed to origin FullDecomp)
+## Done this round
+| commit | item | moves | status |
+|---|---|---:|---|
+| (message) | pool (3) identity table, `p3id/P3_IDENTITY.tsv` + README (R10 rerun: own name withheld) | 0 | ruled R10 |
+| 4fc2cdd854 (pushed as merge aacb53154b) | P4B_EP6: 7 pairs (HACK_GameInfoString, CTCTrophy::InstructionsText, g_PendingLoadedGlyphs, NullString R2 probe, 3 unaligned P1 pairs under R1c) | 14 | queued; gated PASS at 94738da0e7 |
 
-| commit | kit | rows / pairs | tracker moves | status at pause |
-|---|---|---|---:|---|
-| (message) | R7 no-build variant list | 139 C5 addresses + hubs | 0 | ruled (R7 a/b/c, see below) |
-| 40659bcfad | P4B_EP3 | 21 pairs (pool 2 class A + 2 arrays) | 63 | landed as 108121a019 |
-| (message) | P4B_CPY1 | 0 | 0 | accepted: no kit, premise retired |
-| (message) | thunk screen + re-pool | 281 rows | 0 | accepted |
-| 74d39c86d9 | P4B_EP5 | 9 pairs + 4 binder respells | 14 | queued |
-| 01210258a9 | P4B_TOOLS_AL (R1c, tools) | 0 | 0 | waiting for the coordinator to apply |
-
-## Rulings received this round
-- R7: (a) canonical = what VC7.1 emits from the repo's stlport headers. Compile one probe TU first; the probe wins over the source
-  reading. (b) V6 is parked (T3 line in EP5). (c) STL1 = the 29 pure-letter addresses (`r7/stl1_29.txt`), in place, no stlport/* edits.
-  K6O addresses stay parked (none of the 29 is on K6O). The 26 self-row ports are a later pilot (start on non-CCharString keys). V3b and
-  the 50 port-class rows are not ruled. Never make a member public or a friend.
-  Hub deletes (_S_maximum, _Rotate_left, _Rotate_right; stale no-std lines at 0x0041C800 / 0x0042951B / 0x0042955B) go into STL1's
-  TABLE_CHANGES. Their witnesses 0x0042A34E / 0x0042971D are not in DRIFTED_24 (checked). _S_minimum waits on 0x00AD01F0's identity.
-- Static-pair DEBT: none is booked. READMEs state the per-row LNK2005+LNK1169 as the known static-pair shape (nf164).
-- R1c: step 7d may accept alignment only (measured, improvement-only); P4B_TOOLS_AL implements it.
+## Rulings received
+- R10: (1) proven = placement with the row's own name withheld (32 proven_order_only); 79 key-assisted stay "consistent" with their
+  status and descriptive lines. (2) A two-PDB proc at the same object and ordinal with a pinned place is two-PDB evidence for X.
+  (3) Mechanism APPROVED (coordinator 15:0x): extend einit_anchors with a counted-apart status `agree_proc`:
+  - a line's datum_symbol may be a mangled data symbol whose hash-stripped source name (anchor502 key_of) equals X; the hash is never
+    compared or asserted;
+  - the datum's address takes agree_proc only when every spelling there is that symbol (hash-stripped); R498-2 treats agree_proc as
+    agree_pdb for that row and its Option S thin thunk (anch_th);
+  - unchanged: X in exactly one object in each PDB list, same basename, row_sha1; SUMMARY / a list beside ONE_PDB.tsv count it apart.
+  (4) Descriptive lines of proven rows retire only in the commit that lands the mechanism's lines. The proven list is DN1's exception list.
+  (5) Interim pilot in / out lists, done as P4B_EP6.
 
 ## Next (coordinator order)
-1. **Pool (3) identity table** (no build): the 197 P3 rows of `scr/REPOOL.tsv`, whose initializer's datum symbol is descriptive /
-   unverified / placeholder / compiler_std. Match the PDB procs `dynamic initializer for 'X'` (`ghidra_out/egor_obj_functions.tsv`,
-   `fablewin_obj_functions.tsv`) to retail `.CRT$XCU` order by object and order in both PDBs (the anchor502 method). Then a 30-pair kit.
-   The 3 unaligned P1 pairs (0x0122A20A, 0x0122AE74, 0x0122AE7E) ride in the first pool (3) kit once P4B_TOOLS_AL is applied.
-   A descriptive datum name does not close `_$E` rows.
-2. The R7 probe TU (`r7/probe/probe.cpp`, drafted, not compiled). It uses explicit-specialization definitions of the private members
-   (`_M_insert`), MFIND_NOINLINE / FIND_MEMBER_TEMPLATE_NOINLINE / BOUNDS_OUTOFLINE, and public calls; dump the emitted names with
-   objdump -t. Compare with the canonical spellings in `r7/R7_VARIANTS.tsv` for the 29, then build STL1. The copied-TU grep runs per row.
-3. Leftovers for a pair kit:
-   - EP5's held pairs: 0x01228930 GGame (6b: the initializer's pick-any ??0CGame copy against the NODUPLICATES home 0x00413200,
-     parents-first) and 0x0122A460 (7d: the array-end addend sits in the bytes);
-   - 0x0122A9E0 and 0x0122A9F0 (initializer includers 0x009F49E0 / 0x009F4A30, carry them as owners);
-   - the unopened P2 rows: GlobalSectionName binders 0x004CA390 / 0x004CAA00 and GAME_REG_KEY 0x00401FE0 (use the shared headers
-     engine/CLevelLoader.h / CSystemRegistry.h), NullString (5 binders), 0x00CD3EF0 (a type change);
-   - EP3's 5 R2 datums: 0x013BABD0, 0x013CA79C, 0x013CAA38, 0x013D2E2C, 0x0143E8EC.
+1. **P4B_TOOLS_PROC** (tools: kit; build only this design). It needs:
+   - a fast test with negative cases: X in two objects; basename mismatch; a hash-stripped name that differs; a spelling at the address
+     that is not the symbol; a sha mismatch;
+   - a full naming_status dump diff at the tip that shows only the 17 expected rows' moves, with their counts in a separate column;
+   - a gate re-check of the lines, the way step 4w checks datum witnesses (`coordinator/kit/datum_witness.py` is the model);
+   - a script that regenerates the lines from the PDBs and REPOOL (`p3id/p3_identity.py` with WITHHOLD=1, then filter: proven_order_only,
+     scope anonymous, X unique in both PDBs, X == current key: 17 rows).
+   Read naming_status.py lines 730-790 (the einit_anchors / anch_th block) first. The coordinator applies the tools kit in an idle gap.
+2. After it is applied: **the 17 einit_anchors lines** in their own kit, each with its descriptive_names line retired (DESCRIPTIVE.tsv
+   `delete addr sym - was:<sym> note`), so each record moves once. The 8 proven but non-unique rows stay open.
+3. **The R7 probe TU** (`r7/probe/probe.cpp`, on the repo's stlport headers), then P4B_STL1 on `r7/stl1_29.txt` plus the three hub table
+   deletes (_S_maximum, _Rotate_left, _Rotate_right). _S_minimum waits on 0x00AD01F0. The probe wins over a source reading.
+4. **Leftover pair kit**: 0x01228930 GGame (parents-first), 0x0122A460 (addend in bytes: T3 unless a ruling), 0x0122A9E0 / 0x0122A9F0 with
+   their includers as owners, the P2 datums (GlobalSectionName binders 0x004CA390 / 0x004CAA00 and GAME_REG_KEY 0x00401FE0 via the
+   shared headers; 0x00CD3EF0 type change), EP3's R2 datums 0x013BABD0, 0x013CA79C, 0x013CAA38, 0x013D2E2C (0x0143E8EC is done in EP6).
+   The three EP6 initializers left standin (0x01224C99, 0x01223FC0, 0x01224C50) close only when their datums' table witness is the
+   initializer (step 4w takes thin rows only): note for any later kit.
+5. **P4B_DN1** after the R7 probe (owner's standing ask); exceptions = the proven list.
+- Relay from agent A (no action now): datum 0x01241D68 `?g_value_01241d68@@3MA` (float 2.5f, likely `__real@40200000`), read by
+  getter 0x004DF4A3: data lane, float constants.
 
-## Tools and data in the lane (reuse)
-- `ep3/ep_build3.py`: EP1's builder plus the array test model (e2_len 32), a self_symbols HEAD-leaf fallback, and no last-binder delete of
-  a symbol the thin row still binds. Env: EP_SCREEN, EP_PRECHECK, EP_STAGE_DW=1 for the measurement copy.
-- `ep5/rebuild_kits.sh` + `ep5/merge.py`: rebuild a pair kit and its `<KIT>a` copy, merge binder edits (`ep5/edits/`), RENAME / TABLE /
-  HDR_AS_HEAD, and refresh witness hashes when the kit also edits an initializer file.
-- `scr/REPOOL.tsv`, `scr/screen/SCREEN.tsv`, `scr/repool.py`: the screen of all 281 thunk rows (datum column '-'; take it from REPOOL).
-- `r7/`: c5_rb_table.json, R7_VARIANTS.tsv, BINDER_SPLIT.tsv, pilot_groups.json, stl1_29.txt, the STLport 4.6.2 source (`stlsrc_dl/x/`).
-- `tools_al/`: a/ (tip) and b/ (patched) leafeq.py / land_check.sh, the test, the replay.
+## Tools in the lane (reuse)
+- `p3id/p3_identity.py WT REPOOL OUT` (env DPANCH=out_excl/ANCHORS.tsv; WITHHOLD=1 for R10; EXTRA_ANCH); `p3id/anchor_p3.py` (anchor502
+  with EXCL=excl.txt dropping P3 keys).
+- `ep6/`: `ep_build6.py` (ep_build3 + datum / destructor picked by kind, array model for 23 / 32 / 71 B), `merge6.py` (binder edits,
+  RENAME incl. COMDAT name changes, table deletes / adds, DESCRIPTIVE retire, witness hash refresh, LEAFEQ map fix, HDR_AS_HEAD,
+  T3 / RESIDUAL / EXPECTED copies), `rebuild6.sh`, SCREEN6n.tsv (screen with the NEW spellings), PRECHECK7b.tsv, edits/.
+- Round-3 scripts on `$S/wt_p4b3`: `gate3.sh`, `dry3.sh`, `reset3.sh`, `commit3.sh` (merges origin/FullDecomp on reject).
 
 ## Traps learned this round
-- EINIT_DATUMS' `einit_row_binds_pdb_spelling` flag is wrong for pool 2: its standin_einit_rows column was empty. Read the census instead.
-- The census (f2ece792a5) lags the tip. Many P1 datums were already agree_pdb, so pair moves can be thunk-only. Trust the dry run.
-- A measurement copy that stages `rebuild/oracles/datum_witnesses.tsv` breaks when the tip changes that file (step 1 "not the HEAD text"):
-  rebuild both kits at the new tip.
-- When a kit edits an initializer file, the thin thunk row's witness row_sha1 must hash the edited file.
-- The census step reads identifiers: an access-letter-only respell needs a RESIDUAL_OK line.
-- Initializer rows with no `// Leaf:` line fail strict leaf (LEAF_MISMATCH). Add `// Leaf: _$E1`.
-- A thin row also emits the initializer TU's pick-any copies, so a HEAD-debt copy of the initializer becomes a new 6b clash for the thunk.
+- Step 4w accepts witness lines only for Option S thin rows: an initializer that is not its datum's table witness stays standin. For a
+  NEW spelling, make the initializer the table add's witness.
+- A respell that changes a struct's name also renames its compiler ctor / dtor COMDATs: OBJEQ_RENAME needs RENAME lines for them.
+- LEAFEQ for a thunk whose HEAD leaf is already `_$E2` gets an empty map_old from ep_build: put the old datum spelling there.
+- DESCRIPTIVE.tsv delete lines need `was:<old symbol>` at the start of the note column.
+- A shared header with prerequisites (CTCTrophy.h) needs its landed includer's opt-in prelude. A VC7.1 fatal error under wine can hang cl
+  instead of exiting: run a `/Zs` check under `timeout` first.
+- The precheck "copies" column also matches comment mentions of an address: read the hit before skipping a pair.

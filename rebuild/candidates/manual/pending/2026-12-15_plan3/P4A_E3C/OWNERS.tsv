@@ -1,0 +1,10 @@
+address	leaf
+004e0a00	?Copy@CHeroCentreDef@@UAEXPBVCDefClassBase@@@Z
+004ead02	?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z
+004ead07	??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z
+00933310	?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ
+0093b740	?IsRunnable@CAIStateGroup_SeekEnemy@@UAE_NXZ
+009577e0	?IsRunnable@CAIStateGroupBehaviourBase@@UAE_NXZ
+00967650	?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ
+009fc540	?HandleFailedAllocation@CResourceList@@UAE_NK@Z
+00bcfcb0	?InitialiseSimulation@CEngineInternalPrimitiveAnimatedMesh@@UAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z

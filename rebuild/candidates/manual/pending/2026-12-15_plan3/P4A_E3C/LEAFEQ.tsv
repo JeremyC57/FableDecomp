@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+004e0a00	_CHeroCentreDef_Copy	?Copy@CHeroCentreDef@@UAEXPBVCDefClassBase@@@Z	_ForwardTarget_00431f10	??4CDefClassBase@@QAEAAV0@ABV0@@Z
+004ead02	_CTavernGameShoveHaPennyDef_Copy	?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z	_ForwardTarget_004ead07	??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z
+004ead07	??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z	??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z
+00933310	?IsRunnable@CAIStateGroupMinionGuardReactToBribeMethods@@QAE_NXZ	?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ	?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ
+0093b740	?IsRunnable@CAIStateGroupSeekEnemyMethods@@QAE_NXZ	?IsRunnable@CAIStateGroup_SeekEnemy@@UAE_NXZ
+009577e0	?IsRunnable@CBehaviourMethods@@QAE_NXZ	?IsRunnable@CAIStateGroupBehaviourBase@@UAE_NXZ
+00967650	?IsRunnable@CAIStateGroupTavernServerMethods@@QAE_NXZ	?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ
+009fc540	_CResourceList_HandleFailedAllocation@4	?HandleFailedAllocation@CResourceList@@UAE_NK@Z	_Helper_9fc540@4	?UnloadNextResource@CResourceList@@QAE_NK@Z
+00bcfcb0	?InitialiseSimulation@CEngineInternalPrimitiveAnimatedMesh_Methods@@QAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z	?InitialiseSimulation@CEngineInternalPrimitiveAnimatedMesh@@UAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z

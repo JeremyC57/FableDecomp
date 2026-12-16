@@ -43,3 +43,4 @@ IDLE: strike T3 alias1, nf318, nf321 lines for 0x006FECA0 and 0x006FF810 (two ea
 IDLE (E3A): nf321 0x006FECA0 'held' line: strike (kit kept WriteFloat 0x00993EE0 unchanged; the stay-off target was respected). Soften p4a_vft2 anonymous-namespace T3 line: 'no rebuild spelling reproduces either' -> 'not reproduced here'. VFT record is 6 then 0 (PLAN4 6.4 A-R2 note).
 IDLE (E3B): strike T3 'p4a_e3a 0x00899C90 E3 member self: tools (catalog block form)'.
 AFTER E3B lands: check rebuild/oracles/self_symbols.tsv grade column for 0x00A23C20 0x00BB6DC0 0x009E41C0 (kit wrote RELOCATION_MATCH, run graded MATCH); fix to MATCH if booking did not.
+STANDING (owner 15:50): after every agent hand-back: confirm its kits on origin (git ls-remote / log), then bash $S/backup_lane.sh "<agent> <round> handback".
