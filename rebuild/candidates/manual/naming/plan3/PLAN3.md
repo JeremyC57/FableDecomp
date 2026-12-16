@@ -372,3 +372,15 @@ Changes:
 4. N1 finishes the N1_DIS set and hands back; its successor takes K04-K06 groups O / F / W / T, then the remaining section 3 order
    (E1 / D4 now behind STLport).
 5. Every handback reports tracker moves per kit.
+
+### Addendum amendment 2026-12-16 (E1 measurement, advisor ruling)
+The addendum deferred E1 / D4 on K02's thin-row share (21 of 59). K02 measured a different family (A1 rtti_conflict), and PLAN3
+set no threshold, so E1 was measured directly. Of 762 E1 addresses (rtti_identified, RTTI name `??_G` / `??_E`): 27 excluded
+(T3, K02b, TWO_HOMES), 172 have no landed emitter in the orphan cache, 563 have one (560 also store the class vptr). One emitter
+per address was compiled at 110a0fe10b and its `??_G` graded against retail at the E1 address with pk_all `--nohome addr:`
+(relocation targets checked): **304 NOHOME_EQ** (298 distinct emitter rows), 142 NOHOME_NEQ, 117 not listed by pk_all
+(unexplained). Table: `out/E1_EMITTER_GRADES.tsv`.
+
+So E1 thin rows (Option S of the grading emitter, parents unchanged) move ahead of K04-K06 groups F / W / T and the STLport
+families. First one hand-made kit of about 40 on K02's route (N1); a generator (G4) only after it lands and its pass rate is
+known. D4 stays deferred until the E1 pilot (it needs the slot-owner scan).

@@ -899,3 +899,9 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   ranges one kind at a time (letters_virtual, signature, respell_onto_registered, alias, classmove, other; std_key_letters last unless
   STLport), in kits up to PLAN3 section 4's sizes. Header rounds only when that pool runs dry, after a ruling. Handbacks count passed,
   failed and unopened separately.
+- **E1 before F / W / T and STLport (advisor ruling, 2026-12-16, E1 measurement).** 304 of 563 E1 deleting destructors with a landed
+  emitter grade NOHOME_EQ at their RTTI address (PLAN3 addendum amendment; `plan3/out/E1_EMITTER_GRADES.tsv`). E1 thin rows go first,
+  as one hand-made kit of about 40 on K02's route, parents unchanged; a generator only after that kit lands. D4 waits for the pilot.
+- **Scaffolding that emits an implicit member (advisor ruling, 2026-12-16, N1_K6P).** A never-called instantiation may make a row's
+  TU emit an implicit (compiler-generated) member only while no landed object emits it, only to fix a wrong-shape home, never to
+  change a home's selection. It carries `// Fidelity: scaffolding, not retail:` and a T3 exit naming the unit whose port retires it.
