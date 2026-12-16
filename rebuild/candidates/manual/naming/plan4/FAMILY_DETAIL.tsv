@@ -1,0 +1,48 @@
+family	records	kinds	sweep_routes	state	range	flags
+A1_rtti_conflict	102	member_classdiff:50 deldtor_classdiff:42 deldtor_letters:9 member_letters:1		untried:58 t3_booked:42 left_tried:2	rows>=0x840000:85 addr>=0x840000:85 rows<0x840000:17 addr<0x840000:17	
+A2_pdb_multi	38	identity:38		untried:22 t3_booked:16	rows>=0x840000:263 rows<0x840000:248 addr<0x840000:20 addr>=0x840000:18	status_moved_since_census:6
+B1_fixable_access	24	access:24		t3_booked:19 left_tried:5	rows<0x840000:20 addr<0x840000:15 rows>=0x840000:12 addr>=0x840000:9	
+B2_binder_signature	103	signature:103	respell_existing_model:91	t3_booked:72 untried:18 left_tried:13	rows<0x840000:72 rows>=0x840000:61 addr<0x840000:56 addr>=0x840000:47	
+B3_binder_alias	333	alias:333	header_test_first:227 respell_existing_model:73	untried:167 t3_booked:150 left_tried:16	rows>=0x840000:245 rows<0x840000:237 addr<0x840000:197 addr>=0x840000:136	
+B4_binder_classmove	331	classmove:331	header_test_first:131 respell_existing_model:121	t3_booked:258 untried:70 left_tried:3	rows>=0x840000:435 rows<0x840000:369 addr<0x840000:191 addr>=0x840000:140	
+B5_binder_other	597	other:597	header_test_first:341 respell_existing_model:126	untried:301 t3_booked:289 left_tried:7	rows>=0x840000:802 rows<0x840000:787 addr<0x840000:364 addr>=0x840000:233	
+B6a_self_signature	214	signature:214	respell_existing_model:187	left_tried:81 t3_booked:78 untried:55	rows>=0x840000:208 rows<0x840000:166 addr<0x840000:123 addr>=0x840000:91	
+B6b_self_alias	511	alias:511	header_test_first:300 respell_existing_model:151	untried:449 t3_booked:44 left_tried:18	rows<0x840000:391 addr<0x840000:363 rows>=0x840000:168 addr>=0x840000:148	status_moved_since_census:1
+B6c_self_classmove	256	classmove:256	header_test_first:108 respell_existing_model:79	untried:183 t3_booked:67 left_tried:6	rows>=0x840000:214 rows<0x840000:190 addr>=0x840000:130 addr<0x840000:126	
+B6d_self_other	520	other:520	header_test_first:235 respell_existing_model:75	untried:427 t3_booked:87 left_tried:6	rows<0x840000:564 addr<0x840000:390 rows>=0x840000:231 addr>=0x840000:130	status_moved_since_census:2 funclet_record:1
+B7_fixable_vft_data	393	data_alias:107 vft_signature:88 vft_classmove:81 data_other:59 vft_alias:39 vft_other:16 vft_std:1 data_classmove:1	respell_existing_model:184 header_test_first:119	untried:383 left_tried:10	rows>=0x840000:656 rows<0x840000:425 addr>=0x840000:393	status_moved_since_census:7
+B8_fixable_std	177	std:177		untried:102 t3_booked:75	rows<0x840000:245 rows>=0x840000:146 addr<0x840000:121 addr>=0x840000:56	
+B9_fixable_odd	13	odd:13	respell_existing_model:11	untried:11 t3_booked:2	rows>=0x840000:35 addr>=0x840000:13 rows<0x840000:5	
+C10_unknown_unverified	843	research:843		untried:816 t3_booked:25 left_tried:2	rows<0x840000:674 addr<0x840000:581 rows>=0x840000:357 addr>=0x840000:262	status_moved_since_census:6
+C11_unknown_placeholders	238	research:238		untried:232 t3_booked:6	rows<0x840000:169 addr<0x840000:169 rows>=0x840000:75 addr>=0x840000:69	
+C1_unknown_einit	302	einit:302		untried:302	addr>=0x840000:302 rows>=0x840000:300 rows<0x840000:0	funclet_record:2
+C2_unknown_vftable	128	vft:128		untried:128	rows>=0x840000:246 addr>=0x840000:128 rows<0x840000:10	
+C3_unknown_data	366	data:366		untried:366	rows>=0x840000:549 addr>=0x840000:366 rows<0x840000:100	
+C4_unknown_onto_descriptive	108	respell_onto_registered:108	respell_existing_model:96	untried:103 left_tried:4 t3_booked:1	rows>=0x840000:162 addr>=0x840000:98 rows<0x840000:72 addr<0x840000:10	
+C5_unknown_std_only	653	std_variants:527 std_key_letters:126	respell_existing_model:81	untried:595 left_tried:41 t3_booked:17	addr<0x840000:420 rows<0x840000:405 rows>=0x840000:237 addr>=0x840000:233	
+C6_unknown_std_mixed	2236	onto_stlport:2236		untried:2174 t3_booked:59 left_tried:3	rows<0x840000:2070 addr<0x840000:1446 rows>=0x840000:1246 addr>=0x840000:790	status_moved_since_census:18 funclet_record:8
+C7_unknown_pdb_hint	400	prove_hint:400		untried:383 t3_booked:15 left_tried:2	rows<0x840000:262 addr<0x840000:224 rows>=0x840000:193 addr>=0x840000:176	status_moved_since_census:2
+C8_unknown_libpk	1103	class_first:1103		untried:1101 t3_booked:2	rows>=0x840000:1415 addr>=0x840000:1103 rows<0x840000:0	funclet_record:314 status_moved_since_census:29
+C9_unknown_audio_sdk	378	class_first:378		untried:375 t3_booked:3	rows>=0x840000:407 addr>=0x840000:378 rows<0x840000:0	funclet_record:85 status_moved_since_census:19
+D10_standin_crt	21	libsig:21		untried:21	rows>=0x840000:21 addr>=0x840000:21 rows<0x840000:0	
+D11_standin_scripts_einit_area	85	class_first:85		untried:85	rows>=0x840000:85 addr>=0x840000:85 rows<0x840000:0	
+D12_standin_game_class_placeholder	695	class_first:695		untried:695	rows<0x840000:452 addr<0x840000:450 rows>=0x840000:245 addr>=0x840000:245	
+D13_standin_game_named_scope	293	member_guess:293		untried:269 t3_booked:24	rows<0x840000:172 addr<0x840000:168 rows>=0x840000:127 addr>=0x840000:125	
+D1_standin_einit	508	einit:508		untried:508	rows>=0x840000:564 addr>=0x840000:508 rows<0x840000:9	
+D2_standin_vftable	151	vft:151		untried:151	rows>=0x840000:151 addr>=0x840000:151 rows<0x840000:9	status_moved_since_census:4
+D3_standin_data	188	data:188		untried:188	rows>=0x840000:193 addr>=0x840000:188 rows<0x840000:70	status_moved_since_census:1
+D4_shared_deleting_dtor	542	shared_spelling:542		untried:536 left_tried:4 t3_booked:2	rows>=0x840000:441 addr>=0x840000:441 rows<0x840000:101 addr<0x840000:101	
+D5_shared_counted_pointer	560	shared_spelling:560		untried:559 t3_booked:1	rows<0x840000:449 addr<0x840000:448 rows>=0x840000:113 addr>=0x840000:112	
+D5b_template_placeholder_arg	869	identify_template_argument:869		untried:869	rows>=0x840000:558 addr>=0x840000:553 rows<0x840000:316 addr<0x840000:316	
+D6_shared_other	1464	shared_spelling:1464		untried:1317 t3_booked:145 left_tried:2	rows>=0x840000:821 addr>=0x840000:812 rows<0x840000:656 addr<0x840000:652	status_moved_since_census:1
+D7_standin_std_shaped	377	stl_instance:377		untried:376 t3_booked:1	rows<0x840000:194 addr<0x840000:194 rows>=0x840000:183 addr>=0x840000:183	
+D8_standin_libpk	880	class_first:880		untried:880	addr>=0x840000:880 rows>=0x840000:765 rows<0x840000:0	funclet_record:222
+D9_standin_audio_sdk	257	class_first:257		untried:252 t3_booked:5	rows>=0x840000:282 addr>=0x840000:257 rows<0x840000:0	funclet_record:50
+E1_rtti_emit_deleting_dtor	557	deldtor:557		untried:499 t3_booked:54 left_tried:4	rows>=0x840000:366 addr>=0x840000:363 rows<0x840000:194 addr<0x840000:194	status_moved_since_census:2
+E2_rtti_emit_letters	58	letters_virtual:58	respell_existing_model:58	t3_booked:33 left_tried:15 untried:10	rows>=0x840000:33 addr>=0x840000:33 rows<0x840000:25 addr<0x840000:25	
+E3_rtti_emit_member	531	member_onto_class:531		t3_booked:384 untried:141 left_tried:6	rows>=0x840000:328 addr>=0x840000:328 rows<0x840000:206 addr<0x840000:203	
+F1_unverified_pdb_hint	611	prove_hint:611		untried:601 t3_booked:7 left_tried:3	rows<0x840000:501 rows>=0x840000:361 addr<0x840000:314 addr>=0x840000:297	status_moved_since_census:1
+F2_unverified_no_hint	2518	-:2518		untried:2502 t3_booked:13 left_tried:3	addr>=0x840000:1758 addr<0x840000:760 rows<0x840000:0 rows>=0x840000:0	
+G1_agree_descriptive	2387	-:2379 respell_onto_registered:7 classmove:1	respell_existing_model:7	untried:2380 t3_booked:6 left_tried:1	addr>=0x840000:2118 addr<0x840000:269 rows>=0x840000:56 rows<0x840000:0	status_moved_since_census:8
+R0_not_in_census_partition	57	-:57		untried:46 t3_booked:11	addr>=0x840000:30 addr<0x840000:27 rows<0x840000:0 rows>=0x840000:0	
+U0_unmeasured	12	-:12		untried:12	addr>=0x840000:11 addr<0x840000:1 rows<0x840000:0 rows>=0x840000:0	

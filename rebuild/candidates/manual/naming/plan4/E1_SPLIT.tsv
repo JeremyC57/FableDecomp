@@ -1,0 +1,7 @@
+emitter_grade_at_110a0fe10b	t3_state	addresses
+NOHOME_EQ	open	72
+NOHOME_EQ	t3_booked	27
+NOHOME_NEQ	open	142
+NOT_LISTED	open	117
+NO_EMITTER_OR_NOT_GRADED	open	172
+NO_EMITTER_OR_NOT_GRADED	t3_booked	27

@@ -1,0 +1,23 @@
+einit_row_status	datum_state	rows
+agree_std	(all rows with a _$E self)	71
+agree_unverified	(all rows with a _$E self)	4
+split_unknown	(all rows with a _$E self)	300
+standin	(all rows with a _$E self)	510
+standin	no datum in the table (file-static, or witnessed by another row)	227
+split_unknown	datums: split_unknown	183
+standin	datums: split_unknown	176
+split_unknown	datums: split_fixable	100
+standin	datums: split_fixable	80
+split_unknown	no datum in the table (file-static, or witnessed by another row)	14
+standin	datums: agree_descriptive	7
+standin	datums: agree_unverified	7
+standin	datums: standin	6
+standin	datums: agree_std	5
+agree_unverified	datums: split_unknown	2
+standin	datums: agree_unverified split_unknown	1
+agree_unverified	datums: agree_unverified	1
+standin	datums: agree_unverified split_fixable	1
+split_unknown	datums: agree_unverified	1
+split_unknown	datums: agree_pdb	1
+split_unknown	datums: standin	1
+agree_unverified	no datum in the table (file-static, or witnessed by another row)	1
