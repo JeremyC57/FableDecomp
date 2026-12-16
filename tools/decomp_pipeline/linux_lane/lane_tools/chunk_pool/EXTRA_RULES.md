@@ -948,3 +948,22 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   lands first in its own kit, with temporary `addr:` bookings for the reached copies it changes. Its README names the follow-on kit as
   the exit. The follow-on kit then lands the thin rows and lists the bookings as strikes for the coordinator. Debt-free parents may land
   with their thin rows in one kit.
+
+- **PLAN4 rulings R1 to R9 (advisor rulings, 2026-12-16; PLAN4 section 6.4).**
+  - R1, static initializer / atexit pairs in batches: allowed. The stand-in thunk row (`GlobalMethodTailThunk_<addr>`) becomes an
+    Option S thin row that `#include`s the initializer's file, never a text copy of the TU. The pair's LNK2005 on the static is read
+    under the existing static-pair rule and "accept if mapped"; no new acceptance. A no-build screen of the emitted `_$E2` thunks and
+    a 5-pair gate come before the first batch.
+  - R2: a datum type change the initializer TU needs goes inside the pair kit only when that TU has no other includers or copies;
+    otherwise parents-first in its own kit. One round.
+  - R3, rtti_conflict vftables: a `??_7` may sit in a kit's rename map under the existing improvement-only VT_ACCEPT, only where the
+    PDB type-record scope agrees with the RTTI class. Disagreements stay on the rtti_conflict routes.
+  - R4, D4 deleting destructors: an address is named only when it sits in the destructor slot of exactly one RTTI class;
+    multi-owner addresses go to an identity list. Vector deleting bodies are told apart by shape, not by slot symbol (a `??_E` weak
+    alias can sit in a slot), and stay out.
+  - R5, verbatim TU copies: a resync is proven by text equality with the owner at the tip plus the copy row's regrade unchanged.
+    Gate enforcement is deferred; the hand grep for "owner TU (from the landed row" stays.
+  - R6: the short note "no PDB / RTTI name found; insufficient naming evidence" is enough for existing descriptive lines; it is
+    appended after the basis, never in place of it.
+  - R7 (STLport C5 canonical spelling) and R8 (N1_FWD1's CConsole::ProcessInput line) wait on an agent's check before ruling.
+  - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.

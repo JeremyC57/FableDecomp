@@ -203,8 +203,9 @@ by the regrade of both rows, LEAFEQ and the tracker dry run. It has landed prece
 - **E1 without a verdict (117) and without an emitter (199):** one no-build read says why pk_all lists nothing for the 117
   (P4A_E1U). The 199 need their constructor unit landed as an emitter; that is port work, parked on one T3 family line.
 - **D4** is E1 with one more step: 11 stand-in spellings cover 542 deleting destructors whose class the RTTI labels do not give.
-  A no-build slot-owner scan (retail vftable slot to RTTI class) names the class; then the E1 screen and thin rows. `??_E`
-  vector deleting destructors are not in vftable slots and stay out (ruling R4). Pilot P4A_D4A; threshold 40 %.
+  A no-build slot-owner scan (retail vftable slot to RTTI class) names the class; then the E1 screen and thin rows. Ruling R4:
+  only an address in the destructor slot of exactly one RTTI class is named; vector deleting bodies are told apart by shape, not
+  by slot symbol (N4: the N1_E1B vftables reach copies through a `??_E` weak alias), and stay out. Pilot P4A_D4A; threshold 40 %.
 - **A1:** 50 of the 102 are `??_7` vftables whose class spelling drops the RTTI scope (census README, newest delta): a class-move
   respell of every emitter, under an extended VT_ACCEPT (ruling R3). 42 of the 51 destructor lines are on T3 from K02.
 - **E3:** 384 of 531 are on T3 as ports. A 20-row pilot over the 141 untried decides the rest.
@@ -243,7 +244,7 @@ their measured yield per agent-hour is the lowest of the routes that still have 
 
 Unchanged from PLAN3 section 7: a class table per module first, a member-verb table, class before members, one class family per
 kit, and a `descriptive_names.tsv` line per name with its basis and the note "no PDB / RTTI name found; insufficient naming
-evidence". They start only after the evidence families' pilots are decided, and at scale only on owner decision O1 (section 8).
+evidence". They start after the evidence families' pilots are decided. The owner's standing instruction already allows them ("name them based on what they do and how similar rows are named", with the note), so they are the default continuation; section 8 item 8 only reports their cost and order.
 
 ### 3.7 Small and table-only items
 
@@ -355,9 +356,10 @@ Expected moves are estimates. Each kit has one build round unless the table says
 | A3 | A | P4A_E1R1 | E1 ranking tier 2: seven parent-only rows | 10 to 14 |
 | A4 | A | P4A_E1R2 | E1 tiers 3 and 5: ten destructor binders, twelve no-callee rows; 0x00A996D0 first | 15 to 30 |
 | B1 | B | N4_TOOLS3b | the 6b definer-census patch | 0 |
-| B2 | B | N4_FIX2 | the dual-path test driver fix | 0 |
-| B3 | B | S1_QM2 | CQuestManager.h round: two rows ready, three more one round each, three to T3 | 3 to 5 |
-| B4 | B | P4B_EP1 | initializer-pair pilot: 40 pairs whose initializer already defines the datum under its PDB name; the stand-in thunk row takes the initializer's TU | 60 to 100 |
+| B2 | B | P4B_EP0 | no-build screen of the 73 pool (1) thunks in the landed initializer objects, then 5 pairs through one gate | about 15 |
+| B3 | B | N4_FIX2 | the dual-path test driver fix | 0 |
+| B4 | B | S1_QM2 | CQuestManager.h round: two rows ready, three more one round each, three to T3 | 3 to 5 |
+| B5 | B | P4B_EP1 | initializer-pair pilot, sized from P4B_EP0's EQ count: up to 40 pairs whose initializer already defines the datum under its PDB name; the stand-in thunk row takes the initializer's TU | 60 to 100 |
 
 **Wave 2 (hours three to six): pilots that decide the large families.**
 
@@ -378,7 +380,7 @@ from the PDB initializer procs, then 30 pairs), P4B_STL2 (stand-in vector models
 
 **Wave 4:** A: class and vft-coupled kits, K04-K06 group F. B: header rounds by ranking; follow-on kits of the pilots that passed.
 
-**Expected rate (estimate).** Wave 1 totals 95 to 155 moves in two to three hours if P4B_EP1 holds, about 30 to 50 moves an
+**Expected rate (estimate, until P4B_EP0's screen is in).** Wave 1 totals 95 to 155 moves in two to three hours if P4B_EP1 holds, about 30 to 50 moves an
 hour for the pair; without it, about 15. Today's three-to-four-agent mean was 42 an hour, carried by the E1 generator kits.
 Wave 2 is 110 to 190 if the pair route holds and the D4 and STLport pilots pass. Past that the rate depends on which pilots
 pass; section 6 says what to do in each case.
@@ -412,7 +414,7 @@ pass; section 6 says what to do in each case.
 | P4B_STL1 fails | B takes header rounds by ranking and P4B_CP1 |
 | P4A_D4A passes | A runs D4 kits of 60 to 100 by spelling |
 | P4A_D4A fails | A takes E3A, then class kits and the hint families (C7 / F1) |
-| every pilot fails | both agents are on header rounds and identity at about 8 to 15 moves an agent-hour; the coordinator asks the owner for decision O1 before more hours are spent |
+| every pilot fails | both agents are on header rounds and identity at about 8 to 15 moves an agent-hour, then the best-guess class families; the coordinator reports the rate and the remaining cost to the owner |
 
 ### 6.3 Rulings to get up front, in one batch
 
@@ -427,6 +429,20 @@ pass; section 6 says what to do in each case.
 | R7 | STLport C5: the canonical spelling where landed rows differ only in the std scope or key letters, and whether such lines batch as letters respells | P4B_STL1 |
 | R8 | N1_FWD1: the `?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z` line bound at 0x009EA530 while 0x00687FD0 reaches 0x009EA540. Is it HEAD debt the coordinator fixes table-only? | N1_FWD1 |
 | R9 | Machine sharing: may an agent's gate run while another agent's tools replay or a census runs, or was N4's invalid replay caused by its own overlap only? | both |
+
+### 6.4 Rulings given (advisor, 2026-12-16; also in EXTRA_RULES "PLAN4 rulings R1 to R9")
+
+| id | ruling |
+|---|---|
+| R1 | Batches allowed. The thunk row becomes an Option S thin row that `#include`s the initializer's file, never a text copy of the TU (24 of 276 copies drifted on 2026-12-16). The pair's LNK2005 on the static is read under the existing static-pair rule and "accept if mapped"; no new acceptance. Read 0x01228AF1 first. P4B_EP0 screens the 73 thunks in the landed initializer objects and gates 5 pairs before P4B_EP1. |
+| R2 | The datum's type change goes inside the pair kit only when the initializer TU has no other includers or copies; otherwise parents-first in its own kit. One round. |
+| R3 | Allowed under the existing improvement-only VT_ACCEPT, and only where the PDB type-record scope agrees with the RTTI class; disagreements stay on the rtti_conflict routes. |
+| R4 | Name an address only when it sits in the destructor slot of exactly one RTTI class; multi-owner addresses go to an identity list. Vector deleting bodies are told apart by shape, not by slot symbol, and stay out. |
+| R5 | Proof is text equality with the owner at the tip plus the copy row's regrade unchanged. Gate enforcement deferred; the hand grep stays. |
+| R6 | The short note form is fine for existing lines; append it after the basis, never replace the basis. |
+| R7 | Open: needs agent B's no-build list of C5 variants and their landed spellings. |
+| R8 | Open until checked: agent A runs 0x00687FD0's strict regrade at HEAD and looks up the PDB names at 0x009EA530 and 0x009EA540 (16 bytes apart; the binder's callee spelling may be the error, not the table). |
+| R9 | Gates in different lanes may overlap (N4's invalid replay was two of its own gates overlapping). One gate at a time per lane; no census during a landing or a tools replay. |
 
 ---
 
@@ -462,9 +478,9 @@ pass; section 6 says what to do in each case.
 6. **Disk:** 15 GB free (`df`), shared by two agents, the queue and the census. Agents delete run directories as they go.
 7. **PLAN4 kit folder.** The queue reads `pending/2026-12-15_plan3/<KIT>/`. PLAN4 keeps that path so no queue script changes;
    the coordinator may prefer a new dated folder.
-8. **Owner decision O1.** About 5,800 open records (libpk, audio, the game tail) and most of D6 have no PDB or RTTI name. The
-   owner allowed best-guess names with a note. At two agents that is weeks of class-first kits. The question for the owner,
-   after the pilots: go on class by class through all of it, or stop the naming queue once the evidence families are worked and
-   leave the tail under its stand-ins with one T3 family line each.
+8. **The best-guess tail (cost, not a question).** About 5,800 open records (libpk, audio, the game tail) and most of D6 have
+   no PDB or RTTI name. The owner's standing instruction is to name them by what they do and how similar rows are named, with
+   the insufficient-evidence note, so they follow the evidence families class by class. At two agents that is weeks of
+   class-first kits; the coordinator reports that cost and the order to the owner after the wave 2 pilots.
 9. **Estimates.** Every "expected moves" figure is an estimate from the measured rates of section 2 applied to unpiloted pools.
    The first census after wave 1 replaces them.
