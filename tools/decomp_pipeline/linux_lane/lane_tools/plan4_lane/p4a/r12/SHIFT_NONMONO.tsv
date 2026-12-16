@@ -1,0 +1,2 @@
+NPlayerGui::CDrawAbilityButtonsPC	6	00657ac0	?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	-1
+NPlayerGui::CDrawAbilityButtonsPC	8	006571b7	?DrawExpressionButton@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@V?$CDefPointer@$$CBVCExpressionDef@@@@V?$allocator@V?$CDefPointer@$$CBVCExpressionDef@@@@@std@@@std@@JJJM@Z	0
