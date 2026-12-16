@@ -1,0 +1,9 @@
+004b9b90	??$_Destroy@PAPBVCRegion@@@std@@YAXPAPBVCRegion@@0@Z	listed: unbooked, unreached
+004b9b90	??$__destroy@PAPBVCRegion@@PBV1@@std@@YAXPAPBVCRegion@@00@Z	listed: unbooked, unreached
+004b9b90	??$__destroy_aux@PAPBVCRegion@@@std@@YAXPAPBVCRegion@@0ABU__true_type@0@@Z	listed: unbooked, unreached
+004b9b90	??0__true_type@std@@QAE@XZ	listed: unbooked, unreached
+004b9b90	??1?$_STLP_alloc_proxy@PAPBVCRegion@@PBV1@V?$allocator@PBVCRegion@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+004b9b90	??1?$_Vector_base@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+004b9b90	??1?$allocator@PBVCRegion@@@std@@QAE@XZ	listed: unbooked, unreached
+004b9b90	??1?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+004b9b90	?deallocate@?$allocator@PBVCRegion@@@std@@QAEXPAPBVCRegion@@I@Z	listed: unbooked, unreached
