@@ -1,0 +1,2 @@
+source	address	unit	reason
+plan3_S1_SIG3	0x004CBC70	strong definers elsewhere	?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z (Ego_r + FableWin): the self respell is objeq-equal, but landed 0x004C84B0 and 0x004CA390 already define that spelling strongly (gate 6b, S1_SIG3 run 1), so their copies go first (declaration-only per the user-written strong-home rule, or the template's pick-any route), then the respell

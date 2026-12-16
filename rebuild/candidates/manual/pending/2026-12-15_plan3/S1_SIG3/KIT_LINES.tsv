@@ -1,0 +1,26 @@
+# N3 S1_SIG3: signature (in-place) + letters_virtual lines across S1_02..S1_46
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005eadc0	B6a_self_signature	signature	X_self	respell_existing_model	?SetStateAfterYesNoAlt@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@0101@Z	005eadc0	
+005eaf30	B6a_self_signature	signature	X_self	respell_existing_model	?SetStateAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@01@Z	005eaf30	
+0065ac0e	B6a_self_signature	signature	X_self	respell_existing_model	?BuildingContainsPlayer@CTCVillage@@AAE_NPAVCThingBuilding@@@Z	0065ac0e	
+006c26b0	B6a_self_signature	signature	X_self	respell_existing_model	??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z	006c26b0	
+006caba0	B6a_self_signature	signature	X_self	respell_existing_model	??0CCompositeBlendDesc@@QAE@W4ECompositeBlendType@@KABVCRGBColour@@1@Z	006caba0	
+007aa9e0	B6a_self_signature	signature	X_self	respell_existing_model	?GetValidTeleportPos@CTCAssassinRush@@AAE?AVC3DVector@@PBVCTCPhysicsBase@@@Z	007aa9e0	
+007ab450	B6a_self_signature	signature	X_self	respell_existing_model	??0CScriptModuleCameraOnAStick@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@1@Z	007ab450	
+00430470	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetSizeofClass@CControlsDef@@UAEKXZ	00430470	
+00434280	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetSizeofClass@CConfigOptionsDefaultsDef@@UAEKXZ	00434280	
+00453f3f	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Copy@CCombatAbilityGetHitCounterAttackDef@@UAEXPBVCDefClassBase@@@Z	00453f3f	
+00454248	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Copy@CGuildMasterDef@@UAEXPBVCDefClassBase@@@Z	00454248	
+0045e620	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Copy@CVillagerInteractionsDef@@UAEXPBVCDefClassBase@@@Z	0045e620	
+0049e350	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?DrawGetEnvironment@CWorld@@UBEPBVCIDrawEnvironment@@XZ	0049e350	
+004df3c6	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsMovementBlockedAt@CObstacleNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	004df3c6	
+004df3cb	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df3cb	
+004df3e6	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	004df3e6	
+004df3eb	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?PeekNavigatorRadius@CObstacleNavigatorExternalInterface@@UBEM_N@Z	004df3eb	
+004e1ddc	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Copy@CCarryingDef@@UAEXPBVCDefClassBase@@@Z	004e1ddc	
+004e249b	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z	004e249b	
+004fc690	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?GetMapPos@CWorldMap@@UBE?AVC2DCoordI@@J@Z	004fc690	
+005202f0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnCreateClass@CThingManager@@MAEXAAVCClass@@@Z	005202f0	
+005215f0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?OnDeleteClass@CThingManager@@MAEXAAVCClass@@@Z	005215f0	
+006e79e0	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?RegisterTimer@CGameScriptInterface@@UAEJXZ	006e79e0	
+0074db70	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ	0074db70	

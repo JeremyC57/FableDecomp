@@ -1,0 +1,2 @@
+CLASH	0x004CBC70 new self (strong) v 0x004C84B0 (strong): ?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z [S2_CST-2: a landed object defines the new self]
+CLASH	0x004CBC70 new self (strong) v 0x004CA390 (strong): ?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z [S2_CST-2: a landed object defines the new self]
