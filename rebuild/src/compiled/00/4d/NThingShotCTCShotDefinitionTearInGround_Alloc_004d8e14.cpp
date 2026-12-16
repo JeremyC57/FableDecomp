@@ -1,3 +1,4 @@
+// Leaf: ?CTCShotDefinitionTearInGround_Alloc@@YIPAUCTCShotDefinitionTearInGround@@PAX@Z
 #pragma optimize("s",on)
 // NThingShot::CTCShotDefinitionTearInGround::Alloc(CThing&) -- factory: new CTCShotDefinitionTearInGround(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8E14, oracle length 32 bytes.
@@ -10,12 +11,14 @@
 // argument, returning the new object (or null). One of 338 bodies of this shape; the class
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 
+class CThing;
+// Naming (N3 S1_SIG2): the constructor at 0x004D5500 takes CThing* (registered descriptive name ??0CTCShotDefinitionTearInGround@@QAE@PAVCThing@@@Z, its landed self and callers).
 struct CTCShotDefinitionTearInGround {
     unsigned char _body[0x9c];       // sizeof(CTCShotDefinitionTearInGround) = 0x9c
-    CTCShotDefinitionTearInGround(void* owner);                   // 0x004D5500
+    CTCShotDefinitionTearInGround(CThing* owner);                   // 0x004D5500
 };
 
 CTCShotDefinitionTearInGround* __fastcall CTCShotDefinitionTearInGround_Alloc(void* owner)
 {
-    return new CTCShotDefinitionTearInGround(owner);
+    return new CTCShotDefinitionTearInGround(static_cast<CThing*>(owner));
 }

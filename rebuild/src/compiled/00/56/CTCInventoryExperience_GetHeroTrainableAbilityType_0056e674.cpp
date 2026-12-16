@@ -1,3 +1,4 @@
+// Leaf: ?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z
 // CTCInventoryExperience::GetHeroTrainableAbilityType(long button) -- map the selected category + button to a trainable ability
 // Retail 0x0056E674, 66 bytes, ret 4. Only caller: UpdateExperienceSpendAbility (0x0057238F); the
 // twin 0x0056E632 is the 10-entry stat lookup.
@@ -28,12 +29,14 @@ struct STrainableEntry {
 
 extern STrainableEntry g_TrainableAbilityTable[20];   // 0x0137C960
 
+// Naming (N3 S1_SIG2): Ego_r + FableWin ?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z (enum return).
+enum EHeroAbility;                                      // MS forward enum
 class CTCInventoryExperience { public:
     CCategory* GetSelectedCategory();   // 0x005BCACE (CTCInventoryBase)
-    long GetHeroTrainableAbilityType(long button);
+    EHeroAbility GetHeroTrainableAbilityType(long button);
 };
 
-long CTCInventoryExperience::GetHeroTrainableAbilityType(long button)
+EHeroAbility CTCInventoryExperience::GetHeroTrainableAbilityType(long button)
 {
     long category = 0;
     CCategory* selected = GetSelectedCategory();
@@ -44,5 +47,5 @@ long CTCInventoryExperience::GetHeroTrainableAbilityType(long button)
         if (g_TrainableAbilityTable[i].Category == category && g_TrainableAbilityTable[i].Button == button)
             break;
     }
-    return g_TrainableAbilityTable[i].Result;
+    return (EHeroAbility)g_TrainableAbilityTable[i].Result;
 }

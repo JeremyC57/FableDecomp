@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_CTCShotDefinitionThrowPredictive_004d54b2.cpp: new local class CTCShotDefinitionThrow (no shared header)
+NOTE	rebuild/src/compiled/00/59/CTCInventoryTrade_GetTypeFromDefIndexPC_0059c447.cpp: 1 declarations added to the local model of CTCInventoryTrade, which has a shared header

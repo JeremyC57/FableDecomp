@@ -1,3 +1,4 @@
+// Leaf: ??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z
 // NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::CQuestInfoElementMiniGameBar(EMiniGameType) -- a quest-info mini-game bar at scale 2: its type, an empty bar, white colours, updatable, no graphic, no extra elements
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00656CAA, length 86 bytes.
 // Callees: CQuestInfoElement::CQuestInfoElement(float scale) @ 0x00656795 (vtable 0x0125A2B4; ID, ScriptID and the
@@ -34,10 +35,12 @@ struct CRetailLongVector {                                  // VC6 Dinkumware ve
     CRetailLongVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
 };
 
+// Naming (N3 S1_SIG2): Ego_r + FableWin ??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z: EMiniGameType is global.
+enum EMiniGameType { MINI_GAME_NONE = 0 };
+
 namespace NPlayerGui {
 namespace CDrawQuestInfo {
 
-enum EMiniGameType { MINI_GAME_NONE = 0 };
 
 class CQuestInfoElement { public:                                  // vtable 0x0125A2B4, 0x1c bytes
     virtual void v00();

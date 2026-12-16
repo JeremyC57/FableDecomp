@@ -1,5 +1,5 @@
 // CTCStealth::IsAvailableToPerformStealthAttack(CThing* target) -- true when the owner carries a live weapon in its primary slot and that weapon can stealth-attack the target
-// Leaf: IsAvailableToPerformStealthAttack
+// Leaf: ?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00747790, length 141 bytes (`ret 4`).
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x004365B0 (two inlined GetTC lookups: 0x46 CTCCarrying = bit 6 of
@@ -25,10 +25,12 @@ class CTCWeapon { public:
 class CTCStealth { public:
     virtual void v00();
     CThing* ParentThing;                        // +0x04 (CTCBase)
-    bool IsAvailableToPerformStealthAttack(CThing* target);
+    bool IsAvailableToPerformStealthAttack(const CThing& target) const;
 };
 
-bool CTCStealth::IsAvailableToPerformStealthAttack(CThing* target)
+// Naming (N3 S1_SIG2): Ego_r + FableWin ?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z (const, const CThing&);
+// the weapon test keeps its own CThing* parameter, so the address goes through const_cast.
+bool CTCStealth::IsAvailableToPerformStealthAttack(const CThing& target) const
 {
     const CTCCarrying* carrying;
     if (ParentThing->PeekTC(TCI_CARRYING, &carrying)) {
@@ -36,7 +38,7 @@ bool CTCStealth::IsAvailableToPerformStealthAttack(CThing* target)
         if (weapon && !weapon->IsDead()) {
             const CTCWeapon* tc;
             if (weapon->PeekTC(TCI_WEAPON, &tc))
-                return tc->IsCapableOfStealthAttackBy(target);
+                return tc->IsCapableOfStealthAttackBy(const_cast<CThing*>(&target));
         }
     }
     return false;

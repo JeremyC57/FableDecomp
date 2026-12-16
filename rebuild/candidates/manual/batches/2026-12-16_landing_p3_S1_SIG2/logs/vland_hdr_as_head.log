@@ -1,0 +1,41 @@
+addr       parity           behav  name
+005485b0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+005485b0   MATCH            PASS   IsCameraYZInverted
+00548610   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00548610   MATCH            PASS   IsHUDTooltipEnabled
+0056e674   WARN SHARED_HEADER_AVAILABLE CCategory (engine/CCategory.h)
+0056e674   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0056e674   RELOCATION_MATCH PASS   GetHeroTrainableAbilityType
+0059c447   WARN SHARED_HEADER_AVAILABLE CTCInventoryTrade (engine/CTCInventoryTrade.h)
+0059c447   RELOCATION_MATCH PASS   GetTypeFromDefIndexPC
+00656caa   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00656caa   RELOCATION_MATCH PASS   CQuestInfoElementMiniGameBar
+00697ac0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+00697ac0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00697ac0   MATCH            PASS   HasCameraMode
+00747790   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00747790   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+00747790   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+00747790   RELOCATION_MATCH PASS   IsAvailableToPerformStealthAttack
+00787620   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00787620   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00787620   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+00787620   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00787620   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00787620   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00787620   WARN SHARED_HEADER_AVAILABLE CTCSwitchableNavigation (engine/CTCSwitchableNavigation.h)
+00787620   RELOCATION_MATCH PASS   WouldBlockPos
+007edfd0   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+007edfd0   WARN RELOC_NAME: ?OnUseBase@CTCCarriedActionUseBase@@QAEXPAVCThing@@@Z -> 007eab90 labelled 'CTCActionUseBase::OnActionUse'
+007edfd0   RELOCATION_MATCH PASS   vfunc_32
+
+WINS: 9
+  005485b0 MATCH CUserProfileManager::?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ
+  00548610 MATCH CUserProfileManager::?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
+  0056e674 RELOCATION_MATCH CTCInventoryExperience::?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z
+  0059c447 RELOCATION_MATCH CTCInventoryTrade::?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_Type@1@J@Z
+  00656caa RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z
+  00697ac0 MATCH CGameCameraManager::?HasCameraMode@CGameCameraManager@@QBE_NW4EMode@NCameraModes@@@Z
+  00747790 RELOCATION_MATCH CTCStealth::?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z
+  00787620 RELOCATION_MATCH CTCSwitchableNavigation::?WouldBlockPos@CTCSwitchableNavigation@@QAE_NABVC3DVector@@@Z
+  007edfd0 RELOCATION_MATCH CTCCarriedActionUseTrophy::?vfunc_32@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z

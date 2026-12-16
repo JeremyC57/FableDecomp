@@ -1,3 +1,4 @@
+// Leaf: ?CTCShotDefinitionThrow_Alloc@@YIPAUCTCShotDefinitionThrow@@PAX@Z
 #pragma optimize("s",on)
 // NThingShot::CTCShotDefinitionThrow::Alloc(CThing&) -- factory: new CTCShotDefinitionThrow(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8D9C, oracle length 32 bytes.
@@ -10,12 +11,14 @@
 // argument, returning the new object (or null). One of 338 bodies of this shape; the class
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 
+class CThing;
+// Naming (N3 S1_SIG2): the constructor at 0x004D545A takes CThing* (registered descriptive name ??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z, its landed self and callers).
 struct CTCShotDefinitionThrow {
     unsigned char _body[0x9c];       // sizeof(CTCShotDefinitionThrow) = 0x9c
-    CTCShotDefinitionThrow(void* owner);                   // 0x004D545A
+    CTCShotDefinitionThrow(CThing* owner);                   // 0x004D545A
 };
 
 CTCShotDefinitionThrow* __fastcall CTCShotDefinitionThrow_Alloc(void* owner)
 {
-    return new CTCShotDefinitionThrow(owner);
+    return new CTCShotDefinitionThrow(static_cast<CThing*>(owner));
 }
