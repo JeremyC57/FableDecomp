@@ -1,0 +1,139 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4b4  tip=53f79e4811  out=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4b/tproc/t1
+applied 01_naming_status_agree_proc.patch
+applied 02_land_check_step4p.patch
+applied 03_einit_proc_anchor.patch
+applied 04_einit_proc_lines.patch
+PASS  naming_status.py, einit_proc_anchor.py, lines.py, place.py parse; land_check.sh parses
+PASS  step 4p sits after steps 3, 4 and 4w and before step 8 (lines 176 < 298 < 331 < 339 < 537); helper listed
+--- (A) shared checks
+    PASS  positive: SClockTurnAnim line (generator output)           -> accepted
+    PASS  sha mismatch (row_sha1 field only)                         -> row_sha1 000000000000 != the row's now (f7c37bc8c82d)
+    PASS  hash-stripped name differs (datum_symbol ?SClockTurnAnimX@?A0x@@..) -> hash-stripped source name SClockTurnAnimX != X SClockTurnAnim
+    PASS  a hash in the datum symbol (not stripped)                  -> datum_symbol is not a hash-stripped anonymous-namespace data symbol
+    PASS  no anonymous scope in the datum symbol                     -> datum_symbol is not a hash-stripped anonymous-namespace data symbol
+    PASS  kind I (an old-style file-static line)                     -> kind I is not P
+    PASS  a row that is not landed                                   -> not a landed row
+    PASS  the line names another Ego_r object                        -> Ego_r object is release\tc_clock.obj, the line says release\tc_look.obj
+    PASS  X in two objects (synthetic: a 2nd Ego_r object)           -> X in 2 Ego_r objects (release\tc_clock.obj, release\tc_look.obj)
+    PASS  basename mismatch (synthetic: FableWin object renamed; line follows) -> basename mismatch
+    PASS  proc not in the anonymous namespace (synthetic)            -> Ego_r proc scope '' is not the anonymous namespace
+    PASS  X in two objects (real: REACTION_MANAGER_DEF_INSTANTIATION_NAME) -> X in 33 Ego_r objects (release\ai_state_group_deed_reaction_root.obj, release\ai_state_group_minion_guard_follow_player.obj, release\ai_state_group_minion_guard_greet_player.obj)
+    PASS  datum positive: SClockTurnAnim at the tip (0x013BAD3C)     -> datum 013bad3c
+    PASS  another spelling at the address (real: EASY_KEY at the tip) -> another spelling at 013b8af8: ?g_AutoTinyThunkObject_013b8af8@@3UAutoTinyThunkTarget@@A
+    PASS  another spelling at the address (synthetic: SClockTurnAnim + a stand-in) -> another spelling at 013bad3c: ?g_AutoTinyThunkObject_013bad3c@@3UAutoTinyThunkTarget@@A
+    PREDICATE_PASS
+PASS  A shared line / datum checks: every negative rejected for its own condition
+--- (B) generator
+PASS  B lines.py regenerates the 17 lines byte-equal (17 lines; pass 1: PROVEN 32 (anchors 204 run rows 489 egor I procs 714) pass 2: PROVEN 32 (anchors 236 run rows 489 egor I procs 714) )
+--- (C) gate step 4p
+PASS  C1 SClockTurnAnim: measured (line check, _$E1 -> 013bad3c, thunk 01229a00, table, no descriptive line) and added; nothing removed
+PASS  C2 rerun: already present, oracle unchanged
+PASS  C3 a rewrite of an existing line (row not changed by the kit): stop, oracle untouched
+PASS  C4 EASY_KEY at the tip (real): stop, another spelling at the datum (the stand-in), oracle untouched
+PASS  C5 a descriptive line still at the datum (synthetic): stop
+PASS  C6 a row that is not a kit row: stop
+PASS  C7 a wrong row_sha1: stop
+PASS  C8 a kit line of kind I: stop (only P lines are measured here)
+PASS  C9 a header that is not the oracle's: stop
+PASS  C10 a duplicate kit line: stop
+PASS  C11 no EINIT_ANCHORS.tsv: no-op
+--- (D) tracker
+PASS  D1 dump diff 1, patch only: 0 records change (files: AGREE_PROC.tsv header, SUMMARY's agree_proc row and done label)
+PASS  D2 dump diff 2, patch + the 17 lines on the unchanged tip: 2 moves (SClockTurnAnim datum and initializer); the other 16 datums keep the stand-in spelling
+PASS  D3 fail-closed: the same with a descriptive line at the datum moves neither the datum nor its initializer to done
+--- (E) staged pair-kit state
+PASS  E1 dump diff 3, patch + staged pairs: exactly the 51 expected moves (17 rows x datum, initializer, thunk); derived count only (fix text of unchanged open records): 67 x 'shared name (188 addresses)' -> 'shared name (2
+PASS  E2 the same staged state without the patch: records changed: 33 (status moves 33); expected 0 (thunks -> standin, datums -> agree_unverified; none done)
+--- diff1
+records changed: 0 (status moves 0); expected 0
+group	moves	addresses
+
+FILE AGREE_PROC.tsv: 1 lines differ
+  +address	initializer_row	X	egor_object	fablewin_object	symbol_hash_stripped
+FILE BATCHES.tsv: 0 lines differ
+FILE FUNCLETS_DONE.tsv: 0 lines differ
+FILE ONE_PDB.tsv: 0 lines differ
+FILE OPEN.tsv: 0 lines differ
+FILE QUEUE_STATUS.tsv: 0 lines differ
+FILE SHARED_PDB.tsv: 0 lines differ
+FILE SUMMARY.md: 3 lines differ
+  +| agree_proc | 0 | 0.00% | one spelling, an anonymous-namespace static whose initializer both PDBs place by object and order (R10, einit_anchors `P` line, `AGREE_PROC.tsv`): done, counted apart |
+  -| **total** | **65234** | | done (agree_pdb + agree_std): **41591 (63.76%)**; named incl. best-guess (+ agree_descriptive): **43978 (67.42%)** |
+  +| **total** | **65234** | | done (agree_pdb + agree_std + agree_proc): **41591 (63.76%)**; named incl. best-guess (+ agree_descriptive): **43978 (67.42%)** |
+--- diff2
+records changed: 2 (status moves 2); expected 0
+group	moves	addresses
+-	2	0121ed40:standin->agree_std 013bad3c:agree_unverified->agree_proc
+REC	-	0121ed40	standin -> agree_std	fields: fix,status,tier
+REC	-	013bad3c	agree_unverified -> agree_proc	fields: status
+
+FILE AGREE_PROC.tsv: 2 lines differ
+  +address	initializer_row	X	egor_object	fablewin_object	symbol_hash_stripped
+  +013bad3c	0121ed40	SClockTurnAnim	release\tc_clock.obj	debug\tc_clock.obj	?SClockTurnAnim@?A0x@@3VCCharString@@A
+FILE BATCHES.tsv: 2 lines differ
+  -T3	shared name (483 addresses)	(none)	354	354		01219e90 01219eb0 0121a040 0121a050 0121a110 0121a11c 0121a137 0121a152 0121a16d 0121a188 0121a1a3 0121a1be 0121a1d9 0121a1f4 0121a211 0121a22e 0121a24b 0121a268 0121a285 0121a2a2 0121a2bf 0121a2f0 0121a330 012
+  +T3	shared name (483 addresses)	(none)	353	353		01219e90 01219eb0 0121a040 0121a050 0121a110 0121a11c 0121a137 0121a152 0121a16d 0121a188 0121a1a3 0121a1be 0121a1d9 0121a1f4 0121a211 0121a22e 0121a24b 0121a268 0121a285 0121a2a2 0121a2bf 0121a2f0 0121a330 012
+FILE FUNCLETS_DONE.tsv: 0 lines differ
+FILE ONE_PDB.tsv: 0 lines differ
+FILE OPEN.tsv: 1 lines differ
+  -0121ed40	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::SClockTurnAnim	01/21/staticinit_SClockTurnAnim_0121ed40.cpp	_$E1 (self)	
+FILE QUEUE_STATUS.tsv: 0 lines differ
+FILE SHARED_PDB.tsv: 0 lines differ
+FILE SUMMARY.md: 11 lines differ
+  -| agree_std | 5583 | 8.56% | one spelling, std / compiler / C name: done |
+  +| agree_std | 5584 | 8.56% | one spelling, std / compiler / C name: done |
+  +| agree_proc | 1 | 0.00% | one spelling, an anonymous-namespace static whose initializer both PDBs place by object and order (R10, einit_anchors `P` line, `AGREE_PROC.tsv`): done, counted apart |
+  -| agree_unverified | 3139 | 4.81% | one spelling, not a PDB name, no stand-in marker: check later |
+  +| agree_unverified | 3138 | 4.81% | one spelling, not a PDB name, no stand-in marker: check later |
+--- diff3
+derived count only (fix text of unchanged open records): 67 x 'shared name (188 addresses)' -> 'shared name (205 addresses)'
+records changed: 51 (status moves 51); expected 51
+group	moves	addresses
+ANTI_CLOCKWISE_180	3	0121edf0:standin->agree_std 01229a70:split_unknown->agree_std 013bad68:split_unknown->agree_proc
+ANTI_CLOCKWISE_90	3	0121edb0:standin->agree_std 01229a50:split_unknown->agree_std 013bad60:split_unknown->agree_proc
+CLOCKWISE_180	3	0121edd0:standin->agree_std 01229a60:split_unknown->agree_std 013bad64:split_unknown->agree_proc
+CLOCKWISE_90	3	0121ed90:standin->agree_std 01229a40:split_unknown->agree_std 013bad5c:split_unknown->agree_proc
+CLOSE_BRACKET	3	012241f0:standin->agree_std 0122a8e0:split_unknown->agree_std 013caa4c:split_unknown->agree_proc
+DEFAULT_SLEEP_ANIM_NAME	3	0121f760:standin->agree_std 0122a1d0:split_unknown->agree_std 013bafd4:split_unknown->agree_proc
+EASY_KEY	3	0121a790:standin->agree_std 01228eb0:split_unknown->agree_std 013b8af8:split_unknown->agree_proc
+GUI_FONT_NAME	3	0121a330:standin->agree_std 01228b20:split_unknown->agree_std 013b8788:split_unknown->agree_proc
+NAME_OF_BITCHIN_BOWL	3	01221ca0:standin->agree_std 0122a430:split_unknown->agree_std 013bb72c:split_unknown->agree_proc
+OPEN_BRACKET	3	012241d0:standin->agree_std 0122a8d0:split_unknown->agree_std 013caa48:split_unknown->agree_proc
+PICK_UP_ANIM_NAME_LEVEL1	3	01221c20:standin->agree_std 0122a3f0:split_unknown->agree_std 013bb71c:split_unknown->agree_proc
+PICK_UP_ANIM_NAME_LEVEL2	3	01221c60:standin->agree_std 0122a410:split_unknown->agree_std 013bb724:split_unknown->agree_proc
+PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1	3	01221c40:standin->agree_std 0122a400:split_unknown->agree_std 013bb720:split_unknown->agree_proc
+PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2	3	01221c80:standin->agree_std 0122a420:split_unknown->agree_std 013bb728:split_unknown->agree_proc
+SClockTurnAnim	3	0121ed40:standin->agree_std 01229a00:split_unknown->agree_std 013bad3c:agree_unverified->agree_proc
+SEPARATOR	3	01224210:standin->agree_std 0122a8f0:split_unknown->agree_std 013caa50:split_unknown->agree_proc
+WEAPON_TITLE_STRING	3	0121ab94:standin->agree_std 01228ff7:split_unknown->agree_std 013b8bb4:split_unknown->agree_proc
+REC	ANTI_CLOCKWISE_180	0121edf0	standin -> agree_std	fields: fix,status,tier
+REC	ANTI_CLOCKWISE_180	01229a70	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	ANTI_CLOCKWISE_180	013bad68	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	ANTI_CLOCKWISE_90	0121edb0	standin -> agree_std	fields: fix,status,tier
+--- diff3n
+derived count only (fix text of unchanged open records): 67 x 'shared name (188 addresses)' -> 'shared name (205 addresses)'
+records changed: 33 (status moves 33); expected 0
+group	moves	addresses
+-	33	01228b20:split_unknown->standin 01228eb0:split_unknown->standin 01228ff7:split_unknown->standin 01229a00:split_unknown->standin 01229a40:split_unknown->standin 01229a50:split_unknown->standin 01229a60:split_unknown->standin 01229a70:split_unknown->standin
+REC	-	01228b20	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	01228eb0	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	01228ff7	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	01229a00	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	01229a40	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	01229a50	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	01229a60	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	01229a70	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	0122a1d0	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	0122a3f0	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	0122a400	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	0122a410	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	0122a420	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	0122a430	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	0122a8d0	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	0122a8e0	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	0122a8f0	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+REC	-	013b8788	split_unknown -> agree_unverified	fields: n_spellings,names,spellings,status,tier
+REC	-	013b8af8	split_unknown -> agree_unverified	fields: n_spellings,names,spellings,status,tier
+REC	-	013b8bb4	split_unknown -> agree_unverified	fields: n_spellings,names,spellings,status,tier
+P4B_TOOLS_PROC_TEST_PASS
+tree reset, patches reversed

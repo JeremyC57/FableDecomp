@@ -1,0 +1,222 @@
+diff --git a/tools/decomp_pipeline/naming_status.py b/tools/decomp_pipeline/naming_status.py
+index 0f5eaecab7..73e3fe873b 100644
+--- a/tools/decomp_pipeline/naming_status.py
++++ b/tools/decomp_pipeline/naming_status.py
+@@ -21,6 +21,7 @@ Status of an address (measured, not "done"):
+   agree_std        one spelling, not a PDB name, std:: / compiler-generated / C name  -> nothing to do (no PDB spelling expected)
+   agree_unverified one spelling, not a PDB name, no stand-in marker          -> check later (often a cross-build signature difference)
+   agree_descriptive one spelling, not a PDB name, listed in rebuild/oracles/descriptive_names.tsv (best-guess name, owner 2026-11-25)
++  agree_proc       one spelling, an anonymous-namespace static whose initializer both PDBs place (R10, einit_anchors `P` line) -> done, counted apart
+   standin          one spelling with a stand-in marker (struct T, _<addr>, Native::, DAT_, ...) -> open
+   split_fixable    2+ spellings, exactly one a PDB name                      -> open, the target spelling is known
+   split_pdb_multi  2+ spellings, 2+ of them PDB names                        -> ruling (byte-identical bodies folded by the linker?)
+@@ -379,6 +380,82 @@ def anonymous_aliases(names, pdb, descriptive="", self_leaf=""):
+     return aliases
+ 
+ 
++
++# P4B_TOOLS_PROC (PLAN4 ruling R10, design approved by the coordinator 2026-12-16): `P` lines of rebuild/oracles/einit_anchors.tsv
++# (`row  P  egor_object  X  fablewin_object  datum_symbol  row_sha1  basis`). A pool (3) initializer whose static is in an anonymous
++# namespace: the PDBs name its proc `anonymous namespace'::`dynamic initializer for 'X'`, and an order-only placement (the row's own name
++# withheld) put the retail row on it. datum_symbol is the static's mangled data symbol with the per-TU hash stripped (`?A0x@`): no hash is
++# stored, compared or asserted (retail's RTTI hashes differ from the PDBs' TPI hashes). The datum's address takes status agree_proc (done,
++# counted apart, AGREE_PROC.tsv) when every spelling there is that symbol modulo the hash and it would otherwise be agree_unverified (a
++# descriptive line still present keeps it agree_descriptive: the kit that adds the line retires it); R498-2 then treats agree_proc as
++# agree_pdb for that initializer row and its Option S thin `_$E2` thunk only. The gate's step 4p (coordinator/kit/einit_proc_anchor.py)
++# imports these same functions, so the tracker and the gate cannot drift.
++def anon_strip(sym):
++    """the symbol with every per-TU anonymous-namespace hash stripped: `?X@?A0x1234abcd@@3V..` -> `?X@?A0x@@3V..`"""
++    return ANON.sub("?A0x@", sym)
++
++
++def datum_key(sym):
++    """the source name of a data symbol, scopes outermost first, anonymous scopes dropped (anchor502 key_of): `?X@?A0x@@3V..` -> `X`,
++    `?P@CFoo@@2..` -> `CFoo::P`, `_X` -> `X`; "" for anything else"""
++    if re.match(r"^_[A-Za-z]\w*$", sym) and not sym.startswith("_$"): return sym[1:]
++    m = re.match(r"^\?([^@?]+)@((?:[^@]+@)*)@[0-4]", sym)
++    if not m: return ""
++    return "::".join(list(reversed([s for s in m.group(2).split("@") if s and not s.startswith("?A0x")])) + [m.group(1)])
++
++
++_INIT_PROCS = {}
++def init_procs():
++    """{'egor' | 'fablewin': {X: [(object, scope prefix)]}}: every `dynamic initializer for 'X'` proc of the two PDB object lists"""
++    if not _INIT_PROCS:
++        for k, fn in (("egor", "egor_obj_functions.tsv"), ("fablewin", "fablewin_obj_functions.tsv")):
++            s = collections.defaultdict(list)
++            for l in open(P("ghidra_out", fn), encoding="utf-8", errors="replace"):
++                q = l.rstrip("\n").split("\t")
++                if len(q) > 5 and "dynamic initializer for '" in q[5]:
++                    pre, x = q[5].split("`dynamic initializer for '", 1) if "`dynamic initializer for '" in q[5] else ("?", q[5].split("dynamic initializer for '", 1)[1])
++                    s[x[:-2]].append((q[0], pre))
++            _INIT_PROCS[k] = s
++    return _INIT_PROCS
++
++
++_PROC_DATA = re.compile(r"^\?[^@?]+@(?:[^@]+@)*@[0-4]")
++def proc_anchor_line(x, ent, procs=None):
++    """The line-level check of one einit_anchors `P` line (fields x). Returns (row, X, datum_symbol, "") when it holds, else
++    (row, X, datum_symbol, reason) with the first failing condition, in this order: kind; landed row; datum symbol form (mangled data
++    symbol, an anonymous scope, no hash); hash-stripped source name == X; X in exactly one object in Ego_r, that object, an anonymous proc;
++    the same in FableWin; same object basename; row_sha1 of the row's text now."""
++    procs = procs or init_procs()
++    if len(x) < 7: return "", "", "", "short line"
++    r = x[0].strip().lower().replace("0x", "").zfill(8); kind = x[1].strip(); o, X, fo, ds, h = x[2].strip(), x[3].strip(), x[4].strip(), x[5].strip(), x[6].strip()
++    if kind != "P": return r, X, ds, "kind %s is not P" % kind
++    if r not in ent: return r, X, ds, "not a landed row"
++    if not _PROC_DATA.match(ds) or "?A0x@" not in ds or ANON.search(ds): return r, X, ds, "datum_symbol is not a hash-stripped anonymous-namespace data symbol"
++    if datum_key(ds) != X: return r, X, ds, "hash-stripped source name %s != X %s" % (datum_key(ds), X)
++    for k, want, lab in (("egor", o, "Ego_r"), ("fablewin", fo, "FableWin")):
++        ps = procs[k].get(X, [])
++        objs = sorted({p[0] for p in ps})
++        if len(objs) != 1: return r, X, ds, "X in %d %s objects (%s)" % (len(objs), lab, ", ".join(objs[:3]))
++        if len(ps) != 1: return r, X, ds, "X has %d %s initializer procs in its object" % (len(ps), lab)
++        if objs[0] != want: return r, X, ds, "%s object is %s, the line says %s" % (lab, objs[0], want)
++        if not ps[0][1].startswith("`anonymous namespace'::"): return r, X, ds, "%s proc scope %r is not the anonymous namespace" % (lab, ps[0][1])
++    if o.replace("\\", "/").split("/")[-1].lower() != fo.replace("\\", "/").split("/")[-1].lower(): return r, X, ds, "basename mismatch"
++    hh = row_sha1(ent[r]["Source"])
++    if not hh or hh != h: return r, X, ds, "row_sha1 %s != the row's now (%s)" % (h[:12], hh[:12])
++    return r, X, ds, ""
++
++
++def proc_anchor_datum(r, ds, by, datum_targets):
++    """The datum-level check: the row binds exactly one datum (datum_targets, its bound data targets), some spelling there is ds modulo
++    the hash, and every spelling there is. Returns (datum address, "") or ("", reason)."""
++    hit = sorted(d for d in datum_targets if any(anon_strip(s) == ds for s in by.get(d, {})))
++    if len(hit) != 1: return "", "the row binds %d datums spelled %s" % (len(hit), ds)
++    if set(datum_targets) != set(hit): return "", "the row binds another datum: " + ", ".join(sorted(set(datum_targets) - set(hit)))
++    other = sorted(s for s in by.get(hit[0], {}) if anon_strip(s) != ds)
++    if other: return "", "another spelling at %s: %s" % (hit[0], ", ".join(other)[:200])
++    return hit[0], ""
++
++
+ _VFT = re.compile(r"^\?\?_7(.+?)@@6B")
+ _VFT_BASE = re.compile(r"^\?\?_7(.+?)@@6B(.+)@$")   # `6BCBase@@@`, or `6BCBase@1@@` with a back-referenced scope
+ _AN0 = re.compile(r"\?A0x[0-9a-f]{8}")
+@@ -700,7 +777,7 @@ def main():
+             single[s2].append(t2)
+     # R498-2: a dynamic initializer / atexit thunk self `_$E<n>` (the compiler's TU-local symbol, correct at every address) is done when
+     # every datum its row binds is agree_pdb at the datum's own address; a row with no bound datum, or a stand-in datum, stays open.
+-    e_done = set()
++    e_done = set(); agree_proc = []
+     if "2" in R498:
+         datums = collections.defaultdict(set)
+         for t2, sps in by.items():
+@@ -733,6 +810,7 @@ def main():
+         # `dynamic initializer for 'X'` (tools anchor502.py: object, size and order in Ego_r, and FableWin), the tracker finds that proc
+         # in that object, and in no other object, in BOTH PDB object lists (one name, one place), the line's datum symbol is `_X`, and the row's text hash still matches.
+         anch = {}
++        anch_proc, proc_datum = {}, {}   # P lines: initializer row -> datum address, and back
+         _ap = P("rebuild", "oracles", "einit_anchors.tsv")
+         if os.path.exists(_ap):
+             import hashlib
+@@ -753,23 +831,54 @@ def main():
+                 if (_hh == _x[6].strip() and _ds == "_" + _X and _procs["egor"].get(_X) == {_o} and _procs["fablewin"].get(_X) == {_fo}
+                         and _o.replace("\\", "/").split("/")[-1].lower() == _fo.replace("\\", "/").split("/")[-1].lower()):
+                     anch[_r] = _X
++            # P4B_TOOLS_PROC (R10): `P` lines, the anonymous-namespace statics; the datum takes agree_proc (proc_anchor_line /
++            # proc_anchor_datum, shared with gate step 4p). Fail-closed: only from agree_unverified (a descriptive line keeps it open).
++            for _l in open(_ap, encoding="utf-8").read().splitlines()[1:]:
++                _x = _l.split("\t")
++                if len(_x) < 7 or _x[1].strip() != "P": continue
++                _r, _X, _ds, _why = proc_anchor_line(_x, ent)
++                if _why: continue
++                _d, _why = proc_anchor_datum(_r, _ds, by, datums.get(_r, set()))
++                if _why or rec.get(_d, {}).get("status") != "agree_unverified": continue
++                if _d in proc_datum: continue   # one anchor per datum
++                rec[_d].update(status="agree_proc", tier="", fix=""); status[_d] = "agree_proc"
++                proc_datum[_d] = _r; anch_proc[_r] = _d
++                agree_proc.append((_d, _r, _X, _x[2].strip(), _x[4].strip(), _ds))
+         # NF505 (R505-6, R504-7): the thunks of anchored file-static initializers. thunk -> owner, from einit_thunks.tsv lines whose owner is
+         # anchored, whose hash matches the owner now, and whose thunk row is an Option S thin row of that owner (it #includes the owner's file).
+         # The thunk address on each line comes from the owner's compiled `push offset _$E2` relocation (einitev505.py), never a body match.
+         anch_th = {}
+         _cp4 = P("rebuild", "oracles", "einit_thunks.tsv")
+-        if anch and os.path.exists(_cp4):
++        if (anch or anch_proc) and os.path.exists(_cp4):
+             for _l in open(_cp4, encoding="utf-8").read().splitlines()[1:]:
+                 _x = _l.split("\t")
+                 if len(_x) < 3: continue
+                 _r4 = _x[0].strip().lower().replace("0x", "").zfill(8); _t4 = _x[1].strip().lower().replace("0x", "").zfill(8)
+-                if _r4 not in anch or _r4 not in ent or _t4 not in ent: continue
++                if (_r4 not in anch and _r4 not in anch_proc) or _r4 not in ent or _t4 not in ent: continue
+                 if row_sha1(ent[_r4]["Source"]) != _x[2].strip(): continue
+                 try:
+                     _tt = open(P("rebuild", "src", "compiled", ent[_t4]["Source"]), encoding="utf-8", errors="replace").read()
+                 except OSError:
+                     continue
+                 if ent[_r4]["Source"] in _COMPILED_INC.findall(re.sub(r"//[^\n]*", "", _tt)): anch_th[_t4] = _r4
++        # the Option S thin `_$E2` thunk of a P-anchored initializer: its source is one `#include` of the initializer's file and nothing else
++        proc_th = {}
++        if anch_proc:
++            _src_owner = {ent[_r5]["Source"]: _r5 for _r5 in anch_proc if _r5 in ent}
++            _im = includers_map(ent)
++            for _t5 in sorted({_y for _s5 in _src_owner for _y in _im.get(_s5, [])}):
++                if _t5 in anch_proc: continue
++                try:
++                    _tt = open(P("rebuild", "src", "compiled", ent[_t5]["Source"]), encoding="utf-8", errors="replace").read()
++                except OSError:
++                    continue
++                _code = [_y.strip() for _y in re.sub(r"//[^\n]*", "", _tt).splitlines() if _y.strip()]
++                _inc = _COMPILED_INC.findall(re.sub(r"//[^\n]*", "", _tt))
++                if len(_code) == 1 and len(_inc) == 1 and _inc[0] in _src_owner: proc_th[_t5] = _src_owner[_inc[0]]
++        def _proc_ok(d, t2):
++            # agree_proc counts as agree_pdb only for the datum's own anchored initializer and that initializer's thin thunk
++            o = proc_datum.get(d)
++            return o is not None and rec.get(d, {}).get("status") == "agree_proc" and o in (t2, proc_th.get(t2), anch_th.get(t2))
+         def _agrees(d, s=None):
+             r = rec.get(d, {})
+             return r.get("status") == "agree_pdb" and (s is None or r.get("pdb_spelling") == s)
+@@ -783,9 +892,13 @@ def main():
+                 ds = datums.get(t2, set())
+                 if not ds and t2 in anch:   # R502-4: the anchor list's admission check certified one file-static datum, X (anchor_witness.py)
+                     e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"; continue
++                if not ds and t2 in anch_th and anch_th[t2] in anch_proc:   # P4B_TOOLS_PROC: the owner's datum must be agree_proc
++                    if _proc_ok(anch_proc[anch_th[t2]], t2):
++                        e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"
++                    continue
+                 if not ds and t2 in anch_th:   # R505-6: the thunk of an anchored file-static initializer (Option S thin row on its owner)
+                     e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"; continue
+-                if ds and all(rec.get(d, {}).get("status") == "agree_pdb" for d in ds):
++                if ds and all(rec.get(d, {}).get("status") == "agree_pdb" or _proc_ok(d, t2) for d in ds):
+                     e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"
+     # NF502 (R501-2): the chain rule, initializer -> its atexit thunk -> the thunk's datum (rebuild/oracles/einit_thunks.tsv)
+     _cp = P("rebuild", "oracles", "einit_thunks.tsv")
+@@ -874,6 +987,10 @@ def main():
+     with open(os.path.join(a.out, "ONE_PDB.tsv"), "w") as o:
+         o.write("address\tset\twitnessed_by_other_row\tsymbol\n")
+         for x in sorted(one_pdb): o.write("\t".join(x) + "\n")
++    # P4B_TOOLS_PROC (R10; coordinator 2026-12-16: done, counted apart): the agree_proc datums and the line that proves each
++    with open(os.path.join(a.out, "AGREE_PROC.tsv"), "w") as o:
++        o.write("address\tinitializer_row\tX\tegor_object\tfablewin_object\tsymbol_hash_stripped\n")
++        for x in sorted(agree_proc): o.write("\t".join(x) + "\n")
+     cols = ["target", "status", "tier", "fix", "klass", "n_spellings", "pdb_spelling", "self_leaf", "landed", "catalog", "source", "spellings", "rtti"]
+     if a.dump_rec:
+         import json as _json
+@@ -921,7 +1038,7 @@ def main():
+     tiers = collections.Counter(r["tier"] for r in rec.values() if r["tier"])
+     hist = history(a.out) if a.history else []
+     total = len(rec)
+-    done = c["agree_pdb"] + c["agree_std"]
++    done = c["agree_pdb"] + c["agree_std"] + c["agree_proc"]
+     with open(os.path.join(a.out, "SUMMARY.md"), "w") as o:
+         o.write("# Naming status (generated by `tools/decomp_pipeline/naming_status.py`; do not edit)\n\n")
+         o.write("Commit: `%s`. Every retail address the landed code names: the table's caller spellings plus each landed row's own "
+@@ -934,13 +1051,15 @@ def main():
+                     catalog_standin="callers agree on the PDB name, catalog / file name is a stand-in (T0 when the row's own Leaf confirms it, else T3 self)",
+                     standin="one spelling with a stand-in marker: open", split_fixable="2+ spellings, one PDB name: open, target known",
+                     split_pdb_multi="2+ PDB names at one address: ruling", split_unknown="2+ spellings, no PDB name: open, research")
++        mean["agree_proc"] = ("one spelling, an anonymous-namespace static whose initializer both PDBs place by object and order (R10, "
++                              "einit_anchors `P` line, `AGREE_PROC.tsv`): done, counted apart")
+         mean["unmeasured"] = "landed row, no caller binding and no usable mangled Leaf line: not measured"
+         mean["rtti_conflict"] = "one spelling, but the retail RTTI vftable placement names another symbol: open, identity"
+         mean["rtti_identified"] = "the retail RTTI placement names it; the code does not define that name yet: identified, emission open"
+-        for k in ["agree_pdb", "agree_std", "agree_descriptive", "agree_unverified", "catalog_standin", "standin", "split_fixable", "split_pdb_multi", "split_unknown",
++        for k in ["agree_pdb", "agree_std", "agree_proc", "agree_descriptive", "agree_unverified", "catalog_standin", "standin", "split_fixable", "split_pdb_multi", "split_unknown",
+                   "rtti_conflict", "rtti_identified", "unmeasured"]:
+             o.write("| %s | %d | %.2f%% | %s |\n" % (k, c[k], 100.0 * c[k] / max(total, 1), mean[k]))
+-        o.write("| **total** | **%d** | | done (agree_pdb + agree_std): **%d (%.2f%%)**; named incl. best-guess (+ agree_descriptive): **%d (%.2f%%)** |\n\n" % (total, done, 100.0 * done / max(total, 1), done + c["agree_descriptive"], 100.0 * (done + c["agree_descriptive"]) / max(total, 1)))
++        o.write("| **total** | **%d** | | done (agree_pdb + agree_std + agree_proc): **%d (%.2f%%)**; named incl. best-guess (+ agree_descriptive): **%d (%.2f%%)** |\n\n" % (total, done, 100.0 * done / max(total, 1), done + c["agree_descriptive"], 100.0 * (done + c["agree_descriptive"]) / max(total, 1)))
+         o.write("agree_std includes %d EH funclet thin rows closed with their parent (RP-1, `FUNCLETS_DONE.tsv`); a funclet whose parent is "
+                 "open stays open.\n\n" % len(funclet_done))
+         nset = collections.Counter(len(r["pdb_sets"].split(",")) if r.get("pdb_sets") else 0 for r in rec.values() if r["status"] == "agree_pdb")

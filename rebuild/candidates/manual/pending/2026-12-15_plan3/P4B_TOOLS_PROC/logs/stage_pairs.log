@@ -1,0 +1,17 @@
+PAIR 0121a330 01228b20 013b8788 thin datum ?GUI_FONT_NAME@?A0x4df95ddb@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013b8788@@3UAutoTinyThunkTarget@@A descriptive retired 0
+PAIR 0121a790 01228eb0 013b8af8 thin datum ?EASY_KEY@?A0x8c22095a@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013b8af8@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 0121ab94 01228ff7 013b8bb4 thin datum ?WEAPON_TITLE_STRING@?A0xf74d020b@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013b8bb4@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 0121ed40 01229a00 013bad3c thin datum ?SClockTurnAnim@?A0x78fa9754@@3VCCharString@@A deleted ?SClockTurnAnim@?A0x1b028281@@3VCCharString@@A descriptive retired 0
+PAIR 0121ed90 01229a40 013bad5c thin datum ?CLOCKWISE_90@?A0x5884ffc0@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013bad5c@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 0121edb0 01229a50 013bad60 thin datum ?ANTI_CLOCKWISE_90@?A0x509b65e5@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013bad60@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 0121edd0 01229a60 013bad64 thin datum ?CLOCKWISE_180@?A0x48bbcb8a@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013bad64@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 0121edf0 01229a70 013bad68 thin datum ?ANTI_CLOCKWISE_180@?A0x40a451af@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013bad68@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 0121f760 0122a1d0 013bafd4 thin datum ?DEFAULT_SLEEP_ANIM_NAME@?A0xe6ccb046@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013bafd4@@3UAutoTinyThunkTarget@@A descriptive retired 0
+PAIR 01221c20 0122a3f0 013bb71c thin datum ?PICK_UP_ANIM_NAME_LEVEL1@?A0x60ea13b6@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013bb71c@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 01221c40 0122a400 013bb720 thin datum ?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1@?A0x91701be9@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013bb720@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 01221c60 0122a410 013bb724 thin datum ?PICK_UP_ANIM_NAME_LEVEL2@?A0x996f81cc@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013bb724@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 01221c80 0122a420 013bb728 thin datum ?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2@?A0x814f2fa3@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013bb728@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 01221ca0 0122a430 013bb72c thin datum ?NAME_OF_BITCHIN_BOWL@?A0x8950b586@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013bb72c@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 012241d0 0122a8d0 013caa48 thin datum ?OPEN_BRACKET@?A0x98352fb0@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013caa48@@3UAutoTinyThunkTarget@@A descriptive retired 0
+PAIR 012241f0 0122a8e0 013caa4c thin datum ?CLOSE_BRACKET@?A0x902ab595@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013caa4c@@3UAutoTinyThunkTarget@@A descriptive retired 1
+PAIR 01224210 0122a8f0 013caa50 thin datum ?SEPARATOR@?A0x880a1bfa@@3VCCharString@@A deleted ?g_AutoTinyThunkObject_013caa50@@3UAutoTinyThunkTarget@@A descriptive retired 1

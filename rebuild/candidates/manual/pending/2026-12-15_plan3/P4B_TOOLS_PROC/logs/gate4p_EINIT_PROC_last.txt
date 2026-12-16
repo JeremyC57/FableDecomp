@@ -1,0 +1,3 @@
+row	X	datum	thunk	result
+0121ed40	SClockTurnAnim	013bad3c	01229a00	added
+0121ed40	SClockTurnAnim	013bad3c	01229a00	STOP duplicate row in the kit

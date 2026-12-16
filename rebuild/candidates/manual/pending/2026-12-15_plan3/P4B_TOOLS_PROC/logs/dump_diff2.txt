@@ -1,0 +1,30 @@
+records changed: 2 (status moves 2); expected 0
+group	moves	addresses
+-	2	0121ed40:standin->agree_std 013bad3c:agree_unverified->agree_proc
+REC	-	0121ed40	standin -> agree_std	fields: fix,status,tier
+REC	-	013bad3c	agree_unverified -> agree_proc	fields: status
+
+FILE AGREE_PROC.tsv: 2 lines differ
+  +address	initializer_row	X	egor_object	fablewin_object	symbol_hash_stripped
+  +013bad3c	0121ed40	SClockTurnAnim	release\tc_clock.obj	debug\tc_clock.obj	?SClockTurnAnim@?A0x@@3VCCharString@@A
+FILE BATCHES.tsv: 2 lines differ
+  -T3	shared name (483 addresses)	(none)	354	354		01219e90 01219eb0 0121a040 0121a050 0121a110 0121a11c 0121a137 0121a152 0121a16d 0121a188 0121a1a3 0121a1be 0121a1d9 0121a1f4 0121a211 0121a22e 0121a24b 0121a268 0121a285 0121a2a2 0121a2bf 0121a2f0 0121a330 0121a350 0121a360 0121a36c 0121a3b0 0121a3c0 
+  +T3	shared name (483 addresses)	(none)	353	353		01219e90 01219eb0 0121a040 0121a050 0121a110 0121a11c 0121a137 0121a152 0121a16d 0121a188 0121a1a3 0121a1be 0121a1d9 0121a1f4 0121a211 0121a22e 0121a24b 0121a268 0121a285 0121a2a2 0121a2bf 0121a2f0 0121a330 0121a350 0121a360 0121a36c 0121a3b0 0121a3c0 
+FILE FUNCLETS_DONE.tsv: 0 lines differ
+FILE ONE_PDB.tsv: 0 lines differ
+FILE OPEN.tsv: 1 lines differ
+  -0121ed40	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::SClockTurnAnim	01/21/staticinit_SClockTurnAnim_0121ed40.cpp	_$E1 (self)	
+FILE QUEUE_STATUS.tsv: 0 lines differ
+FILE SHARED_PDB.tsv: 0 lines differ
+FILE SUMMARY.md: 11 lines differ
+  -| agree_std | 5583 | 8.56% | one spelling, std / compiler / C name: done |
+  +| agree_std | 5584 | 8.56% | one spelling, std / compiler / C name: done |
+  +| agree_proc | 1 | 0.00% | one spelling, an anonymous-namespace static whose initializer both PDBs place by object and order (R10, einit_anchors `P` line, `AGREE_PROC.tsv`): done, counted apart |
+  -| agree_unverified | 3139 | 4.81% | one spelling, not a PDB name, no stand-in marker: check later |
+  +| agree_unverified | 3138 | 4.81% | one spelling, not a PDB name, no stand-in marker: check later |
+  -| standin | 7276 | 11.15% | one spelling with a stand-in marker: open |
+  +| standin | 7275 | 11.15% | one spelling with a stand-in marker: open |
+  -| **total** | **65234** | | done (agree_pdb + agree_std): **41591 (63.76%)**; named incl. best-guess (+ agree_descriptive): **43978 (67.42%)** |
+  +| **total** | **65234** | | done (agree_pdb + agree_std + agree_proc): **41593 (63.76%)**; named incl. best-guess (+ agree_descriptive): **43980 (67.42%)** |
+  -| T3 | 16288 | 5652 | a unit: self rename, port, vtable, fold, data target, research |
+  +| T3 | 16287 | 5652 | a unit: self rename, port, vtable, fold, data target, research |

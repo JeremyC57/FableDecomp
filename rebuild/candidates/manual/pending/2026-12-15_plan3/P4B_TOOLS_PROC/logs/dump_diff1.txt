@@ -1,0 +1,15 @@
+records changed: 0 (status moves 0); expected 0
+group	moves	addresses
+
+FILE AGREE_PROC.tsv: 1 lines differ
+  +address	initializer_row	X	egor_object	fablewin_object	symbol_hash_stripped
+FILE BATCHES.tsv: 0 lines differ
+FILE FUNCLETS_DONE.tsv: 0 lines differ
+FILE ONE_PDB.tsv: 0 lines differ
+FILE OPEN.tsv: 0 lines differ
+FILE QUEUE_STATUS.tsv: 0 lines differ
+FILE SHARED_PDB.tsv: 0 lines differ
+FILE SUMMARY.md: 3 lines differ
+  +| agree_proc | 0 | 0.00% | one spelling, an anonymous-namespace static whose initializer both PDBs place by object and order (R10, einit_anchors `P` line, `AGREE_PROC.tsv`): done, counted apart |
+  -| **total** | **65234** | | done (agree_pdb + agree_std): **41591 (63.76%)**; named incl. best-guess (+ agree_descriptive): **43978 (67.42%)** |
+  +| **total** | **65234** | | done (agree_pdb + agree_std + agree_proc): **41591 (63.76%)**; named incl. best-guess (+ agree_descriptive): **43978 (67.42%)** |
