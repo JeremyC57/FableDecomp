@@ -1,4 +1,8 @@
 old_symbol	target	table_lines_left	sources_outside_kit
-??0CDataInputStream@@QAE@PAXJJ@Z	00993b50	0	rebuild/src/compiled/00/6f/NAnimationEventsCManager_LoadBinary_006f9f90.cpp;rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b20.cpp;rebuild/src/compiled/00/c3/CTeleportState00c3e520_CTeleportState00c3e520_00c3e520.cpp;rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_CScriptModuleSpline_00852710.cpp;rebuild/src/compiled/00/9a/CDefinitionManager_LoadDef_009ad6e0.cpp;rebuild/tests/00/b1/NParticleEngineCPSCOrbit_DatabaseSerialise_00b17030_test.cpp;rebuild/tests/00/99/CDataInputStream_CDataInputStream_00993b20_test.cpp;rebuild/tests/00/99/CDataInputStream_ReadPresizedString_00996390_test.cpp	ok
+??0CDataInputStream@@QAE@PAXJJ@Z	00993b50	0	rebuild/src/compiled/00/6f/NAnimationEventsCManager_LoadBinary_006f9f90.cpp;rebuild/src/compiled/00/c3/CTeleportState00c3e520_CTeleportState00c3e520_00c3e520.cpp;rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_CScriptModuleSpline_00852710.cpp;rebuild/src/compiled/00/9a/CDefinitionManager_LoadDef_009ad6e0.cpp;rebuild/tests/00/b1/NParticleEngineCPSCOrbit_DatabaseSerialise_00b17030_test.cpp;rebuild/tests/00/99/CDataInputStream_CDataInputStream_00993b20_test.cpp;rebuild/tests/00/99/CDataInputStream_ReadPresizedString_00996390_test.cpp;rebuild/tests/00/a4/C3DAnimation2_InitialiseSharedAnimation_00a4fe60_test.cpp	ok
 ??0CDataStream@@QAE@XZ	00993af0	0	-	ok
+??_GCDataStream@@UAEPAXI@Z	00996ed0	0	-	ok
+??0CCompressedMemoryDataInputStream_Retail@@QAE@XZ	00995dc0	0	rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_00996990.cpp	ok
+??1CCompressedMemoryDataInputStream_Retail@@QAE@XZ	00995df0	0	-	ok
+??_GCCompressedMemoryDataInputStream_Retail@@UAEPAXI@Z	00997240	0	-	ok
 # residual binders: 0

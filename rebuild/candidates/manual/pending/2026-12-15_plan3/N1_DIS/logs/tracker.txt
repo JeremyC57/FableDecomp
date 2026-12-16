@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00993af0	agree_unverified	->	agree_pdb	1	??0CDataStream@@IAE@XZ
+MOVE	00993b50	agree_unverified	->	agree_pdb	1	??0CDataInputStream@@QAE@PBEJJ@Z
+MOVE	00995dc0	standin	->	agree_pdb	1	??0CCompressedMemoryDataInputStream@@QAE@XZ
+MOVE	00995df0	standin	->	agree_pdb	1	??1CCompressedMemoryDataInputStream@@UAE@XZ
+MOVE	00996ed0	rtti_conflict	->	agree_pdb	1	??_GCDataInputStream@@UAEPAXI@Z
+MOVE	00997240	rtti_identified	->	agree_pdb	1	??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

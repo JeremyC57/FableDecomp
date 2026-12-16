@@ -1,3 +1,10 @@
 address	head_leaf	new_leaf	map_old	map_new
 00993b50	??0CDataInputStream@@QAE@PAXJJ@Z	??0CDataInputStream@@QAE@PBEJJ@Z
 00993af0	??0CDataStream@@QAE@XZ	??0CDataStream@@IAE@XZ
+00993b10	??1CDataStream@@UAE@XZ	??1CDataStream@@UAE@XZ
+00996ea0	??_GCDataStream@@UAEPAXI@Z	??_GCDataStream@@UAEPAXI@Z
+00996ed0	??_GCDataStream@@UAEPAXI@Z	??_GCDataInputStream@@UAEPAXI@Z
+00995dc0	??0CCompressedMemoryDataInputStream_Retail@@QAE@XZ	??0CCompressedMemoryDataInputStream@@QAE@XZ	??_7CCompressedMemoryDataInputStream_Retail@@6B@	??_7CCompressedMemoryDataInputStream@@6B@
+00995df0	??1CCompressedMemoryDataInputStream_Retail@@QAE@XZ	??1CCompressedMemoryDataInputStream@@UAE@XZ	??_7CCompressedMemoryDataInputStream_Retail@@6B@	??_7CCompressedMemoryDataInputStream@@6B@
+00995df0	??1CCompressedMemoryDataInputStream_Retail@@QAE@XZ	??1CCompressedMemoryDataInputStream@@UAE@XZ	??1CBaseClassNonCopyable@@QAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+00997240	??_GCCompressedMemoryDataInputStream_Retail@@UAEPAXI@Z	??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z	??_7CCompressedMemoryDataInputStream_Retail@@6B@	??_7CCompressedMemoryDataInputStream@@6B@

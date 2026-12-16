@@ -1,4 +1,6 @@
 id	address	finding
-N1_DIS-1	-	land_check step 5 counts only pk_all NEQ lines, not NEQ_AMBIG; the unit's kept ??_GCDataStream copy changed callee and was not counted
-N1_DIS-2	00993af0	the 8 ??0CDataStream@@QAE@XZ copies are 3 bodies; the respell makes 8 LNK2005 lines a silent pick (S2_SELFIX-5 pattern): ruling needed
-N1_DIS-3	-	pk_all reads no-home pick-any copies as NOADDR and passes them
+N1_DIS-1	-	(round 5) land_check step 5 counted only pk_all NEQ lines, not NEQ_AMBIG: closed by N1_TOOLS3 (step 5 counts NEQ_AMBIG)
+N1_DIS-2	00993af0	(round 5) the 8 ??0CDataStream@@QAE@XZ copies are 3 bodies: answered by the 2026-12-16 ruling (one shape per symbol; the 35 B and 9 B bodies leave with their rows into the unit)
+N1_DIS-3	-	(round 5) pk_all passed no-home copies as NOADDR: closed by N1_TOOLS3 (--nohome grading, nohome_copies.tsv)
+N1_DIS-4	00995dc0	the 2026-12-16 ruling's premise that 0x00995DF0 / 0x00997240 do not block failed on measurement: 0x00995DC0 alone is 29 B (calls ??0CDataInputStream@@QAE@XZ); in the unit its ??_7 slot 0 reaches ??_GCCompressedMemoryDataInputStream, 30 B (NOHOME_NEQ v 73 B at 0x00997240) until the destructor body joins the unit; widened by the coordinator's advisor ruling
+N1_DIS-5	-	adding lines to a shared header renames every later FABLE_STATIC_ASSERT typedef (__LINE__), which step 4b reads as a difference in every includer; pin with FABLE_STATIC_ASSERT_AT first (CCompressedMemoryDataInputStream.h, first gate run)

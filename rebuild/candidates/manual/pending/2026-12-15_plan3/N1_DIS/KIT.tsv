@@ -1,4 +1,11 @@
-# PLAN3 N1 round 5 kit N1_DIS: the lib_data_stream unit at 0x00993B50 (option (c)): its two ctors take their PDB spellings
+# PLAN3 N1 round 7 kit N1_DIS: the lib_data_stream unit at 0x00993B50 defines procs 1-4, 87, 88 in PDB order; 8 rows become its Option S thin rows
 address	family	kind	side	route	target_spelling	owner_rows	flags
 00993b50	lib_data_stream	self	self	unit_owner_port_leafeq	??0CDataInputStream@@QAE@PBEJJ@Z	00993b50	
-00993af0	lib_data_stream	self	self	option_s_thin_leafeq	??0CDataStream@@IAE@XZ	00993b50	
+00993af0	lib_data_stream	self	self	option_s_thin_leafeq	??0CDataStream@@IAE@XZ	00993af0	
+00993b10	lib_data_stream	self	self	option_s_thin_leafeq	??1CDataStream@@UAE@XZ	00993b10	unchanged spelling
+00993b20	lib_data_stream	self	self	option_s_thin_regrade	??0CDataInputStream@@QAE@XZ	00993b20	unchanged spelling; pragma dropped
+00996ea0	lib_data_stream	self	self	option_s_thin_leafeq	??_GCDataStream@@UAEPAXI@Z	00996ea0	unchanged spelling
+00996ed0	lib_data_stream	self	self	option_s_thin_leafeq	??_GCDataInputStream@@UAEPAXI@Z	00996ed0	
+00995dc0	lib_data_stream	self	self	option_s_thin_leafeq	??0CCompressedMemoryDataInputStream@@QAE@XZ	00995dc0	
+00995df0	lib_data_stream	self	self	option_s_thin_leafeq	??1CCompressedMemoryDataInputStream@@UAE@XZ	00995df0	
+00997240	lib_data_stream	self	self	option_s_thin_leafeq	??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z	00997240	

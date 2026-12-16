@@ -10,15 +10,41 @@
 // Shape: the two zeroed positions share the `xor eax,eax` register; the three arguments are loaded into ecx/edx/eax before the vtable store
 //   and written after it (the scheduler interleaves the copies). Layout from engine/CDataInputStream.h (PDB): StreamPos +4, StreamSize +8,
 //   CurrentSourcePtr +0xc, SourceChunkStreamPos +0x10, SourceChunkBytesRemaining +0x14.
-// TU: lib_data_stream.cpp. Its first function, the protected CDataStream() (0x00993AF0; Ego_r / FableWin ??0CDataStream@@IAE@XZ, proc 1 of
-//   both), is defined here out of line ahead of this ctor, the order of the PDBs. 0x00993AF0 is an Option S thin row of this row (kit N1_DIS).
-//   ~CDataStream (0x00993B10, proc 2) and CDataInputStream() (0x00993B20, proc 3) stay in their own rows.
+// TU: lib_data_stream.cpp (kit N1_DIS). This unit defines, in Ego_r / FableWin proc order, the lib_data_stream.obj functions whose bodies
+//   depend on one another through inlining; every other one is an Option S thin row of this row (OPTION_S.tsv):
+//     proc 1   CDataStream::CDataStream()                          0x00993AF0  ??0CDataStream@@IAE@XZ (protected, user-declared)
+//     proc 2   CDataStream::~CDataStream()                         0x00993B10  ??1CDataStream@@UAE@XZ
+//     proc 3   CDataInputStream::CDataInputStream()                0x00993B20  ??0CDataInputStream@@QAE@XZ (35 B; no size pragma)
+//     proc 4   this row                                            0x00993B50
+//     proc 87  CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream()   0x00995DC0 (44 B: CDataInputStream() inlined)
+//     proc 88  CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream()  0x00995DF0 (52 B)
+//   (Release procs; Debug procs 1 / 3 / 4 / 6 / 99 / 101.) The pick-any deleting destructors the unit emits are the retail bodies of three
+//   more thin rows: ??_GCDataStream@@UAEPAXI@Z 0x00996EA0, ??_GCDataInputStream@@UAEPAXI@Z 0x00996ED0 (both 36 B, ~CDataStream inlined) and
+//   ??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z 0x00997240 (73 B, the destructor above inlined). CDataInputStream() reaches proc 87
+//   inline only because both live in this TU: retail calls 0x00993B20 out of line from 8 other objects.
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR
 #define FABLE_RETAIL_CDATASTREAM_CTOR
-#include "engine/CDataInputStream.h"
+#define FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM_CTOR
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_CCOMPRESSORZLIB
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#include "engine/CCompressorZlib.h"
+#include "engine/CCompressedMemoryDataInputStream.h"
+void __cdecl operator delete[](void* block);                  // MSVCR71 import thunk 0x00BFEB1C (the lane <new> lacks it)
 
 CDataStream::CDataStream()                                    // 0x00993AF0
+{
+}
+
+CDataStream::~CDataStream()                                   // 0x00993B10
+{
+}
+
+CDataInputStream::CDataInputStream()                          // 0x00993B20
+    : StreamPos(0), StreamSize(0), CurrentSourcePtr(0), SourceChunkStreamPos(0), SourceChunkBytesRemaining(0)
 {
 }
 
@@ -26,4 +52,19 @@ CDataInputStream::CDataInputStream(const unsigned char* source, long size, long 
     : StreamPos(0), StreamSize(size), CurrentSourcePtr(source), SourceChunkStreamPos(0),
       SourceChunkBytesRemaining(chunk_bytes_remaining)
 {
+}
+
+// 0x00995DC0: the two scalars are stored before the vtable store; the scoped pointer's null store sinks below it (a member object).
+CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream()
+    : Buffer(0), BufferSize(0)
+{
+}
+
+// 0x00995DF0: own vtable, delete[] the buffer under the explicit null test, the scoped pointer's inline checked_delete (null test, the
+//   compressor's deleting destructor through vtable slot 0 with flag 1), then the inlined empty ~CDataInputStream / ~CDataStream (the
+//   CDataStream vtable store) and the ~CBaseClassNonCopyable tail jump.
+CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream()
+{
+    if (Buffer != 0)
+        delete[] Buffer;
 }

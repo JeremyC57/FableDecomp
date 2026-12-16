@@ -1,6 +1,9 @@
-rc=145 LNK2005/LNK1169 lines=5
+rc=145 LNK2005/LNK1169 lines=8
 00993b20.obj : error LNK2005: "public: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@QAE@XZ) already defined in 00993af0.obj
 00996ea0.obj : error LNK2005: "public: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@QAE@XZ) already defined in 00993af0.obj
 00996ed0.obj : error LNK2005: "public: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@QAE@XZ) already defined in 00993af0.obj
 00996ed0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 00996ea0.obj
-Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\names7\run_dis2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
+00995dc0.obj : error LNK2005: "public: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@QAE@XZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993b10.obj
+00997240.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 00996ea0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\names9\r2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
