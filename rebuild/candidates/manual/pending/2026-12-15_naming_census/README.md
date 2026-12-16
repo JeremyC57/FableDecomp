@@ -527,4 +527,4 @@ Tracker changes since f8a416642e:
 
 **fix4: 4 rewitness lines applied, 0 status moves.** The table witnesses of four STL tree symbols pointed at rows STL3 / STL4 changed; each now names a current binder (0x0042AEB5 → 0x0042C058, 0x008840D0 → 0x008843F0, 0x00884120 → 0x00884490, 0x009AA900 → 0x009AAEB0). Multi-target 44 → 44. Never-recorded addresses: 320 (unchanged).
 
-`TRACKER_DIFF.tsv` shrinks by 1 line, to 246: 0x0121E480 (the AttitudeStrings initializer of the f8a416642e delta) is removed, closed by P4B_EP9's rewitness.
+`TRACKER_DIFF.tsv` shrinks by 1 line, to 247 (counted as the earlier deltas count it): 0x0121E480 (the AttitudeStrings initializer of the f8a416642e delta) is removed, closed by P4B_EP9's rewitness.
