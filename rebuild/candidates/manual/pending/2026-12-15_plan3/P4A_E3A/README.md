@@ -37,10 +37,12 @@ No address gains a spelling.
 | of them pilot addresses | 12 |
 | of them E3 binders outside the pilot (0x006FECA0, 0x006FF810) | 2 |
 
-## E3 pilot result: 14 of 20 pilot addresses closed (70 %, threshold 40 %), plus 2 E3 binders outside the pilot
-The pilot set is the 20 untried E3 addresses of the classes with the most lines (`$S/plan4w/inv/ADDR_INVENTORY.tsv`, family
-E3_rtti_emit_member, no T3 line, no kit): CGameScriptThing 6, CGameScriptInterface 4, the CReactionMatch classes 8, and
-CObstacleNavigatorExternalInterface 2.
+## E3 pilot result: 12 of 20 pilot addresses closed (60 %, threshold 40 %), plus 2 E3 binders outside the pilot
+How the pilot was chosen: from the 141 untried E3 addresses (`$S/plan4w/inv/ADDR_INVENTORY.tsv`, family E3_rtti_emit_member, no T3 line,
+no kit), only the addresses whose current self names a method that a PDB name set has on the RTTI class, and whose class has an engine
+header (90 of 141). Among those, classes were taken in line-count order: CGameScriptThing 6, CGameScriptInterface 4, the CReactionMatch
+classes 8, and CObstacleNavigatorExternalInterface 2 (its two `?M@C<addr>` rows had no method name, so they were left out).
+CIEngine (4) and CEnvironment (3) were skipped. **So the 60 % measures the PDB-named, headered subset; it is not a projection for all 141.**
 
 | kind | pilot addresses | built / passed | not built (T3_ADD) |
 |---|---:|---:|---:|
@@ -61,8 +63,11 @@ CObstacleNavigatorExternalInterface 2.
   and members that need a header add.
 
 ## VFT route: done for scope drops (coordinator, round 3)
-- P4A_VFT1 closed 6 (pilot threshold 5). P4A_VFT2 pre-screened all 19 remaining scope-drop rtti_conflict vftables and closed 1 in the
-  pre-screen: CPhysicsForceModelBase.
+- P4A_VFT1 closed 6 (pilot threshold 5). P4A_VFT2 screened the 19 remaining scope-drop rtti_conflict vftables:
+  - 1 compiled and passed vtgate2 (CPhysicsForceModelBase);
+  - 1 hung in cl (CEventHitBy);
+  - 17 got static-screen verdicts (stand-in slot owners, a destructor slot) without a build.
+- CPhysicsForceModelBase then failed the gate (below), so **nothing from VFT2 lands: the route record is 6, then 0.**
   - It was folded here, and gate run 3 stopped it at step 6b. The ported ctor's TU also emits the implicit
     `??1CPhysicsCollisionPointsObject@NCameraModes@@QAE@XZ`, comdat-identical, while the landed home 0x00850330 defines it NODUPLICATES
     (an LNK2005).
@@ -70,7 +75,7 @@ CObstacleNavigatorExternalInterface 2.
 - The other 18 need slot-owner ports, a destructor `??_G` emitted byte-EQ, or a header opt-in. They are parked on 5 T3 family lines.
 - Also parked: the 11 anonymous-namespace vftables, where R3 fails on the hash, and the 7 that are not scope drops (class identity),
   one line each.
-- With two kits closing 6 and then 1 against a threshold of 5, the VFT route is done for scope drops.
+- With two kits closing 6 and then 0 against a threshold of 5, the VFT route is done for scope drops (coordinator, round 3, on the report above).
 
 ## Rows (14 owners, in place; no source renamed; no shared header changed)
 | row | new self (Ego_r + FableWin name sets) | was | model | leaf (HEAD vs kit) |
@@ -101,6 +106,7 @@ Evidence and checks:
   - The two getter tests were print-only. They now link the row object and check the returned value.
 - **Includers:** none of the 14 row files is included anywhere, except 0x00700320's file by the new thin row 0x007002A0 (include_gate).
 - **Pending overlap:** no pending kit names any of the rows.
+- **Verbatim TU copies (R5):** the grep for "owner TU (from the landed row" finds no copy of any of the 14 owners.
 - **for_B:** 0x01241D68, the float 2.5f that 0x004DF4A3 returns, keeps its landed stand-in spelling `?g_value_01241d68@@3MA`. It is likely the
   literal's `__real@40200000`, which is the datum lane's to settle.
 
@@ -117,7 +123,7 @@ Evidence and checks:
 - **3c:** self_symbols symbols at 2+ addresses 1,026 -> 1,026; 14 respelt selves, 0 descriptive lines left on an old spelling.
 - **3d:** 13 symbols lose their last address; each has 0 landed definers or references, so 0 are uncleared. 3b: 0 residual binders.
   Multi-target 44 -> 44.
-- **4:** 14 / 14 RELOCATION_MATCH with PASS (strict headers and strict leaf; HDR_AS_HEAD for the 13 rows that keep HEAD's other local
+- **4:** 14 / 14 RELOCATION_MATCH with PASS (strict headers and strict leaf; HDR_AS_HEAD for the 12 rows that keep HEAD's other local
   models).
 - **5:** pk_all EQ 3, NOADDR 41, **NEQ 0**. Debt copies changed 0. The 4 NEQ copies the owners' HEAD objects already carry are the MsgIsHitBy rows'
   row-local `CTCEntityEventsNative::GetEvent` bodies, unchanged. No-home copies: 0 stopping, 2 listed, both unreached (`logs/NOHOME_gained.txt`): `?Clamp@@YAABMABM00@Z`
@@ -159,4 +165,4 @@ Body:
 > GetForwardNavigationWidthExtension (0x004DF48C, 0x004DF4A3) and CGameScriptThing::MsgIsHitBy / MsgIsHitByWithWeapon (0x008D0FB0,
 > 0x008D1130) take the virtual member names their retail vftable slots and both PDBs give, on the class headers, with byte-identical bodies.
 > 0x007002A0 becomes an Option S thin row of 0x00700320's unit, which removes HEAD's duplicate strong definition (LNK2005) of that body.
-> The E3 pilot closes 12 of its 20 addresses (60 %, threshold 40 %), so E3 continues. The VFT route is done for scope drops (P4A_VFT2 closed 1 of 19). Tracker: 14 moves to agree_pdb.
+> The E3 pilot closes 12 of its 20 addresses (60 %, threshold 40 %), so E3 continues. The VFT route is done for scope drops (P4A_VFT2: 0 of 19 land). Tracker: 14 moves to agree_pdb.
