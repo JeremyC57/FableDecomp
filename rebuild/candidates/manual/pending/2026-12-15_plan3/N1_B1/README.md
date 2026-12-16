@@ -64,10 +64,12 @@ No address gains a spelling. 0x004473A0 stays agree_pdb.
 - Oracle and manifest: 0x00449420's name becomes `` CGamePlayerInterface::`scalar deleting destructor' ``.
 
 ## Definer census of the new selves (step 6b hand check; `logs/DEFINER_CENSUS.txt`)
-`orphan_check.py --symbols` (patch 01) on the applied tree found:
+`orphan_check.py --symbols` (patch 01) on the applied tree, one run over all three new spellings (`$S/names14/b1/newselves.txt`:
+`??1CGamePlayerInterface@@UAE@XZ`, `??_GCGamePlayerInterface@@UAEPAXI@Z`, `??1CInputProcessManager@@UAE@XZ`; 3,368 candidate objects), found:
 - `??_GCGamePlayerInterface@@UAEPAXI@Z`: defined outside the kit only by 0x004473A0, the thin row's parent. Its copy is comdat_cmp
   IDENTICAL to both kit objects' copies.
-- `??1CGamePlayerInterface@@UAE@XZ`: referenced by 0x004473A0 only, not defined.
+- `??1CGamePlayerInterface@@UAE@XZ`: **no landed definer outside the kit**; 0x004473A0 only references it (its `??_G` calls it), which is
+  the binding this kit resolves. So there is no copy to compare.
 - `??1CInputProcessManager@@UAE@XZ`: defined by its home 0x00A0D810 (strong, the table target).
 So there are **no DIFFERENT outside copies**. The gate's own 6b agrees: 1 identical pick-any copy, 0 T3 debt.
 
@@ -106,7 +108,10 @@ Kit:
   skipped-port). 0x00446BE0 now binds `??1CInputProcessManager@@UAE@XZ`.
 - **Reword (coordinator):** the `N1_E1A ... thin-row callee self first: identity` line loses 0x00449420, and 0x00446BE0 leaves its callee
   list. After N1_E1EN and this kit, only 0x00433D19 is left (B's second half, 0x009B02E0).
-- **Added:** none.
+- **Added (T3_ADD.tsv, 1 line):** n1_b1 `0x00446BE0` "header layout: engine/CGamePlayerInterface.h". The header asserts sizeof 2200: Ego_r's
+  type record 0x19EC6 is sizeof 2216, less the four STLport container reductions, and FableWin's 0x1A8B6 is sizeof 2236. Retail TLC is
+  0x7E0 = 2016, so 0x00446BE0 keeps its row-local model. Exit: rebase the header on the retail offsets, then move the row onto it.
+  (Added after gating, on the coordinator's ruling; step 8b appends it at landing.)
 
 ## Landing block
 Queue subject: `land: ~CGamePlayerInterface and ~CInputProcessManager take their virtual PDB names and the CGamePlayerInterface deleting destructor becomes a thin row of its constructor (PLAN3 kit N1_B1)`
