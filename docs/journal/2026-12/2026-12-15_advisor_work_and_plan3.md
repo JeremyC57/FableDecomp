@@ -133,3 +133,23 @@ Not landed:
 - 810 no-home copies that match a landed leaf under another name, which are leads only.
 
 The advisor's order for N1 is: census delta, E2 pilot, triage of the 382, S1_01, E1/E3, K02b, the 810 leads, then the K04-K06 evidence sheet.
+
+## Night (to 00:12, 2026-12-16): identity kits, forwarder rows, family (c) pairs, E2 batches
+
+Landed after d7a0bc1bca, in order: S2_SPLIT26 / 26S / 26E, K01c, N1_INV1, N1_IDA, N1_IDB, S2_SPLIT26M, N1_IDC, S2_SPLIT26D, S2_SPLIT26H,
+N1_IDD (the first forwarder rows, 0x00A696B0 / 0x00A696C0), S2_FC2S, S2_FC1, S2_FC1S, S2_FC5, S2_FC6, S2_FC7, N1_TCP0, N1_TCP (forwarder
+pilot: 0x0069EEB0 / 0x0069EEC0 ~CTCParamsBase / ~CTCParamsPhysicsBase), S2_FC9, S2_FC2, S2_FC2T, S2_FC3, S2_FC3S, S2_E2T / E2U / E2V
+(62 RTTI virtual selves), S2_PMC, S2_STX, S2_FC4, S2_FC4S, S2_FC8, S2_FC8S, S2_MBC (last: 6940f91ec8). Headline 58,677 known functions.
+
+- Census delta at 0892fbdc83 (210481bd40): the 20 kits' 53 EXPECTED_MOVES add up exactly to the tracker change (agree_pdb +52).
+- Rules added (EXTRA_RULES): forwarder rows; forwarder placement (three witnesses); homeless destructor copies booked, never placed by
+  guess; thin-row parent ported first in an object-unchanged kit; S2_SUBDEF-4 amendment (identical-copy kit may land alone when a row
+  port blocks the home fix); 0x00995DF0 / 0x00993B10 scoping.
+- Tools: N1_TOOLS1 / N1_TOOLS2 (respell_batch), fin.sh multi-target now "not above HEAD".
+- Family (c): every stand-in pair is home-first in catalog order (N2 correction); NODUPLICATES homes get their S kit directly behind.
+- Gate hole found by N1 (N1_DIS-1): step 5 ignores `NEQ_AMBIG`. Audit of all landed batches: only g12 had such lines, identical to HEAD,
+  so no landing gained one. N1_TOOLS3 (in progress) counts NEQ_AMBIG, checks debt copies byte for byte, stops on a reached no-home copy
+  (unreached helpers listed), and censuses all landed objects for a removed spelling (advisor rulings).
+- N1_DIS (0x00993B50 unit) is held until N1_TOOLS3; ruled option A (0x00993B10 joins the unit, 0x00996ED0 respell rides), one build round.
+- The container restarted at ~22:37 during S2_FC3; its four staged paths were restored and it re-landed cleanly.
+- ROADMAP books the ~1,060 unlisted 5-byte jmp bodies as an unverified estimate (false positives found).
