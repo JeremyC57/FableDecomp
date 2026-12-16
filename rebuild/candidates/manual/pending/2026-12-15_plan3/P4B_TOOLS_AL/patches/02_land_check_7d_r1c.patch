@@ -1,0 +1,29 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+index cb99c76..fa325f0 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+@@ -495,13 +495,23 @@ step 7d
+ # 7d. (naming kits n02+) LEAFEQ.tsv (address head_leaf new_leaf [map_old map_new]): for a port whose class model changes (so 7c's whole-object
+ #     equality does not apply), the graded function's own COMDAT recompiled from the new text equals HEAD's: size, characteristics, raw bytes and
+ #     relocations under the map (the leaf pair plus the optional callee pair), tools/leafeq.py. The rest of the object is covered by 4-7b.
++#     (P4B_TOOLS_AL, ruling R1c) leafeq.py gets the row address as --retail-addr: a difference in the section alignment bits alone is
++#     accepted only when bytes, relocations and every other characteristic bit are equal, the retail address is a multiple of the new
++#     alignment and not of HEAD's, and the row's step-4 grade equals HEAD's (reloc_audit.tsv); each accept prints a verdict line
++#     (LEAFEQ_R1C.txt). Anything else stays a stop.
+ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/owners.txt > $L/own_leq/plan.tsv
+   while IFS=$'\t' read a src fl; do grep -qP "^$a\t" $NR/LEAFEQ.tsv || continue
+     python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_leq/$a.obj $fl > $L/own_leq/$a.log 2>&1 || stop "new owner $a does not compile (7d)"
+     awk -F'\t' -v a=$a 'BEGIN{print "old\tnew"} $1""==a"" && NF>4{print $4"\t"$5}' $NR/LEAFEQ.tsv > $L/own_leq/map_$a.tsv
+     python3 $KT/lmap.py $L/own_head/$a.obj $L/own_leq/$a.obj >> $L/own_leq/map_$a.tsv || stop "lmap $a (7d)"   # (tools02) `$L` labels the leaf may relocate against
+     hl=$(awk -F'\t' -v a=$a '$1""==a""{print $2}' $NR/LEAFEQ.tsv | head -1); nl=$(awk -F'\t' -v a=$a '$1""==a""{print $3}' $NR/LEAFEQ.tsv | head -1)
+-    python3 $KT/leafeq.py $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
++    python3 $KT/leafeq.py --retail-addr $a $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
++    # (P4B_TOOLS_AL, ruling R1c) an alignment-only accept also needs the row's step-4 grade unchanged against HEAD's (reloc_audit.tsv at HEAD)
++    if grep -q '^LEAFEQ_R1C ALIGN_ACCEPT' $L/LEAFEQ_$a.txt; then
++      ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
++      hg=$(git show HEAD:rebuild/oracles/reloc_audit.tsv 2>/dev/null | awk -F'\t' -v a=$a '$1""==a""{print $2}' | head -1)
++      [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: R1c alignment accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
++      echo "leaf equality $a: $(grep '^LEAFEQ_R1C' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
+     echo "leaf equality $a: $(tail -1 $L/LEAFEQ_$a.txt)"; done < $L/own_leq/plan.tsv; rm -rf $L/own_leq; fi
+ step 7b
+ # 7b. the owner ports against the landed definers of what their new objects define, v HEAD's owner objects with the same definers
