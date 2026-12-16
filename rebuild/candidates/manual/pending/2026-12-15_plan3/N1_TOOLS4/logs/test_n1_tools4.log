@@ -1,0 +1,24 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names10
+ok   A accept rebuild/include/engine/h_comment_only.h
+ok   A accept rebuild/include/engine/h_helper_ok.h
+ok   A reject rebuild/src/compiled/00/00/row_asm_comment.cpp
+ok   A reject rebuild/src/compiled/00/00/row_asm_code.cpp
+ok   A reject rebuild/tests/00/00/test_naked.cpp
+ok   A reject rebuild/include/engine/h_bare_asm.h
+ok   A reject rebuild/include/engine/h_no_helper_tag.h
+ok   A reject rebuild/include/engine/h_emit.h
+ok   A reject rebuild/include/engine/h_no_test.h
+ok   A reasons: bare asm is outside the FABLE_PORTABLE-off branch
+ok   A reasons: no helper tag
+ok   A reasons: _emit
+ok   A reasons: no dual-path test
+ok   A reasons: row comment mention
+ok   B every old-grep hit outside rebuild/include is rejected (80 files)
+ok   B 200 rows without the old grep's text pass
+B headers: 30 accepted, 4 rejected (B_headers.tsv)
+ok   B the ASM_RULES examples are accepted
+ok   C patched T4POS passes step 1 (reaches step 1e)
+C patched T4POS last line: KIT_T4POS_GATES_PASS
+ok   C patched T4NEG stops at step 1, through asm_policy.py
+ok   C unpatched T4POS stops at step 1 (the FINDINGS 2026-12-16 behaviour)
+TEST_N1_TOOLS4_OK

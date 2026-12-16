@@ -1,0 +1,9 @@
+rebuild/include/engine/h_bare_asm.h:10: no FABLE_PORTABLE twin (no preprocessor branch on FABLE_PORTABLE)
+rebuild/include/engine/h_emit.h:11: _emit in a shared header (an oracle bake, never reconstruction)
+rebuild/include/engine/h_emit.h:10: helper-header evidence rule fails (purity._retail_asm: `// Retail-asm:` address + instruction; no naked / ret without `// Retail-asm-function:`)
+rebuild/include/engine/h_no_helper_tag.h:9: asm code in a shared header with no `// Retail-asm-helper:` line
+rebuild/include/engine/h_no_test.h:10: no dual-path test in rebuild/tests/portable/ includes this header
+rebuild/src/compiled/00/00/row_asm_code.cpp:2: banned text (row source / test / non-header): int Fixture(int a) { __asm nop return a; }
+rebuild/src/compiled/00/00/row_asm_comment.cpp:1: banned text (row source / test / non-header): // Row fixture: a comment that says __asm is still banned text in a row source (ASM_RULES rule 5; step 1 unchanged)
+rebuild/tests/00/00/test_naked.cpp:1: banned text (row source / test / non-header): // Test fixture: a naked function in a behaviour test
+rebuild/tests/00/00/test_naked.cpp:2: banned text (row source / test / non-header): __declspec(naked) void FixtureNaked() { }
