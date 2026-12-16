@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 62 landed candidate objects
+orphan check: symbol cache 54 hits, 8 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??1CAIStateGroup_MazeBase@@UAE@XZ: 11 landed objects define or reference it, 11 not cleared

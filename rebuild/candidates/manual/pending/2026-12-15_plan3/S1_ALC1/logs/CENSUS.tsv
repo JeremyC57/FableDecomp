@@ -1,0 +1,12 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?CDragonActionHoverDef_Alloc@@YAPAVCDragonActionHoverDef@@XZ	0044fec7	0	-	ok
+?Clone@CGameNavigatorManagerExternalInterface@@UBEPAV1@XZ	004ab210	0	-	ok
+?CTCSimpleAppearanceMorph_Alloc@@YIPAUCTCSimpleAppearanceMorph@@J@Z	004d2a14	0	-	ok
+?CTCDegradableBarrier_Alloc@@YIPAUCTCDegradableBarrier@@PAX@Z	004d3e99	0	-	ok
+?CTCTavernGameCardSorting_Alloc@@YIPAUCTCTavernGameCardSorting@@PAVCThing@@@Z	004d5a11	0	-	ok
+?CTCFineDialogue_Alloc@@YIPAVCTCFineDialogue@@PAVCThing@@@Z	004d60a2	0	-	ok
+?CSummonableCreatureDef_Alloc@@YAPAVCSummonableCreatureDef@@XZ	004d885e	0	-	ok
+?CTCSoundAtmosphereVillage_Alloc@@YIPAUCTCSoundAtmosphereVillage@@PAX@Z	004df1cc	0	-	ok
+?CMultiStaticMeshDef_Alloc@@YAPAVCMultiStaticMeshDef@@XZ	004e31fa	0	-	ok
+?Clone@CAnimFilterOf2Groups@@UAEPAU1@XZ	0073ea70	0	rebuild/tests/00/73/CAnimFilterOf2Groups_Clone_0073ea70_test.cpp	ok
+# residual binders: 0

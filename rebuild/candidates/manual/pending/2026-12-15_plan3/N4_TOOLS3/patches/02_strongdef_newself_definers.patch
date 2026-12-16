@@ -1,0 +1,51 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
+index 57d9517..6c96220 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
+@@ -25,7 +25,10 @@ one side strong is a sure LNK2005 and stops the run (CLASH); both pick-any, the
+ records), a `pick-any debt (copy)` line (the kit's T3_ADD.tsv or the landed T3_PORT_QUEUE.tsv) books the candidate as an emitter of
+ that home, and the home precedes it in the catalog's link order (DEBT; EXTRA_RULES, the caller-copy rule). Candidates also include
+ every catalog row the census has not read; a landed candidate is compiled only when its translation unit names the function and its
+-class. --selves FILE screens selves already landed (the retro screen); --wide adds every row that names them. Origin: 0x00560D00 defines the PDB spelling of 0x0055FB80's self strongly (K07)."""
++class. --selves FILE screens selves already landed (the retro screen); --wide adds every row that names them.
++(N4_TOOLS3, N1_MZB) The candidates also include every landed object that defines the new self, measured by gate step 3d's census
++(orphan_check.py --symbols over the shared orphan cache): a unit that emits the self as a pick-any copy from its own `??_G` or vftable is
++no caller of the address (the 8 Maze parents' `??1CAIStateGroup_MazeBase@@UAE@XZ`). STRONGDEF_NO_DEFINERS=1 turns that census off. Origin: 0x00560D00 defines the PDB spelling of 0x0055FB80's self strongly (K07)."""
+ import csv, os, re, struct, subprocess, sys
+ CO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ sys.path.insert(0, CO); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+@@ -206,6 +209,25 @@ if newself:
+     for l in open('rebuild/oracles/reloc_bindings.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]:
+         q = l.split('\t')
+         if len(q) > 2 and q[1].lower() in tg: callers.setdefault(q[1].lower(), set()).add(q[2].lower())
++# (N4_TOOLS3, N1_MZB) every landed object that DEFINES a new self, read with gate step 3d's machinery (orphan_check.py --symbols: the rows
++# whose translation unit names the symbol's tokens, their symbol lists from the shared orphan cache or a compile at catalog flags). The
++# binder list above holds only callers; a pick-any copy a unit emits from its own `??_G` / vftable (the 8 Maze parents' copies of
++# `??1CAIStateGroup_MazeBase@@UAE@XZ`, N1_MZB: 0 candidates read) is no caller, and land_check does not pass --wide.
++# STRONGDEF_NO_DEFINERS=1 turns it off (the test's control).
++defsby = {}
++if newself and os.environ.get('STRONGDEF_NO_DEFINERS') != '1':
++    sf = os.path.join(out, 'NEWSELF_SYMBOLS.txt'); od = os.path.join(out, 'newself_definers'); os.makedirs(od, exist_ok=True)
++    open(sf, 'w').write(''.join(x + '\n' for x in sorted({y for _, y in newself})))
++    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'orphan_check.py'), '--symbols', sf, kit, od, '-', '-']
++                       + sorted(rows), capture_output=True, text=True)
++    open(os.path.join(out, 'NEWSELF_DEFINERS.log'), 'w').write(r.stdout + r.stderr)
++    p = os.path.join(od, 'ORPHANS.tsv')
++    if r.returncode != 0 or not os.path.exists(p): print('strong-definition pre-check: the new-self definer census failed (%s)' % os.path.join(out, 'NEWSELF_DEFINERS.log')); sys.exit(1)
++    for l in open(p, encoding='utf-8').read().splitlines()[1:]:
++        q = l.split('\t')
++        if len(q) > 3 and q[2] == 'defines': defsby.setdefault(q[0], set()).add(q[1].lower())
++    print('new-self definers (N4_TOOLS3): %d landed objects outside the kit define %d of the %d new selves (orphan cache census)'
++          % (len(set().union(*defsby.values())) if defsby else 0, len(defsby), len({y for _, y in newself})))
+ t3emit = {}
+ for p in (os.path.join(kit, 'T3_ADD.tsv'), 'rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv'):   # this kit's bookings and the landed queue
+     if not os.path.exists(p): continue
+@@ -248,7 +270,7 @@ for a, sym in newself:
+     toks = tokens(sym); nm = set.intersection(*[namers(k) for k in toks]) if toks else None
+     land = callers.get(a, set()) | uncached | (nm if wide and nm is not None else set())
+     if nm is not None and os.environ.get('STRONGDEF_NO_FILTER') != '1': land &= nm   # a landed object that defines it names it (the test's control turns the filter off)
+-    cand = (land | set(rows)) - unit
++    cand = (land | set(rows) | defsby.get(NA(sym), set())) - unit   # (N4_TOOLS3) measured definers pass the name filter
+     for x in sorted(cand):
+         if x in rows:
+             o = os.path.join(out, 'lv', x[:2], x[2:4], x, x + '.obj'); od = defs(o) if os.path.exists(o) else {}

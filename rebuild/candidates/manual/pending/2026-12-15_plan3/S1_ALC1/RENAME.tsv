@@ -1,0 +1,11 @@
+old	new	address	note
+?CDragonActionHoverDef_Alloc@@YAPAVCDragonActionHoverDef@@XZ	?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ	0044fec7	the self (respell_batch)
+?Clone@CGameNavigatorManagerExternalInterface@@UBEPAV1@XZ	?Clone@CGameNavigatorManagerExternalInterface@@UBEPAVCNavigatorManagerExternalInterface@@XZ	004ab210	the self (respell_batch)
+?CTCSimpleAppearanceMorph_Alloc@@YIPAUCTCSimpleAppearanceMorph@@J@Z	?Alloc@CTCSimpleAppearanceMorph@@SIPAVCTCBase@@AAVCThing@@@Z	004d2a14	the self (respell_batch)
+?CTCDegradableBarrier_Alloc@@YIPAUCTCDegradableBarrier@@PAX@Z	?Alloc@CTCDegradableBarrier@@SIPAVCTCBase@@AAVCThing@@@Z	004d3e99	the self (respell_batch)
+?CTCTavernGameCardSorting_Alloc@@YIPAUCTCTavernGameCardSorting@@PAVCThing@@@Z	?Alloc@CTCTavernGameCardSorting@@SIPAVCTCBase@@AAVCThing@@@Z	004d5a11	the self (respell_batch)
+?CTCFineDialogue_Alloc@@YIPAVCTCFineDialogue@@PAVCThing@@@Z	?Alloc@CTCFineDialogue@@SIPAVCTCBase@@AAVCThing@@@Z	004d60a2	the self (respell_batch)
+?CSummonableCreatureDef_Alloc@@YAPAVCSummonableCreatureDef@@XZ	?Alloc@CSummonableCreatureDef@@SIPAVCDefClassBase@@XZ	004d885e	the self (respell_batch)
+?CTCSoundAtmosphereVillage_Alloc@@YIPAUCTCSoundAtmosphereVillage@@PAX@Z	?Alloc@CTCSoundAtmosphereVillage@@SIPAVCTCBase@@AAVCThing@@@Z	004df1cc	the self (respell_batch)
+?CMultiStaticMeshDef_Alloc@@YAPAVCMultiStaticMeshDef@@XZ	?Alloc@CMultiStaticMeshDef@@SIPAVCDefClassBase@@XZ	004e31fa	the self (respell_batch)
+?Clone@CAnimFilterOf2Groups@@UAEPAU1@XZ	?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ	0073ea70	the self (respell_batch)

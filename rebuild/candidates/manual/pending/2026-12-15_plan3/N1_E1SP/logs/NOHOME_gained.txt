@@ -1,0 +1,5 @@
+007acaa0	??1CDefClassBase@@UAE@XZ	listed: unbooked, unreached
+007acaa0	??1CDefPointeeBase@@UAE@XZ	listed: unbooked, unreached
+007acaa0	??1CSubDefClassBase@@UAE@XZ	listed: unbooked, unreached
+007acac0	??1CDefClassBase@@UAE@XZ	listed: unbooked, unreached
+007acac0	??1CSubDefClassBase@@UAE@XZ	listed: unbooked, unreached

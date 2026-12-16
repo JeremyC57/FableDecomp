@@ -1,0 +1,13 @@
+orphan check: 10 symbols lose their last address
+orphan check: 11 landed candidate objects
+orphan check: symbol cache 11 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?CDragonActionHoverDef_Alloc@@YAPAVCDragonActionHoverDef@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CMultiStaticMeshDef_Alloc@@YAPAVCMultiStaticMeshDef@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CSummonableCreatureDef_Alloc@@YAPAVCSummonableCreatureDef@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDegradableBarrier_Alloc@@YIPAUCTCDegradableBarrier@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFineDialogue_Alloc@@YIPAVCTCFineDialogue@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSimpleAppearanceMorph_Alloc@@YIPAUCTCSimpleAppearanceMorph@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSoundAtmosphereVillage_Alloc@@YIPAUCTCSoundAtmosphereVillage@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernGameCardSorting_Alloc@@YIPAUCTCTavernGameCardSorting@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CAnimFilterOf2Groups@@UAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CGameNavigatorManagerExternalInterface@@UBEPAV1@XZ: 0 landed objects define or reference it, 0 not cleared

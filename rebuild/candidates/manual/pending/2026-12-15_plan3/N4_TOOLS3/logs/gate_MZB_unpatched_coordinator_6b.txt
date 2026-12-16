@@ -1,0 +1,1 @@
+new-self check (S2_CST-2): 1 new selves (0 homes define no copy, 0 anonymous-namespace), 16 candidate objects read (16 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt

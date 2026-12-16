@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+007acaa0	CAIScratchpadDef	`scalar deleting destructor'	`scalar_deleting_destructor'	CAIScratchpadDef
+007acac0	CAIScratchpadDef	~CAIScratchpadDef	~CDefPointeeBase_Derived_007acac0	CDefPointeeBase_Derived_007acac0

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?CAIScratchpadDef_dtor@@YIXPAVCAIScratchpadDef@@@Z	007acac0	007acaa0	N1_E1SP: 0x007ACAA0 becomes a thin row of 0x007ABB30; no other landed row binds this stand-in at 0x007ACAC0
+add	??_GCAIScratchpadDef@@UAEPAXI@Z	007acaa0	007abb30	N1_E1SP: the RTTI deleting destructor, bound by the vftable store of 0x007ABB30
