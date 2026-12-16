@@ -1,0 +1,9 @@
+accepted rebuild/include/engine/h_comment_only.h
+accepted rebuild/include/engine/h_helper_ok.h
+rejected rebuild/src/compiled/00/00/row_asm_comment.cpp
+rejected rebuild/src/compiled/00/00/row_asm_code.cpp
+rejected rebuild/tests/00/00/test_naked.cpp
+rejected rebuild/include/engine/h_bare_asm.h
+rejected rebuild/include/engine/h_no_helper_tag.h
+rejected rebuild/include/engine/h_emit.h
+rejected rebuild/include/engine/h_no_test.h
