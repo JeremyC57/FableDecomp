@@ -1,0 +1,22 @@
+orphan check: 18 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16305 live self addresses added)
+orphan check: 18 symbols lose their last address
+orphan check: 16555 landed candidate objects
+orphan check: symbol cache 16553 hits, 2 compiled ($S/orphan_cache)
+  ?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@QAEPAVCThing@@ABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@QAEPAVCThingObject@@ABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWindowDimensions@CDisplayManager@@QAEXPAUHWND__@@PAVC2DExtentsI@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitDebugInfo@CMemoryAllocator@@QAEXPAXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitDebugInfo@CMemoryAllocator@@QAEXPAX_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InternalAllocate@CHandleBasedMemoryPool@@QAE_NAAJK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InternalAllocate@CHandleBasedMemoryPool@@QAE_NPAJK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCreatureValidForTask@CVillageTaskCarryCrate@@QAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCreatureValidForTask@CVillageTaskCarryCrate@@QBE_NABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MovePrimitivesTo@CEngineSceneGridCell@@QAEXAAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MovePrimitivesTo@CEngineSceneGridCell@@QAEXPAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadTable@CDefStringTable@@QAEXAAUCDataInputStreamReader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadTable@CDefStringTable@@QAEXPAVCFileDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sizeof@CGraphicDataBank@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sizeof@CGraphicDataBank_009f8200@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Uninitialise@CShaderResource@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CMemoryAllocatorFixedSize@@QAEXPAUSFixedChunk_00a66260@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CMemoryAllocatorFixedSize@@QAEXPAUSFixedChunk_00a663a0@@@Z: 0 landed objects define or reference it, 0 not cleared

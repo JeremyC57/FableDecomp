@@ -1,0 +1,10 @@
+?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z
+?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@AAVC2DExtentsI@@AAJ@Z
+?InitDebugInfo@CMemoryAllocator@@IAEXPAX_NJ@Z
+?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z
+?IsCreatureValidForTask@CVillageTaskCarryCrate@@ABE_NABVCThing@@@Z
+?MovePrimitivesTo@CEngineSceneGridCell@@AAEXAAV1@@Z
+?ReadTable@CDefStringTable@@QAEXAAVCDataInputStream@@@Z
+?Sizeof@CGraphicDataBank@@QBEKXZ
+?Uninitialise@CShaderResource@@AAEXXZ
+?Validate@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z

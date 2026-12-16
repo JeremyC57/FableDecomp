@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	008614b0	split_unknown	->	agree_pdb	1	?IsCreatureValidForTask@CVillageTaskCarryCrate@@ABE_NABVCThing@@@Z
+MOVE	00965210	split_unknown	->	agree_pdb	1	?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z
+MOVE	009bed10	split_unknown	->	agree_pdb	1	?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@AAVC2DExtentsI@@AAJ@Z
+MOVE	009d4ab0	split_unknown	->	agree_pdb	1	?ReadTable@CDefStringTable@@QAEXAAVCDataInputStream@@@Z
+MOVE	009f28d0	split_unknown	->	agree_pdb	1	?InitDebugInfo@CMemoryAllocator@@IAEXPAX_NJ@Z
+MOVE	009fd8d0	split_unknown	->	agree_descriptive	1	?Sizeof@CGraphicDataBank@@QBEKXZ
+MOVE	00a030d0	split_unknown	->	agree_pdb	1	?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z
+MOVE	00a5d7a0	split_unknown	->	agree_pdb	1	?Uninitialise@CShaderResource@@AAEXXZ
+MOVE	00a66260	split_unknown	->	agree_pdb	1	?Validate@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00b918b0	split_unknown	->	agree_pdb	1	?MovePrimitivesTo@CEngineSceneGridCell@@AAEXAAV1@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

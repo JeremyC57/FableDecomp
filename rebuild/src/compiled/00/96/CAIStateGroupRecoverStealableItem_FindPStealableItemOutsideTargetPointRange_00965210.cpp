@@ -1,5 +1,11 @@
 // CAIStateGroup_RecoverStealableItem::FindPStealableItemOutsideTargetPointRange(const C3DVector&, float) -- the nearest
-// Leaf: FindPStealableItemOutsideTargetPointRange
+// Leaf: ?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z
+// Naming kit P4A_C7A (PLAN4 C7, PDB-hint; ruling R11 tier B + caller match): the spelling ...@@ABEPAVCThing@@ABVC3DVector@@M@Z (private, const,
+//   returns CThing*) is in the Ego_r and FableWin name sets. Placement: Ego_r object order, name-blind, and the caller match: the landed
+//   CAIStateGroup_RecoverStealableItem::IsRunnable 0x00965320 calls this address, and its FableWin proc calls the hint at the same position (1 of 2).
+//   Was ...@@QAEPAVCThingObject@@ABVC3DVector@@M@Z (public, non-const, CThingObject*); the search still fills a CThingObject*, returned as
+//   the CThing it is (engine/CThingObject.h: CThingObject : CThingGameObject : CThingPhysical : CThing, single inheritance at offset 0; this
+//   row's CThing model has no complete CThingObject, so the conversion is spelt as a cast).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // stealable object (property 0x8000000, a free action point, interface 0x47) that lies OUTSIDE `range` of the target point.
@@ -118,16 +124,17 @@ __declspec(noinline) bool CThingSearchTools::GetPBestThing(const CFilter_Bind4& 
 #pragma auto_inline(on)
 
 struct CAIStateGroup_RecoverStealableItem : CAIStateGroupBase {
-    CThingObject* FindPStealableItemOutsideTargetPointRange(const C3DVector& targetPoint, float range);
+private:
+    CThing* FindPStealableItemOutsideTargetPointRange(const C3DVector& targetPoint, float range) const;
 };
 
-CThingObject* CAIStateGroup_RecoverStealableItem::FindPStealableItemOutsideTargetPointRange(const C3DVector& targetPoint,
-                                                                                         float range)
+CThing* CAIStateGroup_RecoverStealableItem::FindPStealableItemOutsideTargetPointRange(const C3DVector& targetPoint,
+                                                                                   float range) const
 {
     CThingObject* item;
     PeekThingSearchTools().GetPBestThing(
         CFilter_Bind4(CThingFilter_ObjectHasProperty(0x8000000), CThingFilter_HasFreeActionPoint(), CThingFilter_HasTC(0x47),
                       CThingFilter_NotIn3DRange(CThingFilter_In3DRange(targetPoint, range))),
         CThingCompare_Nearest(((CThingCreaturePos*)PBrain->PCreature)->GetPos()), &item);
-    return item;
+    return reinterpret_cast<CThing*>(item);
 }

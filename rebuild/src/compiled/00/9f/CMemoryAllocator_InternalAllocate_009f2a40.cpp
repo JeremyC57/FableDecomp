@@ -29,8 +29,8 @@ class CMemoryAllocator { public:
     bool AllocatorExists[15];
     long MaxFixedAllocationSizes[15];
     CAllocSizeToAllocator* AllocSizeToAllocator[15];
-    void InitDebugInfo(void* block, bool flag, long size);
 protected:
+    void InitDebugInfo(void* block, bool flag, long size);   // 0x009F28D0 ?InitDebugInfo@CMemoryAllocator@@IAEXPAX_NJ@Z (protected; P4A_C7A: was QAE)
     void* InternalAllocate(long size, unsigned long type, bool flag);
 };
 void* CMemoryAllocator::InternalAllocate(long size, unsigned long type, bool flag)

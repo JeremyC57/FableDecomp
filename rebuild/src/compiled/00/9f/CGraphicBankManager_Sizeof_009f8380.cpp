@@ -2,14 +2,16 @@
 // CGraphicBankManager::Sizeof() -- four bytes per list node plus four, plus for every node eight bytes and the bank's own size (CGraphicDataBank::Sizeof @ 0x009FD8D0) when the node holds a bank
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F8380, length 80 bytes.
 // Callees: CGraphicDataBank::Sizeof @ 0x009FD8D0. Shape: a counting walk (`inc edx`) folded into `lea edi,[edx*4+4]`, then the summing walk with the `+8` on both arms.
-struct CGraphicDataBank_009f8200 {
-    long Sizeof();                                 // 0x009FD8D0
-};
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS        // the class model of engine/CGraphicDataBank.h (the PDB-signature branch of the header: TEXTURE_HELPERS + ORIGINAL_METHODS_PASS22 + DELAYS_PASS23)
+#define FABLE_RETAIL_CGRAPHICDATABANK_ORIGINAL_METHODS_PASS22
+#define FABLE_RETAIL_CGRAPHICDATABANK_DELAYS_PASS23
+#define FABLE_RETAIL_CRESOURCELIST
+#include "engine/CGraphicDataBank.h"              // ?Sizeof@CGraphicDataBank@@QBEKXZ 0x009FD8D0 (P4A_C7A: was the local CGraphicDataBank_009f8200 stand-in, QAEJ)
 struct SBankNode_009f8200 {                        // a list node: next, prev, the payload
     SBankNode_009f8200* m_pNext;
     SBankNode_009f8200* m_pPrev;
     unsigned char       _pad08[0x30];
-    CGraphicDataBank_009f8200* m_pBank;             // +0x38 (after the entry record)
+    CGraphicDataBank*   m_pBank;                 // +0x38 (after the entry record)
 };
 class CGraphicBankManager { public:
     unsigned char       _pad[4];

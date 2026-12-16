@@ -1,5 +1,9 @@
-// CHandleBasedMemoryPool::InternalAllocate(long& handle, unsigned long size) -- round the size up to 16, take a fitting free area off its free list, mark it taken and trim it, account the allocation, refresh the largest-free-area cache when the largest one was used, then hand out a handle slot pointing at the area
-// Leaf: InternalAllocate
+// CHandleBasedMemoryPool::InternalAllocate(long* handle, unsigned long size) -- round the size up to 16, take a fitting free area off its free list, mark it taken and trim it, account the allocation, refresh the largest-free-area cache when the largest one was used, then hand out a handle slot pointing at the area
+// Leaf: ?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z
+// Naming kit P4A_C7A (PLAN4 C7, PDB-hint; ruling R11 tier B + caller match): ?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z (private, the
+//   handle by pointer) is in the Ego_r and FableWin name sets. Placement: Ego_r object order, name-blind, and the caller match: the landed
+//   CHandleBasedMemoryPool::Allocate 0x00A03180 calls this address, and its FableWin proc calls the hint at the same call position (2 of 3).
+//   Was ?InternalAllocate@CHandleBasedMemoryPool@@QAE_NAAJK@Z (public, by reference; the caller already bound the pointer form).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A030D0, 176 bytes, `ret 8`.
 // Callees: CHandleBasedMemoryPool::FindFreeArea(long size) @ 0x00A01ED0, ResizeArea @ 0x00A02410,
 //   UpdateLargestFreeArea @ 0x00A01F80, InternalAllocateHandle @ 0x00A03040 (the last three landed).
@@ -81,10 +85,12 @@ class CHandleBasedMemoryPool { public:
     long InternalAllocateHandle();
     public:
                  // 0x00A03040
-    bool InternalAllocate(long& handle, unsigned long size);
+    private:
+    bool InternalAllocate(long* handle, unsigned long size);
+    public:
 };
 
-bool CHandleBasedMemoryPool::InternalAllocate(long& handle, unsigned long size)
+bool CHandleBasedMemoryPool::InternalAllocate(long* handle, unsigned long size)
 {
     size = (size + 15) / 16 * 16;
     CHeader* area = FindFreeArea(size);
@@ -97,9 +103,9 @@ bool CHandleBasedMemoryPool::InternalAllocate(long& handle, unsigned long size)
         AllocatedSize += area->Padding + area->Size + 0x20;
         if (wasLargest)
             UpdateLargestFreeArea();
-        handle = InternalAllocateHandle();
-        Handles[handle].Header = area;
-        area->Handle = handle;
+        *handle = InternalAllocateHandle();
+        Handles[*handle].Header = area;
+        area->Handle = *handle;
         return true;
     }
     return false;

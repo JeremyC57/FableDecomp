@@ -1,6 +1,10 @@
-// CVillageTaskCarryCrate::IsCreatureValidForTask(CThing* creature) -- a creature suits the task when its carrying state is the opposite of the task's: empty-handed for a pickup, carrying something for a drop-off
+// CVillageTaskCarryCrate::IsCreatureValidForTask(const CThing& creature) const -- a creature suits the task when its carrying state is the opposite of the task's: empty-handed for a pickup, carrying something for a drop-off
 // Grade: RELOCATION_MATCH -- retail's `mov bl,1` at entry (compared against hasItem and Pickup, returned as `mov al,bl`) is a `bool valid = true;` result local that the two failing tests set to false in an if/else-if chain and that is returned at the end; returning false directly folds the constant
-// Leaf: ?IsCreatureValidForTask@CVillageTaskCarryCrate@@
+// Leaf: ?IsCreatureValidForTask@CVillageTaskCarryCrate@@ABE_NABVCThing@@@Z
+// Naming kit P4A_C7A (PLAN4 C7, PDB-hint; ruling R11 tier B + caller match): ?IsCreatureValidForTask@CVillageTaskCarryCrate@@ABE_NABVCThing@@@Z
+//   (private, const, the creature by const reference) is in the Ego_r and FableWin name sets. Placement: Ego_r object order, name-blind, and the
+//   caller match: the landed CVillageTaskCarryCrate::IsCreatureMoreAppropriateForTask 0x00861530 calls this address, and its FableWin proc calls the
+//   hint at the same position (0 of 4). Was ...@@QAE_NPAVCThing@@@Z (public, by pointer; both callers already bound the const-reference form).
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008614B0, length 115 bytes (padded to 128), `ret 4`.
@@ -31,13 +35,15 @@ class CVillageTaskCarryCrate { public:                    // engine/CVillageTask
     bool                    Pickup;                // +0x18
     long                    Priority;              // +0x1c
     bool IsValid();
-    bool IsCreatureValidForTask(CThing* creature);
+private:
+    bool IsCreatureValidForTask(const CThing& creature) const;
+public:
 };
-bool CVillageTaskCarryCrate::IsCreatureValidForTask(CThing* creature)
+bool CVillageTaskCarryCrate::IsCreatureValidForTask(const CThing& creature) const
 {
     bool valid = true;
     const CTCCarrying* carrying;
-    creature->PeekTC(TCI_CARRYING, &carrying);
+    creature.PeekTC(TCI_CARRYING, &carrying);
     bool hasItem = carrying->GetThingInPrimarySlot() != 0;
     if (hasItem == valid && Pickup == valid)
         valid = false;

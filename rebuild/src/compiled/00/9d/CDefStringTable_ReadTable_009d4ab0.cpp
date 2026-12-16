@@ -1,5 +1,9 @@
 // CDefStringTable::ReadTable(CDataInputStream&) -- read the magic (discarded), the random id, the string count and the blob size, then size the string stream, fill it from the input stream and publish the blob start (past its first word) in the global string-table pointer
-// Leaf: ReadTable
+// Leaf: ?ReadTable@CDefStringTable@@QAEXAAVCDataInputStream@@@Z
+// Naming kit P4A_C7A (PLAN4 C7, PDB-hint; ruling R11 tier B + caller match): ?ReadTable@CDefStringTable@@QAEXAAVCDataInputStream@@@Z (the stream
+//   as CDataInputStream&) is in the Ego_r and FableWin name sets. Placement: Ego_r object order, name-blind, and the caller match: the landed
+//   CDefStringTable::LoadTable 0x009D4C30 calls this address, and its FableWin proc calls the hint at the same position (2 of 4). Was
+//   ...@@QAEXAAUCDataInputStreamReader@@@Z (the row's reader view); the body reads through that view of the same object.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D4AB0, length 368 bytes (+ int3 padding), `ret 4`.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long) @ 0x00993CA0 (landed) for the four inlined 4-byte reads,
 // CMemoryDataOutputStream::ReserveSize(long) @ 0x00996BC0 (a thunk onto the +8 buffer, label unverified), CMemoryDataOutputStream::
@@ -56,11 +60,12 @@ struct CDefStringTable {
     unsigned long           StringCount;                   // +0x24
     unsigned long           SharedCount;                   // +0x28
     unsigned long           RandomID;                      // +0x2c
-    void ReadTable(CDataInputStreamReader& in);
+    void ReadTable(CDataInputStream& stream);
 };
 
-void CDefStringTable::ReadTable(CDataInputStreamReader& in)
+void CDefStringTable::ReadTable(CDataInputStream& stream)
 {
+    CDataInputStreamReader& in = static_cast<CDataInputStreamReader&>(stream);
     in.ReadLong();
     RandomID = in.ReadLong();
     StringCount = in.ReadLong();

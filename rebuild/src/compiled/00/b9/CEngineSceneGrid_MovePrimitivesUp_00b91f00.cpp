@@ -11,10 +11,12 @@
 // Shape: two unsigned loops over Size x Size (Size re-read at every test), cell = GridCells[y * Size + x], null-tested.
 class CEngineInternalPrimitiveBase;
 
-class CEngineSceneGridCell { public:
+class CEngineSceneGrid;
+class CEngineSceneGridCell { friend class CEngineSceneGrid; public:
     CEngineSceneGridCell*         Parent;          // +0x00
     CEngineInternalPrimitiveBase* FirstPrimitive;  // +0x04
-    void MovePrimitivesTo(CEngineSceneGridCell& target);   // 0x00B918B0
+private:
+    void MovePrimitivesTo(CEngineSceneGridCell& target);   // 0x00B918B0 ?MovePrimitivesTo@CEngineSceneGridCell@@AAEXAAV1@@Z (private; P4A_C7A: was QAE)
 };
 
 template <class T> class CArray { public:                 // retail CArray: data pointer first

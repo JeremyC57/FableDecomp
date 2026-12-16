@@ -1,5 +1,5 @@
 // CHandleBasedMemoryPool::Allocate(long* handle, unsigned long size, unsigned long flags) -- under the pool's scoped lock (try-lock when flags bit 0): refuse while shutting down; unless flags bit 1 or no failure handler, ask the handler to free memory until the pool has room, then (while the largest free area is too small) keep asking it up to the defrag threshold, try a partial defragment, ask again up to the failure threshold and try once more; finally allocate
-// Leaf: Allocate
+// Leaf: ?Allocate@CHandleBasedMemoryPool@@QAE_NPAJKK@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A03180, length 356 bytes, `ret 0Ch`
 //   (Ego_r.pdb `?Allocate@CHandleBasedMemoryPool@@QAE_NPAJKK@Z`).
 // Callees: KERNEL32 TryEnterCriticalSection (IAT 0x0143FD30) / EnterCriticalSection (IAT 0x0143FE0C) /
@@ -65,7 +65,7 @@ class CHandleBasedMemoryPool { public:
             LeaveCriticalSection(&CriticalSection);
     }
     bool PartialDefragment(long size);                       // 0x00A02DF0
-    bool InternalAllocate(long* handle, unsigned long size); // 0x00A030D0
+    private: bool InternalAllocate(long* handle, unsigned long size); public: // 0x00A030D0 ?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z (private; P4A_C7A: was QAE)
     bool Allocate(long* handle, unsigned long size, unsigned long flags);
 };
 struct CScopedCritical {

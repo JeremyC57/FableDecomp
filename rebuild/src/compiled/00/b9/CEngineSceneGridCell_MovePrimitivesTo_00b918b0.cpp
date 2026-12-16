@@ -1,4 +1,4 @@
-// CEngineSceneGridCell::MovePrimitivesTo(CEngineSceneGridCell*) -- move every primitive of this cell into another cell (unlink, re-point, link, count, invalidate the destination's caches), then invalidate this cell's caches
+// CEngineSceneGridCell::MovePrimitivesTo(CEngineSceneGridCell&) -- move every primitive of this cell into another cell (unlink, re-point, link, count, invalidate the destination's caches), then invalidate this cell's caches
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B918B0, length 108 bytes (+ int3 padding).
 // Callees: CEngineInternalPrimitiveBase::RemoveFromList @ 0x00B8FE60 and AddToList(list head) @ 0x00B8FDF0 (on the primitive),
 // CEngineSceneGridCell::InvalidateAll @ 0x00B91710 (on the parent).
@@ -10,6 +10,10 @@
 // pointer between the list-head push and the call, then increments the count interleaved with the flag test; the inline
 // Invalidate (`test al,7 ; and al,0F8h`, parent null test between the and and the store) runs per primitive on the
 // destination and once on this cell.
+// Leaf: ?MovePrimitivesTo@CEngineSceneGridCell@@AAEXAAV1@@Z
+// Naming kit P4A_C7A (PLAN4 C7, PDB-hint pilot; ruling R11): the Ego_r / FableWin spelling ?MovePrimitivesTo@CEngineSceneGridCell@@AAEXAAV1@@Z
+//   (private, the destination by reference). Placement: Ego_r object order, name-blind, and the R8 caller match: CEngineSceneGrid::MovePrimitivesUp
+//   0x00B91F00 calls this address and its FableWin proc calls the hint at the same position. Was ...@@QAEXPAV1@@Z (pointer); row-local model kept.
 class CEngineSceneGridCell;
 
 class CEngineInternalPrimitiveBase { public:
@@ -46,16 +50,17 @@ public:
         ++LocalCount;
         Invalidate();
     }
-    void MovePrimitivesTo(CEngineSceneGridCell* dest);
+private:
+    void MovePrimitivesTo(CEngineSceneGridCell& dest);
 };
 
-void CEngineSceneGridCell::MovePrimitivesTo(CEngineSceneGridCell* dest)
+void CEngineSceneGridCell::MovePrimitivesTo(CEngineSceneGridCell& dest)
 {
     CEngineInternalPrimitiveBase* primitive = FirstPrimitive;
     while (primitive) {
         CEngineInternalPrimitiveBase* next = primitive->m_pNextInCell;
         primitive->RemoveFromList();
-        dest->AddPrimitive(primitive);
+        dest.AddPrimitive(primitive);
         primitive = next;
     }
     Invalidate();

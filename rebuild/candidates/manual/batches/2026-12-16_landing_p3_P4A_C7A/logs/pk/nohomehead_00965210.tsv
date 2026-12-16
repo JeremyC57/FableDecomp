@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0CFilter_Bind4@@QAE@ABVCThingFilter_ObjectHasProperty@@ABVCThingFilter_HasFreeActionPoint@@ABVCThingFilter_HasTC@@ABUCThingFilter_NotIn3DRange@@@Z
+??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z
+??0CThingFilter_HasFreeActionPoint@@QAE@XZ
+??0CThingFilter_HasTC@@QAE@J@Z
+??0CThingFilter_In3DRange@@QAE@ABV0@@Z
+??0CThingFilter_In3DRange@@QAE@ABVC3DVector@@M@Z
+??0CThingFilter_NotIn3DRange@@QAE@ABVCThingFilter_In3DRange@@@Z
+??0CThingFilter_ObjectHasProperty@@QAE@K@Z

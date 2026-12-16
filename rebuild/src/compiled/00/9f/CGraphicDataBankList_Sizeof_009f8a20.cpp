@@ -7,7 +7,7 @@
 // Layout: Ego_r.pdb CGraphicDataBankInfo (0x38 bytes): Init +0x00, BankHandle +0x2C, GraphicDataBank CCountedPointer +0x30
 //   (node + 8 + 0x30 = node + 0x38).
 class CGraphicDataBank { public:
-    long Sizeof();                                  // 0x009FD8D0
+    unsigned long Sizeof() const;                   // 0x009FD8D0 ?Sizeof@CGraphicDataBank@@QBEKXZ (P4A_C7A: was the QAEJ spelling)
 };
 struct SGraphicDataBankNode {                       // STLport _List_node<CGraphicDataBankInfo> (0x40 bytes)
     SGraphicDataBankNode* m_pNext;

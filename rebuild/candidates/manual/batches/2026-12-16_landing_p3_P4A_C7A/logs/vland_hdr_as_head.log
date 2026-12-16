@@ -1,0 +1,97 @@
+addr       parity           behav  name
+00b918b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00b918b0   WARN SHARED_HEADER_AVAILABLE CEngineSceneGridCell (engine/CEngineSceneGridCell.h)
+00b918b0   RELOCATION_MATCH PASS   MovePrimitivesTo
+00b91f00   WARN SHARED_HEADER_AVAILABLE CEngineSceneGridCell (engine/CEngineSceneGridCell.h)
+00b91f00   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b91f00   RELOCATION_MATCH PASS   MovePrimitivesUp
+00a5d7a0   WARN SHARED_HEADER_AVAILABLE CShaderResource (engine/CShaderResource.h)
+00a5d7a0   WARN STANDIN_LEAF ?Uninitialise@CShaderResource@@AAEXXZ (catalog CMemoryDataOutputStream::Clear; names another function)
+00a5d7a0   RELOCATION_MATCH PASS   Clear
+0098a7a0   WARN SHARED_HEADER_AVAILABLE CShaderResource (engine/CShaderResource.h)
+0098a7a0   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+0098a7a0   WARN RELOC_NAME: ?Uninitialise@CShaderResource@@AAEXXZ -> 00a5d7a0 labelled 'CMemoryDataOutputStream::Clear'
+0098a7a0   RELOCATION_MATCH PASS   Uninitialise
+009fd8d0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+009fd8d0   MATCH            PASS   Sizeof
+009f8a20   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+009f8a20   RELOCATION_MATCH PASS   Sizeof
+009f8380   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+009f8380   RELOCATION_MATCH PASS   Sizeof
+00a030d0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a030d0   RELOCATION_MATCH PASS   InternalAllocate
+00a03180   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+00a03180   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a03180   RELOCATION_MATCH PASS   Allocate
+009f28d0   WARN SHARED_HEADER_AVAILABLE CMemoryAllocator (engine/CMemoryAllocator.h)
+009f28d0   RELOCATION_MATCH PASS   InitDebugInfo
+009f2a40   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorBase (engine/CMemoryAllocatorBase.h)
+009f2a40   WARN SHARED_HEADER_AVAILABLE CMemoryAllocator (engine/CMemoryAllocator.h)
+009f2a40   RELOCATION_MATCH PASS   InternalAllocate
+00965210   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00965210   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00965210   WARN SHARED_HEADER_AVAILABLE CThingFilter_ObjectHasProperty (engine/CThingFilter_ObjectHasProperty.h)
+00965210   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+00965210   WARN SHARED_HEADER_AVAILABLE CThingFilter_In3DRange (engine/CThingFilter_In3DRange.h)
+00965210   WARN SHARED_HEADER_AVAILABLE CFilter_Bind4 (engine/CFilter_Bind4.h)
+00965210   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00965210   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+00965210   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_RecoverStealableItem (engine/CAIStateGroup_RecoverStealableItem.h)
+00965210   RELOCATION_MATCH PASS   FindPStealableItemOutsideTargetPointRange
+00965320   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00965320   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00965320   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_RecoverStealableItem (engine/CAIStateGroup_RecoverStealableItem.h)
+00965320   RELOCATION_MATCH PASS   IsRunnable
+008614b0   WARN SHARED_HEADER_AVAILABLE CTCCrateStack (engine/CTCCrateStack.h)
+008614b0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+008614b0   WARN SHARED_HEADER_AVAILABLE CVillageTaskCarryCrate (engine/CVillageTaskCarryCrate.h)
+008614b0   RELOCATION_MATCH PASS   IsCreatureValidForTask
+00861530   WARN SHARED_HEADER_AVAILABLE CVillageTaskCarryCrate (engine/CVillageTaskCarryCrate.h)
+00861530   RELOCATION_MATCH PASS   IsCreatureMoreAppropriateForTask
+00861670   WARN SHARED_HEADER_AVAILABLE CVillageTaskCarryCrate (engine/CVillageTaskCarryCrate.h)
+00861670   RELOCATION_MATCH PASS   IsBetterThan
+009bed10   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009bed10   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+009bed10   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009bed10   RELOCATION_MATCH PASS   GetCurrentWindowedSettings
+009c1050   WARN SHARED_HEADER_AVAILABLE IDirect3DDevice9 (engine/IDirect3DDevice9.h)
+009c1050   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009c1050   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+009c1050   WARN SHARED_HEADER_AVAILABLE CRenderManager (engine/CRenderManager.h)
+009c1050   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009c1050   WARN RELOC_NAME: ??0CRenderManagerBase@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z -> 009d9a30 labelled 'CRenderManager2D::CRenderManager2D'
+009c1050   RELOCATION_MATCH PASS   SetClientWindow
+009d4ab0   WARN SHARED_HEADER_AVAILABLE CMemoryDataOutputStream (engine/CMemoryDataOutputStream.h)
+009d4ab0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+009d4ab0   WARN RELOC_NAME: ?ReadFromInputStream@CMemoryDataOutputStream@@QAEXAAUCDataInputStreamReader@@J@Z -> 00996970 labelled '_Cons_val_std::allocator_std::pair_unsigned_long,CAnimationEntry___,std::pair_unsigned_long,CAnimationEntry_,std::pair_unsigned_long,class_CAnimationEntry_&_'
+009d4ab0   RELOCATION_MATCH PASS   ReadTable
+009d4c30   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+009d4c30   RELOCATION_MATCH PASS   LoadTable
+00a66260   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorFixedSize (engine/CMemoryAllocatorFixedSize.h)
+00a66260   RELOCATION_MATCH PASS   Validate
+00a663a0   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorFixedSize (engine/CMemoryAllocatorFixedSize.h)
+00a663a0   RELOCATION_MATCH PASS   Validate
+
+WINS: 22
+  00b918b0 RELOCATION_MATCH CEngineSceneGridCell::?MovePrimitivesTo@CEngineSceneGridCell@@AAEXAAV1@@Z
+  00b91f00 RELOCATION_MATCH CEngineSceneGrid::?MovePrimitivesUp@CEngineSceneGrid@@AAEXXZ
+  00a5d7a0 RELOCATION_MATCH CMemoryDataOutputStream::?Uninitialise@CShaderResource@@AAEXXZ
+  0098a7a0 RELOCATION_MATCH CShaderRenderManager::?Uninitialise@CShaderRenderManager@@QAEXXZ
+  009fd8d0 MATCH CGraphicDataBank::?Sizeof@CGraphicDataBank@@QBEKXZ
+  009f8a20 RELOCATION_MATCH CGraphicDataBankList::?Sizeof@CGraphicDataBankList@@QAEJXZ
+  009f8380 RELOCATION_MATCH CGraphicBankManager::?Sizeof@CGraphicBankManager@@QBEKXZ
+  00a030d0 RELOCATION_MATCH CHandleBasedMemoryPool::?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z
+  00a03180 RELOCATION_MATCH CHandleBasedMemoryPool::?Allocate@CHandleBasedMemoryPool@@QAE_NPAJKK@Z
+  009f28d0 RELOCATION_MATCH CMemoryAllocator::?InitDebugInfo@CMemoryAllocator@@IAEXPAX_NJ@Z
+  009f2a40 RELOCATION_MATCH CMemoryAllocator::?InternalAllocate@CMemoryAllocator@@IAEPAXJK_N@Z
+  00965210 RELOCATION_MATCH CAIStateGroup_RecoverStealableItem::?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z
+  00965320 RELOCATION_MATCH CAIStateGroup_RecoverStealableItem::?IsRunnable@CAIStateGroup_RecoverStealableItem@@UAE_NXZ
+  008614b0 RELOCATION_MATCH CVillageTaskCarryCrate::?IsCreatureValidForTask@CVillageTaskCarryCrate@@ABE_NABVCThing@@@Z
+  00861530 RELOCATION_MATCH CVillageTaskCarryCrate::?IsCreatureMoreAppropriateForTask@CVillageTaskCarryCrate@@QBE_NABVCThing@@@Z
+  00861670 RELOCATION_MATCH CVillageTaskCarryCrate::?IsBetterThan@CVillageTaskCarryCrate@@QBE_NPBV1@ABVCThing@@@Z
+  009bed10 RELOCATION_MATCH CDisplayManager::?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@AAVC2DExtentsI@@AAJ@Z
+  009c1050 RELOCATION_MATCH CDisplayManager::?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z
+  009d4ab0 RELOCATION_MATCH CDefStringTable::?ReadTable@CDefStringTable@@QAEXAAVCDataInputStream@@@Z
+  009d4c30 RELOCATION_MATCH CDefStringTable::?LoadTable@CDefStringTable@@QAEX_N@Z
+  00a66260 RELOCATION_MATCH CMemoryAllocatorFixedSize::?Validate@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+  00a663a0 RELOCATION_MATCH CMemoryAllocatorFixedSize::?Validate@CMemoryAllocatorFixedSize@@UAEXXZ

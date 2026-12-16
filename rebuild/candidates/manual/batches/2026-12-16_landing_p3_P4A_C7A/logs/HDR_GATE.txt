@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/b9/CEngineSceneGrid_MovePrimitivesUp_00b91f00.cpp: 1 declarations added to the local model of CEngineSceneGridCell, which has a shared header
+NOTE	rebuild/src/compiled/00/a5/CMemoryDataOutputStream_Clear_00a5d7a0.cpp: 4 declarations added to the local model of CShaderResource, which has a shared header
+NOTE	rebuild/src/compiled/00/98/CShaderRenderManager_Uninitialise_0098a7a0.cpp: 1 declarations added to the local model of CShaderResource, which has a shared header
+NOTE	rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Validate_00a66260.cpp: 1 declarations added to the local model of CMemoryAllocatorFixedSize, which has a shared header
+NOTE	rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Validate_00a66260.cpp: new local class CMemoryAreaChunk (no shared header)
+NOTE	rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Validate_00a663a0.cpp: 1 declarations added to the local model of CMemoryAllocatorFixedSize, which has a shared header
+NOTE	rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Validate_00a663a0.cpp: new local class CMemoryAreaChunk (no shared header)

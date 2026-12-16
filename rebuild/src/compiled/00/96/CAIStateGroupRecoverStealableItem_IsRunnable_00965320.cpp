@@ -82,7 +82,9 @@ struct CAIStateGroup_RecoverStealableItem : CAIStateGroupBase {
     long PickUpActionID;                        // +0x38
     bool NeedsCleanup;                          // +0x3c
     CThing* FindPTargetPoint();                 // 0x009652C0
-    CThing* FindPStealableItemOutsideTargetPointRange(const C3DVector& pos, float range);   // 0x00965210
+private:
+    CThing* FindPStealableItemOutsideTargetPointRange(const C3DVector& pos, float range) const;   // 0x00965210 (private const; P4A_C7A: was QAE)
+public:
     virtual bool IsRunnable();
 };
 

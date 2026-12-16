@@ -1,0 +1,5 @@
+# leaf ?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C2DExtentsI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CRenderManager@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCRenderManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CCreateDeviceParameters@@QAE@XZ

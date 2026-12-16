@@ -1,6 +1,6 @@
 // CDisplayManager::SetClientWindow(HWND window) -- re-target the display at a new client window: drop the back/depth buffer surfaces, release the device, recreate it windowed for the window's client size (at least 32x32) reusing the last creation parameters, then re-initialise the device state and replace the render manager (when one exists) with a fresh one bound to the new device
-// Leaf: SetClientWindow
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C1050, length 317 bytes (`ret 4`). Callees: CSurface::Uninitialise 0x9F2E20, GetWindowDimensions 0x9BED10, CreateDevice 0x9BF7E0, 0x9BE490, operator new 0xBFEA1A (0x3EA4 bytes), render-manager base ctor 0x9D9A30 + vtable 0x0129B400, Init 0xA0A940.
+// Leaf: ?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C1050, length 317 bytes (`ret 4`). Callees: CSurface::Uninitialise 0x9F2E20, GetCurrentWindowedSettings 0x9BED10, CreateDevice 0x9BF7E0, 0x9BE490, operator new 0xBFEA1A (0x3EA4 bytes), render-manager base ctor 0x9D9A30 + vtable 0x0129B400, Init 0xA0A940.
 // Layout: PDB CDisplayManager, except LastDeviceCreationParameters sits at +0x268 in retail (Ego_r.pdb says +0x270): the STLport list DeviceResetCallbacks
 // is one node pointer (4 bytes) where the PDB build's list is 12. The skipped +0x284 is ExclusiveMode, stored false.
 // Naming (NF142, 2026-11-20, q6305): 0x009F2E20 respelled in place in the row's existing local CSurface model, Release -> Uninitialise
@@ -30,7 +30,9 @@ class CRenderManager : public CRenderManagerBase { public:
 class CDisplayManager {
 public:
     bool SetClientWindow(HWND window);
-    void GetWindowDimensions(HWND window, C2DExtentsI* dims, long* bitDepth);
+private:
+    void GetCurrentWindowedSettings(HWND window, C2DExtentsI& dims, long& bitDepth);   // 0x009BED10 ?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@AAVC2DExtentsI@@AAJ@Z (Ego_r / FableWin, private; P4A_C7A: was the made-up GetWindowDimensions)
+public:
     long CreateDevice(const CCreateDeviceParameters* params);
     void ResizeWindowToBackBufferSize();   // 0x009BE490 ?ResizeWindowToBackBufferSize@CDisplayManager@@QAEXXZ (Ego_r / FableWin; the donor SetClientWindow calls it)
     long _pad00;
@@ -56,7 +58,7 @@ bool CDisplayManager::SetClientWindow(HWND window)
     {
         C2DExtentsI dims;
         long bitDepth;
-        GetWindowDimensions(window, &dims, &bitDepth);
+        GetCurrentWindowedSettings(window, dims, bitDepth);
         long width = dims.X;
         if (width <= 32) width = 32;
         long height = dims.Y;

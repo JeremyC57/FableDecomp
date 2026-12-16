@@ -1,0 +1,3 @@
+# leaf ?MovePrimitivesTo@CEngineSceneGridCell@@QAEXPAV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Invalidate@CEngineSceneGridCell@@QAEXXZ
+EQ	EQ	00b91870	c	pickany	53	53	n	n	?AddPrimitive@CEngineSceneGridCell@@QAEXPAVCEngineInternalPrimitiveBase@@@Z

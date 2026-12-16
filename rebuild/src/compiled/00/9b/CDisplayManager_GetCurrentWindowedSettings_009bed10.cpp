@@ -1,5 +1,9 @@
-// CDisplayManager::GetCurrentWindowedSettings(HWND__*, C2DExtentsI&, unsigned long&) -- report the window's outer size and the colour depth of the adapter's current display mode
-// Leaf: ?GetCurrentWindowedSettings@CDisplayManager@@QAEXPAUHWND__@@AAVC2DExtentsI@@AAK@Z
+// CDisplayManager::GetCurrentWindowedSettings(HWND__*, C2DExtentsI&, long&) -- report the window's outer size and the colour depth of the adapter's current display mode
+// Leaf: ?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@AAVC2DExtentsI@@AAJ@Z
+// Naming kit P4A_C7A (PLAN4 C7, PDB-hint; ruling R11 tier B + caller match): ?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@
+//   AAVC2DExtentsI@@AAJ@Z (private, the depth a long&) is in the Ego_r and FableWin name sets. Placement: Ego_r object order, name-blind, and the
+//   caller match: the landed CDisplayManager::SetClientWindow 0x009C1050 calls this address, and its FableWin proc calls the hint at the same
+//   position (0 of 2). Was ...@@QAEXPAUHWND__@@AAVC2DExtentsI@@AAK@Z (public, unsigned long&); the caller bound the made-up GetWindowDimensions.
 // Naming wave 25: CPixelFormat::Initialise 0x009E3830 is ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z (Ego_r.pdb; no constructor:
 //   the body returns nothing), the format a _D3DFORMAT; a CPixelFormat built from a format is the inline constructor calling it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BED10, length 103 bytes.
@@ -58,10 +62,12 @@ class CDisplayManager { public:
     void*         D3DDevice;                       // +0x58
     unsigned long DeviceType;                      // +0x5c D3DDeviceCaps.DeviceType
     unsigned long AdapterOrdinal;                  // +0x60 D3DDeviceCaps.AdapterOrdinal
-    void GetCurrentWindowedSettings(HWND__* window, C2DExtentsI& size, unsigned long& depth);
+private:
+    void GetCurrentWindowedSettings(HWND__* window, C2DExtentsI& size, long& depth);
+public:
 };
 
-void CDisplayManager::GetCurrentWindowedSettings(HWND__* window, C2DExtentsI& size, unsigned long& depth)
+void CDisplayManager::GetCurrentWindowedSettings(HWND__* window, C2DExtentsI& size, long& depth)
 {
     D3DDISPLAYMODE mode;
     D3D->GetAdapterDisplayMode(AdapterOrdinal, &mode);

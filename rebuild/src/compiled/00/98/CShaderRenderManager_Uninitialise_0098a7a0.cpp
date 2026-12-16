@@ -1,5 +1,5 @@
 // CShaderRenderManager::Uninitialise() -- uninitialise every shader resource manager, then forget the Direct3D device
-// Leaf: Uninitialise
+// Leaf: ?Uninitialise@CShaderRenderManager@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0098A7A0, length 79 bytes.
 // Callees: 0x00A5D7A0 (the per-resource uninitialise; landed under a propagated
 // CMemoryDataOutputStream::Clear label), called on each ResourceManagers[i].Data.
@@ -10,8 +10,10 @@
 // (CArray<CCountedPointer<CShaderResource> >, 8-byte elements) +0x3a8.
 // Shape: the PrepareForLoad loop with an 8-byte stride (`sar 3`, `[ecx+edi*8]`), 7-byte `lea esp,[esp]` pad,
 // then the device store.
-class CShaderResource { public:
-    void Uninitialise();                                    // 0x00A5D7A0
+class CShaderRenderManager;
+class CShaderResource {
+    friend class CShaderRenderManager;
+    void Uninitialise();                                    // 0x00A5D7A0 ?Uninitialise@CShaderResource@@AAEXXZ (private; P4A_C7A: was QAE)
 };
 class CCPPointerInfo;
 struct CShaderResourcePointer {                             // CCountedPointer<CShaderResource>, 8 bytes

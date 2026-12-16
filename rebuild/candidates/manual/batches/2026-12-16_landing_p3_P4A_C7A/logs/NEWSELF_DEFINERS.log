@@ -1,0 +1,13 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 16556 landed candidate objects
+orphan check: symbol cache 16556 hits, 0 compiled ($S/orphan_cache)
+  ?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@AAVC2DExtentsI@@AAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitDebugInfo@CMemoryAllocator@@IAEXPAX_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCreatureValidForTask@CVillageTaskCarryCrate@@ABE_NABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MovePrimitivesTo@CEngineSceneGridCell@@AAEXAAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadTable@CDefStringTable@@QAEXAAVCDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sizeof@CGraphicDataBank@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Uninitialise@CShaderResource@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Validate@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z: 0 landed objects define or reference it, 0 not cleared

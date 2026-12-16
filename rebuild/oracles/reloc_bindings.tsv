@@ -3389,7 +3389,7 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?$S1@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4IA	013bc430	00989bf0
 ??0CPixelShaderConstantVector@@QAE@XZ	00987670	00989bf0
 ?constants@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4PAUCPixelShaderConstantVector@@A	013bc3b0	00989bf0
-?Uninitialise@CShaderResource@@QAEXXZ	00a5d7a0	0098a7a0
+?Uninitialise@CShaderResource@@AAEXXZ	00a5d7a0	0098a7a0
 ?erase_range@ListImpl@@QAEXHPAPAUListNode@@@Z	0098d870	0098b280
 @FableBaseDtor_0098cec0@4	0099eae0	0098cec0
 @FableMemberDtor_0098cec0@4	0099eae0	0098cec0
@@ -3674,7 +3674,7 @@ _atexit	004012bc	009f0240
 ?Clear@CRetailListOd_009f7aa0@@QAEXXZ	009f7830	009f7aa0
 ?Clear@CRetailListOd_009f7ce0@@QAEXXZ	009f7830	009f7ce0
 ?FrameEnd@CGraphicDataBank@@QAEXXZ	009fd660	009f8200
-?Sizeof@CGraphicDataBank_009f8200@@QAEJXZ	009fd8d0	009f8380
+?Sizeof@CGraphicDataBank@@QBEKXZ	009fd8d0	009f8380
 ??_7CGraphicBankManager@@6B@	0129c7e4	009f8690
 ?clear@list@@QAEXXZ	009f89b0	009f86c0
 ?clear@list_T_009f8a90@std@@QAEXXZ	009f89b0	009f8a90
@@ -3919,7 +3919,7 @@ __imp__HeapFree@12	0143fe8c	00a66160
 ?DeleteEmptyChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z	00a66160	00a662a0
 ?PrependChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z	00a65ec0	00a662a0
 ?UnlinkChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z	00a65e70	00a662a0
-?Validate@CMemoryAllocatorFixedSize@@QAEXPAUSFixedChunk_00a663a0@@@Z	00a66260	00a663a0
+?Validate@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	00a66260	00a663a0
 ?AppendChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z	00a65f00	00a66450
 ?NewChunk@FixedSizeAllocator@@QAEPAUCMemoryAreaChunk@@XZ	00a663d0	00a66450
 ??_7CMemoryAllocatorFixedSize@@6B@	0129db64	00a66600
@@ -6296,7 +6296,7 @@ __CIacos	00bfeba2	0084cdf0
 ?NotifyOfRedefinition@CRedefinerList@NUISystem@@QAEXABUCActionInputControl@2@PBVCKeyRedefiner@2@@Z	00556980	00557d20
 ?RedefineControlPassive@CUserProfileManager@NUISystem@@QAEXPAUCActionInputControl@2@0J@Z	00407cd0	00557d20
 ??1CScopedCritical@@QAE@XZ	00a03530	00a03180
-?InternalAllocate@CHandleBasedMemoryPool@@QAE_NPAJK@Z	00a030d0	00a03180
+?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z	00a030d0	00a03180
 ?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z	00a02df0	00a03180
 ?GetLength@CLinearSpline@NBBBMaths@@QBEMXZ	00a57ef0	00a57f70
 ?OnPostRelocation@CEngineWaterBackgroundSubPatch@@QAEXXZ	00bfd3b0	00be65a0
@@ -6535,7 +6535,7 @@ __CItanh	00bfece2	008ee790
 ?DoMission@CQ_DragonBossFightScript@NScript@@QAEXXZ	00d26190	00d255e0
 ?clear@CCutsceneArgMap@@QAEXXZ	009aace0	00e2a900
 ?clear@CCutsceneCastMap@@QAEXXZ	00cd3699	00e2a900
-?InitDebugInfo@CMemoryAllocator@@QAEXPAX_NJ@Z	009f28d0	009f2a40
+?InitDebugInfo@CMemoryAllocator@@IAEXPAX_NJ@Z	009f28d0	009f2a40
 ?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	007449e0	0084a720
 ?OnHeroApproachPodiumArea@CTCBoastingCrowdControl@@QAEXXZ	00783bc0	007828e0
 ??1CInitBaseClass@@UAE@XZ	0099a410	009a5800
@@ -8831,7 +8831,6 @@ _g_TimerInitialised	013caa10	009e1bc0
 ??9_List_iterator_base@std@@QBE_NABU01@@Z	0041c7c0	009f7b60
 ?_M_incr@_List_iterator_base@std@@QAEXXZ	0041c7a0	009f7b60
 ?_M_create_node@?$list@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@IAEPAU?$_List_node@UCPendingQuery@CVsyncCallbackTimer@@@2@ABUCPendingQuery@CVsyncCallbackTimer@@@Z	009f7ad0	009f7e40
-?Sizeof@CGraphicDataBank@@QAEJXZ	009fd8d0	009f8a20
 ??0?$vector@PAUCProfileTreeEntry@CProfileManager@@V?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@@std@@QAE@ABV01@@Z	009f9930	009f9ba0
 ??0CProfile@@QAE@ABV0@@Z	009f9450	009f9ba0
 ?insert@?$list@UCProfileTreeEntry@CProfileManager@@V?$allocator@UCProfileTreeEntry@CProfileManager@@@std@@@std@@QAE?AU?$_List_iterator@UCProfileTreeEntry@CProfileManager@@@2@U32@ABUCProfileTreeEntry@CProfileManager@@@Z	009f9ba0	009f9c40
@@ -13154,7 +13153,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureActionBase@@QAE@JPAVCThingCreatureBase@@@Z	00693dc0	00857e40
 ??0CCreatureAction_GeneralInterruptedAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@VCCharString@@@Z	0087cf90	00858cc0
 ??0CCombatAction_ControlledStrafeJump@@QAE@ABV0@@Z	0085c360	0085c330
-?IsCreatureValidForTask@CVillageTaskCarryCrate@@QBE_NABVCThing@@@Z	008614b0	00861530
+?IsCreatureValidForTask@CVillageTaskCarryCrate@@ABE_NABVCThing@@@Z	008614b0	00861530
 ?IsCreatureMoreAppropriateForTask@CVillageTaskCarryCrate@@QBE_NABVCThing@@@Z	00861530	00861670
 ?remove@CThingPointerList@@QAEXABQAVCThing@@@Z	00863130	008631b0
 ?AppliesToWitness@CTCOpinionSource@@ABE_NPBVCThingAICreature@@@Z	00771540	008640c0
@@ -13406,7 +13405,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPredictedTargetPosForThing@@YI?AVC3DVector@@PAVCThing@@0@Z	00961ab0	00961e80
 ??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z	006a8b40	009650c0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00965210
-?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@QAEPAVCThing@@ABVC3DVector@@M@Z	00965210	00965320
+?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z	00965210	00965320
 ?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@QAEPAVCThing@@XZ	009652c0	00965320
 ?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@QAEPAVCThingObject@@XZ	00965f30	00965fb0
 ??0CCreatureAction_PickUpThingAtTable@@QAE@ABV0@@Z	0084c9a0	009680d0
@@ -13758,7 +13757,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?g_PendingReleaseParticleSims@@3U?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@A	014378b8	00b81d60
 ?InitialiseBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEXABVC3DMesh2@@@Z	00bd2a90	00b83750
 ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAVCEngineInternalPrimitiveBase@@@Z	00b91140	00b91340
-?MovePrimitivesTo@CEngineSceneGridCell@@QAEXAAV1@@Z	00b918b0	00b91f00
+?MovePrimitivesTo@CEngineSceneGridCell@@AAEXAAV1@@Z	00b918b0	00b91f00
 ?Reset@CEnginePrimitiveOcclusionManagerMethods@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z	00b2fa40	00b92450
 ?BuildCellBounds@CEngineSceneGrid@@QAE_NPAVC3DBoundingBox@@PAKKK@Z	00b919c0	00b92d10
 ?GetCellCreate@CEngineSceneGrid@@QAEPAVCEngineSceneGridCell@@KK@Z	00b937a0	00b937a0
@@ -32610,7 +32609,7 @@ __imp__CoUninitialize@0	01440648	00a3bc20
 ?resize@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXIABVC4DVector@@@Z	0098da90	0098b5e0
 ?GetRecoveryFilePath@CBankFile_Retail@@QAE?AVCWideString@@XZ	009cbfe0	009d0380
 ?ReadEntryList@CBankFile_Retail@@QAE_NAAVCFileDataInputStream@@KK@Z	009cfbc0	009d0380
-?ReadTable@CDefStringTable@@QAEXPAVCFileDataInputStream@@@Z	009d4ab0	009d4c30
+?ReadTable@CDefStringTable@@QAEXAAVCDataInputStream@@@Z	009d4ab0	009d4c30
 ??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVCThingFilter_IsNot@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	008e3bb0	008dcb60
 ?ExtinguishFlames@CModeJackOfBladesFlash@NCreatureMode@@AAEXXZ	008dcb60	008df310
 ?TransitionToTheme@CEnvironment@@QAEXJJJM@Z	006b3800	008e7b90
@@ -32700,7 +32699,7 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ??0CRenderManagerBase@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009c1050
 ??_7CRenderManager@@6B@	0129b400	009c1050
 ?CreateDevice@CDisplayManager@@QAEJPBUCCreateDeviceParameters@@@Z	009bf7e0	009c1050
-?GetWindowDimensions@CDisplayManager@@QAEXPAUHWND__@@PAVC2DExtentsI@@PAJ@Z	009bed10	009c1050
+?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@AAVC2DExtentsI@@AAJ@Z	009bed10	009c1050
 ?Init@CRenderManagerBase@@QAEXPAUIDirect3DDevice9@@@Z	00a0a940	009c1050
 ?Uninitialise@CRenderTarget@@QAEXXZ	00a10e30	00b4b830
 ?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z	00a24a80	00b393d0

@@ -1,0 +1,4 @@
+HEAD	00b918b0 (pickany) v 0x00B91870 (strong): ?AddPrimitive@CEngineSceneGridCell@@QAEXPAVCEngineInternalPrimitiveBase@@@Z
+HEAD	00a03180 (pickany) v 0x00A03530 (strong): ??1CScopedCritical@@QAE@XZ
+HEAD	00a03180 (pickany) v 0x00A02140 (strong): ?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z
+HEAD	009d4c30 (pickany) v 0x00415C10 (strong): ??0CAFile@@QAE@XZ
