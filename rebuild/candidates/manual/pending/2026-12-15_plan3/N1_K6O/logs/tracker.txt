@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	009e6530	split_pdb_multi	->	agree_pdb	1	?FastCompare@CCharString@@QBE_NABV1@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
