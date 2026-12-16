@@ -1,0 +1,12 @@
+moves 1
+MOVE	00413230	rtti_identified	->	agree_pdb	1	??_GCGame@@UAEPAXI@Z
+REC	00413200	agree_pdb	1	->	agree_pdb	1	??0CGame@@QAE@XZ (self)
+REC	00413230	rtti_identified	1	->	agree_pdb	1	??_GCGame@@UAEPAXI@Z (self)
+REC	009f49b0	agree_pdb	1	->	agree_pdb	1	??0CInkeyBuffer@@QAE@XZ (self)
+REC	009f4a00	agree_pdb	1	->	agree_pdb	1	??0CScratchBuffer@@QAE@XZ (self)
+REC	01219f00	agree_std	1	->	agree_std	1	_$E1 (self)
+REC	01224250	agree_std	1	->	agree_std	1	_$E1 (self)
+REC	01224270	agree_std	1	->	agree_std	1	_$E1 (self)
+REC	0122e59c	agree_pdb	1	->	agree_pdb	1	??_7CGame@@6B@ (00413200)
+REC	0129c784	agree_pdb	1	->	agree_pdb	1	??_7CInkeyBuffer@@6B@ (009f49b0)
+REC	0129c790	agree_pdb	1	->	agree_pdb	1	??_7CScratchBuffer@@6B@ (009f4a00)
