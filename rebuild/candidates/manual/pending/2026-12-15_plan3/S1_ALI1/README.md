@@ -1,4 +1,4 @@
-# Plan 3 kit S1_ALI1: five stand-in names below 0x00840000 take their PDB class names, and two data tables take their PDB spellings
+# Plan 3 kit S1_ALI1: four stand-in class names below 0x00840000 take their PDB class names, and two data tables take their PDB spellings
 
 Staged and gated by N3 (S1 sweep, round 2). Nothing is landed. The kit holds the route-first **alias** and **data** kinds over S1_02..S1_46. The coordinator ruled that the two kinds may share one kit (Q1), and each has its own rate line below. Built with `naming_batch/respell_batch.py` (prep / build) and gated by the shared kit gate (stub `land_check.sh`).
 
@@ -81,5 +81,5 @@ No S kit follows. No COMDAT selection change.
 ## Landing
     KIT_DIR=rebuild/candidates/manual/pending/2026-12-15_plan3 TAG=adv \
       bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/c32/land_followon.sh S1_ALI1 \
-      "land: five S1 stand-in classes take their PDB names in place, and the PlayerModeInfo and CRC32TAB tables their PDB spellings (PLAN3 kit S1_ALI1)" \
+      "land: four S1 stand-in classes take their PDB names in place, and the PlayerModeInfo and CRC32TAB tables their PDB spellings (PLAN3 kit S1_ALI1)" \
       "PLAN3 N3 route-first alias + data kit: CDragonActionNapalmDef / CFishingRodDef operator=, the COpinionTransientOffset ctor, the SExpSpendUndo copy ctor call, CPlayer::PlayerModeInfo (private static const) and CRC32TAB. OBJEQ_RENAME 7/7; 7 tracker moves (6 split_fixable -> agree_pdb, 0x0121AF20 standin -> agree_std); 3 table deletes; 2 T3 lines (0x004E6CC6, 0x006B5B80)."
