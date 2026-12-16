@@ -15,7 +15,10 @@ copy of the symbol is pick-any (COMDAT selection 2) and the same unit's object o
 as `moved`. A strong first definer, or a pick-any one whose unit did not define the symbol at HEAD, still counts. Without the object lists
 the log-only reading above is unchanged."""
 import os, re, struct, sys
-R = re.compile(r'^(?:.*[\\/])?([^\\/ ]+?)\.obj : error LNK2005: .*\(([^()\s]+)\) already defined in (?:.*[\\/])?([^\\/ ]+?)\.obj')
+# (N4_TOOLS1, N3 S1_01) a library member is a definer too, and a C symbol has no parenthesised decorated name: the line
+#   `LIBC.lib(onexit.obj) : error LNK2005: _atexit already defined in 004012bc.obj` matched neither part, so a row-v-library clash read as 0 gained
+OBJ = r'(?:.*[\\/])?([^\\/ ()]+?\.lib\([^()]+?\)|[^\\/ ]+?)(?:\.obj)?'
+R = re.compile(r'^' + OBJ + r' : error LNK2005: (?:.*\(([^()\s]+)\)|"?([^\s"()]+)"?) already defined in ' + OBJ + r'\s*$')
 opt = {a.split('=', 1)[0]: a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--') and '=' in a}
 argv = [a for a in sys.argv[1:] if not a.startswith('--')]
 par = {}
@@ -29,8 +32,9 @@ def read(p):
     for l in open(p, errors='replace'):
         m = R.match(l.strip())
         if m:
-            d.setdefault(m.group(2), set()).update(key(x) for x in (m.group(1), m.group(3)))
-            rep.setdefault(m.group(2), set()).add(key(m.group(1)))
+            s = m.group(2) or m.group(3)
+            d.setdefault(s, set()).update(key(x) for x in (m.group(1), m.group(4)))
+            rep.setdefault(s, set()).add(key(m.group(1)))
     return d, rep
 def objs(f):   # unit key -> object paths of one link side
     o = {}

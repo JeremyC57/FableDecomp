@@ -414,7 +414,7 @@ for a in sorted(rows, key=lambda a: (a not in set(par.values()), rows.index(a)))
 print(' '.join(out))
 PY
 }
-sy() { grep -oP 'LNK2005: .*\(\K[^()\s]+(?=\) already defined)' $1 | sort -u; }
+sy() { grep -oP 'LNK2005: (.*\(\K[^()\s]+(?=\) already defined)|"?\K[^\s"()]+(?="? already defined))' $1 | sort -u; }   # (N4_TOOLS1) C symbols (`_atexit`) have no parenthesised name
 # (tools02f, S2_SUBDEF-4) gained NEW_LOG HEAD_LOG: the LNK2005 symbols of NEW_LOG that HEAD_LOG lacks, and, for a symbol both logs list, each
 # definer object NEW_LOG names that HEAD_LOG does not (`symbol<TAB>+obj`): an extra copy of an existing clash is a gain too (the symbol-only
 # comparison read "0 gained" when a kit added definers to a clash HEAD already had). Objects are compared by basename, an Option S thin
