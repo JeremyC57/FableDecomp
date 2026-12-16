@@ -1,0 +1,34 @@
+moves 15
+MOVE	01219ec0	standin	->	agree_std	1	_$E1
+MOVE	01219ee0	standin	->	agree_std	1	_$E1
+MOVE	01219f20	standin	->	agree_std	1	_$E1
+MOVE	01219f60	standin	->	agree_std	1	_$E1
+MOVE	01219f80	standin	->	agree_std	1	_$E1
+MOVE	012288c0	split_unknown	->	standin	1	_$E2
+MOVE	01228910	split_unknown	->	standin	1	_$E2
+MOVE	01228920	split_unknown	->	standin	1	_$E2
+MOVE	01228940	split_unknown	->	standin	1	_$E2
+MOVE	01228950	split_unknown	->	standin	1	_$E2
+MOVE	013b7d54	split_fixable	->	agree_pdb	1	
+MOVE	013b7d5c	split_fixable	->	agree_pdb	1	
+MOVE	013b85e0	split_fixable	->	agree_pdb	1	
+MOVE	013b865c	split_fixable	->	agree_pdb	1	
+MOVE	013b8660	split_fixable	->	agree_pdb	1	
+gain_spelling 0
+REC	013b7d54	split_fixable	2	->	agree_pdb	1	?m_strProfileName@CUserProfileManager@@0VCWideString@@A (01219ec0)
+REC	01219ec0	standin	1	->	agree_std	1	_$E1 (self)
+REC	012288c0	split_unknown	2	->	standin	1	_$E2 (01219ec0,self)
+REC	013b7d5c	split_fixable	2	->	agree_pdb	1	?RelaunchSaveGameName@@3VCWideString@@A (01219ee0)
+REC	01219ee0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228910	split_unknown	2	->	standin	1	_$E2 (01219ee0,self)
+REC	013b85e0	split_fixable	2	->	agree_pdb	1	?GVersionString@@3VCCharString@@A (01219f20)
+REC	01219f20	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228920	split_unknown	2	->	standin	1	_$E2 (01219f20,self)
+REC	013b865c	split_fixable	2	->	agree_pdb	1	?GInputFileName@@3VCWideString@@A (01219f60)
+REC	01219f60	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228940	split_unknown	2	->	standin	1	_$E2 (01219f60,self)
+REC	013b8660	split_fixable	2	->	agree_pdb	1	?GEventPackageFileName@@3VCWideString@@A (01219f80)
+REC	01219f80	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228950	split_unknown	2	->	standin	1	_$E2 (01219f80,self)
+REC	0099b510	split_fixable	7	->	split_fixable	7	??1B@@QAE@XZ (00564870) || ??1CWideString@@QAE@XZ (00406e30,009979e0,self) || ?CLandscapeBackgroundPatch_dtor_0099b510@@YIXPAVCLandscapeBackgroundPatch@@@Z (004b7630) || ?Invoke_0099b510@AutoTinyThunk
+REC	0099eae0	split_fixable	57	->	split_fixable	57	??1A@@QAE@XZ (00564870) || ??1CCharString@@QAE@XZ (00433530,00443cf0,008fd2ca,self) || ??1CCharString@N006d41f0@@QAE@XZ (006d41f0) || ??1CCharString@NErase005dcf70@@QAE@XZ (005dcf70) || ??1CCharString

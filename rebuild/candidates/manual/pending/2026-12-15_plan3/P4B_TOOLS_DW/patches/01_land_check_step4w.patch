@@ -1,0 +1,28 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+index 747d013de2..cb99c7667b 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+@@ -65,7 +65,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
+ DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
+ # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
+ if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
+-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py lmap.py hdr_gate.py strongdef_check.py lnk_gained.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
++for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py lmap.py hdr_gate.py strongdef_check.py lnk_gained.py datum_witness.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+ [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
+ # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
+ T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
+@@ -328,6 +328,14 @@ PY
+   S=$S timeout 5400 python3 $LT/lane_merge/equiv_check.py $L/oldinc/rebuild/include rebuild/include $L/EQUIV.tsv $L/eqrows.txt > $L/equiv.log 2>&1 || stop equiv_check
+   bad=$(cut -f1 $L/EQUIV.tsv | sort -u | grep -vxF -f $L/rows.txt | tr '\n' ' '); echo "header equivalence: $(cat $L/eqrows.txt | grep -c .) includers, $(cut -f1 $L/EQUIV.tsv | sort -u | grep -c .) differ (kit rows only: ${bad:-yes})"
+   [ -z "$bad" ] || stop "header change reaches landed rows outside the kit: $bad"; rm -rf $L/oldinc; fi
++step 4w
++# 4w. (P4B_TOOLS_DW, PLAN4 ruling R1b) DATUM_WITNESSES.tsv (row datum_target symbol row_sha1 note): rebuild/oracles/datum_witnesses.tsv lines
++#     (naming_status R501-1: the row's compiled leaf binds that datum; one table witness per pair hides it). Each line is measured, never
++#     taken as asserted (kit/datum_witness.py): a kit row that is an Option S thin row including its parent's file, with the recomputed
++#     naming_status.row_sha1; its step-4 object's `_$E2` relocates to the symbol at datum_target in retail's bytes; the symbol is the table's
++#     only name at that target after step 3; add-only (a refresh only for a row or included file the kit changes). Written before step 8, so
++#     EXPECTED_MOVES reads the moves the landing commits (land_followon.sh runs this script in the shared tree; fin.sh commits rebuild/).
++python3 $KT/datum_witness.py $NR $L || stop "datum witnesses (DATUM_WITNESS.txt): a line the objects or tables do not bear out"
+ step 5
+ # 5. pk_all
+ # PK_DEBT (EXTRA_RULES 2026-11-24, extended to respells / header ports by the 2026-12-15 ruling): a gained NEQ copy listed for this address is

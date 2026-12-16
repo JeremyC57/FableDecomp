@@ -1,0 +1,49 @@
+FABLE_ROOT=$S/wt_p4b  tip=aed8497b2d  kit=P4B_EP0  out=$S/p4b/tools_dw/test_out
+applied 01_land_check_step4w.patch
+applied 02_datum_witness.patch
+PASS  datum_witness.py parses; land_check.sh parses
+PASS  step 4w sits after steps 3 and 4 and before step 8 (lines 176 < 298 < 331 < 519)
+PASS  landing path: land_followon runs land_check.sh in the tree then fin.sh (git add -A rebuild); TOUCH restores rebuild/oracles on a stop
+PASS  1 before TABLE_CHANGES: stop (the stand-in spelling still names the datum); oracle untouched
+PASS  2 the kit's 5 lines: measured (thin row + hash, _$E2 relocation to the datum, table name) and added; nothing removed
+PASS  3 rerun: 5 already present, the oracle unchanged
+PASS  4 a wrong row_sha1: stop, oracle untouched
+PASS  5 a wrong datum_target: stop (the _$E2 relocation resolves to the real datum)
+PASS  6 no OPTION_S line: stop
+PASS  7 a row that is not a kit row: stop
+PASS  8 an existing oracle line (row 0x01219f00, not changed by the kit) cannot be rewritten: stop, oracle untouched
+PASS  9 a duplicate kit line: stop
+PASS  10 no DATUM_WITNESSES.tsv: no-op
+--- pre_table
+datum witnesses: 5 lines fail the measurement (DATUM_WITNESS.txt): 012288c0 01228910 01228920 01228940 01228950
+  012288c0	013b7d54	?m_strProfileName@CUserProfileManager@@0VCWideString@@A	STOP reloc_bindings at the target spells ?g_AutoTinyThunkObject_013b7d54@@3UAutoTinyThunkTarget@@A, ?m_strProfileName@CUserProfileManager@@0VCWideString@@A
+  01228910	013b7d5c	?RelaunchSaveGameName@@3VCWideString@@A	STOP reloc_bindings at the target spells ?RelaunchSaveGameName@@3VCWideString@@A, ?g_AutoTinyThunkObject_013b7d5c@@3UAutoTinyThunkTarget@@A
+  01228920	013b85e0	?GVersionString@@3VCCharString@@A	STOP reloc_bindings at the target spells ?GVersionString@@3VCCharString@@A, ?g_AutoTinyThunkObject_013b85e0@@3UAutoTinyThunkTarget@@A
+--- real
+datum witnesses: 5 added, 0 refreshed, 0 already present (measured: thin row + hash, _$E2 relocation to the datum, table name)
+--- again
+datum witnesses: 0 added, 0 refreshed, 5 already present (measured: thin row + hash, _$E2 relocation to the datum, table name)
+--- sha
+datum witnesses: 1 lines fail the measurement (DATUM_WITNESS.txt): 012288c0
+  012288c0	013b7d54	?m_strProfileName@CUserProfileManager@@0VCWideString@@A	STOP row_sha1 000000000000 != recomputed a6185c9bc6dc
+--- tgt
+datum witnesses: 1 lines fail the measurement (DATUM_WITNESS.txt): 01228910
+  01228910	013b7d54	?RelaunchSaveGameName@@3VCWideString@@A	STOP _$E2 relocation resolves to 013b7d5c; reloc_bindings at the target spells ?m_strProfileName@CUserProfileManager@@0VCWideString@@A
+--- opt
+datum witnesses: 5 lines fail the measurement (DATUM_WITNESS.txt): 012288c0 01228910 01228920 01228940 01228950
+  012288c0	013b7d54	?m_strProfileName@CUserProfileManager@@0VCWideString@@A	STOP no OPTION_S.tsv line (the row must be an Option S thin row)
+  01228910	013b7d5c	?RelaunchSaveGameName@@3VCWideString@@A	STOP no OPTION_S.tsv line (the row must be an Option S thin row)
+  01228920	013b85e0	?GVersionString@@3VCCharString@@A	STOP no OPTION_S.tsv line (the row must be an Option S thin row)
+--- row
+datum witnesses: 1 lines fail the measurement (DATUM_WITNESS.txt): 012288c0
+  012288c0	013b7d54	?m_strProfileName@CUserProfileManager@@0VCWideString@@A	STOP not a kit row or owner
+--- ref
+datum witnesses: 1 lines fail the measurement (DATUM_WITNESS.txt): 01219f00
+  01219f00	013b83d0	?GGame@@3VCGame@@A	STOP no OPTION_S.tsv line (the row must be an Option S thin row); row_sha1 111111111111 != recomputed c93b2376faf5; no step-4 object /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96b
+--- dup
+datum witnesses: 1 lines fail the measurement (DATUM_WITNESS.txt): 012288c0
+  012288c0	013b7d54	?m_strProfileName@CUserProfileManager@@0VCWideString@@A	STOP duplicate line in the kit
+--- none
+datum witnesses: none
+P4B_TOOLS_DW_TEST_PASS
+tree reset, patches reversed
