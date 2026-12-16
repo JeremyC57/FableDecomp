@@ -1,0 +1,4 @@
+old	new	address	note
+?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	00ac56f0	the vftable slot-2 reference to 0x00AC51D0 (its S2_E2X self)
+??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	006e11f0	the stand-in params destructors call ~CBaseClassNonCopyable 0x0099A300 under the PDB spelling
+??0CBaseClassNonCopyable@X_006e11f0@@QAE@XZ	??0CBaseClassNonCopyable@@IAE@XZ	006e11f0	the stand-in params constructors call CBaseClassNonCopyable() 0x0099A2F0 under the PDB spelling

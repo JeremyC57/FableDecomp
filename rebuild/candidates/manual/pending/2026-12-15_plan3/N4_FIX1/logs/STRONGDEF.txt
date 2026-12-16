@@ -1,0 +1,1 @@
+SAME	0x006C1DD0 new self (pickany) v 0x006C0B20 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilt [comdat_cmp IDENTICAL]

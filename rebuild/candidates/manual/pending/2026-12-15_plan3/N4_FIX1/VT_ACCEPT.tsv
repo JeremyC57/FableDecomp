@@ -1,0 +1,2 @@
+address	verdict
+00ac56f0	GATE2 BAD, the HEAD verdict with slot 2 corrected: the vftable now names the S2_E2X self ?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ (0x00AC51D0) where HEAD named the removed ?AV spelling (BAD); slots 0, 1 and 3-8 are unchanged from HEAD
