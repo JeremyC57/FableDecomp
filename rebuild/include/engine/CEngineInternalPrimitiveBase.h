@@ -120,7 +120,7 @@ public:
  // ?GetAlphaIncludingDistanceFade@CEngineInternalPrimitiveBase@@QAEEM@Z with the body of the landed out-of-line copy 0x00BA7B30 (same text),
  // expanded by the row (0x00BBDF95..0x00BBE03B). GFFastFloatToLong is the shared retail-asm helper (engine/GFFastFloatToLong.h).
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_GETALPHAINCLUDINGDISTANCEFADE_FORCEINLINE
- // The body holds the retail-asm float-to-int helper, and VC7.1 does not expand a plain inline function that contains `__asm`
+ // The body holds the retail-asm float-to-int helper, and VC7.1 does not expand a plain inline function that contains inline assembly
  // (the row then calls 0x00BA7B30: 535 bytes); retail expands it (0x00BBE01C `fld` / 0x00BBE024 `fistp [edx]` in the row).
  FABLE_FORCEINLINE
 #endif
@@ -266,6 +266,11 @@ class CEngineSceneGridCell;
 #pragma pack(push, 1)
 class CEngineInternalPrimitiveBase {
 public:
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLEARPRIMITIVELIST
+    // Opt-in (PLAN3 S2_CPL, rows 0x00B4AAA0 / 0x00B93660): ?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z (Ego_r.pdb +
+    // FableWin.pdb), the static __fastcall list clear at 0x00B8FEE0. Static member only: no layout change.
+    static void FABLE_FASTCALL ClearPrimitiveList(CEngineInternalPrimitiveBase* first);
+#endif
 #ifdef FABLE_RETAIL_RENDERER_FRAME_INTERPOLATION_PASS32
     // FableWin 02DA8B40 and Ego_d Engine_Primitive_Renderer.obj. Retail 00B31D10.
     static void FABLE_FASTCALL SetCurrentInterpolateInfo(const CEngineInterpolationInfo& info);

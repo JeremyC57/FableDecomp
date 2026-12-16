@@ -23893,7 +23893,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ??1CUniqueVertex@QuadricOptimiserInternals@@QAE@XZ	00ad4a70	00ad84d0
 ?_M_erase@CContractionMultimap@QuadricOptimiserInternals@@QAEXPAUCTreeNode@2@@Z	00ad3fb0	00ad84d0
 ??_7CEnginePrimitiveRenderer2D@@6B@	012a2308	00b4aaa0
-?CEngineInternalPrimitiveBase_ClearPrimitiveList@@YIXPAVCEngineInternalPrimitiveBase@@@Z	00b8fee0	00b4aaa0
 __imp___strupr	0144002c	00c0c910
 ??1CCriminalStatusMap@@QAE@XZ	00580a64	005814e5
 ??1CMarriageList@@QAE@XZ	0057fdbd	005814e5

@@ -30612,3 +30612,4 @@ address	symbol	status	leaf_given
 0092ed40	?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z	RELOCATION_MATCH	?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z
 00860300	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ
 0094b740	?Update@CAIStateGroup_SitInPub@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_SitInPub@@MAEXXZ
+00b8fee0	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z	RELOCATION_MATCH	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z

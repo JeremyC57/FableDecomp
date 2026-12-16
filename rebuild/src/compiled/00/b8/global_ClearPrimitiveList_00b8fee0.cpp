@@ -1,4 +1,6 @@
-// Leaf: ?CEngineInternalPrimitiveBase_ClearPrimitiveList@@YIXPAVCEngineInternalPrimitiveBase@@@Z
+// Leaf: ?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z
+// Name fix (PLAN3 S2_CPL, Ego_r.pdb + FableWin.pdb ?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z, as 0x00B94B50 binds it):
+//   0x00B8FEE0 is the static __fastcall member CEngineInternalPrimitiveBase::ClearPrimitiveList, declared in the local model (was the free function CEngineInternalPrimitiveBase_ClearPrimitiveList) (same code: ecx = the first primitive).
 class CEngineInternalPrimitiveBase
 { public:
     char pad0[0x20];
@@ -8,9 +10,10 @@ class CEngineInternalPrimitiveBase
     void* RefPrimitive;      // +0x3c
     void* NextLayerMask;      // +0x40
     void* RefLayerMask;      // +0x44
+    static void __fastcall ClearPrimitiveList(CEngineInternalPrimitiveBase* self);   // Ego_r.pdb / FableWin.pdb static __fastcall
 };
 
-void __fastcall CEngineInternalPrimitiveBase_ClearPrimitiveList(CEngineInternalPrimitiveBase* self)
+void __fastcall CEngineInternalPrimitiveBase::ClearPrimitiveList(CEngineInternalPrimitiveBase* self)
 {
     CEngineInternalPrimitiveBase* p = self;
     while (p != 0)

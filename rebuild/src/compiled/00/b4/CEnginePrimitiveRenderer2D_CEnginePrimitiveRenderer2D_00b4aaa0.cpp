@@ -1,5 +1,7 @@
 // CEnginePrimitiveRenderer2D::~CEnginePrimitiveRenderer2D() -- clear primitive chains, release counted managers, then the manager array and CEngineComponent state; retail 0x00b4aaa0 is 272 bytes.
-// Leaf: ??1CEnginePrimitiveRenderer2D
+// Leaf: ??1CEnginePrimitiveRenderer2D@@UAE@XZ
+// Name fix (PLAN3 S2_CPL, Ego_r.pdb + FableWin.pdb ?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z, as 0x00B94B50 binds it):
+//   0x00B8FEE0 is the static __fastcall member CEngineInternalPrimitiveBase::ClearPrimitiveList, declared by engine/CEngineInternalPrimitiveBase.h under FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLEARPRIMITIVELIST (was a free-function stand-in) (same code: ecx = the first primitive).
 // Retail calls: ClearPrimitiveList @ 0x00B8FEE0; CCPPointerInfo::DeleteFunc and operator delete @ 0x00BFE9BC; _Destroy_range @ 0x00B38930; free @ 0x00BFEA14; CEngineComponent::~CEngineComponent @ 0x00B59730.
 // The real generated donor headers are included as *_PDB names. Their CArray footprint is 0x10 bytes, but retail stores its three native pointers at +0x0c..+0x14 (0x0c bytes), moving manager pairs/list heads four bytes earlier. The class below is this explicit retail projection. The renderer and component use genuine virtual destructors; VC7.1 supplies the destructor-phase vptr stores.
 #include <stddef.h>
@@ -12,6 +14,7 @@
 #include "engine/CEngineComponent.h"
 #undef CEngineComponent
 
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLEARPRIMITIVELIST
 #include "engine/CEngineInternalPrimitiveBase.h"
 
 class CEnginePrimitiveManager;
@@ -48,7 +51,6 @@ template<class T> class CCountedPointer { public:
     }
 };
 
-extern void FABLE_FASTCALL CEngineInternalPrimitiveBase_ClearPrimitiveList(CEngineInternalPrimitiveBase* first); // 0x00B8FEE0
 
 namespace std {
 struct __false_type {};
@@ -103,6 +105,6 @@ FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveRenderer2D, First2DDisplacementPrim
 
 CEnginePrimitiveRenderer2D::~CEnginePrimitiveRenderer2D()
 {
-    CEngineInternalPrimitiveBase_ClearPrimitiveList(First2DPrim);
-    CEngineInternalPrimitiveBase_ClearPrimitiveList(First2DDisplacementPrim);
+    CEngineInternalPrimitiveBase::ClearPrimitiveList(First2DPrim);
+    CEngineInternalPrimitiveBase::ClearPrimitiveList(First2DDisplacementPrim);
 }

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00b4aaa0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00b4aaa0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b4aaa0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer2D (engine/CEnginePrimitiveRenderer2D.h)
+00b4aaa0   RELOCATION_MATCH PASS   ~CEnginePrimitiveRenderer2D
+00b8fee0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00b8fee0   MATCH            PASS   ClearPrimitiveList
+00b93660   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00b93660   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00b93660   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00b93660   WARN SHARED_HEADER_AVAILABLE CEngineSceneGridCell (engine/CEngineSceneGridCell.h)
+00b93660   RELOCATION_MATCH PASS   ~CEngineSceneGridCell
+
+WINS: 3
+  00b4aaa0 RELOCATION_MATCH CEnginePrimitiveRenderer2D::??1CEnginePrimitiveRenderer2D@@UAE@XZ
+  00b8fee0 MATCH _global::?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z
+  00b93660 RELOCATION_MATCH CEngineSceneGridCell::??1CEngineSceneGridCell@@QAE@XZ

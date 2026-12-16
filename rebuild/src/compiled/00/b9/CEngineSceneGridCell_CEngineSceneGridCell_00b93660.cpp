@@ -1,5 +1,7 @@
 // CEngineSceneGridCell::~CEngineSceneGridCell() -- clear the cell's primitive list, then destroy the two group-primitive handles (last first): each notifies its primitive when it held the last reference and releases it
-// Leaf: ??1CEngineSceneGridCell
+// Leaf: ??1CEngineSceneGridCell@@QAE@XZ
+// Name fix (PLAN3 S2_CPL, Ego_r.pdb + FableWin.pdb ?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z, as 0x00B94B50 binds it):
+//   0x00B8FEE0 is the static __fastcall member CEngineInternalPrimitiveBase::ClearPrimitiveList, declared by engine/CEngineInternalPrimitiveBase.h under FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLEARPRIMITIVELIST (was a forward declaration and a free-function stand-in) (same code: ecx = the first primitive).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B93660, length 118 bytes (+ int3 padding).
 // Callees: ClearPrimitiveList(CEngineInternalPrimitiveBase*) @ 0x00B8FEE0 (__fastcall, the first primitive in ecx),
 // virtual slot 3 (last-handle notification, the handle as argument) and slot 1 (destroy) of the persistent primitive,
@@ -53,7 +55,8 @@ class CEnginePrimitiveHandle : public CBaseClass { public:       // vtable 0x012
     }
 };
 
-class CEngineInternalPrimitiveBase;
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLEARPRIMITIVELIST
+#include "engine/CEngineInternalPrimitiveBase.h"
 
 class CEngineSceneGridCell { public:                      // 0x48 bytes (PDB layout, matches retail)
     CEngineSceneGridCell*         Parent;          // +0x00
@@ -75,9 +78,7 @@ class CEngineSceneGridCell { public:                      // 0x48 bytes (PDB lay
     ~CEngineSceneGridCell();
 };
 
-void __fastcall CEngineInternalPrimitiveBase_ClearPrimitiveList(CEngineInternalPrimitiveBase* first);   // 0x00B8FEE0
-
 CEngineSceneGridCell::~CEngineSceneGridCell()
 {
-    CEngineInternalPrimitiveBase_ClearPrimitiveList(FirstPrimitive);
+    CEngineInternalPrimitiveBase::ClearPrimitiveList(FirstPrimitive);
 }
