@@ -877,3 +877,12 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   of the emitting unit, home pick-any through the inline definition), never by making the inline copier declaration-only. Header-inline
   needs two witnesses: the unit's VC7.1 object emits the ctor in Ego_r's slot, and the retail addresses of the neighbouring procs run in
   order around the row. S2_PGC (0x00AF08D0) was stopped mid-gate on this and is held for that route; 0x00AF0880 is the same case.
+  **Amendment (advisor, 2026-12-16, S2_PGC2):** the accepted header-inline witnesses are both PDBs' object order plus the retail
+  address order with template COMDAT neighbours on both sides. The unit object's emission slot is read only when the parent TU emits
+  those neighbours (a one-row parent TU cannot show it). S2_PGC2 (ceae79097e) landed on that basis; S2_PGC is superseded and never
+  re-queued. 0x00AF0880 follows on the same route, and its kit shows the parent object emits the 2D ctor before the 3D one.
+- **Efficiency budget (owner-approved review, advisor ruling, 2026-12-16).** Each row or unit gets one ruling and one build round; if
+  it does not close, it gets a T3 line plus a FINDINGS note with the measured evidence and the agent moves on (not retroactive to
+  N1_DIS). Batchable respells go in one `respell_batch` kit per family up to PLAN3 section 4's sizes; thin-row, unit, table-only and S
+  kits stay single. Every kit report and handback states tracker moves per kit. Rulings go only to a live agent: a message to an agent
+  that has handed back resumes it (rounds 13 and 14 both took S2_PGC2).

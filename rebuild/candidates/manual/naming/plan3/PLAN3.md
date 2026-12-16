@@ -350,3 +350,25 @@ name has a line in the module's class table; no new spelling is bound at a secon
 9. **0x012B4E08 (n14 OPEN-1).** It reads agree_std under `??_7CMemoryStream@@6B@`, a name in no PDB set, because the tracker
    classes every `??_7` as a compiler name (GOTCHAS 586). Recommendation: the tracker should class a `??_7` by its class name
    (PDB, RTTI, descriptive, or stand-in); expect agree_std to drop and the vftable families to grow.
+
+---
+
+## Addendum 2026-12-16: efficiency review (owner-approved, advisor ruling)
+
+Measured after 99 PLAN3 landings (open total 19,175 -> about 18,850; agree_pdb +445):
+- **The queue is not the bottleneck; prep is.** Four landings ran in about 25 minutes between 01:12 and 03:37, and those kits made
+  7 tracker moves, against 13 to 26 per kit for the batched E2 kits S2_E2T/U/V. Both agents had drifted onto single hard leftovers.
+- **Pilot rates:** S2_01 passed 10 / 16 (62.5 %; respell_existing_model 9 / 13, header_test_first 0 / 2). S1_SW1 (letters-only over
+  S1_01..S1_46) closed 18 / 26 (69 %). The S1_01..S1_46 hand range kits had not started; S2_02..S2_07 have landed.
+- **K02 thin-row share: 21 of 59 (36 %).** Per section 3, that is low: E1 / D4 become header rounds and drop behind STLport, and
+  the thin-row generator and `slot_owner` (G4) are not built now. `kit_merge` (G4) is deferred until kits wait behind each other.
+
+Changes:
+1. N2 works S2_08..S2_46 in order, batching respells per family up to section 4's sizes; straddle and E2 leftovers are taken only
+   inside the range being worked.
+2. A third agent runs the S1 row-range sweep with the existing tools, starting with the S1_01 pilot. It records the pass rate per
+   kind and route and comes back before sweeping. If the pilot passes under 30 %, it is brought back before more sweep work starts.
+3. Budget rule: one ruling and one build round per row or unit, then T3 + FINDINGS (EXTRA_RULES, 2026-12-16).
+4. N1 finishes the N1_DIS set and hands back; its successor takes K04-K06 groups O / F / W / T, then the remaining section 3 order
+   (E1 / D4 now behind STLport).
+5. Every handback reports tracker moves per kit.
