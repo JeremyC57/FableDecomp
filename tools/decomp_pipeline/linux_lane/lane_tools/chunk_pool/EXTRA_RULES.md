@@ -977,4 +977,9 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   - B2-R1, a compiler-generated destructor whose bytes a ctor unit emits but whose `??_G` neighbour comes out framed: before any kit,
     one probe of the unit's pragma state at the point the compiler-generated functions are emitted (close an `optimize("y",off)` left
     open after the ctor). Pass: the unit is home for both and they thin-row. Fail: one T3 line. Never book the framed copy.
+  - R10, static datum identity from initializer procs: a `dynamic initializer for 'X'` (or atexit) proc in both PDBs at the same
+    object and ordinal, with a pinned place in retail's initializer order, is two-PDB evidence for X. A placement that used the row's
+    own current name is a consistency check, not proof. No anonymous-namespace hash is asserted from a PDB (retail's RTTI hashes
+    differ from the PDBs' TPI hashes). The mechanism that closes such records is a measured tools change, counted apart in the
+    tracker.
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
