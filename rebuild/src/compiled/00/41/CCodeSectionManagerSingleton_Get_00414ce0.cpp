@@ -1,5 +1,5 @@
 // CCodeSectionManagerSingleton::Get() -- lazily create the one CCodeSectionManager (0x2C bytes) into its static counted pointer and return the object
-// Leaf: ?Get@CCodeSectionManagerSingleton@@
+// Leaf: ?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00414CE0, 66 bytes. Callees: operator new 0x00BFEA1A,
 // CCodeSectionManager::CCodeSectionManager 0x009F0320 (stores RTTI vtable 0x0129C764), the
 // counted-pointer Reset 0x00413590 (landed as CCountedPointer<CIPhysicsFacesSegmentBase const>::Reset,
@@ -14,29 +14,13 @@
 // right; the class is established from the constructor's vtable (CCodeSectionManager) and the
 // landed CQuestManager::DeactivateQuest 0x004B3A20, which inlines the same create-on-first-use.
 // The only caller is 0x00CB5CC8, inside the manifest's AddScript 0x00CB5C90.
-class CCodeSectionManager { public:
-    unsigned char m_body[0x2C];
-    CCodeSectionManager();                        // 0x009F0320
-};
+// Naming (N3 S1_CSM1, PLAN3 header route): Ego_r + FableWin ?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ,
+//   the header CTBaseSingleton<T>::Get (engine/CTBaseSingleton.h) for T = CCodeSectionManager (engine/CCodeSectionManager.h), explicitly
+//   instantiated here: the same 66 bytes. Its callees take their PDB spellings: CCountedPointer<CCodeSectionManager>::Reset (0x00413590,
+//   Ego_r + FableWin; declared only, FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL) and the private static
+//   CTBaseSingleton<CCodeSectionManager>::PClass (0x013CAA68, Ego_d). The local CCountedCodeSectionManagerPointer /
+//   CCodeSectionManagerSingleton stand-ins are gone.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#include "engine/CCodeSectionManager.h"
 
-struct SCountBlock;
-
-struct CCountedCodeSectionManagerPointer {
-    CCodeSectionManager* m_pObject;               // +0
-    SCountBlock* m_pCount;                        // +4
-    void Reset(CCodeSectionManager* object);      // 0x00413590
-    CCountedCodeSectionManagerPointer& operator=(CCodeSectionManager* object) { Reset(object); return *this; }
-};
-
-extern CCountedCodeSectionManagerPointer g_CodeSectionManagerSingleton;   // 0x013CAA68
-
-struct CCodeSectionManagerSingleton {
-    static CCodeSectionManager* __fastcall Get();
-};
-
-CCodeSectionManager* __fastcall CCodeSectionManagerSingleton::Get()
-{
-    if (g_CodeSectionManagerSingleton.m_pObject == 0)
-        g_CodeSectionManagerSingleton = new CCodeSectionManager;
-    return g_CodeSectionManagerSingleton.m_pObject;
-}
+template CCodeSectionManager& CTBaseSingleton<CCodeSectionManager>::Get();

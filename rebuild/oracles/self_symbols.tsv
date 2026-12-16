@@ -176,7 +176,7 @@ address	symbol	status	leaf_given
 00413480	??_GCConsoleInputBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCConsoleInputBase@@UAEPAXI@Z
 00413700	?GetTypeAsString@CConsoleVariable@@EBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetTypeAsString@CConsoleVariable@@EBE?AVCCharString@@XZ
 004138d0	?GFParseCommandLine@@YIXPBD@Z	RELOCATION_MATCH	?GFParseCommandLine@@
-00414ce0	?Get@CCodeSectionManagerSingleton@@SIPAVCCodeSectionManager@@XZ	RELOCATION_MATCH	?Get@CCodeSectionManagerSingleton@@
+00414ce0	?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ	RELOCATION_MATCH	?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ
 00414de0	??0CIndexBuffer@@QAE@H@Z	MATCH	??0CIndexBuffer@
 00414e00	??$_Destroy@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	RELOCATION_MATCH	_Destroy<CCharString *>
 00414e30	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z	RELOCATION_MATCH	??0CStringParser@@

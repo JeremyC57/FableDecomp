@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00414ce0   WARN STANDIN_LEAF ?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ (catalog CCodeSectionManagerSingleton::Get; names another function)
+00414ce0   RELOCATION_MATCH PASS   Get
+
+WINS: 1
+  00414ce0 RELOCATION_MATCH CCodeSectionManagerSingleton::?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ
