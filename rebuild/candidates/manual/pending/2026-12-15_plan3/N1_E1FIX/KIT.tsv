@@ -1,0 +1,7 @@
+# PLAN3 N1 round 10 kit N1_E1FIX: the two implicit destructors N1_E1C left with no definer (0x0090010E, 0x00900533) are defined again: BalverineCornered by its ctor unit ported onto the shared header (route A), WanderAroundShops by the restored pre-N1_E1C 0x009000F2 TU (fallback B)
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009000f2	E1_fix	self	self	revert_pre_e1c_leafeq	?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z	009000f2	N1_E1C reversed (fallback B)
+0090010e	E1_fix	self	self	option_s_thin_regrade	??1CAIStateGroup_WanderAroundShops@@UAE@XZ	0090010e	unchanged spelling; exact-case include
+009004e0	E1_fix	self	self	unit_owner_port_leafeq	??0CAIStateGroup_BalverineCornered@@QAE@XZ	009004e0	unchanged spelling; header port
+00900517	E1_fix	self	self	option_s_thin_leafeq	??_GCAIStateGroup_BalverineCornered@@UAEPAXI@Z	00900517	unchanged spelling
+00900533	E1_fix	self	self	option_s_thin_regrade	??1CAIStateGroup_BalverineCornered@@UAE@XZ	00900533	unchanged spelling; exact-case include

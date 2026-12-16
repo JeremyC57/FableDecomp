@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?CAIStateGroup_MazeBase_Destruct@@YIXPAX@Z	008fdf0f	00900744	N1_MZB: 0x00900744 was its only binder (source grep: no other landed source or test names CAIStateGroup_MazeBase_Destruct) and now binds the PDB ??1CAIStateGroup_MazeBase@@UAE@XZ, the new self of 0x008FDF0F

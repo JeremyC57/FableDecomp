@@ -1,0 +1,4 @@
+# PLAN3 N1 round 10 kit N1_MZB: 0x008FDF0F takes its PDB name ~CAIStateGroup_MazeBase as a thin row of 0x00900744, freeing 8 held E1 rows
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00900744	E1_callee	callee	X_callee	unit_owner_port_leafeq	?CAIStateGroup_MazeBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	00900744	callee respell only
+008fdf0f	E1_callee	self	self	option_s_thin_respell_regrade	??1CAIStateGroup_MazeBase@@UAE@XZ	008fdf0f	was @FableDestVal_008fdf0f@4

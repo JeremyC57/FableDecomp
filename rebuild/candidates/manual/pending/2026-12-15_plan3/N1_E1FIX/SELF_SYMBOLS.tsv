@@ -1,0 +1,5 @@
+009000f2	?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0090010e	??1CAIStateGroup_WanderAroundShops@@UAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_WanderAroundShops@@UAE@XZ
+009004e0	??0CAIStateGroup_BalverineCornered@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_BalverineCornered@@QAE@XZ
+00900517	??_GCAIStateGroup_BalverineCornered@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_BalverineCornered@@UAEPAXI@Z
+00900533	??1CAIStateGroup_BalverineCornered@@UAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_BalverineCornered@@UAE@XZ

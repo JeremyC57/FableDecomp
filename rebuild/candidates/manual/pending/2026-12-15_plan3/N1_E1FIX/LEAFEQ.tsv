@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+009000f2	??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z	?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+009004e0	??0CAIStateGroup_BalverineCornered@@QAE@XZ	??0CAIStateGroup_BalverineCornered@@QAE@XZ
+00900517	??_GCAIStateGroup_BalverineCornered@@UAEPAXI@Z	??_GCAIStateGroup_BalverineCornered@@UAEPAXI@Z

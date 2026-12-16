@@ -1,0 +1,6 @@
+screen.py stop (coordinator, after the census at be1e7e2ca5; recorded by N1_E1FIX):
+an E1 row whose source a landed row #includes (matched case-insensitively: the wine lane resolves include names that way) is carried
+with its includers (as owners, regraded) or dropped. Before any thin-row kit, run an includer grep on every row it thin-rows, e.g.
+  grep -rliE '#include *"[^"]*(<addr1>|<addr2>|...)[^"]*\.cpp"' rebuild/src rebuild/tests
+N1_E1C missed this: 0x0090010E and 0x00900533 included the renamed ??_G sources 0x009000F2 / 0x00900517 by their old lowercase names.
+N1_RS (36a99fe944) ran the grep on its 8 joiners: no includer.
