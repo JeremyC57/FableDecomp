@@ -1,0 +1,21 @@
+01219fe0.obj : error LNK2005: "class CWideString GForceStartingHolySite" (?GForceStartingHolySite@@3VCWideString@@A) already defined in 01228980.obj
+0121a3e0.obj : error LNK2005: "class CWideString GResetProgressTipText" (?GResetProgressTipText@@3VCWideString@@A) already defined in 01228c40.obj
+0121a400.obj : error LNK2005: "class CWideString GResetProgressTipTitleText" (?GResetProgressTipTitleText@@3VCWideString@@A) already defined in 01228c50.obj
+0121e140.obj : error LNK2005: "public: static class CCharString CLevelLoader::LoadAllSectionName" (?LoadAllSectionName@CLevelLoader@@2VCCharString@@A) already defined in 012293e0.obj
+0121e600.obj : error LNK2005: "class CCharString const PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME" (?PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B) already defined in 01229650.obj
+0121e620.obj : error LNK2005: "class CCharString const SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME" (?SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B) already defined in 01229660.obj
+0121e640.obj : error LNK2005: "class CCharString const START_WEAPON_POINT_NAME" (?START_WEAPON_POINT_NAME@@3VCCharString@@B) already defined in 01229670.obj
+0121e660.obj : error LNK2005: "class CCharString const END_WEAPON_POINT_NAME" (?END_WEAPON_POINT_NAME@@3VCCharString@@B) already defined in 01229680.obj
+0121e680.obj : error LNK2005: "class CCharString const START_WEAPON_POINT_NAME_2" (?START_WEAPON_POINT_NAME_2@@3VCCharString@@B) already defined in 01229690.obj
+0121e6a0.obj : error LNK2005: "class CCharString const END_WEAPON_POINT_NAME_2" (?END_WEAPON_POINT_NAME_2@@3VCCharString@@B) already defined in 012296a0.obj
+0121e6c0.obj : error LNK2005: "class CCharString const MAIN_FOCAL_POSITION_NAME" (?MAIN_FOCAL_POSITION_NAME@@3VCCharString@@B) already defined in 012296b0.obj
+0121e6e0.obj : error LNK2005: "class CCharString const CAMERA_FOCAL_POSITION_NAME" (?CAMERA_FOCAL_POSITION_NAME@@3VCCharString@@B) already defined in 012296c0.obj
+0121e700.obj : error LNK2005: "class CCharString const TARGETING_CURSOR_POSITION_NAME" (?TARGETING_CURSOR_POSITION_NAME@@3VCCharString@@B) already defined in 012296d0.obj
+0121e720.obj : error LNK2005: "class CCharString const EYE_LEFT_DUMMY_OBJECT_NAME" (?EYE_LEFT_DUMMY_OBJECT_NAME@@3VCCharString@@B) already defined in 012296e0.obj
+0121e960.obj : error LNK2005: "class CCharString const ACTION_POINT" (?ACTION_POINT@@3VCCharString@@B) already defined in 01229800.obj
+0121e980.obj : error LNK2005: "class CCharString const ACTION_POINT_01" (?ACTION_POINT_01@@3VCCharString@@B) already defined in 01229810.obj
+0121ea80.obj : error LNK2005: "class CCharString const CHIMNEY_FOCUS_START_NAME" (?CHIMNEY_FOCUS_START_NAME@@3VCCharString@@B) already defined in 01229890.obj
+0121eb60.obj : error LNK2005: "class CCharString const STAB_POS" (?STAB_POS@@3VCCharString@@B) already defined in 01229900.obj
+01224ce0.obj : error LNK2005: "class CCharString * NPCAttitudeStrings" (?NPCAttitudeStrings@@3PAVCCharString@@A) already defined in 0122aef0.obj
+0121e210.obj : error LNK2005: "private: static class CCharString const * const CTCWife::CourtingAdviceGroupNames" (?CourtingAdviceGroupNames@CTCWife@@0QBVCCharString@@B) already defined in 012294a0.obj
+0121f280.obj : error LNK2005: "private: static class CCharString const * const CTCOracleMinigame::SymbolStrings" (?SymbolStrings@CTCOracleMinigame@@0QBVCCharString@@B) already defined in 01229df0.obj

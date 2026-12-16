@@ -1,0 +1,35 @@
+datum	thunk	init	class	pdb	init_binds_pdb	other_standin_binders
+01388a80	-	0121f7c0	no_thunk_row	?JACK_POWERUP_DURATION@?A0xcee9a82c@@3JA	n	?g_01388a80@@3JA:0121f780,0121f7a0,0121f7c0
+013b866c	01228980	01219fe0	A_ep1_shape	?GForceStartingHolySite@@3VCWideString@@A	y	-
+013b89d8	01228c40	0121a3e0	A_ep1_shape	?GResetProgressTipText@@3VCWideString@@A	y	-
+013b89dc	01228c50	0121a400	A_ep1_shape	?GResetProgressTipTitleText@@3VCWideString@@A	y	-
+013b8c14	-	01229030	no_thunk_row	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A	n	?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBUCThingDef@@@@A:005d9320 | ?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCThingBaseDef@@@@A:005d94b0,01229030
+013bab08	012293e0	0121e140	A_ep1_shape	?LoadAllSectionName@CLevelLoader@@2VCCharString@@A	y	-
+013babd0	012295f0	0121e480	B_init_binds_standin	?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B	n	?AttitudeStrings@COpinionReactionManager@@2PAVCCharString@@A:0121e480
+013bac30	01229650	0121e600	A_ep1_shape	?PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B	y	-
+013bac34	01229660	0121e620	A_ep1_shape	?SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B	y	-
+013bac38	01229670	0121e640	A_ep1_shape	?START_WEAPON_POINT_NAME@@3VCCharString@@B	y	-
+013bac3c	01229680	0121e660	A_ep1_shape	?END_WEAPON_POINT_NAME@@3VCCharString@@B	y	-
+013bac40	01229690	0121e680	A_ep1_shape	?START_WEAPON_POINT_NAME_2@@3VCCharString@@B	y	-
+013bac44	012296a0	0121e6a0	A_ep1_shape	?END_WEAPON_POINT_NAME_2@@3VCCharString@@B	y	-
+013bac48	012296b0	0121e6c0	A_ep1_shape	?MAIN_FOCAL_POSITION_NAME@@3VCCharString@@B	y	-
+013bac4c	012296c0	0121e6e0	A_ep1_shape	?CAMERA_FOCAL_POSITION_NAME@@3VCCharString@@B	y	-
+013bac50	012296d0	0121e700	A_ep1_shape	?TARGETING_CURSOR_POSITION_NAME@@3VCCharString@@B	y	-
+013bac54	012296e0	0121e720	A_ep1_shape	?EYE_LEFT_DUMMY_OBJECT_NAME@@3VCCharString@@B	y	-
+013bac9c	01229800	0121e960	A_ep1_shape	?ACTION_POINT@@3VCCharString@@B	y	-
+013baca0	01229810	0121e980	A_ep1_shape	?ACTION_POINT_01@@3VCCharString@@B	y	-
+013bacb4	01229860	0121ea20	A2_ep1_shape_plus_other_binders	?SHOT_CREATION_DUMMY@@3VCCharString@@B	y	?SHOT_CREATION_DUMMY@@3VCCharString@@A:007bf000
+013bacc0	01229890	0121ea80	A_ep1_shape	?CHIMNEY_FOCUS_START_NAME@@3VCCharString@@B	y	-
+013bacdc	01229900	0121eb60	A_ep1_shape	?STAB_POS@@3VCCharString@@B	y	-
+013bace4	01229920	0121eba0	A2_ep1_shape_plus_other_binders	?ST_HEAD_TURN_H@@3VCCharString@@B	y	?g_CCharString_013bace4@@3VCCharString@@A:00753ba0
+013bace8	01229930	0121ebc0	A2_ep1_shape_plus_other_binders	?ST_HEAD_TURN_V@@3VCCharString@@B	y	?g_CCharString_013bace8@@3VCCharString@@A:00753ba0
+013bc870	-	01223d20	no_thunk_row	?Manager@CThreadedFile@@0VCThreadedFileManager@@A	n	?g_AutoTinyThunkObject_013bc870@@3UAutoTinyThunkTarget@@A:0098f0e0,0098f370,0122a4d0 | ?g_CThreadedFileManager_013bc870@@3VCThreadedFileManager@@A:01223d20 | ?g_ThreadedFileManager@@3VCThreadedFileManager@@A:00401b80,0098ec40,0098ec70,0098ec90,0098f350,00991450
+013c82f8	-	0122a610	no_thunk_row	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A	n	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A:01223fc0,0122a610
+013ca79c	0122a6a0	01224010	B_init_binds_standin	?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A	n	?g_BankFileManager@@3UCBankFileManager@@A:00401b80 | ?g_BankFileManager@@3VCBankFileManager@@A:009d06f0,00b3b8e0 | ?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A:01224010 | ?g_bankFileManager@@3UCBankFileManager@@A:009cb960,009d9a30
+013ca828	0122a780	012240a0	A2_ep1_shape_plus_other_binders	?GDefStringTable@@3VCDefStringTable@@A	y	?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A:005dcf70
+013caa38	0122a890	012241b0	B_init_binds_standin	?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	n	?g_9e9fb0@@3PAUGI2@@A:009e9fb0 | ?g_FableProgressDisplayObject_013CAA38@@3PAUCProgressDisplay@@A:009e9fd0 | ?g_ProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A:009e9ef0,009e9f40 | ?g_prog@@3PAUProg@@A:009e9f20
+013d2e2c	0122ac30	012244e0	B_init_binds_standin	?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A	n	-
+0143b8e0	-	01224900	no_thunk_row	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	n	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@2VCEngineInterpolationInfo@@A:00b9e950,00bafa00,00bb0970,00bcf040,00bd1f70,00bd2d90,00bd5c90,00bd7110,00bd71b0,00bf18b0,01224900 | ?g_EngineInterpolationInfo@@3VCEngineInterpolationInfo@@A:00b32660,00b812f0 | ?g_block_0143b8e0@@3USBlock112@@A:00b31d10
+0143e8ec	0122ae60	01224c50	B_init_binds_standin	?NullString@CScriptThing@@1VCCharString@@A	n	?NullString@CScriptThing@@2VCCharString@@A:01224c50
+0143e91c	0122ae74	01224ca5	A_ep1_shape	?GlobalConsoleCutsceneName@@3VCCharString@@A	y	-
+0143e934	0122aef0	01224ce0	A_ep1_shape	?NPCAttitudeStrings@@3PAVCCharString@@A	y	-
