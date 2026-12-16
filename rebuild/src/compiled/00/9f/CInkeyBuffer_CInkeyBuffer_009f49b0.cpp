@@ -1,24 +1,10 @@
-// CInkeyBuffer::CInkeyBuffer() -- base CInitBaseClass() then this class's vtable
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F49B0, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CInitBaseClass::CInitBaseClass ; mov dword ptr [esi],offset CInkeyBuffer::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x0099A310 runs, then the compiler stores this class's vtable (0x0129C784
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
-// bodies of this shape.
-class CInitBaseClass { public:
-    virtual void v00();
-    CInitBaseClass();                           // 0x0099A310
-};
-
-struct CInkeyBuffer : CInitBaseClass {
-    virtual void v00();                    // this class has its own vtable
-    CInkeyBuffer();
-};
-
-CInkeyBuffer::CInkeyBuffer()
-    : CInitBaseClass()
-{
-}
+// CInkeyBuffer::CInkeyBuffer() -- the default constructor: base CInitBaseClass() then this class's vtable; returns this
+// Leaf: ??0CInkeyBuffer@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009F49B0, 18 bytes, thiscall: push esi ; mov esi,ecx ; call CInitBaseClass::CInitBaseClass 0x0099A310 ;
+//   mov dword ptr [esi],offset CInkeyBuffer::`vftable' 0x0129C784 ; mov eax,esi ; pop esi ; ret.
+// Identity: FableWin ??0CInkeyBuffer@@QAE@XZ (one PDB, naming/status/ONE_PDB.tsv); RTTI .?AVCInkeyBuffer@@ for the vtable 0x0129C784.
+// TU: CInkeyBuffer's constructor is inline and initialises no member of its own, so VC7.1 emits ??0CInkeyBuffer@@QAE@XZ as a pick-any COMDAT,
+//   beside the vtable and ??_GCInkeyBuffer@@UAEPAXI@Z, in the translation unit that constructs GInkeyBuffer: 0x01224250 (`dynamic
+//   initializer for 'GInkeyBuffer'`). That unit is included below with no code of its own (the Option S thin-row pattern of 0x009F49E0,
+//   NF422 ctor-owned units). Was a row-local model whose stand-in vtable (one virtual v00) failed vtgate2.
+#include "../src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CB2F8_01224250.cpp"

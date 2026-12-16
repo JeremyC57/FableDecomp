@@ -1,24 +1,10 @@
-// CScratchBuffer::CScratchBuffer() -- base CInitBaseClass() then this class's vtable
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F4A00, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CInitBaseClass::CInitBaseClass ; mov dword ptr [esi],offset CScratchBuffer::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x0099A310 runs, then the compiler stores this class's vtable (0x0129C790
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
-// bodies of this shape.
-class CInitBaseClass { public:
-    virtual void v00();
-    CInitBaseClass();                           // 0x0099A310
-};
-
-class CScratchBuffer : public CInitBaseClass { public:
-    virtual void v00();                    // this class has its own vtable
-    CScratchBuffer();
-};
-
-CScratchBuffer::CScratchBuffer()
-    : CInitBaseClass()
-{
-}
+// CScratchBuffer::CScratchBuffer() -- the default constructor: base CInitBaseClass() then this class's vtable; returns this
+// Leaf: ??0CScratchBuffer@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009F4A00, 18 bytes, thiscall: push esi ; mov esi,ecx ; call CInitBaseClass::CInitBaseClass 0x0099A310 ;
+//   mov dword ptr [esi],offset CScratchBuffer::`vftable' 0x0129C790 ; mov eax,esi ; pop esi ; ret.
+// Identity: FableWin ??0CScratchBuffer@@QAE@XZ (one PDB, naming/status/ONE_PDB.tsv); RTTI .?AVCScratchBuffer@@ for the vtable 0x0129C790.
+// TU: CScratchBuffer's constructor is inline and initialises no member of its own, so VC7.1 emits ??0CScratchBuffer@@QAE@XZ as a pick-any
+//   COMDAT, beside the vtable and ??_GCScratchBuffer@@UAEPAXI@Z, in the translation unit that constructs GScratchBuffer: 0x01224270
+//   (`dynamic initializer for 'GScratchBuffer'`). That unit is included below with no code of its own (the Option S thin-row pattern of
+//   0x009F4A30, NF422 ctor-owned units). Was a row-local model whose stand-in vtable (one virtual v00) failed vtgate2.
+#include "../src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CB498_01224270.cpp"

@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 2195 landed candidate objects
+orphan check: symbol cache 2195 hits, 0 compiled ($S/orphan_cache)
+  ??0CGame@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CInkeyBuffer@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??0CScratchBuffer@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??_GCGame@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared

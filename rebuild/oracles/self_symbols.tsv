@@ -170,7 +170,7 @@ address	symbol	status	leaf_given
 00413120	?SetupProgressDisplay@CGameInitialiser@@QAE_NXZ	RELOCATION_MATCH	?SetupProgressDisplay@CGameInitialiser@@
 004131a0	??0CMainGameComponentInit@@QAE@XZ	RELOCATION_MATCH	??0CMainGameComponentInit@
 00413200	??0CGame@@QAE@XZ	RELOCATION_MATCH	??0CGame@
-00413230	?ScalarDeletingDestructor@CGame@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00413230	??_GCGame@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGame@@UAEPAXI@Z
 00413280	??0CStringOwner_00413280@@QAE@XZ	RELOCATION_MATCH	CStringOwner_00413280
 004133a0	??_GCCharString@@QAEPAXI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
 00413480	??_GCConsoleInputBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCConsoleInputBase@@UAEPAXI@Z

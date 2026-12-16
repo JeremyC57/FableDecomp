@@ -1,0 +1,4 @@
+00413200	??1CGame@@UAE@XZ	listed: unbooked, unreached
+00413230	??1CGame@@UAE@XZ	listed: unbooked, unreached
+009f49b0	??1CInkeyBuffer@@UAE@XZ	listed: unbooked, unreached
+009f4a00	??1CScratchBuffer@@UAE@XZ	listed: unbooked, unreached

@@ -1,24 +1,10 @@
-// CGame::CGame() -- base CInitBaseClass() then this class's vtable
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00413200, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CInitBaseClass::CInitBaseClass ; mov dword ptr [esi],offset CGame::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x0099A310 runs, then the compiler stores this class's vtable (0x0122E59C
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
-// bodies of this shape.
-class CInitBaseClass { public:
-    virtual void v00();
-    CInitBaseClass();                           // 0x0099A310
-};
-
-class CGame : public CInitBaseClass { public:
-    virtual void v00();                    // this class has its own vtable
-    CGame();
-};
-
-CGame::CGame()
-    : CInitBaseClass()
-{
-}
+// CGame::CGame() -- the default constructor: base CInitBaseClass() then this class's vtable; returns this
+// Leaf: ??0CGame@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00413200, 18 bytes, thiscall: push esi ; mov esi,ecx ; call CInitBaseClass::CInitBaseClass 0x0099A310 ;
+//   mov dword ptr [esi],offset CGame::`vftable' 0x0122E59C ; mov eax,esi ; pop esi ; ret.
+// Identity: FableWin ??0CGame@@QAE@XZ (one PDB, naming/status/ONE_PDB.tsv); RTTI .?AVCGame@@ for the vtable 0x0122E59C.
+// TU: CGame's constructor is inline and initialises no member of its own, so VC7.1 emits ??0CGame@@QAE@XZ as a pick-any COMDAT, beside the
+//   vtable and ??_GCGame@@UAEPAXI@Z, in the translation unit that constructs GGame: 0x01219F00 (`dynamic initializer for 'GGame'`). That
+//   unit is included below with no code of its own (the Option S thin-row pattern of 0x009F4A30 / 0x009F49E0, NF422 ctor-owned units).
+//   Was a row-local model whose stand-in vtable (one virtual v00) failed vtgate2.
+#include "../src/compiled/01/21/StaticInitialization_DynamicInitializerGGame_01219f00.cpp"

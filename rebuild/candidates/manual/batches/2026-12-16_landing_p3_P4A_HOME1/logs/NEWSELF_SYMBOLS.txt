@@ -1,0 +1,4 @@
+??0CGame@@QAE@XZ
+??0CInkeyBuffer@@QAE@XZ
+??0CScratchBuffer@@QAE@XZ
+??_GCGame@@UAEPAXI@Z

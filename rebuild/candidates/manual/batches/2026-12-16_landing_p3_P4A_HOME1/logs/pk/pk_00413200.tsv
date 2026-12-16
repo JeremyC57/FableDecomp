@@ -1,0 +1,5 @@
+# leaf ??0CGame@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CGame@@UAE@XZ
+EQ	EQ	00413230	c	pickany	30	30	n	y	??_GCGame@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	32	-	n	n	_$E1
+NOADDR	NOADDR	-	-	static	10	-	n	n	_$E2

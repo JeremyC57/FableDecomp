@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00413200   RELOCATION_MATCH PASS   CGame
+00413230   WARN STANDIN_LEAF ??_GCGame@@UAEPAXI@Z (catalog CGame::`scalar_deleting_destructor'; names another function)
+00413230   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009f49b0   RELOCATION_MATCH PASS   CInkeyBuffer
+009f4a00   RELOCATION_MATCH PASS   CScratchBuffer
+
+WINS: 4
+  00413200 RELOCATION_MATCH CGame::??0CGame@@QAE@XZ
+  00413230 RELOCATION_MATCH CGame::??_GCGame@@UAEPAXI@Z
+  009f49b0 RELOCATION_MATCH CInkeyBuffer::??0CInkeyBuffer@@QAE@XZ
+  009f4a00 RELOCATION_MATCH CScratchBuffer::??0CScratchBuffer@@QAE@XZ
