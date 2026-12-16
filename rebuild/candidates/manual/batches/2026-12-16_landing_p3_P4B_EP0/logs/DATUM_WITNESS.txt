@@ -1,0 +1,5 @@
+012288c0	013b7d54	?m_strProfileName@CUserProfileManager@@0VCWideString@@A	added
+01228910	013b7d5c	?RelaunchSaveGameName@@3VCWideString@@A	added
+01228920	013b85e0	?GVersionString@@3VCCharString@@A	added
+01228940	013b865c	?GInputFileName@@3VCWideString@@A	added
+01228950	013b8660	?GEventPackageFileName@@3VCWideString@@A	added

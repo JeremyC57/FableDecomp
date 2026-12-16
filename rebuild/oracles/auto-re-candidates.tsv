@@ -2080,12 +2080,12 @@ address	name	length	bytes
 00c33810	_global::Static_CreateCharacterMorphAction_on_0143bb58_00c33810	10	b958bb4301e9b6a40000
 00c35980	_global::Static_RecycleAction_on_0143bb58_00c35980	10	b958bb4301e9867c0000
 012288b0	`dynamic atexit destructor for 'gIME''	10	b9d87c3b01e906c91dff
-012288c0	_global::AtexitDtor_CCharString_at_013b7d54_012288c0	10	b9547d3b01e9462c77ff
-01228910	_global::AtexitDtor_CCharString_at_013b7d5c_01228910	10	b95c7d3b01e9f62b77ff
-01228920	_global::AtexitDtor_CCharString_at_013b85e0_01228920	10	b9e0853b01e9b66177ff
+012288c0	`dynamic atexit destructor for 'CUserProfileManager::m_strProfileName''	10	b9547d3b01e9462c77ff
+01228910	`dynamic atexit destructor for 'RelaunchSaveGameName''	10	b95c7d3b01e9f62b77ff
+01228920	`dynamic atexit destructor for 'GVersionString''	10	b9e0853b01e9b66177ff
 01228930	`dynamic atexit destructor for 'GGame'`	10	b9d0833b01e9d61a77ff
-01228940	_global::AtexitDtor_CCharString_at_013b865c_01228940	10	b95c863b01e9c62b77ff
-01228950	_global::AtexitDtor_CCharString_at_013b8660_01228950	10	b960863b01e9b62b77ff
+01228940	`dynamic atexit destructor for 'GInputFileName''	10	b95c863b01e9c62b77ff
+01228950	`dynamic atexit destructor for 'GEventPackageFileName''	10	b960863b01e9b62b77ff
 01228960	_global::AtexitDtor_CCharString_at_013b8664_01228960	10	b964863b01e9a62b77ff
 01228970	_global::AtexitDtor_CCharString_at_013b8668_01228970	10	b968863b01e9962b77ff
 01228980	_global::AtexitDtor_CCharString_at_013b866c_01228980	10	b96c863b01e9862b77ff

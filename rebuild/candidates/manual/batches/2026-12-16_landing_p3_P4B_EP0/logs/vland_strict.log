@@ -1,0 +1,28 @@
+addr       parity           behav  name
+012288c0   RELOCATION_MATCH PASS   m_strProfileName''
+01219ec0   WARN RELOC_NAME: _$E2 -> 012288c0 labelled '`dynamic atexit destructor for 'CUserProfileManager::m_strProfileName'''
+01219ec0   RELOCATION_MATCH PASS   m_strProfileName
+01228910   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'RelaunchSaveGameName''
+01219ee0   WARN RELOC_NAME: _$E2 -> 01228910 labelled '`dynamic atexit destructor for 'RelaunchSaveGameName'''
+01219ee0   RELOCATION_MATCH PASS   RelaunchSaveGameName
+01228920   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GVersionString''
+01219f20   WARN RELOC_NAME: _$E2 -> 01228920 labelled '`dynamic atexit destructor for 'GVersionString'''
+01219f20   RELOCATION_MATCH PASS   GVersionString
+01228940   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GInputFileName''
+01219f60   WARN RELOC_NAME: _$E2 -> 01228940 labelled '`dynamic atexit destructor for 'GInputFileName'''
+01219f60   RELOCATION_MATCH PASS   GInputFileName
+01228950   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GEventPackageFileName''
+01219f80   WARN RELOC_NAME: _$E2 -> 01228950 labelled '`dynamic atexit destructor for 'GEventPackageFileName'''
+01219f80   RELOCATION_MATCH PASS   GEventPackageFileName
+
+WINS: 10
+  012288c0 RELOCATION_MATCH _global::_$E2
+  01219ec0 RELOCATION_MATCH _static_init::_$E1
+  01228910 RELOCATION_MATCH _global::_$E2
+  01219ee0 RELOCATION_MATCH _static_init::_$E1
+  01228920 RELOCATION_MATCH _global::_$E2
+  01219f20 RELOCATION_MATCH _static_init::_$E1
+  01228940 RELOCATION_MATCH _global::_$E2
+  01219f60 RELOCATION_MATCH _static_init::_$E1
+  01228950 RELOCATION_MATCH _global::_$E2
+  01219f80 RELOCATION_MATCH _static_init::_$E1

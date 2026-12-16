@@ -44666,11 +44666,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyReverseLoopObjects_013baeb0@@3PAUAutoTinyReverseLoopTarget@@A	013baeb0	01229e20
 ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A	013bb768	0122a460
 ?g_AutoTinyReverseLoopObjects_0143e934@@3PAUAutoTinyReverseLoopTarget@@A	0143e934	0122aef0
-?g_AutoTinyThunkObject_013b7d54@@3UAutoTinyThunkTarget@@A	013b7d54	012288c0
-?g_AutoTinyThunkObject_013b7d5c@@3UAutoTinyThunkTarget@@A	013b7d5c	01228910
-?g_AutoTinyThunkObject_013b85e0@@3UAutoTinyThunkTarget@@A	013b85e0	01228920
-?g_AutoTinyThunkObject_013b865c@@3UAutoTinyThunkTarget@@A	013b865c	01228940
-?g_AutoTinyThunkObject_013b8660@@3UAutoTinyThunkTarget@@A	013b8660	01228950
 ?g_AutoTinyThunkObject_013b8664@@3UAutoTinyThunkTarget@@A	013b8664	01228960
 ?g_AutoTinyThunkObject_013b8668@@3UAutoTinyThunkTarget@@A	013b8668	01228970
 ?g_AutoTinyThunkObject_013b866c@@3UAutoTinyThunkTarget@@A	013b866c	01228980
