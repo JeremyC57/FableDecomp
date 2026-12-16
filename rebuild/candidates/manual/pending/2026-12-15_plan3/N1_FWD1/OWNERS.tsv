@@ -1,0 +1,6 @@
+address	leaf
+004379c0	?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z
+00749c80	?StartGetItemFromAnimation@CTCCupboard@@QAEXJ@Z
+00749c90	?StartPutItemInAnimation@CTCCupboard@@QAEXJ@Z
+00687fd0	?ProcessInput@CInputProcessMain@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+009ea540	?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z

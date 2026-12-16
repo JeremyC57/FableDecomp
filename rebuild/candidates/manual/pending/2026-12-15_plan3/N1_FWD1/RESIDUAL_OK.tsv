@@ -1,0 +1,2 @@
+symbol	reason
+?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z	stays bound at 0x009EA530 (its own row 0x009EA530; binders 0x00687F80 CInputProcessConsole::ProcessInput and 0x0042E3EE CNewFrontendGameComponent::Input, both CConsole::ProcessInput callers in Ego_r.pdb and FableWin.pdb); only 0x00687FD0 is respelt

@@ -1,0 +1,1 @@
+004379c0	??C?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@QBEPAVCDrawMouseCursor@NPlayerGui@@XZ	listed: unbooked, unreached

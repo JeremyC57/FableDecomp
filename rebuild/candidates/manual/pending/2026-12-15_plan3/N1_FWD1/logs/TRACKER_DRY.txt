@@ -1,0 +1,18 @@
+moves 6
+MOVE	004379c0	split_unknown	->	agree_pdb	1	?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z
+MOVE	00657470	split_fixable	->	agree_pdb	1	?MoveCursor@CDrawMouseCursor@NPlayerGui@@QAEXABVC2DVector@@@Z
+MOVE	00749bf0	split_fixable	->	agree_pdb	1	?StartAnimation@CTCCupboard@@AAEXJ@Z
+MOVE	00749c80	standin	->	agree_pdb	1	?StartGetItemFromAnimation@CTCCupboard@@QAEXJ@Z
+MOVE	00749c90	standin	->	agree_pdb	1	?StartPutItemInAnimation@CTCCupboard@@QAEXJ@Z
+MOVE	009ea540	agree_unverified	->	agree_pdb	1	?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z
+gain_spelling 0
+REC	009ea540	agree_unverified	1	->	agree_pdb	1	?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z (00687fd0,self)
+REC	009ea530	agree_pdb	1	->	agree_pdb	1	?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z (00687f80,self)
+REC	00687fd0	agree_pdb	1	->	agree_pdb	1	?ProcessInput@CInputProcessMain@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z (self)
+REC	004379c0	split_unknown	2	->	agree_pdb	1	?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z (00687fd0,self)
+REC	00657470	split_fixable	2	->	agree_pdb	1	?MoveCursor@CDrawMouseCursor@NPlayerGui@@QAEXABVC2DVector@@@Z (self)
+REC	00749bf0	split_fixable	2	->	agree_pdb	1	?StartAnimation@CTCCupboard@@AAEXJ@Z (self)
+REC	00749c80	standin	1	->	agree_pdb	1	?StartGetItemFromAnimation@CTCCupboard@@QAEXJ@Z (self)
+REC	00749c90	standin	1	->	agree_pdb	1	?StartPutItemInAnimation@CTCCupboard@@QAEXJ@Z (self)
+REC	004af280	split_fixable	2	->	split_fixable	2	?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z (00892f70) || ?fn_operator@@YI_NPAXHH@Z (self)
+REC	006a73e0	split_fixable	2	->	split_fixable	2	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z (007f70d0) || ?fn_operator@@YI_NPAXHH@Z (self)

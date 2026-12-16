@@ -1,0 +1,2 @@
+address	name	evidence
+009ea540	CConsole::ProcessBindKeyInput	Ego_r.pdb + FableWin.pdb ?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z; only caller 0x00687FD0 (0x00688106) is CInputProcessMain::ProcessInput, which calls ProcessBindKeyInput in both PDBs (N1_FWD1)

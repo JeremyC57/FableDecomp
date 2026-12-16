@@ -1,0 +1,5 @@
+address	field	old	new
+004379c0	Module	_global	CPlayerGui
+00749c80	Module	_gapscan	CTCCupboard
+00749c90	Module	_gapscan	CTCCupboard
+009ea540	Module	_global	CConsole

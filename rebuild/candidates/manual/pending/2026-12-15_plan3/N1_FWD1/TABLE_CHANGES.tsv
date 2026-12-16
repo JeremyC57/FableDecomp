@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+replace	?MoveCursor@CPlayerGui@@QAEXABVC2DVector@@@Z -> ?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z	004379c0	00687fd0	N1_FWD1: Ego_r 0x0044A6A0 / FableWin 0x01A80900 ?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z (player_gui.obj); MoveCursor was a made-up member name; 0x00687FD0 is its only binder
+delete	?Run_00657470@Sub@@QAEXXZ	00657470	004379c0	N1_FWD1: the stand-in callee spelling of 0x004379C0 (now ?MoveCursor@CDrawMouseCursor@NPlayerGui@@QAEXABVC2DVector@@@Z, 0x00657470's landed self)
+delete	_ForwardTarget_00749bf0	00749bf0	00749c80	N1_FWD1: the stand-in callee spelling of 0x00749C80 / 0x00749C90 (now ?StartAnimation@CTCCupboard@@AAEXJ@Z, 0x00749BF0's landed self); clears the RELOC_CONFLICT with 0x00412F60's _ForwardTarget
+add	?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z	009ea540	00687fd0	N1_FWD1 (R8): Ego_r.pdb + FableWin.pdb CInputProcessMain::ProcessInput call CConsole::ProcessBindKeyInput after CTBaseSingleton<CConsole>::Get; retail 0x00687FD0 calls 0x009EA540 there (0x00688106); 0x009EA530 stays CConsole::ProcessInput (callers 0x00687F80, 0x0042E3EE in both PDBs)

@@ -1,0 +1,5 @@
+address	field	old	new
+004379c0	name	_global::Forward_MoveCursor_via0x240_004379c0	CPlayerGui::UpdateMouseCursor
+00749c80	name	sub_00749c80	CTCCupboard::StartGetItemFromAnimation
+00749c90	name	sub_00749c90	CTCCupboard::StartPutItemInAnimation
+009ea540	name	_global::ReturnFalse_ret4_009ea540	CConsole::ProcessBindKeyInput

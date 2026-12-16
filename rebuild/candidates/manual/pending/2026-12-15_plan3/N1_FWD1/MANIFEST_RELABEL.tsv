@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+004379c0	CPlayerGui	UpdateMouseCursor	Forward_MoveCursor_via0x240_004379c0	_global
+00749c80	CTCCupboard	StartGetItemFromAnimation	sub_00749c80	_global
+00749c90	CTCCupboard	StartPutItemInAnimation	sub_00749c90	_global
+009ea540	CConsole	ProcessBindKeyInput	ReturnFalse_ret4_009ea540	_global

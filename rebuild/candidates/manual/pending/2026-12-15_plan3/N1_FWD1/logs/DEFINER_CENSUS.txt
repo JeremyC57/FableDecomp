@@ -1,0 +1,9 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 302 landed candidate objects
+orphan check: symbol cache 302 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartGetItemFromAnimation@CTCCupboard@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartPutItemInAnimation@CTCCupboard@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+
+symbol	row	use	verdict

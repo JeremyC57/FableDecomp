@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+004379c0	?Run@T@@QAEXXZ	?UpdateMouseCursor@CPlayerGui@@QAEXABVC2DVector@@@Z	?Run_00657470@Sub@@QAEXXZ	?MoveCursor@CDrawMouseCursor@NPlayerGui@@QAEXABVC2DVector@@@Z
+00749c80	_Forward	?StartGetItemFromAnimation@CTCCupboard@@QAEXJ@Z	_ForwardTarget_00749bf0	?StartAnimation@CTCCupboard@@AAEXJ@Z
+00749c90	_Forward	?StartPutItemInAnimation@CTCCupboard@@QAEXJ@Z	_ForwardTarget_00749bf0	?StartAnimation@CTCCupboard@@AAEXJ@Z
+009ea540	?fn_operator@@YI_NPAXHH@Z	?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z
