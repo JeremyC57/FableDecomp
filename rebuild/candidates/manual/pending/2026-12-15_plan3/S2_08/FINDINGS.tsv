@@ -1,0 +1,4 @@
+id	addresses	finding	evidence	next
+S2_08-1	008efa00	AddNewCoin C2DVector -> C3DVector parameter: one build round, DIFFER 256 v 250; reverted and booked in T3_ADD	round-14 regrade (vland --recheck-landed, rc_b6)	the store spelling or a Coin.h port
+S2_08-2	008c79b0 008cbff0	the two GetSubDef binders 0x008C6B20 / 0x008CB940 define same-TU __declspec(noinline) stand-in GetSubDef bodies (fake bytes); a letters-only respell would define the PDB-named COMDAT with them. Not attempted	source read	drop the stand-in bodies for the shared CDefClassBase GetSubDef (declaration-only) with a copy census
+S2_08-3	008c39a0 008e46d0 008e8bb0	the second creature parameter becomes CThingCreatureBase& in the PDB while the row passes it to a base taking CThing*: needs the inheritance, i.e. the shared CThingCreatureBase.h port (header test). Not attempted	source read	header round

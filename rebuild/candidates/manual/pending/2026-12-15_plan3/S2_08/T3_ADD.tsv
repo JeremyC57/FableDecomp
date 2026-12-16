@@ -1,0 +1,2 @@
+source	address	unit	reason
+plan3_S2_08	0x008EFA00	self respell (parameter type)	CTCTavernGameCoinBase::AddNewCoin: the PDB spelling ?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC3DVector@@@Z (Ego_r + FableWin, bound by 0x007CF7E0) takes const C3DVector&; with the parameter retyped and `Held->Pos.X = position.X; Held->Pos.Y = position.Y;` for the C2DVector store, the row grades DIFFER (256 v 250 bytes, PLAN3 S2_08 round 14, one build round). Needs the store spelled the way retail compiled it (a C2DVector built from the C3DVector, or the shared engine/C2DVector.h / Coin.h port)

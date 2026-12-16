@@ -1,0 +1,3 @@
+address	field	old	new
+008c58f0	Module	CCountedPointer<CModeScorpionKingTailPlunge>	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>
+008c5980	Module	CCountedPointer<CModeScorpionKingVulnerable>	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>

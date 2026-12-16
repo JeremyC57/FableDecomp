@@ -1,0 +1,39 @@
+# FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_rows17; objects compiled at the kit text (cc_rows.sh, catalog flags)
+# ??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z: 008c58f0 v 008c48a0
+selection	2	2	same
+size	78	78	same
+value	0	0	same
+bytes	e6a964226ad5ffca74d9255d0260ac0910e35a1e	e6a964226ad5ffca74d9255d0260ac0910e35a1e	same
+relocs	2	2	same
+  reloc	+10	type 20	??2@YAPAXI@Z
+  reloc	+26	type 6	?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z
+IDENTICAL
+
+# ??0?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@PAVCModeScorpionKingVulnerable@NCreatureMode@@@Z: 008c5980 v 008c4990
+selection	2	2	same
+size	78	78	same
+value	0	0	same
+bytes	e6a964226ad5ffca74d9255d0260ac0910e35a1e	e6a964226ad5ffca74d9255d0260ac0910e35a1e	same
+relocs	2	2	same
+  reloc	+10	type 20	??2@YAPAXI@Z
+  reloc	+26	type 6	?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z
+IDENTICAL
+
+# ??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ: 0048c5c0 v 008ce040
+selection	2	2	same
+size	53	53	same
+value	0	0	same
+bytes	6cc2c27502143e71852f74824bf60cc16ed55d9a	6cc2c27502143e71852f74824bf60cc16ed55d9a	same
+relocs	1	1	same
+  reloc	+1f	type 20	??3@YAXPAX@Z
+IDENTICAL
+
+# ??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ: 0048c5c0 v 008ce100
+selection	2	2	same
+size	53	53	same
+value	0	0	same
+bytes	6cc2c27502143e71852f74824bf60cc16ed55d9a	6cc2c27502143e71852f74824bf60cc16ed55d9a	same
+relocs	1	1	same
+  reloc	+1f	type 20	??3@YAXPAX@Z
+IDENTICAL
+
