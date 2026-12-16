@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00446be0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CSavedInputEvent (engine/CSavedInputEvent.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CInputProcessManager (engine/CInputProcessManager.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00446be0   WARN RELOC_NAME: ?DestroyRange@@YIXPAV?$CCountedPointer@VCInputTypeBase@@@@0ABUSNonscalarPtrIteratorTag@@@Z -> 00448860 labelled 'std::_Destroy_range<std::allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_>_>'
+00446be0   WARN RELOC_NAME: ?DestroyRange@@YIXPAUSControlEntry@@0ABUSNonscalarPtrIteratorTag@@@Z -> 004488b0 labelled 'std::__destroy_aux<std::pair<EGameAction, CCountedPointer<CInputTypeBase const>> *>'
+00446be0   RELOCATION_MATCH PASS   ~CGamePlayerInterface
+
+WINS: 1
+  00446be0 RELOCATION_MATCH CGamePlayerInterface::??1CGamePlayerInterface@@UAE@XZ

@@ -1,5 +1,10 @@
 // CGamePlayerInterface::~CGamePlayerInterface() -- close the input packet file if it was being saved or loaded, then destroy the button vectors, the controls map, the controls def pointer, the loaded input event and the packet file, then the CInputProcessManager base
-// Leaf: ??1CGamePlayerInterface
+// Leaf: ??1CGamePlayerInterface@@UAE@XZ
+// Naming kit N1_B1 (PLAN3 E1, item B; nf297 entry 78 reopened on the E1 unit route): both PDBs name this destructor ??1CGamePlayerInterface@@UAE@XZ
+//   (public virtual) and the base's ??1CInputProcessManager@@UAE@XZ (Ego_r 0x00B75110, FableWin 0x0318DC00). The local models now declare both
+//   destructors virtual in place of the v00 placeholders, so the stored vftable's slot 0 is the deleting destructor (vtgate2: the
+//   CGamePlayerInterface line turns OK) and the unit's pick-any ??_GCGamePlayerInterface is comdat_cmp IDENTICAL to 0x004473A0's, its home
+//   0x00449420. The destructor's bytes are unchanged (LEAFEQ under the two respells).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00446BE0, 296 bytes (+ int3 padding), plain `ret`.
 // Label: the catalog's "CNewFrontendGameComponent::~CNewFrontendGameComponent" is wrong (that class is 0x150 bytes in
@@ -91,15 +96,13 @@ struct CControlsMap {                                // CVectorMap<EGameAction, 
 };
 
 class CInputProcessManager { public:
-    virtual void v00();
     unsigned char _body[0x6f8 - 0x04];
-    ~CInputProcessManager();                         // 0x00A0D810
+    virtual ~CInputProcessManager();                 // 0x00A0D810 (both PDBs: ??1CInputProcessManager@@UAE@XZ)
 };
 
 class CMainGameComponent;
 class CPlayerManager;
-class CGamePlayerInterface : public CInputProcessManager { public: // vtable 0x01231BDC
-    virtual void v00();
+class CGamePlayerInterface : public CInputProcessManager { public: // vtable 0x01231BDC (slot 0 the ??_G 0x00449420)
     CMainGameComponent* Component;                   // +0x6f8
     CPlayerManager*     PlayerManager;               // +0x6fc
     bool                PacketSave;                  // +0x700
@@ -115,7 +118,7 @@ class CGamePlayerInterface : public CInputProcessManager { public: // vtable 0x0
     CRetailVector<CCountedPointer<CInputTypeBase> > QuickAccessItemButtons;         // +0x7c4
     CRetailVector<CCountedPointer<CInputTypeBase> > ContextSensitiveItemButtons;    // +0x7d0
     long                CurrentQueuedProcessedInputNo;   // +0x7dc
-    ~CGamePlayerInterface();
+    virtual ~CGamePlayerInterface();                 // both PDBs: ??1CGamePlayerInterface@@UAE@XZ (public virtual)
 };
 
 CGamePlayerInterface::~CGamePlayerInterface()

@@ -1,0 +1,3 @@
+SAME	0x00449420 new self (pickany) v 0x00446BE0 (pickany): ??_GCGamePlayerInterface@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	00449420 (pickany) v 0x00415C10 (strong): ??0CAFile@@QAE@XZ [the landed parent unit 0x004473A0 carries it]
+HEAD	00449420 (pickany) v 0x00447BB0 (strong): ??0CSavedInputEvent@@QAE@XZ [the landed parent unit 0x004473A0 carries it]

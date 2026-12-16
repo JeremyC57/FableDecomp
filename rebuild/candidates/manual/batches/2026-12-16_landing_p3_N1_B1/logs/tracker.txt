@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00446be0	split_unknown	->	agree_pdb	1	??1CGamePlayerInterface@@UAE@XZ
+MOVE	00449420	rtti_identified	->	agree_pdb	1	??_GCGamePlayerInterface@@UAEPAXI@Z
+MOVE	00a0d810	split_fixable	->	agree_pdb	1	??1CInputProcessManager@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

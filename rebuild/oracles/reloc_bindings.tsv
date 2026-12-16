@@ -6051,7 +6051,7 @@ __imp__realloc	01440054	00c90fc0
 ?IsMarriedToThePlayer@CTCWife@@QBE_NXZ	006cec80	0082b520
 ??0CMainGameComponentInit@@QAE@XZ	004131a0	0042ea8f
 ??0CStopWatch@@QAE@XZ	0062f740	0042ea8f
-??1CInputProcessManager@@QAE@XZ	00a0d810	00446be0
+??1CInputProcessManager@@UAE@XZ	00a0d810	00446be0
 ??_7CGamePlayerInterface@@6B@	01231bdc	00446be0
 ?DestroyRange@@YIXPAUSControlEntry@@0ABUSNonscalarPtrIteratorTag@@@Z	004488b0	00446be0
 ??_7CTCCreatureGenerator@@6B@	01268c24	0074aa00
@@ -43629,7 +43629,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CFrontEndManager@@QAEXXZ	005954ad	0059b641
 ?Dtor@CGPUScratchBufferTextureManager@@QAEXXZ	00f37570	00f388d0
 ?Dtor@CGameCameraManager@@QAEXXZ	00699bf0	0069e790
-?Dtor@CGamePlayerInterface@@QAEXXZ	00446be0	00449420
 ?Dtor@CJoystick@@QAEXXZ	009e4420	009e4980
 ?Dtor@CLocalDetailObjectCollectionType@@QAEXXZ	0099a300	00bdf740
 ?Dtor@CLookAtFront@@QAEXXZ	0056e0e0	00873b60
@@ -46239,3 +46238,4 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z	00be25d0	00be1e20
 ??_GCEngineWaterSettings@@UAEPAXI@Z	00bea760	00be9920
 ??_GCEnginePrimitiveManagerText@@UAEPAXI@Z	00bc7b00	00bc6b50
+??_GCGamePlayerInterface@@UAEPAXI@Z	00449420	004473a0

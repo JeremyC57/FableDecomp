@@ -715,7 +715,7 @@ address	symbol	status	leaf_given
 00445cb0	?IsGameActionEventInQueue@CGamePlayerInterface@@QBE_NW4EGameAction@@W4EInputButtonEventType@@JAAM@Z	RELOCATION_MATCH	IsGameActionEventInQueue
 00446110	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QAE_NABVCGameEvent@@PAK@Z	MATCH	IsEventContextSensitiveItemButton
 00446220	?GetInputProcessEventFromUpdate@CGamePlayerInterface@@ABE_NAAVCProcessedInput@@@Z	RELOCATION_MATCH	?GetInputProcessEventFromUpdate@CGamePlayerInterface@@ABE_NAAVCProcessedInput@@@Z
-00446be0	??1CGamePlayerInterface@@QAE@XZ	RELOCATION_MATCH	??1CGamePlayerInterface
+00446be0	??1CGamePlayerInterface@@UAE@XZ	RELOCATION_MATCH	??1CGamePlayerInterface@@UAE@XZ
 00447390	?Catch_0040d959@@YIXPAVCGamePlayerInterface@@@Z	RELOCATION_MATCH	Catch@0040d959
 00447660	?DeleteData@?$CCountedPointer@$$CBVCInputTypeBase@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@$$CBVCInputTypeBase@@@@SIXPAX@Z
 004479f0	?GetType@CInputTypeKeyboardKeyEvent@@UBE?AW4EInputType@NControlSystem@@XZ	MATCH	?GetType@CInputTypeKeyboardKeyEvent@@UBE?AW4EInputType@NControlSystem@@XZ
@@ -733,7 +733,7 @@ address	symbol	status	leaf_given
 00448f10	??$sort_heap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z	RELOCATION_MATCH	??$sort_heap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@
 00449050	?_M_insert_overflow@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@
 00449130	?_M_insert_overflow@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@
-00449420	?ScalarDeletingDestructor@CGamePlayerInterface@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00449420	??_GCGamePlayerInterface@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGamePlayerInterface@@UAEPAXI@Z
 004496b0	?IsInMode17Or18@CPlayer_Methods@@QBE_NXZ	RELOCATION_MATCH	IsInMode17Or18
 00449730	?GetSpiritDefName@CPlayerManager@@QBE?AVCCharString@@J@Z	RELOCATION_MATCH	?GetSpiritDefName@CPlayerManager@@QBE?AVCCharString@@J@Z
 004497c0	?IsThingMainPlayer@CPlayerManager@@QBE_NABVCThing@@@Z	MATCH	IsThingMainPlayer@CPlayerManager

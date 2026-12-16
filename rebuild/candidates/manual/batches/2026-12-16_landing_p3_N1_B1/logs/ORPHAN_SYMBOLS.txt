@@ -1,0 +1,4 @@
+??1CGamePlayerInterface@@QAE@XZ	00446be0
+??1CInputProcessManager@@QAE@XZ	00a0d810
+?Dtor@CGamePlayerInterface@@QAEXXZ	00446be0
+?ScalarDeletingDestructor@CGamePlayerInterface@@QAEPAXI@Z	00449420
