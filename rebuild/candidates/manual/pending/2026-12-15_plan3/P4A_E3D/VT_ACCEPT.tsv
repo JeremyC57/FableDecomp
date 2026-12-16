@@ -1,0 +1,2 @@
+address	verdict
+00abc6e0	GATE2 BAD (slot 0 only, the ??_G bytes NOTE its HEAD object reads too; slots 5 / 6 / 9 / 10 become OK: improvement-only)

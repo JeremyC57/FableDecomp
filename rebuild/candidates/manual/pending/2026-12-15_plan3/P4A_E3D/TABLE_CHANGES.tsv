@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	??_7C3DMeshFileXTextureIndexChunkRetail@@6B@ -> ??_7C3DMeshFileXTextureIndexChunk@@6B@	0129e1f8	00aa4b00	P4A_E3D: 0x00AA4B00 now builds the RTTI class C3DMeshFileXTextureIndexChunk (its local model was named ...Retail), whose vftable 0x0129E1F8 the table already binds under the class name (witness 0x00AA5C80)
