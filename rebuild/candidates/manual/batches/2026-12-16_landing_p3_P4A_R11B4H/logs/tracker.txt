@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	0079d2d0	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCBulletTime@@AAEXXZ
+MOVE	0079d7d0	agree_unverified	->	agree_pdb	1	?OnRemove@CTCBulletTime@@UAEXXZ
+MOVE	007a0950	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCWillLightning@@AAEXXZ
+MOVE	007a0d80	agree_unverified	->	agree_pdb	1	?OnRemove@CTCWillLightning@@UAEXXZ
+MOVE	007a75f0	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCBattleCharge@@AAEXXZ
+MOVE	007a7be0	agree_unverified	->	agree_pdb	1	?OnRemove@CTCBattleCharge@@UAEXXZ
+MOVE	007c4320	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCHealLife@@AAEXXZ
+MOVE	007c4420	agree_unverified	->	agree_pdb	1	?OnRemove@CTCHealLife@@UAEXXZ
+MOVE	007c90a0	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCFireballSpell@@AAEXXZ
+MOVE	007c9170	agree_unverified	->	agree_pdb	1	?OnRemove@CTCFireballSpell@@UAEXXZ
+MOVE	007cd930	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCBurntEffect@@AAEXXZ
+MOVE	007cd990	agree_unverified	->	agree_pdb	1	?OnRemove@CTCBurntEffect@@UAEXXZ
+MOVE	007cf040	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCCreatureTintEffect@@AAEXXZ
+MOVE	007cf0a0	agree_unverified	->	agree_pdb	1	?OnRemove@CTCCreatureTintEffect@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

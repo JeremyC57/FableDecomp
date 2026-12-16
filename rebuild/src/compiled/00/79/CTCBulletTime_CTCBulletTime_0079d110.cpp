@@ -1,5 +1,5 @@
 // CTCBulletTime::~CTCBulletTime() -- end the slowdown and the looping sound, remove the screen filter (and, unless a cutscene cancelled it, play the def's end sound), kill the looping particle effect, then the members and the CTCBase base
-// Leaf: ??1CTCBulletTime
+// Leaf: ??1CTCBulletTime@@UAE@XZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail 0x0079D110, 444 bytes (plain `ret`), vtable 0x0126C49C.
 // Callees: CTCBase::GetWorld @ 0x00686A70, bullet-time manager RemoveBulletTimeSlowdown @ 0x004C6140 (world +0x68),

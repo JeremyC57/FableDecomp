@@ -1,5 +1,5 @@
 // CTCFireballSpell::~CTCFireballSpell() -- kill a live build-up effect, then destroy the attachment name, the three thing pointers, the spell def pointer and the will-button timer before ~CTCBase
-// Leaf: ??1CTCFireballSpell
+// Leaf: ??1CTCFireballSpell@@UAE@XZ
 //
 // Retail 0x007C8760, 144 bytes (tail `jmp` to the base dtor). Ego_r.pdb `??1CTCFireballSpell@@UAE@XZ`
 // (implied by the vtable 0x0126E964 store). Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50

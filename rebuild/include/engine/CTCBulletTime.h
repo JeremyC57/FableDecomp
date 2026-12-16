@@ -119,6 +119,13 @@ private:
     void FinalCleanup();                                                 // 0x0079D2D0 ?FinalCleanup@CTCBulletTime@@AAEXXZ
 public:
 #endif // FABLE_RETAIL_CTCBULLETTIME_VSLOTS2
+#ifdef FABLE_RETAIL_CTCBULLETTIME_ONREMOVE
+// PLAN4 P4A_R11B4H (ruling F1-H2, an override of the existing CTCBase slot 2; no new slot): Ego_r.pdb + FableWin.pdb declare a public virtual
+// OnRemove in CTCBulletTime; retail vftable 0x0126C49C slot 2 = 0x0079D7D0 (tail call to FinalCleanup 0x0079D2D0). Declaration only (no layout change).
+public:
+    virtual void OnRemove();                                         // slot 2, 0x0079D7D0
+public:
+#endif // FABLE_RETAIL_CTCBULLETTIME_ONREMOVE
 };
 FABLE_STATIC_ASSERT_AT(92, sizeof(CTCBulletTime)==0x58);
 #ifdef FABLE_RETAIL_CTCBULLETTIME_MEMBERS

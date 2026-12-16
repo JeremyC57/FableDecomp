@@ -1,0 +1,14 @@
+_CTCBattleCharge_FinalCleanup	007a7be0
+_CTCBulletTime_FinalCleanup	0079d7d0
+_CTCBurntEffect_FinalCleanup	007cd990
+_CTCCreatureTintEffect_FinalCleanup	007cf0a0
+_CTCFireballSpell_FinalCleanup	007c9170
+_CTCHealLife_FinalCleanup	007c4420
+_CTCWillLightning_FinalCleanup	007a0d80
+_ForwardTarget_0079d2d0	0079d2d0
+_ForwardTarget_007a0950	007a0950
+_ForwardTarget_007a75f0	007a75f0
+_ForwardTarget_007c4320	007c4320
+_ForwardTarget_007c90a0	007c90a0
+_ForwardTarget_007cd930	007cd930
+_ForwardTarget_007cf040	007cf040

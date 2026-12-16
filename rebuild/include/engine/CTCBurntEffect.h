@@ -11,12 +11,21 @@ class CThing;
 class CTCBurntEffect : public CTCBase {
 public:
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_BURNT_EFFECT; }
+#ifdef FABLE_RETAIL_CTCBURNTEFFECT_ONREMOVE
+// PLAN4 P4A_R11B4H (ruling F1-H2, an override of the existing CTCBase slot 2; no new slot): Ego_r.pdb + FableWin.pdb declare a public virtual
+// OnRemove in CTCBurntEffect; retail vftable 0x0126EFBC slot 2 = 0x007CD990 (tail call to FinalCleanup 0x007CD930). Declaration only (no layout change).
+public:
+    virtual void OnRemove();                                         // slot 2, 0x007CD990
+private:
+    void FinalCleanup();                                             // 0x007CD930 ?FinalCleanup@CTCBurntEffect@@AAEXXZ
+public:
+#endif // FABLE_RETAIL_CTCBURNTEFFECT_ONREMOVE
 private:
     CDefPointer<const CSpecialAbilitiesBurntEffectDef> PDef;
     long CurTime, FadeInTime, FadeOutTimeStart, FadeOutTime;
     std::vector<CIntelligentPointer<CThing> > Effects;
     std::vector<CIntelligentPointer<CThing> > TintList;
 };
-FABLE_STATIC_ASSERT(sizeof(CTCBurntEffect) == 0x38);
+FABLE_STATIC_ASSERT_AT(20, sizeof(CTCBurntEffect) == 0x38);
 #endif
 #endif

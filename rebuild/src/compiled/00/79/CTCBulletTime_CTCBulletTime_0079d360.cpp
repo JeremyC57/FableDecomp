@@ -1,6 +1,5 @@
 // CTCBulletTime::CTCBulletTime(CThing& thing) -- start slow time: fetch the def, take the hero's time-spell level for duration and multiplier, make the cast noise, start the init and loop sounds and the 2D cast effect, register the slowdown, count the ticks, fade the screen filter in with the caster bypassed
 // Leaf: ??0CTCBulletTime@@QAE@AAVCThing@@@Z
-// Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0079D360, 1115 bytes, ebp frame, `ret 4`.
 // Retail-asm: 0x0079D65F `fld dword ptr [ebp-8]` / 0x0079D662 `fadd dword ptr [ebp-0Ch]` / 0x0079D665 `fistp dword ptr [ebp+8]` ..
 //   0x0079D679 `dec dword ptr [ebp+8]` -- the engine's inline-assembly ceiling, through the shared engine/GFFloatToLongCeil.h helper
@@ -43,6 +42,7 @@
 #define FABLE_RETAIL_CRIGHTHANDEDSET
 #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
 #define FABLE_RETAIL_CTCBULLETTIME
+#define FABLE_RETAIL_CTCBULLETTIME_ONREMOVE   // P4A_R11B4H: slot 2 names the class's own OnRemove override (0x0079D7D0), as retail
 #define FABLE_RETAIL_CTCBULLETTIME_MEMBERS
 #define FABLE_RETAIL_CTCBULLETTIME_PLAYEFFECT
 #define FABLE_RETAIL_CTCBULLETTIME_UNPAUSE

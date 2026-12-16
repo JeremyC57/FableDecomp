@@ -15610,7 +15610,7 @@ address	name	length	bytes
 0079c470	CTCSummonableCreature::GetInterfaceType	6	b8a0000000c3
 0079c4a0	CTCSummonableCreature::HasFrameUpdate	3	32c0c3
 0079d7c0	CTCBulletTime::OnKill	5	e90bfbffff
-0079d7d0	CTCBulletTime::FinalCleanup	5	e9fbfaffff
+0079d7d0	CTCBulletTime::OnRemove	5	e9fbfaffff
 0079dc50	CTCBulletTime::GetInterfaceType	6	b892000000c3
 0079dc80	CTCBulletTime::HasFrameUpdate	3	b001c3
 0079ec70	CTCPhysicalShieldSpell::OnKill	5	e92bfeffff
@@ -15618,7 +15618,7 @@ address	name	length	bytes
 0079f4d0	CTCPhysicalShieldSpell::GetInterfaceType	6	b893000000c3
 0079f500	CTCPhysicalShieldSpell::HasFrameUpdate	3	b001c3
 007a0d70	CTCWillLightning::OnKill	5	e9dbfbffff
-007a0d80	CTCWillLightning::FinalCleanup	5	e9cbfbffff
+007a0d80	CTCWillLightning::OnRemove	5	e9cbfbffff
 007a4050	CTCWillLightning::GetInterfaceType	6	b894000000c3
 007a4080	CTCWillLightning::HasFrameUpdate	3	b001c3
 007a42f0	CTCWillEnflame::OnKill	1	c3
@@ -15632,7 +15632,7 @@ address	name	length	bytes
 007a6670	NTCMessages::CMessageOnMeshReplaced::vfunc_1	6	b805000000c3
 007a6da0	NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::GetInterfaceType	6	b85c000000c3
 007a7bd0	CTCBattleCharge::OnKill	5	e91bfaffff
-007a7be0	CTCBattleCharge::FinalCleanup	5	e90bfaffff
+007a7be0	CTCBattleCharge::OnRemove	5	e90bfaffff
 007a9280	CTCBattleCharge::GetInterfaceType	6	b8a8000000c3
 007a92b0	CTCBattleCharge::HasFrameUpdate	3	b001c3
 007aa820	CTCAssassinRush::OnKill	5	e9abfcffff
@@ -15678,7 +15678,7 @@ address	name	length	bytes
 007c3be0	CTCDrainLife::GetInterfaceType	6	b897000000c3
 007c3c10	CTCDrainLife::HasFrameUpdate	3	b001c3
 007c4410	CTCHealLife::OnKill	5	e90bffffff
-007c4420	CTCHealLife::FinalCleanup	5	e9fbfeffff
+007c4420	CTCHealLife::OnRemove	5	e9fbfeffff
 007c50d0	CTCHealLife::GetInterfaceType	6	b899000000c3
 007c5100	CTCHealLife::HasFrameUpdate	3	b001c3
 007c5460	CTCGhostSword::OnKill	1	c3
@@ -15691,7 +15691,7 @@ address	name	length	bytes
 007c80f0	CTCTurncoat::HasFrameUpdate	3	b001c3
 007c8510	CTCHitOnCollision::GetInterfaceType	6	b8c8000000c3
 007c9160	CTCFireballSpell::OnKill	5	e93bffffff
-007c9170	CTCFireballSpell::FinalCleanup	5	e92bffffff
+007c9170	CTCFireballSpell::OnRemove	5	e92bffffff
 007c9580	CTCFireballSpell::GetInterfaceType	6	b89d000000c3
 007c95b0	CTCFireballSpell::HasFrameUpdate	3	b001c3
 007c9e60	CTCCreatureGeneratorCreator::GetInterfaceType	6	b8ca000000c3
@@ -15709,13 +15709,13 @@ address	name	length	bytes
 007cd7d0	CTCMultiStrike::GetInterfaceType	6	b887000000c3
 007cd800	CTCMultiStrike::HasFrameUpdate	3	b001c3
 007cd980	CTCBurntEffect::OnKill	5	e9abffffff
-007cd990	CTCBurntEffect::FinalCleanup	5	e99bffffff
+007cd990	CTCBurntEffect::OnRemove	5	e99bffffff
 007ce170	CTCBurntEffect::GetInterfaceType	6	b889000000c3
 007ce1a0	CTCBurntEffect::HasFrameUpdate	3	b001c3
 007ced00	CTCElectrocutedEffect::GetInterfaceType	6	b88a000000c3
 007ced30	CTCElectrocutedEffect::HasFrameUpdate	3	b001c3
 007cf090	CTCCreatureTintEffect::OnKill	5	e9abffffff
-007cf0a0	CTCCreatureTintEffect::FinalCleanup	5	e99bffffff
+007cf0a0	CTCCreatureTintEffect::OnRemove	5	e99bffffff
 007cf350	CTCCreatureTintEffect::GetInterfaceType	6	b88b000000c3
 007cf380	CTCCreatureTintEffect::HasFrameUpdate	3	b001c3
 007d21f0	CTCTavernGameCoinBase::GetInterfaceType	6	b8cf000000c3

@@ -1,0 +1,10 @@
+# leaf ??1CTCFireballSpell@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CSpecialAbilitiesFireballSpellDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@VCSpecialAbilitiesFireballSpellDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?IsThingAlive@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1CWillButtonHelperTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCTCFireballSpell@@UAEPAXI@Z

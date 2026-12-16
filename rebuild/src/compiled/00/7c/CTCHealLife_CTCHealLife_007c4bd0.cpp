@@ -1,5 +1,5 @@
 // CTCHealLife::CTCHealLife(CThing& parent) -- constructor: CTCBase, a null def pointer, zero health accumulator / sound / spell level, an empty removed-item pointer, an empty heal list and two empty vectors, no healing target; load SPECIAL_ABILITIES_HEAL_LIFE_DEF, take the spell level from the owner's ability inventory, then start the healing effect
-// Leaf: ??0CTCHealLife
+// Leaf: ??0CTCHealLife@@QAE@AAVCThing@@@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)

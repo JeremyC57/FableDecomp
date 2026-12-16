@@ -1,0 +1,4 @@
+007cf0b0.obj ??_7CTCCreatureTintEffect@@6B@ retail 0126f13c slots 28 BAD notes 0
+  0 OK 007cf390 ??_ECTCCreatureTintEffect@@UAEPAXI@Z ??_G bytes EQ (30)
+  8 BAD 007cf380 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCCreatureTintEffect@@UBE_NXZ
+GATE2 BAD

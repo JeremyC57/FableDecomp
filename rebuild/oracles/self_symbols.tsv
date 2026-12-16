@@ -10647,7 +10647,7 @@ address	symbol	status	leaf_given
 0079c6d0	?GetBulletTimeElapsedTicks@CTCBulletTime@@ABEJXZ	RELOCATION_MATCH	?GetBulletTimeElapsedTicks@CTCBulletTime@@ABEJXZ
 0079d020	?ImmediateCancel@CTCBulletTimeImpl@@QAEXXZ	RELOCATION_MATCH	ImmediateCancel
 0079d110	??1CTCBulletTime@@UAE@XZ	RELOCATION_MATCH	??1CTCBulletTime
-0079d7d0	_CTCBulletTime_FinalCleanup	RELOCATION_MATCH	FinalCleanup
+0079d7d0	?OnRemove@CTCBulletTime@@UAEXXZ	RELOCATION_MATCH	?OnRemove@CTCBulletTime@@UAEXXZ
 0079daf0	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@QAEXXZ
 0079db50	??1?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@QAE@XZ
 0079dbb0	?GetDef_0079dbb0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CSpecialAbilitiesBulletTimeDef>
@@ -10686,7 +10686,7 @@ address	symbol	status	leaf_given
 007a0310	?Deactivate@CTCWillLightning@@AAEXXZ	RELOCATION_MATCH	?Deactivate@CTCWillLightning@@AAEXXZ
 007a03b0	?CancelMove@CTCWillLightning@@QAEXXZ	RELOCATION_MATCH	?CancelMove@CTCWillLightning@@QAEXXZ
 007a07f0	??1CTCWillLightning@@UAE@XZ	RELOCATION_MATCH	??1CTCWillLightning@
-007a0d80	_CTCWillLightning_FinalCleanup	RELOCATION_MATCH	FinalCleanup
+007a0d80	?OnRemove@CTCWillLightning@@UAEXXZ	RELOCATION_MATCH	?OnRemove@CTCWillLightning@@UAEXXZ
 007a16f0	?InitialiseBeams@CTCWillLightning@@AAEXXZ	RELOCATION_MATCH	?InitialiseBeams@CTCWillLightning@@AAEXXZ
 007a1870	?MakeRandomBeam@CTCWillLightning@@AAEX_N@Z	RELOCATION_MATCH	?MakeRandomBeam@CTCWillLightning@@AAEX_N@Z
 007a2df0	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXXZ
@@ -10739,7 +10739,7 @@ address	symbol	status	leaf_given
 007a7150	?SetPTarget@CTCBattleCharge@@QAEXPAVCThing@@_N@Z	RELOCATION_MATCH	SetPTarget
 007a7370	?OnInitialActivate@CTCBattleCharge@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 007a74a0	?CleanUpEffects@CTCBattleCharge@@QAEXXZ	RELOCATION_MATCH	CleanUpEffects
-007a7be0	_CTCBattleCharge_FinalCleanup	RELOCATION_MATCH	FinalCleanup
+007a7be0	?OnRemove@CTCBattleCharge@@UAEXXZ	RELOCATION_MATCH	?OnRemove@CTCBattleCharge@@UAEXXZ
 007a7bf0	?FinishMove@CTCBattleCharge@@QAEXPAVCThingCreatureBase@@_N@Z	RELOCATION_MATCH	FinishMove
 007a7d10	?CancelCharge@CTCBattleCharge@@QAEXXZ	RELOCATION_MATCH	PrepareForLoad
 007a8e50	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@QAEXXZ
@@ -10968,7 +10968,7 @@ address	symbol	status	leaf_given
 007c3bf0	?GetClassTypeName@CTCDrainLife@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCDrainLife@@UBE?AVCCharString@@XZ
 007c3e70	?CTCDrainLife_scalar_deleting_destructor@@YIPAXPAVCTCDrainLife@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007c3e90	?Dest_val@@YIXPAUS@@@Z	RELOCATION_MATCH	CFlash>
-007c4420	_CTCHealLife_FinalCleanup	RELOCATION_MATCH	FinalCleanup
+007c4420	?OnRemove@CTCHealLife@@UAEXXZ	RELOCATION_MATCH	?OnRemove@CTCHealLife@@UAEXXZ
 007c4bd0	??0CTCHealLife@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCHealLife
 007c4d20	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@QAEXXZ
 007c4e20	??1?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@QAE@XZ
@@ -11012,7 +11012,7 @@ address	symbol	status	leaf_given
 007c8760	??1CTCFireballSpell@@UAE@XZ	RELOCATION_MATCH	??1CTCFireballSpell
 007c87f0	??0CTCFireballSpell@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCFireballSpell
 007c8de0	?ProcessLevellingUpFX@CTCFireballSpell@@AAEXXZ	RELOCATION_MATCH	?ProcessLevellingUpFX@CTCFireballSpell@@AAEXXZ
-007c9170	_CTCFireballSpell_FinalCleanup	RELOCATION_MATCH	FinalCleanup
+007c9170	?OnRemove@CTCFireballSpell@@UAEXXZ	RELOCATION_MATCH	?OnRemove@CTCFireballSpell@@UAEXXZ
 007c93b0	?FrameUpdate@CTCFireballSpell@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCFireballSpell@@UAEXXZ
 007c9590	?GetClassTypeName@CTCFireballSpell@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCFireballSpell@@UBE?AVCCharString@@XZ
 007c95c0	?ScalarDeletingDestructor@CTCFireballSpell@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -11059,7 +11059,7 @@ address	symbol	status	leaf_given
 007cd700	??1?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@QAE@XZ
 007cd760	?GetDef_007cd760@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef_007cd760
 007cd7e0	?GetClassTypeName@CTCMultiStrike@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCMultiStrike@@UBE?AVCCharString@@XZ
-007cd990	_CTCBurntEffect_FinalCleanup	RELOCATION_MATCH	FinalCleanup
+007cd990	?OnRemove@CTCBurntEffect@@UAEXXZ	RELOCATION_MATCH	?OnRemove@CTCBurntEffect@@UAEXXZ
 007cdd10	?Reset@CTCBurntEffect@@QAEXXZ	RELOCATION_MATCH	Reset
 007ce100	?GetDef_007ce100@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CSpecialAbilitiesBurntEffectDef>
 007ce180	?GetClassTypeName@CTCBurntEffect@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCBurntEffect@@UBE?AVCCharString@@XZ
@@ -11068,7 +11068,7 @@ address	symbol	status	leaf_given
 007ced10	?GetClassTypeName@CTCElectrocutedEffect@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCElectrocutedEffect@@UBE?AVCCharString@@XZ
 007cede0	?Reset@CTCCreatureTintEffect@@QAEXXZ	RELOCATION_MATCH	Reset
 007cee40	?FrameUpdate@CTCCreatureTintEffect@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
-007cf0a0	_CTCCreatureTintEffect_FinalCleanup	RELOCATION_MATCH	FinalCleanup
+007cf0a0	?OnRemove@CTCCreatureTintEffect@@UAEXXZ	RELOCATION_MATCH	?OnRemove@CTCCreatureTintEffect@@UAEXXZ
 007cf250	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesCreatureTintDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesCreatureTintDef@@@@QAEXXZ
 007cf280	??1?$CDefPointer@$$CBVCSpecialAbilitiesCreatureTintDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCSpecialAbilitiesCreatureTintDef@@@@QAE@XZ
 007cf2e0	?GetDef_007cf2e0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CSpecialAbilitiesCreatureTintDef>

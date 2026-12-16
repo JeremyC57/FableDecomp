@@ -1,0 +1,12 @@
+007a71b0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 BAD notes 0
+  0 BAD 004a9710 ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+007a71b0.obj ??_7CTCBattleCharge@@6B@ retail 0126cbfc slots 28 BAD notes 0
+  0 OK 007a9800 ??_ECTCBattleCharge@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 007a7be0 ?OnRemove@CTCBase@@UAEXXZ want ?OnRemove@CTCBattleCharge@@UAEXXZ
+  6 BAD 007a7370 ?OnInitialActivate@CTCBase@@UAEXXZ want ?OnInitialActivate@CTCBattleCharge@@UAEXXZ;OnInitialActivate
+  8 BAD 007a92b0 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCBattleCharge@@UBE_NXZ
+  9 BAD 007a8be0 ?FrameUpdate@CTCBase@@UAEXXZ want ?FrameUpdate@CTCBattleCharge@@UAEXXZ
+  14 BAD 007a7bd0 ?OnKill@CTCBase@@UAEXXZ want ?OnKill@CTCBattleCharge@@UAEXXZ
+  21 BAD 007a9280 __purecall want ?GetInterfaceType@CTCBattleCharge@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 007a9290 __purecall want ?GetClassTypeName@CTCBattleCharge@@UBE?AVCCharString@@XZ
+GATE2 BAD

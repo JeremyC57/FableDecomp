@@ -243,6 +243,13 @@ private:
     void FinalCleanup();    // 0x007A0950 ?FinalCleanup@CTCWillLightning@@AAEXXZ
 public:
 #endif // FABLE_RETAIL_CTCWILLLIGHTNING_VSLOTS3
+#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_ONREMOVE
+// PLAN4 P4A_R11B4H (ruling F1-H2, an override of the existing CTCBase slot 2; no new slot): Ego_r.pdb + FableWin.pdb declare a public virtual
+// OnRemove in CTCWillLightning; retail vftable 0x0126C724 slot 2 = 0x007A0D80 (tail call to FinalCleanup 0x007A0950). Declaration only (no layout change).
+public:
+    virtual void OnRemove();                                         // slot 2, 0x007A0D80
+public:
+#endif // FABLE_RETAIL_CTCWILLLIGHTNING_ONREMOVE
 };
 #pragma pack(pop)
 

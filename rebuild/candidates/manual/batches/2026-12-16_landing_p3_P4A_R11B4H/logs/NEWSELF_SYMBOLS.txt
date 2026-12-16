@@ -1,0 +1,7 @@
+?OnRemove@CTCBattleCharge@@UAEXXZ
+?OnRemove@CTCBulletTime@@UAEXXZ
+?OnRemove@CTCBurntEffect@@UAEXXZ
+?OnRemove@CTCCreatureTintEffect@@UAEXXZ
+?OnRemove@CTCFireballSpell@@UAEXXZ
+?OnRemove@CTCHealLife@@UAEXXZ
+?OnRemove@CTCWillLightning@@UAEXXZ

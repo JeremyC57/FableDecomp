@@ -17,6 +17,15 @@ public:
  // Both original PDB PUBLICs: original CThing& constructor.
 public: CTCHealLife(CThing&);
 #endif
+#ifdef FABLE_RETAIL_CTCHEALLIFE_ONREMOVE
+// PLAN4 P4A_R11B4H (ruling F1-H2, an override of the existing CTCBase slot 2; no new slot): Ego_r.pdb + FableWin.pdb declare a public virtual
+// OnRemove in CTCHealLife; retail vftable 0x0126E36C slot 2 = 0x007C4420 (tail call to FinalCleanup 0x007C4320). Declaration only (no layout change).
+public:
+ virtual void OnRemove();                                            // slot 2, 0x007C4420
+private:
+ void FinalCleanup();                                                // 0x007C4320 ?FinalCleanup@CTCHealLife@@AAEXXZ
+public:
+#endif // FABLE_RETAIL_CTCHEALLIFE_ONREMOVE
  void StartHealingEffect();
 #ifdef FABLE_RETAIL_CTCHEALLIFE_FRAMEUPDATE_PASS26
  // Ego_r 0x007C2D30 / FableWin 0x02713BD0; retail vtable slot 0x0126E390.

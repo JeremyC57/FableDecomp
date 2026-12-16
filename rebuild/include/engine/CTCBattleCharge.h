@@ -44,6 +44,13 @@ private:
     void FinalCleanup();                                                 // 0x007A75F0 ?FinalCleanup@CTCBattleCharge@@AAEXXZ
 public:
 #endif // FABLE_RETAIL_CTCBATTLECHARGE_VSLOTS
+#ifdef FABLE_RETAIL_CTCBATTLECHARGE_ONREMOVE
+// PLAN4 P4A_R11B4H (ruling F1-H2, an override of the existing CTCBase slot 2; no new slot): Ego_r.pdb + FableWin.pdb declare a public virtual
+// OnRemove in CTCBattleCharge; retail vftable 0x0126CBFC slot 2 = 0x007A7BE0 (tail call to FinalCleanup 0x007A75F0). Declaration only (no layout change).
+public:
+    virtual void OnRemove();                                         // slot 2, 0x007A7BE0
+public:
+#endif // FABLE_RETAIL_CTCBATTLECHARGE_ONREMOVE
 private:
     CIntelligentPointer<CThing> PTarget;                                 // +0x0c
 #ifdef FABLE_RETAIL_CTCBATTLECHARGE_STARTUP_PASS24

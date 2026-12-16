@@ -1,4 +1,5 @@
 // CTCWillLightning::~CTCWillLightning() -- clear the beam list, send every live hand effect (right, then left) to the end of its particle timeline, then destroy the members and chain to ~CTCBase
+// Leaf: ??1CTCWillLightning@@UAE@XZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A07F0, length 339 bytes (plain `ret`; vtable 0x0126C724).
 // Callees: list<CCountedPointer<CLightningBeam>>::clear @ 0x007A3910 (manifest "remove_if<...>" is propagated);

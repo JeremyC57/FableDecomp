@@ -1,0 +1,144 @@
+addr       parity           behav  name
+0079d7d0   RELOCATION_MATCH PASS   OnRemove
+007a0d80   RELOCATION_MATCH PASS   OnRemove
+007a7be0   RELOCATION_MATCH PASS   OnRemove
+007c9170   RELOCATION_MATCH PASS   OnRemove
+007c4420   RELOCATION_MATCH PASS   OnRemove
+007cd990   RELOCATION_MATCH PASS   OnRemove
+007cf0a0   RELOCATION_MATCH PASS   OnRemove
+0079d360   RELOCATION_MATCH PASS   CTCBulletTime
+0079d110   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CBulletTimeManager (engine/CBulletTimeManager.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesBulletTimeDef (engine/CSpecialAbilitiesBulletTimeDef.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CTCBulletTime (engine/CTCBulletTime.h)
+0079d110   RELOCATION_MATCH PASS   ~CTCBulletTime
+007a07f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007a07f0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+007a07f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007a07f0   WARN SHARED_HEADER_AVAILABLE CWillButtonHelperTimer (engine/CWillButtonHelperTimer.h)
+007a07f0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007a07f0   WARN SHARED_HEADER_AVAILABLE CTCWillLightning (engine/CTCWillLightning.h)
+007a07f0   RELOCATION_MATCH PASS   ~CTCWillLightning
+007c8760   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007c8760   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007c8760   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesFireballSpellDef (engine/CSpecialAbilitiesFireballSpellDef.h)
+007c8760   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007c8760   WARN SHARED_HEADER_AVAILABLE CWillButtonHelperTimer (engine/CWillButtonHelperTimer.h)
+007c8760   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007c8760   WARN SHARED_HEADER_AVAILABLE CTCFireballSpell (engine/CTCFireballSpell.h)
+007c8760   RELOCATION_MATCH PASS   ~CTCFireballSpell
+007c87f0   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesFireballSpellDef (engine/CSpecialAbilitiesFireballSpellDef.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CTCSpecialAbilities (engine/CTCSpecialAbilities.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CWillButtonHelperTimer (engine/CWillButtonHelperTimer.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007c87f0   WARN SHARED_HEADER_AVAILABLE CTCFireballSpell (engine/CTCFireballSpell.h)
+007c87f0   RELOCATION_MATCH PASS   CTCFireballSpell
+007c4bd0   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesHealLifeDef (engine/CSpecialAbilitiesHealLifeDef.h)
+007c4bd0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007c4bd0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007c4bd0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007c4bd0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007c4bd0   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+007c4bd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007c4bd0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007c4bd0   WARN SHARED_HEADER_AVAILABLE CTCHealLife (engine/CTCHealLife.h)
+007c4bd0   RELOCATION_MATCH PASS   CTCHealLife
+007a09b0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007a09b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007a09b0   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+007a09b0   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+007a09b0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007a09b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007a09b0   WARN SHARED_HEADER_AVAILABLE CWillButtonHelperTimer (engine/CWillButtonHelperTimer.h)
+007a09b0   WARN SHARED_HEADER_AVAILABLE CTCWillLightning (engine/CTCWillLightning.h)
+007a09b0   RELOCATION_MATCH PASS   CTCWillLightning
+007a71b0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007a71b0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007a71b0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007a71b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007a71b0   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+007a71b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007a71b0   WARN SHARED_HEADER_AVAILABLE CTCBattleCharge (engine/CTCBattleCharge.h)
+007a71b0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007a71b0   RELOCATION_MATCH PASS   CTCBattleCharge
+007a73f0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+007a73f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007a73f0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+007a73f0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007a73f0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007a73f0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007a73f0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007a73f0   WARN SHARED_HEADER_AVAILABLE CTCSpecialAbilities (engine/CTCSpecialAbilities.h)
+007a73f0   WARN SHARED_HEADER_AVAILABLE CTCBattleCharge (engine/CTCBattleCharge.h)
+007a73f0   RELOCATION_MATCH PASS   ~CTCBattleCharge
+007c3f10   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+007c3f10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007c3f10   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+007c3f10   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007c3f10   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007c3f10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007c3f10   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007c3f10   WARN SHARED_HEADER_AVAILABLE CTCHealLife (engine/CTCHealLife.h)
+007c3f10   RELOCATION_MATCH PASS   ~CTCHealLife
+007cdc20   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+007cdc20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007cdc20   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007cdc20   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+007cdc20   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007cdc20   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007cdc20   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007cdc20   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007cdc20   WARN SHARED_HEADER_AVAILABLE CTCSpecialAbilities (engine/CTCSpecialAbilities.h)
+007cdc20   WARN SHARED_HEADER_AVAILABLE CTCBurntEffect (engine/CTCBurntEffect.h)
+007cdc20   RELOCATION_MATCH PASS   ~CTCBurntEffect
+007cdfe0   WARN SHARED_HEADER_AVAILABLE CTCBurntEffect (engine/CTCBurntEffect.h)
+007cdfe0   RELOCATION_MATCH PASS   CTCBurntEffect
+007cf0b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureTintEffect (engine/CTCCreatureTintEffect.h)
+007cf0b0   RELOCATION_MATCH PASS   ~CTCCreatureTintEffect
+007cf110   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007cf110   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007cf110   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007cf110   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+007cf110   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007cf110   WARN SHARED_HEADER_AVAILABLE CTCCreatureTintEffect (engine/CTCCreatureTintEffect.h)
+007cf110   RELOCATION_MATCH PASS   CTCCreatureTintEffect
+
+WINS: 21
+  0079d7d0 RELOCATION_MATCH CTCBulletTime::?OnRemove@CTCBulletTime@@UAEXXZ
+  007a0d80 RELOCATION_MATCH CTCWillLightning::?OnRemove@CTCWillLightning@@UAEXXZ
+  007a7be0 RELOCATION_MATCH CTCBattleCharge::?OnRemove@CTCBattleCharge@@UAEXXZ
+  007c9170 RELOCATION_MATCH CTCFireballSpell::?OnRemove@CTCFireballSpell@@UAEXXZ
+  007c4420 RELOCATION_MATCH CTCHealLife::?OnRemove@CTCHealLife@@UAEXXZ
+  007cd990 RELOCATION_MATCH CTCBurntEffect::?OnRemove@CTCBurntEffect@@UAEXXZ
+  007cf0a0 RELOCATION_MATCH CTCCreatureTintEffect::?OnRemove@CTCCreatureTintEffect@@UAEXXZ
+  0079d360 RELOCATION_MATCH CTCBulletTime::??0CTCBulletTime@@QAE@AAVCThing@@@Z
+  0079d110 RELOCATION_MATCH CTCBulletTime::??1CTCBulletTime@@UAE@XZ
+  007a07f0 RELOCATION_MATCH CTCWillLightning::??1CTCWillLightning@@UAE@XZ
+  007c8760 RELOCATION_MATCH CTCFireballSpell::??1CTCFireballSpell@@UAE@XZ
+  007c87f0 RELOCATION_MATCH CTCFireballSpell::??0CTCFireballSpell@@QAE@AAVCThing@@@Z
+  007c4bd0 RELOCATION_MATCH CTCHealLife::??0CTCHealLife@@QAE@AAVCThing@@@Z
+  007a09b0 RELOCATION_MATCH CTCWillLightning::??0CTCWillLightning@@QAE@AAVCThing@@@Z
+  007a71b0 RELOCATION_MATCH CTCBattleCharge::??0CTCBattleCharge@@QAE@AAVCThing@@@Z
+  007a73f0 RELOCATION_MATCH CTCBattleCharge::??1CTCBattleCharge@@UAE@XZ
+  007c3f10 RELOCATION_MATCH CTCHealLife::??1CTCHealLife@@UAE@XZ
+  007cdc20 RELOCATION_MATCH CTCBurntEffect::??1CTCBurntEffect@@UAE@XZ
+  007cdfe0 RELOCATION_MATCH CTCBurntEffect::??0CTCBurntEffect@@QAE@AAVCThing@@@Z
+  007cf0b0 RELOCATION_MATCH CTCCreatureTintEffect::??1CTCCreatureTintEffect@@UAE@XZ
+  007cf110 RELOCATION_MATCH CTCCreatureTintEffect::??0CTCCreatureTintEffect@@QAE@AAVCThing@@@Z

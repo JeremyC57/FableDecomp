@@ -1,0 +1,11 @@
+??_7CCreaturePointer@@6B@ retail vftable not found
+??_7CIntelligentPointer@@6B@ retail vftable not found
+007a09b0.obj ??_7CTCWillLightning@@6B@ retail 0126c724 slots 28 BAD notes 1
+  0 OK 007a4090 ??_ECTCWillLightning@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 007a0d80 ?OnRemove@CTCBase@@UAEXXZ want ?OnRemove@CTCWillLightning@@UAEXXZ
+  8 BAD 007a4080 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCWillLightning@@UBE_NXZ
+  9 OK 007a2640 ?FrameUpdate@CTCBase@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  14 BAD 007a0d70 ?OnKill@CTCBase@@UAEXXZ want ?OnKill@CTCWillLightning@@UAEXXZ
+  21 BAD 007a4050 __purecall want ?GetInterfaceType@CTCWillLightning@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 007a4060 __purecall want ?GetClassTypeName@CTCWillLightning@@UBE?AVCCharString@@XZ
+GATE2 BAD

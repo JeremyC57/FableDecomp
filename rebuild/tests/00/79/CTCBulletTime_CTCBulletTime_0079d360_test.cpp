@@ -38,6 +38,7 @@
 #define FABLE_RETAIL_CRIGHTHANDEDSET
 #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
 #define FABLE_RETAIL_CTCBULLETTIME
+#define FABLE_RETAIL_CTCBULLETTIME_ONREMOVE   // as the row (P4A_R11B4H): its vftable slot 2 is the class's own OnRemove
 #define FABLE_RETAIL_CTCBULLETTIME_MEMBERS
 #define FABLE_RETAIL_CTCBULLETTIME_PLAYEFFECT
 #define FABLE_RETAIL_CTCBULLETTIME_UNPAUSE
@@ -238,6 +239,7 @@ class CFpsAccess : public CMainGameComponent { public: static long& Ref() { retu
 
 // the CTCBase virtuals the row object's vtable names (never called here)
 void CTCBase::OnSerialise(CPersistContext&, bool) { } void CTCBase::OnRemove() { } void CTCBase::ConstructFromParams(const CTCParamsBase&) { }
+void CTCBulletTime::OnRemove() { }   // vftable slot 2 (0x0079D7D0 in retail; a separate row): a stub for the link
 void CTCBase::OnCreate() { } void CTCBase::InitialActivate() { } void CTCBase::OnInitialActivate() { } void CTCBase::RenderUpdate(float) { }
 bool CTCBase::HasFrameUpdate() const { return false; } void CTCBase::FrameUpdate() { } void CTCBase::BulletTimeFrameUpdate() { }
 void CTCBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&) { } void CTCBase::Copy(const CTCBase&) { }

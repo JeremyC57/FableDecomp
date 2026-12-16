@@ -21787,7 +21787,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0079d2d0	FinalCleanup	CTCBulletTime	unknown	undefined	0		0	unmeasured	accepted									
 0079d360	CTCBulletTime	CTCBulletTime	__thiscall	undefined	2	CTCBulletTime *,CThing *	0	yes	accepted									
 0079d7c0	OnKill	CTCBulletTime	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0079d7d0	FinalCleanup	CTCBulletTime	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0079d7d0	OnRemove	CTCBulletTime	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0079d7e0	UnPause	CTCBulletTime	__thiscall	void	1	CTCBulletTime *	1	yes	accepted									
 0079daf0	Release	CDefPointer<const CSpecialAbilitiesBulletTimeDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0079daf0.cpp
 0079db50	~CDefPointer	CDefPointer<const CSpecialAbilitiesBulletTimeDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0079db50.cpp
@@ -21859,7 +21859,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007a0950	FinalCleanup	CTCWillLightning	unknown	undefined	0		0			discovered	gapscan							
 007a09b0	CTCWillLightning	CTCWillLightning	__thiscall	undefined	2	CTCWillLightning *,CThing *	0	yes	accepted									
 007a0d70	OnKill	CTCWillLightning	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007a0d80	FinalCleanup	CTCWillLightning	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007a0d80	OnRemove	CTCWillLightning	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007a0d90	GetTargets	CTCWillLightning	__thiscall	bool	9	CTCWillLightning *,list<CCountedPointer<CTCWillLightning::CLightningBeam>,std::allocator<CCountedPointer<CTCWillLightning::CLightningBeam>_>_> *,long,CThing *,list<CThing*,std::allocator<CThing*>_> *,float,float,float,bool	1	yes	accepted									
 007a1380	Activate	CLightningBeam	__thiscall	void	1	CLightningBeam *	1	yes	accepted									
 007a16f0	InitialiseBeams	CTCWillLightning	__thiscall	void	1	CTCWillLightning *	1	yes	accepted									
@@ -21966,7 +21966,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007a75f0	FinalCleanup	CTCBattleCharge	unknown	undefined	0		0			discovered	gapscan							
 007a76f0	CreateStartUpEffect	CTCBattleCharge	__thiscall	void	1	CTCBattleCharge *	1	yes	accepted									
 007a7bd0	OnKill	CTCBattleCharge	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007a7be0	FinalCleanup	CTCBattleCharge	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007a7be0	OnRemove	CTCBattleCharge	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007a7bf0	FinishMove	CTCBattleCharge	__thiscall	void	3	CTCBattleCharge *,CThingCreatureBase *,bool	1	yes	accepted									
 007a7d10	PrepareForLoad	CWorldMap	__thiscall	void	1	CWorldMap *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7a\CWorldMap_PrepareForLoad_007a7d10.cpp
 007a7d20	CreateHitEffect	CTCBattleCharge	__thiscall	void	1	CTCBattleCharge *	1	yes	accepted									
@@ -22480,7 +22480,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007c3fb0	FrameUpdate	CTCHealLife	__thiscall	void	1	CTCHealLife *	1	yes	accepted									
 007c4320	FinalCleanup	CTCHealLife	unknown	undefined	0		0			discovered	gapscan							
 007c4410	OnKill	CTCHealLife	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007c4420	FinalCleanup	CTCHealLife	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007c4420	OnRemove	CTCHealLife	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c4430	StartHealingEffect	CTCHealLife	__thiscall	void	1	CTCHealLife *	1	yes	accepted									
 007c4bd0	CTCHealLife	CTCHealLife	__thiscall	undefined	2	CTCHealLife *,CThing *	0	yes	accepted									
 007c4d20	Release	CDefPointer<const CSpecialAbilitiesHealLifeDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007c4d20.cpp
@@ -22570,7 +22570,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007c8fd0	CancelMove	CTCFireballSpell	__thiscall	void	1	CTCFireballSpell *	1	yes	accepted									
 007c90a0	FinalCleanup	CTCFireballSpell	unknown	undefined	0		0			discovered	gapscan							
 007c9160	OnKill	CTCFireballSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007c9170	FinalCleanup	CTCFireballSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007c9170	OnRemove	CTCFireballSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c9180	FinishSpell	CTCFireballSpell	__thiscall	void	1	CTCFireballSpell *	1	yes	accepted									
 007c93b0	FrameUpdate	CTCFireballSpell	__thiscall	void	1	CTCFireballSpell *	1	yes	accepted									
 007c9580	GetInterfaceType	CTCFireballSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -22673,7 +22673,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007cd8c0	CIVCountedPointer_Release_007cd8c0	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007cd8c0.cpp
 007cd930	FinalCleanup	CTCBurntEffect	unknown	undefined	0		0			discovered	gapscan							
 007cd980	OnKill	CTCBurntEffect	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007cd990	FinalCleanup	CTCBurntEffect	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007cd990	OnRemove	CTCBurntEffect	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007cd9a0	FrameUpdate	CTCBurntEffect	__thiscall	void	1	CTCBurntEffect *	1	yes	accepted									
 007cdc20	~CTCBurntEffect	CTCBurntEffect	__thiscall	void	1	CTCBurntEffect *	1	yes	accepted									
 007cdd10	Reset	CTCBurntEffect	__thiscall	void	1	CTCBurntEffect *	1	yes	accepted									
@@ -22703,7 +22703,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007cee40	FrameUpdate	CTCCreatureTintEffect	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007cf040	FinalCleanup	CTCCreatureTintEffect	unknown	undefined	0		0			discovered	gapscan							
 007cf090	OnKill	CTCCreatureTintEffect	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007cf0a0	FinalCleanup	CTCCreatureTintEffect	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007cf0a0	OnRemove	CTCCreatureTintEffect	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007cf0b0	~CTCCreatureTintEffect	CTCCreatureTintEffect	__thiscall	void	1	CTCGraphicAppearanceReplaceableMesh *	1	yes	accepted									
 007cf110	CTCCreatureTintEffect	CTCCreatureTintEffect	__thiscall	undefined	2	CTCBurntEffect *,CThing *	0	yes	accepted									
 007cf250	Release	CDefPointer<const CSpecialAbilitiesCreatureTintDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007cf250.cpp

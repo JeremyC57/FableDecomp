@@ -70,9 +70,16 @@ private:
     void FinalCleanup();                                                 // 0x007C90A0 ?FinalCleanup@CTCFireballSpell@@AAEXXZ
 public:
 #endif // FABLE_RETAIL_CTCFIREBALLSPELL_VSLOTS2
+#ifdef FABLE_RETAIL_CTCFIREBALLSPELL_ONREMOVE
+// PLAN4 P4A_R11B4H (ruling F1-H2, an override of the existing CTCBase slot 2; no new slot): Ego_r.pdb + FableWin.pdb declare a public virtual
+// OnRemove in CTCFireballSpell; retail vftable 0x0126E964 slot 2 = 0x007C9170 (tail call to FinalCleanup 0x007C90A0). Declaration only (no layout change).
+public:
+    virtual void OnRemove();                                         // slot 2, 0x007C9170
+public:
+#endif // FABLE_RETAIL_CTCFIREBALLSPELL_ONREMOVE
 };
 #ifdef FABLE_RETAIL_CTCFIREBALLSPELL_MEMBERS
-FABLE_STATIC_ASSERT(sizeof(CTCFireballSpell) == 0x80);
+FABLE_STATIC_ASSERT_AT(75, sizeof(CTCFireballSpell) == 0x80);
 #endif
 #else
 class CTCFireballSpell;

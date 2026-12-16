@@ -1,0 +1,9 @@
+007cf110.obj ??_7CTCCreatureTintEffect@@6B@ retail 0126f13c slots 28 BAD notes 1
+  0 BAD 007cf390 ??_ECTCCreatureTintEffect@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (48; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  2 BAD 007cf0a0 ?OnRemove@CTCBase@@UAEXXZ want ?OnRemove@CTCCreatureTintEffect@@UAEXXZ
+  8 BAD 007cf380 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCCreatureTintEffect@@UBE_NXZ
+  9 BAD 007cee40 ?FrameUpdate@CTCBase@@UAEXXZ want ?FrameUpdate@CTCCreatureTintEffect@@UAEXXZ;FrameUpdate
+  14 BAD 007cf090 ?OnKill@CTCBase@@UAEXXZ want ?OnKill@CTCCreatureTintEffect@@UAEXXZ
+  21 BAD 007cf350 __purecall want ?GetInterfaceType@CTCCreatureTintEffect@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 007cf360 __purecall want ?GetClassTypeName@CTCCreatureTintEffect@@UBE?AVCCharString@@XZ
+GATE2 BAD

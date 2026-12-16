@@ -2,7 +2,7 @@
 // cleared def/sound/effect/target state; take the special-ability lock, load SPECIAL_ABILITIES_FIREBALL_SPELL_DEF, start the
 // looping build-up sound, cap the castable level by the hero's stamina thresholds and convert the release delay to frames
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007C87F0, 510 bytes, `ret 4`; vtable 0x0126E964. No EH frame (TU without /EH).
-// Leaf: ??0CTCFireballSpell
+// Leaf: ??0CTCFireballSpell@@QAE@AAVCThing@@@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)

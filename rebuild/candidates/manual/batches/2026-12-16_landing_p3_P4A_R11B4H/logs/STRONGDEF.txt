@@ -1,0 +1,7 @@
+HEAD	0079d360 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0079d360 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0079d360 (pickany) v 0x006A2F00 (strong): ??0CThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAE@PAVCThing@@_N@Z
+HEAD	0079d360 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0079d110 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	007a07f0 (pickany) v 0x00792830 (strong): ??1CWillButtonHelperTimer@@QAE@XZ
+HEAD	007c8760 (pickany) v 0x00792830 (strong): ??1CWillButtonHelperTimer@@QAE@XZ
