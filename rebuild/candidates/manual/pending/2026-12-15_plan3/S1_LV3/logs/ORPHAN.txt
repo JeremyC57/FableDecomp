@@ -1,0 +1,6 @@
+orphan check: 3 symbols lose their last address
+orphan check: 502 landed candidate objects
+orphan check: symbol cache 484 hits, 18 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?CTCCameraPointTrack_Alloc@@YIPAVCTCCameraPointTrack@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawGetDimensions@CWorldMap@@QAEXPAUSDimensions@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLineOfSightToPos@CGameCameraManager@@QAE_NPBX@Z: 0 landed objects define or reference it, 0 not cleared

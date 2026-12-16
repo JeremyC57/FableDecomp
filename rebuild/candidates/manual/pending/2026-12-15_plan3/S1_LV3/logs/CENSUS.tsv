@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?CTCCameraPointTrack_Alloc@@YIPAVCTCCameraPointTrack@@J@Z	004d8264	0	-	ok
+?DrawGetDimensions@CWorldMap@@QAEXPAUSDimensions@@@Z	004fb2b0	0	rebuild/tests/00/83/CThingScriptUIDReplacer_CThingScriptUIDReplacer_0083e1f0_test.cpp;rebuild/tests/00/64/CMinimapData_PopulateMinimapThemeList_00642aa0_test.cpp;rebuild/tests/00/79/CTCSummonSpell_IsValidTeleportPos_0079a890_test.cpp;rebuild/tests/00/4a/CWorld_Load_004a1840_test.cpp;rebuild/tests/00/74/NCreatureHiding_GetValidPositions_0074a5d0_test.cpp;rebuild/tests/00/63/CWorldMap_FindThemeCollisionPointWithinCell_0063d4a0_test.cpp;rebuild/tests/00/63/CWorldMap_FindGroundCollisionPointWithinCell_0063d0a0_test.cpp;rebuild/tests/00/57/CTCHeroStats_KickHeroToMostRecentSafeRegion_0057df85_test.cpp	ok
+?IsLineOfSightToPos@CGameCameraManager@@QAE_NPBX@Z	00698430	0	rebuild/tests/00/97/CAIStateGroupJackOfBladesStage2_SetupArena_00972f30_test.cpp	ok
+# residual binders: 0

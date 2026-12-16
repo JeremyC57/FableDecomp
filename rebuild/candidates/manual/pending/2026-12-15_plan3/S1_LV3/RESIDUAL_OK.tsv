@@ -1,0 +1,3 @@
+symbol	reason
+?DrawGetDimensions@CWorldMap@@QAEXPAUSDimensions@@@Z	respell_batch: the text census greps `CWorldMap::DrawGetDimensions`, which also matches 0 other landed rows and 8 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004FB2B0
+?IsLineOfSightToPos@CGameCameraManager@@QAE_NPBX@Z	respell_batch: the text census greps `CGameCameraManager::IsLineOfSightToPos`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00698430
