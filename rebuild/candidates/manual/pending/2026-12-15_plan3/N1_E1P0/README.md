@@ -63,6 +63,14 @@ Both PDBs' type records (`$S/w23/agentBEH/pdbq/{Ego_r,FableWin}_types.txt`) mark
   `??1CEnginePrimitiveRenderUtil@@UAE@XZ`, in both parent objects. They are the implicit bases' out-of-line jmp bodies; nothing references
   them.
 
+## Definer census of the emitted copies (round 11, after gating; `logs/DEFINER_CENSUS.txt`)
+The kit adds no self, so 6b's new-self check read 0 candidates (the item-1 hole). From the symbol cache:
+- `??1CEnginePrimitiveManagerText`, `??_GCEnginePrimitiveManagerText` and `??_GCEnginePrimitive2DViewportManager`: no definer outside the two parents.
+- `??1CEnginePrimitiveManager` (landed definers 0x00B47B50, 0x00BBBBC0, 0x00BCE160) and `??1CEnginePrimitiveRenderUtil` (0x00B47B50, 0x00B8C790,
+  0x00B8C7C0, 0x00BB6730, 0x00BBBBC0): every copy is pick-any (selection 2) and comdat_cmp IDENTICAL to the P0 copies (5 B, `jmp ??1CBaseClassNonCopyable`).
+- The two P0 parents' copies are IDENTICAL to each other. 0x00BC3F30 defines none of them.
+- No pending overlap: the two headers and the 11 engine addresses appear only in N1_E1P0 and the landed S2_PMC (tip a6432c51a8).
+
 ## Gates (`logs/land_check.log`)
 - 1: include_gate 0 lines. 1e: 0 gained warnings. 3: no table lines; 3c 1,027 -> 1,027; 3n bookings added 2; 3d 0 symbols.
 - 4: 2 / 2 MATCH or RELOCATION_MATCH with PASS (strict). 4b: 200 includers, only kit rows differ.

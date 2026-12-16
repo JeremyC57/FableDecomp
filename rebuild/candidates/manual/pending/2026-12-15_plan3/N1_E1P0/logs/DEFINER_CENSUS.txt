@@ -1,0 +1,9 @@
+# N1_E1P0 definer census (round 11, after gating; the copies the two parents now emit had no 6b candidates because the kit adds no self)
+# source: $S/orphan_cache D / U lines at the tip; outside definers compiled at a6432c51a8 with their catalog flags; comdat_cmp against the P0 0x00BC6B50 object
+??1CEnginePrimitiveManagerText@@UAE@XZ          D: none outside (U: 0x00BC6B50 at HEAD)
+??_GCEnginePrimitiveManagerText@@UAEPAXI@Z      D: 0x00BC6B50 only
+??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z D: 0x00BE1E20 only
+??1CEnginePrimitiveManager@@UAE@XZ    (5 B, reloc ??1CBaseClassNonCopyable@@MAE@XZ)  0x00BE1E20 IDENTICAL; 0x00B47B50, 0x00BBBBC0, 0x00BCE160: selection 2 = 2, IDENTICAL
+??1CEnginePrimitiveRenderUtil@@UAE@XZ (5 B, reloc ??1CBaseClassNonCopyable@@MAE@XZ)  0x00BE1E20 IDENTICAL; 0x00B47B50, 0x00B8C790, 0x00B8C7C0, 0x00BB6730, 0x00BBBBC0: selection 2 = 2, IDENTICAL
+0x00BC3F30 (PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS without the RenderUtil opt-in) defines none of the five.
+Pending overlap at a6432c51a8: CEnginePrimitiveRenderUtil.h, CEnginePrimitive2DViewportManager.h and the 11 engine addresses appear only in N1_E1P0 and the landed S2_PMC.
