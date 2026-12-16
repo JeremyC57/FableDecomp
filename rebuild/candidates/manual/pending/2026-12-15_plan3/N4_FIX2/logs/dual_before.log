@@ -1,0 +1,4 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_tools2c
+asm RAN 7681 lines; last: '00b98e10_TEST PASS'
+['/DFABLE_PORTABLE'] RAN 7681 lines; last: '00b98e10_TEST PASS'
+identical outputs: True | last line is DONE: False

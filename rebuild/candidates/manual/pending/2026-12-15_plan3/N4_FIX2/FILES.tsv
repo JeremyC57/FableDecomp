@@ -1,0 +1,2 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/tests/portable/rows/00b98e10_ClipSubSectionsSIMD_driver.cpp	4905b944df1cb685f03dd344c9760fd3899e08b6	119	rebuild/candidates/manual/pending/2026-12-15_plan3/N4_FIX2/stage/rebuild/tests/portable/rows/00b98e10_ClipSubSectionsSIMD_driver.cpp	replace	925685979b273f1de6b7aee4d3a6cf79eb8ff594

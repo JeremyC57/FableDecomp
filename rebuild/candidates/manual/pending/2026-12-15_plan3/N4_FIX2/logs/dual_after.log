@@ -1,0 +1,4 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_tools2c
+asm RAN 7682 lines; last: 'DONE'
+['/DFABLE_PORTABLE'] RAN 7682 lines; last: 'DONE'
+identical outputs: True | last line is DONE: True

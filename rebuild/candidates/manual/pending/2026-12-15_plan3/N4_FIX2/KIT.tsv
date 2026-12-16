@@ -1,0 +1,1 @@
+# N4_FIX2 (PLAN3, N4 round 2): the ClipSubSectionsSIMD row dual driver ends with DONE, so portable_twins_check's vc71-row-dual reads its identical outputs as PASS; no row, table or tracker change
