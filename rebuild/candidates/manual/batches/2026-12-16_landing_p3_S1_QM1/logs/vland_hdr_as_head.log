@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004b9b90   RELOCATION_MATCH PASS   ~CActiveQuest
+
+WINS: 1
+  004b9b90 RELOCATION_MATCH CActiveQuest::??1CActiveQuest@CQuestManager@@QAE@XZ

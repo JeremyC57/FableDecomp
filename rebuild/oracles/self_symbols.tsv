@@ -2498,7 +2498,7 @@ address	symbol	status	leaf_given
 004b9a40	??1list_T_004b9a40@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004b9a40@std@@
 004b9af0	??1list_T_004b9af0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004b9af0@std@@
 004b9b60	??1list_T_004b9b60@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004b9b60@std@@
-004b9b90	??1CActiveQuest@@QAE@XZ	RELOCATION_MATCH	??1CActiveQuest
+004b9b90	??1CActiveQuest@CQuestManager@@QAE@XZ	RELOCATION_MATCH	??1CActiveQuest@CQuestManager@@QAE@XZ
 004b9da0	?clear@CRetailList_CountedPointer@@QAEXXZ	RELOCATION_MATCH	clear
 004b9e20	??$find@PAVCCharString@@V1@@std@@YIPAVCCharString@@PAV1@0ABV1@@Z	RELOCATION_MATCH	??$find@PAVCCharString@@V1@@std@@
 004b9ed0	?DestroyValue_004b9ed0@@YIXPAUSValue@@@Z	RELOCATION_MATCH	DestroyValue_004b9ed0

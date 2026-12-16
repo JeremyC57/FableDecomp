@@ -1,0 +1,9 @@
+??$_Destroy@PAPBVCRegion@@@std@@YAXPAPBVCRegion@@0@Z
+??$__destroy@PAPBVCRegion@@PBV1@@std@@YAXPAPBVCRegion@@00@Z
+??$__destroy_aux@PAPBVCRegion@@@std@@YAXPAPBVCRegion@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPBVCRegion@@PBV1@V?$allocator@PBVCRegion@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QAE@XZ
+??1?$allocator@PBVCRegion@@@std@@QAE@XZ
+??1?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@PBVCRegion@@@std@@QAEXPAPBVCRegion@@I@Z

@@ -241,6 +241,11 @@ public:
         ~CActiveQuest();                                     // 0x004B9B90
         void LoadFromGameState(const CCharString& script) { if (PScript.Data) PScript->LoadGameState(script); }
 #endif
+#if defined(FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_DTOR) && !defined(FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS)
+        // Add-only opt-in (N3 S1_QM1, row 0x004B9B90 ~CActiveQuest): Ego_r.pdb + FableWin.pdb ??1CActiveQuest@CQuestManager@@QAE@XZ,
+        // out of line in retail at 0x004B9B90 (the ACTIVATEMULTIPLEQUESTS block above declares the same destructor). Declaration only.
+        ~CActiveQuest();                                     // 0x004B9B90
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_SCRIPT
         // NF67 opt-in (round 7, row 0x008D3DD0 CGameScriptThing::MsgGetThingsKilled): FableWin.pdb ?HasScript@CActiveQuest@CQuestManager@@QBE_NXZ
         // and ?GetScript@CActiveQuest@CQuestManager@@QBEAAVCScriptBase@@XZ, inline in retail (0x008D3E10 `mov ecx,[eax+8] ; test ecx,ecx`, then the
