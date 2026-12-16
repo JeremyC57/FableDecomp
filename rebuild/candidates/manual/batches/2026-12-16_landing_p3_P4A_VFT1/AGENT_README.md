@@ -44,7 +44,9 @@ The TPI streams of Ego_r.pdb and FableWin.pdb were read directly. llvm-pdbutil r
 - Both give the LF_CLASS record unique names `VCDrawRenown@NPlayerGui@@`, `VCDrawMorality@NPlayerGui@@`, `VCDrawCrime@NPlayerGui@@`, `VCDrawAutoPickups@NPlayerGui@@`, `VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@` and `VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@`.
   - Ego_r type indices: 0x36A9, 0x3397, 0xBE5F, 0xBE40, 0x39735, 0x39736.
   - FableWin type indices: 0x2CDD, 0x29B3, 0xBB33, 0xBB14, 0x3DCC7, 0x3DCC8.
-  - All are forward-reference records. No PDB carries a definition record for these classes. Ego_d agrees.
+  - Those are the forward-reference records. Each PDB also has the definition records under the same names (prop without 0x80): Ego_r 0x39B50,
+    0x39B5C, 0x39B74, 0x39B98, 0x3978C, 0x3979C; FableWin 0x3E0F3, 0x3E0FF, 0x3E117, 0x3E13B, 0x3DD1E, 0x3DD2E. Ego_d shows the same scope for
+    NPlayerGui::CDrawRenown (the one class checked there).
 - Retail RTTI: `.?AV<same>` type descriptors, from the COL of each vftable (rtti-vtables-full.tsv).
 - STLport: the CDraw* ctors' PDB spellings carry `std::vector<NPlayerGui::CDrawBase*>&`.
   - The rename map renames no STLport instance self; no `?$...@std@@` symbol is defined or renamed in any object.
@@ -75,7 +77,7 @@ Evidence and checks:
 - **Pending overlap:** no pending kit names any of the rows or either header.
 - **Whole-type:** step 3d censused the 14 symbols that leave the tables: 0 landed objects define or reference any of them.
   - The new spellings are referenced only by their table witnesses (orphan_check `--symbols`).
-  - `CDrawAutoPickups@@` at 0x00C43FD0 / 0x00C43DE0 is another class's member spelling, not one of this kit's symbols.
+  - The unscoped `?OnVisibilityChange@CDrawAutoPickups@@` (0x00C43FD0) and `?SelectAndDrawPrimitive@CDrawAutoPickups@@` (0x00C43DE0) are not this kit's symbols, and the kit does not touch them. Their identity was not checked; no PDB name set has either spelling.
 
 ## Shared header (1, claimed with the coordinator)
 - engine/NPlayerGui_CDrawQuestInfo.h gains one guarded declaration under `#ifdef FABLE_RETAIL_CDRAWQUESTINFO_COUNTERLIST_CTOR`: `CQuestInfoElementCounterList(long graphic, long maxValue, float scale);`.
