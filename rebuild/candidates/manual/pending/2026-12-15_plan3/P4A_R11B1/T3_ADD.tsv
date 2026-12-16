@@ -1,0 +1,2 @@
+source	address	unit	reason
+plan4_P4A_R11B1	0x007E9410	port	R11b letters-only self respell (?OnKill@CTCAvoidRegionExit@@QAEXXZ -> ?OnKill@CTCAvoidRegionExit@@UAEXXZ; Ego_r + FableWin; vftable 0x0123EFAC slot 14, base CTCBase 0x006868F0 agree_pdb): the row-local CTCBase_Calls model must become polymorphic for the virtual, and that changes its same-TU stand-in bodies (pk_all NEQ gained 3: 0x007E9250 UpdateMaxExitWeight, 0x007E99F0 CExitWeightMap::Erase, 0x007E9AE0 CExitWeightMap::EqualRange; gate run 1). Needs the nf299 port of the same-TU stand-ins first.

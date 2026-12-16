@@ -1,0 +1,32 @@
+address	class	vftable	slot	anchor_kind	anchor_address	anchor_symbol	access_letter	bases_slot_bodies	hint_pdb_sets
+00541120	NUISystem::CDynamicList	01246e44	64	base	00533bc0	?RemoveChild@CComponent@NUISystem@@UAEXK@Z	same	NUISystem::CChangingStateComponent:00533bc0(agree_pdb) NUISystem::CComponent:00533bc0(agree_pdb) NUISystem::CUIInterface:-	RF
+005b5cf8	CTCInventoryClothing	0124356c	78	base	005bc6b3	?GetItemDescription@CTCInventoryBase@NInventory@@UBEXAAVCWideString@@J_N@Z	same	NInventory::CTCInventoryBase:005bc6b3(agree_pdb) CTCBase:- CBaseClassNonCopyable:- CBaseClass:-	RF
+005cb742	CTCInventoryWeapons	01253ff4	73	base	005bf91a	?ReturnAllConfiscatedItems@CTCInventoryBase@NInventory@@UAEXXZ	same	NInventory::CTCInventoryBase:005bf91a(agree_pdb) CTCBase:- CBaseClassNonCopyable:- CBaseClass:-	RF
+00646010	NPlayerGui::CCrimeStatBar	0125a748	0	base	00646762	?DrawStatBarOnLeft@CStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVC	same	NPlayerGui::CStatBar:00646762(agree_pdb) NPlayerGui::CStatBase:00bfea08(agree_std)	RF
+00646c44	NPlayerGui::CMultiStatBar	0125a758	0	base	00646762	?DrawStatBarOnLeft@CStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVC	same	NPlayerGui::CStatBar:00646762(agree_pdb) NPlayerGui::CStatBase:00bfea08(agree_std)	RF
+0066b040	CTCSoundPlayer	0125b1c4	6	base	00686870	?OnInitialActivate@CTCBase@@UAEXXZ	same	CTCBase:00686870(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+0066bbf0	CTCSoundPlayer	0125b1c4	9	base	006868a0	?FrameUpdate@CTCBase@@UAEXXZ	same	CTCBase:006868a0(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+006cefe0	CTCWife	0125ed5c	4	base	00686850	?OnCreate@CTCBase@@UAEXXZ	same	CTCBase:00686850(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+006e0fa0	CTCDParticleEmitter	0125feec	13	base	006868e0	?OnDie@CTCBase@@UAEXXZ	same	CTCDriverBase:006868e0(agree_pdb) CTCBase:006868e0(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+00725060	CTCPhysicsControlled	0126616c	82	base	006b1310	?ApplyControlledAcceleration@CTCPhysicsBase@@UAEXABVC3DVector@@M@Z	same	CTCPhysicsStandard:006b1310(agree_pdb) CTCPhysicsBase:006b1310(agree_pdb) CTCBase:- CBaseClassNonCopyable:- CBaseClass:-	RF
+00729cf0	CTCActionUseScriptedHook	0126664c	1	base	00686960	?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z	access_diff	CTCBase:00686960(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+0072c370	CTCSpecialAbilities	0126683c	9	base	006868a0	?FrameUpdate@CTCBase@@UAEXXZ	same	CTCBase:006868a0(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+00736ad0	CTCCombat	0126724c	6	base	00686870	?OnInitialActivate@CTCBase@@UAEXXZ	access_diff	CTCBase:00686870(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+0074f080	CTCContainerRewardHero	01269424	13	base	006868e0	?OnDie@CTCBase@@UAEXXZ	same	CTCContainer:006868e0(agree_pdb) CTCBase:006868e0(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+0075cad0	CTCCameraPointTrack	0123b0e4	34	base	004d3a32	?UpdateActiveCameraPosition@CTCCameraPointDefinitionBase@@MAEXXZ	same	CTCCameraPointShapeActivationBase:004d3a32(agree_pdb) CTCCameraPointDefinitionBase:004d3a32(agree_pdb) CTCBase:- CBaseClassNonCopyable:- CBaseClass:-	RF
+0075d320	CTCCameraPointScripted	01269c84	33	base	004d3a2f	?OnSerialseLeaf@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@@Z	same	CTCCameraPointDefinitionBase:004d3a2f(agree_pdb) CTCBase:- CBaseClassNonCopyable:- CBaseClass:-	RF
+0075dc60	CTCCameraPointTrack	0123b0e4	35	base	0075c1e0	?GetActiveCameraPosition@CTCCameraPointDefinitionBase@@MBE?AVC3DVector@@XZ	same	CTCCameraPointShapeActivationBase:0075c1e0(agree_pdb) CTCCameraPointDefinitionBase:0075c1e0(agree_pdb) CTCBase:- CBaseClassNonCopyable:- CBaseClass:-	RF
+00775b20	CTCShop	0126a94c	6	base	00686870	?OnInitialActivate@CTCBase@@UAEXXZ	same	CTCBase:00686870(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+007828e0	CTCBoastingArea	0126b314	9	base	006868a0	?FrameUpdate@CTCBase@@UAEXXZ	same	CTCBase:006868a0(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+00782a90	CTCBoastingArea	0126b314	14	base	006868f0	?OnKill@CTCBase@@UAEXXZ	same	CTCBase:006868f0(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+007ad880	CTCAIScratchpad	0126d07c	4	base	00686850	?OnCreate@CTCBase@@UAEXXZ	access_diff	CTCBase:00686850(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+007bdb66	NThingShot::CTCShotDefinitionNymphFun	01240e3c	28	base	007bf510	?OnCollision@CTCShotDefinitionBase@NThingShot@@UAEXW4ECollideType@@ABVC3DVector@	same	NThingShot::CTCShotDefinitionProjectile:007bf510(agree_pdb) NThingShot::CTCShotDefinitionBase:007bf510(agree_pdb) CTCBase:00646e45() CBaseClassNonCopyable:- CBaseClass:-	RF
+007da360	CTCTavernGameCardBlackjack	0126f8f4	9	base	006868a0	?FrameUpdate@CTCBase@@UAEXXZ	same	CTCTavernGameCardBase:008f1d40(split_fixable) CTCTavernGame:005eb9e0(split_fixable) CTCBase:006868a0(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+007e0750	CTCHeroSpecialMovement	0126fe3c	9	base	006868a0	?FrameUpdate@CTCBase@@UAEXXZ	same	CTCBase:006868a0(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+007e1df0	CTCCarriedActionUseRead	01240834	4	base	007eac10	?OnCreate@CTCActionUseBase@@UAEXXZ	same	CTCCarriedActionUseBase:007eac10(agree_pdb) CTCActionUseBase:007eac10(agree_pdb) CTCBase:00686850(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+007e2f00	CTCWobble	0123df34	9	base	006868a0	?FrameUpdate@CTCBase@@UAEXXZ	same	CTCBase:006868a0(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+007f8540	CTCCreatureItemLevitationHero	0124167c	31	base	004de6ec	?LeafUpdate@CTCCreatureItemLevitationBase@@MAEXXZ	same	CTCCreatureItemLevitationBase:004de6ec(agree_pdb) CTCBase:- CBaseClassNonCopyable:- CBaseClass:-	RF
+00800a60	CTCPreCalculatedNavigationRoute	01242444	1	base	00686960	?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z	same	CTCBase:00686960(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+008026a0	CTCTargetingPlayer	0124280c	6	base	00686870	?OnInitialActivate@CTCBase@@UAEXXZ	same	CTCTargetingBase:007f59c0(split_unknown) CTCBase:00686870(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+0080c3c0	CTCDExplosion	01242a54	6	base	00686870	?OnInitialActivate@CTCBase@@UAEXXZ	same	CTCDriverBase:00686870(agree_pdb) CTCBase:00686870(agree_pdb) CBaseClassNonCopyable:- CBaseClass:-	RF
+00af15b0	NParticleEngine::CParticleDataBank	0129f38c	5	base	009d58a0	?Close@CBankFileAsync@@UAEXXZ	same	CBankFileAsync:009d58a0(agree_pdb) CBankFile:009ce360(split_fixable) CBaseClassNonCopyable:- CBaseClass:-	RF

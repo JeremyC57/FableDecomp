@@ -1,0 +1,64 @@
+moves 32
+MOVE	00541120	agree_unverified	->	agree_pdb	1	?RemoveChild@CDynamicList@NUISystem@@UAEXK@Z
+MOVE	005b5cf8	agree_unverified	->	agree_pdb	1	?GetItemDescription@CTCInventoryClothing@@UBEXAAVCWideString@@J_N@Z
+MOVE	005cb742	agree_unverified	->	agree_pdb	1	?ReturnAllConfiscatedItems@CTCInventoryWeapons@@UAEXXZ
+MOVE	00646010	agree_unverified	->	agree_pdb	1	?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+MOVE	00646c44	agree_unverified	->	agree_pdb	1	?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+MOVE	0066b040	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCSoundPlayer@@UAEXXZ
+MOVE	0066bbf0	agree_unverified	->	agree_pdb	1	?FrameUpdate@CTCSoundPlayer@@UAEXXZ
+MOVE	006cefe0	agree_unverified	->	agree_pdb	1	?OnCreate@CTCWife@@UAEXXZ
+MOVE	006e0fa0	agree_unverified	->	agree_pdb	1	?OnDie@CTCDParticleEmitter@@UAEXXZ
+MOVE	00725060	agree_unverified	->	agree_pdb	1	?ApplyControlledAcceleration@CTCPhysicsControlled@@UAEXABVC3DVector@@M@Z
+MOVE	00729cf0	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCActionUseScriptedHook@@UAEXAAVCPersistContext@@_N@Z
+MOVE	0072c370	agree_unverified	->	agree_pdb	1	?FrameUpdate@CTCSpecialAbilities@@UAEXXZ
+MOVE	00736ad0	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCCombat@@EAEXXZ
+MOVE	0074f080	agree_unverified	->	agree_pdb	1	?OnDie@CTCContainerRewardHero@@UAEXXZ
+MOVE	0075cad0	agree_unverified	->	agree_pdb	1	?UpdateActiveCameraPosition@CTCCameraPointTrack@@MAEXXZ
+MOVE	0075d320	agree_unverified	->	agree_pdb	1	?OnSerialseLeaf@CTCCameraPointScripted@@UAEXAAVCPersistContext@@@Z
+MOVE	0075dc60	agree_unverified	->	agree_pdb	1	?GetActiveCameraPosition@CTCCameraPointTrack@@MBE?AVC3DVector@@XZ
+MOVE	00775b20	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCShop@@UAEXXZ
+MOVE	007828e0	agree_unverified	->	agree_pdb	1	?FrameUpdate@CTCBoastingArea@@UAEXXZ
+MOVE	00782a90	agree_unverified	->	agree_pdb	1	?OnKill@CTCBoastingArea@@UAEXXZ
+MOVE	007ad880	agree_unverified	->	agree_pdb	1	?OnCreate@CTCAIScratchpad@@EAEXXZ
+MOVE	007bdb66	agree_unverified	->	agree_pdb	1	?OnCollision@CTCShotDefinitionNymphFun@NThingShot@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
+MOVE	007da360	agree_unverified	->	agree_pdb	1	?FrameUpdate@CTCTavernGameCardBlackjack@@UAEXXZ
+MOVE	007e0750	agree_unverified	->	agree_pdb	1	?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ
+MOVE	007e1df0	agree_unverified	->	agree_pdb	1	?OnCreate@CTCCarriedActionUseRead@@UAEXXZ
+MOVE	007e2f00	agree_unverified	->	agree_pdb	1	?FrameUpdate@CTCWobble@@UAEXXZ
+MOVE	007f8540	agree_unverified	->	agree_pdb	1	?LeafUpdate@CTCCreatureItemLevitationHero@@MAEXXZ
+MOVE	00800a60	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCPreCalculatedNavigationRoute@@MAEXAAVCPersistContext@@_N@Z
+MOVE	008026a0	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCTargetingPlayer@@UAEXXZ
+MOVE	0080c3c0	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCDExplosion@@UAEXXZ
+MOVE	00af15b0	agree_unverified	->	agree_pdb	1	?Close@CParticleDataBank@NParticleEngine@@UAEXXZ
+gain_spelling 0
+REC	00541120	agree_unverified	1	->	agree_pdb	1	?RemoveChild@CDynamicList@NUISystem@@UAEXK@Z (self)
+REC	005b5cf8	agree_unverified	1	->	agree_pdb	1	?GetItemDescription@CTCInventoryClothing@@UBEXAAVCWideString@@J_N@Z (self)
+REC	005cb742	agree_unverified	1	->	agree_pdb	1	?ReturnAllConfiscatedItems@CTCInventoryWeapons@@UAEXXZ (self)
+REC	00646010	agree_unverified	1	->	agree_pdb	1	?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z (self)
+REC	00646c44	agree_unverified	1	->	agree_pdb	1	?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z (self)
+REC	0066b040	agree_unverified	1	->	agree_pdb	1	?OnInitialActivate@CTCSoundPlayer@@UAEXXZ (self)
+REC	0066bbf0	agree_unverified	1	->	agree_pdb	1	?FrameUpdate@CTCSoundPlayer@@UAEXXZ (self)
+REC	006cefe0	agree_unverified	1	->	agree_pdb	1	?OnCreate@CTCWife@@UAEXXZ (self)
+REC	006e0fa0	agree_unverified	1	->	agree_pdb	1	?OnDie@CTCDParticleEmitter@@UAEXXZ (self)
+REC	00725060	agree_unverified	1	->	agree_pdb	1	?ApplyControlledAcceleration@CTCPhysicsControlled@@UAEXABVC3DVector@@M@Z (self)
+REC	00729cf0	agree_unverified	1	->	agree_pdb	1	?OnSerialise@CTCActionUseScriptedHook@@UAEXAAVCPersistContext@@_N@Z (self)
+REC	0072c370	agree_unverified	1	->	agree_pdb	1	?FrameUpdate@CTCSpecialAbilities@@UAEXXZ (self)
+REC	00736ad0	agree_unverified	1	->	agree_pdb	1	?OnInitialActivate@CTCCombat@@EAEXXZ (self)
+REC	0074f080	agree_unverified	1	->	agree_pdb	1	?OnDie@CTCContainerRewardHero@@UAEXXZ (self)
+REC	0075cad0	agree_unverified	1	->	agree_pdb	1	?UpdateActiveCameraPosition@CTCCameraPointTrack@@MAEXXZ (self)
+REC	0075d320	agree_unverified	1	->	agree_pdb	1	?OnSerialseLeaf@CTCCameraPointScripted@@UAEXAAVCPersistContext@@@Z (self)
+REC	0075dc60	agree_unverified	1	->	agree_pdb	1	?GetActiveCameraPosition@CTCCameraPointTrack@@MBE?AVC3DVector@@XZ (self)
+REC	00775b20	agree_unverified	1	->	agree_pdb	1	?OnInitialActivate@CTCShop@@UAEXXZ (self)
+REC	007828e0	agree_unverified	1	->	agree_pdb	1	?FrameUpdate@CTCBoastingArea@@UAEXXZ (self)
+REC	00782a90	agree_unverified	1	->	agree_pdb	1	?OnKill@CTCBoastingArea@@UAEXXZ (self)
+REC	007ad880	agree_unverified	1	->	agree_pdb	1	?OnCreate@CTCAIScratchpad@@EAEXXZ (self)
+REC	007bdb66	agree_unverified	1	->	agree_pdb	1	?OnCollision@CTCShotDefinitionNymphFun@NThingShot@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z (self)
+REC	007da360	agree_unverified	1	->	agree_pdb	1	?FrameUpdate@CTCTavernGameCardBlackjack@@UAEXXZ (self)
+REC	007e0750	agree_unverified	1	->	agree_pdb	1	?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ (self)
+REC	007e1df0	agree_unverified	1	->	agree_pdb	1	?OnCreate@CTCCarriedActionUseRead@@UAEXXZ (self)
+REC	007e2f00	agree_unverified	1	->	agree_pdb	1	?FrameUpdate@CTCWobble@@UAEXXZ (self)
+REC	007f8540	agree_unverified	1	->	agree_pdb	1	?LeafUpdate@CTCCreatureItemLevitationHero@@MAEXXZ (self)
+REC	00800a60	agree_unverified	1	->	agree_pdb	1	?OnSerialise@CTCPreCalculatedNavigationRoute@@MAEXAAVCPersistContext@@_N@Z (self)
+REC	008026a0	agree_unverified	1	->	agree_pdb	1	?OnInitialActivate@CTCTargetingPlayer@@UAEXXZ (self)
+REC	0080c3c0	agree_unverified	1	->	agree_pdb	1	?OnInitialActivate@CTCDExplosion@@UAEXXZ (self)
+REC	00af15b0	agree_unverified	1	->	agree_pdb	1	?Close@CParticleDataBank@NParticleEngine@@UAEXXZ (self)
