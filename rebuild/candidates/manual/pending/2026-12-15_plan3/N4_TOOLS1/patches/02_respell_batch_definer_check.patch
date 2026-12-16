@@ -1,0 +1,68 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -34,7 +34,8 @@
+ A failed row is restored to HEAD (source and test) and each of its lines goes to LEFT.tsv with the reason.
+ 
+ Kit (OUT): FILES.tsv (+ stage/), OWNERS.tsv, RENAME.tsv, LEAFEQ.tsv, SELF_SYMBOLS.tsv / RENAMED.tsv (self respells), TABLE_CHANGES.tsv
+-(delete when no binder of (X, T) is left anywhere in the census, rewitness when the table's witness was respelt and others remain, add (P, T)
++(delete when no binder of (X, T) is left anywhere in the census and (N4_TOOLS1) gate step 3d's orphan census finds no landed definer or
++referencer of X outside the kit (else the line stays, DEFINER_KEPT.tsv), rewitness when the table's witness was respelt and others remain, add (P, T)
+ when absent), HDR_AS_HEAD.txt (owners with header warnings at HEAD), OWNER_DEFINERS.txt (landed rows whose self is a new defined name),
+ EXPECTED_MOVES.tsv (predicted from the census, then checked by running the tracker on the worktree with the kit's tables applied; a
+ mismatch is written to FINDINGS.tsv, never copied over the prediction), LEFT.tsv, land_check.sh (the stub, or with --local-gate a copy of
+@@ -379,6 +380,7 @@
+         if (p, t) not in tabset and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
+             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
+     tch, rok = residual_ok(tch, ent, files, P_, left, L, [(x, o) for o, (x, p) in selfs.items()])
++    tch = definer_check(tch, ok, out)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
+     W('TABLE_CHANGES.tsv', 'action\tsymbol\ttarget\twitness\tnote\n', tch)
+     W('RESIDUAL_OK.tsv', 'symbol\treason\n', rok)
+     # predicted moves: a target whose only remaining non-P spellings are all respelt everywhere reads agree_pdb (when P is a PDB name)
+@@ -433,6 +435,47 @@
+     print('build: %d rows proven, %d renames, %d leafeq, %d self respells, %d table lines, %d predicted moves (tracker check: %s), %d lines left'
+           % (len(ok), len(renames), len(leafeq), len(selfs), len(tch), len(moves_pred), chk, n_l))
+ 
++def definer_check(tch, ok, out):
++    """(N4_TOOLS1, N3 S1_01: 0x0041DB84) The delete test above counts census binders: rows whose graded leaf relocates to (X, T). A row
++    that only defines the spelling (a same-TU stand-in body that its own leaf does not call) is no binder, so a delete could leave a landed
++    definer with no table home, and gate step 3d stopped on it (0x0041CFB2). Each delete is checked here with gate
++    step 3d's own census (kit/orphan_check.py), run on the worktree as the build leaves it (the proven edits in place), with only the
++    deletes applied to reloc_bindings.tsv and restored after. A delete whose symbol a landed row outside the kit still defines or references
++    (not cleared by a nohome booking) is dropped: the line is rewitnessed to the lowest such row when its witness is a kit row, else kept.
++    The respell itself stays; DEFINER_KEPT.tsv lists what was kept and why."""
++    dels = [c for c in tch if c[0] == 'delete']
++    if not dels: return tch
++    NA = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)
++    wd = os.path.join(out, '_work', 'definer_check'); shutil.rmtree(wd, ignore_errors=True); os.makedirs(wd)
++    p = 'rebuild/oracles/reloc_bindings.tsv'; keep = open(p, 'rb').read()
++    hs, hb = os.path.join(wd, 'self_symbols_head.tsv'), os.path.join(wd, 'reloc_bindings_head.tsv')
++    shutil.copy('rebuild/oracles/self_symbols.tsv', hs); open(hb, 'wb').write(keep)
++    gone = {(NA(c[1]), c[2].lower()) for c in dels}
++    try:
++        Lb = keep.decode('utf-8', 'replace').split('\n')
++        open(p, 'w', encoding='utf-8').write('\n'.join([Lb[0]] + [l for l in Lb[1:] if l and (NA(l.split('\t')[0]), l.split('\t')[1].lower() if '\t' in l else '') not in gone]) + '\n')
++        r = sh(['python3', os.path.join(KT, 'orphan_check.py'), out, wd, hs, hb] + sorted(ok))
++    finally:
++        open(p, 'wb').write(keep)
++    op = os.path.join(wd, 'ORPHANS.tsv')
++    if not os.path.exists(op): sys.exit('definer_check: orphan_check.py wrote no ORPHANS.tsv: ' + (r.stdout + r.stderr)[-400:])
++    orph = collections.defaultdict(list)
++    for l in open(op).read().splitlines()[1:]:
++        q = l.split('\t')
++        if len(q) > 3 and not q[3].startswith('booked'): orph[q[0]].append((q[1], q[2], q[3]))
++    new, kept = [], []
++    for c in tch:
++        if c[0] == 'delete' and NA(c[1]) in orph:
++            rs = sorted(orph[NA(c[1])]); w = rs[0][0]
++            kept.append((c[1], c[2], ','.join('%s:%s:%s' % x for x in rs)))
++            if c[3].lower() in ok: new.append(('rewitness', c[1], c[2], w, 'respell_batch: 0x%s still %s this spelling (gate step 3d census, N4_TOOLS1); the line stays' % (w.upper(), rs[0][1])))
++            continue
++        new.append(c)
++    with open(os.path.join(out, 'DEFINER_KEPT.tsv'), 'w') as f:
++        f.write('symbol\ttarget\tlanded rows (row:use:verdict)\n'); [f.write('\t'.join(k) + '\n') for k in kept]
++    print('definer_check: %d deletes, %d kept because a landed row outside the kit still defines or references the spelling' % (len(dels), len(kept)))
++    return new
++
+ def residual_ok(tch, ent, files, P_, left, L, renamed=()):
+     """land_check 3b greps `Class::member` of every deleted symbol in landed sources and tests outside the kit. A hit is answered (RESIDUAL_OK)
+     only when its row's census pairs at HEAD prove it does not bind (X, T), or it is a test (tests are not landed objects); a hit in a row with no

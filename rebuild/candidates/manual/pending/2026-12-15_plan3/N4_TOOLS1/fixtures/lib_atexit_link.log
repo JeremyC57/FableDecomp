@@ -1,0 +1,2 @@
+LIBC.lib(onexit.obj) : error LNK2005: _atexit already defined in b.obj
+lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

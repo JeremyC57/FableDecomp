@@ -1,0 +1,35 @@
+G05	deletes 1 (re-added for the run: 1)	owners 6	kept 0
+K03	deletes 2 (re-added for the run: 2)	owners 1	kept 0
+K03b	deletes 1 (re-added for the run: 1)	owners 1	kept 0
+K07	deletes 6 (re-added for the run: 6)	owners 8	kept 0
+N1_IDA	deletes 2 (re-added for the run: 2)	owners 6	kept 0
+N1_IDB	deletes 2 (re-added for the run: 2)	owners 4	kept 0
+N1_IDC	deletes 2 (re-added for the run: 2)	owners 4	kept 0
+N1_K6O	deletes 2 (re-added for the run: 0)	owners 36	kept 1
+  kept	??MCCharString@@QBE_NABV0@@Z	009e6530	witness 009e5120	-> rewitness 00428494
+N1_K6P	deletes 2 (re-added for the run: 2)	owners 1	kept 0
+S1_01	deletes 10 (re-added for the run: 10)	owners 16	kept 0
+S1_ALI1	deletes 3 (re-added for the run: 0)	owners 7	kept 0
+S1_SIG1	deletes 7 (re-added for the run: 7)	owners 19	kept 0
+S2_04	deletes 1 (re-added for the run: 1)	owners 5	kept 0
+S2_07	deletes 1 (re-added for the run: 1)	owners 13	kept 0
+S2_08	deletes 4 (re-added for the run: 4)	owners 7	kept 0
+S2_12	deletes 2 (re-added for the run: 2)	owners 2	kept 0
+S2_CPL	deletes 1 (re-added for the run: 1)	owners 3	kept 0
+S2_CVR	deletes 1 (re-added for the run: 1)	owners 2	kept 0
+S2_E2W	deletes 1 (re-added for the run: 1)	owners 13	kept 0
+S2_E2X	deletes 1 (re-added for the run: 1)	owners 17	kept 1
+  kept	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?AVCCharString@@XZ	00ac51d0	witness 00ac56f0	-> 
+S2_LV1	deletes 4 (re-added for the run: 4)	owners 11	kept 0
+S2_PGC	deletes 1 (re-added for the run: 1)	owners 3	kept 0
+S2_PGC2	deletes 1 (re-added for the run: 1)	owners 2	kept 0
+S2_PMC	deletes 3 (re-added for the run: 3)	owners 10	kept 0
+S2_SIG1	deletes 7 (re-added for the run: 7)	owners 28	kept 0
+S2_STX	deletes 4 (re-added for the run: 4)	owners 8	kept 0
+S2_STY	deletes 4 (re-added for the run: 4)	owners 3	kept 0
+V01	deletes 20 (re-added for the run: 20)	owners 20	kept 0
+o07	deletes 1 (re-added for the run: 1)	owners 2	kept 0
+
+real	26m53.624s
+user	25m25.271s
+sys	8m6.255s

@@ -1,0 +1,16 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_tools1 WT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_tools1
+PASS lnk_gained reads the library clash
+PASS control: the old parser read nothing
+PASS the same clash on both sides is not gained
+PASS land_check sy() reads _atexit
+PASS regression: 62 committed log pairs read the same
+  concerns: rebuild/candidates/manual/pending/2026-12-15_plan3/S1_01/logs/LINK_run3_lnk2005.log (1 lines)
+INFO committed LNK2005 logs with library / C-symbol lines: 1
+definer_check: 1 deletes, 1 kept because a landed row outside the kit still defines or references the spelling
+POS [('rewitness', '?ShowErrorMessage@CManager@NUISystem@@QAEXJ@Z', '0041db84', '0041cfb2', 'respell_batch: 0x0041CFB2 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays'), ('add', '?X@@3HA', '00000000', '0041e61b', 't')]
+definer_check: 1 deletes, 0 kept because a landed row outside the kit still defines or references the spelling
+NEG [('delete', '?CClass_dtor@@YIXPAVCClass@@@Z', '0099a430', '00a379e0', 't')]
+PASS definer_check keeps the 0x0041DB84 line, rewitnessed to 0x0041CFB2
+PASS control: a delete nobody else defines stays a delete
+PASS reloc_bindings.tsv restored
+N4_TOOLS1_TEST_PASS
