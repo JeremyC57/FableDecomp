@@ -1,0 +1,8 @@
+old_symbol	target
+?IsCameraYZInverted@CUserProfileManager@@QAEDXZ	005485b0
+?IsHUDTooltipEnabled@CUserProfileManager@@QAEDXZ	00548610
+?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAEJJ@Z	0056e674
+?GetTypeFromDefIndexPC@CTCInventoryTrade@@QAEJJ@Z	0059c447
+??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@12@@Z	00656caa
+?HasCameraMode@CGameCameraManager@@QAE_NH@Z	00697ac0
+?IsAvailableToPerformStealthAttack@CTCStealth@@QAE_NPAVCThing@@@Z	00747790

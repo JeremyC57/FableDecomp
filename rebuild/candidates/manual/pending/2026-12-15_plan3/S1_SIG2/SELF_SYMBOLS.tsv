@@ -1,0 +1,7 @@
+005485b0	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ	MATCH	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ
+00548610	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ	MATCH	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
+0056e674	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z	RELOCATION_MATCH	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z
+0059c447	?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_Type@1@J@Z	RELOCATION_MATCH	?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_Type@1@J@Z
+00656caa	??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z	RELOCATION_MATCH	??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z
+00697ac0	?HasCameraMode@CGameCameraManager@@QBE_NW4EMode@NCameraModes@@@Z	MATCH	?HasCameraMode@CGameCameraManager@@QBE_NW4EMode@NCameraModes@@@Z
+00747790	?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z

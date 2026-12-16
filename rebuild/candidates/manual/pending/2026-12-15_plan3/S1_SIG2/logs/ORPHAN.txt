@@ -1,0 +1,18 @@
+orphan check: 15 symbols lose their last address
+orphan check: 3053 landed candidate objects
+orphan check: symbol cache 3053 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CEnginePrimitiveGroupManager@N_004d545a@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionDragonFireball@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionFireballSpell@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionProjectilePredictive@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionTearInGround@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionThrow@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTypeFromDefIndexPC@CTCInventoryTrade@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasCameraMode@CGameCameraManager@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsAvailableToPerformStealthAttack@CTCStealth@@QAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCameraYZInverted@CUserProfileManager@@QAEDXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsHUDTooltipEnabled@CUserProfileManager@@QAEDXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActionUseCommon@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	004d545a	split_unknown	->	agree_descriptive	1	??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z
+MOVE	004d5500	split_unknown	->	agree_descriptive	1	??0CTCShotDefinitionTearInGround@@QAE@PAVCThing@@@Z
+MOVE	004d5575	split_unknown	->	agree_descriptive	1	??0CTCShotDefinitionDragonFireball@@QAE@PAVCThing@@@Z
+MOVE	004dca91	split_unknown	->	agree_descriptive	1	??0CTCShotDefinitionProjectilePredictive@@QAE@PAVCThing@@@Z
+MOVE	004dcae9	split_unknown	->	agree_descriptive	1	??0CTCShotDefinitionFireballSpell@@QAE@PAVCThing@@@Z
+MOVE	005485b0	split_fixable	->	agree_pdb	1	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ
+MOVE	00548610	split_fixable	->	agree_pdb	1	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
+MOVE	0056e674	split_fixable	->	agree_pdb	1	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z
+MOVE	0059c447	split_fixable	->	agree_pdb	1	?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_Type@1@J@Z
+MOVE	0063e590	split_fixable	->	agree_pdb	1	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z
+MOVE	00656caa	split_fixable	->	agree_pdb	1	??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z
+MOVE	00697ac0	split_fixable	->	agree_pdb	1	?HasCameraMode@CGameCameraManager@@QBE_NW4EMode@NCameraModes@@@Z
+MOVE	00747790	split_fixable	->	agree_pdb	1	?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z
+MOVE	007edee0	split_fixable	->	agree_pdb	1	?OnActionUseCommon@CTCCarriedActionUseTrophy@@AAEXAAVCThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

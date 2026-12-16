@@ -1,0 +1,6 @@
+id	address	finding	evidence	next
+S1_SIG2-1	004d545a 004d5500 004d5575 004dca91 004dcae9	the five shot-definition constructors move split_unknown -> agree_descriptive once their last stand-in binders (the four Alloc factories and the ThrowPredictive base call) take the registered descriptive spellings; respell_batch predicted no move, so EXPECTED_MOVES carries them by hand	FINDINGS_build.tsv (tracker check)	-
+S1_SIG2-2	007fc820 007fc8e0	SetPhase (private, nested enum) fails objeq_rename in its one build round; T3	build run 1 LEFT	T3
+S1_SIG2-3	-	std_key_letters triage (no build): all 35 open lines are STLport template families (vector, list, deque, _Rb_tree, __partial_sort, _Vector_base), LEFT stlport for N1	pool_open at the tip	-
+S1_SIG2-4	005cc6c0 0057f78f 006c78f0 00755a30	gate 3d run 1 stopped: three landed rows outside the kit define the old TransferOut<long> spelling; 0x005CC6C0 is dropped (one build round) and booked T3	logs/land_check_run1_3d.txt	T3
+S1_SIG2-5	0057a43e 0057fb86 0057fbbb 0057fbf0	gate 6b run 2 stopped: three landed rows emit pick-any copies of the new self; 0x0057A43E is dropped (one build round) and booked T3	logs/land_check_run2_6b.txt	T3

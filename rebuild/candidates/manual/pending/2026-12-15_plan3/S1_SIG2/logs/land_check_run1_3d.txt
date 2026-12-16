@@ -1,0 +1,4 @@
+symbol	row	use	verdict
+?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	0057f78f	defines	ORPHAN
+?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	006c78f0	defines	ORPHAN
+?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	00755a30	defines	ORPHAN

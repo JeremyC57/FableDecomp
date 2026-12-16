@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+delete	??0CEnginePrimitiveGroupManager@N_004d545a@@QAE@PAX@Z	004d545a	004d54b2	respell_batch S1_SIG2: every binder of this spelling is respelt (004d54b2)
+delete	??0CTCShotDefinitionDragonFireball@@QAE@PAX@Z	004d5575	004d8e50	respell_batch S1_SIG2: every binder of this spelling is respelt (004d8e50)
+delete	??0CTCShotDefinitionFireballSpell@@QAE@PAX@Z	004dcae9	004deb83	respell_batch S1_SIG2: every binder of this spelling is respelt (004deb83)
+delete	??0CTCShotDefinitionProjectilePredictive@@QAE@PAX@Z	004dca91	004deb0b	respell_batch S1_SIG2: every binder of this spelling is respelt (004deb0b)
+delete	??0CTCShotDefinitionTearInGround@@QAE@PAX@Z	004d5500	004d8e14	respell_batch S1_SIG2: every binder of this spelling is respelt (004d8e14)
+delete	??0CTCShotDefinitionThrow@@QAE@PAX@Z	004d545a	004d8d9c	respell_batch S1_SIG2: every binder of this spelling is respelt (004d8d9c)
+delete	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PAVCThing@@@Z	0063e590	00787620	respell_batch S1_SIG2: every binder of this spelling is respelt (00787620)
+delete	?OnActionUseCommon@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z	007edee0	007edfd0	respell_batch S1_SIG2: every binder of this spelling is respelt (007edfd0)
+add	??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z	004d545a	004d54b2	respell_batch S1_SIG2: the PDB spelling, bound by 004d54b2
+add	??0CTCShotDefinitionTearInGround@@QAE@PAVCThing@@@Z	004d5500	004d8e14	respell_batch S1_SIG2: the PDB spelling, bound by 004d8e14
+add	??0CTCShotDefinitionDragonFireball@@QAE@PAVCThing@@@Z	004d5575	004d8e50	respell_batch S1_SIG2: the PDB spelling, bound by 004d8e50
+add	??0CTCShotDefinitionProjectilePredictive@@QAE@PAVCThing@@@Z	004dca91	004deb0b	respell_batch S1_SIG2: the PDB spelling, bound by 004deb0b
+add	??0CTCShotDefinitionFireballSpell@@QAE@PAVCThing@@@Z	004dcae9	004deb83	respell_batch S1_SIG2: the PDB spelling, bound by 004deb83

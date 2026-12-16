@@ -1,0 +1,16 @@
+address	leaf
+004d54b2	??0CTCShotDefinitionThrowPredictive@@QAE@PAX@Z
+004d8d9c	?CTCShotDefinitionThrow_Alloc@@YIPAUCTCShotDefinitionThrow@@PAX@Z
+004d8e14	?CTCShotDefinitionTearInGround_Alloc@@YIPAUCTCShotDefinitionTearInGround@@PAX@Z
+004d8e50	?CTCShotDefinitionDragonFireball_Alloc@@YIPAUCTCShotDefinitionDragonFireball@@PAX@Z
+004deb0b	?CTCShotDefinitionProjectilePredictive_Alloc@@YIPAUCTCShotDefinitionProjectilePredictive@@PAX@Z
+004deb83	?CTCShotDefinitionFireballSpell_Alloc@@YIPAUCTCShotDefinitionFireballSpell@@PAX@Z
+005485b0	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ
+00548610	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
+0056e674	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z
+0059c447	?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_Type@1@J@Z
+00656caa	??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z
+00697ac0	?HasCameraMode@CGameCameraManager@@QBE_NW4EMode@NCameraModes@@@Z
+00747790	?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z
+00787620	?WouldBlockPos@CTCSwitchableNavigation@@QAE_NABVC3DVector@@@Z
+007edfd0	?vfunc_32@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z

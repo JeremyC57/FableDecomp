@@ -1,0 +1,16 @@
+# N3 S1_SIG2: respell_onto_registered + signature lines across S1_02..S1_46
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004d545a	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z	004d54b2,004d8d9c	
+004d5500	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??0CTCShotDefinitionTearInGround@@QAE@PAVCThing@@@Z	004d8e14	
+004d5575	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??0CTCShotDefinitionDragonFireball@@QAE@PAVCThing@@@Z	004d8e50	
+004dca91	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??0CTCShotDefinitionProjectilePredictive@@QAE@PAVCThing@@@Z	004deb0b	
+004dcae9	C4_unknown_onto_descriptive	respell_onto_registered	self	respell_existing_model	??0CTCShotDefinitionFireballSpell@@QAE@PAVCThing@@@Z	004deb83	
+005485b0	B6a_self_signature	signature	X_self	respell_existing_model	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ	005485b0	
+00548610	B6a_self_signature	signature	X_self	respell_existing_model	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ	00548610	
+0056e674	B6a_self_signature	signature	X_self	respell_existing_model	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z	0056e674	
+0059c447	B6a_self_signature	signature	X_self	respell_existing_model	?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_Type@1@J@Z	0059c447	
+00656caa	B6a_self_signature	signature	X_self	respell_existing_model	??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z	00656caa	
+00697ac0	B6a_self_signature	signature	X_self	respell_existing_model	?HasCameraMode@CGameCameraManager@@QBE_NW4EMode@NCameraModes@@@Z	00697ac0	
+00747790	B6a_self_signature	signature	X_self	respell_existing_model	?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z	00747790	
+0063e590	B2_binder_signature	signature	P_self	respell_existing_model	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z	00787620	
+007edee0	B2_binder_signature	signature	P_self	respell_existing_model	?OnActionUseCommon@CTCCarriedActionUseTrophy@@AAEXAAVCThing@@@Z	007edfd0	
