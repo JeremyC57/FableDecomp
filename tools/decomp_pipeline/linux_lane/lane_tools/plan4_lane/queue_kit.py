@@ -2,9 +2,9 @@
 import re,sys,os
 S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'; W=S+'/wt_coord'
 K=sys.argv[1]; r=open(W+'/rebuild/candidates/manual/pending/2026-12-15_plan3/%s/README.md'%K).read()
-subj=re.search(r"[Qq]ueue subject:?\s*`([^`]*)`",r).group(1)
+subj=re.search(r"[Qq]ueue subject:?\**:?\s*`([^`]*)`",r).group(1)
 body=''
-m=re.search(r"- Body: `([^`]*)`",r)
+m=re.search(r"- \**Body:?\**:?\s*`([^`]*)`",r)
 if m: body=m.group(1)
 else:
     tail=re.split(r"\bBody:",r,1)

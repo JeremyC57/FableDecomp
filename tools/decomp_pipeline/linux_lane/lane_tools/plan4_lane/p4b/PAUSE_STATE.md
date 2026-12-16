@@ -1,42 +1,43 @@
-# Agent B (PLAN4 round 5): state at the pause (2026-12-16, context)
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round4.md .. _round1.
-Worktree `$S/wt_p4b5` removed at the pause. Round-5 scripts: gate5.sh / dry5.sh / reset5.sh / commit5.sh (hard-code wt_p4b5: copy to *6
-with W=$S/wt_p4b6). gate5p.sh = gate5 plus the PROC2 patches (replay form). dry5.sh calls `dry_check5.sh` (names14 dry_check plus step
-dry4o: appends the kit's DATUM_WITNESSES / EINIT_ANCHORS / EINIT_THUNKS lines unmeasured before the tracker, so EXPECTED_MOVES = the gate's).
+# Agent B (PLAN4 round 6): state at the pause (2026-12-16, context)
+S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round5.md .. _round1.
+Worktree `$S/wt_p4b6` removed at the pause (recreate: worktree add --detach $S/wt_p4b6 origin/FullDecomp). Round-6 scripts: gate6.sh / dry6.sh (+dry_check6.sh) / reset6.sh / commit6.sh (wt_p4b6). gate6p.sh is obsolete (PROC2 applied).
 
 ## Done this round
 | commit | item | moves | status |
 |---|---|---:|---|
-| f636738b1d | P4B_TOOLS_PROC2 (step 4p measures + appends EINIT_THUNKS; test PASS; EP7 replay PASS) | 0 | APPLIED as 6230625ce2 |
-| 5858b71368 | P4B_EP7 (17 R10 pairs; EINIT_ANCHORS 17 + EINIT_THUNKS 17) | 51 | queued; gated PASS at 6230625ce2 |
-| 122427e4c7 | P4B_STL1 (C5 pilot: 26 targets + 2 hubs; 27 rows) | 28 | queued; gated PASS at ac4ced0eac |
-| (notes) | probe5 hand-check: 0x00B2E630 in, 0x00781670 out to the self-row port pilot (accepted) | 0 | r7/probe/PROBE_NOTES.md |
+| c893cf3ba6 | P4B_EP8 (GlobalSectionName + AttitudeStrings pairs, 2 binder respells, R2 type change; 4 T3 lines) | 5 | queued; gated PASS at b291f284fc |
+| e6f54db649 -> 9450fae584 | P4B_DN1 rev 2 (2,269 annotated, 212 exceptions, 87 HELD whose basis cites a PDB; question sent: a/b/c) | 0 | docs kit; do not apply rev 1 |
+| (for_A.tsv) | homes 0x00413200 / 0x009F49B0 / 0x009F4A00: thin-row fix flips vtgate2 BAD->OK = A's scope (coordinator rule) | 0 | sent |
 
-## Open / next (coordinator order)
-1. **Leftover pair kit** (PAUSE_STATE_round3.md item 4): 0x01228930 GGame (parents-first), 0x0122A460 (addend: T3 unless ruling),
-   0x0122A9E0 / 0x0122A9F0 with includers as owners, P2 datums (GlobalSectionName binders 0x004CA390 / 0x004CAA00, GAME_REG_KEY
-   0x00401FE0 via shared headers; 0x00CD3EF0 type change), EP3's R2 datums 0x013BABD0 0x013CA79C 0x013CAA38 0x013D2E2C. Claim any shared
-   header with the coordinator first. Initializers left standin in EP6 (0x01224C99, 0x01223FC0, 0x01224C50) close only when the datum's
-   table witness is the initializer.
-2. **P4B_DN1** (R6 short note appended after the basis; exceptions = the R10 proven list).
-3. STL1 follow-ons: 0x005B1A43 / 0x005B1A8D (T3: outside UI callers' _M_find copies differ; fix callers first); _S_maximum hub delete
-   waits on the 0x00834FD0..0x0083B120 family's std scope; 0x00781670 in the self-row port pilot (comparator CCompareDefString<long>,
-   const member-template find; probe5b emits the binder spelling with FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_NOINLINE).
-4. From agent A's for_B.tsv (unopened): 0x00AA9330 (STLport vector operator= under row-local ??4CRetailChunkArray stand-in), 0x00A46420 /
-   0x0064F885 counted pointers (D5), 0x006F5C10 _Rb_global<bool>::_M_decrement NEQ cluster, TransferableVector vftables (STL2),
-   0x01241D68 float literal datum.
+## Open
+- GGame 0x01228930: one T3 line owed, ride it in the next gated kit's T3_ADD (coordinator: "give GGame one T3 line").
+  After A lands the three homes: pair kit GGame / GInkeyBuffer (owner 0x009F49E0) / GScratchBuffer (init respell CUnprovenGlobal_013CB498
+  -> GScratchBuffer + 9 binders g_ScratchBuffer: 00be8920 009a60d0 009a6610 00a9ad80 00a98e60 00416148 004161a7 00bde860 00a50c20,
+  includers 00a99510 / 00a9b740 as owners; owner 0x009F4A30).
+- GAME_REG_KEY: binder edit staged at ep8/held/EULA_DoEULAThings_00401fe0.cpp (needs fable_string.h GetString opt-in; T3 in EP8).
+- DN1: waiting for the coordinator's answer on the 87 HELD lines (a leave / b other note / c retire); one-line script change for b / c.
+- NEXT: C5 self-row port pilot. List (no build, from r7/pilot_groups.json easy groups minus stl1_29 minus V6, cross-checked in
+  R7_VARIANTS.tsv: all CANON_EXISTS, canonical_other_addresses empty): 0042c058 0047c500 004c4890 00579d18 00579d55 00593d76 006f2760
+  006f27b0 00813530 00813580 0082f150 0082f7b0 00a2c4e0 00b2f130 008843f0 004c6960 00616f90 00a61360 00ad54b0 005289c0 006c8350
+  (21 non-CCharString, non-K6O) + 0x00781670 (CCompareDefString<long> const member-template find, probe5b). Out: K6O 004754c6 007ae1d0
+  009ab2f0 009d40b0; CCharString key 008ae380 (later). Kinds: V1 short template args (the row-local _Rb_tree<_Key,_Value> model needs the
+  5 STLport args, vector<T, allocator<T> >, _Rb_tree_iterator<V, _Nonconst_traits<V> >; UNMEASURED: ask main first whether in-place
+  model widening or a port onto stlport/fable_map.h, and the probe TU decides the bytes), V8
+  class/struct key, V4 fake class scope (005289c0, 006c8350). Steps: one probe TU per tree instance with the row's catalog flags,
+  objeq_rename against HEAD under the respell map, orphan_check --symbols per new self (6b trap 0x005B1A43), grep pending FILES /
+  OWNERS, then respell_batch (stl1/ flow). Threshold 40 %: ask main for the denominator (brief says 26 incl. 0x00781670; buildable now 22, 4 K6O + 1 CCharString parked). Ask main before any stlport/* line. GGame T3 line + A's 0x006F5C10 fold in.
+- Then C6 STL2 (claim stlport/fable_containers.h first; threshold 30 %), A's other for_B items ($S/p4a/for_B.tsv: read a copy).
+## Tools
+- ep8/: syms.py (compile rows, list COMDATs), cmp.sh (HEAD v edited row), merge8.py, rebuild8.sh, SCREEN8 / PRECHECK8.
+- dn1/: run outputs; kits/P4B_DN1/dn1_note.py.
+## Traps (round 6)
+- A local inline helper emitted unreferenced in the object: respelling its call onto a header's __fastcall inline changes that pick-any
+  body's bytes, and OBJEQ fails. Keep the helper and respell only the datum.
+- Never stage probe files inside the worktree while a gate runs there (I did it for about 10 s; harmless, but don't).
 
-## Tools in the lane (reuse)
-- `stl1/`: v2.py (private: wrap of a member in a row-local _Rb_tree), v5.py (member-template _M_find + explicit instantiation),
-  chk.py (compile rows, report canonical DEF/REF and near misses), STL1.tsv / STL1b.tsv (respell_batch KIT files), rows.tsv.
-  Flow: respell_batch prep KIT OUT; copy staged sources into the worktree; respell_batch build KIT OUT --kit-id ID; copy OUT (minus _work)
-  to kits/ID; add hand TABLE_CHANGES; dry5.sh; gate5.sh.
-- `tproc2/`: PROC2 test runs; `kits/P4B_TOOLS_PROC2/stage_pairs2.py` (pair-kit fixture without table adds).
-
-## Traps learned this round
-- A thin thunk of an anonymous static gets no table line (apply_table `dup` modulo hash); it closes through einit_thunks only.
-  apply_table `replace` skips the dup check: known gap, never use it (coordinator).
-- In-place pair kits have their thunks in OWNERS.tsv, not ROWS.txt; "kit row" checks must use rows.txt + FILES.tsv.
-- Test scripts that cd into the worktree need an absolute OUT (a relative one lands inside the worktree).
-- A member-template respell can clash at 6b with outside callers that already define the canonical spelling with other copies:
-  run 6b-relevant census (orphan_check --symbols) before staging V5 rows of widely used trees.
+## What the for_A line rests on
+- Measured: only the thin-row form of the three homes (vtgate2 BAD -> OK, p4b/cg). Not tried: a selection-only fix keeping the homes'
+  models (the form main said would be B's). Inferred, not run: the 6b clash of the GInkeyBuffer / GScratchBuffer thin thunks (from the
+  initializer objects' symbol lists + GGame's EP5 STRONGDEF line). FIRST CHECK next round: one strongdef run on those two thunks at the tip.
+- Optional T3 owed beside GGame's: 0x004CA390 / 0x004CAA00 keep the local helper GetDefaultSerialisationSectionName (cdecl, emitted
+  unreferenced) where 0x004CA010 uses CLevelLoader::GetGlobalSectionName (fastcall, Ego_r).
