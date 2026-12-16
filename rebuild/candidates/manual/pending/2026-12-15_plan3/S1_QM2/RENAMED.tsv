@@ -1,0 +1,3 @@
+old_symbol	target
+?SetQuestWorldMapOffset@CQuestManagerRetail@@QAEXABVCCharString@@ABVC2DCoordI@@@Z	004af6d0
+?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEPAVCCharString@@J@Z	004af3c0

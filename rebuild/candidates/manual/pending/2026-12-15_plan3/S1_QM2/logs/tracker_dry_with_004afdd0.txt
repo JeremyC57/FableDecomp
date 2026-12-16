@@ -1,0 +1,18 @@
+moves 4
+MOVE	004af6d0	split_fixable	->	agree_pdb	1	?SetQuestWorldMapOffset@CQuestManager@@QAEXABVCCharString@@ABVC2DCoordI@@@Z
+MOVE	004afd80	split_fixable	->	agree_pdb	1	?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
+MOVE	004afdd0	split_fixable	->	agree_pdb	1	?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z
+MOVE	004b3a20	split_fixable	->	agree_pdb	1	?DeactivateQuest@CQuestManager@@AAEXV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@K@Z
+gain_spelling 0
+REC	004b43d0	agree_pdb	1	->	agree_pdb	1	?DeactivateQuest@CQuestManager@@QAEXABVCCharString@@K@Z (00892f00,self)
+REC	004af6d0	split_fixable	2	->	agree_pdb	1	?SetQuestWorldMapOffset@CQuestManager@@QAEXABVCCharString@@ABVC2DCoordI@@@Z (00891860,self)
+REC	004af3c0	split_fixable	3	->	split_fixable	2	?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z (00893570,self) || ?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEABVCCharString@@J@Z (00893610)
+REC	004afdd0	split_fixable	2	->	agree_pdb	1	?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z (0049ea40,self)
+REC	005fd0f0	split_fixable	2	->	split_fixable	2	?FindQuestsForActiveRegion@CTCInventoryMap@@AAEXXZ (00602f30,self) || ?dv_h1_005fd0f0@@YIXPAX@Z (005fe830)
+REC	004b3a20	split_fixable	2	->	agree_pdb	1	?DeactivateQuest@CQuestManager@@AAEXV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@K@Z (004b4450,self)
+REC	004afd80	split_fixable	2	->	agree_pdb	1	?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z (004b11a0,self)
+REC	00411570	split_fixable	5	->	split_fixable	5	?Compare@?$CBasicString@D@@KIJPBD0@Z (004a93c0,self) || ?Compare@@YIJPBD0@Z (008330d0) || ?Compare@N006d41f0@@YIHPBD0@Z (006d41f0) || ?CompareStrings@@YIJPBD0@Z (00811100) || ?Compare_00411570@@YIJPBD
+REC	013bd804	split_fixable	4	->	split_fixable	3	?NullString@CCharString@@2V1@A (0122a5e0) || ?g_EmptyName@@3VCCharString@@A (007791f0) || ?g_defaultQuestName@@3VCCharString@@A (004b0540)
+REC	004b74e0	split_unknown	3	->	split_unknown	2	??$__find@PBQBVCRegion@@PBV1@@std@@YIPBQBVCRegion@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z (004afd80) || ?Find_004b74e0@@YIPAJPAJ0ABJUCIteratorTag@@@Z (self)
+REC	00891860	agree_pdb	1	->	agree_pdb	1	?SetQuestWorldMapOffset@CGameScriptInterface@@UBEXABVCCharString@@ABVC2DCoordI@@@Z (self)
+REC	0049ea40	agree_pdb	1	->	agree_pdb	1	?IsCreatureGenerationEnabled@CWorld@@QBE_NABVCThing@@@Z (0074c130,self)
