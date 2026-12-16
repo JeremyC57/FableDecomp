@@ -1,0 +1,7 @@
+??$_Construct@VCWideString@@V1@@std@@YAXPAVCWideString@@ABV1@@Z
+??$_Destroy@VCWideString@@@std@@YAXPAVCWideString@@0@Z
+??$_Destroy@VCWideString@@@std@@YAXPAVCWideString@@@Z
+??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+?GFFloatToLongNear@@YIJM@Z
+?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ

@@ -14,10 +14,11 @@
 #include "fable_string.h"      // CCharString: ctor @ 0x0099EBF0 / default @ 0x0099AED0, ~CCharString @ 0x0099EAE0
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CCountedPointer.h"   // CScriptThing::PImp
+#define FABLE_RETAIL_CSCRIPTTHING_PROTECTED_NULLSTRING_PASS32   // kit P4B_EP6: the protected static, ?NullString@CScriptThing@@1VCCharString@@A, as every other binder spells it
 #include "engine/CScriptThing.h"   // static CCharString NullString (0x0143E8EC)
 
 // Names (agentFAM09): Ego_r.pdb `dynamic initializer for 'CScriptThing::NullString'' (0x0101B230) + FableWin.pdb (0x0400C310);
 //   both PDBs run CScriptDefinitionManager::PClass, CScriptThing::NullString (0x1D bytes in Ego_r), ScriptActiveStatuses =
 //   retail 0x01224C40, this (0x1D bytes, ""), 0x01224C6D; declared by engine/CScriptThing.h at 0x0143E8EC. Anniv360 Test PDB
 //   (third source): ?NullString@CScriptThing@@1VCCharString@@A. Was g_CCharString_0143e8ec.
-CCharString CScriptThing::NullString("", -1);    // 0x0143E8EC ?NullString@CScriptThing@@2VCCharString@@A (engine/CScriptThing.h default access, the spelling landed callers bind)
+CCharString CScriptThing::NullString("", -1);    // 0x0143E8EC ?NullString@CScriptThing@@1VCCharString@@A (the header's protected opt-in; the PDB spelling every other binder uses)

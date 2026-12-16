@@ -201,7 +201,7 @@ void __fastcall CutsceneMacro_ReadLightScene(CCharString& line, CCharString& nam
     }
 }
 //   // 0x00CBF050 (Ego_r.pdb + FableWin.pdb ?CutsceneMacro_ReadLightScene@@YIXAAVCCharString@@0PAE11@Z)
-extern CWideString g_ScriptFormattedText;                                         // 0x0143E908 (landed descriptive spelling, reloc_bindings.tsv; 0x00E81B40 / 0x00E64FB0)
+extern CWideString HACK_GameInfoString;   // 0x0143E908 (PDB name: Ego_r.pdb / FableWin.pdb `dynamic initializer for 'HACK_GameInfoString'` in dene_scripting_tools.obj, placed on retail 0x01224C83 by .CRT$XCU order; the data symbol is in Ego_d's name set only: one PDB)
 // 0040dce0 reads the pointer, rejects null, then tests CThing::Dead at +0x91 bit 0.
 // FableWin's exact instantiation name is ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z.
 // Keep the observed call out of line while exposing its real read-only body.
@@ -3025,8 +3025,8 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                     pDSTGame->EndLetterBox();
                 } else if (command.StartsWith("GameInfo")) {
                     if (params[0].GetLength()) {
-                        if (g_ScriptFormattedText != L"")
-                            pDSTGame->DisplayGameInfoText(g_ScriptFormattedText);
+                        if (HACK_GameInfoString != L"")
+                            pDSTGame->DisplayGameInfoText(HACK_GameInfoString);
                         else
                             pDSTGame->DisplayGameInfo(params[0]);
                         while (!pDSTGame->MsgIsGameInfoClickedPast()) {

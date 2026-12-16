@@ -1,0 +1,5 @@
+# leaf _$E2  source_a=yes  
+EQ	EQ	008fe93b	a,b	pickany	5	5	y	y	??1CAIStateGroupInfo@@QAE@XZ
+EQ	EQ	008fe940	b	pickany	27	27	n	n	??0CAIStateGroupInfo@@QAE@ABV0@@Z
+NEQ	NEQ	00401400	a,b	pickany	42	49	y	y	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	static	8142	-	n	n	_$E1

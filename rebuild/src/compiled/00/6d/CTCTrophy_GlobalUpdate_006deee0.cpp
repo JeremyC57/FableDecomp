@@ -87,6 +87,7 @@
 #include "fable_game.h"
 #include "engine/NGameText_CDataBank.h"
 #include "engine/CTrophyDef.h"
+#define FABLE_RETAIL_CTCTROPHY_INSTRUCTIONSTEXT_CONST   // the PDB spelling ?InstructionsText@CTCTrophy@@0QBVCCharString@@B (kit P4B_EP6)
 #include "engine/CTCTrophy.h"
 
 // list<CIntelligentPointer<CThingAICreature> >::size is called out of line in retail (0x0065F17B, `lea ecx,[esi+34h] ; call`).

@@ -10,17 +10,11 @@
 // Layout: as the landed 0x0122A610: 512 records of 16 bytes, CCountedPointer {Data +0, Info +4}, bool Loaded +8, GlyphIndex +0xc.
 // Shape: the compiler-generated array constructor is an inline counted loop (pointer in eax, 512 in ecx, zero in edx)
 //   storing only the counted pointer's two words; the plain members stay uninitialised.
-class CGlyphBlock;
+// Datum (kit P4B_EP6): the shared engine/PendingLoadedGlyph.h model under its retail opt-ins, so the static is spelt as the Ego_d.pdb PUB32
+//   ?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A (one PDB; the landed binder 0x009A2000 already binds it).
+//   Was the row-local NStreamingFontBankGlobals::SPendingLoadedGlyph (same 16-byte layout: counted pointer +0, bool +8, index +0xc).
+#define FABLE_RETAIL_FONT_PENDING_PASS29
+#define FABLE_RETAIL_PENDINGLOADEDGLYPH_GLOBALS
+#include "engine/PendingLoadedGlyph.h"
 
-#include "engine/CCountedPointer.h"
-
-
-namespace NStreamingFontBankGlobals {
-struct SPendingLoadedGlyph {                       // 16 bytes
-    CCountedPointer<CGlyphBlock> Block;            // +0x00
-    bool          Loaded;                          // +0x08
-    unsigned long GlyphIndex;                      // +0x0c
-};
-
-SPendingLoadedGlyph g_PendingLoadedGlyphs[512];    // 0x013C82F8
-}
+PendingLoadedGlyph NStreamingFontBankGlobals::g_PendingLoadedGlyphs[NStreamingFontBankGlobals::g_MaxPendingLoadedGlyphs];   // 0x013C82F8

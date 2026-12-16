@@ -1,0 +1,35 @@
+addr       parity           behav  name
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFindPersonalSpace (engine/CAIStateGroup_MinionFindPersonalSpace.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToPlayerWithWeapon (engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToBodyFoundMessage (engine/CAIStateGroup_MinionGuardReactToBodyFoundMessage.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BanditSitRoundCampfire (engine/CAIStateGroup_BanditSitRoundCampfire.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFaceHero (engine/CAIStateGroup_MinionFaceHero.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionPutOutFires (engine/CAIStateGroup_MinionPutOutFires.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCorpse (engine/CAIStateGroup_MinionReactToCorpse.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtWork (engine/CAIStateGroup_MinionSitAtWork.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtHome (engine/CAIStateGroup_MinionSitAtHome.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionMotherProtectFamily (engine/CAIStateGroup_MinionMotherProtectFamily.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BirdStartled (engine/CAIStateGroup_BirdStartled.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VillageTaskPatrol (engine/CAIStateGroup_VillageTaskPatrol.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VillageTaskSecuritySweep (engine/CAIStateGroup_VillageTaskSecuritySweep.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_KidWatchHopscotch (engine/CAIStateGroup_KidWatchHopscotch.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_KidPlayHopscotch (engine/CAIStateGroup_KidPlayHopscotch.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WorkInWarehouse (engine/CAIStateGroup_WorkInWarehouse.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_SitForMeal (engine/CAIStateGroup_SitForMeal.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_StayNearFoodHall (engine/CAIStateGroup_StayNearFoodHall.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GameMaster (engine/CAIStateGroup_GameMaster.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_NymphAttack (engine/CAIStateGroup_NymphAttack.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackOfBladesStage3 (engine/CAIStateGroup_JackOfBladesStage3.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VersusRockTroll (engine/CAIStateGroup_VersusRockTroll.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CreatureSeekEnemyUnderground (engine/CAIStateGroup_CreatureSeekEnemyUnderground.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionBehaviourPodiumEmoteNeutral (engine/CAIStateGroup_MinionBehaviourPodiumEmoteNeutral.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ScreamerPursueTarget (engine/CAIStateGroup_ScreamerPursueTarget.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_OpenAndCloseShop (engine/CAIStateGroup_OpenAndCloseShop.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_SetupWares (engine/CAIStateGroup_SetupWares.h)
+0121f86f   WARN RELOC_NAME: _$E2 -> 0122a20a labelled '`dynamic atexit destructor for 'CAIBrain::StateGroupInfo'''
+0121f86f   RELOCATION_MATCH PASS   `dynamic initializer for 'StateGroupInfo'' (object symbol _$E1 of its TU)
+0122a20a   RELOCATION_MATCH PASS   StateGroupInfo''
+
+WINS: 2
+  0121f86f RELOCATION_MATCH CAIBrain::_$E1
+  0122a20a RELOCATION_MATCH CAIBrain::_$E2

@@ -1,0 +1,8 @@
+?InstructionsText@CTCTrophy@@2PAVCCharString@@A	013bab84
+?NullString@CScriptThing@@2VCCharString@@A	0143e8ec
+?g_AutoTinyReverseLoopObjects_013bab84@@3PAUAutoTinyReverseLoopTarget@@A	013bab84
+?g_AutoTinyThunkObject_0143e8ec@@3UAutoTinyThunkTarget@@A	0143e8ec
+?g_AutoTinyThunkObject_0143e908@@3UAutoTinyThunkTarget@@A	0143e908
+?g_AutoTinyThunkObject_0143e91c@@3UAutoTinyThunkTarget@@A	0143e91c
+?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A	013c82f8
+?g_ScriptFormattedText@@3VCWideString@@A	0143e908

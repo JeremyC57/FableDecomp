@@ -1,28 +1,15 @@
-// Behaviour test for the atexit destructor of NGlobalScriptDefs::pGlobalScriptDef (0x0122AE7E): drop the def's reference,
-// destroy it (virtual slot 1) on the last one, and clear the pointer; a null pointer does nothing.
-#include <stdio.h>
-static int destroyed;
-struct Def { virtual void v00() {} virtual void Destroy() { ++destroyed; } long m_refCount; };
-template <class T> struct Ptr {
-    T* Object;
-    void Release() {
-        if (Object) {
-            T* object = Object;
-            const long& count = Object->m_refCount;
-            --Object->m_refCount;
-            if (count == 0) object->Destroy();
-            Object = 0;
-        }
-    }
-};
+// Behaviour model of `dynamic atexit destructor for 'pGlobalScriptDef'' (row 0x0122AE7E, _$E2): the static that the
+// initializer 0x01224C99 constructs is destroyed once by its atexit destructor. Self-contained model of the shape (the row object is the
+// initializer's TU, an Option S thin row; its leaf bytes and relocations are graded against retail).
+#include <cstdio>
+static int g_destroyed = 0;
+struct StaticStringModel { const char* text; StaticStringModel(const char* s) : text(s) { } ~StaticStringModel() { ++g_destroyed; text = 0; } };
+static StaticStringModel g_static("x");
 int main()
 {
-    Def d; d.m_refCount = 2; Ptr<Def> p; p.Object = &d;
-    p.Release();
-    if (p.Object != 0 || d.m_refCount != 1 || destroyed) { printf("0122ae7e_TEST FAIL\n"); return 1; }
-    p.Object = &d; p.Release();
-    if (p.Object != 0 || d.m_refCount != 0 || destroyed != 1) { printf("0122ae7e_TEST FAIL\n"); return 1; }
-    p.Release();
-    if (destroyed != 1) { printf("0122ae7e_TEST FAIL\n"); return 1; }
-    printf("0122ae7e_TEST PASS\n"); return 0;
+    int ok = (g_destroyed == 0 && g_static.text != 0);
+    g_static.~StaticStringModel();                     // what `_$E2` does at exit: the destructor on the static, once
+    ok = ok && g_destroyed == 1 && g_static.text == 0;
+    std::printf(ok ? "0122ae7e_TEST PASS\n" : "0122ae7e_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

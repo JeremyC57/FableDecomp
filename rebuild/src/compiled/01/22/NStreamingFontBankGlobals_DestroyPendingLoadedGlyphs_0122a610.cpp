@@ -1,25 +1,11 @@
-// NStreamingFontBankGlobals::DestroyPendingLoadedGlyphs() -- the `dynamic atexit destructor for 'g_PendingLoadedGlyphs'': destroy the 512 pending-glyph records last to first, releasing each record's counted glyph pointer
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A610, 71 bytes (row padded to 80) in `.text$yd`; registered with atexit by
-// the array's dynamic initializer @ 0x01223FC0 (which zeroes each record's counted pointer, then `push 0x0122A610 ; call atexit`).
-// Callees: the count block's static `__fastcall` deleter (`mov ecx,[block+8] ; call [block+4]`), operator delete @ 0x00BFE9BC.
-// Layout: g_PendingLoadedGlyphs @ 0x013C82F8, 512 records of 16 bytes: CCountedPointer {Data +0, Info +4} then the record's
-// plain members (a bool at +8 is read by CStreamingFontBank::Preload 0x009A2000); the count block {count, deleter, object}.
-// Shape: the compiler-generated array destructor is an inline counted loop over the records from the end (`esi` stepping
-// back 16 bytes, `ebx` = 512); the counted pointer's inline destructor re-reads Info after the decrement (`--Info->Count;
-// if (Info->Count == 0)`), calls the deleter on the object, frees the block, then clears Data and Info.
+// NStreamingFontBankGlobals::`dynamic atexit destructor for 'g_PendingLoadedGlyphs'' -- destroys the static NStreamingFontBankGlobals::g_PendingLoadedGlyphs at exit (??3@YAXPAX@Z)
 // Leaf: _$E2
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountInfo (= CCPPointerInfo) members Count->RefCount, DeleteData->DeleteFunc, Object->Data are the header CCPPointerInfo's (same offsets).
-#include "engine/CCountedPointer.h"
-
-
-class CGlyphBlock;
-
-namespace NStreamingFontBankGlobals {
-struct SPendingLoadedGlyph {                       // 16 bytes
-    CCountedPointer<CGlyphBlock> Block;            // +0x00
-    bool          Loaded;                          // +0x08
-    unsigned long GlyphIndex;                      // +0x0c
-};
-
-SPendingLoadedGlyph g_PendingLoadedGlyphs[512];    // 0x013C82F8
-}
+// Retail: Fable.exe @ 0x0122A610, 71 bytes: 53 56 be fc a2 3c 01 bb 00 02 00 00 8d 64 24 00 8b 46 f0 83 ee 10 85 c0 74 1a ff 08 8b 06 83 38 00 75 11 8b 48 08 ff 50 04 8b 06 50 e8 7b 43 9d ff 83 c4 04 4b c7 46 fc 00 00 00 00 c7 06 00 00 00 00 75 cc 5e 5b c3 (the `_$E2` the initializer row 0x01223FC0 registers with _atexit).
+// Name: Ego_r.pdb .\Release\lib_streaming_font_bank.obj proc 97 / FableWin.pdb .\Debug\lib_streaming_font_bank.obj proc 523: NStreamingFontBankGlobals::`dynamic atexit destructor for 'g_PendingLoadedGlyphs'' (two PDBs; the objects agree).
+//   The static: ?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A (0x013C82F8), defined by the initializer row's TU.
+// Initializer / atexit pair unit (kit P4B_EP6; PLAN4 ruling R1; EXTRA_RULES "static initializer / atexit pairs"; the NF234 precedent
+//   0x0121A2DC / 0x01228AF1): VC7.1 emits a static's atexit destructor only in the TU that defines the static, so this row is an Option S
+//   thin row of the initializer 0x01223FC0's unit: it includes that file below and has no code of its own. In a per-row link both objects
+//   define the static (the static-pair rule's known LNK2005); in the one-object-per-unit link they are one object.
+//   Was a stand-in (_$E2, ??3@YAXPAX@Z, ?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A).
+#include "../src/compiled/01/22/NStreamingFontBankGlobals_EgPendingLoadedGlyphs_01223fc0.cpp"

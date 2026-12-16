@@ -1,0 +1,12 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16342 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 23539 landed candidate objects
+orphan check: symbol cache 23539 hits, 0 compiled ($S/orphan_cache)
+  ?InstructionsText@CTCTrophy@@2PAVCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?NullString@CScriptThing@@2VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyReverseLoopObjects_013bab84@@3PAUAutoTinyReverseLoopTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_0143e8ec@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_0143e908@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_0143e91c@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_ScriptFormattedText@@3VCWideString@@A: 0 landed objects define or reference it, 0 not cleared

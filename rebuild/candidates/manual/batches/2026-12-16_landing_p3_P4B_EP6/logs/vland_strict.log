@@ -1,0 +1,61 @@
+addr       parity           behav  name
+0122a20a   RELOCATION_MATCH PASS   StateGroupInfo''
+0122ae74   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GlobalConsoleCutsceneName''
+01224ca5   WARN RELOC_NAME: _$E2 -> 0122ae74 labelled '`dynamic atexit destructor for 'GlobalConsoleCutsceneName'''
+01224ca5   RELOCATION_MATCH PASS   $E_GlobalConsoleCutsceneName
+0122ae7e   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'pGlobalScriptDef''
+01224c99   WARN RELOC_NAME: _$E2 -> 0122ae7e labelled '`dynamic atexit destructor for 'pGlobalScriptDef'''
+01224c99   RELOCATION_MATCH PASS   `dynamic initializer for 'pGlobalScriptDef''
+0122ae6a   WARN RELOC_NAME: ?HACK_GameInfoString@@3VCWideString@@A -> 0143e908 labelled 'g_ScriptFormattedText'
+0122ae6a   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'HACK_GameInfoString''
+01224c83   WARN RELOC_NAME: ?HACK_GameInfoString@@3VCWideString@@A -> 0143e908 labelled 'g_ScriptFormattedText'
+01224c83   WARN RELOC_NAME: _$E2 -> 0122ae6a labelled '`dynamic atexit destructor for 'HACK_GameInfoString'''
+01224c83   RELOCATION_MATCH PASS   sub_01224c83
+0122a610   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'g_PendingLoadedGlyphs''
+01223fc0   WARN RELOC_NAME: _$E2 -> 0122a610 labelled 'NStreamingFontBankGlobals::`dynamic atexit destructor for 'g_PendingLoadedGlyphs'''
+01223fc0   RELOCATION_MATCH PASS   $E_g_PendingLoadedGlyphs
+0122ae60   RELOCATION_MATCH PASS   NullString''
+01224c50   WARN RELOC_NAME: _$E2 -> 0122ae60 labelled '`dynamic atexit destructor for 'CScriptThing::NullString'''
+01224c50   RELOCATION_MATCH PASS   NullString
+012294d0   RELOCATION_MATCH PASS   InstructionsText''
+0121e3a0   WARN RELOC_NAME: _$E2 -> 012294d0 labelled '`dynamic atexit destructor for 'CTCTrophy::InstructionsText'''
+0121e3a0   RELOCATION_MATCH PASS   $E_InstructionsText
+00cbfb7d   WARN RELOC_NAME: __chkstk -> 00bfea30 labelled '__chkstk'
+00cbfb7d   WARN RELOC_NAME: ?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ -> 00cd3ef0 labelled '_global::GetGlobal_0143e920_00cd3ef0'
+00cbfb7d   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00cbfb7d   WARN RELOC_NAME: ?find@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@ABVCCharString@@@Z -> 00cd3187 labelled 'CRegion::SetMiniMapRegionExitTextOffsetX'
+00cbfb7d   WARN RELOC_NAME: ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z -> 0041c820 labelled 'CPixelFormat::IsEquivalent'
+00cbfb7d   WARN RELOC_NAME: ?HACK_GameInfoString@@3VCWideString@@A -> 0143e908 labelled 'g_ScriptFormattedText'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z -> 00414de0 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@ABV?$allocator@UCScreenFilterSThingByPass@@@1@@Z -> 00cd2d28 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z -> 008ac5a0 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ?begin@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@XZ -> 00cd2790 labelled 'operator--'
+00cbfb7d   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAEAAU01@XZ -> 00cd2410 labelled '_global::RbTreeIterator_PreIncrement_00cd2410'
+00cbfb7d   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ -> 007adb50 labelled 'CRetailTree_erase007acc50::~CRetailTree_erase007acc50'
+00cbfb7d   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -> 004302cd labelled 'std::list<T_004302cd>::~list'
+00cbfb7d   RELOCATION_MATCH PASS   RunCutsceneMacro
+00e64fb0   WARN RELOC_NAME: ?HACK_GameInfoString@@3VCWideString@@A -> 0143e908 labelled 'g_ScriptFormattedText'
+00e64fb0   RELOCATION_MATCH PASS   Main
+00e81b40   WARN RELOC_NAME: ?HACK_GameInfoString@@3VCWideString@@A -> 0143e908 labelled 'g_ScriptFormattedText'
+00e81b40   WARN RELOC_NAME: ?PlayCutscene@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z -> 00e80d60 labelled '_global::CTCCarryable_Initialize'
+00e81b40   RELOCATION_MATCH PASS   GetBiggestFishWeight
+006deee0   RELOCATION_MATCH PASS   GlobalUpdate
+
+WINS: 17
+  0122a20a RELOCATION_MATCH CAIBrain::_$E2
+  0122ae74 RELOCATION_MATCH _global::_$E2
+  01224ca5 RELOCATION_MATCH _global::_$E1
+  0122ae7e RELOCATION_MATCH _global::_$E2
+  01224c99 RELOCATION_MATCH _global::_$E1
+  0122ae6a RELOCATION_MATCH _global::_$E2
+  01224c83 RELOCATION_MATCH StaticInitialization::_$E1
+  0122a610 RELOCATION_MATCH NStreamingFontBankGlobals::_$E2
+  01223fc0 RELOCATION_MATCH NStreamingFontBankGlobals::_$E1
+  0122ae60 RELOCATION_MATCH _global::_$E2
+  01224c50 RELOCATION_MATCH _static_init::_$E1
+  012294d0 RELOCATION_MATCH _global::_$E2
+  0121e3a0 RELOCATION_MATCH CTCTrophy::_$E1
+  00cbfb7d RELOCATION_MATCH _global::?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z
+  00e64fb0 RELOCATION_MATCH NScript::CV_ChickenKickingScript::CChickenMaster::?Main@CChickenMaster@CV_ChickenKickingScript@NScript@@EAEXXZ
+  00e81b40 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::?GetBiggestFishWeight@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEMXZ
+  006deee0 RELOCATION_MATCH CTCTrophy::?GlobalUpdate@CTCTrophy@@UAEX_N@Z

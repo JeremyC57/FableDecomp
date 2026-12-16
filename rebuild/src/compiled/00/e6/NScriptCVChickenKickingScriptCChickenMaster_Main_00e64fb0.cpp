@@ -48,7 +48,7 @@ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
-extern CWideString g_ScriptFormattedText;   // 0x0143E908 (descriptive name: the original is in no PDB / string; the script globals' formatted wide text, set for the results cut-scene and cleared after it)
+extern CWideString HACK_GameInfoString;   // 0x0143E908 (PDB name: Ego_r.pdb / FableWin.pdb `dynamic initializer for 'HACK_GameInfoString'` in dene_scripting_tools.obj, placed on retail 0x01224C83 by .CRT$XCU order; the data symbol is in Ego_d's name set only: one PDB)
 template<> std::vector<CWideString>::~vector();     // 0x00412130
 inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
@@ -476,7 +476,7 @@ void NScript::CV_ChickenKickingScript::CChickenMaster::Main()
                 Game->SetTeleportingAsActive(true);
                 std::vector<CWideString> params;
                 params.push_back(GFIntToWideString(score));
-                g_ScriptFormattedText=Game->GetFormattedString("TEXT_QST_B17_SCORE",params);
+                HACK_GameInfoString=Game->GetFormattedString("TEXT_QST_B17_SCORE",params);
                 cutscene="CS_CHICKING_END";
                 float fscore=(float)score;
                 if (fscore>=pGlobalScriptDef->CHK_HighPrize) {
@@ -573,7 +573,7 @@ void NScript::CV_ChickenKickingScript::CChickenMaster::Main()
                 Game->StartMovieSequence("",movie);
                 CWideScreenMagicPauseEntities PauseMyEntitiesPlease(*Game);
                 ParentClass.PlayCutscene(cutscene);
-                g_ScriptFormattedText=L"";
+                HACK_GameInfoString=L"";
             }
         }
     }

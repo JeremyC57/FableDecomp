@@ -1,0 +1,3 @@
+0121f86f.obj : error LNK2005: "private: static class CAIStateGroupInfo const * const CAIBrain::StateGroupInfo" (?StateGroupInfo@CAIBrain@@0QBVCAIStateGroupInfo@@B) already defined in 0122a20a.obj
+01224c99.obj : error LNK2005: "class CDefPointer<class CScriptDef const> pGlobalScriptDef" (?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A) already defined in 0122ae7e.obj
+01223fc0.obj : error LNK2005: "struct NStreamingFontBankGlobals::SPendingLoadedGlyph * NStreamingFontBankGlobals::g_PendingLoadedGlyphs" (?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A) already defined in 0122a610.obj

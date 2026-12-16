@@ -13,7 +13,7 @@
 //   the CTCTrophy member at 0x006DEEE0 (0x006DF1F6 / 0x006DF306), indexes the table. Catalog row "_gapscan::sub_0121e3a0" carried
 //   no name; the atexit thunk 0x012294D0 is landed under the wrong label `CFontBankStateBlock::CreateCRC` over an invented
 //   `g_AutoTinyReverseLoopObjects_013bab84` array (NAME_FIXES.tsv / labels).
-// Data symbol: ?InstructionsText@CTCTrophy@@2PAVCCharString@@A -- public static assumed (house style, as the landed
+// Data symbol: ?InstructionsText@CTCTrophy@@0QBVCCharString@@B (Ego_d.pdb PUB32, one PDB; kit P4B_EP6). Was: ?InstructionsText@CTCTrophy@@2PAVCCharString@@A -- public static assumed (house style, as the landed
 //   CTCWife / CTCFireheartMinigame tables; no PDB data-symbol dump). CTCTrophy is declared here for its static only (class key V).
 // Literals (checked against Fable.exe, the grader masks them): element 0 0x0125FEB4 "TEXT_QST_TUTORIAL_TROPHYRULES_PC_10",
 //   element 1 0x0125FE90 "TEXT_QST_TUTORIAL_TROPHYRULES_PC_20".
@@ -24,12 +24,74 @@
 #define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"      // CCharString(const char*, long = -1) @ 0x0099EBF0, ~CCharString @ 0x0099EAE0
 
-class CTCTrophy {                                        // class key V (pdb_class_keys.tsv)
-public:
-    static CCharString InstructionsText[2];              // 0x013BAB84
-};
+// The shared engine/CTCTrophy.h needs the class context its landed includer 0x006DEEE0 gives it (same opt-ins, same headers):
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_INTERRUPTION
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_INVENTORYACCESS
+#define FABLE_RETAIL_CTCCARRYABLE_NONCONST_CARRIER
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_CGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_FACTIONMANAGER
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CMESSAGEEVENT
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+#define FABLE_RETAIL_CFACTIONMANAGER_BYCRC
+#define FABLE_RETAIL_NGAMETEXT_CONSTRUCTSTRING_LONGS
+#define FABLE_RETAIL_CTROPHYDEF
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/EMessageEventType.h"
+#include "engine/EOpinionDeedType.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_UnsheatheItemFromInventory.h"
+#include "engine/CCreatureAction_UnsheatheToShowToSheatheTrophy.h"
+#include "engine/CTCCarryable.h"
+#include "engine/CTCInventoryItem.h"
+#include "engine/CTCHeroOpinionDeedLog.h"
+#include "engine/CMessageEvent.h"
+#include "engine/CMessageEventFilters.h"
+#include "engine/CMessageEventManager.h"
+#include "engine/CFactionManager.h"
+#include "engine/CWorld.h"
+#include "fable_game.h"
+#include "engine/NGameText_CDataBank.h"
+#include "engine/CTrophyDef.h"
+#define FABLE_RETAIL_CTCTROPHY_INSTRUCTIONSTEXT_CONST   // kit P4B_EP6: the shared header's private static const array (Ego_d.pdb PUB32, one PDB)
+#include "engine/CTCTrophy.h"
 
-CCharString CTCTrophy::InstructionsText[2] = {
+const CCharString CTCTrophy::InstructionsText[2] = {
     "TEXT_QST_TUTORIAL_TROPHYRULES_PC_10",               // 0x0125FEB4
     "TEXT_QST_TUTORIAL_TROPHYRULES_PC_20"                // 0x0125FE90
 };

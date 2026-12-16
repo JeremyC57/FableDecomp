@@ -1,0 +1,5 @@
+# leaf _$E1  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCScriptDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?Release@?$CDefPointer@$$CBVCScriptDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1?$CDefPointer@$$CBVCScriptDef@@@@QAE@XZ
+EQ	EQ	0122ae7e	a	static	34	34	y	y	_$E2

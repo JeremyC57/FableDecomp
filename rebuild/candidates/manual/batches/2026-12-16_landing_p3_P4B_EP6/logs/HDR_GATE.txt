@@ -1,0 +1,7 @@
+NOTE	rebuild/tests/01/22/CAIBrain_DestroyStateGroupInfo_0122a20a_test.cpp: new local class StaticStringModel (no shared header)
+NOTE	rebuild/tests/01/22/global_GlobalMethodTailThunk0122ae74_0122ae74_test.cpp: new local class StaticStringModel (no shared header)
+NOTE	rebuild/tests/01/22/global_dynamicatexitdestructorforpGlobalScriptDef_0122ae7e_test.cpp: new local class StaticStringModel (no shared header)
+NOTE	rebuild/tests/01/22/global_GlobalMethodTailThunk0122ae6a_0122ae6a_test.cpp: new local class StaticStringModel (no shared header)
+NOTE	rebuild/tests/01/22/NStreamingFontBankGlobals_DestroyPendingLoadedGlyphs_0122a610_test.cpp: new local class StaticStringModel (no shared header)
+NOTE	rebuild/tests/01/22/global_GlobalMethodTailThunk0122ae60_0122ae60_test.cpp: new local class StaticStringModel (no shared header)
+NOTE	rebuild/tests/01/22/global_CreateCRC_012294d0_test.cpp: new local class StaticStringModel (no shared header)

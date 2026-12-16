@@ -7705,7 +7705,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?Close_009ce360@CBankFile@@QAEXXZ	009ce360	00af15b0
 ?__copy@@YIPAVCParticleEmitterInfo@NParticleEngine@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	00af1ce0	00af15b0
 ?ReadBlock@CReaderBase_00c4b300@@QAE_NPAXK@Z	00c4b890	00c3a9e0
-?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A	013c82f8	0122a610
 ??0CLongList@@QAE@ABU0@@Z	00579a1c	00579c35
 ?Seek@PKCBufferedReader@@QAE_NK@Z	00c4aa40	00c4afd0
 ?ResetToDefaultSettings@CIME@NUISystem@@SIXXZ	00404a90	004051c0
@@ -18944,7 +18943,6 @@ _z_inflateEnd	00c038d0	00a3acc0
 ??0CVersion@@QAE@EEKK@Z	009ea080	01219f40
 ?GVersion@@3VCVersion@@A	013b85e4	01219f40
 ?VALUE_DISPLAY_DURATION@NPlayerGui@@3MA	013ba860	0121df1c
-?InstructionsText@CTCTrophy@@2PAVCCharString@@A	013bab84	0121e3a0
 ?OPINION_SOURCE_DEF_NAME@NFire@@3ABVCCharString@@B	013bade0	0121ef70
 _$E3	01229b40	0121ef70
 _$S2	013badd8	0121ef70
@@ -30021,7 +30019,6 @@ __imp__recvfrom@24	01440518	008f9320
 ?NullString@CScriptThing@@1VCCharString@@A	0143e8ec	00e39140
 ?DoConversation@CV_BookCollectingScript@NScript@@QAEXJJ@Z	00e569d0	00e566f0
 ?PlayCutscene@CV_ChickenKickingScript@NScript@@QAEXVCCharString@@@Z	00e68b20	00e64fb0
-?g_ScriptFormattedText@@3VCWideString@@A	0143e908	00e64fb0
 ?SetFightCount@CV_FisticuffsClubScript@NScript@@QAEXXZ	00e82800	00e82650
 ?SetRelevantRegion@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@AAEXXZ	00e83230	00e82950
 ??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABVCIsThingAlive@1@0@Z	00e24760	00e86e60
@@ -44098,7 +44095,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?ManageQuestCoreMarkers@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	00dbe4e0	00dbde40
 ?Move_00619000@Elem@@QAEPAHPAH0@Z	00619000	00619470
 ?MultipleStaticMeshesToDraw@NGlobalConsole@@3JA	013756f0	0077ba40
-?NullString@CScriptThing@@2VCCharString@@A	0143e8ec	01224c50
 ?OnUseBase@CTCCarriedActionUseBase@@QAEXPAVCThing@@@Z	007eab90	007edfd0
 ?PackedBitMasks@@3PAKA	013979e8	00a62c90
 ?ParseEnum@CSymbolMap@@IAE_NAAVCStringParser@@@Z	009e55a0	009e5ad0
@@ -44639,7 +44635,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyOptionalObject_013d2828@@3PAXA	013d2828	0122aa80
 ?g_AutoTinyOptionalObject_013d2d1c@@3PAXA	013d2d1c	0122aab0
 ?g_AutoTinyOptionalObject_013d2d48@@3PAXA	013d2d48	0122aaf0
-?g_AutoTinyReverseLoopObjects_013bab84@@3PAUAutoTinyReverseLoopTarget@@A	013bab84	012294d0
 ?g_AutoTinyReverseLoopObjects_013babd0@@3PAUAutoTinyReverseLoopTarget@@A	013babd0	012295f0
 ?g_AutoTinyReverseLoopObjects_013baeb0@@3PAUAutoTinyReverseLoopTarget@@A	013baeb0	01229e20
 ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A	013bb768	0122a460
@@ -44806,9 +44801,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_0143bb34@@3UAutoTinyThunkTarget@@A	0143bb34	0122adf0
 ?g_AutoTinyThunkObject_0143bc00@@3UAutoTinyThunkTarget@@A	0143bc00	0122ae10
 ?g_AutoTinyThunkObject_0143bdb0@@3UAutoTinyThunkTarget@@A	0143bdb0	0122ae30
-?g_AutoTinyThunkObject_0143e8ec@@3UAutoTinyThunkTarget@@A	0143e8ec	0122ae60
-?g_AutoTinyThunkObject_0143e908@@3UAutoTinyThunkTarget@@A	0143e908	0122ae6a
-?g_AutoTinyThunkObject_0143e91c@@3UAutoTinyThunkTarget@@A	0143e91c	0122ae74
 ?g_CVillageTaskBase_vftable@@3QAXA	0125a830	006582df
 ?g_CombatMinDistance@@3MA	0122dedc	004df485
 ?g_CurrentThingManager_013b8a1c@@3PAXA	013b8a1c	004c74f0
@@ -46140,3 +46132,5 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z	00ba92b0	00ba1ac0
 ??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z	00bd86a0	00bd1f30
 ??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z	00bd8680	00bd1ef0
+?HACK_GameInfoString@@3VCWideString@@A	0143e908	01224c83
+?InstructionsText@CTCTrophy@@0QBVCCharString@@B	013bab84	0121e3a0

@@ -51,7 +51,15 @@ public:
     void OnShowTrophyFinishAction(CThing&);
     void OnTrophyUseAction(CThingCreatureBase&);
     void EndMinigame();                                                  // 0x006DDA50
+#ifdef FABLE_RETAIL_CTCTROPHY_INSTRUCTIONSTEXT_CONST
+// Opt-in (kit P4B_EP6): Ego_d.pdb PUB32 ?InstructionsText@CTCTrophy@@0QBVCCharString@@B (one PDB): a private static const array;
+// Ego_r / FableWin both name `dynamic initializer for 'CTCTrophy::InstructionsText'` (tc_trophy.obj). Every other includer keeps the
+// default declaration below.
+private:
+    static const CCharString InstructionsText[];                         // 0x013BAB84
+#else
     static CCharString InstructionsText[];                               // 0x013BAB84
+#endif
 private:
     void SendPauseEvent(bool);                                           // 0x006DD760
     void StartDialogBox(CWideString, unsigned long, CWideString, CWideString, CWideString);   // 0x006DD7E0

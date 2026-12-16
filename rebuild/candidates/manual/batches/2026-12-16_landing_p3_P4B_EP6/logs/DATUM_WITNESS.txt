@@ -1,0 +1,7 @@
+0122a20a	013bb008	?StateGroupInfo@CAIBrain@@0QBVCAIStateGroupInfo@@B	refreshed (row_sha1)
+0122ae74	0143e91c	?GlobalConsoleCutsceneName@@3VCCharString@@A	added
+0122ae7e	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	added
+0122ae6a	0143e908	?HACK_GameInfoString@@3VCWideString@@A	added
+0122a610	013c82f8	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A	added
+0122ae60	0143e8ec	?NullString@CScriptThing@@1VCCharString@@A	added
+012294d0	013bab84	?InstructionsText@CTCTrophy@@0QBVCCharString@@B	added
