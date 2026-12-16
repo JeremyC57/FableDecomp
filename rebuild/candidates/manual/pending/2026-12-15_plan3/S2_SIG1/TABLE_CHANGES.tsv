@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?Allocate@?$CSmallVector@VCCharString@@$07@@QAEXK@Z	009d2160	009d21d0	respell_batch S2_SIG1: every binder of this spelling is respelt (009d2160,009d21d0)
+delete	?ApplyPixelShader@CShaderRenderManager@@QAEXPAVCPixelShader@@@Z	00988140	00bb8090	respell_batch S2_SIG1: every binder of this spelling is respelt (00bb8090)
+delete	?BlockRange@CNavQuadTree@@QAEXJJJ@Z	00a79240	00a15470	respell_batch S2_SIG1: every binder of this spelling is respelt (00a15470)
+delete	?CalcLocalBoneTransformation@C3DAnimation2@@QBEXPAVC3DKeyframe@@KM@Z	00a4d330	00aa0dc0	respell_batch S2_SIG1: every binder of this spelling is respelt (00aa0dc0)
+delete	?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXPAVC3DMesh2@@@Z	00a8e5c0	00a89380	respell_batch S2_SIG1: every binder of this spelling is respelt (00a89380)
+delete	?IsTargetInLineOfSight@CAIStateGroup_NymphAttack@@QAE_NPAVCThing@@@Z	0091c220	0091c640	respell_batch S2_SIG1: every binder of this spelling is respelt (0091c640)
+delete	?Process@CLoadingQueue_00a23b00@@QAEXPAXN@Z	009fc410	00a23b00	respell_batch S2_SIG1: every binder of this spelling is respelt (00a23b00)
+add	?SetSwitchableNodesAsBlocked@CNavQuadTree@@QAEX_K_N@Z	00a79240	00a15470	respell_batch S2_SIG1: the PDB spelling, bound by 00a15470
+add	?Process@CLoadingQueue_00a23b00@@QAEX_NN@Z	009fc410	00a23b00	respell_batch S2_SIG1: the stand-in class CLoadingQueue_00a23b00 with the PDB `bool` parameter (the 0x009FC410 self is ?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z; T3 nf303 / engine/CResourceBank.h port), bound by 00a23b00
+add	?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXABVC3DMesh2@@@Z	00a8e5c0	00a89380	respell_batch S2_SIG1: the PDB spelling, bound by 00a89380

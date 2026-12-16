@@ -1,0 +1,9 @@
+00a768c0.obj ??_7CANavQuadTreeNode@@6B@ retail 0129cbbc slots 1 BAD notes 0
+  0 BAD 00a19c00 ?v00@CANavQuadTreeNode@@UAEXXZ want ??_ECANavQuadTreeNode@@UAEPAXI@Z;??_GCANavQuadTreeNode@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00a19b60 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 19, 1 emitted (our table is short)
+00a768c0.obj ??_7CNavBlockedQuadTreeNode@@6B@ retail 0129dd3c slots 1 BAD notes 0
+  0 BAD 00a7d990 ?v00@CNavBlockedQuadTreeNode@@UAEXXZ want ??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00a19b60 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+GATE2 BAD

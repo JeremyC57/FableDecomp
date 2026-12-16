@@ -1,0 +1,2 @@
+id	addresses	finding	evidence	next
+S2_SIG1-1	00e54310 00e62830	gate step 7c builds each owner's map with awk `$3==a`, which compares 00e54310 and 00e62830 as numbers (both 0e+N = 0), so 00e54310's map also took 00e62830's lines and objeq_rename stopped on the unused lines (gate run 3). 00e62830 left the kit; it proved alone (objeq / LEAFEQ PASS in the build)	lc_S2_SIG1 own_new/RENAME_00e54310.tsv	a string compare in land_check.sh step 7c (N1 tools); then 00e62830 joins a later kit
