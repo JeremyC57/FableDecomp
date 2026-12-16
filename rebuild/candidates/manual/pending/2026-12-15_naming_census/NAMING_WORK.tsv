@@ -7197,8 +7197,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 004cd650	agree_pdb	agree_pdb	?Sort@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEXXZ	pdb:fablewin	-	0	n	self,	
 004cd670	agree_pdb	agree_pdb	?Init@CConversationAttitude@@SIXXZ	pdb:egor+fablewin	y	1	n	self,004184bd	
 004cd9b0	agree_pdb	agree_pdb	?GetAnimName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z	pdb:egor+fablewin	y	1	n	self,00842400	
-004cd9c0	split_fixable	split_fixable	?GetAnimGroupName@@YIABVCCharString@@J@Z	unverified	y	3	n	008d9220,008d92c0,008d9350	
-004cd9c0	split_fixable	split_fixable	?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z	pdb:egor+fablewin	-	0	n	self,	
+004cd9c0	agree_pdb	agree_pdb	?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z	pdb:egor+fablewin	y	3	n	self,008d9220,008d92c0,008d9350	
 004cd9d0	split_unknown	split_unknown	??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@IABV?$allocator@K@1@@Z	compiler_std	-	0	n	self,	
 004cd9d0	split_unknown	split_unknown	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@IABV?$allocator@VCCharString@@@1@@Z	compiler_std	y	1	n	0057fcdd	
 004cdae0	agree_pdb	agree_pdb	?GFRandom@@YIKKPAK@Z	pdb:egor+fablewin	y	35	n	self,004cebb0,0057b783,0057b9d7,0057ba5c,0057bad4,0057cb7e,006d53c0,006e2c00,006e5a00,0072fb70,0073afc0,0074b2b0,0074c130,0074e860,007a0d90,007b0cd0,007bcc40,007c04a0,007c99f0,007fe040,00801920,00859ef0,00892850,008de7a0,0090bc60,00919ae0,00921990,00931390,009392a0,0093aa40,009432c0,009474f0,00959800,00a19430,00a1b5a0	
@@ -22410,8 +22409,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 006e2e60	agree_pdb	agree_pdb	?StopCurrentSpeech@CTCTalk@@QAEXXZ	pdb:egor+fablewin	y	7	n	self,00667d30,006e5690,006e5a00,00716de0,007993f0,0095f660,00960760	
 006e2ed0	agree_pdb	agree_pdb	?GetCurrentLipSyncFrameData@CTCTalk@@AAE_NAAVCLipSyncFrameData@@@Z	pdb:egor+fablewin	y	1	n	self,006e3b90	
 006e3180	split_fixable	split_fixable	?GetAttitude@CTCTalk@@QAEJXZ	unverified	-	0	n	self,	1:?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ
-006e3180	split_fixable	split_fixable	?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ	pdb:egor+fablewin	y	1	n	00717710	
-006e3180	split_fixable	split_fixable	?GetAttitude@CTCTalk@@QBEJXZ	unverified	y	3	n	008d9220,008d92c0,008d9350	1:?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ
+006e3180	split_fixable	split_fixable	?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ	pdb:egor+fablewin	y	4	n	00717710,008d9220,008d92c0,008d9350	
 006e31e0	agree_pdb	agree_pdb	?OnDialogueStart@NSpeechGainManager@@YI_NABVCWorld@@AAVCThing@@KW4EDialogueLayer@1@@Z	pdb:egor+fablewin	y	1	n	self,006e3580	
 006e3440	agree_std	agree_std	?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z	compiler_std	y	1	n	self,006e37d0	1:?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z
 006e3580	agree_pdb	agree_pdb	?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@AAVCASoundBank@@J_NABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@11@Z	pdb:egor+fablewin	y	3	n	self,006e3890,006e5a00,00716b30	
@@ -30032,8 +30030,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 007ffdb0	split_fixable	split_fixable	?RemoveCustomer@CTCPub@@QAEXPAVCThing@@@Z	unverified	y	1	n	0094b740	
 007ffe40	agree_pdb	agree_pdb	?OnSerialise@CTCGatherPointBase@@UAEXAAVCPersistContext@@_N@Z	pdb:egor+fablewin	-	0	n	self,	
 007ffe80	agree_unverified	agree_unverified	?vfunc_1@CTCGatherPointRadialArea@@UAEXPAVCPersistContext@@@Z	unverified	-	0	n	self,	
-007ffeb0	split_fixable	split_fixable	?AddAsUser@CTCGatherPointBase@@QAE_NABVCThing@@@Z	pdb:egor+fablewin	y	1	n	self,0094b8b0	
-007ffeb0	split_fixable	split_fixable	?AddAsUser@CTCGatherPointBase@@QAE_NPAVCThing@@@Z	unverified	y	1	n	0090f9c0	1:?AddAsUser@CTCGatherPointBase@@QAE_NABVCThing@@@Z
+007ffeb0	agree_pdb	agree_pdb	?AddAsUser@CTCGatherPointBase@@QAE_NABVCThing@@@Z	pdb:egor+fablewin	y	2	n	self,0090f9c0,0094b8b0	
 007fffa0	split_fixable	split_fixable	?ResetActionSpeedMultiplierOverride_007fffa0@@YAXXZ	placeholder	-	0	n	self,	
 007fffa0	split_fixable	split_fixable	?StatRegisterClass@CTCHaste@@SIXXZ	pdb:egor+fablewin	y	1	n	004ee23f	
 007fffb0	agree_pdb	agree_pdb	?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ	pdb:egor+fablewin	y	2	n	self,00647ab4,006655a0	
@@ -32479,7 +32476,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 00860240	agree_pdb	agree_pdb	??0CCreatureAction_GetOutOfBed@@QAE@ABV0@@Z	pdb:fablewin	y	1	n	self,00860210	
 00860290	agree_pdb	agree_pdb	?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ	pdb:egor+fablewin	-	0	n	self,	
 008602f0	agree_pdb	agree_pdb	?GetTaskType@CVillageTaskSecuritySweep@@UBE?AW4EVillageTaskType@@XZ	pdb:egor+fablewin	-	0	n	self,	
-00860300	rtti_identified	rtti_identified	?IsValid@CVillageTaskSecuritySweep@@QBE_NXZ	unverified	-	0	n	self,	1:?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ
+00860300	agree_pdb	agree_pdb	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ	pdb:egor+fablewin	-	0	n	self,	
 00860310	agree_pdb	agree_pdb	?IsThingInvolvedWithTask@CVillageTaskTorch@@UBE_NABVCThing@@@Z	pdb:egor+fablewin	-	0	n	self,	
 00860350	agree_pdb	agree_pdb	?IsThingInvolvedWithTask@CVillageTaskHorn@@UBE_NABVCThing@@@Z	pdb:egor+fablewin	-	0	n	self,	
 00860390	agree_pdb	agree_pdb	?IsThingInvolvedWithTask@CVillageTaskPatrol@@UBE_NABVCThing@@@Z	pdb:egor+fablewin	-	0	n	self,	
@@ -33892,7 +33889,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 008926d0	agree_pdb	agree_pdb	?CameraMoveBetweenLookingAt@CGameScriptInterface@@UBEXABVC3DVector@@0ABVCScriptThing@@MM@Z	pdb:egor+fablewin	-	0	n	self,	
 00892780	agree_pdb	agree_pdb	?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVCCharString@@M@Z	pdb:egor+fablewin	-	0	n	self,	
 008927b0	agree_pdb	agree_pdb	?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVCCharString@@00M@Z	pdb:egor+fablewin	-	0	n	self,	
-00892810	rtti_identified	rtti_identified	?ShowOnScreenMessage@CGameScriptInterface@@QBEXJABVCCharString@@JJ@Z	unverified	-	0	n	self,	3:?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z
+00892810	agree_pdb	agree_pdb	?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z	pdb:egor+fablewin	-	0	n	self,	
 00892850	agree_pdb	agree_pdb	?AddScreenMessage@CGameScriptInterface@@UBEXABVCCharString@@W4ETextGroupSelectionMethod@@@Z	pdb:egor+fablewin	-	0	n	self,	
 008929d0	agree_pdb	agree_pdb	?DisplayGameInfo@CGameScriptInterface@@UBEXABVCCharString@@@Z	pdb:egor+fablewin	-	0	n	self,	
 00892a80	agree_pdb	agree_pdb	?DisplayGameInfoText@CGameScriptInterface@@UBEXABVCWideString@@@Z	pdb:egor+fablewin	-	0	n	self,	
@@ -34006,7 +34003,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 00896000	agree_pdb	agree_pdb	?SetBuyableHouseAsScripted@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z	pdb:egor+fablewin	-	0	n	self,	
 00896060	agree_pdb	agree_pdb	?SetVillageLimbo@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z	pdb:egor+fablewin	-	0	n	self,	
 008960c0	agree_pdb	agree_pdb	?IsEntityUnderScriptedControl@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	pdb:egor+fablewin	-	0	n	self,	
-00896120	rtti_identified	rtti_identified	?TryToRespawnDefNamed@CGameScriptInterface@@QBE?AVCScriptThing@@ABV2@ABVCCharString@@J@Z	unverified	-	0	n	self,	1:?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z
+00896120	agree_pdb	agree_pdb	?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z	pdb:egor+fablewin	-	0	n	self,	
 008961b0	agree_pdb	agree_pdb	?ClearHeroEnemyOfGuards@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	pdb:egor+fablewin	-	0	n	self,	
 00896210	agree_pdb	agree_pdb	?IsSleepingTime@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	pdb:egor+fablewin	-	0	n	self,	
 00896270	agree_pdb	agree_pdb	?EnableGuards@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z	pdb:egor+fablewin	-	0	n	self,	
@@ -35713,16 +35710,14 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 008c5490	agree_pdb	agree_pdb	?FinishAction@CCreatureAction_ScorpionChargeInto@@UAEXXZ	pdb:egor+fablewin	-	0	n	self,	
 008c55b0	agree_pdb	agree_pdb	?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ	pdb:egor+fablewin	-	0	n	self,	
 008c57c0	standin	standin	?Release@CIVCP@@QAEXXZ	unverified	-	0	n	self,	
-008c57e0	standin	standin	?Destroy_008c57e0@@YIXPAX@Z	placeholder	y	1	n	008c58f0	
-008c57f0	standin	standin	?Destroy_008c57f0@@YIXPAX@Z	placeholder	y	1	n	008c5980	
+008c57e0	agree_pdb	agree_pdb	?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z	pdb:fablewin	y	1	n	008c58f0	
+008c57f0	agree_pdb	agree_pdb	?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z	pdb:fablewin	y	1	n	008c5980	
 008c5800	agree_descriptive	agree_descriptive	?ReleaseData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAEXXZ	pdb:fablewin	-	0	n	self,	
 008c5860	agree_descriptive	agree_descriptive	??1?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@XZ	pdb:fablewin	-	0	n	self,	
 008c58d0	standin	standin	?Reset@AutoTinyCountedHandle@@QAEXXZ	unverified	-	0	n	self,	
-008c58f0	split_fixable	split_fixable	??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z	pdb:fablewin	y	1	n	008c48a0	
-008c58f0	split_fixable	split_fixable	??0CCountedPointer_008c57e0@@QAE@PAX@Z	placeholder	-	0	n	self,	
+008c58f0	agree_pdb	agree_pdb	??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z	pdb:fablewin	y	1	n	self,008c48a0	
 008c5940	agree_descriptive	agree_descriptive	?ReleaseData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAEXXZ	pdb:fablewin	-	0	n	self,	
-008c5980	split_fixable	split_fixable	??0?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@PAVCModeScorpionKingVulnerable@NCreatureMode@@@Z	pdb:fablewin	y	1	n	008c4990	
-008c5980	split_fixable	split_fixable	??0CCountedPointer_008c57f0@@QAE@PAX@Z	placeholder	-	0	n	self,	
+008c5980	agree_pdb	agree_pdb	??0?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@PAVCModeScorpionKingVulnerable@NCreatureMode@@@Z	pdb:fablewin	y	1	n	self,008c4990	
 008c59d0	agree_descriptive	agree_descriptive	??1?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@XZ	pdb:fablewin	-	0	n	self,	
 008c5a50	split_fixable	split_fixable	??$GetSubDef@VCScorpionKingBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCScorpionKingBattleDef@@@@@Z	pdb:egor+fablewin	y	2	n	self,008d9b00,0097bda0	
 008c5a50	split_fixable	split_fixable	?GetScorpionBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCScorpionKingBattleDef@@@@@Z	unverified	y	1	n	008c4680	
@@ -36041,10 +36036,8 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 008cdf40	agree_unverified	agree_unverified	??0CCreatureAction_CastTimeSpell@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z	unverified	-	0	n	self,	3:??0CCreatureAction_CastTimeSpell@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z
 008cdf90	agree_pdb	agree_pdb	??0CCreatureAction_BuildUpTimeSpell@@QAE@AAVCThingCreatureBase@@@Z	pdb:egor+fablewin	-	0	n	self,	
 008cdff0	agree_unverified	agree_unverified	??0CCreatureAction_ReleaseTimeSpell@@QAE@JPAVCThingCreatureBase@@ABVCCharString@@@Z	unverified	-	0	n	self,	2:??0CCreatureAction_ReleaseTimeSpell@@QAE@ABV0@@Z
-008ce040	split_fixable	split_fixable	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z	pdb:egor+fablewin	y	2	n	0072caa0,0096ae50	
-008ce040	split_fixable	split_fixable	??0CCreatureAction_CastAssassinRush@@QAE@PAVCThingCreatureBase@@PAVCThing@@_NJUCCountedPointer_CCreatureActionBase@@@Z	unverified	-	0	n	self,	4:??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
-008ce100	split_fixable	split_fixable	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z	pdb:egor+fablewin	y	1	n	0072caa0	
-008ce100	split_fixable	split_fixable	??0CCreatureAction_CastAssassinRush@@QAE@PAVCThingCreatureBase@@JUCCountedPointer_CCreatureActionBase@@@Z	unverified	-	0	n	self,	4:??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+008ce040	agree_pdb	agree_pdb	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z	pdb:egor+fablewin	y	2	n	self,0072caa0,0096ae50	
+008ce100	agree_pdb	agree_pdb	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z	pdb:egor+fablewin	y	1	n	self,0072caa0	
 008ce1b0	agree_pdb	agree_pdb	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@M_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z	pdb:egor+fablewin	y	2	n	self,008c2550,009735d0	
 008ce290	agree_pdb	agree_pdb	??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJ@Z	pdb:egor+fablewin	y	2	n	self,0072c9c0,00909070	
 008ce2f0	agree_pdb	agree_pdb	??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@J@Z	pdb:egor+fablewin	y	1	n	self,0072c9c0	
@@ -36380,8 +36373,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 008d9060	agree_pdb	agree_pdb	?OnDeactivate@CModeStunned@NCreatureMode@@EAEXXZ	pdb:egor+fablewin	-	0	n	self,	
 008d90b0	agree_pdb	agree_pdb	?OnDeactivate@CModeCreatureIsProjectile@NCreatureMode@@UAEXXZ	pdb:egor+fablewin	-	0	n	self,	
 008d9220	agree_pdb	agree_pdb	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@@Z	pdb:egor+fablewin	y	1	n	self,0073a350	
-008d92c0	split_fixable	split_fixable	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z	pdb:egor+fablewin	y	1	n	00717710	
-008d92c0	split_fixable	split_fixable	??0CModeConversation@NCreatureMode@@QAE@PAVCThing@@J@Z	unverified	-	0	n	self,	2:??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@@Z
+008d92c0	agree_pdb	agree_pdb	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z	pdb:egor+fablewin	y	1	n	self,00717710	
 008d9350	agree_pdb	agree_pdb	?FrameUpdate@CModeConversation@NCreatureMode@@UAEXXZ	pdb:egor+fablewin	-	0	n	self,	
 008d93c0	agree_pdb	agree_pdb	?OnDeactivate@CModeConversation@NCreatureMode@@UAEXXZ	pdb:egor+fablewin	-	0	n	self,	
 008d9410	agree_pdb	agree_pdb	?FrameUpdate@CModeUnderground@NCreatureMode@@UAEXXZ	pdb:egor+fablewin	-	0	n	self,	
@@ -38544,8 +38536,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 0090c7f0	agree_pdb	agree_pdb	?GetTimeToRespond@CAIStateGroup_MinionGossip@@MBEJXZ	pdb:egor+fablewin	-	0	n	self,	
 0090c800	agree_pdb	agree_pdb	?InitStateGroup@CAIStateGroup_MinionGossip@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	pdb:egor+fablewin	-	0	n	self,	
 0090c870	agree_pdb	agree_pdb	??0CThingFilter_IsValidGossipee@@QAE@ABVCThingAICreature@@@Z	pdb:egor+fablewin	y	3	n	self,0090cc40,0090d030,0090e5d0	
-0090c900	split_fixable	split_fixable	??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z	pdb:egor+fablewin	y	4	n	self,0090e2e0,0090e3d0,0090e4a0,0090ebe0	
-0090c900	split_fixable	split_fixable	??RCThingFilter_IsValidGossipee@@QBE_NPAVCThingAICreature@@@Z	unverified	y	1	n	0090e120	1:??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z
+0090c900	agree_pdb	agree_pdb	??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z	pdb:egor+fablewin	y	5	n	self,0090e120,0090e2e0,0090e3d0,0090e4a0,0090ebe0	
 0090ca60	split_fixable	split_fixable	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	pdb:egor+fablewin	-	0	n	self,	
 0090ca60	split_fixable	split_fixable	@BaseGroupOnReplace@4	unverified	y	1	n	0090e590	
 0090cb80	agree_pdb	agree_pdb	?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ	pdb:egor+fablewin	-	0	n	self,	
@@ -39714,7 +39705,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 0094b720	agree_pdb	agree_pdb	?InitStateGroup@CAIStateGroup_SitInPub@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	pdb:egor+fablewin	-	0	n	self,	
 0094b730	split_unknown	split_unknown	?M@C0094b730@@QAE_NXZ	unverified	-	0	n	self,	
 0094b730	split_unknown	split_unknown	_ForwardTarget_0094b730	placeholder	y	1	n	00900216	
-0094b740	rtti_identified	rtti_identified	?Update@CAIStateGroup_SitInPub@@UAEXXZ	unverified	-	0	n	self,	1:?Update@CAIStateGroup_SitInPub@@MAEXXZ
+0094b740	agree_pdb	agree_pdb	?Update@CAIStateGroup_SitInPub@@MAEXXZ	pdb:egor+fablewin	-	0	n	self,	
 0094b840	agree_pdb	agree_pdb	?GetBenchWithOnePersonSittingThere@CAIStateGroup_SitInPub@@ABEPAVCThingObject@@ABVCThingBuilding@@@Z	pdb:egor+fablewin	y	1	n	self,0094b8b0	
 0094b8b0	agree_pdb	agree_pdb	?IsRunnable@CAIStateGroup_SitInPub@@MAE_NXZ	pdb:egor+fablewin	-	0	n	self,	
 0094b9b0	agree_pdb	agree_pdb	??RCIsBenchWithOnePerson@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z	pdb:fablewin	y	1	n	self,0094ba90	
@@ -41149,11 +41140,11 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 009939b0	split_unknown	split_unknown	?Sort_SElement36_009939b0@@YIXPAUSElement36@@0USCompare@@@Z	placeholder	-	0	n	self,	
 00993a10	standin	standin	?Sort@CVectorMap_T_36_00993a10@@QAEXXZ	placeholder	-	0	n	self,	
 00993a30	standin	standin	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	unverified	-	0	n	self,	
-00993af0	agree_unverified	agree_unverified	??0CDataStream@@QAE@XZ	unverified	-	0	n	self,	1:??0CDataStream@@IAE@XZ
+00993af0	agree_pdb	agree_pdb	??0CDataStream@@IAE@XZ	pdb:egor+fablewin	-	0	n	self,	
 00993b10	agree_pdb	agree_pdb	??1CDataStream@@UAE@XZ	pdb:egor+fablewin	y	54	n	self,0047f58b,00485420,00485cf1,004a21f0,004ca390,00507650,0051f480,00520670,00521240,00522720,00524ec0,005253f0,00597228,006f9f90,009a3c20,009a8170,009a8840,009ad6e0,009c8700,009c8c00,009c8fb0,009fed30,009ff590,00a24520,00a276d0,00a38c20,00a3a410,00a42ea0,00a4df10,00a4fe60,00a62120,00a99510,00a9b740,00ab8e10,00ac3bd0,00ac3e00,00adfdc0,00af12a0,00af4900,00b2bd80,00b41fa0,00b420f0,00b42530,00b6dc40,00bdc180,00bdc510,00bde390,00bde860,00be7d70,00be8920,00beae50,00bf3b60,00bf8030,00bf84c0	
 00993b20	split_fixable	split_fixable	??0CBase_00993b20@@QAE@XZ	placeholder	y	1	n	00485400	
 00993b20	split_fixable	split_fixable	??0CDataInputStream@@QAE@XZ	pdb:egor+fablewin	y	7	n	self,004a21f0,00520670,00524ec0,006f9f90,009ad6e0,00a38c20,00b42530	
-00993b50	agree_unverified	agree_unverified	??0CDataInputStream@@QAE@PAXJJ@Z	unverified	-	0	n	self,	2:??0CDataInputStream@@QAE@PBEJJ@Z
+00993b50	agree_pdb	agree_pdb	??0CDataInputStream@@QAE@PBEJJ@Z	pdb:egor+fablewin	-	0	n	self,	
 00993b90	agree_pdb	agree_pdb	?InternalReadNextSourceChunk@CDataInputStream@@EAEXAAPBEAAJ@Z	pdb:egor+fablewin	-	0	n	self,	
 00993ba0	agree_pdb	agree_pdb	?NeedsBufferedRead@CDataInputStream@@EAE_NJ@Z	pdb:egor+fablewin	-	0	n	self,	
 00993bb0	agree_pdb	agree_pdb	?InternalReadUnbuffered@CDataInputStream@@EAEXPAEJ@Z	pdb:egor+fablewin	-	0	n	self,	
@@ -41246,8 +41237,8 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 00995ae0	agree_pdb	agree_pdb	?WriteNullTerminatedString@CDataOutputStream@@QAEXABVCCharString@@@Z	pdb:egor+fablewin	y	36	n	self,004109a0,00431143,004314c8,00433227,0046367a,00472841,00475a51,00522160,00632b30,006d3a30,00756540,007ad270,009bab60,009d4f90,00a2eaa0,00a2eef0,00a48ba0,00a60aa0,00a8b6c0,00aa7c70,00aa98b0,00aaa9a0,00aae220,00aaf650,00ab0090,00ab9af0,00ab9ea0,00abf6b0,00abfcf0,00abff70,00ac52f0,00ac6600,00ae2230,00aedaf0,00af4240,00b0b5c0	
 00995b10	agree_pdb	agree_pdb	?ReadCompressed@CMemoryDataInputStream@@UAEXPAXJ@Z	pdb:egor+fablewin	y	1	n	self,009fed30	
 00995d30	agree_pdb	agree_pdb	?ReadNullTerminatedString@CMemoryDataInputStream@@UAE?AVCCharString@@XZ	pdb:egor+fablewin	y	9	n	self,0051f480,00520670,009a3c20,009a8840,009c8c00,00a276d0,00a62120,00ab8e10,00b420f0	
-00995dc0	standin	standin	??0CCompressedMemoryDataInputStream_Retail@@QAE@XZ	placeholder	-	0	n	self,	
-00995df0	standin	standin	??1CCompressedMemoryDataInputStream_Retail@@QAE@XZ	placeholder	-	0	n	self,	
+00995dc0	agree_pdb	agree_pdb	??0CCompressedMemoryDataInputStream@@QAE@XZ	pdb:egor+fablewin	-	0	n	self,	
+00995df0	agree_pdb	agree_pdb	??1CCompressedMemoryDataInputStream@@UAE@XZ	pdb:egor+fablewin	-	0	n	self,	
 00995e70	agree_pdb	agree_pdb	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ	pdb:egor+fablewin	y	32	n	self,00409fd0,0049f4c0,004c84b0,004fbde0,00521620,00522160,005239c0,00523b40,00523cf0,006f92a0,009ae390,009af7a0,009b08c0,009d49b0,009d49f0,009d4a20,009d4a50,009d4ab0,009d4f10,009d4f90,00a2eef0,00a382e0,00a8b6c0,00a99840,00a9ba70,00aad150,00ac3b00,00adfdc0,00ae0070,00ae1a90,00ae2230,00b2bd80	
 00995eb0	split_fixable	split_fixable	?Write@CDataOutputStream@@QAEXABUCByteBlock@@@Z	unverified	-	0	n	self,	1:?Write@CDataOutputStream@@QAEXABVCMemoryDataOutputStream@@@Z
 00995eb0	split_fixable	split_fixable	?Write@CDataOutputStream@@QAEXABVCMemoryDataOutputStream@@@Z	pdb:egor+fablewin	y	1	n	004c84b0	
@@ -41279,12 +41270,12 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 00996cc0	agree_pdb	agree_pdb	?Write@CMemoryDataOutputStream@@UAEXPBXJ@Z	pdb:egor+fablewin	y	8	n	self,00409fd0,0049f4c0,00522160,009ae390,009af7a0,00a3a410,00aad150,00adfdc0	
 00996d80	agree_unverified	agree_unverified	??1CNamedDataStream@@UAE@XZ	unverified	-	0	n	self,	
 00996ea0	agree_pdb	agree_pdb	??_GCDataStream@@UAEPAXI@Z	pdb:egod+egor+fablewin	-	0	n	self,	
-00996ed0	rtti_conflict	rtti_conflict	??_GCDataStream@@UAEPAXI@Z	pdb:egod+egor+fablewin	-	0	n	self,	
+00996ed0	agree_pdb	agree_pdb	??_GCDataInputStream@@UAEPAXI@Z	pdb:egod+fablewin	-	0	n	self,	
 00996f00	agree_pdb	agree_pdb	??_GCDataOutputStream@@UAEPAXI@Z	pdb:egor+fablewin	-	0	n	self,	
 00996f30	agree_pdb	agree_pdb	??_GCFileDataOutputStream@@UAEPAXI@Z	pdb:egod+egor+fablewin	-	0	n	self,	
 009971a0	agree_pdb	agree_pdb	??_GCFileDataInputStream@@UAEPAXI@Z	pdb:egod+egor+fablewin	-	0	n	self,	
 009971e0	agree_pdb	agree_pdb	??_GCBufferedFileDataOutputStream@@UAEPAXI@Z	pdb:egod+egor+fablewin	-	0	n	self,	
-00997240	rtti_identified	rtti_identified	??_GCCompressedMemoryDataInputStream_Retail@@UAEPAXI@Z	placeholder	-	0	n	self,	
+00997240	agree_pdb	agree_pdb	??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z	pdb:egod+egor+fablewin	-	0	n	self,	
 009972e0	agree_pdb	agree_pdb	?DeallocateMemory@?$CArray@D@@QAEXXZ	pdb:fablewin	-	0	n	self,	
 00997330	agree_pdb	agree_pdb	?reserve@?$vector@DV?$allocator@D@std@@@std@@QAEXI@Z	pdb:egor+fablewin	y	1	n	self,00996bc0	
 009973c0	agree_pdb	agree_pdb	??_GCMemoryDataOutputStream@@UAEPAXI@Z	pdb:egod+egor+fablewin	-	0	n	self,	
@@ -41379,8 +41370,8 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 0099a300	split_fixable	split_fixable	??1CAFile@@UAE@XZ	pdb:fablewin	y	8	n	00402510,00409730,0049dd50,004fbde0,00506d40,006f92a0,009b08c0,00a3a410	
 0099a300	split_fixable	split_fixable	??1CActionBase@CTCScriptedControl@@UAE@XZ	pdb:fablewin	y	3	n	00719120,0071a430,00905440	
 0099a300	split_fixable	split_fixable	??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ	pdb:fablewin	y	1	n	00719120	
-0099a300	split_fixable	split_fixable	??1CBaseClassNonCopyable@@MAE@XZ	pdb:egor+fablewin	y	298	n	self,00401630,00401f30,00408990,0040a740,0040d350,00415940,00418b7a,004192b0,0042f50b,004354c0,00442610,00443e20,0044a140,00495620,004959e0,0049a0b0,0049bc70,0049f4c0,004a1840,004a21f0,004a6ab0,004d1d50,004fe030,004fe2a0,00500230,00501450,00501d30,00506940,00507650,0051a0a0,0055cfb0,0055d070,0055d180,00561980,005621b0,00686830,00687050,0069eeb0,0069eec0,0069eed0,0069f2b0,006a0730,006a5d90,006ac910,006b2ad0,006b7380,006b7570,006b81a0,006c3620,006c37d0,006dfe70,006e11f0,006e7180,006e7d50,006ed480,006f9be0,006f9f90,006fa4e0,006fd040,00703210,00714370,00714730,00715710,007158f0,0071b840,0071c360,00778d60,00778e70,00779000,00779d20,007e8870,007f18b0,007fd430,0080c250,008100d0,00821a80,00826380,0082d920,00833800,00835c80,00835fd0,008383d0,008385b0,0083b7f0,0083bbf0,0083c5d0,0083d460,0083dbe0,0085d0a0,00870b30,00885f50,008f6170,008f6de0,00987f10,00987f30,0098abf0,0098e690,0098f090,00991450,00991880,00993b10,00994430,00994780,009947a0,00996b30,00996be0,00996d80,00996ea0,00996ed0,00996f00,00996f30,009971a0,00997240,009973c0,009a0b30,009a1090,009a3460,009a7720,009a8170,009ac7c0,009aef60,009af480,009bc8f0,009bd460,009bdb40,009c01c0,009c47a0,009cbc50,009cc9f0,009cdf50,009ce180,009cf3a0,009d0380,009d4c30,009d4ce0,009d61f0,009d6fa0,009e2890,009e2d00,009e5c90,009e9330,009e94a0,009ec890,009f4590,009f5c80,009f5e10,009f86c0,009fc690,00a02db0,00a03aa0,00a044b0,00a07980,00a0a150,00a0b9a0,00a0bd40,00a0bd80,00a0d3d0,00a0d410,00a0d810,00a0d950,00a19c00,00a1cb40,00a1d6e0,00a37360,00a38080,00a382e0,00a38c20,00a39010,00a39df0,00a44a20,00a44eb0,00a50510,00a5b260,00a5d800,00a5ec10,00a5ed00,00a5f150,00a60aa0,00a60d40,00a60fb0,00a628d0,00a62ff0,00a630d0,00a63480,00a66990,00a66f80,00a6a440,00a75c20,00a76a80,00a7a7f0,00a7af60,00a7d990,00a98470,00a98910,00aa4170,00aa43c0,00aa75c0,00aa7710,00aa7df0,00aa8490,00aa8d50,00aa8d80,00aa9190,00ab7a70,00ac3b80,00ac6ae0,00ad88c0,00ae8680,00aeac90,00af7b60,00afbbd0,00b017f0,00b0a060,00b0ca90,00b0f990,00b18780,00b1aeb0,00b1ffc0,00b261d0,00b29780,00b2c8e0,00b31dc0,00b320a0,00b321b0,00b36c20,00b36ec0,00b38590,00b39f70,00b3adc0,00b3b8e0,00b3c5d0,00b44f20,00b46c80,00b47b50,00b49300,00b499c0,00b499e0,00b50be0,00b513b0,00b564c0,00b61ff0,00b621a0,00b67070,00b67920,00b6edf0,00b71880,00b7a8b0,00b7ae00,00b806a0,00b81cf0,00b81e60,00b829d0,00b84030,00b84120,00b84190,00b84390,00b8c7c0,00b8da80,00b8fb60,00b93e40,00b94b50,00b9c110,00b9c130,00ba6dc0,00babe60,00bb1740,00bb1900,00bb6520,00bb6730,00bb99a0,00bbbbc0,00bbc130,00bbf1c0,00bc2280,00bc5420,00bc7a80,00bc7b20,00bc9a00,00bca060,00bcbea0,00bcd7c0,00bce160,00bdedd0,00be2b20,00bfc410,00cbd510,00cd4530,00cd4a90,00cd4af0,00cd4b50,00cd4bb0,00cdbd70,00f37570,0122a790,0122aad0,0122ab10,0122ab30,0122ab50	
-0099a300	split_fixable	split_fixable	??1CBaseClassNonCopyable@@QAE@XZ	unverified	y	4	n	00446be0,007e7e40,00995df0,00a8e040	1:??1CBaseClassNonCopyable@@MAE@XZ
+0099a300	split_fixable	split_fixable	??1CBaseClassNonCopyable@@MAE@XZ	pdb:egor+fablewin	y	299	n	self,00401630,00401f30,00408990,0040a740,0040d350,00415940,00418b7a,004192b0,0042f50b,004354c0,00442610,00443e20,0044a140,00495620,004959e0,0049a0b0,0049bc70,0049f4c0,004a1840,004a21f0,004a6ab0,004d1d50,004fe030,004fe2a0,00500230,00501450,00501d30,00506940,00507650,0051a0a0,0055cfb0,0055d070,0055d180,00561980,005621b0,00686830,00687050,0069eeb0,0069eec0,0069eed0,0069f2b0,006a0730,006a5d90,006ac910,006b2ad0,006b7380,006b7570,006b81a0,006c3620,006c37d0,006dfe70,006e11f0,006e7180,006e7d50,006ed480,006f9be0,006f9f90,006fa4e0,006fd040,00703210,00714370,00714730,00715710,007158f0,0071b840,0071c360,00778d60,00778e70,00779000,00779d20,007e8870,007f18b0,007fd430,0080c250,008100d0,00821a80,00826380,0082d920,00833800,00835c80,00835fd0,008383d0,008385b0,0083b7f0,0083bbf0,0083c5d0,0083d460,0083dbe0,0085d0a0,00870b30,00885f50,008f6170,008f6de0,00987f10,00987f30,0098abf0,0098e690,0098f090,00991450,00991880,00993b10,00994430,00994780,009947a0,00995df0,00996b30,00996be0,00996d80,00996ea0,00996ed0,00996f00,00996f30,009971a0,00997240,009973c0,009a0b30,009a1090,009a3460,009a7720,009a8170,009ac7c0,009aef60,009af480,009bc8f0,009bd460,009bdb40,009c01c0,009c47a0,009cbc50,009cc9f0,009cdf50,009ce180,009cf3a0,009d0380,009d4c30,009d4ce0,009d61f0,009d6fa0,009e2890,009e2d00,009e5c90,009e9330,009e94a0,009ec890,009f4590,009f5c80,009f5e10,009f86c0,009fc690,00a02db0,00a03aa0,00a044b0,00a07980,00a0a150,00a0b9a0,00a0bd40,00a0bd80,00a0d3d0,00a0d410,00a0d810,00a0d950,00a19c00,00a1cb40,00a1d6e0,00a37360,00a38080,00a382e0,00a38c20,00a39010,00a39df0,00a44a20,00a44eb0,00a50510,00a5b260,00a5d800,00a5ec10,00a5ed00,00a5f150,00a60aa0,00a60d40,00a60fb0,00a628d0,00a62ff0,00a630d0,00a63480,00a66990,00a66f80,00a6a440,00a75c20,00a76a80,00a7a7f0,00a7af60,00a7d990,00a98470,00a98910,00aa4170,00aa43c0,00aa75c0,00aa7710,00aa7df0,00aa8490,00aa8d50,00aa8d80,00aa9190,00ab7a70,00ac3b80,00ac6ae0,00ad88c0,00ae8680,00aeac90,00af7b60,00afbbd0,00b017f0,00b0a060,00b0ca90,00b0f990,00b18780,00b1aeb0,00b1ffc0,00b261d0,00b29780,00b2c8e0,00b31dc0,00b320a0,00b321b0,00b36c20,00b36ec0,00b38590,00b39f70,00b3adc0,00b3b8e0,00b3c5d0,00b44f20,00b46c80,00b47b50,00b49300,00b499c0,00b499e0,00b50be0,00b513b0,00b564c0,00b61ff0,00b621a0,00b67070,00b67920,00b6edf0,00b71880,00b7a8b0,00b7ae00,00b806a0,00b81cf0,00b81e60,00b829d0,00b84030,00b84120,00b84190,00b84390,00b8c7c0,00b8da80,00b8fb60,00b93e40,00b94b50,00b9c110,00b9c130,00ba6dc0,00babe60,00bb1740,00bb1900,00bb6520,00bb6730,00bb99a0,00bbbbc0,00bbc130,00bbf1c0,00bc2280,00bc5420,00bc7a80,00bc7b20,00bc9a00,00bca060,00bcbea0,00bcd7c0,00bce160,00bdedd0,00be2b20,00bfc410,00cbd510,00cd4530,00cd4a90,00cd4af0,00cd4b50,00cd4bb0,00cdbd70,00f37570,0122a790,0122aad0,0122ab10,0122ab30,0122ab50	
+0099a300	split_fixable	split_fixable	??1CBaseClassNonCopyable@@QAE@XZ	unverified	y	3	n	00446be0,007e7e40,00a8e040	1:??1CBaseClassNonCopyable@@MAE@XZ
 0099a300	split_fixable	split_fixable	?BaseDtor_0099a300@@YIXPAX@Z	placeholder	y	1	n	004016b0	
 0099a300	split_fixable	split_fixable	?BaseDtor_588240@@YIXPAX@Z	unverified	y	1	n	004120c0	
 0099a300	split_fixable	split_fixable	?C3DAnimationBuilder_Destruct@@YIXPAX@Z	unverified	y	1	n	00ab3550	
@@ -45501,9 +45492,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 00a314e0	split_unknown	split_unknown	?CopyBackward_PairULongDummyObject_00a314e0@@YIPAUPairULongDummyObject@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	placeholder	-	0	n	self,	
 00a314e0	split_unknown	split_unknown	?__copy_backward@std@@YIPAU?$pair@KUC3DDummyObject@std@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z	compiler_std	y	1	n	00a33800	
 00a31530	agree_unverified	agree_unverified	?InitialiseFromSphere@C3DBoundingBox@@QAEXABVC3DVector@@0@Z	unverified	-	0	n	self,	1:?InitialiseFromSphere@C3DBoundingBox@@QAEXABVC3DBoundingSphere@@@Z
-00a31640	split_fixable	split_fixable	?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z	pdb:fablewin	y	1	n	00a2e9a0	
-00a31640	split_fixable	split_fixable	?Reset@CCountedPointer@@QAEXPAVCContainmentVolume@@@Z	unverified	y	1	n	00a2e860	
-00a31640	split_fixable	split_fixable	?Reset@CCountedPointer_00a110d0@@QAEXPAX@Z	placeholder	-	0	n	self,	
+00a31640	agree_pdb	agree_pdb	?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z	pdb:fablewin	y	2	n	self,00a2e860,00a2e9a0	
 00a316b0	split_fixable	split_fixable	?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPAU?$pair@KVC3DHelperPoint@@@std@@ABK@Z	compiler_std	y	1	n	00a2e900	1:?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z
 00a316b0	split_fixable	split_fixable	?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z	pdb:egor+fablewin	y	3	n	self,00a2e8c0,00a2ea20,00a2ed10	
 00a31700	split_fixable	split_fixable	?UpperBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPAU?$pair@KVC3DHelperPoint@@@std@@ABK@Z	compiler_std	y	1	n	00a2e910	1:?UpperBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z
@@ -49994,11 +49983,8 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 00af0760	standin	standin	??1?$CCountedPointer@VCUnprovenPointee_00af0760@@@@QAE@XZ	placeholder	-	0	n	self,	
 00af07a0	agree_descriptive	agree_descriptive	?SetDefault@CRightHandedSet@@QAEXXZ	descriptive	y	1	n	self,00af0380	
 00af0830	standin	standin	?ShareData@?$CCountedPointer@VCUnprovenPointee_00af0830@@@@QAEXPAVCUnprovenPointee_00af0830@@PAVCCPPointerInfo@@@Z	placeholder	-	0	n	self,	
-00af0880	split_fixable	split_fixable	??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z	pdb:fablewin	-	0	n	self,	
-00af0880	split_fixable	split_fixable	??0CEnginePrimitiveParticleGroup2D@@QAE@JABVCMatrix3x4@@ABVC2DVector@@_N2@Z	unverified	y	1	n	00aee240	
-00af08d0	split_fixable	split_fixable	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1J111@Z	unverified	-	0	n	self,	1:??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z
-00af08d0	split_fixable	split_fixable	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	pdb:egor+fablewin	y	1	n	00aee560	
-00af08d0	split_fixable	split_fixable	??0CEnginePrimitiveParticleGroup@@QAE@MPBVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	unverified	y	1	n	00aee240	1:??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z
+00af0880	agree_pdb	agree_pdb	??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z	pdb:fablewin	n	1	n	self,00aee240	
+00af08d0	agree_pdb	agree_pdb	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	pdb:egor+fablewin	y	2	n	self,00aee240,00aee560	
 00af09b0	standin	standin	??1?$CCountedPointer@VCUnprovenPointee_00af09b0@@@@QAE@XZ	placeholder	-	0	n	self,	
 00af0a60	split_unknown	split_unknown	??$__uninitialized_copy@PAV?$CCountedPointer@VCGuiVarTransferBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCGuiVarTransferBase@@@@PAV1@00ABU__false_type@0@@Z	compiler_std	y	1	n	00af0fa0	
 00af0a60	split_unknown	split_unknown	??$__uninitialized_copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@00ABU__false_type@0@@Z	compiler_std	y	1	n	00af0ef0	
@@ -52217,8 +52203,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 00b8fde0	agree_pdb	agree_pdb	?ClearAllChildPrimitives@CEngineInternalPrimitiveBase@@UAEXXZ	pdb:egor+fablewin	-	0	n	self,	
 00b8fdf0	agree_pdb	agree_pdb	?AddToList@CEngineInternalPrimitiveBase@@QAEXPAPAV1@@Z	pdb:egor+fablewin	y	7	n	self,00b4a670,00b91870,00b918b0,00b92300,00b93860,00b93b30,00b94d30	
 00b8fe60	agree_pdb	agree_pdb	?RemoveFromList@CEngineInternalPrimitiveBase@@QAEXXZ	pdb:egor+fablewin	y	6	n	self,00b8ff70,00b91840,00b918b0,00b92950,00b936e0,00b93860	
-00b8fee0	split_fixable	split_fixable	?CEngineInternalPrimitiveBase_ClearPrimitiveList@@YIXPAVCEngineInternalPrimitiveBase@@@Z	unverified	y	2	n	self,00b4aaa0,00b93660	
-00b8fee0	split_fixable	split_fixable	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z	pdb:egor+fablewin	y	1	n	00b94b50	
+00b8fee0	agree_pdb	agree_pdb	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z	pdb:egor+fablewin	y	3	n	self,00b4aaa0,00b93660,00b94b50	
 00b8ff00	split_fixable	split_fixable	??0CEngineInternalPrimitiveBase@@QAE@JK@Z	pdb:egor+fablewin	y	34	n	self,00b3a910,00b44eb0,00b9e8c0,00ba0fc0,00ba7820,00baa820,00bacc00,00bacf90,00bacfd0,00bae160,00bb6a50,00bb8690,00bba440,00bbceb0,00bbea70,00bc1420,00bc3410,00bc4cd0,00bc5b70,00bc64f0,00bc68b0,00bc7e50,00bca8b0,00bcd600,00bcdf50,00bd6b90,00bd6df0,00bd92e0,00bd94e0,00bd9710,00bd9830,00bd9940,00be1a00,00be21f0	
 00b8ff00	split_fixable	split_fixable	??0CEngineInternalPrimitiveNative@@QAE@JK@Z	unverified	y	2	n	00b9ab30,00baba70	
 00b8ff70	agree_pdb	agree_pdb	?NotifyReleased@CEngineInternalPrimitiveBase@@MAEXABVCEnginePrimitiveHandle@@@Z	pdb:egor+fablewin	-	0	n	self,	
@@ -52229,7 +52214,7 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 00b90090	agree_pdb	agree_pdb	?GetSilhouetteColour@CEnginePrimitiveManagerOcclusionBase@@IAE_NAAVCEngineInternalPrimitiveOcclusionBase@@AAVCRGBColour@@@Z	pdb:egor+fablewin	y	1	n	self,00ba6ff0	
 00b900a0	rtti_identified	rtti_identified	?CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive@@YGXH@Z	unverified	-	0	n	self,	
 00b900b0	agree_pdb	agree_pdb	?IsClippedByNearPlane@CEnginePrimitiveManagerOcclusionBase@@ABE_NABVCMatrix3x4@@@Z	pdb:egor+fablewin	y	1	n	self,00b91140	
-00b90270	agree_pdb	split_fixable	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	pdb:egor+fablewin	y	4	n	self,00b33b50,00babb50,00bc61f0,00bebc30	
+00b90270	agree_pdb	agree_pdb	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	pdb:egor+fablewin	y	4	n	self,00b33b50,00babb50,00bc61f0,00bebc30	
 00b90390	agree_pdb	agree_pdb	?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z	pdb:egor+fablewin	y	1	n	self,00bc6130	
 00b903d0	split_fixable	split_fixable	?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@AAEXPAVC3DPrimitive2@@ABVCMatrix3x4@@@Z	pdb:egor+fablewin	-	0	n	self,	
 00b903d0	split_fixable	split_fixable	?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@QAEXPAX0@Z	unverified	y	1	n	00b906c0	1:?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@AAEXPAVC3DPrimitive2@@ABVCMatrix3x4@@@Z
@@ -71869,7 +71854,8 @@ address	object_status	tracker_status	spelling	class	in_table	n_binders	only_func
 0129a6f8	agree_pdb	agree_pdb	??_7CFileDataOutputStream@@6B@	pdb:egod	y	3	n	00994400,00994430,00996f30	
 0129a710	agree_pdb	agree_pdb	??_7CBufferedFileDataOutputStream@@6B@	pdb:egod	y	2	n	009944a0,009947a0	
 0129a728	agree_pdb	agree_pdb	??_7CFileDataInputStream@@6B@	pdb:egod	y	3	n	00994700,00994780,009971a0	
-0129a758	rtti_conflict	rtti_conflict	??_7CCompressedMemoryDataInputStream_Retail@@6B@	placeholder	y	4	n	00995dc0,00995df0,00996990,00997240	
+0129a758	split_fixable	rtti_conflict	??_7CCompressedMemoryDataInputStream@@6B@	pdb:egod	n	3	n	00995dc0,00995df0,00997240	
+0129a758	split_fixable	rtti_conflict	??_7CCompressedMemoryDataInputStream_Retail@@6B@	placeholder	y	1	n	00996990	
 0129a788	agree_pdb	agree_pdb	??_7CMemoryDataOutputStream@@6B@	pdb:egod	y	4	n	00996af0,00996b30,00996be0,009973c0	
 0129a79c	agree_descriptive	agree_descriptive	_ForbiddenSymbols	descriptive	y	1	n	009975e0	
 0129a7c4	agree_pdb	agree_pdb	??_7CBaseClassNonCopyable@@6B@	pdb:egod	y	1	n	0099a2f0	

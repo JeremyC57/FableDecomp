@@ -7,6 +7,7 @@ never_in_table	??0?$CArray@G@@QAE@ABV0@@Z	00a87090	00f3f960	00f3f960	-
 never_in_table	??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z	005f8578	005f9132	005f9132,005f9379	-
 never_in_table	??0CAnimationEntry@@QAE@ABV0@@Z	004b73a0	0056cb40	0056cb40	-
 never_in_table	??0CComponentContainer@@QAE@J@Z	007f5370	004dce57	004dce57	-
+never_in_table	??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z	00af0880	00aee240	00aee240	-
 never_in_table	??0CSoundBankEntry@@QAE@XZ	0046abc4	0046ab33	0046ab33	-
 never_in_table	??0CUnknown@@QAE@PBGPAUIUnknown@@@Z	00cacc80	00cafce0	00cafce0	-
 never_in_table	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	00429160	0058301a	0058301a	-
@@ -18,6 +19,7 @@ never_in_table	??_7CBase@@6B@	01231710	00d1fa00	00d1fa00,00d85b40,00d9f6c0,00dac
 never_in_table	??_7CBase@@6B@	012b3420	00c200d0	00c200d0,00c20150,00c201d0	-
 never_in_table	??_7CBaseIntelligentPointer@@6B@	012b504c	00c35170	00c35170	-
 never_in_table	??_7CCardPositionsDef@@6B@	012b263c	00c108e0	00c108e0	-
+never_in_table	??_7CCompressedMemoryDataInputStream@@6B@	0129a758	00995dc0	00995dc0,00995df0,00997240	-
 never_in_table	??_7CFireEffectCreationSet@@6B@	012b8fc8	00c5d550	00c5d550	-
 never_in_table	??_7CScriptDefinitionManager@@6B@	012b4f84	00c331a0	00c331a0	-
 never_in_table	??_7CScriptDefinitionManager@@6B@	012b5a84	00c3cec0	00c3cec0	-

@@ -178,3 +178,36 @@ Spelling classes: pdb +92, placeholder −7, unverified −110. Never-recorded a
 `TRACKER_DIFF.tsv` gains one line. At 0x00B90270 the objects read agree_pdb, but the tracker reads split_fixable, because of the `??0CEnginePrimitiveManagerOcclusionBase@@QAE@PAX@Z` spelling bound at 0x00BEBC30. This is the known PAX delete, handed to N2.
 
 The census's table fixes (`fix4`) are unchanged: the one rewitness of `?IsMapLoading@CWorldMap@@QBE_NJ@Z` at 0x004FD000 onto 0x0088E2A0, still with N1. 0 status moves.
+
+## Delta at 110a0fe10b (2026-12-16 morning, after the kits through S2_12)
+
+The files in this folder are now the census at **110a0fe10b**.
+
+How it was run:
+- `final.sh`, with the census worktree moved from 2f36a89b52.
+- `inv.py` marked 4,288 cached rows stale (4,282 by a changed include, 4 by catalog, 2 by oracle; 38 changed files, 4,516 with includers). Two workers recompiled them in about 1,990 s.
+
+Grades: unchanged (58,633 rows; no new rows). Selfs 56,815.
+
+Tracker changes since 2f36a89b52:
+
+| status | change |
+|---|---:|
+| agree_pdb | +25 |
+| split_fixable | −13 |
+| rtti_identified | −5 |
+| standin | −4 |
+| agree_unverified | −2 |
+| rtti_conflict | −1 |
+
+**The kits add up exactly.** The 10 kits landed between 2f36a89b52 and 110a0fe10b (S2_PAX, S2_E2Y, S2_CPL, S2_PGC2, S2_CVR, N1_DIS, S2_08, S2_P2D, N1_DISF, S2_12) have 25 EXPECTED_MOVES lines with the same net change per status. N1_DISF moves no status by design.
+
+Spelling classes: pdb +12, placeholder −8, unverified −18. Never-recorded addresses: 310 (+2).
+
+`TRACKER_DIFF.tsv`:
+- loses 0x00B90270 (S2_PAX closed it);
+- gains one line at the vftable 0x0129A758: the objects now read split_fixable and the tracker still reads rtti_conflict. Since N1_DIS the unit rows 0x00995DC0 / 0x00995DF0 / 0x00997240 bind the RTTI `??_7CCompressedMemoryDataInputStream@@6B@`, and 0x00996990 still binds the `_Retail` placeholder. N1_DIS booked this as the 0x00996990 port, which waits on nf293.
+
+The census's table fixes (`fix4`): none. The IsMapLoading rewitness went in with N1_DIS.
+
+Caveat (FINDINGS 2026-12-16): the census pairs appear to drop a relocation to a symbol the same object defines. Rows that call their own pick-any copy where retail calls another address (16 found so far, around `??MCCharString`) are not in these pairs. Sizing that is an open tools item.
