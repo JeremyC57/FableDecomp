@@ -1,0 +1,20 @@
+old	new	address	note
+?CUnprovenGlobal_013CB498@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	01224270	P4B_EP9: the initializer defines the static under its two-PDB name
+?CUnprovenGlobal_013CB498@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	009f4a30	P4B_EP9: thin row of the initializer 0x01224270 (same TU)
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00416148	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	004161a7	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	009a60d0	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	009a6610	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a50c20	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a98e60	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a98f40	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a99420	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a99510	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a9a730	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a9ad80	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a9ae60	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a9b640	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a9b740	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00a9d2a0	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00bde860	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name
+?g_ScratchBuffer@@3VCScratchBuffer@@A	?GScratchBuffer@@3VCScratchBuffer@@A	00be8920	P4B_EP9: binder (or includer of a binder) of 0x013CB498 respelt onto the PDB name

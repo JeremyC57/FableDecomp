@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?CUnprovenGlobal_013CB498@@3VCScratchBuffer@@A	013cb498	01224270	P4B_EP9: the initializer 0x01224270 (and its thin row 0x009F4A30) now defines ?GScratchBuffer@@3VCScratchBuffer@@A
+rewitness	?GScratchBuffer@@3VCScratchBuffer@@A	013cb498	01224270	P4B_EP9: the initializer 0x01224270 now defines and binds the PDB spelling (the stand-in thunk 0x0122A9F0, the old witness, keeps the spelling; it becomes a thin row with a DATUM_WITNESSES line in the follow-up pair kit, the GInkeyBuffer pattern 0x01224250 / 0x0122A9E0)
+delete	?g_ScratchBuffer@@3VCScratchBuffer@@A	013cb498	00416148	P4B_EP9: every binder of 0x013CB498 now spells ?GScratchBuffer@@3VCScratchBuffer@@A
+rewitness	?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B	013babd0	0121e480	P4B_EP9: the P4B_EP8 leftover: the initializer 0x0121E480 defines this private static const array (landed in P4B_EP8) and its _$E1 relocates to it; the witness was the binder 0x00683C10, so the initializer stayed standin

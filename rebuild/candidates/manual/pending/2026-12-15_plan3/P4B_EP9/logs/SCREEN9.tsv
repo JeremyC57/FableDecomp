@@ -1,0 +1,4 @@
+datum	initializer_row	thunk_address	verdict	cause	detail
+013b83d0	01219f00	01228930	EQ	bytes and relocation targets equal	{"flags": "-", "e_syms": ["_$E1", "_$E2"], "e2_len": 10, "thunk_len": 10, "leaf": "_$E1", "e1_maps_e2_to": ["01228930"], "e1_hard": [], "relocs": ["?GGame@@3VCGame@@A->013b83d0:ok", "??1CInitBaseClass@@UAE@XZ->0099a410:ok"]}
+013cb2f8	01224250	0122a9e0	EQ	bytes and relocation targets equal	{"flags": "-", "e_syms": ["_$E1", "_$E2"], "e2_len": 10, "thunk_len": 10, "leaf": "_$E1", "e1_maps_e2_to": ["0122a9e0"], "e1_hard": [], "relocs": ["?GInkeyBuffer@@3VCInkeyBuffer@@A->013cb2f8:ok", "??1CInitBaseClass@@UAE@XZ->0099a410:ok"]}
+013cb498	01224270	0122a9f0	EQ	bytes and relocation targets equal	{"flags": "-", "e_syms": ["_$E1", "_$E2"], "e2_len": 10, "thunk_len": 10, "leaf": "_$E1", "e1_maps_e2_to": ["0122a9f0"], "e1_hard": [], "relocs": ["?CUnprovenGlobal_013CB498@@3VCScratchBuffer@@A->013cb498:ok", "??1CInitBaseClass@@UAE@XZ->0099a410:ok"]}

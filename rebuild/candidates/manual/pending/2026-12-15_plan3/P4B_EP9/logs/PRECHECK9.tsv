@@ -1,0 +1,4 @@
+datum	init	thunk	init_cache	thunk_cache	thunk_pairs	last_binder_standins	other_binders	includers_thunk	includers_init	copies	pending
+013b83d0	01219f00	01228930	ok	ok	??1CInitBaseClass@@UAE@XZ@0099a410;?GGame@@3VCGame@@A@013b83d0	-	??1CInitBaseClass@@UAE@XZ@0099a410:18;?GGame@@3VCGame@@A@013b83d0:5	-	-	-	-
+013cb2f8	01224250	0122a9e0	ok	ok	??1CInitBaseClass@@UAE@XZ@0099a410;?GInkeyBuffer@@3VCInkeyBuffer@@A@013cb2f8	-	??1CInitBaseClass@@UAE@XZ@0099a410:18;?GInkeyBuffer@@3VCInkeyBuffer@@A@013cb2f8:2	-	rebuild/src/compiled/00/9f/CInkeyBuffer_scalardeletingdestructor_009f49e0.cpp	-	-
+013cb498	01224270	0122a9f0	ok	ok	??1CInitBaseClass@@UAE@XZ@0099a410;?GScratchBuffer@@3VCScratchBuffer@@A@013cb498	-	??1CInitBaseClass@@UAE@XZ@0099a410:18;?GScratchBuffer@@3VCScratchBuffer@@A@013cb498:1	-	rebuild/src/compiled/00/9f/CScratchBuffer_scalardeletingdestructor_009f4a30.cpp	-	-

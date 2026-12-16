@@ -1,0 +1,3 @@
+datum	initializer	thunk	datum_symbol	destructor	name	X
+013b83d0	01219f00	01228930	?GGame@@3VCGame@@A	??1CInitBaseClass@@UAE@XZ	pdb	GGame
+013cb2f8	01224250	0122a9e0	?GInkeyBuffer@@3VCInkeyBuffer@@A	??1CInitBaseClass@@UAE@XZ	pdb	GInkeyBuffer

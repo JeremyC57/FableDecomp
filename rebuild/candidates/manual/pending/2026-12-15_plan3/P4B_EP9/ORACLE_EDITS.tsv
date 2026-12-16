@@ -1,0 +1,3 @@
+address	field	old	new
+01228930	name	`dynamic atexit destructor for 'GGame'`	`dynamic atexit destructor for 'GGame''
+01224270	name	_gapscan::sub_01224270	`dynamic initializer for 'GScratchBuffer''

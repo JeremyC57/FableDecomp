@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+01228930	?GlobalMethodTailThunk_01228930@@YIXXZ	_$E2		?GGame@@3VCGame@@A
+01228930	?GlobalMethodTailThunk_01228930@@YIXXZ	_$E2	??1CInitBaseClass@@UAE@XZ	??1CInitBaseClass@@UAE@XZ
+0122a9e0	?GlobalMethodTailThunk_0122a9e0@@YIXXZ	_$E2		?GInkeyBuffer@@3VCInkeyBuffer@@A
+0122a9e0	?GlobalMethodTailThunk_0122a9e0@@YIXXZ	_$E2	??1CInitBaseClass@@UAE@XZ	??1CInitBaseClass@@UAE@XZ
