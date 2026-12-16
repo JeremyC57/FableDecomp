@@ -836,3 +836,12 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   0x00705D40 CTCCarryable::SetAsCarriedBy), a kit that makes further caller copies IDENTICAL may land alone, provided 6b reads only HEAD
   debt, LNK2005 does not rise, and the kit adds a T3 line for the port with the selection fix directly behind it. (27 landed TUs already
   emitted the identical copy against that home.) Each S kit is otherwise still the next kit after its partner.
+- **N1_TOOLS3: what the shared gate now stops on** (advisor rulings (b) and correction 2, coordinator ruling on debt copies; applied
+  2026-12-16). Step 5 counts `NEQ_AMBIG` like `NEQ`. An owner's NEQ copy is HEAD debt only when `debt_changed.py` finds it comdat_cmp
+  IDENTICAL to HEAD's own copy; a changed copy counts as gained. A gained pick-any copy with no table home stops when the graded leaf
+  reaches it (leafref, or reach through stored `??_7` slots and `??_E` aliases) unless a reloc_bindings line or an `addr:` booking that
+  grades EQ clears it; an unreached copy clears with an IDENTICAL `emitter:` or EQ `addr:` booking, and is otherwise only listed. A
+  booked shape that differs always stops. Bookings live only in `rebuild/oracles/nohome_copies.tsv`, added through a kit's
+  `NOHOME_BOOK.tsv` (step 3n, shape `addr:<hex>` or `emitter:<hex>`; no README or T3-text bookings). Step 3d stops when a symbol the
+  kit removes is still defined or referenced by a landed object outside the kit (a reference-only object is never cleared); its stop
+  is reported at the end of step 5 with step 5's reasons. Keep `$S/orphan_cache` between landings.
