@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/ae/CParticleEmitter_Initialise_00aee240.cpp: new local class CEnginePrimitive2DParticleGroup (no shared header)
