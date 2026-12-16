@@ -1,0 +1,2 @@
+00656c0a.obj ??_7CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a504 slots 4 OK notes 0
+GATE2 OK

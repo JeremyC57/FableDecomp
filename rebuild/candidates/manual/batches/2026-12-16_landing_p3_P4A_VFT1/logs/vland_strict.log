@@ -1,0 +1,17 @@
+addr       parity           behav  name
+0064d2e1   RELOCATION_MATCH PASS   CDrawRenown
+0064d2fd   RELOCATION_MATCH PASS   CDrawMorality
+0064d319   RELOCATION_MATCH PASS   CDrawCrime
+0064d36d   RELOCATION_MATCH PASS   CDrawAutoPickups
+00656ba2   RELOCATION_MATCH PASS   CQuestInfoElementCounter
+00656bd8   RELOCATION_MATCH PASS   CQuestInfoElementCounter
+00656c0a   RELOCATION_MATCH PASS   CQuestInfoElementCounterList
+
+WINS: 7
+  0064d2e1 RELOCATION_MATCH NPlayerGui::CDrawRenown::??0CDrawRenown@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0064d2fd RELOCATION_MATCH NPlayerGui::CDrawMorality::??0CDrawMorality@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0064d319 RELOCATION_MATCH NPlayerGui::CDrawCrime::??0CDrawCrime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0064d36d RELOCATION_MATCH NPlayerGui::CDrawAutoPickups::??0CDrawAutoPickups@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  00656ba2 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter::??0CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@ABVCCounter@@JM@Z
+  00656bd8 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter::??0CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@JJM@Z
+  00656c0a RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList::??0CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@QAE@JJM@Z

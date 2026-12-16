@@ -13897,12 +13897,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0064ccb3	Draw	CDrawStamina	__thiscall	void	2	CDrawStamina *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 0064d2a9	CDrawSpiritsHealth	NPlayerGui::CDrawSpiritsHealth	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
 0064d2c5	CDrawMoney	NPlayerGui::CDrawMoney	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
-0064d2e1	CDrawRenown	CDrawRenown	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
-0064d2fd	CDrawMorality	CDrawMorality	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
-0064d319	CDrawCrime	CDrawCrime	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
+0064d2e1	CDrawRenown	NPlayerGui::CDrawRenown	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
+0064d2fd	CDrawMorality	NPlayerGui::CDrawMorality	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
+0064d319	CDrawCrime	NPlayerGui::CDrawCrime	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
 0064d335	CDrawReceivedItems	NPlayerGui::CDrawReceivedItems	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
 0064d351	CDrawFishingGame	NPlayerGui::CDrawFishingGame	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
-0064d36d	CDrawAutoPickups	CDrawAutoPickups	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
+0064d36d	CDrawAutoPickups	NPlayerGui::CDrawAutoPickups	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
 0064d389	CDrawSpiritScores	NPlayerGui::CDrawSpiritScores	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
 0064d3a5	GetPerceivedThings	NPlayerGui::CDrawPerceivers	__thiscall	void	2	CDrawPerceivers *,vector<CThing_const*,std::allocator<CThing_const*>_> *	1	yes	accepted									
 0064d3da	CDrawDamage	NPlayerGui::CDrawDamage	__thiscall	undefined	2	CCardPositionsDef *,CCardPositionsDef *	0	yes	accepted									

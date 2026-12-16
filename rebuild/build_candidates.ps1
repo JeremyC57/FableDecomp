@@ -147139,21 +147139,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0064d2e1'
-        Module = 'CDrawRenown'
+        Module = 'NPlayerGui::CDrawRenown'
         Source = '00/64/CDrawRenown_CDrawRenown_0064d2e1.cpp'
         TestSource = '00/64/CDrawRenown_CDrawRenown_0064d2e1_test.cpp'
         PassPattern = '0064d2e1_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0064d2fd'
-        Module = 'CDrawMorality'
+        Module = 'NPlayerGui::CDrawMorality'
         Source = '00/64/CDrawMorality_CDrawMorality_0064d2fd.cpp'
         TestSource = '00/64/CDrawMorality_CDrawMorality_0064d2fd_test.cpp'
         PassPattern = '0064d2fd_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0064d319'
-        Module = 'CDrawCrime'
+        Module = 'NPlayerGui::CDrawCrime'
         Source = '00/64/CDrawCrime_CDrawCrime_0064d319.cpp'
         TestSource = '00/64/CDrawCrime_CDrawCrime_0064d319_test.cpp'
         PassPattern = '0064d319_TEST PASS'
@@ -147174,7 +147174,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0064d36d'
-        Module = 'CDrawAutoPickups'
+        Module = 'NPlayerGui::CDrawAutoPickups'
         Source = '00/64/CDrawAutoPickups_CDrawAutoPickups_0064d36d.cpp'
         TestSource = '00/64/CDrawAutoPickups_CDrawAutoPickups_0064d36d_test.cpp'
         PassPattern = '0064d36d_TEST PASS'

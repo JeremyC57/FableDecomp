@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/64/CDrawAutoPickups_CDrawAutoPickups_0064d36d_test.cpp: new local class CDrawAutoPickups (no shared header)
+NOTE	rebuild/tests/00/64/CDrawCrime_CDrawCrime_0064d319_test.cpp: new local class CDrawCrime (no shared header)
+NOTE	rebuild/tests/00/64/CDrawMorality_CDrawMorality_0064d2fd_test.cpp: new local class CDrawMorality (no shared header)
+NOTE	rebuild/tests/00/64/CDrawRenown_CDrawRenown_0064d2e1_test.cpp: new local class CDrawRenown (no shared header)

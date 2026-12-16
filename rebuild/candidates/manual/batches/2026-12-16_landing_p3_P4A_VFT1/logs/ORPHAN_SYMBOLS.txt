@@ -1,0 +1,14 @@
+??0CDrawAutoPickups@@QAE@PAVCPlayerGui@@PAX@Z	0064d36d
+??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z	0064cc65
+??0CDrawCrime@@QAE@PAVCPlayerGui@@PAX@Z	0064d319
+??0CDrawMorality@@QAE@PAVCPlayerGui@@PAX@Z	0064d2fd
+??0CDrawRenown@@QAE@PAVCPlayerGui@@PAX@Z	0064d2e1
+??0CQuestInfoElementCounter@NPlayerGui@@QAE@JJM@Z	00656ba2
+??0CQuestInfoElementCounter@NPlayerGui@@QAE@KKM@Z	00656bd8
+??0CQuestInfoElementCounterList@NPlayerGui@@QAE@JJM@Z	00656c0a
+??_7CDrawAutoPickups@@6B@	0125a58c
+??_7CDrawCrime@@6B@	0125a568
+??_7CDrawMorality@@6B@	0125a55c
+??_7CDrawRenown@@6B@	0125a550
+??_7CQuestInfoElementCounter@NPlayerGui@@6B@	0125a4f0
+??_7CQuestInfoElementCounterList@NPlayerGui@@6B@	0125a504

@@ -1,0 +1,3 @@
+0064d2fd.obj ??_7CDrawMorality@NPlayerGui@@6B@ retail 0125a55c slots 2 OK notes 1
+  0 OK 00644295 ?ClearPrimitivesIfNecessary@CDrawMorality@NPlayerGui@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+GATE2 OK

@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	0064d2e1	split_fixable	->	agree_pdb	1	??0CDrawRenown@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	0064d2fd	split_fixable	->	agree_pdb	1	??0CDrawMorality@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	0064d319	split_fixable	->	agree_pdb	1	??0CDrawCrime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	0064d36d	split_fixable	->	agree_pdb	1	??0CDrawAutoPickups@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	00656ba2	split_fixable	->	agree_pdb	1	??0CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@ABVCCounter@@JM@Z
+MOVE	00656bd8	split_fixable	->	agree_pdb	1	??0CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@JJM@Z
+MOVE	00656c0a	split_fixable	->	agree_pdb	1	??0CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@QAE@JJM@Z
+MOVE	0125a4f0	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a504	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a550	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a55c	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a568	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a58c	rtti_conflict	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

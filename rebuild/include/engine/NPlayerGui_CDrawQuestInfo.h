@@ -113,6 +113,12 @@ public:
     };
     class CQuestInfoElementCounterList : public CQuestInfoElement {
     public:
+#ifdef FABLE_RETAIL_CDRAWQUESTINFO_COUNTERLIST_CTOR
+        // P4A_VFT1 opt-in (2026-12-16, row 0x00656C0A): Ego_r.pdb / FableWin.pdb public
+        // ??0CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@QAE@JJM@Z (Ego_r 0x0069907D, FableWin 0x020EAA8E); the
+        // arguments land in Graphic (+0x1c) and MaxValue (+0x24), Value is zeroed. Declaration only: no layout change.
+        CQuestInfoElementCounterList(long graphic, long maxValue, float scale);
+#endif
         virtual float DrawAt(const C2DVector&,const CEnginePrimitivePrepareInfo&);
         virtual EElementType GetType() const;
         long Graphic,Value,MaxValue;

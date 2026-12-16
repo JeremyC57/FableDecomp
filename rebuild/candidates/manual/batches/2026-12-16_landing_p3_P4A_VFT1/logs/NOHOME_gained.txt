@@ -1,0 +1,3 @@
+00656ba2	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ	listed: unbooked, unreached
+00656bd8	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ	listed: unbooked, unreached
+00656c0a	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ	listed: unbooked, unreached

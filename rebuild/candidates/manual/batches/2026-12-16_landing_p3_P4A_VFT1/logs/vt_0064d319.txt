@@ -1,0 +1,2 @@
+0064d319.obj ??_7CDrawCrime@NPlayerGui@@6B@ retail 0125a568 slots 2 OK notes 0
+GATE2 OK

@@ -1,0 +1,18 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16373 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 6598 landed candidate objects
+orphan check: symbol cache 6598 hits, 0 compiled ($S/orphan_cache)
+  ??0CDrawAutoPickups@@QAE@PAVCPlayerGui@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDrawCrime@@QAE@PAVCPlayerGui@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDrawMorality@@QAE@PAVCPlayerGui@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDrawRenown@@QAE@PAVCPlayerGui@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CQuestInfoElementCounter@NPlayerGui@@QAE@JJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CQuestInfoElementCounter@NPlayerGui@@QAE@KKM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CQuestInfoElementCounterList@NPlayerGui@@QAE@JJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDrawAutoPickups@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDrawCrime@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDrawMorality@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDrawRenown@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CQuestInfoElementCounter@NPlayerGui@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CQuestInfoElementCounterList@NPlayerGui@@6B@: 0 landed objects define or reference it, 0 not cleared
