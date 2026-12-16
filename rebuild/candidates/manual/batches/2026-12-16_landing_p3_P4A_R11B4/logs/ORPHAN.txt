@@ -1,0 +1,18 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16281 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 170 landed candidate objects
+orphan check: symbol cache 170 hits, 0 compiled ($S/orphan_cache)
+  ?FinalCleanup@CTCDrainLife@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinalCleanup@CTCFireRangedWeaponOnLeavingStateGroup@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinalCleanup@CTCForcePushPower@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinalCleanup@CTCGhostSword@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinalCleanup@CTCSummonSpell@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinalCleanup@CTCWillEnflame@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  _CTCDivineWrath_FinalCleanup: 0 landed objects define or reference it, 0 not cleared
+  _CTCMultiStrike_FinalCleanup: 0 landed objects define or reference it, 0 not cleared
+  _CTCPhysicalShieldSpell_FinalCleanup: 0 landed objects define or reference it, 0 not cleared
+  _CTCUnholyPower_FinalCleanup: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0078faf0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00795090: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0079eaa0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_007ccd70: 0 landed objects define or reference it, 0 not cleared

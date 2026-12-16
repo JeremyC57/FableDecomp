@@ -1,0 +1,13 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 7976 landed candidate objects
+orphan check: symbol cache 7976 hits, 0 compiled ($S/orphan_cache)
+  ?OnRemove@CTCDivineWrath@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnRemove@CTCDrainLife@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnRemove@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnRemove@CTCForcePushPower@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnRemove@CTCGhostSword@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnRemove@CTCMultiStrike@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnRemove@CTCSummonSpell@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnRemove@CTCUnholyPower@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnRemove@CTCWillEnflame@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

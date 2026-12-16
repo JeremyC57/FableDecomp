@@ -1,0 +1,10 @@
+?OnRemove@CTCDivineWrath@@UAEXXZ
+?OnRemove@CTCDrainLife@@UAEXXZ
+?OnRemove@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ
+?OnRemove@CTCForcePushPower@@UAEXXZ
+?OnRemove@CTCGhostSword@@UAEXXZ
+?OnRemove@CTCMultiStrike@@UAEXXZ
+?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ
+?OnRemove@CTCSummonSpell@@UAEXXZ
+?OnRemove@CTCUnholyPower@@UAEXXZ
+?OnRemove@CTCWillEnflame@@UAEXXZ

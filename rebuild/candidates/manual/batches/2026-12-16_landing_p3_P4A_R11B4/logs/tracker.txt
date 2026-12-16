@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	0078faf0	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCDivineWrath@@AAEXXZ
+MOVE	0078fd50	agree_unverified	->	agree_pdb	1	?OnRemove@CTCDivineWrath@@UAEXXZ
+MOVE	00795090	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCUnholyPower@@AAEXXZ
+MOVE	007952f0	agree_unverified	->	agree_pdb	1	?OnRemove@CTCUnholyPower@@UAEXXZ
+MOVE	0079eaa0	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ
+MOVE	0079ec80	agree_unverified	->	agree_pdb	1	?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ
+MOVE	007ccd70	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCMultiStrike@@AAEXXZ
+MOVE	007cce10	agree_unverified	->	agree_pdb	1	?OnRemove@CTCMultiStrike@@UAEXXZ
+MOVE	007e5cc0	agree_descriptive	->	agree_pdb	1	?OnRemove@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

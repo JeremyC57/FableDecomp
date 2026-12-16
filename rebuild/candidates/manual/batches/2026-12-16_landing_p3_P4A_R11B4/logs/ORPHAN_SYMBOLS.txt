@@ -1,0 +1,14 @@
+?FinalCleanup@CTCDrainLife@@AAEXXZ	007c3030
+?FinalCleanup@CTCFireRangedWeaponOnLeavingStateGroup@@QAEXXZ	007e5cc0
+?FinalCleanup@CTCForcePushPower@@AAEXXZ	007a5450
+?FinalCleanup@CTCGhostSword@@AAEXXZ	007c5470
+?FinalCleanup@CTCSummonSpell@@AAEXXZ	0079a600
+?FinalCleanup@CTCWillEnflame@@IAEXXZ	007a4300
+_CTCDivineWrath_FinalCleanup	0078fd50
+_CTCMultiStrike_FinalCleanup	007cce10
+_CTCPhysicalShieldSpell_FinalCleanup	0079ec80
+_CTCUnholyPower_FinalCleanup	007952f0
+_ForwardTarget_0078faf0	0078faf0
+_ForwardTarget_00795090	00795090
+_ForwardTarget_0079eaa0	0079eaa0
+_ForwardTarget_007ccd70	007ccd70

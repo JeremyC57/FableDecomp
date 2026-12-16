@@ -9,7 +9,7 @@ static CThing* g_cleaned = 0;
 void CleanupRangedWeapon(CThing* creature) { g_cleaned = creature; g_cleanedAt = g_step++; }
 class CTCBase { public: void* vptrSlot; CThing* ParentThing; };
 class CTCFireRangedWeaponOnLeavingStateGroup : public CTCBase { public:
-    void FinalCleanup()
+    void OnRemove()
     {
         CThing* creature = ParentThing;
         creature->SetComponentRegistered(false, this);
@@ -19,7 +19,7 @@ class CTCFireRangedWeaponOnLeavingStateGroup : public CTCBase { public:
 int main()
 {
     CThing hero; CTCFireRangedWeaponOnLeavingStateGroup c; c.ParentThing = &hero; hero.m_registered = &c;
-    c.FinalCleanup();
+    c.OnRemove();
     if (hero.m_registered != 0 || g_cleaned != &hero || g_unregisteredAt != 0 || g_cleanedAt != 1) { std::printf("007e5cc0_TEST FAIL\n"); return 1; }
     std::printf("007e5cc0_TEST PASS\n");
     return 0;

@@ -1,0 +1,33 @@
+addr       parity           behav  name
+0078fd50   RELOCATION_MATCH PASS   OnRemove
+007952f0   RELOCATION_MATCH PASS   OnRemove
+0079ec80   RELOCATION_MATCH PASS   OnRemove
+007cce10   RELOCATION_MATCH PASS   OnRemove
+0079a600   WARN SHARED_HEADER_AVAILABLE CTCSummonSpell (engine/CTCSummonSpell.h)
+0079a600   MATCH            PASS   OnRemove
+007a4300   MATCH            PASS   OnRemove
+007a5450   MATCH            PASS   OnRemove
+007c3030   WARN SHARED_HEADER_AVAILABLE CTCDrainLife (engine/CTCDrainLife.h)
+007c3030   MATCH            PASS   OnRemove
+007c5470   WARN SHARED_HEADER_AVAILABLE CTCGhostSword (engine/CTCGhostSword.h)
+007c5470   MATCH            PASS   OnRemove
+007e5cc0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+007e5cc0   RELOCATION_MATCH PASS   OnRemove
+006579e0   WARN SHARED_HEADER_AVAILABLE CDrawAbilityButtons (engine/NPlayerGui_CDrawAbilityButtons.h)
+006579e0   RELOCATION_MATCH PASS   GetAbilityButtonMapping
+00657ac0   WARN SHARED_HEADER_AVAILABLE CDrawAbilityButtons (engine/NPlayerGui_CDrawAbilityButtons.h)
+00657ac0   RELOCATION_MATCH PASS   GetAbilityPositionMapping
+
+WINS: 12
+  0078fd50 RELOCATION_MATCH CTCDivineWrath::?OnRemove@CTCDivineWrath@@UAEXXZ
+  007952f0 RELOCATION_MATCH CTCUnholyPower::?OnRemove@CTCUnholyPower@@UAEXXZ
+  0079ec80 RELOCATION_MATCH CTCPhysicalShieldSpell::?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ
+  007cce10 RELOCATION_MATCH CTCMultiStrike::?OnRemove@CTCMultiStrike@@UAEXXZ
+  0079a600 MATCH CTCSummonSpell::?OnRemove@CTCSummonSpell@@UAEXXZ
+  007a4300 MATCH CTCWillEnflame::?OnRemove@CTCWillEnflame@@UAEXXZ
+  007a5450 MATCH CTCForcePushPower::?OnRemove@CTCForcePushPower@@UAEXXZ
+  007c3030 MATCH CTCDrainLife::?OnRemove@CTCDrainLife@@UAEXXZ
+  007c5470 MATCH CTCGhostSword::?OnRemove@CTCGhostSword@@UAEXXZ
+  007e5cc0 RELOCATION_MATCH CTCFireRangedWeaponOnLeavingStateGroup::?OnRemove@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ
+  006579e0 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtonsPC::?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  00657ac0 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtonsPC::?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z

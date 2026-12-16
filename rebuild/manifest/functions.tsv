@@ -14159,8 +14159,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00657550	ClearPrimitivesIfNecessary	NPlayerGui::CDrawQuickAccessIconsPC	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00657580	Draw	NPlayerGui::CDrawQuickAccessIconsPC	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006579b0	CDrawAbilityButtonsPC	NPlayerGui::CDrawAbilityButtonsPC	__thiscall	undefined	3	CDrawAbilityButtonsPC *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
-006579e0	GetAbilityPositionMapping	NPlayerGui::CDrawAbilityButtonsPC	unknown	undefined	0		0	yes	review-medium									
-00657ac0	GetAbilityButtonMapping	NPlayerGui::CDrawAbilityButtonsPC	unknown	undefined	0		0	yes	review-medium									
+006579e0	GetAbilityButtonMapping	NPlayerGui::CDrawAbilityButtonsPC	unknown	undefined	0		0	yes	review-medium									
+00657ac0	GetAbilityPositionMapping	NPlayerGui::CDrawAbilityButtonsPC	unknown	undefined	0		0	yes	review-medium									
 00657ba0	GetExpressionPositionMapping	NPlayerGui::CDrawAbilityButtonsPC	unknown	undefined	0		0	yes	accepted									
 00657c80	GetExpressionButtonMapping	NPlayerGui::CDrawAbilityButtonsPC	unknown	undefined	0		0	yes	accepted									
 00657d60	CDrawQuickAccessIconsPC	NPlayerGui::CDrawQuickAccessIconsPC	__thiscall	undefined	3	CDrawBettingHUD *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
@@ -21600,7 +21600,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0078f8f0	CancelForCutscene	CTCDivineWrath	__thiscall	void	1	CTCDivineWrath *	1	yes	accepted									
 0078faf0	FinalCleanup	CTCDivineWrath	__thiscall	void	1	CTCDivineWrath *	1	yes	accepted									
 0078fd40	OnKill	CTCDivineWrath	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0078fd50	FinalCleanup	CTCDivineWrath	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0078fd50	OnRemove	CTCDivineWrath	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0078fd60	FrameUpdate	CTCDivineWrath	__thiscall	void	1	CTCDivineWrath *	1	yes	accepted									
 007921a0	begin	CUnprovenRbTree_007921A0	unknown	undefined	0		0			discovered	boundary							
 007921b0	end	CUnprovenRbTree_007921A0	unknown	undefined	0		0			discovered	boundary							
@@ -21660,7 +21660,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00794e60	CancelForCutscene	CTCUnholyPower	__thiscall	void	1	CTCUnholyPower *	1	yes	accepted									
 00795090	FinalCleanup	CTCUnholyPower	__thiscall	void	1	CTCDivineWrath *	1	yes	accepted									
 007952e0	OnKill	CTCUnholyPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007952f0	FinalCleanup	CTCUnholyPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007952f0	OnRemove	CTCUnholyPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00795300	FrameUpdate	CTCDivineWrath	__thiscall	void	1	CTCDivineWrath *	1	yes	accepted									
 00797740	begin	std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>	unknown	undefined	0		0			discovered	boundary							
 00797750	end	std::_Rb_tree<CThingCreatureBase*,std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>,std::_Select1st<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*const,CTCUnholyPower::PerCreatureInfo>>>	unknown	undefined	0		0			discovered	boundary							
@@ -21736,7 +21736,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0079a4b0	`scalar_deleting_destructor'	CTCShopKeeper	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\CLandscapeBackgroundPatch_vectordeletingdestructor_0079a4b0.cpp
 0079a4d0	~CTCShopKeeper	CTCShopKeeper	unknown	undefined	0		0	yes	accepted									
 0079a5f0	OnKill	CTCSummonSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0079a600	FinalCleanup	CTCSummonSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0079a600	OnRemove	CTCSummonSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0079a610	GetMember_dword0xc_deref0x54_0079a610	_global	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\CountReferences_CountReferences_0079a610.cpp
 0079a620	~CTCSummonSpell	CTCSummonSpell	__thiscall	void	1	CTCActionUseBuyOrSteal *	1	yes	accepted									
 0079a660	CancelForCutscene	CTCSummonSpell	__thiscall	void	1	CTCSummonSpell *	1	yes	accepted									
@@ -21816,7 +21816,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0079eb30	FrameUpdate	CTCPhysicalShieldSpell	__thiscall	void	1	CTCPhysicalShieldSpell *	1	yes	accepted									
 0079ec10	UnPause	CTCPhysicalShieldSpell	unknown	undefined	0		0			discovered	gapscan							
 0079ec70	OnKill	CTCPhysicalShieldSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0079ec80	FinalCleanup	CTCPhysicalShieldSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0079ec80	OnRemove	CTCPhysicalShieldSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0079ecb0	Release	CDefPointer<const CSpecialAbilitiesPhysicalShieldDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0079ecb0.cpp
 0079ee50	~CDefPointer	CDefPointer<const CSpecialAbilitiesPhysicalShieldDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0079ee50.cpp
 0079eec0	FreeTree_CTreeOwner_0079eec0	_unattributed	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
@@ -21904,7 +21904,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007a4210	CCountedPointer	CCountedPointer<CTCWillLightning::CLightningBeam>	__thiscall	undefined	2	CCountedPointer<CFileInstaller::CFileInfo_const_> *,CFileInfo *	0	yes	accepted									
 007a4260	sort	std	unknown	undefined	0		0	yes	accepted									
 007a42f0	OnKill	CTCWillEnflame	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007a4300	FinalCleanup	CTCWillEnflame	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007a4300	OnRemove	CTCWillEnflame	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007a4310	~CTCWillEnflame	CTCWillEnflame	__thiscall	void	1	CTCActionUseBuyOrSteal *	1	yes	accepted									
 007a4350	SetPTarget	CTCWillEnflame	__thiscall	void	3	CTCAssassinRush *,CThing *,bool	1	yes	accepted									
 007a43a0	CTCWillEnflame	CTCWillEnflame	__thiscall	undefined	2	CTCWillEnflame *,CThing *	0	yes	accepted									
@@ -21920,7 +21920,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007a5190	GetAllThingsInRoughArea	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature> *,CThingCompare_Nearest *,CThingCreatureBase * *	1	yes	accepted									
 007a5420	CFlash_	_Dest_val_std::allocator_NCreatureHitNotification::CFlash_,NCreatureHitNotification	__fastcall	void	2	allocator<NCreatureHitNotification::CFlash> *,CFlash *	1	yes	accepted									
 007a5440	vfunc_14	CTCForcePushPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007a5450	FinalCleanup	CTCForcePushPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007a5450	OnRemove	CTCForcePushPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007a5460	~CTCForcePushPower	CTCForcePushPower	__thiscall	void	1	CTCCreatureTintEffect *	1	yes	accepted									
 007a54a0	CTCForcePushPower	CTCForcePushPower	__thiscall	undefined	2	CTCForcePushPower *,CThing *	0	yes	accepted									
 007a5580	PlayCastSound	CTCForcePushPower	__thiscall	void	1	CTCForcePushPower *	1	yes	accepted									
@@ -22455,7 +22455,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007c2d10	GetAllThingsInRoughArea<CThing,std::vector<CThing *,std::allocator<CThing *>>,CFilter_Bind3<CThingFilter_IsNot,_anon_6DCC4763::CThingFilter_ShotsToCheckForCollisionWith,CThingFilter_SolidToThing>>	CThingSearchTools	__thiscall	void	4	const CThingSearchTools *,C2DBoxI const &,CFilter_Bind3<CThingFilter_IsNot,_anon_6DCC4763::CThingFilter_ShotsToCheckForCollisionWith,CThingFilter_SolidToThing> const &,std::vector<CThing *,std::allocator<CThing *>> &	1	yes	accepted									
 007c3000	Nop_ret0_007c3000	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\E2_E2_007c3000.cpp
 007c3020	OnKill	CTCDrainLife	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007c3030	FinalCleanup	CTCDrainLife	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007c3030	OnRemove	CTCDrainLife	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c3040	SetAICast	CTCDrainLife	__thiscall	void	3	CTCDrainLife *,long,long	1	yes	accepted									
 007c3070	GetActionSpeedParameter	CCreatureActionBase	__thiscall	float	1	CCreatureActionBase *	1	yes	accepted									
 007c30e0	CTCDrainLife	CTCDrainLife	__thiscall	undefined	2	CTCDrainLife *,CThing *	0	yes	accepted									
@@ -22500,7 +22500,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007c53f0	IsThingGhostSword	CTCGhostSword	__fastcall	bool	1	CThing *	1	yes	accepted									
 007c5440	SetMember_dword0x3c_007c5440	_global	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\AddExclusiveObserver_AddExclusiveObserver_007c5440.cpp
 007c5460	OnKill	CTCGhostSword	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007c5470	FinalCleanup	CTCGhostSword	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007c5470	OnRemove	CTCGhostSword	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007c5480	CancelForCutscene	CTCGhostSword	__thiscall	void	1	CTCGhostSword *	1	yes	accepted									
 007c54f0	ResumeForCutscene	CTCGhostSword	__thiscall	void	1	CTCGhostSword *	1	yes	accepted									
 007c5560	CTCGhostSword	CTCGhostSword	__thiscall	undefined	2	CTCGhostSword *,CThing *	0	yes	accepted									
@@ -22658,7 +22658,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007ccb00	StartMultiHit	CTCMultiStrike	__thiscall	void	3	CTCMultiStrike *,CHitParameters *,CThing *	1	yes	accepted									
 007ccd70	FinalCleanup	CTCMultiStrike	unknown	undefined	0		0			discovered	gapscan							
 007cce00	OnKill	CTCMultiStrike	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007cce10	FinalCleanup	CTCMultiStrike	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007cce10	OnRemove	CTCMultiStrike	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007cce20	FrameUpdate	CTCMultiStrike	__thiscall	void	1	CTCMultiStrike *	1	yes	accepted									
 007ccf50	ApplyEffectOnWeapon	CTCMultiStrike	__thiscall	void	2	CTCMultiStrike *,CThing *	1	yes	accepted									
 007cd390	CTCMultiStrike	CTCMultiStrike	__thiscall	undefined	2	CTCMultiStrike *,CThing *	0	yes	accepted									
@@ -23175,7 +23175,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007e5b30	OnInitialActivate	CTCFireRangedWeaponOnLeavingStateGroup	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007e5b40	Cleanup	CTCFireRangedWeaponOnLeavingStateGroup	__fastcall	void	1	CThingAICreature *	1	yes	accepted									
 007e5b90	FrameUpdate	CTCFireRangedWeaponOnLeavingStateGroup	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007e5cc0	FinalCleanup	CTCFireRangedWeaponOnLeavingStateGroup	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007e5cc0	OnRemove	CTCFireRangedWeaponOnLeavingStateGroup	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007e5d00	OutputsFiring	CTCOracleMinigame	__thiscall	bool	1	CTCOracleMinigame *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CTCOracleMinigame_OutputsFiring_007e5d00.cpp
 007e5d20	PlayGame	CTCOracleMinigame	__thiscall	void	1	CTCOracleMinigame *	1	yes	accepted									
 007e5f00	CTCOracleMinigame	CTCOracleMinigame	__thiscall	undefined	2	CTCSummonableCreature *,CThing *	0	yes	accepted									
