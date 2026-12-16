@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00bebc30   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerOcclusionBase (engine/CEnginePrimitiveManagerOcclusionBase.h)
+00bebc30   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerMeshBase (engine/CEnginePrimitiveManagerMeshBase.h)
+00bebc30   RELOCATION_MATCH PASS   CEnginePrimitiveManagerMeshBase
+
+WINS: 1
+  00bebc30 RELOCATION_MATCH CEnginePrimitiveManagerMeshBase::??0CEnginePrimitiveManagerMeshBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
