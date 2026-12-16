@@ -93,3 +93,4 @@ IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
 2026-12-16 23:30: OWNER: usage nearly out. Do NOT launch new agents. When A r13 + B r10 finish: land their kits, push progress and tools (backup_lane.sh), update HANDOFF. Both told to finish in-hand work only and hand back. (B r9 resumed by a misaddressed message; stopped at once.)
 2026-12-16 23:39: STL2 landed f1567a4cd2, R11B4 landed 62b2e50e40 (3rd, 4th since census). STL4 T3 line struck.
 2026-12-16 23:41: B r10 R7FIX report: 77 owners objeq_rename 77/77, control identical, compiles cheap (~2 min full kit), tracker moves 0 (spelling-only), no other header; NOT gated (needs tip with STL2 f1567a4cd2). Next session: follow p4b/PAUSE_STATE.md. Tool gap: --headers misses Option S thin rows that include another row's TU (4 rows).
+2026-12-16 23:46: P4A_R11B4H f32de1a47f queued (14 moves; OnRemove family 17/17). Last kit of the session.

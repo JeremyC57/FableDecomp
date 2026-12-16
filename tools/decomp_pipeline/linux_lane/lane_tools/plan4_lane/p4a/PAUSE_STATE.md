@@ -9,10 +9,10 @@ The worktree wt_p4a13 is removed at handback. To resume:
 ## Committed this round
 | kit | commit | gate | tracker moves | state |
 |---|---|---|---|---|
-| P4A_R11B4 | e0eff0716f | PASS run 3 at ebb790592e (R11B3 landed) | 9 (5 rows -> agree_pdb, 4 FinalCleanup targets split_fixable -> agree_pdb) + 5 name corrections + PC relabel | pushed; reported; queued behind STL2 |
-| P4A_R11B4H | see the handback report (pushed only if its final gate on an R11B4 tip passed) | see the handback report | 14 by the dry run (7 rows agree_unverified -> agree_pdb, 7 targets split_fixable -> agree_pdb) | staged at $S/p4a/r11b4h/kit |
+| P4A_R11B4 | e0eff0716f | PASS run 3 at ebb790592e (R11B3 landed) | 9 (5 rows -> agree_pdb, 4 FinalCleanup targets split_fixable -> agree_pdb) + 5 name corrections + PC relabel | LANDED 62b2e50e40 |
+| P4A_R11B4H | f32de1a47f | PASS run 5 at fe02f6e81a (R11B4 landed) | 14 (7 rows agree_unverified -> agree_pdb, 7 targets split_fixable -> agree_pdb); 4 T3 class lines; 1 VT_ACCEPT | pushed; reported; in the landing queue |
 
-## P4A_R11B4H, if it is not yet pushed
+## P4A_R11B4H (pushed; notes kept for a regate if the tip moves)
 - **Build.** `python3 r11b4h/stage.py <wt> r11b4h/kit P4A_R11B4H r11b4h/cfg && bash r11b4h/finish.sh`.
   - finish.sh adds: the 8 unchanged emitter owners, MANIFEST_RELABEL, LABELS, R11B_PROOF, VT_ACCEPT, logs/vt_0079d360.expected and the land_check stub.
   - Then copy the kit into the worktree's pending dir and run gate14.sh.
