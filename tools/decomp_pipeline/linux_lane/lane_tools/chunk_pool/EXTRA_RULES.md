@@ -999,4 +999,8 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
     excuse it only where the kit's staged parent object emits the same symbol and the parent's own verdict is HEAD debt.)
   - C6-R1: an STL pilot's first pass uses the unmodified shared stlport header even when the header is claimed; a header edit is a
     coordinator question with its includer count.
+  - F1-H1 (amends C7-H1): a guarded opt-in declaring a virtual override of an EXISTING base slot is allowed in a header kit when
+    the PDB and retail vftable show no new slot, the vftable-emitting row is an owner in the kit, vtgate2 is unchanged or improves,
+    and 4b covers transitive includers. A header that puts a virtual on a different class than the PDB is a naming finding (T3
+    unit / identity), not an add-only claim.
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
