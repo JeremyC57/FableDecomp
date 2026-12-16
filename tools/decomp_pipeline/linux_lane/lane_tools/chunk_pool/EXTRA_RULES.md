@@ -886,3 +886,16 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   N1_DIS). Batchable respells go in one `respell_batch` kit per family up to PLAN3 section 4's sizes; thin-row, unit, table-only and S
   kits stay single. Every kit report and handback states tracker moves per kit. Rulings go only to a live agent: a message to an agent
   that has handed back resumes it (rounds 13 and 14 both took S2_PGC2).
+- **S1 sweep scope (advisor ruling, 2026-12-16, N3 S1_01 pilot).** B7 data_other lines (plain data symbols, not vftable names) belong
+  to the sweep agent: the respell stays reference-only (the binder declares the datum, never defines it; a template static member that
+  gains its COMDAT or a dynamic initializer is `_$E` work: LEFT plus T3), and every binder of the old spelling moves or the table line
+  keeps a re-pointed witness. A sweep line that sits on a row which also binds a vftable is the sweep's only if the row's rename map
+  holds no `??_7` / `??_R` / `??_G` / `??_E` symbol and the owner's vtgate2 verdict is unchanged; otherwise the row is held whole as
+  LEFT `vft_coupled` for N1 (a class rename such as 0x00414F30 CConsoleCommandBase_Retail is held without a build). No VT_ACCEPT in a
+  sweep kit without a ruling. Pilot rate = passed / attempted in-scope lines by kind and route; scoped-out lines are counted apart by
+  owner. If under about half of a range kit's lines are in the sweep's scope, the sweep comes back before more work starts.
+- **Route-first for the S2 ranges (advisor ruling, 2026-12-16, after N2 round 14).** Range order left most lines unopened. A no-build
+  triage of S2_08..S2_46 (1,129 open lines: 465 out of scope, 295 header_test_first, 369 respell_existing_model) sends N2 across all
+  ranges one kind at a time (letters_virtual, signature, respell_onto_registered, alias, classmove, other; std_key_letters last unless
+  STLport), in kits up to PLAN3 section 4's sizes. Header rounds only when that pool runs dry, after a ruling. Handbacks count passed,
+  failed and unopened separately.
