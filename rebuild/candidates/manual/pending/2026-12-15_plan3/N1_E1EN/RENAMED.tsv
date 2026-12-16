@@ -1,0 +1,7 @@
+old_symbol	target
+?ScalarDeletingDestructor@CEnginePrimitiveManagerParticleGroup@@QAEPAXI@Z	00bbd660
+?ScalarDeletingDestructor@CEnginePrimitiveChangerManager@@QAEPAXI@Z	00bc5e10
+?CEnginePrimitive2DViewportManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitive2DViewportManager@@HI@Z	00be25d0
+?ScalarDeletingDestructor@CEngineWaterSettings@@QAEPAXI@Z	00bea760
+?CEnginePrimitiveManagerText_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerText@@HI@Z	00bc7b00
+??1CEnginePrimitiveManager2DSprites@@UAE@XZ	00bc7b20

@@ -1,0 +1,7 @@
+00bbd660.obj ??_7CEnginePrimitiveManagerParticleGroup@@6B@ retail 012a5bb8 slots 13 BAD notes 0
+  0 OK 00bbd660 ??_ECEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 00bbcf30 ?GetSupportedTypes@CEnginePrimitiveManagerParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z want ?CEnginePrimitiveManagerParticleGroup_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
+  5 BAD 00bbc460 ?RenderSubPrimitive@CEnginePrimitiveManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z want ?RenderSubPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  8 BAD 00b38810 ?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z want ?M@C_00b38810@@QAEHH@Z
+  9 BAD 00b38820 ?PreloadPrimitive@CEnginePrimitiveManager@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z want ?M@C_00b38820@@QAE_NHHH@Z
+GATE2 BAD

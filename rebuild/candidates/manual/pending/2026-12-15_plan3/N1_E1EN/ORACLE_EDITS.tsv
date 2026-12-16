@@ -1,0 +1,7 @@
+address	field	old	new
+00bbd660	name	CEnginePrimitiveManagerParticleGroup::`scalar_deleting_destructor'	CEnginePrimitiveManagerParticleGroup::`scalar deleting destructor'
+00bc5e10	name	CEnginePrimitiveChangerManager::`scalar_deleting_destructor'	CEnginePrimitiveChangerManager::`scalar deleting destructor'
+00be25d0	name	CEnginePrimitive2DViewportManager::`scalar_deleting_destructor'	CEnginePrimitive2DViewportManager::`scalar deleting destructor'
+00bea760	name	CEngineWaterSettings::`scalar_deleting_destructor'	CEngineWaterSettings::`scalar deleting destructor'
+00bc7b00	name	CEnginePrimitiveManagerText::`scalar_deleting_destructor'	CEnginePrimitiveManagerText::`scalar deleting destructor'
+00bc7b20	name	CEnginePrimitiveManager2DSprites::~CEnginePrimitiveManager2DSprites	CEnginePrimitiveManagerText::~CEnginePrimitiveManagerText

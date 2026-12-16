@@ -1,0 +1,6 @@
+address	verdict
+00bbd660	GATE2 BAD (the parent unit 0x00bbbf40's own verdict, unchanged from HEAD: the thin row is that translation unit; its slot 0 reads OK, ??_G bytes EQ)
+00bc5e10	GATE2 BAD (the parent unit 0x00bc5570's own verdict, unchanged from HEAD: the thin row is that translation unit; its slot 0 reads OK, ??_G bytes EQ)
+00be25d0	GATE2 BAD (the parent unit 0x00be1e20's own verdict, unchanged from HEAD: the thin row is that translation unit; its slot 0 reads OK, ??_G bytes EQ)
+00bc7b00	GATE2 BAD (the parent unit 0x00bc6b50's own verdict, unchanged from HEAD: the thin row is that translation unit; slot 0 of ??_7CEnginePrimitiveManagerText reads OK, ??_G bytes EQ; the BAD lines are the shared shader tables' GetDebugName / CountReferences slots)
+00bc7b20	GATE2 BAD (the parent unit 0x00bc6b50's own verdict, unchanged from HEAD: the thin row is that translation unit; slot 0 of ??_7CEnginePrimitiveManagerText reads OK, ??_G bytes EQ; the BAD lines are the shared shader tables' GetDebugName / CountReferences slots)

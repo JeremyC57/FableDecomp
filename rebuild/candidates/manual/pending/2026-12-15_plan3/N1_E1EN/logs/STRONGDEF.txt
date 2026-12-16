@@ -1,0 +1,4 @@
+HEAD	00be25d0 (pickany) v 0x00BE2540 (strong): ??0C2DAlphaMaskInfo@@QAE@XZ [the landed parent unit 0x00BE1E20 carries it]
+HEAD	00be25d0 (pickany) v 0x00BE24D0 (strong): ?Reset@C2DAlphaMaskInfo@@QAEXXZ [the landed parent unit 0x00BE1E20 carries it]
+HEAD	00bc7b00 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z [the landed parent unit 0x00BC6B50 carries it]
+HEAD	00bc7b20 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z [the landed parent unit 0x00BC6B50 carries it]
