@@ -5032,7 +5032,7 @@ va	section	kind	evidence
 0x013B7C88	.data	bound	?g_MicroThreadStackBottom@@3PAEA (witness 00403480)
 0x013B7C8C	.data	bound	?g_hConfigDetectionModule@@3PAUHINSTANCE__@@A (witness 00401b20)
 0x013B7C90	.data	bound	?GDeleteCheckPointSaveOnInitWorld@@3_NA (witness 004184bd)
-0x013B7CD8	.data	bound	?g_primitiveVTableOrData@@3PAEA (witness 00404a80)
+0x013B7CD8	.data	bound	?gIME@@3VCIME@NUISystem@@A (witness 012288b0)
 0x013B7CE4	.data	bound	?DefaultAppearance@CIME@NUISystem@@2UIMEUI_APPEARANCE@@A (witness 00404a90)
 0x013B7CE8	.data	bound	_g_FableImeSymbolColourOff_013B7CE8 (witness 00405350)
 0x013B7CEC	.data	bound	_g_FableImeSymbolColourText_013B7CEC (witness 00405350)

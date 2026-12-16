@@ -1,0 +1,9 @@
+??0C2DVector@@QAE@MM@Z
+??0CActionInputControl@@QAE@XZ
+??A?$CRetailVector@VCActionInputControl@@@@QAEAAVCActionInputControl@@I@Z
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?TransferBinaryIn@?$CPersistTraits@VCActionInputControl@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCActionInputControl@@@Z
+?begin@?$CRetailVector@VCActionInputControl@@@@QAEPAVCActionInputControl@@XZ
+?resize@?$CRetailVector@VCActionInputControl@@@@QAEXI@Z

@@ -1,0 +1,16 @@
+orphan check: 13 symbols lose their last address
+orphan check: 2129 landed candidate objects
+orphan check: symbol cache 2129 hits, 0 compiled ($S/orphan_cache)
+  ??0CMemoryFile@@QAE@ABVCWideString@@JK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CDisplayEngineInit@@YIPAXPAUDisplayEngineState@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveBase_AddChildPrimitive@@YIKPAVCEngineInternalPrimitiveBase@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateDirectoryW@CDriveManager@@QAEJABVCWideString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CGame@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CNetworkServer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSoundDirectory@@YI?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CConsole@@QAEXJJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CActionInputControl@@QAEXAAUCMemoryDataInputStreamReader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitialiseParticles@@YAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_primitiveVTableOrData@@3PAEA: 0 landed objects define or reference it, 0 not cleared
+  ___setdefaultprecision: 0 landed objects define or reference it, 0 not cleared
+  _g_FableImeEnabled_013B7CD8: 0 landed objects define or reference it, 0 not cleared

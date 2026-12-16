@@ -1,0 +1,8 @@
+??$max@I@std@@YAABIABI0@Z
+?_M_create_nodes@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXPAPAW4ETutorialCategory@@0@Z
+?_M_set_node@?$_Deque_iterator@W4ETutorialCategory@@@std@@QAEXPAPAW4ETutorialCategory@@@Z
+?_S_buffer_size@?$_Deque_iterator@W4ETutorialCategory@@@std@@SAIXZ
+?__deque_buf_size@std@@YAII@Z
+?allocate@?$allocator@PAW4ETutorialCategory@@@std@@QAEPAPAW4ETutorialCategory@@I@Z
+?allocate@?$allocator@W4ETutorialCategory@@@std@@QAEPAW4ETutorialCategory@@I@Z
+?buffer_size@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@SAIXZ

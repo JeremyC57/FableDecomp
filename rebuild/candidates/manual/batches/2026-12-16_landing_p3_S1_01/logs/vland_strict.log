@@ -1,0 +1,22 @@
+addr       parity           behav  name
+0040135c   RELOCATION_MATCH PASS   __setdefaultprecision
+00403db0   RELOCATION_MATCH PASS   Reset
+00404a80   RELOCATION_MATCH PASS   Get
+00405350   RELOCATION_MATCH PASS   LoadIMESettings
+0040f4a0   RELOCATION_MATCH PASS   _M_initialize_map
+004131d0   RELOCATION_MATCH PASS   ~CMainGameComponentInit
+00415530   RELOCATION_MATCH PASS   GetLanguageFolder
+00415e67   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CNetworkServer@@QAEPAXI@Z (catalog CNetworkServer::`scalar_deleting_destructor'; names another function)
+00415e67   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00419270   MATCH            PASS   CDisplayEngineInit
+
+WINS: 9
+  0040135c RELOCATION_MATCH _global::__setdefaultprecision
+  00403db0 RELOCATION_MATCH CCountedPointer<CFileInstaller>::?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z
+  00404a80 RELOCATION_MATCH CIME::?Get@CIME@NUISystem@@SIAAV12@XZ
+  00405350 RELOCATION_MATCH NUISystem::CIME::?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z
+  0040f4a0 RELOCATION_MATCH std::_Deque_base::?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z
+  004131d0 RELOCATION_MATCH CMainGameComponentInit::??1CMainGameComponentInit@@QAE@XZ
+  00415530 RELOCATION_MATCH NLocalisation::?GetLanguageFolder@NLocalisation@@YI?AVCCharString@@XZ
+  00415e67 RELOCATION_MATCH CNetworkServer::?ScalarDeletingDestructor@CNetworkServer@@QAEPAXI@Z
+  00419270 MATCH CDisplayEngineInit::??0CDisplayEngineInit@@QAE@XZ

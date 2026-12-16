@@ -1,0 +1,38 @@
+addr       parity           behav  name
+004067b0   MATCH            PASS   GetMaxSaveSlots
+00406e30   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00406e30   WARN SHARED_HEADER_AVAILABLE CDriveManager (engine/CDriveManager.h)
+00406e30   RELOCATION_MATCH PASS   CreateSaveGame
+00412c70   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00412c70   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00412c70   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00412c70   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00412c70   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<CActionInputControl>
+00413230   WARN SHARED_HEADER_AVAILABLE CGame (engine/CGame.h)
+00413230   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CGame@@QAEPAXI@Z (catalog CGame::`scalar_deleting_destructor'; names another function)
+00413230   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004175e5   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+004175e5   WARN SHARED_HEADER_AVAILABLE CFrameRateSmoother (engine/CFrameRateSmoother.h)
+004175e5   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+004175e5   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+004175e5   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004175e5   WARN RELOC_NAME: ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+004175e5   RELOCATION_MATCH PASS   Shutdown
+00418c3b   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CMemoryFile (engine/CMemoryFile.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CBinaryFileDataWriter (engine/CBinaryFileDataWriter.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00418c3b   RELOCATION_MATCH PASS   GenerateMetFilesFromLugFiles
+0041e61b   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0041e61b   WARN STANDIN_LEAF ?ShowErrorMessageOnInstance@CManager@NUISystem@@SIXJ@Z (catalog NUISystem::CSpellContainerList::AddChild; names another function)
+0041e61b   RELOCATION_MATCH PASS   AddChild
+
+WINS: 7
+  004067b0 MATCH CUserProfileManager::?GetMaxSaveSlots@CUserProfileManager@@QBEJXZ
+  00406e30 RELOCATION_MATCH _global::?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z
+  00412c70 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCActionInputControl@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@VCActionInputControl@@@@@Z
+  00413230 RELOCATION_MATCH CGame::?ScalarDeletingDestructor@CGame@@QAEPAXI@Z
+  004175e5 RELOCATION_MATCH CMainGameComponent::?Shutdown@CMainGameComponent@@QAEXXZ
+  00418c3b RELOCATION_MATCH CMainGameComponent::?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ
+  0041e61b RELOCATION_MATCH NUISystem::CManager::?ShowErrorMessageOnInstance@CManager@NUISystem@@SIXJ@Z

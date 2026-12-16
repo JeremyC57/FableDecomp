@@ -1,0 +1,13 @@
+??0CMemoryFile@@QAE@ABVCWideString@@JK@Z	009e97b0
+?CDisplayEngineInit@@YIPAXPAUDisplayEngineState@@@Z	00419270
+?CEngineInternalPrimitiveBase_AddChildPrimitive@@YIKPAVCEngineInternalPrimitiveBase@@PAX@Z	004067b0
+?CreateDirectoryW@CDriveManager@@QAEJABVCWideString@@@Z	009e4da0
+?Dtor@CGame@@QAEXXZ	0099a410
+?Dtor@CNetworkServer@@QAEXXZ	0099a410
+?GetSoundDirectory@@YI?AVCWideString@@XZ	0041a2b0
+?Initialise@CConsole@@QAEXJJPAX@Z	009ed190
+?TransferBinaryIn@CActionInputControl@@QAEXAAUCMemoryDataInputStreamReader@@@Z	00410120
+?UninitialiseParticles@@YAXXZ	00aebea0
+?g_primitiveVTableOrData@@3PAEA	013b7cd8
+___setdefaultprecision	0040135c
+_g_FableImeEnabled_013B7CD8	013b7cd8

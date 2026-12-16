@@ -14,9 +14,9 @@ public:
     static CIME& __fastcall Get();
 };
 }
-extern unsigned char g_primitiveVTableOrData[0x54];   // the CIME object at 0x013B7CD8 (bound data spelling kept)
+extern NUISystem::CIME gIME;                          // 0x013B7CD8 (Ego_d ?gIME@@3VCIME@NUISystem@@A, one PDB; was the stand-in g_primitiveVTableOrData)
 
 NUISystem::CIME& NUISystem::CIME::Get()
 {
-    return *(CIME*)g_primitiveVTableOrData;
+    return gIME;
 }

@@ -407,7 +407,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00412f90	Play	CGame	__thiscall	void	1	CGame *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CGame_Play_00412f90.cpp
 00413120	SetupProgressDisplay	CGameInitialiser	__fastcall	bool	1	GFInitialiseState *	1	yes	accepted									
 004131a0	CMainGameComponentInit	CMainGameComponentInit	__thiscall	undefined	1	CMainGameComponentInit *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CMainGameComponentInit_CMainGameComponentInit_004131a0.cpp
-004131d0	Dtor_CCharStringBase_004131d0	_global	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\Destvalstd_allocatorCMacroCMacro_004131d0.cpp
+004131d0	~CMainGameComponentInit	CMainGameComponentInit	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\Destvalstd_allocatorCMacroCMacro_004131d0.cpp
 00413200	CGame	CGame	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00413230	`scalar_deleting_destructor'	CGame	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CLandscapeBackgroundPatch_vectordeletingdestructor_00413230.cpp
 00413280	CStringOwner_00413280	_unattributed	__thiscall	undefined	1	list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_> *	0	yes	accepted									
@@ -440,7 +440,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00415260	GetTextBankName	NLocalisation	__fastcall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\Global_GetFontBankName_00415260.cpp
 00415350	GetFontBankName	NLocalisation	__fastcall	CCharString	0		1	yes	accepted									
 00415440	GetStreamingFontBankName	NLocalisation	__fastcall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\Global_GetStreamingFontBankName_00415440.cpp
-00415530	MakeCCharString_English_00415530	_global	__fastcall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\Global_GetDefaultLanguageName_00415530.cpp
+00415530	GetLanguageFolder	NLocalisation	__fastcall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\Global_GetDefaultLanguageName_00415530.cpp
 00415550	GetSoundDefName	NLocalisation	__fastcall	CCharString	0		1	yes	accepted									
 00415640	GetUIGraphics	NLocalisation	__fastcall	void	1	CDefPointer<NUISystem::CUILocaleGraphicsDef_const_> *	1	yes	accepted									
 00415830	CIVCountedPointer_Release_00415830	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00415830.cpp

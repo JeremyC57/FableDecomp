@@ -2843,7 +2843,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00415530'
-        Module = '_global'
+        Module = 'NLocalisation'
         Source = '00/41/Global_GetDefaultLanguageName_00415530.cpp'
         TestSource = '00/41/Global_GetDefaultLanguageName_00415530_test.cpp'
         PassPattern = 'FABLETLC_DEFAULT_LANGUAGE_NAME_BEHAVIOR PASS'
@@ -94655,7 +94655,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004131d0'
-        Module = '_global'
+        Module = 'CMainGameComponentInit'
         Source = '00/41/Destvalstd_allocatorCMacroCMacro_004131d0.cpp'
         TestSource = '00/41/Destvalstd_allocatorCMacroCMacro_004131d0_test.cpp'
         PassPattern = 'PASS_004131d0'

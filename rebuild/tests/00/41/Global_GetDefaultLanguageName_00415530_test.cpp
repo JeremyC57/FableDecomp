@@ -33,7 +33,7 @@ static CCharStringData* ReadStorage(const CCharString& value)
 int main()
 {
     {
-        CCharString result = FableGetDefaultLanguageName_00415530();
+        CCharString result = NLocalisation::GetLanguageFolder();
 
         if (g_constructorCalls != 1)
             return 1;

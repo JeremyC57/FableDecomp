@@ -1,5 +1,5 @@
 // std::_Deque_base::_M_initialize_map(size_t num_elements) -- (deque<ETutorialCategory>) size and allocate the node map, allocate the centred run of 0x80-byte nodes, point start/finish at them
-// Leaf: ?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXI@Z
+// Leaf: ?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0040F4A0, 187 bytes, thiscall, `ret 4`.
 // Identity (probable): 4-byte element (node shift 5, mask 0x1F: 32 per 0x80-byte node); the CUserProfileManager constructor 0x0040CEC0 zeroes the ten deque words at +0x0..+0x24 of its member and calls it with 0 (0x0040CF5A); Ego_r.pdb's CUserProfileManager has one deque, PendingTutorialCategories (queue<ETutorialCategory, deque<ETutorialCategory> >), and ETutorialCategory is 4 bytes. Other callers 0x00410550 / 0x00410F30 are that deque's own members. No binding yet; the member offset in retail is not pinned to the PDB's (retail containers are smaller), hence probable.
 // Callees: malloc 0x00BFEA0E (the map, behind its n != 0 test, and every node: allocate(buffer_size())).
@@ -37,6 +37,7 @@ public:
     _Deque_iterator<_Tp> _M_finish;                       // +0x10
     _STLP_alloc_proxy<_Tp**, _Tp*, allocator<_Tp*> > _M_map;            // +0x20
     _STLP_alloc_proxy<unsigned int, _Tp, _Alloc> _M_map_size;          // +0x24
+protected:   // STLport 4.6.2 _Deque_base: _M_initialize_map / _M_create_nodes are protected (IAE)
     void _M_initialize_map(unsigned int __num_elements);
     void _M_create_nodes(_Tp** __nstart, _Tp** __nfinish)
     {

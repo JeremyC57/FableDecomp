@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	0040135c	split_fixable	->	agree_pdb	1	__setdefaultprecision
+MOVE	00403db0	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z
+MOVE	004067b0	split_fixable	->	agree_pdb	1	?GetMaxSaveSlots@CUserProfileManager@@QBEJXZ
+MOVE	0040f4a0	split_unknown	->	agree_std	1	?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z
+MOVE	00410120	split_fixable	->	agree_pdb	1	?TransferBinaryIn@CActionInputControl@@QAEXAAVCMemoryDataInputStream@@@Z
+MOVE	004131d0	split_fixable	->	agree_pdb	1	??1CMainGameComponentInit@@QAE@XZ
+MOVE	00415530	split_fixable	->	agree_pdb	1	?GetLanguageFolder@NLocalisation@@YI?AVCCharString@@XZ
+MOVE	00419270	split_fixable	->	agree_pdb	1	??0CDisplayEngineInit@@QAE@XZ
+MOVE	0041a2b0	split_fixable	->	agree_pdb	1	?GetSoundDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ
+MOVE	0099a410	split_fixable	->	agree_pdb	1	??1CInitBaseClass@@UAE@XZ
+MOVE	009e4da0	split_fixable	->	agree_pdb	1	?CreateDirectoryW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
+MOVE	009e97b0	split_fixable	->	agree_pdb	1	??0CMemoryFile@@QAE@ABVCWideString@@W4FileAccessType@@K@Z
+MOVE	009ed190	split_fixable	->	agree_pdb	1	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z
+MOVE	00aebea0	split_fixable	->	agree_pdb	1	?Uninitialise@NParticleEngine@@YIXXZ
+MOVE	012288b0	standin	->	agree_std	1	_$E2
+MOVE	013b7cd8	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

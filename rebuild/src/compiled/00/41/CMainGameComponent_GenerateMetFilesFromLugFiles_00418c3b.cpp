@@ -34,11 +34,13 @@ struct CFindFileData {
     wchar_t       FileName[260];
     unsigned long Attributes;
 };
-CWideString __fastcall GetSoundDirectory();     // 0x0041A2B0 (L"Data\\Sound\\")
+namespace NResourceDirectoryNames {
+CWideString __fastcall GetSoundDir();           // 0x0041A2B0 (L"Data\\Sound\\"; Ego_r + FableWin ?GetSoundDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ)
+}
 enum FileAccessType { FILE_ACCESS_2 = 2 };
 class CMemoryFile { public:                            // retail 0x24 bytes (PDB 0x28: the CArray is 12 bytes in retail)
     long _body[9];
-    CMemoryFile(const CWideString& path, long mode, unsigned long flags);   // 0x009E97B0
+    CMemoryFile(const CWideString& path, FileAccessType mode, unsigned long flags);   // 0x009E97B0 (Ego_r + FableWin ??0CMemoryFile@@QAE@ABVCWideString@@W4FileAccessType@@K@Z)
     ~CMemoryFile();                             // 0x00412020
     void DumpToFile();                          // 0x009E9330
 };
@@ -70,7 +72,7 @@ class CMainGameComponent { public:
 
 void __fastcall CMainGameComponent::GenerateMetFilesFromLugFiles()
 {
-    CWideString pattern = GetSoundDirectory() + L"*.lug";
+    CWideString pattern = NResourceDirectoryNames::GetSoundDir() + L"*.lug";
     CAFile::CFileScanInfo handle;
     CFindFileData data;
     if (CAFile::StartFileScan(pattern, handle, data.FileName)) {
@@ -82,9 +84,9 @@ void __fastcall CMainGameComponent::GenerateMetFilesFromLugFiles()
                 CWideString fileName(data.FileName);
                 CAFile::SplitPath(fileName, 0, 0, &name, &extension);
             }
-            CMemoryFile file(GetSoundDirectory() + name + L".met", 3, 2);
+            CMemoryFile file(NResourceDirectoryNames::GetSoundDir() + name + L".met", (FileAccessType)3, 2);
             CBinaryFileDataWriter writer(&file);
-            GFGetSystemManager()->Sound->CompileLugFile(GetSoundDirectory() + name + extension, &writer);
+            GFGetSystemManager()->Sound->CompileLugFile(NResourceDirectoryNames::GetSoundDir() + name + extension, &writer);
             file.DumpToFile();
             more = CAFile::ScanNextFile(pattern, handle, data.FileName);
         } while (more);

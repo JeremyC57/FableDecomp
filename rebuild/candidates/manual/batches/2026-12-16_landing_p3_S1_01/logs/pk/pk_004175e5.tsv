@@ -1,0 +1,7 @@
+# leaf ?Shutdown@CMainGameComponent@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?Clear@CCountedPointer41915a@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?reset@?$scoped_ptr@VCPolymorphic@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCNetworkSession@@@@QBEPAVCNetworkSession@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?reset@?$scoped_ptr@VCNetworkSession@@@@QAEXXZ
+EQ	EQ	00418f47	a,b	pickany	3	-	y	y	?get@?$scoped_ptr@VCNetworkSession@@@@QBEPAVCNetworkSession@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??B?$scoped_ptr@VCNetworkSession@@@@QBEP80@BEPAVCNetworkSession@@XZXZ

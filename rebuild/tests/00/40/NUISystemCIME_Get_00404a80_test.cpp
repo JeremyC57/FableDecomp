@@ -7,12 +7,12 @@ public:
     static CIME& __fastcall Get();
 };
 }
-unsigned char g_primitiveVTableOrData[0x54] = {};
+NUISystem::CIME gIME = {};
 
 int main()
 {
     NUISystem::CIME& r = NUISystem::CIME::Get();
-    if ((void*)&r == (void*)&g_primitiveVTableOrData[0]) {
+    if ((void*)&r == (void*)&gIME) {
         std::printf("CEngineInternalPrimitiveBase_00404a80_TEST PASS\n");
         return 0;
     }

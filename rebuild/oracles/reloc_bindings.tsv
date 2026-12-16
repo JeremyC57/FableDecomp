@@ -17,7 +17,6 @@ _malloc	00bfea0e	00404690
 ??0CCharString@@QAE@XZ	0099e4b0	00404720
 ??_7CStringParser@@6B@	0122d874	00404720
 ?g_vtable_00404860@@3PAXA	0122dc6c	00404860
-?g_primitiveVTableOrData@@3PAEA	013b7cd8	00404a80
 ?DrawWithRenderManager@CSprite@@QAEXXZ	0041a980	00404c00
 _memmove	00bfeae6	00405ba0
 __ftol2	00bfea70	00405f40
@@ -6581,7 +6580,7 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ?ResizePool@CHandleBasedMemoryPool@@QAE_NKM@Z	00a02680	0041d122
 ?IsKeyboardEventInQueue@CInputManager@@QBE_NW4EInputEventType@@W4EInputKey@@AAVCInputEvent@@@Z	009f50a0	0041e16e
 ?RemoveEventFromQueue@CInputManager@@QAEXABVCInputEvent@@@Z	009f4f70	0041e16e
-?ShowErrorMessage@CManager@NUISystem@@QAEXJ@Z	0041db84	0041e61b
+?ShowErrorMessage@CManager@NUISystem@@QAEXJ@Z	0041db84	0041cfb2
 ??M?$CBasicString@D@@QBE_NABV0@@Z	00429950	0042aab3
 ??0?$pair@$$CBVCCharString@@K@std@@QAE@ABU01@@Z	004297db	0042b587
 ??0?$pair@$$CBKVCUIState@NUISystem@@@std@@QAE@ABU01@@Z	0042a944	0042bdf0
@@ -7220,7 +7219,6 @@ _g_FableImeCandidateColourText_013B7D00	013b7d00	00405350
 _g_FableImeCaretWidth_013B7D20	013b7d20	00405350
 _g_FableImeCaretYMargin_013B7D21	013b7d21	00405350
 _g_FableImeCompositionTranslucence_013B7D18	013b7d18	00405350
-_g_FableImeEnabled_013B7CD8	013b7cd8	00405350
 _g_FableImeSymbolColourOff_013B7CE8	013b7ce8	00405350
 _g_FableImeSymbolColourText_013B7CEC	013b7cec	00405350
 _g_FableImeSymbolColour_013B7CE4	013b7ce4	00405350
@@ -7981,7 +7979,6 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z	00407330	0040bb30
 ?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ	00410ed0	0040bb30
 ?_M_reallocate_map@?$CRetailDeque@W4ETutorialCategory@@@@QAEXI_N@Z	00411630	004127e0
-?TransferBinaryIn@CActionInputControl@@QAEXAAUCMemoryDataInputStreamReader@@@Z	00410120	00412c70
 ?resize@?$CRetailVector@VCActionInputControl@@@@QAEXIABVCActionInputControl@@@Z	004129f0	00412c70
 ?TransferBinaryIn@?$CPersistTraits@K@@QBEXAAUCMemoryDataInputStreamReader@@PAK@Z	0040fef0	00412d20
 ?resize@?$CRetailVector@K@@QAEXIABK@Z	00412a50	00412d20
@@ -11921,7 +11918,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?erase@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEPAV?$CArray@G@@PAV3@0@Z	00f3f7c0	00f3faf0
 ?TransferIn@?$CPersistTraits@_N@@QAEXPAVCPersistContext@@PAVCStringParser@@PA_N@Z	00403ff0	00580194
 ?Render@CDisplayEngine@@QAEXPBVCInterpolationInfo@@_N1@Z	00435f70	00406cc0
-?CreateDirectoryW@CDriveManager@@QAEJABVCWideString@@@Z	009e4da0	00406e30
 ?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z	00406350	00406e30
 ?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z	00406e30	004071c0
 ?GetSaveDirWithoutTrailingBlackslash@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a4f0	004071c0
@@ -11943,8 +11939,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??1?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@XZ	004191c1	004174f1
 ?OpenBank@CParticleEmitterDatabase@@QAEXABVCCharString@@@Z	00ae8980	004174f1
 ?SetEnvironmentInteraction@NParticleEngine@@YIXV?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@@Z	00aeab20	004174f1
-??0CMemoryFile@@QAE@ABVCWideString@@JK@Z	009e97b0	00418c3b
-?GetSoundDirectory@@YI?AVCWideString@@XZ	0041a2b0	00418c3b
 ??0CMainGameComponentInit@@QAE@ABV0@@Z	00415e17	00418dca
 ?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@VCUIIconsDef@NUISystem@@@@@Z	0042b374	0041d98a
 ?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z	006404b0	004354a0
@@ -33487,14 +33481,12 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?g_UnprovenScaledFloat_013D2D64@@3MA	013d2d64	01224430
 ?CloseAllBanks@CASoundManager@@QAEXXZ	009918f0	004175e5
 ?Get@CConsole@@SAPAV1@XZ	00414c90	004175e5
-?Initialise@CConsole@@QAEXJJPAX@Z	009ed190	004175e5
 ?Release@CCountedPointer41915a@@QAEXXZ	0041915a	004175e5
 ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z	009bf5a0	004175e5
 ?Set@CGameDefinitionManager@@SIXPAV1@@Z	0044c71f	004175e5
 ?UninitEventPackageLoading@CMainGameComponent@@IAEXXZ	004160a6	004175e5
 ?UninitEventPackageSaving@CMainGameComponent@@IAEXXZ	00416122	004175e5
 ?Uninitialise@CFrameRateSmoother@@QAEXXZ	0049ba20	004175e5
-?UninitialiseParticles@@YAXXZ	00aebea0	004175e5
 ?UnloadAllBanks@CASoundManager@@QAEXXZ	00991750	004175e5
 ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A	013b8790	004175e5
 ?get@?$scoped_ptr@VCNetworkSession@@@@QBEPAVCNetworkSession@@XZ	00418f47	004175e5
@@ -43765,7 +43757,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CFrameRateSmoother@@QAEXXZ	00419764	0041977d
 ?Dtor@CFrontEndManager@@QAEXXZ	005954ad	0059b641
 ?Dtor@CGPUScratchBufferTextureManager@@QAEXXZ	00f37570	00f388d0
-?Dtor@CGame@@QAEXXZ	0099a410	00413230
 ?Dtor@CGameCameraManager@@QAEXXZ	00699bf0	0069e790
 ?Dtor@CGamePlayerInterface@@QAEXXZ	00446be0	00449420
 ?Dtor@CGuildMasterDef@@QAEXXZ	009fc550	0045008f
@@ -43790,7 +43781,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CMoveOnCylinder@@QAEXXZ	0056e0e0	00637830
 ?Dtor@CNavigatorFlyer@@QAEXXZ	00a47180	00a19b20
 ?Dtor@CNetworkClient@@QAEXXZ	00419352	00419365
-?Dtor@CNetworkServer@@QAEXXZ	0099a410	00415e67
 ?Dtor@CObject@@QAEXXZ	005195b0	0051a3d0
 ?Dtor@COptimisedPrimitive@@QAEXXZ	00ad84d0	00ad8770
 ?Dtor@CPSCBase@@QAEXXZ	0099a300	00af2af0
@@ -46135,3 +46125,8 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?MoveToNavLineOfSightProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a1fba0	00a1fba0
 ?GetNextNeighbour@CNavigatorBase@@UAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@@Z	00a472f0	00a472f0
 ??0?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@ABV01@@Z	0082c8a0	0082cac0
+?CreateDirectoryW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	009e4da0	00406e30
+?TransferBinaryIn@CActionInputControl@@QAEXAAVCMemoryDataInputStream@@@Z	00410120	00412c70
+?Uninitialise@NParticleEngine@@YIXXZ	00aebea0	004175e5
+?GetSoundDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a2b0	00418c3b
+?ShowErrorMessage@CManager@NUISystem@@QAEXW4ERRORMESSAGE_TYPE@@@Z	0041db84	0041e61b

@@ -1,5 +1,5 @@
 // _global::GFSerialiseVectorBinaryIn<CActionInputControl>(CMemoryDataInputStream& stream, std::vector<CActionInputControl>& out) -- read the element count (inline checked 4-byte read), resize with default bindings, then TransferBinaryIn every element
-// Leaf: ??$GFSerialiseVectorBinaryIn@VCActionInputControl@@
+// Leaf: ??$GFSerialiseVectorBinaryIn@VCActionInputControl@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@VCActionInputControl@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00412C70, 171 bytes (+5 int3 pad). Callees:
 // CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 (count slow path), vector<CActionInputControl>::
 // resize(n, const T&) 0x004129F0 (manifest label vector<CBrainBehaviour>::resize, propagated),
@@ -71,7 +71,7 @@ public:
     long MouseButton;
     C2DVector ControlDirection;
     CActionInputControl() : GameAction(0), ControllerType(0), KeyboardKey(0), XboxButton(0), MouseButton(0), ControlDirection(0.0f, 0.0f) { }
-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream);   // 0x00410120
+    void TransferBinaryIn(CMemoryDataInputStream& stream);   // 0x00410120 (Ego_r + FableWin ?TransferBinaryIn@CActionInputControl@@QAEXAAVCMemoryDataInputStream@@@Z)
 };
 
 template <class T> struct CPersistTraits {

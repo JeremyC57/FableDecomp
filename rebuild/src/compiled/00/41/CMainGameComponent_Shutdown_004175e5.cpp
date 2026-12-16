@@ -1,6 +1,5 @@
 // CMainGameComponent::Shutdown() -- tear the game component down: stop the sound system, shut the network session, drop the global game/server hooks, uninitialise the event-package machinery and console, then release every owned subsystem pointer and clear the definition manager
 // Leaf: ?Shutdown@CMainGameComponent@@QAEXXZ
-// Leaf: Shutdown
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004175E5, length 354 bytes (unaligned TU), tail `jmp`.
 // Sound manager (agentSND2, 2026-11-10): PSoundManager of engine/CASoundManager.h -- slot 16 StopAllSounds, slot 18 StopMusic(0),
@@ -108,12 +107,15 @@ class CFrameRateSmoother {
 public:
     void Uninitialise();                             // 0x0049BA20
 };
+enum EInputKey;                                      // MS forward enum (engine/CInputEvent.h defines it)
 class CConsole {
 public:
     static CConsole* Get();                          // 0x00414C90
-    void Initialise(long width, long height, void* font);   // 0x009ED190
+    void Initialise(char a0, EInputKey a1, const CFontBank* a2);   // 0x009ED190 (Ego_r + FableWin ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z)
 };
-void UninitialiseParticles();                        // 0x00AEBEA0
+namespace NParticleEngine {
+void __fastcall Uninitialise();                      // 0x00AEBEA0 (Ego_r + FableWin ?Uninitialise@NParticleEngine@@YIXXZ)
+}
 class CGameDefinitionManager {
 public:
     static void __fastcall Set(CGameDefinitionManager* manager);   // 0x0044C71F
@@ -172,8 +174,8 @@ void CMainGameComponent::Shutdown()
         Client.Uninitialise();
     UninitEventPackageLoading();
     UninitEventPackageSaving();
-    UninitialiseParticles();
-    CConsole::Get()->Initialise(0x60, 0x29, PDebugFont.Data);
+    NParticleEngine::Uninitialise();
+    CConsole::Get()->Initialise(0x60, (EInputKey)0x29, PDebugFont.Data);
     PTextBank.ReleaseData();
     PTextBank.Data = 0;
     m_1c.reset();

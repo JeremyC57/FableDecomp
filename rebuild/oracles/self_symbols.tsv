@@ -12,7 +12,7 @@ address	symbol	status	leaf_given
 004012bc	_atexit_impl	RELOCATION_MATCH	_atexit
 00401312	__RTC_Terminate	RELOCATION_MATCH	_RTC_Terminate
 00401356		LIBRARY_MATCH	_initterm
-0040135c	___setdefaultprecision	RELOCATION_MATCH	__setdefaultprecision
+0040135c	__setdefaultprecision	RELOCATION_MATCH	__setdefaultprecision
 0040136e		LIBRARY_MATCH	__setusermatherr
 0040137a		LIBRARY_MATCH	__p__commode
 00401380		LIBRARY_MATCH	__p__fmode
@@ -67,7 +67,7 @@ address	symbol	status	leaf_given
 00406070	??0CStringOwner_00406070@@QAE@XZ	RELOCATION_MATCH	CStringOwner_00406070
 004060e0	??0CStringOwner_004060e0@@QAE@XZ	RELOCATION_MATCH	CStringOwner_004060e0
 00406770	?$E2@@YGXPAX@Z	MATCH	$E2
-004067b0	?CEngineInternalPrimitiveBase_AddChildPrimitive@@YIKPAVCEngineInternalPrimitiveBase@@PAX@Z	MATCH	AddChildPrimitive
+004067b0	?GetMaxSaveSlots@CUserProfileManager@@QBEJXZ	MATCH	?GetMaxSaveSlots@CUserProfileManager@@QBEJXZ
 004067f0	?CUserProfileManager_OnPreDeviceReset@@YIXPAVCUserProfileManager@@@Z	MATCH	OnPreDeviceReset
 00406820	?ConvertFloatToVideoOptionQuality@CUserProfileManager@@AAE?AW4EEngineVideoOptionQuality@@M@Z	RELOCATION_MATCH	?ConvertFloatToVideoOptionQuality@CUserProfileManager@@AAE?AW4EEngineVideoOptionQuality@@M@Z
 00406880	?CModeBlock_GetAnimFilter@@YIPAVCAnimFilterBase@@PAUCModeBlock@@@Z	MATCH	GetAnimFilter
@@ -218,7 +218,7 @@ address	symbol	status	leaf_given
 00418ef7	?Write@CBinaryFileDataWriter@@UAE_NPBXK@Z	MATCH	Write
 0041919c	??$GFLimitReturn@N@@YIABNABN00@Z	MATCH	GFLimitReturn
 00419220	??0CGameEventPackage@@QAE@XZ	MATCH	??0CGameEventPackage@
-00419270	?CDisplayEngineInit@@YIPAXPAUDisplayEngineState@@@Z	MATCH	??0CDisplayEngineInit@
+00419270	??0CDisplayEngineInit@@QAE@XZ	MATCH	??0CDisplayEngineInit@@QAE@XZ
 004192b0	??_GCAFile@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00419300	??_GCAEnvironmentInteraction@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00419323	??0CNetworkClient@@QAE@XZ	RELOCATION_MATCH	??0CNetworkClient@
@@ -30621,3 +30621,7 @@ address	symbol	status	leaf_given
 008ce100	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z
 008d92c0	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z	RELOCATION_MATCH	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z
 00af0880	??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z	MATCH	??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z
+00403db0	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z
+0040f4a0	?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z	RELOCATION_MATCH	?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z
+004131d0	??1CMainGameComponentInit@@QAE@XZ	RELOCATION_MATCH	??1CMainGameComponentInit@@QAE@XZ
+00415530	?GetLanguageFolder@NLocalisation@@YI?AVCCharString@@XZ	RELOCATION_MATCH	?GetLanguageFolder@NLocalisation@@YI?AVCCharString@@XZ

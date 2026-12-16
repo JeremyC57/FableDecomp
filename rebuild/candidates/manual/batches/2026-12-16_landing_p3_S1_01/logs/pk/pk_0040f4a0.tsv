@@ -1,0 +1,9 @@
+# leaf ?_M_initialize_map@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?__deque_buf_size@std@@YAII@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAW4ETutorialCategory@@@std@@QAEPAPAW4ETutorialCategory@@I@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_S_buffer_size@?$_Deque_iterator@W4ETutorialCategory@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@W4ETutorialCategory@@@std@@QAEPAW4ETutorialCategory@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?_M_create_nodes@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXPAPAW4ETutorialCategory@@0@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set_node@?$_Deque_iterator@W4ETutorialCategory@@@std@@QAEXPAPAW4ETutorialCategory@@@Z

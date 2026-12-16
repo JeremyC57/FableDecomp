@@ -17,7 +17,7 @@ extern "C" unsigned char g_FableImeCompositionTranslucence_013B7D18;
 extern "C" unsigned char g_FableImeCaretWidth_013B7D20;
 extern "C" unsigned char g_FableImeCaretYMargin_013B7D21;
 extern "C" bool g_FableImeCancelOnOkClick_013B7D28;
-extern "C" bool g_FableImeEnabled_013B7CD8;
+extern NUISystem::CIME gIME;   // 0x013B7CD8 (Ego_d ?gIME@@3VCIME@NUISystem@@A, one PDB): EnableIME is its first member (was the stand-in g_FableImeEnabled_013B7CD8)
 
 extern "C" fable_u32 g_FableImeSymbolColour_013B7CE4;
 extern "C" fable_u32 g_FableImeSymbolColourOff_013B7CE8;
@@ -136,6 +136,6 @@ void FABLE_FASTCALL NUISystem::CIME::LoadIMESettings(
     fallback.boolValue = false;
     context.Transfer<bool>(
         "EnableIME",
-        g_FableImeEnabled_013B7CD8,
+        gIME.enableIme_,
         fallback.boolValue);
 }

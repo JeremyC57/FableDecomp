@@ -14,7 +14,7 @@
 // rather than `add esp,8` (3 bytes), which is the idiom in this start-up object.
 #pragma optimize("s", on)
 
-extern "C" void __cdecl __setdefaultprecision()
+extern "C" void __cdecl _setdefaultprecision()
 {
     _controlfp(0x10000, 0x30000);
 }

@@ -1,13 +1,13 @@
 #include <float.h>
 #include <stdio.h>
 
-extern "C" void __cdecl __setdefaultprecision();
+extern "C" void __cdecl _setdefaultprecision();
 
 int main()
 {
     const unsigned int original = _controlfp(0, 0);
     _controlfp(_PC_24, _MCW_PC);
-    __setdefaultprecision();
+    _setdefaultprecision();
     const unsigned int changed = _controlfp(0, 0);
     _controlfp(original, _MCW_PC);
     if ((changed & _MCW_PC) != 0x10000) return 1;
