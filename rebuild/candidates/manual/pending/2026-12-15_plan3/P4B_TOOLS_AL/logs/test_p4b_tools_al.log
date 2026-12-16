@@ -1,0 +1,8 @@
+ok   identical: LEAFEQ PASS (5 bytes, 1 relocations, map 1 lines) 
+ok   accept_16_to_1: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x0122AE74 mod 1 = 0, mod 16 = 4 LEAFEQ PASS (5 bytes, 1 relocations, map 1 lines) 
+ok   no_retail_addr: section alignment differs only (head align 16, new align 1); no --retail-addr given LEAFEQ FAIL (5 bytes, 1 relocations, map 1 lines) 
+ok   both_fit_not_improved: section alignment differs only (head align 16, new align 1) but is not an improvement: retail 0x0122AE70 mod 1 = 0, mod 16 = 0 LEAFEQ FAIL (5 bytes, 1 relocations, map 1 lines) 
+ok   new_does_not_fit: section alignment differs only (head align 1, new align 16) but is not an improvement: retail 0x0122AE74 mod 16 = 4, mod 1 = 0 LEAFEQ FAIL (5 bytes, 1 relocations, map 1 lines) 
+ok   bytes_differ: section size / characteristics / bytes differ LEAFEQ FAIL (5 bytes, 1 relocations, map 1 lines) 
+ok   other_bit_differs: section size / characteristics / bytes differ LEAFEQ FAIL (5 bytes, 1 relocations, map 1 lines) 
+P4B_TOOLS_AL test: 7 passed, 0 failed (synthetic fixtures: one compiled object, leaf section patched)

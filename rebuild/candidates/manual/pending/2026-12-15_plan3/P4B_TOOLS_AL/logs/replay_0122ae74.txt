@@ -1,0 +1,8 @@
+== HEAD leafeq.py (no flag):
+section size / characteristics / bytes differ
+LEAFEQ FAIL (10 bytes, 2 relocations, map 3 lines)
+== P4B_TOOLS_AL leafeq.py --retail-addr 0122ae74:
+LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x0122AE74 mod 1 = 0, mod 16 = 4
+LEAFEQ PASS (10 bytes, 2 relocations, map 3 lines)
+== HEAD grade (reloc_audit.tsv): RELOCATION_MATCH
+== new grade of the thin row (g.sh regrade in the worktree, kit text placed then reverted): 0122ae74 RELOCATION_MATCH PASS
