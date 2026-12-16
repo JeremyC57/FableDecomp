@@ -1,0 +1,83 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/orphan_check.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/orphan_check.py
+index 8a8a506..0be67b4 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/orphan_check.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/orphan_check.py
+@@ -4,7 +4,11 @@ retail address the kit removes, against every landed object that may still defin
+ 
+ Removed symbols: a symbol that HEAD's self_symbols.tsv or reloc_bindings.tsv (HEAD_SELF / HEAD_BINDINGS, `git show HEAD:` copies) gives an
+ address and the tree's tables (after step 3 applied the kit) give none: the old self of a respell, a reloc_bindings delete or replace. Up to
+-the `?A0x` hash.
++the `?A0x` hash. (N4_TOOLS3, advisor ruling on item 3) A symbol that leaves the tables but is still a landed row's live self, as the
++tracker reads it (naming_status.leaf_of + resolve_leaf on the tree being gated: the row's `// Leaf:` line), keeps that address and is not
++censused: 13,150 MATCH / RELOCATION_MATCH rows have a self in no table, so a removed spelling whose home row has no self_symbols line read
++as orphaned (K02 0x0049CDD0 / 0x004A6E30).
++(N4_TOOLS3) `--symbols FILE` censuses the listed symbols instead and only reports (exit 0): gate step 6b's definer census of new selves.
+ Candidates: every catalog row whose translation unit names the symbol's identifiers (the class for ??0 / ??1 / ??4 / ??_G / ??_E / ??_7, else
+ the function's name and its class; strongdef_check.py's tokens / namers, closed over the shared headers that name them), plus the rows
+ HEAD's reloc_bindings.tsv lists as the symbol's witnesses. Rows of the kit (ROWS, which hold the owners) are skipped. Each candidate is
+@@ -25,6 +29,11 @@ from concurrent.futures import ThreadPoolExecutor
+ KD = os.path.dirname(os.path.abspath(__file__)); CO = os.path.dirname(KD); LT = os.path.dirname(CO)
+ sys.path.insert(0, CO); sys.path.insert(0, os.path.join(LT, 'pk_all'))
+ from objeq_rename import coff
++# (N4_TOOLS3) --symbols FILE: census the symbols listed in FILE (one per line, first column) instead of the removed ones, and report every
++# landed object outside ROWS that defines or references them (HEAD_SELF / HEAD_BINDINGS are not read: pass `-`). Nothing is cleared or
++# graded, the exit code is 0: strongdef_check.py's new-self check (gate step 6b) reads the `defines` lines as candidate copies.
++symfile = None
++if len(sys.argv) > 2 and sys.argv[1] == '--symbols': symfile = sys.argv[2]; del sys.argv[1:3]
+ kit, out, hself, hbind = sys.argv[1:5]; rows = {a.lower() for a in sys.argv[5:]}
+ NA = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)
+ def addrs(selfp, bindp):
+@@ -39,11 +48,34 @@ def addrs(selfp, bindp):
+         if r.get('symbol') and r.get('target'):
+             m.setdefault(NA(r['symbol']), set()).add(r['target'].lower()); wit.setdefault(NA(r['symbol']), set()).add((r.get('witness') or '').lower())
+     return m, wit
+-h, hwit = addrs(hself, hbind); n, _ = addrs('rebuild/oracles/self_symbols.tsv', 'rebuild/oracles/reloc_bindings.tsv')
+-gone = sorted(s for s in h if h[s] and not n.get(s))
++def live_selves(m):
++    """(N4_TOOLS3, advisor ruling on item 3) every landed row's self as the tracker reads it from the tree being gated: naming_status's own
++    reader, the row's `// Leaf:` line resolved against the reloc_bindings spellings at its address (a prefix or plain leaf agrees with a
++    table spelling; ??_E is reported as ??_G, so both are added). A removed spelling that is still a landed row's self keeps that address:
++    the K02 0x0049CDD0 case, whose home row never had a self_symbols line. The kit's own rows count with their new text."""
++    sys.path.insert(0, os.path.dirname(os.path.dirname(LT)))
++    import naming_status as ns
++    by = ns.table_spellings(open('rebuild/oracles/reloc_bindings.tsv', encoding='utf-8', errors='replace').read()); k = 0
++    for a, kv in ns.landed_rows().items():
++        sp = {}
++        for s in by.get(a, {}): sp.setdefault(ns.norm(s), set())
++        s, _ = ns.resolve_leaf(ns.leaf_of(kv['Source']), sp)
++        if not s: continue
++        for v in {s, '??_E' + s[4:] if s.startswith('??_G') else s}:
++            if a not in m.setdefault(NA(v), set()): m[NA(v)].add(a); k += 1
++    return k
++if symfile:
++    gone = sorted({NA(l.split('\t')[0].strip()) for l in open(symfile, encoding='utf-8', errors='replace') if l.strip()}); hwit = {}
++else:
++    h, hwit = addrs(hself, hbind); n, _ = addrs('rebuild/oracles/self_symbols.tsv', 'rebuild/oracles/reloc_bindings.tsv')
++    gone0 = [s for s in h if h[s] and not n.get(s)]
++    live = live_selves(n) if gone0 else 0
++    gone = sorted(s for s in gone0 if not n.get(s))
++    if gone0: print(f'orphan check: {len(gone0)} symbols leave the tables; {len(gone0) - len(gone)} of them are still a landed row\'s live self '
++                    f'(Leaf line, naming_status reader; {live} live self addresses added)')
+ os.makedirs(os.path.join(out, 'orphan'), exist_ok=True)
+-open(os.path.join(out, 'ORPHAN_SYMBOLS.txt'), 'w').write(''.join(f'{s}\t{",".join(sorted(h[s]))}\n' for s in gone))
+-print(f'orphan check: {len(gone)} symbols lose their last address')
++open(os.path.join(out, 'ORPHAN_SYMBOLS.txt'), 'w').write(''.join(f'{s}\t{",".join(sorted(h[s])) if not symfile else "-"}\n' for s in gone))
++print(f'orphan check: {len(gone)} symbols ' + ('to census (--symbols)' if symfile else 'lose their last address'))
+ if not gone: open(os.path.join(out, 'ORPHANS.tsv'), 'w').write('symbol\trow\tuse\tverdict\n'); sys.exit(0)
+ ps = open('rebuild/build_candidates.ps1', encoding='utf-8-sig').read(); ent = {}
+ for blk in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}", ps, re.S):
+@@ -133,7 +165,7 @@ for s, (n0, n1) in sorted(narrow.items()): print(f'orphan check: operator {s}: {
+ print(f'orphan check: {len(cand)} landed candidate objects')
+ book = {}
+ bp = 'rebuild/oracles/nohome_copies.tsv'
+-if os.path.exists(bp):
++if os.path.exists(bp) and not symfile:
+     for r in csv.DictReader(open(bp, encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE): book[NA(r['symbol'])] = r['shape']
+ def grade(obj, sym, shape):
+     if shape.startswith('addr:'):
+@@ -200,4 +232,4 @@ with open(os.path.join(out, 'ORPHANS.tsv'), 'w') as f:
+ bad = [x for x in allres if not x[3].startswith('booked addr') and not x[3].startswith('booked emitter')]
+ print(f'orphan check: symbol cache {stat["hit"]} hits, {stat["compiled"]} compiled ({CACHE})')
+ for s in gone: print(f'  {s}: {sum(1 for x in allres if x[0] == s)} landed objects define or reference it, {sum(1 for x in bad if x[0] == s)} not cleared')
+-sys.exit(1 if bad else 0)
++sys.exit(1 if bad and not symfile else 0)

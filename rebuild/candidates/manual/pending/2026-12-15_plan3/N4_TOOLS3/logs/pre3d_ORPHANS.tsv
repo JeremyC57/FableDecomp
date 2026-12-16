@@ -1,0 +1,4 @@
+symbol	row	use	verdict
+??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ	006e11f0	references	ORPHAN
+?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?AVCCharString@@XZ	00ac56f0	references	ORPHAN
+?_M_insert_overflow@?$CResultVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABU__true_type@@K_N@Z	006c1dd0	defines	ORPHAN
