@@ -1,0 +1,1 @@
+c1a93d51d692bfb21c686bec8812046d9b65ea4a docs: FINDINGS records the E1 pilot result (38/40 thin rows, 38 held on map pairs with no table home) and a second resumed-agent slip

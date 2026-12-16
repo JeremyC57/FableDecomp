@@ -1,0 +1,6 @@
+004d9248.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d9248.obj ??_7CKrakenTentacleDef@@6B@ retail 0123da24 slots 25 BAD notes 0
+  0 OK 004d9248 ??_ECKrakenTentacleDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  20 BAD 004d5de7 ?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ want ?CKrakenTentacleDef_GetSizeofClass@@YIHXZ
+GATE2 BAD

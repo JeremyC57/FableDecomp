@@ -1,0 +1,14 @@
+00458b81.obj ??_7CHeroCombatDef@@6B@ retail 01234cf4 slots 21 BAD notes 0
+  0 OK 00458b81 ??_ECHeroCombatDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  1 BAD 0042d930 ?Delete@CParentDefClassBase@@UBEXXZ want ?Delete@CIVCountedPointeeBase@@UBEXXZ
+  2 BAD 009ace90 ?UnloadResource@CParentDefClassBase@@UAE_NXZ want ?UnloadResource@CDefClassBase@@UAE_NXZ
+  3 BAD 009fbef0 ?GetUnloadableMemory@CParentDefClassBase@@UBEKXZ want ?GetUnloadableMemory@CResource@@UBEKXZ
+  4 BAD 0042d950 ?IsResourceLoaded@CParentDefClassBase@@UBE_NXZ want ?IsResourceLoaded@CResource@@UBE_NXZ
+  5 BAD 0042d960 ?OnResourceLoaded@CParentDefClassBase@@UAEXXZ want ?OnResourceLoaded@CResource@@UAEXXZ
+  6 BAD 0042d970 ?CanAbortResourceLoad@CParentDefClassBase@@UBE_NJ@Z want ?CanAbortResourceLoad@CResource@@UBE_NJ@Z
+  7 BAD 0042d980 ?OnResourceLoadAborted@CParentDefClassBase@@UAEXXZ want ?OnResourceLoadAborted@CResource@@UAEXXZ
+  8 BAD 009fbf00 ?GetDebugMemoryInUse@CParentDefClassBase@@UBEKXZ want ?GetDebugMemoryInUse@CResource@@UBEKXZ
+  9 BAD 009fbf10 ?ResetDebugMemoryInUse@CParentDefClassBase@@UAEXXZ want ?ResetDebugMemoryInUse@CResource@@UAEXXZ
+  17 BAD 0042da80 ?PostTransfer@CParentDefClassBase@@UAEXXZ want ?PostTransfer@CDefClassBase@@UAEXXZ
+  RETAIL_LONGER next dword 009b0200 is a manifest function start
+GATE2 BAD

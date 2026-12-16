@@ -1,0 +1,6 @@
+004d84ec.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d84ec.obj ??_7CTimeAppearanceFadeDef@@6B@ retail 0123b7cc slots 25 BAD notes 0
+  0 OK 004d84ec ??_ECTimeAppearanceFadeDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 004de50c ?Transfer@CTimeAppearanceFadeDef@@UAEXAAVCPersistContext@@@Z want ?CTimeAppearanceFadeDef_Transfer@@YIXPAVCCarrySlotDef@@PAXPAVCPersistContext@@@Z
+GATE2 BAD

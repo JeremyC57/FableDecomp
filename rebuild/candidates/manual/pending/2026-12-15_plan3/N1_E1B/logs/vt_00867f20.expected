@@ -1,0 +1,4 @@
+00867f20.obj ??_7CCreatureAction_BeStunned@@6B@ retail 01276e24 slots 70 BAD notes 0
+  0 OK 00867f20 ??_ECCreatureAction_BeStunned@@UAEPAXI@Z ??_G bytes EQ (30)
+  6 BAD 008659e0 ?GetAnimDelayTime@CCreatureAction_BeStunned@@UBEJXZ want @CCreatureAction_BeStunned_GetAnimDelayTime@4
+GATE2 BAD

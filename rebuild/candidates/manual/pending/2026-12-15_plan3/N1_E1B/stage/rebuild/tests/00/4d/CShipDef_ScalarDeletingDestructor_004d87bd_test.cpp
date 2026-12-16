@@ -1,0 +1,39 @@
+#include <cstdio>
+static int g_AutoTinyVectorDestructorCalls = 0;
+static int g_AutoTinyVectorDeleteCalls = 0;
+class CShipDef
+{ public:
+    void* vftable;
+};
+void* const g_CShipDef_vftable = (void*)0x12345678;
+void __fastcall CShipDef_Destruct(void*)
+{
+    ++g_AutoTinyVectorDestructorCalls;
+}
+void __cdecl operator delete(void*)
+{
+    ++g_AutoTinyVectorDeleteCalls;
+}
+void* __fastcall CShipDef_scalar_deleting_destructor(CShipDef* def, int, unsigned int flags)
+{
+    def->vftable = (void*)&g_CShipDef_vftable;
+    CShipDef_Destruct(def);
+    if (flags & 1)
+        operator delete(def);
+    return def;
+}
+int main()
+{
+    CShipDef object = {0};
+    if (CShipDef_scalar_deleting_destructor(&object, 0, 0) != &object ||
+        object.vftable != &g_CShipDef_vftable ||
+        g_AutoTinyVectorDestructorCalls != 1 ||
+        g_AutoTinyVectorDeleteCalls != 0)
+        return 1;
+    CShipDef_scalar_deleting_destructor(&object, 0, 1);
+    if (g_AutoTinyVectorDestructorCalls != 2 ||
+        g_AutoTinyVectorDeleteCalls != 1)
+        return 1;
+    std::printf("AUTO_TINY_004d87bd_TEST PASS\n");
+    return 0;
+}

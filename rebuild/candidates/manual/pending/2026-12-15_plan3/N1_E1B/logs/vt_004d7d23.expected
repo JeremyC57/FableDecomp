@@ -1,0 +1,7 @@
+004d7d23.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d7d23.obj ??_7CHeroDef@@6B@ retail 0123a904 slots 25 BAD notes 0
+  0 OK 004d7d23 ??_ECHeroDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 004ddeaa ?Transfer@CHeroDef@@UAEXAAVCPersistContext@@@Z want ?CHeroDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
+  19 BAD 004e0331 ?Copy@CHeroDef@@UAEXPBVCDefClassBase@@@Z want ?CHeroDef_Copy@@YIXPAVCHeroDef@@HPBVCDefClassBase@@@Z
+GATE2 BAD

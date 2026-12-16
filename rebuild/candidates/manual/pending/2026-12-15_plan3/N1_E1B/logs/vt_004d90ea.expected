@@ -1,0 +1,6 @@
+004d90ea.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d90ea.obj ??_7CWallMountEffectsDef@@6B@ retail 0123d74c slots 25 BAD notes 0
+  0 OK 004d90ea ??_ECWallMountEffectsDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 004dedac ?Transfer@CWallMountEffectsDef@@UAEXAAVCPersistContext@@@Z want ?CWallMountEffectsDef_Transfer@@YIXPAVCTCNoiseDef@@PAXPAVCPersistContext@@@Z
+GATE2 BAD

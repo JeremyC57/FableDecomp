@@ -1,0 +1,8 @@
+004daa32.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004daa32.obj ??_7CReadableDef@@6B@ retail 0123e9f4 slots 25 BAD notes 0
+  0 OK 004daa32 ??_ECReadableDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 007e81b0 ?Transfer@CReadableDef@@UAEXAAVCPersistContext@@@Z want ?Transfer@CReadableDef_Transfer@@QAEXAAVCPersistContext@@@Z;Transfer
+  19 BAD 004e00a3 ?Copy@CReadableDef@@UAEXPBVCDefClassBase@@@Z want ?CReadableDef_Copy@@YIXPAVCReadableDef@@HPBVCDefClassBase@@@Z
+  20 BAD 004d7ae5 ?GetSizeofClass@CReadableDef@@UAEKXZ want ?CReadableDef_GetSizeofClass@@YIHXZ
+GATE2 BAD

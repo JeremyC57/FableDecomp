@@ -1,0 +1,8 @@
+004d8c05.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d8c05.obj ??_7CTavernDef@@6B@ retail 0123ca8c slots 25 BAD notes 0
+  0 OK 004d8c05 ??_ECTavernDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 004de9f3 ?Transfer@CTavernDef@@UAEXAAVCPersistContext@@@Z want ?Transfer@CTavernDef_Methods@@QAEXPAVCPersistContext@@@Z
+  19 BAD 004e0f02 ?Copy@CTavernDef@@UAEXPBVCDefClassBase@@@Z want ?CTavernDef_Copy@@YIXPAVCTavernDef@@HPBVCDefClassBase@@@Z
+  20 BAD 004d5211 ?GetSizeofClass@CTavernDef@@UAEKXZ want ?CTavernDef_GetSizeofClass@@YIHXZ
+GATE2 BAD

@@ -1,0 +1,7 @@
+004d856b.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d856b.obj ??_7CGiftDef@@6B@ retail 0123b8b4 slots 25 BAD notes 0
+  0 OK 004d856b ??_ECGiftDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 004de545 ?Transfer@CGiftDef@@UAEXAAVCPersistContext@@@Z want ?CGiftDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
+  19 BAD 004e077d ?Copy@CGiftDef@@UAEXPBVCDefClassBase@@@Z want ?Copy@CGiftDef@@QAEXPBVCDefClassBase@@@Z
+GATE2 BAD
