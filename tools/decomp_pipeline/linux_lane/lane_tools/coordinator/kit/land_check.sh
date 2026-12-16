@@ -231,6 +231,30 @@ PY
 git show HEAD:rebuild/oracles/self_symbols.tsv > $L/self_symbols_head.tsv || stop "self_symbols at HEAD"
 python3 $LC/kit/self_multi_check.py $L/self_symbols_head.tsv rebuild/oracles/self_symbols.tsv rebuild/oracles/descriptive_names.tsv $NR/SELF_MULTI_OK.tsv > $L/SELF_MULTI.txt 2>&1 || { head -20 $L/SELF_MULTI.txt; stop "self_multi_check: one name, one address (SELF_MULTI.txt)"; }; head -2 $L/SELF_MULTI.txt
 if [ "$(grep -v '^address' $NR/LABELS.tsv | grep -c .)" -gt 0 ]; then LF=ghidra_out/labels_$(basename $(dirname $N) | sed -E "s/^[0-9-]+_//")_${KIT}_$DAY.tsv; [ -f $LF ] || printf 'address\tname\tevidence\n' > $LF; grep -v '^address' $NR/LABELS.tsv | grep . >> $LF; fi
+# 3n. (N1_TOOLS3) NOHOME_BOOK.tsv (symbol shape source note): no-home copy bookings added to rebuild/oracles/nohome_copies.tsv, the one table step 5
+#     and step 3d grade against. A shape is `addr:<8 hex>` (a retail address the copy must equal) or `emitter:<8 hex>` (a landed row whose
+#     copy it must equal, comdat_cmp); a symbol already booked must carry the same shape.
+if [ -s $NR/NOHOME_BOOK.tsv ]; then python3 - $NR/NOHOME_BOOK.tsv <<'PY' || stop "NOHOME_BOOK.tsv"
+import sys, csv, re
+p = 'rebuild/oracles/nohome_copies.tsv'; t = open(p, encoding='utf-8', newline='').read(); have = {}
+for r in csv.DictReader(t.splitlines(), delimiter='\t', quoting=csv.QUOTE_NONE): have[r['symbol']] = r['shape']
+add = []; same = 0
+for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE):
+    assert re.fullmatch(r'(addr|emitter):[0-9a-f]{8}', r['shape']), ('shape', r['symbol'], r['shape'])
+    if r['symbol'] in have: assert have[r['symbol']] == r['shape'], ('booked with another shape', r['symbol']); same += 1; continue
+    add.append('\t'.join([r['symbol'], r['shape'], r.get('source') or '-', r.get('note') or ''])); have[r['symbol']] = r['shape']
+open(p, 'w', encoding='utf-8', newline='').write((t if t.endswith('\n') else t + '\n') + ''.join(l + '\n' for l in add)); print('no-home bookings added', len(add), '(already present', same, ')')
+PY
+fi
+step 3d
+# 3d. (N1_TOOLS3) orphaned spellings (kit/orphan_check.py): every symbol whose last address the kit removes (an old self, a reloc_bindings
+#     delete / replace) is censused over the landed rows whose translation units name it; an object outside the kit that still defines or
+#     references it stops the run, unless it defines a copy booked in nohome_copies.tsv that grades against its shape. The stop is taken at
+#     the end of step 5, with step 5's own reasons, so one run reports every reason (no step after 5 runs)
+git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/reloc_bindings_head.tsv || stop "reloc_bindings at HEAD"
+python3 $LC/kit/orphan_check.py $NR $L $L/self_symbols_head.tsv $L/reloc_bindings_head.tsv $(cat $L/rows.txt 2>/dev/null) $owners > $L/ORPHAN.txt 2>&1; orc=$?; cat $L/ORPHAN.txt
+ostop=""; [ $orc = 0 ] || { grep -P '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv | head -40; ostop="orphaned spellings: $(grep -cP '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv) landed objects outside the kit still define or reference a symbol whose address the kit removes ($L/ORPHANS.tsv); "; echo "step 3d: ${ostop}the stop is taken after step 5"; }
+rm -rf $L/orphan
 step 3b
 # 3b. residual-binder census (lane env, tree with the kit applied): each symbol a TABLE_CHANGES.tsv replace / delete line takes off
 #     an address must be spelt by no landed source or test outside FILES.tsv (text scan of its `Class::member` / bare name) and keep
@@ -296,25 +320,66 @@ step 5
 pkdebt() { [ -s $NR/PK_DEBT.tsv ] || return 0; : > $L/pk/gained_$1.kept; while IFS=$'\t' read t sym; do e=$(awk -F'\t' -v a=$1 -v s="$sym" '$1==a && $2==s{print $3}' $NR/PK_DEBT.tsv | head -1)
     if [ -n "$e" ] && python3 $KT/comdat_cmp.py "$sym" $2 $L/debt/$e.obj > $L/COMDAT_CMP_${1}_$e.txt 2>&1; then echo "$1 pk debt (EXTRA_RULES 2026-11-24): $sym @ $t object-identical to landed $e's copy" | tee -a $L/PK_DEBT_used.txt
     else printf '%s\t%s\n' "$t" "$sym" >> $L/pk/gained_$1.kept; fi; done < $L/pk/gained_$1.tsv; mv $L/pk/gained_$1.kept $L/pk/gained_$1.tsv; }
-neq=0; debt=0; eq=0; na=0; mkdir -p $L/pk; for a in $rows $owners; do o=$L/lv/${a:0:2}/${a:2:2}/$a/$a.obj; [ -f $o ] || stop "no object $a"
-  leaf=$(awk -F'\t' -v a=$a '$1""==a""{print $2}' $NR/SELF_SYMBOLS.tsv $NR/OWNERS.tsv | head -1); python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv > $L/pk/pk_$a.tsv 2>&1
+# (N1_TOOLS3) NQ: pk_all's NEQ and NEQ_AMBIG verdicts (NEQ_AMBIG: the symbol has two or more table homes, none EQ) count alike (N1_DIS-1).
+# An owner's NEQ copy that its HEAD object also has is HEAD's debt only when it is the same copy (kit/debt_changed.py: comdat_cmp IDENTICAL to
+# HEAD's own copy under the kit's respells); a changed one is gained (`debt copy changed`, PK_DEBT_changed.txt).
+# No-home copies (N1_DIS-3; advisor ruling on N1_TOOLS3 fix 2): pk_all --nohome grades a NOADDR copy booked in rebuild/oracles/nohome_copies.tsv
+# (the one machine-read booking table; a kit adds lines through NOHOME_BOOK.tsv, step 3n) against its booked shape, and --reach-vtables
+# makes reach follow the leaf's stored vftables (??_E aliases resolved). Per object, the pick-any no-home copies it gained (all of a new row's;
+# an owner's that its HEAD object lacks, or kept by name but changed, kit/debt_changed.py) are graded: a copy the graded leaf reaches
+# (leafref or reach y) has a retail address by construction, so it clears only by a reloc_bindings line (then it is not NOADDR) or an
+# `addr:` booking that grades EQ; an unreached copy clears by an `emitter:` booking that is comdat_cmp IDENTICAL, or is listed (a note,
+# counted in the step line) when unbooked. A booked shape that differs stops the run.
+NQ='$1=="NEQ" || $1=="NEQ_AMBIG"'; NH=rebuild/oracles/nohome_copies.tsv; [ -f $NH ] || stop "no $NH"; : > $L/NOHOME_gained.txt
+nohome_emitter() { local e=$1 sym=$2 obj=$3 pa src fl; mkdir -p $L/nohome; if [ ! -f $L/nohome/$e.obj ]; then echo $e > $L/nohome/$e.txt; plan $L/nohome/$e.txt > $L/nohome/$e.plan
+    IFS=$'\t' read pa src fl < $L/nohome/$e.plan; python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/nohome/$e.obj $fl > $L/nohome/$e.log 2>&1 || return 1; fi
+  python3 $KT/comdat_cmp.py "$sym" $obj $L/nohome/$e.obj > $L/nohome/CMP_${e}_$(echo "$sym" | sha1sum | cut -c1-8).txt 2>&1; }
+neq=0; debt=0; chg=0; eq=0; na=0; nhstop=0; nhlist=0; mkdir -p $L/pk; for a in $rows $owners; do o=$L/lv/${a:0:2}/${a:2:2}/$a/$a.obj; [ -f $o ] || stop "no object $a"
+  leaf=$(awk -F'\t' -v a=$a '$1""==a""{print $2}' $NR/SELF_SYMBOLS.tsv $NR/OWNERS.tsv | head -1); python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv --nohome=$NH --reach-vtables > $L/pk/pk_$a.tsv 2>&1
   pl=$(grep -m1 '^# leaf ' $L/pk/pk_$a.tsv | awk '{print $3}'); [ "$(echo "$pl" | sed -E 's/\?A0x[0-9a-f]{8}/?A0x/g')" = "$(echo "$leaf" | sed -E 's/\?A0x[0-9a-f]{8}/?A0x/g')" ] || stop "pk leaf line $a: $pl"   # anonymous-namespace hashes follow the compile directory
+  awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany"{print $NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/nohome_$a.tsv
   if [[ " $owners " == *" $a "* ]]; then   # an owner: only NEQ copies its HEAD object lacks count (NF532-4 gained); the rest is HEAD's debt
     # advisor kits: HEAD's object defines the row under its HEAD spelling; a respelt row (RENAMED.tsv old_symbol -> address, or
     # HEAD_LEAF.tsv address substr) gives pk_all that leaf, so HEAD's pick-any copies are listed as copies, not taken for the leaf
     hleaf=$(awk -F'\t' -v a=$a '$1""==a""{print $2}' $NR/HEAD_LEAF.tsv 2>/dev/null | head -1); [ -n "$hleaf" ] || hleaf=$(awk -F'\t' -v a=$a '$2""==a""{print $1}' $NR/RENAMED.tsv 2>/dev/null | head -1 | sed -E 's/\?A0x[0-9a-f]{8}.*$/?A0x/'); [ -n "$hleaf" ] || hleaf=$leaf
-    python3 -I -B $LT/pk_all/pk_all.py $L/own_head/$a.obj $a "--leaf=$hleaf" --tsv > $L/pk/pkhead_$a.tsv 2>&1
+    python3 -I -B $LT/pk_all/pk_all.py $L/own_head/$a.obj $a "--leaf=$hleaf" --tsv --nohome=$NH --reach-vtables > $L/pk/pkhead_$a.tsv 2>&1
     # kits g57+: a HEAD copy whose symbol this kit respells (TABLE_CHANGES `replace old -> new`) is compared under its new spelling: the same
     # copy at the same target, renamed by the kit, is HEAD's debt, not a gained NEQ
     rmap() { python3 -c "import sys,csv
 m={r['symbol'].split(' -> ')[0]:r['symbol'].split(' -> ')[1] for r in csv.DictReader(open('$NR/TABLE_CHANGES.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE) if r['action']=='replace'}
 for l in sys.stdin:
     q=l.rstrip('\n').split('\t'); q[-1]=m.get(q[-1],q[-1]); print('\t'.join(q))"; }
-    comm -23 <(awk -F'\t' '$1=="NEQ"{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u) <(awk -F'\t' '$1=="NEQ"{print $3"\t"$NF}' $L/pk/pkhead_$a.tsv | rmap | sort -u) > $L/pk/gained_$a.tsv
+    awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/nq_$a.tsv; awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pkhead_$a.tsv | rmap | sort -u > $L/pk/nqhead_$a.tsv
+    comm -23 $L/pk/nq_$a.tsv $L/pk/nqhead_$a.tsv > $L/pk/gained_$a.tsv
+    # (N1_TOOLS3) HEAD's debt is the same copy only: each copy kept by key is comdat_cmp'd with HEAD's own (kit/debt_changed.py)
+    mkdir -p $L/pk/debtcmp; comm -12 $L/pk/nq_$a.tsv $L/pk/nqhead_$a.tsv | cut -f2 | sort -u | python3 $LC/kit/debt_changed.py $NR $a $o $L/own_head/$a.obj $L/pk/debtcmp > $L/pk/changed_$a.txt || stop "debt_changed $a"
+    while read -r s; do [ -n "$s" ] || continue; echo "$a debt copy changed: $s (comdat_cmp DIFFERENT from HEAD's own copy, $L/pk/debtcmp)" | tee -a $L/PK_DEBT_changed.txt; chg=$((chg + 1))
+      awk -F'\t' -v s="$s" '$2==s' $L/pk/nq_$a.tsv >> $L/pk/gained_$a.tsv; done < $L/pk/changed_$a.txt
     pkdebt $a $o; g=$(grep -c . $L/pk/gained_$a.tsv)
-    debt=$((debt + $(grep -c '^NEQ' $L/pk/pk_$a.tsv) - g)); neq=$((neq + g))
-  else awk -F'\t' '$1=="NEQ"{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/gained_$a.tsv; pkdebt $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); fi; eq=$((eq + $(grep -c '^EQ' $L/pk/pk_$a.tsv))); na=$((na + $(grep -c '^NOADDR' $L/pk/pk_$a.tsv))); done
-pkd=$(cat $L/PK_DEBT_used.txt 2>/dev/null | grep -c .); echo "pk_all EQ $eq NOADDR $na NEQ $neq (gained; owners' NEQ copies their HEAD objects also have: $debt; PK_DEBT copies object-identical to the landed emitter's: $pkd)"; [ $neq -eq 0 ] || stop "pk NEQ $neq"
+    debt=$((debt + $(grep -c . $L/pk/nq_$a.tsv) - g)); neq=$((neq + g))
+    awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rmap | sort -u > $L/pk/nohomehead_$a.tsv
+    comm -23 $L/pk/nohome_$a.tsv $L/pk/nohomehead_$a.tsv > $L/pk/nohome_gained_$a.tsv
+    # a no-home copy HEAD's object also emitted stays debt only when it is the same copy (the debt-copy check above)
+    mkdir -p $L/pk/nhcmp; comm -12 $L/pk/nohome_$a.tsv $L/pk/nohomehead_$a.tsv | python3 $LC/kit/debt_changed.py $NR $a $o $L/own_head/$a.obj $L/pk/nhcmp > $L/pk/nhchanged_$a.txt || stop "debt_changed $a (no-home)"
+    while read -r s; do [ -n "$s" ] || continue; echo "$a no-home debt copy changed: $s" | tee -a $L/PK_DEBT_changed.txt; echo "$s" >> $L/pk/nohome_gained_$a.tsv; done < $L/pk/nhchanged_$a.txt
+  else awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/gained_$a.tsv; pkdebt $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); cp $L/pk/nohome_$a.tsv $L/pk/nohome_gained_$a.tsv; fi
+  eq=$((eq + $(grep -c '^EQ' $L/pk/pk_$a.tsv))); na=$((na + $(grep -cE '^(NOADDR|NOHOME_)' $L/pk/pk_$a.tsv)))
+  # (N1_TOOLS3) the no-home copies this object gained, graded
+  ne=0; nl=0; nx=0; while read -r s; do [ -n "$s" ] || continue; ln=$(awk -F'\t' -v s="$s" '$NF==s' $L/pk/pk_$a.tsv | head -1); v=$(echo "$ln" | cut -f1); src=$(echo "$ln" | cut -f4)
+    rch=$(echo "$ln" | awk -F'\t' '{print ($8=="y" || $9=="y") ? "reached" : "unreached"}')
+    if [ "$v" = NOHOME_EQ ]; then ne=$((ne + 1)); r="booked addr EQ ($(echo "$ln" | cut -f3), $rch)"
+    elif [ "$v" = NOHOME_NEQ ]; then nx=$((nx + 1)); r="STOP booked addr DIFFERENT ($(echo "$ln" | cut -f3), $rch)"
+    elif [ "$v" = NOHOME_BOOKED ] && [ $rch = reached ]; then nx=$((nx + 1)); r="STOP reached, and a $src booking does not clear a reached copy"
+    elif [ "$v" = NOHOME_BOOKED ] && [[ "$src" == emitter:* ]]; then if nohome_emitter ${src#emitter:} "$s" $o; then ne=$((ne + 1)); r="booked $src IDENTICAL (unreached)"; else nx=$((nx + 1)); r="STOP booked $src DIFFERENT (or not compiled)"; fi
+    elif [ "$v" = NOHOME_BOOKED ]; then nx=$((nx + 1)); r="STOP booked with no gradable shape ($src)"
+    elif [ $rch = reached ]; then nx=$((nx + 1)); r="STOP unbooked and reached by the leaf (its retail address is the leaf's call or slot: book it or bind it)"
+    else nl=$((nl + 1)); r="listed: unbooked, unreached"; fi; printf '%s\t%s\t%s\n' "$a" "$s" "$r" >> $L/NOHOME_gained.txt; done < $L/pk/nohome_gained_$a.tsv
+  ns=$(awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5!="pickany"' $L/pk/pk_$a.tsv | grep -c .)
+  echo "$a no-home pick-any copies gained $((ne + nl + nx)): booked and graded EQ $ne, listed (unbooked, unreached) $nl, stopping $nx (static / strong copies with no address, not graded: $ns)"
+  nhstop=$((nhstop + nx)); nhlist=$((nhlist + nl)); done
+pkd=$(cat $L/PK_DEBT_used.txt 2>/dev/null | grep -c .); echo "pk_all EQ $eq NOADDR $na NEQ $neq (gained, NEQ_AMBIG included, of them debt copies changed: $chg; owners' NEQ copies their HEAD objects also have, unchanged: $debt; PK_DEBT copies object-identical to the landed emitter's: $pkd)"
+echo "no-home pick-any copies gained: $nhstop stopping, $nhlist listed (unbooked, unreached; NOHOME_gained.txt)"; [ $nhstop -eq 0 ] || grep -P '\tSTOP ' $L/NOHOME_gained.txt
+[ $neq -eq 0 ] && [ $nhstop -eq 0 ] && [ -z "$ostop" ] || stop "${ostop}pk NEQ $neq; no-home pick-any copies gained that stop: $nhstop"
 step 6
 # 6. vtgate2
 : > $L/VT.txt; for a in $rows $owners; do o=$L/lv/${a:0:2}/${a:2:2}/$a/$a.obj; [ "$(llvm-objdump -t $o 2>/dev/null | grep -cF '??_7')" -gt 0 ] || continue   # grep -c, not -q: -q closes the pipe early and pipefail reads that as a failure
@@ -347,7 +412,9 @@ sy() { grep -oP 'LNK2005: .*\(\K[^()\s]+(?=\) already defined)' $1 | sort -u; }
 # definer object NEW_LOG names that HEAD_LOG does not (`symbol<TAB>+obj`): an extra copy of an existing clash is a gain too (the symbol-only
 # comparison read "0 gained" when a kit added definers to a clash HEAD already had). Objects are compared by basename, an Option S thin
 # row's object as its parent's (OPTION_S.tsv), so the one-object-per-unit link sets compare.
-gained() { python3 $KT/lnk_gained.py "$1" "$2" "$NR/OPTION_S.tsv" "$L/NEXTFIX_SYMBOLS.txt" 2>>$L/LINK_excused.txt; }   # step 6b writes NEXTFIX_SYMBOLS.txt
+# (N1_TOOLS3, N1_TCP-3) $3 / $4: files listing each side's objects; a first definer that only moved (a pick-any copy its unit also had at HEAD)
+# is not a gained definer (LINK_excused.txt `moved` lines)
+gained() { python3 $KT/lnk_gained.py "$1" "$2" "$NR/OPTION_S.tsv" "$L/NEXTFIX_SYMBOLS.txt" ${3:+--new-objs=$3} ${4:+--head-objs=$4} 2>>$L/LINK_excused.txt; }   # step 6b writes NEXTFIX_SYMBOLS.txt
 step 6b
 # 6b. (tools02) strong-definition pre-check (kit/strongdef_check.py): each row object's defined symbols against the other landed rows' selves;
 #     a hit where one side is strong (a plain section, or a COMDAT of selection 1) is an LNK2005 waiting for the link (S2_01: 0x00848DB0 v 0x0084B7C0). A clash an
@@ -378,7 +445,8 @@ python3 -I $LT/c32x/work/lnk.py $L/lnk_with $robjs $dwith > $L/LINK_with.txt 2>&
 # (r14) the symbol sets come from the full link logs: lnk.py prints only its first 20 LNK2005 lines, so with more than 20 the stdout lists
 # differ by truncation alone; (r20) only the LNK2005 lines of the full logs are kept (the full logs pass 400 KB and fin.sh refuses them)
 [ -f $L/lnk_with/link.log ] && [ -f $L/lnk_head/link.log ] || stop "link.log missing (lnk.py)"
-newd=$(gained $L/lnk_with/link.log $L/lnk_head/link.log | tee $L/LINK_new.txt | grep -c .)   # (tools02f) new symbols and definers gained
+echo $robjs $dwith > $L/objs_with.txt; echo $dobjs > $L/objs_head.txt
+newd=$(gained $L/lnk_with/link.log $L/lnk_head/link.log $L/objs_with.txt $L/objs_head.txt | tee $L/LINK_new.txt | grep -c .)   # (tools02f) new symbols and definers gained
 grep 'LNK2005' $L/lnk_with/link.log > $L/LINK_with_lnk2005.log || true; grep 'LNK2005' $L/lnk_head/link.log > $L/LINK_head_lnk2005.log || true
 echo "link: $(echo $robjs | wc -w) row objects + $(echo $dobjs | wc -w) definers: $(head -1 $L/LINK_with.txt); definers alone: $(head -1 $L/LINK_head.txt); LNK2005 symbols $(sy $L/lnk_with/link.log | grep -c .) v $(sy $L/lnk_head/link.log | grep -c .), new $newd"
 [ "$newd" = 0 ] || { cat $L/LINK_new.txt; stop "new LNK2005"; }
@@ -419,7 +487,8 @@ if [ -n "$owners" ]; then mkdir -p $L/odef; plan $NR/OWNER_DEFINERS.txt > $L/ode
   odobjs=$(ls $L/odef/*.obj 2>/dev/null | tr '\n' ' '); nobjs=""; hobjs=""; for a in $owners; do hobjs="$hobjs $L/own_head/$a.obj"; done; nobjs=$(onetu $owners)
   python3 -I $LT/c32x/work/lnk.py $L/lnk_on $nobjs $odobjs > $L/LINK_owners_new.txt 2>&1; python3 -I $LT/c32x/work/lnk.py $L/lnk_oh $hobjs $odobjs > $L/LINK_owners_head.txt 2>&1
   [ -f $L/lnk_on/link.log ] && [ -f $L/lnk_oh/link.log ] || stop "owner link.log missing (lnk.py)"
-  onew=$(gained $L/lnk_on/link.log $L/lnk_oh/link.log | tee $L/LINK_owners_gained.txt | grep -c .)   # (r14) full logs, as step 7; (tools02f) definers gained too
+  echo $nobjs $odobjs > $L/objs_on.txt; echo $hobjs $odobjs > $L/objs_oh.txt
+  onew=$(gained $L/lnk_on/link.log $L/lnk_oh/link.log $L/objs_on.txt $L/objs_oh.txt | tee $L/LINK_owners_gained.txt | grep -c .)   # (r14) full logs, as step 7; (tools02f) definers gained too
   grep 'LNK2005' $L/lnk_on/link.log > $L/LINK_owners_new_lnk2005.log || true; grep 'LNK2005' $L/lnk_oh/link.log > $L/LINK_owners_head_lnk2005.log || true
   echo "owner link: $(echo $owners | wc -w) new owner objects + $(echo $odobjs | wc -w) definers: $(head -1 $L/LINK_owners_new.txt); HEAD owner objects: $(head -1 $L/LINK_owners_head.txt); LNK2005 symbols or definers gained $onew"
   [ "$onew" = 0 ] || { cat $L/LINK_owners_gained.txt; stop "owner ports gain LNK2005"; }

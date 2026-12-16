@@ -2,8 +2,12 @@
 """comdat_cmp.py <symbol> <a.obj> <b.obj> : object-level comparison of the COMDAT section that defines <symbol> in two COFF objects:
 COMDAT selection, section size, raw section bytes, and the relocation list (offset, type, target symbol name). Prints one line per
 field and a last line `IDENTICAL` or `DIFFERENT`; exit 0 only when identical (EXTRA_RULES 2026-11-24 condition 1: bytes, relocation
-symbols and COMDAT selection, compared on the two objects, not by form)."""
-import sys, struct, hashlib
+symbols and COMDAT selection, compared on the two objects, not by form).
+(N1_TOOLS3) Options, for a HEAD copy compared with a kit's copy of the same function under the kit's respells (land_check step 5's
+owner debt check): --sym-b=NAME  the symbol's name in b.obj (default <symbol>); --map=TSV  `old<TAB>new` lines (a header line `old new`
+is skipped) applied to b's relocation target names; --norm-anon  the 8 hex digits of `?A0x` anonymous-namespace tokens are dropped from
+relocation names on both sides. Without options the comparison and output are unchanged."""
+import sys, struct, hashlib, re
 def read(path, want):
     d = open(path, 'rb').read()
     _, nsec, _, symp, nsym, opt, _ = struct.unpack_from('<HHIIIHH', d, 0)
@@ -27,7 +31,13 @@ def read(path, want):
     rels = [struct.unpack_from('<IIH', d, rel + 10 * k) for k in range(nrel)]
     rels = [(va, ty, syms.get(si, '?')) for va, si, ty in rels]
     return dict(selection=sel.get(sec), size=size, value=val, bytes=hashlib.sha1(raw).hexdigest(), relocs=rels)
-sym, a, b = sys.argv[1:4]; x, y = read(a, sym), read(b, sym); same = True
+opt = {o.split('=', 1)[0]: (o.split('=', 1)[1] if '=' in o else True) for o in sys.argv[1:] if o.startswith('--')}
+sym, a, b = [o for o in sys.argv[1:] if not o.startswith('--')][:3]; x, y = read(a, sym), read(b, opt.get('--sym-b', sym)); same = True
+if opt.get('--map'):
+    m = dict(l.split('\t')[:2] for l in open(opt['--map']).read().splitlines() if l.count('\t') >= 1 and l.split('\t')[0] != 'old')
+    y['relocs'] = [(va, ty, m.get(n, n)) for va, ty, n in y['relocs']]
+if opt.get('--norm-anon'):
+    for z in (x, y): z['relocs'] = [(va, ty, re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', n)) for va, ty, n in z['relocs']]
 for k in ('selection', 'size', 'value', 'bytes'):
     ok = x[k] == y[k]; same &= ok; print(f'{k}\t{x[k]}\t{y[k]}\t{"same" if ok else "DIFF"}')
 ok = x['relocs'] == y['relocs']; same &= ok
