@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?g_AutoTinyThunkObject_013b7d54@@3UAutoTinyThunkTarget@@A	013b7d54	012288c0	P4B_EP0: the stand-in thunk row 0x012288C0 was the last binder; it now compiles the initializer 0x01219EC0's TU and binds ?m_strProfileName@CUserProfileManager@@0VCWideString@@A
+delete	?g_AutoTinyThunkObject_013b7d5c@@3UAutoTinyThunkTarget@@A	013b7d5c	01228910	P4B_EP0: the stand-in thunk row 0x01228910 was the last binder; it now compiles the initializer 0x01219EE0's TU and binds ?RelaunchSaveGameName@@3VCWideString@@A
+delete	?g_AutoTinyThunkObject_013b85e0@@3UAutoTinyThunkTarget@@A	013b85e0	01228920	P4B_EP0: the stand-in thunk row 0x01228920 was the last binder; it now compiles the initializer 0x01219F20's TU and binds ?GVersionString@@3VCCharString@@A
+delete	?g_AutoTinyThunkObject_013b865c@@3UAutoTinyThunkTarget@@A	013b865c	01228940	P4B_EP0: the stand-in thunk row 0x01228940 was the last binder; it now compiles the initializer 0x01219F60's TU and binds ?GInputFileName@@3VCWideString@@A
+delete	?g_AutoTinyThunkObject_013b8660@@3UAutoTinyThunkTarget@@A	013b8660	01228950	P4B_EP0: the stand-in thunk row 0x01228950 was the last binder; it now compiles the initializer 0x01219F80's TU and binds ?GEventPackageFileName@@3VCWideString@@A

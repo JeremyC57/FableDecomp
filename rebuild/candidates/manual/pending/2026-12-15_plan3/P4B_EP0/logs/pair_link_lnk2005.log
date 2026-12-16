@@ -1,0 +1,5 @@
+012288c0.obj : error LNK2005: "private: static class CWideString CUserProfileManager::m_strProfileName" (?m_strProfileName@CUserProfileManager@@0VCWideString@@A) already defined in 01219ec0.obj
+01228910.obj : error LNK2005: "class CWideString RelaunchSaveGameName" (?RelaunchSaveGameName@@3VCWideString@@A) already defined in 01219ee0.obj
+01228920.obj : error LNK2005: "class CCharString GVersionString" (?GVersionString@@3VCCharString@@A) already defined in 01219f20.obj
+01228940.obj : error LNK2005: "class CWideString GInputFileName" (?GInputFileName@@3VCWideString@@A) already defined in 01219f60.obj
+01228950.obj : error LNK2005: "class CWideString GEventPackageFileName" (?GEventPackageFileName@@3VCWideString@@A) already defined in 01219f80.obj
