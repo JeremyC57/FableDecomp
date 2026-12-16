@@ -1,5 +1,5 @@
 // std::_Rb_tree<unsigned __int64, std::pair<const unsigned __int64, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>, ...>::_M_find(const unsigned __int64& k) const -- STLport map lookup: walk to the first node whose key is not less than k, return it if k is not less than its key, else the header (end)
-// Leaf: ?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@AB_K@Z
+// Leaf: ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@1@AB_K@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00527d20, 84 bytes, thiscall, `ret 4`.
 // Identity (proven): caller 0x0051EFA0 looks the key up in the map at this+0x18 = Ego_r.pdb NThingManager::CEntityRuntimePersistence map member (two 12-byte CArrays before it: PDB +32 less 8), map<unsigned __int64, CPersistedDeadEntity>; other callers CEntityRuntimePersistence::SaveToGameStateScript 0x0051EDA0 and CThingManager::LoadSingleThing 0x0051FD80.
 // Callees: none.
@@ -76,12 +76,13 @@ public:
     _Link_type _M_root() const { return (_Link_type)this->_M_header._M_data->_M_parent; }
     public:
     private:
-    _Rb_tree_node<_Value>* _M_find(const _Key& __k) const;
+    template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;
     public:
 };
 
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _Key& __k) const
+template <class _KT>   // STLport 4.6.2: the member template (STL1, ruling R7)
+_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _KT& __k) const
 {
     _Link_type __y = this->_M_header._M_data;      // last node which is not less than __k
     _Link_type __x = _M_root();                    // current node
@@ -97,4 +98,6 @@ _Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M
 
 template class _Rb_tree<unsigned __int64, pair<const unsigned __int64, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity >, _Select1st<pair<const unsigned __int64, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity > >,
                         less<unsigned __int64>, allocator<pair<const unsigned __int64, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity > > >;
+template _Rb_tree_node<pair<const unsigned __int64, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity > >* _Rb_tree<unsigned __int64, pair<const unsigned __int64, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity >, _Select1st<pair<const unsigned __int64, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity > >,
+                        less<unsigned __int64>, allocator<pair<const unsigned __int64, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity > > >::_M_find<unsigned __int64 >(const unsigned __int64&) const;   // the member template's explicit instantiation (STL1)
 } // namespace std

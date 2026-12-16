@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_upper_bound(const key_type& k) const -- (map<NUISystem::CComponent*, pair<long, long> >) STLport upper bound: the first node whose key is greater than k, the header when none; the key compare (an unsigned 4-byte less) is inline
-// Leaf: ?_M_upper_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QBEPAU_Rb_tree_node_base@2@ABQAVCComponent@NUISystem@@@Z
+// Leaf: ?_M_upper_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@ABEPAU_Rb_tree_node_base@2@ABQAVCComponent@NUISystem@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B18AA, 37 bytes, thiscall `ret 4`, the node pointer in eax (a size-optimised /Os module: unaligned entry).
 // Identity (proven): std::_Rb_tree<NUISystem::CComponent*, pair<NUISystem::CComponent* const, pair<long, long>>, _Select1st<...>, less<NUISystem::CComponent*>, allocator<...> >::_M_upper_bound(const key_type&) const; evidence: its callers are the landed equal_range 0x005B2263 (0x005B226B) and the upper_bound(k) wrapper 0x005B1D5D (0x005B1D61); that equal_range is map<NUISystem::CComponent*, pair<long, long> > (CTCInventoryTrade::ItemsToSell, Ego_r.pdb +0x178: erase(const key&) 0x005B2779 on this+0x150)
 // Label: the manifest's "RBTree_FindNode_Uint" is a descriptive placeholder (family J043: five byte-identical upper bounds over 4-byte unsigned keys,
@@ -55,7 +55,9 @@ public:
     static _Link_type _S_right(_Base_ptr __x) { return (_Link_type)__x->_M_right; }
     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
+private:   // STLport 4.6.2 _tree.h declares _M_upper_bound private (retail spelling: VC7.1 access letter A; STL1, ruling R7)
     _Base_ptr _M_upper_bound(const _Key& __k) const;
+public:
 };
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
 _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const

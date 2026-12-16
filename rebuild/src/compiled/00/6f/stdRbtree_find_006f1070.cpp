@@ -12,7 +12,7 @@
 //   same body, the placeholder types replaced by the proven ones.
 // Model: STLport 4.6 stl/_tree.h + stl/_tree.c text in namespace std (speed TU); explicit instantiation emits the member as
 //   its own COMDAT, as retail kept every used inline member (no /OPT:REF). Replaces the invented stand-in (was CRetailTree_ulongkey::find).
-// Leaf: ?find@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@2@@2@ABQAVCThingCreatureBase@@@Z
+// Leaf: ??$find@PAVCThingCreatureBase@@@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@2@@1@ABQAVCThingCreatureBase@@@Z
 extern "C" void* __cdecl malloc(unsigned int __size);   // 0x00BFEA0E
 extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
 inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
@@ -301,7 +301,7 @@ public:
             _M_node_count = 0;
         }
     }
-    iterator find(const key_type& __x) { return iterator(_M_find(__x)); }
+    template <class _KT> iterator find(const _KT& __x) { return iterator(_M_find(__x)); }   // STLport 4.6.2 member template (STL1, ruling R7)
     const_iterator find(const key_type& __x) const { return const_iterator(_M_find(__x)); }
 private:
     _Rb_tree_node<_Value>* _M_find(const key_type& __k) const
@@ -347,5 +347,5 @@ public:
     const_iterator upper_bound(const key_type& __x) const { return const_iterator(_M_upper_bound(__x)); }
     pair<iterator, iterator> equal_range(const key_type& __x) { return pair<iterator, iterator>(lower_bound(__x), upper_bound(__x)); }
 };
-template _Rb_tree<CThingCreatureBase*, std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> , std::_Select1st<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> >, less<CThingCreatureBase* >, allocator<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*>  > >::iterator _Rb_tree<CThingCreatureBase*, std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> , std::_Select1st<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> >, less<CThingCreatureBase* >, allocator<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*>  > >::find(CThingCreatureBase* const&);
+template _Rb_tree<CThingCreatureBase*, std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> , std::_Select1st<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> >, less<CThingCreatureBase* >, allocator<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*>  > >::iterator _Rb_tree<CThingCreatureBase*, std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> , std::_Select1st<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> >, less<CThingCreatureBase* >, allocator<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*>  > >::find<CThingCreatureBase* >(CThingCreatureBase* const&);
 }

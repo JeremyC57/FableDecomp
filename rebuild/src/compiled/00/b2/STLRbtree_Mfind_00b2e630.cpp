@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_find(const pair<long,long>& k) const -- STLport find of the surface-composition manager's map<pair<long,long>, CEngineTextureMorph>: the node whose key equals k, the header when absent
-// Leaf: _M_find
+// Leaf: ??$_M_find@U?$pair@JJ@std@@@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@1@ABU?$pair@JJ@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2E630, length 82 bytes, `ret 4`, the node pointer in eax.
 // Callers: CEngineSurfaceCompositionManager::UpdateDiskCacheTexture @ 0x00B2D330 (call 0x00B2D415) and two more map
 //   lookups @ 0x00B2E8B5 / 0x00B2E9C5 (their catalog labels are propagated).
@@ -58,12 +58,15 @@ public:
     static const Key& _S_key(_Rb_tree_node_base* x) { return KeyOfValue()(_S_value(x)); }
     _Node* _M_root() const { return (_Node*)_M_header->_M_parent; }
 
-    _Node* _M_find(const Key& k) const;
+    private:   // STLport 4.6.2 _tree.h: _M_find is a private member template (STL1, ruling R7)
+    template <class _KT> _Node* _M_find(const _KT& k) const;
+    public:
 };
 
 template <class Key, class Value, class KeyOfValue, class Compare, class Alloc>
+template <class _KT>   // STLport 4.6.2: the member template (STL1, ruling R7)
 typename _Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::_Node*
-_Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::_M_find(const Key& k) const
+_Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::_M_find(const _KT& k) const
 {
     _Node* y = _M_header;                        // last node which is not less than k
     _Node* x = _M_root();                        // current node
@@ -97,3 +100,5 @@ typedef std::pair<const CMorphKey, CEngineTextureMorph> CMorphValue;
 
 template class std::_Rb_tree<CMorphKey, CMorphValue, std::_Select1st<CMorphValue>, std::less<CMorphKey>,
     std::allocator<CMorphValue> >;
+template std::_Rb_tree_node<CMorphValue >* std::_Rb_tree<CMorphKey, CMorphValue, std::_Select1st<CMorphValue>, std::less<CMorphKey>,
+    std::allocator<CMorphValue> >::_M_find<CMorphKey >(const CMorphKey&) const;   // the member template's explicit instantiation (STL1)

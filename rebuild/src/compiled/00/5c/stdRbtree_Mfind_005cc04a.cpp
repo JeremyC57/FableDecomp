@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_find(const key_type& k) const -- (map<EObjectAugmentationType, long >) STLport exact-key lookup over a signed 32-bit key: walk from the root keeping the last node whose key is not less than k, then return it unless it is the header or k is less than its key (then the header, i.e. end())
-// Leaf: ?_M_find@?$_Rb_tree@
+// Leaf: ??$_M_find@W4EObjectAugmentationType@@@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@ABW4EObjectAugmentationType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CC04A, 56 bytes (unaligned entry, size-optimised TU), thiscall, `ret 4`;
 //   returns the node pointer (header node pointer = end()).
 // Identity: map<EObjectAugmentationType, long > -- proven; evidence: CTCInventoryWeapons::ConstructAugmentationsLeftDescription 0x005C4F42 builds its local map with the constructor 0x004DF8E9 that the landed CWeaponDef constructor 0x004E2612 uses for ArrowTrails (Ego_r map<EObjectAugmentationType, long>) and looks the augmentation type up through it.
@@ -62,12 +62,13 @@ public:
     _Link_type _M_root() const { return (_Link_type)this->_M_header._M_data->_M_parent; }
     public:
     private:
-    _Rb_tree_node<_Value>* _M_find(const _Key& __k) const;
+    template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;
     public:
 };
 
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _Key& __k) const
+template <class _KT>   // STLport 4.6.2: the member template (STL1, ruling R7)
+_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _KT& __k) const
 {
     _Link_type __y = this->_M_header._M_data;      // last node which is not less than __k
     _Link_type __x = _M_root();                    // current node
@@ -84,5 +85,6 @@ _Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M
 typedef EObjectAugmentationType _TreeKey;
 typedef pair<const _TreeKey, long > _TreeValue;
 template class _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey>, allocator<_TreeValue> >;
+template _Rb_tree_node<_TreeValue >* _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey>, allocator<_TreeValue> >::_M_find<_TreeKey >(const _TreeKey&) const;   // the member template's explicit instantiation (STL1)
 
 } // namespace std

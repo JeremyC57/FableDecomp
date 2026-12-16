@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- (set<NUISystem::CComponent*>) STLport 4.6 node insert: create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
-// Leaf: ?_M_insert@?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@PAU_Rb_tree_node_base@2@0ABQAVCComponent@NUISystem@@0@Z
+// Leaf: ?_M_insert@?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@AAE?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@PAU_Rb_tree_node_base@2@0ABQAVCComponent@NUISystem@@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00534DF0, 179 bytes (+ int3 padding to 192), thiscall `ret 14h` (the hidden
 //   iterator result pointer first, then x, y, &v, w).
 // Identity (proven): set<NUISystem::CComponent*>; evidence: its callers are the set's insert_unique 0x00535240, called by NUISystem::CComponent::AddPositionChild 0x00531BA0 (and 0x005354E0) -- Ego_r.pdb's CComponent::PositionChildren, set<NUISystem::CComponent*>
@@ -91,7 +91,9 @@ public:
     }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
 
+private:   // STLport 4.6.2 _tree.h declares _M_insert private (retail spelling: VC7.1 access letter A; STL1, ruling R7)
     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+public:
 };
 
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>

@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- (map<char, CCharString>) STLport 4.6 node insert: create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
-// Leaf: ?_M_insert@?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBDVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBDVCCharString@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBDVCCharString@@@2@0@Z
+// Leaf: ?_M_insert@?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBDVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBDVCCharString@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBDVCCharString@@@2@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009EF0D0, 202 bytes (+ int3 padding to 208), thiscall `ret 14h` (the hidden
 //   iterator result pointer first, then x, y, &v, w).
 // Identity (proven): map<char, CCharString>; evidence: Ego_r.pdb CConsole::KeyBindingMap is map<char, CCharString> (the only map<char, ..> member in Ego_r); this body compares keys as signed bytes (`mov al,[ebp]; cmp al,[ebx+10h]; jl`), mallocs 0x18-byte nodes and copies the CCharString through 0x0099EC30; its callers are the landed map<char, CCharString>::insert_unique 0x009EF1A0 and 0x009EF4D0, reached from CConsole::Initialise; FableWin.pdb names map<char, CCharString>.
@@ -107,7 +107,9 @@ public:
     }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
 
+private:   // STLport 4.6.2 _tree.h declares _M_insert private (retail spelling: VC7.1 access letter A; STL1, ruling R7)
     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+public:
 };
 
 

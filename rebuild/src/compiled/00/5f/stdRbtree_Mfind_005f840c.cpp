@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_find(const key_type& k) const -- (map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent* >) STLport exact-key lookup over a signed 32-bit key: walk from the root keeping the last node whose key is not less than k, then return it unless it is the header or k is less than its key (then the header, i.e. end())
-// Leaf: ?_M_find@?$_Rb_tree@
+// Leaf: ??$_M_find@W4EUISpellCategory@CTCInventoryAbilities@@@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@1@ABW4EUISpellCategory@CTCInventoryAbilities@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F840C, 56 bytes (unaligned entry, size-optimised TU), thiscall, `ret 4`;
 //   returns the node pointer (header node pointer = end()).
 // Identity: map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent* > -- proven; evidence: CTCInventoryAbilities::ConstructPCMagicList 0x005F2BD0 looks categories 0, 1, 2 up in this+0x194 = Ego_r CategoriesLists (map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*>, PDB +0x1C4) through it.
@@ -63,12 +63,13 @@ public:
     _Link_type _M_root() const { return (_Link_type)this->_M_header._M_data->_M_parent; }
     public:
     private:
-    _Rb_tree_node<_Value>* _M_find(const _Key& __k) const;
+    template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;
     public:
 };
 
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _Key& __k) const
+template <class _KT>   // STLport 4.6.2: the member template (STL1, ruling R7)
+_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _KT& __k) const
 {
     _Link_type __y = this->_M_header._M_data;      // last node which is not less than __k
     _Link_type __x = _M_root();                    // current node
@@ -85,5 +86,6 @@ _Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M
 typedef CTCInventoryAbilities::EUISpellCategory _TreeKey;
 typedef pair<const _TreeKey, NUISystem::CComponent* > _TreeValue;
 template class _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey>, allocator<_TreeValue> >;
+template _Rb_tree_node<_TreeValue >* _Rb_tree<_TreeKey, _TreeValue, _Select1st<_TreeValue>, less<_TreeKey>, allocator<_TreeValue> >::_M_find<_TreeKey >(const _TreeKey&) const;   // the member template's explicit instantiation (STL1)
 
 } // namespace std

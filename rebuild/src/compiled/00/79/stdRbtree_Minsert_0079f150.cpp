@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- (set<CThing*>) STLport 4.6 node insert: create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
-// Leaf: ?_M_insert@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QAE?AU?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@2@PAU_Rb_tree_node_base@2@0ABQAVCThing@@0@Z
+// Leaf: ?_M_insert@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@AAE?AU?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@2@PAU_Rb_tree_node_base@2@0ABQAVCThing@@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0079F150, 179 bytes (+ int3 padding to 192), thiscall `ret 14h` (the hidden
 //   iterator result pointer first, then x, y, &v, w).
 // Identity (proven): set<CThing*>; evidence: its callers are the set's insert_unique 0x0079F330, called by 0x0079E580 (and 0x0079F4A0): a (CThing*, bool) thiscall that inserts into or finds-and-erases from the set at this+0x48 -- Ego_r.pdb's CTCPhysicalShieldSpell::AllowReactionsOnHitFromAttacker(CThing*, bool) over AllowReactionAttackers (+0x48), set<CThing*>; its callers are the scorpion combat actions passing an intelligent pointer's item
@@ -91,7 +91,9 @@ public:
     }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
 
+private:   // STLport 4.6.2 _tree.h declares _M_insert private (retail spelling: VC7.1 access letter A; STL1, ruling R7)
     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+public:
 };
 
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>

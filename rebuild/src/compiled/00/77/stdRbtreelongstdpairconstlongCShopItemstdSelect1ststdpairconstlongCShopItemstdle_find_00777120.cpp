@@ -1,5 +1,5 @@
 // std::_Rb_tree::find(const key_type& k) -- map<long, CShopItem> lookup (STLport 4.6, iterator, the non-const overload): lower-bound walk from the root, end() unless the found node's key equals k
-// Leaf: ?find@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@2@ABJ@Z
+// Leaf: ??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@1@ABJ@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00777120, 71 bytes, thiscall, `ret 8` (hidden iterator result + key reference); keys compare signed (`jl` / `jge`).
 // Identity (sweep2 1b, owner decision 1b): callers CTCShop::SellItem 0x774730 [QAE, non-const] (+ 0x774D20, 0x7774A0) (name-set constness in brackets); Ego_r.pdb CTCShop::Stock is map<long,CShopItem>; its const twin is 0x777170
 //   The catalog name CRetailTree_longkey::find was a generated stand-in shared by every byte-identical body of this shape; retail has no
@@ -68,7 +68,7 @@ public:
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
 
     _Link_type _M_find(const key_type& __k) const;
-    iterator find(const key_type& __x) { return iterator(_M_find(__x)); }
+    template <class _KT> iterator find(const _KT& __x) { return iterator(_M_find(__x)); }   // STLport 4.6.2 member template (STL1, ruling R7)
     const_iterator find(const key_type& __x) const { return const_iterator(_M_find(__x)); }
 };
 
@@ -89,5 +89,5 @@ _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const key_type& _
 }
 
 typedef _Rb_tree<long, pair<const long, CShopItem >, _Select1st<pair<const long, CShopItem > >, less<long >, allocator<pair<const long, CShopItem > > > _Tree;
-template _Tree::iterator _Tree::find(const _Tree::key_type&);
+template _Tree::iterator _Tree::find<_Tree::key_type>(const _Tree::key_type&);
 }
