@@ -1,4 +1,4 @@
-// Leaf: ?CTCCameraPointTrack_Alloc@@YIPAVCTCCameraPointTrack@@J@Z
+// Leaf: ?Alloc@CTCCameraPointTrack@@SIPAVCTCBase@@AAVCThing@@@Z
 #pragma optimize("s",on)
 // CTCCameraPointTrack::Alloc(CThing&) -- factory: new CTCCameraPointTrack(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8264, oracle length 29 bytes.
@@ -12,13 +12,17 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 
 class CThing;
+class CTCBase;
 class CTCCameraPointTrack { public:
+    static CTCBase* __fastcall Alloc(CThing& thing);
     unsigned char _body[0x54];       // sizeof(CTCCameraPointTrack) = 0x54
     // Naming (N3 S1_SIG4): Ego_r + FableWin ??0CTCCameraPointTrack@@QAE@AAVCThing@@@Z (the registered constructor).
     CTCCameraPointTrack(CThing& owner);                   // 0x004D3AF4
 };
 
-CTCCameraPointTrack* __fastcall CTCCameraPointTrack_Alloc(long owner)
+// Naming (N3 S1_LV3): Ego_r + FableWin ?Alloc@CTCCameraPointTrack@@SIPAVCTCBase@@AAVCThing@@@Z (the static factory the TC registry stores;
+// the new component is returned as its CTCBase, which starts the object; the constructor binding is unchanged).
+CTCBase* __fastcall CTCCameraPointTrack::Alloc(CThing& thing)
 {
-    return new CTCCameraPointTrack(*(CThing*)owner);
+    return (CTCBase*)new CTCCameraPointTrack(thing);
 }

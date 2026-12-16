@@ -1,3 +1,4 @@
+// Leaf: ?IsLineOfSightToPos@CGameCameraManager@@UBE_NABVC3DVector@@@Z
 // CGameCameraManager::IsLineOfSightToPos(const C3DVector& pos) -- filtered line-of-sight test from the current mode's camera to the position through the camera tools
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00698430, length 64 bytes.
 // Callees: CTools::IsLineOfSightFiltered @ 0x00877C40 (8 arguments, `ret 20h`).
@@ -7,6 +8,7 @@
 // &CamTools (`add ecx,78h`); the callee's bool comes back in al.
 class CWorld;
 class CThing;
+class C3DVector;
 
 namespace NCameraModes {
 class CBase { public:
@@ -76,7 +78,7 @@ struct CTools {                                     // retail CTools is 0x20 byt
 // (CurrentMode +0x9c, UsingCameraManually +0x144, PDef +0x14c) do not match the bytes (+0x98, +0x12c, +0x134); the member
 // names are the PDB's.
 class CGameCameraManager { public:
-    void* __vftable;                                // +0x00
+    virtual bool IsLineOfSightToPos(const C3DVector& pos) const;    // the vptr (+0x00)
     unsigned char Camera[0x38];                     // +0x04 CCamera
     unsigned char OldCamera[0x38];                  // +0x3c CCamera
     CWorld* World;                                  // +0x74
@@ -92,15 +94,17 @@ class CGameCameraManager { public:
     unsigned char _pad_0x12e[2];                    // +0x12e
     CDefPointer PCameraManagerSet;                  // +0x130 CDefPointer<const CCameraManagerSetDef>
     CDefPointer PDef;                               // +0x134 CDefPointer<const CCameraManagerDef>
-    bool IsLineOfSightToPos(const void* pos);
 };
 
-bool CGameCameraManager::IsLineOfSightToPos(const void* pos)
+// Naming (N3 S1_LV3): Ego_r + FableWin ?IsLineOfSightToPos@CGameCameraManager@@UBE_NABVC3DVector@@@Z (virtual, const, the
+// position by const reference; the reference is passed on as the same pointer). The camera tools call keeps its landed binding (no
+// PDB name for 0x00877C40), so the const member is reached through const_cast.
+bool CGameCameraManager::IsLineOfSightToPos(const C3DVector& pos) const
 {
     NCameraModes::CBase* mode = CurrentMode.m_pObject;   // read first (`mov eax,[ecx+98h]` before the frame is built)
     unsigned char hitPos[0xc];                      // C3DVector
     unsigned char hitNormal[0xc];                   // C3DVector
     long hitIndex;
     const CThing* hitThing;
-    return CamTools.IsLineOfSightFiltered(mode->m_camera, pos, hitPos, hitNormal, &hitIndex, hitThing, 7, true);
+    return const_cast<CTools&>(CamTools).IsLineOfSightFiltered(mode->m_camera, &pos, hitPos, hitNormal, &hitIndex, hitThing, 7, true);
 }

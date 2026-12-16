@@ -3123,7 +3123,7 @@ address	symbol	status	leaf_given
 004d81b6	?GetClassTypeName@CTCCameraPointBuilding@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCameraPointBuilding@@UBE?AVCCharString@@XZ
 004d81ca	?CTCCameraPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d81e6	?Alloc@CTCCameraPointFixedPoint@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCCameraPointFixedPoint@@SIPAVCTCBase@@AAVCThing@@@Z
-004d8264	?CTCCameraPointTrack_Alloc@@YIPAVCTCCameraPointTrack@@J@Z	RELOCATION_MATCH	Alloc
+004d8264	?Alloc@CTCCameraPointTrack@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCCameraPointTrack@@SIPAVCTCBase@@AAVCThing@@@Z
 004d833e	?CTCCarryable_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d83bd	?CTCDNone_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d8466	?CTCBlacksmiths_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -4041,7 +4041,7 @@ address	symbol	status	leaf_given
 004fb280	?DrawGetFrame@CWorldMap@@UBEJXZ	RELOCATION_MATCH	?DrawGetFrame@CWorldMap@@UBEJXZ
 004fb290	?DrawFindLastUnblockedGroundPositionAndReportCollision@CWorldMap@@UBE_NABVC3DVector@@0AAV2@@Z	RELOCATION_MATCH	DrawFindLastUnblockedGroundPositionAndReportCollision
 004fb2a0	?DrawFindLastUnblockedThemePositionAndReportCollision@CWorldMap@@UBE_NABVC3DVector@@0AAV2@@Z	RELOCATION_MATCH	DrawFindLastUnblockedThemePositionAndReportCollision
-004fb2b0	?DrawGetDimensions@CWorldMap@@QAEXPAUSDimensions@@@Z	MATCH	DrawGetDimensions
+004fb2b0	?DrawGetDimensions@CWorldMap@@UBE?AVC2DBoxI@@XZ	MATCH	?DrawGetDimensions@CWorldMap@@UBE?AVC2DBoxI@@XZ
 004fb2d0	?CWorldMap_DrawGetGranularity@@YIHPBE@Z	MATCH	DrawGetGranularity
 004fb2e0	?IsMapChangeable@CWorldMap@@UBE_NJ@Z	MATCH	?IsMapChangeable@CWorldMap@@UBE_NJ@Z
 004fb2f0	?IsPosChangeable@CWorldMap@@UBE_NABVC2DCoordI@@@Z	MATCH	IsPosChangeable@CWorldMap
@@ -7757,7 +7757,7 @@ address	symbol	status	leaf_given
 00697b70	?SetGameScriptedCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@_N@Z	RELOCATION_MATCH	SetGameScriptedCameraMode
 00697c10	?AssignTarget_00697c10@CGameCameraManager@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_00697c10
 00697e20	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	RELOCATION_MATCH	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z
-00698430	?IsLineOfSightToPos@CGameCameraManager@@QAE_NPBX@Z	RELOCATION_MATCH	IsLineOfSightToPos
+00698430	?IsLineOfSightToPos@CGameCameraManager@@UBE_NABVC3DVector@@@Z	RELOCATION_MATCH	?IsLineOfSightToPos@CGameCameraManager@@UBE_NABVC3DVector@@@Z
 006987a0	?PushCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	RELOCATION_MATCH	PushCameraMode
 00698840	?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z	RELOCATION_MATCH	PreparePendingMode
 00698950	?ReleaseScriptedControl@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	ReleaseScriptedControl

@@ -1,0 +1,12 @@
+addr       parity           behav  name
+004fb2b0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fb2b0   MATCH            PASS   DrawGetDimensions
+00698430   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00698430   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00698430   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00698430   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00698430   RELOCATION_MATCH PASS   IsLineOfSightToPos
+
+WINS: 2
+  004fb2b0 MATCH CWorldMap::?DrawGetDimensions@CWorldMap@@UBE?AVC2DBoxI@@XZ
+  00698430 RELOCATION_MATCH CGameCameraManager::?IsLineOfSightToPos@CGameCameraManager@@UBE_NABVC3DVector@@@Z

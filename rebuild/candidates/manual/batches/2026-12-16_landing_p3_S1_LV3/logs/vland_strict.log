@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004d8264   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  004d8264 RELOCATION_MATCH CTCCameraPointTrack::?Alloc@CTCCameraPointTrack@@SIPAVCTCBase@@AAVCThing@@@Z
