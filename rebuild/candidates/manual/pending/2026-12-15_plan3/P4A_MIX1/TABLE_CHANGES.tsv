@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??_GCShaderConstantRange@@UAEPAXI@Z	0098c390	00987d50	P4A_MIX1: the RTTI deleting destructor, bound by the vftable 0x0129A04C that 0x00987D50 stores and emits (slot 0)
+add	??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z	00bdf740	00bdd6b0	P4A_MIX1: the RTTI deleting destructor, bound by the vftable 0x012A7D94 that 0x00BDD6B0 stores and emits (slot 0)

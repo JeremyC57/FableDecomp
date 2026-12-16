@@ -1,0 +1,10 @@
+address	leaf
+0098c390	??_GCShaderConstantRange@@UAEPAXI@Z
+00bdf740	??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z
+00bdd6b0	??0CLocalDetailObjectCollectionType@@QAE@XZ
+0069e1d0	?GetCameraManager@CGameCameraManager@@UBE_NPAPBV1@@Z
+0069e1e0	?GetCameraManager@CGameCameraManager@@UAE_NPAPAV1@@Z
+006970b0	?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z
+006970c0	?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z
+00b28b60	?PeekGlobalAmbientColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ
+00ba8070	?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z

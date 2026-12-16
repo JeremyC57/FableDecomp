@@ -1,0 +1,21 @@
+moves 8
+MOVE	006970b0	rtti_identified	->	agree_pdb	1	?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z
+MOVE	006970c0	rtti_identified	->	agree_pdb	1	?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z
+MOVE	0069e1d0	rtti_identified	->	agree_pdb	1	?GetCameraManager@CGameCameraManager@@UBE_NPAPBV1@@Z
+MOVE	0069e1e0	rtti_identified	->	agree_pdb	1	?GetCameraManager@CGameCameraManager@@UAE_NPAPAV1@@Z
+MOVE	0098c390	rtti_identified	->	agree_pdb	1	??_GCShaderConstantRange@@UAEPAXI@Z
+MOVE	00b28b60	rtti_identified	->	agree_pdb	1	?PeekGlobalAmbientColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ
+MOVE	00ba8070	rtti_identified	->	agree_pdb	1	?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+MOVE	00bdf740	rtti_identified	->	agree_pdb	1	??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z
+gain_spelling 0
+REC	0098c390	rtti_identified	1	->	agree_pdb	1	??_GCShaderConstantRange@@UAEPAXI@Z (00987d50,self)
+REC	00bdf740	rtti_identified	1	->	agree_pdb	1	??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z (00bdd6b0,self)
+REC	00bdd6b0	agree_pdb	1	->	agree_pdb	1	??0CLocalDetailObjectCollectionType@@QAE@XZ (self)
+REC	0069e1d0	rtti_identified	1	->	agree_pdb	1	?GetCameraManager@CGameCameraManager@@UBE_NPAPBV1@@Z (self)
+REC	0069e1e0	rtti_identified	1	->	agree_pdb	1	?GetCameraManager@CGameCameraManager@@UAE_NPAPAV1@@Z (self)
+REC	006970b0	rtti_identified	1	->	agree_pdb	1	?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z (self)
+REC	006970c0	rtti_identified	1	->	agree_pdb	1	?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z (self)
+REC	00b28b60	rtti_identified	1	->	agree_pdb	1	?PeekGlobalAmbientColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ (self)
+REC	00ba8070	rtti_identified	1	->	agree_pdb	1	?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z (self)
+REC	0129a04c	agree_pdb	1	->	agree_pdb	1	??_7CShaderConstantRange@@6B@ (00987d50)
+REC	012a7d94	agree_pdb	1	->	agree_pdb	1	??_7CLocalDetailObjectCollectionType@@6B@ (00be26c0)

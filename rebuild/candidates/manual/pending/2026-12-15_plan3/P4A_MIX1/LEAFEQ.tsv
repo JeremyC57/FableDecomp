@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+0098c390	?ScalarDeletingDestructor@CShaderConstantRange@@QAEPAXI@Z	??_GCShaderConstantRange@@UAEPAXI@Z	?Dtor@CShaderConstantRange@@QAEXXZ	??1CBaseClass@@UAE@XZ
+00bdf740	?ScalarDeletingDestructor@CLocalDetailObjectCollectionType@@QAEPAXI@Z	??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z	?Dtor@CLocalDetailObjectCollectionType@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ
+00bdd6b0	??0CLocalDetailObjectCollectionType@@QAE@XZ	??0CLocalDetailObjectCollectionType@@QAE@XZ		
+0069e1d0	?GetCameraManager@CGameCameraManager@@QAE_NPAPAX@Z	?GetCameraManager@CGameCameraManager@@UBE_NPAPBV1@@Z		
+0069e1e0	?GetCameraManager@CGameCameraManager@@QAE_NPAPAX@Z	?GetCameraManager@CGameCameraManager@@UAE_NPAPAV1@@Z		
+006970b0	?CAIGameCameraBase_GetCameraManager@@YI_NPAXHH@Z	?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z		
+006970c0	?CAIGameCameraBase_GetCameraManager@@YI_NPAXHH@Z	?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z		
+00b28b60	?PeekGlobalAmbientColour@CIEngine@@QAE?AUCRGBAColour_00b28b60@@XZ	?PeekGlobalAmbientColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ		
+00ba8070	?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@QAE_NAAUCIVCountedPointer@@@Z	?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z		

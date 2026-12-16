@@ -1,0 +1,5 @@
+00b28b60	??0CRGBFloatColour@@QAE@MMMM@Z	listed: unbooked, unreached
+00ba8070	??4?$CIVCountedPointer@VCEngineMeshEffect@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00ba8070	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00ba8070	?Release@?$CIVCountedPointer@VCEngineMeshEffect@@@@QAEXXZ	listed: unbooked, unreached
+00ba8070	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
