@@ -306,12 +306,12 @@ Tracker changes since 11ea29ee38:
 N1_MZB and S1_CSM1 passed step 6b only on hand definer checks; this census is their independent check. Never-recorded addresses: 313 (+2).
 
 `TRACKER_DIFF.tsv` gains 5 lines (250):
-- **Three stale table lines.** In each, the tracker reads split_fixable and the objects agree_pdb, because a binder's object no longer binds the old spelling but the table line remains:
+- **Two stale table lines and one stale copy.** In each, the tracker reads split_fixable and the objects agree_pdb:
   - 0x00413590, `?Reset@CCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z`, witness 0x004B3A20;
-  - 0x013CAA68, `?g_pCodeSectionManager@@3UCCodeSectionManagerPointer@@A`, witness 0x004B3A20;
-  - 0x006E3B10, `?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z`, witness 0x01229DE0.
+  - 0x013CAA68, `?g_pCodeSectionManager@@3UCCodeSectionManagerPointer@@A`, witness 0x004B3A20.
   
-  The objects show 0x004B3A20 binding the PDB `CCountedPointer` / `CTBaseSingleton` spellings since S1_CSM1. S1_CSM1 and S1_SIG4 kept these lines because their tables said those binders still used the old spellings. The census's fix4 proposed no change for them, so they go to the S1 sweep for a table-delete kit after one object check.
-- **Two static-initializer selves.** 0x01224230 `_$E1` and 0x0122A960 `_$E2`: the tracker reads standin and the objects agree_std. This is a classification difference, recorded only.
+  The objects show 0x004B3A20 binding the PDB `CCountedPointer` / `CTBaseSingleton` spellings since S1_CSM1. These two lines go to the S1 sweep for a table-delete kit after one object check.
+  - 0x006E3B10, `?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z`, witness 0x01229DE0. **This line is not stale; the copy is.** 0x01229DE0's source is 0x007E5FF0's TU copied verbatim, not included. S1_SIG4 changed 0x007E5FF0, so the copy still references the old spelling. The census reads only 0x01229DE0's graded thunk, which is why it called the line stale. The S1 kit brings the copied text up to its owner's, proves the thunk unchanged, and only then deletes the line. N4 is listing every copied-TU row that has drifted from its owner.
+- **Two static-initializer selves.** 0x01224230 `_$E1` and 0x0122A960 `_$E2`: the object status moved from standin to agree_std since 11ea29ee38 with the spelling unchanged, while the tracker still reads standin. The cause is not yet traced; it is recorded only.
 
 The census's table fixes (`fix4`): none.
