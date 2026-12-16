@@ -441,7 +441,8 @@ pass; section 6 says what to do in each case.
 | R5 | Proof is text equality with the owner at the tip plus the copy row's regrade unchanged. Gate enforcement deferred; the hand grep stays. |
 | R6 | The short note form is fine for existing lines; append it after the basis, never replace the basis. |
 | R7 | Open: needs agent B's no-build list of C5 variants and their landed spellings. |
-| R8 | Open until checked: agent A runs 0x00687FD0's strict regrade at HEAD and looks up the PDB names at 0x009EA530 and 0x009EA540 (16 bytes apart; the binder's callee spelling may be the error, not the table). |
+| R8 | Settled by agent A (N1_FWD1, landed ff71d1466c): the table line `?ProcessInput@CConsole@@...` at 0x009EA530 is right; retail 0x009EA530 and 0x009EA540 are the same 5-byte stub, and both PDBs' CInputProcessMain::ProcessInput call CConsole::ProcessBindKeyInput (0x009EA540). The HEAD debt was the binder 0x00687FD0's callee spelling, fixed in the kit. |
+| B2-R1 | N1_B2 cluster (0x00450BE3, 0x00450BFF, 0x009B02E0, 0x009B9270): no kit as proposed (2 to 3 moves, needs the parked N4_TOOLS4 step-5 shape; no booking of the framed `??_G` copy). One probe: close 0x0044C6C2's `optimize("y",off)` straight after the ctor if it stays open; if both emitted bodies then equal retail, the four fold into P4A_E1R1; otherwise one T3 line. The CStartup pair (0x00433693, 0x00433D19) folds into P4A_E1R1. |
 | R9 | Gates in different lanes may overlap (N4's invalid replay was two of its own gates overlapping). One gate at a time per lane; no census during a landing or a tools replay. |
 
 ---

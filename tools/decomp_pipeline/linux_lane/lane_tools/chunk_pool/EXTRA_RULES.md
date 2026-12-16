@@ -965,5 +965,11 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
     Gate enforcement is deferred; the hand grep for "owner TU (from the landed row" stays.
   - R6: the short note "no PDB / RTTI name found; insufficient naming evidence" is enough for existing descriptive lines; it is
     appended after the basis, never in place of it.
-  - R7 (STLport C5 canonical spelling) and R8 (N1_FWD1's CConsole::ProcessInput line) wait on an agent's check before ruling.
+  - R7 (STLport C5 canonical spelling) waits on agent B's no-build variant list.
+  - R8, settled by agent A's check (N1_FWD1): when a binder's callee relocation reaches an address the table binds to another
+    symbol, check both addresses' PDB names before blaming the table. Here retail 0x009EA530 / 0x009EA540 are identical stubs and the
+    binder's callee spelling was the HEAD debt (CConsole::ProcessBindKeyInput, not ProcessInput).
+  - B2-R1, a compiler-generated destructor whose bytes a ctor unit emits but whose `??_G` neighbour comes out framed: before any kit,
+    one probe of the unit's pragma state at the point the compiler-generated functions are emitted (close an `optimize("y",off)` left
+    open after the ctor). Pass: the unit is home for both and they thin-row. Fail: one T3 line. Never book the framed copy.
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
