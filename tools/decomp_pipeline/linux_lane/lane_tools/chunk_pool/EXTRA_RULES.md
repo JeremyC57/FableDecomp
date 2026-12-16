@@ -1009,4 +1009,7 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   - R11c: an R11b slot meaning may be anchored by a derived or sibling agree_pdb override when the slot exists in the nearest
     common base's own vftable, the base is at offset 0 with col_offset 0, every agree_pdb body at that slot agrees on method and
     signature, and the anchor was not placed by R11b. Access letter may differ (both virtual). Each R11b kit carries a proof TSV.
+  - R11d: a slot anchor's name must be virtual in both PDBs. Every slot address a proof uses must be a function start. A TPI
+    introducing slot (same N in Ego_r and FableWin) anchors a slot's meaning only in a chain whose zero shift an independent
+    agree_pdb witness at slot >= N shows; editor-build shifted chains (CTC) get no TPI anchor.
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
