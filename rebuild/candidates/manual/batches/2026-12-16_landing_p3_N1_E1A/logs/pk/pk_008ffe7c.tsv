@@ -1,0 +1,6 @@
+# leaf ??_GCAIStateGroup_ThrowLogsOnFire@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	008fd288	a,b,c	pickany	19	19	y	y	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAIStateGroup_MoveGoodsBase@@UAE@XZ
+EQ	EQ	008fdaed	c	pickany	18	18	n	n	??0CAIStateGroup_ThrowLogsOnFire@@QAE@XZ
+EQ	EQ	008ffe58	b,c	strong	36	36	n	n	?Alloc@CAIStateGroup_ThrowLogsOnFire@@SIPAVCAIStateGroupBase@@XZ

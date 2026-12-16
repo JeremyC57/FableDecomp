@@ -1,0 +1,8 @@
+# leaf ??_GCSpotLightDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+EQ	EQ	004d340c	c	pickany	18	18	n	n	??0CSpotLightDef@@QAE@XZ
+EQ	EQ	004d7cb9	b	strong	36	36	n	n	?Alloc@CSpotLightDef@@SIPAVCDefClassBase@@XZ

@@ -3604,8 +3604,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '0044f6ba'
         Module = 'CPhysicsDef'
-        Source = '00/44/CPhysicsDef_scalardeletingdestructor_0044f6ba.cpp'
-        TestSource = '00/44/CPhysicsDef_scalardeletingdestructor_0044f6ba_test.cpp'
+        Source = '00/44/CPhysicsDef_ScalarDeletingDestructor_0044f6ba.cpp'
+        TestSource = '00/44/CPhysicsDef_ScalarDeletingDestructor_0044f6ba_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_0044f6ba_TEST PASS'
     }
     [pscustomobject]@{
@@ -17026,8 +17026,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004d7cdd'
         Module = 'CSpotLightDef'
-        Source = '00/4d/CSpotLightDef_scalardeletingdestructor_004d7cdd.cpp'
-        TestSource = '00/4d/CSpotLightDef_scalardeletingdestructor_004d7cdd_test.cpp'
+        Source = '00/4d/CSpotLightDef_ScalarDeletingDestructor_004d7cdd.cpp'
+        TestSource = '00/4d/CSpotLightDef_ScalarDeletingDestructor_004d7cdd_test.cpp'
         PassPattern = 'AUTO_TINY_004d7cdd_TEST PASS'
     }
     [pscustomobject]@{
@@ -17061,8 +17061,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004d8108'
         Module = 'CLookDef'
-        Source = '00/4d/CLookDef_scalardeletingdestructor_004d8108.cpp'
-        TestSource = '00/4d/CLookDef_scalardeletingdestructor_004d8108_test.cpp'
+        Source = '00/4d/CLookDef_ScalarDeletingDestructor_004d8108.cpp'
+        TestSource = '00/4d/CLookDef_ScalarDeletingDestructor_004d8108_test.cpp'
         PassPattern = 'AUTO_TINY_004d8108_TEST PASS'
     }
     [pscustomobject]@{
@@ -17145,8 +17145,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004d8695'
         Module = 'CHighlightItemDef'
-        Source = '00/4d/CHighlightItemDef_scalardeletingdestructor_004d8695.cpp'
-        TestSource = '00/4d/CHighlightItemDef_scalardeletingdestructor_004d8695_test.cpp'
+        Source = '00/4d/CHighlightItemDef_ScalarDeletingDestructor_004d8695.cpp'
+        TestSource = '00/4d/CHighlightItemDef_ScalarDeletingDestructor_004d8695_test.cpp'
         PassPattern = 'AUTO_TINY_004d8695_TEST PASS'
     }
     [pscustomobject]@{
@@ -17201,8 +17201,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004d8a10'
         Module = 'CGuardDef'
-        Source = '00/4d/CGuardDef_scalardeletingdestructor_004d8a10.cpp'
-        TestSource = '00/4d/CGuardDef_scalardeletingdestructor_004d8a10_test.cpp'
+        Source = '00/4d/CGuardDef_ScalarDeletingDestructor_004d8a10.cpp'
+        TestSource = '00/4d/CGuardDef_ScalarDeletingDestructor_004d8a10_test.cpp'
         PassPattern = 'AUTO_TINY_004d8a10_TEST PASS'
     }
     [pscustomobject]@{
@@ -17243,8 +17243,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004d8cb5'
         Module = 'CDrunkennessDef'
-        Source = '00/4d/CDrunkennessDef_scalardeletingdestructor_004d8cb5.cpp'
-        TestSource = '00/4d/CDrunkennessDef_scalardeletingdestructor_004d8cb5_test.cpp'
+        Source = '00/4d/CDrunkennessDef_ScalarDeletingDestructor_004d8cb5.cpp'
+        TestSource = '00/4d/CDrunkennessDef_ScalarDeletingDestructor_004d8cb5_test.cpp'
         PassPattern = 'AUTO_TINY_004d8cb5_TEST PASS'
     }
     [pscustomobject]@{
@@ -17278,8 +17278,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004d8f75'
         Module = 'CTavernGameCoinBaseDef'
-        Source = '00/4d/CTavernGameCoinBaseDef_scalardeletingdestructor_004d8f75.cpp'
-        TestSource = '00/4d/CTavernGameCoinBaseDef_scalardeletingdestructor_004d8f75_test.cpp'
+        Source = '00/4d/CTavernGameCoinBaseDef_ScalarDeletingDestructor_004d8f75.cpp'
+        TestSource = '00/4d/CTavernGameCoinBaseDef_ScalarDeletingDestructor_004d8f75_test.cpp'
         PassPattern = 'AUTO_TINY_004d8f75_TEST PASS'
     }
     [pscustomobject]@{
@@ -17313,8 +17313,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004d9176'
         Module = 'CTeleporterDef'
-        Source = '00/4d/CTeleporterDef_scalardeletingdestructor_004d9176.cpp'
-        TestSource = '00/4d/CTeleporterDef_scalardeletingdestructor_004d9176_test.cpp'
+        Source = '00/4d/CTeleporterDef_ScalarDeletingDestructor_004d9176.cpp'
+        TestSource = '00/4d/CTeleporterDef_ScalarDeletingDestructor_004d9176_test.cpp'
         PassPattern = 'AUTO_TINY_004d9176_TEST PASS'
     }
     [pscustomobject]@{
@@ -17355,8 +17355,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004d9345'
         Module = 'CFishingRodDef'
-        Source = '00/4d/CFishingRodDef_scalardeletingdestructor_004d9345.cpp'
-        TestSource = '00/4d/CFishingRodDef_scalardeletingdestructor_004d9345_test.cpp'
+        Source = '00/4d/CFishingRodDef_ScalarDeletingDestructor_004d9345.cpp'
+        TestSource = '00/4d/CFishingRodDef_ScalarDeletingDestructor_004d9345_test.cpp'
         PassPattern = 'AUTO_TINY_004d9345_TEST PASS'
     }
     [pscustomobject]@{
@@ -17397,8 +17397,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004d9701'
         Module = 'CBettingDef'
-        Source = '00/4d/CBettingDef_scalardeletingdestructor_004d9701.cpp'
-        TestSource = '00/4d/CBettingDef_scalardeletingdestructor_004d9701_test.cpp'
+        Source = '00/4d/CBettingDef_ScalarDeletingDestructor_004d9701.cpp'
+        TestSource = '00/4d/CBettingDef_ScalarDeletingDestructor_004d9701_test.cpp'
         PassPattern = 'AUTO_TINY_004d9701_TEST PASS'
     }
     [pscustomobject]@{
@@ -17425,8 +17425,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004da78b'
         Module = 'CCarryableDef'
-        Source = '00/4d/CCarryableDef_scalardeletingdestructor_004da78b.cpp'
-        TestSource = '00/4d/CCarryableDef_scalardeletingdestructor_004da78b_test.cpp'
+        Source = '00/4d/CCarryableDef_ScalarDeletingDestructor_004da78b.cpp'
+        TestSource = '00/4d/CCarryableDef_ScalarDeletingDestructor_004da78b_test.cpp'
         PassPattern = 'AUTO_TINY_004da78b_TEST PASS'
     }
     [pscustomobject]@{
@@ -18805,8 +18805,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008fee2d'
         Module = 'CAIStateGroup_MinionGossip'
-        Source = '00/8f/CAIStateGroupMinionGossip_scalardeletingdestructor_008fee2d.cpp'
-        TestSource = '00/8f/CAIStateGroupMinionGossip_scalardeletingdestructor_008fee2d_test.cpp'
+        Source = '00/8f/CAIStateGroupMinionGossip_ScalarDeletingDestructor_008fee2d.cpp'
+        TestSource = '00/8f/CAIStateGroupMinionGossip_ScalarDeletingDestructor_008fee2d_test.cpp'
         PassPattern = 'AUTO_TINY_008fee2d_TEST PASS'
     }
     [pscustomobject]@{
@@ -18973,8 +18973,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008ff832'
         Module = 'CAIStateGroup_FireflyWander'
-        Source = '00/8f/CAIStateGroupFireflyWander_scalardeletingdestructor_008ff832.cpp'
-        TestSource = '00/8f/CAIStateGroupFireflyWander_scalardeletingdestructor_008ff832_test.cpp'
+        Source = '00/8f/CAIStateGroupFireflyWander_ScalarDeletingDestructor_008ff832.cpp'
+        TestSource = '00/8f/CAIStateGroupFireflyWander_ScalarDeletingDestructor_008ff832_test.cpp'
         PassPattern = 'AUTO_TINY_008ff832_TEST PASS'
     }
     [pscustomobject]@{
@@ -19071,8 +19071,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008ffe7c'
         Module = 'CAIStateGroup_ThrowLogsOnFire'
-        Source = '00/8f/CAIStateGroupThrowLogsOnFire_scalardeletingdestructor_008ffe7c.cpp'
-        TestSource = '00/8f/CAIStateGroupThrowLogsOnFire_scalardeletingdestructor_008ffe7c_test.cpp'
+        Source = '00/8f/CAIStateGroupThrowLogsOnFire_ScalarDeletingDestructor_008ffe7c.cpp'
+        TestSource = '00/8f/CAIStateGroupThrowLogsOnFire_ScalarDeletingDestructor_008ffe7c_test.cpp'
         PassPattern = 'AUTO_TINY_008ffe7c_TEST PASS'
     }
     [pscustomobject]@{
@@ -19148,8 +19148,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00900341'
         Module = 'CAIStateGroup_GameMaster'
-        Source = '00/90/CAIStateGroupGameMaster_scalardeletingdestructor_00900341.cpp'
-        TestSource = '00/90/CAIStateGroupGameMaster_scalardeletingdestructor_00900341_test.cpp'
+        Source = '00/90/CAIStateGroupGameMaster_ScalarDeletingDestructor_00900341.cpp'
+        TestSource = '00/90/CAIStateGroupGameMaster_ScalarDeletingDestructor_00900341_test.cpp'
         PassPattern = 'AUTO_TINY_00900341_TEST PASS'
     }
     [pscustomobject]@{
@@ -19365,8 +19365,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '0090105e'
         Module = 'CAIStateGroup_CreatureIdleUnderground'
-        Source = '00/90/CAIStateGroupCreatureIdleUnderground_scalardeletingdestructor_0090105e.cpp'
-        TestSource = '00/90/CAIStateGroupCreatureIdleUnderground_scalardeletingdestructor_0090105e_test.cpp'
+        Source = '00/90/CAIStateGroupCreatureIdleUnderground_ScalarDeletingDestructor_0090105e.cpp'
+        TestSource = '00/90/CAIStateGroupCreatureIdleUnderground_ScalarDeletingDestructor_0090105e_test.cpp'
         PassPattern = 'AUTO_TINY_0090105e_TEST PASS'
     }
     [pscustomobject]@{
@@ -19540,8 +19540,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00901cb7'
         Module = 'CAIStateGroup_BanditPlayDice'
-        Source = '00/90/CAIStateGroupBanditPlayDice_scalardeletingdestructor_00901cb7.cpp'
-        TestSource = '00/90/CAIStateGroupBanditPlayDice_scalardeletingdestructor_00901cb7_test.cpp'
+        Source = '00/90/CAIStateGroupBanditPlayDice_ScalarDeletingDestructor_00901cb7.cpp'
+        TestSource = '00/90/CAIStateGroupBanditPlayDice_ScalarDeletingDestructor_00901cb7_test.cpp'
         PassPattern = 'AUTO_TINY_00901cb7_TEST PASS'
     }
     [pscustomobject]@{
@@ -19673,8 +19673,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00903079'
         Module = 'CAIStateGroup_JackOfBladesBase'
-        Source = '00/90/CAIStateGroupJackOfBladesBase_scalardeletingdestructor_00903079.cpp'
-        TestSource = '00/90/CAIStateGroupJackOfBladesBase_scalardeletingdestructor_00903079_test.cpp'
+        Source = '00/90/CAIStateGroupJackOfBladesBase_ScalarDeletingDestructor_00903079.cpp'
+        TestSource = '00/90/CAIStateGroupJackOfBladesBase_ScalarDeletingDestructor_00903079_test.cpp'
         PassPattern = 'AUTO_TINY_00903079_TEST PASS'
     }
     [pscustomobject]@{
@@ -50391,8 +50391,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00690e10'
         Module = 'CCombatAction_GenericBreakOffDrain'
-        Source = '00/69/CCombatActionGenericBreakOffDrain_scalardeletingdestructor_00690e10.cpp'
-        TestSource = '00/69/CCombatActionGenericBreakOffDrain_scalardeletingdestructor_00690e10_test.cpp'
+        Source = '00/69/CCombatActionGenericBreakOffDrain_ScalarDeletingDestructor_00690e10.cpp'
+        TestSource = '00/69/CCombatActionGenericBreakOffDrain_ScalarDeletingDestructor_00690e10_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00690e10_TEST PASS'
     }
     [pscustomobject]@{
@@ -51028,8 +51028,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '0074ddd0'
         Module = 'CCreatureAction_RiseUp'
-        Source = '00/74/CCreatureActionRiseUp_scalardeletingdestructor_0074ddd0.cpp'
-        TestSource = '00/74/CCreatureActionRiseUp_scalardeletingdestructor_0074ddd0_test.cpp'
+        Source = '00/74/CCreatureActionRiseUp_ScalarDeletingDestructor_0074ddd0.cpp'
+        TestSource = '00/74/CCreatureActionRiseUp_ScalarDeletingDestructor_0074ddd0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_0074ddd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -51784,8 +51784,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '0085bc20'
         Module = 'CCreatureActionHeroJump'
-        Source = '00/85/CCreatureActionHeroJump_scalardeletingdestructor_0085bc20.cpp'
-        TestSource = '00/85/CCreatureActionHeroJump_scalardeletingdestructor_0085bc20_test.cpp'
+        Source = '00/85/CCreatureActionHeroJump_ScalarDeletingDestructor_0085bc20.cpp'
+        TestSource = '00/85/CCreatureActionHeroJump_ScalarDeletingDestructor_0085bc20_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_0085bc20_TEST PASS'
     }
     [pscustomobject]@{
@@ -51994,8 +51994,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008b8800'
         Module = 'CCreatureAction_ChargeStrike'
-        Source = '00/8b/CCreatureActionChargeStrike_scalardeletingdestructor_008b8800.cpp'
-        TestSource = '00/8b/CCreatureActionChargeStrike_scalardeletingdestructor_008b8800_test.cpp'
+        Source = '00/8b/CCreatureActionChargeStrike_ScalarDeletingDestructor_008b8800.cpp'
+        TestSource = '00/8b/CCreatureActionChargeStrike_ScalarDeletingDestructor_008b8800_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008b8800_TEST PASS'
     }
     [pscustomobject]@{
@@ -52169,8 +52169,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008be010'
         Module = 'CCreatureAction_CastWillSummonSpell'
-        Source = '00/8b/CCreatureActionCastWillSummonSpell_scalardeletingdestructor_008be010.cpp'
-        TestSource = '00/8b/CCreatureActionCastWillSummonSpell_scalardeletingdestructor_008be010_test.cpp'
+        Source = '00/8b/CCreatureActionCastWillSummonSpell_ScalarDeletingDestructor_008be010.cpp'
+        TestSource = '00/8b/CCreatureActionCastWillSummonSpell_ScalarDeletingDestructor_008be010_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008be010_TEST PASS'
     }
     [pscustomobject]@{
@@ -52302,8 +52302,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008be270'
         Module = 'CCreatureAction_ReleaseAndLoopUnholyPowerSpell'
-        Source = '00/8b/CCreatureActionReleaseAndLoopUnholyPowerSpell_scalardeletingdestructor_008be270.cpp'
-        TestSource = '00/8b/CCreatureActionReleaseAndLoopUnholyPowerSpell_scalardeletingdestructor_008be270_test.cpp'
+        Source = '00/8b/CCreatureActionReleaseAndLoopUnholyPowerSpell_ScalarDeletingDestructor_008be270.cpp'
+        TestSource = '00/8b/CCreatureActionReleaseAndLoopUnholyPowerSpell_ScalarDeletingDestructor_008be270_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008be270_TEST PASS'
     }
     [pscustomobject]@{
@@ -52344,8 +52344,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008c0060'
         Module = 'CCreatureAction_DiagonalStrafeBL'
-        Source = '00/8c/CCreatureActionDiagonalStrafeBL_scalardeletingdestructor_008c0060.cpp'
-        TestSource = '00/8c/CCreatureActionDiagonalStrafeBL_scalardeletingdestructor_008c0060_test.cpp'
+        Source = '00/8c/CCreatureActionDiagonalStrafeBL_ScalarDeletingDestructor_008c0060.cpp'
+        TestSource = '00/8c/CCreatureActionDiagonalStrafeBL_ScalarDeletingDestructor_008c0060_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008c0060_TEST PASS'
     }
     [pscustomobject]@{
@@ -52449,8 +52449,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008c5cd0'
         Module = 'CCreatureAction_WaspQueenDie'
-        Source = '00/8c/CCreatureActionWaspQueenDie_scalardeletingdestructor_008c5cd0.cpp'
-        TestSource = '00/8c/CCreatureActionWaspQueenDie_scalardeletingdestructor_008c5cd0_test.cpp'
+        Source = '00/8c/CCreatureActionWaspQueenDie_ScalarDeletingDestructor_008c5cd0.cpp'
+        TestSource = '00/8c/CCreatureActionWaspQueenDie_ScalarDeletingDestructor_008c5cd0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008c5cd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -52582,8 +52582,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008cc480'
         Module = 'CCreatureAction_SummonerLightningOrbOutOf'
-        Source = '00/8c/CCreatureActionSummonerLightningOrbOutOf_scalardeletingdestructor_008cc480.cpp'
-        TestSource = '00/8c/CCreatureActionSummonerLightningOrbOutOf_scalardeletingdestructor_008cc480_test.cpp'
+        Source = '00/8c/CCreatureActionSummonerLightningOrbOutOf_ScalarDeletingDestructor_008cc480.cpp'
+        TestSource = '00/8c/CCreatureActionSummonerLightningOrbOutOf_ScalarDeletingDestructor_008cc480_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008cc480_TEST PASS'
     }
     [pscustomobject]@{
@@ -52778,8 +52778,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008e4c40'
         Module = 'CCreatureAction_IceTrollIcicleAssaultLoop'
-        Source = '00/8e/CCreatureActionIceTrollIcicleAssaultLoop_scalardeletingdestructor_008e4c40.cpp'
-        TestSource = '00/8e/CCreatureActionIceTrollIcicleAssaultLoop_scalardeletingdestructor_008e4c40_test.cpp'
+        Source = '00/8e/CCreatureActionIceTrollIcicleAssaultLoop_ScalarDeletingDestructor_008e4c40.cpp'
+        TestSource = '00/8e/CCreatureActionIceTrollIcicleAssaultLoop_ScalarDeletingDestructor_008e4c40_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008e4c40_TEST PASS'
     }
     [pscustomobject]@{
@@ -52876,8 +52876,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008e6e30'
         Module = 'CCreatureAction_CastStrengthBerserk'
-        Source = '00/8e/CCreatureActionCastStrengthBerserk_scalardeletingdestructor_008e6e30.cpp'
-        TestSource = '00/8e/CCreatureActionCastStrengthBerserk_scalardeletingdestructor_008e6e30_test.cpp'
+        Source = '00/8e/CCreatureActionCastStrengthBerserk_ScalarDeletingDestructor_008e6e30.cpp'
+        TestSource = '00/8e/CCreatureActionCastStrengthBerserk_ScalarDeletingDestructor_008e6e30_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008e6e30_TEST PASS'
     }
     [pscustomobject]@{
@@ -52918,8 +52918,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008edb90'
         Module = 'CCreatureAction_Die'
-        Source = '00/8e/CCreatureActionDie_scalardeletingdestructor_008edb90.cpp'
-        TestSource = '00/8e/CCreatureActionDie_scalardeletingdestructor_008edb90_test.cpp'
+        Source = '00/8e/CCreatureActionDie_ScalarDeletingDestructor_008edb90.cpp'
+        TestSource = '00/8e/CCreatureActionDie_ScalarDeletingDestructor_008edb90_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008edb90_TEST PASS'
     }
     [pscustomobject]@{
@@ -53275,8 +53275,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00945d20'
         Module = 'CCreatureAction_GetItemOutOfPocket'
-        Source = '00/94/CCreatureActionGetItemOutOfPocket_scalardeletingdestructor_00945d20.cpp'
-        TestSource = '00/94/CCreatureActionGetItemOutOfPocket_scalardeletingdestructor_00945d20_test.cpp'
+        Source = '00/94/CCreatureActionGetItemOutOfPocket_ScalarDeletingDestructor_00945d20.cpp'
+        TestSource = '00/94/CCreatureActionGetItemOutOfPocket_ScalarDeletingDestructor_00945d20_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00945d20_TEST PASS'
     }
     [pscustomobject]@{
@@ -53331,8 +53331,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00953960'
         Module = 'CCreatureAction_DragonTakeOffIntoFlying'
-        Source = '00/95/CCreatureActionDragonTakeOffIntoFlying_scalardeletingdestructor_00953960.cpp'
-        TestSource = '00/95/CCreatureActionDragonTakeOffIntoFlying_scalardeletingdestructor_00953960_test.cpp'
+        Source = '00/95/CCreatureActionDragonTakeOffIntoFlying_ScalarDeletingDestructor_00953960.cpp'
+        TestSource = '00/95/CCreatureActionDragonTakeOffIntoFlying_ScalarDeletingDestructor_00953960_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00953960_TEST PASS'
     }
     [pscustomobject]@{
@@ -53597,8 +53597,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '0097b4c0'
         Module = 'CCreatureAction_JumpOutFromCover'
-        Source = '00/97/CCreatureActionJumpOutFromCover_scalardeletingdestructor_0097b4c0.cpp'
-        TestSource = '00/97/CCreatureActionJumpOutFromCover_scalardeletingdestructor_0097b4c0_test.cpp'
+        Source = '00/97/CCreatureActionJumpOutFromCover_ScalarDeletingDestructor_0097b4c0.cpp'
+        TestSource = '00/97/CCreatureActionJumpOutFromCover_ScalarDeletingDestructor_0097b4c0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_0097b4c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -53864,8 +53864,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00a379e0'
         Module = 'CClass'
-        Source = '00/a3/CClass_scalardeletingdestructor_00a379e0.cpp'
-        TestSource = '00/a3/CClass_scalardeletingdestructor_00a379e0_test.cpp'
+        Source = '00/a3/CClass_ScalarDeletingDestructor_00a379e0.cpp'
+        TestSource = '00/a3/CClass_ScalarDeletingDestructor_00a379e0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00a379e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -86998,8 +86998,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '004594b1'
         Module = 'CThingSwitchDef'
-        Source = '00/45/CThingSwitchDef_scalardeletingdestructor_004594b1.cpp'
-        TestSource = '00/45/CThingSwitchDef_scalardeletingdestructor_004594b1_test.cpp'
+        Source = '00/45/CThingSwitchDef_ScalarDeletingDestructor_004594b1.cpp'
+        TestSource = '00/45/CThingSwitchDef_ScalarDeletingDestructor_004594b1_test.cpp'
         PassPattern = 'PASS_004594b1'
     }
     [pscustomobject]@{
@@ -94542,8 +94542,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '0044f9d3'
         Module = 'CBonusItemDef'
-        Source = '00/44/CBonusItemDef_scalardeletingdestructor_0044f9d3.cpp'
-        TestSource = '00/44/CBonusItemDef_scalardeletingdestructor_0044f9d3_test.cpp'
+        Source = '00/44/CBonusItemDef_ScalarDeletingDestructor_0044f9d3.cpp'
+        TestSource = '00/44/CBonusItemDef_ScalarDeletingDestructor_0044f9d3_test.cpp'
         PassPattern = 'PASS_0044f9d3'
     }
     [pscustomobject]@{
@@ -94577,8 +94577,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '0044ff31'
         Module = 'CAugmentationDef'
-        Source = '00/44/CAugmentationDef_scalardeletingdestructor_0044ff31.cpp'
-        TestSource = '00/44/CAugmentationDef_scalardeletingdestructor_0044ff31_test.cpp'
+        Source = '00/44/CAugmentationDef_ScalarDeletingDestructor_0044ff31.cpp'
+        TestSource = '00/44/CAugmentationDef_ScalarDeletingDestructor_0044ff31_test.cpp'
         PassPattern = 'PASS_0044ff31'
     }
     [pscustomobject]@{
@@ -94612,8 +94612,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '0045008f'
         Module = 'CGuildMasterDef'
-        Source = '00/45/CGuildMasterDef_scalardeletingdestructor_0045008f.cpp'
-        TestSource = '00/45/CGuildMasterDef_scalardeletingdestructor_0045008f_test.cpp'
+        Source = '00/45/CGuildMasterDef_ScalarDeletingDestructor_0045008f.cpp'
+        TestSource = '00/45/CGuildMasterDef_ScalarDeletingDestructor_0045008f_test.cpp'
         PassPattern = 'PASS_0045008f'
     }
     [pscustomobject]@{

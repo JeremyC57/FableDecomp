@@ -1,0 +1,17 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+??$PeekTCDriver@VCTCDParticleEmitter@@@CThing@@QBE_NPAPAVCTCDParticleEmitter@@@Z
+??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+??0CSoundPair@@QAE@XZ
+??1CCreatureAction_WaspQueenDie@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?IsDead@CThing@@QBE_NXZ
+?StatGetInterfaceType@CTCDParticleEmitter@@SI?AW4ETCInterfaceType@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

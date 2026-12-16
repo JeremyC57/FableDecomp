@@ -1,0 +1,80 @@
+addr       parity           behav  name
+0044f6ba   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044f9d3   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044ff31   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045008f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004594b1   WARN RELOC_NAME: ??1CThingBaseDef@@UAE@XZ -> 00454b4c labelled '_global::Dtor_SharedBaseOf7_00454b4c'
+004594b1   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d7cdd   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8108   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8695   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8a10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8cb5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8f75   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d9176   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d9345   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d9701   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004da78b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00690e10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0074ddd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0085bc20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008b8800   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008be010   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008be270   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c0060   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c5cd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008cc480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e4c40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e6e30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008edb90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fee2d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff832   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ffe7c   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900341   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090105e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901cb7   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00903079   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00945d20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00953960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0097b4c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a379e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 38
+  0044f6ba RELOCATION_MATCH CPhysicsDef::??_GCPhysicsDef@@UAEPAXI@Z
+  0044f9d3 RELOCATION_MATCH CBonusItemDef::??_GCBonusItemDef@@UAEPAXI@Z
+  0044ff31 RELOCATION_MATCH CAugmentationDef::??_GCAugmentationDef@@UAEPAXI@Z
+  0045008f RELOCATION_MATCH CGuildMasterDef::??_GCGuildMasterDef@@UAEPAXI@Z
+  004594b1 RELOCATION_MATCH CThingSwitchDef::??_GCThingSwitchDef@@UAEPAXI@Z
+  004d7cdd RELOCATION_MATCH CSpotLightDef::??_GCSpotLightDef@@UAEPAXI@Z
+  004d8108 RELOCATION_MATCH CLookDef::??_GCLookDef@@UAEPAXI@Z
+  004d8695 RELOCATION_MATCH CHighlightItemDef::??_GCHighlightItemDef@@UAEPAXI@Z
+  004d8a10 RELOCATION_MATCH CGuardDef::??_GCGuardDef@@UAEPAXI@Z
+  004d8cb5 RELOCATION_MATCH CDrunkennessDef::??_GCDrunkennessDef@@UAEPAXI@Z
+  004d8f75 RELOCATION_MATCH CTavernGameCoinBaseDef::??_GCTavernGameCoinBaseDef@@UAEPAXI@Z
+  004d9176 RELOCATION_MATCH CTeleporterDef::??_GCTeleporterDef@@UAEPAXI@Z
+  004d9345 RELOCATION_MATCH CFishingRodDef::??_GCFishingRodDef@@UAEPAXI@Z
+  004d9701 RELOCATION_MATCH CBettingDef::??_GCBettingDef@@UAEPAXI@Z
+  004da78b RELOCATION_MATCH CCarryableDef::??_GCCarryableDef@@UAEPAXI@Z
+  00690e10 RELOCATION_MATCH CCombatAction_GenericBreakOffDrain::??_GCCombatAction_GenericBreakOffDrain@@UAEPAXI@Z
+  0074ddd0 RELOCATION_MATCH CCreatureAction_RiseUp::??_GCCreatureAction_RiseUp@@UAEPAXI@Z
+  0085bc20 RELOCATION_MATCH CCreatureActionHeroJump::??_GCCreatureActionHeroJump@@UAEPAXI@Z
+  008b8800 RELOCATION_MATCH CCreatureAction_ChargeStrike::??_GCCreatureAction_ChargeStrike@@UAEPAXI@Z
+  008be010 RELOCATION_MATCH CCreatureAction_CastWillSummonSpell::??_GCCreatureAction_CastWillSummonSpell@@UAEPAXI@Z
+  008be270 RELOCATION_MATCH CCreatureAction_ReleaseAndLoopUnholyPowerSpell::??_GCCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UAEPAXI@Z
+  008c0060 RELOCATION_MATCH CCreatureAction_DiagonalStrafeBL::??_GCCreatureAction_DiagonalStrafeBL@@UAEPAXI@Z
+  008c5cd0 RELOCATION_MATCH CCreatureAction_WaspQueenDie::??_GCCreatureAction_WaspQueenDie@@UAEPAXI@Z
+  008cc480 RELOCATION_MATCH CCreatureAction_SummonerLightningOrbOutOf::??_GCCreatureAction_SummonerLightningOrbOutOf@@UAEPAXI@Z
+  008e4c40 RELOCATION_MATCH CCreatureAction_IceTrollIcicleAssaultLoop::??_GCCreatureAction_IceTrollIcicleAssaultLoop@@UAEPAXI@Z
+  008e6e30 RELOCATION_MATCH CCreatureAction_CastStrengthBerserk::??_GCCreatureAction_CastStrengthBerserk@@UAEPAXI@Z
+  008edb90 RELOCATION_MATCH CCreatureAction_Die::??_GCCreatureAction_Die@@UAEPAXI@Z
+  008fee2d RELOCATION_MATCH CAIStateGroup_MinionGossip::??_GCAIStateGroup_MinionGossip@@UAEPAXI@Z
+  008ff832 RELOCATION_MATCH CAIStateGroup_FireflyWander::??_GCAIStateGroup_FireflyWander@@UAEPAXI@Z
+  008ffe7c RELOCATION_MATCH CAIStateGroup_ThrowLogsOnFire::??_GCAIStateGroup_ThrowLogsOnFire@@UAEPAXI@Z
+  00900341 RELOCATION_MATCH CAIStateGroup_GameMaster::??_GCAIStateGroup_GameMaster@@UAEPAXI@Z
+  0090105e RELOCATION_MATCH CAIStateGroup_CreatureIdleUnderground::??_GCAIStateGroup_CreatureIdleUnderground@@UAEPAXI@Z
+  00901cb7 RELOCATION_MATCH CAIStateGroup_BanditPlayDice::??_GCAIStateGroup_BanditPlayDice@@UAEPAXI@Z
+  00903079 RELOCATION_MATCH CAIStateGroup_JackOfBladesBase::??_GCAIStateGroup_JackOfBladesBase@@UAEPAXI@Z
+  00945d20 RELOCATION_MATCH CCreatureAction_GetItemOutOfPocket::??_GCCreatureAction_GetItemOutOfPocket@@UAEPAXI@Z
+  00953960 RELOCATION_MATCH CCreatureAction_DragonTakeOffIntoFlying::??_GCCreatureAction_DragonTakeOffIntoFlying@@UAEPAXI@Z
+  0097b4c0 RELOCATION_MATCH CCreatureAction_JumpOutFromCover::??_GCCreatureAction_JumpOutFromCover@@UAEPAXI@Z
+  00a379e0 RELOCATION_MATCH CClass::??_GCClass@@UAEPAXI@Z

@@ -1,0 +1,4 @@
+# leaf ??_GCThingSwitchDef@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00454b4c	a,b	pickany	19	19	y	y	??1CThingBaseDef@@UAE@XZ
+EQ	EQ	00454eff	c	pickany	18	18	n	n	??0CThingSwitchDef@@QAE@XZ
+EQ	EQ	0045948d	b	strong	36	36	n	n	?Alloc@CThingSwitchDef@@SIPAVCDefClassBase@@XZ

@@ -1,0 +1,9 @@
+# leaf ??_GCAIStateGroup_GameMaster@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	008fd288	a2,b,c	pickany	19	19	n	y	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	008fdcca	a,b	pickany	51	51	y	y	??1CAIStateGroup_GoToPub@@UAE@XZ
+EQ	EQ	0090032f	c	pickany	18	18	n	n	??0CAIStateGroup_GameMaster@@QAE@XZ
+EQ	EQ	009025c7	b,c	strong	39	39	n	n	?Alloc@CAIStateGroup_GameMaster@@SIPAVCAIStateGroupBase@@XZ

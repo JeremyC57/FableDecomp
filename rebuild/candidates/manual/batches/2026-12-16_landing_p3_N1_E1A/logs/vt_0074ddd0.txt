@@ -1,0 +1,6 @@
+0074ddd0.obj ??_7CCreatureAction_RiseUp@@6B@ retail 01268c9c slots 81 BAD notes 0
+  0 OK 0074ddd0 ??_ECCreatureAction_RiseUp@@UAEPAXI@Z ??_G bytes EQ (30)
+  3 BAD 008b76a0 ?PerformAction@CCreatureAction_RiseUp@@UAEXXZ want _CCreatureAction_RiseUp_PerformAction
+  24 BAD 0074db90 ?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ want @CCreatureAction_RiseUp_IsOverrideableByActionOfSamePriority@4
+  74 BAD 0074db70 ?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ want ?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@QAEEXZ
+GATE2 BAD
