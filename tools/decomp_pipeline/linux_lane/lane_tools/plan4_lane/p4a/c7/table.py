@@ -1,6 +1,6 @@
 # table.py : C7 candidates: per address the hint(s) and the second-source checks (no build)
 import json, collections, re, bisect, sys
-S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'; W=S+'/wt_p4a9'
+S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'; W=S+'/wt_p4a11'
 FAM=sys.argv[1] if len(sys.argv)>1 else 'C7_unknown_pdb_hint'
 rec=json.load(open(S+'/p4a/trk6/rec.json'))
 A=[l.split('\t')[0] for l in open(S+'/plan4w/inv/ADDR_INVENTORY.tsv') if '\t%s\t'%FAM in l]

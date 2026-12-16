@@ -1,0 +1,2 @@
+address	field	old	new
+0122a9f0	name	`dynamic atexit destructor for 'GScratchBuffer'`	`dynamic atexit destructor for 'GScratchBuffer''

@@ -58,3 +58,10 @@ IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
   tools idea (B r7): strongdef 6b could judge a thin row by its kit-row parent's HEAD object (would let thunk+parent ride one kit). Low priority; parents-first works.
 2026-12-16 19:01: P4B_EP9 landed 641c2ebe6e (1st since census f8a416642e). A and B told.
 2026-12-16 19:08: P4A_F1A 0bf15a0f89 queued (30 moves, letters-only).
+2026-12-16 19:10: A round 9 handed back (snapshot 9d77c40483). A round 10 spawned wt_p4a10: homes kit, F1B (35), C7H, then F1 header-vptr claim question.
+2026-12-16 19:19: P4A_HOME1 1f101c8cbf queued (1 move + vtgate2 truth fix x3).
+2026-12-16 19:27: P4A_F1A landed b967e04536 (2nd since census f8a416642e).
+2026-12-16 19:32: P4A_HOME1 landed 492f3f53e8 (3rd since census f8a416642e).
+2026-12-16 20:09: P4A_F1B 8f5fa9756a queued (23 moves). AFTER it lands: check/strike T3 nf290 0x009387C0 (self has PDB spelling since S2_STX, per A).
+2026-12-16 20:12: A round 10 handed back. nf290 0x009387C0 verified stale (self+binder carry W4EMovementType since S2_STX): strike after F1B lands.
+2026-12-16 20:14: P4B_STL3 daed6440d3 queued (19 moves; C5 pilot 15/21 EQ + GScratchBuffer thunk).
