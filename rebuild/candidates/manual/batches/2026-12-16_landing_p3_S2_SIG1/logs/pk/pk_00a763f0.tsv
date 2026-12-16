@@ -1,0 +1,4 @@
+# leaf ??8CANavQuadTreeNode@@QBE_NABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?IsNear@C2DVector@@QBE_NABV1@@Z

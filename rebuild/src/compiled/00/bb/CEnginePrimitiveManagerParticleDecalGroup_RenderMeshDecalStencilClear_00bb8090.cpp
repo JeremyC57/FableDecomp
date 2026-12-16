@@ -1,6 +1,8 @@
 // CEnginePrimitiveManagerParticleDecalGroup::RenderMeshDecalStencilClear(const C3DVector& minimum, const C3DVector& maximum) -- apply the stencil-clear vertex and pixel shaders, set nine tracked render states (stencil +0x2BC4/+0x2BB0/+0x2B9C from 0x01396F3C, +0x2BD8 from 0x01396E34, +0x2840/+0x2868/+0x28B8/+0x28CC to 0, +0x2818 from 0x01396F9C), build the eight corners of the box and draw them as twelve indexed triangles after the shader manager's PrepareForRender(0)
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the call to 0x00988140: ?ApplyPixelShader@CShaderRenderManager@@QAEXPAVCPixelShader@@@Z -> ?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z (Ego_r + FableWin)
 // NF127 (2026-11-20): the row-local CShaderRenderManager declarations respelled in place to ?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z (0x00988020; Ego_r.pdb 0x00AE4680 + FableWin.pdb 0x03031510: const CVertexShader&, bool).
-// Leaf: RenderMeshDecalStencilClear
+// Leaf: ?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroupMethods@@QAEXABVC3DVector@@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BB8090, length 1408 bytes, `ret 8`.
 // Callees: CShaderRenderManager::ApplyVertexShader @ 0x00988020, ApplyPixelShader @ 0x00988140, the inlined
 //   PrepareForRender of the landed CEngineWeatherRenderer::RenderSnowBox 0x00B54210 (SetVSConstants @ 0x0098B930,
@@ -45,7 +47,7 @@ class CVertexShaderConstantLayout { public:
 class CShaderRenderManager {
 public:
     void ApplyVertexShader(const CVertexShader& shader, bool force);   // 0x00988020
-    void ApplyPixelShader(CPixelShader* shader);                 // 0x00988140
+    void ApplyPixelShader(const CPixelShader& shader);           // 0x00988140
 
     FABLE_FORCEINLINE void PrepareForRender(unsigned long flags)
     {
@@ -195,7 +197,7 @@ void CEnginePrimitiveManagerParticleDecalGroupMethods::RenderMeshDecalStencilCle
                                                                                 const C3DVector& maximum)
 {
     NEngineInternal::GPShaderRenderManager->ApplyVertexShader(*(CVertexShader*)MeshDecalStencilClearVertexShader, false);
-    NEngineInternal::GPShaderRenderManager->ApplyPixelShader((CPixelShader*)MeshDecalStencilClearPixelShader);
+    NEngineInternal::GPShaderRenderManager->ApplyPixelShader(*(const CPixelShader*)MeshDecalStencilClearPixelShader);
     SetState(g_pRenderManagerCore->m_state2bc4, g_renderStateDefault_01396f3c, g_pRenderManagerCore);
     SetState(g_pRenderManagerCore->m_state2bb0, g_renderStateDefault_01396f3c, g_pRenderManagerCore);
     SetState(g_pRenderManagerCore->m_state2b9c, g_renderStateDefault_01396f3c, g_pRenderManagerCore);

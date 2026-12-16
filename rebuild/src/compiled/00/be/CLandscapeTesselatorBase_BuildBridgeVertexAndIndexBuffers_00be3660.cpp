@@ -1,5 +1,7 @@
 // CLandscapeTesselatorBase::BuildBridgeVertexAndIndexBuffers(long bridge, CMovableResource* owner) -- copy the tesselated bridge strip into landscape-memory index and vertex buffers owned by `owner` and record them (with the triangle count) in the tesselation data's slot `bridge`; false when an allocation fails
-// Leaf: BuildBridgeVertexAndIndexBuffers
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@QAE_NJPAVCMovableResource@@@Z -> ?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCMovableResource@@@Z (Ego_r + FableWin)
+// Leaf: ?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCMovableResource@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE3660, length 380 bytes, `ret 8`.
 // Callees: CEngineResourceManager::GetIndexBufferUsage @ 0x00B3B060 / GetVertexBufferUsage @ 0x00B3B030 on the engine data
 //   global @ 0x01436E98, CEngineLandscapeMemoryManager::AllocateIndexBuffer(CMovableResource*, long, unsigned long,
@@ -16,6 +18,7 @@
 #include <string.h>
 #pragma intrinsic(memcpy)
 class CMovableResource;
+enum LANDSCAPE_EDGE_STRIP_SIDE;                     // MS forward enum (int-sized)
 // NF149 (q4552 / q4555..q4560): the buffers are the shared retail classes (engine/CVertexBufferWin32.h, engine/CIndexBuffer.h; Ego_r.pdb +
 // FableWin.pdb CVertexBufferBase::Lock / Unlock 0x00AC20A0 / 0x00AC20B0, CIndexBuffer::Lock / Unlock 0x00AC1FB0 / 0x00AC1F00) with the
 // shared buffer enums; were declaration-only local CVertexBufferWin32 / CIndexBuffer models (binding ?Lock@CVertexBufferWin32@@... /
@@ -64,10 +67,11 @@ public:
     virtual long GetVertexSize();                  // slot 3
     CArray<unsigned short> BridgeIndexBuffer;      // +0x04
     CTesselationData*      Data;                   // +0x10
-    bool BuildBridgeVertexAndIndexBuffers(long bridge, CMovableResource* owner);
+protected:
+    bool BuildBridgeVertexAndIndexBuffers(LANDSCAPE_EDGE_STRIP_SIDE bridge, CMovableResource* owner);
 };
 
-bool CLandscapeTesselatorBase::BuildBridgeVertexAndIndexBuffers(long bridge, CMovableResource* owner)
+bool CLandscapeTesselatorBase::BuildBridgeVertexAndIndexBuffers(LANDSCAPE_EDGE_STRIP_SIDE bridge, CMovableResource* owner)
 {
     if (BridgeIndexBuffer.size() != 0) {
         long size = BridgeIndexBuffer.size() * sizeof(unsigned short);

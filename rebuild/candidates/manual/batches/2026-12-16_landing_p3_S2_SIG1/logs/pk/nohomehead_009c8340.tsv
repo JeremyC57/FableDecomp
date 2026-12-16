@@ -1,0 +1,7 @@
+??1?$CountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+??1?$CountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ
+??C?$CountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ
+??C?$OwnedIVPointer@VCTextEntry@NGameText@@@@QBEPAVCTextEntry@NGameText@@XZ
+?Adopt@?$OwnedIVPointer@VCTextEntry@NGameText@@@@QAEXPAVCTextEntry@NGameText@@@Z
+?Reset@?$OwnedIVPointer@VCTextEntry@NGameText@@@@QAEXXZ
+?Touch@CResource@@QAEXXZ

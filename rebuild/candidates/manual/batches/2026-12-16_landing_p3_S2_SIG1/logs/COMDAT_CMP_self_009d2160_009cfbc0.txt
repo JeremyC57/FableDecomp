@@ -1,0 +1,9 @@
+selection	2	2	same
+size	99	99	same
+value	0	0	same
+bytes	25f982e7397a77c6185bede9df7b1f70039735ca	25f982e7397a77c6185bede9df7b1f70039735ca	same
+relocs	3	3	same
+  reloc	+5	type 20	?Clear@?$CSmallVector@VCCharString@@$07@@IAEXXZ
+  reloc	+16	type 20	??_U@YAPAXI@Z
+  reloc	+39	type 20	??0CCharString@@QAE@XZ
+IDENTICAL

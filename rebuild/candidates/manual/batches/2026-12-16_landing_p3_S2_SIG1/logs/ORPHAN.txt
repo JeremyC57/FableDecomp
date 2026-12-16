@@ -1,0 +1,35 @@
+orphan check: 29 symbols lose their last address
+orphan check: operator ??8CANavQuadTreeNode@@QBEHABV0@@Z: 1767 class-token rows, 1600 define or spell it (preprocessed text)
+orphan check: operator ??8CDateAndTime@@QBEJABV0@@Z: 4197 class-token rows, 3312 define or spell it (preprocessed text)
+orphan check: operator ??OCCounter@@QBEJM@Z: 7066 class-token rows, 10 define or spell it (preprocessed text)
+orphan check: 29140 landed candidate objects
+orphan check: symbol cache 29140 hits, 0 compiled ($S/orphan_cache)
+  ??$AddEngineComponent@VCEnginePrimitiveRenderer@@@CEngine@@QAEXPAVCEnginePrimitiveRenderer@@AAPAV1@E@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CChunkedFileSuperChunk@@QAE@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_JackFloatUp@@QAE@PAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDefinitionManager@@QAE@ABVCWideString@@P6AXPAVCCharString@@@Z@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineSubPrimitiveAnimatedMesh@@QAE@PAX00_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineSubPrimitiveRepeatedStaticMesh@@QAE@PAX00@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineSubPrimitiveStaticMesh@@QAE@PAX00_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CNavBlockedQuadTreeNode@@QAE@_N0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CV_BookCollectingScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??8CANavQuadTreeNode@@QBEHABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??8CDateAndTime@@QBEJABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??OCCounter@@QBEJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate@?$CSmallVector@VCCharString@@$07@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyPixelShader@CShaderRenderManager@@QAEXPAVCPixelShader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BeginLoading@CDataBankTextEntry@NGameText@@QAEXKPAVCDataBank@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BlockRange@CNavQuadTree@@QAEXJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@QAE_NJPAVCMovableResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalcLocalBoneTransformation@C3DAnimation2@@QBEXPAVC3DKeyframe@@KM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXPAVC3DMesh2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@?$CSmallVector@VCCharString@@$07@@QAEXABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetVolumeLevel@CVolumeTexture@@QAE?AVCVolume@@I@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntersectsWith@C2DLineF@@QAEHPBVC2DBoxF@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSimulationRunning@CEngineInternalPrimitiveMeshBase@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsTargetInLineOfSight@CAIStateGroup_NymphAttack@@QAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CLoadingQueue_00a23b00@@QAEXPAXN@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessLoadingQueue@CMeshDataBank@@QAEXPAXN@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadQuotedString@CBankFileManager@@QAE_NPAVCCharString@@PAVCDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSwitchableNodesAsBlocked@CNavigatorManager@@QAEXJJJJ@Z: 0 landed objects define or reference it, 0 not cleared

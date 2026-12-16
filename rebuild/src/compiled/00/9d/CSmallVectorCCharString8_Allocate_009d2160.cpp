@@ -1,5 +1,7 @@
 // CSmallVector<CCharString,8>::Allocate(unsigned long n) -- drop the current array (Clear) and allocate n default-constructed strings with new[] (count cookie), storing the byte-sized count
-// Leaf: ?Allocate@
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ?Allocate@?$CSmallVector@VCCharString@@$07@@QAEXK@Z -> ?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z (Ego_r + FableWin)
+// Leaf: ?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z
 // Retail: Fable.exe @ 0x009D2160, 99 bytes (+ int3 padding), `ret 4`. FableWin.pdb ?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z
 //   (protected); catalogued as "CSmallVector_AllocateHeap" (descriptive). Callees: Clear 0x009D2110 (landed
 //   CSmallVectorCCharString8_Clear_009d2110), MSVCR71 operator new[] 0x00BFEB22, CCharString::CCharString 0x0099E4B0.
@@ -30,7 +32,8 @@ public:
     void resize(long n, const T& fill);
     void push_back(const T& value);
     T* erase(T* where);
-    protected: void Clear(); public:
+protected:
+    void Clear();
     void Allocate(unsigned long n);                       // 0x009D2160 (this row)
     void Copy(const CSmallVector& other);
 };

@@ -1,6 +1,8 @@
 // CNavigatorManager::IsNavigationMapLoadedWithSectionName(long id, const CCharString* name) -- find the navigation map with the id (+0x10 of the nodes on the list at +0x24) and compare its section name (+0x24) with the given one: the CCharString equality inlined (same data block, a null block, equal lengths, then Compare @ 0x00411570 == 0)
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ?IsNavigationMapLoadedWithSectionName@CNavigatorManager@@QAE_NJPBVCCharString@@@Z -> ?IsNavigationMapLoadedWithSectionName@CNavigatorManager@@QBE_NJABVCCharString@@@Z (Ego_r + FableWin)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A14EE0, length 96 bytes.
-// Leaf: ?IsNavigationMapLoadedWithSectionName@CNavigatorManager@@QAE_NJPBVCCharString@@@Z
+// Leaf: ?IsNavigationMapLoadedWithSectionName@CNavigatorManager@@QBE_NJABVCCharString@@@Z
 // Callees: Compare @ 0x00411570 (`__fastcall(a, b)`). Shape: no frame, the id search loop aligned, the `== 0` as `neg ; sbb ; inc`, `ret 8`.
 #include "fable_compiler.h"
 // Name fix (NF199, 2026-11-20, q4451): the local CCharString / CCharStringData model, its Compare_00411570 stand-in for 0x00411570 and
@@ -21,14 +23,14 @@ struct SMapNode_00a14ee0 {
 class CNavigatorManager { public:
     unsigned char      _pad00[0x24];
     SMapNode_00a14ee0* m_pMaps;                    // +0x24: the sentinel
-    bool IsNavigationMapLoadedWithSectionName(long id, const CCharString* name);
+    bool IsNavigationMapLoadedWithSectionName(long id, const CCharString& name) const;
 };
 
-bool CNavigatorManager::IsNavigationMapLoadedWithSectionName(long id, const CCharString* name)
+bool CNavigatorManager::IsNavigationMapLoadedWithSectionName(long id, const CCharString& name) const
 {
     for (SMapNode_00a14ee0* node = m_pMaps->m_pNext; node != m_pMaps; node = node->m_pNext) {
         if (node->m_id == id)
-            return node->m_sectionName == *name;
+            return node->m_sectionName == name;
     }
     return false;
 }

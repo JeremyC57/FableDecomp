@@ -1,0 +1,8 @@
+selection	2	2	same
+size	68	68	same
+value	0	0	same
+bytes	48fdb13d9c311265208147c95e3d6bd91057d21b	48fdb13d9c311265208147c95e3d6bd91057d21b	same
+relocs	2	2	same
+  reloc	+f	type 20	?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z
+  reloc	+31	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+IDENTICAL

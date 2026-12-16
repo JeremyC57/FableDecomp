@@ -1,4 +1,7 @@
+// Leaf: ??0CCreatureAction_JackFloatUp@@QAE@AAVCThingCreatureBase@@M@Z
 // CCreatureAction_JackFloatUp::CCreatureAction_JackFloatUp(CThingCreatureBase*, long) -- base CCombatActionBase(owner, 250, GetSoundPair(owner, "SWORD_SWING")), long member at +0x114
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ??0CCreatureAction_JackFloatUp@@QAE@PAVCThingCreatureBase@@J@Z -> ??0CCreatureAction_JackFloatUp@@QAE@AAVCThingCreatureBase@@M@Z (FableWin)
 // Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CCharString_Retail); name-only.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00977290, length 90 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("SWORD_SWING" @ 0x0127AC80, -1),
@@ -43,12 +46,12 @@ public:
 };
 
 class CCreatureAction_JackFloatUp : public CCombatActionBase { public:
-    long m_height;                                 // +0x114
+    float m_height;                                // +0x114
     virtual void v00();                         // own vtable 0x01297F54
-    CCreatureAction_JackFloatUp(CThingCreatureBase* owner, long value);
+    CCreatureAction_JackFloatUp(CThingCreatureBase& owner, float value);
 };
 
-CCreatureAction_JackFloatUp::CCreatureAction_JackFloatUp(CThingCreatureBase* owner, long value)
-    : CCombatActionBase(*owner, 250, GetSoundPair(*owner, "SWORD_SWING")), m_height(value)
+CCreatureAction_JackFloatUp::CCreatureAction_JackFloatUp(CThingCreatureBase& owner, float value)
+    : CCombatActionBase(owner, 250, GetSoundPair(owner, "SWORD_SWING")), m_height(value)
 {
 }

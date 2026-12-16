@@ -1,4 +1,7 @@
+// Leaf: ?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z
 // NGameText::CDataBankTextEntry::BeginLoading -- create asynchronous group resource.
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ?BeginLoading@CDataBankTextEntry@NGameText@@QAEXKPAVCDataBank@2@@Z -> ?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z (Ego_r + FableWin)
 // Retail009C8340,296 bytes. Native resource bank164; resource lists168/1A4; PMF is not used by CCPPointerInfo.
 #include "fable_compiler.h"
 #define CDataBank CDataBankLegacy
@@ -72,18 +75,18 @@ class CTextEntry:public CResource { public:
  CCharString SpeechBank,Narrator,SoundName;CWideString Text;CArrayNative<CTextTag> Tags;CountedPointer<CBankFileAsyncData> PFileData;const CDataBankTextEntry* Owner;
  CTextEntry(CountedPointer<CBankFileAsyncData>&,const CDataBankTextEntry*); //009C8250 native44 donor48, real array12 vs16
 };
-class CDataBankTextEntry { public:OwnedIVPointer<CTextEntry> PGroup;void BeginLoading(unsigned long,CDataBank*);};
+class CDataBankTextEntry { public:mutable OwnedIVPointer<CTextEntry> PGroup;private:void BeginLoading(unsigned long,CDataBank&) const;};
 class CDataBank { public:
  unsigned char BankAsyncState[0x164];class CResourceBank ResourceBank;
  CountedPointer<CBankFileAsyncEntry> GetAsyncEntry(unsigned long); //009D58D0
 };
-void CDataBankTextEntry::BeginLoading(unsigned long index,CDataBank* bank){
+void CDataBankTextEntry::BeginLoading(unsigned long index,CDataBank& bank) const {
  if(!PGroup.Object){
-  CountedPointer<CBankFileAsyncEntry> entry=bank->GetAsyncEntry(index);
-  CountedPointer<CBankFileAsyncData> data=entry->BeginReadDataAutoAlloc(0,((CBankFile*)bank)->GetEntryDataSize(index),gDataBankReadPriority);
+  CountedPointer<CBankFileAsyncEntry> entry=bank.GetAsyncEntry(index);
+  CountedPointer<CBankFileAsyncData> data=entry->BeginReadDataAutoAlloc(0,((CBankFile*)&bank)->GetEntryDataSize(index),gDataBankReadPriority);
   PGroup.Adopt(new CTextEntry(data,this));
-  bank->ResourceBank.AddResource(*PGroup.Object);
-  bank->ResourceBank.ResourceList.MakeFreeSpace(0);
+  bank.ResourceBank.AddResource(*PGroup.Object);
+  bank.ResourceBank.ResourceList.MakeFreeSpace(0);
  }
  PGroup->Touch();
 }

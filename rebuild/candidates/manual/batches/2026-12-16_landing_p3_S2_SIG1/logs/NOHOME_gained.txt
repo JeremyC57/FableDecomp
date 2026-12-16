@@ -1,0 +1,5 @@
+00a768c0	??0CANavQuadTreeNode@@QAE@MMEE@Z	listed: unbooked, unreached
+00b98bc0	??0CEngineSubPrimitiveBase@@QAE@PAX0W4ERenderMode@@@Z	listed: unbooked, unreached
+00b9cb10	??0CEngineSubPrimitiveBase@@QAE@PAX0W4ERenderMode@@_N@Z	listed: unbooked, unreached
+00bce740	??0CEngineSubPrimitiveBase@@QAE@PAX0W4ERenderMode@@_N@Z	listed: unbooked, unreached
+00e54310	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached

@@ -1,0 +1,13 @@
+??$GetInterface@VCTCBoss@@@CThing@@QAE_NPAPAVCTCBoss@@J@Z
+??0CDefPointer@@QAE@ABUCDefPointerBase@@@Z
+??0CDefPointer@@QAE@XZ
+??1CDefPointer@@QAE@XZ
+??1CDefPointerBase@@QAE@XZ
+??4CDefPointer@@QAEAAU0@ABU0@@Z
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?Release@CDefBase@@QAEXXZ
+?ReleaseTemporary@CDefBase@@QAEXXZ
+?WorldRandomRange@@YAKAAKK@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

@@ -1,0 +1,4 @@
+# leaf ?GetVolumeLevel@CVolumeTexture@@QAE?AVCVolume@@I@Z  source_a=yes  
+EQ	EQ	00a67da0	c	pickany	39	39	n	n	??0CVolume@@QAE@PAUIDirect3DVolume9@@@Z
+EQ	EQ	009fccf0	c	pickany	24	24	n	n	??1CVolume@@UAE@XZ
+EQ	EQ	009fcd10	c	pickany	45	45	n	y	??_GCVolume@@UAEPAXI@Z

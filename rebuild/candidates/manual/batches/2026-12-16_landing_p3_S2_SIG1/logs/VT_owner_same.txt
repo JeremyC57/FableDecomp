@@ -1,0 +1,8 @@
+00977290 (owner) same verdict as its HEAD object
+009b0470 (owner) same verdict as its HEAD object
+00a768c0 (owner) same verdict as its HEAD object
+00aa8360 (owner) same verdict as its HEAD object
+00b98bc0 (owner) same verdict as its HEAD object
+00b9cb10 (owner) same verdict as its HEAD object
+00bce740 (owner) same verdict as its HEAD object
+00e54310 (owner) same verdict as its HEAD object

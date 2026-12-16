@@ -1,5 +1,7 @@
 // C3DAnimationManager::CombineBlendedBaseAnimationsBoneList(const C3DAnimationStateBase& stateA, const C3DAnimationStateBase& stateB, float blend, C3DKeyframe* out, unsigned long count, unsigned long depth, const C3DMesh2& mesh, const CArray<unsigned long>& bones) -- evaluate two parallel animation state trees blended by a factor for a list of bones
-// Leaf: CombineBlendedBaseAnimationsBoneList
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the call to 0x00A4D330: ?CalcLocalBoneTransformation@C3DAnimation2@@QBEXPAVC3DKeyframe@@KM@Z -> ?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z (Ego_r + FableWin)
+// Leaf: ?CombineBlendedBaseAnimationsBoneList@C3DAnimationManager@@AAEXABVC3DAnimationStateBase@@0MPAVC3DKeyframe@@KKABVC3DMesh2@@ABV?$CArray@K@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail @ 0x00AA0DC0, 413 bytes (`ret 20h`). Merge of the landed siblings CombineBlendedBaseAnimations 0x00A9F2F0 (state
@@ -18,7 +20,7 @@ class C3DAnimation2 { public:
     long _04;
     unsigned long AnimType;                 // +0x08 (C3DAnimationStats)
     void CalcLocalBoneTransformationRelative(C3DKeyframe& out, unsigned long bone, float time, const C3DMesh2& mesh) const;   // 0x00A4D920
-    void CalcLocalBoneTransformation(C3DKeyframe* out, unsigned long bone, float time) const;   // 0x00A4D330
+    void CalcLocalBoneTransformation(C3DKeyframe& out, unsigned long bone, float time) const;   // 0x00A4D330
     bool IsRelative() const { return (AnimType & 4) != 0; }
 };
 class C3DAnimationInfo { public:
@@ -74,7 +76,7 @@ void C3DAnimationManager::CombineBlendedBaseAnimationsBoneList(const C3DAnimatio
         }
         else {
             for (unsigned long i = 0; i < count; ++i)
-                animation->CalcLocalBoneTransformation(&out[i], bones[i], time);
+                animation->CalcLocalBoneTransformation(out[i], bones[i], time);
         }
     }
     else if (type == 2) {

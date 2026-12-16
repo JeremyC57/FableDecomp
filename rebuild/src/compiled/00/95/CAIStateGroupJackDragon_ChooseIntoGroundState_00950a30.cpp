@@ -1,4 +1,7 @@
+// Leaf: ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ
 // CAIStateGroup_JackDragon::ChooseIntoGroundState() -- from boss phase 2 on, dive into the ground (state 5) with
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@QAEJXZ -> ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ (Ego_r + FableWin)
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // the dragon def's percentage chance, else no state change (0).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00950A30, length 239 bytes (+ int3 padding).
@@ -292,7 +295,9 @@ struct CAIStateGroup_JackDragon : CAIStateGroupBase {
     long FramesInSnapRange;                     // +0x58
     long CurrentState;                          // +0x5c EDragonState
     long GoLeft;                                // +0x60
-    long ChooseIntoGroundState();
+    enum EDragonState;                          // MS forward enum (int-sized), nested as in Ego_r / FableWin
+private:
+    EDragonState ChooseIntoGroundState();
 };
 
 long __fastcall GFROR13(unsigned long);      // 0x00497890
@@ -313,7 +318,7 @@ class CTCBoss { public:                                // interface 0xad
 struct CWorldSeed {
 };
 
-long CAIStateGroup_JackDragon::ChooseIntoGroundState()
+CAIStateGroup_JackDragon::EDragonState CAIStateGroup_JackDragon::ChooseIntoGroundState()
 {
     CDefPointer def;
     def.m_p = 0;
@@ -322,7 +327,7 @@ long CAIStateGroup_JackDragon::ChooseIntoGroundState()
     PBrain->PCreature->GetInterface(&boss, 0xad);
     if (boss->GetBossPhase() >= 2) {
         if ((float)WorldRandomRange(*((CWorld*)(((CWorldSeed*)&GetWorld())))->GetWorldSeed(), 100) < def.m_p->ChanceIntoGround)
-            return 5;
+            return (EDragonState)5;             // into the ground
     }
-    return 0;
+    return (EDragonState)0;
 }

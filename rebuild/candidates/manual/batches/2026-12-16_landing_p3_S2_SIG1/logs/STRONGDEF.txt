@@ -1,0 +1,4 @@
+SAME	0x009D2160 new self (pickany) v 0x009CFBC0 (pickany): ?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x009D21D0 new self (pickany) v 0x009CFBC0 (pickany): ?Copy@?$CSmallVector@VCCharString@@$07@@IAEXABV1@@Z [comdat_cmp IDENTICAL]
+HEAD	00a67ea0 (pickany) v 0x00A67DA0 (strong): ??0CVolume@@QAE@PAUIDirect3DVolume9@@@Z
+HEAD	00b2a010 (strong) v 0x009E9F40 (strong): ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z

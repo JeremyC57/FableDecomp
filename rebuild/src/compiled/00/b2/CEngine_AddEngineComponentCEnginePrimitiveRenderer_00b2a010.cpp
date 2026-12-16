@@ -1,5 +1,7 @@
 // CEngine::AddEngineComponent<CEnginePrimitiveRenderer>(CEnginePrimitiveRenderer*, CEnginePrimitiveRenderer*&, unsigned char) -- report progress ("Engine: Add Engine Component"), publish the new component through its global pointer, append it to the engine's component list and let it announce itself
-// Leaf: AddEngineComponent
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ??$AddEngineComponent@VCEnginePrimitiveRenderer@@@CEngine@@QAEXPAVCEnginePrimitiveRenderer@@AAPAV1@E@Z -> ??$AddEngineComponent@VCEnginePrimitiveRenderer@@@CEngine@@AAEXPAVCEnginePrimitiveRenderer@@AAPAV1@E@Z (Ego_r + FableWin)
+// Leaf: ??$AddEngineComponent@VCEnginePrimitiveRenderer@@@CEngine@@AAEXPAVCEnginePrimitiveRenderer@@AAPAV1@E@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B2A010, 163 bytes (+ int3 padding). Mangled (PDB family):
 //   ??$AddEngineComponent@V<T>@@@CEngine@@AAEXPAV<T>@@AAPAV1@E@Z (private; component, reference to the global pointer, an
 //   unsigned char flag this instantiation never reads).
@@ -89,6 +91,7 @@ __declspec(noinline) void CEngineComponentVector::_M_insert_overflow(CEngineComp
 class CEngine { public:
     unsigned char          _pad000[0x168];
     CEngineComponentVector EngineComponents;           // +0x168 (retail; PDB +0x178)
+private:
     template <class T> void AddEngineComponent(T* component, T*& globalPointer, unsigned char flag);
 };
 

@@ -1,4 +1,7 @@
+// Leaf: ??OCCounter@@QBE_NM@Z
 // CCounter::operator>(float seconds) const -- has more than `seconds` elapsed since RelevantWorldFrame?
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ??OCCounter@@QBEJM@Z -> ??OCCounter@@QBE_NM@Z (Ego_r + FableWin)
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D90670, length 96 bytes.
@@ -672,17 +675,15 @@ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameS
 
 class CCounter { public:
     long RelevantWorldFrame;                   // +0x00
-    long operator>(float seconds) const;
+    bool operator>(float seconds) const;
 };
 
-long CCounter::operator>(float seconds) const
+bool CCounter::operator>(float seconds) const
 {
     long elapsedFrames = pDSTGame->GetWorldFrame() - RelevantWorldFrame;
     if (elapsedFrames < 0)
         elapsedFrames = 0;
     float elapsed = (float)elapsedFrames;
     long rate = pDSTGame->GetWorldFramesPerSecond();
-    if (elapsed > (float)rate * seconds)
-        return 1;
-    return 0;
+    return elapsed > (float)rate * seconds;     // the float compare's full-register 1 / 0 exits (`mov eax,1` / `xor eax,eax`)
 }

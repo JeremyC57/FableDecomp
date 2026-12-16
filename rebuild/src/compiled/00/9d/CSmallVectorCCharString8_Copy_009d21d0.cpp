@@ -1,5 +1,8 @@
 // CSmallVector<CCharString,8>::Copy(const CSmallVector<CCharString,8>& other) -- make this a copy of `other`: Allocate(other.Size) then element-wise CCharString::operator=
-// Leaf: ?Copy@
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the call to 0x009D2160: ?Allocate@?$CSmallVector@VCCharString@@$07@@QAEXK@Z -> ?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z (Ego_r + FableWin)
+//   the self: ?Copy@?$CSmallVector@VCCharString@@$07@@QAEXABV1@@Z -> ?Copy@?$CSmallVector@VCCharString@@$07@@IAEXABV1@@Z (FableWin)
+// Leaf: ?Copy@?$CSmallVector@VCCharString@@$07@@IAEXABV1@@Z
 // Retail: Fable.exe @ 0x009D21D0, 68 bytes, `ret 4`. FableWin.pdb ?Copy@?$CSmallVector@VCCharString@@$07@@IAEXABV1@@Z (protected); the manifest
 //   label (CThingComponentSet::CEntry) is propagated -- the elements are 4 bytes and copied with CCharString::operator=
 //   0x0099EFB0. Allocate is the out-of-line 0x009D2160.
@@ -27,6 +30,7 @@ public:
     void resize(long n, const T& fill);
     void push_back(const T& value);
     T* erase(T* where);
+protected:
     void Clear();
     void Allocate(unsigned long n);                       // 0x009D2160 (out of line)
     void Copy(const CSmallVector& other);

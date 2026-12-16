@@ -1,5 +1,7 @@
 // CVolumeTexture::GetVolumeLevel(unsigned int level) -- wrap one mip level of the Direct3D volume texture in a CVolume returned by value
-// Leaf: GetVolumeLevel
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ?GetVolumeLevel@CVolumeTexture@@QAE?AVCVolume@@I@Z -> ?GetVolumeLevel@CVolumeTexture@@QBE?AVCVolume@@J@Z (Ego_r + FableWin)
+// Leaf: ?GetVolumeLevel@CVolumeTexture@@QBE?AVCVolume@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A67EA0, length 115 bytes, `ret 8` (hidden result + level).
 // Label: the catalog's CPlayer::UninitModeQuestCompletionUI is propagated (the real one is the landed 0x00633B40);
 // the local's vtable 0x0129C840 is CVolume (rtti-vtables.tsv), the interface call is IDirect3DVolumeTexture9 slot 18
@@ -38,10 +40,10 @@ class CVolume : public CBaseClass { public:                                    /
 class CVolumeTexture { public:
     void*                    vfptr;                         // +0
     IDirect3DVolumeTexture9* m_pTexture;                    // +4
-    CVolume GetVolumeLevel(unsigned int level);
+    CVolume GetVolumeLevel(long level) const;
 };
 
-CVolume CVolumeTexture::GetVolumeLevel(unsigned int level)
+CVolume CVolumeTexture::GetVolumeLevel(long level) const
 {
     IDirect3DVolume9* volume;
     m_pTexture->GetVolumeLevel(level, &volume);

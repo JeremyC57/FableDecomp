@@ -1,4 +1,7 @@
+// Leaf: ??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z
 // CDefinitionManager::CDefinitionManager(const CWideString& compiledFileName, void (*errorCallback)(CCharString*)) -- the definition manager: CResourceList root, empty path lists / symbol-map pointers / vector maps / arrays, the error callback, an empty current filename, the compiled file name = the compiled-defs directory + the argument, the empty recompiled-defs map, two fresh CSymbolMaps (the symbol map seeded with the "NULL" symbol and finalised), and the +0x34 word cleared
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ??0CDefinitionManager@@QAE@ABVCWideString@@P6AXPAVCCharString@@@Z@Z -> ??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z (Ego_r + FableWin)
 // Name fix (agentNF26, FAM09): the compiled-def directory @ 0x013CA7DC is CDefinitionManager::CompiledDefDirectory (protected
 //   static; Anniv ?CompiledDefDirectory@CDefinitionManager@@1VCWideString@@A, FAM09 initializer 0x01224050), was g_CompiledDefsDirectory.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
@@ -106,7 +109,7 @@ public:
     CArray<unsigned char>                      CompressedDefData;     // +0x88
     CVectorMap<unsigned long>                  CompressedOffsets;     // +0x94
     CArray<CInstantiatedDefInfo>               InstantiatedDefs;      // +0xa4
-    void (__cdecl* ErrorCallback)(CCharString*);                      // +0xb0
+    void (__fastcall* ErrorCallback)(const CCharString&);                      // +0xb0
     CCharString                                CurrentFilename;       // +0xb4
     CWideString                                CompiledFileName;      // +0xb8
     unsigned long                              DependencyCheckCRC;    // +0xbc
@@ -115,10 +118,10 @@ public:
 protected:
     static CWideString                         CompiledDefDirectory;  // 0x013CA7DC (Anniv ?CompiledDefDirectory@CDefinitionManager@@1VCWideString@@A; Ego_r SetCompiledDefDirectory)
 public:
-    CDefinitionManager(const CWideString& compiledFileName, void (__cdecl* errorCallback)(CCharString*));
+    CDefinitionManager(const CWideString& compiledFileName, void (__fastcall* errorCallback)(const CCharString&));
 };
 
-CDefinitionManager::CDefinitionManager(const CWideString& compiledFileName, void (__cdecl* errorCallback)(CCharString*))
+CDefinitionManager::CDefinitionManager(const CWideString& compiledFileName, void (__fastcall* errorCallback)(const CCharString&))
     : CResourceList(), ErrorCallback(errorCallback), CurrentFilename(), CompiledFileName(CompiledDefDirectory + compiledFileName),
       RecompiledDefs()
 {

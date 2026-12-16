@@ -1,5 +1,7 @@
 // CBankFileManager::ReadQuotedString(CCharString* out, CDataInputStream* stream) -- parse a "quoted" token from an ini stream: skip to the opening quote and past it, read up to the closing quote into *out and skip that too; false when no opening quote is found
-// Leaf: ?ReadQuotedString@CBankFileManager
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ?ReadQuotedString@CBankFileManager@@QAE_NPAVCCharString@@PAVCDataInputStream@@@Z -> ?ReadQuotedString@CBankFileManager@@AAE_NAAVCCharString@@AAVCDataInputStream@@@Z (Ego_r + FableWin)
+// Leaf: ?ReadQuotedString@CBankFileManager@@AAE_NAAVCCharString@@AAVCDataInputStream@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009A77D0, length 255 bytes (`ret 8`; `this` is not used -- the callers in
 //          CBankFileManager::OpenIniFile pass the manager in ecx).
 // Callees: CDataInputStream::ReadUntilCharacter(char, bool*) @ 0x00994DC0 (by value, x2), ~CCharString @ 0x0099EAE0,
@@ -54,19 +56,19 @@ private:
 };
 
 class CBankFileManager {
-public:
-    bool ReadQuotedString(CCharString* out, CDataInputStream* stream);
+private:
+    bool ReadQuotedString(CCharString& out, CDataInputStream& stream);
 };
 
-bool CBankFileManager::ReadQuotedString(CCharString* out, CDataInputStream* stream)
+bool CBankFileManager::ReadQuotedString(CCharString& out, CDataInputStream& stream)
 {
     bool found;
-    stream->ReadUntilCharacter('"', found);
+    stream.ReadUntilCharacter('"', found);
     if (found) {
-        stream->ReadChar();
-        *out = stream->ReadUntilCharacter('"', found);
+        stream.ReadChar();
+        out = stream.ReadUntilCharacter('"', found);
         if (found)
-            stream->ReadChar();
+            stream.ReadChar();
         return true;
     }
     return false;

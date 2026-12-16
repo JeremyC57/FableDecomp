@@ -1,5 +1,7 @@
 // CANavQuadTreeNode::operator==(const CANavQuadTreeNode&) -- same position (within 1e-4), level, layer, flags and virtual key
-// Leaf: ??8CANavQuadTreeNode
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ??8CANavQuadTreeNode@@QBEHABV0@@Z -> ??8CANavQuadTreeNode@@QBE_NABV0@@Z (Ego_r + FableWin)
+// Leaf: ??8CANavQuadTreeNode@@QBE_NABV0@@Z
 // Retry 10b: Position is a C2DVector member and the 1e-4 position test is its inline member helper (`Position.IsNear(other.Position)`);
 // reached through the member's reference VC7.1 loads the other node's pointer before `fld [esi+4]` as retail (flat floats load it after).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A763F0, length 116 bytes.
@@ -28,17 +30,14 @@ public:
     unsigned char NavLayer;                     // +0x0d
     bool LeafNode;                              // +0x0e
     bool Blocked;                               // +0x0f
-    int operator==(const CANavQuadTreeNode& other) const;
+    bool operator==(const CANavQuadTreeNode& other) const;
 };
 
-int CANavQuadTreeNode::operator==(const CANavQuadTreeNode& other) const
+bool CANavQuadTreeNode::operator==(const CANavQuadTreeNode& other) const
 {
-    if (Position.IsNear(other.Position)
+    long key;
+    return Position.IsNear(other.Position)
         && QuadTreeLevel == other.QuadTreeLevel && LeafNode == other.LeafNode && Blocked == other.Blocked
-        && NavLayer == other.NavLayer) {
-        long key = other.GetKey();
-        if (GetKey() == key)
-            return 1;
-    }
-    return 0;
+        && NavLayer == other.NavLayer
+        && (key = other.GetKey(), GetKey() == key);
 }

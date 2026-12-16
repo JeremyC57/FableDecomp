@@ -1,4 +1,6 @@
 // CAIStateGroup_NymphAttack::IsRunnable() -- the nymph component is active and its target is in line of sight.
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the call to 0x0091C220: ?IsTargetInLineOfSight@CAIStateGroup_NymphAttack@@QAE_NPAVCThing@@@Z -> ?IsTargetInLineOfSight@CAIStateGroup_NymphAttack@@AAE_NPAVCThingCreatureBase@@@Z (Ego_r + FableWin)
 // Leaf: ?IsRunnable@CAIStateGroup_NymphAttack@@UAE_NXZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
@@ -11,6 +13,7 @@
 // result is returned as is; both misses share the `xor al,al` tail. Frame: one `push ecx` for the key.
 class CTCBase;
 class CThing;
+class CThingCreatureBase;
 
 #include "engine/C3DVector.h"
 
@@ -74,11 +77,13 @@ class CTCNymph { public:                               // interface type 0xF5 co
     unsigned char _pad[0x59];
     bool m_active;                              // +0x59
     unsigned char _pad5a[0xe];
-    CIntelligentPointer<CThing> PTarget;            // +0x68 CIntelligentPointer<CThingCreatureBase>
+    CIntelligentPointer<CThing> PTarget;            // +0x68 CIntelligentPointer<CThingCreatureBase> (read as a CThing pointer: CThingCreatureBase is only declared here)
 };
 
 struct CAIStateGroup_NymphAttack : CAIStateGroupBase {
-    bool IsTargetInLineOfSight(CThing* target); // 0x0091C220
+private:
+    bool IsTargetInLineOfSight(CThingCreatureBase* target);   // 0x0091C220
+public:
     virtual bool IsRunnable();
 };
 
@@ -87,7 +92,7 @@ bool CAIStateGroup_NymphAttack::IsRunnable()
     CTCNymph* pNymph;
     if (PBrain->PCreature->GetTC(TCI_NYMPH, &pNymph)) {
         if (pNymph->m_active)
-            return IsTargetInLineOfSight(pNymph->PTarget.Get());
+            return IsTargetInLineOfSight(reinterpret_cast<CThingCreatureBase*>(pNymph->PTarget.Get()));   // same pointer: CThing is CThingCreatureBase's primary base
     }
     return false;
 }
