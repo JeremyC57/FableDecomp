@@ -1,0 +1,18 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16433 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 3041 landed candidate objects
+orphan check: symbol cache 3041 hits, 0 compiled ($S/orphan_cache)
+  ?CCombatActionBase_scalar_deleting_destructor@@YIPAXPAVCCombatActionBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PlayAnimation_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PlayAnimation@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UnsheatheItemFromInventory_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventory@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UnsheatheItemFromInventory_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheItemFromInventory@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineScenePrimitiveStatsEnumerator_dtor@@YIXPAUCEngineScenePrimitiveStatsEnumerator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineScenePrimitiveStatsEnumerator_scalar_deleting_destructor@@YIPAXPAUCEngineScenePrimitiveStatsEnumerator@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTemporaryBuffer_dtor@@YIXPAUCTemporaryBuffer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTemporaryBuffer_scalar_deleting_destructor@@YIPAXPAUCTemporaryBuffer@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@C3DOrientationInterpolator@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CBankFileAsync@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CStartupDefinitionManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@C3DOrientationInterpolator@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CBankFileAsync@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CStartupDefinitionManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

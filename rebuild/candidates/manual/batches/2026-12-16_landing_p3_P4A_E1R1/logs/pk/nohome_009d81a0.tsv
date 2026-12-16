@@ -1,0 +1,7 @@
+??1?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAE@XZ
+??1?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAE@XZ
+??1CDisposalList@@QAE@XZ
+??1CPointerSet@@QAE@XZ
+?begin@CPointerSet@@QBEPAUSRbTreeNode@@XZ
+?erase@CPointerSet@@QAEXPAUSRbTreeNode@@@Z
+?size@CPointerSet@@QBEKXZ

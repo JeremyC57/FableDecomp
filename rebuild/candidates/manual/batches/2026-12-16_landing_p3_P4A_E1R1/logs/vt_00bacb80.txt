@@ -1,0 +1,5 @@
+00bacb80.obj ??_7CEngineSceneEnumerator@@6B@ retail 012a12e8 slots 2 OK notes 0
+  0 OK 00b31dc0 ??_ECEngineSceneEnumerator@@UAEPAXI@Z ??_G bytes EQ (30)
+00bacb80.obj ??_7CEngineScenePrimitiveStatsEnumerator@@6B@ retail 012a534c slots 2 OK notes 0
+  0 OK 00bacb80 ??_ECEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

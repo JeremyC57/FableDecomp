@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 15496 landed candidate objects
+orphan check: symbol cache 15496 hits, 0 compiled ($S/orphan_cache)
+  ??_GC3DOrientationInterpolator@@UAEPAXI@Z: 24 landed objects define or reference it, 24 not cleared
+  ??_GCBankFileAsync@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCombatActionBase@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCStartupDefinitionManager@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTemporaryBuffer@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared

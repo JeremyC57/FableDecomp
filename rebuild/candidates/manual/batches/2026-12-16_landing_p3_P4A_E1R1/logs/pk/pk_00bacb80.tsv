@@ -1,0 +1,6 @@
+# leaf ??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C2DBoxF@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CEngineSceneEnumerator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSceneEnumerator@@UAE@XZ
+EQ	EQ	00b31dc0	c	pickany	30	30	n	n	??_GCEngineSceneEnumerator@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	68	-	n	n	??0CEngineScenePrimitiveStatsEnumerator@@QAE@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z

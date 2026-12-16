@@ -1,0 +1,2 @@
+includer	00433d19	rebuild/src/compiled/00/43/CStartupDefinitionManager_scalardeletingdestructor_00433d19.cpp	../src/compiled/00/43/CStartupDefinitionManager_CStartupDefinitionManager_00433693.cpp	rebuild/src/compiled/00/43/CStartupDefinitionManager_CStartupDefinitionManager_00433693.cpp	carried
+include_gate: 9 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 8 src/compiled include(s) checked in 18 file(s)

@@ -1,0 +1,14 @@
+?CCombatActionBase_scalar_deleting_destructor@@YIPAXPAVCCombatActionBase@@HI@Z	0062f6f0
+?CCreatureAction_PlayAnimation_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PlayAnimation@@HI@Z	0084aac0
+?CCreatureAction_UnsheatheItemFromInventory_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventory@@@Z	005cc091
+?CCreatureAction_UnsheatheItemFromInventory_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheItemFromInventory@@HI@Z	006a08b0
+?CEngineScenePrimitiveStatsEnumerator_dtor@@YIXPAUCEngineScenePrimitiveStatsEnumerator@@@Z	0099a300
+?CEngineScenePrimitiveStatsEnumerator_scalar_deleting_destructor@@YIPAXPAUCEngineScenePrimitiveStatsEnumerator@@HI@Z	00bacb80
+?CTemporaryBuffer_dtor@@YIXPAUCTemporaryBuffer@@@Z	00a98910
+?CTemporaryBuffer_scalar_deleting_destructor@@YIPAXPAUCTemporaryBuffer@@HI@Z	00a98980
+?Dtor@C3DOrientationInterpolator@@QAEXXZ	0099a2e0
+?Dtor@CBankFileAsync@@QAEXXZ	009d6490
+?Dtor@CStartupDefinitionManager@@QAEXXZ	009b02e0
+?ScalarDeletingDestructor@C3DOrientationInterpolator@@QAEPAXI@Z	004c2130
+?ScalarDeletingDestructor@CBankFileAsync@@QAEPAXI@Z	009d81a0
+?ScalarDeletingDestructor@CStartupDefinitionManager@@QAEPAXI@Z	00433d19

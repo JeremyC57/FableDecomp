@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00433693   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00433693   WARN SHARED_HEADER_AVAILABLE CStartupDefinitionManager (engine/CStartupDefinitionManager.h)
+00433693   RELOCATION_MATCH PASS   CStartupDefinitionManager
+00433d19   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00433693 RELOCATION_MATCH CStartupDefinitionManager::??0CStartupDefinitionManager@@QAE@ABVCWideString@@@Z
+  00433d19 RELOCATION_MATCH CStartupDefinitionManager::??_GCStartupDefinitionManager@@UAEPAXI@Z

@@ -1,0 +1,8 @@
+??_GC3DOrientationInterpolator@@UAEPAXI@Z
+??_GCBankFileAsync@@UAEPAXI@Z
+??_GCCombatActionBase@@UAEPAXI@Z
+??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z
+??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z
+??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z
+??_GCStartupDefinitionManager@@UAEPAXI@Z
+??_GCTemporaryBuffer@@UAEPAXI@Z

@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00433d19	rtti_identified	->	agree_pdb	1	??_GCStartupDefinitionManager@@UAEPAXI@Z
+MOVE	004c2130	rtti_identified	->	agree_pdb	1	??_GC3DOrientationInterpolator@@UAEPAXI@Z
+MOVE	0062f6f0	rtti_identified	->	agree_pdb	1	??_GCCombatActionBase@@UAEPAXI@Z
+MOVE	006a08b0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z
+MOVE	0084aac0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z
+MOVE	009d81a0	rtti_identified	->	agree_pdb	1	??_GCBankFileAsync@@UAEPAXI@Z
+MOVE	00a98910	split_fixable	->	agree_pdb	1	??1CTemporaryBuffer@@UAE@XZ
+MOVE	00a98980	rtti_identified	->	agree_pdb	1	??_GCTemporaryBuffer@@UAEPAXI@Z
+MOVE	00bacb80	rtti_identified	->	agree_pdb	1	??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

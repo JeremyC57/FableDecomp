@@ -43005,7 +43005,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CCreatureAction_NymphGetHitDie_dtor@@YIXPAVCCreatureAction_NymphGetHitDie@@@Z	0066a4f0	006f8180
 ?CCreatureAction_NymphGetHit_dtor@@YIXPAVCCreatureAction_NymphGetHit@@@Z	0066a4f0	006f8160
 ?CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@@Z	005cc091	006a08d0
-?CCreatureAction_UnsheatheItemFromInventory_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventory@@@Z	005cc091	006a08b0
 ?CCreatureDef_dtor@@YIXPAVCCreatureDef@@@Z	006768f0	006768d0
 ?CDeviceIndependent_dtor_00a98470@@YIXPAUCDeviceIndependent@@@Z	00a98470	00a98450
 ?CDraggable_dtor@@YIXPAUCDraggable@@@Z	0055aba0	0055ac70
@@ -43033,7 +43032,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CEnginePrimitiveManagerWeatherMask_dtor@@YIXPAVCEnginePrimitiveManagerWeatherMask@@@Z	0099a300	00bb6cc0
 ?CEnginePrimitiveOcclusionGroupManager_dtor@@YIXPAVCEnginePrimitiveOcclusionGroupManager@@@Z	00b38590	00b38870
 ?CEnginePrimitiveRendererSharedData_dtor@@YIXPAUCEnginePrimitiveRendererSharedData@@@Z	00b36ec0	00b37410
-?CEngineScenePrimitiveStatsEnumerator_dtor@@YIXPAUCEngineScenePrimitiveStatsEnumerator@@@Z	0099a300	00bacb80
 ?CEngineVSConstantLayoutParticles_dtor@@YIXPAUCEngineVSConstantLayoutParticles@@@Z	0098d710	00bdb060
 ?CEnvironment_dtor@@YIXPAVCEnvironment@@@Z	006b7380	006b7360
 ?CEventExpressionPerformedTo_dtor@@YIXPAUCEventExpressionPerformedTo@@@Z	0084b690	0084b670
@@ -43403,7 +43401,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCWillLightning_dtor@@YIXPAVCTCWillLightning@@@Z	007a07f0	007a4090
 ?CTCWillResponse_dtor@@YIXPAVCTCWillResponse@@@Z	007e48e0	007e48c0
 ?CTCWound_dtor@@YIXPAVCTCWound@@@Z	00757680	00759550
-?CTemporaryBuffer_dtor@@YIXPAUCTemporaryBuffer@@@Z	00a98910	00a98980
 ?CTextEntry_dtor@@YIXPAUCTextEntry@@@Z	009cb350	009cb330
 ?CTextureRenderer_dtor@@YIXPAUCTextureRenderer@@@Z	00a3b970	00a3bdc0
 ?CThingCreatureDef_dtor@@YIXPAVCThingCreatureDef@@@Z	00671100	006710e0
@@ -43565,7 +43562,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@C3DMeshFilePrimitiveChunk@@QAEXXZ	00a9d3a0	00abeeb0
 ?Dtor@C3DMeshFileRootChunk@@QAEXXZ	00aa8490	00a9ce20
 ?Dtor@C3DMeshStats@@QAEXXZ	00a2f190	00a353f0
-?Dtor@C3DOrientationInterpolator@@QAEXXZ	0099a2e0	004c2130
 ?Dtor@CAIStateGroup_BuyFromSeller@@QAEXXZ	008fda24	0091a570
 ?Dtor@CAIStateGroup_ShopkeeperWatchPlayer@@QAEXXZ	00927be0	00927da0
 ?Dtor@CASoundEmitter@@QAEXXZ	0099a2e0	00aab9a0
@@ -43576,7 +43572,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CActionEventSound@@QAEXXZ	0099a2e0	00695540
 ?Dtor@CActionUseDef@@QAEXXZ	009fc550	0044f7c3
 ?Dtor@CAnimationData@@QAEXXZ	00a26860	00a2db10
-?Dtor@CBankFileAsync@@QAEXXZ	009d6490	009d81a0
 ?Dtor@CBankFileManager@@QAEXXZ	009a7b70	009ac870
 ?Dtor@CBase@@QAEXXZ	0056e0e0	0056e1f0
 ?Dtor@CBasicShape@@QAEXXZ	00762480	00765b10
@@ -43668,7 +43663,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CSoundReceiverLH@@QAEXXZ	0099a2e0	00aad0d0
 ?Dtor@CSpellContainerList@@QAEXXZ	00544c10	005455f0
 ?Dtor@CSprite@@QAEXXZ	0041ab40	0041c760
-?Dtor@CStartupDefinitionManager@@QAEXXZ	009b02e0	00433d19
 ?Dtor@CStaticMapBankFile@@QAEXXZ	009d6490	00b43320
 ?Dtor@CSurfaceCompositor@@QAEXXZ	00b2e6c0	00f39d10
 ?Dtor@CTCActivationReceptorBase@@QAEXXZ	004de60a	007f7a50
@@ -46238,3 +46232,11 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_GCEnginePrimitiveManagerText@@UAEPAXI@Z	00bc7b00	00bc6b50
 ??_GCGamePlayerInterface@@UAEPAXI@Z	00449420	004473a0
 ?ProcessBindKeyInput@CConsole@@QAE_NABVCInputEvent@@@Z	009ea540	00687fd0
+??_GC3DOrientationInterpolator@@UAEPAXI@Z	004c2130	004be4e0
+??_GCCombatActionBase@@UAEPAXI@Z	0062f6f0	0062f3b0
+??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z	006a08b0	0069f0f0
+??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z	0084aac0	00843a80
+??_GCBankFileAsync@@UAEPAXI@Z	009d81a0	009d6490
+??_GCTemporaryBuffer@@UAEPAXI@Z	00a98980	00a98910
+??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z	00bacb80	00baca20
+??_GCStartupDefinitionManager@@UAEPAXI@Z	00433d19	00433693

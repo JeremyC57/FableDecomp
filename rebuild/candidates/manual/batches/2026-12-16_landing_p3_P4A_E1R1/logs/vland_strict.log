@@ -1,0 +1,19 @@
+addr       parity           behav  name
+004c2130   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0062f6f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006a08b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0084aac0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009d81a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a98980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bacb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00433d19   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  004c2130 RELOCATION_MATCH C3DOrientationInterpolator::??_GC3DOrientationInterpolator@@UAEPAXI@Z
+  0062f6f0 RELOCATION_MATCH CCombatActionBase::??_GCCombatActionBase@@UAEPAXI@Z
+  006a08b0 RELOCATION_MATCH CCreatureAction_UnsheatheItemFromInventory::??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z
+  0084aac0 RELOCATION_MATCH CCreatureAction_PlayAnimation::??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z
+  009d81a0 RELOCATION_MATCH CBankFileAsync::??_GCBankFileAsync@@UAEPAXI@Z
+  00a98980 RELOCATION_MATCH CTemporaryBuffer::??_GCTemporaryBuffer@@UAEPAXI@Z
+  00bacb80 RELOCATION_MATCH CEngineScenePrimitiveStatsEnumerator::??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z
+  00433d19 RELOCATION_MATCH CStartupDefinitionManager::??_GCStartupDefinitionManager@@UAEPAXI@Z

@@ -1,0 +1,5 @@
+00433693.obj ??_7CStartupDefinitionManager@@6B@ retail 0123117c slots 1 BAD notes 0
+  0 OK 00433d19 ??_ECStartupDefinitionManager@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 009fc540 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 1 emitted (our table is short)
+GATE2 BAD

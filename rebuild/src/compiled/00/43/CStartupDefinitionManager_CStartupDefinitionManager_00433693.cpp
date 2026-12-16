@@ -1,5 +1,5 @@
 // CStartupDefinitionManager::CStartupDefinitionManager(const CWideString&) -- builds the CDefinitionManager base over the given definitions file with the startup manager's (empty) error callback, then installs the derived vtable
-// Leaf: ??0CStartupDefinitionManager
+// Leaf: ??0CStartupDefinitionManager@@QAE@ABVCWideString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00433693, 29 bytes. Callees: CDefinitionManager::CDefinitionManager
 // (CWideString*, void (*)(CCharString*)) @ 0x009B0470; the error callback pushed as an immediate is the empty
 // `ret` function @ 0x0043368C. Derived vtable 0x0123117C.
@@ -25,7 +25,9 @@ protected:
     static void __fastcall ErrorCallback(const CCharString& message);    // 0x0043368C (empty; Ego_r ?ErrorCallback@CStartupDefinitionManager@@KIXABVCCharString@@@Z)
 public:
     CStartupDefinitionManager(const CWideString& definitionsFile);
-    virtual ~CStartupDefinitionManager();
+    // P4A_E1R1: ~CStartupDefinitionManager is implicit (both PDBs' type records: `public virtual compiler-generated`; Ego_r has no proc for it,
+    // FableWin's is 17 B). The ??_GCStartupDefinitionManager this unit emits through the vftable store then inlines it and calls
+    // ??1CDefinitionManager@@UAE@XZ directly, byte for byte retail 0x00433D19 (now a thin row of this unit).
 };
 
 CStartupDefinitionManager::CStartupDefinitionManager(const CWideString& definitionsFile)
