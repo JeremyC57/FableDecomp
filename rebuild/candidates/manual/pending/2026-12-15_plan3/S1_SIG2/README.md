@@ -7,7 +7,7 @@ Staged and gated by N3 (S1 sweep, round 2). Nothing is landed. The kit holds two
 - **14 tracker moves** (`EXPECTED_MOVES.tsv` = the tracker).
 - No K04-K07, identity-screen, excl10 or two-homes address. No STLport, GetDef or vftable line.
 - No pending kit names these rows. I grepped the OWNERS.tsv / FILES.tsv of every pending kit at origin, including N1_E1A and the queued S1_SIG1 (that kit holds 3 of the 5 EnterCrowdState binders; those lines stay LEFT).
-- Gated on origin/FullDecomp 4a7aa3db91 (`logs/GATED_AT.txt`). Run 3 ends with `KIT_S1_SIG2_GATES_PASS` (`logs/land_check.log`).
+- Gated on origin/FullDecomp c1a93d51d6 (`logs/GATED_AT.txt`). Run 3 ends with `KIT_S1_SIG2_GATES_PASS` (`logs/land_check.log`).
 
 ## Changes (each proven by OBJEQ_RENAME against HEAD)
 **respell_onto_registered.** The targets are registered descriptive names (`rebuild/oracles/descriptive_names.tsv`, basis one-source:caller-binding: no PDB, RTTI or string name exists). Their landed selves already spell them. The binders took the stand-in `void*` spellings. No new DESCRIPTIVE lines.
@@ -58,7 +58,7 @@ Earlier runs stopped as follows; one build round per row, so the failing row lef
 - Orphan census: 15 symbols, 3,053 candidates, 0 orphans.
 
 **Known gaps, checked by hand:**
-- (1) Same-object callee: none of these rows defines a COMDAT it also calls.
+- (1) Same-object callee: rows here do define COMDATs (see pk_all). OBJEQ_RENAME shows each object's COMDATs and relocation names identical to HEAD apart from the mapped pair, so no same-object callee changed.
 - (2) Row-v-library LNK2005: none in the owner link.
 - (3) Table-delete test: binders and definers were checked with the census (`binders.py`). The 3d census stopped run 1 on the one row whose old self had other definers (0x005CC6C0), so that row is out of the kit.
 

@@ -46,7 +46,7 @@ Run 1 stopped at 6b (`logs/land_check_run1_6b.txt`): 0x006B5B80's new self `??1C
 - Orphan census: 6 symbols, 22,736 candidates, 0 orphans.
 
 **Known gaps, checked by hand:**
-- (1) Same-object callee: no row here calls a COMDAT its own object defines, except 0x006B97E0's HEAD-debt CFaction pair, which is unchanged.
+- (1) Same-object callee: rows here do define COMDATs (see pk_all). OBJEQ_RENAME shows each object's COMDATs and relocation names identical to HEAD apart from the mapped pair, so no same-object callee changed.
 - (2) Row-v-library LNK2005: the owner link shows none.
 - (3) Table-delete test: I checked binders and definers with the census (`binders.py`). The old spellings have no definer; 3d agrees.
 

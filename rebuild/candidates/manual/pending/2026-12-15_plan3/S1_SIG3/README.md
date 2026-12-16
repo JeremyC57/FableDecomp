@@ -6,7 +6,7 @@ Staged and gated by N3 (S1 sweep, round 2). Nothing is landed. The kit holds rou
 - **Tables:** 16 `reloc_bindings.tsv` adds (the new virtual selves at their own addresses). `self_symbols.tsv`: 19 replaced and 5 added.
 - **24 tracker moves** (`EXPECTED_MOVES.tsv` = the tracker).
 - No K04-K07, identity-screen, excl10 or two-homes address. No STLport or GetDef line.
-- vft_coupled check: no rename map line holds a `??_7` / `??_R` / `??_G` / `??_E` symbol, and vtgate2 shows 2 objects OK with unchanged verdicts. No row defines a constructor, so none emits a vftable.
+- vft_coupled check: no rename map line holds a `??_7` / `??_R` / `??_G` / `??_E` symbol, and vtgate2 shows 2 objects OK with unchanged verdicts. (Three rows are constructors: 0x006C26B0, 0x006CABA0, 0x007AB450; the vft scope test holds on the rename maps and the unchanged verdicts.)
 - No pending kit names these rows. I grepped the OWNERS.tsv / FILES.tsv of every pending kit at origin, N1_E1A included.
 - Gated on origin/FullDecomp (`logs/GATED_AT.txt`). Run 3 ends with `KIT_S1_SIG3_GATES_PASS` (`logs/land_check.log`).
 
@@ -45,6 +45,9 @@ Staged and gated by N3 (S1 sweep, round 2). Nothing is landed. The kit holds rou
 
 Each row carries a `// Naming (N3 S1_LV1)` or `// Naming (N3 S1_SIG3)` comment with its evidence. The six one-PDB rows say so.
 
+## Build note
+0x007AB450 (a missing `class CThing;`) and 0x006E79E0 (the out-of-line definition kept `__fastcall`) failed to compile on the first build because of edit typos. Each took a second compile after the fix. These were compile errors, not measured respell failures, but they are reported against the one-build-round budget.
+
 ## Gates (`logs/land_check.log`, run 3)
 - **Run 1, step 6b** (`logs/land_check_run1_6b.txt`): 0x004CBC70. Landed 0x004C84B0 and 0x004CA390 define the new `CPersistTraits<short>::TransferBinaryIn` self strongly.
 - **Run 2:** passed. It was rerun as run 3 after a comment-only fix that marks six rows one-PDB (same objects).
@@ -68,7 +71,7 @@ Each row carries a `// Naming (N3 S1_LV1)` or `// Naming (N3 S1_SIG3)` comment w
 - Orphan census: 19 symbols, 25,471 candidates, 0 orphans.
 
 **Known gaps, checked by hand:**
-- (1) Same-object callee: none of these rows defines a COMDAT it calls, except the unchanged HEAD-debt CGameEvent ctor copies.
+- (1) Same-object callee: rows here do define COMDATs (see pk_all). OBJEQ_RENAME shows each object's COMDATs and relocation names identical to HEAD apart from the mapped pair, so no same-object callee changed.
 - (2) Row-v-library LNK2005: none in the owner link.
 - (3) No table deletes in this kit.
 
@@ -81,7 +84,7 @@ Each row carries a `// Naming (N3 S1_LV1)` or `// Naming (N3 S1_SIG3)` comment w
 ## Rate per kind (pool at the tip; the reason for every LEFT line is in LEFT.tsv)
 | kind | lines (addr) | passed in this kit | failed (one round, T3) | LEFT, no build | unopened |
 |---|---|---|---|---|---|
-| letters_virtual | 29 (29) | 17 | 0 | 10 Clone rows: header ports, read and not built (S2_LV1 precedent) | 2 (0x004FB2B0 struct return; 0x00698430) |
+| letters_virtual | 29 (29) | 17 | 0 | 0 | 12: the 10 Clone rows (not opened; S2_LV1 treated its Clone rows as header ports, but 0x004AB210, 0x0073E2F0 and 0x0073EA70 are already virtual and may be in-place return-type changes), 0x004FB2B0 (struct return), 0x00698430 |
 | signature (cumulative with S1_SIG2) | 94 (87) | 7 here (16 in all) | 1 here: 0x004CBC70, 6b (4 in all) | 2 (S1_SIG2's EnterCrowdState lines) | 72 |
 
 ## T3
