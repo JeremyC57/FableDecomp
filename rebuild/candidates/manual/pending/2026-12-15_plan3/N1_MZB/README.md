@@ -58,6 +58,24 @@ Staged and gated; nothing is landed. PLAN3 N1 round 10, work item 2. The callee 
   - Fixed: the `N1_E1A ... thin-row callee self first: stand-in self` line is satisfied for its 8 maze rows. It stays open for its other 4
     addresses, 0x00456CFF, 0x00456D43, 0x007ACAA0 and 0x00A87120, so the coordinator rewords it.
 
+## Copy check of the 8 Maze parents (round 11, `logs/MAZE_PARENTS.txt`)
+Step 6b read 0 candidate objects, but the symbol cache shows the 8 Maze Alloc parents already define `??1CAIStateGroup_MazeBase@@UAE@XZ`
+pick-any at HEAD: 0x009026E7, 0x0090270B, 0x0090272F, 0x00902753, 0x00902777, 0x0090279B, 0x009027BF and 0x00902E01.
+- **Compared** at tip 511d3d241f (after N1_E1FIX). Each parent was compiled with its own catalog flags (none; each source has
+  `#pragma optimize("s",on)`), and its copy was compared with comdat_cmp against the N1_MZB stage's 0x00900744 copy: **8 / 8 IDENTICAL**
+  (selection 2, 19 B, same bytes, relocations `??1CBaseIntelligentPointer@@UAE@XZ` +7 and `??1CAIStateGroupBase@@UAE@XZ` +f). The stage's
+  0x008FDF0F object's copy is IDENTICAL to the 0x00900744 copy too.
+- **Retail:** pk_all on each parent object, with the address override `??1CAIStateGroup_MazeBase@@UAE@XZ` -> 0x008FDF0F, grades the copy
+  **EQ at 0x008FDF0F** in all 8 (reach=n from each Alloc leaf).
+- **So N1_MZB lands unchanged.** The 8 parents need no change, and no copy differs. The kit's sources, tables and moves are as gated; only this
+  section and the log are new. The two staged files' HEAD sha1s still match the tip, and the three headers they use are unchanged since the kit.
+- **Why 6b missed them.** Its new-self check reads only the self's binders: the census callers of 0x008FDF0F, the reloc_bindings rows at that
+  address, and the kit's own objects (plus rows the census never read). The Alloc parents are none of those. They emit the copy because each one
+  inlines its derived class's implicit constructor, which emits the class's vftable; slot 0 is the derived deleting destructor, and that calls
+  ~CAIStateGroup_MazeBase. Retail does not call 0x008FDF0F from them.
+  `strongdef_check.py --wide` would have added every row that names the class, but land_check does not pass it. A patch could add the objects
+  that the symbol cache (`$S/orphan_cache`, `D` lines) lists as defining the new self.
+
 ## Landing block
 Queue subject: `land: 0x008FDF0F takes its PDB name ~CAIStateGroup_MazeBase as the implicit destructor 0x00900744's unit emits, freeing eight held E1 rows (PLAN3 kit N1_MZB)`
 
