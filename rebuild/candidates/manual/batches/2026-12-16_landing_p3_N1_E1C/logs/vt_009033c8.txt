@@ -1,0 +1,3 @@
+009033c8.obj ??_7CAIStateGroup_CreatureAdvanceInCover@@6B@ retail 0128d4e4 slots 24 OK notes 0
+  0 OK 009033c8 ??_ECAIStateGroup_CreatureAdvanceInCover@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

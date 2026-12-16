@@ -1,0 +1,3 @@
+00901e29.obj ??_7CAIStateGroup_OnHeroPush@@6B@ retail 0128af6c slots 14 OK notes 0
+  0 OK 00901e29 ??_ECAIStateGroup_OnHeroPush@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -1,0 +1,3 @@
+0090120a.obj ??_7CAIStateGroup_BeetleToggleHover@@6B@ retail 0128a6ec slots 14 OK notes 0
+  0 OK 0090120a ??_ECAIStateGroup_BeetleToggleHover@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -1,0 +1,3 @@
+008ff486.obj ??_7CAIStateGroup_MinionGuardReactToBodyFoundMessage@@6B@ retail 012892b8 slots 14 OK notes 0
+  0 OK 008ff486 ??_ECAIStateGroup_MinionGuardReactToBodyFoundMessage@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

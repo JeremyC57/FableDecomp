@@ -1,0 +1,3 @@
+008ff8b2.obj ??_7CAIStateGroup_BirdFlyToFood@@6B@ retail 0128961c slots 14 OK notes 0
+  0 OK 008ff8b2 ??_ECAIStateGroup_BirdFlyToFood@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

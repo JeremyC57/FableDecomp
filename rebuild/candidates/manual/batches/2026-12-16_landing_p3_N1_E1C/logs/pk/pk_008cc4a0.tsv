@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008cbea0	b,c	strong	53	53	n	n	??0CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@QAE@AAVCThingCreatureBase@@@Z

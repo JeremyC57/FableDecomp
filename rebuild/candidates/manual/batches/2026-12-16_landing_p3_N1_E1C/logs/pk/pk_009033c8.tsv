@@ -1,0 +1,3 @@
+# leaf ??_GCAIStateGroup_CreatureAdvanceInCover@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	0090313f	c	pickany	18	18	n	n	??0CAIStateGroup_CreatureAdvanceInCover@@QAE@XZ
+EQ	EQ	009033a4	b,c	strong	36	36	n	n	?Alloc@CAIStateGroup_CreatureAdvanceInCover@@SIPAVCAIStateGroupBase@@XZ

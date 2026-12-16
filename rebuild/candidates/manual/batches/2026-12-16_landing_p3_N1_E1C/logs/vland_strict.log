@@ -1,0 +1,155 @@
+addr       parity           behav  name
+008bffc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008bffe0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c0000   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c0080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c00a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c00c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c0100   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c9d70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ca980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008cc3f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008cc430   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008cc4a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008cd2c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008cd2e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ced00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008cfb20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e4be0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e4c00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e4c20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e4c60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e4cc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e4ce0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e6e70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e6e90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ec790   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008edbb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fe105   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008feb4f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fec05   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fee6d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fef2f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff486   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff7f2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff8b2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ffcd4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ffd02   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ffe3c   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ffebc   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009000f2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009001d6   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900313   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900517   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090062b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900b25   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090101e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090120a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901a2d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901a6d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901c77   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901cf7   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901e29   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901e69   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009031fa   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009032e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009033c8   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00903408   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009538e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00953900   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00953920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00953940   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00956900   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00956920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0095cc40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0095cc80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009773c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009773e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00977400   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00977420   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0097c9c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0097c9e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00982cd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00982cf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa7160   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b2faf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b91460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bacde0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 76
+  008bffc0 RELOCATION_MATCH CCreatureAction_GenericAimProjectileWeapon::??_GCCreatureAction_GenericAimProjectileWeapon@@UAEPAXI@Z
+  008bffe0 RELOCATION_MATCH CCreatureAction_GenericLoadProjectileWeapon::??_GCCreatureAction_GenericLoadProjectileWeapon@@UAEPAXI@Z
+  008c0000 RELOCATION_MATCH CCreatureAction_GenericFireProjectileWeapon::??_GCCreatureAction_GenericFireProjectileWeapon@@UAEPAXI@Z
+  008c0080 RELOCATION_MATCH CCreatureAction_DiagonalStrafeBR::??_GCCreatureAction_DiagonalStrafeBR@@UAEPAXI@Z
+  008c00a0 RELOCATION_MATCH CCreatureAction_StrafeForward::??_GCCreatureAction_StrafeForward@@UAEPAXI@Z
+  008c00c0 RELOCATION_MATCH CCreatureAction_StrafeBackward::??_GCCreatureAction_StrafeBackward@@UAEPAXI@Z
+  008c0100 RELOCATION_MATCH CCreatureAction_BodgeSideStrike::??_GCCreatureAction_BodgeSideStrike@@UAEPAXI@Z
+  008c9d70 RELOCATION_MATCH CCreatureAction_HobbeLungeAttack::??_GCCreatureAction_HobbeLungeAttack@@UAEPAXI@Z
+  008ca980 RELOCATION_MATCH CCreatureAction_NymphSummonInto::??_GCCreatureAction_NymphSummonInto@@UAEPAXI@Z
+  008cc3f0 RELOCATION_MATCH CCreatureAction_SheatheWeapons::??_GCCreatureAction_SheatheWeapons@@UAEPAXI@Z
+  008cc430 RELOCATION_MATCH CCreatureAction_SummonerSummonOutOf::??_GCCreatureAction_SummonerSummonOutOf@@UAEPAXI@Z
+  008cc4a0 RELOCATION_MATCH CCreatureAction_SummonerLightningOrbOutOfGroundSmash::??_GCCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAEPAXI@Z
+  008cd2c0 RELOCATION_MATCH CCreatureAction_BalverineBreakOffFromCombat::??_GCCreatureAction_BalverineBreakOffFromCombat@@UAEPAXI@Z
+  008cd2e0 RELOCATION_MATCH CCreatureAction_BalverineBreakOffFromCombatLong::??_GCCreatureAction_BalverineBreakOffFromCombatLong@@UAEPAXI@Z
+  008ced00 RELOCATION_MATCH CCreatureAction_ReleaseTimeSpell::??_GCCreatureAction_ReleaseTimeSpell@@UAEPAXI@Z
+  008cfb20 RELOCATION_MATCH CCreatureAction_TentacleStrikeGetHit::??_GCCreatureAction_TentacleStrikeGetHit@@UAEPAXI@Z
+  008e4be0 RELOCATION_MATCH CCombatAction_RecoverFromDazed::??_GCCombatAction_RecoverFromDazed@@UAEPAXI@Z
+  008e4c00 RELOCATION_MATCH CCreatureAction_TrollVulnerableInto::??_GCCreatureAction_TrollVulnerableInto@@UAEPAXI@Z
+  008e4c20 RELOCATION_MATCH CCreatureAction_TrollVulnerableOutOf::??_GCCreatureAction_TrollVulnerableOutOf@@UAEPAXI@Z
+  008e4c60 RELOCATION_MATCH CCreatureAction_IceTrollIcicleAssaultOutOf::??_GCCreatureAction_IceTrollIcicleAssaultOutOf@@UAEPAXI@Z
+  008e4cc0 RELOCATION_MATCH CCreatureAction_ScorpionSummon::??_GCCreatureAction_ScorpionSummon@@UAEPAXI@Z
+  008e4ce0 RELOCATION_MATCH CCreatureAction_ScorpionRecover::??_GCCreatureAction_ScorpionRecover@@UAEPAXI@Z
+  008e6e70 RELOCATION_MATCH CCreatureAction_CastStrengthMultiStrike::??_GCCreatureAction_CastStrengthMultiStrike@@UAEPAXI@Z
+  008e6e90 RELOCATION_MATCH CCreatureAction_CastStrengthMultiStrikeProper::??_GCCreatureAction_CastStrengthMultiStrikeProper@@UAEPAXI@Z
+  008ec790 RELOCATION_MATCH CCreatureAction_UndeadReturnToEarth::??_GCCreatureAction_UndeadReturnToEarth@@UAEPAXI@Z
+  008edbb0 RELOCATION_MATCH CCombatAction_FallStunned::??_GCCombatAction_FallStunned@@UAEPAXI@Z
+  008fe105 RELOCATION_MATCH CAIStateGroup_HoverMovementBase::??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z
+  008feb4f RELOCATION_MATCH CAIStateGroup_MinionWander::??_GCAIStateGroup_MinionWander@@UAEPAXI@Z
+  008fec05 RELOCATION_MATCH CAIStateGroup_MinionWorkInInn::??_GCAIStateGroup_MinionWorkInInn@@UAEPAXI@Z
+  008fee6d RELOCATION_MATCH CAIStateGroup_BanditGossip::??_GCAIStateGroup_BanditGossip@@UAEPAXI@Z
+  008fef2f RELOCATION_MATCH CAIStateGroup_MinionKidGroupTag::??_GCAIStateGroup_MinionKidGroupTag@@UAEPAXI@Z
+  008ff486 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToBodyFoundMessage::??_GCAIStateGroup_MinionGuardReactToBodyFoundMessage@@UAEPAXI@Z
+  008ff7f2 RELOCATION_MATCH CAIStateGroup_ButterflyWander::??_GCAIStateGroup_ButterflyWander@@UAEPAXI@Z
+  008ff8b2 RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::??_GCAIStateGroup_BirdFlyToFood@@UAEPAXI@Z
+  008ffcd4 RELOCATION_MATCH CAIStateGroup_WorkAtSchool::??_GCAIStateGroup_WorkAtSchool@@UAEPAXI@Z
+  008ffd02 RELOCATION_MATCH CAIStateGroup_TellStory::??_GCAIStateGroup_TellStory@@UAEPAXI@Z
+  008ffe3c RELOCATION_MATCH CAIStateGroup_StayNearSchool::??_GCAIStateGroup_StayNearSchool@@UAEPAXI@Z
+  008ffebc RELOCATION_MATCH CAIStateGroup_IdleAtHome::??_GCAIStateGroup_IdleAtHome@@UAEPAXI@Z
+  009000f2 RELOCATION_MATCH CAIStateGroup_WanderAroundShops::??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z
+  009001d6 RELOCATION_MATCH CAIStateGroup_GoToPub::??_GCAIStateGroup_GoToPub@@UAEPAXI@Z
+  00900313 RELOCATION_MATCH CAIStateGroup_HandyMan::??_GCAIStateGroup_HandyMan@@UAEPAXI@Z
+  00900517 RELOCATION_MATCH CAIStateGroup_BalverineCornered::??_GCAIStateGroup_BalverineCornered@@UAEPAXI@Z
+  0090062b RELOCATION_MATCH CAIStateGroup_NymphAttack::??_GCAIStateGroup_NymphAttack@@UAEPAXI@Z
+  00900b25 RELOCATION_MATCH CAIStateGroup_MinionReactToNoise::??_GCAIStateGroup_MinionReactToNoise@@UAEPAXI@Z
+  0090101e RELOCATION_MATCH CAIStateGroup_CreatureGoUnderground::??_GCAIStateGroup_CreatureGoUnderground@@UAEPAXI@Z
+  0090120a RELOCATION_MATCH CAIStateGroup_BeetleToggleHover::??_GCAIStateGroup_BeetleToggleHover@@UAEPAXI@Z
+  00901a2d RELOCATION_MATCH CAIStateGroup_ServeFoodAtHome::??_GCAIStateGroup_ServeFoodAtHome@@UAEPAXI@Z
+  00901a6d RELOCATION_MATCH CAIStateGroup_ServeFoodAtTavern::??_GCAIStateGroup_ServeFoodAtTavern@@UAEPAXI@Z
+  00901c77 RELOCATION_MATCH CAIStateGroup_SetupWares::??_GCAIStateGroup_SetupWares@@UAEPAXI@Z
+  00901cf7 RELOCATION_MATCH CAIStateGroup_BanditPlot::??_GCAIStateGroup_BanditPlot@@UAEPAXI@Z
+  00901e29 RELOCATION_MATCH CAIStateGroup_OnHeroPush::??_GCAIStateGroup_OnHeroPush@@UAEPAXI@Z
+  00901e69 RELOCATION_MATCH CAIStateGroup_AvoidRegionExit::??_GCAIStateGroup_AvoidRegionExit@@UAEPAXI@Z
+  009031fa RELOCATION_MATCH CAIStateGroup_CreatureFindCover::??_GCAIStateGroup_CreatureFindCover@@UAEPAXI@Z
+  009032e0 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage3::??_GCAIStateGroup_JackOfBladesStage3@@UAEPAXI@Z
+  009033c8 RELOCATION_MATCH CAIStateGroup_CreatureAdvanceInCover::??_GCAIStateGroup_CreatureAdvanceInCover@@UAEPAXI@Z
+  00903408 RELOCATION_MATCH CAIStateGroup_CreatureTakeCover::??_GCAIStateGroup_CreatureTakeCover@@UAEPAXI@Z
+  009538e0 RELOCATION_MATCH CCreatureAction_SnapDragon::??_GCCreatureAction_SnapDragon@@UAEPAXI@Z
+  00953900 RELOCATION_MATCH CCreatureAction_SnapDragonFast::??_GCCreatureAction_SnapDragonFast@@UAEPAXI@Z
+  00953920 RELOCATION_MATCH CCreatureAction_DragonRoar::??_GCCreatureAction_DragonRoar@@UAEPAXI@Z
+  00953940 RELOCATION_MATCH CCreatureAction_DragonLand::??_GCCreatureAction_DragonLand@@UAEPAXI@Z
+  00956900 RELOCATION_MATCH CCombatAction_WillShieldInto::??_GCCombatAction_WillShieldInto@@UAEPAXI@Z
+  00956920 RELOCATION_MATCH CCombatAction_WillEnflameInto::??_GCCombatAction_WillEnflameInto@@UAEPAXI@Z
+  0095cc40 RELOCATION_MATCH CCreatureAction_WaspQueenPrimaryAttack::??_GCCreatureAction_WaspQueenPrimaryAttack@@UAEPAXI@Z
+  0095cc80 RELOCATION_MATCH CCreatureAction_QueenHornetShootBabies::??_GCCreatureAction_QueenHornetShootBabies@@UAEPAXI@Z
+  009773c0 RELOCATION_MATCH CCreatureAction_JackFlash::??_GCCreatureAction_JackFlash@@UAEPAXI@Z
+  009773e0 RELOCATION_MATCH CCreatureAction_JackShotFloat::??_GCCreatureAction_JackShotFloat@@UAEPAXI@Z
+  00977400 RELOCATION_MATCH CCreatureAction_JackShotNear::??_GCCreatureAction_JackShotNear@@UAEPAXI@Z
+  00977420 RELOCATION_MATCH CCreatureAction_JackShotFar::??_GCCreatureAction_JackShotFar@@UAEPAXI@Z
+  0097c9c0 RELOCATION_MATCH CCreatureAction_ScorpionUnblockableLeftTurnAttack::??_GCCreatureAction_ScorpionUnblockableLeftTurnAttack@@UAEPAXI@Z
+  0097c9e0 RELOCATION_MATCH CCreatureAction_ScorpionUnblockableRightTurnAttack::??_GCCreatureAction_ScorpionUnblockableRightTurnAttack@@UAEPAXI@Z
+  00982cd0 RELOCATION_MATCH CCreatureAction_BeetleTakeOff::??_GCCreatureAction_BeetleTakeOff@@UAEPAXI@Z
+  00982cf0 RELOCATION_MATCH CCreatureAction_BeetleLand::??_GCCreatureAction_BeetleLand@@UAEPAXI@Z
+  00aa7160 RELOCATION_MATCH C3DMeshFileXBoundingBoxChunk::??_GC3DMeshFileXBoundingBoxChunk@@UAEPAXI@Z
+  00b2faf0 RELOCATION_MATCH CEnginePrimitiveOcclusionManager::??_GCEnginePrimitiveOcclusionManager@@UAEPAXI@Z
+  00b91460 RELOCATION_MATCH CEnginePrimitiveManagerOcclusionBase::??_GCEnginePrimitiveManagerOcclusionBase@@UAEPAXI@Z
+  00bacde0 RELOCATION_MATCH CEnginePrimitiveManager::??_GCEnginePrimitiveManager@@UAEPAXI@Z

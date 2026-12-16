@@ -1,0 +1,13 @@
+00b91460.obj ??_7CEnginePrimitiveManagerOcclusionBase@@6B@ retail 012a3e14 slots 13 BAD notes 0
+  0 OK 00b91460 ??_ECEnginePrimitiveManagerOcclusionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  8 BAD 00b38810 ?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z want ?M@C_00b38810@@QAEHH@Z
+  9 BAD 00b38820 ?PreloadPrimitive@CEnginePrimitiveManager@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z want ?M@C_00b38820@@QAE_NHHH@Z
+00b91460.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 2 BAD notes 0
+  0 OK 00987d10 ??_ECShaderBase@@MAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00b91460.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+  2 BAD 009be210 ?CountReferences@CVertexShader@@UAEKXZ want ?CountReferences@CVertexShader@@EAEKXZ
+GATE2 BAD

@@ -1,0 +1,5 @@
+00901a6d.obj ??_7CAIStateGroup_ServeFood@@6B@ retail 0128aa1c slots 17 OK notes 0
+  0 OK 008fe62d ??_ECAIStateGroup_ServeFood@@UAEPAXI@Z ??_G bytes EQ (28)
+00901a6d.obj ??_7CAIStateGroup_ServeFoodAtTavern@@6B@ retail 0128aa7c slots 17 OK notes 0
+  0 OK 00901a6d ??_ECAIStateGroup_ServeFoodAtTavern@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

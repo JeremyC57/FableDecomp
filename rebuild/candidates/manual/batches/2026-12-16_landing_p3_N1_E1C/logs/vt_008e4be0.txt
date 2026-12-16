@@ -1,0 +1,4 @@
+008e4be0.obj ??_7CCombatAction_RecoverFromDazed@@6B@ retail 01285c94 slots 81 BAD notes 0
+  0 OK 008e4be0 ??_ECCombatAction_RecoverFromDazed@@UAEPAXI@Z ??_G bytes EQ (30)
+  24 BAD 008e4400 ?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ want @CCombatAction_RecoverFromDazed_IsOverrideableByActionOfSamePriority@4
+GATE2 BAD

@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_HobbeLungeAttack@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_HobbeLungeAttack@@QAE@ABV0@@Z
+EQ	EQ	008c9d90	c	strong	47	47	n	n	?Clone@CCreatureAction_HobbeLungeAttack@@UBEPAVCCreatureActionBase@@XZ

@@ -1,0 +1,3 @@
+# leaf ??_GCAIStateGroup_CreatureTakeCover@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	0090315b	c	pickany	18	18	n	n	??0CAIStateGroup_CreatureTakeCover@@QAE@XZ
+EQ	EQ	009033e4	b,c	strong	36	36	n	n	?Alloc@CAIStateGroup_CreatureTakeCover@@SIPAVCAIStateGroupBase@@XZ

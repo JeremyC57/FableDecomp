@@ -1,0 +1,5 @@
+008c00a0.obj ??_7CCreatureAction_ScreamerAdvance@@6B@ retail 01262354 slots 81 OK notes 0
+  0 OK 006f7e80 ??_ECCreatureAction_ScreamerAdvance@@UAEPAXI@Z ??_G bytes EQ (30)
+008c00a0.obj ??_7CCreatureAction_StrafeForward@@6B@ retail 0127fc84 slots 81 OK notes 0
+  0 OK 008c00a0 ??_ECCreatureAction_StrafeForward@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

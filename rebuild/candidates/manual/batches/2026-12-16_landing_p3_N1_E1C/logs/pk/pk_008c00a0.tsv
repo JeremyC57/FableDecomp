@@ -1,0 +1,6 @@
+# leaf ??_GCCreatureAction_StrafeForward@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_StrafeForward@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_StrafeForward@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_ScreamerAdvance@@QAE@ABV0@@Z
+EQ	EQ	006f7e80	c	pickany	30	30	n	n	??_GCCreatureAction_ScreamerAdvance@@UAEPAXI@Z
+EQ	EQ	006f8330	c	strong	47	47	n	n	?Clone@CCreatureAction_ScreamerAdvance@@UBEPAVCCreatureActionBase@@XZ

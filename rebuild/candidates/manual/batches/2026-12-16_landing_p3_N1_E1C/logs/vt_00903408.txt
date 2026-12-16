@@ -1,0 +1,3 @@
+00903408.obj ??_7CAIStateGroup_CreatureTakeCover@@6B@ retail 0128d54c slots 24 OK notes 0
+  0 OK 00903408 ??_ECAIStateGroup_CreatureTakeCover@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

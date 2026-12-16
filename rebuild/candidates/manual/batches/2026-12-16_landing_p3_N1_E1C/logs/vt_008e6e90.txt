@@ -1,0 +1,4 @@
+008e6e90.obj ??_7CCreatureAction_CastStrengthMultiStrikeProper@@6B@ retail 012877a4 slots 81 BAD notes 0
+  0 OK 008e6e90 ??_ECCreatureAction_CastStrengthMultiStrikeProper@@UAEPAXI@Z ??_G bytes EQ (30)
+  29 BAD 008e6e20 ?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ want ?CCreatureAction_CastStrengthMultiStrikeProper_IsBlockable@@YI_NXZ
+GATE2 BAD

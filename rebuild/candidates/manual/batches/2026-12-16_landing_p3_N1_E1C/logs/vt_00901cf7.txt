@@ -1,0 +1,5 @@
+00901cf7.obj ??_7CAIStateGroup_BanditPlayDice@@6B@ retail 0128ad54 slots 18 OK notes 0
+  0 OK 00901cb7 ??_ECAIStateGroup_BanditPlayDice@@UAEPAXI@Z ??_G bytes EQ (28)
+00901cf7.obj ??_7CAIStateGroup_BanditPlot@@6B@ retail 0128adb4 slots 18 OK notes 0
+  0 OK 00901cf7 ??_ECAIStateGroup_BanditPlot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

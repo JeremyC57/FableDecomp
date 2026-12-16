@@ -1,0 +1,3 @@
+0090062b.obj ??_7CAIStateGroup_NymphAttack@@6B@ retail 01289e78 slots 14 OK notes 0
+  0 OK 0090062b ??_ECAIStateGroup_NymphAttack@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

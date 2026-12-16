@@ -1,0 +1,3 @@
+008feb4f.obj ??_7CAIStateGroup_MinionWander@@6B@ retail 0128b0c8 slots 14 OK notes 0
+  0 OK 008feb4f ??_ECAIStateGroup_MinionWander@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

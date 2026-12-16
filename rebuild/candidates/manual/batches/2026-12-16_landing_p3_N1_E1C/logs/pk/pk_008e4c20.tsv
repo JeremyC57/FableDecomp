@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_TrollVulnerableOutOf@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_TrollVulnerableOutOf@@QAE@ABV0@@Z
+EQ	EQ	008e4e60	c	strong	47	47	n	n	?Clone@CCreatureAction_TrollVulnerableOutOf@@UBEPAVCCreatureActionBase@@XZ

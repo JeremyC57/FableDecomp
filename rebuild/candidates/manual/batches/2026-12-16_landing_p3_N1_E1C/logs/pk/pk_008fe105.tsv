@@ -1,0 +1,9 @@
+# leaf ??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CAIStateGroup_HoverMovementBase@@MAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?KillOne@@YAXPAVCAIStateGroup_HoverWanderAroundThing@@@Z
+EQ	EQ	0069b960	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThingGameObject@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z
+EQ	EQ	00902907	b	pickany	36	36	n	n	??0CAIStateGroup_HoverWanderAroundThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??_GCAIStateGroup_HoverWanderAroundThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	22	-	n	n	?MakeOne@@YAPAXXZ

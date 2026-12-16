@@ -1,0 +1,3 @@
+008c0000.obj ??_7CCreatureAction_GenericFireProjectileWeapon@@6B@ retail 0127f384 slots 81 OK notes 0
+  0 OK 008c0000 ??_ECCreatureAction_GenericFireProjectileWeapon@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

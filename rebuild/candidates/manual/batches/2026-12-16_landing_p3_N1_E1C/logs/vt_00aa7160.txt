@@ -1,0 +1,56 @@
+00aa7160.obj ??_7C3DMeshFileXAnimatedPrimitiveBlockChunk@@6B@ retail 0129e404 slots 11 BAD notes 0
+  0 OK 00aa7460 ??_EC3DMeshFileXAnimatedPrimitiveBlockChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+  5 BAD 00aa76c0 ?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ want ?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z
+  6 BAD 00aa76b0 ?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ want ?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z
+  9 BAD 00aa5c20 ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UBEPAVCChunkedFileChunk@@XZ want ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveBlockChunkFactory@@QAEPAVCChunkedFileChunk@@XZ
+  10 BAD 00aa8460 ?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z want ?InitNewInstance@CChunkedFileSuperChunk_Retail@@QBEPAUCChunkedFileChunk_Retail@@PAU2@@Z
+00aa7160.obj ??_7C3DMeshFileXAnimatedPrimitiveChunk@@6B@ retail 0129e278 slots 11 BAD notes 0
+  0 OK 00aa70b0 ??_EC3DMeshFileXAnimatedPrimitiveChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+  5 BAD 00aa76c0 ?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ want ?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z
+  6 BAD 00aa76b0 ?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ want ?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z
+  9 BAD 00aa4cd0 ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ want ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunkFactory@@QAEPAVCChunkedFileChunk@@XZ
+  10 BAD 00aa8460 ?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z want ?InitNewInstance@CChunkedFileSuperChunk_Retail@@QBEPAUCChunkedFileChunk_Retail@@PAU2@@Z
+00aa7160.obj ??_7C3DMeshFileXBoundingBoxChunk@@6B@ retail 0129e2fc slots 11 BAD notes 0
+  0 OK 00aa7160 ??_EC3DMeshFileXBoundingBoxChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+  5 BAD 00aa7640 ?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  6 BAD 00aa7630 ?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  7 BAD 00aa5030 ?ReadFromFile@C3DMeshFileXBoundingBoxChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z want ?ReadFromFile@C3DMeshFileXBoundingBoxChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z;ReadFromFile@C3DMeshFileXBoundingBoxChunkMethods
+  8 BAD 00aa4b90 ?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z want ?WriteToFile@C3DMeshFileXBoundingBoxChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  9 BAD 00aa5250 ?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ want ?CreateNewInstance@C3DMeshFileXBoundingBoxChunkFactory@@QAEPAVCChunkedFileChunk@@XZ
+00aa7160.obj ??_7C3DMeshFileXBoundingSphereChunk@@6B@ retail 0129e2bc slots 11 BAD notes 0
+  0 OK 00aa7120 ??_EC3DMeshFileXBoundingSphereChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+  5 BAD 00aa7640 ?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  6 BAD 00aa7630 ?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  7 BAD 00aa4e40 ?ReadFromFile@C3DMeshFileXBoundingSphereChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z want ?ReadFromFile@C3DMeshFileXBoundingSphereChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z;ReadFromFile@C3DMeshFileXBoundingSphereChunkMethods
+  8 BAD 00aa4b50 ?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z want ?WriteToFile@C3DMeshFileXBoundingSphereChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  9 BAD 00aa4fb0 ?CreateNewInstance@C3DMeshFileXBoundingSphereChunk@@UBEPAVCChunkedFileChunk@@XZ want ?CreateNewInstance@C3DMeshFileXBoundingSphereChunkFactory@@QAEPAVCChunkedFileChunk@@XZ
+00aa7160.obj ??_7C3DMeshFileXLoader@@6B@ retail 0129e450 slots 1 OK notes 0
+  0 OK 00aa7440 ??_EC3DMeshFileXLoader@@UAEPAXI@Z ??_G bytes EQ (30)
+00aa7160.obj ??_7C3DMeshFileXMappingInfoChunk@@6B@ retail 0129e238 slots 11 BAD notes 0
+  0 OK 00aa7070 ??_EC3DMeshFileXMappingInfoChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+  5 BAD 00aa7640 ?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  6 BAD 00aa7630 ?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  8 BAD 00aa4c00 ?WriteToFile@C3DMeshFileXMappingInfoChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z want ?WriteToFile@C3DMeshFileXMappingInfoChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  9 BAD 00aa4c30 ?CreateNewInstance@C3DMeshFileXMappingInfoChunk@@UBEPAVCChunkedFileChunk@@XZ want ?CreateNewInstance@C3DMeshFileXMappingInfoChunkFactory@@QAEPAVCChunkedFileChunk@@XZ
+00aa7160.obj ??_7C3DMeshFileXTextureIndexChunk@@6B@ retail 0129e1f8 slots 11 BAD notes 0
+  0 OK 00aa7030 ??_EC3DMeshFileXTextureIndexChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+  5 BAD 00aa7640 ?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  6 BAD 00aa7630 ?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  9 BAD 00aa4b00 ?CreateNewInstance@C3DMeshFileXTextureIndexChunk@@UBEPAVCChunkedFileChunk@@XZ want ?CreateNewInstance@C3DMeshFileXTextureIndexChunkFactory@@QAEPAVCChunkedFileChunk@@XZ
+00aa7160.obj ??_7C3DMeshFileXTriangleStripChunk@@6B@ retail 0129e380 slots 11 BAD notes 0
+  0 OK 00aa72a0 ??_EC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z ??_G bytes EQ (48)
+  5 BAD 00aa7640 ?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  6 BAD 00aa7630 ?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+00aa7160.obj ??_7C3DMeshFileXUVTangentChunk@@6B@ retail 0129e3c0 slots 11 BAD notes 0
+  0 OK 00aa7370 ??_EC3DMeshFileXUVTangentChunk@@UAEPAXI@Z ??_G bytes EQ (64)
+  5 BAD 00aa7640 ?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  6 BAD 00aa7630 ?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  7 BAD 00aa6a60 ?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z want ?ReadFromFile@C3DMeshFileXUVTangentChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z;ReadFromFile@C3DMeshFileXUVTangentChunkMethods
+  9 BAD 00aa5b30 ?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ want ?CreateNewInstance@C3DMeshFileXUVTangentChunkFactory@@QAEPAVCChunkedFileChunk@@XZ
+00aa7160.obj ??_7C3DMeshFileXVertexDataChunk@@6B@ retail 0129e33c slots 11 BAD notes 0
+  0 OK 00aa7250 ??_EC3DMeshFileXVertexDataChunk@@UAEPAXI@Z ??_G bytes EQ (48)
+  1 BAD 00aa7230 ?GetChunkDescription@C3DMeshFileXVertexDataChunk@@UBE?BVCCharString@@XZ want ?GetChunkDescription@C3DMeshFileXVertexDataChunk_Methods@@QBE?AVCCharString@@XZ
+  5 BAD 00aa7640 ?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  6 BAD 00aa7630 ?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ want ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ
+  9 BAD 00aa59c0 ?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ want ?CreateNewInstance@C3DMeshFileXVertexDataChunkFactory@@QAEPAVCChunkedFileChunk@@XZ;CreateNewInstance
+GATE2 BAD

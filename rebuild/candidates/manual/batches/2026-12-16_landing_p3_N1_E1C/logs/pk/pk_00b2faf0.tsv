@@ -1,0 +1,6 @@
+# leaf ??_GCEnginePrimitiveOcclusionManager@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Clear@C3DVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+EQ_AMBIG	EQ	00b2f760	b	strong	95	95	n	n	??0CEnginePrimitiveOcclusionManager@@QAE@XZ
+EQ_AMBIG	NEQ	00c34320	c	strong	95	76	n	n	??0CEnginePrimitiveOcclusionManager@@QAE@XZ

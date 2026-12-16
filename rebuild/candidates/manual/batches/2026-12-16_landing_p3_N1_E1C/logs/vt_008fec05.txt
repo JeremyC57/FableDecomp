@@ -1,0 +1,3 @@
+008fec05.obj ??_7CAIStateGroup_MinionWorkInInn@@6B@ retail 01288cc8 slots 14 OK notes 0
+  0 OK 008fec05 ??_ECAIStateGroup_MinionWorkInInn@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

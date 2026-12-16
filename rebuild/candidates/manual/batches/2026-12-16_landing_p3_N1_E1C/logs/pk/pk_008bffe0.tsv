@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_GenericLoadProjectileWeapon@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@ABV0@@Z
+EQ	EQ	008c0150	c	strong	47	47	n	n	?Clone@CCreatureAction_GenericLoadProjectileWeapon@@UBEPAVCCreatureActionBase@@XZ

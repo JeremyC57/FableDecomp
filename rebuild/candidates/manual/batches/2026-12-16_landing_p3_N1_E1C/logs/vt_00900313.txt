@@ -1,0 +1,5 @@
+00900313.obj ??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@ retail 01289890 slots 14 OK notes 0
+  0 OK 008fda2e ??_E?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00900313.obj ??_7CAIStateGroup_HandyMan@@6B@ retail 01289ca0 slots 14 OK notes 0
+  0 OK 00900313 ??_ECAIStateGroup_HandyMan@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

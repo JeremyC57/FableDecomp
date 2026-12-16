@@ -1,0 +1,3 @@
+008ffebc.obj ??_7CAIStateGroup_IdleAtHome@@6B@ retail 01289a10 slots 14 OK notes 0
+  0 OK 008ffebc ??_ECAIStateGroup_IdleAtHome@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
