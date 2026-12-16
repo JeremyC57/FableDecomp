@@ -17,11 +17,16 @@ dry run (`logs/TRACKER_DRY.txt`). No address gains a spelling.
 |---|---:|
 | per kit (P4A_E3B) | 19 |
 
-## Yield: 19 of 19 built rows close (100 %, threshold 40 %)
+## Yield: 19 closed of 68 screened (28 %); 19 of 19 built rows close
 How the rows were chosen: from `$S/p4a/e3/screen0.tsv` (the 141 untried E3 addresses), less the 12 E3A closed and the addresses on
-T3, 115 were left. 68 of them name a method that a PDB name set has on the RTTI class and have an engine header. Each of those was
-read; a row was built only when the header already declares the virtual (no shared header changes in this kit) and the port is the
-body unchanged. 18 were built, all byte-EQ, plus the carried 0x00899C90.
+T3, 115 were left. 68 of them name a method that a PDB name set has on the RTTI class and have an engine header. A row was built only
+when the header already declares the virtual (no shared header changes in this kit) and the port is the body unchanged. 18 were built,
+all byte-EQ, plus the carried 0x00899C90.
+- **The 100 % is true by construction, because rows were picked after screening. E3A counted against addresses chosen before building.**
+  In E3A's terms: of the 68 screened, 19 closed (28 %), 23 were read and set aside for a named blocker (below), and 26 were not opened or not
+  probed. The coordinator rules on the 40 % threshold from these numbers.
+- Not opened, all `decl=1` (the next kit, P4A_E3C, starts here): IsRunnable x4 (0x00933310, 0x0093B740, 0x009577E0, 0x00967650),
+  0x00BCFCB0 InitialiseSimulation, the Copy forwarders 0x004E0A00 / 0x004EAD02, and 0x009FC540 HandleFailedAllocation.
 
 | kind | built / passed |
 |---|---:|
@@ -31,7 +36,7 @@ body unchanged. 18 were built, all byte-EQ, plus the carried 0x00899C90.
 | carried: 0x00899C90 CGameScriptInterface::GetPlayerCreatureCombatMultiplier | 1 / 1 |
 | **total** | **19 / 19** |
 
-Read and not built (no T3 line added: they were not attempted, so they stay in the untried pool):
+Read and not built (no T3 line added: they stay in the untried pool):
 - header adds needed (`decl=0` or the base call's callee not declared): CIEngine::Initialise 0x00B232D0 (CInitBaseClass::Initialise is not in
   engine/CInitBaseClass.h), CEnvironment x3 (no virtuals in the header), CAIStateGroup_TavernServer::InitStateGroup, CStreamingFontDataBank,
   CEngineSimulationManager x2, CEngineSurfaceCompositionManager, CSBGoal, CLandscapeBackgroundPatch, C3DMesh2, C3DMeshFilePartitionChunk;
@@ -40,7 +45,7 @@ Read and not built (no T3 line added: they were not attempted, so they stay in t
   `?InitFrames@CGraphicDataBank@@QAEXXZ`, the PDBs' `AAE`), CNavigatorManager::AddNewClassType 0x00A17590 (the header has no CClassFactory base);
 - template / helper bodies in the TU: CMemoryAllocatorFixedSize x2 (helper chunk methods with stand-in names), CTextureReplacementDef::Copy
   (a CArray operator= copy with no home), C3DMeshFileXUVTangentChunk / C3DMeshFileVerticesChunk::ReadFromFile (CArray instances),
-  the CreateNewInstance factories (constructors), CExplosiveTrailDef / CStealthDef::Transfer (CPersistContext::Transfer stand-ins);
+  the ~18 CreateNewInstance factories (not probed: they construct the class, the shape that cost E3A two gate runs; E3C probes two), CExplosiveTrailDef / CStealthDef::Transfer (CPersistContext::Transfer stand-ins);
 - the BankStateBlock Set pair (CFontBankStateBlock / CStreamingFontBankStateBlock): the header's nested CStateBlock is opaque;
 - the CCreatureAction / CCombatAction rows: left for the action family.
 
@@ -90,7 +95,7 @@ Evidence and checks:
 - **Pending overlap:** no pending kit names any of the rows.
 - **Verbatim TU copies (R5):** the grep for "owner TU (from the landed row" finds no copy of any of the 19 owners.
 - **CPhysicsForceModelBase 0x00850410:** not folded. 0x00850330's selection fix (it defines ~CPhysicsCollisionPointsObject explicitly,
-  NODUPLICATES) did not fit this round; it stays on its T3 line.
+  NODUPLICATES) was not attempted this round; it stays on its T3 line.
 
 ## Tables
 - reloc_bindings: 1 delete, `?Write@CDataOutputStream@@QAEXPAX@Z` at 0x00993EB0 (witness 0x005DB210). Its only callers were the six
@@ -99,7 +104,8 @@ Evidence and checks:
 - RESIDUAL_OK.tsv, 1 line: the 8 text hits of step 3b's scan (0x0046FE8A, 0x006808C0, 0x00701E40, 0x00757500, 0x0081ACE0, 0x0081AD50,
   0x008708F0, 0x00995EB0). They spell the virtual slot-4 `Write(const void*, long)`, called through the vftable, and the landed
   `Write(const CByteBlock&)` row 0x00995EB0. None binds 0x00993EB0.
-- self_symbols: 19 respelt, through SELF_SYMBOLS.tsv and booking: 15 replaced, and 4 added for the free stand-ins that had no line
+- self_symbols: 19 respelt, through SELF_SYMBOLS.tsv and booking (SELF_SYMBOLS.tsv writes RELOCATION_MATCH on all 19 lines; run 3 graded
+  0x00A23C20, 0x00BB6DC0 and 0x009E41C0 MATCH, so those three grade cells should read MATCH at landing): 15 replaced, and 4 added for the free stand-ins that had no line
   (0x006CDB00, 0x006CDB10, 0x00A23C20, 0x00BB6DC0).
 - Catalog: 0x00899C90's block re-indented (CATALOG_REINDENT.txt). Catalog Module / oracle / manifest names were already the class names.
 
