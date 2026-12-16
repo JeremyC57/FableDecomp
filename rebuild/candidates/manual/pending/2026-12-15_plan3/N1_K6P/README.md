@@ -1,6 +1,6 @@
 # Plan 3 kit N1_K6P: 0x0082CAC0 is the compiler-generated CMinimapData copy constructor, ported onto engine/CMinimapData.h (K06 group O, second unit)
 
-Staged and gated; nothing is landed. PLAN3 N1 round 8. Gated on origin `35d072a82d` (`logs/GATED_AT.txt`, `logs/land_check.log`); last
+Staged and gated; nothing is landed. PLAN3 N1 round 8. Restaged for a comment only: the scaffolding marker. The staged source's sha1 changed and its object did not, so the kit was not regated. Gated on origin `35d072a82d` (`logs/GATED_AT.txt`, `logs/land_check.log`); last
 line `KIT_N1_K6P_GATES_PASS`.
 
 **Tracker moves: 3** (EXPECTED_MOVES.tsv = tracker):
@@ -22,8 +22,8 @@ line `KIT_N1_K6P_GATES_PASS`.
 - **CEditPrimitiveStats does not.** Its Ego_r layout (88 B) is six ulongs, three CArray<CCharString> and a map, with no CSurface or CTexture.
   Its own copy ctor is Ego_r 0x00887F10, 97 B.
 - **Names, two sources.** Ego_r.pdb and FableWin.pdb both list `CMinimapData(const CMinimapData&)` as *public compiler-generated*.
-  FableWin has its debug body in mini_map_display.obj, proc 171, 165 B. The binder 0x0082CD80 (vector<CMinimapData>::_M_insert_overflow)
-  already binds this spelling.
+  FableWin has its debug body in mini_map_display.obj, proc 171, 165 B. Ego_r lists no proc for it (release: compiler-generated, emitted only
+  where used). The binder 0x0082CD80 (vector<CMinimapData>::_M_insert_overflow) already binds this spelling.
 
 ## The row (one owner, below 0x00840000; a port onto the shared header, no local model)
 - **Before:** the row defined a user-written copy ctor on a row-local `CEditPrimitiveStats` model, with stand-ins `CRetailVector_0082c620`,
@@ -31,11 +31,16 @@ line `KIT_N1_K6P_GATES_PASS`.
 - **After:** it includes engine/CMinimapData.h, engine/CSurface.h, engine/CTexture.h and stlport/fable_containers.h, through their existing
   per-TU opt-ins. The copy ctor is the header's implicit one, emitted as a pick-any COMDAT. That is the compiler-generated shape both PDBs
   give, and no user-written body remains: the wrong-shape-home clause.
-  - Scaffolding: `template void std::_Construct<CMinimapData, CMinimapData>(...)` makes the TU emit it.
+  - Scaffolding: `template void std::_Construct<CMinimapData, CMinimapData>(...)` makes the TU emit it. It carries the standard
+    `// Fidelity: scaffolding, not retail:` marker.
+  - **The scaffolding's exit.** The addresses 0x0082C620..0x0082CEA0 look like one unit's trailing inline block, as particle_emitter's
+    did. When 0x0082CEA0 or 0x0082CD80 is ported onto CMinimapData.h and its object emits the copy ctor, 0x0082CAC0 becomes a thin row
+    of that unit and the instantiation is deleted. No build round is spent on that now.
   - FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY keeps the vector copies out of line.
   - FABLE_RETAIL_CSURFACE_TEXTUREMIPMAP declares the CSurface copy ctor 0x009F2D60. Without it, VC7.1 inlines the copy, giving 92 B v 79 B
     (measured).
-- **One build round.** That covered the probe compiles, then a respell_batch build. The shared tool tries leafeq only for at most one
+- **Built with a lane copy of respell_batch.** One build round covered the probe compiles, then a respell_batch build run from
+  `$S/names10/c1/rb_local.py`, which raises leafeq's callee-pair limit to two. The same change is offered as N1_TOOLS5 patch 02. The shared tool tries leafeq only for at most one
   callee pair, and this row has two (the two vector copy ctors). The build therefore used a lane copy (`$S/names10/c1/rb_local.py`) with
   that limit raised to two, writing one LEAFEQ line per pair. Gate step 7d reads every LEAFEQ line of an address.
 - **The file is renamed** to `CMinimapData_CMinimapData_0082cac0.cpp` / `_test.cpp`, the N1_IDC pattern: FILES add + delete, and
