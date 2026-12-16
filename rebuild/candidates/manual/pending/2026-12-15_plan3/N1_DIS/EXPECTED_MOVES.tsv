@@ -1,3 +1,7 @@
 address	from	to
 00993b50	agree_unverified	agree_pdb
 00993af0	agree_unverified	agree_pdb
+00995dc0	standin	agree_pdb
+00995df0	standin	agree_pdb
+00996ed0	rtti_conflict	agree_pdb
+00997240	rtti_identified	agree_pdb

@@ -1,1 +1,1 @@
-gated on origin/FullDecomp 0cb67a4d6f (docs: PLAN3 kit S2_FC3S has the GetSubDef homes 0x006B0FA0 and 0x005C0CFB emit t); FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names7; KIT_N1_DIS_GATES_PASS
+58d48814b6 (origin/FullDecomp: docs: PLAN3 efficiency addendum (prep is the bottleneck; S1 sweep pilot, range-k)

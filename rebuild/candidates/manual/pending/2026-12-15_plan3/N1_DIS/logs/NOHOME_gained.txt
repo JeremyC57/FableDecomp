@@ -1,0 +1,44 @@
+00993b50	??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00993b50	??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00993b50	??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ	listed: unbooked, unreached
+00993b50	??1CDataInputStream@@UAE@XZ	listed: unbooked, unreached
+00993b50	?GetPosition@CDataInputStream@@UBEKXZ	booked addr EQ (00405fa0, reached)
+00993af0	??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00993af0	??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00993af0	??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ	listed: unbooked, unreached
+00993af0	??1CDataInputStream@@UAE@XZ	listed: unbooked, unreached
+00993af0	?GetPosition@CDataInputStream@@UBEKXZ	booked addr EQ (00405fa0, unreached)
+00993b10	??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00993b10	??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00993b10	??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ	listed: unbooked, unreached
+00993b10	??1CDataInputStream@@UAE@XZ	listed: unbooked, unreached
+00993b10	?GetPosition@CDataInputStream@@UBEKXZ	booked addr EQ (00405fa0, unreached)
+00993b20	??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00993b20	??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00993b20	??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ	listed: unbooked, unreached
+00993b20	??1CDataInputStream@@UAE@XZ	listed: unbooked, unreached
+00996ea0	??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00996ea0	??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00996ea0	??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ	listed: unbooked, unreached
+00996ea0	??1CDataInputStream@@UAE@XZ	listed: unbooked, unreached
+00996ea0	?GetPosition@CDataInputStream@@UBEKXZ	booked addr EQ (00405fa0, unreached)
+00996ed0	??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00996ed0	??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00996ed0	??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ	listed: unbooked, unreached
+00996ed0	??1CDataInputStream@@UAE@XZ	listed: unbooked, unreached
+00996ed0	?GetPosition@CDataInputStream@@UBEKXZ	booked addr EQ (00405fa0, unreached)
+00995dc0	??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00995dc0	??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00995dc0	??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ	listed: unbooked, unreached
+00995dc0	??1CDataInputStream@@UAE@XZ	listed: unbooked, unreached
+00995dc0	?GetPosition@CDataInputStream@@UBEKXZ	booked addr EQ (00405fa0, reached)
+00995df0	??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00995df0	??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00995df0	??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ	listed: unbooked, unreached
+00995df0	??1CDataInputStream@@UAE@XZ	listed: unbooked, unreached
+00995df0	?GetPosition@CDataInputStream@@UBEKXZ	booked addr EQ (00405fa0, reached)
+00997240	??$checked_delete@VCCompressorZlib@@@boost@@YAXPAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00997240	??0?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@PAVCCompressorZlib@@@Z	listed: unbooked, unreached
+00997240	??1?$scoped_ptr@VCCompressorZlib@@@boost@@QAE@XZ	listed: unbooked, unreached
+00997240	??1CDataInputStream@@UAE@XZ	listed: unbooked, unreached
+00997240	?GetPosition@CDataInputStream@@UBEKXZ	booked addr EQ (00405fa0, reached)

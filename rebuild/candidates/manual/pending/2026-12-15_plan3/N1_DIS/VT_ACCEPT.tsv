@@ -1,3 +1,10 @@
 address	verdict
-00993b50	GATE2 BAD, line for line the landed verdict of 0x00993B20 (the other row on engine/CDataInputStream.h that constructs the class; its copies are 28 bytes under its /Os pragma, these 30): the shared header gives the full 11-slot CDataInputStream table, whose PDB slot names 2 / 4 / 7 are landed under stand-in spellings at 0x00405FA0 / 0x00995FB0 / 0x00994D20 (T3 nf318 / nf321 / alias1, unchanged), and the two slot-0 deleting destructors are pick-any copies that call the out-of-line ~CDataStream (pk_all reads them; HEAD had the slot-0 line too). The unit now also emits CDataStream's table (the out-of-line CDataStream()), its one BAD line the same slot-0 ??_G NOTE as 0x00993B20's
-00993af0	GATE2 BAD as 0x00993B50 (its object is that unit, Option S): the same lines as logs/vt_00993b50.expected. HEAD's row-local model emitted only the CDataStream table with the same slot-0 ??_G NOTE
+00993b50	GATE2 BAD (logs/vt_00993b50.expected): the unit now constructs CDataStream, CDataInputStream and CCompressedMemoryDataInputStream through the shared headers, so it emits the three full tables (HEAD's local model: a 1-slot CDataInputStream table with a slot-0 ??_G NOTE). Slot 0 of each is now OK (the unit's ??_G copies are the retail bodies). The BAD lines are the landed stand-in selves the PDB slot names miss: slot 2 0x00405FA0 and slot 4 0x00995FB0 (T3 nf318 / nf321), slot 7 0x00994D20 (T3_ADD 0x00994D20 line), and in the CCompressedMemoryDataInputStream table slot 10 0x00994A40 (T3_ADD 0x00996990 port line); CDataStream's table is OK
+00993af0	GATE2 BAD as 0x00993B50 (Option S: its object is that unit; logs/vt_00993af0.expected, the same lines)
+00993b10	GATE2 BAD as 0x00993B50 (Option S: its object is that unit; logs/vt_00993b10.expected, the same lines)
+00993b20	GATE2 BAD as 0x00993B50 (Option S: its object is that unit; logs/vt_00993b20.expected, the same lines)
+00996ea0	GATE2 BAD as 0x00993B50 (Option S: its object is that unit; logs/vt_00996ea0.expected, the same lines)
+00996ed0	GATE2 BAD as 0x00993B50 (Option S: its object is that unit; logs/vt_00996ed0.expected, the same lines)
+00995dc0	GATE2 BAD as 0x00993B50 (Option S: its object is that unit; logs/vt_00995dc0.expected, the same lines)
+00995df0	GATE2 BAD as 0x00993B50 (Option S: its object is that unit; logs/vt_00995df0.expected, the same lines)
+00997240	GATE2 BAD as 0x00993B50 (Option S: its object is that unit; logs/vt_00997240.expected, the same lines)

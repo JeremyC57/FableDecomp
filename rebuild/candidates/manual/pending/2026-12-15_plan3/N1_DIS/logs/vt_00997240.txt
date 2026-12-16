@@ -1,0 +1,14 @@
+00997240.obj ??_7CCompressedMemoryDataInputStream@@6B@ retail 0129a758 slots 11 BAD notes 0
+  0 OK 00997240 ??_ECCompressedMemoryDataInputStream@@UAEPAXI@Z ??_G bytes EQ (73)
+  2 BAD 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ want ?GetPosition@CDataInputStream_Methods@@QAEKXZ
+  4 BAD 00995fb0 ?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z want ?ReadCompressed@;?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z
+  7 BAD 00994d20 ?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ want ?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ;ReadNullTerminatedWString
+  10 BAD 00994a40 ?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z want ?InternalReadUnbuffered@CCompressedMemoryDataInputStream_Retail@@QAEXPAEJ@Z
+00997240.obj ??_7CDataInputStream@@6B@ retail 0129a6b0 slots 11 BAD notes 0
+  0 OK 00996ed0 ??_ECDataInputStream@@UAEPAXI@Z ??_G bytes EQ (36)
+  2 BAD 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ want ?GetPosition@CDataInputStream_Methods@@QAEKXZ
+  4 BAD 00995fb0 ?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z want ?ReadCompressed@;?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z
+  7 BAD 00994d20 ?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ want ?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ;ReadNullTerminatedWString
+00997240.obj ??_7CDataStream@@6B@ retail 0129a69c slots 4 OK notes 0
+  0 OK 00996ea0 ??_ECDataStream@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 BAD

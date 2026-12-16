@@ -1,3 +1,7 @@
 old_symbol	target
 ??0CDataInputStream@@QAE@PAXJJ@Z	00993b50
 ??0CDataStream@@QAE@XZ	00993af0
+??_GCDataStream@@UAEPAXI@Z	00996ed0
+??0CCompressedMemoryDataInputStream_Retail@@QAE@XZ	00995dc0
+??1CCompressedMemoryDataInputStream_Retail@@QAE@XZ	00995df0
+??_GCCompressedMemoryDataInputStream_Retail@@UAEPAXI@Z	00997240
