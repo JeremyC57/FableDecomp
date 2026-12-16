@@ -2489,3 +2489,4 @@ date	account	item	kind	status	note
 2026-12-16	A	engine/CEnginePrimitiveRenderer2D.h	header	claimed	PLAN4 agent A round 9, kit P4A_C7H (ruling C7-H1): guarded add-only PDB member declaration(s)
 2026-12-16	A	engine/CAIStateGroup_ApprenticeHero.h	header	claimed	PLAN4 agent A round 9, kit P4A_C7H (ruling C7-H1): guarded add-only PDB member declaration(s)
 2026-12-16	A	engine/CThingDeadCreature.h	header	claimed	PLAN4 agent A round 9, kit P4A_C7H (ruling C7-H1): guarded add-only PDB member declaration(s)
+2026-12-16	A	stlport/fable_containers.h	header	claimed	PLAN4 agent B round 8, C6 vector pilot P4B_STL2: first pass on the unmodified header (C5-R1); any edit goes to the coordinator first
