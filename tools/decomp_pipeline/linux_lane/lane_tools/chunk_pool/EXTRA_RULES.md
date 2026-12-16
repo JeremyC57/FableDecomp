@@ -864,3 +864,10 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   ends with two spellings (cheap binders join; otherwise a T3 + EXPECTED_MOVES line, never silently worse than HEAD); run step 3d on
   the full removed set (a further row joins only if both PDBs put it in lib_data_stream.obj and every leaf stays EQ in proc order, else
   stop and book it); step 4b shows only kit rows differ (guarded, declaration-only header opt-in). nf378 lines are struck after landing.
+- **A pick-any copy of a user-written constructor's strong home is removed, not matched** (advisor ruling, 2026-12-16, N2 round 13,
+  0x00AF08D0 `??0CEnginePrimitiveParticleGroup`). Where another row defines a user-written ctor `inline __declspec(noinline)` and so
+  emits a pick-any copy of the home's PDB name, the copying row goes declaration-only (LEAFEQ, 4b only kit rows) in the same kit as the
+  home respell and its binders; the home stays strong. Never make the home pick-any with a never-called scaffolding helper (MakeOne
+  style). Conditions: both PDBs list the ctor in one object only (if header-inline in either, stop and bring it back); every landed
+  definer of the PDB name goes declaration-only in the kit; the copy's comdat_cmp against the home is recorded; the copier's test still
+  links. S2_SUBDEF-4's pick-any route stays for template homes; the compiler-generated wrong-shape-home rule does not apply here.
