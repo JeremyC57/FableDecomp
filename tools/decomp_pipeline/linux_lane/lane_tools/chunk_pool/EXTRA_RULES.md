@@ -871,3 +871,9 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   style). Conditions: both PDBs list the ctor in one object only (if header-inline in either, stop and bring it back); every landed
   definer of the PDB name goes declaration-only in the kit; the copy's comdat_cmp against the home is recorded; the copier's test still
   links. S2_SUBDEF-4's pick-any route stays for template homes; the compiler-generated wrong-shape-home rule does not apply here.
+  **Amendment (advisor, 2026-12-16, S2_PGC):** declaration-only applies only where the PDBs' object order puts the ctor among the
+  unit's own functions. A ctor that sits in an object's header-inline block (Ego_r: the trailing template / inline procs; FableWin
+  Debug: interleaved at first use) is retail's pick-any copy emitted by that unit; it is fixed by unit membership (an Option S thin row
+  of the emitting unit, home pick-any through the inline definition), never by making the inline copier declaration-only. Header-inline
+  needs two witnesses: the unit's VC7.1 object emits the ctor in Ego_r's slot, and the retail addresses of the neighbouring procs run in
+  order around the row. S2_PGC (0x00AF08D0) was stopped mid-gate on this and is held for that route; 0x00AF0880 is the same case.
