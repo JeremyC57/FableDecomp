@@ -1,0 +1,5 @@
+# leaf ?erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@QAE@XZ
+EQ	EQ	005799fd	a,b	pickany	31	31	y	y	??_G?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@std@@YAXPAU?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@0@@Z

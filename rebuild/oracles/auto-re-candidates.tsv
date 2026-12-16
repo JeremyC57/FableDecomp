@@ -2353,7 +2353,7 @@ address	name	length	bytes
 0122a8e0	`anonymous namespace'::`dynamic atexit destructor for 'CLOSE_BRACKET''	10	b94caa3c01e9f64177ff
 0122a8f0	`anonymous namespace'::`dynamic atexit destructor for 'SEPARATOR''	10	b950aa3c01e9e64177ff
 0122a9e0	`dynamic atexit destructor for 'GInkeyBuffer''	10	b9f8b23c01e926fa76ff
-0122a9f0	`dynamic atexit destructor for 'GScratchBuffer'`	10	b998b43c01e916fa76ff
+0122a9f0	`dynamic atexit destructor for 'GScratchBuffer''	10	b998b43c01e916fa76ff
 0122aa60	_global::AtexitDtor_CCharString_at_013d27e4_0122aa60	10	b9e4273d01e9764077ff
 0122aa70	`dynamic atexit destructor for 'CCRCSymbolMap::CurrentFilename''	10	b9e8273d01e9960a77ff
 0122aaa0	_global::Static_SortTreeRecursively_on_013d2834_0122aaa0	10	b934283d01e946d481ff

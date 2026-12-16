@@ -1,0 +1,7 @@
+??0iterator@_Rb_tree_long_COpinionDeedPtr@std@@QAE@ABU012@@Z
+??0iterator@_Rb_tree_long_COpinionDeedPtr@std@@QAE@PAUnode@12@@Z
+??0iterator_pair@_Rb_tree_long_COpinionDeedPtr@std@@QAE@ABUiterator@12@0@Z
+?_M_lower_bound@_Rb_tree_long_COpinionDeedPtr@std@@QBEPAUnode@12@ABJ@Z
+?_M_upper_bound@_Rb_tree_long_COpinionDeedPtr@std@@QBEPAUnode@12@ABJ@Z
+?lower_bound@_Rb_tree_long_COpinionDeedPtr@std@@QAE?AUiterator@12@ABJ@Z
+?upper_bound@_Rb_tree_long_COpinionDeedPtr@std@@QAE?AUiterator@12@ABJ@Z

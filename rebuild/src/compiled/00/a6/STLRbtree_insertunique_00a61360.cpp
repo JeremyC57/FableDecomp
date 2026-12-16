@@ -1,5 +1,8 @@
 // std::_Rb_tree::insert_unique(const value_type& v) -- map<CWideString, CChecksumCacheFile::CEntry> unique insert: walk to the leaf position, step back one node when the walk ended left, and insert only when that node's key sorts before v's key; returns pair<iterator, bool>
-// Leaf: ?insert_unique@
+// Leaf: ?insert_unique@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@2@@Z
+// Widened in place (P4B_STL3, PLAN4 ruling C5-R1): the port onto the shared stlport/fable_map.h was measured NEQ (the header port gains a pick-any copy of _Rb_global<bool>::_M_decrement graded NEQ against its home 0x004294E2 (the /O2 body; retail's copy is size-optimised)), so the
+//   row-local model keeps its body and takes STLport 4.6.2's spelling: _Rb_tree_iterator<V, _Nonconst_traits<V> > and pair's struct class key. LEAFEQ PASS against HEAD.
+//   Was ?insert_unique@?$_Rb_tree@VCWideString@@V?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@V?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@V?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAE?AV?$pair@U?$_Rb_tree_iterator@V?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@std@@_N@2@ABV?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@2@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A61360, 155 bytes (+5 int3), `ret 8` (hidden pair result + v).
 // Callees: CWideString::operator< @ 0x0099AF70 (less<CWideString> inline), _Rb_tree_iterator::operator--() @ 0x00A60890
 //   (out of line, _Rb_global::_M_decrement inlined into it), _Rb_tree::_M_insert @ 0x00A61270.
@@ -28,7 +31,7 @@ public:
 
 namespace std {
 
-template <class T1, class T2> class pair {
+template <class T1, class T2> struct pair {
 public:
     typedef T1 first_type;
     typedef T2 second_type;
@@ -61,8 +64,9 @@ struct _Rb_global {
     static void __cdecl _Rebalance(_Rb_tree_node_base* x, _Rb_tree_node_base*& root);   // 0x0042971D
 };
 
-template <class Value> struct _Rb_tree_iterator {
-    typedef _Rb_tree_iterator<Value> _Self;
+template <class Value> struct _Nonconst_traits { };
+template <class Value, class _Traits> struct _Rb_tree_iterator {
+    typedef _Rb_tree_iterator<Value, _Nonconst_traits<Value> > _Self;
     _Rb_tree_node_base* _M_node;
     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
     __declspec(noinline) _Self& operator--()    // 0x00A60890 (same-TU body; _Rb_global::_M_decrement inline)
@@ -90,7 +94,7 @@ template <class Value> struct _Rb_tree_iterator {
     bool operator==(const _Self& y) const { return _M_node == y._M_node; }
 };
 
-template <class T1> class pair<T1, bool> {
+template <class T1> struct pair<T1, bool> {
 public:
     T1 first;
     bool second;
@@ -100,7 +104,7 @@ public:
 template <class Key, class Value, class KeyOfValue, class Compare, class Alloc> class _Rb_tree {
 public:
     typedef _Rb_tree_node<Value> _Node;
-    typedef _Rb_tree_iterator<Value> iterator;
+    typedef _Rb_tree_iterator<Value, _Nonconst_traits<Value> > iterator;
     _Rb_tree_node_base* _M_header;              // +0x00
     size_t _M_node_count;                       // +0x04
     Compare _M_key_compare;                     // +0x08

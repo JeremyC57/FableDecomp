@@ -1,5 +1,5 @@
 // std::_Rb_tree::insert_equal(const value_type& v) -- multimap insert for the optimiser's contraction multimap (multimap<float, CCountedPointer<CVertexPairContraction>>): descend on the float key, link below the last node visited
-// Leaf: ?insert_equal@?$_Rb_tree@
+// Leaf: ?insert_equal@?$_Rb_tree@MU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Select1st@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@M@2@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@2@ABU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AD54B0, 0x40 bytes, thiscall, `ret 8` (hidden iterator result + the value
 // reference), returns the result pointer.
@@ -10,80 +10,16 @@
 // `ret 14h`; manifest "BTreeNode_InsertValue" is descriptive).
 // Shape: STLport 4.x insert_equal: y = header, x = root; `while (x) { y = x; x = comp(v, key(x)) ? left : right; }`
 // then `return _M_insert(x, y, v)` (w defaults to 0) forwarding the caller's hidden result pointer.
+// Port (P4B_STL3, PLAN4 ruling C5-R1; R7: the shared header's emitted spelling is canonical): the row-local STLport model is replaced
+//   by the unmodified stlport/fable_map.h (FABLE_RETAIL_STLP_MAP, FABLE_RETAIL_STLP_TREE_INSERT_EQUAL_BODY); the row keeps its element types and instantiates the
+//   one member explicitly. LEAFEQ PASS against HEAD (same bytes and relocations under the respell map).
+//   Was ?insert_equal@?$_Rb_tree@MV?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Select1st@V?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@V?$less@M@2@V?$allocator@V?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@V?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@ABV?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@@Z.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_INSERT_EQUAL_BODY
+#include "stlport/fable_map.h"
 struct SCountInfo;
 #include "engine/CCountedPointer.h"
 namespace QuadricOptimiserInternals { class CVertexPairContraction; }
-
-namespace std {
-template <class T> class allocator { };
-template <class T> class less {
-public:
-    bool operator()(const T& a, const T& b) const { return a < b; }
-};
-template <class T1, class T2> class pair {
-public:
-    typedef T1 first_type;
-    T1 first;
-    T2 second;
-};
-template <class P> struct _Select1st {
-    const typename P::first_type& operator()(const P& x) const { return x.first; }
-};
-struct _Rb_tree_node_base {
-    bool                _M_color;                                // +0x00
-    _Rb_tree_node_base* _M_parent;                               // +0x04
-    _Rb_tree_node_base* _M_left;                                 // +0x08
-    _Rb_tree_node_base* _M_right;                                // +0x0C
-};
-template <class V> struct _Rb_tree_node : public _Rb_tree_node_base {
-    V _M_value_field;                                            // +0x10
-};
-template <class V> struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator() { }
-    _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
-    _Rb_tree_iterator(const _Rb_tree_iterator& it) : _M_node(it._M_node) { }
-};
-template <class V, class A> class _Rb_tree_base {
-public:
-    typedef _Rb_tree_node<V> _Node;
-    struct _Header_proxy : public allocator<_Node> {
-        _Node* _M_data;
-    } _M_header;
-};
-template <class K, class V, class KeyOfValue, class Compare, class A> class _Rb_tree : public _Rb_tree_base<V, A> {
-public:
-    typedef _Rb_tree_node<V>       _Node;
-    typedef _Rb_tree_node_base*    _Base_ptr;
-    typedef _Rb_tree_iterator<V>   iterator;
-    unsigned int _M_node_count;
-    Compare      _M_key_compare;
-
-    _Base_ptr& _M_root() const { return this->_M_header._M_data->_M_parent; }
-    static _Base_ptr& _S_left(_Base_ptr x) { return x->_M_left; }
-    static _Base_ptr& _S_right(_Base_ptr x) { return x->_M_right; }
-    static const K& _S_key(_Base_ptr x) { return KeyOfValue()(((_Node*)x)->_M_value_field); }
-
-private:
-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const V& __v, _Base_ptr __w = 0);   // 0x00AD4540
-public:
-    iterator insert_equal(const V& __v);
-};
-
-template <class K, class V, class KeyOfValue, class Compare, class A>
-typename _Rb_tree<K, V, KeyOfValue, Compare, A>::iterator
-_Rb_tree<K, V, KeyOfValue, Compare, A>::insert_equal(const V& __v)
-{
-    _Base_ptr __y = this->_M_header._M_data;
-    _Base_ptr __x = _M_root();
-    while (__x != 0) {
-        __y = __x;
-        __x = _M_key_compare(KeyOfValue()(__v), _S_key(__x)) ? _S_left(__x) : _S_right(__x);
-    }
-    return _M_insert(__x, __y, __v);
-}
-
-typedef pair<const float, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > SContractionEntry;
-template _Rb_tree<float, SContractionEntry, _Select1st<SContractionEntry>, less<float>, allocator<SContractionEntry> >::iterator
-_Rb_tree<float, SContractionEntry, _Select1st<SContractionEntry>, less<float>, allocator<SContractionEntry> >::insert_equal(const SContractionEntry&);
-} // namespace std
+typedef std::pair<const float, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > V;
+typedef std::_Rb_tree<float, V, std::_Select1st<V>, std::less<float>, std::allocator<V> > CPortTree;
+template CPortTree::iterator CPortTree::insert_equal(const V&);

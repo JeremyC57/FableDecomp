@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/78/stdRbtreeCDefStringstdpairconstCDefStringlongstdSelect1ststdpairconstCDefStringl_find_00781670.cpp: new local class CCompareDefString (no shared header)
+NOTE	rebuild/src/compiled/00/81/stdRbtreeunsignedint64stdpairconstunsignedint64CGroupMemberData_Minsert_00813580.cpp: new local class _Nonconst_traits (no shared header)
+NOTE	rebuild/src/compiled/00/a6/STLRbtree_insertunique_00a61360.cpp: new local class _Nonconst_traits (no shared header)
+NOTE	rebuild/tests/01/22/global_GlobalMethodTailThunk0122a9f0_0122a9f0_test.cpp: new local class StaticStringModel (no shared header)

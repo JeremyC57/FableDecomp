@@ -1,0 +1,9 @@
+selection	2	2	same
+size	203	203	same
+value	0	0	same
+bytes	7f6b79c4f79879fd6be48dfa96b48e6726018405	7f6b79c4f79879fd6be48dfa96b48e6726018405	same
+relocs	3	3	same
+  reloc	+2b	type 20	_malloc
+  reloc	+5d	type 20	_malloc
+  reloc	+b1	type 20	?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+IDENTICAL

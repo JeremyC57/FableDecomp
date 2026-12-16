@@ -1,6 +1,8 @@
 // std::_Rb_tree::_M_upper_bound(const key_type& k) const -- (map<NUISystem::CComponent*, NUISystem::CComponent* >) STLport upper bound: the first node whose key is greater than k, the header when none; the key compare (an unsigned 4-byte less) is inline
-// Leaf: ?_M_upper_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QBEPAU_Rb_tree_node_base@2@ABQAVCComponent@NUISystem@@@Z
+// Leaf: ?_M_upper_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@ABEPAU_Rb_tree_node_base@2@ABQAVCComponent@NUISystem@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0042AEB5, 37 bytes, thiscall `ret 4`, the node pointer in eax (a size-optimised /Os module: unaligned entry).
+// Respelt (P4B_STL3): access letter Q -> A; the shared stlport/fable_map.h port of the caller 0x0042C058 calls the private
+//   STLport member, as the landed sibling self 0x0042AE90 is already spelt.
 // Identity (proven): std::_Rb_tree<NUISystem::CComponent*, pair<NUISystem::CComponent* const, NUISystem::CComponent*>, _Select1st<...>, less<NUISystem::CComponent*>, allocator<...> >::_M_upper_bound(const key_type&) const; evidence: its callers are the landed equal_range 0x0042C058 (0x0042C060, `pair(lower_bound(k), upper_bound(k))`, upper first) and the upper_bound(k) wrapper 0x0042B8E8 (0x0042B8EC) of the tree behind CTCInventoryTrade::ItemBuyLists / ItemSellLists (Ego_r.pdb map<NUISystem::CComponent*, NUISystem::CComponent*>, per that landed equal_range: erase(const key&) 0x0042CDE0 <- the thunks on this+0x20C / this+0x200)
 // Label: the manifest's "BinarySearchTree_FindByUintComparator" is a descriptive placeholder (family J043: five byte-identical upper bounds over 4-byte unsigned keys,
 //   each its own COMDAT; retail has no identical-code folding, so each address is one tree type).
@@ -55,6 +57,7 @@ public:
     static _Link_type _S_right(_Base_ptr __x) { return (_Link_type)__x->_M_right; }
     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
+private:                                               // STLport 4.6.2 _tree.h: _M_upper_bound is private (P4B_STL3, R7 port class)
     _Base_ptr _M_upper_bound(const _Key& __k) const;
 };
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>

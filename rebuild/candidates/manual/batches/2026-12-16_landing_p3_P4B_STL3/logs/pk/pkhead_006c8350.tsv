@@ -1,0 +1,8 @@
+# leaf ?equal_range@_Rb_tree_long_COpinionDeedPtr@std@@QAE?AUiterator_pair@12@ABJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@_Rb_tree_long_COpinionDeedPtr@std@@QAE@PAUnode@12@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0iterator@_Rb_tree_long_COpinionDeedPtr@std@@QAE@ABU012@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0iterator_pair@_Rb_tree_long_COpinionDeedPtr@std@@QAE@ABUiterator@12@0@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?_M_lower_bound@_Rb_tree_long_COpinionDeedPtr@std@@QBEPAUnode@12@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?_M_upper_bound@_Rb_tree_long_COpinionDeedPtr@std@@QBEPAUnode@12@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?lower_bound@_Rb_tree_long_COpinionDeedPtr@std@@QAE?AUiterator@12@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?upper_bound@_Rb_tree_long_COpinionDeedPtr@std@@QAE?AUiterator@12@ABJ@Z

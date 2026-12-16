@@ -1,5 +1,8 @@
 // std::_Rb_tree<unsigned __int64,std::pair<const unsigned __int64,CGroupMemberData>,...>::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- STLport red-black tree node insertion under parent y for the creature group's member map
-// Leaf: ?_M_insert@?$_Rb_tree@
+// Leaf: ?_M_insert@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CB_KVCGroupMemberData@@@2@0@Z
+// Widened in place (P4B_STL3, PLAN4 ruling C5-R1): the port onto the shared stlport/fable_map.h was measured NEQ (the header's _M_create_node is not expanded in this TU's _M_insert (an out-of-line call where retail expands malloc + the pair copy: LEAFEQ FAIL)), so the
+//   row-local model keeps its body and takes STLport 4.6.2's spelling: _Rb_tree_iterator<V, _Nonconst_traits<V> > and the fifth parameter class _Alloc = allocator<V>. LEAFEQ PASS against HEAD.
+//   Was ?_M_insert@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CB_KVCGroupMemberData@@@2@0@Z.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe @ 0x00813580, 192 bytes, `ret 14h`: __fastcall (the tree -> ebx), the hidden iterator result, x, y,
 //   the value reference and the hint w on the stack.
@@ -28,6 +31,7 @@ public:
 };
 
 namespace std {
+template <class _Tp> class allocator;
 template <class T1, class T2> struct pair {
     typedef T1 first_type;
     typedef T2 second_type;
@@ -72,18 +76,19 @@ struct _Rb_tree_base_iterator {
         }
     }
 };
-template <class V> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+template <class V> struct _Nonconst_traits { };
+template <class V, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
     _Rb_tree_iterator() { }
     _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
-    _Rb_tree_iterator<V> operator++(int) { _Rb_tree_iterator<V> tmp = *this; _M_increment(); return tmp; }
-    bool operator==(const _Rb_tree_iterator<V>& y) const { return _M_node == y._M_node; }
-    bool operator!=(const _Rb_tree_iterator<V>& y) const { return _M_node != y._M_node; }
+    _Rb_tree_iterator<V, _Nonconst_traits<V> > operator++(int) { _Rb_tree_iterator<V, _Nonconst_traits<V> > tmp = *this; _M_increment(); return tmp; }
+    bool operator==(const _Rb_tree_iterator<V, _Nonconst_traits<V> >& y) const { return _M_node == y._M_node; }
+    bool operator!=(const _Rb_tree_iterator<V, _Nonconst_traits<V> >& y) const { return _M_node != y._M_node; }
 };
-template <class Key, class Value, class KeyOfValue, class Compare>
+template <class Key, class Value, class KeyOfValue, class Compare, class _Alloc = allocator<Value> >
 class _Rb_tree {
 public:
     typedef _Rb_tree_node<Value>* _Link_type;
-    typedef _Rb_tree_iterator<Value> iterator;
+    typedef _Rb_tree_iterator<Value, _Nonconst_traits<Value> > iterator;
     _Rb_tree_node_base* _M_header;                           // +0x00 (heap-allocated header node)
     unsigned int _M_node_count;                              // +0x04
     Compare _M_key_compare;
@@ -131,9 +136,9 @@ template <class Pair> struct _Select1st { const typename Pair::first_type& opera
 typedef std::pair<const unsigned __int64, CGroupMemberData> SMemberValue;
 typedef std::_Rb_tree<unsigned __int64, SMemberValue, std::_Select1st<SMemberValue>, std::less<unsigned __int64> > CMemberTree;
 
-template <class Key, class Value, class KeyOfValue, class Compare>
-typename std::_Rb_tree<Key, Value, KeyOfValue, Compare>::iterator
-std::_Rb_tree<Key, Value, KeyOfValue, Compare>::_M_insert(_Rb_tree_node_base* x_, _Rb_tree_node_base* y_, const Value& v,
+template <class Key, class Value, class KeyOfValue, class Compare, class _Alloc>
+typename std::_Rb_tree<Key, Value, KeyOfValue, Compare, _Alloc>::iterator
+std::_Rb_tree<Key, Value, KeyOfValue, Compare, _Alloc>::_M_insert(_Rb_tree_node_base* x_, _Rb_tree_node_base* y_, const Value& v,
                                                           _Rb_tree_node_base* w_)
 {
     _Link_type w = (_Link_type)w_;

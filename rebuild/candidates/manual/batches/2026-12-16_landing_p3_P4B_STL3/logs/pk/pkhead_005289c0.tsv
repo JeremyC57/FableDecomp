@@ -1,0 +1,6 @@
+# leaf ?_M_create_node@CNPCNameMapTree@@QAEPAU?$_Rb_tree_node@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@@ABU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?allocate@CNPCNameMapTree@@SAPAU?$_Rb_tree_node@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0?$pair@VCCharString@@VCWideString@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$_Construct@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@U12@@std@@YAXPAU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@0@ABU10@@Z
