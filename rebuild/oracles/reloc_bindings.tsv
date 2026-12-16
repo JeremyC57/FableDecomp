@@ -2892,8 +2892,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCombatAction_WillForcePushInto@@6B@	012804fc	008c3c80
 ??_7CCombatAction_WillHealRelease@@6B@	01280644	008c3cb0
 ?BaseInit@CCreatureAction_ScorpionRecover_Methods@@QAEXXZ	00857520	008c3ee0
-?Destroy_008c57e0@@YIXPAX@Z	008c57e0	008c58f0
-?Destroy_008c57f0@@YIXPAX@Z	008c57f0	008c5980
 ??0CCreatureAction_ScorpionChargeInto@@QAE@ABV0@@Z	008c5d40	008c5d10
 ??0CCreatureAction_ScorpionCharge@@QAE@ABV0@@Z	008c5dc0	008c5d90
 ??_7CCreatureAction_WaspQueenDiveAttack@@6B@	01281304	008c5ed0
@@ -34184,8 +34182,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?RushForwards@CTCAssassinRush@@AAEXXZ	007aac50	007ab190
 ?OnActivate@CModeStandBase@@QAEXXZ	008621a0	008d87c0
 ??_7CModeConversation@NCreatureMode@@6B@	01285990	008d9220
-?GetAnimGroupName@@YIABVCCharString@@J@Z	004cd9c0	008d9220
-?GetAttitude@CTCTalk@@QBEJXZ	006e3180	008d9220
 ?ApplyColourFilter@CEngineScreenEffectColourFilter@@AAEXXZ	00b5a3f0	00b5af60
 ?AttachParticles@CTCLight@@QAEXXZ	00641260	006412b0
 ?RemovePrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCPrimitive@2@@Z	004bf920	006412b0
@@ -46132,3 +46128,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z	00892810	00892810
 ?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z	00896120	00896120
 ?Update@CAIStateGroup_SitInPub@@MAEXXZ	0094b740	0094b740
+?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z	008c57e0	008c58f0
+?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z	008c57f0	008c5980
+?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z	004cd9c0	008d9220

@@ -1,0 +1,6 @@
+??0CCountedPointer_008c57e0@@QAE@PAX@Z	008c58f0
+??0CCountedPointer_008c57f0@@QAE@PAX@Z	008c5980
+?Destroy_008c57e0@@YIXPAX@Z	008c57e0
+?Destroy_008c57f0@@YIXPAX@Z	008c57f0
+?GetAnimGroupName@@YIABVCCharString@@J@Z	004cd9c0
+?GetAttitude@CTCTalk@@QBEJXZ	006e3180

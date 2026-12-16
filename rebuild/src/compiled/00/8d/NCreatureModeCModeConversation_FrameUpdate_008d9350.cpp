@@ -1,9 +1,12 @@
 // NCreatureMode::CModeConversation::FrameUpdate() -- follow the talk component's attitude: when it changes, make it current, re-target the filter at the attitude's animation group and ask for an idle reset; then the base frame update
-// Leaf: ?FrameUpdate@CModeConversation
+// Leaf: ?FrameUpdate@CModeConversation@NCreatureMode@@UAEXXZ
+// Name fix (PLAN3 S2_08, Ego_r.pdb + FableWin.pdb): EConversationAttitude is the PDB enum (MS forward enum, int-sized; was `typedef long`),
+//   so CTCTalk::GetAttitude 0x006E3180 binds ?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ, and GetAnimGroupName 0x004CD9C0 is the
+//   static __fastcall member ?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z (was a free function).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D9350, 99 bytes (+ int3 padding), `ret`; vtable 0x01285990 slot 3.
 // Callees: CVectorMap::LowerBound (const) @ 0x004365B0 (inlined CTCTalk lookup, interface 15 = bit 15 of the +0x20 dword),
-//   CTCTalk::GetAttitude @ 0x006E3180, GetAnimGroupName(EConversationAttitude) @ 0x004CD9C0 (`__fastcall`),
+//   CTCTalk::GetAttitude @ 0x006E3180, CConversationAttitude::GetAnimGroupName(EConversationAttitude) @ 0x004CD9C0 (`__fastcall`),
 //   CAnimFilterOfGroup::SetCurrentGroupName @ 0x0073DFF0, CModeBase::FrameUpdate @ 0x0073AC50 (qualified).
 // Name: FableWin.pdb `?FrameUpdate@CModeConversation@NCreatureMode@@UAEXXZ` (slot 3).
 // Layout: Ego_r.pdb CModeConversation (0x34, matches retail): CurrentAttitude +0x1c, InitialAttitude +0x20, Filter +0x24,
@@ -13,9 +16,10 @@
 class CCharString;
 class CTCBase;
 
-typedef long EConversationAttitude;
+enum EConversationAttitude;                    // MS forward enum (int-sized), the PDB type
 
-const CCharString& __fastcall GetAnimGroupName(EConversationAttitude attitude);   // 0x004CD9C0
+#define FABLE_RETAIL_CCONVERSATIONATTITUDE_GETANIMGROUPNAME
+#include "engine/CConversationAttitude.h"
 
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
@@ -57,7 +61,7 @@ void NCreatureMode::CModeConversation::FrameUpdate()
         EConversationAttitude attitude = talk->GetAttitude();
         if (attitude != CurrentAttitude) {
             CurrentAttitude = attitude;
-            Filter.SetCurrentGroupName(GetAnimGroupName(attitude));
+            Filter.SetCurrentGroupName(CConversationAttitude::GetAnimGroupName(attitude));
             ResetIdleAnim = true;
         }
     }

@@ -150643,14 +150643,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008c58f0'
-        Module = 'CCountedPointer<CModeScorpionKingTailPlunge>'
+        Module = 'CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>'
         Source = '00/8c/CCountedPointerCModeScorpionKingTailPlunge_CCountedPointerT_008c58f0.cpp'
         TestSource = '00/8c/CCountedPointerCModeScorpionKingTailPlunge_CCountedPointerT_008c58f0_test.cpp'
         PassPattern = '008c58f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008c5980'
-        Module = 'CCountedPointer<CModeScorpionKingVulnerable>'
+        Module = 'CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>'
         Source = '00/8c/CCountedPointerCModeScorpionKingVulnerable_CCountedPointerT_008c5980.cpp'
         TestSource = '00/8c/CCountedPointerCModeScorpionKingVulnerable_CCountedPointerT_008c5980_test.cpp'
         PassPattern = '008c5980_TEST PASS'

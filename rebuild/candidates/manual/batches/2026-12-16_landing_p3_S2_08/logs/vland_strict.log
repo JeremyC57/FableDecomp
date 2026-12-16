@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008c58f0   RELOCATION_MATCH PASS   CCountedPointer
+008c5980   RELOCATION_MATCH PASS   CCountedPointer
+
+WINS: 2
+  008c58f0 RELOCATION_MATCH CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>::??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z
+  008c5980 RELOCATION_MATCH CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>::??0?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@PAVCModeScorpionKingVulnerable@NCreatureMode@@@Z

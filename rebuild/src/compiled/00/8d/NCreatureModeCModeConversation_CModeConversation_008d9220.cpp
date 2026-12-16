@@ -1,11 +1,14 @@
 // NCreatureMode::CModeConversation::CModeConversation(CThing*) -- conversation mode with the default attitude (1); adopts the owner's CTCTalk attitude when the thing has one
 // Leaf: ??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@@Z
+// Name fix (PLAN3 S2_08, Ego_r.pdb + FableWin.pdb): EConversationAttitude is the PDB enum (MS forward enum, int-sized; was `typedef long`),
+//   so CTCTalk::GetAttitude 0x006E3180 binds ?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ, and GetAnimGroupName 0x004CD9C0 is the
+//   static __fastcall member ?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z (was a free function).
 // Naming (NF455, r454b): the constructor takes `CThing&`, ??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CModeConversation@NCreatureMode@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D9220, 160 bytes (padding included).
 // Shape: CModeBase ctor (0x0073EAC0), vtable 0x01285990 (rtti NCreatureMode::CModeConversation),
 // CurrentAttitude (+0x1c) = InitialAttitude (+0x20) = 1, the CAnimFilterOfGroup Filter (+0x24) built
-// out of line (0x0073E8F0) from GetAnimGroupName(1) (0x004CD9C0, __fastcall, returns the group's
+// out of line (0x0073E8F0) from CConversationAttitude::GetAnimGroupName(1) (0x004CD9C0, __fastcall, returns the group's
 // CCharString), ResetIdleAnim (+0x30) = true. The body looks up the owner's interface 15 (CTCTalk)
 // with the inlined out-parameter GetInterface (present bit 15 of the +0x20 bitset, LowerBound
 // 0x004365B0 on the +0x44 vector map with the key in the dead argument slot); when present it reads
@@ -15,9 +18,10 @@
 class CCharString;
 class CTCBase;
 
-typedef long EConversationAttitude;
+enum EConversationAttitude;                    // MS forward enum (int-sized), the PDB type
 
-const CCharString& __fastcall GetAnimGroupName(EConversationAttitude attitude);   // 0x004CD9C0
+#define FABLE_RETAIL_CCONVERSATIONATTITUDE_GETANIMGROUPNAME
+#include "engine/CConversationAttitude.h"
 
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
@@ -56,9 +60,9 @@ struct CModeConversation : CModeBase {
 
 CModeConversation::CModeConversation(CThing& thing)
     : CModeBase(&thing)
-    , CurrentAttitude(1)
-    , InitialAttitude(1)
-    , Filter(GetAnimGroupName(1))
+    , CurrentAttitude((EConversationAttitude)1)
+    , InitialAttitude((EConversationAttitude)1)
+    , Filter(CConversationAttitude::GetAnimGroupName((EConversationAttitude)1))
     , ResetIdleAnim(true)
 {
     const CTCTalk* talk;
@@ -67,7 +71,7 @@ CModeConversation::CModeConversation(CThing& thing)
         InitialAttitude = attitude;
         if (attitude != CurrentAttitude) {
             CurrentAttitude = attitude;
-            Filter.SetCurrentGroupName(GetAnimGroupName(attitude));
+            Filter.SetCurrentGroupName(CConversationAttitude::GetAnimGroupName(attitude));
         }
     }
 }

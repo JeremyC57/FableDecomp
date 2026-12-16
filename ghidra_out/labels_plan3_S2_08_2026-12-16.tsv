@@ -1,0 +1,5 @@
+address	name	evidence
+008c58f0	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>::CCountedPointer	PLAN3 S2_08, one PDB: FableWin.pdb Debug\combat_action_scorpion.obj proc 78; bound by 0x008C48A0
+008c5980	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>::CCountedPointer	PLAN3 S2_08, one PDB: FableWin.pdb Debug\combat_action_scorpion.obj proc 81; bound by 0x008C4990
+008c57e0	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>::DeleteData	PLAN3 S2_08, one PDB: FableWin.pdb Debug\combat_action_scorpion.obj proc 84; the deleter the TailPlunge constructor 0x008C58F0 stores
+008c57f0	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>::DeleteData	PLAN3 S2_08, one PDB: FableWin.pdb Debug\combat_action_scorpion.obj proc 85; the deleter the Vulnerable constructor 0x008C5980 stores

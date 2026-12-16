@@ -14414,8 +14414,8 @@ address	symbol	status	leaf_given
 008c52c0	?FinishAction@CCreatureAction_WaspQueenDeath@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_WaspQueenDeath@@UAEXXZ
 008c5490	?FinishAction@CCreatureAction_ScorpionChargeInto@@UAEXXZ	RELOCATION_MATCH	FinishAction
 008c55b0	?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_ScorpionCharge
-008c58f0	??0CCountedPointer_008c57e0@@QAE@PAX@Z	RELOCATION_MATCH	CCountedPointer(T*)
-008c5980	??0CCountedPointer_008c57f0@@QAE@PAX@Z	RELOCATION_MATCH	CCountedPointer(T*)
+008c58f0	??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z
+008c5980	??0?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@PAVCModeScorpionKingVulnerable@NCreatureMode@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@PAVCModeScorpionKingVulnerable@NCreatureMode@@@Z
 008c5b30	??0CCreatureAction_WaspQueenDie@@QAE@PAVCThingCreatureBase@@J@Z	RELOCATION_MATCH	??0CCreatureAction_WaspQueenDie@
 008c5b90	?IsBlockable@CCreatureAction_ScorpionChargeInto@@UBE_NXZ	MATCH	?IsBlockable@CCreatureAction_ScorpionChargeInto@@UBE_NXZ
 008c5ba0	?IsToFaceMovementDirection@CCreatureAction_ScorpionChargeInto@@UBE_NXZ	MATCH	IsToFaceMovementDirection
@@ -30617,3 +30617,6 @@ address	symbol	status	leaf_given
 00993b10	??1CDataStream@@UAE@XZ	RELOCATION_MATCH	??1CDataStream@@UAE@XZ
 00993b20	??0CDataInputStream@@QAE@XZ	RELOCATION_MATCH	??0CDataInputStream@@QAE@XZ
 00995df0	??1CCompressedMemoryDataInputStream@@UAE@XZ	RELOCATION_MATCH	??1CCompressedMemoryDataInputStream@@UAE@XZ
+008ce040	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+008ce100	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+008d92c0	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z	RELOCATION_MATCH	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z

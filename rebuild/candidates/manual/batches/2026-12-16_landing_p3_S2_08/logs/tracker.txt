@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	004cd9c0	split_fixable	->	agree_pdb	1	?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z
+MOVE	008c57e0	standin	->	agree_pdb	1	
+MOVE	008c57f0	standin	->	agree_pdb	1	
+MOVE	008c58f0	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z
+MOVE	008c5980	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@PAVCModeScorpionKingVulnerable@NCreatureMode@@@Z
+MOVE	008ce040	split_fixable	->	agree_pdb	1	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+MOVE	008ce100	split_fixable	->	agree_pdb	1	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+MOVE	008d92c0	split_fixable	->	agree_pdb	1	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,25 @@
+addr       parity           behav  name
+008ce040   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008ce040   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008ce040   WARN SHARED_HEADER_AVAILABLE CCreatureAction_CastAssassinRush (engine/CCreatureAction_CastAssassinRush.h)
+008ce040   RELOCATION_MATCH PASS   CCreatureAction_CastAssassinRush
+008ce100   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008ce100   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008ce100   WARN SHARED_HEADER_AVAILABLE CCreatureAction_CastAssassinRush (engine/CCreatureAction_CastAssassinRush.h)
+008ce100   RELOCATION_MATCH PASS   CCreatureAction_CastAssassinRush
+008d9220   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+008d9220   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d9220   RELOCATION_MATCH PASS   CModeConversation
+008d92c0   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+008d92c0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d92c0   RELOCATION_MATCH PASS   CModeConversation
+008d9350   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+008d9350   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d9350   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 5
+  008ce040 RELOCATION_MATCH CCreatureAction_CastAssassinRush::??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+  008ce100 RELOCATION_MATCH CCreatureAction_CastAssassinRush::??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+  008d9220 RELOCATION_MATCH NCreatureMode::CModeConversation::??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@@Z
+  008d92c0 RELOCATION_MATCH NCreatureMode::CModeConversation::??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z
+  008d9350 RELOCATION_MATCH NCreatureMode::CModeConversation::?FrameUpdate@CModeConversation@NCreatureMode@@UAEXXZ
