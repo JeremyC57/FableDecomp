@@ -1012,4 +1012,7 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   - R11d: a slot anchor's name must be virtual in both PDBs. Every slot address a proof uses must be a function start. A TPI
     introducing slot (same N in Ego_r and FableWin) anchors a slot's meaning only in a chain whose zero shift an independent
     agree_pdb witness at slot >= N shows; editor-build shifted chains (CTC) get no TPI anchor.
+  - R7d / R7e: STLport spellings rest on the vendor header retail compiled (the PDBs hold no STLport names). A header departure
+    from the vendor release is fixed per member, never in one combined kit, and only after no other pointer-header release is
+    shown to spell the header's forms together (else it is a version question: park unless bytes pin the release).
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
