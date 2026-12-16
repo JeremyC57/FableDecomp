@@ -1,0 +1,54 @@
+00812e20	t3	CTCCreatureGroup	30	DeactivateMember	R:[34] F:[34]	no_own_slot		006869b0@27(+2);00813010@28(+4)
+00813100	t3	CTCCreatureGroup	29	RemoveMember	R:[33] F:[33]	no_own_slot		006869b0@27(+2);00813010@28(+4)
+00b21630	sibling	NParticleEngine::CPSCSplineBase	16	WriteBinary	R:[16] F:[16]	TPI_ANCHOR	00b209c0@31 ?GetApproximateSplineLength@CPSCSplineBase@NParticleEngine@@UAEMXZ	
+00541230	t3	NUISystem::CDynamicList	148	DeleteChild	R:[148] F:[148]	TPI_ANCHOR	00540e40@149 ?GetScrollingChildren@CDynamicList@NUISystem@@UAEAAV?$vector@PAVCCompo	
+005414a0	t3	NUISystem::CDynamicList	147	InsertChild	R:[147] F:[147]	TPI_ANCHOR	00540e40@149 ?GetScrollingChildren@CDynamicList@NUISystem@@UAEAAV?$vector@PAVCCompo	
+00543ee0	sibling	NUISystem::CParticleEffect	2	Draw	R:[2] F:[2]	TPI_ANCHOR	0041c650@141 ?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ	
+00546c90	t3	NUISystem::CTextContainer	59	AddChild	R:[59] F:[59]	TPI_ANCHOR	0041c650@141 ?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ	
+00548790	t3	NUISystem::CTextSlider	143	GetValueFromProfile	R:[143] F:[143]	no_witness		
+00550be0	t3	NUISystem::CMesh	148	SetOrientation	R:[148] F:[148]	no_witness		
+0055b8f0	t3	NUISystem::CHoverable	142	IsHovered	R:[142] F:[142]	TPI_ANCHOR	0055bf10@145 ?UpdateHovering@CHoverable@NUISystem@@MAEXXZ	
+0059a238	t3	NUISystem::CFrontEndManager	8	Action	R:[8] F:[8]	no_witness		
+00658020	t3	NPlayerGui::CDrawAbilityButtonsPC	9	DrawExpressionButton	R:[8, 9] F:[8, 9]	no_witness		006579e0@5(+1);00657ac0@6(+-1)
+00692150	sibling	NCreatureAction::CActionEventTriggerParticle	2	GetHook	R:[2] F:[2]	TPI_ANCHOR	00870e00@4 ?SetDataFromString@CActionEventTriggerParticle@NCreatureAction@@MAE_NA	
+00692190	sibling	NCreatureAction::CActionEventCameraShake	2	GetHook	R:[2] F:[2]	TPI_ANCHOR	00870fc0@4 ?SetDataFromString@CActionEventCameraShake@NCreatureAction@@MAE_NABVCC	
+006921d0	sibling	NCreatureAction::CActionEventSound	2	GetHook	R:[2] F:[2]	no_witness		
+00692210	sibling	NCreatureAction::CActionEventShot	2	GetHook	R:[2] F:[2]	no_witness		
+00692250	sibling	NCreatureAction::CActionEventExplosion	2	GetHook	R:[2] F:[2]	TPI_ANCHOR	00871290@4 ?SetDataFromString@CActionEventExplosion@NCreatureAction@@MAE_NABVCCha	
+00695480	sibling	NCreatureAction::CActionEventCameraShake	3	Alloc	R:[3] F:[3]	TPI_ANCHOR	00870fc0@4 ?SetDataFromString@CActionEventCameraShake@NCreatureAction@@MAE_NABVCC	
+006954f0	sibling	NCreatureAction::CActionEventSound	3	Alloc	R:[3] F:[3]	no_witness		
+00695560	sibling	NCreatureAction::CActionEventShot	3	Alloc	R:[3] F:[3]	no_witness		
+00695710	sibling	NCreatureAction::CActionEventRemoveObject	3	Alloc	R:[3] F:[3]	TPI_ANCHOR	00870de0@4 ?SetDataFromString@CActionEventRemoveObject@NCreatureAction@@MAE_NABVC	
+006b13d0	derived	CTCPhysicsBase	28	GetOffsetVector	R:[30] F:[30]	no_own_slot		006869b0@27(+2)
+00714f60	sibling	NTCScriptedControl::CActionOverheadTalkToThing	6	DisplayText	R:[6] F:[6]	no_witness		
+00718d90	sibling	NTCScriptedControl::CActionTalkedTo	4	GetActionName	R:[4] F:[4]	TPI_ANCHOR	00712000@5 ?OnCleanup@CActionBase@CTCScriptedControl@@UAEXXZ	
+00725290	t3	CTCPhysicsControlled	97	UpdateOnSurface	R:[101] F:[101]	no_own_slot		006869b0@27(+2);00724d30@28(+2);00724d50@29(+2)
+00728400	sibling	CTCRandomAppearanceMorph	12	Copy	R:[12] F:[12]	TPI_ANCHOR	006869a0@26 ?GlobalUpdate@CTCBase@@UAEX_N@Z	
+00759b40	sibling	CTCPhysicsRigidBody	71	GetRHSet	R:[73, 74] F:[73, 74]	no_own_slot		006869b0@27(+2);0075bff0@28(+2);006b13f0@29(+2)
+007611c0	sibling	NShape::CBasicShape	4	IsPosInShape	R:[4] F:[4]	TPI_ANCHOR	007634e0@5 ?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ	
+007803f0	sibling	CTCFlammable	16	OnSetInLimbo	R:[16] F:[16]	TPI_ANCHOR	006869a0@26 ?GlobalUpdate@CTCBase@@UAEX_N@Z	
+00787c34	sibling	CTCProjectileTrap	31	ResetTrap	R:[35] F:[35]	no_own_slot		006869b0@27(+2);00787ca5@30(+4)
+00787e12	sibling	CTCProjectileTrap	29	UpdateTrap	R:[33] F:[33]	no_own_slot		006869b0@27(+2)
+007e9360	sibling	CTCAvoidRegionExit	16	OnSetInLimbo	R:[16] F:[16]	TPI_ANCHOR	006869a0@26 ?GlobalUpdate@CTCBase@@UAEX_N@Z	
+00812eb0	t3	CTCCreatureGroup	31	ActivateMember	R:[35] F:[35]	no_own_slot		006869b0@27(+2);00813010@28(+4)
+00813860	t3	CTCCreatureGroupTag	29	RemoveMember	R:[33] F:[33]	no_own_slot		006869b0@27(+2);00813010@28(+4)
+008138a0	t3	CTCCreatureGroupTag	30	DeactivateMember	R:[34] F:[34]	no_own_slot		006869b0@27(+2);00813010@28(+4)
+00815770	t3	NHitLocations::CPhysicalPrimitiveMesh	8	GetFirstIntersectionWithTriangle	R:[8] F:[8]	TPI_ANCHOR	00815200@11 ?GetBoundingSphere@CPhysicalPrimitiveMesh@NHitLocations@@UBEXABVCThing	
+00870c50	sibling	NCreatureAction::CActionEventSound	1	Dispatch	R:[1] F:[1]	no_witness		
+008db240	sibling	NCreatureMode::CModeDragonLanded	3	FrameUpdate	R:[3] F:[3]	TPI_ANCHOR	00739ea0@11 ?IsRemoveOnDeactivate@CModeBase@CTCCreatureModeManager@@UBE_NXZ	
+008db460	derived	NCreatureMode::CModeDragonHover	3	FrameUpdate	R:[3] F:[3]	TPI_ANCHOR	00739ea0@11 ?IsRemoveOnDeactivate@CModeBase@CTCCreatureModeManager@@UBE_NXZ	
+00903570	sibling	NTCScriptedControl::CActionPlayAnimation	4	GetActionName	R:[4] F:[4]	TPI_ANCHOR	00712000@5 ?OnCleanup@CActionBase@CTCScriptedControl@@UAEXXZ	
+009035f0	sibling	NTCScriptedControl::CActionPlayCombatAnimation	4	GetActionName	R:[4] F:[4]	TPI_ANCHOR	00712000@5 ?OnCleanup@CActionBase@CTCScriptedControl@@UAEXXZ	
+00af9620	sibling	NParticleEngine::CPSCRenderSprite	16	WriteBinary	R:[16] F:[16]	TPI_ANCHOR	00af2ae0@31 ?GetApproximateSplineLength@CPSCBase@NParticleEngine@@UAEMXZ	
+00b05a90	t3	NParticleEngine::CPSCRenderMesh	6	GetGUIName	R:[6] F:[6]	TPI_ANCHOR	00af2ae0@31 ?GetApproximateSplineLength@CPSCBase@NParticleEngine@@UAEMXZ	
+00b06060	sibling	NParticleEngine::CPSCSingleSprite	16	WriteBinary	R:[16] F:[16]	TPI_ANCHOR	00b209c0@31 ?GetApproximateSplineLength@CPSCSplineBase@NParticleEngine@@UAEMXZ	
+00b0b370	sibling	NParticleEngine::CPSCUpdateNormal	18	DatabaseCopy	R:[18] F:[18]	TPI_ANCHOR	00af2ae0@31 ?GetApproximateSplineLength@CPSCBase@NParticleEngine@@UAEMXZ	
+00b0b5c0	sibling	NParticleEngine::CPSCUpdateNormal	16	WriteBinary	R:[16] F:[16]	TPI_ANCHOR	00af2ae0@31 ?GetApproximateSplineLength@CPSCBase@NParticleEngine@@UAEMXZ	
+00b0c7b0	sibling	NParticleEngine::CPSCUpdateNormal	20	GetComponentCost	R:[20] F:[20]	TPI_ANCHOR	00af2ae0@31 ?GetApproximateSplineLength@CPSCBase@NParticleEngine@@UAEMXZ	
+00b12ef0	sibling	NParticleEngine::CPSCEmitterGeneric	16	WriteBinary	R:[16] F:[16]	TPI_ANCHOR	00b109b0@31 ?GetApproximateSplineLength@CPSCEmitterGeneric@NParticleEngine@@UAEMXZ	
+00b163e0	sibling	NParticleEngine::CPSCOrbit	16	WriteBinary	R:[16] F:[16]	TPI_ANCHOR	00af2ae0@31 ?GetApproximateSplineLength@CPSCBase@NParticleEngine@@UAEMXZ	
+00b16f60	sibling	NParticleEngine::CPSCOrbit	15	ReadBinary	R:[15] F:[15]	TPI_ANCHOR	00af2ae0@31 ?GetApproximateSplineLength@CPSCBase@NParticleEngine@@UAEMXZ	
+00b17f70	sibling	NParticleEngine::CPSCAttractor	16	WriteBinary	R:[16] F:[16]	TPI_ANCHOR	00af2ae0@31 ?GetApproximateSplineLength@CPSCBase@NParticleEngine@@UAEMXZ	
+00b18720	t3	NParticleEngine::CPSCAttractor	6	GetGUIName	R:[6] F:[6]	TPI_ANCHOR	00af2ae0@31 ?GetApproximateSplineLength@CPSCBase@NParticleEngine@@UAEMXZ	
+00b18950	sibling	NParticleEngine::CPSCLight	16	WriteBinary	R:[16] F:[16]	TPI_ANCHOR	00b19c20@32 ?Kill@CPSCLight@NParticleEngine@@UAEXXZ	
+00bfa0f0	sibling	CLocalDetailPrimitiveMesh	8	Load	R:[8] F:[8]	TPI_ANCHOR	00bdfba0@9 ?GetType@CLocalDetailPrimitiveMesh@@UBE?AW4LOCAL_DETAIL_PRIMITIVE_TYPE	
