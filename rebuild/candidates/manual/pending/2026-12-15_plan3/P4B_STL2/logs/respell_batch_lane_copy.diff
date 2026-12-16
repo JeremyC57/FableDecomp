@@ -1,0 +1,8 @@
+44c44
+< HERE = os.path.dirname(os.path.abspath(__file__))
+---
+> HERE = os.path.join(os.getcwd(), 'tools/decomp_pipeline/linux_lane/lane_tools/naming_batch')   # lane copy (agent B, P4B_STL2): run from the worktree root
+307c307
+<             if not selfm and len(calls) == 1 and hs and hs not in {x for x, _ in calls}:
+---
+>             if not selfm and len(calls) in (1, 2) and hs and hs not in {x for x, _ in calls}:   # lane copy (P4B_STL2, ruling C6-R2 / STL-R2 item 3): two callee pairs, one LEAFEQ line each (gate 7d reads every line)

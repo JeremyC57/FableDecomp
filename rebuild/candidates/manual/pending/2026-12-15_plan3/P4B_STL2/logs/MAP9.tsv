@@ -1,0 +1,10 @@
+0045bce4	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	?_M_clear@?$vector@KV?$allocator@K@std@@@std@@IAEXXZ
+0045c75b	?OnReadFinished_0045c75b@@YIXPAUCActiveFile@@@Z	?_M_clear@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@IAEXXZ
+00461eaf	?OnReadFinished_461eaf@@YIXPAUCActiveFile@@@Z	?_M_clear@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@IAEXXZ
+00462595	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	?_M_clear@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@IAEXXZ
+00462f42	?OnReadFinished_00462f42@@YIXPAUCActiveFile@@@Z	?_M_clear@?$vector@_NV?$allocator@_N@std@@@std@@IAEXXZ
+00471f52	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	?_M_clear@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@IAEXXZ
+0076b1a0	??1CRetailVector_SPairCMember_0099eae020@@QAE@XZ	?_M_clear@?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@IAEXXZ
+00f26110	??1CRetailVector_poly0x38@@QAE@XZ	?_M_clear@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@IAEXXZ
+00f26aa0	??1CRetailVector_poly0x3c@@QAE@XZ	?_M_clear@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXXZ
+00f273b0	??1CRetailVector_poly0x34@@QAE@XZ	?_M_clear@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXXZ

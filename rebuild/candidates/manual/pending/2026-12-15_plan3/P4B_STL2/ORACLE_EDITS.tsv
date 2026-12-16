@@ -1,0 +1,10 @@
+address	field	old	new
+0045bce4	name	_global::FreeMember0_0045bce4	std::vector<unsigned long, std::allocator<unsigned long>>::_M_clear
+0045c75b	name	_global::FreeMember0_0045c75b	std::vector<ECreatureGeneratorGenerateType, std::allocator<ECreatureGeneratorGenerateType>>::_M_clear
+00461eaf	name	_global::FreeMember0_00461eaf	std::vector<EActionRegisteredType, std::allocator<EActionRegisteredType>>::_M_clear
+00462595	name	_global::FreeMember0_00462595	std::vector<EWeaponClass, std::allocator<EWeaponClass>>::_M_clear
+00471f52	name	_global::FreeMember0_00471f52	std::vector<EOpinionAttitudeType, std::allocator<EOpinionAttitudeType>>::_M_clear
+0076b1a0	name	CRetailVector_SPairCMember_0099eae020::~CRetailVector_SPairCMember_0099eae020	std::vector<ParticleAndEndPoints, std::allocator<ParticleAndEndPoints>>::_M_clear
+00f26110	name	CRetailVector_poly0x38::~CRetailVector_poly0x38	std::vector<CArenaCreatureDef, std::allocator<CArenaCreatureDef>>::_M_clear
+00f26aa0	name	CRetailVector_poly0x3c::~CRetailVector_poly0x3c	std::vector<CArenaWaveDef, std::allocator<CArenaWaveDef>>::_M_clear
+00f273b0	name	CRetailVector_poly0x34::~CRetailVector_poly0x34	std::vector<CHeroSoulsCreatureDef, std::allocator<CHeroSoulsCreatureDef>>::_M_clear
