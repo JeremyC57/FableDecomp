@@ -954,6 +954,11 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
     Option S thin row that `#include`s the initializer's file, never a text copy of the TU. The pair's LNK2005 on the static is read
     under the existing static-pair rule and "accept if mapped"; no new acceptance. A no-build screen of the emitted `_$E2` thunks and
     a 5-pair gate come before the first batch.
+  - R1b, datum witnesses for thin thunk rows: `reloc_bindings.tsv` keeps one witness per (symbol, target), so a thin thunk row's
+    `_$E2` shows no bound datum and stays open without a `datum_witnesses.tsv` line. Kits carry such lines and the gate measures each
+    (kit row; thin row including the initializer's file; recomputed row_sha1; the row's own object's `_$E2` relocation to the symbol
+    at datum_target; the table name there after TABLE_CHANGES; add-only, with a sha1 refresh allowed for a row the kit changes). The
+    lines apply before step 8 and through the same landing hook as T3_ADD. No pair kit lands in the 2-move form.
   - R2: a datum type change the initializer TU needs goes inside the pair kit only when that TU has no other includers or copies;
     otherwise parents-first in its own kit. One round.
   - R3, rtti_conflict vftables: a `??_7` may sit in a kit's rename map under the existing improvement-only VT_ACCEPT, only where the
