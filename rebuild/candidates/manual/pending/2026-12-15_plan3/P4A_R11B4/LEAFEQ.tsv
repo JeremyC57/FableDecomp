@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+0078fd50	_CTCDivineWrath_FinalCleanup	?OnRemove@CTCDivineWrath@@UAEXXZ	_ForwardTarget_0078faf0	?FinalCleanup@CTCDivineWrath@@AAEXXZ
+007952f0	_CTCUnholyPower_FinalCleanup	?OnRemove@CTCUnholyPower@@UAEXXZ	_ForwardTarget_00795090	?FinalCleanup@CTCUnholyPower@@AAEXXZ
+0079ec80	_CTCPhysicalShieldSpell_FinalCleanup	?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ	_ForwardTarget_0079eaa0	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ
+007cce10	_CTCMultiStrike_FinalCleanup	?OnRemove@CTCMultiStrike@@UAEXXZ	_ForwardTarget_007ccd70	?FinalCleanup@CTCMultiStrike@@AAEXXZ
+0079a600	?FinalCleanup@CTCSummonSpell@@AAEXXZ	?OnRemove@CTCSummonSpell@@UAEXXZ		
+007a4300	?FinalCleanup@CTCWillEnflame@@IAEXXZ	?OnRemove@CTCWillEnflame@@UAEXXZ		
+007a5450	?FinalCleanup@CTCForcePushPower@@AAEXXZ	?OnRemove@CTCForcePushPower@@UAEXXZ		
+007c3030	?FinalCleanup@CTCDrainLife@@AAEXXZ	?OnRemove@CTCDrainLife@@UAEXXZ		
+007c5470	?FinalCleanup@CTCGhostSword@@AAEXXZ	?OnRemove@CTCGhostSword@@UAEXXZ		
+007e5cc0	?FinalCleanup@CTCFireRangedWeaponOnLeavingStateGroup@@QAEXXZ	?OnRemove@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ		
