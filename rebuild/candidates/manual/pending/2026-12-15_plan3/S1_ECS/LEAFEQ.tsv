@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+007846b0	?OnHeroLeaveBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ	?OnHeroLeaveBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z
+007846b0	?OnHeroLeaveBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ	?OnHeroLeaveBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ	?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z	?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z
+00784260	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z

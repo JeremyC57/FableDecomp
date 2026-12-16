@@ -1,0 +1,5 @@
+old	new	address	note
+?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z	00784500	the call / reference to 0x00784260 (respell_batch)
+?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z	00784600	the call / reference to 0x00784260 (respell_batch)
+?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z	00784920	the call / reference to 0x00784260 (respell_batch)
+?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z	00784bd0	the call / reference to 0x00784260 (respell_batch)

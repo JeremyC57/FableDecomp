@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	00784260	00784920	S1_ECS: every binder of the old spelling (0x00784500, 0x00784600, 0x00784920, 0x00784BD0) takes the PDB spelling and the strong in-TU copy in 0x007846B0 is the unit's one definition under it; no landed row defines or binds the old spelling
+delete	?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z	00700780	007846b0	S1_ECS: the only binder, 0x007846B0, now calls 0x00700780 by its Ego_r + FableWin name ?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z (the table line witnessed by 0x00682810 stays)

@@ -1,0 +1,2 @@
+symbol	reason
+?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	S1_ECS: the only hit is the 0x00784260 behaviour test (rebuild/tests/00/78/CTCCreatureGroupBoastingCrowd_EnterCrowdState_00784260_test.cpp), a host-side simulation that defines its own CTCCreatureGroupBoastingCrowd model and never links a row; no object of the image binds it; no table line is left

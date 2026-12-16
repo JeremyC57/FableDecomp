@@ -1,0 +1,7 @@
+address	leaf
+00784500	?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ
+00784600	?OnHeroApproachBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ
+00784920	?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBUCBoast@@@Z
+00784bd0	??1CTCCreatureGroupBoastingCrowd@@UAE@XZ
+007846b0	?OnHeroLeaveBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ
+00784260	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z
