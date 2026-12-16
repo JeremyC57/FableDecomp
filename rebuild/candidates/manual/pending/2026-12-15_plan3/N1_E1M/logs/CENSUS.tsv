@@ -1,0 +1,18 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?CAIStateGroup_MazeRangedCombat_Destruct@@YIXPAX@Z	008fdf0f	0	-	ok
+?CAIStateGroup_MazeDefensiveMeleeCombat_Destruct@@YIXPAX@Z	008fdf0f	0	-	ok
+?CAIStateGroup_MazeShieldedChase_Destruct@@YIXPAX@Z	008fdf0f	0	-	ok
+?CAIStateGroup_MazeTutorialBattle_Destruct@@YIXPAX@Z	008fdf0f	0	-	ok
+?CAIStateGroup_MazeTutorialBattleTeleport_Destruct@@YIXPAX@Z	008fdf0f	0	-	ok
+?CAIStateGroup_MazeTutorialBattleRespondToLightning_Destruct@@YIXPAX@Z	008fdf0f	0	-	ok
+?CAIStateGroup_MazeTutorialBattleUseShield_Destruct@@YIXPAX@Z	008fdf0f	0	-	ok
+?CAIStateGroup_MazeTeleport_Destruct@@YIXPAX@Z	008fdf0f	0	-	ok
+?CAIStateGroup_MazeRangedCombat_ScalarDeletingDestructor@@YIPAXPAXHI@Z	00900776	0	-	ok
+?CAIStateGroup_MazeDefensiveMeleeCombat_ScalarDeletingDestructor@@YIPAXPAXHI@Z	009007ab	0	-	ok
+?CAIStateGroup_MazeShieldedChase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	009007dd	0	-	ok
+?CAIStateGroup_MazeTutorialBattle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	0090080f	0	-	ok
+?CAIStateGroup_MazeTutorialBattleTeleport_ScalarDeletingDestructor@@YIPAXPAXHI@Z	00900841	0	-	ok
+?CAIStateGroup_MazeTutorialBattleRespondToLightning_ScalarDeletingDestructor@@YIPAXPAXHI@Z	00900873	0	-	ok
+?CAIStateGroup_MazeTutorialBattleUseShield_ScalarDeletingDestructor@@YIPAXPAXHI@Z	009008a5	0	-	ok
+?CAIStateGroup_MazeTeleport_ScalarDeletingDestructor@@YIPAXPAXHI@Z	009026cb	0	-	ok
+# residual binders: 0

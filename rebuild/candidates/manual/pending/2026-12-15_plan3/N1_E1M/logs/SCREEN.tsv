@@ -1,0 +1,9 @@
+e1	parent	leafeq	map	map_ok	pk_neq	pk_nohome_stop	pk_nohome_listed	why
+00900776	009026e7	BYTES_EQ	?CAIStateGroup_MazeRangedCombat_Destruct@@YIXPAX@Z>??1CAIStateGroup_MazeBase@@UAE@XZ	True	0	0	3	-
+009007ab	0090270b	BYTES_EQ	?CAIStateGroup_MazeDefensiveMeleeCombat_Destruct@@YIXPAX@Z>??1CAIStateGroup_MazeBase@@UAE@XZ	True	0	0	3	-
+009007dd	0090272f	BYTES_EQ	?CAIStateGroup_MazeShieldedChase_Destruct@@YIXPAX@Z>??1CAIStateGroup_MazeBase@@UAE@XZ	True	0	0	3	-
+0090080f	00902753	BYTES_EQ	?CAIStateGroup_MazeTutorialBattle_Destruct@@YIXPAX@Z>??1CAIStateGroup_MazeBase@@UAE@XZ	True	0	0	3	-
+00900841	00902777	BYTES_EQ	?CAIStateGroup_MazeTutorialBattleTeleport_Destruct@@YIXPAX@Z>??1CAIStateGroup_MazeBase@@UAE@XZ	True	0	0	4	-
+00900873	0090279b	BYTES_EQ	?CAIStateGroup_MazeTutorialBattleRespondToLightning_Destruct@@YIXPAX@Z>??1CAIStateGroup_MazeBase@@UAE@XZ	True	0	0	3	-
+009008a5	009027bf	BYTES_EQ	?CAIStateGroup_MazeTutorialBattleUseShield_Destruct@@YIXPAX@Z>??1CAIStateGroup_MazeBase@@UAE@XZ	True	0	0	3	-
+009026cb	00902e01	BYTES_EQ	?CAIStateGroup_MazeTeleport_Destruct@@YIXPAX@Z>??1CAIStateGroup_MazeBase@@UAE@XZ	True	0	0	3	-

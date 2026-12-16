@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z	00413590	0	-	ok
+?g_CodeSectionManagerSingleton@@3UCCountedCodeSectionManagerPointer@@A	013caa68	0	-	ok
+?Get@CCodeSectionManagerSingleton@@SIPAVCCodeSectionManager@@XZ	00414ce0	0	rebuild/src/compiled/00/9b/CXMVPlayer_StaticReleaseXMVCode_009bcfc0.cpp;rebuild/src/compiled/00/9b/CXMVPlayer_StaticLoadXMVCode_009bcf70.cpp;rebuild/src/compiled/00/9b/CXMVPlayer_GlobalRegisterPlayer_009bd020.cpp;rebuild/src/compiled/00/41/CCountedPointerCCodeSectionManager_Reset_00413590.cpp;rebuild/src/compiled/00/9f/CCodeSectionManager_CCodeSectionManager_009f0320.cpp;rebuild/tests/00/41/CCodeSectionManagerSingleton_Get_00414ce0_test.cpp	ok
+# residual binders: 0

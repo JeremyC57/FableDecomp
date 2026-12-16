@@ -1,0 +1,5 @@
+old	new	address	note
+?Clone@CAnimFilterOf3Groups@@UAEPAU1@XZ	?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ	0073e2f0	the self (respell_batch)
+?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z	00783c50	the call / reference to 0x00784920 (respell_batch)
+?OnHeroBoast@CTCBoastingCrowdControl@@QAEXJ@Z	?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z	00783c50	the self (respell_batch)
+?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBUCBoast@@@Z	?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z	00784920	the self (respell_batch)

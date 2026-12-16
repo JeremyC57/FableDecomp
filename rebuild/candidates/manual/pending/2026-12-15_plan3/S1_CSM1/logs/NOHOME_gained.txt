@@ -1,0 +1,2 @@
+00414ce0	??D?$CCountedPointer@VCCodeSectionManager@@@@QBEAAVCCodeSectionManager@@XZ	listed: unbooked, unreached
+00414ce0	?IsNull@?$CCountedPointer@VCCodeSectionManager@@@@QBE_NXZ	listed: unbooked, unreached

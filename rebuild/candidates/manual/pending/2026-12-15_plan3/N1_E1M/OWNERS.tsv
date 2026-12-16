@@ -1,0 +1,9 @@
+address	leaf
+00900776	??_GCAIStateGroup_MazeRangedCombat@@UAEPAXI@Z
+009007ab	??_GCAIStateGroup_MazeDefensiveMeleeCombat@@UAEPAXI@Z
+009007dd	??_GCAIStateGroup_MazeShieldedChase@@UAEPAXI@Z
+0090080f	??_GCAIStateGroup_MazeTutorialBattle@@UAEPAXI@Z
+00900841	??_GCAIStateGroup_MazeTutorialBattleTeleport@@UAEPAXI@Z
+00900873	??_GCAIStateGroup_MazeTutorialBattleRespondToLightning@@UAEPAXI@Z
+009008a5	??_GCAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z
+009026cb	??_GCAIStateGroup_MazeTeleport@@UAEPAXI@Z

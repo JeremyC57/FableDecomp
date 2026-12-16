@@ -1,0 +1,4 @@
+address	leaf
+0073e2f0	?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ
+00783c50	?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z
+00784920	?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z

@@ -1,0 +1,2 @@
+symbol	reason
+?Get@CCodeSectionManagerSingleton@@SIPAVCCodeSectionManager@@XZ	respell_batch: the text census greps `CCodeSectionManagerSingleton::Get`, which also matches 5 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00414CE0

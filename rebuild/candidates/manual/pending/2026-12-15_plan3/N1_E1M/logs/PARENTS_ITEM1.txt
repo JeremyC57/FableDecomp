@@ -1,0 +1,87 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names13 (detached origin/FullDecomp 511d3d241f)
+# N1_MZB copy check (round 11 item 1): the 8 Maze Alloc parents' ??1CAIStateGroup_MazeBase@@UAE@XZ copies
+# each parent compiled at the tip with its own catalog flags (c32x/fx/cc.py; catalog CompilerFlags minus /O2 /Oy /W3, here none; each source has #pragma optimize("s",on))
+# A = the N1_MZB stage's 0x00900744 unit (compiled with its stage source in the tip tree); B = the parent. comdat_cmp.py <sym> A B
+== parent 0x009026E7 vs N1_MZB 0x00900744 copy
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	860d4e49a482762564a2fdae3a142ec16ba3110c	860d4e49a482762564a2fdae3a142ec16ba3110c	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CAIStateGroupBase@@UAE@XZ
+IDENTICAL
+-- pk_all (retail): EQ EQ 008fdf0f o pickany 19 leaf=n reach=n ??1CAIStateGroup_MazeBase@@UAE@XZ
+== parent 0x0090270B vs N1_MZB 0x00900744 copy
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	860d4e49a482762564a2fdae3a142ec16ba3110c	860d4e49a482762564a2fdae3a142ec16ba3110c	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CAIStateGroupBase@@UAE@XZ
+IDENTICAL
+-- pk_all (retail): EQ EQ 008fdf0f o pickany 19 leaf=n reach=n ??1CAIStateGroup_MazeBase@@UAE@XZ
+== parent 0x0090272F vs N1_MZB 0x00900744 copy
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	860d4e49a482762564a2fdae3a142ec16ba3110c	860d4e49a482762564a2fdae3a142ec16ba3110c	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CAIStateGroupBase@@UAE@XZ
+IDENTICAL
+-- pk_all (retail): EQ EQ 008fdf0f o pickany 19 leaf=n reach=n ??1CAIStateGroup_MazeBase@@UAE@XZ
+== parent 0x00902753 vs N1_MZB 0x00900744 copy
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	860d4e49a482762564a2fdae3a142ec16ba3110c	860d4e49a482762564a2fdae3a142ec16ba3110c	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CAIStateGroupBase@@UAE@XZ
+IDENTICAL
+-- pk_all (retail): EQ EQ 008fdf0f o pickany 19 leaf=n reach=n ??1CAIStateGroup_MazeBase@@UAE@XZ
+== parent 0x00902777 vs N1_MZB 0x00900744 copy
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	860d4e49a482762564a2fdae3a142ec16ba3110c	860d4e49a482762564a2fdae3a142ec16ba3110c	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CAIStateGroupBase@@UAE@XZ
+IDENTICAL
+-- pk_all (retail): EQ EQ 008fdf0f o pickany 19 leaf=n reach=n ??1CAIStateGroup_MazeBase@@UAE@XZ
+== parent 0x0090279B vs N1_MZB 0x00900744 copy
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	860d4e49a482762564a2fdae3a142ec16ba3110c	860d4e49a482762564a2fdae3a142ec16ba3110c	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CAIStateGroupBase@@UAE@XZ
+IDENTICAL
+-- pk_all (retail): EQ EQ 008fdf0f o pickany 19 leaf=n reach=n ??1CAIStateGroup_MazeBase@@UAE@XZ
+== parent 0x009027BF vs N1_MZB 0x00900744 copy
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	860d4e49a482762564a2fdae3a142ec16ba3110c	860d4e49a482762564a2fdae3a142ec16ba3110c	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CAIStateGroupBase@@UAE@XZ
+IDENTICAL
+-- pk_all (retail): EQ EQ 008fdf0f o pickany 19 leaf=n reach=n ??1CAIStateGroup_MazeBase@@UAE@XZ
+== parent 0x00902E01 vs N1_MZB 0x00900744 copy
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	860d4e49a482762564a2fdae3a142ec16ba3110c	860d4e49a482762564a2fdae3a142ec16ba3110c	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CAIStateGroupBase@@UAE@XZ
+IDENTICAL
+-- pk_all (retail): EQ EQ 008fdf0f o pickany 19 leaf=n reach=n ??1CAIStateGroup_MazeBase@@UAE@XZ
+== N1_MZB 0x008FDF0F object vs N1_MZB 0x00900744 object
+IDENTICAL
+# pk_all.py <parent.obj> <parent> --leaf=<its Leaf> --addrs=FILE with the one line '??1CAIStateGroup_MazeBase@@UAE@XZ<TAB>008fdf0f' (source o): retail compare at 0x008FDF0F, relocation fields masked

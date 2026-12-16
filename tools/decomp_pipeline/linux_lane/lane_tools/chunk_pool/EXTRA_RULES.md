@@ -924,3 +924,14 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   changes such a reached copy gets no booking and no flag tuning, only one T3 line naming the shape, and the agent moves on. The
   candidate rule to measure is K6O's rule extended to reached copies: a landed emitter on the same shared header grades EQ at the
   home, the copies have the same relocation list, and the unit shows a visible optimisation cause.
+- **Improvement-only vtgate2 change, amending the S1 sweep scope (advisor ruling, 2026-12-16, S1_LV2 Clone rows).** A sweep row
+  that emits a vftable may take a VT_ACCEPT when its verdict differs from HEAD's by removals only. Conditions:
+  - each removed line is a BAD line for a slot whose symbol the kit respells; no line is added, no OK turns BAD, and the remaining
+    BAD lines are identical to HEAD's;
+  - the new slot name is the cited PDB spelling and equals the gate's "want";
+  - the rename map holds no `??_7` / `??_R` / `??_G` / `??_E` symbol;
+  - other emitters of the vftable that still reference the old spelling are carried as owners under the same conditions (step 3d
+    decides), or the row stays LEFT;
+  - no reached copy changes, and NEQ is 0;
+  - `VT_ACCEPT.tsv` plus `logs/vt_<addr>.expected`, with the before and after lines in the README.
+  Precedent: N4_FIX1 0x00AC56F0. Any other verdict change is still vft_coupled (N1).

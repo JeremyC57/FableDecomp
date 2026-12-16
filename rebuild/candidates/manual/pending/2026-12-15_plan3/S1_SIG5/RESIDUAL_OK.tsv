@@ -1,0 +1,5 @@
+symbol	reason
+?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	respell_batch: the text census greps `CTCCreatureGroupBoastingCrowd::OnHeroBoast`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00784920
+?Clone@CAnimFilterOf3Groups@@UAEPAU1@XZ	respell_batch: the text census greps `CAnimFilterOf3Groups::Clone`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0073E2F0
+?OnHeroBoast@CTCBoastingCrowdControl@@QAEXJ@Z	respell_batch: the text census greps `CTCBoastingCrowdControl::OnHeroBoast`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00783C50
+?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBUCBoast@@@Z	respell_batch: the text census greps `CTCCreatureGroupBoastingCrowd::OnHeroBoast`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00784920

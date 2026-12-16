@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00414ce0	?Get@CCodeSectionManagerSingleton@@SIPAVCCodeSectionManager@@XZ	?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ	?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z
+00414ce0	?Get@CCodeSectionManagerSingleton@@SIPAVCCodeSectionManager@@XZ	?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ	?g_CodeSectionManagerSingleton@@3UCCountedCodeSectionManagerPointer@@A	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A
