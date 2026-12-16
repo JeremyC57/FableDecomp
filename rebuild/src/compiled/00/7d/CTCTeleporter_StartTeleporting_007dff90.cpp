@@ -1,5 +1,8 @@
-// CTCTeleporter::StartTeleporting(CThing* hero) -- resets the hero's map-screen flags; when no GUI block or world mode is active and the map teleport UI builds, and the hero is alive with health left, queues game event 0x1a (open the map screen, payload 8) for the main player; otherwise flags the map screen state back on
-// Leaf: StartTeleporting
+// CTCTeleporter::StartTeleporting(CThingPlayerCreature& player) -- resets the hero's map-screen flags; when no GUI block or world mode is active and the map teleport UI builds, and the hero is alive with health left, queues game event 0x1a (open the map screen, payload 8) for the main player; otherwise flags the map screen state back on
+// Leaf: ?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z
+// Naming (P4A_C7H, R11 tier B + caller match 0x007DF6A0): the Ego_r + FableWin spelling ?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z
+//   (private, the player creature by reference); was ?StartTeleporting@CTCTeleporter@@QAEXPAVCThing@@@Z. The row's local CThing view is not
+//   derived by a CThingPlayerCreature model (that class has a shared header), so the body reads the player through a CThing reference.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
@@ -25,6 +28,7 @@
 //        the event path returns with its own cookie check, every failure joins the trailing `= true` store.
 #include "fable_compiler.h"
 class CThing;
+class CThingPlayerCreature;
 class CTCBase;
 
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -115,20 +119,22 @@ protected:
     const CPlayerManager& PeekPlayerManager() const;   // 0x00686D50
     const CWorld& PeekWorld() const;   // 0x00686A80
 };
-class CTCTeleporter : public CTCBase { public:
-    void StartTeleporting(CThing* hero);
+class CTCTeleporter : public CTCBase {
+private:
+    void StartTeleporting(CThingPlayerCreature& player);
 };
 
-void CTCTeleporter::StartTeleporting(CThing* hero)
+void CTCTeleporter::StartTeleporting(CThingPlayerCreature& player)
 {
+    CThing& hero = (CThing&)player;
     CTCInventoryMap* map;
-    hero->GetInterface(&map, 0x1b);
+    hero.GetInterface(&map, 0x1b);
     map->InventoryScreen = false;
     map->OpenedViaGuildSeal = false;
     if (!CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().m_blockingFD && PeekWorld().m_mode == 0) {
         bool built = false;
         map->ConstructMapList(0, true, &built);
-        if (built && !(hero->m_flags91 & 1) && hero->Health > DELTA_NOTIONAL_ZERO) {
+        if (built && !(hero.m_flags91 & 1) && hero.Health > DELTA_NOTIONAL_ZERO) {
             CGameEvent event(0x1a);
             event.AddULONG(8);
             event.Player = (signed char)PeekPlayerManager().GetMainPlayerNumber();

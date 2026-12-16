@@ -26,6 +26,10 @@ public:
 class CEnginePrimitiveManagerRepeatedZSprites : public CEnginePrimitiveManagerOcclusionBase {
 private:
     void RenderFromSortList(CEngineInternalPrimitiveRepeatedZSprite& sprite);   // 0x00BAA870
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_BUILDBUFFERS
+    // P4A_C7H opt-in (row 0x00BAA6A0): Ego_r.pdb + FableWin.pdb ?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ. Declaration only.
+    void BuildBuffers();                                                         // 0x00BAA6A0
+#endif
 public:
 #ifdef FABLE_RETAIL_REPEATED_ZSPRITE_SORT_LIST_PASS32
     virtual void RenderNonsortedPrimitives();

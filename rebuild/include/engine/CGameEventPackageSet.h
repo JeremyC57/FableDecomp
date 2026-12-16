@@ -9,7 +9,7 @@
 #include "rebuild_abi.h"
 
 #pragma pack(push, 1)
-#ifdef FABLE_RETAIL_CGAMEEVENTPACKAGESET_ACCESSORS
+#if defined(FABLE_RETAIL_CGAMEEVENTPACKAGESET_ACCESSORS) || defined(FABLE_RETAIL_CGAMEEVENTPACKAGESET_ADDPACKAGE)
 class CGameEventPackage;
 #endif
 class CGameEventPackageSet {
@@ -29,6 +29,10 @@ public:
     unsigned char Packages[0x13a10];                         // +0x04 CGameEventPackage[50]
 #ifdef FABLE_RETAIL_CGAMEEVENTPACKAGESET_CLEAR
     void Clear();                                            // 0x009F1720 (Ego_r.pdb + FableWin.pdb ?Clear@CGameEventPackageSet@@QAEXXZ)
+#endif
+#ifdef FABLE_RETAIL_CGAMEEVENTPACKAGESET_ADDPACKAGE
+    // P4A_C7H opt-in (row 0x009F16F0): Ego_r.pdb + FableWin.pdb ?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z. Declaration only.
+    void AddPackage(const CGameEventPackage* package);       // 0x009F16F0
 #endif
 };
 #pragma pack(pop)

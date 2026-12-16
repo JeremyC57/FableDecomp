@@ -1,0 +1,3 @@
+# leaf ?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasInterface@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?FindEntry@CThing@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z

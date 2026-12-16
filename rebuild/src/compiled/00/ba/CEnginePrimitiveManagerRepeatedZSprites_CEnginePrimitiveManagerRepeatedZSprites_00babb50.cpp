@@ -131,7 +131,8 @@ class CEnginePrimitiveManagerRepeatedZSprites : public CEnginePrimitiveManagerOc
     C3DMeshInfo*       CurrentRenderedMesh;        // +0xc0
     CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>& scenes);
     virtual ~CEnginePrimitiveManagerRepeatedZSprites();
-    void BuildBuffers();                           // 0x00BAA6A0
+private:
+    void BuildBuffers();                           // 0x00BAA6A0 (Ego_r.pdb + FableWin.pdb ?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ, private)
 };
 
 CEnginePrimitiveManagerRepeatedZSprites::CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>& scenes)

@@ -1,4 +1,8 @@
 // CDriveManager::DriveExists(wchar_t driveLetter) -- probe a drive by changing into its root ("X:\"): 3 when that fails, else restore the previous working directory and return 1
+// Leaf: ?DriveExists@CDriveManager@@QAE?AW4EDriveReturn@@G@Z
+// Naming (P4A_C7H, R11 tier B + caller match 0x009E4DA0): Ego_r + FableWin DriveExists returns the enum EDriveReturn (enumerator names are not
+//   in the PDB name sets: the values are written as casts, as 0x009E4B70). The name sets spell the parameter `_W` (native wchar_t); retail is
+//   built without /Zc:wchar_t (catalog flags /O2 /Oy /W3 /GS), so the emitted spelling is `G`, the one 0x009E4DA0 already binds. Was QAEJG.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E4AE0, length 138 bytes (+ int3 padding). Flags: /GS (security cookie @ 0x0139C8A8).
 // Callees: GetCurrentWorkingDirectory @ 0x00997F80 (`__fastcall`, the CWideString result through the hidden pointer in ecx, no arguments; the
 // manifest label "CInputProcessMain_GetCameraPath" is propagated), _wchdir @ 0x00BFEAFE (CRT, __cdecl), CWideString::operator const wchar_t*
@@ -25,14 +29,15 @@ public:
 };   // 0x00997F80
 
 class CSystemManager;
+enum EDriveReturn { };                       // enumerator names not in the PDB name sets; 1 / 3 used here
 
 class CDriveManager { public:
     void*           __vftable;               // +0x00
     CSystemManager* SystemManager;           // +0x04
-    long DriveExists(wchar16 driveLetter);
+    EDriveReturn DriveExists(wchar16 driveLetter);
 };
 
-long CDriveManager::DriveExists(wchar16 driveLetter)
+EDriveReturn CDriveManager::DriveExists(wchar16 driveLetter)
 {
     CWideString workingDirectory = CAFile::GetCurrentPath();
     wchar16 root[4];
@@ -42,7 +47,7 @@ long CDriveManager::DriveExists(wchar16 driveLetter)
     root[3] = 0;
     if (_wchdir(root) == 0) {
         _wchdir(workingDirectory);
-        return 1;
+        return (EDriveReturn)1;
     }
-    return 3;
+    return (EDriveReturn)3;
 }

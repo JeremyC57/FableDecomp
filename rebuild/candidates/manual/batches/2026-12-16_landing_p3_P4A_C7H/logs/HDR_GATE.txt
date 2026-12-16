@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/7d/CTCWallMountEffects_DoEffect_007df6a0.cpp: 1 declarations added to the local model of CTCTeleporter, which has a shared header
+NOTE	rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_AddPrimitive_00b4a670.cpp: 1 declarations added to the local model of CEnginePrimitiveRenderer2D, which has a shared header

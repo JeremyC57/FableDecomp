@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 2156 landed candidate objects
+orphan check: symbol cache 2156 hits, 0 compiled ($S/orphan_cache)
+  ?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXAAVCEngineInternalPrimitiveBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DriveExists@CDriveManager@@QAE?AW4EDriveReturn@@G@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z: 0 landed objects define or reference it, 0 not cleared

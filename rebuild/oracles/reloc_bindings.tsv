@@ -6098,7 +6098,7 @@ _wcscmp	00bfe94c	004fdab0
 ??_7CTCDrunkenness@@6B@	0126deb4	007bb800
 ??$GetSubDef@VCDrunkennessDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDrunkennessDef@@@@@Z	007bb920	007bb800
 ??0CCreatureAction_UseWallMount@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00843610	007edbe0
-?IsWallMountTargeted@CTCCarriedActionUseFish@@QBE_NABVCThing@@@Z	007edb80	007edbe0
+?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z	007edb80	007edbe0
 ?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ	007f53a0	007f50b0
 ?OnInitialActivate@CTCTargetingBase@@QAEXXZ	007f59c0	007f98e0
 ?_M_insert_overflow@CUpdateAreaVector@@QAEXPAUCScriptedMapBrushUpdateArea@@ABU2@ABU__false_type@@K_N@Z	00826450	00820b80
@@ -13001,7 +13001,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetEvent@CTCEntityEvents@@QAE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@Z	007de2e0	007dd990
 ??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z	008f4cb0	007ddcc0
 ?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z	0075c040	0075b000
-?StartTeleporting@CTCTeleporter@@QAEXPAVCThingPlayerCreature@@@Z	007dff90	007df6a0
+?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z	007dff90	007df6a0
 ??$GetSubDef@VCAICreatureWillPowerIndicatorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAICreatureWillPowerIndicatorDef@@@@@Z	007e1230	007e0e70
 ??0CTCBase@@QAE@AAVCThing@@@Z	00686800	007e1ac0
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z	007e1d30	007e1eb0
@@ -13020,7 +13020,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ApplyBonusItemEffects@CTCHeroStats@@QAEXABVCBonusItemDef@@@Z	0057c4f1	007edbe0
 ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z	007e1d30	007edbe0
 ??0CCreatureAction_DeclarePlayerACriminal@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z	00843610	007edcd0
-?IsWallMountTargeted@CTCCarriedActionUseFish@@QAE_NPAVCThingCreatureBase@@@Z	007edb80	007edcd0
 ?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z	0065b854	007ee5a0
 ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCActivateQuestDef@@@@@Z	007b5680	007ef600
 ?Construct@CTCDRumble@@AAEXABVC3DVector@@@Z	007f18b0	007f1ac0
@@ -13993,7 +13992,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00438cb0
 ??_7?$CPersistContext_TransferableComponent@N@@6B@	01238c80	004ab710
 ?TransferBinaryIn@?$CPersistTraits@N@@QAEXPAVCMemoryDataInputStream@@PAN@Z	004aa360	004ab710
-?AddPackage@CGameEventPackageSet@@QAEXPAVCGameEventPackage@@@Z	009f16f0	004aeaa0
+?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z	009f16f0	004aeaa0
 ?Clear@CGameEventPackage@@QAEXXZ	009f16c0	004aeaa0
 ?Clear@CGameEventPackageSet@@QAEXXZ	009f1720	004aeaa0
 ??_7?$CPersistContext_TransferableComponent@F@@6B@	01239a74	004cc3f0
@@ -28589,7 +28588,7 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?g_pGlowRenderer_01436e34@@3PAVCEngineScreenEffectGlowRenderer@@A	01436e34	00b24500
 ?g_pRadialBlurRenderer_01436e30@@3PAVCEngineScreenEffectRadialBlurRenderer@@A	01436e30	00b24500
 ??_7CEnginePrimitiveOcclusionInfo@@6B@	012a1284	00b2fa90
-?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXPAVCEngineInternalPrimitiveBase@@@Z	00b4a670	00b324a0
+?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXAAVCEngineInternalPrimitiveBase@@@Z	00b4a670	00b324a0
 ?UpdatePosition@CEngineScene@@SIXAAVCEngineInternalPrimitiveBase@@K@Z	00b91840	00b324a0
 ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrimitiveManager@@@Z	00b8fad0	00b33ae0
 ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@ABV3@ABU__false_type@2@I_N@Z	00b38bb0	00b33ae0
@@ -29202,7 +29201,7 @@ _wcscpy	00bfed76	00999850
 ?UpdateWorldSpaceTextureTransform@CShaderRenderManager@@AAEXXZ	009894b0	00ba1b00
 ??_7CEnginePrimitiveManagerRepeatedZSprites@@6B@	012a5314	00babb50
 ?AllocateDepthBufferSurface@CGPUScratchBufferTextureManager@@QAEJJABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@@Z	00f37390	00babb50
-?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@QAEXXZ	00baa6a0	00babb50
+?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ	00baa6a0	00babb50
 ?RegisterEnable@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCCharString@@@Z	00bacd80	00babb50
 ??0CEnginePrimitiveOcclusionInfo@@QAE@XZ	00b2fa90	00babf70
 ??0CEngineSubPrimitiveOcclusionTest@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	00b98b10	00babf70

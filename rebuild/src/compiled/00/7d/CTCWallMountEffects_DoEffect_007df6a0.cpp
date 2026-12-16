@@ -5,7 +5,7 @@
 // Callees: CWorld::GetWorldFrame() @ 0x0049D870 (static); CTCBase::GetPlayerManager() @ 0x00686D40;
 //          CPlayerManager::GetMainPlayer() @ 0x00449970; CPlayer::GetPControlledCreature() @ 0x00487DC0;
 //          CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (interface 0xdd = CTCTeleporter, bit 29 of the
-//          bitset dword at +0x38); CTCTeleporter::StartTeleporting(CThingPlayerCreature*) @ 0x007DFF90;
+//          bitset dword at +0x38); CTCTeleporter::StartTeleporting(CThingPlayerCreature&) @ 0x007DFF90 (private);
 //          CBaseIntelligentPointer::GetPItem() const @ 0x00A01B50 (x3); CThingPhysical::ModifyHealth(float, bool) @ 0x006A68F0 (virtual slot 59, +0xec), called with
 //          the def's HealingAmount and true.
 // Layout (Ego_r.pdb, retail offsets equal): CTCWallMountEffects PDef +0x0c, CreaturePerformingAction +0x14,
@@ -52,8 +52,10 @@ class CThingPhysical : public CThing { public:          // CThingCreatureBase de
     virtual void ModifyHealth(float amount, bool showEffect);   // slot 59 (+0xec) 0x006A68F0 (CThingPhysical)
 };
 
-class CTCTeleporter { public:                          // interface 0xdd
-    void StartTeleporting(CThingPlayerCreature* hero);   // 0x007DFF90
+class CTCTeleporter {                                  // interface 0xdd
+    friend class CTCWallMountEffects;                   // DoEffect calls the private StartTeleporting (Ego_r + FableWin: private)
+    void StartTeleporting(CThingPlayerCreature& player);   // 0x007DFF90
+public:
 };
 
 class CBaseObject;
@@ -130,7 +132,7 @@ void CTCWallMountEffects::DoEffect()
             CTCTeleporter* teleporter = 0;
             if (thing->HasTC(0xdd))
                 teleporter = (CTCTeleporter*)thing->GetTC(0xdd);
-            teleporter->StartTeleporting((CThingPlayerCreature*)hero);
+            teleporter->StartTeleporting(*(CThingPlayerCreature*)hero);
         }
         break;
     }

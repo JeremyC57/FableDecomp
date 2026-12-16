@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	007dff90	split_unknown	->	agree_pdb	1	?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z
+MOVE	007edb80	split_unknown	->	agree_pdb	1	?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z
+MOVE	009e4ae0	split_unknown	->	agree_unverified	1	?DriveExists@CDriveManager@@QAE?AW4EDriveReturn@@G@Z
+MOVE	009f16f0	split_unknown	->	agree_pdb	1	?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z
+MOVE	00b4a670	split_unknown	->	agree_pdb	1	?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXAAVCEngineInternalPrimitiveBase@@@Z
+MOVE	00baa6a0	split_unknown	->	agree_pdb	1	?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

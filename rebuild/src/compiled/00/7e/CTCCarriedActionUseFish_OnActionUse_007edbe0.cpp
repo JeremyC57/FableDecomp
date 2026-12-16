@@ -105,8 +105,9 @@ public:
     virtual void OnActionUse(CThing& user);     // 0x007EAB90
 };
 class CTCCarriedActionUseFish : public CTCActionUseBase {
+protected:
+    bool IsWallMountTargeted(const CThing& user) const;   // 0x007EDB80 (Ego_r + FableWin: protected)
 public:
-    bool IsWallMountTargeted(const CThing& user) const;   // 0x007EDB80
     virtual void OnActionUse(CThing& user);
 };
 

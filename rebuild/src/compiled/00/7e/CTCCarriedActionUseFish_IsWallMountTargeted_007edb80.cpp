@@ -1,5 +1,8 @@
-// CTCCarriedActionUseFish::IsWallMountTargeted(CThing* user) -- true when the user has interface 8 and that component's current target (virtual slot 33) carries flag 0x4000000 at +0x38
+// CTCCarriedActionUseFish::IsWallMountTargeted(const CThing& user) const -- true when the user has interface 8 and that component's current target (virtual slot 33) carries flag 0x4000000 at +0x38
+// Leaf: ?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007EDB80, length 85 bytes.
+// Naming (P4A_C7H, R11 tier B + caller match 0x007EDBE0): the Ego_r + FableWin spelling ?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z
+//   (protected const, the user by const reference); was ?IsWallMountTargeted@CTCCarriedActionUseFish@@QAE_NPAVCThing@@@Z.
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0; the component's virtual slot 33
 // (+0x84) returning the targeted thing. Called from the fish carried-action's slots 28/32 (0x007EDBFA,
 // 0x007EDCE2) with `this` in ecx; `this` itself is unused (`ret 4`).
@@ -42,10 +45,10 @@ class CThing { public:
     unsigned long m_presentBits[9];                 // +0x20 std::bitset of interface types
     CInterfaceMap m_interfaces;                     // +0x44
     unsigned long HasInterface(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    const CInterfaceMap::SEntry* FindEntry(long type)
+    const CInterfaceMap::SEntry* FindEntry(long type) const
     {
         ETCInterfaceType key = (ETCInterfaceType)(type);
-        CInterfaceMap* map = &m_interfaces;
+        const CInterfaceMap* map = &m_interfaces;
         const CInterfaceMap::SEntry* it = map->LowerBound(key);
         CInterfaceMap::SEntry* end = map->last;
         const CInterfaceMap::SEntry* sel;
@@ -61,13 +64,14 @@ class CThing { public:
 
 struct CTCCarriedActionUseFish {
     virtual void v00();
-    bool IsWallMountTargeted(CThing* user);
+protected:
+    bool IsWallMountTargeted(const CThing& user) const;
 };
 
-bool CTCCarriedActionUseFish::IsWallMountTargeted(CThing* user)
+bool CTCCarriedActionUseFish::IsWallMountTargeted(const CThing& user) const
 {
-    if (user->HasInterface(8)) {
-        CThingTarget* target = ((CTCWallMountable*)user->FindEntry(8)->second)->GetTarget();
+    if (user.HasInterface(8)) {
+        CThingTarget* target = ((CTCWallMountable*)user.FindEntry(8)->second)->GetTarget();
         if (target && (target->m_flags & 0x4000000))
             return true;
     }

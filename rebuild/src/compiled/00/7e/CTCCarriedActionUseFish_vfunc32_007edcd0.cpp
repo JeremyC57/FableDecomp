@@ -1,8 +1,9 @@
 // CTCCarriedActionUseFish::vfunc_32(CThingCreatureBase* user) -- using a carried fish: when it targets a wall mount, a live user declares the holder a criminal (wall-mount theft); otherwise the holder sheathes the fish back into the inventory (kind 100)
+// Leaf: ?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 //
 // Retail 0x007EDCD0, 139 bytes (`ret 4`). Vtable 0x0123FD5C (CTCCarriedActionUseFish) slot 32.
-// Callees: CTCCarriedActionUseFish::IsWallMountTargeted(CThing*) @ 0x007EDB80,
+// Callees: CTCCarriedActionUseFish::IsWallMountTargeted(const CThing&) const @ 0x007EDB80 (Ego_r + FableWin: protected const),
 // CCreatureAction_DeclarePlayerACriminal::CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase*,
 // CThingPlayerCreature*) @ 0x00843610, CThingCreatureBase::SetCurrentAction @ 0x006644F0,
 // ~CBaseIntelligentPointer @ 0x00A01C10 (the criminal pointer at action +0xa8),
@@ -16,6 +17,7 @@
 // named local in each arm (edi, overwriting the dead `this`).
 class CCreatureActionBase;
 class CThingPlayerCreature;
+class CThing;
 
 class CThingCreatureBase { public:
     unsigned char _pad00[0x91];
@@ -51,13 +53,15 @@ class CCreatureAction_SheatheItemToInventory : public CCreatureActionBase { publ
 struct CTCCarriedActionUseFish {
     virtual void v00();
     CThingCreatureBase* ParentThing;                // +0x04 (CTCBase)
-    bool IsWallMountTargeted(CThingCreatureBase* user);   // 0x007EDB80
+protected:
+    bool IsWallMountTargeted(const CThing& user) const;   // 0x007EDB80
+public:
     void vfunc_32(CThingCreatureBase* user);
 };
 
 void CTCCarriedActionUseFish::vfunc_32(CThingCreatureBase* user)
 {
-    if (IsWallMountTargeted(user))
+    if (IsWallMountTargeted((const CThing&)*user))   // the local CThingCreatureBase model does not derive the CThing view
     {
         if (IsThingAlive(user))
         {

@@ -1,0 +1,11 @@
+?AddPackage@CGameEventPackageSet@@QAEXPAVCGameEventPackage@@@Z	009f16f0
+?AddPackage@CGameEventPackageSet_Methods@@QAEXPBVCGameEventPackage@@@Z	009f16f0
+?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXPAVCEngineInternalPrimitiveBase@@@Z	00b4a670
+?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@QAEXXZ	00baa6a0
+?BuildBuffers@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXXZ	00baa6a0
+?DriveExists@CDriveManager@@QAEJG@Z	009e4ae0
+?IsWallMountTargeted@CTCCarriedActionUseFish@@QAE_NPAVCThing@@@Z	007edb80
+?IsWallMountTargeted@CTCCarriedActionUseFish@@QAE_NPAVCThingCreatureBase@@@Z	007edb80
+?IsWallMountTargeted@CTCCarriedActionUseFish@@QBE_NABVCThing@@@Z	007edb80
+?StartTeleporting@CTCTeleporter@@QAEXPAVCThing@@@Z	007dff90
+?StartTeleporting@CTCTeleporter@@QAEXPAVCThingPlayerCreature@@@Z	007dff90

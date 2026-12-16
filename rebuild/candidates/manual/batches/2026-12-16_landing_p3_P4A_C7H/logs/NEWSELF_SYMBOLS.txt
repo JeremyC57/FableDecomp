@@ -1,0 +1,6 @@
+?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z
+?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXAAVCEngineInternalPrimitiveBase@@@Z
+?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ
+?DriveExists@CDriveManager@@QAE?AW4EDriveReturn@@G@Z
+?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z
+?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z

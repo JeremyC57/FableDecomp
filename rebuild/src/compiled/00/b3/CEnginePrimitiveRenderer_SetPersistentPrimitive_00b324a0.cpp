@@ -1,6 +1,6 @@
 // CEnginePrimitiveRenderer::SetPersistentPrimitive(CEnginePrimitiveHandle& handle, const CEnginePrimitive& primitive, unsigned long flags, bool nonPersistent) -- update the handle's internal primitive in place when it already has the right type, else release it, create a new internal primitive through the type's manager, initialise it and register it with the 2D renderer (flag 0x40) or its manager
 // Grade: RELOCATION_MATCH -- the handle is the CEnginePrimitiveHandle model of the landed ??_G 0x0041C500: a counted pointer member with a null-safe `GetRefCount()`, Clear = `if (Data.GetRefCount() == 1) notify; Data = 0;` (operator= = release + a second zero store, retail's re-read and doubled store) and Set = Clear, the counted release again (the dead zero-register release), then the raw store of the new primitive
-// Leaf: SetPersistentPrimitive
+// Leaf: ?SetPersistentPrimitive@CEnginePrimitiveRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B324A0, length 368 bytes (with int3 padding; body 0x160), `ret 10h`.
 // PDB: ?SetPersistentPrimitive@CEnginePrimitiveRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K_N@Z.
 // Callees: the internal primitive's virtual slots 1 (Destroy), 3 (OnLastHandleReleased) and 5 (+0x14, the update from a
@@ -85,7 +85,7 @@ namespace NEngineInternal { extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo
 
 class CEnginePrimitiveRenderer2D {
 public:
-    void AddPrimitive(CEngineInternalPrimitiveBase* primitive);   // 0x00B4A670
+    void AddPrimitive(CEngineInternalPrimitiveBase& primitive);   // 0x00B4A670 (Ego_r.pdb + FableWin.pdb QAEXAAV)
 };
 namespace NEngineInternal { extern CEnginePrimitiveRenderer2D* GPPrimitiveRenderer2D; }   // 0x01436E7C
 
@@ -124,7 +124,7 @@ void CEnginePrimitiveRenderer::SetPersistentPrimitive(CEnginePrimitiveHandle& ha
     created->Update(primitive, flags);
     created->Enable = enable;
     if (flags & 0x40)
-        NEngineInternal::GPPrimitiveRenderer2D->AddPrimitive(created);
+        NEngineInternal::GPPrimitiveRenderer2D->AddPrimitive(*created);
     else
         manager->AddPrimitive(*created, flags);
 }

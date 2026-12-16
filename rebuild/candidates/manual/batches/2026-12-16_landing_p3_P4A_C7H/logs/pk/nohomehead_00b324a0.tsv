@@ -1,0 +1,4 @@
+??4CIVCountedPointer@@QAEAAU0@PAVCEngineInternalPrimitiveBase@@@Z
+?GetRefCount@CIVCountedPointer@@QBEJXZ
+?Release@CIVCountedPointer@@QAEXXZ
+?Set@CEnginePrimitiveHandle@@QAEXPAVCEngineInternalPrimitiveBase@@@Z

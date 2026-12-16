@@ -179,7 +179,9 @@ class CTCTeleporter : public CTCBase { public:
     bool HeroInsideRadius;                              // +0x12
     CIntelligentPointer<CThing> PParticle;                      // +0x13
     bool WaitingForTutorialToFinish;                    // +0x1b
-    void StartTeleporting(CThingPlayerCreature* hero);  // 0x007DFF90
+private:
+    void StartTeleporting(CThingPlayerCreature& player);  // 0x007DFF90 (Ego_r + FableWin: private)
+public:
     virtual void FrameUpdate();
 };
 #pragma pack(pop)
@@ -192,7 +194,7 @@ void CTCTeleporter::FrameUpdate()
         WaitingForTutorialToFinish = false;
         CThingPlayerCreature* hero = PeekPlayerManager().GetMainPlayer().GetPControlledCreature();
         if (hero && !(hero->m_flags & 1))
-            StartTeleporting(hero);
+            StartTeleporting(*hero);
         return;
     }
     long mapIndex = ParentThing->RegionMapIndex;
@@ -240,7 +242,7 @@ void CTCTeleporter::FrameUpdate()
                     WaitingForTutorialToFinish = true;
                     return;
                 }
-                StartTeleporting(hero);
+                StartTeleporting(*hero);
             }
         } else
             HeroInsideRadius = false;

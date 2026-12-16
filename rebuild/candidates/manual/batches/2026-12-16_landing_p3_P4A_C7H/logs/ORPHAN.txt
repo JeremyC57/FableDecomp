@@ -1,0 +1,15 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16298 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 2156 landed candidate objects
+orphan check: symbol cache 2156 hits, 0 compiled ($S/orphan_cache)
+  ?AddPackage@CGameEventPackageSet@@QAEXPAVCGameEventPackage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPackage@CGameEventPackageSet_Methods@@QAEXPBVCGameEventPackage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPrimitive@CEnginePrimitiveRenderer2D@@QAEXPAVCEngineInternalPrimitiveBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?BuildBuffers@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DriveExists@CDriveManager@@QAEJG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsWallMountTargeted@CTCCarriedActionUseFish@@QAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsWallMountTargeted@CTCCarriedActionUseFish@@QAE_NPAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsWallMountTargeted@CTCCarriedActionUseFish@@QBE_NABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartTeleporting@CTCTeleporter@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartTeleporting@CTCTeleporter@@QAEXPAVCThingPlayerCreature@@@Z: 0 landed objects define or reference it, 0 not cleared

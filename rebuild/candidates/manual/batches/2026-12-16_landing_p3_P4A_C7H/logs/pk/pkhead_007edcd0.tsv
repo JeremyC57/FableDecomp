@@ -1,0 +1,4 @@
+# leaf ?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?IsThingAlive@@YA_NPBVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingPlayerCreature@@@@UAE@XZ
+EQ	EQ	00910b20	b	pickany	22	22	n	n	??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ

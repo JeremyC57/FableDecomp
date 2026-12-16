@@ -1,4 +1,5 @@
 // Leaf: ?GetLocalGameEventPackageSet@CNetworkClient@@AAE_NPAVCGameEventPackageSet@@@Z
+// Flags: /GS
 class CGameEvent
 { public:
     long type;
@@ -23,7 +24,7 @@ class CGameEventPackageSet
     unsigned long packageCount;
     CGameEventPackage packages[50];
     void Clear();   // 0x009F1720
-    void AddPackage(CGameEventPackage* package);
+    void AddPackage(const CGameEventPackage* package);   // 0x009F16F0 (Ego_r + FableWin: const pointer)
 };
 class CMainGameComponent
 {
