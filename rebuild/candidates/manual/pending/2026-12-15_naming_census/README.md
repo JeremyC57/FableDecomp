@@ -450,3 +450,43 @@ P4B_TOOLS_AL (step 7d alignment, R1c) and P4B_TOOLS_PROC (agree_proc, step 4p, R
   - The objects bind the datums' PDB spellings. In the tracker, each datum's table witness is another row, and step 4w adds witness lines for Option S thin rows only, so these initializers stay standin.
   - Agent B reported the EP6 pair in its kit README. The gap is the 4w scope, not a wrong name, and it is left to a later witness rule.
 - **Removed:** 0x0122AE7E, which P4B_EP6 closed under R1c.
+
+## Delta at f8a416642e (2026-12-16, after seven more PLAN4 landings, P4A_E3D through P4A_C7A, with the DN1 note pass and its correction)
+
+The files in this folder are now the census at **f8a416642e**.
+
+How it was run: `final.sh`, census worktree moved from 40f2a809a0. `inv.py` marked 80 cached rows stale (19 by oracle, 61 by a changed include; 104 changed files, 175 with includers). fix4 had no table change to make.
+
+**Grades: unchanged** (58,633 rows: MATCH 12,062, RELOCATION_MATCH 46,119, LIBRARY 451, DIFFER 1).
+
+Tracker changes since 40f2a809a0:
+
+| status | change |
+|---|---:|
+| agree_std | +65 |
+| agree_pdb | +46 |
+| agree_proc | +17 |
+| agree_descriptive | +1 |
+| agree_unverified | −1 |
+| split_fixable | −6 |
+| standin | −18 |
+| rtti_identified | −31 |
+| split_unknown | −73 |
+
+**The kits add up exactly.** The seven kits landed in this interval have 129 EXPECTED_MOVES lines with the same net change per status:
+
+| kit | moves |
+|---|---:|
+| P4A_E3D | 16 |
+| P4A_E3E | 11 |
+| P4B_EP7 | 51 (17 agree_proc, ruling R10b) |
+| P4A_MIX1 | 8 |
+| P4B_STL1 | 28 |
+| P4B_EP8 | 5 |
+| P4A_C7A | 10 (1 agree_descriptive: the R11 tier-B-alone row 0x009FD8D0) |
+
+The DN1 note pass (83c0917605, corrected by 41897b5eba under ruling R6b) changes the note column of `descriptive_names.tsv` only and moves no record. Never-recorded addresses: 320 (unchanged).
+
+`TRACKER_DIFF.tsv` shrinks by 1 line, to 248: 1 added, 2 removed.
+- **Added:** 0x0121E480, P4B_EP8's AttitudeStrings initializer. It reads agree_std in the objects and standin in the tracker. The datum's table witness is the binder 0x00683C10, so this initializer has no witness line. It is the same step 4w scope gap as the five `_$E1` initializers of the 40f2a809a0 delta, and agent B reported it in the kit README.
+- **Removed:** 0x0042951B and 0x0042955B, the `_Rb_global<bool>` `_Rotate_left` / `_Rotate_right` copies, which now agree after P4B_STL1.
