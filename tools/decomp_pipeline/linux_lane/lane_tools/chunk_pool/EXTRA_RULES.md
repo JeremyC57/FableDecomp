@@ -937,7 +937,9 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   Precedent: N4_FIX1 0x00AC56F0. Any other verdict change is still vft_coupled (N1).
 - **Pre-existing outside copies of a new self (advisor ruling, 2026-12-16, N4_TOOLS3 patch 02; amends S2_CST-2 for these).** When a
   kit gives a self a name that landed objects outside the kit already emit as an unreferenced pick-any copy, and that object's copy is
-  IDENTICAL to its own copy at HEAD (the kit did not change it), a DIFFERENT copy is listed, not stopped. That is the 6b analogue of HEAD
+  IDENTICAL to its own copy at HEAD (the kit did not change it), a DIFFERENT copy is listed, not stopped. This applies only to copies that
+  the definer census alone finds; copies that 6b already reads (census callers, reloc_bindings rows at the address, uncached name matches,
+  kit rows) keep S2_CST-2 (amended 2026-12-16). That is the 6b analogue of HEAD
   debt; the copy goes on the N4_AUDIT2 census table plus a T3 line if the table lacks it. Still stops: a strong definer; a DIFFERENT copy
   in a kit object; a DIFFERENT copy referenced from code in its object; an outside copy the kit changed against HEAD. Example: N1_E1B's
   six `??_GCCreatureAction_*` copies in 0x00923BE0 / 0x0094B6D0 / 0x00968100 / 0x0096D500 / 0x008BBF90 / 0x008BD040.
