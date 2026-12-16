@@ -1,4 +1,9 @@
 // CAIStateGroup_SeekEnemy::IsRunnable() -- runnable for a live enemy the creature is willing to attack: when it is the perceived thing the creature must be aware of it and have seen it within 15 seconds, otherwise the creature must be able to see it; latch the enemy
+// Leaf: ?IsRunnable@CAIStateGroup_SeekEnemy@@UAE_NXZ
+// Identity (P4A_E3C): self ?IsRunnable@CAIStateGroup_SeekEnemy@@UAE_NXZ, slot 11 of CAIStateGroup_SeekEnemy's vftable 0x0128B7C8, in the
+//   Ego_r.pdb and FableWin.pdb name sets; declared by engine/CAIStateGroup_SeekEnemy.h FABLE_RETAIL_CAISTATEGROUP_SEEKENEMY_VIRTUAL_MODEL (as the
+//   landed GetStateGroupType 0x008FF510). Was the row-local ?IsRunnable@CAIStateGroupSeekEnemyMethods@@QAE_NXZ; the row's other local models
+//   stay (no callee spelling changes); PEnemy and the brain at +0x04 are read through the same views.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Naming wave 18: the global stand-in FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -15,6 +20,9 @@
 // Layout: engine/CAIStateGroup_SeekEnemy.h (PEnemy +0x14); PBrain is the first dword at +0x04; the perception
 //          component's +0x1c frame count is descriptive.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CAISTATEGROUP_SEEKENEMY_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #include "engine/CAIStateGroup_SeekEnemy.h"
 
 class CTCBase;
@@ -102,35 +110,29 @@ class CAIBrain { public:
     CThing* PCreature;                          // +0x18
 };
 
-struct CAIStateGroupSeekEnemyMethods : CAIStateGroup_SeekEnemy {
-    CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
-    CThing* GetCreature() const { return Brain()->PCreature; }
-    CIntelligentPointer<CThing>& Enemy() { return *(CIntelligentPointer<CThing>*)PEnemy; }
-    bool IsRunnable();
-};
-
-bool CAIStateGroupSeekEnemyMethods::IsRunnable()
+static FABLE_FORCEINLINE CThing* GetCreature(const CAIStateGroup_SeekEnemy* group) { return (*(CAIBrain* const*)((const char*)group + 0x04))->PCreature; }
+bool CAIStateGroup_SeekEnemy::IsRunnable()
 {
     CTCEnemyTracker* tracker;
-    if (((const CThing*)GetCreature())->GetInterfaceX(&tracker, 8)) {
+    if (((const CThing*)GetCreature(this))->GetInterfaceX(&tracker, 8)) {
         CThing* enemy = tracker->GetEnemy();
-        if (enemy && !(enemy->m_flags91 & 1) && IsWillingToAttackTarget(GetCreature(), enemy)) {
-            const CThing* self = GetCreature();
+        if (enemy && !(enemy->m_flags91 & 1) && IsWillingToAttackTarget(GetCreature(this), enemy)) {
+            const CThing* self = GetCreature(this);
             if (self->HasTC(0x34)) {
                 CTCPerceiveThing* perceive = self->GetTC<CTCPerceiveThing>(0x34);
                 if (perceive->GetPerceivedThing() == enemy) {
                     if (perceive->IsAwareOfThing()) {
                         long frames = perceive->FramesSinceSeen;
                         if (frames != -1 && (float)frames < (float)CMainGameComponent::GetConstantFPS() * 15.0f) {
-                            Enemy() = enemy;
+                            (*(CIntelligentPointer<CThing>*)PEnemy) = enemy;
                             return true;
                         }
                     }
                     return false;
                 }
             }
-            if (NCreatureAI::IsAwareOfThing((const CThingAICreature*)GetCreature(), enemy, true)) {
-                Enemy().AssignInline(enemy);
+            if (NCreatureAI::IsAwareOfThing((const CThingAICreature*)GetCreature(this), enemy, true)) {
+                (*(CIntelligentPointer<CThing>*)PEnemy).AssignInline(enemy);
                 return true;
             }
         }

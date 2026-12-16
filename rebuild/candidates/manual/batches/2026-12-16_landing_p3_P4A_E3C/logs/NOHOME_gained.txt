@@ -1,0 +1,3 @@
+009577e0	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ	listed: unbooked, unreached
+009577e0	?Set@?$CIntelligentPointer@$$CBVCThing@@@@QAEXPBVCThing@@@Z	listed: unbooked, unreached
+009577e0	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z	listed: unbooked, unreached

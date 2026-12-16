@@ -1,0 +1,37 @@
+addr       parity           behav  name
+00933310   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00933310   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00933310   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00933310   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00933310   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00933310   WARN RELOC_NAME: ?IS_THING_ALIVE_Pointer@@YI_NABVCBaseIntelligentPointer@@@Z -> 0048c740 labelled '_global::IsThingAlive_0048c740'
+00933310   RELOCATION_MATCH PASS   IsRunnable
+0093b740   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0093b740   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0093b740   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0093b740   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0093b740   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093b740   RELOCATION_MATCH PASS   IsRunnable
+00967650   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00967650   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00967650   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00967650   WARN RELOC_NAME: ??0CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAE@PAVCThing@@@Z -> 0065e133 labelled 'CIntelligentPointer<class CThingObject>::CIntelligentPointer'
+00967650   RELOCATION_MATCH PASS   IsRunnable
+00bcfcb0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSimulationInfo (engine/CEnginePrimitiveSimulationInfo.h)
+00bcfcb0   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00bcfcb0   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00bcfcb0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00bcfcb0   WARN RELOC_NAME: ??0SimulationPointer@@QAE@PAVCEngineSimulationBase@@@Z -> 00ba7cf0 labelled '_unattributed::CCountedPointer_00ba7cf0'
+00bcfcb0   RELOCATION_MATCH PASS   InitialiseSimulation
+004ead07   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+004ead07   WARN SHARED_HEADER_AVAILABLE CTavernGameShoveHaPennyDef (engine/CTavernGameShoveHaPennyDef.h)
+004ead07   RELOCATION_MATCH PASS   operator=
+004ead02   MATCH            PASS   Copy
+
+WINS: 6
+  00933310 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToBribe::?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ
+  0093b740 RELOCATION_MATCH CAIStateGroup_SeekEnemy::?IsRunnable@CAIStateGroup_SeekEnemy@@UAE_NXZ
+  00967650 RELOCATION_MATCH CAIStateGroup_TavernServer::?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ
+  00bcfcb0 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::?InitialiseSimulation@CEngineInternalPrimitiveAnimatedMesh@@UAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z
+  004ead07 RELOCATION_MATCH CTavernGameShoveHaPennyDef::??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z
+  004ead02 MATCH CTavernGameShoveHaPennyDef::?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z

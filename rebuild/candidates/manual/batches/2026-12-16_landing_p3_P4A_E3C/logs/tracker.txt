@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	004e0a00	rtti_identified	->	agree_pdb	1	?Copy@CHeroCentreDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	004ead02	rtti_identified	->	agree_pdb	1	?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	004ead07	split_fixable	->	agree_pdb	1	??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z
+MOVE	00933310	rtti_identified	->	agree_pdb	1	?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ
+MOVE	0093b740	rtti_identified	->	agree_pdb	1	?IsRunnable@CAIStateGroup_SeekEnemy@@UAE_NXZ
+MOVE	009577e0	rtti_identified	->	agree_pdb	1	?IsRunnable@CAIStateGroupBehaviourBase@@UAE_NXZ
+MOVE	00967650	rtti_identified	->	agree_pdb	1	?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ
+MOVE	009fc170	split_fixable	->	agree_pdb	1	?UnloadNextResource@CResourceList@@QAE_NK@Z
+MOVE	009fc540	rtti_identified	->	agree_pdb	1	?HandleFailedAllocation@CResourceList@@UAE_NK@Z
+MOVE	00bcfcb0	rtti_identified	->	agree_pdb	1	?InitialiseSimulation@CEngineInternalPrimitiveAnimatedMesh@@UAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

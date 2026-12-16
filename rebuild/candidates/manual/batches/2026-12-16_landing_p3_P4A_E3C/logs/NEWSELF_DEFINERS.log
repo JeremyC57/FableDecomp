@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 6400 landed candidate objects
+orphan check: symbol cache 6396 hits, 4 compiled ($S/orphan_cache)
+  ?Copy@CHeroCentreDef@@UAEXPBVCDefClassBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?HandleFailedAllocation@CResourceList@@UAE_NK@Z: 3 landed objects define or reference it, 3 not cleared
+  ?InitialiseSimulation@CEngineInternalPrimitiveAnimatedMesh@@UAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsRunnable@CAIStateGroupBehaviourBase@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsRunnable@CAIStateGroup_SeekEnemy@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,12 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16338 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseSimulation@CEngineInternalPrimitiveAnimatedMesh_Methods@@QAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsRunnable@CAIStateGroupSeekEnemyMethods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsRunnable@CBehaviourMethods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  _CHeroCentreDef_Copy: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00431f10: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_004ead07: 0 landed objects define or reference it, 0 not cleared
+  _Helper_9fc540@4: 0 landed objects define or reference it, 0 not cleared
