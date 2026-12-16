@@ -12,6 +12,8 @@
 #      HEAD text of every staged row source / test; a new row listed in HDR_AS_HEAD.txt stops the run
 #   1. staged files (FILES.tsv, sha1 checked; read from <kit>/stage/<path>); the row sources and tests carry no __asm / naked / _emit,
 #      and a staged shared header spells asm only as an ASM_RULES helper (kit/asm_policy.py, N1_TOOLS4)
+#      (N4_TOOLS2) and the include graph: no landed includer outside the kit of a deleted / renamed / replaced source, exact-case
+#      `src/compiled` includes (kit/include_gate.py)
 #   1e (tools02) header-policy stop: a staged row source with a warning class its HEAD text lacks stops the run, HDR_AS_HEAD or not (a test: note)
 #      (the n13 hole); a new local class with no shared header, or a member added to a headered local model, is a note (HDR_GATE.txt)
 #   2. new rows: tools/apply_new_rows.py NEW_ROWS.tsv (catalog CRLF, CompilerFlags, manifest line for new starts, oracle), BOUNDS.tsv
@@ -117,6 +119,12 @@ done < $NR/FILES.tsv
 # asm only in the branch FABLE_PORTABLE switches off, a FABLE_PORTABLE twin, a rebuild/tests/portable dual-path test) or the mention is a
 # comment. Run after the loop, so a header and its new portable test staged by one kit are both in the tree.
 [ -z "$asmp" ] || python3 -I $LC/kit/asm_policy.py --root . $asmp || stop "banned text (asm_policy.py; ASM_RULES)"
+# (N4_TOOLS2) the include graph (kit/include_gate.py; FINDINGS 2026-12-16 N1_E1C, EXTRA_RULES "A row made thin carries its includers"):
+# a landed source or test that #includes a file the kit deletes, renames or replaces under rebuild/src or rebuild/tests (matched
+# case-insensitively, transitively) stops unless it is a kit row / owner (step 4 regrades it) or, with no row, the kit stages it; every
+# staged, owner and kit-row `#include "...src/compiled/..."` names its target in exact case; an add may not collide by case with a kept file.
+python3 -I $LC/kit/include_gate.py --root . $NR > $L/INCLUDE_GATE.txt 2>&1 || { grep -vP '\tcarried$' $L/INCLUDE_GATE.txt | head -40; stop "include graph (include_gate.py; $L/INCLUDE_GATE.txt)"; }
+grep '^include_gate:' $L/INCLUDE_GATE.txt
 step 1e
 # 1e. (tools02) header-policy stop: a staged row source (tests: a note) whose text gains a shared-header warning its HEAD text lacks (HDR_AS_HEAD or not)
 python3 $KT/hdr_gate.py check $NR $L/hdr_snap.json || stop "header policy: a row gains a SHARED_HEADER_AVAILABLE / GENERIC_STRUCT warning it lacks at HEAD"
