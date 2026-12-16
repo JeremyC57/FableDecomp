@@ -1,0 +1,4 @@
+orphan check: 1 symbols lose their last address
+orphan check: 22204 landed candidate objects
+orphan check: symbol cache 22204 hits, 0 compiled ($S/orphan_cache)
+  ?Reset@CCountedPointer@@QAEXPAVCContainmentVolume@@@Z: 0 landed objects define or reference it, 0 not cleared

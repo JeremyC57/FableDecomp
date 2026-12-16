@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a2e860   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00a2e860   WARN SHARED_HEADER_AVAILABLE CContainmentVolume (engine/CContainmentVolume.h)
+00a2e860   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a2e860   RELOCATION_MATCH PASS   LoadBinary
+
+WINS: 1
+  00a2e860 RELOCATION_MATCH C3DMeshVolume::?LoadBinary@C3DMeshVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z

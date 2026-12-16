@@ -13565,7 +13565,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0C3DAnimationInfo@@QAE@ABV0@@Z	00a2a4f0	00a2d200
 ?_M_insert_overflow@?$vector@VC3DAnimationInfo@@V?$allocator@VC3DAnimationInfo@@@std@@@std@@IAEXPAVC3DAnimationInfo@@ABV3@ABU__false_type@2@I_N@Z	00a2cac0	00a2d200
 ?LoadBinary@CContainmentVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	00a754e0	00a2e860
-?Reset@CCountedPointer@@QAEXPAVCContainmentVolume@@@Z	00a31640	00a2e860
 ?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	00a755c0	00a2e9a0
 ?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z	00a31640	00a2e9a0
 ?SaveBinary@CContainmentVolume@@QAEXAAVCDataOutputStream@@@Z	00a75400	00a2eaa0

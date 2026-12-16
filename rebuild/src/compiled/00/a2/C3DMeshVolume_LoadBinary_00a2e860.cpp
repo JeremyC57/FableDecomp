@@ -1,5 +1,9 @@
 // C3DMeshVolume::LoadBinary(CMemoryDataInputStream* in, CMovableResourceMemoryPool* pool) -- read the name, create the containment volume and load it
+// Leaf: ?LoadBinary@C3DMeshVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2E860, oracle length 89 bytes.
+// Name fix (PLAN3 S2_CVR, FableWin.pdb + Ego_r.pdb CCountedPointer<CContainmentVolume>::Reset, as 0x00A2E9A0 binds it): the Reset call 0x00A31640
+//   binds ?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z through engine/CCountedPointer.h (Reset and DeleteData
+//   declaration-only here, so this TU emits no copy of either); was the local non-template `struct CCountedPointer` model. Same code.
 // Callees: CMemoryDataInputStream virtual slot 6 (+0x18, returns a CCharString by value through the hidden pointer),
 //          CCharString::operator=(const CCharString&) @ 0x0099EFB0 (landed), CCharString::~CCharString @ 0x0099EAE0,
 //          operator new @ 0x00BFEA1A (landed-trusted), the 16-byte volume's constructor @ 0x00A752D0 (manifest "C3DGroup2::C3DGroup2"
@@ -33,15 +37,13 @@ class CContainmentVolume { public:
     bool LoadBinary(CMemoryDataInputStream* in, CMovableResourceMemoryPool* pool);   // 0x00A754E0
 };
 
-struct CCountedPointer {                   // CCountedPointer<CContainmentVolume>
-    CContainmentVolume* m_pObject;
-    void*               m_pCount;
-    void Reset(CContainmentVolume* object); // 0x00A31640
-};
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#include "engine/CCountedPointer.h"                   // CCountedPointer<CContainmentVolume>: Data +0, Info +4; Reset 0x00A31640
 
 class C3DMeshVolume { public:
     CCharString     Name;                  // +0
-    CCountedPointer ConvexVolume;          // +4
+    CCountedPointer<CContainmentVolume> ConvexVolume;   // +4
     bool LoadBinary(CMemoryDataInputStream* in, CMovableResourceMemoryPool* pool);
 };
 
@@ -49,5 +51,5 @@ bool C3DMeshVolume::LoadBinary(CMemoryDataInputStream* in, CMovableResourceMemor
 {
     Name = in->ReadString();
     ConvexVolume.Reset(new CContainmentVolume);
-    return ConvexVolume.m_pObject->LoadBinary(in, pool);
+    return ConvexVolume.Data->LoadBinary(in, pool);
 }

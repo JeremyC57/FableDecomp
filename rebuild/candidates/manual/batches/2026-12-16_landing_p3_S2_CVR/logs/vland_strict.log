@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00a31640   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z -> 00a110d0 labelled '_global::DeleteViaVtable0_00a110d0'
+00a31640   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  00a31640 RELOCATION_MATCH CCountedPointer<CContainmentVolume>::?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z

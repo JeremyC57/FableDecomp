@@ -30613,3 +30613,4 @@ address	symbol	status	leaf_given
 00860300	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ
 0094b740	?Update@CAIStateGroup_SitInPub@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_SitInPub@@MAEXXZ
 00b8fee0	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z	RELOCATION_MATCH	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z
+00a31640	?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z
