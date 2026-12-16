@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+006f5120	?ScalarDeletingDestructor@CCombatManager@@QAEPAXI@Z	??_GCCombatManager@@UAEPAXI@Z	?Dtor@CCombatManager@@QAEXXZ	??1CCombatManager@@UAE@XZ
+00a6b590	?CManagedTextureData_scalar_deleting_destructor@@YIPAXPAVCManagedTextureData@@HI@Z	??_GCManagedTextureData@@UAEPAXI@Z	?CManagedTextureData_dtor@@YIXPAVCManagedTextureData@@@Z	??1CManagedTextureData@@UAE@XZ
+00a9a7a0	?C3DAnimFileLoader_scalar_deleting_destructor@@YIPAXPAUC3DAnimFileLoader@@HI@Z	??_GC3DAnimFileLoader@@UAEPAXI@Z	?C3DAnimFileLoader_dtor@@YIXPAUC3DAnimFileLoader@@@Z	??1C3DAnimFileLoader@@UAE@XZ
+00b98a10	?ScalarDeletingDestructor@CEngineScene@@QAEPAXI@Z	??_GCEngineScene@@UAEPAXI@Z	?Dtor@CEngineScene@@QAEXXZ	??1CEngineScene@@UAE@XZ

@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?Dtor@CCombatManager@@QAEXXZ	006ed480	006f5120	P4A_E1R2: 0x006F5120 becomes a thin row of 0x006ED480; no other landed row binds ?Dtor@CCombatManager@@QAEXXZ at 0x006ED480
+add	??_GCCombatManager@@UAEPAXI@Z	006f5120	006ed480	P4A_E1R2: the RTTI deleting destructor, bound by the vftable store of 0x006ED480
+delete	?CManagedTextureData_dtor@@YIXPAVCManagedTextureData@@@Z	00a6b5b0	00a6b590	P4A_E1R2: 0x00A6B590 becomes a thin row of 0x00A6B5B0; no other landed row binds ?CManagedTextureData_dtor@@YIXPAVCManagedTextureData@@@Z at 0x00A6B5B0
+add	??_GCManagedTextureData@@UAEPAXI@Z	00a6b590	00a6b5b0	P4A_E1R2: the RTTI deleting destructor, bound by the vftable store of 0x00A6B5B0
+delete	?C3DAnimFileLoader_dtor@@YIXPAUC3DAnimFileLoader@@@Z	00a996d0	00a9a7a0	P4A_E1R2: 0x00A9A7A0 becomes a thin row of 0x00A996D0; no other landed row binds ?C3DAnimFileLoader_dtor@@YIXPAUC3DAnimFileLoader@@@Z at 0x00A996D0
+add	??_GC3DAnimFileLoader@@UAEPAXI@Z	00a9a7a0	00a996d0	P4A_E1R2: the RTTI deleting destructor, bound by the vftable store of 0x00A996D0
+delete	?Dtor@CEngineScene@@QAEXXZ	00b94b50	00b98a10	P4A_E1R2: 0x00B98A10 becomes a thin row of 0x00B94B50; no other landed row binds ?Dtor@CEngineScene@@QAEXXZ at 0x00B94B50
+add	??_GCEngineScene@@UAEPAXI@Z	00b98a10	00b94b50	P4A_E1R2: the RTTI deleting destructor, bound by the vftable store of 0x00B94B50

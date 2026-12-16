@@ -1,0 +1,4 @@
+00a6b590.obj ??_7CManagedTextureData@@6B@ retail 0129dc24 slots 2 BAD notes 0
+  0 OK 00a6b590 ??_ECManagedTextureData@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0042d940 is a manifest function start
+GATE2 BAD
