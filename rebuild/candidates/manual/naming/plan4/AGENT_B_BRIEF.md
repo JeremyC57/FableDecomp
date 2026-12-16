@@ -66,9 +66,7 @@ Gate on the current origin tip, passing OUT under your lane. The last line must 
 
 Commit messages:
 - Subject: `docs:` (or `tools:` for a patch kit's folder) plus a human sentence.
-- End with exactly these two lines:
-  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-  Claude-Session: https://claude.ai/code/session_01QQZuPZz9HopDchJ6W4b1nu
+- End with exactly the two trailer lines the coordinator gives in your spawn prompt (the co-author line and the session line).
 - No model names anywhere else.
 
 Never rebase, amend or force-push. Never commit retail bytes, scratch or `work/`. No file over 400 KB.
