@@ -1,5 +1,8 @@
-// CV_ChickenKickingScript::CV_ChickenKickingScript(void* data, CGameScriptInterface* game) -- quest-script ctor: script base, interface/data pair, vtable 0x012E7318, the empty cut-scene argument map and the Chicken/ChickenMaster entity handles
-// Leaf: ??0CV_ChickenKickingScript
+// CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- quest-script ctor: script base, interface/data pair, vtable 0x012E7318, the empty cut-scene argument map and the Chicken/ChickenMaster entity handles
+// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+//   the self: ??0CV_ChickenKickingScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z -> ??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r + FableWin)
+//   inline helper (no address, map only): ??0CQuestScriptObject@@QAE@PAXPAVCGameScriptInterface@@@Z -> ??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+// Leaf: ??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E62830, length 126 bytes (padded to 128), `ret 8`.
 // Catalog label "CV_BanditCampPathScript" is wrong: the factory 0x00E68E60 (`push 90h`, this ctor) is registered at
 // 0x00CD8700 under "S_VCK" / "V_ChickenKicking", and the PDB CV_ChickenKickingScript layout fits the stores.
@@ -24,10 +27,12 @@ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
+class CScriptDataBase;
+class CGameScriptInterfaceBase;
 struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base
-    CGameScriptInterface* Game;                    // +0x40 (second argument)
-    void*                 Data;                    // +0x44 (first argument, the script data)
-    CQuestScriptObject(void* data, CGameScriptInterface* game) : CScriptBase(), Game(game), Data(data) { }
+    CGameScriptInterfaceBase* Game;                    // +0x40 (second argument)
+    CScriptDataBase*       Data;                    // +0x44 (first argument, the script data)
+    CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
 };
 #include "engine/CCountedPointer.h"
 void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
@@ -88,11 +93,11 @@ public:   // vtable 0x012E7318
     CScriptGameResourceObjectScriptedThingBase seh_Chicken;         // +0x70
     CScriptGameResourceObjectScriptedThingBase seh_ChickenMaster;   // +0x80
     virtual void v00();
-    CV_ChickenKickingScript(void* data, CGameScriptInterface* game);
+    CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
 };
 } // namespace NScript
 using NScript::CV_ChickenKickingScript;
-NScript::CV_ChickenKickingScript::CV_ChickenKickingScript(void* data, CGameScriptInterface* game)
+NScript::CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CQuestScriptObject(data, game)
 {
 }

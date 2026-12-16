@@ -1,0 +1,1 @@
+00e62830	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached

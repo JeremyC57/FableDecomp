@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00e62830   RELOCATION_MATCH PASS   CV_ChickenKickingScript
+
+WINS: 1
+  00e62830 RELOCATION_MATCH NScript::CV_ChickenKickingScript::??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

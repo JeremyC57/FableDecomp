@@ -25122,7 +25122,7 @@ address	symbol	status	leaf_given
 00e5f290	?Get@T@@QAEHXZ	MATCH	GetParentScript
 00e5f690	?Get@T@@QAEHXZ	MATCH	GetParentScript
 00e5f8d0	?Get@T@@QAEHXZ	MATCH	GetParentScript
-00e62830	??0CV_ChickenKickingScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	RELOCATION_MATCH	??0CV_ChickenKickingScript
+00e62830	??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00e62a00	?Main@CV_ChickenKickingScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
 00e631f0	?LookAfterOrganiser@CV_ChickenKickingScript@NScript@@QAEXXZ	RELOCATION_MATCH	LookAfterOrganiser
 00e64020	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_ChickenKickingScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_ChickenKickingScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
