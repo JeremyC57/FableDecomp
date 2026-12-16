@@ -12025,7 +12025,7 @@ address	symbol	status	leaf_given
 0082c900	??0list_T_0x10_0082c900@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x10_0082c900@std@@
 0082c920	?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@@2@U32@ABVCMarkerInfo@CMiniMapDisplay@@@Z	RELOCATION_MATCH	?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@
 0082c980	??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@W4MinimapTheme@CMinimapData@@
-0082cac0	??0CEditPrimitiveStats@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CEditPrimitiveStats@
+0082cac0	??0CMinimapData@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CMinimapData@@QAE@ABV0@@Z
 0082cb70	??$__uninitialized_copy@PBVCMinimapData@@PAV1@@std@@YIPAVCMinimapData@@PBV1@0PAV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PBVCMinimapData@@
 0082cc40	??$__uninitialized_fill_n@PAVCMinimapData@@IV1@@std@@YIPAVCMinimapData@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAVCMinimapData@@
 0082cd80	?_M_insert_overflow@?$vector@VCMinimapData@@V?$allocator@VCMinimapData@@@std@@@std@@IAEXPAVCMinimapData@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@

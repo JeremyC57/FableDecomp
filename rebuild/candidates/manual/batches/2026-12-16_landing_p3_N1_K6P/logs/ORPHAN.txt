@@ -1,0 +1,6 @@
+orphan check: 3 symbols lose their last address
+orphan check: 2 landed candidate objects
+orphan check: symbol cache 2 hits, 0 compiled ($S/orphan_cache)
+  ??0CEditPrimitiveStats@@QAE@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailVector_0082c620@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailVector_0082c8a0@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared

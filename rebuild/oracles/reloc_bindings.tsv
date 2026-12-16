@@ -2457,8 +2457,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?UpdateMarkersInternal@CMiniMapDisplay@@IAEXXZ	0082a960	0082b750
 ?remove_if@CMarkerList_0082c6e0@@QAEXUCIsMarkerBoundToThing@@@Z	0082c6e0	0082b750
 ?RefreshMarkers@CMiniMapDisplay@@QAEXXZ	0082b750	0082b7c0
-??0CRetailVector_0082c620@@QAE@ABU0@@Z	0082c620	0082cac0
-??0CRetailVector_0082c8a0@@QAE@ABU0@@Z	0082c8a0	0082cac0
 ??0CElement60_0082cac0@@QAE@ABU0@@Z	0082cac0	0082cea0
 ?InsertGrow@CRetailVector_CElement60_0082cac0@@QAEXPAUCElement60_0082cac0@@ABU2@ABUSScalarTag@@K_N@Z	0082cd80	0082cea0
 ?g_displayMode_13b8638@@3JA	013b8638	0082d810
@@ -46136,3 +46134,4 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?MoveToPosProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a1fb50	00a1fb50
 ?MoveToNavLineOfSightProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a1fba0	00a1fba0
 ?GetNextNeighbour@CNavigatorBase@@UAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@@Z	00a472f0	00a472f0
+??0?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@ABV01@@Z	0082c8a0	0082cac0

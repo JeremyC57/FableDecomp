@@ -24594,7 +24594,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0082c900	list	std::list<T_0x10_0082c900>	unknown	undefined	0		0	yes	review-medium									
 0082c920	insert	list	unknown	undefined	0		0	yes	accepted									
 0082c980	operator=	vector	unknown	undefined	0		0	yes	accepted									
-0082cac0	CEditPrimitiveStats	CEditPrimitiveStats	__thiscall	undefined	2	CEditPrimitiveStats *,CEditPrimitiveStats *	0	yes	accepted									
+0082cac0	CMinimapData	CMinimapData	__thiscall	undefined	2	CEditPrimitiveStats *,CEditPrimitiveStats *	0	yes	accepted									
 0082cb70	__uninitialized_copy	std	unknown	undefined	0		0	yes	accepted									
 0082cc40	__uninitialized_fill_n	std	unknown	undefined	0		0	yes	accepted									
 0082cd00	__copy<CMinimapData*,CMinimapData*,int>	std	__fastcall	pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *	4	pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									

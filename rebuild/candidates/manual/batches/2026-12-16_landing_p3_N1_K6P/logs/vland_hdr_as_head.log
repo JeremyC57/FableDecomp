@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0082cac0   RELOCATION_MATCH PASS   CMinimapData
+
+WINS: 1
+  0082cac0 RELOCATION_MATCH CMinimapData::??0CMinimapData@@QAE@ABV0@@Z

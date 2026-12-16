@@ -199497,9 +199497,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0082cac0'
-        Module = 'CEditPrimitiveStats'
-        Source = '00/82/CEditPrimitiveStats_CEditPrimitiveStats_0082cac0.cpp'
-        TestSource = '00/82/CEditPrimitiveStats_CEditPrimitiveStats_0082cac0_test.cpp'
+        Module = 'CMinimapData'
+        Source = '00/82/CMinimapData_CMinimapData_0082cac0.cpp'
+        TestSource = '00/82/CMinimapData_CMinimapData_0082cac0_test.cpp'
         PassPattern = '0082cac0_TEST PASS'
     }
     [pscustomobject]@{

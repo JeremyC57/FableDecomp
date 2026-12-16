@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0082c620	split_fixable	->	agree_pdb	1	??0?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAE@ABV01@@Z
+MOVE	0082c8a0	split_fixable	->	agree_pdb	1	??0?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@ABV01@@Z
+MOVE	0082cac0	split_pdb_multi	->	split_fixable	2	??0CMinimapData@@QAE@ABV0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
