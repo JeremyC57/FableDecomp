@@ -12,7 +12,7 @@ Worktree: round 5 used $S/wt_p4a5 (removed at handback). `gate.sh` and `vft2/env
 
 - Screened 10, closed 8 (80 %): IsRunnable x4, 0x00BCFCB0, Copy 0x004E0A00 / 0x004EAD02 (Option S of 0x004EAD07), 0x009FC540.
 - Probed, not built: factories 0x00AA4CD0 / 0x00AB9CE0 (byte-EQ; blocker = vtgate2 slot 10, 0x00AA8460's stand-in self).
-- Open with the coordinator: strike T3 nf309 0x009FC170 after E3C lands; the ruling whether E3 continues (E3D below) or A goes to E1U.
+- E3C: nf309 struck (bb23ec3375); E3 continues by ruling (E3D below).
 - Run 1 lesson: a HEAD source with no `// Leaf:` line silently skipped my comment-anchored replace -> LEAF_MISMATCH. Grep every port for
   `^// Leaf:` before staging. Run 2 lesson: do not copy a sibling row's `#pragma optimize("s",on)` into a port whose HEAD had none (7d align).
 
