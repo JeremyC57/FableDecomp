@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	??0CTCCameraPointTrack@@QAE@J@Z	004d3af4	004d8264	respell_batch S1_SIG4: every binder of this spelling is respelt (004d8264)
+delete	??0CTCClock@@QAE@J@Z	00732780	004d3422	respell_batch S1_SIG4: every binder of this spelling is respelt (004d3422)
+delete	??0CTCCombatLeader@@QAE@PAVCPlayerGuiDef@@@Z	004d4eef	004d8942	respell_batch S1_SIG4: every binder of this spelling is respelt (004d8942)
+delete	??0CTCCreatedEntity@@QAE@PAVCInputProcessGameBaseInit@@@Z	004d7de2	004daf4b	respell_batch S1_SIG4: every binder of this spelling is respelt (004daf4b)
+delete	??0CTCTavernTankard@@QAE@PAVCInputProcessGameBaseInit@@@Z	004d8b3c	004db124	respell_batch S1_SIG4: every binder of this spelling is respelt (004db124)
+rewitness	?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z	006e3b10	01229de0	respell_batch: 0x01229DE0 still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?TransferBinaryOut@?$CPersistTraits@VCSoundBankEntry@@@@QBEXAAUCDataOutputStreamWriter@@PBVCSoundBankEntry@@@Z	0046aaf0	0046aa91	respell_batch S1_SIG4: every binder of this spelling is respelt (0046aa91)
+delete	?TransferBinaryOut@CExplosionRing@@QBEXAAUCDataOutputStreamWriter@@@Z	004eb1d9	004eb1a8	respell_batch S1_SIG4: every binder of this spelling is respelt (004eb1a8)
+delete	?TransferSubComponentLoadText@CPersistContext@@QAEXPBDAAVCPersistContext_TransferableSubComponentBase@@@Z	009bbcc0	00455f3c	respell_batch S1_SIG4: every binder of this spelling is respelt (00455f3c)
+add	?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z	009bbcc0	00455f3c	respell_batch S1_SIG4: the PDB spelling, bound by 00455f3c
+add	?TransferBinaryOut@?$CPersistTraits@VCSoundBankEntry@@@@QAEXAAVCDataOutputStream@@ABVCSoundBankEntry@@@Z	0046aaf0	0046aa91	respell_batch S1_SIG4: the PDB spelling, bound by 0046aa91
+add	??0CTCClock@@QAE@AAVCThing@@@Z	00732780	004d3422	respell_batch S1_SIG4: the PDB spelling, bound by 004d3422
+add	??0CTCCameraPointTrack@@QAE@AAVCThing@@@Z	004d3af4	004d8264	respell_batch S1_SIG4: the PDB spelling, bound by 004d8264
+add	??0CTCCombatLeader@@QAE@AAVCThing@@@Z	004d4eef	004d8942	respell_batch S1_SIG4: the PDB spelling, bound by 004d8942
+add	??0CTCCreatedEntity@@QAE@AAVCThing@@@Z	004d7de2	004daf4b	respell_batch S1_SIG4: the PDB spelling, bound by 004daf4b
+add	??0CTCTavernTankard@@QAE@AAVCThing@@@Z	004d8b3c	004db124	respell_batch S1_SIG4: the PDB spelling, bound by 004db124
+add	?TransferBinaryOut@CExplosionRing@@QAEXAAVCDataOutputStream@@@Z	004eb1d9	004eb1a8	respell_batch S1_SIG4: the PDB spelling, bound by 004eb1a8

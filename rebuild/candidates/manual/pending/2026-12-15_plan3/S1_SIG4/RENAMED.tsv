@@ -1,0 +1,15 @@
+old_symbol	target
+?DrawInventory@CPlayerGui@@QAEXPAX@Z	00438cb0
+?LocateCharacterStartHolySite@CPlayer@@QAE_NPAPAVCThing@@@Z	00488b20
+?SetVWindowsForDeprecatedDrawInterface@CSubtitleRenderer@@QAEXPBUVWindow@@0@Z	0048dba6
+?RenderUpdateThings@CThingManager@@QAEXABVCRenderUpdateContext@@@Z	0051ebd0
+?Draw@CComponent@NUISystem@@UAEXAAUCIEngine@2@PAUCEnginePrimitiveHandle@2@JPAJPAV12@@Z	00530260
+?GetMenuEntryFromCategory@CTCInventoryAbilities@@QBEPAUCComponent@@W4EUISpellCategory@@PAU2@@Z	005ee288
+??0CCrimeStatBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	00654392
+??0CMultiStatBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	006543af
+??0CAutoPickupBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	006543ff
+?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXPAVCDataInputStream@@PAVCReactionFrequencyTraitsArray@@@Z	006778a0
+?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@@ABVC3DVector@@M1MMM@Z	006b8550
+?TransferBinaryOut@?$CPersistTraits@VCHeroStatIncreaseData@@@@QBEXAAUCOutputStreamMethods@@ABVCHeroStatIncreaseData@@@Z	006db0f0
+?GetUndeadGenerationPoint@CTCCreatureGenerator@@QAE_NPAVCThing@@PAVC3DVector@@@Z	0074a260
+??0CEventHitThing@NEntityEvents@@QAE@PAX0_N11011@Z	008110a0

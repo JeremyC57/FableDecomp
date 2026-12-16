@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00438cb0	split_fixable	->	agree_pdb	1	?DrawInventory@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	0046aaf0	split_fixable	->	agree_pdb	1	?TransferBinaryOut@?$CPersistTraits@VCSoundBankEntry@@@@QAEXAAVCDataOutputStream@@ABVCSoundBankEntry@@@Z
+MOVE	00488b20	split_fixable	->	agree_pdb	1	?LocateCharacterStartHolySite@CPlayer@@ABE_NPAPBVCThingHolySite@@@Z
+MOVE	0048dba6	split_fixable	->	agree_pdb	1	?SetVWindowsForDeprecatedDrawInterface@CSubtitleRenderer@@QAEXABVC2DBoxF@@0@Z
+MOVE	004d3af4	split_fixable	->	agree_pdb	1	??0CTCCameraPointTrack@@QAE@AAVCThing@@@Z
+MOVE	004d4eef	split_fixable	->	agree_pdb	1	??0CTCCombatLeader@@QAE@AAVCThing@@@Z
+MOVE	004d7de2	split_fixable	->	agree_pdb	1	??0CTCCreatedEntity@@QAE@AAVCThing@@@Z
+MOVE	004d8b3c	split_fixable	->	agree_pdb	1	??0CTCTavernTankard@@QAE@AAVCThing@@@Z
+MOVE	004eb1d9	split_fixable	->	agree_pdb	1	?TransferBinaryOut@CExplosionRing@@QAEXAAVCDataOutputStream@@@Z
+MOVE	0051ebd0	split_fixable	->	agree_pdb	1	?RenderUpdateThings@CThingManager@@QAEXPBVCInterpolationInfo@@@Z
+MOVE	00530260	split_fixable	->	agree_pdb	1	?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z
+MOVE	005ee288	split_fixable	->	agree_pdb	1	?GetMenuEntryFromCategory@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@W4EUISpellCategory@1@PAV23@@Z
+MOVE	00654392	split_fixable	->	agree_pdb	1	??0CCrimeStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+MOVE	006543af	split_fixable	->	agree_pdb	1	??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+MOVE	006543ff	split_fixable	->	agree_pdb	1	??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+MOVE	006778a0	split_fixable	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCMemoryDataInputStream@@AAVCReactionFrequencyTraitsArray@@@Z
+MOVE	006db0f0	split_fixable	->	agree_pdb	1	?TransferBinaryOut@?$CPersistTraits@VCHeroStatIncreaseData@@@@QAEXAAVCDataOutputStream@@ABVCHeroStatIncreaseData@@@Z
+MOVE	00732780	split_fixable	->	agree_pdb	1	??0CTCClock@@QAE@AAVCThing@@@Z
+MOVE	0074a260	split_fixable	->	agree_pdb	1	?GetUndeadGenerationPoint@CTCCreatureGenerator@@IAE_NABVCThingCreatureBase@@AAVC3DVector@@@Z
+MOVE	008110a0	split_fixable	->	agree_pdb	1	??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z
+MOVE	009bbcc0	split_fixable	->	agree_pdb	1	?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

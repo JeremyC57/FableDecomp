@@ -1,0 +1,24 @@
+orphan check: 21 symbols lose their last address
+orphan check: 27206 landed candidate objects
+orphan check: symbol cache 27203 hits, 3 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CAutoPickupBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCrimeStatBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEventHitThing@NEntityEvents@@QAE@PAX0_N11011@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CMultiStatBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCCameraPointTrack@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCClock@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCCombatLeader@@QAE@PAVCPlayerGuiDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCCreatedEntity@@QAE@PAVCInputProcessGameBaseInit@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCTavernTankard@@QAE@PAVCInputProcessGameBaseInit@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Draw@CComponent@NUISystem@@UAEXAAUCIEngine@2@PAUCEnginePrimitiveHandle@2@JPAJPAV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawInventory@CPlayerGui@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMenuEntryFromCategory@CTCInventoryAbilities@@QBEPAUCComponent@@W4EUISpellCategory@@PAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetUndeadGenerationPoint@CTCCreatureGenerator@@QAE_NPAVCThing@@PAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LocateCharacterStartHolySite@CPlayer@@QAE_NPAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderUpdateThings@CThingManager@@QAEXABVCRenderUpdateContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetVWindowsForDeprecatedDrawInterface@CSubtitleRenderer@@QAEXPBUVWindow@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXPAVCDataInputStream@@PAVCReactionFrequencyTraitsArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CPersistTraits@VCHeroStatIncreaseData@@@@QBEXAAUCOutputStreamMethods@@ABVCHeroStatIncreaseData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CPersistTraits@VCSoundBankEntry@@@@QBEXAAUCDataOutputStreamWriter@@PBVCSoundBankEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CExplosionRing@@QBEXAAUCDataOutputStreamWriter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferSubComponentLoadText@CPersistContext@@QAEXPBDAAVCPersistContext_TransferableSubComponentBase@@@Z: 0 landed objects define or reference it, 0 not cleared

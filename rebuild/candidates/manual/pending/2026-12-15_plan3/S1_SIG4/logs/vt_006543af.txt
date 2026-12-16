@@ -1,0 +1,4 @@
+006543af.obj ??_7CMultiStatBar@NPlayerGui@@6B@ retail 0125a758 slots 1 BAD notes 0
+  0 BAD 00646c44 ?v00@CMultiStatBar@NPlayerGui@@UAEXXZ want ?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z;DrawStatBarOnLeft
+  RETAIL_LONGER next dword 00645f8d is a manifest function start
+GATE2 BAD
