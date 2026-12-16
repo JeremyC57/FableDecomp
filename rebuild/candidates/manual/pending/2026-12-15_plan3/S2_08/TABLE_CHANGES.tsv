@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?Destroy_008c57e0@@YIXPAX@Z	008c57e0	008c58f0	respell_batch S2_08: every binder of this spelling is respelt (008c58f0)
+delete	?Destroy_008c57f0@@YIXPAX@Z	008c57f0	008c5980	respell_batch S2_08: every binder of this spelling is respelt (008c5980)
+delete	?GetAnimGroupName@@YIABVCCharString@@J@Z	004cd9c0	008d9220	respell_batch S2_08: every binder of this spelling is respelt (008d9220,008d92c0,008d9350)
+delete	?GetAttitude@CTCTalk@@QBEJXZ	006e3180	008d9220	respell_batch S2_08: every binder of this spelling is respelt (008d9220,008d92c0,008d9350)
+add	?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z	008c57e0	008c58f0	respell_batch S2_08: the PDB spelling, bound by 008c58f0
+add	?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z	008c57f0	008c5980	respell_batch S2_08: the PDB spelling, bound by 008c5980
+add	?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z	004cd9c0	008d9220	respell_batch S2_08: the PDB spelling, bound by 008d9220

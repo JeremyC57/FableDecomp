@@ -1,0 +1,11 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Destroy_008c57e0@@YIXPAX@Z	008c57e0	0	-	ok
+?Destroy_008c57f0@@YIXPAX@Z	008c57f0	0	-	ok
+?GetAnimGroupName@@YIABVCCharString@@J@Z	004cd9c0	0	-	ok
+?GetAttitude@CTCTalk@@QBEJXZ	006e3180	0	rebuild/src/compiled/00/6e/CTCTalk_GetAttitude_006e3180.cpp;rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnActivate_00717710.cpp;rebuild/tests/00/6e/CTCTalk_GetAttitude_006e3180_test.cpp	ok
+??0CCountedPointer_008c57e0@@QAE@PAX@Z	008c58f0	0	-	ok
+??0CCountedPointer_008c57f0@@QAE@PAX@Z	008c5980	0	-	ok
+??0CCreatureAction_CastAssassinRush@@QAE@PAVCThingCreatureBase@@PAVCThing@@_NJUCCountedPointer_CCreatureActionBase@@@Z	008ce040	0	rebuild/src/compiled/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008ce1b0.cpp;rebuild/src/compiled/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008cef50.cpp;rebuild/tests/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008cef50_test.cpp;rebuild/tests/00/8c/CCreatureActionCastAssassinRush_Clone_008cef20_test.cpp	ok
+??0CCreatureAction_CastAssassinRush@@QAE@PAVCThingCreatureBase@@JUCCountedPointer_CCreatureActionBase@@@Z	008ce100	0	rebuild/src/compiled/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008ce1b0.cpp;rebuild/src/compiled/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008cef50.cpp;rebuild/tests/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008cef50_test.cpp;rebuild/tests/00/8c/CCreatureActionCastAssassinRush_Clone_008cef20_test.cpp	ok
+??0CModeConversation@NCreatureMode@@QAE@PAVCThing@@J@Z	008d92c0	0	rebuild/src/compiled/00/73/NCreatureModeCModeConversation_Alloc_0073a350.cpp	ok
+# residual binders: 0

@@ -1,0 +1,6 @@
+old_symbol	target
+??0CCountedPointer_008c57e0@@QAE@PAX@Z	008c58f0
+??0CCountedPointer_008c57f0@@QAE@PAX@Z	008c5980
+??0CCreatureAction_CastAssassinRush@@QAE@PAVCThingCreatureBase@@PAVCThing@@_NJUCCountedPointer_CCreatureActionBase@@@Z	008ce040
+??0CCreatureAction_CastAssassinRush@@QAE@PAVCThingCreatureBase@@JUCCountedPointer_CCreatureActionBase@@@Z	008ce100
+??0CModeConversation@NCreatureMode@@QAE@PAVCThing@@J@Z	008d92c0

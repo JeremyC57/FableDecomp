@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+008c58f0	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>	CCountedPointer	CCountedPointer(T*)	CCountedPointer<CModeScorpionKingTailPlunge>
+008c5980	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>	CCountedPointer	CCountedPointer(T*)	CCountedPointer<CModeScorpionKingVulnerable>
