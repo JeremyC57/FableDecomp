@@ -49,3 +49,5 @@ IDLE (E3D): strike T3 nf422 (0x00AA76B0/0x00AA76C0/0x00AA8460 line), nf320 + nf3
 IDLE (E3E): strike T3 alias1 x4, nf318 x4, nf321 x4 on 0x00AA4B50 0x00AA4B90 0x00AA4C00 0x00AA7230. Check: self_symbols has no line at 0x00A9D270 (Leaf ??1C3DMeshFileEngineMaterialChunk@@UAE@XZ).
 FINDINGS (E1U, agent A r6): the 117 'unlisted' E1 emitters were a grading-tool gap: $S/e1m/grade.py ran pk_all without --leaf; pk_all's default leaf picked the ??_G itself, so every verdict read NOT_LISTED. With each row's // Leaf: 5 NOHOME_EQ / 112 NOHOME_NEQ (all still rtti_identified); 2 thin-row candidates (0x0098C390, 0x00BDF740); 112 need emitter ports. Files $S/p4a/e1u/.
 IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
+2026-12-16 18:3x: EP8 landed c4f356919d (6th landing since census 40f2a809a0; census due at 8). DN1 rev1 applied 83c0917605 then corrected 41897b5eba (R6b, 87 held restored). Rulings R6b/C5-R1 ad6372ff3e. B round 6 handed back; snapshot eaaab995a2; B round 7 spawned (wt_p4b7), first check strongdef on 0x0122A9E0/0x0122A9F0 -> for_A. A told to hold the three homes until B's result.
+2026-12-16 18:28: P4A_C7A a3e31c6dff queued (10 moves, gated at 9450fae584)
