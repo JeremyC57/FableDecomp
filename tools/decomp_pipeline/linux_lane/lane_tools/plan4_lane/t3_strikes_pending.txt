@@ -81,3 +81,4 @@ IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
 2026-12-16 22:12: CONTAINER RESTART killed census refresh14 and landq2.sh. Census restarted (refresh14; interrupted log kept). Restart landq2.sh after FINAL_OK, then release hold_P4A_R11B1.
 2026-12-16 22:20: census d08e568148 committed 7e282125df (112 = kits; fix4 4 rewitness). STL3 T3 struck 1aa872a5a3. Queue runner restarted, R11B1 released. NAME-R1 recorded. TODO: basename count from LANDED_STATE (no build) for PLAN4 closing step; owner question if never-rename is owner's rule.
 2026-12-16 22:30: P4A_R11B3 4171353b3a queued (18 moves + 2 name corrections, PC swap). Emitter 0x006579B0 models placeholders (not owner).
+2026-12-16 22:31: A r12 handed back (snapshot 9c6bfb47a0). A r13 spawned wt_p4a13: R11B4 (17 OnRemove + PC relabel), R11B2, sibling signature rows, r11 queue.

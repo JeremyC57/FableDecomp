@@ -1,13 +1,13 @@
 # Agent B (PLAN4 round 8): state at the pause (2026-12-16, context + container load)
 S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round7.md .. _round1.
-Worktree `$S/wt_p4b8` (removed at the pause if the container allowed; check `git worktree list`). Round-8 scripts: gate8.sh / dry8.sh
+Worktree `$S/wt_p4b8` removed at the pause. Round-8 scripts: gate8.sh / dry8.sh
 (+dry_check8.sh) / reset8.sh / commit8.sh (all on wt_p4b8; for round 9 copy with the worktree name changed).
 
 ## Done this round
 | commit | item | moves | status |
 |---|---|---:|---|
 | (message) | first report: C5 sizing (48 left, all port class), choice C5 batch, 6B-R1 count (2 measured same-kit pairs, both parents-first) | 0 | sent |
-| d102c25a98 | P4B_STL4: 10 C5 port-class units onto stlport/fable_map.h + the STL3 follow-on 0x008843F0 tree unit (0x00884120 / 0x00884490 widened, 0x00884830 access letter); 13 T3 lines | 18 | queued; gated PASS at 34559f751c (run 2) |
+| d102c25a98 (landed 214b526256) | P4B_STL4: 10 C5 port-class units onto stlport/fable_map.h + the STL3 follow-on 0x008843F0 tree unit (0x00884120 / 0x00884490 widened, 0x00884830 access letter); 13 T3 lines | 18 | landed |
 
 ## Coordinator ruling STL-R2 (on origin, PLAN4 6.4), to follow
 1. C6 (P4B_STL2) next.
@@ -30,11 +30,17 @@ Worktree `$S/wt_p4b8` (removed at the pause if the container allowed; check `git
 - Lane `$S/p4b/stl2/`: gen.py (drafts `template void std::vector<T >::_M_clear();` self ports from `$S/p4b/c6_selfother.tsv`, the
   190 C6 vector rows whose self is a stand-in; 173 have the canonical in the census), canon.tsv (29 drafted, full canonical), run2.sh
   (probe + pkscreen), probe.py / p.sh / pkscreen.sh (stl4 copies on stl2/obj).
-- Probe results (29 drafted `_M_clear`): LEAFEQ PASS 0 gained NEQ: 0045bce4 0045c75b 00461eaf 00462595 00462f42 00471f52 0076b1a0
-  (7); LEAFEQ FAIL 004786ac 008aca50; new self missing 00478a02 004eb80e 00cd325f; COMPILE FAIL the rest (shared engine/<X>Def.h headers
-  need their FABLE_RETAIL_* opt-ins; not yet inspected: the container was being shut down).
-- Next: inspect one compile fail (0x0046EE0A, CQuickAccessItemButtonGuiDef) for the needed opt-in defines; the 18 SKIPped (nested /
-  template element types) by hand; then 40 addresses -> respell_batch (stl4/build4.sh pattern) -> dry8 -> gate8. Threshold 30 %.
+- Probe results (29 drafted `_M_clear`, second pass adds `#define FABLE_RETAIL_DEF_CLASS_BASE`; lane `stl2/retry.out`):
+  - LEAFEQ PASS, 0 gained NEQ (10): 0045bce4 0045c75b 00461eaf 00462595 00462f42 00471f52 0076b1a0 00f26110 00f26aa0 00f273b0
+    (port texts `stl2/port/<a>.cpp`; NEWSELF = `stl2/canon.tsv`).
+  - LEAFEQ FAIL: 004786ac 008aca50.
+  - new self not emitted (explicit instantiation absent? check the header's guards for that element): 00478a02 004eb80e 00cd325f
+    0046f191 0046f68c 004773ce 00478469.
+  - COMPILE FAIL even with DEF_CLASS_BASE: 0046ee0a 00471df4 0067b7e0 00cd3d0b 00d34e80 00e54c10 00f25ac0 00f26d70 00f2d1c0 00440a70
+    (read one error first: `T=12 bash stl2/p.sh 0046ee0a "$(grep ^0046ee0a stl2/canon.tsv | cut -f2)"`).
+  - Not drafted: 18 nested / template element types (gen.py SKIP list).
+  - Each probe takes 1-3 minutes on this container (header-heavy TUs, load ~14); budget the pilot accordingly.
+- Measured so far: 10 / 29 drafted (34 %) on the `_M_clear` self rows; the pilot denominator is 40 attempted.
 - for_B items still to fold: 0x00AA9330, the 3 TransferableVector vftables (T3 per A-R2), 0x00A46420 / 0x0064F885 (D5), 0x01241D68.
 
 ## Tools (round 8)
