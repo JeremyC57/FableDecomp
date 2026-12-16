@@ -986,4 +986,10 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
     Placement needs two sources: both PDBs' object order (name-blind: the bracket ordinal gives the proc, then it is compared with the
     hint), or one PDB's order plus an independent check (a vftable slot of the hint's RTTI class, or a caller match through an
     agree_pdb caller's proc in the other PDB). A size or `ret N` fit is a filter, not a source.
+  - R6b, descriptive lines whose basis cites a PDB name that misses the name sets for a mechanical reason (wchar re-mangling,
+    per-TU `?A0x` initializer hashes, PDB locals): no insufficient-evidence note (it would be false) and no retirement by table edit;
+    they keep their basis until a tracker-normalization tools change closes them.
+  - C5-R1, STL self-row ports: port onto the unmodified shared `stlport/*` header; a probe TU decides the bytes. Widen a row-local
+    model only where the header port is measured NEQ and the widened model EQ. No `stlport/*` edit inside a pilot (park with a T3
+    line). A pilot threshold counts rows attempted; parked rows are reported apart.
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
