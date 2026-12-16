@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/78/CTCCreatureGroupBoastingCrowd_FrameUpdate_00784500.cpp: 1 declarations added to the local model of CTCCreatureGroupBoastingCrowd, which has a shared header
+NOTE	rebuild/src/compiled/00/78/CTCCreatureGroupBoastingCrowd_OnHeroApproachBoastingArea_00784600.cpp: 1 declarations added to the local model of CTCCreatureGroupBoastingCrowd, which has a shared header
+NOTE	rebuild/src/compiled/00/78/CTCCreatureGroupBoastingCrowd_OnHeroBoast_00784920.cpp: 1 declarations added to the local model of CTCCreatureGroupBoastingCrowd, which has a shared header
+NOTE	rebuild/src/compiled/00/78/CTCCreatureGroupBoastingCrowd_CTCCreatureGroupBoastingCrowd_00784bd0.cpp: 1 declarations added to the local model of CTCCreatureGroupBoastingCrowd, which has a shared header
+NOTE	rebuild/src/compiled/00/78/CTCCreatureGroupBoastingCrowd_OnHeroLeaveBoastingArea_007846b0.cpp: 1 declarations added to the local model of CTCCreatureGroupBoastingCrowd, which has a shared header

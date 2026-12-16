@@ -52,7 +52,11 @@ class CTCCreatureGroupBoastingCrowd { public:
     long CurrentEncouragementState;             // +0x30
     bool HeroBoasted;                           // +0x34
     bool HeroMadeGoodBoast;                     // +0x35
-    void EnterCrowdState(long state);           // 0x00784260
+    enum EBoastingCrowdState { EBCS_FORCE_LONG = 0x7fffffff };   // nested (both PDBs: W4EBoastingCrowdState@1@); the states stay the landed numbers
+private:
+    // Naming (N3 S1_ECS): Ego_r + FableWin ?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z (private, nested enum).
+    void EnterCrowdState(EBoastingCrowdState state);   // 0x00784260
+public:
     void OnHeroApproachBoastingArea();
 };
 
@@ -67,6 +71,6 @@ void CTCCreatureGroupBoastingCrowd::OnHeroApproachBoastingArea()
             if (hero)
                 hero->GiveTutorialForCategory(TUTORIAL_CATEGORY_BOASTING, false);
         }
-        EnterCrowdState(1);
+        EnterCrowdState((EBoastingCrowdState)1);
     }
 }

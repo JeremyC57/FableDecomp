@@ -1,0 +1,4 @@
+00784260	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ	listed: unbooked, unreached
+00784260	?BoastsEmpty@CQuestManager@@QBE_NXZ	listed: unbooked, unreached
+00784260	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ	listed: unbooked, unreached
+00784260	?GetConstantFPS@CMainGameComponent@@SIJXZ	listed: unbooked, unreached

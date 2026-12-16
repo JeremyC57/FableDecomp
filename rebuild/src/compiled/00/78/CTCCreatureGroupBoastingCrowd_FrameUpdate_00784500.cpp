@@ -69,7 +69,11 @@ class CTCCreatureGroupBoastingCrowd : public CTCCreatureGroup { public:
     long HeroOpinionSourcesPushed;              // +0x3c
     long FrameToClearRemainingOpinionSources;   // +0x40
     long FrameToLeavePostBoastState;            // +0x44
-    void EnterCrowdState(long state);           // 0x00784260
+    enum EBoastingCrowdState { EBCS_FORCE_LONG = 0x7fffffff };   // nested (both PDBs: W4EBoastingCrowdState@1@); the states stay the landed numbers
+private:
+    // Naming (N3 S1_ECS): Ego_r + FableWin ?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z (private, nested enum).
+    void EnterCrowdState(EBoastingCrowdState state);   // 0x00784260
+public:
     FABLE_FORCEINLINE bool CurrentStateIsOffPodiumType()
     {
         long state = CrowdState;
@@ -93,13 +97,13 @@ void CTCCreatureGroupBoastingCrowd::FrameUpdate()
             manager->ClearOpinionSource(*PHero.Get(), true);
             --HeroOpinionSourcesPushed;
         }
-        EnterCrowdState(0);
+        EnterCrowdState((EBoastingCrowdState)0);
     }
     if ((CrowdState == 5 || CrowdState == 6) && CWorld::GetFrame() > FrameToLeavePostBoastState) {
         FrameToLeavePostBoastState = 0;
         if (!CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().BoastsEmpty())
-            EnterCrowdState(CurrentEncouragementState);
+            EnterCrowdState((EBoastingCrowdState)CurrentEncouragementState);
         else
-            EnterCrowdState(HeroMadeGoodBoast ? 7 : 8);
+            EnterCrowdState((EBoastingCrowdState)(HeroMadeGoodBoast ? 7 : 8));
     }
 }

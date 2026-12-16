@@ -12,6 +12,17 @@
 //
 // Retail 0x007846B0, 624 bytes (plain `ret`); EnterCrowdState (0x00784260) is defined in this TU and retail inlines the
 // constant-9 call.
+// Unit (N3 S1_ECS, Option S): this file is the one translation unit of 0x00784260 (EnterCrowdState, its thin row includes this file) and
+//   0x007846B0. Ego_r and FableWin both list the two procs in tc_creature_group_boasting_crowd.obj (Ego_r procs 4 and 8, FableWin 18 and
+//   13), and retail inlines the state-9 call here, so the body has to be in this unit (EXTRA_RULES: an out-of-line member that a
+//   same-object row defines strongly because retail inlines it there is settled by unit membership). Until this kit this file defined a
+//   second strong copy under the old spelling ?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z (masked-equal to retail
+//   0x00784260) beside the 0x00784260 row's own, and bound 0x00700780 as a made-up ?AddOpinionSource@COpinionReactionManager@@...;
+//   one definition survives, this one, with the PDB names below (the 0x00784260 row's model).
+//   EnterCrowdState @ 0x00784260 callees: CTCBase::GetWorld @ 0x00686A70, CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
+//   COpinionReactionManager::ClearOpinionSource @ 0x007008C0 / AttachOpinionSource @ 0x00700780, CVectorMap::LowerBound @ 0x0040F020,
+//   CTCHeroOpinionDeedLog::RemoveDeedStillSearchingForWitnesses @ 0x006C5920 / PostDeed @ 0x006C6990, the CCharString members, CThing::Kill
+//   @ 0x004C9B80, CThing::GetPos @ 0x004C73D0 (614 bytes, `ret 4`, jump table at 0x007844C8).
 #include "engine/C3DVector.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -21,13 +32,10 @@ class CTCBase;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-struct COpinionSourceParams {                                // 4 bytes, left uninitialised (retail homes it in the dead lookup-key slot)
-    long Reserved;
-    COpinionSourceParams() { }
-};
+class CTCOpinionSource;
 class COpinionReactionManager { public:
     void ClearOpinionSource(CThing& source, bool immediately);   // 0x007008C0
-    bool AddOpinionSource(CThing* source, const CCharString& name, const COpinionSourceParams& params);   // 0x00700780
+    bool AttachOpinionSource(CThing& source, const CCharString& name, CTCOpinionSource** ppSource) const;   // 0x00700780 (Ego_r + FableWin; the out pointer is left uninitialised: retail homes it in the dead lookup-key slot)
 };
 class CWorld { public:
     unsigned char _pad00[0x74];
@@ -95,11 +103,18 @@ class CTCCreatureGroupBoastingCrowd : public CTCCreatureGroup { public:
     long HeroOpinionSourcesPushed;                           // +0x3c
     long FrameToClearRemainingOpinionSources;                // +0x40
     long FrameToLeavePostBoastState;                         // +0x44
-    void EnterCrowdState(long state);
+    enum EBoastingCrowdState { EBCS_FORCE_LONG = 0x7fffffff };   // nested (both PDBs: W4EBoastingCrowdState@1@); the states stay the landed numbers
+private:
+    // Ego_r + FableWin ?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z (private, nested enum); 0x00784260
+    void EnterCrowdState(EBoastingCrowdState state);
+public:
     void OnHeroLeaveBoastingArea();
 };
 
-void CTCCreatureGroupBoastingCrowd::EnterCrowdState(long state)
+// CTCCreatureGroupBoastingCrowd::EnterCrowdState(EBoastingCrowdState state) @ 0x00784260 (graded by its thin row): leave the current crowd
+// state (pop one pushed hero opinion source, remove the pending opinion deed from the hero's log) and enter the new one: push its opinion
+// source on the hero and log its opinion deed (state 0 kills the crowd thing); nothing happens when already in the state or in state 10.
+void CTCCreatureGroupBoastingCrowd::EnterCrowdState(EBoastingCrowdState state)
 {
     if (CrowdState == state || CrowdState == 10)
         return;
@@ -159,7 +174,8 @@ void CTCCreatureGroupBoastingCrowd::EnterCrowdState(long state)
     }
     if (sourceName != "") {
         COpinionReactionManager* manager = GetWorld().POpinionReactionManager;
-        if (manager->AddOpinionSource(PHero.Get(), sourceName, COpinionSourceParams()))
+        CTCOpinionSource* attached;
+        if (manager->AttachOpinionSource(*PHero.Get(), sourceName, &attached))
             ++HeroOpinionSourcesPushed;
     }
     if (deedType) {
@@ -176,14 +192,14 @@ void CTCCreatureGroupBoastingCrowd::OnHeroLeaveBoastingArea()
         long fps = CMainGameComponent::GetConstantFPS();
         float delay = (GFFloatRandom(0.5f, GetPWorldSeed()) + 0.5f) * fps * 60.0f;
         FrameToClearRemainingOpinionSources = (long)(CWorld::GetFrame() + delay);
-        EnterCrowdState(HeroMadeGoodBoast ? 7 : 8);
+        EnterCrowdState((EBoastingCrowdState)(HeroMadeGoodBoast ? 7 : 8));
         return;
     }
     if (!CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().BoastsEmpty()) {
         long fps = CMainGameComponent::GetConstantFPS();
         float delay = (GFFloatRandom(0.5f, GetPWorldSeed()) + 0.5f) * fps * 60.0f;
         FrameToClearRemainingOpinionSources = (long)(CWorld::GetFrame() + delay);
-        EnterCrowdState(9);
+        EnterCrowdState((EBoastingCrowdState)9);
     } else
-        EnterCrowdState(0);
+        EnterCrowdState((EBoastingCrowdState)0);
 }

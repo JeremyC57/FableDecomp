@@ -1,0 +1,5 @@
+orphan check: 2 symbols lose their last address
+orphan check: 11 landed candidate objects
+orphan check: symbol cache 11 hits, 0 compiled ($S/orphan_cache)
+  ?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared

@@ -58,7 +58,11 @@ class CTCCreatureGroupBoastingCrowd : public CTCCreatureGroup { public:   // vta
     long HeroOpinionSourcesPushed;                      // +0x3c (PDB +0x40)
     long FrameToClearRemainingOpinionSources;           // +0x40
     long FrameToLeavePostBoastState;                    // +0x44
-    void EnterCrowdState(long state);                   // 0x00784260
+    enum EBoastingCrowdState { EBCS_FORCE_LONG = 0x7fffffff };   // nested (both PDBs: W4EBoastingCrowdState@1@); the states stay the landed numbers
+private:
+    // Naming (N3 S1_ECS): Ego_r + FableWin ?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z (private, nested enum).
+    void EnterCrowdState(EBoastingCrowdState state);   // 0x00784260
+public:
     virtual ~CTCCreatureGroupBoastingCrowd();
 };
 
@@ -69,7 +73,7 @@ class CTCBoastingCrowdControl { public: void OnKillCrowd(CThing&); };
 CTCCreatureGroupBoastingCrowd::~CTCCreatureGroupBoastingCrowd()
 {
     if (PHero.Get() && !PHero.Get()->IsDead()) {
-        EnterCrowdState(0);
+        EnterCrowdState((EBoastingCrowdState)0);
         while (HeroOpinionSourcesPushed > 0) {
             COpinionReactionManager* manager = GetWorld().OpinionReactionManager;
             manager->ClearOpinionSource(*PHero.Get(), true);

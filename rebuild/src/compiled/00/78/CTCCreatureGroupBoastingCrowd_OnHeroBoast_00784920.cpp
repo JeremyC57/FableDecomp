@@ -1,3 +1,4 @@
+// Leaf: ?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBUCBoast@@@Z
 // CTCCreatureGroupBoastingCrowd::OnHeroBoast(const CBoast* boast) -- the hero boasted: advance the encouragement state (2 -> 3 -> 4), schedule leaving the post-boast state 5..10 seconds ahead, and enter crowd state 6 for a flagged boast or 5 otherwise (recording the latter)
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -49,7 +50,11 @@ class CTCCreatureGroupBoastingCrowd : public CTCCreatureGroup { public:
     long HeroOpinionSourcesPushed;              // +0x3c
     long FrameToClearRemainingOpinionSources;   // +0x40
     long FrameToLeavePostBoastState;            // +0x44
-    void EnterCrowdState(long state);           // 0x00784260
+    enum EBoastingCrowdState { EBCS_FORCE_LONG = 0x7fffffff };   // nested (both PDBs: W4EBoastingCrowdState@1@); the states stay the landed numbers
+private:
+    // Naming (N3 S1_ECS): Ego_r + FableWin ?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z (private, nested enum).
+    void EnterCrowdState(EBoastingCrowdState state);   // 0x00784260
+public:
     void OnHeroBoast(const CBoast* boast);
 };
 
@@ -74,5 +79,5 @@ void CTCCreatureGroupBoastingCrowd::OnHeroBoast(const CBoast* boast)
         flagged = false;
         HeroMadeGoodBoast = true;
     }
-    EnterCrowdState(flagged ? 6 : 5);
+    EnterCrowdState((EBoastingCrowdState)(flagged ? 6 : 5));
 }

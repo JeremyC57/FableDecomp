@@ -2208,7 +2208,6 @@ __CIfmod	00bfeb28	006f99b0
 ?FreeTree_CTreeOwner_00782fe0@CTreeOwner_00782fe0@@QAEXPAUSNode@@@Z	00782fe0	00782fe0
 ?find@CHeroCrowdMap@@QBEPAUCHeroCrowdNode@@AB_K@Z	00782e90	00783730
 ?Erase@CRetailTree_erase00782fe0@@QAEXPAUnode@1@@Z	00782fe0	00783e60
-?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	00784260	00784920
 ??_7CTCCreatureGroupBoastingCrowd@@6B@	0126b5dc	00784b30
 ??_7CTCVolumeContainmentTracker@@6B@	0126b66c	00785110
 ?Update@CTCVolumeContainmentTracker@@QAEXXZ	00785620	00785c80
@@ -23295,7 +23294,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ??_7CTCObjectAugmentations@@6B@	0126a3a4	007673c0
 ?resize@?$vector@V?$CDefPointer@VCThingBaseDef@@@@@@QAEXKABV?$CDefPointer@VCThingBaseDef@@@@@Z	0076bf80	007673c0
 ?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z	0077d080	0077cb60
-?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z	00700780	007846b0
 ?ManualTrigger@CTCTrapBase@@QAEXXZ	00788388	007bdb66
 ?InitialActivate@CTCBase@@UAEXXZ	00686860	007e8820
 ?OnBoastAccepted@CTCBoastingPosition_Calls@@QAEXPAVCThingCreatureBase@@@Z	00782390	007ebbc0

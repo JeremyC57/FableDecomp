@@ -1,0 +1,2 @@
+?AddOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@ABVCCharString@@ABUCOpinionSourceParams@@@Z	00700780
+?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	00784260

@@ -1,0 +1,46 @@
+addr       parity           behav  name
+00784500   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784500   RELOCATION_MATCH PASS   FrameUpdate
+00784600   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+00784600   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00784600   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00784600   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784600   RELOCATION_MATCH PASS   OnHeroApproachBoastingArea
+00784920   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00784920   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00784920   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00784920   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+00784920   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784920   RELOCATION_MATCH PASS   OnHeroBoast
+00784bd0   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00784bd0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00784bd0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00784bd0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+00784bd0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784bd0   WARN SHARED_HEADER_AVAILABLE CTCBoastingCrowdControl (engine/CTCBoastingCrowdControl.h)
+00784bd0   RELOCATION_MATCH PASS   ~CTCCreatureGroupBoastingCrowd
+007846b0   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+007846b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+007846b0   RELOCATION_MATCH PASS   OnHeroLeaveBoastingArea
+00784260   RELOCATION_MATCH PASS   EnterCrowdState
+
+WINS: 6
+  00784500 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ
+  00784600 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?OnHeroApproachBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ
+  00784920 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBUCBoast@@@Z
+  00784bd0 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::??1CTCCreatureGroupBoastingCrowd@@UAE@XZ
+  007846b0 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?OnHeroLeaveBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ
+  00784260 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z
