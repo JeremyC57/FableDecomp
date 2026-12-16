@@ -1,0 +1,3 @@
+# PLAN3 N1 round 7 kit N1_DISF (the letters-only follow-on to N1_DIS): three lib_data_stream rows stop emitting the old-spelling ??0CDataStream@@QAE@XZ copy
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00993af0	lib_data_stream	callee	binder	declaration_only_leafeq	??0CDataStream@@IAE@XZ	00996f00 00996f30 009971a0	scaffolding only; leaves unchanged

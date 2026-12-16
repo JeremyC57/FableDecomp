@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00996f00	??_GCDataOutputStream@@UAEPAXI@Z	??_GCDataOutputStream@@UAEPAXI@Z
+00996f30	??_GCFileDataOutputStream@@UAEPAXI@Z	??_GCFileDataOutputStream@@UAEPAXI@Z
+009971a0	??_GCFileDataInputStream@@UAEPAXI@Z	??_GCFileDataInputStream@@UAEPAXI@Z
