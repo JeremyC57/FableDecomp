@@ -1,0 +1,1 @@
+dry run at 1f101c8cbf with 00723570 / 008cff60 still in (26 moves); the three moves 00723570, 006af700, 008cff60 left with them (gate step 8 at run 3: 23 = EXPECTED_MOVES)

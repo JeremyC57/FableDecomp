@@ -1,0 +1,42 @@
+address	head_leaf	new_leaf	map_old	map_new
+004175e5	?Shutdown@CMainGameComponent@@QAEXXZ	?Shutdown@CMainGameComponent@@IAEXXZ		
+004189c2	?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z	?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z	?Shutdown@CMainGameComponent@@QAEXXZ	?Shutdown@CMainGameComponent@@IAEXXZ
+00418b7a	??1CMainGameComponent@@UAE@XZ	??1CMainGameComponent@@UAE@XZ	?Shutdown@CMainGameComponent@@QAEXXZ	?Shutdown@CMainGameComponent@@IAEXXZ
+006116c0	?ConstructScreen@CTCInventoryMap@@QAEXJ@Z	?ConstructScreen@CTCInventoryMap@@UAEPAVCComponent@NUISystem@@PAV23@@Z		
+00662850	?PeekPMaterial@CThingCreatureBase@@QAEXPAJ@Z	?PeekPMaterial@CThingCreatureBase@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ		
+006c0810	?OnSerialise@CTCBuyableHouse@@QAEXPAVCPersistContext@@_N@Z	?OnSerialise@CTCBuyableHouse@@UAEXAAVCPersistContext@@_N@Z		
+006ca120	?OnSerialise@CTCHero@@QAEXPAVCPersistContext@@J@Z	?OnSerialise@CTCHero@@UAEXAAVCPersistContext@@_N@Z		
+006e0470	?DrawPreparePrimitivesForRendering@CTCDParticleEmitter@@QAEPAVCBaseObject@@J@Z	?DrawPreparePrimitivesForRendering@CTCDParticleEmitter@@UAEXABVCEnginePrimitivePrepareInfo@@@Z		
+00703590	?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	?GetCarriedPositionInfo@CTCCarryable@@QAE_NPAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@M@Z	?GetCarriedPositionInfo@CTCCarryable@@QBE_NAAVC3DPositionInterpolator@@AAVC3DOrientationInterpolator@@M@Z
+00705b00	?GetCarriedPositionInfo@CTCCarryable@@QAE_NPAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@M@Z	?GetCarriedPositionInfo@CTCCarryable@@QBE_NAAVC3DPositionInterpolator@@AAVC3DOrientationInterpolator@@M@Z		
+0072a620	?GlobalUpdate@CTCActionUseBuyOrSteal@@QAEXH@Z	?GlobalUpdate@CTCActionUseBuyOrSteal@@UAEX_N@Z		
+0072e940	?OnActionUseMain@CTCActionUseBuyHouse@@QAEXPAVCTCBuyableHouse@@J@Z	?OnActionUseMain@CTCActionUseBuyHouse@@AAEXABVCTCBuyableHouse@@J@Z		
+0072ed10	?OnActionUse@CTCActionUseBuyHouse@@UAEXAAVCThing@@@Z	?OnActionUse@CTCActionUseBuyHouse@@UAEXAAVCThing@@@Z	?OnActionUseMain@CTCActionUseBuyHouse@@QAEXPAVCTCBuyableHouse@@J@Z	?OnActionUseMain@CTCActionUseBuyHouse@@AAEXABVCTCBuyableHouse@@J@Z
+007de530	?OnSerialise@CTCWallMount@@QAEXPAVCPersistContext@@_N@Z	?OnSerialise@CTCWallMount@@UAEXAAVCPersistContext@@_N@Z		
+007ed2c0	?OnActionUse@CTCCarriedActionUseGiveBeer@@UAEXAAVCThing@@@Z	?OnActionUse@CTCCarriedActionUseGiveBeer@@UAEXAAVCThing@@@Z	??0CCreatureAction_Drink@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+00830260	?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z	?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z		
+00830dd0	?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ	?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ	?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z	?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z
+00843510	??0CCreatureAction_Drink@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z		
+008c4f50	??0CCreatureAction_ScorpionChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z		
+008c55b0	?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ	?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ	??0CCreatureAction_ScorpionChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+008e9850	?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@QAEXPAVCThing@@@Z	?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@AAEXPBVCThing@@@Z		
+008e9950	?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@QAEXPAVCThing@@@Z	?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@AAEXPBVCThing@@@Z
+0090fdb0	?Update@CAIStateGroup_MinionSitAtSchool@@MAEXXZ	?Update@CAIStateGroup_MinionSitAtSchool@@MAEXXZ	?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z	?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
+009385f0	?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z	?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z		
+009387c0	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z	?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z	?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
+00944470	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z		
+009444e0	??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UAE_NXZ	??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ		
+0098f0f0	?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z	?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@AAVCThreadedFile@@@Z		
+0098f350	?AddObject@CThreadedFile@@QAEKABVCThreadedFileObjectDesc@@@Z	?AddObject@CThreadedFile@@QAEKABVCThreadedFileObjectDesc@@@Z	?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z	?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@AAVCThreadedFile@@@Z
+009d52d0	?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z		
+009d5440	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z	?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+009d5970	?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z	?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z	?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+009d5b60	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ	?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+009d6060	?BeginReadData@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KPAXKKW4EThreadedFilePriority@@@Z	?BeginReadData@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KPAXKKW4EThreadedFilePriority@@@Z	?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z	?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z
+009d6100	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z	?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z
+00a10720	?WordWrap_TokenizeW@@YIJPBGPAPAG@Z	?WordWrap_TokenizeW@@YIHPBGPAPAG@Z		
+00a241e0	?SetXboxMemoryPool@CMeshDataBank@@QAEXV?$CCountedPointer@VCXboxBufferMemoryPool@@@@J@Z	?SetXboxMemoryPool@CMeshDataBank@@QAEXV?$CCountedPointer@VCXboxBufferMemoryPool@@@@_N@Z		
+00a2e860	?LoadBinary@C3DMeshVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z		
+00a2f2d0	?LoadBinary@C3DMeshStats@@QAE_NAAVCMemoryDataInputStream@@@Z	?LoadBinary@C3DMeshStats@@QAE_NAAVCMemoryDataInputStream@@@Z	?LoadBinary@C3DMeshVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+00bfb210	?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE_NPAVCDataInputStream@@@Z	?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z		
+004197b3	??_GCMainGameComponent@@UAEPAXI@Z	??_GCMainGameComponent@@UAEPAXI@Z	?Shutdown@CMainGameComponent@@QAEXXZ	?Shutdown@CMainGameComponent@@IAEXXZ

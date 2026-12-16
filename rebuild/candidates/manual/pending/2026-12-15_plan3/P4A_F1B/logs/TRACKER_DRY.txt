@@ -1,0 +1,65 @@
+moves 26
+MOVE	004175e5	agree_unverified	->	agree_pdb	1	?Shutdown@CMainGameComponent@@IAEXXZ
+MOVE	006116c0	agree_unverified	->	agree_pdb	1	?ConstructScreen@CTCInventoryMap@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+MOVE	00662850	agree_unverified	->	agree_pdb	1	?PeekPMaterial@CThingCreatureBase@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
+MOVE	006c0810	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCBuyableHouse@@UAEXAAVCPersistContext@@_N@Z
+MOVE	006ca120	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCHero@@UAEXAAVCPersistContext@@_N@Z
+MOVE	006e0470	agree_unverified	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCDParticleEmitter@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	00705b00	agree_unverified	->	agree_pdb	1	?GetCarriedPositionInfo@CTCCarryable@@QBE_NAAVC3DPositionInterpolator@@AAVC3DOrientationInterpolator@@M@Z
+MOVE	0072a620	agree_unverified	->	agree_pdb	1	?GlobalUpdate@CTCActionUseBuyOrSteal@@UAEX_N@Z
+MOVE	0072e940	agree_unverified	->	agree_pdb	1	?OnActionUseMain@CTCActionUseBuyHouse@@AAEXABVCTCBuyableHouse@@J@Z
+MOVE	007de530	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCWallMount@@UAEXAAVCPersistContext@@_N@Z
+MOVE	00830260	agree_unverified	->	agree_pdb	1	?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z
+MOVE	00843510	agree_unverified	->	agree_pdb	1	??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	008c4f50	agree_unverified	->	agree_pdb	1	??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	008e9850	agree_unverified	->	agree_pdb	1	?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@AAEXPBVCThing@@@Z
+MOVE	009385f0	agree_unverified	->	agree_pdb	1	?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
+MOVE	009444e0	agree_unverified	->	agree_pdb	1	??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ
+MOVE	0098f0f0	agree_unverified	->	agree_pdb	1	?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@AAVCThreadedFile@@@Z
+MOVE	009d52d0	agree_unverified	->	agree_pdb	1	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+MOVE	009d5970	agree_unverified	->	agree_pdb	1	?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z
+MOVE	00a10720	agree_unverified	->	agree_descriptive	1	?WordWrap_TokenizeW@@YIHPBGPAPAG@Z
+MOVE	00a241e0	agree_unverified	->	agree_pdb	1	?SetXboxMemoryPool@CMeshDataBank@@QAEXV?$CCountedPointer@VCXboxBufferMemoryPool@@@@_N@Z
+MOVE	00a2e860	agree_unverified	->	agree_pdb	1	?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+MOVE	00bfb210	agree_unverified	->	agree_pdb	1	?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z
+REC	004175e5	agree_unverified	1	->	agree_pdb	1	?Shutdown@CMainGameComponent@@IAEXXZ (00418b7a,self)
+REC	004189c2	agree_pdb	1	->	agree_pdb	1	?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z (00418b7a,self)
+REC	00418b7a	agree_pdb	1	->	agree_pdb	1	??1CMainGameComponent@@UAE@XZ (004197b3,self)
+REC	006116c0	agree_unverified	1	->	agree_pdb	1	?ConstructScreen@CTCInventoryMap@@UAEPAVCComponent@NUISystem@@PAV23@@Z (self)
+REC	00662850	agree_unverified	1	->	agree_pdb	1	?PeekPMaterial@CThingCreatureBase@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ (self)
+REC	006c0810	agree_unverified	1	->	agree_pdb	1	?OnSerialise@CTCBuyableHouse@@UAEXAAVCPersistContext@@_N@Z (self)
+REC	006ca120	agree_unverified	1	->	agree_pdb	1	?OnSerialise@CTCHero@@UAEXAAVCPersistContext@@_N@Z (self)
+REC	006e0470	agree_unverified	1	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCDParticleEmitter@@UAEXABVCEnginePrimitivePrepareInfo@@@Z (self)
+REC	00703590	agree_pdb	1	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z (007031c0,self)
+REC	00705b00	agree_unverified	1	->	agree_pdb	1	?GetCarriedPositionInfo@CTCCarryable@@QBE_NAAVC3DPositionInterpolator@@AAVC3DOrientationInterpolator@@M@Z (00703590,self)
+REC	0072a620	agree_unverified	1	->	agree_pdb	1	?GlobalUpdate@CTCActionUseBuyOrSteal@@UAEX_N@Z (self)
+REC	0072e940	agree_unverified	1	->	agree_pdb	1	?OnActionUseMain@CTCActionUseBuyHouse@@AAEXABVCTCBuyableHouse@@J@Z (0072ed10,self)
+REC	0072ed10	agree_pdb	1	->	agree_pdb	1	?OnActionUse@CTCActionUseBuyHouse@@UAEXAAVCThing@@@Z (self)
+REC	007de530	agree_unverified	1	->	agree_pdb	1	?OnSerialise@CTCWallMount@@UAEXAAVCPersistContext@@_N@Z (self)
+REC	007ed2c0	agree_pdb	1	->	agree_pdb	1	?OnActionUse@CTCCarriedActionUseGiveBeer@@UAEXAAVCThing@@@Z (self)
+REC	00830260	agree_unverified	1	->	agree_pdb	1	?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z (00830dd0,self)
+REC	00830dd0	agree_pdb	1	->	agree_pdb	1	?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ (008338d0,self)
+REC	00843510	agree_unverified	1	->	agree_pdb	1	??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (007ed2c0,self)
+REC	008c4f50	agree_unverified	1	->	agree_pdb	1	??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (008c55b0,self)
+REC	008c55b0	agree_pdb	1	->	agree_pdb	1	?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ (self)
+REC	008e9850	agree_unverified	1	->	agree_pdb	1	?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@AAEXPBVCThing@@@Z (008e9950,self)
+REC	008e9950	agree_pdb	1	->	agree_pdb	1	?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ (008ea220,self)
+REC	0090fdb0	agree_pdb	1	->	agree_pdb	1	?Update@CAIStateGroup_MinionSitAtSchool@@MAEXXZ (self)
+REC	009385f0	agree_unverified	1	->	agree_pdb	1	?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z (009387c0,self)
+REC	009387c0	agree_pdb	1	->	agree_pdb	1	?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z (0090f740,self)
+REC	00944470	split_fixable	2	->	split_fixable	2	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z (self) || ??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@V?$CIntelligentPoi
+REC	009444e0	agree_unverified	1	->	agree_pdb	1	??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ (00944470,self)
+REC	0098f0f0	agree_unverified	1	->	agree_pdb	1	?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@AAVCThreadedFile@@@Z (0098f350,self)
+REC	0098f350	agree_pdb	1	->	agree_pdb	1	?AddObject@CThreadedFile@@QAEKABVCThreadedFileObjectDesc@@@Z (00add240,self)
+REC	009d52d0	agree_unverified	1	->	agree_pdb	1	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z (009d5440,self)
+REC	009d5440	agree_pdb	1	->	agree_pdb	1	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z (009d5440,self)
+REC	009d5970	agree_unverified	1	->	agree_pdb	1	?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z (009d6100,self)
+REC	009d5b60	agree_pdb	1	->	agree_pdb	1	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ (009c8700,self)
+REC	009d6060	agree_pdb	1	->	agree_pdb	1	?BeginReadData@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KPAXKKW4EThreadedFilePriority@@@Z (00a5f010,self)
+REC	009d6100	split_fixable	2	->	split_fixable	2	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AU?$CountedPointer@VCBankFileAsyncData@@@@KKJ@Z (009c8340) || ?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@
+REC	00a10720	agree_unverified	1	->	agree_descriptive	1	?WordWrap_TokenizeW@@YIHPBGPAPAG@Z (self)
+REC	00a241e0	agree_unverified	1	->	agree_pdb	1	?SetXboxMemoryPool@CMeshDataBank@@QAEXV?$CCountedPointer@VCXboxBufferMemoryPool@@@@_N@Z (self)
+REC	00a2e860	agree_unverified	1	->	agree_pdb	1	?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z (00a2f2d0,self)
+REC	00a2f2d0	agree_pdb	1	->	agree_pdb	1	?LoadBinary@C3DMeshStats@@QAE_NAAVCMemoryDataInputStream@@@Z (00a8ad40,self)
+REC	00bfb210	agree_unverified	1	->	agree_pdb	1	?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z (self)
+REC	004197b3	agree_pdb	1	->	agree_pdb	1	??_GCMainGameComponent@@UAEPAXI@Z (00418b7a,self)

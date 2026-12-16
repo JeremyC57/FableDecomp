@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00a10720	?WordWrap_TokenizeW@@YIHPBGPAPAG@Z	best-evidence:pdb-name-wchar-mangling	PDB name (Ego_r + FableWin ?WordWrap_TokenizeW@@YIHPB_WPAPA_W@Z, int result) in VC7.1's default wchar_t mangling: the row's catalog flags carry no /Zc:wchar_t, so the wchar_t parameters build as unsigned short (G); the name is proven, the exact PDB spelling waits on the wchar_t flag family ruling (as 0x00A5FAC0; R6b)

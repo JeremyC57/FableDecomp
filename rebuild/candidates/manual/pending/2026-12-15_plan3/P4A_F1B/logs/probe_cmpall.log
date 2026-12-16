@@ -1,0 +1,217 @@
+004175e5 BYTES EQ 354 354 
+004189c2 BYTES EQ 440 440   reloc 1a0 ?Shutdown@CMainGameComponent@@QAEXXZ -> 1a0 ?Shutdown@CMainGameComponent@@IAEXXZ 
+00418b7a BYTES EQ 193 193   reloc 17 ?Shutdown@CMainGameComponent@@QAEXXZ -> 17 ?Shutdown@CMainGameComponent@@IAEXXZ 
+   vt: ??_7CGameComponent@@6BCBaseClassNonCopyable@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+   vt: ??_7CGameComponent@@6BCDeviceResetCallback@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+   vt: ??_7CMainGameComponent@@6BCBaseClassNonCopyable@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+   vt: ??_7CMainGameComponent@@6BCDeviceResetCallback@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+   vt: GATE2 BAD
+0055d4d0 BYTES NEQ 73 73 
+006116c0 BYTES EQ 17 17 
+00662850 BYTES EQ 13 13 
+006c0810 BYTES EQ 346 346 
+006ca120 BYTES EQ 595 595 
+006e0470 BYTES EQ 11 11 
+00703590 BYTES EQ 492 492   reloc 135 ?GetCarriedPositionInfo@CTCCarryable@@QAE_NPAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@M@Z -> 135 ?GetCarriedPositionInfo@CTCCarryable@@QBE_NAAVC3DPositionInterpolator@@AAVC3DOrientationInterpolator@@M@Z 
+   vt: 00703590.new.obj ??_7C3DOrientationInterpolator@@6B@ retail 01239824 slots 1 OK notes 0
+   vt:   0 OK 004c2130 ??_EC3DOrientationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+   vt: 00703590.new.obj ??_7C3DPositionInterpolator@@6B@ retail 0123981c slots 1 OK notes 0
+   vt:   0 OK 004c20f0 ??_EC3DPositionInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00704a80 BYTES EQ 175 175   reloc 4c ??0CGameScriptThing@@QAE@PAVCWorld@@@Z -> 4c ??0CGameScriptThing@@AAE@AAVCWorld@@@Z 
+   vt: 00704a80.new.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 1 BAD notes 1
+   vt:   0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+   vt:   RETAIL_LONGER next dword 004aa8b0 is a manifest function start
+   vt:   RTTI_SLOTS the RTTI manifest lists a code slot 78, 1 emitted (our table is short)
+   vt: GATE2 BAD
+00705b00 BYTES EQ 96 96 
+007234c0 BYTES NEQ 169 169 
+00723570 BYTES EQ 98 98   reloc a ?ConstructFromParams@CTCPhysicsBase@@UAEXPAVCTCParamsBase@@@Z -> a ?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z 
+0072a620 BYTES EQ 3 3 
+0072e940 BYTES EQ 501 501 
+0072ed10 BYTES EQ 280 280   reloc fe ?OnActionUseMain@CTCActionUseBuyHouse@@QAEXPAVCTCBuyableHouse@@J@Z -> fe ?OnActionUseMain@CTCActionUseBuyHouse@@AAEXABVCTCBuyableHouse@@J@Z 
+007327b0 BYTES NEQ 57 66 
+007de530 BYTES EQ 147 147 
+007ed2c0 BYTES EQ 350 350   reloc 125 ??0CCreatureAction_Drink@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z -> 125 ??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 
+00830260 BYTES EQ 84 84 
+00830dd0 BYTES EQ 212 212   reloc a5 ?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z -> a5 ?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z   reloc b3 ?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z -> b3 ?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z   reloc c1 ?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z -> c1 ?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z   reloc c9 ?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z -> c9 ?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z 
+   vt: 00830dd0.new.obj ??_7CAnimFilterAnyGroup@@6B@ retail 0127261c slots 3 BAD notes 1
+   vt:   0 BAD 00834cc0 ??_ECAnimFilterAnyGroup@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+   vt:   1 BAD 008350d0 ?v01@CAnimFilterBase@@UAEXXZ want ?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ
+   vt:   2 BAD 00834cd0 ?v02@CAnimFilterBase@@UAEXXZ want ??_GCAnimFilterBase@@UAEPAXI@Z;ScalarDeletingDestructor
+   vt: 00830dd0.new.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 BAD notes 1
+   vt:   0 BAD 00bfea08 ??_ECAnimFilterBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+   vt:   1 BAD 00bfea08 ?v01@CAnimFilterBase@@UAEXXZ want ;__purecall
+   vt:   2 BAD 0041cce4 ?v02@CAnimFilterBase@@UAEXXZ want ??_ECAnimFilterBase@@UAEPAXI@Z;??_GCAnimFilterBase@@UAEPAXI@Z
+   vt: GATE2 BAD
+00843510 BYTES EQ 154 154 
+   vt: 00843510.new.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 BAD notes 0
+   vt:   0 BAD 004a9710 ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+   vt: 00843510.new.obj ??_7CCreatureAction_Drink@@6B@ retail 0127473c slots 1 BAD notes 0
+   vt:   0 BAD 0084b2b0 ?v00@CCreatureAction_Drink@@UAEXXZ want ??_GCCreatureAction_Drink@@UAEPAXI@Z
+   vt:   RETAIL_LONGER next dword 0099a400 is a manifest function start
+   vt:   RTTI_SLOTS the RTTI manifest lists a code slot 12, 1 emitted (our table is short)
+   vt: GATE2 BAD
+008c4f50 BYTES EQ 124 124 
+   vt: 008c4f50.new.obj ??_7CCreatureAction_ScorpionChargeStrike@@6B@ retail 01281184 slots 1 BAD notes 0
+   vt:   0 BAD 008c5cb0 ?v00@CCreatureAction_ScorpionChargeStrike@@UAEXXZ want ?CCreatureAction_ScorpionChargeStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionChargeStrike@@HI@Z
+   vt:   RETAIL_LONGER next dword 0099a400 is a manifest function start
+   vt:   RTTI_SLOTS the RTTI manifest lists a code slot 82, 1 emitted (our table is short)
+   vt: GATE2 BAD
+008c55b0 BYTES EQ 461 461   reloc 1ad ??0CCreatureAction_ScorpionChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z -> 1ad ??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 
+008cff60 BYTES EQ 123 123 
+   vt: 008cff60.new.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+   vt:   0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+   vt: 008cff60.new.obj ??_7CGameScriptThing@@6B@ retail 012852cc slots 2 BAD notes 1
+   vt:   0 BAD 008d4720 ??_ECGameScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+   vt:   1 BAD 008cfdf0 ?v00@CGameScriptThing@@UAEXXZ want ?GetName@CGameScriptThing@@UBEABVCCharString@@XZ
+   vt:   RETAIL_LONGER next dword 008d02c0 is a manifest function start
+   vt:   RTTI_SLOTS the RTTI manifest lists a code slot 78, 2 emitted (our table is short)
+   vt: GATE2 BAD
+008e9850 BYTES EQ 251 251 
+008e9950 BYTES EQ 215 215   reloc 5f ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@QAEXPAVCThing@@@Z -> 5f ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@AAEXPBVCThing@@@Z   reloc cb ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@QAEXPAVCThing@@@Z -> cb ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@AAEXPBVCThing@@@Z 
+0090fdb0 BYTES EQ 834 834   reloc 159 ?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z -> 159 ?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z 
+009385f0 BYTES EQ 457 457 
+009387c0 BYTES EQ 43 43   reloc 9 ?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z -> 9 ?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z 
+00944470 BYTES EQ 108 108 
+   vt: 00944470.new.obj ??_7CAIFilter_ShouldStillBeWorkingInWarehouse@@6B@ retail 01292a8c slots 1 BAD notes 0
+   vt:   0 BAD 009444e0 ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ want ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UAE_NXZ
+   vt: ??_7CIntelligentPointerCrate@@6B@ retail vftable not found
+   vt: ??_7CIntelligentPointerThing@@6B@ retail vftable not found
+   vt: GATE2 BAD
+009444e0 BYTES EQ 117 117 
+00965f30 COMPILE_FAIL
+ rc 2
+rc=2
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\p4a\f1b\new\CAIStateGroupCarryCrateAndFollow_FindPCrate_00965f30.cpp(114) : error C2440: 'return' : cannot convert from 'CThingObject *' to 'CThing *'
+        Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or function-style cast
+00965fb0 BYTES EQ 126 126   reloc 15 ?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@QAEPAVCThingObject@@XZ -> 15 ?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@ABEPAVCThing@@XZ 
+   vt: 00965fb0.new.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+   vt:   0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0098f0f0 BYTES EQ 240 240 
+0098f350 BYTES EQ 19 19   reloc c ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z -> c ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@AAVCThreadedFile@@@Z 
+009d52d0 BYTES EQ 310 310 
+009d5440 BYTES EQ 92 92   reloc 27 ?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z -> 27 ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z 
+009d5970 BYTES EQ 191 191   reloc 1a ?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z -> 1a ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z 
+009d5b60 BYTES EQ 130 130   reloc 33 ?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z -> 33 ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z 
+009d6060 BYTES EQ 160 160   reloc 6b ?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z -> 6b ?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z 
+009d6100 BYTES EQ 235 235   reloc b5 ?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z -> b5 ?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z 
+00a10720 BYTES EQ 222 222 
+00a241e0 BYTES EQ 106 106 
+00a2e860 BYTES EQ 91 91 
+00a2f2d0 BYTES EQ 1129 1129   reloc 3e9 ?LoadBinary@C3DMeshVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z -> 3e9 ?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z 
+00bfb210 BYTES EQ 885 885 
+004175e5 symdiff: < ?Shutdown@CMainGameComponent@@QAEXXZ > ?Shutdown@CMainGameComponent@@IAEXXZ 
+004189c2 symdiff: 
+00418b7a symdiff: 
+0055d4d0 symdiff: < ?GlobalUpdate@CTCPhotojournalCapture@@QAEXJ@Z > ?GlobalUpdate@CTCPhotojournalCapture@@UAEX_N@Z 
+006116c0 symdiff: < ?ConstructScreen@CTCInventoryMap@@QAEXJ@Z > ?ConstructScreen@CTCInventoryMap@@UAEPAVCComponent@NUISystem@@PAV23@@Z 
+00662850 symdiff: > .debug$F > .debug$F > .debug$F < ?PeekPMaterial@CThingCreatureBase@@QAEXPAJ@Z > .text > .text > .text > ??0?$CDefPointer@$$CBVCMaterialDef@@@@QAE@W4ENullDef@@@Z > ??1?$CDefPointer@$$CBVCMaterialDef@@@@QAE@XZ > ?PeekPMaterial@CThingCreatureBase@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ > ?Release@?$CDefPointer@$$CBVCMaterialDef@@@@QAEXXZ 
+006c0810 symdiff: < ?OnSerialise@CTCBuyableHouse@@QAEXPAVCPersistContext@@_N@Z > ?OnSerialise@CTCBuyableHouse@@UAEXAAVCPersistContext@@_N@Z 
+006ca120 symdiff: < ?OnSerialise@CTCHero@@QAEXPAVCPersistContext@@J@Z > ?OnSerialise@CTCHero@@UAEXAAVCPersistContext@@_N@Z 
+006e0470 symdiff: < ?DrawPreparePrimitivesForRendering@CTCDParticleEmitter@@QAEPAVCBaseObject@@J@Z > ?DrawPreparePrimitivesForRendering@CTCDParticleEmitter@@UAEXABVCEnginePrimitivePrepareInfo@@@Z 
+00703590 symdiff: 
+00704a80 symdiff: 
+00705b00 symdiff: < ?GetCarriedPositionInfo@CTCCarryable@@QAE_NPAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@M@Z > ?GetCarriedPositionInfo@CTCCarryable@@QBE_NAAVC3DPositionInterpolator@@AAVC3DOrientationInterpolator@@M@Z 
+007234c0 symdiff: < ?SetInteractionFlags@CTCPhysicsStandard@@UAEXK@Z > ?SetInteractionFlags@CTCPhysicsStandard@@UAEXJ@Z 
+00723570 symdiff: < ?ConstructFromParams@CTCPhysicsStandard@@UAEXPAVCTCParamsBase@@@Z > ?ConstructFromParams@CTCPhysicsStandard@@UAEXABVCTCParamsBase@@@Z 
+0072a620 symdiff: < ?GlobalUpdate@CTCActionUseBuyOrSteal@@QAEXH@Z > ?GlobalUpdate@CTCActionUseBuyOrSteal@@UAEX_N@Z 
+0072e940 symdiff: < ?OnActionUseMain@CTCActionUseBuyHouse@@QAEXPAVCTCBuyableHouse@@J@Z > ?OnActionUseMain@CTCActionUseBuyHouse@@AAEXABVCTCBuyableHouse@@J@Z 
+0072ed10 symdiff: 
+007327b0 symdiff: < ?Copy@CTCClock@@QAEXPBV1@@Z > ?Copy@CTCClock@@UAEXABVCTCBase@@@Z 
+007de530 symdiff: < ?OnSerialise@CTCWallMount@@QAEXPAVCPersistContext@@_N@Z > ?OnSerialise@CTCWallMount@@UAEXAAVCPersistContext@@_N@Z 
+007ed2c0 symdiff: 
+00830260 symdiff: < ?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z > ?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z 
+00830dd0 symdiff: 
+00843510 symdiff: < ??0CCreatureAction_Drink@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z > ??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 
+008c4f50 symdiff: < ??0CCreatureAction_ScorpionChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z > ??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 
+008c55b0 symdiff: 
+008cff60 symdiff: < ??0CGameScriptThing@@QAE@PAVCWorld@@@Z > ??0CGameScriptThing@@AAE@AAVCWorld@@@Z 
+008e9850 symdiff: < ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@QAEXPAVCThing@@@Z > ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@AAEXPBVCThing@@@Z 
+008e9950 symdiff: 
+0090fdb0 symdiff: < $L3984 < $L4037 < $L4121 > $L3997 > $L4050 > $L4134 
+009385f0 symdiff: < $L4581 < $L4634 < $L4718 > $L4580 > $L4633 > $L4717 < ?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z > ?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z 
+009387c0 symdiff: 
+00944470 symdiff: 
+009444e0 symdiff: < ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UAE_NXZ > ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ 
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4a/vft2/cmpc.py", line 13, in <module>
+    print('\n'.join(syms(sys.argv[1]))); sys.exit()
+                    ~~~~^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4a/vft2/cmpc.py", line 11, in syms
+    secs,s=coff(p); return sorted(v['name'] for v in s.values() if v['sec']>0)
+           ~~~~^^^
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4a10/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename.py", line 20, in coff
+    d = open(path, 'rb').read()
+        ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4a/f1b/obj/00965f30.new.obj'
+00965f30 symdiff: < .debug$F < .debug$F < .debug$F < .debug$F < .debug$F < .debug$F < .debug$F < .debug$F < .debug$F < .debug$F < .debug$S < .drectve < .text < .text < .text < .text < .text < .text < .text < .text < .text < .text < ??$?VVCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@@@YA?AV?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@@@ABVCThingFilter_ObjectHasProperty@@ABVCThingFilter_HasFreeActionPoint@@@Z < ??$?VVCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@YA?AV?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@ABV?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@@@ABVCThingFilter_HasTC@@@Z < ??0?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@@@QAE@ABVCThingFilter_ObjectHasProperty@@ABVCThingFilter_HasFreeActionPoint@@@Z < ??0?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@QAE@ABV?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@@@ABVCThingFilter_HasTC@@@Z < ??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z < ??0CThingFilter_HasFreeActionPoint@@QAE@XZ < ??0CThingFilter_HasTC@@QAE@J@Z < ??0CThingFilter_ObjectHasProperty@@QAE@K@Z < ?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@QAEPAVCThingObject@@XZ < ?GetPBestThing@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z 
+00965fb0 symdiff: 
+0098f0f0 symdiff: < ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z > ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@AAVCThreadedFile@@@Z 
+0098f350 symdiff: 
+009d52d0 symdiff: < ?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z > ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z 
+009d5440 symdiff: 
+009d5970 symdiff: < ?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z > ?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z 
+009d5b60 symdiff: 
+009d6060 symdiff: 
+009d6100 symdiff: 
+00a10720 symdiff: < ?WordWrap_TokenizeW@@YIJPBGPAPAG@Z > ?WordWrap_TokenizeW@@YIHPBGPAPAG@Z 
+00a241e0 symdiff: < ?SetXboxMemoryPool@CMeshDataBank@@QAEXV?$CCountedPointer@VCXboxBufferMemoryPool@@@@J@Z > ?SetXboxMemoryPool@CMeshDataBank@@QAEXV?$CCountedPointer@VCXboxBufferMemoryPool@@@@_N@Z 
+00a2e860 symdiff: < ?LoadBinary@C3DMeshVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z > ?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z 
+00a2f2d0 symdiff: 
+00bfb210 symdiff: < ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE_NPAVCDataInputStream@@@Z > ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z 
+004175e5 undefdiff: 
+004189c2 undefdiff: < ?Shutdown@CMainGameComponent@@QAEXXZ > ?Shutdown@CMainGameComponent@@IAEXXZ 
+00418b7a undefdiff: < ?Shutdown@CMainGameComponent@@QAEXXZ > ?Shutdown@CMainGameComponent@@IAEXXZ 
+0055d4d0 undefdiff: 
+006116c0 undefdiff: 
+00662850 undefdiff: 
+006c0810 undefdiff: 
+006ca120 undefdiff: 
+006e0470 undefdiff: 
+00703590 undefdiff: < ?GetCarriedPositionInfo@CTCCarryable@@QAE_NPAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@M@Z > ?GetCarriedPositionInfo@CTCCarryable@@QBE_NAAVC3DPositionInterpolator@@AAVC3DOrientationInterpolator@@M@Z 
+00704a80 undefdiff: < ??0CGameScriptThing@@QAE@PAVCWorld@@@Z > ??0CGameScriptThing@@AAE@AAVCWorld@@@Z 
+00705b00 undefdiff: 
+007234c0 undefdiff: 
+00723570 undefdiff: < ?ConstructFromParams@CTCPhysicsBase@@UAEXPAVCTCParamsBase@@@Z > ?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z 
+0072a620 undefdiff: 
+0072e940 undefdiff: 
+0072ed10 undefdiff: < ?OnActionUseMain@CTCActionUseBuyHouse@@QAEXPAVCTCBuyableHouse@@J@Z > ?OnActionUseMain@CTCActionUseBuyHouse@@AAEXABVCTCBuyableHouse@@J@Z 
+007327b0 undefdiff: 
+007de530 undefdiff: 
+007ed2c0 undefdiff: < ??0CCreatureAction_Drink@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z > ??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 
+00830260 undefdiff: 
+00830dd0 undefdiff: < ?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z > ?RandomiseMovementSpeed@CThingAICreature@@IAEXAAM@Z 
+00843510 undefdiff: 
+008c4f50 undefdiff: 
+008c55b0 undefdiff: < ??0CCreatureAction_ScorpionChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z > ??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 
+008cff60 undefdiff: 
+008e9850 undefdiff: 
+008e9950 undefdiff: < ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@QAEXPAVCThing@@@Z > ?SetChangeOfWeapon@CModeStrafe@NCreatureMode@@AAEXPBVCThing@@@Z 
+0090fdb0 undefdiff: < ?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z > ?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z 
+009385f0 undefdiff: 
+009387c0 undefdiff: < ?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z > ?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z 
+00944470 undefdiff: < ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UAE_NXZ > ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ 
+009444e0 undefdiff: 
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4a/e3c/usyms.py", line 5, in <module>
+    secs,s=coff(sys.argv[1]); print('\n'.join(sorted(set(v['name'] for v in s.values() if v['sec']==0 and not v['name'].startswith('.')))))
+           ~~~~^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4a10/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename.py", line 20, in coff
+    d = open(path, 'rb').read()
+        ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4a/f1b/obj/00965f30.new.obj'
+00965f30 undefdiff: < ?GetPos@CThing@@QBEABVC3DVector@@XZ < ?NearSink_s7_0@@YAJPBXJ@Z < ?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ < __fltused 
+00965fb0 undefdiff: < ?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@QAEPAVCThingObject@@XZ > ?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@ABEPAVCThing@@XZ 
+0098f0f0 undefdiff: 
+0098f350 undefdiff: < ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z > ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@AAVCThreadedFile@@@Z 
+009d52d0 undefdiff: 
+009d5440 undefdiff: < ?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z > ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z 
+009d5970 undefdiff: < ?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z > ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z 
+009d5b60 undefdiff: < ?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z > ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z 
+009d6060 undefdiff: < ?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z > ?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z 
+009d6100 undefdiff: < ?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z > ?SetupRead@CBankFileAsyncEntry@@AAEXKAAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z 
+00a10720 undefdiff: 
+00a241e0 undefdiff: 
+00a2e860 undefdiff: 
+00a2f2d0 undefdiff: < ?LoadBinary@C3DMeshVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z > ?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z 
+00bfb210 undefdiff: 

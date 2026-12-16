@@ -1,0 +1,2 @@
+address	verdict
+00944470	GATE2 BAD (improvement only: slot 0 0x009444E0 goes BAD -> OK under the respelt self ??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ; the two local CIntelligentPointer stand-in vftables read "retail vftable not found" exactly as at HEAD)
