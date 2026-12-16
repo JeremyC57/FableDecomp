@@ -42199,7 +42199,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CCriticalSectionLock@@QAE@PAUSCriticalSection@@_N@Z	00a62920	009c4120
 ??0CDefClassBase@@QAE@XZ	0042d9e0	00f28550
 ??0CElement72_00ad0100@@QAE@ABU0@@Z	00ad0100	00ad1a00
-??0CEnginePrimitiveManagerOcclusionBase@@QAE@PAX@Z	00b90270	00bebc30
 ??0CEngineTextureMorph@@QAE@ABV0@@Z	005bb9fa	005bbc93
 ??0CHttpResponse@LHNetworkLib@@QAE@XZ	00569c50	0055fb80
 ??0CLongVector@N_005290e0@@QAE@ABU01@@Z	005290e0	0052c300
