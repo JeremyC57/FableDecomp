@@ -1,4 +1,6 @@
+// Leaf: ?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ
 #pragma optimize("s",on)
+class CDefClassBase;
 // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CDragonActionHoverDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
 // CDragonActionHoverDef::Alloc() -- factory: new CDragonActionHoverDef with the default constructor inlined over CSubDefClassBase()
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044FEC7, oracle length 36 bytes.
@@ -17,11 +19,14 @@ class CSubDefClassBase { public:
 };
 
 class CDragonActionHoverDef : public CSubDefClassBase { public:
+    static CDefClassBase* __fastcall Alloc();
     virtual void v00();
     CDragonActionHoverDef() : CSubDefClassBase() { }
 };
 
-CDragonActionHoverDef* CDragonActionHoverDef_Alloc()
+// Naming (N3 S1_ALC1): Ego_r + FableWin ?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ (the static factory the def registry stores;
+// the new def is returned as its CDefClassBase, which starts the object).
+CDefClassBase* __fastcall CDragonActionHoverDef::Alloc()
 {
-    return new CDragonActionHoverDef;
+    return (CDefClassBase*)new CDragonActionHoverDef;
 }

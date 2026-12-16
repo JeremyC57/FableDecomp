@@ -1,3 +1,4 @@
+// Leaf: ?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ
 // CAnimFilterOf2Groups::Clone() -- virtual: heap-copies the filter via the two-group constructor.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0073EA70, length 67 bytes.
 // Callees: operator new 0x00BFEA1A, CCharString::CCharString() 0x0099E4B0 (twice, Group1 and Group2),
@@ -11,9 +12,10 @@ class CCharString { public:
     CCharString();                                       // 0x0099E4B0
 };
 
+class CAnimFilterBase;                                   // the PDB base (Clone's covariant return is spelt with it)
 struct CAnimFilterOf2Groups {
     virtual long Accepts(const void* anim);
-    virtual CAnimFilterOf2Groups* Clone();
+    virtual CAnimFilterBase* Clone() const;
     CCharString Group1;                                  // +4
     CCharString Group2;                                  // +8
     unsigned long Group1CRC;                             // +0xc
@@ -22,7 +24,9 @@ struct CAnimFilterOf2Groups {
     void SetCurrentGroupNames(const CCharString& group1, const CCharString& group2);   // 0x0073E040 (FableWin; NF292, was SetGroups)
 };
 
-CAnimFilterOf2Groups* CAnimFilterOf2Groups::Clone()
+// Naming (N3 S1_LV2): Ego_r + FableWin ?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ (const, the base-typed return of the virtual); the
+// copy is handed back as its base view (offset 0).
+CAnimFilterBase* CAnimFilterOf2Groups::Clone() const
 {
-    return new CAnimFilterOf2Groups(Group1, Group2);
+    return (CAnimFilterBase*)new CAnimFilterOf2Groups(Group1, Group2);
 }

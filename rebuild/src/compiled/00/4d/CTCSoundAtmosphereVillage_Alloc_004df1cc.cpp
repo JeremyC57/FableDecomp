@@ -1,3 +1,4 @@
+// Leaf: ?Alloc@CTCSoundAtmosphereVillage@@SIPAVCTCBase@@AAVCThing@@@Z
 #pragma optimize("s",on)
 // CTCSoundAtmosphereVillage::Alloc(CThing&) -- factory: new CTCSoundAtmosphereVillage(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF1CC, oracle length 29 bytes.
@@ -10,12 +11,18 @@
 // argument, returning the new object (or null). One of 338 bodies of this shape; the class
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 
+class CTCBase;
+class CThing;
 struct CTCSoundAtmosphereVillage {
+    static CTCBase* __fastcall Alloc(CThing& thing);
     unsigned char _body[0x1c];       // sizeof(CTCSoundAtmosphereVillage) = 0x1c
     CTCSoundAtmosphereVillage(void* owner);                   // 0x004DCE57
 };
 
-CTCSoundAtmosphereVillage* __fastcall CTCSoundAtmosphereVillage_Alloc(void* owner)
+// Naming (N3 S1_ALC1): Ego_r + FableWin ?Alloc@CTCSoundAtmosphereVillage@@SIPAVCTCBase@@AAVCThing@@@Z (the static factory the TC registry stores;
+// the new component is returned as its CTCBase, which starts the object; the constructor binding is unchanged).
+CTCBase* __fastcall CTCSoundAtmosphereVillage::Alloc(CThing& thing)
 {
-    return new CTCSoundAtmosphereVillage(owner);
+    void* owner = (void*)&thing;
+    return (CTCBase*)new CTCSoundAtmosphereVillage(owner);
 }

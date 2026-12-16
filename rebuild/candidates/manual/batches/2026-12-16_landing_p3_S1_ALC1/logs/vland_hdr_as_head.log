@@ -1,0 +1,12 @@
+addr       parity           behav  name
+0044fec7   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0044fec7   RELOCATION_MATCH PASS   Alloc
+004ab210   WARN SHARED_HEADER_AVAILABLE CGameNavigatorManagerExternalInterface (engine/CGameNavigatorManagerExternalInterface.h)
+004ab210   RELOCATION_MATCH PASS   Clone
+0073ea70   WARN SHARED_HEADER_AVAILABLE CAnimFilterOf2Groups (engine/CAnimFilterOf2Groups.h)
+0073ea70   RELOCATION_MATCH PASS   Clone
+
+WINS: 3
+  0044fec7 RELOCATION_MATCH CDragonActionHoverDef::?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ
+  004ab210 RELOCATION_MATCH CGameNavigatorManagerExternalInterface::?Clone@CGameNavigatorManagerExternalInterface@@UBEPAVCNavigatorManagerExternalInterface@@XZ
+  0073ea70 RELOCATION_MATCH CAnimFilterOf2Groups::?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ

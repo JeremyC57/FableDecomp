@@ -1,3 +1,4 @@
+// Leaf: ?Alloc@CTCTavernGameCardSorting@@SIPAVCTCBase@@AAVCThing@@@Z
 
 // Naming (NF198, 2026-11-20, q11993): the CTCTavernGameCard* constructors take the PDB CThing& (Ego_r.pdb + FableWin.pdb
 //   ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z 0x008F1CD0, ??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z 0x007D5AD0,
@@ -16,12 +17,17 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 struct CTCTavernGameCardSorting {
+    static CTCBase* __fastcall Alloc(CThing& thing);
     unsigned char _body[0x320];       // sizeof(CTCTavernGameCardSorting) = 0x320
     CTCTavernGameCardSorting(CThing& owner);                   // 0x007D5AD0
 };
 
-CTCTavernGameCardSorting* __fastcall CTCTavernGameCardSorting_Alloc(CThing* owner)
+// Naming (N3 S1_ALC1): Ego_r + FableWin ?Alloc@CTCTavernGameCardSorting@@SIPAVCTCBase@@AAVCThing@@@Z (the static factory the TC registry stores;
+// the new component is returned as its CTCBase, which starts the object; the constructor binding is unchanged).
+CTCBase* __fastcall CTCTavernGameCardSorting::Alloc(CThing& thing)
 {
-    return new CTCTavernGameCardSorting(*owner);
+    CThing* owner = (CThing*)&thing;
+    return (CTCBase*)new CTCTavernGameCardSorting(*owner);
 }

@@ -1,4 +1,6 @@
+// Leaf: ?Alloc@CSummonableCreatureDef@@SIPAVCDefClassBase@@XZ
 #pragma optimize("s",on)
+class CDefClassBase;
 // CSummonableCreatureDef::Alloc() -- factory: new CSummonableCreatureDef with the default constructor @ 0x004D4C3E out of line
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D885E, oracle length 22 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,11 +12,14 @@
 // (which returns `this`). The class is named from the constructor's manifest label when that label
 // is unique. One of 12 bodies of this shape.
 class CSummonableCreatureDef { public:
+    static CDefClassBase* __fastcall Alloc();
     unsigned char _body[0x30];       // sizeof(CSummonableCreatureDef) = 0x30
     CSummonableCreatureDef();                               // 0x004D4C3E
 };
 
-CSummonableCreatureDef* CSummonableCreatureDef_Alloc()
+// Naming (N3 S1_ALC1): Ego_r + FableWin ?Alloc@CSummonableCreatureDef@@SIPAVCDefClassBase@@XZ (the static factory the def registry stores;
+// the new def is returned as its CDefClassBase, which starts the object).
+CDefClassBase* __fastcall CSummonableCreatureDef::Alloc()
 {
-    return new CSummonableCreatureDef;
+    return (CDefClassBase*)new CSummonableCreatureDef;
 }
