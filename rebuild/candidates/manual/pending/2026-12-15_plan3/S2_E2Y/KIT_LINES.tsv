@@ -1,0 +1,6 @@
+# sweep kit S2_E2Y (N2 round 13): E2 rows (RTTI virtual / access letters and PDB types), cross-kit batch 6
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0094b740	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?Update@CAIStateGroup_SitInPub@@MAEXXZ	0094b740	
+00860300	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ	00860300	
+00892810	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z	00892810	
+00896120	E2_rtti_emit_letters	letters_virtual	self	respell_existing_model	?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z	00896120	

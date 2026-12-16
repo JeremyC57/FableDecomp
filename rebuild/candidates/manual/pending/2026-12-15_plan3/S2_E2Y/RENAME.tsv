@@ -1,0 +1,5 @@
+old	new	address	note
+?IsValid@CVillageTaskSecuritySweep@@QBE_NXZ	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ	00860300	the self (respell_batch)
+?ShowOnScreenMessage@CGameScriptInterface@@QBEXJABVCCharString@@JJ@Z	?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z	00892810	the self (respell_batch)
+?TryToRespawnDefNamed@CGameScriptInterface@@QBE?AVCScriptThing@@ABV2@ABVCCharString@@J@Z	?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z	00896120	the self (respell_batch)
+?Update@CAIStateGroup_SitInPub@@UAEXXZ	?Update@CAIStateGroup_SitInPub@@MAEXXZ	0094b740	the self (respell_batch)

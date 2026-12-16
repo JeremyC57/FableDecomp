@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ	00860300	00860300	respell_batch S2_E2Y: the PDB spelling, bound by 00860300
+add	?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z	00892810	00892810	respell_batch S2_E2Y: the PDB spelling, bound by 00892810
+add	?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z	00896120	00896120	respell_batch S2_E2Y: the PDB spelling, bound by 00896120
+add	?Update@CAIStateGroup_SitInPub@@MAEXXZ	0094b740	0094b740	respell_batch S2_E2Y: the PDB spelling, bound by 0094b740

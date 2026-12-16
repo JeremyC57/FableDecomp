@@ -1,0 +1,4 @@
+00860300	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ
+00892810	?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z	RELOCATION_MATCH	?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z
+00896120	?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z	RELOCATION_MATCH	?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z
+0094b740	?Update@CAIStateGroup_SitInPub@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_SitInPub@@MAEXXZ

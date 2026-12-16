@@ -1,0 +1,5 @@
+old_symbol	target
+?IsValid@CVillageTaskSecuritySweep@@QBE_NXZ	00860300
+?ShowOnScreenMessage@CGameScriptInterface@@QBEXJABVCCharString@@JJ@Z	00892810
+?TryToRespawnDefNamed@CGameScriptInterface@@QBE?AVCScriptThing@@ABV2@ABVCCharString@@J@Z	00896120
+?Update@CAIStateGroup_SitInPub@@UAEXXZ	0094b740
