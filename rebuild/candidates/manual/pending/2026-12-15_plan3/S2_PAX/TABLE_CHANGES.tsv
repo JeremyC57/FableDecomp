@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??0CEnginePrimitiveManagerOcclusionBase@@QAE@PAX@Z	00b90270	00bebc30	PLAN3 S2_PAX (census at 2f36a89b52, TRACKER_DIFF): the witness 00bebc30 binds the PDB CArray spelling since S2_MBC (6940f91ec8); no landed object defines or binds the PAX spelling

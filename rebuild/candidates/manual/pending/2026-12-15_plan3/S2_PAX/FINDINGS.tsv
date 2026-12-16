@@ -1,0 +1,2 @@
+id	addresses	finding	evidence	next
+S2_PAX-1	00b90270,00bebc30	the reloc_bindings line ??0CEnginePrimitiveManagerOcclusionBase@@QAE@PAX@Z 00b90270 (witness 00bebc30) is stale since S2_MBC moved its witness onto the PDB CArray<CEngineScene*>& overload; no landed object defines or references the PAX spelling, so the line is deleted and the address closes (agree_pdb)	census TRACKER_DIFF 2f36a89b52; logs/ORPHAN.txt; logs/tracker.txt	-

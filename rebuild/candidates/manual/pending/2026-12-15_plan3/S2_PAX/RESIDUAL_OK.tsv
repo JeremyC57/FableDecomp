@@ -1,0 +1,2 @@
+symbol	reason
+??0CEnginePrimitiveManagerOcclusionBase@@QAE@PAX@Z	S2_PAX: every hit (4 sources, 3 tests) declares or calls only the PDB overload CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>&) (source scan: no CEnginePrimitiveManagerOcclusionBase(void*) remains); step 3d reads 0 landed objects that define or reference the PAX spelling; no table line is left
