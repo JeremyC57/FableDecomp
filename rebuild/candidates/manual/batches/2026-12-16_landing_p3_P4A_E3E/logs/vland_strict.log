@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00aa4c00   RELOCATION_MATCH PASS   WriteToFile
+00aa4b50   RELOCATION_MATCH PASS   WriteToFile
+00aa4b90   RELOCATION_MATCH PASS   WriteToFile
+00aa4c30   RELOCATION_MATCH PASS   CreateNewInstance
+00aa4fb0   RELOCATION_MATCH PASS   CreateNewInstance
+00aa5250   RELOCATION_MATCH PASS   CreateNewInstance
+00aa7230   RELOCATION_MATCH PASS   GetChunkDescription
+00ac6180   RELOCATION_MATCH PASS   CreateNewInstance
+
+WINS: 8
+  00aa4c00 RELOCATION_MATCH C3DMeshFileXMappingInfoChunk::?WriteToFile@C3DMeshFileXMappingInfoChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  00aa4b50 RELOCATION_MATCH C3DMeshFileXBoundingSphereChunk::?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  00aa4b90 RELOCATION_MATCH C3DMeshFileXBoundingBoxChunk::?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  00aa4c30 RELOCATION_MATCH C3DMeshFileXMappingInfoChunk::?CreateNewInstance@C3DMeshFileXMappingInfoChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aa4fb0 RELOCATION_MATCH C3DMeshFileXBoundingSphereChunk::?CreateNewInstance@C3DMeshFileXBoundingSphereChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aa5250 RELOCATION_MATCH C3DMeshFileXBoundingBoxChunk::?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aa7230 RELOCATION_MATCH C3DMeshFileXVertexDataChunk::?GetChunkDescription@C3DMeshFileXVertexDataChunk@@UBE?BVCCharString@@XZ
+  00ac6180 RELOCATION_MATCH C3DMeshFileEngineMaterialChunk::?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ

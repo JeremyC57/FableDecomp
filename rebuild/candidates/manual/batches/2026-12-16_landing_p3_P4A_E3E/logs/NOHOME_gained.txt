@@ -1,0 +1,5 @@
+00aa4c30	??0C3DMeshFileXMappingInfoChunk@@QAE@XZ	listed: unbooked, unreached
+00aa4fb0	??0C3DMeshFileXBoundingSphereChunk@@QAE@XZ	listed: unbooked, unreached
+00aa4fb0	??0C3DVector@@QAE@MMM@Z	listed: unbooked, unreached
+00aa5250	??0C3DMeshFileXBoundingBoxChunk@@QAE@XZ	listed: unbooked, unreached
+00aa5250	??0C3DVector@@QAE@MMM@Z	listed: unbooked, unreached

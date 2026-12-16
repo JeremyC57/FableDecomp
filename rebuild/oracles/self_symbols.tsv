@@ -19690,17 +19690,17 @@ address	symbol	status	leaf_given
 00aa49b0	?OnDie_impl@CTCInventoryItem@@QAEXXZ	RELOCATION_MATCH	OnDie
 00aa4a20	?ScalarDeletingDestructor@C3DAnimFileXLoader@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00aa4b00	?CreateNewInstance@C3DMeshFileXTextureIndexChunk@@UBEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	?CreateNewInstance@C3DMeshFileXTextureIndexChunk@@UBEPAVCChunkedFileChunk@@XZ
-00aa4b50	?WriteToFile@C3DMeshFileXBoundingSphereChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	WriteToFile
-00aa4b90	?WriteToFile@C3DMeshFileXBoundingBoxChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	WriteToFile
-00aa4c00	?WriteToFile@C3DMeshFileXMappingInfoChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	WriteToFile
-00aa4c30	?CreateNewInstance@C3DMeshFileXMappingInfoChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	CreateNewInstance
+00aa4b50	?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+00aa4b90	?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+00aa4c00	?WriteToFile@C3DMeshFileXMappingInfoChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	?WriteToFile@C3DMeshFileXMappingInfoChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+00aa4c30	?CreateNewInstance@C3DMeshFileXMappingInfoChunk@@UBEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	?CreateNewInstance@C3DMeshFileXMappingInfoChunk@@UBEPAVCChunkedFileChunk@@XZ
 00aa4ca0	?WriteToFile@C3DMeshFileXAnimatedPrimitiveChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	WriteToFile
 00aa4cd0	?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ
 00aa4d80	?ReadFromFile@C3DMeshFileXTextureIndexChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	?ReadFromFile@C3DMeshFileXTextureIndexChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
 00aa4e40	?ReadFromFile@C3DMeshFileXBoundingSphereChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	?ReadFromFile@C3DMeshFileXBoundingSphereChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
-00aa4fb0	?CreateNewInstance@C3DMeshFileXBoundingSphereChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	CreateNewInstance
+00aa4fb0	?CreateNewInstance@C3DMeshFileXBoundingSphereChunk@@UBEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	?CreateNewInstance@C3DMeshFileXBoundingSphereChunk@@UBEPAVCChunkedFileChunk@@XZ
 00aa5030	?ReadFromFile@C3DMeshFileXBoundingBoxChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	?ReadFromFile@C3DMeshFileXBoundingBoxChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
-00aa5250	?CreateNewInstance@C3DMeshFileXBoundingBoxChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	CreateNewInstance
+00aa5250	?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ
 00aa52b0	?ReadFromFile@C3DMeshFileXMappingInfoChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	ReadFromFile@C3DMeshFileXMappingInfoChunk
 00aa5370	?ReadFromFile@C3DMeshFileXAnimatedPrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	ReadFromFile@C3DMeshFileXAnimatedPrimitiveChunk
 00aa5720	?WriteToFile@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	WriteToFile@C3DMeshFileXAnimatedPrimitiveBlockChunk
@@ -19726,7 +19726,7 @@ address	symbol	status	leaf_given
 00aa7160	??_GC3DMeshFileXBoundingBoxChunk@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DMeshFileXBoundingBoxChunk@@UAEPAXI@Z
 00aa71f0	?OnDie@CTCInventoryItem@@QAEXXZ	RELOCATION_MATCH	OnDie
 00aa7210	?OnDie@CTCInventoryItem@@QAEXXZ	RELOCATION_MATCH	OnDie
-00aa7230	?GetChunkDescription@C3DMeshFileXVertexDataChunk_Methods@@QBE?AVCCharString@@XZ	RELOCATION_MATCH	GetChunkDescription
+00aa7230	?GetChunkDescription@C3DMeshFileXVertexDataChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DMeshFileXVertexDataChunk@@UBE?BVCCharString@@XZ
 00aa7280	?GetChunkDescription@C3DMeshFileXTriangleStripChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	GetChunkDescription
 00aa7350	?GetChunkDescription@C3DMeshFileXUVTangentChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	GetChunkDescription
 00aa7370	??_GCChunkedFileChunkBuffers_00aa7370@@QAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
@@ -20073,7 +20073,7 @@ address	symbol	status	leaf_given
 00ac52f0	?WriteToFile@C3DMeshFileEngineMaterialChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	WriteToFile
 00ac56f0	??0C3DMeshFileEngineMaterialChunk@@QAE@XZ	RELOCATION_MATCH	??0C3DMeshFileEngineMaterialChunk@
 00ac5740	?DiscardDeviceIndependentResources@CPrimitiveBlock_00ac5740@@QAEXXZ	MATCH	DiscardDeviceIndependentResources
-00ac6180	?CreateNewInstance@C3DMeshFileEngineMaterialChunkFactory@@QAEPAUC3DMeshFileChunk@@XZ	RELOCATION_MATCH	CreateNewInstance
+00ac6180	?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ
 00ac61f0	?CMapFilenames_scalar_deleting_destructor@@YIPAXPAUCMapFilenames@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00ac6210	??1CMapFilenames@C3DMeshFileEngineMaterialChunk@@UAE@XZ	RELOCATION_MATCH	??1CMapFilenames
 00ac6270	?GetChunkDescription@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ

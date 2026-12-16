@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 23 landed candidate objects
+orphan check: symbol cache 23 hits, 0 compiled ($S/orphan_cache)
+  ?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?CreateNewInstance@C3DMeshFileXBoundingSphereChunk@@UBEPAVCChunkedFileChunk@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?CreateNewInstance@C3DMeshFileXMappingInfoChunk@@UBEPAVCChunkedFileChunk@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetChunkDescription@C3DMeshFileXVertexDataChunk@@UBE?BVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?WriteToFile@C3DMeshFileXMappingInfoChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z: 1 landed objects define or reference it, 1 not cleared

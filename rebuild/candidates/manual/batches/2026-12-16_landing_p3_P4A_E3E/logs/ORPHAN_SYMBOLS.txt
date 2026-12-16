@@ -1,0 +1,11 @@
+??_7C3DMeshFileXBoundingBoxChunkRetail@@6B@	0129e2fc
+??_7C3DMeshFileXBoundingSphereChunkRetail@@6B@	0129e2bc
+??_7C3DMeshFileXMappingInfoChunkRetail@@6B@	0129e238
+?CreateNewInstance@C3DMeshFileEngineMaterialChunkFactory@@QAEPAUC3DMeshFileChunk@@XZ	00ac6180
+?CreateNewInstance@C3DMeshFileXBoundingBoxChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00aa5250
+?CreateNewInstance@C3DMeshFileXBoundingSphereChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00aa4fb0
+?CreateNewInstance@C3DMeshFileXMappingInfoChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00aa4c30
+?GetChunkDescription@C3DMeshFileXVertexDataChunk_Methods@@QBE?AVCCharString@@XZ	00aa7230
+?WriteToFile@C3DMeshFileXBoundingBoxChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00aa4b90
+?WriteToFile@C3DMeshFileXBoundingSphereChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00aa4b50
+?WriteToFile@C3DMeshFileXMappingInfoChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00aa4c00

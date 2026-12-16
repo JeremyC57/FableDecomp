@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/aa/C3DMeshFileXVertexDataChunk_GetChunkDescription_00aa7230_test.cpp: gains SHARED_HEADER_AVAILABLE C3DMeshFileXVertexDataChunk (engine/C3DMeshFileXVertexDataChunk.h)

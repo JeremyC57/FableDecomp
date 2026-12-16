@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	00aa4b50	rtti_identified	->	agree_pdb	1	?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+MOVE	00aa4b90	rtti_identified	->	agree_pdb	1	?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+MOVE	00aa4c00	rtti_identified	->	agree_pdb	1	?WriteToFile@C3DMeshFileXMappingInfoChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+MOVE	00aa4c30	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXMappingInfoChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa4fb0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXBoundingSphereChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa5250	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa7230	rtti_identified	->	agree_pdb	1	?GetChunkDescription@C3DMeshFileXVertexDataChunk@@UBE?BVCCharString@@XZ
+MOVE	00ac6180	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	0129e238	split_fixable	->	agree_pdb	1	
+MOVE	0129e2bc	split_fixable	->	agree_pdb	1	
+MOVE	0129e2fc	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

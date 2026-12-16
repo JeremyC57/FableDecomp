@@ -4015,10 +4015,10 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?DeleteData@?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@SIXPAX@Z	00aa4310	00aa4460
 ?WriteULONG@CDataOutputStream@@QAEXK@Z	00993ea0	00aa4500
 ??_7C3DMeshFileXTextureIndexChunk@@6B@	0129e1f8	00aa4b00
-??_7C3DMeshFileXMappingInfoChunkRetail@@6B@	0129e238	00aa4c30
+??_7C3DMeshFileXMappingInfoChunk@@6B@	0129e238	00aa4c30
 ??_7C3DMeshFileXAnimatedPrimitiveChunk@@6B@	0129e278	00aa4cd0
-??_7C3DMeshFileXBoundingSphereChunkRetail@@6B@	0129e2bc	00aa4fb0
-??_7C3DMeshFileXBoundingBoxChunkRetail@@6B@	0129e2fc	00aa5250
+??_7C3DMeshFileXBoundingSphereChunk@@6B@	0129e2bc	00aa4fb0
+??_7C3DMeshFileXBoundingBoxChunk@@6B@	0129e2fc	00aa5250
 ??_7C3DMeshFileXVertexDataChunk@@6B@	0129e33c	00aa59c0
 ??_7C3DMeshFileXUVTangentChunk@@6B@	0129e3c0	00aa5b30
 ??0CVertexGroupBlock@@QAE@XZ	00ad9030	00aa5c20
