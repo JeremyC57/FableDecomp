@@ -361,3 +361,51 @@ Never-recorded addresses: 315 (+2). Both are new E1 thin-row selves defined only
 - **Left (22):** all 22 now read agree_pdb, fixed by landed kits.
 
 The census's table fixes (`fix4`): none.
+
+## Delta at 75b14452da (2026-12-16, after the first eight PLAN4 landings, N1_FWD1 through P4A_VFT1)
+
+The files in this folder are now the census at **75b14452da**.
+
+How it was run: `final.sh`, census worktree moved from f2ece792a5. `inv.py` marked 632 cached rows stale (548 by a changed include, 76 by oracle, 8 by catalog; 97 changed files, 657 with includers).
+
+**Grades: unchanged** (58,633 rows: MATCH 12,062, RELOCATION_MATCH 46,119, LIBRARY 451, DIFFER 1).
+
+Tracker changes since f2ece792a5 (the object column moves the same way, except split_fixable −81 against the tracker's −80):
+
+| status | change |
+|---|---:|
+| agree_std | +128 |
+| agree_pdb | +102 |
+| split_fixable | −80 |
+| standin | −66 |
+| split_unknown | −65 |
+| rtti_identified | −12 |
+| rtti_conflict | −6 |
+| agree_unverified | −1 |
+
+**The kits add up exactly.** The eight kits landed in this interval have 230 EXPECTED_MOVES lines with the same net change per status:
+
+| kit | moves |
+|---|---:|
+| N1_FWD1 | 6 |
+| P4A_E1R1 | 9 |
+| N4_FIX2 | 0 |
+| P4B_EP0 | 15 |
+| P4A_E1R2 | 7 |
+| S1_QM2 | 3 |
+| P4B_EP1 | 177 |
+| P4A_VFT1 | 13 |
+
+- **The initializer-pair route holds in the objects as well.** The 64 thunk rows of P4B_EP0 and P4B_EP1 read agree_std on both columns. Their closing depends on the `datum_witnesses.tsv` lines that gate step 4w added.
+- N1_FWD1, P4A_E1R1, P4A_E1R2, P4B_EP0, P4B_EP1 and P4A_VFT1 were the first kits to pass with N4_TOOLS3b's definer census in step 6b. This census is their independent check.
+
+Never-recorded addresses: 320 (+5). Each is a self that a landed kit made a thin row's or a forwarder's, with no table witness of its own:
+- the destructor selves of P4A_E1R2's units: 0x00A996D0, 0x006ED480, 0x00B94B50, 0x00A6B5B0;
+- N1_FWD1's 0x00657470 and 0x00749BF0;
+- 0x009EA540 moves from `removed_earlier` to recorded through N1_FWD1's new table line.
+
+`TRACKER_DIFF.tsv` stays at 245 lines. The only change: 0x009EA540 (agree_unverified v split_fixable) goes, settled by N1_FWD1's ruling R8.
+
+**Table fixes (`fix4`): 2 rewitness lines, 0 status moves, applied in this commit.**
+- `??0CQuestInfoElement@NPlayerGui@@QAE@M@Z` at 0x00656795 is now witnessed by 0x00656C3C. P4A_VFT1 changed the old witness 0x00656BA2.
+- `?Invoke@AutoTinyThunkTarget@@QAEXXZ` at 0x0099EAE0 is now witnessed by 0x012289F0. P4B_EP1 made the old witness 0x01228EA0 a thin row.

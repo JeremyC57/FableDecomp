@@ -1560,7 +1560,7 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?AllocateInsertNode_00656239@@YGPAUInsertNode_00656239@@K@Z	0065602f	00656239
 ??_7CQuestInfoElement@@6B@	0125a2b4	00656795
 ?InsertBefore@ListWrapper_006567ec@@QAEXPAKUListIterator_006567ec@@K@Z	00656239	006567ec
-??0CQuestInfoElement@NPlayerGui@@QAE@M@Z	00656795	00656ba2
+??0CQuestInfoElement@NPlayerGui@@QAE@M@Z	00656795	00656c3c
 ??_7CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@6B@	0125a4f0	00656ba2
 ??_7CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@6B@	0125a504	00656c0a
 ??_7CQuestInfoElementTick@NPlayerGui@@6B@	0125a518	00656c3c
@@ -36386,7 +36386,7 @@ _Unlink_0042a34e	0042a34e	00519560
 ?Invoke_0098eff0@AutoTinyThunkTarget@@QAEXXZ	0098eff0	0098f0e0
 ??1CBaseClassNonCopyable@@QAE@XZ	0099a300	00a8e040
 ??0CCharString@N_0099aed0@@QAE@XZ	0099aed0	0055de90
-?Invoke@AutoTinyThunkTarget@@QAEXXZ	0099eae0	01228ea0
+?Invoke@AutoTinyThunkTarget@@QAEXXZ	0099eae0	012289f0
 ?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z	0099f2e0	004fe630
 ?_M_insert@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@@std@@AAE?AU?$_Rb_tree_iterator@VCWideString@@@2@PAU_Rb_tree_node_base@2@0ABVCWideString@@0@Z	009aa900	009aaeb0
 ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@2@0@Z	009aaf70	009ab020
