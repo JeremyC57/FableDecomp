@@ -1,0 +1,11 @@
+old_symbol	target
+?CDragonActionHoverDef_Alloc@@YAPAVCDragonActionHoverDef@@XZ	0044fec7
+?Clone@CGameNavigatorManagerExternalInterface@@UBEPAV1@XZ	004ab210
+?CTCSimpleAppearanceMorph_Alloc@@YIPAUCTCSimpleAppearanceMorph@@J@Z	004d2a14
+?CTCDegradableBarrier_Alloc@@YIPAUCTCDegradableBarrier@@PAX@Z	004d3e99
+?CTCTavernGameCardSorting_Alloc@@YIPAUCTCTavernGameCardSorting@@PAVCThing@@@Z	004d5a11
+?CTCFineDialogue_Alloc@@YIPAVCTCFineDialogue@@PAVCThing@@@Z	004d60a2
+?CSummonableCreatureDef_Alloc@@YAPAVCSummonableCreatureDef@@XZ	004d885e
+?CTCSoundAtmosphereVillage_Alloc@@YIPAUCTCSoundAtmosphereVillage@@PAX@Z	004df1cc
+?CMultiStaticMeshDef_Alloc@@YAPAVCMultiStaticMeshDef@@XZ	004e31fa
+?Clone@CAnimFilterOf2Groups@@UAEPAU1@XZ	0073ea70

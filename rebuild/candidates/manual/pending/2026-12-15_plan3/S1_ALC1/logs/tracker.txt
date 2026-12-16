@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	0044fec7	split_fixable	->	agree_pdb	1	?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ
+MOVE	004ab210	rtti_identified	->	agree_pdb	1	?Clone@CGameNavigatorManagerExternalInterface@@UBEPAVCNavigatorManagerExternalInterface@@XZ
+MOVE	004d2a14	split_fixable	->	agree_pdb	1	?Alloc@CTCSimpleAppearanceMorph@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d3e99	split_fixable	->	agree_pdb	1	?Alloc@CTCDegradableBarrier@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d5a11	split_fixable	->	agree_pdb	1	?Alloc@CTCTavernGameCardSorting@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d60a2	split_fixable	->	agree_pdb	1	?Alloc@CTCFineDialogue@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d885e	split_fixable	->	agree_pdb	1	?Alloc@CSummonableCreatureDef@@SIPAVCDefClassBase@@XZ
+MOVE	004df1cc	split_fixable	->	agree_pdb	1	?Alloc@CTCSoundAtmosphereVillage@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004e31fa	split_fixable	->	agree_pdb	1	?Alloc@CMultiStaticMeshDef@@SIPAVCDefClassBase@@XZ
+MOVE	0073ea70	rtti_identified	->	agree_pdb	1	?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,5 @@
+h004ab210.obj ??_7CGameNavigatorManagerExternalInterface@@6B@ retail 01238c58 slots 3 BAD notes 1
+  0 BAD 004a9260 ??_ECGameNavigatorManagerExternalInterface@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 006b2960 ?Initialise@CGameNavigatorManagerExternalInterface@@UAEXXZ want ?GetNavigationInformation@CGameNavigatorManagerExternalInterface@@UBEXABVC2DBoxF@@AAVCNavigationAreaUpdate@@@Z
+  2 BAD 004ab210 ?Clone@CGameNavigatorManagerExternalInterface@@UBEPAV1@XZ want ?Clone@CGameNavigatorManagerExternalInterface@@UBEPAVCNavigatorManagerExternalInterface@@XZ
+GATE2 BAD

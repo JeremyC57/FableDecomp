@@ -1,0 +1,3 @@
+address	verdict
+004ab210	GATE2 BAD, the HEAD verdict with slot 2 corrected (improvement only): the vftable ??_7CGameNavigatorManagerExternalInterface (0x01238C58) now names this row's Ego_r + FableWin self ?Clone@CGameNavigatorManagerExternalInterface@@UBEPAVCNavigatorManagerExternalInterface@@XZ, the gate's want, where HEAD named ?Clone@...@@UBEPAV1@XZ (BAD); slots 0 and 1 are unchanged from HEAD
+0073ea70	GATE2 BAD, the HEAD verdict with slot 1 corrected (improvement only): the vftable ??_7CAnimFilterOf2Groups (0x01267578) now names this row's Ego_r + FableWin self ?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ, the gate's want, where HEAD named ?Clone@...@@UAEPAU1@XZ (BAD); slot 0 is unchanged from HEAD
