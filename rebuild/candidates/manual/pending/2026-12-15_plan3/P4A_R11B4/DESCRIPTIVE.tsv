@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+delete	007e5cc0	?FinalCleanup@CTCFireRangedWeaponOnLeavingStateGroup@@QAEXXZ	one-source:caller-binding	P4A_R11B4: the row's self is now ?OnRemove@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ (Ego_r + FableWin; R11b base anchor CTCBase 0x006867F0 at slot 2), so the descriptive name is retired; was:?FinalCleanup@CTCFireRangedWeaponOnLeavingStateGroup@@QAEXXZ

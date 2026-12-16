@@ -9,7 +9,7 @@ git -C $W fetch -q origin FullDecomp && git -C $W checkout -q --detach FETCH_HEA
 cd $S
 pick() { find "$@" -type f \( -name '*.py' -o -name '*.sh' -o -name 'PAUSE_STATE*.md' -o -name 'README*.md' \) -size -200k 2>/dev/null \
   | grep -v -E '/(kits|runs|stage|logs|out|cache|shards|work|real46|vl|new|stlsrc_dl|a|b|wd|kt|replay|test)/|/troot|/P4[AB]_[A-Z0-9_]+/|land_check\.sh$'; }
-{ ls landq2.sh queue_kit.py backup_lane.sh t3_strikes_pending.txt plan4_brief.md n1_next_handoffs.tsv 2>/dev/null; pick t3edit census p4a p4b; find p4a p4b -path '*/port/*.cpp' -size -200k 2>/dev/null; ls p4a/c7/*_proof_r11.tsv p4a/r12/*.tsv p4b/r8_pairs_class.tsv 2>/dev/null | while read f; do [ $(stat -c %s "$f") -lt 204800 ] && echo "$f"; done; } | sort -u > $S/.backup_list
+{ ls landq2.sh queue_kit.py backup_lane.sh t3_strikes_pending.txt plan4_brief.md n1_next_handoffs.tsv 2>/dev/null; pick t3edit census p4a p4b; find p4a p4b -path '*/port/*.cpp' -size -200k 2>/dev/null; ls p4a/c7/*_proof_r11.tsv p4a/r12/*.tsv p4b/r8_pairs_class.tsv p4b/r7fix/*.txt p4b/r7fix/*.tsv 2>/dev/null | while read f; do [ $(stat -c %s "$f") -lt 204800 ] && echo "$f"; done; } | sort -u > $S/.backup_list
 rm -rf $W/$D; while read -r f; do mkdir -p "$W/$D/$(dirname "$f")"; cp "$f" "$W/$D/$f"; done < $S/.backup_list
 cat > $W/$D/README.md <<'RD'
 # PLAN4 lane snapshot

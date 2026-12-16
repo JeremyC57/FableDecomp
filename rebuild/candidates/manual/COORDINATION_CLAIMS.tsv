@@ -2504,3 +2504,4 @@ date	account	item	kind	status	note
 2026-12-16	A	engine/CTCHealLife.h	header	claimed	PLAN4 agent A round 13, kit P4A_R11B4H (ruling F1-H2): guarded virtual OnRemove override of CTCBase slot 2
 2026-12-16	A	engine/CTCBurntEffect.h	header	claimed	PLAN4 agent A round 13, kit P4A_R11B4H (ruling F1-H2): guarded virtual OnRemove override of CTCBase slot 2
 2026-12-16	A	engine/CTCCreatureTintEffect.h	header	claimed	PLAN4 agent A round 13, kit P4A_R11B4H (ruling F1-H2): guarded virtual OnRemove override of CTCBase slot 2
+2026-12-16	A	stlport/fable_map.h	header	claimed	PLAN4 agent B round 10, kit P4B_R7FIX (rulings R7d-R7f): flat fix of _Rb_tree::_M_lower_bound / _M_upper_bound to the STLport 4.6.2 _Link_type return, PASS29 opt-in removed

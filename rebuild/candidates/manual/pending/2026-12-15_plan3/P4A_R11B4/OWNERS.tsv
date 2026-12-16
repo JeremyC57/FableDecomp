@@ -1,0 +1,13 @@
+address	leaf
+0078fd50	?OnRemove@CTCDivineWrath@@UAEXXZ
+007952f0	?OnRemove@CTCUnholyPower@@UAEXXZ
+0079ec80	?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ
+007cce10	?OnRemove@CTCMultiStrike@@UAEXXZ
+0079a600	?OnRemove@CTCSummonSpell@@UAEXXZ
+007a4300	?OnRemove@CTCWillEnflame@@UAEXXZ
+007a5450	?OnRemove@CTCForcePushPower@@UAEXXZ
+007c3030	?OnRemove@CTCDrainLife@@UAEXXZ
+007c5470	?OnRemove@CTCGhostSword@@UAEXXZ
+007e5cc0	?OnRemove@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ
+006579e0	?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+00657ac0	?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z

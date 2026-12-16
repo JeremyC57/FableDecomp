@@ -1,0 +1,27 @@
+moves 9
+MOVE	0078faf0	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCDivineWrath@@AAEXXZ
+MOVE	0078fd50	agree_unverified	->	agree_pdb	1	?OnRemove@CTCDivineWrath@@UAEXXZ
+MOVE	00795090	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCUnholyPower@@AAEXXZ
+MOVE	007952f0	agree_unverified	->	agree_pdb	1	?OnRemove@CTCUnholyPower@@UAEXXZ
+MOVE	0079eaa0	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ
+MOVE	0079ec80	agree_unverified	->	agree_pdb	1	?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ
+MOVE	007ccd70	split_fixable	->	agree_pdb	1	?FinalCleanup@CTCMultiStrike@@AAEXXZ
+MOVE	007cce10	agree_unverified	->	agree_pdb	1	?OnRemove@CTCMultiStrike@@UAEXXZ
+MOVE	007e5cc0	agree_descriptive	->	agree_pdb	1	?OnRemove@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ
+gain_spelling 0
+REC	0078fd50	agree_unverified	1	->	agree_pdb	1	?OnRemove@CTCDivineWrath@@UAEXXZ (self)
+REC	007952f0	agree_unverified	1	->	agree_pdb	1	?OnRemove@CTCUnholyPower@@UAEXXZ (self)
+REC	0079ec80	agree_unverified	1	->	agree_pdb	1	?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ (self)
+REC	007cce10	agree_unverified	1	->	agree_pdb	1	?OnRemove@CTCMultiStrike@@UAEXXZ (self)
+REC	0079a600	agree_pdb	1	->	agree_pdb	1	?OnRemove@CTCSummonSpell@@UAEXXZ (self)
+REC	007a4300	agree_pdb	1	->	agree_pdb	1	?OnRemove@CTCWillEnflame@@UAEXXZ (self)
+REC	007a5450	agree_pdb	1	->	agree_pdb	1	?OnRemove@CTCForcePushPower@@UAEXXZ (self)
+REC	007c3030	agree_pdb	1	->	agree_pdb	1	?OnRemove@CTCDrainLife@@UAEXXZ (self)
+REC	007c5470	agree_pdb	1	->	agree_pdb	1	?OnRemove@CTCGhostSword@@UAEXXZ (self)
+REC	007e5cc0	agree_descriptive	1	->	agree_pdb	1	?OnRemove@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ (self)
+REC	0078faf0	split_fixable	2	->	agree_pdb	1	?FinalCleanup@CTCDivineWrath@@AAEXXZ (0078fd40,self)
+REC	00795090	split_fixable	2	->	agree_pdb	1	?FinalCleanup@CTCUnholyPower@@AAEXXZ (007952e0,self)
+REC	0079eaa0	split_fixable	2	->	agree_pdb	1	?FinalCleanup@CTCPhysicalShieldSpell@@IAEXXZ (0079ec70,self)
+REC	007ccd70	split_fixable	2	->	agree_pdb	1	?FinalCleanup@CTCMultiStrike@@AAEXXZ (007cce00,self)
+REC	006579e0	agree_pdb	1	->	agree_pdb	1	?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z (self)
+REC	00657ac0	agree_pdb	1	->	agree_pdb	1	?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z (self)
