@@ -1,0 +1,2 @@
+address	verdict
+00446be0	GATE2 BAD (improvement only: HEAD read slot 0 of ??_7CGamePlayerInterface BAD as ?v00@CGamePlayerInterface@@UAEXXZ; it now reads OK, ??_G bytes EQ (30). The two remaining BAD lines are the local CDiskFileWin32 table slots 0 and 1, identical to HEAD)

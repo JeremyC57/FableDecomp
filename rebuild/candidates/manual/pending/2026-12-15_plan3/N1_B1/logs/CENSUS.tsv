@@ -1,0 +1,6 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Dtor@CGamePlayerInterface@@QAEXXZ	00446be0	0	-	ok
+??1CInputProcessManager@@QAE@XZ	00a0d810	0	rebuild/src/compiled/00/83/CThingPhysicalSwitch_CThingPhysicalSwitch_0083d6d0.cpp;rebuild/src/compiled/00/75/CNamedValue00751590_CNamedValue00751590_00751590.cpp;rebuild/src/compiled/00/a0/CInputProcessManager_CInputProcessManager_00a0d810.cpp;rebuild/tests/00/41/CMainGameComponent_Init_004184bd_test.cpp;rebuild/tests/00/44/CGamePlayerInterface_CGamePlayerInterface_004473a0_test.cpp	ok
+??1CGamePlayerInterface@@QAE@XZ	00446be0	0	rebuild/tests/00/41/CMainGameComponent_Init_004184bd_test.cpp;rebuild/tests/00/41/CMainGameComponent_CMainGameComponent_00418b7a_test.cpp;rebuild/tests/00/44/CGamePlayerInterface_CGamePlayerInterface_00446be0_test.cpp;rebuild/tests/00/44/CGamePlayerInterface_CGamePlayerInterface_004473a0_test.cpp	ok
+?ScalarDeletingDestructor@CGamePlayerInterface@@QAEPAXI@Z	00449420	0	-	ok
+# residual binders: 0

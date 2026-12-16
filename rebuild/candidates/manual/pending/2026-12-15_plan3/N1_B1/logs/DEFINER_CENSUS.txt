@@ -1,0 +1,8 @@
+# N1 round 12 hand definer census of the new selves (orphan_check.py --symbols, patch 01, kit applied at 78211dfe1d+)
+symbol	row	use	verdict
+??1CGamePlayerInterface@@UAE@XZ	004473a0	references	ORPHAN
+??1CInputProcessManager@@UAE@XZ	00a0d810	defines	ORPHAN
+??_GCGamePlayerInterface@@UAEPAXI@Z	004473a0	defines	ORPHAN
+# comdat_cmp: 0x004473A0's ??_GCGamePlayerInterface copy v the kit's 0x00446BE0 object and the thin row 0x00449420
+??_GCGamePlayerInterface@@UAEPAXI@Z 004473a0 v 00446be0(new): IDENTICAL
+??_GCGamePlayerInterface@@UAEPAXI@Z 004473a0 v 00449420(new): IDENTICAL

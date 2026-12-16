@@ -1,0 +1,9 @@
+moves 3
+MOVE	00446be0	split_unknown	->	agree_pdb	1	??1CGamePlayerInterface@@UAE@XZ
+MOVE	00449420	rtti_identified	->	agree_pdb	1	??_GCGamePlayerInterface@@UAEPAXI@Z
+MOVE	00a0d810	split_fixable	->	agree_pdb	1	??1CInputProcessManager@@UAE@XZ
+gain_spelling 0
+REC	00446be0	split_unknown	2	->	agree_pdb	1	??1CGamePlayerInterface@@UAE@XZ (self)
+REC	00449420	rtti_identified	1	->	agree_pdb	1	??_GCGamePlayerInterface@@UAEPAXI@Z (004473a0,self)
+REC	00a0d810	split_fixable	2	->	agree_pdb	1	??1CInputProcessManager@@UAE@XZ (00446be0,self)
+REC	004473a0	agree_pdb	1	->	agree_pdb	1	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z (004184bd,self)
