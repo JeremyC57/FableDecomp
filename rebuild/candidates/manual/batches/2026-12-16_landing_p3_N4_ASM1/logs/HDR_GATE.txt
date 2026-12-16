@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/portable/test_CEngineClothRendererSSE.cpp: new local class Case (no shared header)

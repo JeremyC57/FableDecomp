@@ -24,10 +24,12 @@
 //   0x80000000: the highest extended leaf; 0x80000001: EDX extended features; 0x80000002..4: the 48-byte brand string;
 //   0x80000006: the L2 size in KB, ECX 31:16). Outputs are unsigned 32-bit words (char arrays for the strings).
 // Portable twin (FABLE_PORTABLE): Strategy C, as engine/GFInitVectorMathCPUID.h -- no plain C++ runs CPUID: __get_cpuid_count
-//   (GCC / Clang <cpuid.h>) or __cpuidex (MSVC >= VC8 <intrin.h>) on x86 / x86-64, VC7.1's own `__asm` CPUID inside the twin
-//   (as engine/GFInitVectorMathCPUID.h) so the dual-path build compares two routes; elsewhere every register reads 0 (leaf 0
-//   then reports no leaves and an empty vendor). Dual-path test: hdr/tests/portable/test_CpuIdentify.cpp (to land as
-//   rebuild/tests/portable/test_CpuIdentify.cpp).
+//   (GCC / Clang <cpuid.h>) or __cpuidex (MSVC >= VC8 <intrin.h>) on x86 / x86-64; elsewhere every register reads 0 (leaf 0
+//   then reports no leaves and an empty vendor). The portable branch holds no asm under any compiler (ASM_RULES "Portability",
+//   owner 2026-12-16), so a VC7.1 portable build (never a retail build; portable_twins_check.py compiles it for its vc71-dual /
+//   vc71-portable steps) takes that same all-zero answer: FABLE_PORTABLE_LIBPK_CPUID is 0 there (1 where the twin runs CPUID).
+//   Dual-path test: rebuild/tests/portable/test_CpuIdentify.cpp (where the twin runs CPUID, the asm blocks and the twin read
+//   the same words; where it cannot, the twin reads all zeros).
 // Use: write each macro call as a statement on a line of its own: the retail branch expands to `__asm` statements, and an
 //   `__asm` statement runs to the end of its source line.
 #ifndef FABLE_LIBPK_CPUIDENTIFY_H
@@ -38,6 +40,11 @@
 #include <intrin.h>
 #elif !defined(_MSC_VER) && (defined(__i386__) || defined(__x86_64__))
 #include <cpuid.h>
+#endif
+#if (defined(_MSC_VER) && _MSC_VER >= 1400) || (!defined(_MSC_VER) && (defined(__i386__) || defined(__x86_64__)))
+#define FABLE_PORTABLE_LIBPK_CPUID 1
+#else
+#define FABLE_PORTABLE_LIBPK_CPUID 0
 #endif
 #include <string.h>
 namespace fable_portable
@@ -54,20 +61,8 @@ namespace fable_portable
         unsigned int a = 0, b = 0, c = 0, d = 0;
         __cpuid_count((unsigned int)leaf, 0, a, b, c, d);
         regs[0] = a; regs[1] = b; regs[2] = c; regs[3] = d;
-#elif defined(_MSC_VER) && defined(_M_IX86)
-        unsigned long a, b, c, d;
-        __asm {                                         // VC7.1: no intrinsic, no other route to CPUID (see above)
-            mov eax, leaf
-            xor ecx, ecx
-            cpuid
-            mov a, eax
-            mov b, ebx
-            mov c, ecx
-            mov d, edx
-        }
-        regs[0] = a; regs[1] = b; regs[2] = c; regs[3] = d;
 #else
-        (void)leaf;
+        (void)leaf;                                     // no CPUID route (VC7.1, non-x86): every register reads 0
         regs[0] = regs[1] = regs[2] = regs[3] = 0;
 #endif
     }

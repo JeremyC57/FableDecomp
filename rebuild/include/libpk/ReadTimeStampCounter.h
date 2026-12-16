@@ -10,8 +10,9 @@
 //   LIBPK_READ_TIME_STAMP_COUNTER(counter) on the caller's own unsigned __int64 (the out-of-line 0x00C52A80 body).
 // Semantics: the processor's time-stamp counter; libpk only uses differences against QueryPerformanceCounter.
 // Portable twin (FABLE_PORTABLE): Strategy C, as engine/GFGetCycleCount.h: __rdtsc() (GCC / Clang <x86intrin.h>, MSVC >= VC8
-//   <intrin.h>) on x86, clock_gettime(CLOCK_MONOTONIC) nanoseconds elsewhere; VC7.1 has no other route to the TSC, so its
-//   portable build reuses engine/GFGetCycleCount.h's. Test: rebuild/tests/portable/test_ReadTimeStampCounter.cpp.
+//   <intrin.h>) on x86, clock_gettime(CLOCK_MONOTONIC) nanoseconds elsewhere; a VC7.1 portable build (no intrinsic, and no asm
+//   in a portable branch) reuses engine/GFGetCycleCount.h's CRT clock() fallback, which is not the TSC
+//   (FABLE_PORTABLE_CYCLE_COUNT_IS_TSC 0). Test: rebuild/tests/portable/test_ReadTimeStampCounter.cpp.
 // Use: write each macro call as a statement on a line of its own: the retail branch expands to `__asm` statements, and an
 //   `__asm` statement runs to the end of its source line (anything after it on that line is read as assembler).
 #ifndef FABLE_LIBPK_READTIMESTAMPCOUNTER_H

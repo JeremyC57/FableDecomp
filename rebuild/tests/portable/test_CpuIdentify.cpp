@@ -2,6 +2,9 @@
 // host (a printable 12-byte vendor, at least leaf 1, a nonzero family, masked fields in range), the in-place masks hold,
 // and with FABLE_DUAL_PATH_TEST the asm blocks and the portable twin read the same words (the leaf-1 EBX logical count
 // and brand index can differ between cores only on hybrid parts, so they are compared masked as the macro masks them).
+// Where the twin has no CPUID route (FABLE_PORTABLE_LIBPK_CPUID 0: VC7.1, whose twin holds no asm, or a non-x86 host) the
+// twin must read all zeros: the portable build checks that instead of the host's values, and the dual build checks the
+// twin's words are zero.
 #include <stdio.h>
 #include <string.h>
 #include "libpk/CpuIdentify.h"
@@ -58,7 +61,9 @@ int main()
     int bad = 0;
     SCpuWords w;
     ReadAll(w);
-#if defined(_M_IX86) || defined(__i386__) || defined(__x86_64__) || defined(_M_X64)
+#if defined(FABLE_PORTABLE) && !FABLE_PORTABLE_LIBPK_CPUID
+    if (w.maxLeaf != 0 || w.extendedMax != 0 || w.features != 0 || w.family != 0 || w.vendor[0] != 0) { printf("  twin without CPUID not zero\n"); ++bad; }
+#elif defined(_M_IX86) || defined(__i386__) || defined(__x86_64__) || defined(_M_X64)
     if (w.maxLeaf < 1) { printf("  max leaf\n"); ++bad; }
     for (int i = 0; i < 12; ++i)
         if (w.vendor[i] < 0x20 || w.vendor[i] > 0x7e) { printf("  vendor byte %d\n", i); ++bad; }
@@ -72,7 +77,16 @@ int main()
         if (((signature >> 8) & 0xf) != w.family || ((signature >> 4) & 0xf) != w.model || (signature & 0xf) != w.stepping) { printf("  serial signature %lx\n", signature); ++bad; }
     }
 #endif
-#ifdef FABLE_TEST_DUAL
+#if defined(FABLE_TEST_DUAL) && !FABLE_PORTABLE_LIBPK_CPUID
+    {
+        static const unsigned long leaves[] = { 0, 1, 2, 3, 0x80000000UL, 0x80000001UL, 0x80000002UL, 0x80000006UL };
+        for (unsigned i = 0; i < sizeof leaves / sizeof leaves[0]; ++i) {
+            unsigned long r[4] = { 1, 1, 1, 1 };
+            fable_portable::LibpkCpuid(leaves[i], r);
+            if (r[0] | r[1] | r[2] | r[3]) { printf("  twin without CPUID: leaf %lx not zero\n", leaves[i]); ++bad; }
+        }
+    }
+#elif defined(FABLE_TEST_DUAL)
     unsigned long r[4];
     fable_portable::LibpkCpuid(0, r);
     if (r[0] != w.maxLeaf || memcmp(&r[1], w.vendor, 4) || memcmp(&r[3], w.vendor + 4, 4) || memcmp(&r[2], w.vendor + 8, 4)) {

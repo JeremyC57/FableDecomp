@@ -15,9 +15,14 @@
 //   GFRecalibrateFastSubFrameTimer measures against GFGetTime -- any monotonic counter with a steady rate works.
 // Portable twin (FABLE_PORTABLE): Strategy C -- no plain C++ reads the TSC: the compiler intrinsic __rdtsc() (GCC / Clang
 //   <x86intrin.h>, MSVC >= VC8 <intrin.h>) on x86; std::clock_gettime(CLOCK_MONOTONIC) nanoseconds elsewhere (the
-//   engine's own calibration absorbs the rate). VC7.1 has neither an intrinsic nor another way to read the TSC, so its
-//   portable build keeps the retail block. Tests: rebuild/tests/portable/test_GFGetCycleCount.cpp (monotonic, both paths
-//   read the same counter).
+//   engine's own calibration absorbs the rate). VC7.1 has neither an intrinsic nor any asm-free way to read the TSC, and the
+//   portable branch holds no asm under any compiler (ASM_RULES "Portability", owner 2026-12-16), so a VC7.1 portable build
+//   (never a retail build; tools/decomp_pipeline/portable_twins_check.py compiles it for its vc71-dual / vc71-portable steps)
+//   counts the CRT's clock() instead: elapsed time since process start in CLOCKS_PER_SEC (1000) ticks, monotonic, a steady
+//   rate the calibration absorbs, but 1 ms coarse and wrapping after about 24.8 days (32-bit clock_t). There the twin is not
+//   the TSC, so FABLE_PORTABLE_CYCLE_COUNT_IS_TSC is 0 (else 1) and the dual-path test checks each counter's order on its own.
+//   Tests: rebuild/tests/portable/test_GFGetCycleCount.cpp (monotonic; where the twin reads the TSC, both paths read the same
+//   counter).
 #ifndef FABLE_ENGINE_GFGETCYCLECOUNT_H
 #define FABLE_ENGINE_GFGETCYCLECOUNT_H
 #include "fable_compiler.h"
@@ -27,8 +32,13 @@
 #include <intrin.h>
 #elif !defined(_MSC_VER) && (defined(__i386__) || defined(__x86_64__))
 #include <x86intrin.h>
-#elif !defined(_MSC_VER)
-#include <time.h>
+#else
+#include <time.h>                                   // clock_gettime (POSIX hosts) / clock (VC7.1)
+#endif
+#if (defined(_MSC_VER) && _MSC_VER >= 1400) || (!defined(_MSC_VER) && (defined(__i386__) || defined(__x86_64__)))
+#define FABLE_PORTABLE_CYCLE_COUNT_IS_TSC 1
+#else
+#define FABLE_PORTABLE_CYCLE_COUNT_IS_TSC 0
 #endif
 #ifndef _MSC_VER
 #include <stdint.h>
@@ -45,15 +55,7 @@ namespace fable_portable
 #if defined(_MSC_VER) && _MSC_VER >= 1400
         return (CycleCount)__rdtsc();
 #elif defined(_MSC_VER)
-        CycleCount counter;                     // VC7.1: no intrinsic, no other route to the TSC (see above)
-        __asm {
-            xor eax, eax
-            xor edx, edx
-            rdtsc
-            mov dword ptr counter, eax
-            mov dword ptr counter+4, edx
-        }
-        return counter;
+        return (CycleCount)clock();             // VC7.1: no intrinsic and no asm here, so the CRT clock (see above)
 #elif defined(__i386__) || defined(__x86_64__)
         return (CycleCount)__rdtsc();
 #else

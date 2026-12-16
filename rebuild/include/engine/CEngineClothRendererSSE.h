@@ -16,7 +16,8 @@
 // Semantics: a = p2 - p0, b = p1 - p0 per lane; n = (a.y*b.z - a.z*b.y, a.z*b.x - a.x*b.z, a.x*b.y - a.y*b.x, a.x*b.x - a.x*b.x),
 //   each product and difference one IEEE single-precision op (round to nearest, the MXCSR default); normals[index0], [index1],
 //   [index2] += n per lane (lane 3 adds +0, or NaN for non-finite inputs, exactly as the asm).
-// Portable twin (FABLE_PORTABLE): plain C++ below; dual-path test test_CEngineClothRendererSSE.cpp (hand-back; for rebuild/tests/portable/).
+// Portable twin (FABLE_PORTABLE): plain C++ below; dual-path test rebuild/tests/portable/test_CEngineClothRendererSSE.cpp (dyadic
+//   inputs, bit-exact against the asm and an independent lane loop; repeated corner indices; the NaN lane 3).
 // Use: write the macro call as a statement on a line of its own: the retail branch expands to `__asm` statements, and an `__asm`
 //   statement runs to the end of its source line.
 #ifndef FABLE_ENGINE_CENGINECLOTHRENDERERSSE_H
