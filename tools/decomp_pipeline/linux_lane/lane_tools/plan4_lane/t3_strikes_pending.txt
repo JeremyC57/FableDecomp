@@ -44,3 +44,5 @@ IDLE (E3A): nf321 0x006FECA0 'held' line: strike (kit kept WriteFloat 0x00993EE0
 IDLE (E3B): strike T3 'p4a_e3a 0x00899C90 E3 member self: tools (catalog block form)'.
 AFTER E3B lands: check rebuild/oracles/self_symbols.tsv grade column for 0x00A23C20 0x00BB6DC0 0x009E41C0 (kit wrote RELOCATION_MATCH, run graded MATCH); fix to MATCH if booking did not.
 STANDING (owner 15:50): after every agent hand-back: confirm its kits on origin (git ls-remote / log), then bash $S/backup_lane.sh "<agent> <round> handback".
+IDLE (E3C): strike T3 nf309 0x009FC170 (binder 009fc540 _Helper_9fc540@4 stand-in).
+IDLE (E3D): strike T3 nf422 (0x00AA76B0/0x00AA76C0/0x00AA8460 line), nf320 + nf321 0x00AA8460, nf324 0x00AA7630 0x00AA7640 0x00AA76B0 0x00AA76C0 (read by content).
