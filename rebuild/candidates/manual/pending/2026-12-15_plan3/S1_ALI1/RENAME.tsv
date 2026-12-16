@@ -1,0 +1,8 @@
+old	new	address	note
+??4CBase_00431f10_Derived_0045403d@@QAEAAU0@ABU0@@Z	??4CDragonActionNapalmDef@@QAEAAV0@ABV0@@Z	0045403d	the self (respell_batch)
+??4CBase_00431f10_Derived_004e15a0@@QAEAAU0@ABU0@@Z	??4CFishingRodDef@@QAEAAV0@ABV0@@Z	004e15a0	the self (respell_batch)
+??0CSecond_00579c35@@QAE@ABU0@@Z	??0SExpSpendUndo@@QAE@ABU0@@Z	00579cfb	the call / reference to 0x00579C35 (respell_batch)
+?PlayerModeInfo@CPlayer@@2PAUCPlayerModeInfo@@A	?PlayerModeInfo@CPlayer@@0QBVCPlayerModeInfo@@B	00633bf0	the call / reference to 0x013B8C88 (respell_batch)
+?PlayerModeInfo@CPlayer@@2PAUCPlayerModeInfo@@A	?PlayerModeInfo@CPlayer@@0QBVCPlayerModeInfo@@B	00633cb0	the call / reference to 0x013B8C88 (respell_batch)
+??0SRecord_006815f0@@QAE@XZ	??0COpinionTransientOffset@@QAE@XZ	006815f0	the self (respell_batch)
+?g_CRCTable@@3PAKA	?CRC32TAB@@3QBKB	006b97e0	the call / reference to 0x0129A168 (respell_batch)

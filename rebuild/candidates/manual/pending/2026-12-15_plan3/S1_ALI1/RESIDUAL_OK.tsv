@@ -1,0 +1,4 @@
+symbol	reason
+?PlayerModeInfo@CPlayer@@2PAUCPlayerModeInfo@@A	respell_batch: the text census greps `CPlayer::PlayerModeInfo`, which also matches 16 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x013B8C88
+??4CBase_00431f10_Derived_0045403d@@QAEAAU0@ABU0@@Z	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0045403D
+??4CBase_00431f10_Derived_004e15a0@@QAEAAU0@ABU0@@Z	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004E15A0
