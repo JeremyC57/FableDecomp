@@ -1,29 +1,15 @@
+// Behaviour model of `dynamic atexit destructor for 'NPCAttitudeStrings'' (row 0x0122AEF0, _$E2): the static array that the
+// initializer 0x01224CE0 constructs is destroyed at exit, element by element from the last to the first (retail's 32-byte loop). Self-contained
+// model of the shape (the row object is the initializer's TU, an Option S thin row; its leaf bytes and relocations are graded against retail).
 #include <cstdio>
-static int g_AutoTinyReverseLoopCalls = 0;
-struct AutoTinyReverseLoopTarget
-{
-    unsigned char storage[4];
-    void Invoke();
-};
-AutoTinyReverseLoopTarget g_AutoTinyReverseLoopObjects_0143e934[3] = {0};
-void AutoTinyReverseLoopTarget::Invoke()
-{
-    ++g_AutoTinyReverseLoopCalls;
-}
-void __fastcall CreateCRC()
-{
-    AutoTinyReverseLoopTarget* cursor =
-        g_AutoTinyReverseLoopObjects_0143e934 + 3;
-    for (int remaining = 3; remaining != 0; --remaining)
-    {
-        --cursor;
-        cursor->Invoke();
-    }
-}
+static int g_order[3]; static int g_count = 0;
+struct StaticStringModel { int id; ~StaticStringModel() { if (g_count < 3) g_order[g_count] = id; ++g_count; } };
+static StaticStringModel g_array[3] = { {0}, {1}, {2} };
 int main()
 {
-    CreateCRC();
-    if (g_AutoTinyReverseLoopCalls == 3) { std::printf("AUTO_TINY_0122aef0_TEST PASS\n"); return 0; }
-    std::printf("AUTO_TINY_0122aef0_TEST FAIL\n");
-    return 1;
+    int ok = (g_count == 0);
+    for (StaticStringModel* p = g_array + 3; p != g_array; ) { --p; p->~StaticStringModel(); }   // what `_$E2` does at exit
+    ok = ok && g_count == 3 && g_order[0] == 2 && g_order[1] == 1 && g_order[2] == 0;
+    std::printf(ok ? "AUTO_TINY_0122aef0_TEST PASS\n" : "AUTO_TINY_0122aef0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

@@ -1,0 +1,106 @@
+addr       parity           behav  name
+01228980   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GForceStartingHolySite''
+01219fe0   WARN RELOC_NAME: _$E2 -> 01228980 labelled '`dynamic atexit destructor for 'GForceStartingHolySite'''
+01219fe0   RELOCATION_MATCH PASS   GForceStartingHolySite
+01228c40   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GResetProgressTipText''
+0121a3e0   WARN RELOC_NAME: _$E2 -> 01228c40 labelled '`dynamic atexit destructor for 'GResetProgressTipText'''
+0121a3e0   RELOCATION_MATCH PASS   GResetProgressTipText
+01228c50   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GResetProgressTipTitleText''
+0121a400   WARN RELOC_NAME: _$E2 -> 01228c50 labelled '`dynamic atexit destructor for 'GResetProgressTipTitleText'''
+0121a400   RELOCATION_MATCH PASS   GResetProgressTipTitleText
+012293e0   RELOCATION_MATCH PASS   LoadAllSectionName''
+0121e140   WARN RELOC_NAME: _$E2 -> 012293e0 labelled '`dynamic atexit destructor for 'CLevelLoader::LoadAllSectionName'''
+0121e140   RELOCATION_MATCH PASS   LoadAllSectionName
+01229650   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME''
+0121e600   WARN RELOC_NAME: _$E2 -> 01229650 labelled '`dynamic atexit destructor for 'PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME'''
+0121e600   RELOCATION_MATCH PASS   PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME
+01229660   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME''
+0121e620   WARN RELOC_NAME: _$E2 -> 01229660 labelled '`dynamic atexit destructor for 'SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME'''
+0121e620   RELOCATION_MATCH PASS   SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME
+01229670   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'START_WEAPON_POINT_NAME''
+0121e640   WARN RELOC_NAME: _$E2 -> 01229670 labelled '`dynamic atexit destructor for 'START_WEAPON_POINT_NAME'''
+0121e640   RELOCATION_MATCH PASS   START_WEAPON_POINT_NAME
+01229680   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'END_WEAPON_POINT_NAME''
+0121e660   WARN RELOC_NAME: _$E2 -> 01229680 labelled '`dynamic atexit destructor for 'END_WEAPON_POINT_NAME'''
+0121e660   RELOCATION_MATCH PASS   END_WEAPON_POINT_NAME
+01229690   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'START_WEAPON_POINT_NAME_2''
+0121e680   RELOCATION_MATCH PASS   START_WEAPON_POINT_NAME_2
+012296a0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'END_WEAPON_POINT_NAME_2''
+0121e6a0   RELOCATION_MATCH PASS   END_WEAPON_POINT_NAME_2
+012296b0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'MAIN_FOCAL_POSITION_NAME''
+0121e6c0   WARN RELOC_NAME: _$E2 -> 012296b0 labelled '`dynamic atexit destructor for 'MAIN_FOCAL_POSITION_NAME'''
+0121e6c0   RELOCATION_MATCH PASS   MAIN_FOCAL_POSITION_NAME
+012296c0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CAMERA_FOCAL_POSITION_NAME''
+0121e6e0   WARN RELOC_NAME: _$E2 -> 012296c0 labelled '`dynamic atexit destructor for 'CAMERA_FOCAL_POSITION_NAME'''
+0121e6e0   RELOCATION_MATCH PASS   CAMERA_FOCAL_POSITION_NAME
+012296d0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'TARGETING_CURSOR_POSITION_NAME''
+0121e700   WARN RELOC_NAME: _$E2 -> 012296d0 labelled '`dynamic atexit destructor for 'TARGETING_CURSOR_POSITION_NAME'''
+0121e700   RELOCATION_MATCH PASS   TARGETING_CURSOR_POSITION_NAME
+012296e0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'EYE_LEFT_DUMMY_OBJECT_NAME''
+0121e720   WARN RELOC_NAME: _$E2 -> 012296e0 labelled '`dynamic atexit destructor for 'EYE_LEFT_DUMMY_OBJECT_NAME'''
+0121e720   RELOCATION_MATCH PASS   EYE_LEFT_DUMMY_OBJECT_NAME
+01229800   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'ACTION_POINT''
+0121e960   WARN RELOC_NAME: _$E2 -> 01229800 labelled '`dynamic atexit destructor for 'ACTION_POINT'''
+0121e960   RELOCATION_MATCH PASS   ACTION_POINT
+01229810   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'ACTION_POINT_01''
+0121e980   WARN RELOC_NAME: _$E2 -> 01229810 labelled '`dynamic atexit destructor for 'ACTION_POINT_01'''
+0121e980   RELOCATION_MATCH PASS   ACTION_POINT_01
+01229890   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CHIMNEY_FOCUS_START_NAME''
+0121ea80   WARN RELOC_NAME: _$E2 -> 01229890 labelled '`dynamic atexit destructor for 'CHIMNEY_FOCUS_START_NAME'''
+0121ea80   RELOCATION_MATCH PASS   CHIMNEY_FOCUS_START_NAME
+01229900   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'STAB_POS''
+0121eb60   WARN RELOC_NAME: _$E2 -> 01229900 labelled '`dynamic atexit destructor for 'STAB_POS'''
+0121eb60   RELOCATION_MATCH PASS   STAB_POS
+0122aef0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'NPCAttitudeStrings''
+01224ce0   WARN RELOC_NAME: _$E2 -> 0122aef0 labelled '`dynamic atexit destructor for 'NPCAttitudeStrings'''
+01224ce0   RELOCATION_MATCH PASS   $E1
+012294a0   RELOCATION_MATCH PASS   CourtingAdviceGroupNames''
+0121e210   WARN RELOC_NAME: _$E2 -> 012294a0 labelled '`dynamic atexit destructor for 'CTCWife::CourtingAdviceGroupNames'''
+0121e210   RELOCATION_MATCH PASS   CourtingAdviceGroupNames''
+01229df0   RELOCATION_MATCH PASS   SymbolStrings''
+0121f280   WARN RELOC_NAME: _$E2 -> 01229df0 labelled '`dynamic atexit destructor for 'CTCOracleMinigame::SymbolStrings'''
+0121f280   RELOCATION_MATCH PASS   SymbolStrings''
+
+WINS: 42
+  01228980 RELOCATION_MATCH _global::_$E2
+  01219fe0 RELOCATION_MATCH _static_init::_$E1
+  01228c40 RELOCATION_MATCH _global::_$E2
+  0121a3e0 RELOCATION_MATCH _static_init::_$E1
+  01228c50 RELOCATION_MATCH _global::_$E2
+  0121a400 RELOCATION_MATCH _static_init::_$E1
+  012293e0 RELOCATION_MATCH _global::_$E2
+  0121e140 RELOCATION_MATCH _static_init::_$E1
+  01229650 RELOCATION_MATCH _global::_$E2
+  0121e600 RELOCATION_MATCH _static_init::_$E1
+  01229660 RELOCATION_MATCH _global::_$E2
+  0121e620 RELOCATION_MATCH _static_init::_$E1
+  01229670 RELOCATION_MATCH _global::_$E2
+  0121e640 RELOCATION_MATCH _static_init::_$E1
+  01229680 RELOCATION_MATCH _global::_$E2
+  0121e660 RELOCATION_MATCH _static_init::_$E1
+  01229690 RELOCATION_MATCH _global::_$E2
+  0121e680 RELOCATION_MATCH _static_init::_$E1
+  012296a0 RELOCATION_MATCH _global::_$E2
+  0121e6a0 RELOCATION_MATCH _static_init::_$E1
+  012296b0 RELOCATION_MATCH _global::_$E2
+  0121e6c0 RELOCATION_MATCH _static_init::_$E1
+  012296c0 RELOCATION_MATCH _global::_$E2
+  0121e6e0 RELOCATION_MATCH _static_init::_$E1
+  012296d0 RELOCATION_MATCH _global::_$E2
+  0121e700 RELOCATION_MATCH _static_init::_$E1
+  012296e0 RELOCATION_MATCH _global::_$E2
+  0121e720 RELOCATION_MATCH _static_init::_$E1
+  01229800 RELOCATION_MATCH _global::_$E2
+  0121e960 RELOCATION_MATCH _static_init::_$E1
+  01229810 RELOCATION_MATCH _global::_$E2
+  0121e980 RELOCATION_MATCH _static_init::_$E1
+  01229890 RELOCATION_MATCH _global::_$E2
+  0121ea80 RELOCATION_MATCH _static_init::_$E1
+  01229900 RELOCATION_MATCH _global::_$E2
+  0121eb60 RELOCATION_MATCH _static_init::_$E1
+  0122aef0 RELOCATION_MATCH CreateCRC::_$E2
+  01224ce0 RELOCATION_MATCH _global::_$E1
+  012294a0 RELOCATION_MATCH _global::_$E2
+  0121e210 RELOCATION_MATCH CTCWife::_$E1
+  01229df0 RELOCATION_MATCH _global::_$E2
+  0121f280 RELOCATION_MATCH CTCOracleMinigame::_$E1

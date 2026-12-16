@@ -1,0 +1,2 @@
+012294a0.obj : error LNK2005: "void __fastcall CreateCRC(void)" (?CreateCRC@@YIXXZ) already defined in 0122aef0.obj
+01229df0.obj : error LNK2005: "void __fastcall CreateCRC(void)" (?CreateCRC@@YIXXZ) already defined in 0122aef0.obj

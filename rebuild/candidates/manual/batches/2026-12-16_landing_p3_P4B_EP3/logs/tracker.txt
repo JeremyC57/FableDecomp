@@ -1,0 +1,66 @@
+moves 63 expected 63
+
+MOVE	01219fe0	standin	->	agree_std	1	_$E1
+MOVE	0121a3e0	standin	->	agree_std	1	_$E1
+MOVE	0121a400	standin	->	agree_std	1	_$E1
+MOVE	0121e140	standin	->	agree_std	1	_$E1
+MOVE	0121e210	standin	->	agree_std	1	_$E1
+MOVE	0121e600	standin	->	agree_std	1	_$E1
+MOVE	0121e620	standin	->	agree_std	1	_$E1
+MOVE	0121e640	standin	->	agree_std	1	_$E1
+MOVE	0121e660	standin	->	agree_std	1	_$E1
+MOVE	0121e680	standin	->	agree_std	1	_$E1
+MOVE	0121e6a0	standin	->	agree_std	1	_$E1
+MOVE	0121e6c0	standin	->	agree_std	1	_$E1
+MOVE	0121e6e0	standin	->	agree_std	1	_$E1
+MOVE	0121e700	standin	->	agree_std	1	_$E1
+MOVE	0121e720	standin	->	agree_std	1	_$E1
+MOVE	0121e960	standin	->	agree_std	1	_$E1
+MOVE	0121e980	standin	->	agree_std	1	_$E1
+MOVE	0121ea80	standin	->	agree_std	1	_$E1
+MOVE	0121eb60	standin	->	agree_std	1	_$E1
+MOVE	0121f280	standin	->	agree_std	1	_$E1
+MOVE	01224ce0	standin	->	agree_std	1	_$E1
+MOVE	01228980	split_unknown	->	agree_std	1	_$E2
+MOVE	01228c40	split_unknown	->	agree_std	1	_$E2
+MOVE	01228c50	split_unknown	->	agree_std	1	_$E2
+MOVE	012293e0	split_unknown	->	agree_std	1	_$E2
+MOVE	012294a0	split_unknown	->	agree_std	1	_$E2
+MOVE	01229650	split_unknown	->	agree_std	1	_$E2
+MOVE	01229660	split_unknown	->	agree_std	1	_$E2
+MOVE	01229670	split_unknown	->	agree_std	1	_$E2
+MOVE	01229680	split_unknown	->	agree_std	1	_$E2
+MOVE	01229690	split_unknown	->	agree_std	1	_$E2
+MOVE	012296a0	split_unknown	->	agree_std	1	_$E2
+MOVE	012296b0	split_unknown	->	agree_std	1	_$E2
+MOVE	012296c0	split_unknown	->	agree_std	1	_$E2
+MOVE	012296d0	split_unknown	->	agree_std	1	_$E2
+MOVE	012296e0	split_unknown	->	agree_std	1	_$E2
+MOVE	01229800	split_unknown	->	agree_std	1	_$E2
+MOVE	01229810	split_unknown	->	agree_std	1	_$E2
+MOVE	01229890	split_unknown	->	agree_std	1	_$E2
+MOVE	01229900	split_unknown	->	agree_std	1	_$E2
+MOVE	01229df0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122aef0	split_unknown	->	agree_std	1	_$E2
+MOVE	013b866c	split_fixable	->	agree_pdb	1	
+MOVE	013b89d8	split_fixable	->	agree_pdb	1	
+MOVE	013b89dc	split_fixable	->	agree_pdb	1	
+MOVE	013bab08	split_fixable	->	agree_pdb	1	
+MOVE	013bab30	split_fixable	->	agree_pdb	1	
+MOVE	013bac30	split_fixable	->	agree_pdb	1	
+MOVE	013bac34	split_fixable	->	agree_pdb	1	
+MOVE	013bac38	split_fixable	->	agree_pdb	1	
+MOVE	013bac3c	split_fixable	->	agree_pdb	1	
+MOVE	013bac40	split_fixable	->	agree_pdb	1	
+MOVE	013bac44	split_fixable	->	agree_pdb	1	
+MOVE	013bac48	split_fixable	->	agree_pdb	1	
+MOVE	013bac4c	split_fixable	->	agree_pdb	1	
+MOVE	013bac50	split_fixable	->	agree_pdb	1	
+MOVE	013bac54	split_fixable	->	agree_pdb	1	
+MOVE	013bac9c	split_fixable	->	agree_pdb	1	
+MOVE	013baca0	split_fixable	->	agree_pdb	1	
+MOVE	013bacc0	split_fixable	->	agree_pdb	1	
+MOVE	013bacdc	split_fixable	->	agree_pdb	1	
+MOVE	013bae94	split_fixable	->	agree_pdb	1	
+MOVE	0143e934	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
