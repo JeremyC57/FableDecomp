@@ -315,3 +315,49 @@ N1_MZB and S1_CSM1 passed step 6b only on hand definer checks; this census is th
 - **Two static-initializer selves.** 0x01224230 `_$E1` and 0x0122A960 `_$E2`: the object status moved from standin to agree_std since 11ea29ee38 with the spelling unchanged, while the tracker still reads standin. The cause is not yet traced; it is recorded only.
 
 The census's table fixes (`fix4`): none.
+
+## Delta at f2ece792a5 (2026-12-16, after the six kits S1_LV3 through N1_B1)
+
+The files in this folder are now the census at **f2ece792a5**.
+
+How it was run: `final.sh`, with the census worktree moved from 620c90ea47. `inv.py` marked 216 cached rows stale (209 by a changed include, 6 by oracle, 1 by catalog; 25 changed files, 241 with includers).
+
+**Grades: unchanged** (58,633 rows: MATCH 12,062, RELOCATION_MATCH 46,119, LIBRARY 451, DIFFER 1).
+
+Tracker changes since 620c90ea47:
+
+| status | change |
+|---|---:|
+| agree_pdb | +21 |
+| split_fixable | −10 |
+| rtti_identified | −8 |
+| split_unknown | −6 |
+| agree_unverified | +3 |
+| agree_std | +2 |
+| standin | −2 |
+
+**The kits add up exactly.** The six kits landed in this interval have 28 EXPECTED_MOVES lines with the same net change per status:
+
+| kit | moves |
+|---|---:|
+| S1_LV3 | 3 |
+| S1_NST1 | 11 |
+| N1_E1EN | 6 |
+| S1_TBL1 | 5 |
+| S1_QM1 | 0 |
+| N1_B1 | 3 |
+
+N1_E1EN and N1_B1 passed step 6b with hand definer checks (`orphan_check.py --symbols`); this census is their independent check.
+
+Never-recorded addresses: 315 (+2). Both are new E1 thin-row selves defined only by their parent units: `??1CEnginePrimitiveManagerText@@UAE@XZ` at 0x00BC7B20 (N1_E1EN, parent 0x00BC6B50 unit) and `??1CGamePlayerInterface@@UAE@XZ` at 0x00446BE0 (N1_B1, unit 0x00449420). Same shape as earlier thin rows.
+
+`TRACKER_DIFF.tsv` loses 5 lines (245), all explained by S1_TBL1:
+- the two stale table lines 0x00413590 and 0x013CAA68 (witness 0x004B3A20) are deleted;
+- 0x006E3B10 PlaySpeech: 0x01229DE0's copy of its owner TU now carries S1_SIG4's spelling, so the line is consistent;
+- **`_$E1` 0x01224230 / `_$E2` 0x0122A960 (traced):** they are 0x013CAA68's static initializer and atexit pair. Their object status moved standin → agree_std when the stale `g_pCodeSectionManager` line went, so tracker and objects now agree.
+
+**rtti_conflict is 28 above the first census (75 → 103, traced).** 50 addresses entered it and 22 left:
+- **Entered (50):** all are `??_7` vftable symbols, and 49 of them have the same spelling as at the first census. They moved because of tools02 (6908de24e9), which applied the owner's ruling to class vftable names by their class. Under it, a vftable whose spelling disagrees with its RTTI class is now rtti_conflict, where it used to be agree_std or standin. Examples are `??_7CQuestInfoElementBar@@6B@`, which drops RTTI's NPlayerGui scope, and the `CPersistContext_TransferableVector` vftables. This is newly visible naming work, not a regression.
+- **Left (22):** all 22 now read agree_pdb, fixed by landed kits.
+
+The census's table fixes (`fix4`): none.

@@ -16,6 +16,8 @@ never_in_table	??1CAIStateGroup_CreatureUseCoverBase@@MAE@XZ	00902f71	009031fa	0
 never_in_table	??1CAIStateGroup_MazeBase@@UAE@XZ	008fdf0f	00900744	00900744,00900776,009007ab,009007dd,0090080f,00900841,00900873,009008a5,009026cb	-
 never_in_table	??1CCardPositionsDef@@UAE@XZ	004f9cfc	004f9c07	004f9c07,004f9df8	-
 never_in_table	??1CCharString@@QAE@XZ	0099a2e0	00918150	00918150	-
+never_in_table	??1CEnginePrimitiveManagerText@@UAE@XZ	00bc7b20	00bc7b00	00bc7b00	-
+never_in_table	??1CGamePlayerInterface@@UAE@XZ	00446be0	00449420	00449420	-
 never_in_table	??4SVector@@QAEAAU0@ABU0@@Z	00a5e4d0	00a5e830	00a5e830	-
 never_in_table	??_7?$CIntelligentPointer@VCThing@@@@6B@	01237f1c	00715a70	00715a70	-
 never_in_table	??_7CBase@@6B@	01231710	00d1fa00	00d1fa00,00d85b40,00d9f6c0,00dac4f0,00dac650,00db2a70	-
