@@ -1,0 +1,8 @@
+addr       parity           behav  name
+01229de0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+01229de0   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+01229de0   WARN SHARED_HEADER_AVAILABLE CTCOracleMinigame (engine/CTCOracleMinigame.h)
+01229de0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+
+WINS: 1
+  01229de0 RELOCATION_MATCH CTCOracleMinigame::_$E2

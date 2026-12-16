@@ -25089,10 +25089,8 @@ __imp__ConvertThreadToFiber@4	0143fd68	009a6610
 ?IsSectionRegisteredLongName@CCodeSectionManager@@QAE_NVCCharString@@@Z	009f0570	004b3a20
 ?RemoveActiveQuestCardAndMakeAvailableAgain@CQuestManager@@QAEXABVCCharString@@_N@Z	004b0b90	004b3a20
 ?RemoveElementsFromScript@CDrawQuestInfo@NPlayerGui@@QAEXJ@Z	00647403	004b3a20
-?Reset@CCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z	00413590	004b3a20
 ?KillAllThreads@CScriptBase@@QAEXXZ	00cb7f60	004b3a20
 ?erase@CStringVector@@QAEPAVCCharString@@PAV2@@Z	004b8770	004b3a20
-?g_pCodeSectionManager@@3UCCodeSectionManagerPointer@@A	013caa68	004b3a20
 ?remove@CActiveQuestList@@QAEXABV?$CCountedPointer@UCActiveQuest@@@@@Z	004ba390	004b3a20
 ??_7CIconText@NUISystem@@6BCActionParam@1@@	012470a0	00542330
 ??_7CIconText@NUISystem@@6BCObserver@1@@	012470a8	00542330
@@ -44137,7 +44135,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?PhaseOne@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ	00ea1630	00ea1090
 ?PlayCutscene@CQ_SummoningTheShipScript@NScript@@QAEXVCCharString@@@Z	00df3e50	00df36e0
 ?PlaySound@CTCPhysicalShieldSpell@@QAEKABVCCharString@@_N@Z	0079de00	0079e520
-?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z	006e3b10	01229de0
 ?PostAttackStuff@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	00dbeb20	00dbde40
 ?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0b70	00df0a50
 ?Read3DVector@CMemoryDataInputStream@@QAE?AVC3DVector@@XZ	009950f0	00a2f2d0

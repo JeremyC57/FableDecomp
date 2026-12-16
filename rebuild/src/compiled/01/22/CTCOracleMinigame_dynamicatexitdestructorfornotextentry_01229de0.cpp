@@ -1,13 +1,14 @@
 // CTCOracleMinigame::GetTextWithNarrator'::`2'::`dynamic atexit destructor for 'no_text_entry''() -- destroy the function-local static CWideString no_text_entry at exit
 // Leaf: _$E2
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
-// Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x01229DE0, 10 bytes: `mov ecx, offset 0x013BAE8C ; jmp 0x0099B510` (~CWideString on the static).
 // Identity (two sources): (1) the only reference to 0x01229DE0 is the `push offset 0x01229DE0 ; call atexit 0x004012BC` at 0x007E606C inside
 //   CTCOracleMinigame::GetTextWithNarrator 0x007E5FF0, right after the guarded construction of the static at 0x013BAE8C (guard 0x013BAE90 bit 0, L"Missing text entry");
 //   (2) both PDB name sets list `CTCOracleMinigame::GetTextWithNarrator'::`2'::`dynamic atexit destructor for 'no_text_entry'' (donor 0400FE20 / 0101CA50),
 //   scope 2 = the static at function scope (?no_text_entry@?1??GetTextWithNarrator@CTCOracleMinigame@@QAE?AVCWideString@@K@Z@4V3@A). VC7.1 emits the stub as the
 //   TU-local `_$E2` in .text$yd, past the code, where retail's sits (precedent: landed 0x01229170).
+// Name fix (N3 S1_TBL1): the owner TU copy takes S1_SIG4's PlaySpeech spelling (as the landed 0x007E5FF0 text), so the object no longer
+//   references the old ?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z.
 // TU: the landed owner 0x007E5FF0 (rebuild/src/compiled/00/7e/CTCOracleMinigame_GetTextWithNarrator_007e5ff0.cpp) verbatim apart from the static's name; only the thunk is graded.
 // Callees: ??1CWideString@@QAE@XZ 0x0099B510.
 // ---- owner TU (from the landed row, minus its Leaf/Flags lines) ----
@@ -62,11 +63,14 @@ private: public:
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-enum EDialogueLayer { DIALOGUE_LAYER_0 = 0 };
+namespace NSpeechGainManager { enum EDialogueLayer { DIALOGUE_LAYER_0 = 0 }; }   // Ego_r + FableWin W4EDialogueLayer@NSpeechGainManager@@
+using NSpeechGainManager::EDialogueLayer;
+using NSpeechGainManager::DIALOGUE_LAYER_0;
 class CTCTalk { public:
     unsigned char _base[0x38];
     CCharString   DialogueVoice;                        // +0x38
-    long PlaySpeech(unsigned long textId, EDialogueLayer layer, bool a, bool b);   // 0x006E3B10
+    enum ESpeechPlaybackResult;                    // MS forward enum, nested (N3 S1_SIG4)
+    ESpeechPlaybackResult PlaySpeech(unsigned long textId, EDialogueLayer layer, bool a, bool b);   // 0x006E3B10 (Ego_r + FableWin ?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KW4EDialogueLayer@NSpeechGainManager@@_N1@Z)
     CCharString GetDialogueVoice() const { return DialogueVoice; }
 };
 class CTCOracleMinigame : public CTCOracleMinigameDonor {
