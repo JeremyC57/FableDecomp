@@ -1,0 +1,186 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
+index 57d9517de8..fd2a07ce8d 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py
+@@ -25,7 +25,10 @@ one side strong is a sure LNK2005 and stops the run (CLASH); both pick-any, the
+ records), a `pick-any debt (copy)` line (the kit's T3_ADD.tsv or the landed T3_PORT_QUEUE.tsv) books the candidate as an emitter of
+ that home, and the home precedes it in the catalog's link order (DEBT; EXTRA_RULES, the caller-copy rule). Candidates also include
+ every catalog row the census has not read; a landed candidate is compiled only when its translation unit names the function and its
+-class. --selves FILE screens selves already landed (the retro screen); --wide adds every row that names them. Origin: 0x00560D00 defines the PDB spelling of 0x0055FB80's self strongly (K07)."""
++class. --selves FILE screens selves already landed (the retro screen); --wide adds every row that names them.
++(N4_TOOLS3, N1_MZB) The candidates also include every landed object that defines the new self, measured by gate step 3d's census
++(orphan_check.py --symbols over the shared orphan cache): a unit that emits the self as a pick-any copy from its own `??_G` or vftable is
++no caller of the address (the 8 Maze parents' `??1CAIStateGroup_MazeBase@@UAE@XZ`). STRONGDEF_NO_DEFINERS=1 turns that census off. Origin: 0x00560D00 defines the PDB spelling of 0x0055FB80's self strongly (K07)."""
+ import csv, os, re, struct, subprocess, sys
+ CO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ sys.path.insert(0, CO); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+@@ -206,6 +209,25 @@ if newself:
+     for l in open('rebuild/oracles/reloc_bindings.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]:
+         q = l.split('\t')
+         if len(q) > 2 and q[1].lower() in tg: callers.setdefault(q[1].lower(), set()).add(q[2].lower())
++# (N4_TOOLS3, N1_MZB) every landed object that DEFINES a new self, read with gate step 3d's machinery (orphan_check.py --symbols: the rows
++# whose translation unit names the symbol's tokens, their symbol lists from the shared orphan cache or a compile at catalog flags). The
++# binder list above holds only callers; a pick-any copy a unit emits from its own `??_G` / vftable (the 8 Maze parents' copies of
++# `??1CAIStateGroup_MazeBase@@UAE@XZ`, N1_MZB: 0 candidates read) is no caller, and land_check does not pass --wide.
++# STRONGDEF_NO_DEFINERS=1 turns it off (the test's control).
++defsby = {}
++if newself and os.environ.get('STRONGDEF_NO_DEFINERS') != '1':
++    sf = os.path.join(out, 'NEWSELF_SYMBOLS.txt'); od = os.path.join(out, 'newself_definers'); os.makedirs(od, exist_ok=True)
++    open(sf, 'w').write(''.join(x + '\n' for x in sorted({y for _, y in newself})))
++    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'orphan_check.py'), '--symbols', sf, kit, od, '-', '-']
++                       + sorted(rows), capture_output=True, text=True)
++    open(os.path.join(out, 'NEWSELF_DEFINERS.log'), 'w').write(r.stdout + r.stderr)
++    p = os.path.join(od, 'ORPHANS.tsv')
++    if r.returncode != 0 or not os.path.exists(p): print('strong-definition pre-check: the new-self definer census failed (%s)' % os.path.join(out, 'NEWSELF_DEFINERS.log')); sys.exit(1)
++    for l in open(p, encoding='utf-8').read().splitlines()[1:]:
++        q = l.split('\t')
++        if len(q) > 3 and q[2] == 'defines': defsby.setdefault(q[0], set()).add(q[1].lower())
++    print('new-self definers (N4_TOOLS3): %d landed objects outside the kit define %d of the %d new selves (orphan cache census)'
++          % (len(set().union(*defsby.values())) if defsby else 0, len(defsby), len({y for _, y in newself})))
+ t3emit = {}
+ for p in (os.path.join(kit, 'T3_ADD.tsv'), 'rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv'):   # this kit's bookings and the landed queue
+     if not os.path.exists(p): continue
+@@ -214,8 +236,9 @@ for p in (os.path.join(kit, 'T3_ADD.tsv'), 'rebuild/candidates/manual/naming/T3_
+         if len(q) > 3 and q[2] == 'pick-any debt (copy)':
+             m = re.search(r'emitted by \d+ row\(s\): ([0-9a-f ]+)', q[3])
+             t3emit.setdefault(q[1].lower().replace('0x', '').zfill(8), set()).update(m.group(1).split() if m else [])
+-def refs(path, want):
+-    """the sections (by name, number) whose relocations name `want`, other than the section that defines it and .debug$ sections"""
++def refs(path, want, code_only=False):
++    """the sections (by name, number) whose relocations name `want`, other than the section that defines it and .debug$ sections
++    ((N4_TOOLS3) code_only: only sections with IMAGE_SCN_CNT_CODE, so a vftable's data reference does not count)"""
+     d = open(path, 'rb').read(); _, nsec, _, symp, nsym, opt, _ = struct.unpack_from('<HHIIIHH', d, 0); strt = symp + nsym * 18
+     def nm(o):
+         r = d[o:o + 8]
+@@ -229,13 +252,14 @@ def refs(path, want):
+     hits = []
+     for k in range(nsec):
+         s = struct.unpack_from('<8sIIIIIIHHI', d, 20 + opt + k * 40); sn = s[0].rstrip(b'\0').decode('latin1')
+-        if k + 1 == home or sn.startswith('.debug$'): continue
++        if k + 1 == home or sn.startswith('.debug$') or (code_only and not s[9] & 0x20): continue
+         for j in range(s[7]):
+             va, si, ty = struct.unpack_from('<IIH', d, s[5] + 10 * j)
+             if names.get(si) == want: hits.append((sn, k + 1)); break
+     return hits
+ order = None
+ same, sdebt, nchk, ncomp, noself, nocomp, anon = [], [], 0, 0, [], [], []
++pre, outside = [], []   # (N4_TOOLS3) unreferenced DIFFERENT outside copies: pending the HEAD compile; then listed (pre-existing)
+ for a, sym in newself:
+     ho = os.path.join(out, 'lv', a[:2], a[2:4], a, a + '.obj')
+     if not os.path.exists(ho):                                                # --selves: the landed home, compiled from the tree
+@@ -248,7 +272,8 @@ for a, sym in newself:
+     toks = tokens(sym); nm = set.intersection(*[namers(k) for k in toks]) if toks else None
+     land = callers.get(a, set()) | uncached | (nm if wide and nm is not None else set())
+     if nm is not None and os.environ.get('STRONGDEF_NO_FILTER') != '1': land &= nm   # a landed object that defines it names it (the test's control turns the filter off)
+-    cand = (land | set(rows)) - unit
++    measured = defsby.get(NA(sym), set()) - land - set(rows)           # (N4_TOOLS3) found only by the definer census
++    cand = (land | set(rows) | measured) - unit                        # measured definers pass the name filter
+     for x in sorted(cand):
+         if x in rows:
+             o = os.path.join(out, 'lv', x[:2], x[2:4], x, x + '.obj'); od = defs(o) if os.path.exists(o) else {}
+@@ -267,11 +292,98 @@ for a, sym in newself:
+             from shared_gates import catalog_order
+             order = {y: i for i, y in enumerate(catalog_order())}
+         rf = refs(o, sym)   # EXTRA_RULES caller-copy rule (2026-12-15): only an unreferenced copy may stay as debt
++        if x in measured and not (x in t3emit.get(a, set()) and order.get(a, 1 << 30) < order.get(x, -1)):
++            # (N4_TOOLS3, advisor ruling on patch 02) a DIFFERENT copy in an outside object that only the definer census found: stops when
++            # code in its object references it; otherwise it is the kit's only if the kit changed it, which the HEAD compile below decides
++            cr = refs(o, sym, code_only=True)
++            if cr: stops.append(line + ' [comdat_cmp DIFFERENT and referenced from code in 0x%s (%s section %d): fix it now]' % (x.upper(), cr[0][0], cr[0][1]))
++            else: pre.append((a, sym, x, o, line, rf))
++            continue
+         if rf: stops.append(line + ' [comdat_cmp DIFFERENT and referenced in 0x%s (%s section %d): fix it now, an Option S thin row of the caller unit or a shared header body]' % (x.upper(), rf[0][0], rf[0][1]))
+         elif x in t3emit.get(a, set()) and order.get(a, 1 << 30) < order.get(x, -1): sdebt.append(line + ' [comdat_cmp DIFFERENT, unreferenced; T3 pick-any debt, the home links first]')
+         else: stops.append(line + ' [comdat_cmp DIFFERENT, no T3 pick-any debt line with the home first]')
++def alias_refs(path, want):
++    """(N4_TOOLS3) a weak external (class 105) whose default is `want` (VC7.1 emits `??_E` so, defaulting to the `??_G` copy) and the
++    sections that reference it: a vftable then reaches the copy by alias although nothing names `want` itself. [(alias, section)]"""
++    d = open(path, 'rb').read(); _, nsec, _, symp, nsym, opt, _ = struct.unpack_from('<HHIIIHH', d, 0); strt = symp + nsym * 18
++    def nm(o):
++        r = d[o:o + 8]
++        if r[:4] == b'\0\0\0\0': off = struct.unpack_from('<I', r, 4)[0]; return d[strt + off:d.index(b'\0', strt + off)].decode('latin1')
++        return r.rstrip(b'\0').decode('latin1')
++    names, weak, i = {}, [], 0
++    while i < nsym:
++        o = symp + i * 18; val, sec, typ, cls, naux = struct.unpack_from('<IhHBB', d, o + 8); names[i] = nm(o)
++        if cls == 105 and naux: weak.append((names[i], struct.unpack_from('<I', d, o + 18)[0]))
++        i += 1 + naux
++    return [(w, r_[0]) for w, t in weak if names.get(t) == want for r_ in refs(path, w)[:1]]
++INCQ = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"]*src/compiled/[^"]+)"', re.M)
++def closure(src, read):
++    """the src/compiled files a row's translation unit reads (its source and every `#include "...src/compiled/..."`, transitively), each
++    text read with read(path) (the tree's, or HEAD's through git show); repo-relative paths"""
++    seen, todo = set(), [src]
++    while todo:
++        p_ = todo.pop()
++        if p_ in seen: continue
++        seen.add(p_); t_ = read(p_)
++        if t_ is None: continue
++        for inc in INCQ.findall(re.sub(r'//[^\n]*', '', t_)):
++            for base in (os.path.dirname(p_), 'rebuild/include'):
++                q_ = os.path.normpath(os.path.join(base, inc))
++                if q_.startswith('rebuild/src/compiled/'): todo.append(q_); break
++    return seen
++def head_objects(xs):
++    """(N4_TOOLS3, advisor ruling) each outside row of xs compiled from HEAD's text, never by touching the gated tree: an object whose
++    include closure (its src/compiled files; and rebuild/include when the kit stages a header) holds no kit FILES path is unchanged by
++    construction (`same`); any other is compiled in OUT/head_tree, a copy of HEAD's rebuild/include plus HEAD's text of its src/compiled
++    closure, with FABLE_HDR_OVERLAY pointing there first. Returns {row: 'same' | object path | None}."""
++    kf = set()
++    for l in open(os.path.join(kit, 'FILES.tsv'), encoding='utf-8', errors='replace').read().splitlines()[1:]:
++        q = l.split('\t')
++        if q and q[0]: kf.add(os.path.normpath(q[0]))
++    hdr = any(p_.startswith('rebuild/include/') for p_ in kf)
++    def tree(p_):
++        try: return open(p_, encoding='utf-8', errors='replace').read()
++        except OSError: return None
++    def head(p_):
++        r_ = subprocess.run(['git', 'show', 'HEAD:' + p_], capture_output=True)
++        return r_.stdout.decode('utf-8', 'replace') if r_.returncode == 0 else None
++    res, ht = {}, os.path.join(out, 'head_tree')
++    for x in sorted(xs):
++        src = os.path.normpath('rebuild/src/compiled/' + ent[x]['Source'])
++        if not hdr and not ((closure(src, tree) | closure(src, head)) & kf) and os.environ.get('STRONGDEF_HEAD_COMPILE_ALL') != '1':
++            res[x] = 'same'; continue                                        # STRONGDEF_HEAD_COMPILE_ALL=1 (tests): no shortcut
++        if not os.path.isdir(os.path.join(ht, 'rebuild', 'include')):
++            os.makedirs(ht, exist_ok=True)
++            a_ = subprocess.run(['git', 'archive', 'HEAD', 'rebuild/include'], capture_output=True)
++            subprocess.run(['tar', '-x', '-C', ht], input=a_.stdout, capture_output=True)
++        for p_ in closure(src, head):
++            t_ = head(p_)
++            if t_ is None: continue
++            os.makedirs(os.path.join(ht, os.path.dirname(p_)), exist_ok=True); open(os.path.join(ht, p_), 'w', encoding='utf-8').write(t_)
++        o = os.path.join(out, 'sd_head', x + '.obj'); os.makedirs(os.path.dirname(o), exist_ok=True)
++        fl = [f for f in ent[x].get('CompilerFlags', '').split() if f not in ('/O2', '/Oy', '/W3')]
++        e_ = dict(os.environ); e_['FABLE_HDR_OVERLAY'] = os.path.abspath(os.path.join(ht, 'rebuild', 'include'))
++        subprocess.run(['python3', '-I', 'tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py', os.path.join(ht, src), o] + fl, capture_output=True, env=e_)
++        res[x] = o if os.path.exists(o) else None
++    return res
++if pre:
++    ho_ = head_objects({x for _, _, x, _, _, _ in pre})
++    for a, sym, x, o, line, rf in pre:
++        h = ho_.get(x)
++        al = alias_refs(o, sym); how = ('referenced from data (%s)' % rf[0][0]) if rf else ('reached by alias: %s (weak, default this copy) from %s' % (al[0][0][:40], al[0][1]) if al else 'unreferenced')
++        if h == 'same':
++            outside.append(line + ' [comdat_cmp DIFFERENT from the home; 0x%s\'s include closure holds no kit file, so the copy is HEAD\'s: pre-existing, listed; %s]' % (x.upper(), how)); continue
++        if not h: stops.append(line + ' [TOOL ERROR: 0x%s did not compile from HEAD\'s text in %s; a landed row compiles at HEAD by definition, so this is the check failing, not the kit]' % (x.upper(), os.path.join(out, 'head_tree'))); continue
++        r = subprocess.run(['python3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'comdat_cmp.py'), '--norm-anon', sym, o, h], capture_output=True, text=True)
++        open(os.path.join(out, 'COMDAT_CMP_head_%s_%s.txt' % (a, x)), 'w').write(r.stdout + r.stderr)
++        if r.returncode == 0:
++            outside.append(line + ' [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x%s\'s own copy at HEAD: pre-existing, listed; %s]' % (x.upper(), how))
++        else: stops.append(line + ' [comdat_cmp DIFFERENT, and 0x%s\'s copy is not IDENTICAL to its own copy at HEAD: the kit changes an outside copy]' % x.upper())
++with open(os.path.join(out, 'OUTSIDE_COPIES.txt'), 'w') as f:
++    for s in outside: f.write('OUTSIDE\t' + s + '\n')
+ with open(os.path.join(out, 'STRONGDEF.txt'), 'w') as f:
+     for s in stops: f.write('CLASH\t' + s + '\n')
++    for s in outside: f.write('OUTSIDE\t' + s + '\n')
+     for s in same: f.write('SAME\t' + s + '\n')
+     for s in sdebt: f.write('DEBT\t' + s + '\n')
+     for s in noself: f.write('NOCOPY\t0x%s: the home object defines no copy of its new self\n' % s.upper())
+@@ -283,5 +395,5 @@ with open(os.path.join(out, 'STRONGDEF.txt'), 'w') as f:
+ open(os.path.join(out, 'NEXTFIX_SYMBOLS.txt'), 'w').write(''.join(s + '\n' for s in sorted(nextsyms)))
+ print('strong-definition pre-check: %d row objects, %d self hits compiled, %d clashes, %d HEAD debt, %d with a declared definer (judged by the link), %d identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)' % (len(rows), checked, len(stops), len(debt), len(inlink), len(nextfix)))
+ print('selection-change check (tools02g): %d symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves' % len(selchg))
+-print('new-self check (S2_CST-2): %d new selves (%d homes define no copy, %d anonymous-namespace), %d candidate objects read (%d landed compiled, %d not compilable), %d define the self: %d identical pick-any copies, %d T3 pick-any debt' % (len(newself), len(noself), len(anon), nchk, ncomp, len(set(nocomp)), len(same) + len(sdebt) + sum(' new self ' in s for s in stops), len(same), len(sdebt)))
++print('new-self check (S2_CST-2): %d new selves (%d homes define no copy, %d anonymous-namespace), %d candidate objects read (%d landed compiled, %d not compilable), %d define the self: %d identical pick-any copies, %d T3 pick-any debt, %d pre-existing outside copies listed (OUTSIDE_COPIES.txt)' % (len(newself), len(noself), len(anon), nchk, ncomp, len(set(nocomp)), len(same) + len(sdebt) + len(outside) + sum(' new self ' in s for s in stops), len(same), len(sdebt), len(outside)))
+ if stops: print(*stops[:20], sep='\n'); sys.exit(1)

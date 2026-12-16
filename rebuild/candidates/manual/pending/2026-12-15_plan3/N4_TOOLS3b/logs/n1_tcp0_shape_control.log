@@ -1,0 +1,4 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_tools2 mode=control tip=2d5796ece0
+overlay: strongdef_check.py + orphan_check.py
+owner HEAD object: 0
+owner object: 0

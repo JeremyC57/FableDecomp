@@ -1,0 +1,22 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4b  tip=d3c02f31c8  out=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4b/tools3b/test_out
+applied 01_strongdef_newself_definers.patch
+PASS  strongdef_check parses
+PASS  1 N1_MZB self: 11 IDENTICAL (the 8 Maze parents among them), none listed, pass
+PASS  2 pre-existing outside copy 0x008BBF90: listed (reached by alias), pass
+PASS  3 the kit changes the outside copy: stop; HEAD side from a temp copy; tree untouched by the check
+PASS  4 control: without the census 0x008BBF90 is never read
+--- mzb
+new-self definers (N4_TOOLS3): 13 landed objects outside the kit define 1 of the 1 new selves (orphan cache census)
+new-self check (S2_CST-2): 1 new selves (0 homes define no copy, 0 anonymous-namespace), 11 candidate objects read (11 landed compiled, 0 not compilable), 11 define the self: 11 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies liste
+--- pre
+new-self definers (N4_TOOLS3): 3 landed objects outside the kit define 1 of the 1 new selves (orphan cache census)
+new-self check (S2_CST-2): 1 new selves (0 homes define no copy, 0 anonymous-namespace), 1 candidate objects read (1 landed compiled, 0 not compilable), 1 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 1 pre-existing outside copies listed (O
+OUTSIDE	0x008BDF40 new self (pickany) v 0x008BBF90 (pickany): ??_GCCreatureAction_CastWillGhostSwordSpell@@UAEPAXI@Z [comdat_cmp DIFFERENT from the home; 0x008BBF90's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; reached by alias: ??_ECCreatureAction_CastWillGhostSw
+--- chg
+new-self definers (N4_TOOLS3): 3 landed objects outside the kit define 1 of the 1 new selves (orphan cache census)
+new-self check (S2_CST-2): 1 new selves (0 homes define no copy, 0 anonymous-namespace), 1 candidate objects read (1 landed compiled, 0 not compilable), 1 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (O
+CLASH	0x008BDF40 new self (pickany) v 0x008BBF90 (pickany): ??_GCCreatureAction_CastWillGhostSwordSpell@@UAEPAXI@Z [comdat_cmp DIFFERENT, and 0x008BBF90's copy is not IDENTICAL to its own copy at HEAD: the kit changes an outside copy]
+--- ctl
+new-self check (S2_CST-2): 1 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (O
+N4_TOOLS3B_TEST_PASS
+patches reversed

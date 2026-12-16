@@ -1,0 +1,65 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4b  commit=f9639fdf2a  kit=N1_E1B  mode=as-committed
+overlay: coordinator/kit from the patched tip (16 files)
+leaf equality 004d8ad4: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d8b1a: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d8c05: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d8d34: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d8d7a: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d8ee9: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d8f2f: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d8fbb: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d906b: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d90ea: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d9130: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d91bc: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d9202: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d9248: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d928e: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d93c4: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d940a: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d94ec: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d964d: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d980d: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d98a6: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004d98ec: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004da84f: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004da895: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 004daa32: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 0066a710: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 006a0970: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 006a0990: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 006f8260: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00739cc0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 0074de30: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 007eb0e0: LEAFEQ PASS (43 bytes, 3 relocations, map 1 lines)
+leaf equality 0084abc0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 0084abe0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00867f20: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008b5530: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 008b8780: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008b87e0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008bde00: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008bde40: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008bdee0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008bdf40: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008be110: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008be150: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008be170: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008be1f0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+[step 7b] 11:47:55 +708s
+owner link: 77 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 11:47:57 +710s
+moves 79 expected 79
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 1
+[step 9] 11:48:05 +718s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 11:48:05 +718s
+[step end] 11:48:06 +719s
+steps (s): 0=8 0b=14 0e=2 1=8 1e=1 1b=1 2=6 3=1 3d=47 3b=69 4=79 4b=0 5=162 6=97 6b=173 7=0 7c=0 7d=40 7b=2 8=8 9=0 10=1 total=719
+KIT_N1_E1B_GATES_PASS
+INCLUDE_GATE.txt (not-carried / flagged / summary lines):
+include_gate: 154 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 77 src/compiled include(s) checked in 308 file(s)
+step 0 0b 0e 1 1e 1b 2 3 3d 3b 4 4b 5 6 6b 7 7c 7d 7b 8 9 10 end 
