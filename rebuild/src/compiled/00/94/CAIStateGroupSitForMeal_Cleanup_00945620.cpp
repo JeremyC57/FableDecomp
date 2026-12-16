@@ -1,5 +1,7 @@
 // CAIStateGroup_SitForMeal::Cleanup() -- release the pot, stamp the meal day, put the bowl away
-// Leaf: ?Cleanup@CAIStateGroup_SitForMeal@@QAEXXZ
+// Leaf: ?Cleanup@CAIStateGroup_SitForMeal@@UAEXXZ
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_SitForMeal);
+//   the local model declares it public virtual (the base model already has its vptr, so nothing moves).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00945620, length 122 bytes (+ int3 padding).
 // Callees: CAIStateGroup_SitForMeal::ReleaseControlOfPot @ 0x00945530, CAIStateGroupBase::GetPWorld
@@ -83,7 +85,7 @@ struct CAIStateGroup_SitForMeal : CAIStateGroupBase {
 private:
     void ReleaseControlOfPot();
 public:
-    void Cleanup();
+    virtual void Cleanup();
 };
 
 void CAIStateGroup_SitForMeal::Cleanup()

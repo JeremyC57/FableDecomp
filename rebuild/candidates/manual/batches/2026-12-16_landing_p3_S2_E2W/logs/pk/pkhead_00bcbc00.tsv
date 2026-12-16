@@ -1,0 +1,14 @@
+# leaf ?Update@CEngineInternalPrimitiveSpriteTrail@@QAEXABVCEnginePrimitive@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?LengthSquared@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Sqr@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@CTrailList@CEnginePrimitiveSpriteTrail@@QBEPAU_Node@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CTrailList@CEnginePrimitiveSpriteTrail@@QBEPAU_Node@2@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CTrailList@CEnginePrimitiveSpriteTrail@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CSpriteTrailEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CSpriteTrailEntry@@QAE@ABV0CEnginePrimitiveSpriteTrail@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CSpriteTrailVector@@QAEPAUCSpriteTrailEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CSpriteTrailVector@@QAEPAUCSpriteTrailEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CSpriteTrailVector@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??ACSpriteTrailVector@@QAEAAUCSpriteTrailEntry@@K@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@CSpriteTrailVector@@QAEXPAUCSpriteTrailEntry@@KABU2@@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?resize@CSpriteTrailVector@@QAEXKABUCSpriteTrailEntry@@@Z

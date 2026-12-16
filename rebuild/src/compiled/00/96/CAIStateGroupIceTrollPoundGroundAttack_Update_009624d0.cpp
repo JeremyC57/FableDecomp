@@ -1,5 +1,7 @@
 // CAIStateGroup_IceTrollPoundGroundAttack::Update() -- with a live target: mark the target's stealth component in danger, rise up if knocked down, then with the target still alive play LOOK_BACKWARD when it is more than 60 degrees off the creature's XY facing (LOOK_FORWARD otherwise) and, still runnable, perform the pound attack; terminate at the end or on any failure
-// Leaf: ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@QAEXXZ
+// Leaf: ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_IceTrollPoundGroundAttack);
+//   the local model declares it protected virtual (the base model already has its vptr, so nothing moves).
 // Name fix (NF96 part 2, q11460): the local CTCStealth declared SetAsInDanger (CThing* source, long status) and bound a stand-in spelling of 0x00747B80;
 //   now the Ego_r.pdb + FableWin.pdb ?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z (engine/CTCStealth.h signature;
 //   the reference and the enum push the same words).
@@ -167,7 +169,8 @@ class CAIStateGroupBase { public:
 struct CAIStateGroup_IceTrollPoundGroundAttack : CAIStateGroupBase {
     CBaseIntelligentPointer PTarget;            // +0x14
     private: bool IsStillRunnable() const; public:                     // 0x00961C50
-    void Update();
+protected:
+    virtual void Update();
 };
 
 void CAIStateGroup_IceTrollPoundGroundAttack::Update()

@@ -1,5 +1,7 @@
 // CAIStateGroup_KidWatchHopscotch::IsRunnable() -- update the fatigue flag from the activation rate (tired above 3 per minute, rested below 2.5), then, if not fatigued, find the nearest hopscotch board and cache its centre and radius
-// Leaf: ?IsRunnable@CAIStateGroup_KidWatchHopscotch@@QAE_NXZ
+// Leaf: ?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_KidWatchHopscotch);
+//   the local model declares it protected virtual (the base model already has its vptr, so nothing moves).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00941210, length 417 bytes (+ int3 padding).
 // Callees: CWorld::GetWorldFrame @ 0x0049D870 (static, twice), CThingCreatureBase::PeekPos @ 0x006A4D00 (the creature's
@@ -118,7 +120,8 @@ struct CAIStateGroup_KidWatchHopscotch : CAIStateGroupBase {
     bool Fatigued;                              // +0x38
     long ActivationCount;                       // +0x3c
     float ActivationFrequency;                  // +0x40
-    bool IsRunnable();
+protected:
+    virtual bool IsRunnable();
 };
 
 bool CAIStateGroup_KidWatchHopscotch::IsRunnable()

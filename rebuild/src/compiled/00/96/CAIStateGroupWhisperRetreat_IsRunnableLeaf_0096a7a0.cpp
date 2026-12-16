@@ -1,5 +1,7 @@
 // CAIStateGroup_WhisperRetreat::IsRunnableLeaf() -- on a fresh hit, stamp the hit frame and count it; once the count reaches the def's hits-before-retreat, reset it and point PArenaCentre at the thing scripted "WhisperArenaCentre"; returns whether Whisper retreats
-// Leaf: ?IsRunnableLeaf@CAIStateGroup_WhisperRetreat
+// Leaf: ?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_WhisperRetreat);
+//   the local model declares it protected virtual (the base model already has its vptr, so nothing moves).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0096A7A0, length 270 bytes (plain `ret`).
 // Callees: FindHitEvent 0x0096A260, GetPWorld 0x008FCFC0 + the static frame getter 0x0049D870, CDefClassBase::GetSubDef
 //          0x00956590 (on the creature's def +0x70), CCharString 0x0099EBF0 / copy 0x0099EC30 / ~ 0x0099EAE0,
@@ -127,7 +129,8 @@ struct CAIStateGroup_WhisperRetreat : CAIStateGroupBase {
     long  NumHits;                                     // +0x28
     long  FrameOfLastHit;                              // +0x2c
     protected: bool FindHitEvent(); public:                               // 0x0096A260
-    bool IsRunnableLeaf();
+protected:
+    virtual bool IsRunnableLeaf();
 };
 
 bool CAIStateGroup_WhisperRetreat::IsRunnableLeaf()

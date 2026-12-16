@@ -1,5 +1,7 @@
 // CCachedFile::Open(const CWideString& filename, FileAccessType access, unsigned long flags) -- open the cached file: when the full path exists, open it on a local CDiskFileWin32, reset the cache state (BufferValid false, Pathname, Position 0, Opened) and share a clone of the disk file; otherwise throw CBBBFileException("File does not exist: " + path, 10)
-// Leaf: ?Open@CCachedFile
+// Leaf: ?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CCachedFile);
+//   the local model declares it public virtual, its implicit vptr taking the place of the `void* _vptr` word at +0x00 (same layout).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5B260, length 265 bytes (the int3 VC7.1 emits after the final noreturn call included) (`ret 0Ch`).
 // Callees: ConvertPathToFullPath 0x00999110 (__fastcall, result homed in the dead `filename` slot), PathExists 0x00999230,
 //          CDiskFileWin32(const CWideString&, FileAccessType, unsigned long) 0x0099AD80, CWideString::operator= 0x0099B7D0,
@@ -70,7 +72,7 @@ struct CCountedPointer_CAFile {                         // {object, count block}
     void Reset(CAFile* file);                           // 0x0050F550
 };
 class CCachedFile { public:
-    void*                  _vptr;                       // +0x00
+    // +0x00 vptr (implicit: Open is virtual)
     long                   Position;                    // +0x04
     long                   BufferStartPosition;         // +0x08
     unsigned char          DataBuffer[0x0c];            // +0x0c CArray<unsigned char>
@@ -78,7 +80,7 @@ class CCachedFile { public:
     CCountedPointer_CAFile PDiskFile;                   // +0x1c
     bool                   Opened;                      // +0x24
     bool                   BufferValid;                 // +0x25
-    void Open(const CWideString& filename, FileAccessType access, unsigned long flags);
+    virtual void Open(const CWideString& filename, FileAccessType access, unsigned long flags);
 };
 
 void CCachedFile::Open(const CWideString& filename, FileAccessType access, unsigned long flags)

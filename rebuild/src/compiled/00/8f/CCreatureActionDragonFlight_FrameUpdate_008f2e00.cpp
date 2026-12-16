@@ -3,6 +3,10 @@
 // Native008F2E00 length246. Actual physics header retained, field-free native ABI adapters;
 // slot70 by-value GetFacingVector lowered to explicit result buffer (ECXthis,EAXbuffer,ret4),
 // physics-standard723C00 verified; slot75 SetRHSet7239C0 copies24bytes,ret4.
+// Leaf: ?FrameUpdate@CCreatureAction_DragonFlight@@UAEXXZ
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CCreatureAction_DragonFlight);
+//   the local model declares it public virtual; the local CCombatActionBase model takes its vptr from its own virtual FrameUpdate (Ego_r.pdb / FableWin.pdb ?FrameUpdate@CCombatActionBase@@UAEXXZ,
+//   0x00859D80; the qualified base call stays a direct call) in place of the `void* __vftable` word (same layout).
 #include "fable_compiler.h"
 #define CCreatureAction_DragonFlight CCreatureAction_DragonFlight_PDB
 #include "engine/CCreatureAction_DragonFlight.h"
@@ -47,15 +51,15 @@ class CCreatureActionBase { public:
     long GetTotalTimeWorldFrames() const;   // 0x006925B0 (Ego_r.pdb ?GetTotalTimeWorldFrames@CCreatureActionBase@@QBEJXZ)
 };
 class CCombatActionBase { public:
- void* __vftable;void* IntelligentPointer;
+ void* IntelligentPointer;
  CBaseIntelligentPointer PCreature;
  long TotalTime;
  unsigned char _nativeBeforeDerived[0x100];
- void FrameUpdate(); //00859D80
+ virtual void FrameUpdate(); //00859D80 (Ego_r.pdb / FableWin.pdb ?FrameUpdate@CCombatActionBase@@UAEXXZ)
 };
 class CCreatureAction_DragonFlight : public CCombatActionBase { public:
  bool FaceTarget;float TurnRate;
- void FrameUpdate();
+ virtual void FrameUpdate();
 };
 FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonFlight,TurnRate)==0x118);
 void CCreatureAction_DragonFlight::FrameUpdate()

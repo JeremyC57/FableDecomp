@@ -1,5 +1,9 @@
 // CEngineInternalPrimitive2DSprite::Update(const CEnginePrimitive& primitive, unsigned long flags) -- copy a 2D sprite descriptor (clip box, layer, bank/frame, angles, blend mode, colour, interpolation set, texture, filter bit, UV offsets), derive WrapTexture and the render layer mask from the flags, start loading the bank graphic and grow the clip box by the frame / texture size when the box is a position
-// Leaf: Update
+// Leaf: ?Update@CEngineInternalPrimitive2DSprite@@UAEXABVCEnginePrimitive@@K@Z
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CEngineInternalPrimitive2DSprite);
+//   the local model declares it public virtual on the derived shell (it overrides the base slot); the shared header engine/CEngineInternalPrimitiveBase.h is
+//   taken on its attached branch (FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED, the polymorphic PDB base) in place of the flat
+//   generated view (same layout); InterpolationSet is stored as its PDB EEngineInterpolationSet.
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAD8A0, length 671 bytes (`ret 8`, virtual `?Update@CEngineInternalPrimitive2DSprite@@UAEXABVCEnginePrimitive@@K@Z`).
 // Callees: CGraphicInfoFrame::BeginLoading(unsigned long, unsigned long) @ 0x009FE620, CTexture::GetDimensions(unsigned long)
@@ -10,7 +14,7 @@
 // re-declared on a derived shell because the generated header flattens the base into `_base_0x04` (as the landed
 // CEngineInternalPrimitiveLine::Update 0x00BC7F70 does). The descriptor is the PDB CEnginePrimitive2DSprite (84 bytes);
 // CGraphicInfo (0x2c: Header with FrameWidth +6 / FrameHeight +8, Frames +0x28) and CGraphicInfoFrame (16 bytes,
-// GraphicInfo +0x0c) follow the PDB. The method is attached through the shell, so it is graded non-virtual.
+// GraphicInfo +0x0c) follow the PDB. The method is attached through the shell and declared virtual there (PLAN3 S2_E2W).
 // Shape: the colour goes through a named CRGBColour local (a direct member copy shifts the eax/edx alternation of every
 // later copy by one); WrapTexture is `start.IsNonZero() || end.IsNonZero()` (`lenSq > eps*eps`, `test ah,41h ; je`); the
 // frame pointer is `Get(i) ? &Get(i)->Frames[frame] : 0` over the __forceinline bounds-checked bank getter; the centre
@@ -45,6 +49,7 @@
 #include "engine/CEngineResourceManager.h"
 #include "engine/CGraphicDataBank.h"
 #include "engine/CGraphicInfo.h"
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // the polymorphic PDB base (its Update slot), PLAN3 S2_E2W
 #include "engine/CEngineInternalPrimitiveBase.h"
 
 extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (0.0001f)
@@ -105,7 +110,7 @@ class CEngineInternalPrimitive2DSprite : public CEngineInternalPrimitiveBase { p
     unsigned char _pad_0x86[2];
     long          BlendMode;        // +0x88
     CTexture* GetTexture() const { return Texture; }
-    void Update(const CEnginePrimitive& primitive, unsigned long flags);
+    virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);
 };
 #pragma pack(pop)
 
@@ -122,7 +127,7 @@ void CEngineInternalPrimitive2DSprite::Update(const CEnginePrimitive& primitive,
     BlendMode = sprite.BlendMode;
     CRGBColour colour = sprite.Colour;
     Colour = colour;
-    *reinterpret_cast<long*>(InterpolationSet) = primitive.InterpolationSet;
+    InterpolationSet = (EEngineInterpolationSet)primitive.InterpolationSet;
     Texture = sprite.Texture;
     Filter = (sprite.Flags >> 1) & 1;
     UVOffsetsStart = sprite.UVOffsetsStart;

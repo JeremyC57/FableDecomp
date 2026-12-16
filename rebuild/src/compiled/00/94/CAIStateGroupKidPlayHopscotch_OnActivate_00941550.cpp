@@ -1,5 +1,7 @@
 // CAIStateGroup_KidPlayHopscotch::OnActivate() -- count the game start and broadcast a "hopscotch started"
-// Leaf: ?OnActivate@CAIStateGroup_KidPlayHopscotch@@QAEXXZ
+// Leaf: ?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_KidPlayHopscotch);
+//   the local model declares it protected virtual; the local CAIStateGroupBase model declares its virtual destructor in place of the `void* __vftable` word (same layout).
 // message (type 0x18) from the hopscotch marker's position, naming the kid and the marker.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00941550, length 83 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the marker pointer at +0x15 -- the object really is
@@ -46,7 +48,7 @@ class CAIBrain { public:
 };
 
 class CAIStateGroupBase { public:
-    void* __vftable;
+    virtual ~CAIStateGroupBase();
     CAIBrain* PBrain;                       // +0x04
     unsigned char _pad[0xc];                // +0x08..+0x13
 protected:
@@ -59,7 +61,8 @@ struct CAIStateGroup_KidPlayHopscotch : CAIStateGroupBase {
     CBaseIntelligentPointer m_pMarker;      // +0x15 CIntelligentPointer<CThing> (unaligned)
     unsigned char _pad1d[0x43];             // +0x1d
     long m_gamesStarted;                    // +0x60
-    void OnActivate();
+protected:
+    virtual void OnActivate();
 };
 #pragma pack(pop)
 

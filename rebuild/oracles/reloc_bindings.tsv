@@ -44082,7 +44082,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?FinishAction@Base@@UAEXXZ	00694430	0087e840
 ?ForceAbilityLevelTo@CTCInventoryAbilities_Retail@@QAEXJJ@Z	005eef84	005f3eca
 ?FrameUpdate@CCard@@QAEXABVC3DVector@@ABVCRightHandedSet@@@Z	008f06f0	008f1d40
-?FrameUpdate@CCombatActionBase@@QAEXXZ	00859d80	008f2e00
 ?FrameUpdate@CModeBase@NCreatureMode@@UAEXXZ	0073ac50	008e1670
 ?FrameUpdate@CTCTavernGame@@QAEXXZ	005eb9e0	008f1d40
 ?FreeMemory@CEngineSubPrimitive2DViewport@@QAEXXZ	00beb550	00be2520
@@ -46106,3 +46105,16 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?GetAsOcclusionPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ	00bc57f0	00bc57f0
 ?GetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z	00bc61c0	00bc61c0
 ?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z	00be1df0	00be1df0
+?FrameUpdate@CCreatureAction_DragonFlight@@UAEXXZ	008f2e00	008f2e00
+?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@UAE_NXZ	00927c80	00927c80
+?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ	0092a8a0	0092a8a0
+?OnReplace@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ	0093afc0	0093afc0
+?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	00941210	00941210
+?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	00941550	00941550
+?Cleanup@CAIStateGroup_SitForMeal@@UAEXXZ	00945620	00945620
+?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ	009624d0	009624d0
+?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ	0096a7a0	0096a7a0
+?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	009cbc50	009cbc50
+?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	00a5b260	00a5b260
+?Update@CEngineInternalPrimitive2DSprite@@UAEXABVCEnginePrimitive@@K@Z	00bad8a0	00bad8a0
+?Update@CEngineInternalPrimitiveSpriteTrail@@UAEXABVCEnginePrimitive@@K@Z	00bcbc00	00bcbc00

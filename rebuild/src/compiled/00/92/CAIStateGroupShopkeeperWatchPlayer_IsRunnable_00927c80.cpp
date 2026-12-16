@@ -1,8 +1,12 @@
 // CAIStateGroup_ShopkeeperWatchPlayer::IsRunnable() -- allow an open shop when its live hero is close or other customers are present; retail 0x00927c80, 287 bytes. Null/dead heroes and strict-distance misses take the other-customer path. The generated state-group header is absent, so the nonvirtual adapter uses shared CAIStateGroupBase/CAIBrain/CThingAICreature/CPlayer/CTCBase headers and documented native views. The creature interface map is at +0x44 (key 0x90); bit 0 at hero +0x91 is the dead flag. Callees: LowerBound 0x40f020, GetShopTC 0x798f50, IsOpeningHours 0x773950, GetAreOtherPeopleInShop 0x799a60, GetPPlayerManager 0x8fcf90, GetMainPlayer 0x449970, GetHeroThing 0x487dc0, GetPosition 0x4c73d0, FindFreeGazePos 0x918880.
-// Leaf: ?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@QAE_NXZ
+// Leaf: ?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@UAE_NXZ
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_ShopkeeperWatchPlayer);
+//   the local model declares it public virtual; the shared header engine/CAIStateGroupBase.h is taken on its retail branch
+//   (FABLE_RETAIL_CAISTATEGROUPBASE, the polymorphic PDB base) in place of the flat view with its `void* __vftable` word (same layout).
 // Flags: /Oa
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 #include <math.h>
+#define FABLE_RETAIL_CAISTATEGROUPBASE   // the polymorphic PDB base (PLAN3 S2_E2W)
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIBrain.h"
 #include "engine/CThingAICreature.h"
@@ -40,7 +44,7 @@ struct CWorldView;
 extern float ShopkeeperWatchRadius; // 0x0138cb60
 struct CAIStateGroup_ShopkeeperWatchPlayer : CAIStateGroupBase {
     CPlayerManager* GetPPlayerManager(); // 0x008fcf90
-    bool IsRunnable();
+    virtual bool IsRunnable();
 };
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target

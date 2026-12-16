@@ -1,5 +1,8 @@
 // CEngineInternalPrimitiveSpriteTrail::Update(const CEnginePrimitive& primitive, unsigned long flags) -- copy a sprite-trail descriptor (length cap, graphic, skip, width, head / mid / tail colours, flags, blend op/mode, world matrix); when the descriptor only extends the trail, shift the stored points by the offset vector (if it is not negligible), grow the ring to the cap and write the new points at the ring cursor, otherwise resize the ring to the descriptor's points and copy them from slot 0; then apply the game-primitive fade defaults with the descriptor's fade start
-// Leaf: Update
+// Leaf: ?Update@CEngineInternalPrimitiveSpriteTrail@@UAEXABVCEnginePrimitive@@K@Z
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CEngineInternalPrimitiveSpriteTrail);
+//   the local model declares it public virtual (it overrides the base slot); the shared header engine/CEngineInternalPrimitiveBase.h is taken on its attached
+//   branch (FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED, the polymorphic PDB base) in place of the flat generated view (same layout).
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCBC00, `ret 8`, virtual `?Update@CEngineInternalPrimitiveSpriteTrail@@UAEXABVCEnginePrimitive@@K@Z`.
 // Callees: vector<CSpriteTrailEntry>::erase(first, last) @ 0x00BCBF20, ::_M_fill_insert(pos, n, x) @ 0x00BCC080,
@@ -13,6 +16,7 @@
 //   size reads `trail.Trail.size() + points.size()` through a named vector reference (places `lea edi` inside the list walk);
 //   resize(n, x) takes x by const reference over an uninitialised temporary; the list entry converts through a ctor that
 //   assigns component-wise (a member-init C3DVector copy adds a `lea`).
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // the polymorphic PDB base (its Update slot), PLAN3 S2_E2W
 #include "engine/CEngineInternalPrimitiveBase.h"
 
 class C3DVector { public:
@@ -116,7 +120,7 @@ class CEngineInternalPrimitiveSpriteTrail : public CEngineInternalPrimitiveBase 
     long               BlendMode;                  // +0x80
     CMatrix3x4         WorldMat;                   // +0x84
     void SetFadeDistanceWithGamePrimitiveDefaults(float distance);   // 0x00B8FD40
-    void Update(const CEnginePrimitive& primitive, unsigned long flags);
+    virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);
 };
 
 void CEngineInternalPrimitiveSpriteTrail::Update(const CEnginePrimitive& primitive, unsigned long flags)

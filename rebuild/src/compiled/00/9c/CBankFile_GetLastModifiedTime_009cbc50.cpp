@@ -1,5 +1,7 @@
 // CBankFile::GetLastModifiedTime(const CCharString& path) -- open the file read-only on a local CDiskFileWin32, read its file information and return the last-write time
-// Leaf: ?GetLastModifiedTime@CBankFile@@
+// Leaf: ?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CBankFile);
+//   the local model declares it protected virtual (the model has no data members and `this` is unused, so nothing moves).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009CBC50, length 188 bytes (+4 int3), ret 8 (hidden CDateAndTime result, path;
 // `this` unused). Ego_r.pdb ?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CWideString::CWideString() @ 0x0099AED0, CCharString::ToWideString() @ 0x0099E480,
@@ -52,8 +54,8 @@ class CDiskFileWin32 : public CBaseClassNonCopyable { public:                   
 };
 
 class CBankFile {
-public:
-    CDateAndTime GetLastModifiedTime(const CCharString& path);
+protected:
+    virtual CDateAndTime GetLastModifiedTime(const CCharString& path);
 };
 
 CDateAndTime CBankFile::GetLastModifiedTime(const CCharString& path)

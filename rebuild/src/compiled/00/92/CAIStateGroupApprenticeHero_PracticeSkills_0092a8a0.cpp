@@ -6,6 +6,9 @@
 //   g_LookAtTurnSpeed 0x0138CBA8. Literals "OBJECT_IRON_LONGSWORD" 0x01291A50, "OBJECT_YEW_LONGBOW" 0x01291AF0,
 //   "CARRY_SLOT_RIGHT_HAND" 0x01265440, "CARRY_SLOT_LEFT_HAND" 0x01265428.
 // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
+// Leaf: ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+// Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_ApprenticeHero);
+//   the local model declares it protected virtual (the base model already has its vptr, so nothing moves).
 #include "fable_compiler.h"
 #include "engine/EMovementType.h"   // NF313: the PDB parameter enum of AIAction_MinionWander
 class CThing;
@@ -92,7 +95,9 @@ struct CAIStateGroup_ApprenticeHero : CAIStateGroupBase {
     bool GetDummy();                            // 0x0092A0C0
     bool MoveToAppropriateDummy();              // 0x0092A220
     bool IsDummyTypeLegal(long type);           // 0x00929F70
-    bool PracticeSkills();
+protected:
+    virtual bool PracticeSkills();
+public:
     void GiveCarriedObject(const CCharString& object, const CCharString& slot);   // 0x008FD0A0
     void DestroyItem(const CCharString& slot);  // 0x008FD1B0
 };
