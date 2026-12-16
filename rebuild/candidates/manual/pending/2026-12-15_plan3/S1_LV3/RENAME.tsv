@@ -1,0 +1,4 @@
+old	new	address	note
+?CTCCameraPointTrack_Alloc@@YIPAVCTCCameraPointTrack@@J@Z	?Alloc@CTCCameraPointTrack@@SIPAVCTCBase@@AAVCThing@@@Z	004d8264	the self (respell_batch)
+?DrawGetDimensions@CWorldMap@@QAEXPAUSDimensions@@@Z	?DrawGetDimensions@CWorldMap@@UBE?AVC2DBoxI@@XZ	004fb2b0	the self (respell_batch)
+?IsLineOfSightToPos@CGameCameraManager@@QAE_NPBX@Z	?IsLineOfSightToPos@CGameCameraManager@@UBE_NABVC3DVector@@@Z	00698430	the self (respell_batch)

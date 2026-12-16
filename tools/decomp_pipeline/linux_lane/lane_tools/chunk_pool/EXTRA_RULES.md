@@ -935,3 +935,14 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   - no reached copy changes, and NEQ is 0;
   - `VT_ACCEPT.tsv` plus `logs/vt_<addr>.expected`, with the before and after lines in the README.
   Precedent: N4_FIX1 0x00AC56F0. Any other verdict change is still vft_coupled (N1).
+- **Pre-existing outside copies of a new self (advisor ruling, 2026-12-16, N4_TOOLS3 patch 02; amends S2_CST-2 for these).** When a
+  kit gives a self a name that landed objects outside the kit already emit as an unreferenced pick-any copy, and that object's copy is
+  IDENTICAL to its own copy at HEAD (the kit did not change it), a DIFFERENT copy is listed, not stopped. That is the 6b analogue of HEAD
+  debt; the copy goes on the N4_AUDIT2 census table plus a T3 line if the table lacks it. Still stops: a strong definer; a DIFFERENT copy
+  in a kit object; a DIFFERENT copy referenced from code in its object; an outside copy the kit changed against HEAD. Example: N1_E1B's
+  six `??_GCCreatureAction_*` copies in 0x00923BE0 / 0x0094B6D0 / 0x00968100 / 0x0096D500 / 0x008BBF90 / 0x008BD040.
+- **Parents-first for a parent with debt copies (advisor ruling, 2026-12-16, N1_E1P0).** A parent that carries pick-any copies with a
+  strong home elsewhere loses their HEAD-debt standing when it becomes a kit row, so its thin rows read them as new copies. Such a parent
+  lands first in its own kit, with temporary `addr:` bookings for the reached copies it changes. Its README names the follow-on kit as
+  the exit. The follow-on kit then lands the thin rows and lists the bookings as strikes for the coordinator. Debt-free parents may land
+  with their thin rows in one kit.
