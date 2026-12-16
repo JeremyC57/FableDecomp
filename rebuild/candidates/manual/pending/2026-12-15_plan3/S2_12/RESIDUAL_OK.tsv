@@ -1,0 +1,3 @@
+symbol	reason
+??RCThingFilter_IsValidGossipee@@QBE_NPAVCThingAICreature@@@Z	respell_batch: the text census greps `CThingFilter_IsValidGossipee::operator`, which also matches 3 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0090C900
+?AddAsUser@CTCGatherPointBase@@QAE_NPAVCThing@@@Z	respell_batch: the text census greps `CTCGatherPointBase::AddAsUser`, which also matches 4 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x007FFEB0
