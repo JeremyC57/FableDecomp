@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/5f/CTCInventoryMap_FindQuestsForActiveRegion_005fd0f0.cpp: 3 declarations added to the local model of CQuestManager, which has a shared header

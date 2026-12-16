@@ -1,0 +1,7 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?DeactivateQuest@CQuestManager@@QAEXV?$CCountedPointer@UCActiveQuest@@@@K@Z	004b3a20	0	rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_FinishAction_00847520.cpp;rebuild/src/compiled/00/84/CCreatureActionPerformExpression_FinishAction_00846dd0.cpp;rebuild/src/compiled/00/4b/STLlist_remove_004ba390.cpp;rebuild/src/compiled/00/4b/CQuestManager_DeactivateQuest_004b3a20.cpp;rebuild/src/compiled/00/4b/CQuestManager_Update_004b4490.cpp;rebuild/src/compiled/00/41/CCodeSectionManagerSingleton_Get_00414ce0.cpp;rebuild/src/compiled/00/61/CTCInventoryQuests_ActivateSelectedTestQuest_0061ab30.cpp;rebuild/tests/00/4b/CQuestManager_DeactivateAllQuests_004b4450_test.cpp	ok
+?g_EmptyQuestName@@3VCCharString@@A	013bd804	0	-	ok
+?ContainsRegion@CActiveQuest@@QBE_NABVCRegion@@@Z	004afd80	0	rebuild/src/compiled/00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80.cpp;rebuild/src/compiled/00/4b/CQuestManager_IsRegionStartOfRegionLockingMode_004b11a0.cpp;rebuild/tests/00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80_test.cpp	ok
+?SetQuestWorldMapOffset@CQuestManagerRetail@@QAEXABVCCharString@@ABVC2DCoordI@@@Z	004af6d0	0	-	ok
+?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEPAVCCharString@@J@Z	004af3c0	0	-	ok
+# residual binders: 0

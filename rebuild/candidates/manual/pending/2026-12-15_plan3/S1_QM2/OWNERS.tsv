@@ -1,0 +1,5 @@
+address	leaf
+004b43d0	?DeactivateQuest@CQuestManager@@QAEXABVCCharString@@K@Z
+004af6d0	?SetQuestWorldMapOffset@CQuestManager@@QAEXABVCCharString@@ABVC2DCoordI@@@Z
+004af3c0	?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z
+005fd0f0	?FindQuestsForActiveRegion@CTCInventoryMap@@AAEXXZ

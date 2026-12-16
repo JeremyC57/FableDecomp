@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+004b43d0	?DeactivateQuest@CQuestManager@@QAEXABVCCharString@@K@Z	?DeactivateQuest@CQuestManager@@QAEXABVCCharString@@K@Z	?DeactivateQuest@CQuestManager@@QAEXV?$CCountedPointer@UCActiveQuest@@@@K@Z	?DeactivateQuest@CQuestManager@@AAEXV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@K@Z
+004b43d0	?DeactivateQuest@CQuestManager@@QAEXABVCCharString@@K@Z	?DeactivateQuest@CQuestManager@@QAEXABVCCharString@@K@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004af6d0	?SetQuestWorldMapOffset@CQuestManagerRetail@@QAEXABVCCharString@@ABVC2DCoordI@@@Z	?SetQuestWorldMapOffset@CQuestManager@@QAEXABVCCharString@@ABVC2DCoordI@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004af3c0	?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEPAVCCharString@@J@Z	?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z	?g_EmptyQuestName@@3VCCharString@@A	?NullString@CCharString@@2V1@A
+005fd0f0	?FindQuestsForActiveRegion@CTCInventoryMap@@AAEXXZ	?FindQuestsForActiveRegion@CTCInventoryMap@@AAEXXZ	?ContainsRegion@CActiveQuest@@QBE_NABVCRegion@@@Z	?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z

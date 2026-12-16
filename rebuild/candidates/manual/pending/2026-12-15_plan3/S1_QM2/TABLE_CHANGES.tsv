@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?DeactivateQuest@CQuestManager@@QAEXV?$CCountedPointer@UCActiveQuest@@@@K@Z	004b3a20	004b43d0	S1_QM2: the only binder was respelt onto engine/CQuestManager.h (0x004B43D0 binds the PDB private overload)
+delete	?g_EmptyQuestName@@3VCCharString@@A	013bd804	004af3c0	S1_QM2: the only binder was respelt onto engine/CQuestManager.h (0x004AF3C0 returns CCharString::NullString)
+delete	?ContainsRegion@CActiveQuest@@QBE_NABVCRegion@@@Z	004afd80	005fd0f0	S1_QM2: 0x005FD0F0 nests its local CActiveQuest model in CQuestManager and binds the PDB spelling
