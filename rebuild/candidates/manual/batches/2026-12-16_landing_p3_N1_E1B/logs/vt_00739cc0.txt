@@ -1,0 +1,4 @@
+00739cc0.obj ??_7CCreatureAction_BlockBroken@@6B@ retail 01267104 slots 81 BAD notes 0
+  0 OK 00739cc0 ??_ECCreatureAction_BlockBroken@@UAEPAXI@Z ??_G bytes EQ (30)
+  74 BAD 00739a50 ?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ want @CCreatureAction_BlockBroken_IsToFaceTargetAtStart@4
+GATE2 BAD

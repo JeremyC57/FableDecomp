@@ -1,0 +1,6 @@
+004da895.obj ??_7CCreatureNavigationDef@@6B@ retail 0123e98c slots 25 BAD notes 0
+  0 OK 004da895 ??_ECCreatureNavigationDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 004dd9fe ?Transfer@CCreatureNavigationDef@@UAEXAAVCPersistContext@@@Z want ?CCreatureNavigationDef_Transfer@@YIXPAVCCarrySlotDef@@PAXPAVCPersistContext@@@Z
+004da895.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 BAD

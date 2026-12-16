@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_AlertAllNearbyToThing@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CCreatureAction_AlertAllNearbyToThing@@QAE@ABV0@@Z
+EQ	EQ	0084c800	c	strong	71	71	n	n	?Clone@CCreatureAction_AlertAllNearbyToThing@@UBEPAVCCreatureActionBase@@XZ

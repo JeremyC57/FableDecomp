@@ -1,0 +1,7 @@
+0044faba.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0044faba.obj ??_7CHairCardDef@@6B@ retail 0123241c slots 25 BAD notes 0
+  0 OK 0044faba ??_ECHairCardDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 00452b04 ?Transfer@CHairCardDef@@UAEXAAVCPersistContext@@@Z want ?CHairCardDef_Transfer@@YIXPAVCHairCardDef@@HAAVCPersistContext@@@Z
+  19 BAD 00453dc7 ?Copy@CHairCardDef@@UAEXPBVCDefClassBase@@@Z want ?CHairCardDef_Copy@@YIXPAVCHairCardDef@@H0@Z
+GATE2 BAD

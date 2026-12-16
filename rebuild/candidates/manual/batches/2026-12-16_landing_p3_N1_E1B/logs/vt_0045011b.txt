@@ -1,0 +1,7 @@
+0045011b.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0045011b.obj ??_7CExplosiveTrailDef@@6B@ retail 01232b54 slots 25 BAD notes 0
+  0 OK 0045011b ??_ECExplosiveTrailDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 00453178 ?Transfer@CExplosiveTrailDef@@UAEXAAVCPersistContext@@@Z want ?Transfer@CExplosiveTrailDefPersist@@QAEXAAVCPersistContext@@@Z
+  20 BAD 0044c6ab ?GetSizeofClass@CExplosiveTrailDef@@UAEKXZ want ?CExplosiveTrailDef_GetSizeofClass@@YIKPBVCExplosiveTrailDef@@@Z
+GATE2 BAD

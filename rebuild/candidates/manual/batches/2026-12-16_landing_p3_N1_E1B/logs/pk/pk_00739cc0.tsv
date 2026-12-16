@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_BlockBroken@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	00739a00	b,c	strong	58	58	n	n	??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

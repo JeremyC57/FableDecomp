@@ -1,0 +1,3 @@
+# leaf ??_GCCombatSequence_WillPhysicalShieldNonMelee@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CCombatSequence_WillPhysicalShieldNonMelee@@QAE@AAVCThingCreatureBase@@0@Z
+EQ	EQ	008b64d0	b,c	strong	50	50	n	n	?Create@CCombatSequence_WillPhysicalShieldNonMelee@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z

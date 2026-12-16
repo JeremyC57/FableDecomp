@@ -1,0 +1,157 @@
+addr       parity           behav  name
+0044f883   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044f8c9   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044f90f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fa19   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044faba   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fe5f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fea5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044ff77   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044ffbd   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00450003   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00450049   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004500d5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045011b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00450b79   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00458b81   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d7bc5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d7c0b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d7c51   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d7c97   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d7d23   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d7eda   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d7f20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d80c2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d837e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d84ec   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d856b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8714   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d875a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d87bd   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d883c   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8a8e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8ad4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8b1a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8c05   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8d34   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8d7a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8ee9   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8f2f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8fbb   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d906b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d90ea   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d9130   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d91bc   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d9202   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d9248   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d928e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d93c4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d940a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d94ec   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d964d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d980d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d98a6   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d98ec   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004da84f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004da895   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004daa32   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0066a710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006a0970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006a0990   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8260   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00739cc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0074de30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007eb0e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0084abc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0084abe0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00867f20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008b5530   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008b8780   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008b87e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008bde00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008bde40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008bdee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008bdf40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008be110   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008be150   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008be170   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008be1f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 77
+  0044f883 RELOCATION_MATCH CSpecialAbilitiesDrainLifeDataDef::??_GCSpecialAbilitiesDrainLifeDataDef@@UAEPAXI@Z
+  0044f8c9 RELOCATION_MATCH CSpecialAbilitiesForcePushDataDef::??_GCSpecialAbilitiesForcePushDataDef@@UAEPAXI@Z
+  0044f90f RELOCATION_MATCH CCreatureStatsDef::??_GCCreatureStatsDef@@UAEPAXI@Z
+  0044fa19 RELOCATION_MATCH CHeroTitleDef::??_GCHeroTitleDef@@UAEPAXI@Z
+  0044faba RELOCATION_MATCH CHairCardDef::??_GCHairCardDef@@UAEPAXI@Z
+  0044fe5f RELOCATION_MATCH CDragonActionSwoopDef::??_GCDragonActionSwoopDef@@UAEPAXI@Z
+  0044fea5 RELOCATION_MATCH CDragonActionNapalmDef::??_GCDragonActionNapalmDef@@UAEPAXI@Z
+  0044ff77 RELOCATION_MATCH CAbilityDef::??_GCAbilityDef@@UAEPAXI@Z
+  0044ffbd RELOCATION_MATCH CJackDragonDef::??_GCJackDragonDef@@UAEPAXI@Z
+  00450003 RELOCATION_MATCH CBriarRoseDef::??_GCBriarRoseDef@@UAEPAXI@Z
+  00450049 RELOCATION_MATCH CSnowTrollDef::??_GCSnowTrollDef@@UAEPAXI@Z
+  004500d5 RELOCATION_MATCH CSummonerDef::??_GCSummonerDef@@UAEPAXI@Z
+  0045011b RELOCATION_MATCH CExplosiveTrailDef::??_GCExplosiveTrailDef@@UAEPAXI@Z
+  00450b79 RELOCATION_MATCH CThingMultiArrowShotDef::??_GCThingMultiArrowShotDef@@UAEPAXI@Z
+  00458b81 RELOCATION_MATCH CHeroCombatDef::??_GCHeroCombatDef@@UAEPAXI@Z
+  004d7bc5 RELOCATION_MATCH CWifeDef::??_GCWifeDef@@UAEPAXI@Z
+  004d7c0b RELOCATION_MATCH CDoorDef::??_GCDoorDef@@UAEPAXI@Z
+  004d7c51 RELOCATION_MATCH CKickableDef::??_GCKickableDef@@UAEPAXI@Z
+  004d7c97 RELOCATION_MATCH CLightDef::??_GCLightDef@@UAEPAXI@Z
+  004d7d23 RELOCATION_MATCH CHeroDef::??_GCHeroDef@@UAEPAXI@Z
+  004d7eda RELOCATION_MATCH CPerceivedThingDef::??_GCPerceivedThingDef@@UAEPAXI@Z
+  004d7f20 RELOCATION_MATCH CStealthDef::??_GCStealthDef@@UAEPAXI@Z
+  004d80c2 RELOCATION_MATCH CExplodingObjectDef::??_GCExplodingObjectDef@@UAEPAXI@Z
+  004d837e RELOCATION_MATCH CEnemyDef::??_GCEnemyDef@@UAEPAXI@Z
+  004d84ec RELOCATION_MATCH CTimeAppearanceFadeDef::??_GCTimeAppearanceFadeDef@@UAEPAXI@Z
+  004d856b RELOCATION_MATCH CGiftDef::??_GCGiftDef@@UAEPAXI@Z
+  004d8714 RELOCATION_MATCH CHeroCentreDef::??_GCHeroCentreDef@@UAEPAXI@Z
+  004d875a RELOCATION_MATCH CBoastingPodiumDef::??_GCBoastingPodiumDef@@UAEPAXI@Z
+  004d87bd RELOCATION_MATCH CShipDef::??_GCShipDef@@UAEPAXI@Z
+  004d883c RELOCATION_MATCH CExpressionSubDef::??_GCExpressionSubDef@@UAEPAXI@Z
+  004d8a8e RELOCATION_MATCH CCrateStackDef::??_GCCrateStackDef@@UAEPAXI@Z
+  004d8ad4 RELOCATION_MATCH COverheadDisplayDef::??_GCOverheadDisplayDef@@UAEPAXI@Z
+  004d8b1a RELOCATION_MATCH CTavernTableDef::??_GCTavernTableDef@@UAEPAXI@Z
+  004d8c05 RELOCATION_MATCH CTavernDef::??_GCTavernDef@@UAEPAXI@Z
+  004d8d34 RELOCATION_MATCH CFireballSpellLevelDef::??_GCFireballSpellLevelDef@@UAEPAXI@Z
+  004d8d7a RELOCATION_MATCH CThingDrainLifeShotDef::??_GCThingDrainLifeShotDef@@UAEPAXI@Z
+  004d8ee9 RELOCATION_MATCH CGoldDef::??_GCGoldDef@@UAEPAXI@Z
+  004d8f2f RELOCATION_MATCH CCoinGameObstacleDef::??_GCCoinGameObstacleDef@@UAEPAXI@Z
+  004d8fbb RELOCATION_MATCH CTavernGameCoinGolfDef::??_GCTavernGameCoinGolfDef@@UAEPAXI@Z
+  004d906b RELOCATION_MATCH CDecapitationDef::??_GCDecapitationDef@@UAEPAXI@Z
+  004d90ea RELOCATION_MATCH CWallMountEffectsDef::??_GCWallMountEffectsDef@@UAEPAXI@Z
+  004d9130 RELOCATION_MATCH CFishDef::??_GCFishDef@@UAEPAXI@Z
+  004d91bc RELOCATION_MATCH CHeroSpecialMovementDef::??_GCHeroSpecialMovementDef@@UAEPAXI@Z
+  004d9202 RELOCATION_MATCH CResurrectionItemDef::??_GCResurrectionItemDef@@UAEPAXI@Z
+  004d9248 RELOCATION_MATCH CKrakenTentacleDef::??_GCKrakenTentacleDef@@UAEPAXI@Z
+  004d928e RELOCATION_MATCH CAICreatureWillPowerIndicatorDef::??_GCAICreatureWillPowerIndicatorDef@@UAEPAXI@Z
+  004d93c4 RELOCATION_MATCH CNymphDef::??_GCNymphDef@@UAEPAXI@Z
+  004d940a RELOCATION_MATCH CSummonDef::??_GCSummonDef@@UAEPAXI@Z
+  004d94ec RELOCATION_MATCH CTCVolumeContainmentTrackerDef::??_GCTCVolumeContainmentTrackerDef@@UAEPAXI@Z
+  004d964d RELOCATION_MATCH CWillResponseDef::??_GCWillResponseDef@@UAEPAXI@Z
+  004d980d RELOCATION_MATCH COracleMinigameDef::??_GCOracleMinigameDef@@UAEPAXI@Z
+  004d98a6 RELOCATION_MATCH CLightningOrbDef::??_GCLightningOrbDef@@UAEPAXI@Z
+  004d98ec RELOCATION_MATCH CHasNameDef::??_GCHasNameDef@@UAEPAXI@Z
+  004da84f RELOCATION_MATCH CSmokeGeneratorDef::??_GCSmokeGeneratorDef@@UAEPAXI@Z
+  004da895 RELOCATION_MATCH CCreatureNavigationDef::??_GCCreatureNavigationDef@@UAEPAXI@Z
+  004daa32 RELOCATION_MATCH CReadableDef::??_GCReadableDef@@UAEPAXI@Z
+  0066a710 RELOCATION_MATCH CCombatAction_GenericResponseToDecapitation::??_GCCombatAction_GenericResponseToDecapitation@@UAEPAXI@Z
+  006a0970 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForDivineWrath::??_GCCreatureAction_SheatheItemToInventory_ForDivineWrath@@UAEPAXI@Z
+  006a0990 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForUnholyPower::??_GCCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEPAXI@Z
+  006f8260 RELOCATION_MATCH CCreatureAction_CastWillDrainLifeSpell::??_GCCreatureAction_CastWillDrainLifeSpell@@UAEPAXI@Z
+  00739cc0 RELOCATION_MATCH CCreatureAction_BlockBroken::??_GCCreatureAction_BlockBroken@@UAEPAXI@Z
+  0074de30 RELOCATION_MATCH CCreatureAction_UndeadIdleUnderground::??_GCCreatureAction_UndeadIdleUnderground@@UAEPAXI@Z
+  007eb0e0 RELOCATION_MATCH CCreatureAction_PickupGameObject::??_GCCreatureAction_PickupGameObject@@UAEPAXI@Z
+  0084abc0 RELOCATION_MATCH CCreatureAction_AlertAllNearbyToThing::??_GCCreatureAction_AlertAllNearbyToThing@@UAEPAXI@Z
+  0084abe0 RELOCATION_MATCH CCreatureAction_PutDownThingAtTable::??_GCCreatureAction_PutDownThingAtTable@@UAEPAXI@Z
+  00867f20 RELOCATION_MATCH CCreatureAction_BeStunned::??_GCCreatureAction_BeStunned@@UAEPAXI@Z
+  008b5530 RELOCATION_MATCH CCombatSequence_WillPhysicalShieldNonMelee::??_GCCombatSequence_WillPhysicalShieldNonMelee@@UAEPAXI@Z
+  008b8780 RELOCATION_MATCH CCreatureAction_GoUnderground::??_GCCreatureAction_GoUnderground@@UAEPAXI@Z
+  008b87e0 RELOCATION_MATCH CCreatureAction_Charge::??_GCCreatureAction_Charge@@UAEPAXI@Z
+  008bde00 RELOCATION_MATCH CCreatureAction_ReleasePhysicalShieldSpell::??_GCCreatureAction_ReleasePhysicalShieldSpell@@UAEPAXI@Z
+  008bde40 RELOCATION_MATCH CCreatureAction_CastWillTurncoatSpell::??_GCCreatureAction_CastWillTurncoatSpell@@UAEPAXI@Z
+  008bdee0 RELOCATION_MATCH CCreatureAction_CastWillHealLifeSpell::??_GCCreatureAction_CastWillHealLifeSpell@@UAEPAXI@Z
+  008bdf40 RELOCATION_MATCH CCreatureAction_CastWillGhostSwordSpell::??_GCCreatureAction_CastWillGhostSwordSpell@@UAEPAXI@Z
+  008be110 RELOCATION_MATCH CCreatureAction_FinishFireballSpell::??_GCCreatureAction_FinishFireballSpell@@UAEPAXI@Z
+  008be150 RELOCATION_MATCH CCreatureAction_TeleportIn::??_GCCreatureAction_TeleportIn@@UAEPAXI@Z
+  008be170 RELOCATION_MATCH CCreatureAction_BeingForcePushed::??_GCCreatureAction_BeingForcePushed@@UAEPAXI@Z
+  008be1f0 RELOCATION_MATCH CCreatureAction_ReleaseAndLoopDivineWrathSpell::??_GCCreatureAction_ReleaseAndLoopDivineWrathSpell@@UAEPAXI@Z

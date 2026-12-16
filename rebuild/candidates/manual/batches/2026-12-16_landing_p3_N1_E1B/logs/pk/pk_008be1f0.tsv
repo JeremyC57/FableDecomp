@@ -1,0 +1,6 @@
+# leaf ??_GCCreatureAction_ReleaseAndLoopDivineWrathSpell@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_BuildUpDivineWrathSpell@@UAE@XZ
+EQ	EQ	008be1b0	c	pickany	30	30	n	n	??_GCCreatureAction_BuildUpDivineWrathSpell@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_ReleaseAndLoopDivineWrathSpell@@QAE@ABV0@@Z
+EQ	EQ	008bec00	c	strong	47	47	n	n	?Clone@CCreatureAction_ReleaseAndLoopDivineWrathSpell@@UBEPAVCCreatureActionBase@@XZ

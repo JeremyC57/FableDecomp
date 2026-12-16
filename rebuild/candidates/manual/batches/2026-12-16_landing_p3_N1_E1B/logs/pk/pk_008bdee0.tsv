@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_CastWillHealLifeSpell@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CCreatureAction_CastWillHealLifeSpell@@QAE@ABV0@@Z
+EQ	EQ	008be620	c	strong	59	59	n	n	?Clone@CCreatureAction_CastWillHealLifeSpell@@UBEPAVCCreatureActionBase@@XZ

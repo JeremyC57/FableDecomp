@@ -1,0 +1,5 @@
+# leaf ??_GCHeroCombatDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0CFloatRange@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CPODVector@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CPODVector@M@@QAE@XZ
+EQ	EQ	00458aa7	b,c	strong	212	212	n	n	??0CHeroCombatDef@@QAE@XZ

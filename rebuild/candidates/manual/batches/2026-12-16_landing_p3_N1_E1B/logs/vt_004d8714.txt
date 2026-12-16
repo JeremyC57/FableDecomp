@@ -1,0 +1,6 @@
+004d8714.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d8714.obj ??_7CHeroCentreDef@@6B@ retail 0123be54 slots 25 BAD notes 0
+  0 OK 004d8714 ??_ECHeroCentreDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  19 BAD 004e0a00 ?Copy@CHeroCentreDef@@UAEXPBVCDefClassBase@@@Z want _CHeroCentreDef_Copy
+GATE2 BAD

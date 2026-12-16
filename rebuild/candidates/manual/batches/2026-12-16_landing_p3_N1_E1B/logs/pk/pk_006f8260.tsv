@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_CastWillDrainLifeSpell@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CCreatureAction_CastWillDrainLifeSpell@@QAE@ABV0@@Z
+EQ	EQ	006f8280	c	strong	71	71	n	n	?Clone@CCreatureAction_CastWillDrainLifeSpell@@UBEPAVCCreatureActionBase@@XZ
