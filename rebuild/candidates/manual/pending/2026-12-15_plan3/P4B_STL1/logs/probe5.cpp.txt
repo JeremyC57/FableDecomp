@@ -1,0 +1,26 @@
+// R7 probe 5 (agent B, scratch only): the hand-check of 0x00781670 and 0x00B2E630 against what VC7.1 emits from the repo's stlport/fable_map.h.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_NOINLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#include "stlport/fable_map.h"
+class CDefString { public: long TablePos; bool operator<(const CDefString& y) const { return TablePos < y.TablePos; } };
+template <class T> class CCompareDefString { public: bool operator()(const CDefString& a, const CDefString& b) const { return a.TablePos < b.TablePos; } };
+class CEngineTextureMorph { public: int x; };
+typedef std::_Rb_tree<CDefString, std::pair<const CDefString, long>, std::_Select1st<std::pair<const CDefString, long> >, CCompareDefString<long>, std::allocator<std::pair<const CDefString, long> > > TDS;
+typedef std::_Rb_tree<CDefString, std::pair<const CDefString, long>, std::_Select1st<std::pair<const CDefString, long> >, std::less<CDefString>, std::allocator<std::pair<const CDefString, long> > > TDSless;
+typedef std::pair<long, long> PLL;
+namespace std { inline bool operator<(const PLL& a, const PLL& b) { return a.first < b.first || (!(b.first < a.first) && a.second < b.second); } }   // probe only (the repo pair has no operator<)
+typedef std::_Rb_tree<PLL, std::pair<const PLL, CEngineTextureMorph>, std::_Select1st<std::pair<const PLL, CEngineTextureMorph> >, std::less<PLL>, std::allocator<std::pair<const PLL, CEngineTextureMorph> > > TTM;
+int use(const TDS& a, TDS& a2, TDSless& b, TTM& c, const TTM& c2, CDefString k, PLL p)
+{
+    int n = 0;
+    if (a.find(k) == a.end()) ++n;        // const find on the CCompareDefString tree (the canonical binder spelling of 0x00781670)
+    if (a2.find(k) == a2.end()) ++n;      // non-const find, same tree
+    if (b.find(k) == b.end()) ++n;        // non-const find on a less<CDefString> tree (the self row's model)
+    if (c.find(p) == c.end()) ++n;        // _M_find on pair<long,long> keys (0x00B2E630)
+    if (c2.find(p) == c2.end()) ++n;
+    return n;
+}
