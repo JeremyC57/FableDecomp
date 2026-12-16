@@ -1,0 +1,4 @@
+# leaf ?IsHardCoded@CScreenMessage@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	?StartsWith@CCharString@@QBE_NABV1@@Z

@@ -1,3 +1,4 @@
+// Leaf: ??0CScriptScreenText@NPlayerGui@@QAE@ABV01@@Z
 // CScriptScreenText::CScriptScreenText(const CScriptScreenText&) -- memberwise copy: Text (CWideString copy out of line), VPos, Colour (four channel bytes), FontName (CCharString copy out of line), FrameAdded
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0043F490, length 77 bytes.
 // Callees: CWideString::CWideString(const CWideString&) @ 0x0099B720, CCharString::CCharString(const
@@ -29,7 +30,10 @@ class CRGBColour { public:                                         // the union'
     CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
 };
 
-struct CScriptScreenText {
+// Naming (N3 S1_NST1): Ego_r + FableWin ??0CScriptScreenText@NPlayerGui@@QAE@ABV01@@Z: the class (V key) nested in namespace NPlayerGui
+// (engine/CPlayerGui.h forward declares it there); the row keeps its local layout model, members public.
+namespace NPlayerGui {
+class CScriptScreenText { public:
     CWideString   Text;                                     // +0x00
     C2DVector     VPos;                                     // +0x04
     CRGBColour    Colour;                                   // +0x0c
@@ -37,8 +41,9 @@ struct CScriptScreenText {
     unsigned long FrameAdded;                               // +0x14
     CScriptScreenText(const CScriptScreenText& other);
 };
+}
 
-CScriptScreenText::CScriptScreenText(const CScriptScreenText& other)
+NPlayerGui::CScriptScreenText::CScriptScreenText(const CScriptScreenText& other)
     : Text(other.Text)
     , VPos(other.VPos)
     , Colour(other.Colour)

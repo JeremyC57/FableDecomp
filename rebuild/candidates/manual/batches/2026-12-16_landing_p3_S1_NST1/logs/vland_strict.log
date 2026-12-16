@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00438020   RELOCATION_MATCH PASS   CScreenMessage
+004380a0   RELOCATION_MATCH PASS   GetText
+004381b0   RELOCATION_MATCH PASS   IsHardCoded
+004d5e44   RELOCATION_MATCH PASS   Alloc
+0073a290   RELOCATION_MATCH PASS   Alloc
+0073a540   RELOCATION_MATCH PASS   Alloc
+007bedf0   RELOCATION_MATCH PASS   GetCreatureFireAtPos
+
+WINS: 7
+  00438020 RELOCATION_MATCH CScreenMessage::??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z
+  004380a0 RELOCATION_MATCH CScreenMessage::?GetText@CScreenMessage@NPlayerGui@@QBE?AVCWideString@@XZ
+  004381b0 RELOCATION_MATCH CScreenMessage::?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ
+  004d5e44 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::?Alloc@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
+  0073a290 RELOCATION_MATCH NCreatureMode::CModeScorpionKingExhausted::?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  0073a540 RELOCATION_MATCH NCreatureMode::CModeDragonFireBeam::?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007bedf0 RELOCATION_MATCH _global::?GetCreatureFireAtPos@NThingShot@@YI?AVC3DVector@@ABVCThing@@@Z

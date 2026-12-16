@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0043f490   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0043f490   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0043f490   RELOCATION_MATCH PASS   CScriptScreenText
+
+WINS: 1
+  0043f490 RELOCATION_MATCH CScriptScreenText::??0CScriptScreenText@NPlayerGui@@QAE@ABV01@@Z

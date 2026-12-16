@@ -2038,7 +2038,6 @@ __CIfmod	00bfeb28	006f99b0
 ?Erase@CRetailTree_erase00738eb0@@QAEXPAUnode@1@@Z	00738eb0	00739910
 ??_7CCreatureAction_BlockBroken@@6B@	01267104	00739a00
 ??_7CModeBase@CTCCreatureModeManager@@6B@	012673cc	00739ee0
-??0CModeScorpionKingExhausted@@QAE@PAVCThing@@@Z	008d82b0	0073a290
 ??_7CModeBase@@6B@	012673cc	0073a5d0
 ?Destroy_0073cc90@@YIXPAX@Z	0073cc90	0073d180
 ??_7CAnimFilterOfGroup@@6B@	01267568	0073e8f0
@@ -12271,7 +12270,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CTCTeleporter@@QAE@AAVCThing@@@Z	007dfee0	004d5c8d
 ??0CTCEffectOnDie@@QAE@AAVCThing@@@Z	007e0b50	004d5d53
 ??0CTCAICreatureWillPowerIndicator@@QAE@AAVCThing@@@Z	007e0e30	004d5e14
-??0CTCGraphicAppearanceMultipleStaticMeshes@@QAE@PAVCThing@@@Z	007e14c0	004d5e44
 ??0CTCFishingRod@@QAE@AAVCThing@@@Z	007e2450	004d5f65
 ??0CTCFadeOutAndIn@@QAE@AAVCThing@@@Z	006c3c30	004d624f
 ??0CTCDeadShotInThingTracker@@QAE@AAVCThing@@@Z	007e3450	004d6336
@@ -12879,7 +12877,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$GetComponent@VCAnimComponentCombatComboChain@@@CAnimationEntry@@QBEXPAPAVCAnimComponentCombatComboChain@@@Z	00738980	00738f90
 ?_Destroy@FableIVVector_00739bc0@@YIXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@0ABU__false_type@1@@Z	00738c20	00739bc0
 ?__uninitialized_copy@FableIVVector_00739bc0@@YIPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@PBU21@0PAU21@ABU__false_type@1@@Z	00737190	00739bc0
-??0CModeDragonFireBeam@@QAE@PAVCThing@@@Z	008d8620	0073a540
 ??$GetSubDef@VCCreatureModeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureModeDef@@@@@Z	0073dbe0	0073af60
 ?LowerBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEPBU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z	0073d210	0073da50
 ?UpperBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEPBU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z	0073d250	0073da50
@@ -46240,3 +46237,8 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ	0073ea70	0073ea70
 ?DrawGetDimensions@CWorldMap@@UBE?AVC2DBoxI@@XZ	004fb2b0	004fb2b0
 ?IsLineOfSightToPos@CGameCameraManager@@UBE_NABVC3DVector@@@Z	00698430	00698430
+?GetText@CScreenMessage@NPlayerGui@@QBE?AVCWideString@@XZ	004380a0	004380a0
+?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ	004381b0	004381b0
+??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@PAVCThing@@@Z	007e14c0	004d5e44
+??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z	008d82b0	0073a290
+??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z	008d8620	0073a540

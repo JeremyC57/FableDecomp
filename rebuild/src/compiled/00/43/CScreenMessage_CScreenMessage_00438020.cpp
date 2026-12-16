@@ -1,3 +1,4 @@
+// Leaf: ??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z
 // CScreenMessage::CScreenMessage(const CWideString& text, long framesToShowFor, long numberOfCharactersShowing) -- copy the message text and timings, then count its lines (one plus every newline before the last character)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438020, length 126 bytes (+2 int3 padding).
 // PDB layout (16 bytes): CWideString Text +0x00, FramesToShowFor +0x04, NumberOfCharactersShowing +0x08,
@@ -27,6 +28,9 @@ private: public:
     long GetLength() const;                          // 0x0099B220
 };
 
+// Naming (N3 S1_NST1): Ego_r + FableWin nest CScreenMessage in namespace NPlayerGui (player_gui.obj; engine/CPlayerGui.h forward declares
+// NPlayerGui::CScreenMessage); the row keeps its local layout model.
+namespace NPlayerGui {
 class CScreenMessage {
 public:
     CScreenMessage(const CWideString& text, long framesToShowFor, long numberOfCharactersShowing);
@@ -36,8 +40,10 @@ private:
     long        NumberOfCharactersShowing;           // +0x08
     long        LinesInText;                         // +0x0C
 };
+}
 
-CScreenMessage::CScreenMessage(const CWideString& text, long framesToShowFor, long numberOfCharactersShowing)
+// ??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z
+NPlayerGui::CScreenMessage::CScreenMessage(const CWideString& text, long framesToShowFor, long numberOfCharactersShowing)
     : Text(text), FramesToShowFor(framesToShowFor), NumberOfCharactersShowing(numberOfCharactersShowing), LinesInText(1)
 {
     const char* chars = ((CWideString*)&text)->ToCharString().GetPString();

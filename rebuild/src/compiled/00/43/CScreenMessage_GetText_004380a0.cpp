@@ -1,5 +1,5 @@
 // CScreenMessage::GetText() const -- the message text to display: a copy of Text with a leading "(HC)" marker stripped, cut to the number of characters revealed so far
-// Leaf: GetText
+// Leaf: ?GetText@CScreenMessage@NPlayerGui@@QBE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004380A0, length 269 bytes (`ret 4`: the CWideString result by hidden pointer).
 // Callees: CWideString copy ctor @ 0x0099B720, CCharString(const char*, long) @ 0x0099EBF0 ("(HC)" @ 0x0123172C),
 // CWideString::ToCharString @ 0x0099B2C0, strncmp (MSVCR71 import thunk 0x00BFEAF8), ~CCharString @ 0x0099EAE0,
@@ -57,6 +57,9 @@ private: public:
     void SetLength(long length);                     // 0x0099BC50
 };
 
+// Naming (N3 S1_NST1): Ego_r + FableWin nest CScreenMessage in namespace NPlayerGui (player_gui.obj; engine/CPlayerGui.h forward declares
+// NPlayerGui::CScreenMessage); the row keeps its local layout model.
+namespace NPlayerGui {
 class CScreenMessage {
 public:
     CWideString GetText() const;
@@ -66,8 +69,10 @@ private:
     long        NumberOfCharactersShowing;           // +0x08
     long        LinesInText;                         // +0x0C
 };
+}
 
-CWideString CScreenMessage::GetText() const
+// ?GetText@CScreenMessage@NPlayerGui@@QBE?AVCWideString@@XZ
+CWideString NPlayerGui::CScreenMessage::GetText() const
 {
     CWideString text(Text);
     bool hasPrefix;

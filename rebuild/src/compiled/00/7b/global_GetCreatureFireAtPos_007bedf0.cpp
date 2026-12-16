@@ -1,3 +1,4 @@
+// Leaf: ?GetCreatureFireAtPos@NThingShot@@YI?AVC3DVector@@ABVCThing@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 class CThing;
 
@@ -10,8 +11,11 @@ class CThing;
 #include "engine/C3DVector.h"
 
 #include "engine/NTargeting.h"
+#include "engine/NThingShotHelpers.h"
 
-C3DVector __fastcall GetCreatureFireAtPos(CThing* thing)
+// Naming (N3 S1_NST1): Ego_r + FableWin ?GetCreatureFireAtPos@NThingShot@@YI?AVC3DVector@@ABVCThing@@@Z (tc_shot_definition_base.obj), as
+// engine/NThingShotHelpers.h declares it and its three landed callers bind it; the creature by const reference (the same pointer).
+C3DVector FABLE_FASTCALL NThingShot::GetCreatureFireAtPos(const CThing& creature)
 {
-    return NTargeting::GetTargetingPositionOnThing(CMainGameComponent::Get()->PeekWorld(), *thing, 1.0f);
+    return NTargeting::GetTargetingPositionOnThing(CMainGameComponent::Get()->PeekWorld(), creature, 1.0f);
 }

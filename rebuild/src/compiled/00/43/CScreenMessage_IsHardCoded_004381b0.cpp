@@ -1,3 +1,4 @@
+// Leaf: ?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ
 // CScreenMessage::IsHardCoded() const -- true when the message text starts with the "(HC)" hard-coded marker
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004381B0, length 117 bytes (+11 int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("(HC)" @ 0x0123172C, length -1),
@@ -34,6 +35,9 @@ private: public:
     void* m_pData;
 };
 
+// Naming (N3 S1_NST1): Ego_r + FableWin nest CScreenMessage in namespace NPlayerGui (player_gui.obj; engine/CPlayerGui.h forward declares
+// NPlayerGui::CScreenMessage); the row keeps its local layout model.
+namespace NPlayerGui {
 class CScreenMessage {
 public:
     bool IsHardCoded() const;
@@ -43,8 +47,10 @@ private:
     long        NumberOfCharactersShowing;           // +0x08
     long        LinesInText;                         // +0x0C
 };
+}
 
-bool CScreenMessage::IsHardCoded() const
+// ?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ
+bool NPlayerGui::CScreenMessage::IsHardCoded() const
 {
     CCharString marker("(HC)");
     return ((CWideString*)&Text)->ToCharString().StartsWith(marker);
