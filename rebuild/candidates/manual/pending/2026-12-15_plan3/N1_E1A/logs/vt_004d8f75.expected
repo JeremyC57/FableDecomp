@@ -1,0 +1,6 @@
+004d8f75.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d8f75.obj ??_7CTavernGameCoinBaseDef@@6B@ retail 0123d44c slots 25 BAD notes 0
+  0 OK 004d8f75 ??_ECTavernGameCoinBaseDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  20 BAD 004d5991 ?GetSizeofClass@CTavernGameCoinBaseDef@@UAEKXZ want ?CTavernGameCoinBaseDef_GetSizeofClass@@YIHXZ
+GATE2 BAD

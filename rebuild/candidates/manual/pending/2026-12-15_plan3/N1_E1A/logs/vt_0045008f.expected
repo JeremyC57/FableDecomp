@@ -1,0 +1,7 @@
+0045008f.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0045008f.obj ??_7CGuildMasterDef@@6B@ retail 01232a84 slots 25 BAD notes 0
+  0 OK 0045008f ??_ECGuildMasterDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 004530bb ?Transfer@CGuildMasterDef@@UAEXAAVCPersistContext@@@Z want ?CGuildMasterDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
+  19 BAD 00454248 ?Copy@CGuildMasterDef@@UAEXPBVCDefClassBase@@@Z want ?Copy@CGuildMasterDef@@QAEXPBV1@@Z
+GATE2 BAD

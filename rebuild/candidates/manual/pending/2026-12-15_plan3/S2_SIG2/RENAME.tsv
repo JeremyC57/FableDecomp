@@ -1,0 +1,3 @@
+old	new	address	note
+??0CV_ChickenKickingScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e62830	the self (respell_batch)
+??0CQuestScriptObject@@QAE@PAXPAVCGameScriptInterface@@@Z	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e62830	a definition inside the object with no retail target (HAND, map only) (respell_batch)
