@@ -410,6 +410,24 @@ public:
     bool SetQuestAsFailed(const CCharString& quest_name, bool a, const CWideString& text, bool b);   // 0x004B2280
     void DeactivateQuest(const CCharString& quest_name, unsigned long frames);                       // 0x004B43D0
 #endif
+#if defined(FABLE_RETAIL_CQUESTMANAGER_DEACTIVATEQUEST_PRIVATE) && defined(FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST) && !(defined(FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS) && defined(FABLE_RETAIL_QUEST_MANAGER_DEACTIVATE))
+    // Add-only opt-in (N3 S1_QM2, row 0x004B43D0 DeactivateQuest(const CCharString&, unsigned long)): Ego_r.pdb + FableWin.pdb
+    // ?DeactivateQuest@CQuestManager@@AAEXV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@K@Z, the private overload out of line at
+    // 0x004B3A20 (the QUEST_MANAGER_DEACTIVATE block declares the same member inside the ACTIVATEMULTIPLEQUESTS layout). Declaration only.
+private:
+    void DeactivateQuest(CCountedPointer<CActiveQuest> quest, unsigned long reason);                 // 0x004B3A20
+public:
+#endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_SETQUESTWORLDMAPOFFSET
+    // Add-only opt-in (N3 S1_QM2, row 0x004AF6D0): Ego_r.pdb + FableWin.pdb
+    // ?SetQuestWorldMapOffset@CQuestManager@@QAEXABVCCharString@@ABVC2DCoordI@@@Z, out of line in retail at 0x004AF6D0. Declaration only.
+    void SetQuestWorldMapOffset(const CCharString& quest_name, const class C2DCoordI& offset);       // 0x004AF6D0
+#endif
+#if defined(FABLE_RETAIL_CQUESTMANAGER_GETREGISTEREDQUESTFROMINDEX) && defined(FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE)
+    // Add-only opt-in (S1_QM2, row 0x004AF3C0): Ego_r.pdb + FableWin.pdb ?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z,
+    // out of line in retail at 0x004AF3C0 (needs the typed RegisteredQuestNames of the SAVEGAMESTATE layout). Declaration only.
+    const CCharString& GetRegisteredQuestFromIndex(long index) const;                                // 0x004AF3C0
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_BOASTUI
 #if defined(FABLE_RETAIL_CQUESTMANAGER_REGIONLOCK) || defined(FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE)
 #error FABLE_RETAIL_CQUESTMANAGER_BOASTUI is not combined with the REGIONLOCK / LOADGAMESTATE layouts yet

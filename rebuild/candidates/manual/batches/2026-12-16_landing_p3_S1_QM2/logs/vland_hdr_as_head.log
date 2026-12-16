@@ -1,0 +1,12 @@
+addr       parity           behav  name
+005fd0f0   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+005fd0f0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+005fd0f0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+005fd0f0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+005fd0f0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005fd0f0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005fd0f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fd0f0   RELOCATION_MATCH PASS   FindQuestsForActiveRegion
+
+WINS: 1
+  005fd0f0 RELOCATION_MATCH CTCInventoryMap::?FindQuestsForActiveRegion@CTCInventoryMap@@AAEXXZ

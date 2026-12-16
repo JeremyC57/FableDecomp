@@ -1,0 +1,2 @@
+?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z
+?SetQuestWorldMapOffset@CQuestManager@@QAEXABVCCharString@@ABVC2DCoordI@@@Z

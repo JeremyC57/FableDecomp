@@ -1,0 +1,11 @@
+??0__false_type@@QAE@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?begin@CActiveQuestList@@QBEPAUCActiveQuestNode@@XZ
+?begin@CCoordVector@@QAEPAVC2DCoordI@@XZ
+?clear@CCoordVector@@QAEXXZ
+?copy@CCoordVector@@SAPAVC2DCoordI@@PAV2@00@Z
+?end@CActiveQuestList@@QBEPAUCActiveQuestNode@@XZ
+?end@CCoordVector@@QAEPAVC2DCoordI@@XZ
+?erase@CCoordVector@@QAEPAVC2DCoordI@@PAV2@0@Z
+?push_back@CCoordVector@@QAEXABVC2DCoordI@@@Z

@@ -1,0 +1,3 @@
+# leaf ?SetQuestWorldMapOffset@CQuestManagerRetail@@QAEXABVCCharString@@ABVC2DCoordI@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?SameString@@YA_NPAVCCharStringData@@0@Z
+NOADDR	NOADDR	-	-	pickany	93	-	n	n	?FindActiveQuest@CQuestManagerRetail@@QBE_NABVCCharString@@AAPAUCActiveQuest@@@Z

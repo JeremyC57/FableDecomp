@@ -5704,7 +5704,7 @@ va	section	kind	evidence
 0x013BD6F8	.data	bound	?g_HyperlinkHovered@@3HA (witness 0099d660)
 0x013BD700	.data	bound	?Buffer@?L@??ErrorDialogProc@@YGHPAUHWND__@@IIJ@Z@4PADA (witness 0099d8c0)
 0x013BD800	.data	bound	?g_CCharStringInstanceCount@@3JA (witness 0099ed10)
-0x013BD804	.data	bound	?g_EmptyQuestName@@3VCCharString@@A (witness 004af3c0)
+0x013BD804	.data	bound	?g_defaultQuestName@@3VCCharString@@A (witness 004b0540)
 0x013BD808	.data	bound	?GFontTextureCacheUpdateMask@?A0xf7be5942@@3PAEA (witness 009a2000)
 0x013BDA24	.data	bound	?textureCacheMem@?A0x837960d0@@3PAEA (witness 009a3640)
 0x013BDA28	.data	bound	?textureCacheSize@?A0x837960d0@@3KA (witness 009a3640)

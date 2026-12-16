@@ -1,0 +1,5 @@
+?ContainsRegion@CActiveQuest@@QBE_NABVCRegion@@@Z	004afd80
+?DeactivateQuest@CQuestManager@@QAEXV?$CCountedPointer@UCActiveQuest@@@@K@Z	004b3a20
+?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEPAVCCharString@@J@Z	004af3c0
+?SetQuestWorldMapOffset@CQuestManagerRetail@@QAEXABVCCharString@@ABVC2DCoordI@@@Z	004af6d0
+?g_EmptyQuestName@@3VCCharString@@A	013bd804

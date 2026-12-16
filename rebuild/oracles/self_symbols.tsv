@@ -2388,12 +2388,12 @@ address	symbol	status	leaf_given
 004af290		NOT_GRADED	IsBetweenQuestStartAndFinishScreens
 004af300	?ActivateFeat@CQuestManager@@QAE_NJ@Z	RELOCATION_MATCH	ActivateFeat
 004af350	?GetDayOrNightOnlyStringFromFullSectionName@CQuestManager@@QBE?AVCCharString@@ABV2@@Z	RELOCATION_MATCH	?GetDayOrNightOnlyStringFromFullSectionName@CQuestManager@@QBE?AVCCharString@@ABV2@@Z
-004af3c0	?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEPAVCCharString@@J@Z	RELOCATION_MATCH	GetRegisteredQuestFromIndex
+004af3c0	?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z	RELOCATION_MATCH	?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z
 004af3f0	?SetExpressionPerformed@CQuestManager@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	SetExpressionPerformed
 004af450	?SaveToGameStateScript@CRuntimeQuestPersistence@NQuestManager@@QAEXAAVCCharString@@@Z	RELOCATION_MATCH	SaveToGameStateScript
 004af560	?IsQuestCardActive@CQuestManager@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	?IsQuestCardActive@CQuestManager@@QBE_NABVCCharString@@@Z
 004af670	?GetAvailableQuestCardDefNameFromScriptName@CQuestManager@@QBEABVCCharString@@ABV2@@Z	RELOCATION_MATCH	GetAvailableQuestCardDefNameFromScriptName
-004af6d0	?SetQuestWorldMapOffset@CQuestManagerRetail@@QAEXABVCCharString@@ABVC2DCoordI@@@Z	RELOCATION_MATCH	SetQuestWorldMapOffset
+004af6d0	?SetQuestWorldMapOffset@CQuestManager@@QAEXABVCCharString@@ABVC2DCoordI@@@Z	RELOCATION_MATCH	?SetQuestWorldMapOffset@CQuestManager@@QAEXABVCCharString@@ABVC2DCoordI@@@Z
 004af740	?GetIndexFromRegisteredQuest@CQuestManager@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	GetIndexFromRegisteredQuest
 004af810	?IsBoastTaken@CQuestManager@@QAE_NJVCCharString@@@Z	RELOCATION_MATCH	IsBoastTaken
 004af880	?SetBoastAsFailed@CQuestManager@@QAEXJVCCharString@@@Z	RELOCATION_MATCH	SetBoastAsFailed

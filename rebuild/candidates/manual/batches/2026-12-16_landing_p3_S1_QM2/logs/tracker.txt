@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	004af6d0	split_fixable	->	agree_pdb	1	?SetQuestWorldMapOffset@CQuestManager@@QAEXABVCCharString@@ABVC2DCoordI@@@Z
+MOVE	004afd80	split_fixable	->	agree_pdb	1	?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
+MOVE	004b3a20	split_fixable	->	agree_pdb	1	?DeactivateQuest@CQuestManager@@AAEXV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,9 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16432 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 2092 landed candidate objects
+orphan check: symbol cache 2092 hits, 0 compiled ($S/orphan_cache)
+  ?ContainsRegion@CActiveQuest@@QBE_NABVCRegion@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeactivateQuest@CQuestManager@@QAEXV?$CCountedPointer@UCActiveQuest@@@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEPAVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetQuestWorldMapOffset@CQuestManagerRetail@@QAEXABVCCharString@@ABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_EmptyQuestName@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared

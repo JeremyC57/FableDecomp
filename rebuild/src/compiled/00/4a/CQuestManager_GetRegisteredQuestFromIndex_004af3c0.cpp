@@ -1,51 +1,27 @@
-// CQuestManager::GetRegisteredQuestFromIndex(long)
+// CQuestManager::GetRegisteredQuestFromIndex(long) const -- the registered quest name at index, or the shared empty name when out of range
+// Leaf: ?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004AF3C0, oracle length 38 bytes.
-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
-//
-// Retail bytes:  mov eax,[esp+4] ; test eax,eax ; jl E ; mov edx,[ecx+30h] ; sub edx,[ecx+2Ch] ; sar edx,2 ; cmp eax,edx ; jae E ; mov ecx,[ecx+2Ch] ; lea eax,[ecx+eax*4] ; ret 4 ; E: mov eax,offset g_EmptyQuestName ; ret 4
-// RegisteredQuestNames is a std::vector<CCharString> (4-byte elements). In the shipped binary a
-// std::vector is {first, last, end} (12 bytes, `first` at +0), 4 bytes smaller than in Ego_r.pdb;
-// the two containers before it move the vector from the header's +0x34 to +0x2C, hence the
-// retail-offset view. Out of range indices (negative, or >= size as an unsigned compare) return
-// the shared empty name at 0x013BD804 instead of null.
-//
-// Lane feedback: a raw `first[index]` keeps `first` in a register and speculates the `lea` before the
-// branch (34 bytes); the retail-vector iterator object reproduces the reload. RELOCATION_MATCH.
-// Retail std::vector (12 bytes: first/last/end, no allocator slot) with an iterator OBJECT.
-// VC7.1 does not fold `*(begin() + n)` through the iterator temporary the way it folds
-// `first[n]`: the element pointer is materialised and the `first` load is not reused, which
-// is exactly the retail instruction order. A plain `first[n]` differs by 2-4 bytes.
-template<class T> struct CRetailVector {
-    T* first; T* last; T* end_of_storage;
-    struct iterator {
-        T* p;
-        explicit iterator(T* q) : p(q) {}
-        iterator operator+(long n) const { return iterator(p + n); }
-        T& operator*() const { return *p; }
-    };
-    iterator begin() { return iterator(first); }
-    unsigned long size() const { return (unsigned long)(last - first); }
-    T& operator[](unsigned long n) { return *(begin() + n); }
-};
+// Retail bytes:  mov eax,[esp+4] ; test eax,eax ; jl E ; mov edx,[ecx+30h] ; sub edx,[ecx+2Ch] ; sar edx,2 ; cmp eax,edx ; jae E ; mov ecx,[ecx+2Ch] ; lea eax,[ecx+eax*4] ; ret 4 ; E: mov eax,offset CCharString::NullString ; ret 4
+// Name: Ego_r.pdb + FableWin.pdb ?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z (public const, returns a const
+//   reference; the binders 0x00893570 / 0x00893690 / 0x00893730 / 0x008937D0 already spell it). The out-of-range result 0x013BD804 is
+//   CCharString::NullString (?NullString@CCharString@@2V1@A, NF219).
+// S1_QM2 (PLAN4 agent B, the CQuestManager header round): ported onto engine/CQuestManager.h (the typed RegisteredQuestNames +0x2C of the
+//   SAVEGAMESTATE layout and the add-only opt-in FABLE_RETAIL_CQUESTMANAGER_GETREGISTEREDQUESTFROMINDEX). Was the stand-in
+//   ?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEPAVCCharString@@J@Z with a local retail-vector model and g_EmptyQuestName.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_NULLSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
+#define FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_GETREGISTEREDQUESTFROMINDEX
+#include "fable_string.h"
+#include "engine/CQuestManager.h"
 
-class CCharString { public: void* PStringData; };
-
-extern CCharString g_EmptyQuestName;       // 0x013BD804 -- returned for an out-of-range index
-
-// Retail CQuestManager view: RegisteredQuestNames (vector<CCharString>) at +0x2C (PDB +0x34).
-struct CQuestManager_Retail {
-    unsigned char              _pad_0x00[0x2C];
-    CRetailVector<CCharString> RegisteredQuestNames;   // +0x2C
-    CCharString* GetRegisteredQuestFromIndex(long index);
-};
-
-CCharString* CQuestManager_Retail::GetRegisteredQuestFromIndex(long index)
+const CCharString& CQuestManager::GetRegisteredQuestFromIndex(long index) const
 {
-    // Negative or past-the-end index => the shared empty name; `size()` is `(last-first)>>2`
-    // straight from memory and the element pointer is re-derived through the iterator, which
-    // is why retail reloads `[ecx+2Ch]` after the bounds check.
-    if (index >= 0 && (unsigned long)index < this->RegisteredQuestNames.size())
-        return &this->RegisteredQuestNames[index];
-    return &g_EmptyQuestName;
+    if (index >= 0 && (unsigned long)index < RegisteredQuestNames.size())
+        return RegisteredQuestNames[index];
+    return CCharString::NullString;
 }

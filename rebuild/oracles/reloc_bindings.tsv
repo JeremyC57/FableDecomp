@@ -12137,7 +12137,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPathNameForFileName@CWorld@@QBE?AVCWideString@@ABV2@@Z	0049ef50	004a3200
 ??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z	004a8d80	004a9da0
 ?g_ZeroVector@@3VC3DVector@@A	0143e8e0	00d6b240
-?g_EmptyQuestName@@3VCCharString@@A	013bd804	004af3c0
 ?OnScriptedEntityActivated@CScriptBase@@QAEX_KAAVCScriptThing@@@Z	00cb8960	004afa60
 ?OnScriptedEntityDeactivated@CScriptBase@@QAEX_KAAVCScriptThing@@_N@Z	00cb88b0	004afb00
 ?OnRegionLoaded@CScriptBase@@QAEXABVCCharString@@@Z	00cb7b00	004afc00
@@ -12155,7 +12154,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FindRegion@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z	004b7550	004b3860
 ?_M_insert_overflow@CRegionVector@@QAEXPAPBVCRegion@@ABQBV2@ABU__true_type@@I_N@Z	004ba640	004b3860
 ?AddPRegion@CActiveQuest@CQuestManager@@QAEXPBVCRegion@@@Z	004b3860	004b3900
-?DeactivateQuest@CQuestManager@@QAEXV?$CCountedPointer@UCActiveQuest@@@@K@Z	004b3a20	004b43d0
 ?Reset@?$CCountedPointer@VCGameScriptThingManager@@@@QAEXPAVCGameScriptThingManager@@@Z	004bb9d0	004b4590
 ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@	01239370	004b4770
 ?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z	004b02f0	004b4c50
@@ -43424,7 +43422,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CompareStrings@@YIJPBD0@Z	00411570	00811100
 ?ConnectHorizantalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z	00a793d0	00a7a650
 ?ConnectVerticalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z	00a79680	00a7a650
-?ContainsRegion@CActiveQuest@@QBE_NABVCRegion@@@Z	004afd80	005fd0f0
 ?Copy@CBaseDef@@QAEXPBVCDefClassBase@@@Z	00431f10	004e3fd0
 ?Copy@SubMember@@QAEXPBU1@@Z	00471832	004ebbf2
 ?Copy_004611f5@SubDef@@QAEXPBX@Z	004611f5	004611d6

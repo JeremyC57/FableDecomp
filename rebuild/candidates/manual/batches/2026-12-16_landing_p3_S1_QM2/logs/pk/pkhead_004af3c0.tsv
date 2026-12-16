@@ -1,0 +1,7 @@
+# leaf ?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEPAVCCharString@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@VCCharString@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$CRetailVector@VCCharString@@@@QBEAAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailVector@VCCharString@@@@QAE@PAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?begin@?$CRetailVector@VCCharString@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??Hiterator@?$CRetailVector@VCCharString@@@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@VCCharString@@@@QAEAAVCCharString@@K@Z

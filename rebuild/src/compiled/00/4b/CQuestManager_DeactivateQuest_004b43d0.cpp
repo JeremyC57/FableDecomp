@@ -10,57 +10,31 @@
 // quest object is a named local (inline member reads keep it in ecx and shift the compare registers).
 // Leaf: ?DeactivateQuest@CQuestManager@@QAEXABVCCharString@@K@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members m_count->RefCount are the header CCPPointerInfo's (same offsets).
-#include "fable_compiler.h"
-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
+// S1_QM2 (N3 S1 round 5, the CQuestManager header round): the row is ported onto engine/CQuestManager.h. The private overload it
+//   calls binds the Ego_r.pdb + FableWin.pdb ?DeactivateQuest@CQuestManager@@AAEXV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@K@Z
+//   (CActiveQuest nested in CQuestManager, `V` key; private `A`), the spelling its landed self 0x004B3A20 defines: the header's typed
+//   ActiveQuests list (+0x38, FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE, which also makes the manager a friend of the record for QuestName
+//   +0x30), the private overload (the add-only opt-in FABLE_RETAIL_CQUESTMANAGER_DEACTIVATEQUEST_PRIVATE) and the public one (FABLE_RETAIL_CQUESTMANAGER_FAILQUEST). Were the
+//   stand-ins a global struct CActiveQuest, a hand-made list node, a local CQuestManager and a local CCharString with its equality.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
+#define FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_DEACTIVATEQUEST_PRIVATE
+#define FABLE_RETAIL_CQUESTMANAGER_FAILQUEST
+#include "fable_string.h"
+#include "engine/CQuestManager.h"
 
-class CCharString { public:
-    CCharStringData* PStringData;
-};
-
-FABLE_FORCEINLINE bool SameText(const CCharStringData* a, const CCharStringData* b)
+void CQuestManager::DeactivateQuest(const CCharString& quest_name, unsigned long reason)
 {
-    if (a == b)
-        return true;
-    if (a && b && a->m_length == b->m_length)
-        return Compare_00411570(a->m_pData, b->m_pData) == 0;
-    return false;
-}
-
-#include "engine/CCountedPointer.h"
-
-
-struct CActiveQuest {
-    unsigned char _pad_0x00[0x30];
-    CCharString   QuestName;                       // +0x30
-};
-
-struct CActiveQuestNode {                          // list node: next, prev, CCountedPointer<CActiveQuest>
-    CActiveQuestNode*             next;
-    CActiveQuestNode*             prev;
-    CCountedPointer<CActiveQuest> quest;           // +0x08
-};
-
-class CQuestManager { public:
-    unsigned char     _pad_0x00[0x38];
-    CActiveQuestNode* ActiveQuests;                // +0x38 (head node)
-    void DeactivateQuest(CCountedPointer<CActiveQuest> quest, unsigned long reason);   // 0x004B3A20
-    void DeactivateQuest(const CCharString& questName, unsigned long reason);
-};
-
-void CQuestManager::DeactivateQuest(const CCharString& questName, unsigned long reason)
-{
-    CActiveQuestNode* head = ActiveQuests;
-    CActiveQuestNode* node = head->next;
-    if (node != head) {
-        const CCharStringData* key = questName.PStringData;
-        do {
-            CActiveQuest* quest = node->quest.Data;
-            if (SameText(quest->QuestName.PStringData, key)) {
-                DeactivateQuest(node->quest, reason);
-                return;
-            }
-            node = node->next;
-        } while (node != head);
+    for (std::list<CCountedPointer<CActiveQuest> >::iterator it = ActiveQuests.begin(); it != ActiveQuests.end(); ++it) {
+        CActiveQuest* quest = it->Data;
+        if (quest->QuestName == quest_name) {
+            DeactivateQuest(*it, reason);
+            return;
+        }
     }
 }
