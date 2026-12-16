@@ -1,5 +1,4 @@
 address	symbol	basis
-00540320	?KeyPressed@CEditBox@NUISystem@@UAEXG@Z	best-evidence:pdb-name-wchar-mangling
 00401b80	?GFUninitialise@@YAXXZ	one-source:caller-binding
 00401c00	?GFHandleSystemInitError@@YGXK@Z	one-source:caller-binding
 00401f30	?GFGetBuildNumber2@@YAXXZ	one-source:caller-binding
@@ -155,8 +154,6 @@ address	symbol	basis
 009e7c00	?Add@?$CVectorMap@VCCharString@@UCSymbolInfo@@UCCompareString@@@@QAEXABVCCharString@@ABUCSymbolInfo@@@Z	one-source:caller-binding
 009fc810	?GetTextureQuadUVs@CGraphicFrameData@@QBE?AUCTextureQuadUVs@@XZ	one-source:caller-binding
 00a03530	??1CScopedCritical@@QAE@XZ	one-source:caller-binding
-00a03cb0	?SetAsCharPressed@CInputEvent@@QAEXGN@Z	best-evidence:pdb-name-wchar-mangling
-00a03ce0	?SetAsCharReleased@CInputEvent@@QAEXGN@Z	best-evidence:pdb-name-wchar-mangling
 00a0b630	?Load@CSoundBankLH@@UAEXABVCWideString@@@Z	one-source:caller-binding
 00a0b790	?GetSampleInfo@CSoundBankLH@@QAEEJJPAJ000@Z	one-source:caller-binding
 00a0b850	?GetSampleValue@CSoundBankLH@@QAEEJPAJ@Z	one-source:caller-binding
@@ -949,7 +946,6 @@ address	symbol	basis
 01396868	?g_AllocatorInfo@@3PAUCAllocatorInfo@@A	style
 01396c5c	?g_bAbortResourceLoads@@3_NA	style
 0139703c	?TextureTransformStates@@3QBJB	style
-01397130	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb3b48a3b@@3VC3DVector@@A	one-source:egod
 0139723c	?g_PhysicsMeshReadPriority@@3W4EThreadedFilePriority@@A	style
 01397240	?g_MeshReadPriority@@3W4EThreadedFilePriority@@A	style
 01397244	?g_AnimationReadPriority@@3W4EThreadedFilePriority@@A	style
@@ -1106,7 +1102,6 @@ address	symbol	basis
 013b8684	?g_Language@@3KA	style
 013b86a4	?g_immediatePresent@@3_NA	style
 013b86a8	?g_MemLogIndex@@3JA	style
-013b86ac	?BRequireUnpause@?3??Update@CMainGameComponent@@MAEXXZ@4_NA	one-source:pdb
 013b86c0	?g_TextLanguage@@3JA	style
 013b86c4	?g_miniMapFlag@@3EA	style
 013b86c5	?g_SprintEnabled@@3_NA	style
@@ -1547,40 +1542,10 @@ address	symbol	basis
 00c89aa0	?ProcessCrossfeed@CFloatShortReverbModule@@QAEXPBM00I@Z	one-source:gamecoda-sdk
 00c89b40	?ProcessInput_GetFeedbackData_SseOptimisation@CFloatShortReverbModule@@QAEXPAMI@Z	one-source:gamecoda-sdk
 00c89b60	?ProcessInput_MixInputs_SseOptimisation@CFloatShortReverbModule@@QAEXPBUCFloatShortReverbModuleParams@@PBVCFloatCyclicBuffer@@PAM2I@Z	one-source:gamecoda-sdk
-013b8778	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x5861593c@@3VCCharString@@A	one-source:egor-pdb-initializer
-013b8a7c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x5c8fffb5@@3VCCharString@@A	one-source:egor-pdb-initializer
-013b8bc4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xb41d3c3b@@3VCCharString@@A	one-source:egor-pdb-initializer
-013ba878	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xdd92888c@@3VCCharString@@A	one-source:egor-pdb-initializer
-013ba884	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x8d516dee@@3VCCharString@@A	one-source:egor-pdb-initializer
-013ba894	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x361ea95f@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bab18	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x401eb551@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bab1c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xf34eebc5@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bab28	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc30fb71b@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bad2c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x7279e915@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bada4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x2b7c9161@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bada8	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3b43a52b@@3VCCharString@@A	one-source:egor-pdb-initializer
-013baddc	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x15fa76f0@@3VCCharString@@A	one-source:egor-pdb-initializer
-013badf0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x90fad426@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bae08	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x73696fd0@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bae0c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x63565b9a@@3VCCharString@@A	one-source:egor-pdb-initializer
-013baf58	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xf7794bc3@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bafa0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xd1df023d@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bafa4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc1e03677@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bb668	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xe60242f2@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bb694	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x7edc6e07@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bb6c0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x6ee35a4d@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bb734	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xea605068@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bb740	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x0bc56c7d@@3VCCharString@@A	one-source:egor-pdb-initializer
-013bc3a8	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x42531127@@3VCCharString@@A	one-source:egor-pdb-initializer
 00c6e790	?MixFadeIn@CSalRenderDisable@@CAXPBFPBUFilterPan@@PAH@Z	one-source:gamecoda-sdk
 00c6e820	?MixFadeOut@CSalRenderDisable@@CAXPBFPBUFilterPan@@PAH@Z	one-source:gamecoda-sdk
 00c6da40	?MixFadeIn@CSalRenderPan@@CAXPBFPBUFilterPan@@PAH@Z	one-source:gamecoda-sdk
 00c6dad0	?MixFadeOut@CSalRenderPan@@CAXPBFPBUFilterPan@@PAH@Z	one-source:gamecoda-sdk
-0137dce8	?font_size@?1??Draw@CDrawBettingHUD@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z@4MA	one-source:pdb
-0138c690	?MIN_DIST_FROM_SELLER@@3MA	one-source:pdb
-013bd700	?Buffer@?L@??ErrorDialogProc@@YGHPAUHWND__@@IIJ@Z@4PADA	one-source:pdb
-013d277c	_nav_layer	one-source:pdb
-013d277d	_output_nav_data	one-source:pdb
 00c1bf00	?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z	style
 00c62370	?GetRandomPointInSphere@@YG?AVC3DVector@@M@Z	style
 00991c10	?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z	style
@@ -1588,48 +1553,7 @@ address	symbol	basis
 00aacfb0	?Commit@CSoundReceiverLH@@QAEXXZ	one-source:caller-binding
 00c44860	?SetDirect@C2DAudioObject@@QAEXJ@Z	one-source:caller-binding
 00c6b260	_salFrameFloatToInt	one-source:gamecoda-sdk
-00a5fac0	?GetChar@CInkeyBuffer@@QAE_NPAGPA_N@Z	best-evidence:pdb-name-wchar-mangling
 00c6b5d0	_salFrameIntToFloatInplace	one-source:gamecoda-sdk
-00404f60	?GetTextExtent@CIMEFont@NUISystem@@UAEXPBGPAK1@Z	best-evidence:pdb-name-wchar-mangling
-00405020	?DrawTextW@CIMEFont@NUISystem@@UAEXPBG@Z	best-evidence:pdb-name-wchar-mangling
-00406e30	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z	best-evidence:pdb-name-wchar-mangling
-00416056	?InitEventPackageLoading@CMainGameComponent@@IAE_NPBG@Z	best-evidence:pdb-name-wchar-mangling
-004160cc	?InitEventPackageSaving@CMainGameComponent@@IAE_NPBG@Z	best-evidence:pdb-name-wchar-mangling
-0042d4f7	?SetKeyPressed@CManager@NUISystem@@UAEXG@Z	best-evidence:pdb-name-wchar-mangling
-0042d506	?GetKeyPressed@CManager@NUISystem@@UAEGXZ	best-evidence:pdb-name-wchar-mangling
-00437260	??0CWStringParser@@QAE@PBG@Z	best-evidence:pdb-name-wchar-mangling
-0048da89	?GetStringWidth@CFontBank@@QBEMPBG@Z	best-evidence:pdb-name-wchar-mangling
-0048dbf9	?GetNumberOfCharactersOfTypeInString@@YIJABVCWideString@@G@Z	best-evidence:pdb-name-wchar-mangling
-00997880	?GetItemFromPath@NFile@@YI_NPBGKPAG@Z	best-evidence:pdb-name-wchar-mangling
-00999760	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z	best-evidence:pdb-name-wchar-mangling
-00999850	?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z	best-evidence:pdb-name-wchar-mangling
-0099af00	??BCWideString@@QBEPBGXZ	best-evidence:pdb-name-wchar-mangling
-0099af10	?GetAsCharArray@CWideString@@QBEPBGXZ	best-evidence:pdb-name-wchar-mangling
-0099b150	??9CWideString@@QBE_NPBG@Z	best-evidence:pdb-name-wchar-mangling
-0099b1d0	??9CWideString@@QBE_NG@Z	best-evidence:pdb-name-wchar-mangling
-0099b3c0	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	best-evidence:pdb-name-wchar-mangling
-0099b6b0	??0CWideString@@QAE@PBG@Z	best-evidence:pdb-name-wchar-mangling
-0099b770	?SetAsSubString@CWideString@@QAEXPBGJ@Z	best-evidence:pdb-name-wchar-mangling
-0099b800	??4CWideString@@QAEABV0@PBG@Z	best-evidence:pdb-name-wchar-mangling
-0099b860	??4CWideString@@QAEABV0@G@Z	best-evidence:pdb-name-wchar-mangling
-0099b940	??YCWideString@@QAEABV0@PBG@Z	best-evidence:pdb-name-wchar-mangling
-0099b9a0	??YCWideString@@QAEABV0@G@Z	best-evidence:pdb-name-wchar-mangling
-0099ba70	?Sprintf@CWideString@@QAAXPBGZZ	best-evidence:pdb-name-wchar-mangling
-0099bb80	?SprintfDynamic@CWideString@@QAAXPBGZZ	best-evidence:pdb-name-wchar-mangling
-0099bf30	??H@YI?AVCWideString@@ABV0@PBG@Z	best-evidence:pdb-name-wchar-mangling
-0099c120	??H@YI?AVCWideString@@ABV0@G@Z	best-evidence:pdb-name-wchar-mangling
-0099cc40	??0CWideStringData@@QAE@PBGJ@Z	best-evidence:pdb-name-wchar-mangling
-009bce70	?GetCharWidthW@CXMVPlayer@@SIIG@Z	best-evidence:pdb-name-wchar-mangling
-009e19b0	?GFStringToFloat@@YIMPBG@Z	best-evidence:pdb-name-wchar-mangling
-009e1a80	?GFStringToInt@@YIJPBG@Z	best-evidence:pdb-name-wchar-mangling
-009e4c70	?GetDriveFromPath@CDriveManager@@AAEGPBG@Z	best-evidence:pdb-name-wchar-mangling
-009e4cb0	?GetItemFromPath@CDriveManager@@AAE_NPBGKPAG@Z	best-evidence:pdb-name-wchar-mangling
-00a03b80	?GetChar@CInputEvent@@QBEGXZ	best-evidence:pdb-name-wchar-mangling
-00a0c8e0	?Init@CWStringParser@@QAEXPBG@Z	best-evidence:pdb-name-wchar-mangling
-00a0ca20	?InitAsInteger@CWParsedItem@@QAEXPBGK@Z	best-evidence:pdb-name-wchar-mangling
-00a0ca90	?InitAsFloat@CWParsedItem@@QAEXPBGK@Z	best-evidence:pdb-name-wchar-mangling
-00a0cbb0	?ReadAsStringUntilCharacter@CWStringParser@@QAE_NGPAVCWParsedItem@@@Z	best-evidence:pdb-name-wchar-mangling
-00a10a60	?TokenizeW@WordWrap_String@@QAEHPAPAG@Z	best-evidence:pdb-name-wchar-mangling
 00c4d1d1	??1CReverbConstants@@UAE@XZ	one-source:gamecoda-sdk
 00c53400	??0CHLRvbParams@@QAE@XZ	one-source:gamecoda-sdk
 00c55070	??0CSalRenderPanDelaySSE2@@QAE@XZ	one-source:gamecoda-sdk
@@ -1715,8 +1639,6 @@ address	symbol	basis
 00c0be20	?CopyBeforeWrite@CString@@QAEXXZ	style
 00c3d7b0	??1CCodaListener@@UAE@XZ	one-source:gamecoda-sdk
 012b5a80	??_7CCodaListener@@6B@	one-source:gamecoda-sdk
-01298860	_MAX_JUMP_OUT_DISTANCE	one-source:codex-p30-pdb-ldata-claim
-01298864	_MIN_JUMP_OUT_DISTANCE	one-source:codex-p30-pdb-ldata-claim
 00c4cf40	??1CCodaObject@@UAE@XZ	one-source:gamecoda-sdk
 00c4cf80	??_GCCodaObject@@UAEPAXI@Z	one-source:gamecoda-sdk
 012b8778	??_7CCodaObject@@6B@	one-source:gamecoda-sdk
@@ -1730,7 +1652,6 @@ address	symbol	basis
 01210ea7	?GetGainValue@CAudioParamBlock@@UAEMK@Z	style
 00c0af90	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	style
 01210e95	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	style
-0125d03c	_ROLL_MAGNITUDE_CUTOFF	one-source:pdb
 00c33690	_CODA_Commit@0	one-source:sdk
 00c3d460	?Commit@CCodaContext@@QAEXXZ	one-source:sdk
 00c33fd0	_CODA_3DSourceSetPosition@8	one-source:sdk
@@ -1753,7 +1674,6 @@ address	symbol	basis
 00c10d40	?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z	style
 00c34600	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	style
 00c20390	??0CSoundPosition@@QAE@XZ	style
-013d27e0	?output_world@?1??CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z@4_NA	one-source:pdb
 00c51f00	?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z	one-source:gamecoda-sdk
 00c68510	?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z	one-source:gamecoda-sdk
 00c51f50	?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z	one-source:gamecoda-sdk
@@ -1798,7 +1718,6 @@ address	symbol	basis
 012b91c0	?m_asStep@CImaAdpcmCodec@@0QBFB	one-source:xbox-sdk
 00c74ee0	?isPrime@@YA_NI@Z	one-source:gamecoda-sdk
 00c74f40	?nearestPrime@@YAII@Z	one-source:gamecoda-sdk
-013ce770	?szTemp@?1??WordWrap_FindNextLineA@@YIPBDPBDIPAPBD@Z@4PA_WA	pdb-local:wordwrap.obj
 00c5e2c0	?FrameUnlock@CSalOutputKS@@UAEXPAX@Z	one-source:gamecoda-sdk
 00a3ed30	?FindByName@CSoundManagerLH@@QAEPAVCSoundAtmosLH@@ABVCCharString@@@Z	TLC physical caller and shared typed audio interface
 00a3ed90	?AddAtmos2Map@CSoundManagerLH@@UAE_NABVCCharString@@JMMM@Z	TLC physical caller and shared typed audio interface
@@ -1858,10 +1777,6 @@ address	symbol	basis
 00a42100	?Update@?$CVectorMap@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@V?$CKeyPairCompareLess@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@@@@QAEXXZ	TLC physical caller and shared STLport 4.6.2 algorithm
 00aab910	??0CActiveSound@CSoundEmitterLH@@QAE@JPAVCSoundAtmosLH@@M@Z	TLC physical caller and shared typed audio interface
 00aac1d0	?PlayAtmos@CSoundEmitterLH@@UAEKABVCCharString@@@Z	TLC physical caller and shared typed audio interface
-00a3f340	?DeleteAllAtmoses@CSoundManagerLH@@UAEXXZ	Fable Anniversary 360 PDB public and TLC vtable slot 41
-008699a0	?find@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@2@@2@ABW4EObjectAugmentationType@@@Z	two-source:pdb-and-retail-caller
-0087c660	??RCTurningAnimCompare@?A0xcbb11ef1@@QBE_NPBVCAnimationEntry@@0@Z	two-source:pdb-and-retail-caller
-0087c6b0	??RCTurningAnimCompare@?A0x004357b6@@QBE_NPBVCAnimationEntry@@@Z	two-source:pdb-and-retail-caller
 00c590e0	?GetFrame@CSalMixer@@UAEXPAFI@Z	one-source:gamecoda-sdk
 01301cf4	_MAX_SECTION_SCORE	style
 00f3f820	?_M_clear@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXXZ	TLC physical caller and shared STLport 4.6.2 algorithm
@@ -2078,7 +1993,6 @@ address	symbol	basis
 00c4d7d0	?Resume@CSalOpenAL@@AAEXXZ	one-source:gamecoda-sdk (SDK 2.10 fork; body differs)
 00c4d8c0	?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z	one-source:gamecoda-sdk
 00c4d910	?BufferData@CSalOpenAL@@QAEXIHPAXII@Z	one-source:gamecoda-sdk
-013caa54	?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A	best-evidence:pdb-static-name
 013caa64	?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA	style
 00c56f70	?Create@CSalOutputDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	one-source:gamecoda-sdk
 00c57010	?Release@CSalOutputDs@@UAEXXZ	one-source:gamecoda-sdk
@@ -2117,7 +2031,6 @@ address	symbol	basis
 00c425e0	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z	style
 00992220	?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z	one-source:caller-binding
 009919c0	?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z	one-source:caller-binding
-00c1bab0	?GetPitchSendFaders@CSoundPlayParameters@@QBEGXZ	one-source:egor-pdb-fields
 00c20580	?ApplyTo@CSoundPlayParameterOverride@@QBEXAAUCSoundPlayParameters@@@Z	one-source:caller-binding
 00c25790	?GetXY@CVector3@@QBE?AVC2DVector@@XZ	style
 00c2a470	?Invoke@CVtable_012b4178@@UAEXPAUCGridCursor@@@Z	style

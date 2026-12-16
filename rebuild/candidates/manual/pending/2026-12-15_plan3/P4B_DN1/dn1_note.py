@@ -15,9 +15,12 @@ A line is annotated only when all of these hold:
     (--proven: a TSV whose first column is a datum address; agent B's P3_IDENTITY rows with r10_status proven_order_only).
 Every other line that lacks the note is an exception (EXCEPTIONS.tsv, with the reason): a name that now has a PDB source, an RTTI-labelled
 address, an agree_proc datum or an R10-proven datum. Those lines are retired by the kit that lands their proof, not annotated.
+A third class is held (HELD.tsv): the symbol is in no name set, but the line's basis (column 3) cites a PDB source (Ego_r / FableWin /
+Ego_d / a PDB local or the Anniversary PDB: the regex PDB_BASIS below), e.g. a PDB name re-mangled for VC7.1's wchar_t or an anonymous-
+namespace hash. "No PDB name found" would be false there, and the name is not proven at the address either: neither annotated nor listed.
 
 Without --write nothing in the tree changes: the script writes DIR/descriptive_names.tsv (the changed file), DIR/ANNOTATE.tsv,
-DIR/EXCEPTIONS.tsv and DIR/SUMMARY.txt. With --write it also replaces rebuild/oracles/descriptive_names.tsv. The rewrite keeps every
+DIR/EXCEPTIONS.tsv, DIR/HELD.tsv and DIR/SUMMARY.txt. With --write it also replaces rebuild/oracles/descriptive_names.tsv. The rewrite keeps every
 byte of the other lines (EOL, encoding, column count); a second run changes nothing. Run from anywhere; the repo is this file's tree
 unless FABLE_ROOT is set."""
 import argparse, hashlib, json, os, sys
@@ -26,6 +29,8 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline')); sys.dont_wri
 import naming_status as NS
 NOTE = 'no PDB / RTTI name found; insufficient naming evidence'
 HAS = 'insufficient naming evidence'
+import re
+PDB_BASIS = re.compile(r'pdb|ego[_ ]?[rd]\b|egor|egod|fablewin|anniversary', re.I)
 
 ap = argparse.ArgumentParser(); ap.add_argument('--rec'); ap.add_argument('--proven'); ap.add_argument('--out-dir', default='.')
 ap.add_argument('--write', action='store_true'); a = ap.parse_args()
@@ -50,7 +55,7 @@ if a.proven:
     for l in open(a.proven).read().splitlines()[1:]:
         q = l.split('\t')
         if q and q[0].strip(): proven.add(q[0].strip().lower())
-out, ann, exc = [lines[0]], [], []
+out, ann, exc, held = [lines[0]], [], [], []
 already = 0
 for l in lines[1:]:
     q = l.split('\t')
@@ -64,6 +69,7 @@ for l in lines[1:]:
     if addr in proc: why.append('agree_proc')
     if addr in proven: why.append('r10_proven')
     if why: exc.append((q[0], sym, ';'.join(why), basis)); out.append(l); continue
+    if PDB_BASIS.search(basis): held.append((q[0], sym, 'basis_cites_pdb', basis)); out.append(l); continue
     q[3] = (note.rstrip() + '; ' + NOTE) if note.strip() else NOTE
     out.append('\t'.join(q)); ann.append((q[0], sym, basis))
 new = eol.join(out + ([tail] if tail is not None else [])).encode('utf-8')
@@ -71,12 +77,14 @@ os.makedirs(a.out_dir, exist_ok=True)
 open(os.path.join(a.out_dir, 'descriptive_names.tsv'), 'wb').write(new)
 with open(os.path.join(a.out_dir, 'ANNOTATE.tsv'), 'w') as o:
     o.write('address\tsymbol\tbasis\n' + ''.join('\t'.join(x) + '\n' for x in ann))
+with open(os.path.join(a.out_dir, 'HELD.tsv'), 'w') as o:
+    o.write('address\tsymbol\treason\tbasis\n' + ''.join('\t'.join(x) + '\n' for x in held))
 with open(os.path.join(a.out_dir, 'EXCEPTIONS.tsv'), 'w') as o:
     o.write('address\tsymbol\treason\tbasis\n' + ''.join('\t'.join(x) + '\n' for x in exc))
 sha = lambda b: hashlib.sha1(b).hexdigest()
 summ = ['input %s (%d lines, sha1 %s)' % (os.path.relpath(src, ROOT), len(lines) - 1, sha(raw)),
-        'already noted %d; annotated %d; exceptions %d; total %d' % (already, len(ann), len(exc), already + len(ann) + len(exc)),
+        'already noted %d; annotated %d; exceptions %d; held (basis cites a PDB) %d; total %d' % (already, len(ann), len(exc), len(held), already + len(ann) + len(exc) + len(held)),
         'output sha1 %s; rec %s; proven %s (%d addresses); agree_proc addresses in rec %d' % (sha(new), a.rec or '-', a.proven or '-', len(proven), len(proc))]
-assert already + len(ann) + len(exc) == len(lines) - 1
+assert already + len(ann) + len(exc) + len(held) == len(lines) - 1
 open(os.path.join(a.out_dir, 'SUMMARY.txt'), 'w').write('\n'.join(summ) + '\n'); print('\n'.join(summ))
 if a.write: open(src, 'wb').write(new); print('wrote', src)
