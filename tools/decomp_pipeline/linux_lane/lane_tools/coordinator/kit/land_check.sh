@@ -324,7 +324,7 @@ step 5
 # 5. pk_all
 # PK_DEBT (EXTRA_RULES 2026-11-24, extended to respells / header ports by the 2026-12-15 ruling): a gained NEQ copy listed for this address is
 # excused only when tools/comdat_cmp.py finds it object-identical (selection, size, bytes, relocation symbols) to the HEAD emitter's copy
-pkdebt() { [ -s $NR/PK_DEBT.tsv ] || return 0; : > $L/pk/gained_$1.kept; while IFS=$'\t' read t sym; do e=$(awk -F'\t' -v a=$1 -v s="$sym" '$1==a && $2==s{print $3}' $NR/PK_DEBT.tsv | head -1)
+pkdebt() { [ -s $NR/PK_DEBT.tsv ] || return 0; : > $L/pk/gained_$1.kept; while IFS=$'\t' read t sym; do e=$(awk -F'\t' -v a=$1 -v s="$sym" '$1""==a"" && $2==s{print $3}' $NR/PK_DEBT.tsv | head -1)
     if [ -n "$e" ] && python3 $KT/comdat_cmp.py "$sym" $2 $L/debt/$e.obj > $L/COMDAT_CMP_${1}_$e.txt 2>&1; then echo "$1 pk debt (EXTRA_RULES 2026-11-24): $sym @ $t object-identical to landed $e's copy" | tee -a $L/PK_DEBT_used.txt
     else printf '%s\t%s\n' "$t" "$sym" >> $L/pk/gained_$1.kept; fi; done < $L/pk/gained_$1.tsv; mv $L/pk/gained_$1.kept $L/pk/gained_$1.tsv; }
 # (N1_TOOLS3) NQ: pk_all's NEQ and NEQ_AMBIG verdicts (NEQ_AMBIG: the symbol has two or more table homes, none EQ) count alike (N1_DIS-1).
@@ -469,9 +469,9 @@ if [ -s $NR/RENAME.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_new; plan $L/
     python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_new/$a.obj $fl > $L/own_new/$a.log 2>&1 || stop "new owner $a does not compile"
     # (tools02) the kit's `$L` lines are dropped and the compiler-local label map is regenerated from the two objects (same section and
     # value, storage class 3): numbers pinned when the kit was built go stale when an included header lands first (n10)
-    awk -F'\t' -v a=$a '(NR==1 || $3=="" || $3==a) && $1 !~ /^\$L/' $NR/RENAME.tsv > $L/own_new/RENAME_$a.tsv
+    awk -F'\t' -v a=$a '(NR==1 || $3=="" || $3""==a"") && $1 !~ /^\$L/' $NR/RENAME.tsv > $L/own_new/RENAME_$a.tsv
     python3 $KT/lmap.py $L/own_head/$a.obj $L/own_new/$a.obj | awk -F'\t' -v a=$a '{print $1"\t"$2"\t"a"\tcompiler-local label (regenerated at landing)"}' > $L/own_new/LMAP_$a.tsv || stop "lmap $a"
-    cat $L/own_new/LMAP_$a.tsv >> $L/own_new/RENAME_$a.tsv; nl=$(grep -c . $L/own_new/LMAP_$a.tsv); kl=$(awk -F'\t' -v a=$a '($3=="" || $3==a) && $1 ~ /^\$L/' $NR/RENAME.tsv | grep -c .)
+    cat $L/own_new/LMAP_$a.tsv >> $L/own_new/RENAME_$a.tsv; nl=$(grep -c . $L/own_new/LMAP_$a.tsv); kl=$(awk -F'\t' -v a=$a '($3=="" || $3""==a"") && $1 ~ /^\$L/' $NR/RENAME.tsv | grep -c .)
     [ "$nl$kl" = 00 ] || echo "  $a: \$L label lines: kit $kl, regenerated $nl"
     python3 $OBJEQ $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv > $L/OBJEQ_$a.txt 2>&1 || { cat $L/OBJEQ_$a.txt; stop "objeq_rename $a"; }
     echo "rename equality $a: $(tail -1 $L/OBJEQ_$a.txt)"; done < $L/own_new/plan.tsv; rm -rf $L/own_new; fi
@@ -482,9 +482,9 @@ step 7d
 if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/owners.txt > $L/own_leq/plan.tsv
   while IFS=$'\t' read a src fl; do grep -qP "^$a\t" $NR/LEAFEQ.tsv || continue
     python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_leq/$a.obj $fl > $L/own_leq/$a.log 2>&1 || stop "new owner $a does not compile (7d)"
-    awk -F'\t' -v a=$a 'BEGIN{print "old\tnew"} $1==a && NF>4{print $4"\t"$5}' $NR/LEAFEQ.tsv > $L/own_leq/map_$a.tsv
+    awk -F'\t' -v a=$a 'BEGIN{print "old\tnew"} $1""==a"" && NF>4{print $4"\t"$5}' $NR/LEAFEQ.tsv > $L/own_leq/map_$a.tsv
     python3 $KT/lmap.py $L/own_head/$a.obj $L/own_leq/$a.obj >> $L/own_leq/map_$a.tsv || stop "lmap $a (7d)"   # (tools02) `$L` labels the leaf may relocate against
-    hl=$(awk -F'\t' -v a=$a '$1==a{print $2}' $NR/LEAFEQ.tsv | head -1); nl=$(awk -F'\t' -v a=$a '$1==a{print $3}' $NR/LEAFEQ.tsv | head -1)
+    hl=$(awk -F'\t' -v a=$a '$1""==a""{print $2}' $NR/LEAFEQ.tsv | head -1); nl=$(awk -F'\t' -v a=$a '$1""==a""{print $3}' $NR/LEAFEQ.tsv | head -1)
     python3 $KT/leafeq.py $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
     echo "leaf equality $a: $(tail -1 $L/LEAFEQ_$a.txt)"; done < $L/own_leq/plan.tsv; rm -rf $L/own_leq; fi
 step 7b
