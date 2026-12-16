@@ -1,0 +1,3 @@
+datum	init	thunk	init_cache	thunk_cache	thunk_pairs	last_binder_standins	other_binders	includers_thunk	includers_init	copies	pending
+013bab0c	0121e160	012293f0	ok	ok	?Invoke@AutoTinyThunkTarget@@QAEXXZ@0099eae0;?g_AutoTinyThunkObject_013bab0c@@3UAutoTinyThunkTarget@@A@013bab0c	?g_AutoTinyThunkObject_013bab0c@@3UAutoTinyThunkTarget@@A@013bab0c(table:012293f0)	?Invoke@AutoTinyThunkTarget@@QAEXXZ@0099eae0:116	-	-	-	-
+013babd0	0121e480	012295f0	ok	ok	?Invoke@AutoTinyReverseLoopTarget@@QAEXXZ@0099eae0;?g_AutoTinyReverseLoopObjects_013babd0@@3PAUAutoTinyReverseLoopTarget@@A@013babd0	?g_AutoTinyReverseLoopObjects_013babd0@@3PAUAutoTinyReverseLoopTarget@@A@013babd0(table:012295f0)	?Invoke@AutoTinyReverseLoopTarget@@QAEXXZ@0099eae0:3	-	-	-	-

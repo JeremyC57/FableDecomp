@@ -1,0 +1,3 @@
+datum	initializer_row	thunk_address	verdict	cause	detail
+013bab0c	0121e160	012293f0	EQ	bytes and relocation targets equal	{"flags": "-", "e_syms": ["_$E1", "_$E2"], "e2_len": 10, "thunk_len": 10, "leaf": "_$E1", "e1_maps_e2_to": ["012293f0"], "e1_hard": [], "relocs": ["?GlobalSectionName@CLevelLoader@@2VCCharString@@A->013bab0c:ok", "??1CCharString@@QAE@XZ->0099eae0:ok"]}
+013babd0	0121e480	012295f0	EQ	bytes and relocation targets equal	{"flags": "-", "e_syms": ["_$E1", "_$E2"], "e2_len": 32, "thunk_len": 32, "leaf": "_$E1", "e1_maps_e2_to": ["012295f0"], "e1_hard": [], "relocs": ["?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B->013babd0:ok", "??1CCharString@@QAE@XZ->0099eae0:ok"]}

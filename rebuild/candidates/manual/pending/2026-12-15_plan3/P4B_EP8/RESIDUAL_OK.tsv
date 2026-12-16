@@ -1,0 +1,2 @@
+symbol	reason
+?AttitudeStrings@COpinionReactionManager@@2PAVCCharString@@A	the census matches COpinionReactionManager::AttitudeStrings, which every remaining binder spells as ?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B (the private static const of engine/COpinionReactionManager.h); only the public non-const spelling leaves

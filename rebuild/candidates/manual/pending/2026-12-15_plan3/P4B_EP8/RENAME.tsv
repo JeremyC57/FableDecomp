@@ -1,0 +1,4 @@
+old	new	address	note
+?g_DefaultSerialisationSectionName@@3VCCharString@@A	?GlobalSectionName@CLevelLoader@@2VCCharString@@A	004ca390	P4B_EP8: datum respell onto the PDB / shared-header spelling
+?g_DefaultSerialisationSectionName@@3VCCharString@@A	?GlobalSectionName@CLevelLoader@@2VCCharString@@A	004caa00	P4B_EP8: datum respell onto the PDB / shared-header spelling
+?AttitudeStrings@COpinionReactionManager@@2PAVCCharString@@A	?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B	0121e480	P4B_EP8: datum respell onto the PDB / shared-header spelling

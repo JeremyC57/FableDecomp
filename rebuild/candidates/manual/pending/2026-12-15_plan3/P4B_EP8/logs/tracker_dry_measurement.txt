@@ -1,0 +1,15 @@
+moves 5
+MOVE	0121e160	standin	->	agree_std	1	_$E1
+MOVE	012293f0	split_unknown	->	agree_std	1	_$E2
+MOVE	012295f0	split_unknown	->	agree_std	1	_$E2
+MOVE	013bab0c	split_fixable	->	agree_pdb	1	
+MOVE	013babd0	split_fixable	->	agree_pdb	1	
+gain_spelling 0
+REC	013bab0c	split_fixable	3	->	agree_pdb	1	?GlobalSectionName@CLevelLoader@@2VCCharString@@A (0121e160)
+REC	0121e160	standin	1	->	agree_std	1	_$E1 (self)
+REC	012293f0	split_unknown	2	->	agree_std	1	_$E2 (0121e160,self)
+REC	013babd0	split_fixable	3	->	agree_pdb	1	?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B (00683c10)
+REC	0121e480	standin	1	->	standin	1	_$E1 (self)
+REC	012295f0	split_unknown	2	->	agree_std	1	_$E2 (0121e480,self)
+REC	004ca390	agree_pdb	1	->	agree_pdb	1	?ConstructFromBinarySave@CThing@@UAEXAAVCMemoryDataInputStream@@ABVCSerialiseInfo@1@@Z (005298c0,self)
+REC	004caa00	agree_pdb	1	->	agree_pdb	1	?ConstructFromLevelScript@CThing@@UAE_NPBD@Z (006a5d90,self)

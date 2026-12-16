@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+012293f0	?GlobalMethodTailThunk_012293f0@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013bab0c@@3UAutoTinyThunkTarget@@A	?GlobalSectionName@CLevelLoader@@2VCCharString@@A
+012293f0	?GlobalMethodTailThunk_012293f0@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+012295f0	?CreateCRC@@YIXXZ	_$E2	?g_AutoTinyReverseLoopObjects_013babd0@@3PAUAutoTinyReverseLoopTarget@@A	?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B
+012295f0	?CreateCRC@@YIXXZ	_$E2	?Invoke@AutoTinyReverseLoopTarget@@QAEXXZ	??1CCharString@@QAE@XZ

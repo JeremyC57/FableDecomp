@@ -1,0 +1,3 @@
+address	field	old	new
+012293f0	name	_global::AtexitDtor_CCharString_at_013bab0c_012293f0	`dynamic atexit destructor for 'CLevelLoader::GlobalSectionName''
+012295f0	name	CFontBankStateBlock::CreateCRC	`dynamic atexit destructor for 'COpinionReactionManager::AttitudeStrings''

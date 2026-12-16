@@ -1,0 +1,3 @@
+datum	initializer	thunk	datum_symbol	destructor	name	X
+013bab0c	0121e160	012293f0	?GlobalSectionName@CLevelLoader@@2VCCharString@@A	??1CCharString@@QAE@XZ	pdb	CLevelLoader::GlobalSectionName
+013babd0	0121e480	012295f0	?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B	??1CCharString@@QAE@XZ	pdb	COpinionReactionManager::AttitudeStrings
