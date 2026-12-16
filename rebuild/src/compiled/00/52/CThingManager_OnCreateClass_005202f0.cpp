@@ -1,3 +1,4 @@
+// Leaf: ?OnCreateClass@CThingManager@@MAEXAAVCClass@@@Z
 // CThingManager::OnCreateClass(CThing& thing) -- class-observer hook: registers the new thing in the UID-to-thing map (insert of {UniqueID, &thing})
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005202F0, length 49 bytes.
 // Callees: map<unsigned __int64, CThing*>::insert(const value_type&) @ 0x0052A200 (returns pair<iterator, bool>
@@ -33,14 +34,20 @@ struct CUIDToThingMap {
     unsigned char _body[0x10];
     SUIDMapInsertResult insert(const SUIDMapValue& value);   // 0x0052A200
 };
+class CClass;
 class CThingManager { public:
     virtual void v00();
     unsigned char  _pad04[0x54];
     CUIDToThingMap UIDToThingMap;                  // +0x58
-    void OnCreateClass(CThing& thing);
+protected:
+    // N3 S1_LV1: ?OnCreateClass@CThingManager@@MAEXAAVCClass@@@Z (Ego_r + FableWin): protected virtual over the class observer's CClass&;
+    // the thing is that object (offset 0), read through this row's CThing view.
+    virtual void OnCreateClass(CClass& cls);
+public:
 };
 
-void CThingManager::OnCreateClass(CThing& thing)
+void CThingManager::OnCreateClass(CClass& cls)
 {
+    CThing& thing = reinterpret_cast<CThing&>(cls);
     UIDToThingMap.insert(SUIDMapValue(thing.UniqueID, &thing));
 }

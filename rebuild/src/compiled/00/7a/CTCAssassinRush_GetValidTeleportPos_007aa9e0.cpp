@@ -1,5 +1,5 @@
 // CTCAssassinRush::GetValidTeleportPos(const CThing* rusher) -- a free spot behind the collided thing for the rush to land on: straight behind it first, then swinging round in 1/36 turns and stepping further out each full turn, giving up after ten tries (back to where the rusher stands), dropped to the ground
-// Leaf: GetValidTeleportPos
+// Leaf: ?GetValidTeleportPos@CTCAssassinRush@@AAE?AVC3DVector@@PBVCTCPhysicsBase@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail 0x007AA9E0, 624 bytes, `ret 8` (hidden result + one argument). Callees: CIntelligentPointer::GetPItem
 // 0x00A01B50, CTCBase::GetWorld 0x00686A70 (virtual +0x34), CThing::GetPos 0x004C73D0, the placement object's
@@ -152,7 +152,9 @@ private:
     bool IsValidTeleportPos(const C3DVector& from, const C3DVector& to, const CWorldMap& map, const CTCPhysicsBase* rusher,
                             float scale);               // 0x007AA880
 public:
-    C3DVector GetValidTeleportPos(const CThing* rusher);
+private:
+    C3DVector GetValidTeleportPos(const CTCPhysicsBase* rusherPhysics);
+public:
 };
 #pragma pack(pop)
 
@@ -160,8 +162,11 @@ public:
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x00666D40 ?GetHeightZBelowAt@CThingCreatureBase@@QBEMABVC3DVector@@_N1@Z (was ?GetHeightZBelowAt@CThing@@QAEMABVC3DVector@@_N1@Z)
 class CThingCreatureBase { public: float GetHeightZBelowAt(C3DVector const&, bool, bool) const; };
-C3DVector CTCAssassinRush::GetValidTeleportPos(const CThing* rusher)
+// Naming (N3 S1_SIG3): Ego_r + FableWin ?GetValidTeleportPos@CTCAssassinRush@@AAE?AVC3DVector@@PBVCTCPhysicsBase@@@Z (private, the rusher
+// as its CTCPhysicsBase); the body keeps this row's CThing view of the same address (see IsValidTeleportPos above).
+C3DVector CTCAssassinRush::GetValidTeleportPos(const CTCPhysicsBase* rusherPhysics)
 {
+    const CThing* rusher = reinterpret_cast<const CThing*>(rusherPhysics);
     CThing* collided = ((CThing*)CollidedThing.GetPItem());
     CWorldMapRef* map = GetWorld().GetWorldMap();
     float scale = PDef->SizeScale * rusher->Radius;

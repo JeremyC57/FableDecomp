@@ -1,3 +1,4 @@
+// Leaf: ?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z
 // CContainerRewardHeroDef::Copy  0x004e249b
 
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -9,15 +10,16 @@ struct Member28 {
     void Copy(const Member28& src);
 };
 
+// Naming (N3 S1_LV1): the RTTI slot self ?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z (Ego_r + FableWin); the vptr takes +0.
 class CContainerRewardHeroDef { public:
-    char pad[0x28];
+    virtual void Copy(const CDefClassBase* src);
+    char pad[0x24];
     Member28 m28;   // at +0x28
-    void Copy(const CDefClassBase& src);
 };
 
-void CContainerRewardHeroDef::Copy(const CDefClassBase& src)
+void CContainerRewardHeroDef::Copy(const CDefClassBase* src)
 {
-    ((CDefClassBase*)(this))->operator=((const CDefClassBase&)(src));
-    const Member28* srcm = (const Member28*)((const char*)&src + 0x28);
+    ((CDefClassBase*)(this))->operator=(*src);
+    const Member28* srcm = (const Member28*)((const char*)src + 0x28);
     this->m28.Copy(*srcm);
 }

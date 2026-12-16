@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00454248   RELOCATION_MATCH PASS   Copy
+007ab450   RELOCATION_MATCH PASS   CScriptModuleCameraOnAStick
+
+WINS: 2
+  00454248 RELOCATION_MATCH CGuildMasterDef::?Copy@CGuildMasterDef@@UAEXPBVCDefClassBase@@@Z
+  007ab450 RELOCATION_MATCH NCameraModes::CScriptModuleCameraOnAStick::??0CScriptModuleCameraOnAStick@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@1@Z

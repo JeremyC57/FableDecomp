@@ -1,3 +1,4 @@
+// Leaf: ?PeekNavigatorRadius@CObstacleNavigatorExternalInterface@@UBEM_N@Z
 #pragma optimize("s",on)
 struct CNavigatorRadiusHolder
 {
@@ -14,13 +15,14 @@ struct CObstacleNavigatorField4
 class CObstacleNavigatorExternalInterface
 {
 public:
-    float __fastcall PeekNavigatorRadius(void* /*unused_edx*/, bool bSomeFlag);
+    // N3 S1_LV1: the RTTI slot self ?PeekNavigatorRadius@CObstacleNavigatorExternalInterface@@UBEM_N@Z (Ego_r + FableWin): virtual const
+    // thiscall with one bool (ret 4); the vptr replaces the +0 word.
+    virtual float PeekNavigatorRadius(bool bSomeFlag) const;
 
-    void* field_0;
     CObstacleNavigatorField4* Obstacle;
 };
 
-float __fastcall CObstacleNavigatorExternalInterface::PeekNavigatorRadius(void* /*unused_edx*/, bool bSomeFlag)
+float CObstacleNavigatorExternalInterface::PeekNavigatorRadius(bool bSomeFlag) const
 {
     return Obstacle->holder->radius;
 }

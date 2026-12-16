@@ -1,0 +1,22 @@
+orphan check: 19 symbols lose their last address
+orphan check: 25469 landed candidate objects
+orphan check: symbol cache 25469 hits, 0 compiled ($S/orphan_cache)
+  ??0CCompositeBlendDesc@@QAE@JKABVCRGBColour@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CLevelLoader@@QAE@PAX00@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptModuleCameraOnAStick@NCameraModes@@QAE@PAXABVC3DVector@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildingContainsPlayer@CTCVillage@@QAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CCarryingDef@@QAEXABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CCombatAbilityGetHitCounterAttackDef@@QAEXPAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CContainerRewardHeroDef@@QAEXABVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CGuildMasterDef@@QAEXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CVillagerInteractionsDef@@UAEXABVCParentDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawGetEnvironment@CWorld@@QAEPBVCIDrawEnvironment@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMapPos@CWorldMap@@QAE?AVC2DCoordI@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@QAEMPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetValidTeleportPos@CTCAssassinRush@@QAE?AVC3DVector@@PBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreateClass@CThingManager@@QAEXAAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnDeleteClass@CThingManager@@QAEXAAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekNavigatorRadius@CObstacleNavigatorExternalInterface@@QAIMPAX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterTimer@CGameScriptInterface@@UAIJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetStateAfterYesNo@CTCTavernGame@@QAEXVCWideString@@0W4ETavernGameStates@@01@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetStateAfterYesNoAlt@CTCTavernGame@@QAEXVCWideString@@0W4ETavernGameStates@@0101@Z: 0 landed objects define or reference it, 0 not cleared

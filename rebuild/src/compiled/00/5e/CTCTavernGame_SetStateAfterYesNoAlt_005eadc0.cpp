@@ -1,4 +1,4 @@
-// Leaf: ?SetStateAfterYesNoAlt@CTCTavernGame@@
+// Leaf: ?SetStateAfterYesNoAlt@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@0101@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Flags: /GS
@@ -61,9 +61,10 @@ private: public:
 struct CSubtitleOwner { unsigned char _pad[0x18]; CSubtitleRenderer Renderer; };
 extern CSubtitleOwner* g_pSubtitleOwner;                       // 0x013B8790
 extern bool g_bTavernSkipYesNo;                                // 0x013BAE1C
-enum ETavernGameStates { TAVERN_STATE_YES_NO = 0x2d, TAVERN_STATE_YES_NO_ALT = 0x2e };
+// Naming (N3 S1_SIG3): Ego_r + FableWin ?SetStateAfterYesNoAlt@CTCTavernGame@@IAEX...W4ETavernGameStates@1@...: protected, the enum nested.
 class CTCTavernGame {
 public:
+    enum ETavernGameStates { TAVERN_STATE_YES_NO = 0x2d, TAVERN_STATE_YES_NO_ALT = 0x2e };
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
     virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
     virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017();
@@ -74,9 +75,10 @@ protected:
     // NF159 (q4273): Ego_r.pdb / FableWin.pdb ?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z (protected, returns the
     //   sound handle; <windows.h> renamed the source's PlaySound); was a public PlaySound.
     unsigned long PlaySoundW(const CCharString& name);                   // 0x005EA950
-public:
+protected:
     void SetStateAfterYesNoAlt(CWideString title, CWideString text, ETavernGameStates yesState, CWideString noText,
                                ETavernGameStates noState, CWideString altText, ETavernGameStates altState);
+public:
     unsigned char     _pad004[0xa4];
     ETavernGameStates YesState;                                // +0xa8
     ETavernGameStates NoState;                                 // +0xac

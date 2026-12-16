@@ -1,3 +1,4 @@
+// Leaf: ?GetMapPos@CWorldMap@@UBE?AVC2DCoordI@@J@Z
 // CWorldMap::GetMapPos  @ 0x004fc690  __fastcall, returns C2DCoordI by value
 class C2DCoordI { public:
     long x;
@@ -13,7 +14,8 @@ struct MapEntry {
 };
 
 class CWorldMap { public:
-    long f0;
+    // N3 S1_LV1: the RTTI slot self ?GetMapPos@CWorldMap@@UBE?AVC2DCoordI@@J@Z (Ego_r + FableWin): virtual const; the vptr replaces f0.
+    virtual C2DCoordI GetMapPos(long index) const;
     long f4;
     long World;
     long Component;
@@ -23,10 +25,9 @@ class CWorldMap { public:
     long f1c;
     MapEntry* f20;   // +0x20
 
-    C2DCoordI GetMapPos(long index);
 };
 
-C2DCoordI CWorldMap::GetMapPos(long index)
+C2DCoordI CWorldMap::GetMapPos(long index) const
 {
     return C2DCoordI(this->f20[index].a, this->f20[index].b);
 }

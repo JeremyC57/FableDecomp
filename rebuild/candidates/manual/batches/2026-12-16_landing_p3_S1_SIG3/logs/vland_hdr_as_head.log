@@ -1,0 +1,98 @@
+addr       parity           behav  name
+00430470   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+00430470   MATCH            PASS   GetSizeofClass
+00434280   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+00434280   MATCH            PASS   GetSizeofClass
+00453f3f   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00453f3f   WARN SHARED_HEADER_AVAILABLE CCombatAbilityGetHitCounterAttackDef (engine/CCombatAbilityGetHitCounterAttackDef.h)
+00453f3f   WARN RELOC_NAME: ?Copy@CMemberDef@@QAEXPAU1@@Z -> 00453ef1 labelled 'CCombatAbilityMeleeAttackData::operator='
+00453f3f   RELOCATION_MATCH PASS   Copy
+0045e620   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0045e620   WARN SHARED_HEADER_AVAILABLE CVillagerInteractionsDef (engine/CVillagerInteractionsDef.h)
+0045e620   RELOCATION_MATCH PASS   Copy
+0049e350   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0049e350   MATCH            PASS   DrawGetEnvironment
+004df3c6   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df3c6   MATCH            PASS   IsMovementBlockedAt
+004df3cb   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df3cb   RELOCATION_MATCH PASS   GetTerrainDesirabilityAt
+004df3e6   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df3e6   MATCH            PASS   GetNavigationLevelAt
+004df3eb   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df3eb   MATCH            PASS   PeekNavigatorRadius
+004e1ddc   WARN SHARED_HEADER_AVAILABLE CCarryingDef (engine/CCarryingDef.h)
+004e1ddc   RELOCATION_MATCH PASS   Copy
+004e249b   WARN SHARED_HEADER_AVAILABLE CContainerRewardHeroDef (engine/CContainerRewardHeroDef.h)
+004e249b   WARN RELOC_NAME: ?Copy@Member28@@QAEXABU1@@Z -> 004e24ba labelled 'std::vector<CDefIndex, std::allocator<CDefIndex>>::operator='
+004e249b   RELOCATION_MATCH PASS   Copy
+004fc690   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+004fc690   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fc690   MATCH            PASS   GetMapPos
+005202f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005202f0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+005202f0   RELOCATION_MATCH PASS   OnCreateClass
+005215f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005215f0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+005215f0   RELOCATION_MATCH PASS   OnDeleteClass
+005eadc0   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+005eadc0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+005eadc0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005eadc0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005eadc0   WARN RELOC_NAME: ?g_pSubtitleOwner@@3PAUCSubtitleOwner@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+005eadc0   RELOCATION_MATCH PASS   SetStateAfterYesNoAlt
+005eaf30   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+005eaf30   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+005eaf30   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005eaf30   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005eaf30   WARN RELOC_NAME: ?g_pSubtitleOwner@@3PAUCSubtitleOwner@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+005eaf30   RELOCATION_MATCH PASS   SetStateAfterYesNo
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0065ac0e   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065ac0e   RELOCATION_MATCH PASS   BuildingContainsPlayer
+006c26b0   WARN SHARED_HEADER_AVAILABLE CLevelLoader (engine/CLevelLoader.h)
+006c26b0   WARN RELOC_NAME: ??0CLevelLoaderBase_00a44740@@QAE@JJM@Z -> 00a44740 labelled 'CSuspendableProcessMicrothread::CSuspendableProcessMicrothread'
+006c26b0   RELOCATION_MATCH PASS   CLevelLoader
+006caba0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+006caba0   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+006caba0   MATCH            PASS   CCompositeBlendDesc
+006e79e0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006e79e0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+006e79e0   RELOCATION_MATCH PASS   RegisterTimer
+0074db70   WARN SHARED_HEADER_AVAILABLE CCreatureAction_RiseUp (engine/CCreatureAction_RiseUp.h)
+0074db70   MATCH            PASS   IsToFaceTargetAtStart
+007aa9e0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CTCAssassinRush (engine/CTCAssassinRush.h)
+007aa9e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007aa9e0   RELOCATION_MATCH PASS   GetValidTeleportPos
+
+WINS: 22
+  00430470 MATCH CControlsDef::?GetSizeofClass@CControlsDef@@UAEKXZ
+  00434280 MATCH CConfigOptionsDefaultsDef::?GetSizeofClass@CConfigOptionsDefaultsDef@@UAEKXZ
+  00453f3f RELOCATION_MATCH CCombatAbilityGetHitCounterAttackDef::?Copy@CCombatAbilityGetHitCounterAttackDef@@UAEXPBVCDefClassBase@@@Z
+  0045e620 RELOCATION_MATCH CVillagerInteractionsDef::?Copy@CVillagerInteractionsDef@@UAEXPBVCDefClassBase@@@Z
+  0049e350 MATCH CWorld::?DrawGetEnvironment@CWorld@@UBEPBVCIDrawEnvironment@@XZ
+  004df3c6 MATCH CObstacleNavigatorExternalInterface::?IsMovementBlockedAt@CObstacleNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
+  004df3cb RELOCATION_MATCH CObstacleNavigatorExternalInterface::?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+  004df3e6 MATCH CObstacleNavigatorExternalInterface::?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z
+  004df3eb MATCH CObstacleNavigatorExternalInterface::?PeekNavigatorRadius@CObstacleNavigatorExternalInterface@@UBEM_N@Z
+  004e1ddc RELOCATION_MATCH CCarryingDef::?Copy@CCarryingDef@@UAEXPBVCDefClassBase@@@Z
+  004e249b RELOCATION_MATCH CContainerRewardHeroDef::?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z
+  004fc690 MATCH CWorldMap::?GetMapPos@CWorldMap@@UBE?AVC2DCoordI@@J@Z
+  005202f0 RELOCATION_MATCH CThingManager::?OnCreateClass@CThingManager@@MAEXAAVCClass@@@Z
+  005215f0 RELOCATION_MATCH CThingManager::?OnDeleteClass@CThingManager@@MAEXAAVCClass@@@Z
+  005eadc0 RELOCATION_MATCH CTCTavernGame::?SetStateAfterYesNoAlt@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@0101@Z
+  005eaf30 RELOCATION_MATCH CTCTavernGame::?SetStateAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@01@Z
+  0065ac0e RELOCATION_MATCH CTCVillage::?BuildingContainsPlayer@CTCVillage@@AAE_NPAVCThingBuilding@@@Z
+  006c26b0 RELOCATION_MATCH CLevelLoader::??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z
+  006caba0 MATCH CCompositeBlendDesc::??0CCompositeBlendDesc@@QAE@W4ECompositeBlendType@@KABVCRGBColour@@1@Z
+  006e79e0 RELOCATION_MATCH CGameScriptInterface::?RegisterTimer@CGameScriptInterface@@UAEJXZ
+  0074db70 MATCH CCreatureAction_RiseUp::?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ
+  007aa9e0 RELOCATION_MATCH CTCAssassinRush::?GetValidTeleportPos@CTCAssassinRush@@AAE?AVC3DVector@@PBVCTCPhysicsBase@@@Z

@@ -1,3 +1,4 @@
+// Leaf: ?Copy@CCarryingDef@@UAEXPBVCDefClassBase@@@Z
 #pragma optimize("s", on)
 // CCarryingDef::Copy(const CCarryingDef&) -- copies the CDefClassBase part, the AvailableCarrySlots vector
 // (out-of-line operator=) and the OverriddenDummyObject string tag.
@@ -21,14 +22,15 @@ struct CLongVector {                             // retail std::vector<long>: {f
 class CCarryingDef : public CDefClassBase { public:
     CLongVector AvailableCarrySlots;             // +0x28
     long        OverriddenDummyObject_TablePos;  // +0x34 CDefString::TablePos
-    void Copy(const CCarryingDef& other);
     virtual void Transfer(CPersistContext& context);         // slot 18 0x004E77C8
     virtual void Copy(const CDefClassBase* other);           // slot 19 0x004E1DDC
     virtual unsigned long GetSizeofClass();                  // slot 20 0x004DD920
 };
 
-void CCarryingDef::Copy(const CCarryingDef& other)
+// N3 S1_LV1: the row is slot 19, ?Copy@CCarryingDef@@UAEXPBVCDefClassBase@@@Z (Ego_r + FableWin), declared above.
+void CCarryingDef::Copy(const CDefClassBase* otherBase)
 {
+    const CCarryingDef& other = *static_cast<const CCarryingDef*>(otherBase);
     CDefClassBase::operator=((const CDefClassBase&)(other));
     AvailableCarrySlots = other.AvailableCarrySlots;
     OverriddenDummyObject_TablePos = other.OverriddenDummyObject_TablePos;

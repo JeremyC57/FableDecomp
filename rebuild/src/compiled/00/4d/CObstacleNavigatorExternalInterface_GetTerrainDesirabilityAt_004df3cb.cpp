@@ -1,3 +1,4 @@
+// Leaf: ?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
 // CObstacleNavigatorExternalInterface::GetTerrainDesirabilityAt @ 0x004df3cb
 // Retail:
 //   fld dword ptr ds:[0x122ded8]   ; return global float
@@ -8,12 +9,14 @@
 // parameter so the compiler emits 'ret 4'.
 
 
+// Naming (N3 S1_LV1): the RTTI slot self ?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z (Ego_r + FableWin): virtual const.
+class C3DVector;
 class CObstacleNavigatorExternalInterface { public:
-    float GetTerrainDesirabilityAt(void* pos);
+    virtual float GetTerrainDesirabilityAt(const C3DVector& pos) const;
 };
 
-float CObstacleNavigatorExternalInterface::GetTerrainDesirabilityAt(void* pos)
+float CObstacleNavigatorExternalInterface::GetTerrainDesirabilityAt(const C3DVector& pos) const
 {
-    (void)pos;
+    (void)&pos;
     return 1.0f;
 }

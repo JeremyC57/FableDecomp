@@ -1,6 +1,6 @@
 // CVillagerInteractionsDef::Copy(const CParentDefClassBase& other) -- virtual copy (vtable 0x01233F24 slot 19): base assignment, then the two animation def-strings and the distance
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045E620, length 37 bytes. Pragma: optimize("s") (the def module copies every member through eax).
-// Leaf: Copy
+// Leaf: ?Copy@CVillagerInteractionsDef@@UAEXPBVCDefClassBase@@@Z
 // Callee: CParentDefClassBase::operator= @ 0x00431ED0. PDB CVillagerInteractionsDef: Animation1, Animation2 (CDefString), Distance
 // (float) -- here at +0x3c/+0x40/+0x44 (the retail CParentDefClassBase ends at +0x3c, the PDB's 4 bytes higher), so the base is local.
 // Shape: no `mov eax,esi` -- the slot returns void (eax keeps the last copied word). Written as an explicit memberwise copy: the
@@ -17,11 +17,12 @@ class CVillagerInteractionsDef : public CParentDefClassBase { public:
     CDefString Animation2;      // +0x40
     float      Distance;        // +0x44
     virtual void v00();
-    virtual void Copy(const CParentDefClassBase& other);
+    virtual void Copy(const CDefClassBase* other);
 };
-void CVillagerInteractionsDef::Copy(const CParentDefClassBase& other)
+// Naming (N3 S1_LV1): the RTTI slot self ?Copy@CVillagerInteractionsDef@@UAEXPBVCDefClassBase@@@Z (Ego_r + FableWin).
+void CVillagerInteractionsDef::Copy(const CDefClassBase* other)
 {
-    const CVillagerInteractionsDef& source = static_cast<const CVillagerInteractionsDef&>(other);
+    const CVillagerInteractionsDef& source = *static_cast<const CVillagerInteractionsDef*>(other);
     CParentDefClassBase::operator=(source);
     Animation1 = source.Animation1;
     Animation2 = source.Animation2;

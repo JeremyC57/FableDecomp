@@ -1,3 +1,4 @@
+// Leaf: ?RegisterTimer@CGameScriptInterface@@UAEJXZ
 #pragma auto_inline(off)
 #include <cstddef>
 #include <map>
@@ -17,7 +18,7 @@ public:
 class CGameScriptInterface
 {
 public:
-    virtual long __fastcall RegisterTimer();
+    virtual long RegisterTimer();                 // N3 S1_LV1: ?RegisterTimer@CGameScriptInterface@@UAEJXZ (Ego_r + FableWin), thiscall
 };
 
 struct MapNodeOverlay
@@ -46,7 +47,7 @@ struct CGameScriptInterface_TimerStdMapOverlay
     std::map<NUISystem::CManager::EUsedKeys, long> timerMap;
 };
 
-long __fastcall CGameScriptInterface::RegisterTimer()
+long CGameScriptInterface::RegisterTimer()
 {
     typedef std::map<NUISystem::CManager::EUsedKeys, long> Map;
     Map* const pMap =

@@ -1,3 +1,4 @@
+// Leaf: ??0CScriptModuleCameraOnAStick@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@1@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x005ED070 ??0CScriptModuleBase@NCameraModes@@QAE@XZ (was ??0CScriptModuleBase@@QAE@XZ); the model class is wrapped in namespace NCameraModes (PDB scope) with a using-declaration
@@ -15,6 +16,7 @@
 // two C3DVector members at +0x50 and +0x5C are copied as three dword moves each. No PDB layout for the
 // camera module classes; member names are descriptive.
 #include "engine/C3DVector.h"
+class CThing;
 
 namespace NCameraModes { struct CScriptModuleBase {
     virtual void v00();
@@ -29,10 +31,11 @@ struct CScriptModuleCameraOnAStick : CScriptModuleBase {
     void*     m_pStickTarget;              // +0x4C
     C3DVector m_offset;                    // +0x50
     C3DVector m_lookAt;                    // +0x5C
-    CScriptModuleCameraOnAStick(void* pStickTarget, const C3DVector& offset, const C3DVector& lookAt);
+    CScriptModuleCameraOnAStick(CThing* pStickTarget, const C3DVector& offset, const C3DVector& lookAt);
 };
 
-CScriptModuleCameraOnAStick::CScriptModuleCameraOnAStick(void* pStickTarget, const C3DVector& offset, const C3DVector& lookAt)
+// Naming (N3 S1_SIG3): one PDB (FableWin) ??0CScriptModuleCameraOnAStick@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@1@Z (CThing* target).
+CScriptModuleCameraOnAStick::CScriptModuleCameraOnAStick(CThing* pStickTarget, const C3DVector& offset, const C3DVector& lookAt)
     : CScriptModuleBase(), m_pStickTarget(pStickTarget), m_offset(offset), m_lookAt(lookAt)
 {
 }

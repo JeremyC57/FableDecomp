@@ -1,7 +1,7 @@
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 // CTCVillage::BuildingContainsPlayer(CThing* building) -- true when the live hero's building-location component (interface 117) says the hero is inside this building
-// Leaf: BuildingContainsPlayer
+// Leaf: ?BuildingContainsPlayer@CTCVillage@@AAE_NPAVCThingBuilding@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed.
 // Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe @ 0x0065AC0E, 117 bytes (`ret 4`); size TU (unaligned entry): `optimize("s",on)`.
@@ -81,15 +81,19 @@ protected:
     CPlayerManager& GetPlayerManager();   // 0x00686D40
 };
 
+// Naming (N3 S1_SIG3): Ego_r + FableWin ?BuildingContainsPlayer@CTCVillage@@AAE_NPAVCThingBuilding@@@Z (private, CThingBuilding*); CThingBuilding is
+// forward-declared and compared as the CThing it starts with (offset 0).
+class CThingBuilding;
 class CTCVillage : public CTCBase { public:
-    bool BuildingContainsPlayer(CThing* building);
+private:
+    bool BuildingContainsPlayer(CThingBuilding* building);
 };
 
-bool CTCVillage::BuildingContainsPlayer(CThing* building)
+bool CTCVillage::BuildingContainsPlayer(CThingBuilding* building)
 {
     CThingPlayerCreature* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     if (IS_THING_ALIVE(hero) && hero->HasTC(117)) {
-        if (((CTCBuildingLocation*)hero->GetTC(117))->PBuilding.GetPItem() == building)
+        if (((CTCBuildingLocation*)hero->GetTC(117))->PBuilding.GetPItem() == (CThing*)building)
             return true;
     }
     return false;
