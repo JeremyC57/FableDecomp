@@ -2230,7 +2230,7 @@ va	section	kind	evidence
 0x0129A080	.rdata	vftable	RTTI .?AVCShaderRenderManager@@
 0x0129A158	.rdata	vftable	RTTI .?AVCThreadedFile@@
 0x0129A164	.rdata	vftable	RTTI .?AVCThreadedFileManager@@
-0x0129A168	.rdata	bound	?g_CRCTable@@3PAKA (witness 006b97e0)
+0x0129A168	.rdata	bound	?CRC32TAB@@3QBKB (witness 007c60a0)
 0x0129A574	.rdata	vftable	RTTI .?AVCASoundManager@@
 0x0129A69C	.rdata	vftable	RTTI .?AVCDataStream@@
 0x0129A6B0	.rdata	vftable	RTTI .?AVCDataInputStream@@

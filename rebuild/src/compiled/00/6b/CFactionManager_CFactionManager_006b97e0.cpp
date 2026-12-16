@@ -44,6 +44,7 @@
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CCHARSTRING_GETASCHARARRAY_NULLRETURN
 #define FABLE_RETAIL_CCRC_ORIGINAL_TYPED_LOOP_PASS27
+#define FABLE_RETAIL_CRC32TAB_PASS29                  // N3 S1_ALI1: the table under its PDB name ?CRC32TAB@@3QBKB (engine/CCRC.h opt-in; Ego_r / FableWin / Ego_d)
 #include "fable_assert.h"
 #include "fable_string.h"
 #include "engine/CDefClassBase.h"

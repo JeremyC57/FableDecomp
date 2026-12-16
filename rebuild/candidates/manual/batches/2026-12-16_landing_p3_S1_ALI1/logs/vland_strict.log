@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0045403d   WARN STANDIN_LEAF ??4CDragonActionNapalmDef@@QAEAAV0@ABV0@@Z (catalog _unattributed::operator=; names another function)
+0045403d   RELOCATION_MATCH PASS   operator=
+004e15a0   WARN STANDIN_LEAF ??4CFishingRodDef@@QAEAAV0@ABV0@@Z (catalog _unattributed::operator=; names another function)
+004e15a0   RELOCATION_MATCH PASS   operator=
+00579cfb   WARN STANDIN_LEAF ??0SPairLongCSecond_00579c35@@QAE@ABU0@@Z (catalog _unattributed::SPairLongCSecond_00579c35; address-only name)
+00579cfb   RELOCATION_MATCH PASS   SPairLongCSecond_00579c35
+006815f0   MATCH            PASS   COpinionTransientOffset
+006b97e0   RELOCATION_MATCH PASS   CFactionManager
+
+WINS: 5
+  0045403d RELOCATION_MATCH _unattributed::??4CDragonActionNapalmDef@@QAEAAV0@ABV0@@Z
+  004e15a0 RELOCATION_MATCH _unattributed::??4CFishingRodDef@@QAEAAV0@ABV0@@Z
+  00579cfb RELOCATION_MATCH _unattributed::??0SPairLongCSecond_00579c35@@QAE@ABU0@@Z
+  006815f0 MATCH COpinionTransientOffset::??0COpinionTransientOffset@@QAE@XZ
+  006b97e0 RELOCATION_MATCH CFactionManager::??0CFactionManager@@QAE@ABVCWorld@@@Z

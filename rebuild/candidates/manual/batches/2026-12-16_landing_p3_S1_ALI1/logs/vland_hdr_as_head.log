@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00633bf0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00633bf0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00633bf0   WARN SHARED_HEADER_AVAILABLE CInputProcessManager (engine/CInputProcessManager.h)
+00633bf0   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00633bf0   WARN SHARED_HEADER_AVAILABLE CPlayerModeInfo (engine/CPlayerModeInfo.h)
+00633bf0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00633bf0   RELOCATION_MATCH PASS   UnInitActiveMode
+00633cb0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00633cb0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00633cb0   WARN SHARED_HEADER_AVAILABLE CInputProcessManager (engine/CInputProcessManager.h)
+00633cb0   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00633cb0   WARN SHARED_HEADER_AVAILABLE CPlayerModeInfo (engine/CPlayerModeInfo.h)
+00633cb0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00633cb0   RELOCATION_MATCH PASS   InitActiveMode
+
+WINS: 2
+  00633bf0 RELOCATION_MATCH CPlayer::?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z
+  00633cb0 RELOCATION_MATCH CPlayer::?InitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z

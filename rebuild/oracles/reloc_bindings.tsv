@@ -5813,7 +5813,6 @@ __wcsupr	00f3fb8a	00557a10
 ?Uninitialise@CPlayer@@QAEXXZ	00487af0	0044a070
 ?g_NoPlayerNumber_013760b0@@3JA	013760b0	0044a070
 ?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z	00a10390	00497a60
-?PlayerModeInfo@CPlayer@@2PAUCPlayerModeInfo@@A	013b8c88	00633bf0
 ??0CView3DThirdPerson@NDisplayView@@QAE@XZ	0069e940	00633f10
 ?SetView@CDisplayViewManager@@QAEXPAUCViewBase@@@Z	00640050	00633f10
 ??0CSoundPlayParameterOverride@@QAE@XZ	00c203a0	00c37840
@@ -7958,7 +7957,6 @@ __SEH_epilog	004013c7	00401312
 __SEH_prolog	0040138c	00401312
 ___rtc_taa	01369060	00401312
 ___rtc_tzz	01369160	00401312
-?g_CRCTable@@3PAKA	0129a168	006b97e0
 ?g_hConfigDetectionModule@@3PAUHINSTANCE__@@A	013b7c8c	00401b20
 ?FileInstallerSingletonRelease@@YIXXZ	00406df0	00401b80
 ?Uninitialise@CThreadedFileManager@@QAEXXZ	0098e0d0	00401b80
@@ -42165,7 +42163,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z	008d7c20	0073a0a0
 ??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MMAAV5@3@Z	008e1580	00950cf0
 ??0CNavigationLayer@N_00c57780@@QAE@XZ	00c57780	00c573e0
-??0CSecond_00579c35@@QAE@ABU0@@Z	00579c35	00579cfb
 ??0CSecond_0099b720@@QAE@ABU0@@Z	0099b720	00565400
 ??0CSecond_0099ec30@@QAE@ABU0@@Z	0099ec30	006951a0
 ??0CSetTextInfo@CSubtitleRenderer@@QAE@ABV01@@Z	004935a7	00494106

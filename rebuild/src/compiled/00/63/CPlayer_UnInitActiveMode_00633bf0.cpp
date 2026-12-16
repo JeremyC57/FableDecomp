@@ -51,7 +51,7 @@ class CGamePlayerInterface : public CInputProcessManager { public: };
 #pragma pointers_to_members(full_generality, multiple_inheritance)
 class CPlayer;
 typedef void (CPlayer::*TModeFunc)(EPlayerMode, CProcessedInput*);   // {function, this delta}
-struct CPlayerModeInfo {                                // 0x20 bytes
+class CPlayerModeInfo { public:                         // 0x20 bytes
     TModeFunc     InitFunc;                             // +0x00
     unsigned char _pad08[8];
     TModeFunc     UninitFunc;                           // +0x10
@@ -72,7 +72,11 @@ class CPlayer { public:
     long                  Number;                       // +0x28
     unsigned char         _pad2c[0x210 - 0x2c];
     SModeListNode*        PlayerModes;                  // +0x210 list<EPlayerMode> (sentinel)
-    static CPlayerModeInfo PlayerModeInfo[];            // 0x013B8C88
+    // Naming (N3 S1_ALI1): the table is private static const, ?PlayerModeInfo@CPlayer@@0QBVCPlayerModeInfo@@B (Ego_d; engine/CPlayer.h
+    // declares it so for the landed _$E1 row 0x0121AF20, its definer), and CPlayerModeInfo is class-keyed (V).
+private:
+    static const CPlayerModeInfo PlayerModeInfo[];      // 0x013B8C88
+public:
     EPlayerMode GetCurrentMode() const { return PlayerModes->Prev->Value; }
 private:
     void UnInitActiveMode(EPlayerMode mode);   // private: Ego_r / FableWin ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z (NF533)

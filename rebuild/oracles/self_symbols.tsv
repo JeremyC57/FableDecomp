@@ -1046,7 +1046,7 @@ address	symbol	status	leaf_given
 00453f93	??4CCombatAbilityUseProjectileWeaponDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CCombatAbilityUseProjectileWeaponDef
 00453fc4	?Copy@CDragonActionSwoopDef@@UAEXPBVCDefClassBase@@@Z	MATCH	Copy
 00454038	?Copy@CDragonActionNapalmDef@@UAEXPBVCDefClassBase@@@Z	MATCH	Copy
-0045403d	??4CBase_00431f10_Derived_0045403d@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4_unattributed@
+0045403d	??4CDragonActionNapalmDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CDragonActionNapalmDef@@QAEAAV0@ABV0@@Z
 0045406a	?CDragonActionHoverDef_Copy@@YIXPAVCDragonActionHoverDef@@PAXPBV1@@Z	RELOCATION_MATCH	Copy
 00454083	?Copy@CAugmentationDef@@UAEXPBVCDefClassBase@@@Z	MATCH	Copy
 004540d3	?CAbilityDef_Copy@@YIXPAVCAbilityDef@@PAXPBV1@@Z	RELOCATION_MATCH	Copy
@@ -3649,7 +3649,7 @@ address	symbol	status	leaf_given
 004e156c	?GetClassTypeName@CTCIdleScheduler@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCIdleScheduler@@UBE?AVCCharString@@XZ
 004e157c	?CCarriedReadableDef_Copy@@YIXPAVCCarriedReadableDef@@PAXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
 004e159b	?Copy@CFishingRodDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CFishingRodDef@@UAEXPBVCDefClassBase@@@Z
-004e15a0	??4CBase_00431f10_Derived_004e15a0@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4_unattributed@
+004e15a0	??4CFishingRodDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CFishingRodDef@@QAEAAV0@ABV0@@Z
 004e15f0	?CTCDPhysicalObstruction_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e160c	??1CTCDPhysicalObstruction@@UAE@XZ	RELOCATION_MATCH	??1CTCDPhysicalObstruction
 004e1722	??0CRumbleDef@@QAE@XZ	RELOCATION_MATCH	??0CRumbleDef@
@@ -7447,7 +7447,7 @@ address	symbol	status	leaf_given
 00681440	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	RELOCATION_MATCH	OnInitialActivate
 00681500	?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z	RELOCATION_MATCH	?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z
 006815d0	?SetHeroOpinionEnemy@CTCCreatureOpinionOfHero@@QAEX_N@Z	MATCH	SetHeroOpinionEnemy
-006815f0	??0SRecord_006815f0@@QAE@XZ	MATCH	??0SRecord_006815f0
+006815f0	??0COpinionTransientOffset@@QAE@XZ	MATCH	??0COpinionTransientOffset@@QAE@XZ
 00681680	??0COpinionTransientOffset@@QAE@ABV0@ABVCOpinionPersonalityTraits@@@Z	RELOCATION_MATCH	??0COpinionTransientOffset
 00681750	??RCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@QBE_NABVCOpinionDeed@@@Z	MATCH	??RCOpinionDeedFilter_IsCrimeToRunAndFindAGuard
 006818a0	?IsWillingToStartFollowingHero@CTCCreatureOpinionOfHero@@QBE_NXZ	RELOCATION_MATCH	IsWillingToStartFollowingHero
