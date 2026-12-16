@@ -992,4 +992,7 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   - C5-R1, STL self-row ports: port onto the unmodified shared `stlport/*` header; a probe TU decides the bytes. Widen a row-local
     model only where the header port is measured NEQ and the widened model EQ. No `stlport/*` edit inside a pilot (park with a T3
     line). A pilot threshold counts rows attempted; parked rows are reported apart.
+  - C7-H1, header claims for PDB-hint rows: a guarded add-only declaration, exactly the PDB's spelling and access, in a small
+    header kit; each header drops out on its own (T3 line) if an includer changes or a row is NEQ. A new virtual is never an
+    add-only claim (vftable unit kit). A binder model whose size contradicts the hint's class goes to the identity list first.
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
