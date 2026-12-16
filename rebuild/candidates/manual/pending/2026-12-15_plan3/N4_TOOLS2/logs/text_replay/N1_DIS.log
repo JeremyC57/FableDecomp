@@ -1,0 +1,10 @@
+includer	00995dc0	rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_00995dc0.cpp	../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	carried
+includer	00995df0	rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_00995df0.cpp	../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	carried
+includer	00997240	rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_ScalarDeletingDestructor_00997240.cpp	../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	carried
+includer	00993b20	rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b20.cpp	../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	carried
+includer	00996ed0	rebuild/src/compiled/00/99/CDataInputStream_scalardeletingdestructor_00996ed0.cpp	../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	carried
+includer	00993af0	rebuild/src/compiled/00/99/CDataStream_CDataStream_00993af0.cpp	../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	carried
+includer	00993b10	rebuild/src/compiled/00/99/CDataStream_CDataStream_00993b10.cpp	../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	carried
+includer	00996ea0	rebuild/src/compiled/00/99/CDataStream_ScalarDeletingDestructor_00996ea0.cpp	../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp	carried
+include_gate: 9 changed path(s), 8 includer line(s) (0 not carried, 0 flags_differ); 8 src/compiled include(s) checked in 21 file(s)
+rc=0

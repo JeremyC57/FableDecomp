@@ -1,0 +1,5 @@
+includer	00bb18e0	rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_scalardeletingdestructor_00bb18e0.cpp	../src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp	rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp	carried
+includer	00bbbba0	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_scalardeletingdestructor_00bbbba0.cpp	../src/compiled/00/bb/CEnginePrimitiveManagerDecal_CEnginePrimitiveManagerDecal_00bba480.cpp	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_CEnginePrimitiveManagerDecal_00bba480.cpp	carried
+includer	00bb9980	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_scalardeletingdestructor_00bb9980.cpp	../src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp	carried
+include_gate: 10 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 20 file(s)
+rc=0

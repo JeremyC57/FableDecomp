@@ -1,0 +1,73 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_tools2  tip=d3339aea0c  out=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/tools2/test_out
+applied 01_include_gate.patch
+PASS  land_check.sh parses
+PASS  step 1 calls include_gate.py
+PASS  A rename by case: stop names the 5 includers
+PASS  B owners carried: no includer stop; the 5 stale lowercase includes stop the exact-case check
+PASS  B2 owners carried and respelt: pass
+PASS  C replace, row an owner: the 5 includers carried by step 4
+PASS  C2 replace, row not in the kit: stop
+PASS  C3 replace reached through a case-changed include of a non-owner: stop on 0x006A0730
+PASS  D exact-case: lowercase include stops
+PASS  E case collision stops
+PASS  F portable driver (no row) stops
+PASS  G add only: pass
+skip  H (the tip's 0x0090010E include is fixed)
+PASS  control: step 4's exact-case search finds 0 includers of the case-renamed file (5 of the old)
+--- A
+includer	0069ee90	rebuild/src/compiled/00/69/CTCParamsBase_CTCParamsBase_0069ee90.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_CARRIED
+includer	0069eeb0	rebuild/src/compiled/00/69/CTCParamsBase_CTCParamsBase_0069eeb0.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_CARRIED
+includer	0069eed0	rebuild/src/compiled/00/69/CTCParamsBase_scalardeletingdestructor_0069eed0.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_CARRIED
+includer	0069eec0	rebuild/src/compiled/00/69/CTCParamsPhysicsBase_CTCParamsPhysicsBase_0069eec0.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_CARRI
+includer	006a0730	rebuild/src/compiled/00/6a/CTCParamsPhysicsBase_scalardeletingdestructor_006a0730.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_C
+include_gate: 1 changed path(s), 5 includer line(s) (5 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 1 file(s)
+includer stop: 5 landed file(s) outside the kit include a file the kit deletes, renames or replaces; carry each includer as a kit owner (OWNERS.tsv, regraded), or for a same-path replace let step 4 regrade it through an exact-case include, or drop the row (EXT
+  0069ee90 rebuild/src/compiled/00/69/CTCParamsBase_CTCParamsBase_0069ee90.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (the kit deletes rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp)
+  0069eeb0 rebuild/src/compiled/00/69/CTCParamsBase_CTCParamsBase_0069eeb0.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (the kit deletes rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp)
+  0069eed0 rebuild/src/compiled/00/69/CTCParamsBase_scalardeletingdestructor_0069eed0.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (the kit deletes rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2
+  0069eec0 rebuild/src/compiled/00/69/CTCParamsPhysicsBase_CTCParamsPhysicsBase_0069eec0.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (the kit deletes rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_006
+  006a0730 rebuild/src/compiled/00/6a/CTCParamsPhysicsBase_scalardeletingdestructor_006a0730.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (the kit deletes rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction
+--- B
+include_gate: 1 changed path(s), 5 includer line(s) (0 not carried, 0 flags_differ); 5 src/compiled include(s) checked in 13 file(s)
+include case mismatch: rebuild/src/compiled/00/69/CTCParamsBase_CTCParamsBase_0069ee90.cpp includes "../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp", the tree spells it rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_
+include case mismatch: rebuild/src/compiled/00/69/CTCParamsBase_CTCParamsBase_0069eeb0.cpp includes "../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp", the tree spells it rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_
+include case mismatch: rebuild/src/compiled/00/69/CTCParamsBase_scalardeletingdestructor_0069eed0.cpp includes "../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp", the tree spells it rebuild/src/compiled/00/69/CCreatureActionUseObject_Fi
+include case mismatch: rebuild/src/compiled/00/69/CTCParamsPhysicsBase_CTCParamsPhysicsBase_0069eec0.cpp includes "../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp", the tree spells it rebuild/src/compiled/00/69/CCreatureActionUseObject
+include case mismatch: rebuild/src/compiled/00/6a/CTCParamsPhysicsBase_scalardeletingdestructor_006a0730.cpp includes "../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp", the tree spells it rebuild/src/compiled/00/69/CCreatureActionUseOb
+--- B2
+include_gate: 6 changed path(s), 5 includer line(s) (0 not carried, 0 flags_differ); 5 src/compiled include(s) checked in 13 file(s)
+--- C
+include_gate: 1 changed path(s), 5 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 2 file(s)
+--- C2
+includer	0069ee90	rebuild/src/compiled/00/69/CTCParamsBase_CTCParamsBase_0069ee90.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_CARRIED
+includer	0069eeb0	rebuild/src/compiled/00/69/CTCParamsBase_CTCParamsBase_0069eeb0.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_CARRIED
+includer	0069eed0	rebuild/src/compiled/00/69/CTCParamsBase_scalardeletingdestructor_0069eed0.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_CARRIED
+includer	0069eec0	rebuild/src/compiled/00/69/CTCParamsPhysicsBase_CTCParamsPhysicsBase_0069eec0.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_CARRI
+includer	006a0730	rebuild/src/compiled/00/6a/CTCParamsPhysicsBase_scalardeletingdestructor_006a0730.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_C
+include_gate: 1 changed path(s), 5 includer line(s) (5 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 1 file(s)
+includer stop: 5 landed file(s) outside the kit include a file the kit deletes, renames or replaces; carry each includer as a kit owner (OWNERS.tsv, regraded), or for a same-path replace let step 4 regrade it through an exact-case include, or drop the row (EXT
+  0069ee90 rebuild/src/compiled/00/69/CTCParamsBase_CTCParamsBase_0069ee90.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (the kit replaces rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp)
+  0069eeb0 rebuild/src/compiled/00/69/CTCParamsBase_CTCParamsBase_0069eeb0.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (the kit replaces rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp)
+  0069eed0 rebuild/src/compiled/00/69/CTCParamsBase_scalardeletingdestructor_0069eed0.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (the kit replaces rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f
+  0069eec0 rebuild/src/compiled/00/69/CTCParamsPhysicsBase_CTCParamsPhysicsBase_0069eec0.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (the kit replaces rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_00
+  006a0730 rebuild/src/compiled/00/6a/CTCParamsPhysicsBase_scalardeletingdestructor_006a0730.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (the kit replaces rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishActio
+--- C3
+includer	006a0730	rebuild/src/compiled/00/6a/CTCParamsPhysicsBase_scalardeletingdestructor_006a0730.cpp	../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069F2B0.cpp	rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	NOT_C
+include_gate: 1 changed path(s), 5 includer line(s) (1 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 2 file(s)
+includer stop: 1 landed file(s) outside the kit include a file the kit deletes, renames or replaces; carry each includer as a kit owner (OWNERS.tsv, regraded), or for a same-path replace let step 4 regrade it through an exact-case include, or drop the row (EXT
+  006a0730 rebuild/src/compiled/00/6a/CTCParamsPhysicsBase_scalardeletingdestructor_006a0730.cpp includes ../src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069F2B0.cpp (the kit replaces rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishActio
+--- D
+include_gate: 1 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 2 file(s)
+include case mismatch: rebuild/src/compiled/00/6a/CTCParamsPhysicsBase_scalardeletingdestructor_006a0730.cpp includes "../src/compiled/00/69/ccreatureactionuseobject_finishaction_0069f2b0.cpp", the tree spells it rebuild/src/compiled/00/69/CCreatureActionUseOb
+--- E
+include_gate: 0 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 1 file(s)
+case collision: the kit adds rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069F2B0.cpp, and the tree keeps rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (a case-insensitive build reads either)
+--- F
+includer	-	rebuild/tests/portable/rows/00497890_GFROR13_driver.cpp	../../../src/compiled/00/49/global_GFROR13_00497890.cpp	rebuild/src/compiled/00/49/global_GFROR13_00497890.cpp	NOT_CARRIED
+include_gate: 1 changed path(s), 1 includer line(s) (1 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 3 file(s)
+includer stop: 1 landed file(s) outside the kit include a file the kit deletes, renames or replaces; carry each includer as a kit owner (OWNERS.tsv, regraded), or for a same-path replace let step 4 regrade it through an exact-case include, or drop the row (EXT
+  - rebuild/tests/portable/rows/00497890_GFROR13_driver.cpp includes ../../../src/compiled/00/49/global_GFROR13_00497890.cpp (the kit deletes rebuild/src/compiled/00/49/global_GFROR13_00497890.cpp)
+--- G
+include_gate: 0 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 1 file(s)
+N4_TOOLS2_TEST_PASS
+patches reversed

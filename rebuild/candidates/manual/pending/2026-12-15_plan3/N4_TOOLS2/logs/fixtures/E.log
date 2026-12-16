@@ -1,0 +1,2 @@
+include_gate: 0 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 1 file(s)
+case collision: the kit adds rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069F2B0.cpp, and the tree keeps rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (a case-insensitive build reads either)

@@ -1,0 +1,2 @@
+include_gate: 1 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 2 file(s)
+include case mismatch: rebuild/src/compiled/00/6a/CTCParamsPhysicsBase_scalardeletingdestructor_006a0730.cpp includes "../src/compiled/00/69/ccreatureactionuseobject_finishaction_0069f2b0.cpp", the tree spells it rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp (EXTRA_RULES 2026-12-16: includes name their target in exact case)

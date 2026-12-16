@@ -1,0 +1,4 @@
+includer	00a696b0	rebuild/src/compiled/00/a6/CPreallocTexturePool_FrameEnd_00a696b0.cpp	../src/compiled/00/a6/CTextureManager_FrameEnd_00a698b0.cpp	rebuild/src/compiled/00/a6/CTextureManager_FrameEnd_00a698b0.cpp	carried
+includer	00a696c0	rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTextureCount_00a696c0.cpp	../src/compiled/00/a6/CTextureManager_FrameEnd_00a698b0.cpp	rebuild/src/compiled/00/a6/CTextureManager_FrameEnd_00a698b0.cpp	carried
+include_gate: 1 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 7 file(s)
+rc=0

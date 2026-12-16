@@ -1,0 +1,70 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_tools2  commit=9e042e572e  kit=N1_E1C  mode=repl
+overlay: coordinator/kit from the patched tip (16 files)
+repl rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_scalardeletingdestructor_009000f2.cpp
+repl rebuild/tests/00/90/CAIStateGroupWanderAroundShops_scalardeletingdestructor_009000f2_test.cpp
+repl rebuild/src/compiled/00/90/CAIStateGroupBalverineCornered_scalardeletingdestructor_00900517.cpp
+repl rebuild/tests/00/90/CAIStateGroupBalverineCornered_scalardeletingdestructor_00900517_test.cpp
+catalog edits kept 150
+  ?CAIStateGroup_StayNearSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_TellStory_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WorkAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_FallStunned_scalar_deleting_destructor@@YIPAXPAVCCombatAction_FallStunned@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_RecoverFromDazed_scalar_deleting_destructor@@YIPAXPAVCCombatAction_RecoverFromDazed@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_WillEnflameInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_WillEnflameInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_WillShieldInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_WillShieldInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BalverineBreakOffFromCombatLong_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BalverineBreakOffFromCombatLong@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BalverineBreakOffFromCombat_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BalverineBreakOffFromCombat@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BeetleLand_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BeetleLand@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BeetleTakeOff_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BeetleTakeOff@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BodgeSideStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BodgeSideStrike@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastStrengthMultiStrikeProper_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastStrengthMultiStrikeProper@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastStrengthMultiStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastStrengthMultiStrike@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DiagonalStrafeBR_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DiagonalStrafeBR@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonLand_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonLand@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonRoar_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonRoar@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_GenericAimProjectileWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_GenericAimProjectileWeapon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_GenericFireProjectileWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_GenericFireProjectileWeapon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_GenericLoadProjectileWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_GenericLoadProjectileWeapon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_HobbeLungeAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_HobbeLungeAttack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_IceTrollIcicleAssaultOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_IceTrollIcicleAssaultOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackFlash_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackFlash@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackShotFar_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackShotFar@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackShotFloat_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackShotFloat@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackShotNear_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackShotNear@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphSummonInto_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphSummonInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_QueenHornetShootBabies_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_QueenHornetShootBabies@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ReleaseTimeSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ReleaseTimeSpell@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionRecover_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionRecover@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionSummon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionSummon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionUnblockableLeftTurnAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionUnblockableLeftTurnAttack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionUnblockableRightTurnAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionUnblockableRightTurnAttack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SheatheWeapons_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SheatheWeapons@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SnapDragonFast_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SnapDragonFast@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SnapDragon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SnapDragon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_StrafeBackward_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_StrafeBackward@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_StrafeForward_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_StrafeForward@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SummonerLightningOrbOutOfGroundSmash_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerLightningOrbOutOfGroundSmash@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SummonerSummonOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerSummonOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TentacleStrikeGetHit_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TentacleStrikeGetHit@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TrollVulnerableInto_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TrollVulnerableInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TrollVulnerableOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TrollVulnerableOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UndeadReturnToEarth_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UndeadReturnToEarth@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_WaspQueenPrimaryAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_WaspQueenPrimaryAttack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerOcclusionBase_dtor@@YIXPAUCEnginePrimitiveManagerOcclusionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerOcclusionBase_scalar_deleting_destructor@@YIPAXPAUCEnginePrimitiveManagerOcclusionBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveOcclusionManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@C3DMeshFileXBoundingBoxChunk@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEnginePrimitiveManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@C3DMeshFileXBoundingBoxChunk@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEnginePrimitiveManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_CAIStateGroup_HoverMovementBase_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 08:45:16 +73s
+# residual binders: 0
+[step 4] 08:46:00 +117s
+regrade 76 / 78 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step stop] 08:47:56 +233s
+CHAIN_STOP regrade 76/78
+INCLUDE_GATE.txt (not-carried / flagged / summary lines):
+include_gate: 152 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 76 src/compiled include(s) checked in 300 file(s)
+step 0 0b 0e 1 1e 1b 2 3 3d 3b 4 stop 

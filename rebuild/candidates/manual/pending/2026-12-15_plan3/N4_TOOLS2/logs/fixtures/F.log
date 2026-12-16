@@ -1,0 +1,4 @@
+includer	-	rebuild/tests/portable/rows/00497890_GFROR13_driver.cpp	../../../src/compiled/00/49/global_GFROR13_00497890.cpp	rebuild/src/compiled/00/49/global_GFROR13_00497890.cpp	NOT_CARRIED
+include_gate: 1 changed path(s), 1 includer line(s) (1 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 3 file(s)
+includer stop: 1 landed file(s) outside the kit include a file the kit deletes, renames or replaces; carry each includer as a kit owner (OWNERS.tsv, regraded), or for a same-path replace let step 4 regrade it through an exact-case include, or drop the row (EXTRA_RULES 2026-12-16 "A row made thin carries its includers")
+  - rebuild/tests/portable/rows/00497890_GFROR13_driver.cpp includes ../../../src/compiled/00/49/global_GFROR13_00497890.cpp (the kit deletes rebuild/src/compiled/00/49/global_GFROR13_00497890.cpp)

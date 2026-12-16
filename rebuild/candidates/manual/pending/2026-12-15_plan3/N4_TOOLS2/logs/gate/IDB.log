@@ -1,0 +1,66 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_tools2  commit=21950c1f7a  kit=N1_IDB  mode=as-committed
+overlay: coordinator/kit from the patched tip (16 files)
+overlay: header-only rebuild/oracles/nohome_copies.tsv, committed locally in the detached replay checkout (the table is newer than this commit)
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 09:05:14 +14s
+table lines 2 to apply; 0 adds already in the table
+{'delete': 2} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1028, now 1028; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+[step 3d] 09:05:15 +15s
+orphan check: 2 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??1CBaseClass@N_0099a300@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBaseClass@N_0099a300@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 09:05:25 +25s
+# residual binders: 0
+[step 4] 09:05:26 +26s
+regrade 5 / 5 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 09:05:32 +32s
+[step 5] 09:05:32 +32s
+006b81a0 no-home debt copy changed: ??0CGameMap@@QAE@XZ
+006b81a0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+008f6de0 no-home debt copy changed: ??0CHeightMap@@QAE@PAVCWorld@@PAVCMap@@@Z
+008f6de0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+00a5ed00 no-home debt copy changed: ??0CPixelShaderData@@QAE@XZ
+00a5ed00 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+00a6a440 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 3 NOADDR 14 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 3 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 09:05:40 +40s
+vtgate2: 4 objects with a vftable, 4 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 09:05:43 +43s
+strong-definition pre-check: 4 row objects, 1 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt
+[step 7] 09:05:45 +45s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 09:05:45 +45s
+[step 7d] 09:05:46 +46s
+leaf equality 006b81a0: LEAFEQ PASS (54 bytes, 4 relocations, map 2 lines)
+leaf equality 008f6de0: LEAFEQ PASS (61 bytes, 4 relocations, map 2 lines)
+leaf equality 00a5ed00: LEAFEQ PASS (63 bytes, 4 relocations, map 2 lines)
+leaf equality 00a6a440: LEAFEQ PASS (136 bytes, 4 relocations, map 2 lines)
+[step 7b] 09:05:47 +47s
+owner link: 4 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 09:05:48 +48s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 09:05:55 +55s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 09:05:55 +55s
+[step end] 09:05:55 +55s
+steps (s): 0=6 0b=2 0e=0 1=4 1e=1 1b=0 2=1 3=1 3d=10 3b=1 4=6 4b=0 5=8 6=3 6b=2 7=0 7c=1 7d=1 7b=1 8=7 9=0 10=0 total=55
+KIT_N1_IDB_GATES_PASS
+INCLUDE_GATE.txt (not-carried / flagged / summary lines):
+include_gate: 8 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 8 file(s)
+step 0 0b 0e 1 1e 1b 2 3 3d 3b 4 4b 5 6 6b 7 7c 7d 7b 8 9 10 end 
