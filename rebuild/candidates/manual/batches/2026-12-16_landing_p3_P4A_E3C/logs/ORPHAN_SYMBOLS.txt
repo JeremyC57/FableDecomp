@@ -1,0 +1,8 @@
+?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ	008fcf90
+?InitialiseSimulation@CEngineInternalPrimitiveAnimatedMesh_Methods@@QAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z	00bcfcb0
+?IsRunnable@CAIStateGroupSeekEnemyMethods@@QAE_NXZ	0093b740
+?IsRunnable@CBehaviourMethods@@QAE_NXZ	009577e0
+_CHeroCentreDef_Copy	004e0a00
+_ForwardTarget_00431f10	00431f10
+_ForwardTarget_004ead07	004ead07
+_Helper_9fc540@4	009fc170

@@ -1,5 +1,10 @@
 // CAIStateGroup_TavernServer::IsRunnable() -- runnable while carrying a jug; otherwise, for a village member with a live pub (adopted from the creature's workplace when unset), a live bar (or one found), a serving point (or one found) and a jug: free the old points and drop the jug pointer
-// Leaf: ?IsRunnable@CAIStateGroupTavernServerMethods@@QAE_NXZ
+// Leaf: ?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ
+// Identity (P4A_E3C): self ?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ (protected virtual), slot 11 of CAIStateGroup_TavernServer's
+//   vftable 0x0128CD14, in the Ego_r.pdb and FableWin.pdb name sets; declared by the retail branch of engine/CAIStateGroup_TavernServer.h
+//   (FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER, with _METHODS / _GETBAR / TAVERN_SERVER_REPLACE_PASS32 for the six callees, the same spellings
+//   as the flat _FLAT_METHODS block). Was the row-local ?IsRunnable@CAIStateGroupTavernServerMethods@@QAE_NXZ; the members are read through
+//   the row's pointer views as before (no callee spelling changes), the brain at +0x04 by offset.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90). Spellings unified: 0078b2a0: ?IS_THING_ALIVE_Pointer_0078b2a0@@YI_NABUCBaseIntelligentPointer@@@Z -> ?IS_THING_ALIVE_Pointer_0078b2a0@@YI_NABVCBaseIntelligentPointer@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00967650, length 336 bytes (+ int3 padding).
@@ -15,7 +20,15 @@
 // Layout: engine/CAIStateGroup_TavernServer.h (PJug +0x14, PBar +0x1c, PPub +0x34, ServingActionPointIndex +0x40);
 //          PBrain is the first dword of the flattened base at +0x04.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_FLAT_METHODS   // NF285: the six callees as the PDB members of the real class (was declared on the Methods stand-in)
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER
+#define FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_METHODS
+#define FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_GETBAR
+#define FABLE_RETAIL_TAVERN_SERVER_REPLACE_PASS32
+#include "engine/C3DVector.h"
+#include "engine/fable_ai_action_enums.h"
 #include "engine/CAIStateGroup_TavernServer.h"
 
 class CTCBase;
@@ -23,7 +36,6 @@ class CTCBase;
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
 class CTCVillage;
@@ -61,31 +73,23 @@ class CAIBrain { public:
     CThing* PCreature;                          // +0x18
 };
 
-struct CAIStateGroupTavernServerMethods : CAIStateGroup_TavernServer {
-    CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
-    CThing* GetCreature() const { return Brain()->PCreature; }
-    CIntelligentPointerConstThing& Jug() { return *(CIntelligentPointerConstThing*)PJug; }
-    CIntelligentPointer<CThingObject>& Bar() { return *(CIntelligentPointer<CThingObject>*)PBar; }
-    CIntelligentPointerThing& Pub() { return *(CIntelligentPointerThing*)PPub; }
-    bool IsRunnable();
-};
-
-bool CAIStateGroupTavernServerMethods::IsRunnable()
+static FABLE_FORCEINLINE CThing* GetCreature(const CAIStateGroup_TavernServer* group) { return (*(CAIBrain* const*)((const char*)group + 0x04))->PCreature; }
+bool CAIStateGroup_TavernServer::IsRunnable()
 {
     if (IsCarryingJug())
         return true;
     CTCVillageMember* member;
-    if (GetCreature()->GetTC(TCI_VILLAGE_MEMBER, &member)) {
+    if (GetCreature(this)->GetTC(TCI_VILLAGE_MEMBER, &member)) {
         CTCVillage* village = member->GetPVillage();
-        if (!((CThing*)Pub().GetPItem()))
-            Pub() = CIntelligentPointerThing(((CThing*)((CThingAICreature*)GetCreature())->PWorkplace.GetPItem()));
-        if (IS_THING_ALIVE(Pub()) && village
-            && (IS_THING_ALIVE<CIntelligentPointer<CThingObject> >(Bar()) || GetBar())
+        if (!((CThing*)(*(CIntelligentPointerThing*)&PPub).GetPItem()))
+            (*(CIntelligentPointerThing*)&PPub) = CIntelligentPointerThing(((CThing*)((CThingAICreature*)GetCreature(this))->PWorkplace.GetPItem()));
+        if (IS_THING_ALIVE((*(CIntelligentPointerThing*)&PPub)) && village
+            && (IS_THING_ALIVE<CIntelligentPointer<CThingObject> >((*(CIntelligentPointer<CThingObject>*)&PBar)) || GetBar())
             && (ServingActionPointIndex != -1 || GetServingPoint())) {
             FreeServingPoint();
             if (GetJug()) {
                 FreeBarPoint();
-                Jug() = (CThing*)0;
+                (*(CIntelligentPointerConstThing*)&PJug) = (CThing*)0;
                 return true;
             }
         }

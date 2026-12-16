@@ -3685,7 +3685,7 @@ _atexit	004012bc	009f0240
 ?Swizzle@CSurface@@QAEXK@Z	009f4330	009f9fa0
 ?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	009f9ee0	009fa230
 ?construct@ConsAlloc@@QAEXPAUAPair@@N@Z	009fc250	009fc410
-_Helper_9fc540@4	009fc170	009fc540
+?UnloadNextResource@CResourceList@@QAE_NK@Z	009fc170	009fc540
 ??_7CResourceList@@6B@	0129c808	009fc570
 ??_7CBankStateBlock@@6B@	0129c82c	009fcca0
 ??_7CVolume@@6B@	0129c840	009fccf0
@@ -13355,7 +13355,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetThingsInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCCreatureVector@@@Z	00725f10	0092e950
 ?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@QAE_NPAVCThingCreatureBase@@@Z	0092e890	0092e950
 ?SetCriminalHandler@CTCVillage@@QAEXPAVCThing@@@Z	00933280	009331e0
-?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ	008fcf90	00933310
+?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	008fcf90	00933310
 ?GetCuriosityThing@CThingCreatureBase@@QAEPAVCThing@@XZ	0082fec0	00933aa0
 ??$?RVCThingBuilding@@@CThingCompare_Nearest@@QBEPAVCThingBuilding@@PAV1@0@Z	0092be70	00936070
 ??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z	00916b10	00939af0
@@ -44913,13 +44913,13 @@ _CLOUD_MAX_XY_DIAMETER	0143782c	00b61dd0
 _FLEE_MIN_DURATION_SECS	0123088c	00984f60
 _FableSpellWrap_6a4dd0@4	004498c0	00449b40
 _ForwardTarget	00859a20	008ec210
-_ForwardTarget_00431f10	00431f10	004e0a00
+??4CDefClassBase@@QAEAAV0@ABV0@@Z	00431f10	004e0a00
 _ForwardTarget_00445270	00445270	004453e0
 _ForwardTarget_00472038	00472038	00472033
 _ForwardTarget_004ae040	004ae040	004ae2f0
 _ForwardTarget_004c7d50	004c7d50	006a4cf0
 _ForwardTarget_004d799a	004d799a	004da6f7
-_ForwardTarget_004ead07	004ead07	004ead02
+??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z	004ead07	004ead02
 _ForwardTarget_0051d0a0	0051d0a0	0051d2d0
 _ForwardTarget_0052c730	0052c730	005419c0
 _ForwardTarget_0052c7e0	0052c7e0	005419d0

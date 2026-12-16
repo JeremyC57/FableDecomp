@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/4e/CTavernGameShoveHaPennyDef_operator_004ead07.cpp: 1 declarations added to the local model of CTavernGameDef, which has a shared header
+NOTE	rebuild/src/compiled/00/4e/CTavernGameShoveHaPennyDef_operator_004ead07.cpp: 1 declarations added to the local model of CTavernGameShoveHaPennyDef, which has a shared header

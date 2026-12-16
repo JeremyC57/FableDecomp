@@ -1,0 +1,12 @@
+??$GetInterfaceX@UCTCEnemyTracker@@@CThing@@QBE_NPAPAUCTCEnemyTracker@@J@Z
+??$GetTC@VCTCPerceiveThing@@@CThing@@QBEPAVCTCPerceiveThing@@J@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+?AssignInline@?$CIntelligentPointer@VCThing@@@@QAEXABV1@@Z
+?Brain@CAIStateGroupSeekEnemyMethods@@QBEPAVCAIBrain@@XZ
+?Enemy@CAIStateGroupSeekEnemyMethods@@QAEAAV?$CIntelligentPointer@VCThing@@@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreature@CAIStateGroupSeekEnemyMethods@@QBEPAVCThing@@XZ
+?HasTC@CThing@@QBEKJ@Z
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

@@ -1,5 +1,12 @@
 // CAIStateGroup_MinionGuardReactToBribe::IsRunnable() -- with the guard's bribe component: react at once to a pending bribe (latch the live hero, no bribe received), else react while a bribe offered within the last 4 seconds is newer than 7 seconds after the last reaction (bribe received)
-// Leaf: ?IsRunnable@CAIStateGroupMinionGuardReactToBribeMethods@@QAE_NXZ
+// Leaf: ?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ
+// Identity (P4A_E3C): self ?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ, slot 11 of CAIStateGroup_MinionGuardReactToBribe's
+//   vftable 0x0128B26C, in the Ego_r.pdb and FableWin.pdb name sets; declared by engine/CAIStateGroup_MinionGuardReactToBribe.h
+//   FABLE_RETAIL_GUARD_REACT_TO_BRIBE_PASS27 (as the CTCGuard rows use it). Was the row-local
+//   ?IsRunnable@CAIStateGroupMinionGuardReactToBribeMethods@@QAE_NXZ. Callee 0x008FCF90 is the base's protected
+//   ?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ (Ego_r.pdb; engine/CAIStateGroupBase.h, _AIACTIONS + _SPEECH; the table
+//   already binds it at 0x008FCF90 from 0x009162F0), was the Methods stand-in ?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@.
+//   PHero is read through the row's CIntelligentPointerHero view as before; the brain at +0x04 by offset.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90). Spellings unified: 0048c740: ?IS_THING_ALIVE_Pointer@@YI_NABUCBaseIntelligentPointer@@@Z -> ?IS_THING_ALIVE_Pointer@@YI_NABVCBaseIntelligentPointer@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Naming wave 18: the global stand-in FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
@@ -17,6 +24,12 @@
 // Layout: engine/CAIStateGroup_MinionGuardReactToBribe.h (PHero +0x14, FrameLastReactedToReceiveing +0x1c,
 //          HasRecievedBribe +0x20); PBrain is the first dword at +0x04; the 0xb4 component's +0x10 / +0x40 are descriptive.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#define FABLE_RETAIL_GUARD_REACT_TO_BRIBE_PASS27
 #include "engine/CAIStateGroup_MinionGuardReactToBribe.h"
 
 class CTCBase;
@@ -48,7 +61,6 @@ public:
 };
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 struct CIntelligentPointerHero : CBaseIntelligentPointer {   // CIntelligentPointer<CThingPlayerCreature>, vtable 0x01231C4C
     virtual void v00();
@@ -69,23 +81,16 @@ class CAIBrain { public:
     CThing* PCreature;                          // +0x18
 };
 
-struct CAIStateGroupMinionGuardReactToBribeMethods : CAIStateGroup_MinionGuardReactToBribe {
-    CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
-    CThing* GetCreature() const { return Brain()->PCreature; }
-    CIntelligentPointerHero& Hero() { return *(CIntelligentPointerHero*)PHero; }
-    CPlayerManager* GetPPlayerManager();        // 0x008FCF90
-    bool IsRunnable();
-};
-
-bool CAIStateGroupMinionGuardReactToBribeMethods::IsRunnable()
+static FABLE_FORCEINLINE CThing* GetCreature(const CAIStateGroup_MinionGuardReactToBribe* group) { return (*(CAIBrain* const*)((const char*)group + 0x04))->PCreature; }
+bool CAIStateGroup_MinionGuardReactToBribe::IsRunnable()
 {
-    CThing* creature = GetCreature();
+    CThing* creature = GetCreature(this);
     if (creature->HasTC(TCI_GUARD)) {
         CTCGuardBribe* bribe;
         creature->GetTC(TCI_GUARD, &bribe);
         if (bribe->PendingBribe < 0) {
-            Hero() = CIntelligentPointerHero(GetPPlayerManager()->GetMainPlayer().GetPControlledCreature());
-            if (IS_THING_ALIVE(Hero())) {
+            (*(CIntelligentPointerHero*)&PHero) = CIntelligentPointerHero(GetPlayerManager().GetMainPlayer().GetPControlledCreature());
+            if (IS_THING_ALIVE((*(CIntelligentPointerHero*)&PHero))) {
                 HasRecievedBribe = false;
                 return true;
             }
@@ -93,8 +98,8 @@ bool CAIStateGroupMinionGuardReactToBribeMethods::IsRunnable()
         long deadline = bribe->FrameBribeOffered + CMainGameComponent::GetConstantFPS() * 4;
         long earliest = CMainGameComponent::GetConstantFPS() * 7 + FrameLastReactedToReceiveing;
         if (CWorld::GetFrame() < deadline && deadline > earliest) {
-            Hero() = CIntelligentPointerHero(GetPPlayerManager()->GetMainPlayer().GetPControlledCreature());
-            if (IS_THING_ALIVE_Pointer(Hero())) {
+            (*(CIntelligentPointerHero*)&PHero) = CIntelligentPointerHero(GetPlayerManager().GetMainPlayer().GetPControlledCreature());
+            if (IS_THING_ALIVE_Pointer((*(CIntelligentPointerHero*)&PHero))) {
                 HasRecievedBribe = true;
                 return true;
             }

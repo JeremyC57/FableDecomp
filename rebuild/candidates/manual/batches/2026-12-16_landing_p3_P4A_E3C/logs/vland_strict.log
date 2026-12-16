@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004e0a00   RELOCATION_MATCH PASS   Copy
+004ead02   MATCH            PASS   Copy
+009577e0   RELOCATION_MATCH PASS   IsRunnable
+009fc540   RELOCATION_MATCH PASS   HandleFailedAllocation
+
+WINS: 4
+  004e0a00 RELOCATION_MATCH CHeroCentreDef::?Copy@CHeroCentreDef@@UAEXPBVCDefClassBase@@@Z
+  004ead02 MATCH CTavernGameShoveHaPennyDef::?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z
+  009577e0 RELOCATION_MATCH CAIStateGroupBehaviourBase::?IsRunnable@CAIStateGroupBehaviourBase@@UAE_NXZ
+  009fc540 RELOCATION_MATCH CResourceList::?HandleFailedAllocation@CResourceList@@UAE_NK@Z
