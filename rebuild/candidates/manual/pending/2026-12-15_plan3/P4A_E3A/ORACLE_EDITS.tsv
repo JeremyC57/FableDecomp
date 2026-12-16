@@ -1,0 +1,2 @@
+address	field	old	new
+008d0fb0	name	CGameScriptThingMethods::MsgIsHitBy	CGameScriptThing::MsgIsHitBy

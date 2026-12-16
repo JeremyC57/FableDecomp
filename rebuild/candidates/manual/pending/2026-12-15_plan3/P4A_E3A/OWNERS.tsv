@@ -1,0 +1,15 @@
+address	leaf
+006feb50	?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShifted@@UBEXAAVCDataOutputStream@@@Z
+006febc0	?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted@@UBEXAAVCDataOutputStream@@@Z
+006fec30	?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z
+006ff540	?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
+00700180	?Match@CReactionMatch_SecondaryAxisMRShifted@@UAEMABVCOpinionSet@@@Z
+00700200	?Match@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEMABVCOpinionSet@@@Z
+00700320	?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z
+007002a0	?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z
+004df48c	?GetConstantFPS@CObstacleNavigatorExternalInterface@@UBEJXZ
+004df4a3	?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ
+008d0fb0	?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+008d1130	?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z
+006feca0	?TransferBinaryOut@CReactionMatch_MRPyramid@@UBEXAAVCDataOutputStream@@@Z
+006ff810	?TransferBinaryIn@CReactionMatch_MRPyramid@@UAEXAAVCMemoryDataInputStream@@@Z

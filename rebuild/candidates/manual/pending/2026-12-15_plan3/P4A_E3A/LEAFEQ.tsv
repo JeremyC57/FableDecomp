@@ -1,0 +1,15 @@
+address	head_leaf	new_leaf	map_old	map_new
+006feb50	?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShiftedRetail@@QBEXAAVCDataOutputStream@@@Z	?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShifted@@UBEXAAVCDataOutputStream@@@Z
+006febc0	?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShiftedRetail@@QBEXAAVCDataOutputStream@@@Z	?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted@@UBEXAAVCDataOutputStream@@@Z
+006fec30	?TransferBinaryOut@CReactionMatch_AsymmetricPyramidRetail@@QBEXAAVCDataOutputStream@@@Z	?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z
+006ff540	?TransferBinaryIn@CReactionMatch_AsymmetricPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
+00700180	?Match@CReactionMatch_SecondaryAxisMRShiftedRetail@@QAEMABVCOpinionSet@@@Z	?Match@CReactionMatch_SecondaryAxisMRShifted@@UAEMABVCOpinionSet@@@Z
+00700200	?Match@CReactionMatch_SecondaryAxisCentredMRShiftedRetail@@QAEMABVCOpinionSet@@@Z	?Match@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEMABVCOpinionSet@@@Z
+00700320	?Match@CReactionMatch_MRPyramidRetail@@QAEMABVCOpinionSet@@@Z	?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z	?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z	?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z
+007002a0	?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z	?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z
+004df48c	_CObstacleNavigatorExternalInterface_GetConstantFPS	?GetConstantFPS@CObstacleNavigatorExternalInterface@@UBEJXZ
+004df4a3	_CObstacleNavigatorExternalInterface_GetForwardNavigationWidthExtension	?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ
+008d0fb0	?MsgIsHitBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z	?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+008d1130	?MsgIsHitByWithWeapon@CGameScriptThingMethods@@QBE_NABVCCharString@@0@Z	?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z
+006feca0	?TransferBinaryOut@CReactionMatch_MRPyramid_TransferBinaryOut@@QBEXAAVCDataOutputStream@@@Z	?TransferBinaryOut@CReactionMatch_MRPyramid@@UBEXAAVCDataOutputStream@@@Z	?TransferBinaryOut@CReactionMatch_AsymmetricPyramid_TransferBinaryOut@@QBEXAAVCDataOutputStream@@@Z	?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z
+006ff810	?TransferBinaryIn@CReactionMatch_MRPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	?TransferBinaryIn@CReactionMatch_MRPyramid@@UAEXAAVCMemoryDataInputStream@@@Z	?TransferBinaryIn@CReactionMatch_AsymmetricPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
