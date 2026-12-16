@@ -1,5 +1,8 @@
 // CAIStateGroup_MinionReactToPlayerInteraction::IsTooNearToThePlayer(const CThing* player) -- is the player closer
-// Leaf: ?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPBVCThing@@@Z
+// Leaf: ?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z
+// Name fix (PLAN3 S2_STY, Ego_r.pdb / FableWin.pdb): the PDB self is private const and takes `const CThingPlayerCreature&` (as 0x00930480 binds it);
+//   the row reads the player through the same view as before (a reference compiles as the pointer did). Its one other wrong binder, IsRunnable
+//   0x00930A70, moves in this kit.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // than the combat minimum distance (squared compare) to the creature.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0092ED40, length 115 bytes (+ int3 padding), `ret 4`.
@@ -85,14 +88,16 @@ class CThingCreatureBase : public CThing { public:
     static float __fastcall GetPersonalSpaceRadius();   // 0x00661CC0 ?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ (Ego_r.pdb; donor 0x0053CA80 in the CThingCreatureBase run before GetPHeroCombatDef/IsPosInFOV)
 };
 
+class CThingPlayerCreature;                        // the PDB parameter type (forward declaration; the row reads the player through its CThingPos view)
 struct CAIStateGroup_MinionReactToPlayerInteraction : CAIStateGroupBase {
-    bool IsTooNearToThePlayer(const CThing* player);
+private:
+    bool IsTooNearToThePlayer(const CThingPlayerCreature& player) const;
 };
 
-bool CAIStateGroup_MinionReactToPlayerInteraction::IsTooNearToThePlayer(const CThing* player)
+bool CAIStateGroup_MinionReactToPlayerInteraction::IsTooNearToThePlayer(const CThingPlayerCreature& player) const
 {
     const C3DVector& creaturePos = ((CThingPos*)PBrain->PCreature)->GetPos();
-    C3DVector delta = ((const CThingPos*)player)->GetPos() - creaturePos;
+    C3DVector delta = ((const CThingPos*)&player)->GetPos() - creaturePos;
     float minDistance = CThingCreatureBase::GetPersonalSpaceRadius();
     if (delta.MagnitudeSquared() < minDistance * minDistance)
         return true;

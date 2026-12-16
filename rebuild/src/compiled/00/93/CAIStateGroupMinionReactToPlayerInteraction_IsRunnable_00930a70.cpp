@@ -1,5 +1,7 @@
 // CAIStateGroup_MinionReactToPlayerInteraction::IsRunnable() -- react to the live hero's pending interaction event: a villager in a guarded village (guards on duty) who knows of an unhandled crime only reacts when married to the hero; a type-5 interaction is runnable when the hero is too far or too near (reaction 5); otherwise pick the first reaction slot whose next-reaction frame has passed (slot 2 always, the others only while the 0xC3 component's flag is set) and test the interaction; a failure calls InteractionFailed
 // Leaf: ?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ
+// Name fix (PLAN3 S2_STY, Ego_r.pdb / FableWin.pdb): the calls to IsTooFarFromThePlayer 0x0092ECD0 / IsTooNearToThePlayer 0x0092ED40 bind their
+//   PDB selves (private const, `const CThingPlayerCreature&`); the player pointer is passed as that reference (same push).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 004365b0: ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00930A70, length 559 bytes (+ int3 padding), plain `ret` (virtual).
 // Callees: GetPWorld @ 0x008FCFC0, CWorld::PeekMyPlayer @ 0x0049D9D0, CPlayer::GetPControlledCreature @ 0x00487DC0,
@@ -102,8 +104,8 @@ struct CAIStateGroup_MinionReactToPlayerInteraction : CAIStateGroupBase {
     unsigned long NextReactionFrame[5];                 // +0x14
     long ReactionType;                                  // +0x28
     private: const CMessageEvent* FindPlayerInteractionEvent() const; public:        // 0x0092EDC0
-    bool IsTooFarFromThePlayer(CThing* player);         // 0x0092ECD0
-    bool IsTooNearToThePlayer(CThing* player);          // 0x0092ED40
+    private: bool IsTooFarFromThePlayer(const CThingPlayerCreature& player) const; public:   // 0x0092ECD0 (Ego_r.pdb / FableWin.pdb private const)
+    private: bool IsTooNearToThePlayer(const CThingPlayerCreature& player) const; public:    // 0x0092ED40 (Ego_r.pdb / FableWin.pdb private const)
     bool TestOrDoInteraction(bool test, CThing* player);   // 0x0092FAB0
     private: void InteractionFailed(); public:                           // 0x0092F240
     virtual bool IsRunnable();
@@ -144,7 +146,7 @@ bool CAIStateGroup_MinionReactToPlayerInteraction::IsRunnable()
         }
     }
     if (event->Type == 5) {
-        if (IsTooFarFromThePlayer(player) || IsTooNearToThePlayer(player)) {
+        if (IsTooFarFromThePlayer(*static_cast<const CThingPlayerCreature*>(player)) || IsTooNearToThePlayer(*static_cast<const CThingPlayerCreature*>(player))) {
             ReactionType = 5;
             return true;
         }

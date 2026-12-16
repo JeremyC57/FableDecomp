@@ -13390,8 +13390,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_GetInBed@@QAE@ABV0@@Z	0092e810	0092e7e0
 ?GetThingsInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCCreatureVector@@@Z	00725f10	0092e950
 ?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@QAE_NPAVCThingCreatureBase@@@Z	0092e890	0092e950
-?$S1@?1??IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPBVCThing@@@Z@4IA	013bb6bc	0092ecd0
-?s_tooFarDistanceSquared@?1??IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPBVCThing@@@Z@4MB	013bb6b8	0092ecd0
 ?SetCriminalHandler@CTCVillage@@QAEXPAVCThing@@@Z	00933280	009331e0
 ?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ	008fcf90	00933310
 ?GetCuriosityThing@CThingCreatureBase@@QAEPAVCThing@@XZ	0082fec0	00933aa0
@@ -23542,8 +23540,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?g_BribedWhistleRepeatMin@@3JA	0138cba0	00929b10
 ?FindPlayerInteractionEvent@CAIStateGroup_MinionReactToPlayerInteraction@@ABEPBVCMessageEvent@@XZ	0092edc0	00930a70
 ?IsDeedHandled@CTCVillage@@QAE_NJ@Z	0065914b	00930a70
-?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPAVCThing@@@Z	0092ecd0	00930a70
-?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPAVCThing@@@Z	0092ed40	00930a70
 ?TestOrDoInteraction@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_N_NPAVCThing@@@Z	0092fab0	00930a70
 ??$IS_THING_ALIVE@VCThing@@@@YI_NABQAVCThing@@@Z	004a88f0	00932990
 ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	00933250	00932990
@@ -46134,3 +46130,5 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?RenderPrimitive@CEnginePrimitiveGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	00bc6340	00bc6340
 ?RenderSubPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bcd490	00bcd490
 ?SetAnimation@CEngineInternalPrimitiveAnimatedMesh@@UAEXABVCEnginePrimitiveAnimation@@@Z	00bcfc50	00bcfc50
+?s_tooFarDistanceSquared@?1??IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z@4MB	013bb6b8	0092ecd0
+?$S1@?1??IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z@4IA	013bb6bc	0092ecd0

@@ -1,5 +1,8 @@
 // CAIStateGroup_MinionReactToPlayerInteraction::IsTooFarFromThePlayer(const CThing* player) -- is the player more
-// Leaf: ?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPBVCThing@@@Z
+// Leaf: ?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z
+// Name fix (PLAN3 S2_STY, Ego_r.pdb / FableWin.pdb): the PDB self is private const and takes `const CThingPlayerCreature&` (as 0x00930480 binds it);
+//   the row reads the player through the same view as before (a reference compiles as the pointer did). Its one other wrong binder, IsRunnable
+//   0x00930A70, moves in this kit.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local MagnitudeSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // than 3 units (squared distance against a function-static 9.0) from the creature.
@@ -78,15 +81,17 @@ struct CThingPos : public CThing {
 
 const float TOO_FAR_FROM_PLAYER_DISTANCE = 3.0f;
 
+class CThingPlayerCreature;                        // the PDB parameter type (forward declaration; the row reads the player through its CThingPos view)
 struct CAIStateGroup_MinionReactToPlayerInteraction : CAIStateGroupBase {
-    bool IsTooFarFromThePlayer(const CThing* player);
+private:
+    bool IsTooFarFromThePlayer(const CThingPlayerCreature& player) const;
 };
 
-bool CAIStateGroup_MinionReactToPlayerInteraction::IsTooFarFromThePlayer(const CThing* player)
+bool CAIStateGroup_MinionReactToPlayerInteraction::IsTooFarFromThePlayer(const CThingPlayerCreature& player) const
 {
     static const float s_tooFarDistanceSquared = TOO_FAR_FROM_PLAYER_DISTANCE * TOO_FAR_FROM_PLAYER_DISTANCE;    // 0x013BB6B8
     const C3DVector& creaturePos = ((CThingPos*)PBrain->PCreature)->GetPos();
-    if ((((const CThingPos*)player)->GetPos() - creaturePos).GetSquaredMagnitude() > s_tooFarDistanceSquared)
+    if ((((const CThingPos*)&player)->GetPos() - creaturePos).GetSquaredMagnitude() > s_tooFarDistanceSquared)
         return true;
     return false;
 }

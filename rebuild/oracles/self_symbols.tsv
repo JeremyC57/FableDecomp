@@ -30608,3 +30608,5 @@ address	symbol	status	leaf_given
 00941550	?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	RELOCATION_MATCH	?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ
 00945620	?Cleanup@CAIStateGroup_SitForMeal@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_SitForMeal@@UAEXXZ
 009624d0	?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ
+0092ecd0	?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z	RELOCATION_MATCH	?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z
+0092ed40	?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z	RELOCATION_MATCH	?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z
