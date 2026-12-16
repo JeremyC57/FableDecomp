@@ -7,16 +7,22 @@
 //   name; a retail no-op, `ret 4`).
 // Shape (family L115): the literal goes through the implicit const char* -> const CCharString& conversion; the temporary
 //   lives in the dead argument slot. Classes as in the landed CEnginePrimitiveManager2DSprites constructor 0x00BAD040.
+// Kit N1_E1EN (PLAN3 E1, round 11): both PDBs' type records mark ~CEnginePrimitiveChangerManager, ~CEnginePrimitiveManager and
+//   ~CEnginePrimitiveRenderUtil `public virtual compiler-generated`. The local model now declares none of them: CEnginePrimitiveManager sits on
+//   the shared engine/CEnginePrimitiveRenderUtil.h (opt-in FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR) over CBaseClassNonCopyable, so
+//   this unit's ??_GCEnginePrimitiveChangerManager (EQ at 0x00BC5E10, its Option S thin row) calls ~CBaseClassNonCopyable 0x0099A300 as
+//   retail does. The constructor's bytes are unchanged.
 class CCharString { public:
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
     ~CCharString();                                // 0x0099EAE0
     void* m_pData;
 };
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+#include "engine/CEnginePrimitiveRenderUtil.h"
 template <class T> class CArray;
 class CEngineScene;
 
-class CEnginePrimitiveManager { public:
-    virtual ~CEnginePrimitiveManager();
+class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil { public:
     CArray<CEngineScene*>* SceneList;              // +0x04
     bool                   Enable;                 // +0x08
     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
@@ -24,7 +30,6 @@ class CEnginePrimitiveManager { public:
 };
 class CEnginePrimitiveChangerManager : public CEnginePrimitiveManager { public:   // vtable 0x012A65D4
     CEnginePrimitiveChangerManager(CArray<CEngineScene*>& scenes);
-    virtual ~CEnginePrimitiveChangerManager();
 };
 
 CEnginePrimitiveChangerManager::CEnginePrimitiveChangerManager(CArray<CEngineScene*>& scenes)

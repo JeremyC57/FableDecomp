@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00bc5570   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bc5570   RELOCATION_MATCH PASS   CEnginePrimitiveChangerManager
+00bc5e10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00bc5570 RELOCATION_MATCH CEnginePrimitiveChangerManager::??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bc5e10 RELOCATION_MATCH CEnginePrimitiveChangerManager::??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z

@@ -42637,7 +42637,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bbd580	uninitialized_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00bbd600	ClearChildIterator	CEngineInternalPrimitiveParticleGroup	__thiscall	CCharString *	2	CWorldMap *,long	1	yes	accepted									
 00bbd630	SetChildIterator	CEngineInternalPrimitiveParticleGroup	__thiscall	CCharString *	2	CWorldMap *,long	1	yes	accepted									
-00bbd660	`scalar_deleting_destructor'	CEnginePrimitiveManagerParticleGroup	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bb\CLandscapeBackgroundPatch_vectordeletingdestructor_00bbd660.cpp
+00bbd660	`scalar deleting destructor'	CEnginePrimitiveManagerParticleGroup	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bb\CLandscapeBackgroundPatch_vectordeletingdestructor_00bbd660.cpp
 00bbd6b0	erase	std::list<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle>>	unknown	undefined	0		0	yes	accepted									
 00bbd770	_M_fill_insert	std::list<long>	unknown	undefined	0		0	yes	accepted									
 00bbd7b0	erase	CRetailVector_pod8	unknown	undefined	0		0	yes	accepted									
@@ -42724,7 +42724,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bc5bc0	GetSupportedTypes	CEnginePrimitiveChangerManager	__thiscall	void	2	CEnginePrimitiveChangerManager *,CEnginePrimitiveTypeList &	1	yes	accepted									
 00bc5c00	ClearAllChildPrimitives	CEngineInternalPrimitiveChanger	__thiscall	void	1	CEngineInternalPrimitiveChanger *	1	yes	accepted									
 00bc5c50	SetChildPrimitive	CEngineInternalPrimitiveChanger	__thiscall	void	4	CEngineInternalPrimitiveChanger *,ulong,CEnginePrimitive const &,ulong	1	yes	accepted									
-00bc5e10	`scalar_deleting_destructor'	CEnginePrimitiveChangerManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bc\CLandscapeBackgroundPatch_vectordeletingdestructor_00bc5e10.cpp
+00bc5e10	`scalar deleting destructor'	CEnginePrimitiveChangerManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bc\CLandscapeBackgroundPatch_vectordeletingdestructor_00bc5e10.cpp
 00bc5e90	reserve	std::vector<CEnginePrimitiveHandle>	unknown	undefined	0		0	yes	accepted									
 00bc5f30	`scalar_deleting_destructor'	CEngineInternalPrimitiveChanger	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bc\CLandscapeBackgroundPatch_vectordeletingdestructor_00bc5f30.cpp
 00bc5f50	~CEngineInternalPrimitiveChanger	CEngineInternalPrimitiveChanger	__fastcall	void	2	allocator<std::pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase>_>_> *,pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase>_> *	1	yes	accepted									
@@ -42761,8 +42761,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bc7a80	`scalar deleting destructor'	CEngineSubPrimitiveText	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted									
 00bc7ab0	ScalarDeletingDestructor_CIVCountedPointeeBase_Derived_00bc7ab0	_unattributed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 00bc7ae0	`scalar_deleting_destructor'	CEngineInternalPrimitive2DText	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bc\CLandscapeBackgroundPatch_vectordeletingdestructor_00bc7ae0.cpp
-00bc7b00	`scalar_deleting_destructor'	CEnginePrimitiveManagerText	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bc\CLandscapeBackgroundPatch_vectordeletingdestructor_00bc7b00.cpp
-00bc7b20	~CEnginePrimitiveManager2DSprites	CEnginePrimitiveManager2DSprites	__thiscall	void	1	CEnginePrimitiveManager2DSprites *	1	yes	accepted									
+00bc7b00	`scalar deleting destructor'	CEnginePrimitiveManagerText	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bc\CLandscapeBackgroundPatch_vectordeletingdestructor_00bc7b00.cpp
+00bc7b20	~CEnginePrimitiveManagerText	CEnginePrimitiveManagerText	__thiscall	void	1	CEnginePrimitiveManager2DSprites *	1	yes	accepted									
 00bc7d40	GetWorldPosition	CEngineInternalPrimitiveLine	__thiscall	bool	2	CEngineInternalPrimitiveLine *,C3DVector *	1	yes	accepted									
 00bc7db0	GetBoundingSphereWorldSpace	CEngineInternalPrimitiveLine	__thiscall	bool	2	CEngineInternalPrimitiveParticleLine *,C3DVector *	1	yes	accepted									
 00bc7e50	CreateInternalPrimitive	CEnginePrimitiveManagerLines	__thiscall	CEngineInternalPrimitiveBase *	2	CEnginePrimitiveManagerLines *,EEnginePrimitiveType	1	yes	accepted									
@@ -43130,7 +43130,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00be24d0	Reset	C2DAlphaMaskInfo	__thiscall	void	1	CVO_OracleMarker *	1	yes	accepted									
 00be2520	`scalar_deleting_destructor'	CEngineSubPrimitive2DViewport	__thiscall	void *	2	CEngineSubPrimitiveGameMesh *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CEngineSubPrimitiveGameMesh_vectordeletingdestructor_00be2520.cpp
 00be2540	C2DAlphaMaskInfo	C2DAlphaMaskInfo	__thiscall	void	1	CVO_OracleMarker *	1	yes	accepted									
-00be25d0	`scalar_deleting_destructor'	CEnginePrimitive2DViewportManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CLandscapeBackgroundPatch_vectordeletingdestructor_00be25d0.cpp
+00be25d0	`scalar deleting destructor'	CEnginePrimitive2DViewportManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CLandscapeBackgroundPatch_vectordeletingdestructor_00be25d0.cpp
 00be25f0	`scalar deleting destructor'	CEngineInternalPrimitive2DViewport	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 00be2680	IsEquivalent	CLocalDetailObjectCollectionType	__thiscall	bool	2	CLocalDetailObjectCollectionType *,CLocalDetailObjectCollectionType *	1	yes	accepted									
 00be26c0	CLocalDetailObjectCollectionType	CLocalDetailObjectCollectionType	__thiscall	undefined	2	CLocalDetailObjectCollectionType *,CLocalDetailObjectCollectionType *	0	yes	accepted									
@@ -43201,7 +43201,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00be95f0	UpdateWorldFrameState	CEngineWaterSettings	unknown	undefined	0		0	unmeasured	accepted									
 00be9920	CEngineWaterSettings	CEngineWaterSettings	__thiscall	undefined	1	CEngineWaterSettings *	0	yes	accepted									
 00bea110	UpdateConstants	CEngineWaterSettings	__thiscall	void	2	CEngineWaterSettings *,CEngineComponentRenderParams *	1	yes	accepted									
-00bea760	`scalar_deleting_destructor'	CEngineWaterSettings	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CLandscapeBackgroundPatch_vectordeletingdestructor_00bea760.cpp
+00bea760	`scalar deleting destructor'	CEngineWaterSettings	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CLandscapeBackgroundPatch_vectordeletingdestructor_00bea760.cpp
 00bea7e0	_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>	std	__fastcall	void	3	allocator<std::pair<unsigned_long,CAnimationEntry>_> *,pair<unsigned_long,CAnimationEntry> *,pair<unsigned_long,class_CAnimationEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_00bea7e0.cpp
 00beaa00	ReleaseBuffers	CWaterPatchMesh	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
 00beaa30	ChangeLoadingPriority	CBankFileAsyncData	__thiscall	void	2	CBankFileAsyncData *,EThreadedFilePriority	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CBankFileAsyncData_ChangeLoadingPriority_00beaa30.cpp

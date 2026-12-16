@@ -35,8 +35,13 @@
 //     (a CPreTransposedBoneMatrix(const CMatrix3x4&) reference parameter makes the BumpMap2BankIndex store a barrier, 0x00BE9EAD),
 //     each entry minus all earlier ones (VC7.1 unrolls the inner loop by four), and the copy back through CMatrix3x4::Set (explicit
 //     stores chain on the possibly-aliased array and keep `pop edi` behind the 0x218 store, 0x00BEA062).
+// Kit N1_E1EN (PLAN3 E1, round 11): both PDBs' type records mark ~CEngineWaterSettings `public virtual compiler-generated`, so the
+//   existing guard FABLE_RETAIL_PASS22_RESOURCE_ORIGINAL_SPECIAL_MEMBERS leaves it implicit (engine/CEngineWaterSettings.h): this unit's
+//   ??_GCEngineWaterSettings (EQ at 0x00BEA760, its Option S thin row) now calls ~CBaseClassNonCopyable 0x0099A300 as retail does, not
+//   ??1CEngineWaterSettings. The constructor's bytes are unchanged.
 #define FABLE_RETAIL_CENGINEWATERSETTINGS_TYPED
 #define FABLE_RETAIL_CENGINEWATERSETTINGS_CTOR
+#define FABLE_RETAIL_PASS22_RESOURCE_ORIGINAL_SPECIAL_MEMBERS
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_CMATRIX3X4_SETSCALE
 #define FABLE_RETAIL_CMATRIX3X4

@@ -21460,7 +21460,7 @@ address	symbol	status	leaf_given
 00bbd480	?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00bbd580	??$uninitialized_fill_n@PAUSPairByteLong@@IU1@@std@@YIPAUSPairByteLong@@PAU1@IABU1@@Z	MATCH	??$uninitialized_fill_n@
 00bbd630	?SetChildIterator@CEngineInternalPrimitiveParticleGroup@@QAEXKU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@@Z	MATCH	?SetChildIterator@CEngineInternalPrimitiveParticleGroup@@QAEXKU?$_List_iterator@
-00bbd660	?ScalarDeletingDestructor@CEnginePrimitiveManagerParticleGroup@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00bbd660	??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z
 00bbd770	?_M_fill_insert@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@IABJ@Z	RELOCATION_MATCH	?_M_fill_insert@?$list@J
 00bbd7b0	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	MATCH	erase
 00bbda70	?resize@?$list@JV?$allocator@J@std@@@std@@QAEXIABJ@Z	RELOCATION_MATCH	?resize@?$list@J
@@ -21505,7 +21505,7 @@ address	symbol	status	leaf_given
 00bc5b70	?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	RELOCATION_MATCH	?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
 00bc5c00	?ClearAllChildPrimitives@CEngineInternalPrimitiveChanger@@UAEXXZ	RELOCATION_MATCH	ClearAllChildPrimitives
 00bc5c50	?SetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEXKABVCEnginePrimitive@@K@Z	RELOCATION_MATCH	?SetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEXKABVCEnginePrimitive@@K@Z
-00bc5e10	?ScalarDeletingDestructor@CEnginePrimitiveChangerManager@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00bc5e10	??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z
 00bc5e90	?reserve@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@VCEnginePrimitiveHandle@@
 00bc5f30	?CEngineInternalPrimitiveChanger_scalar_deleting_destructor@@YIPAXPAUCEngineInternalPrimitiveChanger@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00bc5f50	??1CEngineInternalPrimitiveChanger@@UAE@XZ	RELOCATION_MATCH	??1CEngineInternalPrimitiveChanger
@@ -21527,8 +21527,8 @@ address	symbol	status	leaf_given
 00bc6b50	??0CEnginePrimitiveManagerText@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerText@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
 00bc7ab0	??_GCIVCountedPointeeBase_Derived_00bc7ab0@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CIVCountedPointeeBase_Derived_00bc7ab0
 00bc7ae0	?CEngineInternalPrimitive2DText_scalar_deleting_destructor@@YIPAXPAUCEngineInternalPrimitive2DText@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00bc7b00	?CEnginePrimitiveManagerText_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerText@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00bc7b20	??1CEnginePrimitiveManager2DSprites@@UAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveManager2DSprites
+00bc7b00	??_GCEnginePrimitiveManagerText@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveManagerText@@UAEPAXI@Z
+00bc7b20	??1CEnginePrimitiveManagerText@@UAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveManagerText@@UAE@XZ
 00bc7d40	?GetWorldPosition@CEngineInternalPrimitiveLine@@UAE_NAAVC3DVector@@@Z	RELOCATION_MATCH	GetWorldPosition
 00bc7e50	?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	RELOCATION_MATCH	?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
 00bc7e90	??0CEnginePrimitiveManagerLines@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerLines@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
@@ -21735,7 +21735,7 @@ address	symbol	status	leaf_given
 00be2310	?AddChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEKABVCEnginePrimitive@@K@Z	RELOCATION_MATCH	?AddChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEKABVCEnginePrimitive@@K@Z
 00be23f0	?SetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEXKABVCEnginePrimitive@@K@Z	RELOCATION_MATCH	?SetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEXKABVCEnginePrimitive@@K@Z
 00be2520	?scalar_deleting_destructor@CEngineSubPrimitive2DViewport@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00be25d0	?CEnginePrimitive2DViewportManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitive2DViewportManager@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00be25d0	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z
 00be2680	?IsEquivalent@CLocalDetailObjectCollectionType@@QBE_NABV1@@Z	MATCH	?IsEquivalent@CLocalDetailObjectCollectionType@@QBE_NABV1@@Z
 00be26c0	??0CLocalDetailObjectCollectionType@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CLocalDetailObjectCollectionType@
 00be2740	?PeekFadeEnd@CLocalDetailObjectCollectionType@@QBEMXZ	RELOCATION_MATCH	?PeekFadeEnd@CLocalDetailObjectCollectionType@@QBEMXZ
@@ -21777,7 +21777,7 @@ address	symbol	status	leaf_given
 00be8df0	?PackVertexNormal@CPackedNormalOwner_00be8df0@@QAEAAKABVC3DVector@@@Z	RELOCATION_MATCH	PackVertexNormal
 00be9140	?M@C00be9140@@QAEPAU1@XZ	MATCH	??0CFourierAnalysis@
 00be91e0	?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@AAVCVertexBufferWin32@@AAJAAVCIndexBuffer@@2@Z	RELOCATION_MATCH	LoadSea
-00bea760	?ScalarDeletingDestructor@CEngineWaterSettings@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00bea760	??_GCEngineWaterSettings@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineWaterSettings@@UAEPAXI@Z
 00bea7e0	??2CWaterPatchMesh@@SIPAXIPAVCMovableResource@@@Z	RELOCATION_MATCH	??2CWaterPatchMesh
 00beaa30	?ChangeLoadingPriority@CBankFileAsyncData@@QAEXXZ	RELOCATION_MATCH	ChangeLoadingPriority
 00beaa50	?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z	MATCH	?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z

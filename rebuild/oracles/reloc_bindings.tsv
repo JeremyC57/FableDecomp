@@ -43024,7 +43024,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CEngineLandscapeMemoryManager_dtor@@YIXPAVCEngineLandscapeMemoryManager@@@Z	00bd9ed0	00bdaf60
 ?CEngineLayerRenderer_dtor@@YIXPAVCEngineLayerRenderer@@@Z	00b29780	00b29760
 ?CEngineLightingManager_dtor@@YIXPAVCEngineLightingManager@@@Z	00b47b50	00b4a4a0
-?CEnginePrimitive2DViewportManager_dtor@@YIXPAVCEnginePrimitive2DViewportManager@@@Z	0099a300	00be25d0
 ?CEnginePrimitiveGroupManager_dtor@@YIXPAVCEnginePrimitiveGroupManager@@@Z	00b38590	00bc67b0
 ?CEnginePrimitiveManagerAnimatedMeshes_dtor@@YIXPAVCEnginePrimitiveManagerAnimatedMeshes@@@Z	00bd7ef0	00bd8680
 ?CEnginePrimitiveManagerLines_dtor@@YIXPAVCEnginePrimitiveManagerLines@@@Z	00bc9a00	00bc99e0
@@ -43032,7 +43031,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CEnginePrimitiveManagerParticleSpriteTrailGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleSpriteTrailGroup@@@Z	00bbf1c0	00bbf1a0
 ?CEnginePrimitiveManagerSpriteTrails_dtor@@YIXPAVCEnginePrimitiveManagerSpriteTrails@@@Z	00bcbea0	00bcbe80
 ?CEnginePrimitiveManagerSprites_dtor@@YIXPAVCEnginePrimitiveManagerSprites@@@Z	0099a300	00bb18b0
-?CEnginePrimitiveManagerText_dtor@@YIXPAVCEnginePrimitiveManagerText@@@Z	00bc7b20	00bc7b00
 ?CEnginePrimitiveManagerWeaponTrails_dtor@@YIXPAVCEnginePrimitiveManagerWeaponTrails@@@Z	00bcd7c0	00bcd7a0
 ?CEnginePrimitiveManagerWeatherMask_dtor@@YIXPAVCEnginePrimitiveManagerWeatherMask@@@Z	0099a300	00bb6cc0
 ?CEnginePrimitiveOcclusionGroupManager_dtor@@YIXPAVCEnginePrimitiveOcclusionGroupManager@@@Z	00b38590	00b38870
@@ -43612,12 +43610,10 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEngineInternalPrimitiveStaticMesh@@QAEXXZ	00bebc50	00ba80f0
 ?Dtor@CEngineInternalPrimitiveStaticMeshFromFile@@QAEXXZ	00bebc50	00ba8210
 ?Dtor@CEngineLandscapeRenderer@@QAEXXZ	00b67920	00b6cab0
-?Dtor@CEnginePrimitiveChangerManager@@QAEXXZ	0099a300	00bc5e10
 ?Dtor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEXXZ	00bd7ef0	00bd86a0
 ?Dtor@CEnginePrimitiveManager2DParticleGroup@@QAEXXZ	0099a300	00b4b6c0
 ?Dtor@CEnginePrimitiveManager2DStaticMeshes@@QAEXXZ	00ba8c70	00ba92b0
 ?Dtor@CEnginePrimitiveManagerMeshBase@@QAEXXZ	00b38590	00beda90
-?Dtor@CEnginePrimitiveManagerParticleGroup@@QAEXXZ	0099a300	00bbd660
 ?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ	0099a300	00b8b600
 ?Dtor@CEngineScene@@QAEXXZ	00b94b50	00b98a10
 ?Dtor@CEngineSceneGridCell@@QAEXXZ	00b93660	00b970f0
@@ -43628,7 +43624,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEngineVSConstantLayoutLightsBones@@QAEXXZ	0098d710	00bdb310
 ?Dtor@CEngineVSConstantLayoutRepeatedMesh@@QAEXXZ	00b3eb90	00bdb220
 ?Dtor@CEngineWaterRenderer@@QAEXXZ	00b71880	00b7ee60
-?Dtor@CEngineWaterSettings@@QAEXXZ	0099a300	00bea760
 ?Dtor@CEngineWorldMap@@QAEXXZ	00b42e70	00b44440
 ?Dtor@CEventHitBy@@QAEXXZ	00811be0	0083b0f0
 ?Dtor@CFrameData@@QAEXXZ	009fe6c0	00a010a0
@@ -46242,3 +46237,8 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@PAVCThing@@@Z	007e14c0	004d5e44
 ??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z	008d82b0	0073a290
 ??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z	008d8620	0073a540
+??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z	00bbd660	00bbbf40
+??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z	00bc5e10	00bc5570
+??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z	00be25d0	00be1e20
+??_GCEngineWaterSettings@@UAEPAXI@Z	00bea760	00be9920
+??_GCEnginePrimitiveManagerText@@UAEPAXI@Z	00bc7b00	00bc6b50

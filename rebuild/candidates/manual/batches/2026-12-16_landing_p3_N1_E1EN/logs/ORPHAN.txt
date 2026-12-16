@@ -1,0 +1,14 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16427 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 172 landed candidate objects
+orphan check: symbol cache 172 hits, 0 compiled ($S/orphan_cache)
+  ?CEnginePrimitive2DViewportManager_dtor@@YIXPAVCEnginePrimitive2DViewportManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitive2DViewportManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitive2DViewportManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerText_dtor@@YIXPAVCEnginePrimitiveManagerText@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerText_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerText@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEnginePrimitiveChangerManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEnginePrimitiveManagerParticleGroup@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineWaterSettings@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEnginePrimitiveChangerManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEnginePrimitiveManagerParticleGroup@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineWaterSettings@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

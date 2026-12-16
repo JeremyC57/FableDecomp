@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00bbbf40   RELOCATION_MATCH PASS   CEnginePrimitiveManagerParticleGroup
+00bbd660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc5e10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00be25d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00be9920   RELOCATION_MATCH PASS   CEngineWaterSettings
+00bea760   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc7b00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc7b20   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerText
+
+WINS: 8
+  00bbbf40 RELOCATION_MATCH CEnginePrimitiveManagerParticleGroup::??0CEnginePrimitiveManagerParticleGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bbd660 RELOCATION_MATCH CEnginePrimitiveManagerParticleGroup::??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z
+  00bc5e10 RELOCATION_MATCH CEnginePrimitiveChangerManager::??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z
+  00be25d0 RELOCATION_MATCH CEnginePrimitive2DViewportManager::??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z
+  00be9920 RELOCATION_MATCH CEngineWaterSettings::??0CEngineWaterSettings@@QAE@XZ
+  00bea760 RELOCATION_MATCH CEngineWaterSettings::??_GCEngineWaterSettings@@UAEPAXI@Z
+  00bc7b00 RELOCATION_MATCH CEnginePrimitiveManagerText::??_GCEnginePrimitiveManagerText@@UAEPAXI@Z
+  00bc7b20 RELOCATION_MATCH CEnginePrimitiveManagerText::??1CEnginePrimitiveManagerText@@UAE@XZ

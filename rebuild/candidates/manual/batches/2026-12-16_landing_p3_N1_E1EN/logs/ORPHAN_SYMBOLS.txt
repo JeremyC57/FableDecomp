@@ -1,0 +1,10 @@
+?CEnginePrimitive2DViewportManager_dtor@@YIXPAVCEnginePrimitive2DViewportManager@@@Z	0099a300
+?CEnginePrimitive2DViewportManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitive2DViewportManager@@HI@Z	00be25d0
+?CEnginePrimitiveManagerText_dtor@@YIXPAVCEnginePrimitiveManagerText@@@Z	00bc7b20
+?CEnginePrimitiveManagerText_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerText@@HI@Z	00bc7b00
+?Dtor@CEnginePrimitiveChangerManager@@QAEXXZ	0099a300
+?Dtor@CEnginePrimitiveManagerParticleGroup@@QAEXXZ	0099a300
+?Dtor@CEngineWaterSettings@@QAEXXZ	0099a300
+?ScalarDeletingDestructor@CEnginePrimitiveChangerManager@@QAEPAXI@Z	00bc5e10
+?ScalarDeletingDestructor@CEnginePrimitiveManagerParticleGroup@@QAEPAXI@Z	00bbd660
+?ScalarDeletingDestructor@CEngineWaterSettings@@QAEPAXI@Z	00bea760

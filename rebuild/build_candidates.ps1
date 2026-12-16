@@ -225618,7 +225618,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bc7b20'
-        Module = 'CEnginePrimitiveManager2DSprites'
+        Module = 'CEnginePrimitiveManagerText'
         Source = '00/bc/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bc7b20.cpp'
         TestSource = '00/bc/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bc7b20_test.cpp'
         PassPattern = '00bc7b20_TEST PASS'
