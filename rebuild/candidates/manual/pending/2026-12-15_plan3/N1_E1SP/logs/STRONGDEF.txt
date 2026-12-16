@@ -1,0 +1,2 @@
+HEAD	007acaa0 (pickany) v 0x0044C0C0 (strong): ??0CSubDefClassBase@@QAE@XZ [the landed parent unit 0x007ABB30 carries it]
+HEAD	007acac0 (pickany) v 0x0044C0C0 (strong): ??0CSubDefClassBase@@QAE@XZ [the landed parent unit 0x007ABB30 carries it]

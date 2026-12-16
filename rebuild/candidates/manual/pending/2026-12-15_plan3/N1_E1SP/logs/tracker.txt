@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	007acaa0	rtti_identified	->	agree_pdb	1	??_GCAIScratchpadDef@@UAEPAXI@Z
+MOVE	007acac0	split_unknown	->	agree_pdb	1	??1CAIScratchpadDef@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

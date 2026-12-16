@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?CAIScratchpadDef_dtor@@YIXPAVCAIScratchpadDef@@@Z	007acac0	0	-	ok
+?CAIScratchpadDef_scalar_deleting_destructor@@YIPAXPAVCAIScratchpadDef@@HI@Z	007acaa0	0	-	ok
+??1CDefPointeeBase_Derived_007acac0@@UAE@XZ	007acac0	0	-	ok
+# residual binders: 0
