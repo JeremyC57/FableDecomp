@@ -219,7 +219,6 @@ nf290	0x0092FAB0	T3: binder 0x00930A70 declares TestOrDoInteraction(bool, CThing
 nf290	0x00915B60	T3: binder 0x00917130 passes the stand-in vector `U?$vector@PBVCCharString@@@@` (no allocator, struct key) by value and `CThing*` for the PDB `const CThing*`: stand-in parameter type	NF290 entry 41 (skipped-port)
 nf290	0x0095D4C0	T3: binder 0x0095D590 passes the stand-in UCThingVector (PDB std::vector<CThing*>&)	NF290 entry 42 (skipped-port)
 nf290	0x009652C0	T3: binder 0x00965320 passes FindPTargetPoint()'s result to the stand-in CIntelligentPointerConstThing(CThing*) ctor; the PDB `const CThing* ... const` return needs that stand-in retyped (port onto engine/CIntelligentPointer.h)	NF290 entry 43 (skipped-port)
-nf290	0x009387C0	T3: the self 0x009387C0 and binder 0x0094B740 take `long movement`, the PDB EMovementType; the binder passes the literal 3, so the respell needs the real EMovementType enumerator (no landed shared enum header found), not a forward declaration	NF290 entry 45 (skipped-port)
 nf290	0x0070D030	T3: binder 0x0070D390 passes the stand-in UCAnimSetUpdateInfo (PDB CAnimateThingUpdate)	NF290 entry 49 (skipped-port)
 nf290	0x0070D8E0	T3: binder 0x00728FF0 passes the stand-in UCCombinationAnim* (PDB const CAnimSet*)	NF290 entry 50 (skipped-port)
 nf290	0x009CC1D0	T3: binder 0x00692C80 returns the stand-in UCRetailString (PDB CCharString)	NF290 entry 53 (skipped-port)
