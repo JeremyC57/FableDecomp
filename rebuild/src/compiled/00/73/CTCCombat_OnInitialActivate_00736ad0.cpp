@@ -1,5 +1,5 @@
 // CTCCombat::OnInitialActivate() -- on first activation of a creature's combat component, build its usable ability list
-// Leaf: ?OnInitialActivate@CTCCombat@@UAEXXZ
+// Leaf: ?OnInitialActivate@CTCCombat@@EAEXXZ
 // Retail: Fable.exe @ 0x00736AD0, 15 bytes: `mov eax,[ecx+4] ; cmp byte ptr [eax+10h],2 ; jne ; jmp 0x00736590 ; ret`
 // (CTCCombat vtable 0x0126724C slot 6).
 // Identity (probable): CTCBase vtable slot 6 is OnInitialActivate (GOTCHAS wave 25 chunk 160: the "vfunc_6" rows are
@@ -25,7 +25,7 @@ class CTCBase { public:                             // engine/CTCBase.h layout, 
     bool    IsInGlobalUpdateTCs;                    // +0x09
 };
 class CTCCombat : public CTCBase { public:
-    void OnInitialActivate();
+    private: virtual void OnInitialActivate(); public:
     private:
     void UpdateUsableMeleeCombatAbilities();        // 0x00736590
     public:

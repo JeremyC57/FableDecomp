@@ -1,0 +1,29 @@
+orphan check: 25 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16284 live self addresses added)
+orphan check: 25 symbols lose their last address
+orphan check: 25953 landed candidate objects
+orphan check: symbol cache 25952 hits, 1 compiled ($S/orphan_cache)
+  ?ApplyControlledAcceleration@CTCPhysicsControlled@@QAEXABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Close@CParticleDataBank@NParticleEngine@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCHeroSpecialMovement@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCSoundPlayer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCSpecialAbilities@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCTavernGameCardBlackjack@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetActiveCameraPosition@CTCCameraPointTrack@@QBE?AVC3DVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemDescription@CTCInventoryClothing@@QAEXAAVCWideString@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnCollision@CTCShotDefinitionNymphFun@NThingShot@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCAIScratchpad@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCCarriedActionUseRead@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCWife@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDie@CTCContainerRewardHero@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDie@CTCDParticleEmitter@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCDExplosion@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCShop@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCSoundPlayer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCTargetingPlayer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCPreCalculatedNavigationRoute@@QAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialseLeaf@CTCCameraPointScripted@@QAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveChild@CDynamicList@NUISystem@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnAllConfiscatedItems@CTCInventoryWeapons@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateActiveCameraPosition@CTCCameraPointTrack@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

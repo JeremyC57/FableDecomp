@@ -1,4 +1,5 @@
 // CTCShop::OnInitialActivate()
+// Leaf: ?OnInitialActivate@CTCShop@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00775B20, oracle length 19 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
 //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
@@ -10,11 +11,11 @@
 // there, so the shipped layout differs from the editor PDB at this offset (field name inferred).
 
 class CTCShop { public:
-    unsigned char _pad_0x00[0x50];
+    unsigned char _pad_0x04[0x50 - 0x04];
     bool          IsStallLike;          // +0x50 (retail byte; PDB disagrees, see above)
     bool CalcIsStallLike();             // 0x007729A0
     void UpdateStock();                 // 0x00775350 ?UpdateStock@CTCShop@@QAEXXZ (Ego_r.pdb; NF168 respelled in place)
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 
 void CTCShop::OnInitialActivate()

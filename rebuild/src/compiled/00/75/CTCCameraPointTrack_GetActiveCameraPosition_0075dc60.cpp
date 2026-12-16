@@ -1,5 +1,5 @@
 // CTCCameraPointTrack::GetActiveCameraPosition() const -- the camera position: the point of the parent's best track nearest the drag-camera position
-// Leaf: ?GetActiveCameraPosition@
+// Leaf: ?GetActiveCameraPosition@CTCCameraPointTrack@@MBE?AVC3DVector@@XZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0075DC60, 129 bytes (+int3 pad to 144), `ret 4` (C3DVector returned
@@ -16,6 +16,7 @@
 //   copy constructor. DragCamPos +0x48 is passed by reference (`add edi,48h`).
 // Layout: Ego_r.pdb CTCCameraPointTrack: CameraStringLength +0x40, CameraCageRadius +0x44, DragCamPos +0x48 (as the
 //   landed UpdateActiveCameraPosition 0x0075CAD0); engine/CTCBase.h (ParentThing +4).
+#define FABLE_RETAIL_CTCBASE   // the polymorphic retail CTCBase (existing opt-in): the self is virtual (R11b)
 #include "engine/CTCBase.h"
 
 #include "engine/C3DVector.h"
@@ -44,7 +45,7 @@ public:
     float CameraStringLength;                           // +0x40
     float CameraCageRadius;                             // +0x44
     C3DVector DragCamPos;                               // +0x48
-    C3DVector GetActiveCameraPosition() const;         // vtable slot 35 (CTCBase.h models the vptr as a member)
+    protected: virtual C3DVector GetActiveCameraPosition() const; public:         // vtable slot 35 (CTCBase.h models the vptr as a member)
 };
 
 C3DVector CTCCameraPointTrack::GetActiveCameraPosition() const

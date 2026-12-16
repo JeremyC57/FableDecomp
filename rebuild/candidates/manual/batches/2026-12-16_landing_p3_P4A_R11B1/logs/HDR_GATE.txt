@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/6c/CTCWife_OnCreate_006cefe0.cpp: 1 declarations added to the local model of CTCBase, which has a shared header
+NOTE	rebuild/src/compiled/00/75/CTCCameraPointTrack_UpdateActiveCameraPosition_0075cad0.cpp: 1 declarations added to the local model of CTCBase, which has a shared header
+NOTE	rebuild/src/compiled/00/78/CTCBoastingArea_FrameUpdate_007828e0.cpp: 1 declarations added to the local model of CTCBase, which has a shared header
+NOTE	rebuild/src/compiled/00/78/CTCBoastingArea_OnKill_00782a90.cpp: 1 declarations added to the local model of CTCBase, which has a shared header
+NOTE	rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp: 1 declarations added to the local model of CBankFile, which has a shared header

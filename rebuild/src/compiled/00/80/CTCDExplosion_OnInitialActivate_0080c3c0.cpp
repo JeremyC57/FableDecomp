@@ -1,5 +1,5 @@
 // CTCDExplosion::OnInitialActivate() -- fetch the explosion sub-def and copy its radius, damage and life time
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCDExplosion@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_GameFramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -45,7 +45,6 @@ public:
 };
 
 class CTCDExplosion { public:
-    void* __vftable;                        // +0x00 (CTCBase)
     CThing* ParentThing;                    // +0x04
     bool ToBeRemoved;                       // +0x08
     bool IsInGlobalUpdateTCs;               // +0x09
@@ -62,7 +61,7 @@ class CTCDExplosion { public:
     void* Emitters[3];                      // +0x40 vector<pair<CIntelligentPointer<CThing>,long> > (12 bytes)
     long ExplosionEvolutionTimer;           // +0x4c
     long CurrentExplosionRing;              // +0x50
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 
 void CTCDExplosion::OnInitialActivate()

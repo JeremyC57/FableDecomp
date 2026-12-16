@@ -1,5 +1,5 @@
 // CTCSoundPlayer::FrameUpdate() -- run the per-frame sound update only when the parent thing has the sound-player interface bit set
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCSoundPlayer@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0066BBF0, length 18 bytes; vtable 0x0125B1C4 (CTCSoundPlayer) slot 9,
 // the CTCBase FrameUpdate slot.
 // Callees: the sound player's update @ 0x0066B370 (tail jump; unlabelled in the manifest).
@@ -12,10 +12,9 @@ class CThing { public:
 };
 
 class CTCSoundPlayer { public:
-    void*   __vftable;                                      // +0x00
     CThing* ParentThing;                                    // +0x04
     void PlayAllSoundEvents();                                    // 0x0066B370; NF296: PDB name, was UpdateSounds
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCSoundPlayer::FrameUpdate()

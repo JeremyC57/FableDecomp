@@ -1,0 +1,4 @@
+# leaf ?OnSerialise@CTCActionUseScriptedHook@@UAEXAAVCPersistContext@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetCurrentMapNumber@CThing@@QBEJXZ
+EQ	EQ	004aef50	b,c	pickany	22	22	n	n	?IsSaving@CPersistContext@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?IsLoading@CPersistContext@@QBE_NXZ

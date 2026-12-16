@@ -1,5 +1,5 @@
 // CTCHeroSpecialMovement::FrameUpdate() -- per-frame hero run/sprint state: with the run option on, holding run (action 31) sets Running and running long enough starts a sprint; otherwise the sprint button (action 30) sprints directly; a sprint drains the sprint bar and stops when it is empty, otherwise the bar refills
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E0750, 385 bytes (+ int3 padding), `ret` (virtual, no arguments).
@@ -19,6 +19,7 @@
 //   RunTimer +0x14, PHeroSpecialMovementDef +0x18; CHeroSpecialMovementDef TotalTimeToSprintSeconds +0x28,
 //   TotalTimeToFullyRestoreSprintBarSeconds +0x30, NoSecondsToRunBeforeSprintStarts +0x34; CPlayer +0x0c is the game
 //   player interface, +0x218 a control-lock byte.
+#define FABLE_RETAIL_CTCBASE   // the polymorphic retail CTCBase (existing opt-in): the self is virtual (R11b)
 #include "engine/CTCBase.h"
 
 #include "engine/EGameAction.h"
@@ -88,7 +89,7 @@ class CTCHeroSpecialMovement : public CTCBase { public:
         } else if (Running)
             Running = false;
     }
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCHeroSpecialMovement::FrameUpdate()

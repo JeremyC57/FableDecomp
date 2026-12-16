@@ -1,5 +1,5 @@
 // CTCCameraPointScripted::OnSerialseLeaf(CPersistContext& context) -- persist the scripted camera point's look/start/end positions, transition time and the remapped UID of the thing it follows
-// Leaf: OnSerialseLeaf
+// Leaf: ?OnSerialseLeaf@CTCCameraPointScripted@@UAEXAAVCPersistContext@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 //
 // Retail 0x0075D320, 594 bytes (`ret 4`; PDB name OnSerialseLeaf, sic).
@@ -11,6 +11,7 @@
 // Shape: on load the three "set" flags are raised first; the UID tail follows the landed CTCDRegionExit::OnSerialise
 // (0x00779430), except that the saving arm only transfers a non-zero UID.
 #define CTCBase CTCBaseLayout
+#define FABLE_RETAIL_CTCBASE   // the polymorphic retail CTCBase (existing opt-in): the self is virtual (R11b)
 #include "engine/CTCBase.h"
 #undef CTCBase
 class CThingManager;
@@ -45,7 +46,7 @@ public:
     bool  LookDirSet;                           // +0x80
     bool  StartPosSet;                          // +0x81
     bool  EndPosSet;                            // +0x82
-    void OnSerialseLeaf(CPersistContext& context);
+    virtual void OnSerialseLeaf(CPersistContext& context);
 };
 
 void CTCCameraPointScripted::OnSerialseLeaf(CPersistContext& context)

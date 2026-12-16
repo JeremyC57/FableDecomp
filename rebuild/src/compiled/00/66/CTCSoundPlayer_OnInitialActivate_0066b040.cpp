@@ -1,5 +1,5 @@
 // CTCSoundPlayer::OnInitialActivate() -- copy the anim-criteria clip distance from the thing def's sound-player sub-def
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCSoundPlayer@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0066B040, length 61 bytes; vtable 0x0125B1C4 (CTCSoundPlayer) slot 6,
 // the CTCBase OnInitialActivate slot.
 // Callees: CDefClassBase::GetSubDef<CSoundPlayerDef>(CDefPointer<T>*) const @ 0x0065F604 (manifest
@@ -60,13 +60,12 @@ class CThing { public:
 };
 
 class CTCSoundPlayer { public:
-    void*         __vftable;                                // +0x00
     CThing*       ParentThing;                              // +0x04
     bool          ToBeRemoved;                              // +0x08
     unsigned char _pad0c[0x1c - 0x09];
     short         AnimCriteriaClipDistance;                 // +0x1c
     long          LastMaterialIndex;                        // +0x20
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 
 void CTCSoundPlayer::OnInitialActivate()

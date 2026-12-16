@@ -1,5 +1,5 @@
 // CTCBoastingArea::OnKill() -- when the hero was inside the area (state 2) and is still alive, run the leaving-area handling for the hero
-// Leaf: ?OnKill@CTCBoastingArea@@QAEXXZ
+// Leaf: ?OnKill@CTCBoastingArea@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00782A90, length 58 bytes (+ int3 padding).
 // Callees: CTCBase::GetPlayerManager @ 0x00686D40 (it ignores `this`: the game singleton
 // @ 0x013B8A1C, +0x30; manifest "CViewBase::GetDisplayEngine" is propagated), CPlayerManager::
@@ -22,20 +22,20 @@ class CPlayer { public:
 #include "engine/CPlayerManager.h"
 
 class CTCBase { protected:
+    virtual ~CTCBase();   // +0x00 vptr (retail slot 0; the derived self is virtual, R11b)
     CPlayerManager& GetPlayerManager();   // 0x00686D40 (Ego_r.pdb CTCBase, protected)
 };
 
 enum EHeroWithinRadiusState { HERO_OUTSIDE = 0, HERO_WITHIN_ANTICIPATION = 1, HERO_WITHIN_RADIUS = 2 };
 
 struct CTCBoastingArea : public CTCBase {
-    void*                  __vftable;                       // +0x00
     CThing*                ParentThing;                     // +0x04 (CTCBase)
     unsigned char          _pad08[0x4];
     EHeroWithinRadiusState HeroWithinRadiusState;           // +0x0c
     float                  Radius;                          // +0x10
     float                  AnticipationRadius;              // +0x14
     private: void OnHeroLeavingArea(CThing& hero); public:  // 0x00782860
-    void OnKill();
+    virtual void OnKill();
 };
 
 void CTCBoastingArea::OnKill()

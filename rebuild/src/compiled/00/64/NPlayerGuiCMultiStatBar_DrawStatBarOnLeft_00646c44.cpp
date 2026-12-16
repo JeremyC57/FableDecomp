@@ -1,5 +1,5 @@
 // NPlayerGui::CMultiStatBar::DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank&, const C2DVector&, const C2DVector&, const CRGBColour&, unsigned char, bool) -- advance the multi-stat bar's update queue by the frame time: pick up the front update's colour/graphic/effect, count its display time down (then switch to waiting) or count the wait down (then drop the update)
-// Leaf: DrawStatBarOnLeft
+// Leaf: ?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
 // Naming wave 18: the global stand-in g_pGame (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00646C44, length 330 bytes (unaligned: a size-optimised TU), `ret 1Ch`.
@@ -81,7 +81,6 @@ class CMultiStatBar { public:
         void pop_front();                  // 0x00655A86
     };
 
-    void*           __vftable;             // +0x00
     CStatBarOwner*  POwner;                // +0x04
     unsigned char   _pad0[0x20];
     long            DisplayMode;           // +0x28
@@ -94,7 +93,7 @@ class CMultiStatBar { public:
     float           CurrentTimeLeft;       // +0x7c
     float           WaitingTimeLeft;       // +0x80
 
-    void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank& bank, const C2DVector& pos,
+    virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank& bank, const C2DVector& pos,
                            const C2DVector& size, const CRGBColour& colour, unsigned char alpha, bool flash);
 };
 

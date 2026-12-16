@@ -1,5 +1,5 @@
 // CTCInventoryClothing::GetItemDescription(CWideString& out, long defIndex, bool hidePrice) -- append a clothing item's stat block to `out`: the armour rating "<label> <item> ([+]<change>)", the suit-parts count when the item is part of a suit, the price unless hidden, then attractiveness, scariness and alignment as "<label> [+]<item value> ([+]<change>)" against what the hero wears now, and finally the item's description text
-// Leaf: ?GetItemDescription@CTCInventoryClothing@@QAEXAAVCWideString@@J_N@Z
+// Leaf: ?GetItemDescription@CTCInventoryClothing@@UBEXAAVCWideString@@J_N@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005B5CF8, 1542 bytes, `ret 0Ch`. Frame-pointer size TU: optimize("s", on).
@@ -74,11 +74,11 @@ class CTCInventoryClothing { public:
         long  total_price;                                  // +0x2c
         ArgPasser();                                    // 0x005B336A
     };
-    void GetItemDescription(CWideString& out, long defIndex, bool hidePrice);
+    virtual void GetItemDescription(CWideString& out, long defIndex, bool hidePrice) const;
 private:
     void CalculateArmorValues(ArgPasser& values, long defIndex) const;   // 0x005B4EBA
 };
-void CTCInventoryClothing::GetItemDescription(CWideString& out, long defIndex, bool hidePrice)
+void CTCInventoryClothing::GetItemDescription(CWideString& out, long defIndex, bool hidePrice) const
 {
     ArgPasser values;
     CalculateArmorValues(values, defIndex);

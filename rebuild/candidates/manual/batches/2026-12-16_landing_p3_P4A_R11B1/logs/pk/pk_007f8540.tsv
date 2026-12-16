@@ -1,0 +1,5 @@
+# leaf ?LeafUpdate@CTCCreatureItemLevitationHero@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@CThingList@@QBEPAUSThingListNode@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?erase@CThingList@@QAEXPAUSThingListNode@@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?HasTimedOut@CTCCreatureItemLevitationBase@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?PopItem@CTCCreatureItemLevitationBase@@QAEXXZ

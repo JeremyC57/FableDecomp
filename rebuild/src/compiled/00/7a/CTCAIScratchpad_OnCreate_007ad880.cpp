@@ -1,5 +1,5 @@
 // CTCAIScratchpad::OnCreate() -- fetch the owner's CAIScratchpadDef sub-def into PDef and copy every scratchpad setting (phrases, wander area, gossip, action, follow/combat/steal/seat options) from it
-// Leaf: OnCreate
+// Leaf: ?OnCreate@CTCAIScratchpad@@EAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007AD880, 312 bytes (+8 int3 padding), `ret`.
 // Callees: CDefClassBase::GetSubDef<CAIScratchpadDef>(CDefPointer<const CAIScratchpadDef>&) 0x007AD9C0 (manifest label
@@ -70,7 +70,6 @@ class CThing { public:
 };
 
 class CTCAIScratchpad { public:
-    void*         __vftable;                                 // +0x00 (CTCBase)
     CThing*       ParentThing;                               // +0x04
     bool          ToBeRemoved;                               // +0x08
     bool          IsInGlobalUpdateTCs;                       // +0x09
@@ -108,7 +107,7 @@ class CTCAIScratchpad { public:
     bool          AvoidRegionExits;                          // +0x7b
     float         TargetingDistanceOffset;                   // +0x7c
     CDefPointer<const CAIScratchpadDef> PDef;                // +0x80
-    void OnCreate();
+    private: virtual void OnCreate(); public:
 };
 
 void CTCAIScratchpad::OnCreate()

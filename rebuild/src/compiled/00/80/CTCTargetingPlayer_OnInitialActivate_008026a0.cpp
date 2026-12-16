@@ -1,5 +1,5 @@
 // CTCTargetingPlayer::OnInitialActivate() -- after the base resolves the targeting sub-def, take the largest range of the def's range map (times 1.2) as the max targeting distance and zero the targeted-position vectors, offsets and the Z-lock timer
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCTargetingPlayer@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008026A0, 481 bytes (+int3), plain `ret`; CTCTargetingPlayer vtable 0x0124280C
 //   slot 6 (abs ref @ 0x01242824). LABEL: the catalog/manifest name "CTCInventoryItem::OnCreate" is propagated from the
@@ -65,7 +65,7 @@ struct CTargetingPlayerDef {
     CRangeMap TargetingRanges;                     // +0x74
 };
 class CTCTargetingAI { public:
-    void* __vftable;
+    virtual ~CTCTargetingAI();                     // +0x00 vptr (retail slot 0)
     unsigned char _pad04[0x2c];
     CTargetingPlayerDef* PSubDef;                  // +0x30
     unsigned char _pad34[0x4];
@@ -84,7 +84,7 @@ class CTCTargetingPlayer : public CTCTargetingAI { public:
     C2DVector     DeltaTargetedPosOffset;          // +0xbc
     C2DVector     DesiredTargetedPosOffset;        // +0xc4
     C2DVector     TargetedPosOffsetSecondOrder;    // +0xcc
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 
 void CTCTargetingPlayer::OnInitialActivate()

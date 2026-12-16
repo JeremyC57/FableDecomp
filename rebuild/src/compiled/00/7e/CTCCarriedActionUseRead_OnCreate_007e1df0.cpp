@@ -1,4 +1,5 @@
 // CTCCarriedActionUseRead::OnCreate() -- passes the member at +0x14 by address to the method @ 0x005DA3C0 of the object at +0x70 of the object at +0x4
+// Leaf: ?OnCreate@CTCCarriedActionUseRead@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E1DF0, oracle length 16 bytes.
 // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); the batch README records the lane verdict.
@@ -19,11 +20,10 @@ struct COwner {
 };
 
 struct CTCCarriedActionUseRead {
-    unsigned char _pad0[0x4];
     COwner* m_pOwner;                      // +0x4
     unsigned char _pad1[0xc];
     SEntry m_entry;                        // +0x14
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCCarriedActionUseRead::OnCreate()

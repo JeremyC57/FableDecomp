@@ -1,5 +1,5 @@
 // CTCWife::OnCreate() -- fetch the hero-marriage def, then stagger the gift-culling timer with a world-random frame below the culling interval
-// Leaf: ?OnCreate@CTCWife@@QAEXXZ
+// Leaf: ?OnCreate@CTCWife@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CEFE0, length 92 bytes (+ int3 padding).
 // Callees: CTCBase::GetDefinitionManager() @ 0x006869D0 (the global definitions holder [0x013B8A1C]+0x20; manifest
 // "_Cons_val<...>" is propagated), CDefClassBase::GetSubDef<CHeroMarriageDef> @ 0x006D3D00 (manifest
@@ -45,19 +45,19 @@ class CGameDefinitionManager { public:
 class CTCBase
 {
 protected:
+    virtual ~CTCBase();   // +0x00 vptr (retail slot 0; the derived self is virtual, R11b)
     const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
     unsigned long* GetPWorldSeed() const;   // 0x00686DA0
 };
 
 class CTCWife : public CTCBase { public:                                            // retail layout (see above)
-    void*                        __vftable;                 // +0x00
     void*                        ParentThing;               // +0x04
     bool                         ToBeRemoved;               // +0x08
     bool                         IsInGlobalUpdateTCs;       // +0x09
     CDefPointer<const CHeroMarriageDef> PHeroMarriageDef;   // +0x0c
     unsigned char                _pad_0x10[0x78];
     unsigned long                FrameLastCulledGiftsReceived;   // +0x88 (PDB +0x8c)
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCWife::OnCreate()

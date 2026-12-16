@@ -1,0 +1,2 @@
+0072c370	??$GetTC@UCTCInterface29@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAUCTCInterface29@@@Z	listed: unbooked, unreached
+0074f080	??$PeekTC@$$CBUCTCRewardsHandled@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCRewardsHandled@@@Z	listed: unbooked, unreached

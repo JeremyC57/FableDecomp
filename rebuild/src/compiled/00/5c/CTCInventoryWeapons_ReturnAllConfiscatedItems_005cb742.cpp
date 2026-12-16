@@ -1,5 +1,5 @@
 // CTCInventoryWeapons::ReturnAllConfiscatedItems() -- returns the base inventory's confiscated items, then re-equips each confiscated active weapon (melee, ranged) and forgets it
-// Leaf: ?ReturnAllConfiscatedItems@CTCInventoryWeapons
+// Leaf: ?ReturnAllConfiscatedItems@CTCInventoryWeapons@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CB742, 62 bytes.
 // Callees: CTCInventoryBase::ReturnAllConfiscatedItems @ 0x005BF91A, CTCInventoryWeapons::SetThingAsActiveWeapon(long,
 //          NUISystem::CComponent*) @ 0x005CB2B0.
@@ -26,7 +26,7 @@ class CTCInventoryWeapons : public CTCInventoryBase_Retail, public NHeroInformat
     long ConfiscatedActiveMeleeWeaponDefIndex;    // +0x160
     long ConfiscatedActiveRangedWeaponDefIndex;   // +0x164
     void SetThingAsActiveWeapon(long defIndex, NUISystem::CComponent* menuEntry);   // 0x005CB2B0
-    void ReturnAllConfiscatedItems();
+    virtual void ReturnAllConfiscatedItems();
 };
 void CTCInventoryWeapons::ReturnAllConfiscatedItems()
 {

@@ -1,5 +1,5 @@
 // CTCSpecialAbilities::FrameUpdate() -- cancel every ability while the thing's interface-0x29 component reports its flag at +0x0d clear
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCSpecialAbilities@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0072C370, length 74 bytes; vtable 0x0126683C (CTCSpecialAbilities) slot 9,
 // the CTCBase FrameUpdate slot.
@@ -21,10 +21,9 @@ struct CTCInterface29 {                                     // the interface-0x2
 };
 
 class CTCSpecialAbilities { public:
-    void*   __vftable;                                      // +0x00
     CThing* ParentThing;                                    // +0x04
     void CancelAllAbilities();                              // 0x0072BA40
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCSpecialAbilities::FrameUpdate()

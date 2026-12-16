@@ -1,5 +1,5 @@
 // CTCActionUseScriptedHook::OnSerialise(CPersistContext& context, bool) -- persist the hook's flags, entrance/camera
-// Leaf: ?OnSerialise@CTCActionUseScriptedHook@@QAEXAAVCPersistContext@@_N@Z
+// Leaf: ?OnSerialise@CTCActionUseScriptedHook@@UAEXAAVCPersistContext@@_N@Z
 // UIDs (versioned block) and its sound/animation names and replacement object
 // Retail 0x00729CF0, 0x26C bytes, `ret 8`. Callees: CPersistContext::Transfer(const char*, bool&, const bool&)
 // 0x004045C0, Transfer(const char*, long&, const long&) 0x00410BE0, Transfer(const char*, unsigned __int64&,
@@ -11,6 +11,7 @@
 // also loading (mode 2 or 3); loading reads the version, bails out on anything but 1, and remaps each non-zero UID.
 // Layout = Ego_r.pdb CTCActionUseScriptedHook (0x50 bytes; the landed 0x00729C30 agrees on EntranceLocked +0x28).
 #define CTCBase CTCBaseLayout
+#define FABLE_RETAIL_CTCBASE   // the polymorphic retail CTCBase (existing opt-in): the self is virtual (R11b)
 #include "engine/CTCBase.h"
 #undef CTCBase
 class CThingManager;
@@ -55,7 +56,7 @@ public:
     long ReplacementObject;                     // +0x48
     bool ReversedOnMiniMap;                     // +0x4c
     bool HiddenOnMiniMap;                       // +0x4d
-    void OnSerialise(CPersistContext& context, bool);
+    virtual void OnSerialise(CPersistContext& context, bool);
 };
 
 void CTCActionUseScriptedHook::OnSerialise(CPersistContext& context, bool)

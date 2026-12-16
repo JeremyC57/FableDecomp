@@ -1,4 +1,5 @@
 // NParticleEngine::CParticleDataBank::Close() -- drop every particle-emitter info record (`ParticleEmitters.erase(begin(), end())`), then close the CBankFile base
+// Leaf: ?Close@CParticleDataBank@NParticleEngine@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF15B0, 69 bytes (row padded to 80). Virtual slot 5 of
 // NParticleEngine::CParticleDataBank's vtable 0x0129F38C; FableWin.pdb names ?Close@CParticleDataBank@NParticleEngine@@UAEXXZ.
 // Callees: the `__fastcall __copy(first, last, result, const random_access_iterator_tag&, int*)` @ 0x00AF1CE0 (manifest label "_Move<CModifierGraphic*>"
@@ -25,7 +26,8 @@ void __fastcall DestroyRange(NParticleEngine::CParticleEmitterInfo* first, NPart
                              const __false_type& tag);                                  // 0x00AF1D90
 
 class CBankFile { public:
-    unsigned char _body[0x164];
+    virtual ~CBankFile();                                   // +0x00 vptr (retail slot 0)
+    unsigned char _body[0x164 - 0x4];
     void Close_009ce360();                                  // 0x009CE360
 };
 
@@ -38,7 +40,7 @@ template<class T> struct CArray {                           // retail 12 bytes: 
 class CParticleDataBank : public CBankFile { public:
     unsigned char _secondary164[0x1e0 - 0x164];             // secondary base (vtable 0x0129F380) and bank members
     CArray<CParticleEmitterInfo> ParticleEmitters;          // +0x1e0
-    void Close();
+    virtual void Close();
 };
 
 void CParticleDataBank::Close()

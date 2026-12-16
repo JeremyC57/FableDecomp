@@ -1,4 +1,5 @@
 // CTCPhysicsControlled::ApplyControlledAcceleration(const C3DVector& acceleration, float maxSpeed) -- below the speed limit, apply 5% of the acceleration's part off its own projection; at or above it, turn the velocity towards the acceleration by at most 0.007 of a turn
+// Leaf: ?ApplyControlledAcceleration@CTCPhysicsControlled@@UAEXABVC3DVector@@M@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLength respelled GetMagnitude (the header / FableWin.pdb method, same computation).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00725060, length 494 bytes (+ int3 padding), esp frame, `ret 8`.
 // Callees: CTCPhysicsBase::ApplyAcceleration(const C3DVector&) @ 0x006B0210, _CIfmod @ 0x00BFEB28 (the intrinsic fmod of
@@ -30,7 +31,7 @@ FABLE_FORCEINLINE float WrapAngle(float angle)
 }
 
 class CTCPhysicsBase { public:
-    void*         __vftable;                            // +0x00
+    virtual ~CTCPhysicsBase();                          // +0x00 vptr (retail slot 0)
     unsigned char _pad04[0x0c - 0x04];
     C3DVector     Position;                             // +0x0c
     C3DVector     OldPosition;                          // +0x18
@@ -39,7 +40,7 @@ class CTCPhysicsBase { public:
     void ApplyAcceleration(const C3DVector& acceleration);   // 0x006B0210
 };
 struct CTCPhysicsControlled : CTCPhysicsBase {
-    void ApplyControlledAcceleration(const C3DVector& acceleration, float maxSpeed);
+    virtual void ApplyControlledAcceleration(const C3DVector& acceleration, float maxSpeed);
 };
 
 void CTCPhysicsControlled::ApplyControlledAcceleration(const C3DVector& acceleration, float maxSpeed)

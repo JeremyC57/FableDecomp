@@ -1,5 +1,5 @@
 // CTCBoastingArea::FrameUpdate() -- track the living hero against the area's anticipation and boasting radii and fire the enter/leave/approach notifications on each state change
-// Leaf: ?FrameUpdate@CTCBoastingArea@@QAEXXZ
+// Leaf: ?FrameUpdate@CTCBoastingArea@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail 0x007828E0, 432 bytes (plain `ret`). Callees: CTCBase::GetPlayerManager @ 0x00686D40, CPlayerManager::GetMainPlayer
@@ -32,6 +32,7 @@ class CPlayer { public:
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
 class CTCBase { protected:
+    virtual ~CTCBase();   // +0x00 vptr (retail slot 0; the derived self is virtual, R11b)
     CPlayerManager& GetPlayerManager();   // 0x00686D40 (Ego_r.pdb CTCBase, protected)
 };
 class CTCBoastingCrowdControl { public:
@@ -40,7 +41,6 @@ class CTCBoastingCrowdControl { public:
 
 enum EHeroWithinRadiusState { HERO_OUTSIDE = 0, HERO_IN_ANTICIPATION = 1, HERO_IN_RADIUS = 2 };
 struct CTCBoastingArea : public CTCBase {
-    void*   __vftable;                              // +0x00
     CThing* Thing;                                  // +0x04 CTCBase parent thing
     unsigned char _pad08[4];
     EHeroWithinRadiusState HeroWithinRadiusState;   // +0x0c
@@ -48,7 +48,7 @@ struct CTCBoastingArea : public CTCBase {
     float   AnticipationRadius;                     // +0x14
     private: void OnHeroEnteringArea(CThing& hero);          // 0x007827D0
     void OnHeroLeavingArea(CThing& hero); public:   // 0x00782860
-    void FrameUpdate();
+    virtual void FrameUpdate();
     CThing* GetThing() const { return Thing; }
 };
 

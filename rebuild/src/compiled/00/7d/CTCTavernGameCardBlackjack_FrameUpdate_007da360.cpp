@@ -1,5 +1,5 @@
 // CTCTavernGameCardBlackjack::FrameUpdate() -- the card-game base update, then in the play states 28..37 the virtual per-state update (slot 56), in state 38 TurnPlayerCards
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCTavernGameCardBlackjack@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007DA360, 50 bytes (plain `ret`). Vtable 0x0126F8F4 (CTCTavernGameCardBlackjack) slot 9.
 // Callees: CTCTavernGameCardBase::FrameUpdate @ 0x008F1D40, CTCTavernGameCardBlackjack::TurnPlayerCards @ 0x007DA290 (a
 // sibling-call `jmp`), this's virtual slot 56 (+0xe0, a sibling-call `jmp`).
@@ -28,7 +28,7 @@ struct CTCTavernGameCardBase {
 
 struct CTCTavernGameCardBlackjack : CTCTavernGameCardBase {
     void TurnPlayerCards();                             // 0x007DA290
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCTavernGameCardBlackjack::FrameUpdate()

@@ -1,6 +1,6 @@
 // CTCPreCalculatedNavigationRoute::OnSerialise(CPersistContext& context, bool) -- persist the route version (2) and the target thing's UID (taken from the intelligent pointer and remapped when saving, remapped back when loading), then save or load the route itself
 // Retry 10b (chain-split sweep, FIXES B-16): the `GetPItem()` result is a named local `item` before it is dereferenced, which gives retail's register colouring/order (the chained call gives the parked difference).
-// Leaf: OnSerialise
+// Leaf: ?OnSerialise@CTCPreCalculatedNavigationRoute@@MAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00800A60, 300 bytes, `ret 8`. CTCPreCalculatedNavigationRoute vtable 0x01242444 slot 1.
 // Callees: CPersistContext::Transfer(const char*, long&, const long&) @ 0x00410BE0, CBaseIntelligentPointer::GetPItem
 //   @ 0x00A01B50 (twice), CThing::IsLevelLess @ 0x004C7930, CTCBase::GetThingManager @ 0x00686AE0,
@@ -12,6 +12,7 @@
 // Shape: the CTCVillageMember::OnSerialise UID block (0x007EE3D0) behind a version Transfer; the zero register (ebp) is the
 //   long default, the null UID, the 64-bit default and the `false` push; the version local is passed on to LoadRoute.
 #define CTCBase CTCBaseLayout
+#define FABLE_RETAIL_CTCBASE   // the polymorphic retail CTCBase (existing opt-in): the self is virtual (R11b)
 #include "engine/CTCBase.h"
 #undef CTCBase
 class CThingManager;
@@ -48,7 +49,7 @@ public:
     public:
    // 0x008006D0
     private: void LoadRoute(CPersistContext& context, long version); public:   // 0x008008B0
-    void OnSerialise(CPersistContext& context, bool);
+    protected: virtual void OnSerialise(CPersistContext& context, bool); public:
 };
 
 void CTCPreCalculatedNavigationRoute::OnSerialise(CPersistContext& context, bool)

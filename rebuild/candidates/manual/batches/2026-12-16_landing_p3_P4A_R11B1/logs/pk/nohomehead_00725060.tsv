@@ -1,0 +1,11 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??DC3DVector@@QBE?BV0@M@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?DotProduct@@YAMABVC3DVector@@0@Z
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?WrapAngle@@YAMM@Z
+?atan2@@YAMMM@Z
+?sqrt@@YAMM@Z
+_atan2f
+_sqrtf
