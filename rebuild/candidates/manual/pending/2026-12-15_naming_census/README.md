@@ -210,4 +210,4 @@ Spelling classes: pdb +12, placeholder −8, unverified −18. Never-recorded ad
 
 The census's table fixes (`fix4`): none. The IsMapLoading rewitness went in with N1_DIS.
 
-Caveat (FINDINGS 2026-12-16): the census pairs appear to drop a relocation to a symbol the same object defines. Rows that call their own pick-any copy where retail calls another address (16 found so far, around `??MCCharString`) are not in these pairs. Sizing that is an open tools item.
+Caveat withdrawn (FINDINGS 2026-12-16, N4 correction): an earlier note here said the census pairs miss calls into a COMDAT the row's own object defines. That came from a probe that read the wrong compiler flags; rebuilt with their catalog flags the 16 rows call retail's target, and drv.py does not follow calls. The pairs stand.
