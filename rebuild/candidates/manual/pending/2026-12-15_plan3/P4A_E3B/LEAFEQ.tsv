@@ -1,0 +1,20 @@
+address	head_leaf	new_leaf	map_old	map_new
+005db210	?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z	?TransferBinaryOut@CAnimComponentTransitionInTime@@UBEXAAVCDataOutputStream@@@Z	?Write@CDataOutputStream@@QAEXPAX@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+005db240	?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z	?TransferBinaryOut@CAnimComponentDelayTime@@UBEXAAVCDataOutputStream@@@Z	?Write@CDataOutputStream@@QAEXPAX@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+005db330	?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z	?TransferBinaryOut@CAnimComponentCombatRecoil@@UBEXAAVCDataOutputStream@@@Z	?Write@CDataOutputStream@@QAEXPAX@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+005db440	?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z	?TransferBinaryOut@CAnimComponentSetCreatureMode@@UBEXAAVCDataOutputStream@@@Z	?Write@CDataOutputStream@@QAEXPAX@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+005db520	?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z	?TransferBinaryOut@CAnimComponentFollowingOnAnim@@UBEXAAVCDataOutputStream@@@Z	?Write@CDataOutputStream@@QAEXPAX@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+005db590	?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z	?TransferBinaryOut@CAnimComponentFollowingOnAnimFilter@@UBEXAAVCDataOutputStream@@@Z	?Write@CDataOutputStream@@QAEXPAX@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+006cdb00	_CGroundNavigatorExternalInterface_GetConstantFPS	?GetConstantFPS@CGroundNavigatorExternalInterface@@UBEJXZ
+006cdb10	_CGroundNavigatorExternalInterface_GetForwardNavigationWidthExtension	?GetForwardNavigationWidthExtension@CGroundNavigatorExternalInterface@@UBEMXZ
+00a23c20	_C3DMeshLODInfo_CanAbortResourceLoad@4	?CanAbortResourceLoad@C3DMeshLODInfo@@UBE_NJ@Z
+00bb6dc0	_CEngineInternalPrimitiveParticleDecalGroup_PrimTypeMatchesGroup@4	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleDecalGroup@@UAE_NJ@Z
+009e41c0	?EventScanEnd@S@@QAEXPAVCInputEvent@@@Z	?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z
+00aa75d0	?GetChunkDescription@CChunkedFileChunk_Methods@@QBE?AVCCharString@@XZ	?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ
+00ac1270	?GetChunkDescription@C3DMeshFileMaterialListChunk_Methods@@QBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileMaterialListChunk@@UBE?BVCCharString@@XZ
+00b7ed80	?GetConsoleEnableFunctionName@CEngineWaterRenderer_Methods@@QAE?AVCCharString@@XZ	?GetConsoleEnableFunctionName@CEngineWaterRenderer@@UAE?AVCCharString@@XZ
+00b23610	?SetSeaBodyToRender@CIEngine_Methods@@QAEXVCCharString@@@Z	?SetSeaBodyToRender@CIEngine@@UAEXVCCharString@@@Z
+009fcef0	?GetDefault@CGraphicBankStateBlockMethods@@QAEXAAVCBankStateBlock@@@Z	?GetDefault@CGraphicBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+00aa4e40	?ReadFromFile@C3DMeshFileXBoundingSphereChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	?ReadFromFile@C3DMeshFileXBoundingSphereChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00aa5030	?ReadFromFile@C3DMeshFileXBoundingBoxChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	?ReadFromFile@C3DMeshFileXBoundingBoxChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00899c90	?CGameScriptInterface_GetPlayerCreatureCombatMultiplier@@YIJPBVCGameScriptInterface@@@Z	?GetPlayerCreatureCombatMultiplier@CGameScriptInterface@@UBEJXZ

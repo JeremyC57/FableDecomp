@@ -1,0 +1,2 @@
+symbol	reason
+?Write@CDataOutputStream@@QAEXPAX@Z	the 8 text hits (0x0046FE8A, 0x006808C0, 0x00701E40, 0x00757500, 0x0081ACE0, 0x0081AD50, 0x008708F0, 0x00995EB0) spell other CDataOutputStream::Write functions: the virtual slot-4 Write(const void*, long / unsigned long) called through the vftable (`call [edx+10h]`, no relocation to 0x00993EB0) and the landed CDataOutputStream::Write(const CByteBlock&) row 0x00995EB0; none binds 0x00993EB0, whose only Write(void*) callers were the six CAnimComponent rows of this kit

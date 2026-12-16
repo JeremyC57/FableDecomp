@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Write@CDataOutputStream@@QAEXPAX@Z	00993eb0	005db210	P4A_E3B: the six CAnimComponent*::TransferBinaryOut rows (0x005DB210 / 0x005DB240 / 0x005DB330 / 0x005DB440 / 0x005DB520 / 0x005DB590), its only callers, now call CDataOutputStream::WriteSLONG (?WriteSLONG@CDataOutputStream@@QAEXJ@Z, already bound at 0x00993EB0, witness 0x00A382E0)

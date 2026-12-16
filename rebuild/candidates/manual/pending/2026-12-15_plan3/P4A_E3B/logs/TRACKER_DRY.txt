@@ -1,0 +1,40 @@
+moves 19
+MOVE	005db210	rtti_identified	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentTransitionInTime@@UBEXAAVCDataOutputStream@@@Z
+MOVE	005db240	rtti_identified	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentDelayTime@@UBEXAAVCDataOutputStream@@@Z
+MOVE	005db330	rtti_identified	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentCombatRecoil@@UBEXAAVCDataOutputStream@@@Z
+MOVE	005db440	rtti_identified	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentSetCreatureMode@@UBEXAAVCDataOutputStream@@@Z
+MOVE	005db520	rtti_identified	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentFollowingOnAnim@@UBEXAAVCDataOutputStream@@@Z
+MOVE	005db590	rtti_identified	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentFollowingOnAnimFilter@@UBEXAAVCDataOutputStream@@@Z
+MOVE	006cdb00	rtti_identified	->	agree_pdb	1	?GetConstantFPS@CGroundNavigatorExternalInterface@@UBEJXZ
+MOVE	006cdb10	rtti_identified	->	agree_pdb	1	?GetForwardNavigationWidthExtension@CGroundNavigatorExternalInterface@@UBEMXZ
+MOVE	00899c90	rtti_identified	->	agree_pdb	1	?GetPlayerCreatureCombatMultiplier@CGameScriptInterface@@UBEJXZ
+MOVE	009e41c0	rtti_identified	->	agree_pdb	1	?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z
+MOVE	009fcef0	rtti_identified	->	agree_pdb	1	?GetDefault@CGraphicBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+MOVE	00a23c20	rtti_identified	->	agree_pdb	1	?CanAbortResourceLoad@C3DMeshLODInfo@@UBE_NJ@Z
+MOVE	00aa4e40	rtti_identified	->	agree_pdb	1	?ReadFromFile@C3DMeshFileXBoundingSphereChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+MOVE	00aa5030	rtti_identified	->	agree_pdb	1	?ReadFromFile@C3DMeshFileXBoundingBoxChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+MOVE	00aa75d0	rtti_identified	->	agree_pdb	1	?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ
+MOVE	00ac1270	rtti_identified	->	agree_pdb	1	?GetChunkDescription@C3DMeshFileMaterialListChunk@@UBE?BVCCharString@@XZ
+MOVE	00b23610	rtti_identified	->	agree_pdb	1	?SetSeaBodyToRender@CIEngine@@UAEXVCCharString@@@Z
+MOVE	00b7ed80	rtti_identified	->	agree_pdb	1	?GetConsoleEnableFunctionName@CEngineWaterRenderer@@UAE?AVCCharString@@XZ
+MOVE	00bb6dc0	rtti_identified	->	agree_pdb	1	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleDecalGroup@@UAE_NJ@Z
+gain_spelling 0
+REC	005db210	rtti_identified	1	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentTransitionInTime@@UBEXAAVCDataOutputStream@@@Z (self)
+REC	005db240	rtti_identified	1	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentDelayTime@@UBEXAAVCDataOutputStream@@@Z (self)
+REC	005db330	rtti_identified	1	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentCombatRecoil@@UBEXAAVCDataOutputStream@@@Z (self)
+REC	005db440	rtti_identified	1	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentSetCreatureMode@@UBEXAAVCDataOutputStream@@@Z (self)
+REC	005db520	rtti_identified	1	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentFollowingOnAnim@@UBEXAAVCDataOutputStream@@@Z (self)
+REC	005db590	rtti_identified	1	->	agree_pdb	1	?TransferBinaryOut@CAnimComponentFollowingOnAnimFilter@@UBEXAAVCDataOutputStream@@@Z (self)
+REC	006cdb00	rtti_identified	1	->	agree_pdb	1	?GetConstantFPS@CGroundNavigatorExternalInterface@@UBEJXZ (self)
+REC	006cdb10	rtti_identified	1	->	agree_pdb	1	?GetForwardNavigationWidthExtension@CGroundNavigatorExternalInterface@@UBEMXZ (self)
+REC	00a23c20	rtti_identified	1	->	agree_pdb	1	?CanAbortResourceLoad@C3DMeshLODInfo@@UBE_NJ@Z (self)
+REC	00bb6dc0	rtti_identified	1	->	agree_pdb	1	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleDecalGroup@@UAE_NJ@Z (self)
+REC	009e41c0	rtti_identified	1	->	agree_pdb	1	?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z (self)
+REC	00aa75d0	rtti_identified	1	->	agree_pdb	1	?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ (self)
+REC	00ac1270	rtti_identified	1	->	agree_pdb	1	?GetChunkDescription@C3DMeshFileMaterialListChunk@@UBE?BVCCharString@@XZ (self)
+REC	00b7ed80	rtti_identified	1	->	agree_pdb	1	?GetConsoleEnableFunctionName@CEngineWaterRenderer@@UAE?AVCCharString@@XZ (self)
+REC	00b23610	rtti_identified	1	->	agree_pdb	1	?SetSeaBodyToRender@CIEngine@@UAEXVCCharString@@@Z (self)
+REC	009fcef0	rtti_identified	1	->	agree_pdb	1	?GetDefault@CGraphicBankStateBlock@@UAEXAAVCBankStateBlock@@@Z (self)
+REC	00aa4e40	rtti_identified	1	->	agree_pdb	1	?ReadFromFile@C3DMeshFileXBoundingSphereChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z (self)
+REC	00aa5030	rtti_identified	1	->	agree_pdb	1	?ReadFromFile@C3DMeshFileXBoundingBoxChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z (self)
+REC	00899c90	rtti_identified	1	->	agree_pdb	1	?GetPlayerCreatureCombatMultiplier@CGameScriptInterface@@UBEJXZ (self)
