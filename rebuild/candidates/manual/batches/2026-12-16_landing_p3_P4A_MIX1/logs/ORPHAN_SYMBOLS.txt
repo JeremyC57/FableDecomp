@@ -1,0 +1,6 @@
+?CAIGameCameraBase_GetCameraManager@@YI_NPAXHH@Z	006970b0,006970c0
+?GetCameraManager@CGameCameraManager@@QAE_NPAPAX@Z	0069e1d0,0069e1e0
+?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@QAE_NAAUCIVCountedPointer@@@Z	00ba8070
+?PeekGlobalAmbientColour@CIEngine@@QAE?AUCRGBAColour_00b28b60@@XZ	00b28b60
+?ScalarDeletingDestructor@CLocalDetailObjectCollectionType@@QAEPAXI@Z	00bdf740
+?ScalarDeletingDestructor@CShaderConstantRange@@QAEPAXI@Z	0098c390

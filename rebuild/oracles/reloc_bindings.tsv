@@ -46118,3 +46118,5 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z	00bd8680	00bd1ef0
 ?HACK_GameInfoString@@3VCWideString@@A	0143e908	01224c83
 ?InstructionsText@CTCTrophy@@0QBVCCharString@@B	013bab84	0121e3a0
+??_GCShaderConstantRange@@UAEPAXI@Z	0098c390	00987d50
+??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z	00bdf740	00bdd6b0

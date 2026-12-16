@@ -34,6 +34,11 @@ public:
  virtual bool GetTransformFrameStart(CMatrix3x4&)const;
  virtual bool GetTransformFrameEnd(CMatrix3x4&)const;
  virtual CEngineInternalPrimitiveMorphInfo* GetMorphInfo();
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_GETMESHEFFECT
+ // Opt-in (P4A_MIX1, row 0x00BA8070): the override of CEngineInternalPrimitiveBase's virtual, FableWin.pdb
+ // ?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z. A declaration only: no layout change.
+ virtual bool GetMeshEffect(CIVCountedPointer<CEngineMeshEffect>&)const;
+ #endif
  #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_RADIUS_INLINE
  // Opt-in (chunk 2032, row 0x00BA6FF0): FableWin.pdb ?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@QBEMXZ
  // (no Ego_r.pdb or Fable.exe copy): the mesh's local bounding-sphere radius (C3DMeshInfo +0x34) times Scale +0x58, read in place

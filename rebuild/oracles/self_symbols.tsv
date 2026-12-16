@@ -7729,8 +7729,8 @@ address	symbol	status	leaf_given
 00697070	?IsLineOfSightToPos@CAIGameCameraBase@@UBE_NABVC3DVector@@@Z	MATCH	?IsLineOfSightToPos@CAIGameCameraBase@@UBE_NABVC3DVector@@@Z
 00697080	?GetControlAngleXY@CAIGameCameraBase@@UBEMXZ	RELOCATION_MATCH	?GetControlAngleXY@CAIGameCameraBase@@UBEMXZ
 006970a0	?SetChangeInControlDirection@CAIGameCameraBase@@UAEXXZ	MATCH	?SetChangeInControlDirection@CAIGameCameraBase@@UAEXXZ
-006970b0	?CAIGameCameraBase_GetCameraManager@@YI_NPAXHH@Z	MATCH	GetCameraManager
-006970c0	?CAIGameCameraBase_GetCameraManager@@YI_NPAXHH@Z	MATCH	GetCameraManager
+006970b0	?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z	MATCH	?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z
+006970c0	?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z	MATCH	?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z
 006970d0	?IsFreeLookMode@CAIGameCameraBase@@UBE_NXZ	MATCH	?IsFreeLookMode@CAIGameCameraBase@@UBE_NXZ
 006970e0	?IsOverridingMainAngleXY@CAIGameCameraBase@@UBE_NXZ	MATCH	?IsOverridingMainAngleXY@CAIGameCameraBase@@UBE_NXZ
 006970f0	?ScriptEnd@CAIGameCameraBase@@UAEXXZ	MATCH	?ScriptEnd@CAIGameCameraBase@@UAEXXZ
@@ -7814,8 +7814,8 @@ address	symbol	status	leaf_given
 0069df80	??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	RELOCATION_MATCH	??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
 0069dfe0	??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z	RELOCATION_MATCH	??0CScriptedControl
 0069e060	?GetObservedThingCurrentMeshHeight@CScriptedControl@@QAEMXZ	MATCH	GetObservedThingCurrentMeshHeight
-0069e1d0	?GetCameraManager@CGameCameraManager@@QAE_NPAPAX@Z	MATCH	GetCameraManager
-0069e1e0	?GetCameraManager@CGameCameraManager@@QAE_NPAPAX@Z	MATCH	GetCameraManager
+0069e1d0	?GetCameraManager@CGameCameraManager@@UBE_NPAPBV1@@Z	MATCH	?GetCameraManager@CGameCameraManager@@UBE_NPAPBV1@@Z
+0069e1e0	?GetCameraManager@CGameCameraManager@@UAE_NPAPAV1@@Z	MATCH	?GetCameraManager@CGameCameraManager@@UAE_NPAPAV1@@Z
 0069e3d0	?SwitchIntoScriptedControl@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?SwitchIntoScriptedControl@CGameCameraManager@@AAEXXZ
 0069e460	?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ
 0069e5d0	?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ
@@ -16951,7 +16951,7 @@ address	symbol	status	leaf_given
 0098bff0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
 0098c240	??$__copy_backward@PAVC4DVector@@PAV1@H@std@@YIPAVC4DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward@PAVC4DVector@@PAV1@H@std@@
 0098c2f0	?Copy_SElement56_0098c2f0@@YIPAUSElement56@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement56_0098c2f0
-0098c390	?ScalarDeletingDestructor@CShaderConstantRange@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0098c390	??_GCShaderConstantRange@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderConstantRange@@UAEPAXI@Z
 0098c3d0	??_GCPixelShader@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPixelShader
 0098c470	?SetXBoxUserVertexShaderConstant@CShaderRenderManager@@QAEXHPAVCRGBFloatColour@@H@Z	MATCH	SetXBoxUserVertexShaderConstant
 0098c560	?DrawTextInRect@CFontOwner_0098c560@@QAEJJJJJJ@Z	MATCH	DrawTextInRect
@@ -20714,7 +20714,7 @@ address	symbol	status	leaf_given
 00b283d0	?Copy_SElement56_00b283d0@@YIPAUSElement56@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement56_00b283d0
 00b288c0	??0CStringOwner_00b288c0@@QAE@XZ	RELOCATION_MATCH	CStringOwner_00b288c0
 00b28b40	?PeekGlobalDiffuseColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ	MATCH	?PeekGlobalDiffuseColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ
-00b28b60	?PeekGlobalAmbientColour@CIEngine@@QAE?AUCRGBAColour_00b28b60@@XZ	MATCH	PeekGlobalAmbientColour
+00b28b60	?PeekGlobalAmbientColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ	MATCH	?PeekGlobalAmbientColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ
 00b28bc0	??0CEngineStateBlocks@@QAE@XZ	RELOCATION_MATCH	??0CEngineStateBlocks@
 00b28c20	?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z	MATCH	?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z
 00b28c30	?FrameEnd@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z	MATCH	?FrameEnd@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z
@@ -21352,7 +21352,7 @@ address	symbol	status	leaf_given
 00ba7fe0	?GetMorphInfo@CEngineInternalPrimitiveMeshBase@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	MATCH	?GetMorphInfo@CEngineInternalPrimitiveMeshBase@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ
 00ba7ff0	??_GCEngineInternalPrimitiveMeshBase@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00ba8010	?GetR@CEngineInternalPrimitiveMeshBase@@QAE_NPAM@Z	MATCH	GetBoundingSphereRadiusWorldSpace
-00ba8070	?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@QAE_NAAUCIVCountedPointer@@@Z	MATCH	GetMeshEffect
+00ba8070	?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	MATCH	?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
 00ba80e0	?M@C_00ba80e0@@QAEPAUSub_00ba80e0@@XZ	MATCH	PeekRenderInfoMeshBase
 00ba80f0	?ScalarDeletingDestructor@CEngineInternalPrimitiveStaticMesh@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00ba8210	?ScalarDeletingDestructor@CEngineInternalPrimitiveStaticMeshFromFile@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -21709,7 +21709,7 @@ address	symbol	status	leaf_given
 00bdf600	??$__copy_backward@PAVC3DBoundingSphere@@PAV1@H@std@@YIPAVC3DBoundingSphere@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward@PAVC3DBoundingSphere@@PAV1@H@std@@
 00bdf6d0	?RenderUpdate@CLocalDetailPrimitiveBase@@QAEXHHHHH@Z	MATCH	RenderUpdate
 00bdf720	??_GCMovableResource@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00bdf740	?ScalarDeletingDestructor@CLocalDetailObjectCollectionType@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00bdf740	??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z
 00bdfa10	?ScalarDeletingDestructor@CQuadTreeElement@CLocalDetailCacheMap@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00bdfcf0	?erase@?$vector@VC3DBoundingSphere@@V?$allocator@VC3DBoundingSphere@@@std@@@std@@QAEPAVC3DBoundingSphere@@PAV3@0@Z	MATCH	?erase@?$vector@VC3DBoundingSphere@@
 00bdfd80	??1CLocalDetailPrimitiveMesh@@UAE@XZ	RELOCATION_MATCH	??1CLocalDetailPrimitiveMesh

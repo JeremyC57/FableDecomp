@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/69/CAIGameCameraBase_GetCameraManager_006970b0_test.cpp: new local class CAIGameCameraBaseModel (no shared header)
+NOTE	rebuild/tests/00/69/CAIGameCameraBase_GetCameraManager_006970c0_test.cpp: new local class CAIGameCameraBaseModel (no shared header)

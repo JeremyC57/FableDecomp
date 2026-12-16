@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16323 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 1177 landed candidate objects
+orphan check: symbol cache 1177 hits, 0 compiled ($S/orphan_cache)
+  ?CAIGameCameraBase_GetCameraManager@@YI_NPAXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCameraManager@CGameCameraManager@@QAE_NPAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@QAE_NAAUCIVCountedPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekGlobalAmbientColour@CIEngine@@QAE?AUCRGBAColour_00b28b60@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CLocalDetailObjectCollectionType@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CShaderConstantRange@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

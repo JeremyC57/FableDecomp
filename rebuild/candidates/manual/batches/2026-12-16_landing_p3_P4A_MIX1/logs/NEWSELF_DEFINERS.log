@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 2490 landed candidate objects
+orphan check: symbol cache 2490 hits, 0 compiled ($S/orphan_cache)
+  ??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCShaderConstantRange@@UAEPAXI@Z: 10 landed objects define or reference it, 10 not cleared
+  ?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetCameraManager@CGameCameraManager@@UAE_NPAPAV1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetCameraManager@CGameCameraManager@@UBE_NPAPBV1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekGlobalAmbientColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ: 4 landed objects define or reference it, 4 not cleared

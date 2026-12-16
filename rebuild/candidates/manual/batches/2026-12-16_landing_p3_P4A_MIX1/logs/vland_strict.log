@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0098c390   WARN STANDIN_LEAF ??_GCShaderConstantRange@@UAEPAXI@Z (catalog CShaderConstantRange::`scalar_deleting_destructor'; names another function)
+0098c390   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bdf740   WARN STANDIN_LEAF ??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z (catalog CLocalDetailObjectCollectionType::`scalar_deleting_destructor'; names another function)
+00bdf740   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bdd6b0   RELOCATION_MATCH PASS   CLocalDetailObjectCollectionType
+0069e1d0   MATCH            PASS   GetCameraManager
+0069e1e0   MATCH            PASS   GetCameraManager
+006970b0   MATCH            PASS   GetCameraManager
+006970c0   MATCH            PASS   GetCameraManager
+00b28b60   MATCH            PASS   PeekGlobalAmbientColour
+00ba8070   MATCH            PASS   GetMeshEffect
+
+WINS: 9
+  0098c390 RELOCATION_MATCH CShaderConstantRange::??_GCShaderConstantRange@@UAEPAXI@Z
+  00bdf740 RELOCATION_MATCH CLocalDetailObjectCollectionType::??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z
+  00bdd6b0 RELOCATION_MATCH CLocalDetailObjectCollectionType::??0CLocalDetailObjectCollectionType@@QAE@XZ
+  0069e1d0 MATCH CGameCameraManager::?GetCameraManager@CGameCameraManager@@UBE_NPAPBV1@@Z
+  0069e1e0 MATCH CGameCameraManager::?GetCameraManager@CGameCameraManager@@UAE_NPAPAV1@@Z
+  006970b0 MATCH CAIGameCameraBase::?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z
+  006970c0 MATCH CAIGameCameraBase::?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z
+  00b28b60 MATCH CIEngine::?PeekGlobalAmbientColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ
+  00ba8070 MATCH CEngineInternalPrimitiveMeshBase::?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z

@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+0069e1e0.obj : error LNK2005: "public: bool __thiscall CGameCameraManager::GetCameraManager(void * *)" (?GetCameraManager@CGameCameraManager@@QAE_NPAPAX@Z) already defined in 0069e1d0.obj
+006970c0.obj : error LNK2005: "bool __fastcall CAIGameCameraBase_GetCameraManager(void *,int,int)" (?CAIGameCameraBase_GetCameraManager@@YI_NPAXHH@Z) already defined in 006970b0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_P4A_MIX1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -8,18 +8,16 @@
 // Layout: Ego_r.pdb CLocalDetailObjectCollectionType (84 bytes): vptr +0, Mesh +4, ZSpriteMesh +8, ShadowMesh +0xc; the
 //   rest (bank indices, PlainDataBlock) is left unset by this constructor. The base's own vptr store is dead and dropped.
 // Callee: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass {
-protected:
-    CBaseClassNonCopyable();                             // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();
-};
+// Destructor (P4A_MIX1): the class has no user-declared destructor. Its implicit virtual one is what retail's deleting destructor 0x00BDF740
+//   inlines: a direct call of ~CBaseClassNonCopyable 0x0099A300 with no vptr store (a declared `virtual ~...() { }` adds the store, 36 bytes; an
+//   out-of-line declaration calls a ??1 that retail does not have). This TU emits that ??_G for the thin row 0x00BDF740 (Option S).
+#include "engine/CBaseClassNonCopyable.h"              // CBaseClassNonCopyable() 0x0099A2F0, ~CBaseClassNonCopyable 0x0099A300 (slot 0)
 class C3DMeshInfo;
 
 class CLocalDetailObjectCollectionType : public CBaseClassNonCopyable {
 public:
     CLocalDetailObjectCollectionType();
-    virtual ~CLocalDetailObjectCollectionType();
+    // (no user-declared destructor: the implicit virtual one; retail's ??_G 0x00BDF740 calls ~CBaseClassNonCopyable 0x0099A300 with no vptr store)
     C3DMeshInfo*  Mesh;                                  // +0x04
     C3DMeshInfo*  ZSpriteMesh;                           // +0x08
     C3DMeshInfo*  ShadowMesh;                            // +0x0c

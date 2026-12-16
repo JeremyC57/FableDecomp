@@ -1,0 +1,2 @@
+0069e1e0.obj : error LNK2005: "public: bool __thiscall CGameCameraManager::GetCameraManager(void * *)" (?GetCameraManager@CGameCameraManager@@QAE_NPAPAX@Z) already defined in 0069e1d0.obj
+006970c0.obj : error LNK2005: "bool __fastcall CAIGameCameraBase_GetCameraManager(void *,int,int)" (?CAIGameCameraBase_GetCameraManager@@YI_NPAXHH@Z) already defined in 006970b0.obj

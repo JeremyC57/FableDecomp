@@ -1,0 +1,8 @@
+??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z
+??_GCShaderConstantRange@@UAEPAXI@Z
+?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z
+?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z
+?GetCameraManager@CGameCameraManager@@UAE_NPAPAV1@@Z
+?GetCameraManager@CGameCameraManager@@UBE_NPAPBV1@@Z
+?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+?PeekGlobalAmbientColour@CIEngine@@UBE?BVCRGBFloatColour@@XZ
