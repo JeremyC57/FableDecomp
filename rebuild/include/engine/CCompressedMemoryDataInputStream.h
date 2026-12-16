@@ -7,6 +7,14 @@ class CCompressorZlib;
 // Retail opt-in (Codex pass17): original PDB base, complete members and native vtable0129a758.
 class CCompressedMemoryDataInputStream:public CDataInputStream {
 public:
+#ifdef FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM_CTOR
+    // Per-TU opt-in (kit N1_DIS, the lib_data_stream unit 0x00993B50): Ego_r / FableWin ??0CCompressedMemoryDataInputStream@@QAE@XZ
+    //   (0x00995DC0; lib_data_stream.obj Release proc 87 / Debug proc 99) and ??1CCompressedMemoryDataInputStream@@UAE@XZ (0x00995DF0;
+    //   Release proc 88 / Debug proc 101), both user-declared and public, the destructor virtual. Declaration only; other TUs keep the
+    //   implicit members (an unguarded out-of-line virtual destructor would make every constructing TU bind a homeless ??1).
+ CCompressedMemoryDataInputStream();                                    // 0x00995DC0
+ virtual ~CCompressedMemoryDataInputStream();                           // 0x00995DF0
+#endif
  virtual void SetPosition(unsigned long pos);
 private:
  virtual void InternalReadNextSourceChunk(const unsigned char*&,long&);
@@ -16,7 +24,7 @@ private:
  long BufferSize;
  boost::scoped_ptr<CCompressorZlib> Compressor;
 };
-FABLE_STATIC_ASSERT(sizeof(CCompressedMemoryDataInputStream)==36);
+FABLE_STATIC_ASSERT_AT(19, sizeof(CCompressedMemoryDataInputStream)==36);
 #endif
 #else
 #ifndef FABLE_ENGINE_CCOMPRESSEDMEMORYDATAINPUTSTREAM_H
@@ -45,11 +53,11 @@ struct CCompressedMemoryDataInputStream {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CCompressedMemoryDataInputStream) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CCompressedMemoryDataInputStream, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CCompressedMemoryDataInputStream, Buffer) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CCompressedMemoryDataInputStream, BufferSize) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CCompressedMemoryDataInputStream, Compressor_ptr) == 0x20);
+FABLE_STATIC_ASSERT_AT(48, sizeof(CCompressedMemoryDataInputStream) == 0x24);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CCompressedMemoryDataInputStream, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CCompressedMemoryDataInputStream, Buffer) == 0x18);
+FABLE_STATIC_ASSERT_AT(51, offsetof(CCompressedMemoryDataInputStream, BufferSize) == 0x1c);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CCompressedMemoryDataInputStream, Compressor_ptr) == 0x20);
 
 #endif // FABLE_ENGINE_CCOMPRESSEDMEMORYDATAINPUTSTREAM_H
 

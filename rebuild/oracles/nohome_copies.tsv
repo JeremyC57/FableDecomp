@@ -1,1 +1,3 @@
 symbol	shape	source	note
+?GetPosition@CDataInputStream@@UBEKXZ	addr:00405fa0	N1_DIS	the inline virtual GetPosition the CDataInputStream table names in slot 2; retail body 0x00405FA0 (landed stand-in self, T3 nf318 / nf321); grades EQ
+??0CDataStream@@QAE@XZ	emitter:00996be0	N1_DIS	the implicit public CDataStream() (18 B: CBaseClassNonCopyable() then the CDataStream vtable) that 0x00996BE0 / 0x00996F00 / 0x00996F30 / 0x009971A0 still emit pick-any and unreferenced once the self of 0x00993AF0 is the PDB protected ??0CDataStream@@IAE@XZ; the letters-only follow-on removes the copies and this line

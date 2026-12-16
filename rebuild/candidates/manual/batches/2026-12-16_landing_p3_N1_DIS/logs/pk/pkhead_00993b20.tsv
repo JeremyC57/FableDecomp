@@ -1,0 +1,5 @@
+# leaf ??0CDataInputStream@@QAE@XZ  source_a=yes  
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00996be0	pickany	18	-	n	n	??0CDataStream@@QAE@XZ
+NEQ	NEQ	00996ea0	c	pickany	28	36	n	n	??_GCDataStream@@UAEPAXI@Z
+NOHOME_EQ	NOHOME_EQ	00405fa0	nohome	pickany	4	4	n	y	?GetPosition@CDataInputStream@@UBEKXZ
+NEQ	NEQ	00996ed0	c	pickany	28	36	n	y	??_GCDataInputStream@@UAEPAXI@Z

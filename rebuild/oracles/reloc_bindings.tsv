@@ -33662,7 +33662,7 @@ _z_inflateInit_	00c02310	00a3a840
 __beginthread	00bfed3a	0098f3a0
 ??_7CASoundManager@@6B@	0129a574	00991910
 ?Reset@?$CCountedPointer@VCResourceBank@@@@QAEXPAVCResourceBank@@@Z	00992170	00991910
-??_7CCompressedMemoryDataInputStream_Retail@@6B@	0129a758	00995dc0
+??_7CCompressedMemoryDataInputStream_Retail@@6B@	0129a758	00996990
 ??0CACompressor@@QAE@J@Z	00a3aea0	00996990
 ??_7CCompressorZlib@@6B@	01245974	00996990
 ??_7CMemoryDataOutputStream@@6B@	0129a788	00996af0
@@ -46033,7 +46033,7 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_7CModeSummonerDie@NCreatureMode@@6B@	012682ec	00741660
 ??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	00741660	00742c80
 ??_7CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@6B@	01277874	0087cb10
-?IsMapLoading@CWorldMap@@QBE_NJ@Z	004fd000	004fd000
+?IsMapLoading@CWorldMap@@QBE_NJ@Z	004fd000	0088e2a0
 ?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ	00940bd0	00940bd0
 ?InitStateGroup@CAIStateGroup_SitForMeal@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	009454b0	009454b0
 ?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultForward@@UBE_NXZ	0096bf70	0096bf70

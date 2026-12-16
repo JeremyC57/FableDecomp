@@ -1,0 +1,6 @@
+# leaf ??_GCCompressedMemoryDataInputStream_Retail@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00993b10	b,c	pickany	11	11	n	n	??1CDataStream@@UAE@XZ
+EQ	EQ	00996ea0	c	pickany	36	36	n	y	??_GCDataStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@@YAPAXXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$CScopedPointer@UCCompressorZlib_Calls@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	52	-	n	n	??1CCompressedMemoryDataInputStream_Retail@@UAE@XZ

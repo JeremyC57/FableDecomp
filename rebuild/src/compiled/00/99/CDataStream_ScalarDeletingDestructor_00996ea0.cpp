@@ -1,27 +1,9 @@
-// CDataStream::`scalar deleting destructor'(unsigned int) -- empty virtual destructor over CBase_0099a300::~CBase_0099a300, this copy from one translation unit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00996EA0, oracle length 36 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov dword ptr [esi],offset CDataStream::`vftable' ; call CBase_0099a300::~CBase_0099a300 ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// Compiler-generated deleting destructor for an empty inline `virtual ~CDataStream() {}`: installs this
-// class's vtable (0x0129A69C, rtti-vtables.tsv), runs the base destructor @ 0x0099A300 (its
-// manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
-// (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
-// copy at this address. One of 12 bodies of this shape.
-class CBaseClassNonCopyable { public:   // CBaseClassNonCopyable (Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ; was stand-in CBase_0099a300, naming wave 15)
-protected:
-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-};
-
-struct CDataStream : CBaseClassNonCopyable {
-    virtual ~CDataStream() { }
-};
-
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-void* MakeOne()
-{
-    return new CDataStream;
-}
+// CDataStream::`scalar deleting destructor'(unsigned int) -- ~CDataStream inlined (vtable store, ~CBaseClassNonCopyable), then operator delete on bit 0
+// Leaf: ??_GCDataStream@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00996EA0, 36 bytes; slot 0 of the CDataStream vtable 0x0129A69C (its only retail reference).
+// Identity: FableWin.pdb ??_GCDataStream@@UAEPAXI@Z, lib_data_stream.obj Debug proc 2. Ego_r folds it with 0x00996ED0 (Release procs 113 / 114 at one
+//   address, both spelt ??_ECDataInputStream@@UAEPAXI@Z, identical-code folding retail does not do); Ego_d has ??_ECDataStream@@UAEPAXI@Z,
+//   the vftable-slot alias of the same body (GOTCHAS NF424: the retail deleting destructor is the scalar ??_G). Unchanged spelling.
+// TU: Option S thin row of 0x00993B50 CDataInputStream::CDataInputStream(const unsigned char*, long, long), the lib_data_stream unit
+//   (kit N1_DIS), which emits it as the pick-any COMDAT retail kept here (the out-of-line ~CDataStream above inlined); the row's MakeOne scaffolding is gone. Included below with no code of its own.
+#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"

@@ -33414,7 +33414,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00995b10	ReadCompressed	CMemoryDataInputStream	__thiscall	void	3	CMemoryDataInputStream *,void *,long	1	yes	accepted									
 00995d30	ReadNullTerminatedString	CMemoryDataInputStream	__thiscall	CCharString	1	CMemoryDataInputStream *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CMemoryDataInputStream_ReadNullTerminatedString_00995d30.cpp
 00995dc0	CCompressedMemoryDataInputStream	CCompressedMemoryDataInputStream	__thiscall	undefined	1	CCompressedMemoryDataInputStream *	0	yes	accepted									
-00995df0	Dtor_CBaseBase_00995df0	_global	__thiscall	void	1	CCompressedMemoryDataInputStream *	1	yes	accepted									
+00995df0	~CCompressedMemoryDataInputStream	CCompressedMemoryDataInputStream	__thiscall	void	1	CCompressedMemoryDataInputStream *	1	yes	accepted									
 00995e70	PeekData	CMemoryDataOutputStream	__thiscall	void *	1	CMemoryDataOutputStream *	1	yes	accepted									
 00995eb0	Write	CDataOutputStream	__thiscall	void	2	CDataOutputStream *,CMemoryDataOutputStream *	1	yes	accepted									
 00995ee0	CMemoryDataInputStream	CMemoryDataInputStream	__thiscall	undefined	2	CMemoryDataInputStream *,CMemoryDataOutputStream *	0	yes	accepted									

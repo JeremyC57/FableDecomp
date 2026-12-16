@@ -195465,7 +195465,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00995df0'
-        Module = '_global'
+        Module = 'CCompressedMemoryDataInputStream'
         Source = '00/99/CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_00995df0.cpp'
         TestSource = '00/99/CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_00995df0_test.cpp'
         PassPattern = '00995df0_TEST PASS'

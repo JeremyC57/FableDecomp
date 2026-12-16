@@ -1,0 +1,7 @@
+00993b20.obj : error LNK2005: "public: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@QAE@XZ) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@QAE@XZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@QAE@XZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 00996ea0.obj
+00995dc0.obj : error LNK2005: "public: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@QAE@XZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993b10.obj
+00997240.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 00996ea0.obj

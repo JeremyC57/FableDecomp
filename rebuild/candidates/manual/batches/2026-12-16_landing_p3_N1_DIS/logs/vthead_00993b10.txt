@@ -1,0 +1,3 @@
+00993b10.obj ??_7CDataStream@@6B@ retail 0129a69c slots 4 OK notes 0
+  0 OK 00996ea0 ??_ECDataStream@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

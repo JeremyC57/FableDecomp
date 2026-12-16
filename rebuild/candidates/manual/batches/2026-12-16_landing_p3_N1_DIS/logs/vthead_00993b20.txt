@@ -1,0 +1,8 @@
+00993b20.obj ??_7CDataInputStream@@6B@ retail 0129a6b0 slots 11 BAD notes 1
+  0 BAD 00996ed0 ??_ECDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  2 BAD 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ want ?GetPosition@CDataInputStream_Methods@@QAEKXZ
+  4 BAD 00995fb0 ?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z want ?ReadCompressed@;?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z
+  7 BAD 00994d20 ?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ want ?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ;ReadNullTerminatedWString
+00993b20.obj ??_7CDataStream@@6B@ retail 0129a69c slots 4 BAD notes 1
+  0 BAD 00996ea0 ??_ECDataStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

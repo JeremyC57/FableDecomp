@@ -1,0 +1,4 @@
+??0CCompressedMemoryDataInputStream_Retail@@QAE@XZ	00995dc0
+??0CDataInputStream@@QAE@PAXJJ@Z	00993b50
+??0CDataStream@@QAE@XZ	00993af0
+??_GCCompressedMemoryDataInputStream_Retail@@UAEPAXI@Z	00997240

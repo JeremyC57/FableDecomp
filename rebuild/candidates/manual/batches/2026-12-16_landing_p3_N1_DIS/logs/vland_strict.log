@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00993b50   RELOCATION_MATCH PASS   CDataInputStream
+00993af0   RELOCATION_MATCH PASS   CDataStream
+00993b10   RELOCATION_MATCH PASS   ~CDataStream
+00993b20   RELOCATION_MATCH PASS   CDataInputStream
+00996ea0   WARN STANDIN_LEAF ??_GCDataStream@@UAEPAXI@Z (catalog CDataStream::ScalarDeletingDestructor; names another function)
+00996ea0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00996ed0   WARN STANDIN_LEAF ??_GCDataInputStream@@UAEPAXI@Z (catalog CDataInputStream::`scalar_deleting_destructor'; names another function)
+00996ed0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00995dc0   RELOCATION_MATCH PASS   CCompressedMemoryDataInputStream
+00995df0   RELOCATION_MATCH PASS   ~CCompressedMemoryDataInputStream
+00997240   WARN STANDIN_LEAF ??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z (catalog CCompressedMemoryDataInputStream::ScalarDeletingDestructor; names another function)
+00997240   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+
+WINS: 9
+  00993b50 RELOCATION_MATCH CDataInputStream::??0CDataInputStream@@QAE@PBEJJ@Z
+  00993af0 RELOCATION_MATCH CDataStream::??0CDataStream@@IAE@XZ
+  00993b10 RELOCATION_MATCH CDataStream::??1CDataStream@@UAE@XZ
+  00993b20 RELOCATION_MATCH CDataInputStream::??0CDataInputStream@@QAE@XZ
+  00996ea0 RELOCATION_MATCH CDataStream::??_GCDataStream@@UAEPAXI@Z
+  00996ed0 RELOCATION_MATCH CDataInputStream::??_GCDataInputStream@@UAEPAXI@Z
+  00995dc0 RELOCATION_MATCH CCompressedMemoryDataInputStream::??0CCompressedMemoryDataInputStream@@QAE@XZ
+  00995df0 RELOCATION_MATCH CCompressedMemoryDataInputStream::??1CCompressedMemoryDataInputStream@@UAE@XZ
+  00997240 RELOCATION_MATCH CCompressedMemoryDataInputStream::??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z
