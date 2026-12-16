@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/7b/CTCTrespasser_LeavingRegion_007baf00.cpp: 1 declarations added to the local model of CTCBase, which has a shared header
+NOTE	rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EndRound_007d7ba0.cpp: 1 declarations added to the local model of CTCTavernGame, which has a shared header
+NOTE	rebuild/src/compiled/00/7f/CTCTargetingBase_GetTargetedPos_007f5950.cpp: 1 declarations added to the local model of CTCBase, which has a shared header
