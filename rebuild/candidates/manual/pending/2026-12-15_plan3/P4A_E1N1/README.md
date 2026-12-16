@@ -2,7 +2,8 @@
 
 Staged and gated; nothing is landed. PLAN4 wave 2, item 8 (E1 NEQ cluster a), agent A.
 
-- Gated on origin tip cabc9b8107 (`logs/GATED_AT.txt`, `logs/land_check.log`). The last line is `KIT_P4A_E1N1_GATES_PASS`.
+- Gated on origin tip 0d33878b4d (`logs/GATED_AT.txt`, `logs/land_check.log`, run 3). The last line is `KIT_P4A_E1N1_GATES_PASS`. Run 3 re-gated the kit after a comment-only rewording: the compiler-generated evidence is now the PDB type records. Results equal run 2's.
+- One kit, not parents-first: the parents' HEAD debt copies (the NEQ inline base destructors) disappear rather than change, so the edited parents carry no debt copies.
 - Run 1 stopped at step 4: the three parents keep their HEAD local models, which trip the strict headers check. Run 2 passed after HDR_AS_HEAD.txt lines (1e: 0 gained warnings).
 
 **Tracker moves: 5.** EXPECTED_MOVES.tsv equals the tracker at step 8. The numbers come from a tracker dry run (`logs/TRACKER_DRY.txt`).
@@ -37,7 +38,7 @@ Retail's three deleting destructors call the direct base's destructor themselves
 - 0x00BA92B0 calls `~CEnginePrimitiveManagerStaticMeshesBase` 0x00BA8C70.
 - 0x00BD86A0 and 0x00BD8680 call `~CEnginePrimitiveManagerAnimatedMeshesBase` 0x00BD7EF0.
 
-So the derived destructors are compiler-generated; no PDB name set lists them. At HEAD the three constructor units did the opposite:
+So the derived destructors are compiler-generated, and both PDBs' type records say so: LF_ONEMETHOD attr 0x107, compgenx (Ego_r TPI 0x5A38A / 0x5A1B3 / 0x5A1AA, FableWin TPI 0x673E6 / 0x671AB / 0x6719A). FableWin also keeps public `??1` procs for them (0x02EA25A0, 0x02E841D0, 0x02E840D0), as N1_E1P0 found for its classes; Ego_r has none. At HEAD the three constructor units did the opposite:
 - They declared the derived destructor out of line. Their `??_G` then called a `??1` with no home.
 - They left the intermediate bases' destructors implicit. That made each unit emit NEQ inline copies of `~CEnginePrimitiveManagerOcclusionBase` (home 0x00B38590) and of the direct base's destructor (homes 0x00BA8C70 and 0x00BD7EF0). The E1 screen found these copies (`$S/names14/neq_syms.tsv`).
 
@@ -70,7 +71,7 @@ So the derived destructors are compiler-generated; no PDB name set lists them. A
 - self_symbols: 3 replaced. **Step 3c: 1,026 -> 1,026.**
 - Oracle and manifest: the 3 names become `` <Class>::`scalar deleting destructor' ``.
 
-## Gates (`logs/land_check.log`, run 2)
+## Gates (`logs/land_check.log`, run 3; identical to run 2)
 - **1:** include_gate 0 not carried; 1e 0 gained warnings (3 notes).
 - **3d:** 6 symbols lose their last address; 0 uncleared. 3b: 0 residual binders.
 - **4:** 9 / 9 RELOCATION_MATCH with PASS: the 6 rows and owners plus includers; strict leaf, with strict headers for the thin rows.
