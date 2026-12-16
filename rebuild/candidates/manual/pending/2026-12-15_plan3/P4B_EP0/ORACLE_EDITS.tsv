@@ -1,0 +1,6 @@
+address	field	old	new
+012288c0	name	_global::AtexitDtor_CCharString_at_013b7d54_012288c0	`dynamic atexit destructor for 'CUserProfileManager::m_strProfileName''
+01228910	name	_global::AtexitDtor_CCharString_at_013b7d5c_01228910	`dynamic atexit destructor for 'RelaunchSaveGameName''
+01228920	name	_global::AtexitDtor_CCharString_at_013b85e0_01228920	`dynamic atexit destructor for 'GVersionString''
+01228940	name	_global::AtexitDtor_CCharString_at_013b865c_01228940	`dynamic atexit destructor for 'GInputFileName''
+01228950	name	_global::AtexitDtor_CCharString_at_013b8660_01228950	`dynamic atexit destructor for 'GEventPackageFileName''

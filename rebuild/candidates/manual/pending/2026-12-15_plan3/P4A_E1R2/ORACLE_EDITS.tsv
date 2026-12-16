@@ -1,0 +1,5 @@
+address	field	old	new
+006f5120	name	CCombatManager::`scalar_deleting_destructor'	CCombatManager::`scalar deleting destructor'
+00a6b590	name	CManagedTextureData::`scalar_deleting_destructor'	CManagedTextureData::`scalar deleting destructor'
+00a9a7a0	name	C3DAnimFileLoader::`scalar_deleting_destructor'	C3DAnimFileLoader::`scalar deleting destructor'
+00b98a10	name	CEngineScene::`scalar_deleting_destructor'	CEngineScene::`scalar deleting destructor'

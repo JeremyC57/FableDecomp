@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+012288c0	?GlobalMethodTailThunk_012288c0@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013b7d54@@3UAutoTinyThunkTarget@@A	?m_strProfileName@CUserProfileManager@@0VCWideString@@A
+012288c0	?GlobalMethodTailThunk_012288c0@@YIXXZ	_$E2	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ	??1CWideString@@QAE@XZ
+01228910	?GlobalMethodTailThunk_01228910@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013b7d5c@@3UAutoTinyThunkTarget@@A	?RelaunchSaveGameName@@3VCWideString@@A
+01228910	?GlobalMethodTailThunk_01228910@@YIXXZ	_$E2	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ	??1CWideString@@QAE@XZ
+01228920	?GlobalMethodTailThunk_01228920@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013b85e0@@3UAutoTinyThunkTarget@@A	?GVersionString@@3VCCharString@@A
+01228920	?GlobalMethodTailThunk_01228920@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+01228940	?GlobalMethodTailThunk_01228940@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013b865c@@3UAutoTinyThunkTarget@@A	?GInputFileName@@3VCWideString@@A
+01228940	?GlobalMethodTailThunk_01228940@@YIXXZ	_$E2	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ	??1CWideString@@QAE@XZ
+01228950	?GlobalMethodTailThunk_01228950@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013b8660@@3UAutoTinyThunkTarget@@A	?GEventPackageFileName@@3VCWideString@@A
+01228950	?GlobalMethodTailThunk_01228950@@YIXXZ	_$E2	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ	??1CWideString@@QAE@XZ

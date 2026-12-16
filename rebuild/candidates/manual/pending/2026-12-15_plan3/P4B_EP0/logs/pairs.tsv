@@ -1,0 +1,6 @@
+datum	initializer	thunk	datum_symbol	destructor	name	X
+013b7d54	01219ec0	012288c0	?m_strProfileName@CUserProfileManager@@0VCWideString@@A	??1CWideString@@QAE@XZ	pdb	CUserProfileManager::m_strProfileName
+013b7d5c	01219ee0	01228910	?RelaunchSaveGameName@@3VCWideString@@A	??1CWideString@@QAE@XZ	pdb	RelaunchSaveGameName
+013b85e0	01219f20	01228920	?GVersionString@@3VCCharString@@A	??1CCharString@@QAE@XZ	pdb	GVersionString
+013b865c	01219f60	01228940	?GInputFileName@@3VCWideString@@A	??1CWideString@@QAE@XZ	pdb	GInputFileName
+013b8660	01219f80	01228950	?GEventPackageFileName@@3VCWideString@@A	??1CWideString@@QAE@XZ	pdb	GEventPackageFileName

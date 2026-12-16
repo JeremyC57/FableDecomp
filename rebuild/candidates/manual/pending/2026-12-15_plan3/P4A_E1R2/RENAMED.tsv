@@ -1,0 +1,5 @@
+old_symbol	target
+?ScalarDeletingDestructor@CCombatManager@@QAEPAXI@Z	006f5120
+?CManagedTextureData_scalar_deleting_destructor@@YIPAXPAVCManagedTextureData@@HI@Z	00a6b590
+?C3DAnimFileLoader_scalar_deleting_destructor@@YIPAXPAUC3DAnimFileLoader@@HI@Z	00a9a7a0
+?ScalarDeletingDestructor@CEngineScene@@QAEPAXI@Z	00b98a10
