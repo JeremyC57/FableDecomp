@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006cd2f0   WARN SHARED_HEADER_AVAILABLE CCreatureNavigationDef (engine/CCreatureNavigationDef.h)
+006cd2f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006cd2f0   RELOCATION_MATCH PASS   GetSubDef<CCreatureNavigationDef>
+
+WINS: 1
+  006cd2f0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z

@@ -12,6 +12,9 @@
 //   (called by the const CDefinitionManager::GetDef<T>) precedes 0x009ADA10. The index lookup is the def's virtual
 //   slot 14 (+0x38), the const GetPSubDefInfo.
 // Retail bytes:  push ecx ; push esi ; push edi ; push -1 ; mov esi,ecx ; push offset 'CCreatureNavigationDef' ; lea ecx,[name] ; call CCharString::CCharString ; mov eax,[esi] ; lea ecx,[name] ; push ecx ; mov ecx,esi ; call [eax+38h] ; lea ecx,[name] ; mov edi,eax ; call CCharString::~CCharString ; test edi,edi ; je F ; mov edx,[edi] ; mov ecx,[esi+1Ch] ; push edx ; lea eax,[temp] ; push eax ; call GetPDefFromGlobalIndex ; mov esi,[eax] ; test esi,esi ; je C ; inc dword ptr [esi+4] ; C: mov eax,[temp] ; test eax,eax ; je A ; mov edi,[eax+4] ; mov ecx,eax ; add eax,4 ; dec edi ; mov edx,edi ; test edx,edx ; mov [eax],edi ; jne N ; mov edx,[ecx] ; call [edx+4] ; N: mov dword ptr [temp],0 ; A: mov edi,[out] ; mov ecx,[edi] ; cmp ecx,esi ; je K ; test ecx,ecx ; je B ; dec dword ptr [ecx+4] ; jne Z ; mov eax,[ecx] ; call [eax+4] ; Z: mov dword ptr [edi],0 ; B: test esi,esi ; mov [edi],esi ; je R ; inc dword ptr [esi+4] ; K: test esi,esi ; je R ; dec dword ptr [esi+4] ; jne R ; mov e?x,[esi] ; mov ecx,esi ; call [e?x+4] ; R: pop edi ; mov al,1 ; pop esi ; pop ecx ; ret 4 ; F: pop edi ; xor al,al ; pop esi ; pop ecx ; ret 4
+// Selection fix (PLAN3 S2_FC8S, advisor ruling S2_SUBDEF-4): the explicit specialization is now `inline` with an address-taking scaffolding
+//   helper (r16's form), so this object emits the COMDAT pick-any (selection 2) as every caller copy does; HEAD emitted it NODUPLICATES (an
+//   out-of-line explicit specialization), which a link with any caller copy rejected (LNK2005). Bytes and relocations unchanged.
 // Body/shape (wave 2 class-model migration, 2026-10-30): the shared retail models (FABLE_RETAIL_DEF_CLASS_BASE) and the
 //   FableWin.pdb member set of the template: T::StatGetTypeName() (inline; the class-name literal) feeds the const slot-14
 //   GetPSubDefInfo; the manager's CDefPointer<CDefClassBase> temporary converts (template ctor, addref) into a local
@@ -37,7 +40,7 @@ protected:
     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
 };
 
-template <>
+template <> inline
 bool CDefClassBase::GetSubDef<CCreatureNavigationDef>(CDefPointer<const CCreatureNavigationDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CCreatureNavigationDef::StatGetTypeName());
@@ -47,4 +50,8 @@ bool CDefClassBase::GetSubDef<CCreatureNavigationDef>(CDefPointer<const CCreatur
         return true;
     }
     return false;
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline specialization's pick-any COMDAT, as its callers' copies; never called; r16's form)
+typedef bool (CDefClassBase::*GetSubDefCCreatureNavigationDefPtr)(CDefPointer<const CCreatureNavigationDef>*) const;
+GetSubDefCCreatureNavigationDefPtr AddressOfGetSubDefCCreatureNavigationDef() { return &CDefClassBase::GetSubDef<CCreatureNavigationDef>; }
 }
