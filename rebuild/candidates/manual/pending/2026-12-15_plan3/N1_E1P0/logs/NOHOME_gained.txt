@@ -1,0 +1,6 @@
+00bc6b50	??1CEnginePrimitiveManager@@UAE@XZ	listed: unbooked, unreached
+00bc6b50	??1CEnginePrimitiveManagerText@@UAE@XZ	booked addr EQ (00bc7b20, reached)
+00bc6b50	??1CEnginePrimitiveRenderUtil@@UAE@XZ	listed: unbooked, unreached
+00be1e20	??1CEnginePrimitiveManager@@UAE@XZ	listed: unbooked, unreached
+00be1e20	??1CEnginePrimitiveRenderUtil@@UAE@XZ	listed: unbooked, unreached
+00be1e20	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z	booked addr EQ (00be25d0, reached)
