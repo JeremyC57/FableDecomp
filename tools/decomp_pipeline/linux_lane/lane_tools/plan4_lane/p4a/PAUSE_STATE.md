@@ -1,43 +1,45 @@
-# PLAN4 agent A: state at handback, round 6 (2026-12-16)
+# PLAN4 agent A: state, round 7 (2026-12-16; in progress)
 
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round5.md .. _round2.
-Worktree: round 6 used $S/wt_p4a6 (removed at handback). `gate6.sh` and `vft2/env6.sh` point at wt_p4a6 (the plain gate.sh / env.sh at
-wt_p4a5): recreate with `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a6 origin/FullDecomp`, or sed the path once more.
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round6.md .. _round2.
+Worktree: $S/wt_p4a7. `gate7.sh` and `vft2/env7.sh` point at it.
 
 ## Committed this round
 | kit | commit | gate | tracker moves | state |
 |---|---|---|---|---|
-| P4A_E3E | d2a26bc44c | PASS on 6230625ce2 (run 2; run 1 PASS on 5ac9ddab16) | 11 (8 rtti_identified + 3 vftable datums split_fixable -> agree_pdb) | committed; reported to main; the coordinator lands it |
+| P4A_MIX1 | ac4ced0eac | PASS on 70f1f0ce9f (run 1) | 8 (all rtti_identified -> agree_pdb) | committed; reported to main; the coordinator lands it |
 
-- Rows: slot-8 WriteToFile 0x00AA4C00 / 0x00AA4B50 / 0x00AA4B90; slot-1 GetChunkDescription 0x00AA7230 (its strong same-TU
-  ??0CCharString stand-in body is gone; the test is rewritten); factories 0x00AA4C30 / 0x00AA4FB0 / 0x00AA5250 (header inline ctors) and
-  0x00AC6180 (ctor out of line, so no vftable is emitted). Tables: 3 `??_7...ChunkRetail@@6B@` replaces.
-- Yield 8 of 17 screened (47 %). Set aside with the measured blockers: 0x00AA59C0 (a gained 30 B ??_G + ??1 vs retail's 48 B inlined
-  ??_G), 0x00AA5B30 (same shape plus nf311 / CArray ports), 0x00AC29C0 (port slots, no retail header), 0x00AC6290 (needs a ctor-row
-  port). 0x00AAA0C0 not opened.
-- After the landing the coordinator strikes alias1 x4, nf318 x4 and nf321 x4 (0x00AA4B50 / 0x00AA4B90 / 0x00AA4C00 / 0x00AA7230).
+- Rows: thin ??_G 0x0098C390 (parent 0x00987D50) and 0x00BDF740 (parent 0x00BDD6B0, an owner changed in place: no user-declared destructor, CBaseClassNonCopyable.h);
+  GetCameraManager 0x0069E1D0 / 0x0069E1E0 and the CAIGameCameraBase pair 0x006970B0 / 0x006970C0 (nf324); 0x00B28B60; 0x00BA8070 (header opt-in
+  FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_GETMESHEFFECT, claim granted). Strike nf324 x2 after landing.
+- Lane: ports `mix1/new/`, `mix1/stage.py WT KD`, `mix1/cmpall.sh LIST`; kit copy `P4A_MIX1/`; gate log `g_mix1_1.log`; dry `dry_mix1.log`.
 
-## P4A_E1U done (no build), reported to main
-- `$S/p4a/e1u/README.md`, `E1U_RESULT.tsv`. All 117 NOT_LISTED come from grade.py running pk_all with no `--leaf`: the default leaf was
-  the ??_G itself. With the row leaf: 5 NOHOME_EQ, 112 NOHOME_NEQ.
-- Thin-row ready (vtgate2 OK on the emitter): 0x0098C390 (emitter 0x00987D50) and 0x00BDF740 (emitter 0x00BDD6B0).
-- Blocked: 0x00A62F90 (slot 2 0x00A62F70 stand-in), 0x00B8B600 (ambiguous vftable), 0x00BB1DF0 (short table).
+## P4A_C7A (in progress; probes only, nothing staged)
+Ruling R11 (coordinator, this round): tier A = name-blind placement in both PDBs; tier B (one PDB places, the other silent) needs ONE independent
+check, (a) VSLOT or (b) CALLMATCH (the R8 caller match); tier B with neither is not built (dry-run ONE with a descriptive_names line, then one T3
+family line if the tracker still reads agree_pdb); contradicts -> identity list. Headers: keep HEAD row-local models (HDR_AS_HEAD); a free stand-in
+with a shared header -> guarded add-only declaration, claims batched, one kit per header. Threshold: closed over tier-A rows opened (E3 basis).
+Keep 0x008CCBD0 out (unless its stack bytes tell it from 0x008CCC10). The C7A kit carries ONE T3_ADD identity line naming 0x00988320, 0x00988600,
+0x009886C0 and the CShaderRenderManager.h line-560 comment (SetFogColour trio).
 
-## Lane files
-- E3E: ports `$S/p4a/e3e/new/` (+ `new/tests/`); lists `e3e/a1.list`, `a2.list`, `a3.list`, `kit.list`; `e3e/cmpall.sh LIST` (sources
-  env6; VTG_EXTRA takes extra `address<TAB>symbol` self files); kit copy `$S/p4a/P4A_E3E/`; gate log `g_e3e_2.log`; dry `dry_e3e.log`.
-- Live E3 member pool at 6230625ce2: `e3e/pool6.tsv` (address, class, self shape, header, retail branch, T3 col-2 hit, self, rtti
-  name). Tracker dump `trk6/rec.json`.
-- Lesson: a factory whose class has an out-of-line constructor emits no vftable, so its slot stand-ins never block it.
-  Check where the constructor lives before listing slot blockers.
+Scripts (run from $S/p4a/c7; W defaults to $S/wt_p4a7, so recreate the worktree first):
+- `table2b.py FAMILY OUT`: name-blind placement per hint (`egor_order` / `fablewin_order` = PLACED / silent:<why> / ambiguous / contradicts:<proc>),
+  conflicts column, tiers A / B / C / X. (`table2.py` is the older hint-first version: superseded.)
+- `callmatch.py PROOF OUT`: adds `independent_check` (VSLOT / CALLMATCH caller pos) for tier B; needs $S/pdb/debug tlc/FableWin.exe and ego_r.exe.
+- Outputs: `c7_proof_r11.tsv`, `f1_proof_r11.tsv`; `C7A_TWO_SOURCE.tsv` = the 39 buildable C7 lines (4 A + 35 B with a check) on 40 addresses
+  less 0x008CCBD0 and the SetFogColour trio.
+- Sizing (per address, best tier): C7 400: A 4 (1 with a conflict), B+check 35, B alone 28, X 22, C 311. F1 611: A 9, B+check 63, B alone 72, X 26, C 441.
+
+Ports probed EQ (in `c7a/new/`, list `c7a/p.list`, `c7a/cmpall.sh LIST`), not staged:
+- 0x00B918B0 ?MovePrimitivesTo@CEngineSceneGridCell@@AAEXAAV1@@Z (self, local model kept) + binder 0x00B91F00 (callee private + friend).
+- 0x00A5D7A0 ?Uninitialise@CShaderResource@@AAEXXZ (self; local CShaderResource kept, struct S gone) + binder 0x0098A7A0 (callee private + friend;
+  its bare `// Leaf: Uninitialise` completed).
+- Tables for both: reloc_bindings replaces `?Uninitialise@CShaderResource@@QAEXXZ` 00a5d7a0 (witness 0098a7a0) and
+  `?MovePrimitivesTo@CEngineSceneGridCell@@QAEXAAV1@@Z` 00b918b0 (witness 00b91f00) by the AAE spellings.
+- Sizeof trio 0x009FD8D0 / 0x009F8A20 / 0x009F8380 probed EQ too, but 0x009FD8D0 is tier B with no independent check: NOT buildable under R11.
+- Next rows to port (2 files each, B+CALLMATCH or A): 0x00A77540 (self is CPositionList_00a77540::ContainsPosition(C3DVector): check the body
+  reads X/Y only before taking C2DVector), 0x00B4A670 (free stand-in; check CEnginePrimitiveRenderer2D.h for a declaration -> claim), 0x009D4AB0,
+  0x00993F60 (A), 0x00BF67F0 (A), 0x009F16F0, 0x00BAA6A0, 0x00A030D0, 0x00B842D0 / 0x00B84320 / 0x00B84400 (one binder 0x00B849F0).
 
 ## Exact next step
-- **Mixed kit (about 6 moves):**
-  - the 2 E1 thin rows above (Option S thin row including the emitter TU, the 0x00AC1E90 pattern);
-  - the unseen E3 rows: the CGameCameraManager::GetCameraManager pair 0x0069E1D0 (UBE const) / 0x0069E1E0 (UAE): one stand-in name at two
-    addresses, row-local model plus the two virtuals; HEAD is already a local model, so HDR_AS_HEAD;
-  - CIEngine::PeekGlobalAmbientColour 0x00B28B60 (`const CRGBFloatColour`, engine/CRGBFloatColour.h retail branch);
-  - CEngineInternalPrimitiveMeshBase::GetMeshEffect 0x00BA8070 (CIVCountedPointer<CEngineMeshEffect>).
-  - Not plain: 0x006C27D0 (a jmp to 0x006C2710, whose self ProcessHoverAnimQueue is in no PDB: identity first); 0x00A39C80 CWADFile::Clone
-    (inline copy ctor; the vftable is emitted); 0x00BDC130 / 0x00BF3840 (the candidates/ headers declare them non-virtual).
-- Else the class kits per the brief (0x00414F30, 0x00A87140, ...) or the round-4 header-add groups (claim headers first).
+- P4A_C7A: port about 8 more rows from C7A_TWO_SOURCE.tsv (list above), stage with the MIX1 stage.py pattern (copy and edit `mix1/stage.py`),
+  add the SetFogColour T3_ADD line, dry run, gate with `gate7.sh` (sed it to the new worktree), README with the R11 tier and check per row.
