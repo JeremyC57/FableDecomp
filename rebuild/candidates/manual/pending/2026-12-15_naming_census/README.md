@@ -272,3 +272,46 @@ N1_RS moves nothing by design.
 `TRACKER_DIFF.tsv` gains one line, at 0x009000F2: the tracker reads split_fixable and the objects read rtti_identified. N1_E1FIX restored the stand-in self `?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z`, while N1_E1C's `??_G` table line, witnessed by 0x009000BC, stays true. T3 n1_e1fix 0x009000F2 covers it.
 
 The census's table fixes (`fix4`), applied in this commit: two rewitness lines. `??1CAIStateGroup_WanderAroundShops@@UAE@XZ` at 0x0090010E moves to witness 0x009000F2, and `??1CAIStateGroup_BalverineCornered@@UAE@XZ` at 0x00900533 moves to 0x00900517. The thin rows now define those destructors through their parents' objects rather than binding them, and the parents' `??_G` are the binders. Multi-target 44 → 44.
+
+## Delta at 620c90ea47 (2026-12-16, after the eight kits N1_MZB through N1_E1P0, with N4_TOOLS2 and N4_TOOLS3 patch 01 applied)
+
+The files in this folder are now the census at **620c90ea47**.
+
+How it was run: `final.sh`, with the census worktree moved from 11ea29ee38. `inv.py` marked 268 cached rows stale (258 by a changed include, 9 by oracle, 1 by catalog; 53 changed files, 339 with includers).
+
+**Grades: unchanged** (58,633 rows). Selfs 56,815.
+
+Tracker changes since 11ea29ee38:
+
+| status | change |
+|---|---:|
+| agree_pdb | +45 |
+| split_fixable | −29 |
+| rtti_identified | −12 |
+| split_unknown | −4 |
+
+**The kits add up exactly.** The eight kits landed in this interval have 47 EXPECTED_MOVES lines with the same net change per status:
+
+| kit | moves |
+|---|---:|
+| N1_MZB | 1 |
+| S1_SIG4 | 21 |
+| N1_E1M | 9 |
+| S1_SIG5 | 3 |
+| S1_CSM1 | 1 |
+| N1_E1SP | 2 |
+| S1_ALC1 | 10 |
+| N1_E1P0 | 0 |
+
+N1_MZB and S1_CSM1 passed step 6b only on hand definer checks; this census is their independent check. Never-recorded addresses: 313 (+2).
+
+`TRACKER_DIFF.tsv` gains 5 lines (250):
+- **Three stale table lines.** In each, the tracker reads split_fixable and the objects agree_pdb, because a binder's object no longer binds the old spelling but the table line remains:
+  - 0x00413590, `?Reset@CCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z`, witness 0x004B3A20;
+  - 0x013CAA68, `?g_pCodeSectionManager@@3UCCodeSectionManagerPointer@@A`, witness 0x004B3A20;
+  - 0x006E3B10, `?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z`, witness 0x01229DE0.
+  
+  The objects show 0x004B3A20 binding the PDB `CCountedPointer` / `CTBaseSingleton` spellings since S1_CSM1. S1_CSM1 and S1_SIG4 kept these lines because their tables said those binders still used the old spellings. The census's fix4 proposed no change for them, so they go to the S1 sweep for a table-delete kit after one object check.
+- **Two static-initializer selves.** 0x01224230 `_$E1` and 0x0122A960 `_$E2`: the tracker reads standin and the objects agree_std. This is a classification difference, recorded only.
+
+The census's table fixes (`fix4`): none.
