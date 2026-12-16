@@ -1,0 +1,5 @@
+address	field	old	new
+0064d2e1	Module	CDrawRenown	NPlayerGui::CDrawRenown
+0064d2fd	Module	CDrawMorality	NPlayerGui::CDrawMorality
+0064d319	Module	CDrawCrime	NPlayerGui::CDrawCrime
+0064d36d	Module	CDrawAutoPickups	NPlayerGui::CDrawAutoPickups

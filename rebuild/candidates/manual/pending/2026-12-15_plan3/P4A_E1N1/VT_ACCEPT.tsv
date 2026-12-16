@@ -1,0 +1,4 @@
+address	verdict
+00ba92b0	GATE2 BAD (the parent unit 0x00ba1ac0's own verdict, unchanged from HEAD: the thin row is that translation unit; slot 0 reads OK, ??_G bytes EQ (30); the local model's table is short, RETAIL_LONGER)
+00bd86a0	GATE2 BAD (the parent unit 0x00bd1f30's own verdict, unchanged from HEAD: the thin row is that translation unit; slot 0 reads OK, ??_G bytes EQ (30); the local model's table is short, RETAIL_LONGER)
+00bd8680	GATE2 BAD (the parent unit 0x00bd1ef0's own verdict, unchanged from HEAD: the thin row is that translation unit; slot 0 reads OK, ??_G bytes EQ (30); the local model's table is short, RETAIL_LONGER)

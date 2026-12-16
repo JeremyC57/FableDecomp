@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+00ba92b0	CEnginePrimitiveManager2DStaticMeshes	`scalar deleting destructor'	`scalar_deleting_destructor'	CEnginePrimitiveManager2DStaticMeshes
+00bd86a0	CEnginePrimitiveManager2DAnimatedMeshes	`scalar deleting destructor'	`scalar_deleting_destructor'	CEnginePrimitiveManager2DAnimatedMeshes
+00bd8680	CEnginePrimitiveManagerAnimatedMeshes	`scalar deleting destructor'	`scalar_deleting_destructor'	CEnginePrimitiveManagerAnimatedMeshes

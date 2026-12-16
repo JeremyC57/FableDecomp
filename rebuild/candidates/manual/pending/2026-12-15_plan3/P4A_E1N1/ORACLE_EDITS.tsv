@@ -1,0 +1,4 @@
+address	field	old	new
+00ba92b0	name	CEnginePrimitiveManager2DStaticMeshes::`scalar_deleting_destructor'	CEnginePrimitiveManager2DStaticMeshes::`scalar deleting destructor'
+00bd86a0	name	CEnginePrimitiveManager2DAnimatedMeshes::`scalar_deleting_destructor'	CEnginePrimitiveManager2DAnimatedMeshes::`scalar deleting destructor'
+00bd8680	name	CEnginePrimitiveManagerAnimatedMeshes::`scalar_deleting_destructor'	CEnginePrimitiveManagerAnimatedMeshes::`scalar deleting destructor'

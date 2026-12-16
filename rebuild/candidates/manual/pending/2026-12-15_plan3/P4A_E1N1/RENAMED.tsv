@@ -1,0 +1,4 @@
+old_symbol	target
+?ScalarDeletingDestructor@CEnginePrimitiveManager2DStaticMeshes@@QAEPAXI@Z	00ba92b0
+?ScalarDeletingDestructor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEPAXI@Z	00bd86a0
+?CEnginePrimitiveManagerAnimatedMeshes_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerAnimatedMeshes@@HI@Z	00bd8680

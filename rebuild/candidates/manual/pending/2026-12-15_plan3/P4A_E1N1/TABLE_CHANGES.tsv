@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?Dtor@CEnginePrimitiveManager2DStaticMeshes@@QAEXXZ	00ba8c70	00ba92b0	P4A_E1N1: 0x00BA92B0 becomes a thin row of 0x00BA1AC0; the stand-in callee spelling only the HEAD row bound at 0x00BA8C70 (its self is ??1CEnginePrimitiveManagerStaticMeshesBase@@UAE@XZ)
+add	??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z	00ba92b0	00ba1ac0	P4A_E1N1: the RTTI deleting destructor, bound by the vftable store of 0x00BA1AC0
+delete	?Dtor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEXXZ	00bd7ef0	00bd86a0	P4A_E1N1: 0x00BD86A0 becomes a thin row of 0x00BD1F30; the stand-in callee spelling only the HEAD row bound at 0x00BD7EF0 (its self is ??1CEnginePrimitiveManagerAnimatedMeshesBase@@UAE@XZ)
+add	??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z	00bd86a0	00bd1f30	P4A_E1N1: the RTTI deleting destructor, bound by the vftable store of 0x00BD1F30
+delete	?CEnginePrimitiveManagerAnimatedMeshes_dtor@@YIXPAVCEnginePrimitiveManagerAnimatedMeshes@@@Z	00bd7ef0	00bd8680	P4A_E1N1: 0x00BD8680 becomes a thin row of 0x00BD1EF0; the stand-in callee spelling only the HEAD row bound at 0x00BD7EF0 (its self is ??1CEnginePrimitiveManagerAnimatedMeshesBase@@UAE@XZ)
+add	??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z	00bd8680	00bd1ef0	P4A_E1N1: the RTTI deleting destructor, bound by the vftable store of 0x00BD1EF0
