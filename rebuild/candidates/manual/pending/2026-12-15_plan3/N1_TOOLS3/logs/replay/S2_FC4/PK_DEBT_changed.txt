@@ -1,0 +1,4 @@
+00583a92 no-home debt copy changed: ??1?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@XZ
+00583a92 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+00583cd4 no-home debt copy changed: ??1?$CDefPointer@$$CBVCLightDef@@@@QAE@XZ
+00583cd4 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ

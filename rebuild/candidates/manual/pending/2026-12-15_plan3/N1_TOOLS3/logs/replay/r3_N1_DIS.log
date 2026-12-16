@@ -1,0 +1,59 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names8 base=18b78ddaea head=a1ddcf7a42 kit=N1_DIS tools=patched
+[step 0] 00:37:23 +0s
+[step 0b] 00:37:31 +8s
+[step 0e] 00:37:33 +10s
+header snapshot: 2 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 00:37:34 +11s
+[step 1e] 00:37:34 +11s
+header policy: 2 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 00:37:35 +12s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 2
+[step 2] 00:37:35 +12s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 00:37:36 +13s
+table lines 1 to apply; 0 adds already in the table
+{'rewitness': 1} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 0 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1028, now 1028; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+[step 3d] 00:37:37 +14s
+orphan check: 2 symbols lose their last address
+orphan check: 8405 landed candidate objects
+orphan check: symbol cache 8388 hits, 17 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CDataInputStream@@QAE@PAXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDataStream@@QAE@XZ: 8 landed objects define or reference it, 8 not cleared
+??0CDataStream@@QAE@XZ	00993b20	defines	ORPHAN
+??0CDataStream@@QAE@XZ	00995dc0	defines	ORPHAN
+??0CDataStream@@QAE@XZ	00996be0	defines	ORPHAN
+??0CDataStream@@QAE@XZ	00996ea0	defines	ORPHAN
+??0CDataStream@@QAE@XZ	00996ed0	defines	ORPHAN
+??0CDataStream@@QAE@XZ	00996f00	defines	ORPHAN
+??0CDataStream@@QAE@XZ	00996f30	defines	ORPHAN
+??0CDataStream@@QAE@XZ	009971a0	defines	ORPHAN
+step 3d: orphaned spellings: 8 landed objects outside the kit still define or reference a symbol whose address the kit removes (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/names8/r3_N1_DIS/ORPHANS.tsv); the stop is taken after step 5
+[step 3b] 00:38:22 +59s
+# residual binders: 0
+[step 4] 00:38:24 +61s
+regrade 2 / 2 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 00:38:28 +65s
+header includers to check 2364 via 68 headers
+header equivalence: 2364 includers, 1 differ (kit rows only: yes)
+[step 5] 00:39:08 +105s
+00993b50 no-home debt copy changed: ??_GCDataInputStream@@UAEPAXI@Z
+00993b50 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 2 (static / strong copies with no address, not graded: 0)
+00993af0 debt copy changed: ??_GCDataStream@@UAEPAXI@Z (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/names8/r3_N1_DIS/pk/debtcmp)
+00993af0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 2 NOADDR 4 NEQ 4 (gained, NEQ_AMBIG included, of them debt copies changed: 1; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 2 stopping, 2 listed (unbooked, unreached; NOHOME_gained.txt)
+00993b50	?GetPosition@CDataInputStream@@UBEKXZ	STOP unbooked and reached by the leaf (its retail address is the leaf's call or slot: book it or bind it)
+00993b50	??_GCDataInputStream@@UAEPAXI@Z	STOP unbooked and reached by the leaf (its retail address is the leaf's call or slot: book it or bind it)
+[step stop] 00:39:13 +110s
+CHAIN_STOP orphaned spellings: 8 landed objects outside the kit still define or reference a symbol whose address the kit removes (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/names8/r3_N1_DIS/ORPHANS.tsv); pk NEQ 4; no-home pick-any copies gained that stop: 2

@@ -1,0 +1,26 @@
+orphan check: 23 symbols lose their last address
+orphan check: 1173 landed candidate objects
+orphan check: symbol cache 1127 hits, 46 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?ClipBox@CEngine@@QAE_NABVC3DBoundingBox@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@QAEPAVCEngineInternalPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveGroupManager@@QAEPAVCEngineInternalPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManager2DSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerDecal@@QAEPAVCEngineInternalPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@QAEPAVCEngineInternalPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerText@@QAEPAVCEngineInternalPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@QAEPAVCEngineInternalPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@QAEPAVCEngineInternalPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBridgeVertexBufferAsCArray@CLandscapePatchTesselator@@QAEPAUSBridgeVertex_00b6c9b0@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetChunkInfo@C3DAnimFileSequenceChunk@@QBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetChunkInfo@C3DAnimFileTimingEventChunk@@QBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetChunkInfo@C3DMeshFileGroupChunk@@QBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetChunkInfo@CMirroredTextureHighlightsChunk@@UAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@QAEXAAUCRetailVector_dword@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAUCRetailVector_dword@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXAAUCRetailVector_dword@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAUCRetailVector_dword@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InvalidateEdge@CLandscapeBackgroundSubNodeSplitBranch@@QAEXJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyBankSize@CLipSyncDataBank@@QAEXKABUCArray_CBankFileDataTypeCount@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render2DPrimitive@CEnginePrimitiveManager2DSprites@@QAEXPAUPrim@@PAUChain@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderSubPrimitive@CEnginePrimitiveManagerDecal@@QAEXAAVCEngineSubPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteToFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataOutputStream@@J@Z: 0 landed objects define or reference it, 0 not cleared

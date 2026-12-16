@@ -1,0 +1,37 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names8
+BASE 18b78ddaea
+== A. step 5: NEQ_AMBIG and changed debt copies (patches 02 + 04)
+ok   A unpatched: N1_DIS passes, step 5 reads NEQ 0
+ok   A patched: one stop after step 5, with the orphan and the pk reasons
+ok   A patched 3d: ??0CDataStream@@QAE@XZ loses its last address; its 8 definers outside the kit read ORPHAN
+ok   A patched 3d: no landed object outside the kit defines or references ??0CDataInputStream@@QAE@PAXJJ@Z
+ok   A patched 5: 0x00993B50 gains the two NEQ_AMBIG ??_GCDataStream lines
+ok   A patched 5: 0x00993AF0's same-key copy reads 'debt copy changed'
+ok   A patched 5: the step line counts the changed debt copy
+== B. debt_changed.py and comdat_cmp.py options (patch 02)
+ok   B patched: debt_changed prints the changed copy (relocations DIFF, bytes same)
+ok   B patched: HEAD's object against itself prints nothing (IDENTICAL)
+ok   B patched: comdat_cmp without options prints what it printed unpatched
+== C. pk_all --nohome / --reach-vtables (patch 01), step 3n (patch 05)
+ok   C patched: without --nohome / --reach-vtables pk_all prints what it printed unpatched (4 object runs)
+ok   C patched: GetPosition booked at 0x00405FA0 grades NOHOME_EQ
+ok   C patched: ??_GCDataInputStream booked at 0x00485420 (30 B, calls 0x00993B10) grades NOHOME_EQ
+ok   C patched: booked at 0x00996ED0 (36 B) grades NOHOME_NEQ
+ok   C patched: booked at 0x0040EC50 (masked bytes equal, call reaches 0x0099B510) grades NOHOME_NEQ
+ok   C patched: an emitter: booking reads NOHOME_BOOKED with the shape as its source
+ok   C patched: an unbooked copy stays NOADDR
+ok   C patched: without --reach-vtables GetPosition / ??_GCDataInputStream read reach=n
+ok   C patched: --reach-vtables: GetPosition (slot 2) and ??_GCDataInputStream (slot 0, the ??_E alias) reach=y, ??_GCDataStream reach=n
+ok   C patched 3n: NOHOME_BOOK adds a line and skips a duplicate; refuses a shape-less line and a second shape
+== D. lnk_gained.py: a first definer that only moved (patch 03)
+ok   D setup: HEAD's link reports s against pa; the reordered and thin links report s against pb / pc
+ok   D unpatched: the reordered link reads +pb gained
+ok   D unpatched: the thin stand-in link reads +pb gained
+ok   D patched: reordered and thin read 0 gained, each with a 'moved' line
+ok   D patched: a strong first definer still counts (+k, and +pb, which now reports)
+ok   D patched: a new pick-any first definer still counts (+pn)
+ok   D patched: without object lists the output equals unpatched (4 links)
+ok   D patched: without object lists the N1_TCP link_try1 and S2_SUBDEF logs read as unpatched
+ok   D patched: land_check.sh parses
+fails 0
+TEST_N1_TOOLS3_OK

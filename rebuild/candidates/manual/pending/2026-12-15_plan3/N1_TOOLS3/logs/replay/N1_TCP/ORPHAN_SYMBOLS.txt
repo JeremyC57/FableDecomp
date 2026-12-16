@@ -1,0 +1,4 @@
+??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	006a06e0
+??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	006a06e0
+??1CBaseClass@NFactory006ac910@@UAE@XZ	0099a300
+??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ	0099a300

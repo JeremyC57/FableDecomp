@@ -1,0 +1,5 @@
+Offline audit of landed batches (origin c89ed31778): every rebuild/candidates/manual/**/pk/pkhead_<a>.tsv with its pk_<a>.tsv
+(172 batches, 1,172 pairs). NEQ / NEQ_AMBIG copies present in both by (address, symbol): 305. The logs carry the size column only
+(no hash), so only a size change is visible:
+batches/2026-12-15_landing_p3_G01	owner 008a8570	??$GetAllThings<...CThingF...> at 005ed860	HEAD: NEQ strong 26 B	kit: NEQ pickany 126 B (retail 140 B, leafref y)
+Booked by the coordinator (T3, FINDINGS_LOG). A same-size change is not visible from the logs.

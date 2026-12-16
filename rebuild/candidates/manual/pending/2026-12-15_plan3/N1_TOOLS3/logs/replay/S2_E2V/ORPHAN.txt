@@ -1,0 +1,14 @@
+orphan check: 11 symbols lose their last address
+orphan check: 3293 landed candidate objects
+orphan check: symbol cache 3184 hits, 109 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?DrawBlockGetSizeZAt@CMap@@QAEMJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAsOcclusionPrimitive@CEngineInternalPrimitiveChanger@@UAEPAUCEngineInternalPrimitiveVtable@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetBoundingBoxTransform@CEngineInternalPrimitiveOcclusionGroup@@QAE_NAAVCMatrix3x4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEPAVCEngineInternalPrimitiveBase@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetChildPrimitive@CEngineInternalPrimitiveChanger@@QAEPAVCEngineInternalPrimitiveBase@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetChildPrimitive@CEngineInternalPrimitiveGroup@@QAEPAVCEngineInternalPrimitiveBase@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCurrentStateGroupType@CGameScriptThing@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDefault@CMeshBankStateBlock@@QAEXPAUCBankStateBlock_00a23a30@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitCreaturePosition@CAIStateGroup_GazeAtWork@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Render@CEngineResourceManager@@QAEXPAUSRenderRequest_00b3b7c0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render@CEngineScreenEffectGlowRenderer@@QAEXPBX@Z: 0 landed objects define or reference it, 0 not cleared

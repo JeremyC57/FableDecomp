@@ -1,0 +1,17 @@
+0069eeb0	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+0069eeb0	??0CTCParamsBase@@QAE@XZ	listed: unbooked, unreached
+0069eeb0	?GetPhysics@CThing@@QBEPAUCPhysicsComponent@@XZ	listed: unbooked, unreached
+0069eec0	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+0069eec0	??0CTCParamsBase@@QAE@XZ	listed: unbooked, unreached
+0069eec0	?GetPhysics@CThing@@QBEPAUCPhysicsComponent@@XZ	listed: unbooked, unreached
+0069ee90	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+0069ee90	?GetPhysics@CThing@@QBEPAUCPhysicsComponent@@XZ	listed: unbooked, unreached
+0069eed0	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+0069eed0	??0CTCParamsBase@@QAE@XZ	listed: unbooked, unreached
+0069eed0	?GetPhysics@CThing@@QBEPAUCPhysicsComponent@@XZ	listed: unbooked, unreached
+006ac910	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+006ac910	??0CRightHandedSet@@QAE@XZ	listed: unbooked, unreached
+0083b7f0	??0CTCParamsBase@@QAE@XZ	listed: unbooked, unreached
+0083bbf0	??0CTCParamsBase@@QAE@XZ	listed: unbooked, unreached
+0083c5d0	??0CTCParamsBase@@QAE@XZ	listed: unbooked, unreached
+0083dbe0	??0CTCParamsBase@@QAE@XZ	listed: unbooked, unreached

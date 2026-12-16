@@ -1,0 +1,4 @@
+00747480 no-home debt copy changed: ??1?$CDefPointer@$$CBVCEngineThemeDef@@@@QAE@XZ
+00894b90 no-home debt copy changed: ??1?$CDefPointer@$$CBVCBrainDef@@@@QAE@XZ
+00801a50 no-home debt copy changed: ??1?$CDefPointer@$$CBVCIdleSchedulerDef@@@@QAE@XZ
+00801a50 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ

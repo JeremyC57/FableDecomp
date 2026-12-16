@@ -1,0 +1,2 @@
+00993b50 no-home debt copy changed: ??_GCDataInputStream@@UAEPAXI@Z
+00993af0 debt copy changed: ??_GCDataStream@@UAEPAXI@Z (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/names8/r3_N1_DIS/pk/debtcmp)

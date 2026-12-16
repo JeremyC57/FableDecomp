@@ -1,0 +1,68 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names8 base=64a6ad3f2f^ head=7c5741d133 kit=S2_FC5 tools=patched
+[step 0] 01:54:29 +0s
+[step 0b] 01:54:36 +7s
+[step 0e] 01:54:37 +8s
+header snapshot: 3 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 01:54:38 +9s
+[step 1e] 01:54:38 +9s
+header policy: 3 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 01:54:38 +9s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 3
+[step 2] 01:54:39 +10s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 01:54:40 +11s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1028, now 1028; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+[step 3d] 01:54:40 +11s
+orphan check: 0 symbols lose their last address
+[step 3b] 01:54:41 +12s
+# residual binders: 0
+[step 4] 01:54:41 +12s
+regrade 3 / 3 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 01:54:48 +19s
+[step 5] 01:54:48 +19s
+00747480 no-home debt copy changed: ??1?$CDefPointer@$$CBVCEngineThemeDef@@@@QAE@XZ
+00747480 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00894b90 no-home debt copy changed: ??1?$CDefPointer@$$CBVCBrainDef@@@@QAE@XZ
+00894b90 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 0)
+00801a50 no-home debt copy changed: ??1?$CDefPointer@$$CBVCIdleSchedulerDef@@@@QAE@XZ
+00801a50 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+00801a50 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 1)
+pk_all EQ 5 NOADDR 58 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 40 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 01:54:54 +25s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 01:54:54 +25s
+strong-definition pre-check: 3 row objects, 4 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 2 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 18 candidate objects read (14 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt
+[step 7] 01:55:07 +38s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 01:55:07 +38s
+[step 7d] 01:55:07 +38s
+leaf equality 00747480: LEAFEQ PASS (119 bytes, 6 relocations, map 1 lines)
+leaf equality 00894b90: LEAFEQ PASS (95 bytes, 2 relocations, map 1 lines)
+leaf equality 00801a50: LEAFEQ PASS (390 bytes, 10 relocations, map 1 lines)
+[step 7b] 01:55:09 +40s
+owner link: 3 new owner objects + 4 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=3; LNK2005 symbols or definers gained 0
+[step 8] 01:55:11 +42s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 3
+[step 9] 01:55:19 +50s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 01:55:19 +50s
+[step end] 01:55:19 +50s
+steps (s): 0=7 0b=1 0e=1 1=0 1e=0 1b=1 2=1 3=0 3d=1 3b=0 4=7 4b=0 5=6 6=0 6b=13 7=0 7c=0 7d=2 7b=2 8=8 9=0 10=0 total=50
+KIT_S2_FC5_GATES_PASS

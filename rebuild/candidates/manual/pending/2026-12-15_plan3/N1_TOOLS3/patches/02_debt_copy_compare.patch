@@ -1,0 +1,73 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/comdat_cmp.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/comdat_cmp.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/comdat_cmp.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/comdat_cmp.py
+@@ -2,8 +2,12 @@
+ """comdat_cmp.py <symbol> <a.obj> <b.obj> : object-level comparison of the COMDAT section that defines <symbol> in two COFF objects:
+ COMDAT selection, section size, raw section bytes, and the relocation list (offset, type, target symbol name). Prints one line per
+ field and a last line `IDENTICAL` or `DIFFERENT`; exit 0 only when identical (EXTRA_RULES 2026-11-24 condition 1: bytes, relocation
+-symbols and COMDAT selection, compared on the two objects, not by form)."""
+-import sys, struct, hashlib
++symbols and COMDAT selection, compared on the two objects, not by form).
++(N1_TOOLS3) Options, for a HEAD copy compared with a kit's copy of the same function under the kit's respells (land_check step 5's
++owner debt check): --sym-b=NAME  the symbol's name in b.obj (default <symbol>); --map=TSV  `old<TAB>new` lines (a header line `old new`
++is skipped) applied to b's relocation target names; --norm-anon  the 8 hex digits of `?A0x` anonymous-namespace tokens are dropped from
++relocation names on both sides. Without options the comparison and output are unchanged."""
++import sys, struct, hashlib, re
+ def read(path, want):
+     d = open(path, 'rb').read()
+     _, nsec, _, symp, nsym, opt, _ = struct.unpack_from('<HHIIIHH', d, 0)
+@@ -27,7 +31,13 @@
+     rels = [struct.unpack_from('<IIH', d, rel + 10 * k) for k in range(nrel)]
+     rels = [(va, ty, syms.get(si, '?')) for va, si, ty in rels]
+     return dict(selection=sel.get(sec), size=size, value=val, bytes=hashlib.sha1(raw).hexdigest(), relocs=rels)
+-sym, a, b = sys.argv[1:4]; x, y = read(a, sym), read(b, sym); same = True
++opt = {o.split('=', 1)[0]: (o.split('=', 1)[1] if '=' in o else True) for o in sys.argv[1:] if o.startswith('--')}
++sym, a, b = [o for o in sys.argv[1:] if not o.startswith('--')][:3]; x, y = read(a, sym), read(b, opt.get('--sym-b', sym)); same = True
++if opt.get('--map'):
++    m = dict(l.split('\t')[:2] for l in open(opt['--map']).read().splitlines() if l.count('\t') >= 1 and l.split('\t')[0] != 'old')
++    y['relocs'] = [(va, ty, m.get(n, n)) for va, ty, n in y['relocs']]
++if opt.get('--norm-anon'):
++    for z in (x, y): z['relocs'] = [(va, ty, re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', n)) for va, ty, n in z['relocs']]
+ for k in ('selection', 'size', 'value', 'bytes'):
+     ok = x[k] == y[k]; same &= ok; print(f'{k}\t{x[k]}\t{y[k]}\t{"same" if ok else "DIFF"}')
+ ok = x['relocs'] == y['relocs']; same &= ok
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/debt_changed.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/debt_changed.py
+new file mode 100644
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/debt_changed.py
+@@ -0,0 +1,35 @@
++#!/usr/bin/env python3
++"""debt_changed.py KIT_DIR ADDRESS NEW.obj HEAD.obj OUT_DIR < symbols : (N1_TOOLS3; kit/land_check.sh step 5) an owner's NEQ / NEQ_AMBIG copy
++that its HEAD object also has (same retail address and symbol, under the kit's TABLE_CHANGES `replace` map) is HEAD's debt only when it
++is the same copy: comdat_cmp.py IDENTICAL (selection, size, bytes, relocation names) to HEAD's own copy under the kit's respells, with
++`?A0x` hashes normalised. Reads the new-spelling symbols on stdin, prints each one whose copy changed, and writes OUT_DIR/DEBTCMP_<address>_<n>.txt.
++The relocation map applied to HEAD's copy: TABLE_CHANGES `replace old -> new`, RENAME.tsv (lines for this address or for all),
++RENAMED.tsv (old_symbol -> the kit's SELF_SYMBOLS spelling of its target) and the regenerated `$L` label map (kit/lmap.py).
++(EXTRA_RULES: a kit does not change the shape of a copy that is already DIFFERENT unless the change makes it IDENTICAL; a copy made
++IDENTICAL to its home reads EQ in pk_all and never reaches this check.)"""
++import csv, os, subprocess, sys
++nr, a, new, head, out = sys.argv[1:6]; kt = os.path.dirname(os.path.abspath(__file__))
++def tsv(n):
++    p = os.path.join(nr, n)
++    return list(csv.DictReader(open(p), delimiter='\t', quoting=csv.QUOTE_NONE)) if os.path.exists(p) else []
++rmap = {r['symbol'].split(' -> ')[0]: r['symbol'].split(' -> ')[1] for r in tsv('TABLE_CHANGES.tsv') if r.get('action') == 'replace' and ' -> ' in (r.get('symbol') or '')}
++m = dict(rmap)
++for r in tsv('RENAME.tsv'):
++    if r.get('old') and r.get('new') and (not r.get('address') or r['address'].lower() == a.lower()) and not r['old'].startswith('$L'): m[r['old']] = r['new']
++sp = os.path.join(nr, 'SELF_SYMBOLS.tsv')   # no header: address symbol ...
++self_ = {q[0].lower(): q[1] for q in (l.split('\t') for l in (open(sp).read().splitlines() if os.path.exists(sp) else [])) if len(q) > 1 and q[0] != 'address'}
++for r in tsv('RENAMED.tsv'):
++    t = (r.get('target') or '').lower()
++    if r.get('old_symbol') and t in self_: m[r['old_symbol']] = self_[t]
++lm = subprocess.run([sys.executable, os.path.join(kt, 'lmap.py'), head, new], capture_output=True, text=True).stdout
++for l in lm.splitlines():
++    q = l.split('\t')
++    if len(q) >= 2: m[q[0]] = q[1]
++mp = os.path.join(out, f'DEBTMAP_{a}.tsv'); open(mp, 'w').write('old\tnew\n' + ''.join(f'{k}\t{v}\n' for k, v in m.items()))
++inv = {v: k for k, v in rmap.items()}
++for i, s in enumerate(l.strip() for l in sys.stdin):
++    if not s: continue
++    r = subprocess.run([sys.executable, os.path.join(kt, 'comdat_cmp.py'), s, new, head, f'--sym-b={inv.get(s, s)}', f'--map={mp}', '--norm-anon'],
++                       capture_output=True, text=True)
++    open(os.path.join(out, f'DEBTCMP_{a}_{i}.txt'), 'w').write(f'# {s} (HEAD {inv.get(s, s)})\n' + r.stdout + r.stderr)
++    if r.returncode != 0: print(s)

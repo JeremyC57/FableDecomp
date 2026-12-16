@@ -1,0 +1,7 @@
+orphan check: 4 symbols lose their last address
+orphan check: 2643 landed candidate objects
+orphan check: symbol cache 2640 hits, 3 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CCreatureAction_TrollThrowProjectile@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DatabaseCopy@CPSCSplineBase@NParticleEngine@@QAEXPBVCPSCBase@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKPBVC4DVector@@@Z: 0 landed objects define or reference it, 0 not cleared

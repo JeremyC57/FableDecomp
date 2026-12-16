@@ -1,0 +1,5 @@
+?GetChunkDescription@CMirroredTextureHighlightsChunk@@QAE?AVCCharString@@XZ	00a9d310
+?GetMemoryUsage@CNavSwitchableLeafNode@@QBEKAAJ000@Z	00a76550
+?IsKeyPressed@CKeyboardDX@@QAE_NH@Z	00ab6220
+?IsUsingSurfaces@CGraphicDataBank@@QAE_NXZ	00a013c0
+?PeekName@CVertexShaderConstantLayout@@QAE?AVCCharString@@XZ	0098d6f0

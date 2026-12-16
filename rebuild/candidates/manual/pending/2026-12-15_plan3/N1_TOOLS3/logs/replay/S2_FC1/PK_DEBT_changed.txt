@@ -1,0 +1,2 @@
+00692c30 no-home debt copy changed: ??1?$CDefPointer@$$CBVCCreatureStatsDef@@@@QAE@XZ
+006c5630 no-home debt copy changed: ??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ

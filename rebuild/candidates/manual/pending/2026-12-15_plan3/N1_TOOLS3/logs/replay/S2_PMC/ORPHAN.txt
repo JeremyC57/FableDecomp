@@ -1,0 +1,16 @@
+orphan check: 13 symbols lose their last address
+orphan check: 20027 landed candidate objects
+orphan check: symbol cache 20026 hits, 1 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CEnginePrimitiveManager2DSprites@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManager@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManager@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerDecal@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerLines@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerOcclusionBase@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerParticleLineGroup@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@PAUCEngineSceneArray@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerSprites@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerText@@QAE@PAUCEngineSceneArray@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitiveManagerWeatherMask@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared

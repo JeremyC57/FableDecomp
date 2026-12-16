@@ -1,0 +1,4 @@
+00993b50	?GetPosition@CDataInputStream@@UBEKXZ	STOP unbooked and reached by the leaf (its retail address is the leaf's call or slot: book it or bind it)
+00993b50	??_GCDataInputStream@@UAEPAXI@Z	STOP unbooked and reached by the leaf (its retail address is the leaf's call or slot: book it or bind it)
+00993af0	??_GCDataInputStream@@UAEPAXI@Z	listed: unbooked, unreached
+00993af0	?GetPosition@CDataInputStream@@UBEKXZ	listed: unbooked, unreached

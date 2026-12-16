@@ -1,0 +1,2 @@
+005bf77d no-home debt copy changed: ??1?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAE@XZ
+005bf77d no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ

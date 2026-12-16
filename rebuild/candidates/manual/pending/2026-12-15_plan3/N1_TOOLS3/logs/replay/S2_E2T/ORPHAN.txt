@@ -1,0 +1,8 @@
+orphan check: 5 symbols lose their last address
+orphan check: 676 landed candidate objects
+orphan check: symbol cache 670 hits, 6 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?GetChunkDescription@CMirroredTextureHighlightsChunk@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemoryUsage@CNavSwitchableLeafNode@@QBEKAAJ000@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyPressed@CKeyboardDX@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingSurfaces@CGraphicDataBank@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PeekName@CVertexShaderConstantLayout@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
