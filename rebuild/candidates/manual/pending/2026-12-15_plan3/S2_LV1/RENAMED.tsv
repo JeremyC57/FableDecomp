@@ -1,0 +1,11 @@
+old_symbol	target
+?SetToKillOnLevelUnload@CGameScriptThing@@QAEXJ@Z	008d03a0
+?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	00902233
+?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	00957940
+?InitCreaturePosition@CAIStateGroup_TavernServer@@QAEJXZ	00966a90
+?SetExclusiveMode@CInputManager@@QAE_NJ@Z	009f4e70
+?MoveToPos@CNavigatorFlyer@@QAEXJJJJJJJJJJJ@Z	00a18ea0
+?MoveToPos@CNavigatorAStar@@QAEXJJJJJJJJJJJ@Z	00a1fb00
+?MoveToPosProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z	00a1fb50
+?MoveToNavLineOfSightProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z	00a1fba0
+?GetNextNeighbour@CNavigatorBase@@QAEPAVCANavQuadTreeNode@@PBV2@0ABVC2DVector@@@Z	00a472f0

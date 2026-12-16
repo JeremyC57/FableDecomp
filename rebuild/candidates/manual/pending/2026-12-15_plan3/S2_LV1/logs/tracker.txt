@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	008d03a0	rtti_identified	->	agree_pdb	1	?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z
+MOVE	008fcec0	split_fixable	->	agree_pdb	1	?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+MOVE	00902233	rtti_identified	->	agree_pdb	1	?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+MOVE	00957940	rtti_identified	->	agree_pdb	1	?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+MOVE	00966a90	rtti_identified	->	agree_pdb	1	?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ
+MOVE	009f4e70	rtti_identified	->	agree_pdb	1	?SetExclusiveMode@CInputManager@@UAE_N_N@Z
+MOVE	00a18ea0	rtti_identified	->	agree_pdb	1	?MoveToPos@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z
+MOVE	00a1e5c0	split_fixable	->	agree_pdb	1	?CalculateAndMoveToPosProximity@CNavigatorAStar@@AAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N222222M@Z
+MOVE	00a1fb00	rtti_identified	->	agree_pdb	1	?MoveToPos@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z
+MOVE	00a1fb50	rtti_identified	->	agree_pdb	1	?MoveToPosProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+MOVE	00a1fba0	rtti_identified	->	agree_pdb	1	?MoveToNavLineOfSightProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+MOVE	00a472f0	rtti_identified	->	agree_pdb	1	?GetNextNeighbour@CNavigatorBase@@UAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

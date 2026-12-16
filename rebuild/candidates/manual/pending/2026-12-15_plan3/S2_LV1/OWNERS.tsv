@@ -1,0 +1,12 @@
+address	leaf
+008cef50	??0CCreatureAction_CastAssassinRush@@QAE@ABV0@@Z
+008d03a0	?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z
+00902233	?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+00957940	?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+00966a90	?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ
+009f4e70	?SetExclusiveMode@CInputManager@@UAE_N_N@Z
+00a18ea0	?MoveToPos@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z
+00a1fb00	?MoveToPos@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z
+00a1fb50	?MoveToPosProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+00a1fba0	?MoveToNavLineOfSightProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+00a472f0	?GetNextNeighbour@CNavigatorBase@@UAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@@Z

@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+008cef50	??0CCreatureAction_CastAssassinRush@@QAE@ABV0@@Z	??0CCreatureAction_CastAssassinRush@@QAE@ABV0@@Z	??0CCountedPointer_CCreatureActionBase@@QAE@ABU0@@Z	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@ABV0@@Z
+00a18ea0	?MoveToPos@CNavigatorFlyer@@QAEXJJJJJJJJJJJ@Z	?MoveToPos@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z
+00a1fb00	?MoveToPos@CNavigatorAStar@@QAEXJJJJJJJJJJJ@Z	?MoveToPos@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z	?MoveTowardGoal@CNavigatorAStar@@QAEXJJJJJJJJJJJJJ@Z	?CalculateAndMoveToPosProximity@CNavigatorAStar@@AAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N222222M@Z
+00a1fb50	?MoveToPosProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z	?MoveToPosProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	?MoveTowardGoal@CNavigatorAStar@@QAEXJJJJJJJJJJJJJ@Z	?CalculateAndMoveToPosProximity@CNavigatorAStar@@AAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N222222M@Z
+00a1fba0	?MoveToNavLineOfSightProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z	?MoveToNavLineOfSightProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	?MoveTowardGoal@CNavigatorAStar@@QAEXJJJJJJJJJJJJJ@Z	?CalculateAndMoveToPosProximity@CNavigatorAStar@@AAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N222222M@Z

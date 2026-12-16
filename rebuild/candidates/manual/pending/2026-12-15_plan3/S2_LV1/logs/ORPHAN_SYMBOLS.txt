@@ -1,0 +1,14 @@
+?GetNextNeighbour@CNavigatorBase@@QAEPAVCANavQuadTreeNode@@PBV2@0ABVC2DVector@@@Z	00a472f0
+?InitCreaturePosition@CAIStateGroup_TavernServer@@QAEJXZ	00966a90
+?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	008fcec0
+?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	008fcec0
+?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	00957940
+?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	00902233
+?MoveToNavLineOfSightProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z	00a1fba0
+?MoveToPos@CNavigatorAStar@@QAEXJJJJJJJJJJJ@Z	00a1fb00
+?MoveToPos@CNavigatorFlyer@@QAEXJJJJJJJJJJJ@Z	00a18ea0
+?MoveToPosProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z	00a1fb50
+?MoveTowardGoal@CNavigatorAStar@@QAEXJJJJJJJJJJJJJ@Z	00a1e5c0
+?SetExclusiveMode@CInputManager@@QAE_NJ@Z	009f4e70
+?SetToKillOnLevelUnload@CGameScriptThing@@QAEXJ@Z	008d03a0
+?SetToKillOnLevelUnload@CThing_Retail@@QAEXJ@Z	004c9c40

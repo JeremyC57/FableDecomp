@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	008fcec0	00902233	respell_batch S2_LV1 (hand, the residual census below): every binder of this spelling is respelt (00902233)
+delete	?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	008fcec0	00957940	respell_batch S2_LV1 (hand, the residual census below): every binder of this spelling is respelt (00957940)
+delete	?MoveTowardGoal@CNavigatorAStar@@QAEXJJJJJJJJJJJJJ@Z	00a1e5c0	00a1fb00	respell_batch S2_LV1: every binder of this spelling is respelt (00a1fb00,00a1fb50,00a1fba0)
+delete	?SetToKillOnLevelUnload@CThing_Retail@@QAEXJ@Z	004c9c40	008d03a0	respell_batch S2_LV1: every binder of this spelling is respelt (008d03a0)
+add	?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z	008d03a0	008d03a0	respell_batch S2_LV1: the PDB spelling, bound by 008d03a0
+add	?SetToKillOnLevelUnload@CThing_Retail@@QAEX_N@Z	004c9c40	008d03a0	respell_batch S2_LV1: the stand-in class CThing_Retail with the PDB `bool` parameter (T3 nf291: the CThing port), bound by 008d03a0
+add	?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00902233	00902233	respell_batch S2_LV1: the PDB spelling, bound by 00902233
+add	?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00957940	00957940	respell_batch S2_LV1: the PDB spelling, bound by 00957940
+add	?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ	00966a90	00966a90	respell_batch S2_LV1: the PDB spelling, bound by 00966a90
+add	?SetExclusiveMode@CInputManager@@UAE_N_N@Z	009f4e70	009f4e70	respell_batch S2_LV1: the PDB spelling, bound by 009f4e70
+add	?MoveToPos@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z	00a18ea0	00a18ea0	respell_batch S2_LV1: the PDB spelling, bound by 00a18ea0
+add	?MoveToPos@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z	00a1fb00	00a1fb00	respell_batch S2_LV1: the PDB spelling, bound by 00a1fb00
+add	?CalculateAndMoveToPosProximity@CNavigatorAStar@@AAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N222222M@Z	00a1e5c0	00a1fb00	respell_batch S2_LV1: the PDB spelling, bound by 00a1fb00
+add	?MoveToPosProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a1fb50	00a1fb50	respell_batch S2_LV1: the PDB spelling, bound by 00a1fb50
+add	?MoveToNavLineOfSightProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a1fba0	00a1fba0	respell_batch S2_LV1: the PDB spelling, bound by 00a1fba0
+add	?GetNextNeighbour@CNavigatorBase@@UAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@@Z	00a472f0	00a472f0	respell_batch S2_LV1: the PDB spelling, bound by 00a472f0

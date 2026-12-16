@@ -1,0 +1,17 @@
+orphan check: 14 symbols lose their last address
+orphan check: 14366 landed candidate objects
+orphan check: symbol cache 14335 hits, 31 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?GetNextNeighbour@CNavigatorBase@@QAEPAVCANavQuadTreeNode@@PBV2@0ABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitCreaturePosition@CAIStateGroup_TavernServer@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveToNavLineOfSightProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveToPos@CNavigatorAStar@@QAEXJJJJJJJJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveToPos@CNavigatorFlyer@@QAEXJJJJJJJJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveToPosProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveTowardGoal@CNavigatorAStar@@QAEXJJJJJJJJJJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetExclusiveMode@CInputManager@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetToKillOnLevelUnload@CGameScriptThing@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetToKillOnLevelUnload@CThing_Retail@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared

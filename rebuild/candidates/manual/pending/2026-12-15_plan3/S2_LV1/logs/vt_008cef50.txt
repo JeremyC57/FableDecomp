@@ -1,0 +1,5 @@
+008cef50.obj ??_7CCreatureAction_CastAssassinRush@@6B@ retail 01284254 slots 1 BAD notes 0
+  0 BAD 008ced20 ?v00@CCreatureAction_CastAssassinRush@@UAEXXZ want ?CCreatureAction_CastAssassinRush_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 12, 1 emitted (our table is short)
+GATE2 BAD
