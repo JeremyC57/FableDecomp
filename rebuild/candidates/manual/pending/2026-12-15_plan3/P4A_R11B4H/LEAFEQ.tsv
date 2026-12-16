@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+0079d7d0	_CTCBulletTime_FinalCleanup	?OnRemove@CTCBulletTime@@UAEXXZ	_ForwardTarget_0079d2d0	?FinalCleanup@CTCBulletTime@@AAEXXZ
+007a0d80	_CTCWillLightning_FinalCleanup	?OnRemove@CTCWillLightning@@UAEXXZ	_ForwardTarget_007a0950	?FinalCleanup@CTCWillLightning@@AAEXXZ
+007a7be0	_CTCBattleCharge_FinalCleanup	?OnRemove@CTCBattleCharge@@UAEXXZ	_ForwardTarget_007a75f0	?FinalCleanup@CTCBattleCharge@@AAEXXZ
+007c9170	_CTCFireballSpell_FinalCleanup	?OnRemove@CTCFireballSpell@@UAEXXZ	_ForwardTarget_007c90a0	?FinalCleanup@CTCFireballSpell@@AAEXXZ
+007c4420	_CTCHealLife_FinalCleanup	?OnRemove@CTCHealLife@@UAEXXZ	_ForwardTarget_007c4320	?FinalCleanup@CTCHealLife@@AAEXXZ
+007cd990	_CTCBurntEffect_FinalCleanup	?OnRemove@CTCBurntEffect@@UAEXXZ	_ForwardTarget_007cd930	?FinalCleanup@CTCBurntEffect@@AAEXXZ
+007cf0a0	_CTCCreatureTintEffect_FinalCleanup	?OnRemove@CTCCreatureTintEffect@@UAEXXZ	_ForwardTarget_007cf040	?FinalCleanup@CTCCreatureTintEffect@@AAEXXZ
+0079d360	??0CTCBulletTime@@QAE@AAVCThing@@@Z	??0CTCBulletTime@@QAE@AAVCThing@@@Z		
+0079d110	??1CTCBulletTime@@UAE@XZ	??1CTCBulletTime@@UAE@XZ		
+007a07f0	??1CTCWillLightning@@UAE@XZ	??1CTCWillLightning@@UAE@XZ		
+007c8760	??1CTCFireballSpell@@UAE@XZ	??1CTCFireballSpell@@UAE@XZ		
+007c87f0	??0CTCFireballSpell@@QAE@AAVCThing@@@Z	??0CTCFireballSpell@@QAE@AAVCThing@@@Z		
+007c4bd0	??0CTCHealLife@@QAE@AAVCThing@@@Z	??0CTCHealLife@@QAE@AAVCThing@@@Z		

@@ -1,0 +1,2 @@
+address	verdict
+0079d360	GATE2 BAD (improvement only: HEAD read slot 2 BAD as ?OnRemove@CTCBase@@UAEXXZ, want ?OnRemove@CTCBulletTime@@UAEXXZ; the row now defines FABLE_RETAIL_CTCBULLETTIME_ONREMOVE and slot 2 reads OK. Every other line equals the HEAD verdict (logs/vt_0079d360.head.txt); the object differs from HEAD only by that vftable relocation (and compiler-local $L numbers). Ruling F1-H2.)

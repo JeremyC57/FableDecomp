@@ -1,0 +1,8 @@
+address	module	name	manifest_name_now	manifest_module_now
+0079d7d0	CTCBulletTime	OnRemove	FinalCleanup	CTCBulletTime
+007a0d80	CTCWillLightning	OnRemove	FinalCleanup	CTCWillLightning
+007a7be0	CTCBattleCharge	OnRemove	FinalCleanup	CTCBattleCharge
+007c9170	CTCFireballSpell	OnRemove	FinalCleanup	CTCFireballSpell
+007c4420	CTCHealLife	OnRemove	FinalCleanup	CTCHealLife
+007cd990	CTCBurntEffect	OnRemove	FinalCleanup	CTCBurntEffect
+007cf0a0	CTCCreatureTintEffect	OnRemove	FinalCleanup	CTCCreatureTintEffect
