@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+005db240.obj : error LNK2005: "public: void __thiscall S::TransferBinaryOut(class CDataOutputStream *)" (?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z) already defined in 005db210.obj
+005db330.obj : error LNK2005: "public: void __thiscall S::TransferBinaryOut(class CDataOutputStream *)" (?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z) already defined in 005db210.obj
+005db440.obj : error LNK2005: "public: void __thiscall S::TransferBinaryOut(class CDataOutputStream *)" (?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z) already defined in 005db210.obj
+005db520.obj : error LNK2005: "public: void __thiscall S::TransferBinaryOut(class CDataOutputStream *)" (?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z) already defined in 005db210.obj
+005db590.obj : error LNK2005: "public: void __thiscall S::TransferBinaryOut(class CDataOutputStream *)" (?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z) already defined in 005db210.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_P4A_E3B\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

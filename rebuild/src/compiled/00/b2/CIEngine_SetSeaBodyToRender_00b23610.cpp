@@ -1,4 +1,5 @@
-// CIEngine_Methods::SetSeaBodyToRender(CCharString) -- retail 0x00b23610
+// CIEngine::SetSeaBodyToRender(CCharString) -- retail 0x00b23610
+// Leaf: ?SetSeaBodyToRender@CIEngine@@UAEXVCCharString@@@Z
 //
 // Retail bytes: 8d 4c 24 04 | e8 c7 b4 e7 ff | c2 04 00
 //   lea ecx,[esp+4]      -- address of the by-value CCharString parameter
@@ -13,25 +14,16 @@
 // consistent with the retail bytes never touching the incoming ecx register
 // after the lea overwrites it.
 //
-// CCharString: a 4-byte-handle type whose destructor is DECLARED but not
-// DEFINED in this TU, so the compiler must emit a genuine out-of-line
-// (relocation-masked) call rather than inlining a body -- exactly matching
-// the retail `call` instruction. This mirrors the landed sibling pattern in
-// rebuild/src/compiled/00/47/vectorstdpairCCharString_Destroy_0047baf0.cpp.
-#include "engine/CIEngine.h"  // retyped onto the PDB layout; byte parity re-verified
-class CCharString {
-public:
-    ~CCharString();   // out-of-line -> masked call (retail target 0x0099eae0)
-private:
-    void* _storage;   // 4-byte handle
-};
+// CCharString (fable_string.h): its destructor is out of line (0x0099EAE0), so the call stays a genuine call.
+// Naming (P4A_E3B, E3): the self moves onto the RTTI class: ?SetSeaBodyToRender@CIEngine@@UAEXVCCharString@@@Z (vftable 0x012A0D24
+//   slot 63, retail RTTI .?AVCIEngine@@; Ego_r + FableWin name sets), the virtual of engine/CIEngine.h under FABLE_RETAIL_CIENGINE (as the
+//   landed slots 0x00B232F0 / 0x00B23300). Was the row-local subclass CIEngine_Methods with a local CCharString model.
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_CIENGINE
+#include "engine/CIEngine.h"
 
-struct CIEngine_Methods : CIEngine {
-    void SetSeaBodyToRender(CCharString bodyName);
-};
-
-void CIEngine_Methods::SetSeaBodyToRender(CCharString /*bodyName*/)
+void CIEngine::SetSeaBodyToRender(CCharString /*bodyName*/)
 {
-    // Body intentionally empty: the by-value parameter's implicit destructor
-    // call at scope exit is the entire retail function.
+    // Body empty: the by-value parameter's destructor call at scope exit is the entire retail function.
 }

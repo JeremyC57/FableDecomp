@@ -1,0 +1,22 @@
+orphan check: 19 symbols to census (--symbols)
+orphan check: 5556 landed candidate objects
+orphan check: symbol cache 5556 hits, 0 compiled ($S/orphan_cache)
+  ?CanAbortResourceLoad@C3DMeshLODInfo@@UBE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetChunkDescription@C3DMeshFileMaterialListChunk@@UBE?BVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetConsoleEnableFunctionName@CEngineWaterRenderer@@UAE?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetConstantFPS@CGroundNavigatorExternalInterface@@UBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDefault@CGraphicBankStateBlock@@UAEXAAVCBankStateBlock@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetForwardNavigationWidthExtension@CGroundNavigatorExternalInterface@@UBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPlayerCreatureCombatMultiplier@CGameScriptInterface@@UBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleDecalGroup@@UAE_NJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ReadFromFile@C3DMeshFileXBoundingBoxChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ReadFromFile@C3DMeshFileXBoundingSphereChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetSeaBodyToRender@CIEngine@@UAEXVCCharString@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?TransferBinaryOut@CAnimComponentCombatRecoil@@UBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CAnimComponentDelayTime@@UBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CAnimComponentFollowingOnAnim@@UBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CAnimComponentFollowingOnAnimFilter@@UBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CAnimComponentSetCreatureMode@@UBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryOut@CAnimComponentTransitionInTime@@UBEXAAVCDataOutputStream@@@Z: 1 landed objects define or reference it, 1 not cleared

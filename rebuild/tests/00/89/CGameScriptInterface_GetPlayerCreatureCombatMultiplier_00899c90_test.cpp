@@ -24,9 +24,13 @@ struct CThingOverlay
     unsigned char m_Flags91;
 };
 
+// P4A_E3B: the row defines the virtual ?GetPlayerCreatureCombatMultiplier@CGameScriptInterface@@UBEJXZ; this probe declares it virtual (the
+//   same spelling), so the vptr takes +0x00 and PlayerManager stays at +0x14. The test calls it non-virtually on a zeroed buffer (no
+//   constructor, no vftable needed) and links the row object.
 class CGameScriptInterface
 { public:
-    unsigned char m_Pad00[0x14];
+    virtual long GetPlayerCreatureCombatMultiplier() const;
+    unsigned char m_Pad04[0x10];
     void*         m_Field14;
 };
 
@@ -71,12 +75,15 @@ const CKeyPair* CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCIn
     return m_pEnd;
 }
 
-long __fastcall CGameScriptInterface_GetPlayerCreatureCombatMultiplier(
-    const CGameScriptInterface* self);
+static long CGameScriptInterface_GetPlayerCreatureCombatMultiplier(const CGameScriptInterface* self)
+{
+    return self->CGameScriptInterface::GetPlayerCreatureCombatMultiplier();
+}
+static double g_gsi[(sizeof(CGameScriptInterface) + 7) / 8];
 
 int main()
 {
-    CGameScriptInterface gsi;
+    CGameScriptInterface& gsi = *(CGameScriptInterface*)g_gsi;
     for (int i = 0; i < (int)sizeof(gsi); ++i)
         ((unsigned char*)&gsi)[i] = 0;
     gsi.m_Field14 = (void*)0x1234;

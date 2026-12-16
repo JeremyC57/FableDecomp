@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetPlayerCreatureCombatMultiplier_00899c90_test.cpp: 1 declarations added to the local model of CGameScriptInterface, which has a shared header

@@ -2,47 +2,31 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA4E40, length 368 bytes (virtual, chunk reader slot).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the inlined stream Read's slow path).
 // Shape: four inlined 4-byte stream Reads (64-bit position range check, chunk fast path, overflow reader)
-// through by-value ReadFloat() helpers; each helper local lives in the dead stream-argument slot and is
+// through CDataInputStream::ReadFloat() (FableWin ?ReadFloat@CDataInputStream@@QAEMXZ, inline); each read local lives in the dead stream-argument slot and is
 // copied to the member as a dword. The last member store is duplicated into both exits of the fourth Read.
 // Layout: Center +0x10/+0x14/+0x18, Radius +0x1C behind the 0x10 CChunkedFileChunk base (PDB header
 // engine/C3DMeshFileXBoundingSphereChunk.h); stream fields from engine/CDataInputStream.h.
-// Leaf: ReadFromFile@C3DMeshFileXBoundingSphereChunkMethods
+// Leaf: ?ReadFromFile@C3DMeshFileXBoundingSphereChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+// Naming (P4A_E3B, E3): the self moves onto the RTTI class: ?ReadFromFile@C3DMeshFileXBoundingSphereChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+//   (vftable 0x0129E2BC slot 7, retail RTTI .?AVC3DMeshFileXBoundingSphereChunk@@; Ego_r + FableWin name sets), the virtual of
+//   engine/C3DMeshFileXBoundingSphereChunk.h under FABLE_RETAIL_C3DMESHFILEXBOUNDINGSPHERECHUNK; the stream reads are the inline
+//   CDataInputStream::Read of engine/CDataInputStream.h (FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION, the IsValidPosition form the
+//   row modelled). Was the row-local subclass C3DMeshFileXBoundingSphereChunkMethods over the friend helper CInputStreamAccess.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_C3DMESHFILEXBOUNDINGSPHERECHUNK
 #include "fable_compiler.h"
-#define FABLE_CDATAINPUTSTREAM_FRIEND struct CInputStreamAccess   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
-#include "engine/CDataInputStream.h"
-#include "engine/C3DMeshFileXBoundingSphereChunk.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
+#include "engine/CDataInputStream.h"
+#include "engine/C3DMeshFileXBoundingSphereChunk.h"
 
-class CChunkedFileLoader;
-struct CInputStreamAccess : CDataInputStream {
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(StreamPos + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (SourceChunkBytesRemaining >= size) {
-            memcpy(buffer, CurrentSourcePtr, size);
-            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
-            SourceChunkBytesRemaining -= size;
-            StreamPos += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-    FABLE_FORCEINLINE float ReadFloat() { float value; Read(&value, sizeof(value)); return value; }
-};
-
-struct C3DMeshFileXBoundingSphereChunkMethods : C3DMeshFileXBoundingSphereChunk {
-    void ReadFromFile(CDataInputStream& input, unsigned long chunkSize, CChunkedFileLoader& loader);
-};
-
-void C3DMeshFileXBoundingSphereChunkMethods::ReadFromFile(CDataInputStream& input, unsigned long chunkSize, CChunkedFileLoader& loader)
+void C3DMeshFileXBoundingSphereChunk::ReadFromFile(CDataInputStream& input, unsigned long chunkSize, CChunkedFileLoader& loader)
 {
-    CInputStreamAccess& in = (CInputStreamAccess&)input;
-    Center_X = in.ReadFloat();
-    Center_Y = in.ReadFloat();
-    Center_Z = in.ReadFloat();
-    Radius = in.ReadFloat();
+    Center.X = input.ReadFloat();
+    Center.Y = input.ReadFloat();
+    Center.Z = input.ReadFloat();
+    Radius = input.ReadFloat();
 }

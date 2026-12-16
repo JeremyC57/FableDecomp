@@ -1,3 +1,11 @@
+// CGameScriptInterface::GetPlayerCreatureCombatMultiplier() const -- the main player creature's experience pick-up multiplier (TC 0x68), or 1 when it has none
+// Leaf: ?GetPlayerCreatureCombatMultiplier@CGameScriptInterface@@UBEJXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00899C90, 93 bytes; vftable 0x01260F0C slot 149.
+// Naming (P4A_E3B, E3; ported and byte-EQ in the P4A_E3A pilot, held there on the catalog block form): the self moves onto the RTTI class: ?GetPlayerCreatureCombatMultiplier@CGameScriptInterface@@UBEJXZ (vftable
+//   0x01260F0C slot 149; retail RTTI .?AVCGameScriptInterface@@; Ego_r + FableWin name sets), the virtual of engine/CGameScriptInterface.h
+//   under FABLE_RETAIL_NSCRIPT, as the landed sibling 0x00899CF0 GetPlayerCreatureCombatMultiplierRunningNumHits does (was the free
+//   fastcall stand-in ?CGameScriptInterface_GetPlayerCreatureCombatMultiplier@@YIJPBVCGameScriptInterface@@@Z; ecx carries `this` both ways).
+#define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
 enum ETCInterfaceType { ETC_DUMMY = 0 };
 
@@ -39,9 +47,9 @@ class CTCHeroExperience { public: long GetExperiencePickUpMultiplier() const; };
 
 const ETCInterfaceType kTargetType = (ETCInterfaceType)0x68;
 
-long __fastcall CGameScriptInterface_GetPlayerCreatureCombatMultiplier(
-    const CGameScriptInterface* self)
+long CGameScriptInterface::GetPlayerCreatureCombatMultiplier() const
 {
+    const CGameScriptInterface* self = this;
     CPlayer* a = (&((CPlayerManager*)self->PlayerManager)->GetMainPlayer());
     CThingOverlay* pThing = a->GetPControlledCreature();
     if (pThing != 0 &&

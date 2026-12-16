@@ -1,0 +1,15 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16345 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 4628 landed candidate objects
+orphan check: symbol cache 4628 hits, 0 compiled ($S/orphan_cache)
+  ?CGameScriptInterface_GetPlayerCreatureCombatMultiplier@@YIJPBVCGameScriptInterface@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EventScanEnd@S@@QAEXPAVCInputEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetChunkDescription@C3DMeshFileMaterialListChunk_Methods@@QBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetChunkDescription@CChunkedFileChunk_Methods@@QBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetConsoleEnableFunctionName@CEngineWaterRenderer_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDefault@CGraphicBankStateBlockMethods@@QAEXAAVCBankStateBlock@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadFromFile@C3DMeshFileXBoundingBoxChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadFromFile@C3DMeshFileXBoundingSphereChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSeaBodyToRender@CIEngine_Methods@@QAEXVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Write@CDataOutputStream@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared

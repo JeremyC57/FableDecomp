@@ -30392,7 +30392,8 @@ $catalog = @(
         PassPattern = '0066f5c0_TEST PASS'
     }
     [pscustomobject]@{
-        Address = '00899c90'; Module = 'CGameScriptInterface'
+        Address = '00899c90'
+        Module = 'CGameScriptInterface'
         Source = '00/89/CGameScriptInterface_GetPlayerCreatureCombatMultiplier_00899c90.cpp'
         TestSource = '00/89/CGameScriptInterface_GetPlayerCreatureCombatMultiplier_00899c90_test.cpp'
         PassPattern = 'CGameScriptInterface_00899c90_TEST PASS'

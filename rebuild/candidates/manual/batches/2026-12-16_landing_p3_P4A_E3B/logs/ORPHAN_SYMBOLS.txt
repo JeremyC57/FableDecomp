@@ -1,0 +1,11 @@
+?CGameScriptInterface_GetPlayerCreatureCombatMultiplier@@YIJPBVCGameScriptInterface@@@Z	00899c90
+?EventScanEnd@S@@QAEXPAVCInputEvent@@@Z	009e41c0
+?GetChunkDescription@C3DMeshFileMaterialListChunk_Methods@@QBE?AVCCharString@@XZ	00ac1270
+?GetChunkDescription@CChunkedFileChunk_Methods@@QBE?AVCCharString@@XZ	00aa75d0
+?GetConsoleEnableFunctionName@CEngineWaterRenderer_Methods@@QAE?AVCCharString@@XZ	00b7ed80
+?GetDefault@CGraphicBankStateBlockMethods@@QAEXAAVCBankStateBlock@@@Z	009fcef0
+?ReadFromFile@C3DMeshFileXBoundingBoxChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa5030
+?ReadFromFile@C3DMeshFileXBoundingSphereChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa4e40
+?SetSeaBodyToRender@CIEngine_Methods@@QAEXVCCharString@@@Z	00b23610
+?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z	005db210,005db240,005db330,005db440,005db520,005db590
+?Write@CDataOutputStream@@QAEXPAX@Z	00993eb0

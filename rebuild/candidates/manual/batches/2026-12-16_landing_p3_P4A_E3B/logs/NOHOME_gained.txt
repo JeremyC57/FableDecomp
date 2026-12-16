@@ -1,0 +1,11 @@
+005db520	?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z	listed: unbooked, unreached
+005db590	?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z	listed: unbooked, unreached
+006cdb00	?GetConstantFPS@CMainGameComponent@@SIJXZ	listed: unbooked, unreached
+00aa4e40	??$ReadType@M@CDataInputStream@@QAEMXZ	listed: unbooked, unreached
+00aa4e40	?IsValidPosition@CDataInputStream@@SA_N_J@Z	listed: unbooked, unreached
+00aa4e40	?Read@CDataInputStream@@QAEXPAXJ@Z	listed: unbooked, unreached
+00aa4e40	?ReadFloat@CDataInputStream@@QAEMXZ	listed: unbooked, unreached
+00aa5030	??$ReadType@M@CDataInputStream@@QAEMXZ	listed: unbooked, unreached
+00aa5030	?IsValidPosition@CDataInputStream@@SA_N_J@Z	listed: unbooked, unreached
+00aa5030	?Read@CDataInputStream@@QAEXPAXJ@Z	listed: unbooked, unreached
+00aa5030	?ReadFloat@CDataInputStream@@QAEMXZ	listed: unbooked, unreached

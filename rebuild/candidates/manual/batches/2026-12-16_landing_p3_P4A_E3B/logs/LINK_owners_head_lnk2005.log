@@ -1,0 +1,5 @@
+005db240.obj : error LNK2005: "public: void __thiscall S::TransferBinaryOut(class CDataOutputStream *)" (?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z) already defined in 005db210.obj
+005db330.obj : error LNK2005: "public: void __thiscall S::TransferBinaryOut(class CDataOutputStream *)" (?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z) already defined in 005db210.obj
+005db440.obj : error LNK2005: "public: void __thiscall S::TransferBinaryOut(class CDataOutputStream *)" (?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z) already defined in 005db210.obj
+005db520.obj : error LNK2005: "public: void __thiscall S::TransferBinaryOut(class CDataOutputStream *)" (?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z) already defined in 005db210.obj
+005db590.obj : error LNK2005: "public: void __thiscall S::TransferBinaryOut(class CDataOutputStream *)" (?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z) already defined in 005db210.obj

@@ -44261,7 +44261,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?WatchForLeaving@CQ_GuildTrainingWoodsDepartureScript@NScript@@QAEXXZ	00d64000	00d63dc0
 ?WatchForLeaving@CQ_GuildTrainingWoodsMeleeScript@NScript@@QAEXXZ	00d66e90	00d66ca0
 ?WatchForLeaving@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0180	00deff60
-?Write@CDataOutputStream@@QAEXPAX@Z	00993eb0	005db210
 ?WriteCount@GFSerialiser@@QAEXH@Z	00993eb0	00468ee2
 ?WriteElem_00993f90@GFSerialiser@@QAEXPAVC2DVector@@@Z	00993f90	00475dc7
 ?WriteLong@CDataOutputStreamWriter@@QAEXJ@Z	00993eb0	0086b210
