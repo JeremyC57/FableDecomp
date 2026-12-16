@@ -1,3 +1,3 @@
 input rebuild/oracles/descriptive_names.tsv (2579 lines, sha1 62b520495b0dd6f0f69851ffb379e3843ee7b581)
-already noted 11; annotated 2356; exceptions 212; total 2579
-output sha1 29e9f7f05465939d2ea1a4eea1063bc80fe411e7; rec <naming_status --dump-rec at d36c6b426d>; proven R10_PROVEN.tsv (32 addresses); agree_proc addresses in rec 17
+already noted 11; annotated 2269; exceptions 212; held (basis cites a PDB) 87; total 2579
+output sha1 7d42a8a9986d59d514928d2dac3ebda0cf087c92; rec <naming_status --dump-rec at d36c6b426d>; proven R10_PROVEN.tsv (32 addresses); agree_proc addresses in rec 17
