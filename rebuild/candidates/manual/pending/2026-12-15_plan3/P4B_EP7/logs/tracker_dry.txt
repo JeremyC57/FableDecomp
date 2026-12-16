@@ -1,0 +1,104 @@
+moves 51
+MOVE	0121a330	standin	->	agree_std	1	_$E1
+MOVE	0121a790	standin	->	agree_std	1	_$E1
+MOVE	0121ab94	standin	->	agree_std	1	_$E1
+MOVE	0121ed40	standin	->	agree_std	1	_$E1
+MOVE	0121ed90	standin	->	agree_std	1	_$E1
+MOVE	0121edb0	standin	->	agree_std	1	_$E1
+MOVE	0121edd0	standin	->	agree_std	1	_$E1
+MOVE	0121edf0	standin	->	agree_std	1	_$E1
+MOVE	0121f760	standin	->	agree_std	1	_$E1
+MOVE	01221c20	standin	->	agree_std	1	_$E1
+MOVE	01221c40	standin	->	agree_std	1	_$E1
+MOVE	01221c60	standin	->	agree_std	1	_$E1
+MOVE	01221c80	standin	->	agree_std	1	_$E1
+MOVE	01221ca0	standin	->	agree_std	1	_$E1
+MOVE	012241d0	standin	->	agree_std	1	_$E1
+MOVE	012241f0	standin	->	agree_std	1	_$E1
+MOVE	01224210	standin	->	agree_std	1	_$E1
+MOVE	01228b20	split_unknown	->	agree_std	1	_$E2
+MOVE	01228eb0	split_unknown	->	agree_std	1	_$E2
+MOVE	01228ff7	split_unknown	->	agree_std	1	_$E2
+MOVE	01229a00	split_unknown	->	agree_std	1	_$E2
+MOVE	01229a40	split_unknown	->	agree_std	1	_$E2
+MOVE	01229a50	split_unknown	->	agree_std	1	_$E2
+MOVE	01229a60	split_unknown	->	agree_std	1	_$E2
+MOVE	01229a70	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a1d0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a3f0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a400	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a410	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a420	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a430	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a8d0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a8e0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a8f0	split_unknown	->	agree_std	1	_$E2
+MOVE	013b8788	split_unknown	->	agree_proc	1	
+MOVE	013b8af8	split_unknown	->	agree_proc	1	
+MOVE	013b8bb4	split_unknown	->	agree_proc	1	
+MOVE	013bad3c	agree_unverified	->	agree_proc	1	
+MOVE	013bad5c	split_unknown	->	agree_proc	1	
+MOVE	013bad60	split_unknown	->	agree_proc	1	
+MOVE	013bad64	split_unknown	->	agree_proc	1	
+MOVE	013bad68	split_unknown	->	agree_proc	1	
+MOVE	013bafd4	split_unknown	->	agree_proc	1	
+MOVE	013bb71c	split_unknown	->	agree_proc	1	
+MOVE	013bb720	split_unknown	->	agree_proc	1	
+MOVE	013bb724	split_unknown	->	agree_proc	1	
+MOVE	013bb728	split_unknown	->	agree_proc	1	
+MOVE	013bb72c	split_unknown	->	agree_proc	1	
+MOVE	013caa48	split_unknown	->	agree_proc	1	
+MOVE	013caa4c	split_unknown	->	agree_proc	1	
+MOVE	013caa50	split_unknown	->	agree_proc	1	
+gain_spelling 0
+REC	013b8788	split_unknown	2	->	agree_proc	1	?GUI_FONT_NAME@?A0x866a837c@@3VCCharString@@A (0043b570,0121a330)
+REC	0121a330	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228b20	split_unknown	2	->	agree_std	1	_$E2 (0121a330,self)
+REC	013b8af8	split_unknown	2	->	agree_proc	1	?EASY_KEY@?A0x77018dd4@@3VCCharString@@A (0121a790)
+REC	0121a790	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228eb0	split_unknown	2	->	agree_std	1	_$E2 (0121a790,self)
+REC	013b8bb4	split_unknown	2	->	agree_proc	1	?WEAPON_TITLE_STRING@?A0xc5934706@@3VCCharString@@A (0121ab94)
+REC	0121ab94	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228ff7	split_unknown	2	->	agree_std	1	_$E2 (0121ab94,self)
+REC	013bad3c	agree_unverified	1	->	agree_proc	1	?SClockTurnAnim@?A0xfa34f163@@3VCCharString@@A (00732850,0121ed40,01229a00)
+REC	0121ed40	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229a00	split_unknown	2	->	agree_std	1	_$E2 (0121ed40,self)
+REC	013bad5c	split_unknown	2	->	agree_proc	1	?CLOCKWISE_90@?A0xe36158f6@@3VCCharString@@A (0121ed90)
+REC	0121ed90	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229a40	split_unknown	2	->	agree_std	1	_$E2 (0121ed90,self)
+REC	013bad60	split_unknown	2	->	agree_proc	1	?ANTI_CLOCKWISE_90@?A0x50310662@@3VCCharString@@A (0121edb0)
+REC	0121edb0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229a50	split_unknown	2	->	agree_std	1	_$E2 (0121edb0,self)
+REC	013bad64	split_unknown	2	->	agree_proc	1	?CLOCKWISE_180@?A0x60705abc@@3VCCharString@@A (0121edd0)
+REC	0121edd0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229a60	split_unknown	2	->	agree_std	1	_$E2 (0121edd0,self)
+REC	013bad68	split_unknown	2	->	agree_proc	1	?ANTI_CLOCKWISE_180@?A0x704f6ef6@@3VCCharString@@A (0121edf0)
+REC	0121edf0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229a70	split_unknown	2	->	agree_std	1	_$E2 (0121edf0,self)
+REC	013bafd4	split_unknown	2	->	agree_proc	1	?DEFAULT_SLEEP_ANIM_NAME@?A0x8aecfdaa@@3VCCharString@@A (008d7cd0,0121f760)
+REC	0121f760	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a1d0	split_unknown	2	->	agree_std	1	_$E2 (0121f760,self)
+REC	013bb71c	split_unknown	2	->	agree_proc	1	?PICK_UP_ANIM_NAME_LEVEL1@?A0x31ad2d65@@3VCCharString@@A (00943cf0,01221c20)
+REC	01221c20	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a3f0	split_unknown	2	->	agree_std	1	_$E2 (01221c20,self)
+REC	013bb720	split_unknown	2	->	agree_proc	1	?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1@?A0x01ec71bb@@3VCCharString@@A (00943cf0,01221c40)
+REC	01221c40	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a400	split_unknown	2	->	agree_std	1	_$E2 (01221c40,self)
+REC	013bb724	split_unknown	2	->	agree_proc	1	?PICK_UP_ANIM_NAME_LEVEL2@?A0x11d345f1@@3VCCharString@@A (00943cf0,01221c60)
+REC	01221c60	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a410	split_unknown	2	->	agree_std	1	_$E2 (01221c60,self)
+REC	013bb728	split_unknown	2	->	agree_proc	1	?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2@?A0x616ec807@@3VCCharString@@A (00943cf0,01221c80)
+REC	01221c80	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a420	split_unknown	2	->	agree_std	1	_$E2 (01221c80,self)
+REC	013bb72c	split_unknown	2	->	agree_proc	1	?NAME_OF_BITCHIN_BOWL@?A0xc201a2d9@@3VCCharString@@A (009456a0,01221ca0)
+REC	01221ca0	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a430	split_unknown	2	->	agree_std	1	_$E2 (01221ca0,self)
+REC	013caa48	split_unknown	2	->	agree_proc	1	?OPEN_BRACKET@?A0xf6214067@@3VCCharString@@A (009ea3a0,009eb2c0,009ebdd0,012241d0)
+REC	012241d0	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a8d0	split_unknown	2	->	agree_std	1	_$E2 (012241d0,self)
+REC	013caa4c	split_unknown	2	->	agree_proc	1	?CLOSE_BRACKET@?A0xdd1ad87f@@3VCCharString@@A (009ebdd0,012241f0)
+REC	012241f0	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a8e0	split_unknown	2	->	agree_std	1	_$E2 (012241f0,self)
+REC	013caa50	split_unknown	2	->	agree_proc	1	?SEPARATOR@?A0xd3dd6330@@3VCCharString@@A (009ebdd0,01224210)
+REC	01224210	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a8f0	split_unknown	2	->	agree_std	1	_$E2 (01224210,self)
