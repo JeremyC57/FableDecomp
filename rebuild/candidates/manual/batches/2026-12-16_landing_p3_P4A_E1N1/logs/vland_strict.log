@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00ba92b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bd86a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bd8680   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00ba92b0 RELOCATION_MATCH CEnginePrimitiveManager2DStaticMeshes::??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z
+  00bd86a0 RELOCATION_MATCH CEnginePrimitiveManager2DAnimatedMeshes::??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z
+  00bd8680 RELOCATION_MATCH CEnginePrimitiveManagerAnimatedMeshes::??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z

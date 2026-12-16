@@ -21359,7 +21359,7 @@ address	symbol	status	leaf_given
 00ba8c70	??1CEnginePrimitiveManagerStaticMeshesBase@@UAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveManagerStaticMeshesBase
 00ba9270	??_GCEnginePrimitiveManagerStaticMeshesBase@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00ba9290	??_GCEnginePrimitiveManagerStaticMeshes@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00ba92b0	?ScalarDeletingDestructor@CEnginePrimitiveManager2DStaticMeshes@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00ba92b0	??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z
 00baa030	??_GCBufferOwner_00baa030@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00baa030
 00baa1d0	?Destroy_CRetailVector_00baa1d0@CRetailVector_00baa1d0@@QAEXXZ	RELOCATION_MATCH	Destroy_CRetailVector_00baa1d0
 00baa250	??0CEngineInternalPrimitiveMorphInfo@@QAE@XZ	RELOCATION_MATCH	??0CEngineInternalPrimitiveMorphInfo
@@ -21597,8 +21597,8 @@ address	symbol	status	leaf_given
 00bd84f0	??0_Rb_tree_base_node0x20_00bd84f0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x20_00bd84f0@std@@
 00bd85f0	??4C3DAnimationInterpolator@@QAEAAV0@ABV0@@Z	MATCH	??4C3DAnimationInterpolator
 00bd8660	??_GCEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00bd8680	?CEnginePrimitiveManagerAnimatedMeshes_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerAnimatedMeshes@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00bd86a0	?ScalarDeletingDestructor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00bd8680	??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z
+00bd86a0	??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z
 00bd8730	??0?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@VCMatrix3x4@@
 00bd8800	?GetTextureDecal@CEngineInternalPrimitiveMorphInfo@@QAEPAVCEngineTextureDecal@@JJ@Z	RELOCATION_MATCH	GetTextureDecal
 00bd8930	??_GCBufferOwner_00bd8930@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00bd8930

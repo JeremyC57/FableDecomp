@@ -1,0 +1,4 @@
+00bd8680.obj ??_7CEnginePrimitiveManagerAnimatedMeshes@@6B@ retail 012a7914 slots 1 BAD notes 0
+  0 OK 00bd8680 ??_ECEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00bd6df0 is a manifest function start
+GATE2 BAD

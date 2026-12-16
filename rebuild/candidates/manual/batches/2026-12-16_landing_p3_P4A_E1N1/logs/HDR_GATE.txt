@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DStaticMeshes_CEnginePrimitiveManager2DStaticMeshes_00ba1ac0.cpp: 1 declarations added to the local model of CEnginePrimitiveManagerStaticMeshesBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CEnginePrimitiveManager2DAnimatedMeshes_00bd1f30.cpp: 1 declarations added to the local model of CEnginePrimitiveManagerAnimatedMeshesBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshes_CEnginePrimitiveManagerAnimatedMeshes_00bd1ef0.cpp: 1 declarations added to the local model of CEnginePrimitiveManagerAnimatedMeshesBase, which has a shared header

@@ -43016,7 +43016,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CEngineLayerRenderer_dtor@@YIXPAVCEngineLayerRenderer@@@Z	00b29780	00b29760
 ?CEngineLightingManager_dtor@@YIXPAVCEngineLightingManager@@@Z	00b47b50	00b4a4a0
 ?CEnginePrimitiveGroupManager_dtor@@YIXPAVCEnginePrimitiveGroupManager@@@Z	00b38590	00bc67b0
-?CEnginePrimitiveManagerAnimatedMeshes_dtor@@YIXPAVCEnginePrimitiveManagerAnimatedMeshes@@@Z	00bd7ef0	00bd8680
 ?CEnginePrimitiveManagerLines_dtor@@YIXPAVCEnginePrimitiveManagerLines@@@Z	00bc9a00	00bc99e0
 ?CEnginePrimitiveManagerParticleLineGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleLineGroup@@@Z	00bc5420	00bc5400
 ?CEnginePrimitiveManagerParticleSpriteTrailGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleSpriteTrailGroup@@@Z	00bbf1c0	00bbf1a0
@@ -43594,9 +43593,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEngineInternalPrimitiveStaticMesh@@QAEXXZ	00bebc50	00ba80f0
 ?Dtor@CEngineInternalPrimitiveStaticMeshFromFile@@QAEXXZ	00bebc50	00ba8210
 ?Dtor@CEngineLandscapeRenderer@@QAEXXZ	00b67920	00b6cab0
-?Dtor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEXXZ	00bd7ef0	00bd86a0
 ?Dtor@CEnginePrimitiveManager2DParticleGroup@@QAEXXZ	0099a300	00b4b6c0
-?Dtor@CEnginePrimitiveManager2DStaticMeshes@@QAEXXZ	00ba8c70	00ba92b0
 ?Dtor@CEnginePrimitiveManagerMeshBase@@QAEXXZ	00b38590	00beda90
 ?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ	0099a300	00b8b600
 ?Dtor@CEngineSceneGridCell@@QAEXXZ	00b93660	00b970f0
@@ -46172,3 +46169,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_GCManagedTextureData@@UAEPAXI@Z	00a6b590	00a6b5b0
 ??_GC3DAnimFileLoader@@UAEPAXI@Z	00a9a7a0	00a996d0
 ??_GCEngineScene@@UAEPAXI@Z	00b98a10	00b94b50
+??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z	00ba92b0	00ba1ac0
+??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z	00bd86a0	00bd1f30
+??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z	00bd8680	00bd1ef0

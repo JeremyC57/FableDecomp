@@ -7,6 +7,11 @@
 //   name; a retail no-op, `ret 4`).
 // Shape (family L115): the literal goes through the implicit const char* -> const CCharString& conversion; the temporary
 //   lives in the dead argument slot. Classes as in the landed CEnginePrimitiveManager2DSprites constructor 0x00BAD040.
+// Destructors (P4A_E1N1, PLAN4 E1 NEQ cluster a): the class's own destructor is left implicit (compiler-generated: both PDBs' type
+//   records mark ~CEnginePrimitiveManagerAnimatedMeshes compgenx, Ego_r TPI 0x5A1AA / FableWin TPI 0x6719A) and
+//   the direct base declares its out-of-line destructor CEnginePrimitiveManagerAnimatedMeshesBase::~CEnginePrimitiveManagerAnimatedMeshesBase (0x00BD7EF0, the landed self), so this unit emits the
+//   deleting destructor exactly as retail (a call of the base destructor) for its Option S thin row, and no longer emits inline copies of the
+//   intermediate base destructors (they were NEQ against their homes). The constructor's bytes are unchanged (LEAFEQ).
 class CCharString { public:
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
     ~CCharString();                                // 0x0099EAE0
@@ -30,10 +35,10 @@ class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionB
 };
 class CEnginePrimitiveManagerAnimatedMeshesBase : public CEnginePrimitiveManagerMeshBase { public:
     CEnginePrimitiveManagerAnimatedMeshesBase(CArray<CEngineScene*>& scenes);   // 0x00BCFF10
+    virtual ~CEnginePrimitiveManagerAnimatedMeshesBase();                        // 0x00BD7EF0
 };
 class CEnginePrimitiveManagerAnimatedMeshes : public CEnginePrimitiveManagerAnimatedMeshesBase { public:   // vtable 0x012A7914
     CEnginePrimitiveManagerAnimatedMeshes(CArray<CEngineScene*>& scenes);
-    virtual ~CEnginePrimitiveManagerAnimatedMeshes();
 };
 
 CEnginePrimitiveManagerAnimatedMeshes::CEnginePrimitiveManagerAnimatedMeshes(CArray<CEngineScene*>& scenes)

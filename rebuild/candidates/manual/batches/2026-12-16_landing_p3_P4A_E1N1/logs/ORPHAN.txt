@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16376 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ?CEnginePrimitiveManagerAnimatedMeshes_dtor@@YIXPAVCEnginePrimitiveManagerAnimatedMeshes@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerAnimatedMeshes_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerAnimatedMeshes@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEnginePrimitiveManager2DStaticMeshes@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEnginePrimitiveManager2DStaticMeshes@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

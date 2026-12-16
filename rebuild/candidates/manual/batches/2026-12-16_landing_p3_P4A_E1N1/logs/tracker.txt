@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00ba8c70	split_fixable	->	agree_pdb	1	??1CEnginePrimitiveManagerStaticMeshesBase@@UAE@XZ
+MOVE	00ba92b0	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z
+MOVE	00bd7ef0	split_fixable	->	agree_pdb	1	??1CEnginePrimitiveManagerAnimatedMeshesBase@@UAE@XZ
+MOVE	00bd8680	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z
+MOVE	00bd86a0	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

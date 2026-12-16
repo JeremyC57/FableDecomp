@@ -1,0 +1,3 @@
+??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z
+??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z
+??_GCEnginePrimitiveManagerAnimatedMeshes@@UAEPAXI@Z

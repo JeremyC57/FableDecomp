@@ -1,0 +1,5 @@
+# leaf ??0CEnginePrimitiveManager2DStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z  source_a=yes  
+NEQ	NEQ	00b38590	b	pickany	5	92	n	n	??1CEnginePrimitiveManagerOcclusionBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveManagerMeshBase@@UAE@XZ
+NEQ	NEQ	00ba8c70	b,c	pickany	5	1307	n	n	??1CEnginePrimitiveManagerStaticMeshesBase@@UAE@XZ
+EQ	EQ	00ba92b0	b,c	pickany	30	30	n	y	??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z

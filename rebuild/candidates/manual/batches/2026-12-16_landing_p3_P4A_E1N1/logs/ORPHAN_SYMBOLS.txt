@@ -1,0 +1,6 @@
+?CEnginePrimitiveManagerAnimatedMeshes_dtor@@YIXPAVCEnginePrimitiveManagerAnimatedMeshes@@@Z	00bd7ef0
+?CEnginePrimitiveManagerAnimatedMeshes_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerAnimatedMeshes@@HI@Z	00bd8680
+?Dtor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEXXZ	00bd7ef0
+?Dtor@CEnginePrimitiveManager2DStaticMeshes@@QAEXXZ	00ba8c70
+?ScalarDeletingDestructor@CEnginePrimitiveManager2DAnimatedMeshes@@QAEPAXI@Z	00bd86a0
+?ScalarDeletingDestructor@CEnginePrimitiveManager2DStaticMeshes@@QAEPAXI@Z	00ba92b0
