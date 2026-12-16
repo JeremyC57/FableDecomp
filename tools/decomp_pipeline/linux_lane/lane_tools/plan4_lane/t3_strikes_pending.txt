@@ -65,3 +65,8 @@ IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
 2026-12-16 20:09: P4A_F1B 8f5fa9756a queued (23 moves). AFTER it lands: check/strike T3 nf290 0x009387C0 (self has PDB spelling since S2_STX, per A).
 2026-12-16 20:12: A round 10 handed back. nf290 0x009387C0 verified stale (self+binder carry W4EMovementType since S2_STX): strike after F1B lands.
 2026-12-16 20:14: P4B_STL3 daed6440d3 queued (19 moves; C5 pilot 15/21 EQ + GScratchBuffer thunk).
+2026-12-16 20:19: B r7 handed back (snapshot 9b5eef7a75). Rulings 6B-R1 / C6-R1 + C5 row 304acf5bd9; fable_containers.h claimed 6b89d76486. B r8 spawned wt_p4b8. nf290: WAIT for idle gap after STL3; re-check binder 0x0094B740 col and MoveToSeat 0x009385F0 still QAE_NJ at line 3314 -> reword to 0x009385F0 if still J and uncovered, else strike. HANDOFF update due in same gap.
+2026-12-16 20:26: P4A_F1B landed 8ba97b99b6 (4th since census f8a416642e).
+2026-12-16 20:36: P4A_C7H 4580dc146a queued (6 moves). After landing: claims done for CGameEventPackageSet.h + CEnginePrimitiveManagerRepeatedZSprites.h; released CEnginePrimitiveRenderer2D.h, CAIStateGroup_ApprenticeHero.h, CThingDeadCreature.h.
+2026-12-16 20:40: P4B_STL3 landed 7728f31b50 (5th since census f8a416642e). nf290 recheck + HANDOFF + claim releases in idle gap after C7H.
+2026-12-16 20:48: C7H landed dea8dee613 (6th since census). nf290 0x009387C0 struck 5e15a7edaf; C7H claims closed 0e29765602; HANDOFF 44cc653b39. Census due after 2 more landings.
