@@ -1,0 +1,2 @@
+source	address	unit	reason
+plan3_S2_PGC2	0x00AF0880	port	the CEnginePrimitive2DParticleGroup constructor is the same case as 0x00AF08D0 (S2_PGC2): header-inline in retail (retail expands it inside 0x00AEE560; FableWin proc 46 of Debug\particle_emitter.obj, next to the 3D constructor; retail 0x00AF0880 sits in the unit trailing header-inline block), yet landed as a strong standalone home while the unit 0x00AEE560 emits a pick-any copy (6b HEAD debt); follow S2_PGC2: an Option S thin row of 0x00AEE560 after a PDB-membership second witness and a comdat_cmp of the copy

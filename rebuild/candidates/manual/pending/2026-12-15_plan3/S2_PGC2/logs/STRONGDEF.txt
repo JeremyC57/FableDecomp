@@ -1,0 +1,1 @@
+HEAD	00af08d0 (pickany) v 0x00AF0880 (strong): ??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z [the landed parent unit 0x00AEE560 carries it]

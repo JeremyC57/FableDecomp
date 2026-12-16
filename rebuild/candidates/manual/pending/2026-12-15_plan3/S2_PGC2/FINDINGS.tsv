@@ -1,0 +1,2 @@
+id	addresses	finding	evidence	next
+S2_PGC2-1	00af08d0,00aee560,00aee240	the CEnginePrimitiveParticleGroup constructor is header-inline in retail (Ego_r proc 41 / FableWin proc 47 of particle_emitter.obj in the header-inline run; retail 0x00AF08D0 in the unit trailing block); it becomes an Option S thin row of 0x00AEE560, whose pick-any copy equals the HEAD body bytes and relocations	logs/PDB_PROCS_particle_emitter.tsv; logs/LEAFEQ_00af08d0.txt; logs/COMDAT_CMP_00aee560_copy_v_home.txt	0x00AF0880 (T3_ADD)

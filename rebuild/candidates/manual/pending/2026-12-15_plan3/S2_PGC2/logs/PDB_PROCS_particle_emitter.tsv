@@ -1,0 +1,183 @@
+Debug\particle_emitter.obj	1	02f06780	NParticleEngine::CParticleEmitter::CParticleEmitter
+Debug\particle_emitter.obj	2	02f06c60	NParticleEngine::CParticleEmitter::`scalar deleting destructor'
+Debug\particle_emitter.obj	3	02f06ca0	NParticleEngine::CParticleEmitter::GetEmitterCost
+Debug\particle_emitter.obj	4	02f06d60	NParticleEngine::CParticleSystemCost::CParticleSystemCost
+Debug\particle_emitter.obj	5	02f06d80	NParticleEngine::CParticleSystemCost::Reset
+Debug\particle_emitter.obj	6	02f06dd0	NParticleEngine::CParticleEmitter::GetEmitterCost
+Debug\particle_emitter.obj	7	02f06ef0	NParticleEngine::CParticleSystem::GetEnabled
+Debug\particle_emitter.obj	8	02f06f10	std::_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::~_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >
+Debug\particle_emitter.obj	9	02f06f30	std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::~_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >
+Debug\particle_emitter.obj	10	02f06f50	std::_Iterator012<std::random_access_iterator_tag,CCountedPointer<NParticleEngine::CParticleSystem>,int,CCountedPointer<NParticleEngine::CParticleSystem> const *,CCountedPointer<NParticleEngine::CParticleSystem> const &,std::_Iterator_base12>::~_Iterator012<std::random_access_iterator_tag,CCountedPointer<NParticleEngine::CParticleSystem>,int,CCountedPointer<NParticleEngine::CParticleSystem> const *,CCountedPointer<NParticleEngine::CParticleSystem> const &,std::_Iterator_base12>
+Debug\particle_emitter.obj	11	02f06f70	NParticleEngine::CParticleEmitter::GetApproximateTotalSplineLength
+Debug\particle_emitter.obj	12	02f070a0	NParticleEngine::CParticleEmitter::SetPosition
+Debug\particle_emitter.obj	13	02f072a0	NParticleEngine::CParticleEmitter::Set2DPosition
+Debug\particle_emitter.obj	14	02f07520	NParticleEngine::CParticleEmitter::SetOrientation
+Debug\particle_emitter.obj	15	02f075f0	NParticleEngine::CParticleEmitter::DatabaseInit
+Debug\particle_emitter.obj	16	02f07600	NParticleEngine::CParticleEmitter::AddParticleSystem
+Debug\particle_emitter.obj	17	02f07680	NParticleEngine::CParticleEmitter::DeleteParticleSystem
+Debug\particle_emitter.obj	18	02f07760	std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >
+Debug\particle_emitter.obj	19	02f077a0	std::_Iterator012<std::random_access_iterator_tag,CCountedPointer<NParticleEngine::CParticleSystem>,int,CCountedPointer<NParticleEngine::CParticleSystem> const *,CCountedPointer<NParticleEngine::CParticleSystem> const &,std::_Iterator_base12>::_Iterator012<std::random_access_iterator_tag,CCountedPointer<NParticleEngine::CParticleSystem>,int,CCountedPointer<NParticleEngine::CParticleSystem> const *,CCountedPointer<NParticleEngine::CParticleSystem> const &,std::_Iterator_base12>
+Debug\particle_emitter.obj	20	02f077d0	NParticleEngine::CParticleEmitter::GetPParticleSystemFromName
+Debug\particle_emitter.obj	21	02f07910	NParticleEngine::CParticleSystem::GetName
+Debug\particle_emitter.obj	22	02f07930	NParticleEngine::CParticleEmitter::GetPParticleSystemFromName
+Debug\particle_emitter.obj	23	02f07a70	NParticleEngine::CParticleEmitter::ShouldSpawn
+Debug\particle_emitter.obj	24	02f07b30	NParticleEngine::CParticleEmitter::Kill
+Debug\particle_emitter.obj	25	02f08120	NParticleEngine::CParticleEmitter::ClearAllPrimitives
+Debug\particle_emitter.obj	26	02f08350	NParticleEngine::CParticleEmitter::ClearAllParticles
+Debug\particle_emitter.obj	27	02f08560	NParticleEngine::CParticleEmitter::DeleteAllParticles
+Debug\particle_emitter.obj	28	02f08740	NParticleEngine::CParticleEmitter::HasAllocatedParticles
+Debug\particle_emitter.obj	29	02f08940	NParticleEngine::CParticleEmitter::ClearAllDecals
+Debug\particle_emitter.obj	30	02f08b50	NParticleEngine::CParticleEmitter::DeleteAllDecals
+Debug\particle_emitter.obj	31	02f08d40	NParticleEngine::CParticleEmitter::HasAllocatedDecals
+Debug\particle_emitter.obj	32	02f08f40	NParticleEngine::CParticleEmitter::SetUpdateParameters
+Debug\particle_emitter.obj	33	02f08f70	NParticleEngine::CParticleEmitter::Update
+Debug\particle_emitter.obj	34	02f093e0	NParticleEngine::CParticleEmitter::IsWaitingToSleep
+Debug\particle_emitter.obj	35	02f09400	NParticleEngine::CParticleEmitter::EnterTimelineEnd
+Debug\particle_emitter.obj	36	02f09680	NParticleEngine::CParticleEmitter::GetParticleStats
+Debug\particle_emitter.obj	37	02f09950	NParticleEngine::CParticleSystem::IsVisible
+Debug\particle_emitter.obj	38	02f09970	NParticleEngine::CParticleEmitter::IsVisible
+Debug\particle_emitter.obj	39	02f0a430	C3DBoundingSphere::AddToBounds
+Debug\particle_emitter.obj	40	02f0a460	NParticleEngine::CParticleEmitter::GetFadeAlpha
+Debug\particle_emitter.obj	41	02f0a550	NParticleEngine::CParticleSystem::GetGlobalAlpha
+Debug\particle_emitter.obj	42	02f0a570	NParticleEngine::CParticleSystem::SetFadeAlpha
+Debug\particle_emitter.obj	43	02f0a590	NParticleEngine::CParticleSystem::SetVisible
+Debug\particle_emitter.obj	44	02f0a5d0	NParticleEngine::CParticleEmitter::IsVisible
+Debug\particle_emitter.obj	45	02f0a5f0	NParticleEngine::CParticleEmitter::Initialise
+Debug\particle_emitter.obj	46	02f0aa50	CEnginePrimitive2DParticleGroup::CEnginePrimitive2DParticleGroup
+Debug\particle_emitter.obj	47	02f0aad0	CEnginePrimitiveParticleGroup::CEnginePrimitiveParticleGroup
+Debug\particle_emitter.obj	48	02f0ab60	NParticleEngine::CParticleEmitter::StartFrame
+Debug\particle_emitter.obj	49	02f0acd0	NParticleEngine::CParticleEmitter::SetSleeping
+Debug\particle_emitter.obj	50	02f0ad00	NParticleEngine::CParticleEmitter::PreparePrimitives
+Debug\particle_emitter.obj	51	02f0b1d0	NParticleEngine::CParticleEmitter::InterpolateTo
+Debug\particle_emitter.obj	52	02f0ba80	NParticleEngine::GFInterpolateAsFlags
+Debug\particle_emitter.obj	53	02f0bac0	NParticleEngine::GFInterpolate
+Debug\particle_emitter.obj	54	02f0baf0	NParticleEngine::GFInterpolate
+Debug\particle_emitter.obj	55	02f0bb50	NParticleEngine::GFInterpolate
+Debug\particle_emitter.obj	56	02f0bbb0	NParticleEngine::CParticleEmitter::DatabaseClone
+Debug\particle_emitter.obj	57	02f0bc50	NParticleEngine::CParticleEmitter::DatabaseCopy
+Debug\particle_emitter.obj	58	02f0c1c0	NParticleEngine::CParticleEmitter::SetName
+Debug\particle_emitter.obj	59	02f0c1f0	NParticleEngine::CParticleSystem::SetParentEmitter
+Debug\particle_emitter.obj	60	02f0c210	NParticleEngine::CParticleEmitter::DatabaseSerialise
+Debug\particle_emitter.obj	61	02f0d3a0	NParticleEngine::CParticleEmitter::ReadBinary
+Debug\particle_emitter.obj	62	02f0db90	NParticleEngine::CParticleSystem::IsEnabled
+Debug\particle_emitter.obj	63	02f0dbb0	NParticleEngine::CParticleEmitter::WriteBinary
+Debug\particle_emitter.obj	64	02f0df00	NParticleEngine::CParticleEmitter::GetNoParticles
+Debug\particle_emitter.obj	65	02f0e020	NParticleEngine::CParticleEmitter::GetNoDecals
+Debug\particle_emitter.obj	66	02f0e140	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >
+Debug\particle_emitter.obj	67	02f0e170	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::reserve
+Debug\particle_emitter.obj	68	02f0e310	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::begin
+Debug\particle_emitter.obj	69	02f0e360	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::begin
+Debug\particle_emitter.obj	70	02f0e3b0	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::end
+Debug\particle_emitter.obj	71	02f0e400	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::end
+Debug\particle_emitter.obj	72	02f0e450	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::push_back
+Debug\particle_emitter.obj	73	02f0e580	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::erase
+Debug\particle_emitter.obj	74	02f0e6d0	CCountedPointer<NParticleEngine::CParticleSystem>::CCountedPointer<NParticleEngine::CParticleSystem>
+Debug\particle_emitter.obj	75	02f0e7d0	CCountedPointer<NParticleEngine::CParticleSystem>::operator->
+Debug\particle_emitter.obj	76	02f0e820	CCountedPointer<NParticleEngine::CParticleSystem>::Get
+Debug\particle_emitter.obj	77	02f0e860	std::_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator*
+Debug\particle_emitter.obj	78	02f0e880	std::_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator->
+Debug\particle_emitter.obj	79	02f0e8a0	std::_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator++
+Debug\particle_emitter.obj	80	02f0e8c0	std::_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator+
+Debug\particle_emitter.obj	81	02f0e960	std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator*
+Debug\particle_emitter.obj	82	02f0ea40	std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator->
+Debug\particle_emitter.obj	83	02f0ea60	std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator++
+Debug\particle_emitter.obj	84	02f0eb30	std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator!=
+Debug\particle_emitter.obj	85	02f0eb60	std::_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >
+Debug\particle_emitter.obj	86	02f0eb90	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::capacity
+Debug\particle_emitter.obj	87	02f0ebb0	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::_Make_iter
+Debug\particle_emitter.obj	88	02f0ec30	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::max_size
+Debug\particle_emitter.obj	89	02f0ec50	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::_Inside
+Debug\particle_emitter.obj	90	02f0eca0	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::_Reserve
+Debug\particle_emitter.obj	91	02f0ed20	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::_Xlen
+Debug\particle_emitter.obj	92	02f0ed40	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::_Orphan_range
+Debug\particle_emitter.obj	93	02f0ee20	std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >
+Debug\particle_emitter.obj	94	02f0ef00	std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >
+Debug\particle_emitter.obj	95	02f0ef20	std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >::allocate
+Debug\particle_emitter.obj	96	02f0ef40	CCountedPointer<NParticleEngine::CParticleSystem>::DeleteData
+Debug\particle_emitter.obj	97	02f0ef90	std::_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >
+Debug\particle_emitter.obj	98	02f0efc0	std::_Vector_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator+=
+Debug\particle_emitter.obj	99	02f0eff0	std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >
+Debug\particle_emitter.obj	100	02f0f060	std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator==
+Debug\particle_emitter.obj	101	02f0f0a0	std::_Iterator012<std::random_access_iterator_tag,CCountedPointer<NParticleEngine::CParticleSystem>,int,CCountedPointer<NParticleEngine::CParticleSystem> const *,CCountedPointer<NParticleEngine::CParticleSystem> const &,std::_Iterator_base12>::_Iterator012<std::random_access_iterator_tag,CCountedPointer<NParticleEngine::CParticleSystem>,int,CCountedPointer<NParticleEngine::CParticleSystem> const *,CCountedPointer<NParticleEngine::CParticleSystem> const &,std::_Iterator_base12>
+Debug\particle_emitter.obj	102	02f0f0c0	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::_Grow_to
+Debug\particle_emitter.obj	103	02f0f130	std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >
+Debug\particle_emitter.obj	104	02f0f150	std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >::max_size
+Debug\particle_emitter.obj	105	02f0f190	std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::operator+=
+Debug\particle_emitter.obj	106	02f0f290	std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > > >::_Compat
+Debug\particle_emitter.obj	107	02f0f350	CRightHandedSet::SetIdentity
+Debug\particle_emitter.obj	108	02f0f3e0	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::_Umove<CCountedPointer<NParticleEngine::CParticleSystem> *>
+Debug\particle_emitter.obj	109	02f0f410	std::addressof<CCountedPointer<NParticleEngine::CParticleSystem> const >
+Debug\particle_emitter.obj	110	02f0f430	std::_Cons_val<std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >,CCountedPointer<NParticleEngine::CParticleSystem>,CCountedPointer<NParticleEngine::CParticleSystem> &>
+Debug\particle_emitter.obj	111	02f0f460	std::_Cons_val<std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >,CCountedPointer<NParticleEngine::CParticleSystem>,CCountedPointer<NParticleEngine::CParticleSystem> const &>
+Debug\particle_emitter.obj	112	02f0f490	std::_Move<CCountedPointer<NParticleEngine::CParticleSystem> *,CCountedPointer<NParticleEngine::CParticleSystem> *>
+Debug\particle_emitter.obj	113	02f0f4e0	std::_Allocate<CCountedPointer<NParticleEngine::CParticleSystem> >
+Debug\particle_emitter.obj	114	02f0f560	std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >::construct
+Debug\particle_emitter.obj	115	02f0f580	std::_Uninitialized_move<CCountedPointer<NParticleEngine::CParticleSystem> *,CCountedPointer<NParticleEngine::CParticleSystem> *,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >
+Debug\particle_emitter.obj	116	02f0f5e0	std::forward<CCountedPointer<NParticleEngine::CParticleSystem> &>
+Debug\particle_emitter.obj	117	02f0f600	std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >::construct<CCountedPointer<NParticleEngine::CParticleSystem> &>
+Debug\particle_emitter.obj	118	02f0f6a0	std::forward<CCountedPointer<NParticleEngine::CParticleSystem> const &>
+Debug\particle_emitter.obj	119	02f0f6c0	std::_Move<CCountedPointer<NParticleEngine::CParticleSystem> *,CCountedPointer<NParticleEngine::CParticleSystem> *>
+Debug\particle_emitter.obj	120	02f0f720	std::_Construct<CCountedPointer<NParticleEngine::CParticleSystem>,CCountedPointer<NParticleEngine::CParticleSystem> const &>
+Debug\particle_emitter.obj	121	02f0f7c0	CCountedPointer<NParticleEngine::CParticleSystem>::CCountedPointer<NParticleEngine::CParticleSystem>
+Debug\particle_emitter.obj	122	02f0f840	CCountedPointer<NParticleEngine::CParticleSystem>::operator=
+Debug\particle_emitter.obj	123	02f0f8a0	std::_Val_type<CCountedPointer<NParticleEngine::CParticleSystem> *>
+Debug\particle_emitter.obj	124	02f0f8b0	std::_Uninit_move<CCountedPointer<NParticleEngine::CParticleSystem> *,CCountedPointer<NParticleEngine::CParticleSystem> *,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >,CCountedPointer<NParticleEngine::CParticleSystem> >
+Debug\particle_emitter.obj	125	02f0f9d0	CCountedPointer<NParticleEngine::CParticleSystem>::ShareData
+Debug\particle_emitter.obj	126	02f0fb40	std::move<CCountedPointer<NParticleEngine::CParticleSystem> &>
+Debug\particle_emitter.obj	127	02f0fb60	std::_Debug_range<CCountedPointer<NParticleEngine::CParticleSystem> *>
+Debug\particle_emitter.obj	128	02f0fbb0	std::_Debug_pointer<CCountedPointer<NParticleEngine::CParticleSystem> >
+Debug\particle_emitter.obj	129	02f0fbf0	std::_Cons_val<std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >,CCountedPointer<NParticleEngine::CParticleSystem>,CCountedPointer<NParticleEngine::CParticleSystem> >
+Debug\particle_emitter.obj	130	02f0fc20	std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >::construct
+Debug\particle_emitter.obj	131	02f0fcc0	std::_Iter_cat<CCountedPointer<NParticleEngine::CParticleSystem> *>
+Debug\particle_emitter.obj	132	02f0fcf0	std::_Debug_range2<CCountedPointer<NParticleEngine::CParticleSystem> *>
+Debug\particle_emitter.obj	133	02f0fd60	std::forward<CCountedPointer<NParticleEngine::CParticleSystem> >
+Release\particle_emitter.obj	1	00ab1ec0	NParticleEngine::CParticleEmitter::DatabaseInit
+Release\particle_emitter.obj	2	00ab1ed0	NParticleEngine::CParticleEmitter::IsVisible
+Release\particle_emitter.obj	3	00ab1ee0	NParticleEngine::CParticleEmitter::Set2DPosition
+Release\particle_emitter.obj	4	00ab1f90	NParticleEngine::CParticleEmitter::ShouldSpawn
+Release\particle_emitter.obj	5	00ab2030	NParticleEngine::CParticleEmitter::SetPosition
+Release\particle_emitter.obj	6	00ab20d0	NParticleEngine::CParticleEmitter::SetOrientation
+Release\particle_emitter.obj	7	00ab24e0	NParticleEngine::CParticleEmitter::GetEmitterCost
+Release\particle_emitter.obj	8	00ab2510	NParticleEngine::CParticleEmitter::GetApproximateTotalSplineLength
+Release\particle_emitter.obj	9	00ab2550	NParticleEngine::CParticleEmitter::GetPParticleSystemFromName
+Release\particle_emitter.obj	10	00ab25a0	NParticleEngine::CParticleEmitter::GetPParticleSystemFromName
+Release\particle_emitter.obj	11	00ab25f0	NParticleEngine::CParticleEmitter::Kill
+Release\particle_emitter.obj	12	00ab2680	NParticleEngine::CParticleEmitter::ClearAllPrimitives
+Release\particle_emitter.obj	13	00ab2700	NParticleEngine::CParticleEmitter::ClearAllParticles
+Release\particle_emitter.obj	14	00ab2730	NParticleEngine::CParticleEmitter::DeleteAllParticles
+Release\particle_emitter.obj	15	00ab2760	NParticleEngine::CParticleEmitter::HasAllocatedParticles
+Release\particle_emitter.obj	16	00ab2790	NParticleEngine::CParticleEmitter::ClearAllDecals
+Release\particle_emitter.obj	17	00ab27c0	NParticleEngine::CParticleEmitter::DeleteAllDecals
+Release\particle_emitter.obj	18	00ab27f0	NParticleEngine::CParticleEmitter::HasAllocatedDecals
+Release\particle_emitter.obj	19	00ab2820	NParticleEngine::CParticleEmitter::EnterTimelineEnd
+Release\particle_emitter.obj	20	00ab2860	NParticleEngine::CParticleEmitter::GetParticleStats
+Release\particle_emitter.obj	21	00ab28c0	NParticleEngine::CParticleEmitter::IsVisible
+Release\particle_emitter.obj	22	00ab2bd0	NParticleEngine::CParticleEmitter::Initialise
+Release\particle_emitter.obj	23	00ab2f30	NParticleEngine::CParticleEmitter::PreparePrimitives
+Release\particle_emitter.obj	24	00ab32b0	NParticleEngine::CParticleEmitter::InterpolateTo
+Release\particle_emitter.obj	25	00ab3790	NParticleEngine::CParticleEmitter::WriteBinary
+Release\particle_emitter.obj	26	00ab3940	NParticleEngine::CParticleEmitter::GetNoParticles
+Release\particle_emitter.obj	27	00ab3970	NParticleEngine::CParticleEmitter::GetNoDecals
+Release\particle_emitter.obj	28	00ab39a0	NParticleEngine::CParticleEmitter::GetEmitterCost
+Release\particle_emitter.obj	29	00ab3a50	NParticleEngine::CParticleEmitter::Update
+Release\particle_emitter.obj	30	00ab3be0	NParticleEngine::CParticleEmitter::StartFrame
+Release\particle_emitter.obj	31	00ab3fb0	NParticleEngine::CParticleEmitter::DeleteParticleSystem
+Release\particle_emitter.obj	32	00ab3ff0	NParticleEngine::CParticleEmitter::AddParticleSystem
+Release\particle_emitter.obj	33	00ab4070	NParticleEngine::CParticleEmitter::DatabaseCopy
+Release\particle_emitter.obj	34	00ab4290	NParticleEngine::CParticleEmitter::DatabaseSerialise
+Release\particle_emitter.obj	35	00ab4be0	NParticleEngine::CParticleEmitter::ReadBinary
+Release\particle_emitter.obj	36	00ab5390	NParticleEngine::CParticleEmitter::CParticleEmitter
+Release\particle_emitter.obj	37	00ab56f0	NParticleEngine::CParticleEmitter::DatabaseClone
+Release\particle_emitter.obj	38	00ab5730	NParticleEngine::CParticleEmitter::SetUpdateParameters
+Release\particle_emitter.obj	39	00ab1e30	NParticleEngine::CParticleEmitter::GetFadeAlpha
+Release\particle_emitter.obj	40	00b55c90	CCountedPointer<NParticleEngine::CParticleSystem>::DeleteData
+Release\particle_emitter.obj	41	00ab5770	CEnginePrimitiveParticleGroup::CEnginePrimitiveParticleGroup
+Release\particle_emitter.obj	42	00856450	std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >::allocate
+Release\particle_emitter.obj	43	00c67f30	std::_Move<CCountedPointer<NParticleEngine::CParticleSystem> *,CCountedPointer<NParticleEngine::CParticleSystem> *>
+Release\particle_emitter.obj	44	00c339e0	std::_Cons_val<std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >,CCountedPointer<NParticleEngine::CParticleSystem>,CCountedPointer<NParticleEngine::CParticleSystem> >
+Release\particle_emitter.obj	45	009d79a0	std::_Uninit_move<CCountedPointer<NParticleEngine::CParticleSystem> *,CCountedPointer<NParticleEngine::CParticleSystem> *,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> >,CCountedPointer<NParticleEngine::CParticleSystem> >
+Release\particle_emitter.obj	46	009d7a40	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::_Umove<CCountedPointer<NParticleEngine::CParticleSystem> *>
+Release\particle_emitter.obj	47	00c36e80	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::reserve
+Release\particle_emitter.obj	48	00c37030	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::_Reserve
+Release\particle_emitter.obj	49	0071a400	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem> > >::push_back
+Release\particle_emitter.obj	50	00ab57e0	NParticleEngine::CParticleEmitter::`scalar deleting destructor'

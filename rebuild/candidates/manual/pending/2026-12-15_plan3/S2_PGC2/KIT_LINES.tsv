@@ -1,0 +1,3 @@
+# kit S2_PGC2 (N2 round 13): straddle B6a self 0x00AF08D0 CEnginePrimitiveParticleGroup ctor with its binder 0x00AEE240; the copier 0x00AEE560 goes declaration-only (coordinator ruling (b))
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00af08d0	B6a_self_signature	signature	X_self	respell_existing_model	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	00aee240,00af08d0	
