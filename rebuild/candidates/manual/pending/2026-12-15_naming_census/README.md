@@ -409,3 +409,44 @@ Never-recorded addresses: 320 (+5). Each is a self that a landed kit made a thin
 **Table fixes (`fix4`): 2 rewitness lines, 0 status moves, applied in this commit.**
 - `??0CQuestInfoElement@NPlayerGui@@QAE@M@Z` at 0x00656795 is now witnessed by 0x00656C3C. P4A_VFT1 changed the old witness 0x00656BA2.
 - `?Invoke@AutoTinyThunkTarget@@QAEXXZ` at 0x0099EAE0 is now witnessed by 0x012289F0. P4B_EP1 made the old witness 0x01228EA0 a thin row.
+
+## Delta at 40f2a809a0 (2026-12-16, after seven more PLAN4 landings, P4A_E1N1 through P4A_E3C, with P4B_TOOLS_AL and P4B_TOOLS_PROC applied)
+
+The files in this folder are now the census at **40f2a809a0**.
+
+How it was run: `final.sh`, census worktree moved from 75b14452da. `inv.py` marked 50 cached rows stale (37 by oracle, 12 by a changed include, 1 by catalog; 100 changed files, 112 with includers).
+
+**Grades: unchanged** (58,633 rows: MATCH 12,062, RELOCATION_MATCH 46,119, LIBRARY 451, DIFFER 1).
+
+Tracker changes since 75b14452da:
+
+| status | change |
+|---|---:|
+| agree_pdb | +79 |
+| agree_std | +60 |
+| rtti_identified | −44 |
+| split_unknown | −34 |
+| split_fixable | −33 |
+| standin | −28 |
+
+**The kits add up exactly.** The seven kits landed in this interval have 139 EXPECTED_MOVES lines with the same net change per status:
+
+| kit | moves |
+|---|---:|
+| P4A_E1N1 | 5 |
+| P4B_EP3 | 63 |
+| P4B_EP5 | 14 |
+| P4A_E3A | 14 |
+| P4A_E3B | 19 |
+| P4B_EP6 | 14 |
+| P4A_E3C | 10 |
+
+P4B_TOOLS_AL (step 7d alignment, R1c) and P4B_TOOLS_PROC (agree_proc, step 4p, R10) are applied. TOOLS_PROC alone moves no record, as its dump diff said: agree_proc has 0 records until the 17-pair kit lands. Never-recorded addresses: 320 (unchanged). The census's table fixes (`fix4`): none.
+
+`TRACKER_DIFF.tsv` grows by 4 lines, to 249: 5 added, 1 removed.
+- **Added:** five `_$E1` initializers. Each reads agree_std in the objects and standin in the tracker:
+  - 0x0121EA20, 0x0121EBA0 and 0x0121EBC0 (P4B_EP5's initializer owners);
+  - 0x01223FC0 and 0x01224C50 (P4B_EP6's).
+  - The objects bind the datums' PDB spellings. In the tracker, each datum's table witness is another row, and step 4w adds witness lines for Option S thin rows only, so these initializers stay standin.
+  - Agent B reported the EP6 pair in its kit README. The gap is the 4w scope, not a wrong name, and it is left to a later witness rule.
+- **Removed:** 0x0122AE7E, which P4B_EP6 closed under R1c.

@@ -8,36 +8,36 @@
  },
  "object_status": {
   "agree_unverified": 3138,
-  "agree_std": 5534,
-  "agree_pdb": 35923,
-  "split_fixable": 3398,
-  "split_unknown": 6301,
-  "rtti_identified": 1135,
+  "agree_std": 5598,
+  "agree_pdb": 36002,
+  "split_fixable": 3365,
+  "split_unknown": 6267,
+  "rtti_identified": 1091,
   "agree_descriptive": 2382,
-  "standin": 7235,
+  "standin": 7203,
   "rtti_conflict": 96,
   "split_pdb_multi": 40,
   "unmeasured": 10
  },
  "tracker_status": {
   "agree_unverified": 3139,
-  "agree_std": 5532,
-  "agree_pdb": 35944,
-  "split_fixable": 3411,
-  "split_unknown": 6248,
-  "rtti_identified": 1132,
+  "agree_std": 5592,
+  "agree_pdb": 36023,
+  "split_fixable": 3378,
+  "split_unknown": 6214,
+  "rtti_identified": 1088,
   "agree_descriptive": 2387,
-  "standin": 7299,
+  "standin": 7271,
   "rtti_conflict": 97,
   "split_pdb_multi": 33,
   "unmeasured": 12
  },
  "spelling_classes": {
-  "unverified": 14821,
-  "pdb": 39558,
+  "unverified": 14781,
+  "pdb": 39604,
   "compiler_std": 8899,
-  "placeholder": 11129,
-  "descriptive": 2345
+  "placeholder": 11046,
+  "descriptive": 2344
  },
  "never_recorded_spellings": {
   "pdb": 33,
@@ -104,6 +104,11 @@
    6
   ],
   [
+   "standin",
+   "agree_std",
+   6
+  ],
+  [
    "split_unknown",
    "agree_descriptive",
    5
@@ -164,11 +169,6 @@
    2
   ],
   [
-   "standin",
-   "agree_std",
-   2
-  ],
-  [
    "agree_unverified",
    "split_fixable",
    1
@@ -204,7 +204,7 @@
    1
   ]
  ],
- "pairs": 42136,
+ "pairs": 42092,
  "selfs": 56815,
  "anon_mapped": 1301,
  "anon_census_hash": 22
