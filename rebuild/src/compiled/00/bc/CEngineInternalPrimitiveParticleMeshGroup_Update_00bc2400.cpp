@@ -6,6 +6,9 @@
 // engine/CEngineInternalPrimitiveParticleMeshGroup.h (PDB MeshInfo +0xc0, WorldTransform +0xc4, BlendOp +0xf4, BlendMode +0xf8 are at +0xac, +0xb0, +0xe0,
 // +0xe4: the particle-group base's STL containers are narrower in retail), so the members are modelled locally at the retail offsets; EnginePrimitiveFlags
 // (+0xc) is the CEngineInternalPrimitiveBase member.
+// Leaf: ?Update@CEngineInternalPrimitiveParticleMeshGroup@@UAEXABVCEnginePrimitive@@K@Z
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CEngineInternalPrimitiveParticleMeshGroup);
+//   the local model declares it public virtual, taking the PDB `const CEnginePrimitive&` (forward-declared; read through the row's update view), with the vptr word taking the first 4 bytes of the old leading pad (same layout).
 class C3DMeshInfo;
 
 class CMatrix3x4 { public: float m_rows[12]; };
@@ -31,19 +34,21 @@ struct SParticleMeshGroupUpdate {
     long          m_blendOp;                       // +0x44
 };
 
+class CEnginePrimitive;                            // the PDB parameter type (forward declaration)
 struct CEngineInternalPrimitiveParticleMeshGroup {
-    unsigned char _pad[0xc];
+    unsigned char _pad[0x8];
     unsigned long EnginePrimitiveFlags;            // +0x0c (CEngineInternalPrimitiveBase)
     unsigned char _pad10[0x9c];
     C3DMeshInfo*  MeshInfo;                        // +0xac
     CMatrix3x4    WorldTransform;                  // +0xb0
     long          BlendOp;                         // +0xe0
     long          BlendMode;                       // +0xe4
-    void Update(const SParticleMeshGroupUpdate& update, unsigned long flags);
+    virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);
 };
 
-void CEngineInternalPrimitiveParticleMeshGroup::Update(const SParticleMeshGroupUpdate& update, unsigned long flags)
+void CEngineInternalPrimitiveParticleMeshGroup::Update(const CEnginePrimitive& primitive, unsigned long flags)
 {
+    const SParticleMeshGroupUpdate& update = reinterpret_cast<const SParticleMeshGroupUpdate&>(primitive);
     EnginePrimitiveFlags = flags;
     const CMeshDataBank* bank = NEngineInternal::GPResourceManager->PeekMeshBank((EMeshBankNo)0);
     MeshInfo = (C3DMeshInfo*)bank->PeekParticleMesh(update.m_meshId);

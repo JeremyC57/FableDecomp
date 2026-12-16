@@ -3,7 +3,8 @@
 // C3DMeshFileTrianglesChunk::GetChunkInfo() const -- "Number of triangles: %u" summary: sprintf of the triangle count into a 128-byte stack buffer, returned as a CCharString
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABBE90, length 103 bytes.
 // Callees: 0x00BFEB10 sprintf, 0x0099EBF0 CCharString(const char*, long), 0x00BFE9F9 __security_check_cookie.
-// Flags: /GS (the cookie is copied from 0x0139C8A8 into the top of the 0x84 frame).
+// Flags: /GS
+// /GS: the cookie is copied from 0x0139C8A8 into the top of the 0x84 frame.
 // Shape: Triangles is a retail CArray of 6-byte index triples at +0x2c, so the count is the byte span
 // divided by 6 (`imul 0x2AAAAAAB` without a shift). The hidden result pointer is re-read from its
 // argument slot after the sprintf, constructed in place, then returned in eax.
@@ -14,6 +15,9 @@
 // pointers (0x0c: the XUVTangent factory allocates 0x28 bytes for two CArrays behind a 0x10 base).
 // The bytes decide, so this file models the retail layout with the PDB member names and says so here
 // instead of including the disagreeing header.
+// Leaf: ?GetChunkInfo@C3DMeshFileTrianglesChunk@@UBE?BVCCharString@@XZ
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class C3DMeshFileTrianglesChunk);
+//   the local model declares it public virtual const, returning the PDB `const CCharString` (the local base slot-2 model takes the same return type).
 class CCharString { public:
     CCharString();                                      // 0x0099E4B0 default
     CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
@@ -69,7 +73,7 @@ class CChunkedFileChunk { public:
 struct C3DMeshFileChunk {
     virtual ~C3DMeshFileChunk();                                 // slot 0 (scalar deleting dtor)
     virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
+    virtual const CCharString GetChunkInfo() const;              // slot 2
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -95,10 +99,10 @@ extern "C" int sprintf(char* buffer, const char* format, ...);   // 0x00BFEB10
 struct C3DMeshFileTriangle { unsigned short Index[3]; };          // 6 bytes
 class C3DMeshFileTrianglesChunk : public C3DMeshFileChunk { public:
     CArray<C3DMeshFileTriangle> Triangles;   // +0x2c (PDB +0x34)
-    CCharString GetChunkInfo() const;
+    virtual const CCharString GetChunkInfo() const;
 };
 
-CCharString C3DMeshFileTrianglesChunk::GetChunkInfo() const
+const CCharString C3DMeshFileTrianglesChunk::GetChunkInfo() const
 {
     char text[128];
     sprintf(text, "Number of triangles: %u", Triangles.Size());

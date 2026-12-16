@@ -1,0 +1,7 @@
+# leaf ?RenderPrimitive@CEnginePrimitiveChangerManager@@QAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?RemoveReference@CEngineMeshEffect@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CMeshEffectPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CMeshEffectPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CEngineSubPrimitiveChain@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??BCEnginePrimitiveHandle@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACPrimitiveArray@@QAEAAVCEnginePrimitiveHandle@@K@Z

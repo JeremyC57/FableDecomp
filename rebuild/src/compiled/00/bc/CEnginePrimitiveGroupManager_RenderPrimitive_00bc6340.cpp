@@ -1,6 +1,8 @@
 // CEnginePrimitiveGroupManager::RenderPrimitive(CEngineInternalPrimitiveBase& group, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain) -- render a primitive group: during an occlusion pass make sure the group owns the pass's occlusion info and share it with each child's occlusion target, render every enabled child of the layer through its type's manager and return the best render result
 // Grade: RELOCATION_MATCH -- the child is tested through the handle (`handle.Data && (handle.Data->RenderLayerMask & layer) && handle.Data->Enable`) and only then named, which leaves retail's dead `lea eax,[eax+ecx*8]` after the child load; `result` declared before `count` loads begin into ecx and schedules `xor eax,eax` before the `sar`
-// Leaf: ?RenderPrimitive@CEnginePrimitiveGroupManager
+// Leaf: ?RenderPrimitive@CEnginePrimitiveGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveGroupManager);
+//   the local model declares it public virtual, returning ERendered and taking EEngineRenderLayer (MS forward enums), on the local slot-7 base model too (the child call is virtual and binds no name).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC6340, length 322 bytes, `ret 0Ch` (virtual, slot 7).
 // Callees: operator new @ 0x00BFEA1A, CEnginePrimitiveOcclusionInfo::CEnginePrimitiveOcclusionInfo @ 0x00B2FA90 (0x20 bytes),
@@ -84,11 +86,13 @@ public:
     CArray<CEnginePrimitiveHandle> Children;        // +0x50 (groups)
 };
 
+enum ERendered;                                    // MS forward enums (int-sized), the PDB slot-7 types
+enum EEngineRenderLayer;
 class CEnginePrimitiveManager {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06();
-    virtual long RenderPrimitive(CEngineInternalPrimitiveBase& primitive, long layer, CEngineSubPrimitiveChain& chain);   // slot 7
+    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& primitive, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);   // slot 7
 };
 class CEnginePrimitiveTypeInfo { public:
     unsigned char            _pad[0x10];
@@ -105,10 +109,10 @@ namespace NEngineInternal { extern CEnginePrimitiveRendererSharedData* GPPrimiti
 
 class CEnginePrimitiveGroupManager : public CEnginePrimitiveManager {
 public:
-    virtual long RenderPrimitive(CEngineInternalPrimitiveBase& group, long layer, CEngineSubPrimitiveChain& chain);
+    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& group, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
 };
 
-long CEnginePrimitiveGroupManager::RenderPrimitive(CEngineInternalPrimitiveBase& group, long layer, CEngineSubPrimitiveChain& chain)
+ERendered CEnginePrimitiveGroupManager::RenderPrimitive(CEngineInternalPrimitiveBase& group, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain)
 {
     long occlusion = NEngineInternal::GPPrimitiveRendererSharedData->CurrentOcclusionLayer;
     if (occlusion != -1 && !(group.EnginePrimitiveFlags & 0x4000) && !group.OcclusionInfo[occlusion].Object)
@@ -129,5 +133,5 @@ long CEnginePrimitiveGroupManager::RenderPrimitive(CEngineInternalPrimitiveBase&
                 result = rendered;
         }
     }
-    return result;
+    return (ERendered)result;
 }

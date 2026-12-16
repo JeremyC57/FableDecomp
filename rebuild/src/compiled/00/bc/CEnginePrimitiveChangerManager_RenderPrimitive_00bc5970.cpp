@@ -1,4 +1,7 @@
 // CEnginePrimitiveChangerManager::RenderPrimitive -- if enabled render the selected enabled child with changer mesh effect and a fresh subprimitive chain; retail00bc5970 166bytes. Shared primitive/typeinfo headers, retail changer vector12byte shifts active index58/effect54. Dispatch effect slot25(+64) takes CIVCountedPointer const-reference; manager render slot7(+1c). Passed outer chain unused; child gets zeroed local chain.
+// Leaf: ?RenderPrimitive@CEnginePrimitiveChangerManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveChangerManager);
+//   the local model declares it public virtual, its implicit vptr taking the place of the `void* Vtable` word (same layout).
 #include "engine/CEngineInternalPrimitiveBase.h"
 #include "engine/CEnginePrimitiveTypeInfo.h"
 enum ERendered { RENDERED_NOTHING=0, RENDERED_SUB_PRIMITIVES=2 };
@@ -33,8 +36,8 @@ struct CPrimitiveArray { CEnginePrimitiveHandle *First,*Last,*Limit; CEnginePrim
 struct CEngineInternalPrimitiveChanger : CEngineInternalPrimitiveBase { CPrimitiveArray Primitives; CMeshEffectPointer MeshEffect; long ActiveIndex;bool PreloadAll;unsigned long PrimitiveFlags; };
 namespace NEngineInternal { extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo; } //01436e84
 class CEnginePrimitiveChangerManager { public:
- void* Vtable;void* SceneList;bool Enable;
- ERendered RenderPrimitive(CEngineInternalPrimitiveBase&,EEngineRenderLayer,CEngineSubPrimitiveChain&);
+ void* SceneList;bool Enable;
+ virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&,EEngineRenderLayer,CEngineSubPrimitiveChain&);
 };
 ERendered CEnginePrimitiveChangerManager::RenderPrimitive(CEngineInternalPrimitiveBase& primitive,EEngineRenderLayer layer,CEngineSubPrimitiveChain& outerChain)
 {

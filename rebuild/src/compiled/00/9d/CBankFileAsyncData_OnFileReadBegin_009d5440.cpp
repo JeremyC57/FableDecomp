@@ -10,6 +10,9 @@
 // lock object's own `m_locked` byte (frame +0x08) decides.  With the lock held and the buffer set
 // up (SetupBuffer(false)), the read buffer at +0x0c is written to the out-pointer.  The priority
 // argument is unused; each return path destroys the lock in place (`bool ? true : false` tails).
+// Leaf: ?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CBankFileAsyncData);
+//   the local model declares it public virtual, taking the PDB EThreadedFilePriority (engine/EThreadedFilePriority.h; the body does not read it) (the model already has its vptr, so nothing moves).
 struct CRITICAL_SECTION_Fable {          // Win32 RTL_CRITICAL_SECTION, 24 bytes
     unsigned char _body[0x18];
 };
@@ -36,6 +39,7 @@ struct CMovableResourceMemoryPool_Calls {      // the relocating pool (+0x24); i
     CRITICAL_SECTION_Fable m_section;    // +0x14c
 };
 
+#include "engine/EThreadedFilePriority.h"
 class CBankFileAsyncData { public:
     virtual void v00();
     void*                       m_pAllocation;    // +0x04 relocatable block base
@@ -55,10 +59,10 @@ class CBankFileAsyncData { public:
     bool                        m_dataLocked;     // +0x45
     bool                        m_completionPending; // +0x46
     bool SetupBuffer(bool allocate);                                    // 0x009D52D0
-    bool OnFileReadBegin(void** ppBuffer, unsigned long priority);     // 0x009D5440
+    virtual bool OnFileReadBegin(void** ppBuffer, EThreadedFilePriority priority);     // 0x009D5440
 };
 
-bool CBankFileAsyncData::OnFileReadBegin(void** ppBuffer, unsigned long priority)
+bool CBankFileAsyncData::OnFileReadBegin(void** ppBuffer, EThreadedFilePriority priority)
 {
     CCriticalSectionLock_Retail lock(&m_pBank->m_section, true);
     if (lock.m_locked) {

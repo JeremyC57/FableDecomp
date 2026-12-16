@@ -1,5 +1,7 @@
 // CEngineLightingManager::FrameEnd(long frame) -- end of frame: give every light-lookup-grid link back to its object heap, clear the small-object grid, free every queued local and shadowed spot light to their heaps and empty both lists, then the primitive-manager base FrameEnd
-// Leaf: ?FrameEnd@CEngineLightingManager@@UAEXJ@Z
+// Leaf: ?FrameEnd@CEngineLightingManager@@UAEXABVCEngineComponentParams@@@Z
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CEngineLightingManager);
+//   the local model declares it public virtual, taking the PDB `const CEngineComponentParams&` (forward-declared; unread), on the local secondary-base slot-2 model too.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B47980, 457 bytes (+int3 padding), `ret 4`; slot 2 of CEngineLightingManager's SECOND
 //   vtable 0x012A223C (the primary one, 0x012A2274, is CEnginePrimitiveManager's).
 // Callees: CDynamicObjectHeapBase::RefCountedRelease 0x00F36CA0 (x3, the inlined heap Free on the last allocation),
@@ -65,10 +67,11 @@ class CEnginePrimitiveManager { public:
     bool  Enabled;                                 // +0x08
     virtual void FrameEnd();                       // 0x00BACDA0
 };
+class CEngineComponentParams;                      // the PDB parameter type of slot 2 (forward declaration)
 struct CEngineFrameListener {                      // secondary base at +0x0c
     virtual void v00();
     virtual void v01();
-    virtual void FrameEnd(long frame);             // slot 2
+    virtual void FrameEnd(const CEngineComponentParams& params);   // slot 2
     unsigned char _pad04[8];
 };
 
@@ -79,10 +82,10 @@ class CEngineLightingManager : public CEnginePrimitiveManager, public CEngineFra
     unsigned char                             _padc4[0xec - 0xc4];
     CLocalLightElementLink*                   LightLookupGrid[16][16]; // +0xec
     CEngineLocalLightArray*                   SmallObjectLookupGrid[64][64];   // +0x4ec
-    virtual void FrameEnd(long frame);
+    virtual void FrameEnd(const CEngineComponentParams& params);
 };
 
-void CEngineLightingManager::FrameEnd(long frame)
+void CEngineLightingManager::FrameEnd(const CEngineComponentParams&)
 {
     for (int x = 0; x < 16; ++x)
         for (int y = 0; y < 16; ++y)

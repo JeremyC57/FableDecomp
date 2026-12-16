@@ -15,6 +15,9 @@
 // NF64 (round 7, q10639): the local allocator / _STLP_alloc_proxy / _Vector_base / CArray stand-ins replaced by the shared engine/CArray.h
 //   (CArray<T> : std::vector<T>); the inherited resize is kept out of line (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE) and binds
 //   ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z at 0x004428F0 (was CArray<long>::resize).
+// Leaf: ?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class C3DMeshFilePrimitiveChunk);
+//   the local model declares it public virtual const, returning the PDB CChunkedFileChunk* (forward-declared; the local base slot-9 model takes the same return type).
 class CCharString { public:
     CCharString();                                      // 0x0099E4B0 default
     CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
@@ -40,6 +43,9 @@ class CDataOutputStream { public:
 };
 
 // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
+// CChunkedFileChunk: the PDB return type of slot 9 (forward declaration; the retail base subobject of CChunkedFileSuperChunk at offset 0, so the
+//   new chunk is returned as one)
+class CChunkedFileChunk;
 class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
     virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
     virtual void v1();
@@ -50,7 +56,7 @@ class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim
     virtual void v6();
     virtual void v7();
     virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0
-    virtual CChunkedFileSuperChunk* CreateNewInstance() const;                                 // slot 9
+    virtual CChunkedFileChunk* CreateNewInstance() const;                                 // slot 9
     virtual CChunkedFileSuperChunk* InitNewInstance(CChunkedFileSuperChunk* chunk) const;            // slot 10 (+0x28)
     protected:
     CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
@@ -70,10 +76,10 @@ class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk { public:
         MaterialIndices.resize(1);
         MaterialIndices[0] = -1;
     }
-    virtual CChunkedFileSuperChunk* CreateNewInstance() const;
+    virtual CChunkedFileChunk* CreateNewInstance() const;
 };
 
-CChunkedFileSuperChunk* C3DMeshFilePrimitiveChunk::CreateNewInstance() const
+CChunkedFileChunk* C3DMeshFilePrimitiveChunk::CreateNewInstance() const
 {
-    return InitNewInstance(new C3DMeshFilePrimitiveChunk);
+    return reinterpret_cast<CChunkedFileChunk*>(InitNewInstance(new C3DMeshFilePrimitiveChunk));
 }

@@ -4,6 +4,9 @@
 // Callees: C3DAnimationInterpolator::operator= @ 0x00BD85F0 (member +0x70 from record +0), C3DOrientationInterpolator::operator= @ 0x006B0E00 (member +0xa0
 // from record +0x30). Shape: the two C3DVector assignments are the engine's memberwise operator= (three dword moves through a re-based `lea` on both
 // sides), the record pointer stays in edi. No PDB layout for the animated mesh; member names are descriptive.
+// Leaf: ?SetAnimation@CEngineInternalPrimitiveAnimatedMesh@@UAEXABVCEnginePrimitiveAnimation@@@Z
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CEngineInternalPrimitiveAnimatedMesh);
+//   the local model declares it public virtual, taking the PDB `const CEnginePrimitiveAnimation&` (forward-declared; read through the row's SAnimationState view), with the vptr word taking the first 4 bytes of the old leading pad (same layout).
 class C3DAnimationInterpolator { public:
     unsigned char _body[0x18];
     C3DAnimationInterpolator& operator=(const C3DAnimationInterpolator& other);   // 0x00BD85F0
@@ -23,17 +26,19 @@ struct SAnimationState {
     C3DOrientationInterpolator m_orientation;      // +0x30
 };
 
+class CEnginePrimitiveAnimation;                   // the PDB parameter type (forward declaration)
 class CEngineInternalPrimitiveAnimatedMesh { public:
-    unsigned char              _pad[0x70];
+    unsigned char              _pad[0x6c];
     C3DAnimationInterpolator   m_animation;        // +0x70
     C3DVector                  m_position;         // +0x88
     C3DVector                  m_scale;            // +0x94
     C3DOrientationInterpolator m_orientation;      // +0xa0
-    void SetAnimation(const SAnimationState& state);
+    virtual void SetAnimation(const CEnginePrimitiveAnimation& animation);
 };
 
-void CEngineInternalPrimitiveAnimatedMesh::SetAnimation(const SAnimationState& state)
+void CEngineInternalPrimitiveAnimatedMesh::SetAnimation(const CEnginePrimitiveAnimation& animation)
 {
+    const SAnimationState& state = reinterpret_cast<const SAnimationState&>(animation);
     m_animation = state.m_animation;
     m_position = state.m_position;
     m_scale = state.m_scale;

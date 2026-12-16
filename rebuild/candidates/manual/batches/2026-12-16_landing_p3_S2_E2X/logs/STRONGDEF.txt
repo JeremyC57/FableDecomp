@@ -1,0 +1,3 @@
+HEAD	00aa9da0 (pickany) v 0x00AA9B20 (strong): ??0C3DMeshFileHelperPointChunk@@QAE@XZ
+HEAD	00abd0d0 (pickany) v 0x00ABD080 (strong): ??0C3DMeshFilePrimitiveChunk@@QAE@XZ
+HEAD	00ac66e0 (pickany) v 0x00AC66A0 (strong): ??0C3DMeshFileClothChunk@@QAE@XZ

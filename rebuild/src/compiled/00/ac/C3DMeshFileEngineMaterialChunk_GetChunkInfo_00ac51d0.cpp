@@ -8,6 +8,9 @@
 // C3DMeshFileChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
 // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
 // with the PDB member names and says so here instead of including the disagreeing header.
+// Leaf: ?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class C3DMeshFileEngineMaterialChunk);
+//   the local model declares it public virtual const, returning the PDB `const CCharString` (the local base slot-2 model takes the same return type).
 class CCharString { public:
     CCharString();                                      // 0x0099E4B0 default
     CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
@@ -36,7 +39,7 @@ class CDataOutputStream { public:
 struct C3DMeshFileChunk {
     virtual ~C3DMeshFileChunk();                                 // slot 0 (scalar deleting dtor)
     virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
+    virtual const CCharString GetChunkInfo() const;              // slot 2
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -72,10 +75,10 @@ class C3DMeshFileEngineMaterialChunk : public C3DMeshFileChunk { public:
     bool                   DegenerateTriangles;      // +0x53   sizeof == 0x54
     C3DMeshFileEngineMaterialChunk();
     CCharString GetName() const { return Name; }
-    CCharString GetChunkInfo() const;
+    virtual const CCharString GetChunkInfo() const;
 };
 
-CCharString C3DMeshFileEngineMaterialChunk::GetChunkInfo() const
+const CCharString C3DMeshFileEngineMaterialChunk::GetChunkInfo() const
 {
     CCharString info = "Name: " + GetName();
     return info;

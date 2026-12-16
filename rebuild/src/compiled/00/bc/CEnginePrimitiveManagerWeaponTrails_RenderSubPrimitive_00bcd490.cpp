@@ -1,6 +1,7 @@
-// Flags: 
 // CEnginePrimitiveManagerWeaponTrails::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType pass) -- render one weapon trail inside a render-state capture block: pixel shaders off, the engine component at 0x01436E90 prepares its state, two tracked render states set (0 and the global default), the trail drawn, pixel shaders restored to their previous state and the capture block closed
-// Leaf: ?RenderSubPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEXAAVCEngineSubPrimitiveBase@@J@Z
+// Leaf: ?RenderSubPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveManagerWeaponTrails);
+//   the local model declares it public virtual, taking the PDB ERenderPassType (MS forward enum) (the model already has its vptr, so nothing moves).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCD490, length 368 bytes (with int3 padding; body 0x16a), `ret 8` (virtual).
 // PDB: ?RenderSubPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z.
 // Callees: CShaderRenderManager::DisablePixelShaders @ 0x00988190 / EnablePixelShaders @ 0x00988110 (global @ 0x01436E14,
@@ -49,13 +50,14 @@ public:
     CEngineInternalPrimitiveWeaponTrail* Parent;   // +0x0c
 };
 
+enum ERenderPassType;                              // MS forward enum (int-sized), the PDB pass type
 class CEnginePrimitiveManagerWeaponTrails {
 public:
-    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, long pass);
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType pass);
     private: void RenderWeaponTrail(const CEngineInternalPrimitiveWeaponTrail& trail); public:   // 0x00BCC800
 };
 
-void CEnginePrimitiveManagerWeaponTrails::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, long pass)
+void CEnginePrimitiveManagerWeaponTrails::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType pass)
 {
     CRenderStateScopedCaptureBlock capture_block;
     bool pixelShaders = NEngineInternal::GPShaderRenderManager->PixelShadersEnabled;

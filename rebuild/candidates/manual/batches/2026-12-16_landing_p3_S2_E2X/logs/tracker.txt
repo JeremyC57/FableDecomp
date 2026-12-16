@@ -1,0 +1,20 @@
+moves 17 expected 17
+
+MOVE	008d0ac0	rtti_identified	->	agree_pdb	1	?GetCurrentScriptPriority@CGameScriptThing@@UBE?AW4EScriptAIPriority@@XZ
+MOVE	009d5440	rtti_identified	->	agree_pdb	1	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z
+MOVE	009e4230	rtti_identified	->	agree_pdb	1	?EventScanStart@CJoystick@@MBE_NPAVCInputEventScanInfo@@PAVCInputEvent@@@Z
+MOVE	009fd020	rtti_identified	->	agree_pdb	1	?Set@CGraphicBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+MOVE	00aa9da0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00ab6180	rtti_identified	->	agree_pdb	1	?GetKeyName@CKeyboardDX@@UBE_NW4EInputKey@@AAVCWideString@@@Z
+MOVE	00abbe90	rtti_identified	->	agree_pdb	1	?GetChunkInfo@C3DMeshFileTrianglesChunk@@UBE?BVCCharString@@XZ
+MOVE	00abd0d0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00ac51d0	rtti_identified	->	agree_pdb	1	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ
+MOVE	00ac66e0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00b47980	rtti_identified	->	agree_pdb	1	?FrameEnd@CEngineLightingManager@@UAEXABVCEngineComponentParams@@@Z
+MOVE	00babf70	rtti_identified	->	agree_pdb	1	?RenderPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+MOVE	00bc2400	rtti_identified	->	agree_pdb	1	?Update@CEngineInternalPrimitiveParticleMeshGroup@@UAEXABVCEnginePrimitive@@K@Z
+MOVE	00bc5970	rtti_identified	->	agree_pdb	1	?RenderPrimitive@CEnginePrimitiveChangerManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+MOVE	00bc6340	rtti_identified	->	agree_pdb	1	?RenderPrimitive@CEnginePrimitiveGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+MOVE	00bcd490	rtti_identified	->	agree_pdb	1	?RenderSubPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+MOVE	00bcfc50	rtti_identified	->	agree_pdb	1	?SetAnimation@CEngineInternalPrimitiveAnimatedMesh@@UAEXABVCEnginePrimitiveAnimation@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

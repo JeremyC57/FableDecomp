@@ -6,6 +6,10 @@
 // a second assignment of the same member, kept by VC7.1.
 // Layout: engine/CGraphicBankStateBlock.h keeps the state opaque (`State[0x60]` at +4), so the CStateBlock members are
 // modelled from Ego_r.pdb (BankFormats +0, CompressedBankFormats +0x1c, CompressionType +0x38 ... EnableSignedFormats +0x5f).
+// Leaf: ?Set@CGraphicBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CGraphicBankStateBlock);
+//   the local model declares it protected virtual, taking the PDB `const CBankStateBlock*` (forward-declared; read through a reference to this block's own type) (the model already has
+//   its vptr, so nothing moves).
 struct CPixelFormats {                             // 28 bytes
     long m_formats[7];
 };
@@ -29,14 +33,17 @@ struct CStateBlock {
     bool          EnableSurfaceSection;            // +0x5e
     bool          EnableSignedFormats;             // +0x5f
 };
+class CBankStateBlock;                             // the PDB parameter type (forward declaration; the retail base of this block)
 class CGraphicBankStateBlock { public:
     virtual void v00();
     CStateBlock State;                             // +0x04
-    void Set(const CGraphicBankStateBlock& other);
+protected:
+    virtual void Set(const CBankStateBlock* base);
 };
 
-void CGraphicBankStateBlock::Set(const CGraphicBankStateBlock& other)
+void CGraphicBankStateBlock::Set(const CBankStateBlock* base)
 {
+    const CGraphicBankStateBlock& other = *reinterpret_cast<const CGraphicBankStateBlock*>(base);
     State.BankFormats = other.State.BankFormats;
     State.CompressedBankFormats = other.State.CompressedBankFormats;
     State.CompressionType = other.State.CompressionType;

@@ -2,6 +2,10 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D0AC0, length 112 bytes (padded).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three calls), the const component-map LowerBound @ 0x004365B0 (kind 0x1f).
 // Shape: as IsUsable; mask bit 31 of word +0x20 becomes `test ecx,ecx ; jns`.
+// Leaf: ?GetCurrentScriptPriority@CGameScriptThing@@UBE?AW4EScriptAIPriority@@XZ
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CGameScriptThing);
+//   the local model declares it public virtual const, returning EScriptAIPriority (MS forward enum: engine/EScriptAIPriority.h defines it only under opt-ins this row does not take),
+//   its implicit vptr taking the place of the `void* m_pVtbl` word (same layout).
 #include "fable_compiler.h"
 #include "engine/ETCInterfaceType.h"
 class CTCBase;
@@ -58,19 +62,20 @@ struct CTCScriptControl_Retail {
     unsigned char  _pad00[0x1c];
     long           m_priority;                     // +0x1c
 };
+enum EScriptAIPriority;                            // MS forward enum (int-sized), the PDB return type
 class CGameScriptThing { public:
-    void*                   m_pVtbl;               // +0x00
+                                                   // +0x00 vptr (implicit: GetCurrentScriptPriority is virtual)
     unsigned char           _pad04[8];
     CBaseIntelligentPointer PThing;                // +0x0c CIntelligentPointer<CThing>
-    long GetCurrentScriptPriority() const;
+    virtual EScriptAIPriority GetCurrentScriptPriority() const;
 };
 
-long CGameScriptThing::GetCurrentScriptPriority() const
+EScriptAIPriority CGameScriptThing::GetCurrentScriptPriority() const
 {
     if (PThing.GetPItem() && !PThing.GetPItem()->m_dead) {
         const CTCScriptControl_Retail* control;
         if (PThing.GetPItem()->GetInterface(&control, 0x1f))
-            return control->m_priority;
+            return (EScriptAIPriority)control->m_priority;
     }
-    return 0;
+    return (EScriptAIPriority)0;
 }

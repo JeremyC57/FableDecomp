@@ -1,0 +1,73 @@
+[step 0] 00:53:24 +1s
+[step 0b] 00:53:32 +9s
+[step 0e] 00:53:37 +14s
+header snapshot: 17 staged sources / tests (0 new); HDR_AS_HEAD 16 rows
+[step 1] 00:53:38 +15s
+[step 1e] 00:53:38 +15s
+header policy: 17 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 00:53:38 +15s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 17
+[step 2] 00:53:39 +16s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 00:53:40 +17s
+table lines 18 to apply; 0 adds already in the table
+{'delete': 1, 'add': 17} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 0 replaced (in-place rows) 17
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1028, now 1028; widened or new 0
+respelt selves 17; descriptive lines left on an old spelling 0
+[step 3b] 00:53:41 +18s
+# residual binders: 0
+[step 4] 00:53:53 +30s
+regrade 17 / 17 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 00:54:13 +50s
+[step 5] 00:54:13 +50s
+pk_all EQ 9 NOADDR 83 NEQ 0 (gained; owners' NEQ copies their HEAD objects also have: 1; PK_DEBT copies object-identical to the landed emitter's: 0)
+[step 6] 00:54:45 +82s
+vtgate2: 3 objects with a vftable, 0 OK, 3 as recorded in VT_ACCEPT.tsv
+[step 6b] 00:54:50 +87s
+strong-definition pre-check: 17 row objects, 10 self hits compiled, 0 clashes, 3 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 17 new selves (0 homes define no copy, 0 anonymous-namespace), 272 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt
+[step 7] 00:56:12 +169s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 00:56:12 +169s
+rename equality 008d0ac0: OBJEQ_RENAME PASS (1 map lines, 9 sections, 9 symbols)
+rename equality 009d5440: OBJEQ_RENAME PASS (1 map lines, 2 sections, 4 symbols)
+rename equality 009e4230: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 009fd020: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00aa9da0: OBJEQ_RENAME PASS (1 map lines, 7 sections, 24 symbols)
+rename equality 00ab6180: OBJEQ_RENAME PASS (1 map lines, 2 sections, 4 symbols)
+rename equality 00abbe90: OBJEQ_RENAME PASS (1 map lines, 4 sections, 7 symbols)
+rename equality 00abd0d0: OBJEQ_RENAME PASS (1 map lines, 32 sections, 49 symbols)
+rename equality 00ac51d0: OBJEQ_RENAME PASS (1 map lines, 4 sections, 6 symbols)
+rename equality 00ac66e0: OBJEQ_RENAME PASS (1 map lines, 20 sections, 37 symbols)
+rename equality 00b47980: OBJEQ_RENAME PASS (1 map lines, 12 sections, 17 symbols)
+rename equality 00babf70: OBJEQ_RENAME PASS (1 map lines, 10 sections, 21 symbols)
+rename equality 00bc2400: OBJEQ_RENAME PASS (1 map lines, 3 sections, 4 symbols)
+rename equality 00bc5970: OBJEQ_RENAME PASS (1 map lines, 8 sections, 8 symbols)
+rename equality 00bc6340: OBJEQ_RENAME PASS (1 map lines, 7 sections, 10 symbols)
+rename equality 00bcd490: OBJEQ_RENAME PASS (1 map lines, 9 sections, 17 symbols)
+rename equality 00bcfc50: OBJEQ_RENAME PASS (1 map lines, 2 sections, 3 symbols)
+[step 7d] 00:56:18 +175s
+[step 7b] 00:56:18 +175s
+owner link: 17 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 00:56:19 +176s
+moves 17 expected 17
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 0
+[step 9] 00:56:28 +185s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 00:56:28 +185s
+[step end] 00:56:28 +185s
+steps (s): 0=8 0b=5 0e=1 1=0 1e=0 1b=1 2=1 3=1 3b=12 4=20 4b=0 5=32 6=5 6b=82 7=0 7c=6 7d=0 7b=1 8=9 9=0 10=0 total=185
+KIT_S2_E2X_GATES_PASS

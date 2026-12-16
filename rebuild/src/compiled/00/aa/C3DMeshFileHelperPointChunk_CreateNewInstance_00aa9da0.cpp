@@ -9,6 +9,9 @@
 // CChunkedFileSuperChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
 // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
 // with the PDB member names and says so here instead of including the disagreeing header.
+// Leaf: ?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ
+// Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class C3DMeshFileHelperPointChunk);
+//   the local model declares it public virtual const, returning the PDB CChunkedFileChunk* (forward-declared; the local base slot-9 model takes the same return type).
 class CCharString { public:
     CCharString();                                      // 0x0099E4B0 default
     CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
@@ -34,6 +37,9 @@ class CDataOutputStream { public:
 };
 
 // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
+// CChunkedFileChunk: the PDB return type of slot 9 (forward declaration; the retail base subobject of CChunkedFileSuperChunk at offset 0, so the
+//   new chunk is returned as one)
+class CChunkedFileChunk;
 class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
     virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
     virtual void v1();
@@ -44,7 +50,7 @@ class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim
     virtual void v6();
     virtual void v7();
     virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0
-    virtual CChunkedFileSuperChunk* CreateNewInstance() const;                                 // slot 9
+    virtual CChunkedFileChunk* CreateNewInstance() const;                                 // slot 9
     virtual CChunkedFileSuperChunk* InitNewInstance(CChunkedFileSuperChunk* chunk) const;            // slot 10 (+0x28)
     protected:
     CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
@@ -60,10 +66,10 @@ class C3DMeshFileHelperPointChunk : public CChunkedFileSuperChunk { public:
     long        BoneIndex;     // +0x3c (PDB +0x44)
     CCharString Name;          // +0x40 (PDB +0x48)   sizeof == 0x44
     C3DMeshFileHelperPointChunk() : CChunkedFileSuperChunk("HPNT"), SubMeshIndex(-1), BoneIndex(-1) {}
-    virtual CChunkedFileSuperChunk* CreateNewInstance() const;
+    virtual CChunkedFileChunk* CreateNewInstance() const;
 };
 
-CChunkedFileSuperChunk* C3DMeshFileHelperPointChunk::CreateNewInstance() const
+CChunkedFileChunk* C3DMeshFileHelperPointChunk::CreateNewInstance() const
 {
-    return InitNewInstance(new C3DMeshFileHelperPointChunk);
+    return reinterpret_cast<CChunkedFileChunk*>(InitNewInstance(new C3DMeshFileHelperPointChunk));
 }
