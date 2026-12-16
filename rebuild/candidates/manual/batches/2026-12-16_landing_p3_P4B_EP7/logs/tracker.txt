@@ -1,0 +1,54 @@
+moves 51 expected 51
+
+MOVE	0121a330	standin	->	agree_std	1	_$E1
+MOVE	0121a790	standin	->	agree_std	1	_$E1
+MOVE	0121ab94	standin	->	agree_std	1	_$E1
+MOVE	0121ed40	standin	->	agree_std	1	_$E1
+MOVE	0121ed90	standin	->	agree_std	1	_$E1
+MOVE	0121edb0	standin	->	agree_std	1	_$E1
+MOVE	0121edd0	standin	->	agree_std	1	_$E1
+MOVE	0121edf0	standin	->	agree_std	1	_$E1
+MOVE	0121f760	standin	->	agree_std	1	_$E1
+MOVE	01221c20	standin	->	agree_std	1	_$E1
+MOVE	01221c40	standin	->	agree_std	1	_$E1
+MOVE	01221c60	standin	->	agree_std	1	_$E1
+MOVE	01221c80	standin	->	agree_std	1	_$E1
+MOVE	01221ca0	standin	->	agree_std	1	_$E1
+MOVE	012241d0	standin	->	agree_std	1	_$E1
+MOVE	012241f0	standin	->	agree_std	1	_$E1
+MOVE	01224210	standin	->	agree_std	1	_$E1
+MOVE	01228b20	split_unknown	->	agree_std	1	_$E2
+MOVE	01228eb0	split_unknown	->	agree_std	1	_$E2
+MOVE	01228ff7	split_unknown	->	agree_std	1	_$E2
+MOVE	01229a00	split_unknown	->	agree_std	1	_$E2
+MOVE	01229a40	split_unknown	->	agree_std	1	_$E2
+MOVE	01229a50	split_unknown	->	agree_std	1	_$E2
+MOVE	01229a60	split_unknown	->	agree_std	1	_$E2
+MOVE	01229a70	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a1d0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a3f0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a400	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a410	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a420	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a430	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a8d0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a8e0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a8f0	split_unknown	->	agree_std	1	_$E2
+MOVE	013b8788	split_unknown	->	agree_proc	1	
+MOVE	013b8af8	split_unknown	->	agree_proc	1	
+MOVE	013b8bb4	split_unknown	->	agree_proc	1	
+MOVE	013bad3c	agree_unverified	->	agree_proc	1	
+MOVE	013bad5c	split_unknown	->	agree_proc	1	
+MOVE	013bad60	split_unknown	->	agree_proc	1	
+MOVE	013bad64	split_unknown	->	agree_proc	1	
+MOVE	013bad68	split_unknown	->	agree_proc	1	
+MOVE	013bafd4	split_unknown	->	agree_proc	1	
+MOVE	013bb71c	split_unknown	->	agree_proc	1	
+MOVE	013bb720	split_unknown	->	agree_proc	1	
+MOVE	013bb724	split_unknown	->	agree_proc	1	
+MOVE	013bb728	split_unknown	->	agree_proc	1	
+MOVE	013bb72c	split_unknown	->	agree_proc	1	
+MOVE	013caa48	split_unknown	->	agree_proc	1	
+MOVE	013caa4c	split_unknown	->	agree_proc	1	
+MOVE	013caa50	split_unknown	->	agree_proc	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

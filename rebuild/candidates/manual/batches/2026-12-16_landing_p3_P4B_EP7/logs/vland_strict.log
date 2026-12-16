@@ -1,0 +1,90 @@
+addr       parity           behav  name
+01228b20   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GUI_FONT_NAME''
+0121a330   WARN RELOC_NAME: _$E2 -> 01228b20 labelled '`anonymous namespace'::`dynamic atexit destructor for 'GUI_FONT_NAME'''
+0121a330   RELOCATION_MATCH PASS   GUI_FONT_NAME
+01228eb0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'EASY_KEY''
+0121a790   WARN RELOC_NAME: _$E2 -> 01228eb0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'EASY_KEY'''
+0121a790   RELOCATION_MATCH PASS   EASY_KEY
+01228ff7   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'WEAPON_TITLE_STRING''
+0121ab94   WARN RELOC_NAME: _$E2 -> 01228ff7 labelled '`anonymous namespace'::`dynamic atexit destructor for 'WEAPON_TITLE_STRING'''
+0121ab94   RELOCATION_MATCH PASS   WEAPON_TITLE_STRING
+01229a00   WARN RELOC_NAME: ?SClockTurnAnim@?A0x5d8a8203@@3VCCharString@@A -> 013bad3c labelled 'g_ClockHandTurnName'
+01229a00   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SClockTurnAnim''
+0121ed40   WARN RELOC_NAME: ?SClockTurnAnim@?A0xcd747bed@@3VCCharString@@A -> 013bad3c labelled 'g_ClockHandTurnName'
+0121ed40   WARN RELOC_NAME: _$E2 -> 01229a00 labelled '`anonymous namespace'::`dynamic atexit destructor for 'SClockTurnAnim'''
+0121ed40   RELOCATION_MATCH PASS   SClockTurnAnim
+01229a40   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CLOCKWISE_90''
+0121ed90   WARN RELOC_NAME: _$E2 -> 01229a40 labelled '`anonymous namespace'::`dynamic atexit destructor for 'CLOCKWISE_90'''
+0121ed90   RELOCATION_MATCH PASS   CLOCKWISE_90
+01229a50   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'ANTI_CLOCKWISE_90''
+0121edb0   WARN RELOC_NAME: _$E2 -> 01229a50 labelled '`anonymous namespace'::`dynamic atexit destructor for 'ANTI_CLOCKWISE_90'''
+0121edb0   RELOCATION_MATCH PASS   ANTI_CLOCKWISE_90
+01229a60   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CLOCKWISE_180''
+0121edd0   WARN RELOC_NAME: _$E2 -> 01229a60 labelled '`anonymous namespace'::`dynamic atexit destructor for 'CLOCKWISE_180'''
+0121edd0   RELOCATION_MATCH PASS   CLOCKWISE_180
+01229a70   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'ANTI_CLOCKWISE_180''
+0121edf0   WARN RELOC_NAME: _$E2 -> 01229a70 labelled '`anonymous namespace'::`dynamic atexit destructor for 'ANTI_CLOCKWISE_180'''
+0121edf0   RELOCATION_MATCH PASS   ANTI_CLOCKWISE_180
+0122a1d0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'DEFAULT_SLEEP_ANIM_NAME''
+0121f760   WARN RELOC_NAME: _$E2 -> 0122a1d0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'DEFAULT_SLEEP_ANIM_NAME'''
+0121f760   RELOCATION_MATCH PASS   DEFAULT_SLEEP_ANIM_NAME
+0122a3f0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'PICK_UP_ANIM_NAME_LEVEL1''
+01221c20   WARN RELOC_NAME: _$E2 -> 0122a3f0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'PICK_UP_ANIM_NAME_LEVEL1'''
+01221c20   RELOCATION_MATCH PASS   PICK_UP_ANIM_NAME_LEVEL1
+0122a400   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1''
+01221c40   WARN RELOC_NAME: _$E2 -> 0122a400 labelled '`anonymous namespace'::`dynamic atexit destructor for 'PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1'''
+01221c40   RELOCATION_MATCH PASS   PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1
+0122a410   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'PICK_UP_ANIM_NAME_LEVEL2''
+01221c60   WARN RELOC_NAME: _$E2 -> 0122a410 labelled '`anonymous namespace'::`dynamic atexit destructor for 'PICK_UP_ANIM_NAME_LEVEL2'''
+01221c60   RELOCATION_MATCH PASS   PICK_UP_ANIM_NAME_LEVEL2
+0122a420   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2''
+01221c80   WARN RELOC_NAME: _$E2 -> 0122a420 labelled '`anonymous namespace'::`dynamic atexit destructor for 'PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2'''
+01221c80   RELOCATION_MATCH PASS   PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2
+0122a430   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'NAME_OF_BITCHIN_BOWL''
+01221ca0   WARN RELOC_NAME: _$E2 -> 0122a430 labelled '`anonymous namespace'::`dynamic atexit destructor for 'NAME_OF_BITCHIN_BOWL'''
+01221ca0   RELOCATION_MATCH PASS   NAME_OF_BITCHIN_BOWL
+0122a8d0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'OPEN_BRACKET''
+012241d0   WARN RELOC_NAME: _$E2 -> 0122a8d0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'OPEN_BRACKET'''
+012241d0   RELOCATION_MATCH PASS   OPEN_BRACKET
+0122a8e0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CLOSE_BRACKET''
+012241f0   WARN RELOC_NAME: _$E2 -> 0122a8e0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'CLOSE_BRACKET'''
+012241f0   RELOCATION_MATCH PASS   CLOSE_BRACKET
+0122a8f0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SEPARATOR''
+01224210   WARN RELOC_NAME: _$E2 -> 0122a8f0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'SEPARATOR'''
+01224210   RELOCATION_MATCH PASS   SEPARATOR
+
+WINS: 34
+  01228b20 RELOCATION_MATCH _global::_$E2
+  0121a330 RELOCATION_MATCH _static_init::_$E1
+  01228eb0 RELOCATION_MATCH _global::_$E2
+  0121a790 RELOCATION_MATCH _static_init::_$E1
+  01228ff7 RELOCATION_MATCH _global::_$E2
+  0121ab94 RELOCATION_MATCH _static_init::_$E1
+  01229a00 RELOCATION_MATCH _global::_$E2
+  0121ed40 RELOCATION_MATCH _static_init::_$E1
+  01229a40 RELOCATION_MATCH _global::_$E2
+  0121ed90 RELOCATION_MATCH _static_init::_$E1
+  01229a50 RELOCATION_MATCH _global::_$E2
+  0121edb0 RELOCATION_MATCH _static_init::_$E1
+  01229a60 RELOCATION_MATCH _global::_$E2
+  0121edd0 RELOCATION_MATCH _static_init::_$E1
+  01229a70 RELOCATION_MATCH _global::_$E2
+  0121edf0 RELOCATION_MATCH _static_init::_$E1
+  0122a1d0 RELOCATION_MATCH _global::_$E2
+  0121f760 RELOCATION_MATCH _static_init::_$E1
+  0122a3f0 RELOCATION_MATCH _global::_$E2
+  01221c20 RELOCATION_MATCH _static_init::_$E1
+  0122a400 RELOCATION_MATCH _global::_$E2
+  01221c40 RELOCATION_MATCH _static_init::_$E1
+  0122a410 RELOCATION_MATCH _global::_$E2
+  01221c60 RELOCATION_MATCH _static_init::_$E1
+  0122a420 RELOCATION_MATCH _global::_$E2
+  01221c80 RELOCATION_MATCH _static_init::_$E1
+  0122a430 RELOCATION_MATCH _global::_$E2
+  01221ca0 RELOCATION_MATCH _static_init::_$E1
+  0122a8d0 RELOCATION_MATCH _global::_$E2
+  012241d0 RELOCATION_MATCH _static_init::_$E1
+  0122a8e0 RELOCATION_MATCH _global::_$E2
+  012241f0 RELOCATION_MATCH _static_init::_$E1
+  0122a8f0 RELOCATION_MATCH _global::_$E2
+  01224210 RELOCATION_MATCH _static_init::_$E1

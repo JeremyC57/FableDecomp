@@ -44656,13 +44656,11 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013b8758@@3UAutoTinyThunkTarget@@A	013b8758	01228add
 ?g_AutoTinyThunkObject_013b875c@@3UAutoTinyThunkTarget@@A	013b875c	01228ae7
 ?g_AutoTinyThunkObject_013b8778@@3UAutoTinyThunkTarget@@A	013b8778	01228b00
-?g_AutoTinyThunkObject_013b8788@@3UAutoTinyThunkTarget@@A	013b8788	01228b20
 ?g_AutoTinyThunkObject_013b8798@@3UAutoTinyThunkTarget@@A	013b8798	01228b98
 ?g_AutoTinyThunkObject_013b89d4@@3UAutoTinyThunkTarget@@A	013b89d4	01228c30
 ?g_AutoTinyThunkObject_013b8a54@@3UAutoTinyThunkTarget@@A	013b8a54	01228dd0
 ?g_AutoTinyThunkObject_013b8a7c@@3UAutoTinyThunkTarget@@A	013b8a7c	01228de0
 ?g_AutoTinyThunkObject_013b8ad4@@3UAutoTinyThunkTarget@@A	013b8ad4	01228e50
-?g_AutoTinyThunkObject_013b8af8@@3UAutoTinyThunkTarget@@A	013b8af8	01228eb0
 ?g_AutoTinyThunkObject_013b8b0c@@3UAutoTinyThunkTarget@@A	013b8b0c	01228eba
 ?g_AutoTinyThunkObject_013b8b38@@3UAutoTinyThunkTarget@@A	013b8b38	01228ec4
 ?g_AutoTinyThunkObject_013b8b3c@@3UAutoTinyThunkTarget@@A	013b8b3c	01228ece
@@ -44688,7 +44686,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013b8b9c@@3UAutoTinyThunkTarget@@A	013b8b9c	01228fbb
 ?g_AutoTinyThunkObject_013b8ba0@@3UAutoTinyThunkTarget@@A	013b8ba0	01228fc5
 ?g_AutoTinyThunkObject_013b8ba4@@3UAutoTinyThunkTarget@@A	013b8ba4	01228fcf
-?g_AutoTinyThunkObject_013b8bb4@@3UAutoTinyThunkTarget@@A	013b8bb4	01228ff7
 ?g_AutoTinyThunkObject_013b8bc4@@3UAutoTinyThunkTarget@@A	013b8bc4	0122901f
 ?g_AutoTinyThunkObject_013b8c60@@3UAutoTinyThunkTarget@@A	013b8c60	0122917a
 ?g_AutoTinyThunkObject_013ba878@@3UAutoTinyThunkTarget@@A	013ba878	012291d0
@@ -44708,10 +44705,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013bad28@@3UAutoTinyThunkTarget@@A	013bad28	012299b0
 ?g_AutoTinyThunkObject_013bad2c@@3UAutoTinyThunkTarget@@A	013bad2c	012299c0
 ?g_AutoTinyThunkObject_013bad30@@3UAutoTinyThunkTarget@@A	013bad30	012299d0
-?g_AutoTinyThunkObject_013bad5c@@3UAutoTinyThunkTarget@@A	013bad5c	01229a40
-?g_AutoTinyThunkObject_013bad60@@3UAutoTinyThunkTarget@@A	013bad60	01229a50
-?g_AutoTinyThunkObject_013bad64@@3UAutoTinyThunkTarget@@A	013bad64	01229a60
-?g_AutoTinyThunkObject_013bad68@@3UAutoTinyThunkTarget@@A	013bad68	01229a70
 ?g_AutoTinyThunkObject_013bad8c@@3UAutoTinyThunkTarget@@A	013bad8c	01229a80
 ?g_AutoTinyThunkObject_013bad90@@3UAutoTinyThunkTarget@@A	013bad90	01229a90
 ?g_AutoTinyThunkObject_013bad94@@3UAutoTinyThunkTarget@@A	013bad94	01229aa0
@@ -44744,7 +44737,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013bafa0@@3UAutoTinyThunkTarget@@A	013bafa0	0122a080
 ?g_AutoTinyThunkObject_013bafa4@@3UAutoTinyThunkTarget@@A	013bafa4	0122a090
 ?g_AutoTinyThunkObject_013bafcc@@3UAutoTinyThunkTarget@@A	013bafcc	0122a1c0
-?g_AutoTinyThunkObject_013bafd4@@3UAutoTinyThunkTarget@@A	013bafd4	0122a1d0
 ?g_AutoTinyThunkObject_013baff4@@3UAutoTinyThunkTarget@@A	013baff4	0122a1e0
 ?g_AutoTinyThunkObject_013baff8@@3UAutoTinyThunkTarget@@A	013baff8	0122a1f0
 ?g_AutoTinyThunkObject_013bb664@@3UAutoTinyThunkTarget@@A	013bb664	0122a230
@@ -44774,11 +44766,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013bb6f0@@3UAutoTinyThunkTarget@@A	013bb6f0	0122a3c0
 ?g_AutoTinyThunkObject_013bb704@@3UAutoTinyThunkTarget@@A	013bb704	0122a3d0
 ?g_AutoTinyThunkObject_013bb708@@3UAutoTinyThunkTarget@@A	013bb708	0122a3e0
-?g_AutoTinyThunkObject_013bb71c@@3UAutoTinyThunkTarget@@A	013bb71c	0122a3f0
-?g_AutoTinyThunkObject_013bb720@@3UAutoTinyThunkTarget@@A	013bb720	0122a400
-?g_AutoTinyThunkObject_013bb724@@3UAutoTinyThunkTarget@@A	013bb724	0122a410
-?g_AutoTinyThunkObject_013bb728@@3UAutoTinyThunkTarget@@A	013bb728	0122a420
-?g_AutoTinyThunkObject_013bb72c@@3UAutoTinyThunkTarget@@A	013bb72c	0122a430
 ?g_AutoTinyThunkObject_013bb734@@3UAutoTinyThunkTarget@@A	013bb734	0122a440
 ?g_AutoTinyThunkObject_013bb740@@3UAutoTinyThunkTarget@@A	013bb740	0122a450
 ?g_AutoTinyThunkObject_013bc3a0@@3UAutoTinyThunkTarget@@A	013bc3a0	0122a480
@@ -44791,9 +44778,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013ca828@@3UAutoTinyThunkTarget@@A	013ca828	0122a780
 ?g_AutoTinyThunkObject_013ca8a8@@3UAutoTinyThunkTarget@@A	013ca8a8	0122a820
 ?g_AutoTinyThunkObject_013caa30@@3UAutoTinyThunkTarget@@A	013caa30	0122a870
-?g_AutoTinyThunkObject_013caa48@@3UAutoTinyThunkTarget@@A	013caa48	0122a8d0
-?g_AutoTinyThunkObject_013caa4c@@3UAutoTinyThunkTarget@@A	013caa4c	0122a8e0
-?g_AutoTinyThunkObject_013caa50@@3UAutoTinyThunkTarget@@A	013caa50	0122a8f0
 ?g_AutoTinyThunkObject_013d27e4@@3UAutoTinyThunkTarget@@A	013d27e4	0122aa60
 ?g_AutoTinyThunkObject_013d2834@@3UAutoTinyThunkTarget@@A	013d2834	0122aaa0
 ?g_AutoTinyThunkObject_0143bafc@@3UAutoTinyThunkTarget@@A	0143bafc	0122add0
