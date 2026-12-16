@@ -1,0 +1,2 @@
+symbol	reason
+?FrameUpdate@CModeDragonHover@NCreatureMode@@QAEXXZ	gate step 3d (compiled census): 0 landed objects outside the kit define or reference it; the text hits are not binders: tests NCreatureModeCModeDragonFireBeam_FrameUpdate_008e0780_test.cpp and NCreatureModeCModeDragonHover_FrameUpdate_008db460_test.cpp are standalone behaviour models with their own local classes (gate run 1, 3b)

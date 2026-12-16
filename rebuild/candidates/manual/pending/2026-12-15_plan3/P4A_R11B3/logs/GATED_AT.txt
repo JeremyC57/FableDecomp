@@ -1,0 +1,1 @@
+37be1ba698 (run 5). Runs 1-2 stopped (3b residual, 4 test link; both fixed in the kit); run 3 died in the 22:08 container restart; run 4 was stopped by hand
