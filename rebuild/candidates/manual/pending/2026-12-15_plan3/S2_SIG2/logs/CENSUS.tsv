@@ -1,0 +1,3 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+??0CV_ChickenKickingScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	00e62830	0	rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_scalardeletingdestructor_00e68e90.cpp;rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e68eb0.cpp;rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_Init_00e628b0.cpp;rebuild/tests/00/e6/NScriptCVChickenKickingScriptCChickenSign_Alloc_00e64d10_test.cpp;rebuild/tests/00/e6/NScriptCVChickenKickingScriptCSpectator_Main_00e63890_test.cpp	ok
+# residual binders: 0
