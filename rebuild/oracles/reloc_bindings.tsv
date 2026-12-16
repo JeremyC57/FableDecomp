@@ -35064,7 +35064,7 @@ __real@0000000000000000	0122ed70	00b260b0
 ??1CTCShotDefinitionFireballSpell@NThingShot@@UAE@XZ	007bd7ca	004dcb20
 ?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z	0056c0f0	0056c880
 ??1CAIStateGroup_CarryCrateAndFollow@@UAE@XZ	009017f2	009017d6
-??1CAIStateGroup_GoToPub@@UAE@XZ	008fdcca	008fdcca
+??1CAIStateGroup_GoToPub@@UAE@XZ	008fdcca	009001d6
 ??1CAIStateGroup_JackOfBladesBase@@UAE@XZ	00903046	00903296
 ??1CAIStateGroup_SummonerCharge@@UAE@XZ	00902f49	00902f2d
 ??1CAIStateGroup_SummonerLightningAttack@@UAE@XZ	00902eef	00902ed3
@@ -35072,7 +35072,7 @@ __real@0000000000000000	0122ed70	00b260b0
 ??1CArmourDef@@UAE@XZ	004585bd	004585a1
 ??1CContainerRewardHeroDef@@UAE@XZ	004e3cb3	004e3c97
 ??1CFireheartMinigameDef@@UAE@XZ	004d9861	004d9845
-??1CHeroCombatDef@@UAE@XZ	00458b9d	00458b9d
+??1CHeroCombatDef@@UAE@XZ	00458b9d	00458b81
 ??1CHeroExperienceDef@@UAE@XZ	004ebb1c	004ebb00
 ??1CObjectAugmentationsDef@@UAE@XZ	004ecafd	004ecae1
 ??1CPlayerGuiDef@@UAE@XZ	00459e46	00459e2a

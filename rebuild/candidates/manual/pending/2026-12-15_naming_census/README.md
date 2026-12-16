@@ -211,3 +211,43 @@ Spelling classes: pdb +12, placeholder −8, unverified −18. Never-recorded ad
 The census's table fixes (`fix4`): none. The IsMapLoading rewitness went in with N1_DIS.
 
 Caveat withdrawn (FINDINGS 2026-12-16, N4 correction): an earlier note here said the census pairs miss calls into a COMDAT the row's own object defines. That came from a probe that read the wrong compiler flags; rebuilt with their catalog flags the 16 rows call retail's target, and drv.py does not follow calls. The pairs stand.
+
+## Delta at be1e7e2ca5 (2026-12-16 morning, after the kits through S1_SIG3)
+
+The files in this folder are now the census at **be1e7e2ca5**.
+
+How it was run:
+- `final.sh`, with the census worktree moved from 110a0fe10b.
+- `inv.py` marked 206 cached rows stale (194 by catalog, 12 by a changed include; 511 changed files, 523 with includers). Two workers recompiled them in about 110 s.
+
+**Grades: two landed rows regressed.** RELOCATION_MATCH −2, DIFFER +2. The rows are 0x0090010E (`??1CAIStateGroup_WanderAroundShops@@UAE@XZ`) and 0x00900533 (`??1CAIStateGroup_BalverineCornered@@UAE@XZ`), now DIFFER(52v27) with LEAF_NOT_GRADED: no object defines their `??1`. Selfs 56,813 (−2). The cause:
+- Both rows are Option S thin rows that include the sources of 0x009000F2 and 0x00900517, the deleting destructors whose old stand-in TUs emitted these implicit destructors.
+- N1_E1C (b7a294abd6) renamed those two files (`scalardeletingdestructor` became `ScalarDeletingDestructor`) and made them thin rows of the ctor units 0x009000BC and 0x009004E0.
+- The two dependents still name the old lowercase files. The wine lane resolves them case-insensitively, so they now compile the ctor units, which reference the `??1` but do not define it.
+- These are the only two grade changes in 58,633 rows, and the only two `#include` targets that are missing in exact case.
+- The fix is N1's kit N1_E1FIX. The gate patch N4_TOOLS2 will stop a kit that renames or replaces a source a landed non-owner includes, and step 1 will reject includes that are missing in exact case.
+
+Tracker changes since 110a0fe10b:
+
+| status | change |
+|---|---:|
+| agree_pdb | +306 |
+| rtti_identified | −217 |
+| split_fixable | −88 |
+| split_unknown | −6 |
+| agree_descriptive | +5 |
+| agree_std | +3 |
+| standin | −2 |
+| split_pdb_multi | −1 |
+
+**The tracker moves add up exactly, but the tracker cannot see the regression.** The 13 kits landed between 110a0fe10b and be1e7e2ca5 have 315 EXPECTED_MOVES lines with the same net change per status: S2_LV1, N1_K6P, S1_01, S2_SIG1, S1_SIG1, S2_SIG2, N1_E1A, S1_ALI1, S1_SIG2, N1_E1B, N1_E1C, N4_ASM1 and S1_SIG3. The tracker reads the tables, and the two broken rows' self_symbols lines still say RELOCATION_MATCH. So the E1 result is 189 clean thin rows, plus 2 (0x009000F2 and 0x00900517) whose conversion broke a dependent. Until N1_E1FIX lands, the true landed count is two below the tables.
+
+In the objects, all 191 E1 rows read agree_pdb, the same as in the tracker.
+
+Spelling classes: pdb +217, unverified −384, placeholder −11, compiler_std −1. Never-recorded addresses: 311 (+1).
+
+`TRACKER_DIFF.tsv` (244 lines, unchanged):
+- loses 0x00430470 (S1_SIG3 closed it);
+- gains 0x0041DB84, where the tracker reads split_fixable and the objects read agree_pdb. The tables still witness the `long` ShowErrorMessage spelling (`QAEXJ@Z`) at 0x0041CFB2. T3 nf300 and plan3_S1_01 track it; strike them once a table line follows the objects.
+
+The census's table fixes (`fix4`), applied in this commit: two rewitness lines. `??1CAIStateGroup_GoToPub@@UAE@XZ` at 0x008FDCCA moves to witness 0x009001D6, and `??1CHeroCombatDef@@UAE@XZ` at 0x00458B9D moves to 0x00458B81. In both, the old witness became an E1 thin row that no longer binds the symbol. Multi-target 44 → 44.

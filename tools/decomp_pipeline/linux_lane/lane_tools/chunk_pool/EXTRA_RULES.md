@@ -912,3 +912,7 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   N1_TCP0 thin-row parent rule; LEAFEQ on both leaves; the old table line is deleted. Same footing as the header-inline ctor rule: later
   rows of this shape need no ruling. Fallback when the unit does not close in one round: respell the pure binders, rewitness the old
   line to the in-TU definer, one T3 line for the unit.
+- **A row made thin carries its includers (advisor ruling, 2026-12-16, after N1_E1C).** Before a kit makes a row an Option S thin row,
+  or renames, deletes or replaces its source, grep every landed source and test for an `#include` of that file, case-insensitively.
+  Each includer is carried into the kit as an owner and regraded (it must stay EQ), or the row is dropped from the kit. Includes name
+  their target in exact case. E1 screens (`screen.py`) drop a row with a landed includer that the kit does not carry.
