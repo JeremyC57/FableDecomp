@@ -1,10 +1,11 @@
-struct AutoTinyThunkTarget
-// Leaf: ?GlobalMethodTailThunk_01229730@@YIXXZ
-{
-    void Invoke();
-};
-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013bac68;
-void __fastcall GlobalMethodTailThunk_01229730()
-{
-    g_AutoTinyThunkObject_013bac68.Invoke();
-}
+// `dynamic atexit destructor for 'STRIKE_EVENT_WEAPON_END_IDENTIFIER'' -- destroys the static STRIKE_EVENT_WEAPON_END_IDENTIFIER at exit (??1CCharString@@QAE@XZ)
+// Leaf: _$E2
+// Retail: Fable.exe @ 0x01229730, 10 bytes: b9 68 ac 3b 01 e9 a6 53 77 ff (the `_$E2` the initializer row 0x0121E7C0 registers with _atexit).
+// Name: Ego_r.pdb release\external_name_definitions.obj proc 67 / FableWin.pdb debug\external_name_definitions.obj proc 67: `dynamic atexit destructor for 'STRIKE_EVENT_WEAPON_END_IDENTIFIER'' (two PDBs; the objects agree).
+//   The static: ?STRIKE_EVENT_WEAPON_END_IDENTIFIER@@3VCCharString@@B (0x013BAC68), defined by the initializer row's TU.
+// Initializer / atexit pair unit (kit P4B_EP1; PLAN4 ruling R1; EXTRA_RULES "static initializer / atexit pairs"; the NF234 precedent
+//   0x0121A2DC / 0x01228AF1): VC7.1 emits a static's atexit destructor only in the TU that defines the static, so this row is an Option S
+//   thin row of the initializer 0x0121E7C0's unit: it includes that file below and has no code of its own. In a per-row link both objects
+//   define the static (the static-pair rule's known LNK2005); in the one-object-per-unit link they are one object.
+//   Was a stand-in (?GlobalMethodTailThunk_01229730@@YIXXZ, ?Invoke@AutoTinyThunkTarget@@QAEXXZ, ?g_AutoTinyThunkObject_013bac68@@3UAutoTinyThunkTarget@@A).
+#include "../src/compiled/01/21/staticinit_STRIKEEVENTWEAPONENDIDENTIFIER_0121e7c0.cpp"

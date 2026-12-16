@@ -1,0 +1,39 @@
+addr       parity           behav  name
+0121a610   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+0121a610   WARN RELOC_NAME: _$E2 -> 01228dc0 labelled '`dynamic atexit destructor for 'CSubtitledMessage::MostRecentGroupQueried'''
+0121a610   RELOCATION_MATCH PASS   MostRecentGroupQueried
+0121e5c0   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+0121e5c0   WARN RELOC_NAME: _$E2 -> 01229610 labelled '`dynamic atexit destructor for 'CTCDayOrNightOnlySupport::DAY_ONLY_SUFFIX'''
+0121e5c0   RELOCATION_MATCH PASS   DAY_ONLY_SUFFIX
+0121e5e0   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+0121e5e0   WARN RELOC_NAME: _$E2 -> 01229620 labelled '`dynamic atexit destructor for 'CTCDayOrNightOnlySupport::NIGHT_ONLY_SUFFIX'''
+0121e5e0   RELOCATION_MATCH PASS   NIGHT_ONLY_SUFFIX
+01223e00   WARN SHARED_HEADER_AVAILABLE CSystemRegistry (engine/CSystemRegistry.h)
+01223e00   WARN RELOC_NAME: _$E2 -> 0122a5b0 labelled '`dynamic atexit destructor for 'CSystemRegistry::GFX_RESET_KEY_NAME'''
+01223e00   RELOCATION_MATCH PASS   _$E1
+01223e40   WARN SHARED_HEADER_AVAILABLE CSystemRegistry (engine/CSystemRegistry.h)
+01223e40   WARN RELOC_NAME: _$E2 -> 0122a5c0 labelled '`dynamic atexit destructor for 'CSystemRegistry::GAME_LOCAL_MACHINE_REG_KEY'''
+01223e40   RELOCATION_MATCH PASS   _$E1
+01223e80   WARN SHARED_HEADER_AVAILABLE CSystemRegistry (engine/CSystemRegistry.h)
+01223e80   WARN RELOC_NAME: _$E2 -> 0122a5d0 labelled '`dynamic atexit destructor for 'CSystemRegistry::PID_KEY_NAME'''
+01223e80   RELOCATION_MATCH PASS   _$E1
+01228dc0   RELOCATION_MATCH PASS   MostRecentGroupQueried''
+01229610   RELOCATION_MATCH PASS   DAY_ONLY_SUFFIX''
+01229620   RELOCATION_MATCH PASS   NIGHT_ONLY_SUFFIX''
+0122a5b0   RELOCATION_MATCH PASS   GFX_RESET_KEY_NAME''
+0122a5c0   RELOCATION_MATCH PASS   GAME_LOCAL_MACHINE_REG_KEY''
+0122a5d0   RELOCATION_MATCH PASS   PID_KEY_NAME''
+
+WINS: 12
+  0121a610 RELOCATION_MATCH _static_init::_$E1
+  0121e5c0 RELOCATION_MATCH _static_init::_$E1
+  0121e5e0 RELOCATION_MATCH _static_init::_$E1
+  01223e00 RELOCATION_MATCH _global::_$E1
+  01223e40 RELOCATION_MATCH _global::_$E1
+  01223e80 RELOCATION_MATCH _global::_$E1
+  01228dc0 RELOCATION_MATCH _global::_$E2
+  01229610 RELOCATION_MATCH _global::_$E2
+  01229620 RELOCATION_MATCH _global::_$E2
+  0122a5b0 RELOCATION_MATCH _global::_$E2
+  0122a5c0 RELOCATION_MATCH _global::_$E2
+  0122a5d0 RELOCATION_MATCH _global::_$E2

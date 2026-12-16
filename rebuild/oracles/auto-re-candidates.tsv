@@ -2086,17 +2086,17 @@ address	name	length	bytes
 01228930	`dynamic atexit destructor for 'GGame'`	10	b9d0833b01e9d61a77ff
 01228940	`dynamic atexit destructor for 'GInputFileName''	10	b95c863b01e9c62b77ff
 01228950	`dynamic atexit destructor for 'GEventPackageFileName''	10	b960863b01e9b62b77ff
-01228960	_global::AtexitDtor_CCharString_at_013b8664_01228960	10	b964863b01e9a62b77ff
-01228970	_global::AtexitDtor_CCharString_at_013b8668_01228970	10	b968863b01e9962b77ff
+01228960	`dynamic atexit destructor for 'GPacketFileName''	10	b964863b01e9a62b77ff
+01228970	`dynamic atexit destructor for 'GForceLevel''	10	b968863b01e9962b77ff
 01228980	_global::AtexitDtor_CCharString_at_013b866c_01228980	10	b96c863b01e9862b77ff
-01228990	_global::AtexitDtor_CCharString_at_013b8670_01228990	10	b970863b01e9466177ff
-012289a0	_global::AtexitDtor_CCharString_at_013b8674_012289a0	10	b974863b01e9366177ff
+01228990	`dynamic atexit destructor for 'GDummyObjectFilter''	10	b970863b01e9466177ff
+012289a0	`dynamic atexit destructor for 'GRunLUAScript''	10	b974863b01e9366177ff
 012289f0	_global::AtexitDtor_CCharString_at_013b86f4_012289f0	10	b9f4863b01e9e66077ff
-01228a00	_global::AtexitDtor_CCharString_at_013b86f8_01228a00	10	b9f8863b01e9d66077ff
-01228a10	_global::AtexitDtor_CCharString_at_013b86fc_01228a10	10	b9fc863b01e9c66077ff
-01228a20	_global::AtexitDtor_CCharString_at_013b8700_01228a20	10	b900873b01e9b66077ff
-01228a30	_global::AtexitDtor_CCharString_at_013b8704_01228a30	10	b904873b01e9a66077ff
-01228a40	_global::AtexitDtor_CCharString_at_013b8708_01228a40	10	b908873b01e9966077ff
+01228a00	`dynamic atexit destructor for 'GDebugPlaySpeechForNarratorName''	10	b9f8863b01e9d66077ff
+01228a10	NGlobalConsole::`dynamic atexit destructor for 'XBPerfLogFileName''	10	b9fc863b01e9c66077ff
+01228a20	NGlobalConsole::`dynamic atexit destructor for 'LastSpeechSubString''	10	b900873b01e9b66077ff
+01228a30	NGlobalConsole::`dynamic atexit destructor for 'LastSpeechSymbol''	10	b904873b01e9a66077ff
+01228a40	NGlobalConsole::`dynamic atexit destructor for 'GConsoleDebugString''	10	b908873b01e9966077ff
 01228a51	_global::AtexitDtor_CCharString_at_013b8720_01228a51	10	b920873b01e9b52a77ff
 01228a5b	_global::AtexitDtor_CCharString_at_013b8724_01228a5b	10	b924873b01e9ab2a77ff
 01228a65	_global::AtexitDtor_CCharString_at_013b8728_01228a65	10	b928873b01e9a12a77ff
@@ -2115,23 +2115,23 @@ address	name	length	bytes
 01228ae7	_global::AtexitDtor_CCharString_at_013b875c_01228ae7	10	b95c873b01e9ef5f77ff
 01228af1	CStartupDefinitionManager::`dynamic atexit destructor for 'PClass''	10	b960873b01e9c5b120ff
 01228b00	_global::AtexitDtor_CCharString_at_013b8778_01228b00	10	b978873b01e9d65f77ff
-01228b10	_global::AtexitDtor_CCharString_at_013b877c_01228b10	10	b97c873b01e9f62977ff
+01228b10	`dynamic atexit destructor for 'ScriptDebugString''	10	b97c873b01e9f62977ff
 01228b20	_global::AtexitDtor_CCharString_at_013b8788_01228b20	10	b988873b01e9b65f77ff
 01228b98	_global::AtexitDtor_CCharString_at_013b8798_01228b98	10	b998873b01e93e5f77ff
 01228ba2	`dynamic atexit destructor for 'CGameDefinitionManager::PClass''	10	b99c873b01e9326822ff
 01228c30	_global::AtexitDtor_CCharString_at_013b89d4_01228c30	10	b9d4893b01e9a65e77ff
 01228c40	_global::AtexitDtor_CCharString_at_013b89d8_01228c40	10	b9d8893b01e9c62877ff
 01228c50	_global::AtexitDtor_CCharString_at_013b89dc_01228c50	10	b9dc893b01e9b62877ff
-01228dc0	_global::AtexitDtor_CCharString_at_013b8a50_01228dc0	10	b9508a3b01e9165d77ff
+01228dc0	`dynamic atexit destructor for 'CSubtitledMessage::MostRecentGroupQueried''	10	b9508a3b01e9165d77ff
 01228dd0	_global::AtexitDtor_CPatchTesselationEdgeStrip_at_013b8a54_01228dd0	10	b9548a3b01e9768f2aff
 01228de0	_global::AtexitDtor_CCharString_at_013b8a7c_01228de0	10	b97c8a3b01e9f65c77ff
 01228e44	NUISystem::CList::`dynamic atexit destructor for 'GPreviousSelected'`	10	b9988a3b01e96e3b31ff
 01228e50	_global::Static_SortTreeRecursively_on_013b8ad4_01228e50	10	b9d48a3b01e9a63433ff
-01228e60	_global::AtexitDtor_CCharString_at_013b8ae4_01228e60	10	b9e48a3b01e9765c77ff
-01228e70	_global::AtexitDtor_CCharString_at_013b8ae8_01228e70	10	b9e88a3b01e9665c77ff
-01228e80	_global::AtexitDtor_CCharString_at_013b8aec_01228e80	10	b9ec8a3b01e9565c77ff
-01228e90	_global::AtexitDtor_CCharString_at_013b8af0_01228e90	10	b9f08a3b01e9465c77ff
-01228ea0	_global::AtexitDtor_CCharString_at_013b8af4_01228ea0	10	b9f48a3b01e9365c77ff
+01228e60	`dynamic atexit destructor for 'ConsoleVarScoreboardUserName''	10	b9e48a3b01e9765c77ff
+01228e70	`dynamic atexit destructor for 'ConsoleVarScoreboardPassword''	10	b9e88a3b01e9665c77ff
+01228e80	`dynamic atexit destructor for 'ConsoleVarScoreboardSelectedClan''	10	b9ec8a3b01e9565c77ff
+01228e90	`dynamic atexit destructor for 'ConsoleVarScoreboardServerIPAddress''	10	b9f08a3b01e9465c77ff
+01228ea0	`dynamic atexit destructor for 'ConsoleVarServerScoresAgent''	10	b9f48a3b01e9365c77ff
 01228eb0	_global::AtexitDtor_CCharString_at_013b8af8_01228eb0	10	b9f88a3b01e9265c77ff
 01228eba	_global::AtexitDtor_CCharString_at_013b8b0c_01228eba	10	b90c8b3b01e91c5c77ff
 01228ec4	_global::AtexitDtor_CCharString_at_013b8b38_01228ec4	10	b9388b3b01e9125c77ff
@@ -2184,12 +2184,12 @@ address	name	length	bytes
 01229440	_global::AtexitDtor_CCharString_at_013bab18_01229440	10	b918ab3b01e9965677ff
 01229450	_global::AtexitDtor_CCharString_at_013bab1c_01229450	10	b91cab3b01e9865677ff
 01229460	_global::AtexitDtor_CCharString_at_013bab28_01229460	10	b928ab3b01e9765677ff
-01229470	_global::AtexitDtor_CCharString_at_013bab2c_01229470	10	b92cab3b01e9665677ff
+01229470	`dynamic atexit destructor for 'CTCWife::MarriageEnabledMaleVoice''	10	b92cab3b01e9665677ff
 012294c0	_global::AtexitDtor_CCharString_at_013bab80_012294c0	10	b980ab3b01e9165677ff
 01229550	_global::AtexitDtor_CCharString_at_013babb0_01229550	10	b9b0ab3b01e9865577ff
 012295e0	_global::AtexitDtor_CCharString_at_013babc8_012295e0	10	b9c8ab3b01e9f65477ff
-01229610	_global::AtexitDtor_CCharString_at_013bac18_01229610	10	b918ac3b01e9c65477ff
-01229620	_global::AtexitDtor_CCharString_at_013bac1c_01229620	10	b91cac3b01e9b65477ff
+01229610	`dynamic atexit destructor for 'CTCDayOrNightOnlySupport::DAY_ONLY_SUFFIX''	10	b918ac3b01e9c65477ff
+01229620	`dynamic atexit destructor for 'CTCDayOrNightOnlySupport::NIGHT_ONLY_SUFFIX''	10	b91cac3b01e9b65477ff
 01229650	_global::AtexitDtor_CCharString_at_013bac30_01229650	10	b930ac3b01e9865477ff
 01229660	_global::AtexitDtor_CCharString_at_013bac34_01229660	10	b934ac3b01e9765477ff
 01229670	_global::AtexitDtor_CCharString_at_013bac38_01229670	10	b938ac3b01e9665477ff
@@ -2200,48 +2200,48 @@ address	name	length	bytes
 012296c0	_global::AtexitDtor_CCharString_at_013bac4c_012296c0	10	b94cac3b01e9165477ff
 012296d0	_global::AtexitDtor_CCharString_at_013bac50_012296d0	10	b950ac3b01e9065477ff
 012296e0	_global::AtexitDtor_CCharString_at_013bac54_012296e0	10	b954ac3b01e9f65377ff
-012296f0	_global::AtexitDtor_CCharString_at_013bac58_012296f0	10	b958ac3b01e9e65377ff
-01229700	_global::AtexitDtor_CCharString_at_013bac5c_01229700	10	b95cac3b01e9d65377ff
-01229710	_global::AtexitDtor_CCharString_at_013bac60_01229710	10	b960ac3b01e9c65377ff
-01229720	_global::AtexitDtor_CCharString_at_013bac64_01229720	10	b964ac3b01e9b65377ff
-01229730	_global::AtexitDtor_CCharString_at_013bac68_01229730	10	b968ac3b01e9a65377ff
-01229740	_global::AtexitDtor_CCharString_at_013bac6c_01229740	10	b96cac3b01e9965377ff
-01229750	_global::AtexitDtor_CCharString_at_013bac70_01229750	10	b970ac3b01e9865377ff
-01229760	_global::AtexitDtor_CCharString_at_013bac74_01229760	10	b974ac3b01e9765377ff
-01229770	_global::AtexitDtor_CCharString_at_013bac78_01229770	10	b978ac3b01e9665377ff
-01229780	_global::AtexitDtor_CCharString_at_013bac7c_01229780	10	b97cac3b01e9565377ff
-01229790	_global::AtexitDtor_CCharString_at_013bac80_01229790	10	b980ac3b01e9465377ff
-012297a0	_global::AtexitDtor_CCharString_at_013bac84_012297a0	10	b984ac3b01e9365377ff
-012297b0	_global::AtexitDtor_CCharString_at_013bac88_012297b0	10	b988ac3b01e9265377ff
-012297c0	_global::AtexitDtor_CCharString_at_013bac8c_012297c0	10	b98cac3b01e9165377ff
-012297d0	_global::AtexitDtor_CCharString_at_013bac90_012297d0	10	b990ac3b01e9065377ff
-012297e0	_global::AtexitDtor_CCharString_at_013bac94_012297e0	10	b994ac3b01e9f65277ff
+012296f0	`dynamic atexit destructor for 'EYE_RIGHT_DUMMY_OBJECT_NAME''	10	b958ac3b01e9e65377ff
+01229700	`dynamic atexit destructor for 'HEAD_POS_HELPER_NAME''	10	b95cac3b01e9d65377ff
+01229710	`dynamic atexit destructor for 'MOUTH_DUMMY_OBJECT_NAME''	10	b960ac3b01e9c65377ff
+01229720	`dynamic atexit destructor for 'STRIKE_EVENT_WEAPON_START_IDENTIFIER''	10	b964ac3b01e9b65377ff
+01229730	`dynamic atexit destructor for 'STRIKE_EVENT_WEAPON_END_IDENTIFIER''	10	b968ac3b01e9a65377ff
+01229740	`dynamic atexit destructor for 'STRIKE_EVENT_START_IDENTIFIER''	10	b96cac3b01e9965377ff
+01229750	`dynamic atexit destructor for 'STRIKE_EVENT_END_IDENTIFIER''	10	b970ac3b01e9865377ff
+01229760	`dynamic atexit destructor for 'STRIKE_EVENT_RESET_COMBO''	10	b974ac3b01e9765377ff
+01229770	`dynamic atexit destructor for 'STRIKE_EVENT_BEGIN_LEGACY''	10	b978ac3b01e9665377ff
+01229780	`dynamic atexit destructor for 'STRIKE_EVENT_END_LEGACY''	10	b97cac3b01e9565377ff
+01229790	`dynamic atexit destructor for 'SECONDARY_STRIKE_EVENT_BEGIN_LEGACY''	10	b980ac3b01e9465377ff
+012297a0	`dynamic atexit destructor for 'SECONDARY_STRIKE_EVENT_END_LEGACY''	10	b984ac3b01e9365377ff
+012297b0	`dynamic atexit destructor for 'STRIKE_ACTION_FINISHED''	10	b988ac3b01e9265377ff
+012297c0	`dynamic atexit destructor for 'ACTION_LATEST_START_TIME''	10	b98cac3b01e9165377ff
+012297d0	`dynamic atexit destructor for 'ACTION_PAUSE_ON_THIS_FRAME''	10	b990ac3b01e9065377ff
+012297e0	`dynamic atexit destructor for 'NAVIGATION_TRANSITION_POINT''	10	b994ac3b01e9f65277ff
 012297f0	_global::AtexitDtor_CCharString_at_013bac98_012297f0	10	b998ac3b01e9e65277ff
 01229800	_global::AtexitDtor_CCharString_at_013bac9c_01229800	10	b99cac3b01e9d65277ff
 01229810	_global::AtexitDtor_CCharString_at_013baca0_01229810	10	b9a0ac3b01e9c65277ff
-01229820	_global::AtexitDtor_CCharString_at_013baca4_01229820	10	b9a4ac3b01e9b65277ff
-01229830	_global::AtexitDtor_CCharString_at_013baca8_01229830	10	b9a8ac3b01e9a65277ff
-01229840	_global::AtexitDtor_CCharString_at_013bacac_01229840	10	b9acac3b01e9965277ff
-01229850	_global::AtexitDtor_CCharString_at_013bacb0_01229850	10	b9b0ac3b01e9865277ff
+01229820	`dynamic atexit destructor for 'ACTION_POINT_SWAB_01''	10	b9a4ac3b01e9b65277ff
+01229830	`dynamic atexit destructor for 'ACTION_POINT_SWAB_02''	10	b9a8ac3b01e9a65277ff
+01229840	`dynamic atexit destructor for 'ACTION_POINT_ADJUST_01''	10	b9acac3b01e9965277ff
+01229850	`dynamic atexit destructor for 'ACTION_POINT_BED_START_NAME''	10	b9b0ac3b01e9865277ff
 01229860	_global::AtexitDtor_CCharString_at_013bacb4_01229860	10	b9b4ac3b01e9765277ff
 01229870	_global::AtexitDtor_CCharString_at_013bacb8_01229870	10	b9b8ac3b01e9665277ff
-01229880	_global::AtexitDtor_CCharString_at_013bacbc_01229880	10	b9bcac3b01e9565277ff
+01229880	`dynamic atexit destructor for 'WEAPON_SCABBARD_POS''	10	b9bcac3b01e9565277ff
 01229890	_global::AtexitDtor_CCharString_at_013bacc0_01229890	10	b9c0ac3b01e9465277ff
-012298a0	_global::AtexitDtor_CCharString_at_013bacc4_012298a0	10	b9c4ac3b01e9365277ff
-012298b0	_global::AtexitDtor_CCharString_at_013bacc8_012298b0	10	b9c8ac3b01e9265277ff
-012298c0	_global::AtexitDtor_CCharString_at_013baccc_012298c0	10	b9ccac3b01e9165277ff
-012298d0	_global::AtexitDtor_CCharString_at_013bacd0_012298d0	10	b9d0ac3b01e9065277ff
-012298e0	_global::AtexitDtor_CCharString_at_013bacd4_012298e0	10	b9d4ac3b01e9f65177ff
-012298f0	_global::AtexitDtor_CCharString_at_013bacd8_012298f0	10	b9d8ac3b01e9e65177ff
+012298a0	`dynamic atexit destructor for 'OBJECT_GROUP_PREFIX''	10	b9c4ac3b01e9365277ff
+012298b0	`dynamic atexit destructor for 'MESH_LIGHT_POINT_NAME''	10	b9c8ac3b01e9265277ff
+012298c0	`dynamic atexit destructor for 'MESH_FLARE_POINT_NAME''	10	b9ccac3b01e9165277ff
+012298d0	`dynamic atexit destructor for 'PERFORM_ACTION''	10	b9d0ac3b01e9065277ff
+012298e0	`dynamic atexit destructor for 'CAST_FIREBALL''	10	b9d4ac3b01e9f65177ff
+012298f0	`dynamic atexit destructor for 'CUT_SCENE_EVENT_PREFIX''	10	b9d8ac3b01e9e65177ff
 01229900	_global::AtexitDtor_CCharString_at_013bacdc_01229900	10	b9dcac3b01e9d65177ff
-01229910	_global::AtexitDtor_CCharString_at_013bace0_01229910	10	b9e0ac3b01e9c65177ff
+01229910	`dynamic atexit destructor for 'COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT''	10	b9e0ac3b01e9c65177ff
 01229920	_global::AtexitDtor_CCharString_at_013bace4_01229920	10	b9e4ac3b01e9b65177ff
 01229930	_global::AtexitDtor_CCharString_at_013bace8_01229930	10	b9e8ac3b01e9a65177ff
-01229940	_global::AtexitDtor_CCharString_at_013bacec_01229940	10	b9ecac3b01e9965177ff
-01229950	_global::AtexitDtor_CCharString_at_013bacf0_01229950	10	b9f0ac3b01e9865177ff
-01229960	_global::AtexitDtor_CCharString_at_013bacf4_01229960	10	b9f4ac3b01e9765177ff
-01229970	_global::AtexitDtor_CCharString_at_013bacf8_01229970	10	b9f8ac3b01e9665177ff
-01229980	_global::AtexitDtor_CCharString_at_013bacfc_01229980	10	b9fcac3b01e9565177ff
+01229940	`dynamic atexit destructor for 'CARRY_SLOT_LEFT_HAND''	10	b9ecac3b01e9965177ff
+01229950	`dynamic atexit destructor for 'CARRY_SLOT_RIGHT_HAND''	10	b9f0ac3b01e9865177ff
+01229960	`dynamic atexit destructor for 'CARRY_SLOT_PRIMARY_SHEATHE''	10	b9f4ac3b01e9765177ff
+01229970	`dynamic atexit destructor for 'CARRY_SLOT_SECONDARY_SHEATHE''	10	b9f8ac3b01e9665177ff
+01229980	`dynamic atexit destructor for 'CARRY_SLOT_BELT''	10	b9fcac3b01e9565177ff
 012299b0	_global::AtexitDtor_CCharString_at_013bad28_012299b0	10	b928ad3b01e9265177ff
 012299c0	_global::AtexitDtor_CCharString_at_013bad2c_012299c0	10	b92cad3b01e9165177ff
 01228f14	_global::FreeGlobal_0x13b8b40_01228f14	17	a1408b3b0185c0740750e8f15a9dff59c3
@@ -2287,7 +2287,7 @@ address	name	length	bytes
 01229fa0	_global::AtexitDtor_CCharString_at_013baf3c_01229fa0	10	b93caf3b01e9661577ff
 01229fb0	_global::AtexitDtor_CCharString_at_013baf40_01229fb0	10	b940af3b01e9264b77ff
 0122a060	_global::AtexitDtor_CCharString_at_013baf58_0122a060	10	b958af3b01e9764a77ff
-0122a070	_global::AtexitDtor_CCharString_at_013baf5c_0122a070	10	b95caf3b01e9664a77ff
+0122a070	`dynamic atexit destructor for 'CWeaponDef::TooHeavyAnimationGroupName''	10	b95caf3b01e9664a77ff
 0122a080	_global::AtexitDtor_CCharString_at_013bafa0_0122a080	10	b9a0af3b01e9564a77ff
 0122a090	_global::AtexitDtor_CCharString_at_013bafa4_0122a090	10	b9a4af3b01e9464a77ff
 0122a1c0	_global::AtexitDtor_CCharString_at_013bafcc_0122a1c0	10	b9ccaf3b01e9164977ff
@@ -2335,20 +2335,20 @@ address	name	length	bytes
 0122a4b0	_global::AtexitDtor_CShaderStats_at_013bc444_0122a4b0	10	b944c43b01e9d63876ff
 0122a4c0	`dynamic atexit destructor for 'CShaderRenderManager::SingletonInstance''	10	b970c43b01e9260776ff
 0122a4d0	_global::Static_CThreadedFileManager_Destructor_on_013bc870_0122a4d0	10	b970c83b01e9b64176ff
-0122a4e0	_global::AtexitDtor_CCharString_at_013bca10_0122a4e0	10	b910ca3b01e9261077ff
+0122a4e0	NFile::`dynamic atexit destructor for 'CurrentPath''	10	b910ca3b01e9261077ff
 0122a5a0	_global::AtexitDtor_CCharString_at_013bca28_0122a5a0	10	b928ca3b01e9660f77ff
-0122a5b0	_global::AtexitDtor_CCharString_at_013bca2c_0122a5b0	10	b92cca3b01e9560f77ff
-0122a5c0	_global::AtexitDtor_CCharString_at_013bca30_0122a5c0	10	b930ca3b01e9460f77ff
-0122a5d0	_global::AtexitDtor_CCharString_at_013bca34_0122a5d0	10	b934ca3b01e9360f77ff
+0122a5b0	`dynamic atexit destructor for 'CSystemRegistry::GFX_RESET_KEY_NAME''	10	b92cca3b01e9560f77ff
+0122a5c0	`dynamic atexit destructor for 'CSystemRegistry::GAME_LOCAL_MACHINE_REG_KEY''	10	b930ca3b01e9460f77ff
+0122a5d0	`dynamic atexit destructor for 'CSystemRegistry::PID_KEY_NAME''	10	b934ca3b01e9360f77ff
 0122a600	`dynamic atexit destructor for 'GFontTextureCache''	10	b9805a3c01e966f97cff
 0122a680	_global::AtexitDtor_CSystemManager_at_013ca618_0122a680	10	b918a63c01e976b177ff
 0122a690	_global::AtexitDtor_CCharString_at_013ca7d4_0122a690	10	b9d4a73c01e9760e77ff
 0122a6a0	_global::AtexitDtor_CBankFileManager_at_013ca79c_0122a6a0	10	b99ca73c01e9c6d477ff
-0122a6b0	_global::AtexitDtor_CCharString_at_013ca7dc_0122a6b0	10	b9dca73c01e9560e77ff
+0122a6b0	`dynamic atexit destructor for 'CDefinitionManager::CompiledDefDirectory''	10	b9dca73c01e9560e77ff
 0122a780	_global::Static_LTextTreeWalkThrough_Destructor_on_013ca828_0122a780	10	b928a83c01e906a77aff
 0122a820	_global::AtexitDtor_CVertexShaderConstantLayout_at_013ca8a8_0122a820	10	b9a8a83c01e9e62e76ff
 0122a870	_global::AtexitDtor_CCharString_at_013caa30_0122a870	10	b930aa3c01e9664277ff
-0122a880	_global::AtexitDtor_CCharString_at_013caa34_0122a880	10	b934aa3c01e9860c77ff
+0122a880	`dynamic atexit destructor for 'CSymbolMap::CurrentFilename''	10	b934aa3c01e9860c77ff
 0122a8d0	_global::AtexitDtor_CCharString_at_013caa48_0122a8d0	10	b948aa3c01e9064277ff
 0122a8e0	_global::AtexitDtor_CCharString_at_013caa4c_0122a8e0	10	b94caa3c01e9f64177ff
 0122a8f0	_global::AtexitDtor_CCharString_at_013caa50_0122a8f0	10	b950aa3c01e9e64177ff
