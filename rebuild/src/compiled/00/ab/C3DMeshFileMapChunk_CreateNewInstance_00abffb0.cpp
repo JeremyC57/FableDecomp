@@ -1,4 +1,10 @@
-// C3DMeshFileMapChunkFactory::CreateNewInstance() -- registers `new C3DMeshFileMapChunk` (inline ctor, 0x3c bytes) through factory slot 10
+// C3DMeshFileMapChunk::CreateNewInstance() const -- registers `new C3DMeshFileMapChunk` (inline ctor, 0x3c bytes) through factory slot 10
+// Leaf: ?CreateNewInstance@C3DMeshFileMapChunk@@UBEPAVCChunkedFileChunk@@XZ
+// Identity (P4A_E3D): slot 9 of C3DMeshFileMapChunk's vftable 0x0129EE34; the Ego_r.pdb and FableWin.pdb name sets (a public const virtual: the
+//   prototype chunk creates its sibling). Was the made-up ?CreateNewInstance@C3DMeshFileMapChunkFactory@@... on a factory stand-in whose slot-10
+//   RegisterNewChunk is the chunk's own protected virtual InitNewInstance. The bases are the shared retail engine/CChunkedFileChunk.h /
+//   engine/CChunkedFileSuperChunk.h (their vftable names every slot); the class keeps its row-local retail-layout model, now with the PDB
+//   virtuals of its vftable (the shared class header does not expand the constructor here as retail does).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABFFB0, length 96 bytes.
 // Callees: 0x00BFEA1A operator new, 0x00AA8360 CChunkedFileSuperChunk ctor, 0x0099E4B0 CCharString ctor x2, vslot +0x28
@@ -8,13 +14,10 @@
 // CChunkedFileSuperChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
 // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
 // with the PDB member names and says so here instead of including the disagreeing header.
-class CCharString { public:
-    CCharString();                                      // 0x0099E4B0 default
-    CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
-    CCharString(const CCharString& other);              // 0x0099EC30 copy
-    ~CCharString();                                     // 0x0099EAE0
-    void* m_pStringData;                                // CCharStringData*
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#include "engine/CChunkedFileSuperChunk.h"
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
 CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
@@ -33,28 +36,8 @@ class CDataOutputStream { public:
 };
 
 // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
-class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
-    virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
-    virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0
-    protected:
-    CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
-    public:
-    unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
-};
 
 // The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
-struct CChunkedFileChunkFactory {
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
-    virtual CChunkedFileSuperChunk* RegisterNewChunk(CChunkedFileSuperChunk* chunk);   // slot 10 (+0x28)
-};
 // ------------------------------------------------------------------------------------------------
 
 class C3DMeshFileMapChunk : public CChunkedFileSuperChunk { public:
@@ -63,13 +46,14 @@ class C3DMeshFileMapChunk : public CChunkedFileSuperChunk { public:
     CCharString Filename;       // +0x34
     long        Unused;         // +0x38 (not written by the constructor)  sizeof == 0x3c
     C3DMeshFileMapChunk() : CChunkedFileSuperChunk("MMAP"), MapIndex(-1) {}
-    void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
+    virtual const CCharString GetChunkDescription() const;                                  // slot 1 0x00AC1290
+    virtual const CCharString GetChunkInfo() const;                                         // slot 2 0x00ABFE80
+    virtual void ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&);       // slot 7 0x00AC03F0
+    virtual void WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const;                 // slot 8 0x00ABFF70
+    virtual CChunkedFileChunk* CreateNewInstance() const;                                          // slot 9 0x00ABFFB0
 };
 
-struct C3DMeshFileMapChunkFactory : CChunkedFileChunkFactory {
-    CChunkedFileSuperChunk* CreateNewInstance();
-};
-CChunkedFileSuperChunk* C3DMeshFileMapChunkFactory::CreateNewInstance()
+CChunkedFileChunk* C3DMeshFileMapChunk::CreateNewInstance() const
 {
-    return RegisterNewChunk(new C3DMeshFileMapChunk);
+    return InitNewInstance(new C3DMeshFileMapChunk);
 }

@@ -1,4 +1,10 @@
-// C3DMeshFileMaterialChunkFactory::CreateNewInstance() -- registers `new C3DMeshFileMaterialChunk` (inline ctor + Reset, 0x50 bytes) through factory slot 10
+// C3DMeshFileMaterialChunk::CreateNewInstance() const -- registers `new C3DMeshFileMaterialChunk` (inline ctor + Reset, 0x50 bytes) through factory slot 10
+// Leaf: ?CreateNewInstance@C3DMeshFileMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ
+// Identity (P4A_E3D): slot 9 of C3DMeshFileMaterialChunk's vftable 0x0129EEE0; the Ego_r.pdb and FableWin.pdb name sets (a public const virtual: the
+//   prototype chunk creates its sibling). Was the made-up ?CreateNewInstance@C3DMeshFileMaterialChunkFactory@@... on a factory stand-in whose slot-10
+//   RegisterNewChunk is the chunk's own protected virtual InitNewInstance. The bases are the shared retail engine/CChunkedFileChunk.h /
+//   engine/CChunkedFileSuperChunk.h (their vftable names every slot); the class keeps its row-local retail-layout model, now with the PDB
+//   virtuals of its vftable (the shared class header does not expand the constructor here as retail does).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC0FC0, length 96 bytes.
 // Callees: 0x00BFEA1A operator new, 0x00AA8360 CChunkedFileSuperChunk ctor, 0x0099E4B0 CCharString ctor, 0x00AC0250 Reset, vslot +0x28
@@ -8,17 +14,13 @@
 // CChunkedFileSuperChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
 // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
 // with the PDB member names and says so here instead of including the disagreeing header.
-// Leaf: ?CreateNewInstance@C3DMeshFileMaterialChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ
 // Slot respell (NF548, 2026-11-30; F544-13, R522-7 qualifier respell): the row-local GetChunkInfo (base slot 2 and the C3DMeshFileMaterialChunk
 //   override) returns `const CCharString`, as engine/CChunkedFileChunk.h and engine/C3DMeshFileMaterialChunk.h declare it, so the emitted vftable's slot 2
 //   names the Ego_r.pdb / FableWin.pdb ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ the definer row defines (was ?AV). Nothing else changes.
-class CCharString { public:
-    CCharString();                                      // 0x0099E4B0 default
-    CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
-    CCharString(const CCharString& other);              // 0x0099EC30 copy
-    ~CCharString();                                     // 0x0099EAE0
-    void* m_pStringData;                                // CCharStringData*
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#include "engine/CChunkedFileSuperChunk.h"
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
 CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
@@ -37,28 +39,8 @@ class CDataOutputStream { public:
 };
 
 // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
-class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
-    virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
-    virtual void v1();
-    virtual const CCharString GetChunkInfo() const;                    // slot 2
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0
-    protected:
-    CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
-    public:
-    unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
-};
 
 // The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
-struct CChunkedFileChunkFactory {
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
-    virtual CChunkedFileSuperChunk* RegisterNewChunk(CChunkedFileSuperChunk* chunk);   // slot 10 (+0x28)
-};
 // ------------------------------------------------------------------------------------------------
 
 class CRGBColour { public: unsigned long m_argb; };
@@ -75,13 +57,14 @@ class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk { public:
     C3DMeshFileMaterialChunk() : CChunkedFileSuperChunk("MTRL"), MaterialIndex(-1) { Reset(); }
     void Reset();                    // 0x00AC0250 -- fills the colour/shininess defaults
     CCharString GetName() const { return Name; }
-    const CCharString GetChunkInfo() const;
+    virtual const CCharString GetChunkDescription() const;                                  // slot 1 0x00AC1E70
+    virtual const CCharString GetChunkInfo() const;                                         // slot 2 0x00ABFBF0
+    virtual void ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&);       // slot 7 0x00AC0010
+    virtual void WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const;                 // slot 8 0x00ABFCF0
+    virtual CChunkedFileChunk* CreateNewInstance() const;                                          // slot 9 0x00AC0FC0
 };
 
-struct C3DMeshFileMaterialChunkFactory : CChunkedFileChunkFactory {
-    CChunkedFileSuperChunk* CreateNewInstance();
-};
-CChunkedFileSuperChunk* C3DMeshFileMaterialChunkFactory::CreateNewInstance()
+CChunkedFileChunk* C3DMeshFileMaterialChunk::CreateNewInstance() const
 {
-    return RegisterNewChunk(new C3DMeshFileMaterialChunk);
+    return InitNewInstance(new C3DMeshFileMaterialChunk);
 }

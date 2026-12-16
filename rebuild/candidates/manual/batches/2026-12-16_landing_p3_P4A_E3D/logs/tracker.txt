@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	00aa4b00	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXTextureIndexChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa4cd0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa5c20	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa7630	rtti_identified	->	agree_pdb	1	?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ
+MOVE	00aa7640	rtti_identified	->	agree_pdb	1	?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ
+MOVE	00aa76b0	rtti_identified	->	agree_pdb	1	?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ
+MOVE	00aa76c0	rtti_identified	->	agree_pdb	1	?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ
+MOVE	00aa8460	rtti_identified	->	agree_pdb	1	?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z
+MOVE	00aaaa60	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileConvexVolumeChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00ab9b50	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileSubMeshChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00ab9ce0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileTransformationChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00ab9f00	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileBoneChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00abc6e0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileGroupChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00abffb0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileMapChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00ac0fc0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	0129e1f8	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

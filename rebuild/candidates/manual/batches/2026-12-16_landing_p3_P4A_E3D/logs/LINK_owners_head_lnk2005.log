@@ -1,0 +1,2 @@
+00aa7640.obj : error LNK2005: "int __fastcall CChunkedFileChunk_GetAsSuperChunk(void)" (?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ) already defined in 00aa7630.obj
+00aa76c0.obj : error LNK2005: "void * __fastcall CChunkedFileSuperChunk_GetAsSuperChunk(void *)" (?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z) already defined in 00aa76b0.obj

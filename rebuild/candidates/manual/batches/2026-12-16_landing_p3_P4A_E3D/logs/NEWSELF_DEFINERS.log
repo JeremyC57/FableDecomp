@@ -1,0 +1,18 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 207 landed candidate objects
+orphan check: symbol cache 207 hits, 0 compiled ($S/orphan_cache)
+  ?CreateNewInstance@C3DMeshFileBoneChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileConvexVolumeChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileGroupChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileMapChunk@@UBEPAVCChunkedFileChunk@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?CreateNewInstance@C3DMeshFileMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileSubMeshChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileTransformationChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UBEPAVCChunkedFileChunk@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?CreateNewInstance@C3DMeshFileXTextureIndexChunk@@UBEPAVCChunkedFileChunk@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ: 5 landed objects define or reference it, 5 not cleared
+  ?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ: 5 landed objects define or reference it, 5 not cleared
+  ?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ: 7 landed objects define or reference it, 7 not cleared
+  ?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ: 7 landed objects define or reference it, 7 not cleared
+  ?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z: 7 landed objects define or reference it, 7 not cleared

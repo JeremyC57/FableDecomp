@@ -1,0 +1,14 @@
+??_7C3DMeshFileXTextureIndexChunkRetail@@6B@	0129e1f8
+?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ	00aa7630,00aa7640
+?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z	00aa76b0,00aa76c0
+?CreateNewInstance@C3DMeshFileBoneChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ	00ab9f00
+?CreateNewInstance@C3DMeshFileConvexVolumeChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ	00aaaa60
+?CreateNewInstance@C3DMeshFileGroupChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ	00abc6e0
+?CreateNewInstance@C3DMeshFileMapChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ	00abffb0
+?CreateNewInstance@C3DMeshFileMaterialChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ	00ac0fc0
+?CreateNewInstance@C3DMeshFileSubMeshChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00ab9b50
+?CreateNewInstance@C3DMeshFileTransformationChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00ab9ce0
+?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveBlockChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00aa5c20
+?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00aa4cd0
+?CreateNewInstance@C3DMeshFileXTextureIndexChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00aa4b00
+?InitNewInstance@CChunkedFileSuperChunk_Retail@@QBEPAUCChunkedFileChunk_Retail@@PAU2@@Z	00aa8460

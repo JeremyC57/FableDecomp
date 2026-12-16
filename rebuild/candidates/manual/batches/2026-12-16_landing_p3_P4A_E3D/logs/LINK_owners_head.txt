@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00aa7640.obj : error LNK2005: "int __fastcall CChunkedFileChunk_GetAsSuperChunk(void)" (?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ) already defined in 00aa7630.obj
+00aa76c0.obj : error LNK2005: "void * __fastcall CChunkedFileSuperChunk_GetAsSuperChunk(void *)" (?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z) already defined in 00aa76b0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_P4A_E3D\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

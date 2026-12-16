@@ -1,0 +1,13 @@
+00abc6e0.obj ??_7C3DMeshFileGroupChunk@@6B@ retail 0129ecb8 slots 9 BAD notes 1
+  0 BAD 00abedd0 ??_EC3DMeshFileGroupChunk@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00abec50 ?v1@CChunkedFileSuperChunk@@UAEXXZ want ?GetChunkDescription@C3DMeshFileGroupChunk@@UBE?BVCCharString@@XZ
+  2 BAD 00abae50 ?GetChunkInfo@CChunkedFileSuperChunk@@UBE?AVCCharString@@XZ want ?GetChunkInfo@C3DMeshFileGroupChunk@@UBE?BVCCharString@@XZ
+  3 BAD 00aa76a0 ?v3@CChunkedFileSuperChunk@@UAEXXZ want ?IsSuperChunk@CChunkedFileSuperChunk@@UBEHXZ
+  4 BAD 00aa7610 ?v4@CChunkedFileSuperChunk@@UAEXXZ want ?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+  5 BAD 00aa76c0 ?v5@CChunkedFileSuperChunk@@UAEXXZ want ?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ
+  6 BAD 00aa76b0 ?v6@CChunkedFileSuperChunk@@UAEXXZ want ?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ
+  7 BAD 00abcc80 ?v7@CChunkedFileSuperChunk@@UAEXXZ want ?ReadFromFile@C3DMeshFileGroupChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z;ReadFromFile@C3DMeshFileGroupChunk
+  8 BAD 00abaee0 ?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z want ?WriteToFile@C3DMeshFileGroupChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  RETAIL_LONGER next dword 00abc6e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 9 emitted (our table is short)
+GATE2 BAD

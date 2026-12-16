@@ -1,4 +1,10 @@
-// C3DMeshFileXAnimatedPrimitiveChunkFactory::CreateNewInstance() -- registers `new C3DMeshFileXAnimatedPrimitiveChunk` (inline ctor, 0x34 bytes) through factory slot 10
+// C3DMeshFileXAnimatedPrimitiveChunk::CreateNewInstance() const -- registers `new C3DMeshFileXAnimatedPrimitiveChunk` (inline ctor, 0x34 bytes) through factory slot 10
+// Leaf: ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ
+// Identity (P4A_E3D): slot 9 of C3DMeshFileXAnimatedPrimitiveChunk's vftable 0x0129E278; the Ego_r.pdb and FableWin.pdb name sets (a public const virtual: the
+//   prototype chunk creates its sibling). Was the made-up ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunkFactory@@... on a factory stand-in whose slot-10
+//   RegisterNewChunk is the chunk's own protected virtual InitNewInstance. The bases are the shared retail engine/CChunkedFileChunk.h /
+//   engine/CChunkedFileSuperChunk.h (their vftable names every slot); the class keeps its row-local retail-layout model, now with the PDB
+//   virtuals of its vftable (the shared class header does not expand the constructor here as retail does).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA4CD0, length 80 bytes.
@@ -11,14 +17,11 @@
 // pointers (0x0c: the XUVTangent factory allocates 0x28 bytes for two CArrays behind a 0x10 base).
 // The bytes decide, so this file models the retail layout with the PDB member names and says so here
 // instead of including the disagreeing header.
-class CCharString { public:
-    CCharString();                                      // 0x0099E4B0 default
-    CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
-    CCharString(const CCharString& other);              // 0x0099EC30 copy
-    ~CCharString();                                     // 0x0099EAE0
-    void* m_pStringData;                                // CCharStringData*
-};
 
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#include "engine/CChunkedFileSuperChunk.h"
 #include "engine/C3DVector.h"
 class CMatrix3x4 { public:                                     // 48 bytes: three axis vectors and the position, copied with rep movsd
     C3DVector XAxis, YAxis, ZAxis, Position;
@@ -45,50 +48,25 @@ class CDataInputStream { public:
 };
 
 // CChunkedFileChunk (0x10: vptr, ChunkType[5], Parent) is the base of the X* chunks.
-class CChunkedFileChunk { public:
-    virtual void v0();
-    CChunkedFileChunk(const char* chunkType);           // 0x00AA7590
-    unsigned char _base_body[0x0c];                     // ChunkType[5] + pad + Parent  (sizeof == 0x10)
-};
 
 // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
-class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
-    virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
-    virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // slot 7, 0x00AA8830 (CChunkedFileSuperChunk)
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0 (CChunkedFileSuperChunk)
-    protected:
-    CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
-    public:
-    unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
-};
 
 // The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
 // (rtti-vtables.tsv lists CreateNewInstance at slot 9 of the chunk's own vtable: the prototype chunk
 // creates its sibling and registers it through slot 10; both models give the same bytes.)
-struct CChunkedFileChunkFactory {
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
-    virtual CChunkedFileChunk* RegisterNewChunk(CChunkedFileChunk* chunk);   // slot 10 (+0x28)
-};
 // ------------------------------------------------------------------------------------------------
 
 class C3DMeshFileXAnimatedPrimitiveChunk : public CChunkedFileSuperChunk { public:
     unsigned long BonesPerBlock;    // +0x2c (PDB +0x34)
     unsigned long BonesPerVertex;   // +0x30 (PDB +0x38)   sizeof == 0x34
     C3DMeshFileXAnimatedPrimitiveChunk() : CChunkedFileSuperChunk("XAPR"), BonesPerBlock(0), BonesPerVertex(0) {}
-    void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
+    virtual const CCharString GetChunkDescription() const;                                  // slot 1 0x00AA7090
+    virtual void ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&);       // slot 7 0x00AA5370
+    virtual void WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const;                 // slot 8 0x00AA4CA0
+    virtual CChunkedFileChunk* CreateNewInstance() const;                                          // slot 9 0x00AA4CD0
 };
 
-struct C3DMeshFileXAnimatedPrimitiveChunkFactory : CChunkedFileChunkFactory {
-    CChunkedFileChunk* CreateNewInstance();
-};
-CChunkedFileChunk* C3DMeshFileXAnimatedPrimitiveChunkFactory::CreateNewInstance()
+CChunkedFileChunk* C3DMeshFileXAnimatedPrimitiveChunk::CreateNewInstance() const
 {
-    return RegisterNewChunk((CChunkedFileChunk*)new C3DMeshFileXAnimatedPrimitiveChunk);
+    return InitNewInstance(new C3DMeshFileXAnimatedPrimitiveChunk);
 }

@@ -1,0 +1,3 @@
+00abffb0.obj ??_7C3DMeshFileMapChunk@@6B@ retail 0129ee34 slots 11 OK notes 0
+  0 OK 00ac1960 ??_EC3DMeshFileMapChunk@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

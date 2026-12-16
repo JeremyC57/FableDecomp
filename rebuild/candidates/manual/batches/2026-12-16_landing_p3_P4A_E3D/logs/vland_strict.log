@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00aa7630   MATCH            PASS   GetAsSuperChunk
+00aa7640   MATCH            PASS   GetAsSuperChunk
+00aa76b0   MATCH            PASS   GetAsSuperChunk
+00aa76c0   MATCH            PASS   GetAsSuperChunk
+
+WINS: 4
+  00aa7630 MATCH CChunkedFileChunk::?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ
+  00aa7640 MATCH CChunkedFileChunk::?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ
+  00aa76b0 MATCH CChunkedFileSuperChunk::?GetAsSuperChunk@CChunkedFileSuperChunk@@UAEPAV1@XZ
+  00aa76c0 MATCH CChunkedFileSuperChunk::?GetAsSuperChunk@CChunkedFileSuperChunk@@UBEPBV1@XZ

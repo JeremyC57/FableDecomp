@@ -1,0 +1,9 @@
+NOTE	rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveChunk_CreateNewInstance_00aa4cd0.cpp: 3 declarations added to the local model of C3DMeshFileXAnimatedPrimitiveChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/aa/C3DMeshFileXAnimatedPrimitiveBlockChunk_CreateNewInstance_00aa5c20.cpp: 4 declarations added to the local model of C3DMeshFileXAnimatedPrimitiveBlockChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/aa/C3DMeshFileConvexVolumeChunk_CreateNewInstance_00aaaa60.cpp: 4 declarations added to the local model of C3DMeshFileConvexVolumeChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CreateNewInstance_00ab9b50.cpp: 4 declarations added to the local model of C3DMeshFileSubMeshChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/ab/C3DMeshFileTransformationChunk_CreateNewInstance_00ab9ce0.cpp: 3 declarations added to the local model of C3DMeshFileTransformationChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/ab/C3DMeshFileBoneChunk_CreateNewInstance_00ab9f00.cpp: 4 declarations added to the local model of C3DMeshFileBoneChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/ab/C3DMeshFileGroupChunk_CreateNewInstance_00abc6e0.cpp: 5 declarations added to the local model of C3DMeshFileGroupChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/ab/C3DMeshFileMapChunk_CreateNewInstance_00abffb0.cpp: 4 declarations added to the local model of C3DMeshFileMapChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_CreateNewInstance_00ac0fc0.cpp: 4 declarations added to the local model of C3DMeshFileMaterialChunk, which has a shared header

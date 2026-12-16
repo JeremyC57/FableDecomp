@@ -4014,7 +4014,7 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?Initialise@COptimisedMesh@QuadricOptimiserInternals@@QAEXABVCOptimisationParameters@2@@Z	00acd500	00aa4210
 ?DeleteData@?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@SIXPAX@Z	00aa4310	00aa4460
 ?WriteULONG@CDataOutputStream@@QAEXK@Z	00993ea0	00aa4500
-??_7C3DMeshFileXTextureIndexChunkRetail@@6B@	0129e1f8	00aa4b00
+??_7C3DMeshFileXTextureIndexChunk@@6B@	0129e1f8	00aa4b00
 ??_7C3DMeshFileXMappingInfoChunkRetail@@6B@	0129e238	00aa4c30
 ??_7C3DMeshFileXAnimatedPrimitiveChunk@@6B@	0129e278	00aa4cd0
 ??_7C3DMeshFileXBoundingSphereChunkRetail@@6B@	0129e2bc	00aa4fb0

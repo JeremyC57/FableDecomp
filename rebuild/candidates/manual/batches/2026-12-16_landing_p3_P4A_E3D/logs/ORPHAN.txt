@@ -1,0 +1,18 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16338 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ??_7C3DMeshFileXTextureIndexChunkRetail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileBoneChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileConvexVolumeChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileGroupChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileMapChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileMaterialChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileSubMeshChunkFactory@@QAEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileTransformationChunkFactory@@QAEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveBlockChunkFactory@@QAEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunkFactory@@QAEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileXTextureIndexChunkFactory@@QAEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitNewInstance@CChunkedFileSuperChunk_Retail@@QBEPAUCChunkedFileChunk_Retail@@PAU2@@Z: 0 landed objects define or reference it, 0 not cleared

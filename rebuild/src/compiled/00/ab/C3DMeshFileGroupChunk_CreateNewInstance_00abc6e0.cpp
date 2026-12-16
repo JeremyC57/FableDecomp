@@ -1,4 +1,10 @@
-// C3DMeshFileGroupChunkFactory::CreateNewInstance() -- registers `new C3DMeshFileGroupChunk` (inline ctor) through factory slot 10
+// C3DMeshFileGroupChunk::CreateNewInstance() const -- registers `new C3DMeshFileGroupChunk` (inline ctor) through factory slot 10
+// Leaf: ?CreateNewInstance@C3DMeshFileGroupChunk@@UBEPAVCChunkedFileChunk@@XZ
+// Identity (P4A_E3D): slot 9 of C3DMeshFileGroupChunk's vftable 0x0129ECB8; the Ego_r.pdb and FableWin.pdb name sets (a public const virtual: the
+//   prototype chunk creates its sibling). Was the made-up ?CreateNewInstance@C3DMeshFileGroupChunkFactory@@... on a factory stand-in whose slot-10
+//   RegisterNewChunk is the chunk's own protected virtual InitNewInstance. The bases are the shared retail engine/CChunkedFileChunk.h /
+//   engine/CChunkedFileSuperChunk.h (their vftable names every slot); the class keeps its row-local retail-layout model, now with the PDB
+//   virtuals of its vftable (the shared class header does not expand the constructor here as retail does).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABC6E0, length 90 bytes.
@@ -9,13 +15,10 @@
 // CChunkedFileSuperChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
 // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
 // with the PDB member names and says so here instead of including the disagreeing header.
-class CCharString { public:
-    CCharString();                                      // 0x0099E4B0 default
-    CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
-    CCharString(const CCharString& other);              // 0x0099EC30 copy
-    ~CCharString();                                     // 0x0099EAE0
-    void* m_pStringData;                                // CCharStringData*
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#include "engine/CChunkedFileSuperChunk.h"
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
 CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
@@ -34,28 +37,8 @@ class CDataOutputStream { public:
 };
 
 // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
-class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
-    virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
-    virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0
-    protected:
-    CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
-    public:
-    unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
-};
 
 // The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
-struct CChunkedFileChunkFactory {
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
-    virtual CChunkedFileSuperChunk* RegisterNewChunk(CChunkedFileSuperChunk* chunk);   // slot 10 (+0x28)
-};
 // ------------------------------------------------------------------------------------------------
 
 #include "engine/CArray.h"
@@ -65,14 +48,17 @@ class C3DMeshFileGroupChunk : public CChunkedFileSuperChunk { public:
     long                     BoneIndex;      // +0x2c (PDB +0x34)
     CArray<C3DVertexBlend2>  VertexList;     // +0x30 (PDB +0x38)
     C3DMeshFileGroupChunk() : CChunkedFileSuperChunk("VGRP") { BoneIndex = -1; }
+    virtual const CCharString GetChunkDescription() const;                                  // slot 1 0x00ABEC50
+    virtual const CCharString GetChunkInfo() const;                                         // slot 2 0x00ABAE50
+    virtual void ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&);       // slot 7 0x00ABCC80
+    virtual void WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const;                 // slot 8 0x00ABAEE0
+    virtual CChunkedFileChunk* CreateNewInstance() const;                                          // slot 9 0x00ABC6E0
 };
 
-struct C3DMeshFileGroupChunkFactory : CChunkedFileChunkFactory {
-    CChunkedFileSuperChunk* CreateNewInstance();
-};
 // operator new is the non-throwing retail CRT one: the null test around the inlined constructor is
 // the compiler's own; both paths end in the same virtual registration call.
-CChunkedFileSuperChunk* C3DMeshFileGroupChunkFactory::CreateNewInstance()
+
+CChunkedFileChunk* C3DMeshFileGroupChunk::CreateNewInstance() const
 {
-    return RegisterNewChunk(new C3DMeshFileGroupChunk);
+    return InitNewInstance(new C3DMeshFileGroupChunk);
 }

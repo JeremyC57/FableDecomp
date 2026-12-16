@@ -1,0 +1,10 @@
+HEAD	00aa5c20 (pickany) v 0x00AA7480 (strong): ??1C3DMeshFileXAnimatedPrimitiveBlockChunk@@UAE@XZ
+HEAD	00aaaa60 (pickany) v 0x00AAAA10 (strong): ??0C3DMeshFileConvexVolumeChunk@@QAE@XZ
+HEAD	00aaaa60 (pickany) v 0x00A9D3F0 (strong): ??1C3DMeshFileConvexVolumeChunk@@UAE@XZ
+HEAD	00ab9b50 (pickany) v 0x00AB9A70 (strong): ??0C3DMeshFileSubMeshChunk@@QAE@XZ
+HEAD	00ab9ce0 (pickany) v 0x00AB9BE0 (strong): ??0C3DMeshFileTransformationChunk@@QAE@XZ
+HEAD	00ab9f00 (pickany) v 0x00AB9DA0 (strong): ??0C3DMeshFileBoneChunk@@QAE@XZ
+HEAD	00abc6e0 (pickany) v 0x00ABC650 (strong): ??0C3DMeshFileGroupChunk@@QAE@XZ
+HEAD	00abc6e0 (pickany) v 0x00ABC680 (strong): ??1C3DMeshFileGroupChunk@@UAE@XZ
+HEAD	00abffb0 (pickany) v 0x00ABFE50 (strong): ??0C3DMeshFileMapChunk@@QAE@XZ
+HEAD	00ac0fc0 (pickany) v 0x00AC0AB0 (strong): ??0C3DMeshFileMaterialChunk@@QAE@XZ
