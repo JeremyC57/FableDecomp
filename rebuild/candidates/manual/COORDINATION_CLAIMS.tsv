@@ -2484,3 +2484,8 @@ date	account	item	kind	status	note
 2026-12-12	A	C32XX runs s3ai (C32X units, landing)	author	done	landing batches/2026-12-12_landing_c32x_*
 2026-12-12	A	C32XY runs s4ai (C32X units, landing)	author	done	landing batches/2026-12-12_landing_c32x_*
 2026-12-14	A	Codex pass 33 return (128 rows, pending/2026-12-14_codex_pass33_return)	other	claimed	filing, header replay and regrade on repo tools; landing after; 2026-12-14: headers, held units, CSoundEvent and naming landed; the 128 rows of buckets A-D still open
+2026-12-16	A	engine/CGameEventPackageSet.h	header	claimed	PLAN4 agent A round 9, kit P4A_C7H (ruling C7-H1): guarded add-only PDB member declaration(s)
+2026-12-16	A	engine/CEnginePrimitiveManagerRepeatedZSprites.h	header	claimed	PLAN4 agent A round 9, kit P4A_C7H (ruling C7-H1): guarded add-only PDB member declaration(s)
+2026-12-16	A	engine/CEnginePrimitiveRenderer2D.h	header	claimed	PLAN4 agent A round 9, kit P4A_C7H (ruling C7-H1): guarded add-only PDB member declaration(s)
+2026-12-16	A	engine/CAIStateGroup_ApprenticeHero.h	header	claimed	PLAN4 agent A round 9, kit P4A_C7H (ruling C7-H1): guarded add-only PDB member declaration(s)
+2026-12-16	A	engine/CThingDeadCreature.h	header	claimed	PLAN4 agent A round 9, kit P4A_C7H (ruling C7-H1): guarded add-only PDB member declaration(s)

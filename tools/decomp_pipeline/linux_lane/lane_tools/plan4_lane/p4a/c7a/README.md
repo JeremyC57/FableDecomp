@@ -3,7 +3,7 @@
 Staged and gated; nothing is landed. PLAN4 agent A, round 8: the first kit of the C7 PDB-hint family under ruling R11 (a name in both PDB name
 sets proves the spelling, not the address; placement needs two sources, name-blind).
 
-- Gated on origin tip GATED_TIP (`logs/GATED_AT.txt`, `logs/land_check.log`). The last line is `KIT_P4A_C7A_GATES_PASS` (run GATE_RUN).
+- Gated on origin tip 9450fae584 (`logs/GATED_AT.txt`, `logs/land_check.log`). The last line is `KIT_P4A_C7A_GATES_PASS` (run 3).
 
 **Tracker moves: 10.** EXPECTED_MOVES.tsv equals the tracker at step 8 (dry run: `logs/TRACKER_DRY.txt`). No address gains a spelling.
 
@@ -76,13 +76,31 @@ Notes per row:
   - Each replace moves the witness binder's line onto the new self spelling.
   - The delete drops `?Sizeof@CGraphicDataBank@@QAEJXZ` 0x009FD8D0 (witness 0x009F8A20): 0x009F8A20 now binds the replaced line's spelling.
   - The made-up `?GetWindowDimensions@CDisplayManager@@...` leaves the table (it had no descriptive_names line).
-- self_symbols: 9 respelt in place, 1 added (0x009BED10 had no line). Step 3c HEAD_3C -> NEW_3C, widened or new 0.
+- self_symbols: 9 respelt in place, 1 added (0x009BED10 had no line). Step 3c 1,021 -> 1,021, widened or new 0.
 - descriptive_names: 1 add (0x009FD8D0, `one-source:pdb-object-order`).
 - RESIDUAL_OK.tsv, 7 lines: the step-3b text scan finds the old `Class::member` text only in standalone behaviour tests (their own fixture models;
   0x00A65FF0's test defines the other overload, the virtual `Validate()`).
 
-## Gates (`logs/land_check.log`, run GATE_RUN)
-GATE_LINES
+## Gates (`logs/land_check.log`, run 3)
+- Runs 1 and 2 stopped on kit-file omissions, not on code: run 1 at step 3b (the old `Class::member` text in 7 standalone tests; RESIDUAL_OK.tsv
+  added), run 2 at step 7d (the binders' LEAFEQ lines lacked the callee map; added). Run 3 is on the newer tip 9450fae584 (none of the 22 files
+  changed between the tips).
+- **1:** include_gate 22 paths, 0 includer lines, 0 not carried. **1e:** 0 gained warnings, 7 notes (`HDR_GATE.txt`: declarations added to the row-local
+  models of CEngineSceneGridCell / CShaderResource / CMemoryAllocatorFixedSize, and the new nested class CMemoryAreaChunk). Step 2 flags bad 0.
+- **3:** 10 replace + 1 delete, misses 0; multi-target 44 -> 44. **3c:** 1,021 -> 1,021, widened or new 0; 10 respelt selves, 0 descriptive lines on
+  an old spelling. **3d:** 18 symbols leave the tables; 0 are still a live self, 0 landed objects define or reference any of them.
+  **3b:** residual binders 0 (7 RESIDUAL_OK lines).
+- **4:** 22 / 22 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf; HDR_AS_HEAD 22 rows). 4b: no header staged.
+- **5:** pk_all EQ 16, NOADDR 60, **NEQ 0**; debt copies changed 0; 2 owner NEQ copies their HEAD objects also have, unchanged. No-home copies gained 0.
+- **6:** vtgate2: 3 objects with a vftable, 3 OK, 0 VT_ACCEPT lines. The probe of 0x00965320 reads GATE2 BAD on its two stand-in CIntelligentPointer
+  vftables (retail vftable not found) in both its HEAD and its new object: an unchanged verdict, which the in-place gate does not count.
+- **6b:** strong-definition 0 clashes; 4 HEAD debt (pre-existing pick-any v strong pairs judged by the link: 0x00B918B0 / AddPrimitive 0x00B91870,
+  0x00A03180 / ~CScopedCritical 0x00A03530 and BeginCritical 0x00A02140, 0x009D4C30 / ??0CAFile 0x00415C10). New-self check: 10 new selves,
+  210 candidate objects read, 0 define a new self; outside copies listed 0. Selection changes 0.
+- **7 / 7b:** in-place kit, owner link of 22 new objects: LNK2005 / LNK1169 0 (HEAD 0), gained 0. **7d:** LEAFEQ PASS 22 / 22.
+- **8:** moves 10 == expected 10; 0 addresses gain a spelling. 8b: 1 T3 line added.
+- **N1_TOOLS3 lines:** NEQ 0; bookings 0; reached no-home copies stopping 0, listed 0; outside copies listed 0; 3d uncleared 0.
+- Multi-target 44 -> 44; step 3c 1,021 -> 1,021. LNK2005: 0 gained, 0 removed. LNK1169: 0 in both links.
 
 ## T3
 - Added (T3_ADD.tsv, 1 line): `plan4_P4A_C7A 0x009886C0 identity`, the SetFogColour trio 0x00988320 / 0x00988600 / 0x009886C0. R11 tier A places
