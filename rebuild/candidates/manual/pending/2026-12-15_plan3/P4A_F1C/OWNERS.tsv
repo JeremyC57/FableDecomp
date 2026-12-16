@@ -1,0 +1,12 @@
+address	leaf
+007e8460	?OnSerialise@CTCOwnedEntity@@MAEXAAVCPersistContext@@_N@Z
+007d8140	?QuitMidGame@CTCTavernGameSpotTheAddition@@UAEXXZ
+0077b0d0	?OnSerialise@CTCActivationTrigger@@MAEXAAVCPersistContext@@_N@Z
+004d43b9	??0CTCActivationTrigger@@QAE@AAVCThing@@@Z
+007327b0	?Copy@CTCClock@@UAEXABVCTCBase@@@Z
+008bfa60	??0CCreatureAction_GenericFireProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+008bfac0	??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+008bfb20	??0CCreatureAction_GenericAimProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+00906050	?OnCreate@CCombatSequence_GenericRangedAttack@@UAEXXZ
+00723570	?ConstructFromParams@CTCPhysicsStandard@@UAEXABVCTCParamsBase@@@Z
+00759900	?ConstructFromParams@CTCPhysicsRigidBody@@UAEXABVCTCParamsBase@@@Z
