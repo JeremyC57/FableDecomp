@@ -1,13 +1,17 @@
-// CGameScriptInterface::ShowOnScreenMessage(long a, const CCharString& text, long c, long d) const -- show the text through the game UI singleton (0x013B8790, 0x0043A2A0) as a wide string (CCharString::ToWideString @ 0x0099E480) with the three other arguments; the temporary is destroyed afterwards (0x0099B510)
+// CGameScriptInterface::ShowOnScreenMessage(const C2DVector& position, const CCharString& text, const CRGBColour& colour, const CCharString& fontName) const -- show the text through the game UI singleton (0x013B8790, 0x0043A2A0) as a wide string (CCharString::ToWideString @ 0x0099E480) with the three other arguments; the temporary is destroyed afterwards (0x0099B510)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00892810, length 55 bytes.
 // Callees: CCharString::ToWideString @ 0x0099E480 (hidden result pointer), the game UI call @ 0x0043A2A0 (labelled ShowOnScreenMessage_FormatDisplay), CWideString::~CWideString @ 0x0099B510. Shape: no frame: the wide temporary is homed in the dead slot of the last argument, the UI pointer taken into esi before the pushes, `ret 10h`.
-// Leaf: ShowOnScreenMessage
+// Leaf: ?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z
+// Name fix (PLAN3 S2_E2Y, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CGameScriptInterface);
+//   the local model declares it public virtual const, taking the PDB (const C2DVector&, const CCharString&, const CRGBColour&, const CCharString&) (forward-declared;
+//   the third of the three overloads: 0x00892780 and 0x008927B0 hold the other two, in Ego_r order); its stand-in callee keeps its HEAD spelling and takes the reference's address as the same 32-bit word it took before (same code).
 struct CDisplayEngine_Retail;
 struct CPlayerManager_Retail;
 struct CMainGameComponent_Retail;
 struct CDefinitionManager_Retail;
 class CWorld;
 class CCharString;
+class C2DVector;                                       // the PDB parameter type (forward declaration)
 class CScriptThing;
 struct CDefPointer_Retail;
 typedef unsigned short wchar_t;                // VC7.1 without /Zc:wchar_t: the type of L""
@@ -69,11 +73,11 @@ protected:
     long GetMinWorldFrameForMessages() const;   // 0x006E7510
     long GetMaxWorldFrameForMessages() const;       // 0x006E7530
 public:
-    void ShowOnScreenMessage(long a, const CCharString& text, long c, long d) const;
+    virtual void ShowOnScreenMessage(const C2DVector& position, const CCharString& text, const CRGBColour& colour, const CCharString& fontName) const;
 };
 
-void CGameScriptInterface::ShowOnScreenMessage(long a, const CCharString& text, long c, long d) const
+void CGameScriptInterface::ShowOnScreenMessage(const C2DVector& position, const CCharString& text, const CRGBColour& colour, const CCharString& fontName) const
 {
     CGameUI_Retail* ui = g_pGameUI_013b8790;
-    ui->ShowOnScreenMessage(text.ToWideString(), a, c, d);
+    ui->ShowOnScreenMessage(text.ToWideString(), reinterpret_cast<long>(&position), reinterpret_cast<long>(&colour), reinterpret_cast<long>(&fontName));
 }

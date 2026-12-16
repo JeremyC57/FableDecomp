@@ -1,5 +1,7 @@
 // CAIStateGroup_SitInPub::Update() -- sit down on the seat, then idle while the idle action repeats, re-rolling the
-// Leaf: ?Update@CAIStateGroup_SitInPub@@UAEXXZ
+// Leaf: ?Update@CAIStateGroup_SitInPub@@MAEXXZ
+// Name fix (PLAN3 S2_E2Y, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_SitInPub);
+//   the local model declares it protected virtual (the override in the derived struct sits under `protected:`; nothing outside the class calls it).
 // Name fix (PLAN3 S2_STX, Ego_r.pdb / FableWin.pdb ?MoveToSeatAndSitDown@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z, as 0x0090F740 / 0x00945BD0
 //   bind it): the callee 0x009387C0 is protected, taking the enum EMovementType (MS forward enum, int-sized); the callee MoveToSeat 0x009385F0 keeps its HEAD spelling.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
@@ -120,6 +122,7 @@ public:
 };
 struct CAIStateGroup_SitInPub : CAIStateGroup_UsesSeat {
     CBaseIntelligentPointer PBuilding;          // +0x34 CIntelligentPointer<CThing>
+protected:
     virtual void Update();
 };
 

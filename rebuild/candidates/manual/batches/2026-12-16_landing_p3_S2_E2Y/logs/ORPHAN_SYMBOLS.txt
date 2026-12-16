@@ -1,0 +1,2 @@
+?ShowOnScreenMessage@CGameScriptInterface@@QBEXJABVCCharString@@JJ@Z	00892810
+?TryToRespawnDefNamed@CGameScriptInterface@@QBE?AVCScriptThing@@ABV2@ABVCCharString@@J@Z	00896120

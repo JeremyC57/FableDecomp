@@ -1,0 +1,5 @@
+orphan check: 2 symbols lose their last address
+orphan check: 2932 landed candidate objects
+orphan check: symbol cache 2932 hits, 0 compiled ($S/orphan_cache)
+  ?ShowOnScreenMessage@CGameScriptInterface@@QBEXJABVCCharString@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TryToRespawnDefNamed@CGameScriptInterface@@QBE?AVCScriptThing@@ABV2@ABVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared

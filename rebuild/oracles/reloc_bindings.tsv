@@ -46131,3 +46131,7 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?SetAnimation@CEngineInternalPrimitiveAnimatedMesh@@UAEXABVCEnginePrimitiveAnimation@@@Z	00bcfc50	00bcfc50
 ?s_tooFarDistanceSquared@?1??IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z@4MB	013bb6b8	0092ecd0
 ?$S1@?1??IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z@4IA	013bb6bc	0092ecd0
+?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ	00860300	00860300
+?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z	00892810	00892810
+?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z	00896120	00896120
+?Update@CAIStateGroup_SitInPub@@MAEXXZ	0094b740	0094b740

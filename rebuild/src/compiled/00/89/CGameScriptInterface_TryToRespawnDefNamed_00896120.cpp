@@ -1,9 +1,11 @@
-// CGameScriptInterface::TryToRespawnDefNamed(const CScriptThing& village, const CCharString& defName, long count) const -- asks the village component (interface 0x22) of the script thing to respawn the named def; the script thing of the respawned creature, else an empty script thing
+// CGameScriptInterface::TryToRespawnDefNamed(const CScriptThing& village, const CCharString& defName, const C3DVector& position) const -- asks the village component (interface 0x22) of the script thing to respawn the named def; the script thing of the respawned creature, else an empty script thing
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- the component through HasInterface + the ternary GetTC model (`((it == last || wanted < it->type) ? last : it)->component`) instead of the GetInterface out-pointer: the component loads straight into ecx for the call
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00896120, length 143 bytes.
 // Callees: CScriptThing virtual slot 11 (+0x2c, GetThing), the inlined CThing::GetInterface (LowerBound @ 0x0040F020, the key in the dead script-thing slot), CTCVillage::TryToRespawnDefNamed @ 0x0065B349,
 // CThing::GetScriptThing @ 0x004C7E50 (into the hidden result), CBaseClass::CBaseClass @ 0x0099A2D0 then the CScriptThing vtable @ 0x01238C8C and two zero words (the inline default ctor).
-// Leaf: TryToRespawnDefNamed
+// Leaf: ?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z
+// Name fix (PLAN3 S2_E2Y, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CGameScriptInterface);
+//   the local model declares it public virtual const, taking the PDB `const C3DVector&` position (forward-declared); its stand-in callee keeps its HEAD spelling and takes the reference's address as the same 32-bit word it took before (same code).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 #include "fable_compiler.h"
 #include <string.h>
@@ -136,6 +138,7 @@ struct CTCVillage_Retail {                          // interface type 0x22
 };
 class CWorld;
 struct CDefinitionManager_Retail;
+class C3DVector;                                       // the PDB parameter type (forward declaration)
 class CGameScriptInterface { public:
     virtual void v000();
     CWorld*                    World;               // +0x04 (engine/CGameScriptInterface.h)
@@ -143,16 +146,16 @@ class CGameScriptInterface { public:
     void*                      DisplayEngine;       // +0x0c
     CDefinitionManager_Retail* DefinitionManager;   // +0x10
     CPlayerManager*     PlayerManager;       // +0x14
-    CScriptThing TryToRespawnDefNamed(const CScriptThing& village, const CCharString& defName, long count) const;
+    virtual CScriptThing TryToRespawnDefNamed(const CScriptThing& village, const CCharString& defName, const C3DVector& position) const;
 };
 
-CScriptThing CGameScriptInterface::TryToRespawnDefNamed(const CScriptThing& village, const CCharString& defName, long count) const
+CScriptThing CGameScriptInterface::TryToRespawnDefNamed(const CScriptThing& village, const CCharString& defName, const C3DVector& position) const
 {
     CThing* thing = village.GetThing();
     if (thing && !thing->m_dead) {
         if (thing->HasInterface(0x22)) {
             CTCVillage_Retail* component = thing->GetTC<CTCVillage_Retail>(0x22);
-            CThing* creature = component->TryToRespawnDefNamed(defName, count);
+            CThing* creature = component->TryToRespawnDefNamed(defName, reinterpret_cast<long>(&position));
             if (creature)
                 return creature->GetScriptThing();
         }

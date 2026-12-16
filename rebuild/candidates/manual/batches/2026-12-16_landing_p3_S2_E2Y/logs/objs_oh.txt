@@ -1,0 +1,1 @@
+$S/land_p3_S2_E2Y/own_head/00860300.obj $S/land_p3_S2_E2Y/own_head/00892810.obj $S/land_p3_S2_E2Y/own_head/00896120.obj $S/land_p3_S2_E2Y/own_head/0094b740.obj

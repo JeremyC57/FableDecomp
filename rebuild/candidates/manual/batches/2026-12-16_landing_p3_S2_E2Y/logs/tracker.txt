@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00860300	rtti_identified	->	agree_pdb	1	?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ
+MOVE	00892810	rtti_identified	->	agree_pdb	1	?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z
+MOVE	00896120	rtti_identified	->	agree_pdb	1	?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z
+MOVE	0094b740	rtti_identified	->	agree_pdb	1	?Update@CAIStateGroup_SitInPub@@MAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

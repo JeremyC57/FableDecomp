@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00860300   MATCH            PASS   IsValid
+00892810   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00892810   WARN RELOC_NAME: ?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+00892810   WARN RELOC_NAME: ?ShowOnScreenMessage@CGameUI_Retail@@QAEXABVCWideString@@JJJ@Z -> 0043a2a0 labelled 'CPlayerGui::AddScriptScreenText'
+00892810   RELOCATION_MATCH PASS   ShowOnScreenMessage
+00896120   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00896120   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00896120   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00896120   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00896120   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00896120   RELOCATION_MATCH PASS   TryToRespawnDefNamed
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_UsesSeat (engine/CAIStateGroup_UsesSeat.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_SitInPub (engine/CAIStateGroup_SitInPub.h)
+0094b740   WARN RELOC_NAME: ?RemoveCustomer@CTCPub@@QAEXPAVCThing@@@Z -> 007ffdb0 labelled 'CTCGatherPointBase::RemoveAsUser'
+0094b740   RELOCATION_MATCH PASS   Update
+
+WINS: 4
+  00860300 MATCH CVillageTaskSecuritySweep::?IsValid@CVillageTaskSecuritySweep@@UBE_NXZ
+  00892810 RELOCATION_MATCH CGameScriptInterface::?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z
+  00896120 RELOCATION_MATCH CGameScriptInterface::?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z
+  0094b740 RELOCATION_MATCH CAIStateGroup_SitInPub::?Update@CAIStateGroup_SitInPub@@MAEXXZ
