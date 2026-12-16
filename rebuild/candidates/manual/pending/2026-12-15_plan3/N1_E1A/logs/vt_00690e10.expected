@@ -1,0 +1,4 @@
+00690e10.obj ??_7CCombatAction_GenericBreakOffDrain@@6B@ retail 0125bf6c slots 81 BAD notes 0
+  0 OK 00690e10 ??_ECCombatAction_GenericBreakOffDrain@@UAEPAXI@Z ??_G bytes EQ (30)
+  47 BAD 00690df0 ?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ want @CCombatAction_GenericBreakOffDrain_IsAbleToBeAttacked@4
+GATE2 BAD

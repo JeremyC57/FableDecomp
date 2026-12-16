@@ -1,0 +1,42 @@
+moves 39 expected 39
+
+MOVE	0044f6ba	rtti_identified	->	agree_pdb	1	??_GCPhysicsDef@@UAEPAXI@Z
+MOVE	0044f9d3	rtti_identified	->	agree_pdb	1	??_GCBonusItemDef@@UAEPAXI@Z
+MOVE	0044ff31	rtti_identified	->	agree_pdb	1	??_GCAugmentationDef@@UAEPAXI@Z
+MOVE	0045008f	rtti_identified	->	agree_pdb	1	??_GCGuildMasterDef@@UAEPAXI@Z
+MOVE	004594b1	rtti_identified	->	agree_pdb	1	??_GCThingSwitchDef@@UAEPAXI@Z
+MOVE	004d7cdd	rtti_identified	->	agree_pdb	1	??_GCSpotLightDef@@UAEPAXI@Z
+MOVE	004d8108	rtti_identified	->	agree_pdb	1	??_GCLookDef@@UAEPAXI@Z
+MOVE	004d8695	rtti_identified	->	agree_pdb	1	??_GCHighlightItemDef@@UAEPAXI@Z
+MOVE	004d8a10	rtti_identified	->	agree_pdb	1	??_GCGuardDef@@UAEPAXI@Z
+MOVE	004d8cb5	rtti_identified	->	agree_pdb	1	??_GCDrunkennessDef@@UAEPAXI@Z
+MOVE	004d8f75	rtti_identified	->	agree_pdb	1	??_GCTavernGameCoinBaseDef@@UAEPAXI@Z
+MOVE	004d9176	rtti_identified	->	agree_pdb	1	??_GCTeleporterDef@@UAEPAXI@Z
+MOVE	004d9345	rtti_identified	->	agree_pdb	1	??_GCFishingRodDef@@UAEPAXI@Z
+MOVE	004d9701	rtti_identified	->	agree_pdb	1	??_GCBettingDef@@UAEPAXI@Z
+MOVE	004da78b	rtti_identified	->	agree_pdb	1	??_GCCarryableDef@@UAEPAXI@Z
+MOVE	00690e10	rtti_identified	->	agree_pdb	1	??_GCCombatAction_GenericBreakOffDrain@@UAEPAXI@Z
+MOVE	0074ddd0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_RiseUp@@UAEPAXI@Z
+MOVE	0085bc20	rtti_identified	->	agree_pdb	1	??_GCCreatureActionHeroJump@@UAEPAXI@Z
+MOVE	008b8800	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_ChargeStrike@@UAEPAXI@Z
+MOVE	008be010	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_CastWillSummonSpell@@UAEPAXI@Z
+MOVE	008be270	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UAEPAXI@Z
+MOVE	008c0060	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_DiagonalStrafeBL@@UAEPAXI@Z
+MOVE	008c5cd0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_WaspQueenDie@@UAEPAXI@Z
+MOVE	008cc480	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_SummonerLightningOrbOutOf@@UAEPAXI@Z
+MOVE	008e4c40	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_IceTrollIcicleAssaultLoop@@UAEPAXI@Z
+MOVE	008e6e30	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_CastStrengthBerserk@@UAEPAXI@Z
+MOVE	008edb90	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_Die@@UAEPAXI@Z
+MOVE	008fee2d	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionGossip@@UAEPAXI@Z
+MOVE	008ff832	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_FireflyWander@@UAEPAXI@Z
+MOVE	008ffe7c	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_ThrowLogsOnFire@@UAEPAXI@Z
+MOVE	00900341	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_GameMaster@@UAEPAXI@Z
+MOVE	0090105e	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_CreatureIdleUnderground@@UAEPAXI@Z
+MOVE	00901cb7	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_BanditPlayDice@@UAEPAXI@Z
+MOVE	00903079	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_JackOfBladesBase@@UAEPAXI@Z
+MOVE	00945d20	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_GetItemOutOfPocket@@UAEPAXI@Z
+MOVE	00953470	split_fixable	->	agree_pdb	1	??1CCreatureAction_DragonTakeOffIntoFlying@@UAE@XZ
+MOVE	00953960	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_DragonTakeOffIntoFlying@@UAEPAXI@Z
+MOVE	0097b4c0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_JumpOutFromCover@@UAEPAXI@Z
+MOVE	00a379e0	rtti_identified	->	agree_pdb	1	??_GCClass@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

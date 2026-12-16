@@ -1,0 +1,5 @@
+0085bc20.obj ??_7CCreatureActionHeroJump@@6B@ retail 012766a4 slots 81 BAD notes 0
+  0 OK 0085bc20 ??_ECCreatureActionHeroJump@@UAEPAXI@Z ??_G bytes EQ (30)
+  4 BAD 0085baf0 ?FinishAction@CCreatureActionHeroJump@@UAEXXZ want @CCreatureActionHeroJump_FinishAction@4
+  49 BAD 0085b8a0 ?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ want @CCreatureActionHeroJump_IsPreventingNormalMovement@4
+GATE2 BAD
