@@ -53,7 +53,7 @@ Each row carries a `// Naming (N3 S1_LV1)` or `// Naming (N3 S1_SIG3)` comment w
 |---|---|
 | header policy | 24 staged sources, 0 gained warnings (3 NOTE: declarations added to HEAD-debt local models of CDefClassBase / CTCTavernGame) |
 | tables | 16 add, misses 0; multi-target 44 -> 44, none new; self_symbols 19 replaced + 5 added, 2+-address symbols 1027 -> 1027 |
-| 3d orphans | 19 symbols lose their last address; 25,472 landed candidate objects; 0 orphans |
+| 3d orphans | 19 symbols lose their last address; 25,471 landed candidate objects; 0 orphans |
 | regrade | 24 / 24 MATCH or RELOCATION_MATCH with test PASS (strict headers + strict leaf) |
 | pk_all (step 5) | NEQ 0 gained (NEQ_AMBIG included); debt copies changed 0; 4 owner NEQ copies unchanged from HEAD |
 | vtgate2 | 2 objects with a vftable, 2 OK, no VT_ACCEPT |
@@ -65,7 +65,7 @@ Each row carries a `// Naming (N3 S1_LV1)` or `// Naming (N3 S1_SIG3)` comment w
 **N1_TOOLS3 lines:**
 - Debt copies changed: 0.
 - No-home pick-any copies: 0 gained, 0 booked, 0 stopping.
-- Orphan census: 19 symbols, 25,472 candidates, 0 orphans.
+- Orphan census: 19 symbols, 25,471 candidates, 0 orphans.
 
 **Known gaps, checked by hand:**
 - (1) Same-object callee: none of these rows defines a COMDAT it calls, except the unchanged HEAD-debt CGameEvent ctor copies.
