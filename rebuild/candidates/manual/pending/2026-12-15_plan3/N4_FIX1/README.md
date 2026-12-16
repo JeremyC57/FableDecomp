@@ -109,3 +109,15 @@ The sweep's lists are in `logs/`:
 - `SWEEP_ORPHANS.tsv`: orphan_check's verdicts;
 - `SWEEP_CACHED_ORPHANS.tsv`: the cache cross-check;
 - `sweep_tools/`: the lane scripts.
+
+## Includer check (coordinator, after N1_E1C's thin-row include gap)
+No landed row includes a source this kit changes. At origin `36a99fe944`, a case-insensitive `git grep` over `rebuild/src`,
+`rebuild/tests` and `rebuild/include` was run for:
+- the three changed sources:
+  - `C3DMeshFileEngineMaterialChunk_C3DMeshFileEngineMaterialChunk_00ac56f0.cpp`;
+  - `CTCDParticleEmitter_Create_006e11f0.cpp`;
+  - `CThingSearchTools_GetAllThings_006c1dd0.cpp`;
+- 0x0049CDD0's source (table-only change);
+- any `#include` naming 00ac56f0, 006e11f0, 006c1dd0 or 0049cdd0.
+
+Each search found 0 hits. No source is renamed, deleted or thin-rowed.
