@@ -4,7 +4,7 @@
 // PDB CDynamicList layout436 has derived fields+30; native CChangingStateComponent base ends15C.
 // NativeVT1246E44 slot142 ResetPositions=5416B0; base RemoveChild533BC0; pointer std::find535FE4 fastcall ret8; memmoveBFEAE6.
 // PDB names list CDynamicList::RemoveChild,DeleteChild,GetDataFromDef consecutively; native slots64/148 distinguish the two index domains.
-// Leaf: DeleteChild
+// Leaf: ?DeleteChild@CDynamicList@NUISystem@@UAEXK@Z
 #include <stddef.h>
 #include <string.h>
 #include "rebuild_abi.h"
@@ -34,11 +34,11 @@ struct ScrollingArray {CComponent** Start;CComponent** Finish;CComponent** Limit
  void erase(CComponent** pos){CComponent** next=pos+1;if(Finish!=next)memmove(pos,next,reinterpret_cast<char*>(Finish)-reinterpret_cast<char*>(next));--Finish;}
 };
 class CDynamicList { public:
- void* VTable;unsigned char ComponentPrefix[0xb0-4];ChildArray Children;unsigned char ComponentSuffix[0x15c-0xbc];
+ unsigned char ComponentPrefix[0xb0-4];ChildArray Children;unsigned char ComponentSuffix[0x15c-0xbc];
  long BInitialised;float PositionOffsetX,PositionOffsetY;long TopIndex,SelectionIndex,NumVisible;ScrollingArray ScrollingChildren;
  typedef void(CDynamicList::*ResetMethod)();
- void ResetPositions(){(this->*static_cast<ResetMethod*>(VTable)[142])();}
- void DeleteChild(unsigned long);
+ void ResetPositions(){(this->*(*reinterpret_cast<ResetMethod**>(this))[142])();}
+ virtual void DeleteChild(unsigned long);
 };
 #ifdef _MSC_VER
 FABLE_STATIC_ASSERT(offsetof(CDynamicList,Children)==0xb0);

@@ -1,5 +1,5 @@
 // NCreatureMode::CModeDragonLanded::FrameUpdate() -- while the target lives and the dragon has a look component (0x43): unless the target is within 12.5 units on the ground plane and almost straight down -Y from it (normalised direction . (0,-1,0) > 0.96), turn the head at the target when head turning is on; otherwise look 50 units ahead of the body
-// Leaf: ?FrameUpdate@CModeDragonLanded
+// Leaf: ?FrameUpdate@CModeDragonLanded@NCreatureMode@@UAEXXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Naming wave 18: g_InvSqrtMantissaTable is GFastOneOverSqrtTable (?GFastOneOverSqrtTable@@3PAKA); ChatGPT pass 10 audit, raw Ego_r public.
@@ -59,7 +59,7 @@ class CBaseObject;
 namespace NCreatureMode {
 class CModeBase {
 public:
-    void*               _vptr;                  // +0x00
+    virtual ~CModeBase();                       // +0x00 vptr (retail slot 0)
     CThingCreatureBase* Owner;                  // +0x04
     unsigned char       _pad08[0x6c];
     void FrameUpdate();                         // 0x0073AC50
@@ -68,7 +68,7 @@ class CModeDragonLanded : public CModeBase {
 public:
     CBaseIntelligentPointer PTarget;            // +0x74
     bool                    UseHeadTurning;     // +0x7C
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 void CModeDragonLanded::FrameUpdate()
 {

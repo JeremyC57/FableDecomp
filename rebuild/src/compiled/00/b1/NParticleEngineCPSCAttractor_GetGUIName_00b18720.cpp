@@ -1,5 +1,5 @@
 // NParticleEngine::CPSCAttractor::GetGUIName() -- the component's editor name: "Attractor"
-// Leaf: ?GetGUIName@CPSCAttractor@NParticleEngine@@
+// Leaf: ?GetGUIName@CPSCAttractor@NParticleEngine@@UBE?AVCCharString@@XZ
 // Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/b1/CActionDoCreatureAction_GetActionName_00b18720.cpp: vtable slot 6 of NParticleEngine::CPSCAttractor; Ego_r.pdb lists GetGUIName / StaticGetGUIName on the particle component classes; literal "Attractor"
 // (was: Faithful VC7.1 reconstruction of)
 //   NParticleEngine::CPSCAttractor::GetGUIName  (0x00b18720)
@@ -33,7 +33,7 @@ namespace NParticleEngine {
 class CPSCAttractor
 {
 public:
-    CCharString GetGUIName() const;
+    virtual CCharString GetGUIName() const;
 };
 }
 

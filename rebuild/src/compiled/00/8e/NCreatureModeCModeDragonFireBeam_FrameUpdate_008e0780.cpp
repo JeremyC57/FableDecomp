@@ -48,7 +48,7 @@ struct CModeStandBase : CModeBase {        // retail sizeof 0x68
 namespace NCreatureMode {
 class CModeDragonHover : public CModeStandBase { public: // retail sizeof 0x80
     unsigned char _hover[0x18];            // Filter +0x68, PTarget +0x74, UseHeadTurning +0x7c
-    void FrameUpdate();                    // 0x008DB460
+    virtual void FrameUpdate();            // 0x008DB460 (Ego_r + FableWin ?FrameUpdate@CModeDragonHover@NCreatureMode@@UAEXXZ)
 };
 struct CModeDragonFireBeam : CModeDragonHover {   // vtable 0x01285900
     long          Timer;                   // +0x80

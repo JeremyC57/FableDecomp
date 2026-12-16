@@ -1,0 +1,10 @@
+# leaf ?DeleteChild@CDynamicList@NUISystem@@UAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetPItem@ChildPointer@NUISystem@@QBEPAVCComponent@2@XZ
+NOADDR	NOADDR	-	-	strong	132	-	n	n	?FindChild@NUISystem@@YIPAPAVCComponent@1@PAPAV21@0ABQAV21@ABURandomAccessTag@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@ChildArray@NUISystem@@QBEPAUChildPointer@2@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@ChildArray@NUISystem@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??AChildArray@NUISystem@@QAEAAUChildPointer@1@K@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@ScrollingArray@NUISystem@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??AScrollingArray@NUISystem@@QAEAAPAVCComponent@1@K@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?erase@ScrollingArray@NUISystem@@QAEXPAPAVCComponent@2@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?ResetPositions@CDynamicList@NUISystem@@QAEXXZ

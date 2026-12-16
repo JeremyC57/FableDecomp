@@ -1,0 +1,2 @@
+HEAD	00787e12 (strong) v 0x00753E90 (strong): ?LookAtPos@CTCLook@@QAEXABVC3DVector@@J@Z
+HEAD	00b05a90 (strong) v 0x0099EBF0 (strong): ??0CCharString@@QAE@PBDJ@Z

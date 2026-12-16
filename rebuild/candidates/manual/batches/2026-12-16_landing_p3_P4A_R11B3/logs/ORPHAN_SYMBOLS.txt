@@ -1,0 +1,17 @@
+?DeleteChild@CDynamicList@NUISystem@@QAEXK@Z	00541230
+?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ	00714f60
+?FrameUpdate@CModeDragonHover@NCreatureMode@@QAEXXZ	008db460
+?FrameUpdate@CModeDragonLanded@NCreatureMode@@QAEXXZ	008db240
+?GetActionName@CActionPlayAnimation@NTCScriptedControl@@QAE?AVCCharString@@XZ	00903570
+?GetActionName@CActionPlayCombatAnimation@NTCScriptedControl@@QAE?AVCCharString@@XZ	009035f0
+?GetActionName@CActionTalkedTo@NTCScriptedControl@@QAE?AVCCharString@@XZ	00718d90
+?GetGUIName@CPSCAttractor@NParticleEngine@@QBE?AVCCharString@@XZ	00b18720
+?GetGUIName@CPSCRenderMesh@NParticleEngine@@QAE?AVCCharString@@XZ	00b05a90
+?GetHook@CActionEventCameraShake@NCreatureAction@@QAE?AVCCharString@@XZ	00692190
+?GetHook@CActionEventExplosion@NCreatureAction@@QAE?AVCCharString@@XZ	00692250
+?GetHook@CActionEventShot@NCreatureAction@@QAE?AVCCharString@@XZ	00692210
+?GetHook@CActionEventSound@NCreatureAction@@QAE?AVCCharString@@XZ	006921d0
+?GetHook@CActionEventTriggerParticle@NCreatureAction@@QAE?AVCCharString@@XZ	00692150
+?GetRHSet@CTCPhysicsRigidBody@@QBE?AVCRightHandedSet@@M@Z	00759b40
+?ResetTrap@CTCProjectileTrap@@QAEXXZ	00787c34
+?UpdateTrap@CTCProjectileTrap@@QAEXXZ	00787e12

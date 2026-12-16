@@ -1,3 +1,4 @@
 // Empty member hook. __fastcall this=ecx.
-struct CTCProjectileTrap { void ResetTrap(); };
+// Leaf: ?ResetTrap@CTCProjectileTrap@@MAEXXZ
+struct CTCProjectileTrap { protected: virtual void ResetTrap(); public: };
 void CTCProjectileTrap::ResetTrap() {}

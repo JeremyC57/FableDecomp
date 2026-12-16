@@ -1,7 +1,7 @@
-// NPlayerGui::CDrawAbilityButtonsPC::GetAbilityPositionMapping(std::vector<long>& mapping) -- fill the PC ability-button layout table: clear the vector and append 1, 2, -1
-// Leaf: ?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+// NPlayerGui::CDrawAbilityButtonsPC::GetAbilityButtonMapping(std::vector<long>& mapping) -- fill the PC ability-button layout table: clear the vector and append 1, 2, -1
+// Leaf: ?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006579e0, 209 bytes, thiscall, `ret 4` (`this` unused).
-// Identity (probable): vtable 0x0125A7D8 (NPlayerGui::CDrawAbilityButtonsPC) slot 5; Ego_r.pdb gives CDrawAbilityButtonsPC two protected virtual overrides, GetAbilityButtonMapping and GetAbilityPositionMapping; this one returns 1, 2, -1 -- the -1-terminated form its expression twin GetExpressionPositionMapping 0x00657BA0 (0, 1, -1) shares -- so the position mapping (the button/position split is by those values).
+// Identity (R11d, 2026-12-16): vtable 0x0125A7D8 (NPlayerGui::CDrawAbilityButtonsPC) slot 5. Both PDBs' TPI introduce CDrawAbilityButtons::GetAbilityButtonMapping at slot 5 and GetAbilityPositionMapping at slot 6 (Ego_r.pdb and FableWin.pdb, vtable offsets 20 / 24); the retail base bodies agree (0x0064D593 Button slot 5, 0x0064D5E1 Position slot 6), and both PDBs' object order is Button then Position. So this slot-5 override is GetAbilityButtonMapping (was spelt GetAbilityPositionMapping, a value-based guess; the source file keeps its old name).
 // Callees: memmove 0x00BFEAE6 (clear's __copy_trivial), std::vector<long>::_M_insert_overflow(pointer, const long&,
 //   const __true_type&, size_type, bool) 0x00440990 (the bound protected IAE spelling).
 // Shape (family L025): STLport 4.6 `clear()` = erase(begin(), end()) through __copy_trivial (`last == first ? result :
@@ -124,7 +124,7 @@ protected:
     void GetExpressionPositionMapping(std::vector<long>& mapping);
 };
 }
-void NPlayerGui::CDrawAbilityButtonsPC::GetAbilityPositionMapping(std::vector<long>& mapping)
+void NPlayerGui::CDrawAbilityButtonsPC::GetAbilityButtonMapping(std::vector<long>& mapping)
 {
     mapping.clear();
     mapping.push_back(1);

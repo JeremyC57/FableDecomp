@@ -37,7 +37,7 @@ namespace NParticleEngine {
 class CPSCAttractor
 {
 public:
-    CCharString GetGUIName() const;
+    virtual CCharString GetGUIName() const;   // retail slot 6 (P4A_R11B3: the self is UBE)
 };
 }
 

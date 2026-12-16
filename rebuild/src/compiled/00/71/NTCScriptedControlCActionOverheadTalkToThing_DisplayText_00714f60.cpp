@@ -1,5 +1,5 @@
 // NTCScriptedControl::CActionOverheadTalkToThing::DisplayText() -- decide whether the current line is long enough (25+ characters) to scroll; a short line goes straight to the creature's emote icon for the line's duration
-// Leaf: ?DisplayText@CActionOverheadTalkToThing@
+// Leaf: ?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Naming wave 18: the global stand-in g_FrameRate (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -92,7 +92,7 @@ public:
 
 class CActionOverheadTalkToThing : public CActionTalkBase {
 public:
-    virtual void DisplayText();
+    protected: virtual void DisplayText(); public:
     bool ScrollText;                               // +0x90
     bool FinishedScroll;                           // +0x91
 };

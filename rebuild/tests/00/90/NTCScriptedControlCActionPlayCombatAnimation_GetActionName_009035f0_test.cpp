@@ -19,7 +19,7 @@ private:
 namespace NTCScriptedControl {
 class CActionPlayCombatAnimation {
 public:
-    CCharString GetActionName();
+    virtual CCharString GetActionName() const;   // retail slot 4 (P4A_R11B3: the self is UBE)
     // some data so 'this' is a real object (unused by the body)
     int m_dummy;
 };

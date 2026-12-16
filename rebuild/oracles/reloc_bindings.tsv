@@ -7650,7 +7650,7 @@ __imp__accept@12	01440524	008f8ea0
 ??_7CActionEventShot@NCreatureAction@@6B@	0125c13c	00695560
 ?RemoveFromCombat@CTCCombat@@QAEXXZ	00733580	008d8fe0
 ?CountLivingHelpers@CTCBoss@@QAEJXZ	007aeec0	008dffd0
-?FrameUpdate@CModeDragonHover@NCreatureMode@@QAEXXZ	008db460	008e0780
+?FrameUpdate@CModeDragonHover@NCreatureMode@@UAEXXZ	008db460	008e0780
 ?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@QAEXXZ	008db620	008e0780
 ?UpdateBeam@CModeDragonFireBeam@NCreatureMode@@AAEXXZ	008db810	008e0780
 ?FindHitEvent@CModeBriarRoseConcentrate@NCreatureMode@@AAE_NXZ	008e79a0	008e8760

@@ -1,4 +1,5 @@
 // CTCPhysicsRigidBody::GetRHSet(float) -- the right-handed set interpolated between the old and the current frame by t, both axes fast-normalised
+// Leaf: ?GetRHSet@CTCPhysicsRigidBody@@UBE?AVCRightHandedSet@@M@Z
 // Naming wave 18: g_InvSqrtMantissaTable is GFastOneOverSqrtTable (?GFastOneOverSqrtTable@@3PAKA); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00759b40, length 494 bytes, `ret 8` (hidden CRightHandedSet result + t).
 // Vtable slot 71 of CTCPhysicsRigidBody (0x0126996C); same body as CTCPhysicsStandard::GetRHSet 0x00723C80 with the members 0x18 higher.
@@ -45,10 +46,10 @@ class CRightHandedSet { public:
     CRightHandedSet(const C3DVector& up, const C3DVector& forward) : Up(up), Forward(forward) {}
 };
 struct CTCPhysicsRigidBody {
-    unsigned char _pad[0x68];
+    unsigned char _pad[0x68 - 0x04];   // after the vptr
     CRightHandedSet RHSet;      // +0x68
     CRightHandedSet OldRHSet;   // +0x80
-    CRightHandedSet GetRHSet(float t) const;
+    virtual CRightHandedSet GetRHSet(float t) const;
 };
 
 CRightHandedSet CTCPhysicsRigidBody::GetRHSet(float t) const

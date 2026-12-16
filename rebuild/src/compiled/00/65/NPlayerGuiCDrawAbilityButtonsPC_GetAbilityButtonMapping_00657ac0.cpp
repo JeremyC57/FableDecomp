@@ -1,7 +1,7 @@
-// NPlayerGui::CDrawAbilityButtonsPC::GetAbilityButtonMapping(std::vector<long>& mapping) -- fill the PC ability-button layout table: clear the vector and append 2, 3, 1
-// Leaf: ?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+// NPlayerGui::CDrawAbilityButtonsPC::GetAbilityPositionMapping(std::vector<long>& mapping) -- fill the PC ability-button layout table: clear the vector and append 2, 3, 1
+// Leaf: ?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00657ac0, 209 bytes, thiscall, `ret 4` (`this` unused).
-// Identity (probable): vtable 0x0125A7D8 (NPlayerGui::CDrawAbilityButtonsPC) slot 6; returns 2, 3, 1 like the expression button mapping 0x00657C80 (see 0x006579E0 for the split).
+// Identity (R11d, 2026-12-16): vtable 0x0125A7D8 (NPlayerGui::CDrawAbilityButtonsPC) slot 6. Both PDBs' TPI introduce CDrawAbilityButtons::GetAbilityButtonMapping at slot 5 and GetAbilityPositionMapping at slot 6 (Ego_r.pdb and FableWin.pdb, vtable offsets 20 / 24); the retail base bodies agree (0x0064D593 Button slot 5, 0x0064D5E1 Position slot 6), and both PDBs' object order is Button then Position. So this slot-6 override is GetAbilityPositionMapping (was spelt GetAbilityButtonMapping, a value-based guess; the source file keeps its old name).
 // Callees: memmove 0x00BFEAE6 (clear's __copy_trivial), std::vector<long>::_M_insert_overflow(pointer, const long&,
 //   const __true_type&, size_type, bool) 0x00440990 (the bound protected IAE spelling).
 // Shape (family L025): STLport 4.6 `clear()` = erase(begin(), end()) through __copy_trivial (`last == first ? result :
@@ -124,7 +124,7 @@ protected:
     void GetExpressionPositionMapping(std::vector<long>& mapping);
 };
 }
-void NPlayerGui::CDrawAbilityButtonsPC::GetAbilityButtonMapping(std::vector<long>& mapping)
+void NPlayerGui::CDrawAbilityButtonsPC::GetAbilityPositionMapping(std::vector<long>& mapping)
 {
     mapping.clear();
     mapping.push_back(2);

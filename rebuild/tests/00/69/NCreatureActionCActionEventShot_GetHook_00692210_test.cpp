@@ -17,7 +17,7 @@ public:
 namespace NCreatureAction {
 class CActionEventShot {
 public:
-    CCharString GetHook();
+    virtual CCharString GetHook() const;   // retail slot 2 (P4A_R11B3: the self is ?GetHook@CActionEventShot@NCreatureAction@@UBE?AVCCharString@@XZ)
     int m_dummy;
 };
 }

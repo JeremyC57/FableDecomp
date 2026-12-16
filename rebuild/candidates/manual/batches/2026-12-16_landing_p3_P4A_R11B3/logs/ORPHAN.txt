@@ -1,0 +1,21 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16281 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 3539 landed candidate objects
+orphan check: symbol cache 3539 hits, 0 compiled ($S/orphan_cache)
+  ?DeleteChild@CDynamicList@NUISystem@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CModeDragonHover@NCreatureMode@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CModeDragonLanded@NCreatureMode@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionName@CActionPlayAnimation@NTCScriptedControl@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionName@CActionPlayCombatAnimation@NTCScriptedControl@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionName@CActionTalkedTo@NTCScriptedControl@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCAttractor@NParticleEngine@@QBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCRenderMesh@NParticleEngine@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventCameraShake@NCreatureAction@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventExplosion@NCreatureAction@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventShot@NCreatureAction@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventSound@NCreatureAction@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventTriggerParticle@NCreatureAction@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRHSet@CTCPhysicsRigidBody@@QBE?AVCRightHandedSet@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetTrap@CTCProjectileTrap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateTrap@CTCProjectileTrap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

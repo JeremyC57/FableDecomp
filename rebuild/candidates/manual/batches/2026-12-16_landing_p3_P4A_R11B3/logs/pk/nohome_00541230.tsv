@@ -1,0 +1,8 @@
+??AChildArray@NUISystem@@QAEAAUChildPointer@1@K@Z
+??AScrollingArray@NUISystem@@QAEAAPAVCComponent@1@K@Z
+?GetPItem@ChildPointer@NUISystem@@QBEPAVCComponent@2@XZ
+?ResetPositions@CDynamicList@NUISystem@@QAEXXZ
+?begin@ChildArray@NUISystem@@QBEPAUChildPointer@2@XZ
+?erase@ScrollingArray@NUISystem@@QAEXPAPAVCComponent@2@@Z
+?size@ChildArray@NUISystem@@QBEKXZ
+?size@ScrollingArray@NUISystem@@QBEKXZ

@@ -1,0 +1,23 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 19912 landed candidate objects
+orphan check: symbol cache 19908 hits, 4 compiled ($S/orphan_cache)
+  ?DeleteChild@CDynamicList@NUISystem@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CModeDragonHover@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CModeDragonLanded@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionName@CActionPlayAnimation@NTCScriptedControl@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionName@CActionPlayCombatAnimation@NTCScriptedControl@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionName@CActionTalkedTo@NTCScriptedControl@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCAttractor@NParticleEngine@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCRenderMesh@NParticleEngine@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventCameraShake@NCreatureAction@@UBE?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetHook@CActionEventExplosion@NCreatureAction@@UBE?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetHook@CActionEventShot@NCreatureAction@@UBE?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetHook@CActionEventSound@NCreatureAction@@UBE?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetHook@CActionEventTriggerParticle@NCreatureAction@@UBE?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetOffsetVector@CTCPhysicsBase@@MBE?AVC2DVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRHSet@CTCPhysicsRigidBody@@UBE?AVCRightHandedSet@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetTrap@CTCProjectileTrap@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateTrap@CTCProjectileTrap@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared

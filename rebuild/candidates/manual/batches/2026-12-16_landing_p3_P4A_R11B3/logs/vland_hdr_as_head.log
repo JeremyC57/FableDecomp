@@ -1,0 +1,81 @@
+addr       parity           behav  name
+00692150   RELOCATION_MATCH PASS   GetHook
+00692190   RELOCATION_MATCH PASS   GetHook
+006921d0   RELOCATION_MATCH PASS   GetHook
+00692210   RELOCATION_MATCH PASS   GetHook
+00692250   RELOCATION_MATCH PASS   GetHook
+00714f60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00714f60   WARN SHARED_HEADER_AVAILABLE CTCEmoteIcon (engine/CTCEmoteIcon.h)
+00714f60   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+00714f60   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00714f60   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+00714f60   RELOCATION_MATCH PASS   DisplayText
+00718d90   RELOCATION_MATCH PASS   GetActionName
+00759b40   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00759b40   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00759b40   WARN SHARED_HEADER_AVAILABLE CTCPhysicsRigidBody (engine/CTCPhysicsRigidBody.h)
+00759b40   RELOCATION_MATCH PASS   GetRHSet
+00787c34   MATCH            PASS   ResetTrap
+00787e12   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CTrapDef (engine/CTrapDef.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CTCTrapBase (engine/CTCTrapBase.h)
+00787e12   RELOCATION_MATCH PASS   UpdateTrap
+008db240   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+008db240   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008db240   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+008db240   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008db240   RELOCATION_MATCH PASS   FrameUpdate
+00903570   RELOCATION_MATCH PASS   GetActionName
+006b13d0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+006b13d0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006b13d0   MATCH            PASS   GetOffsetVector
+008db460   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+008db460   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+008db460   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008db460   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+008db460   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008db460   RELOCATION_MATCH PASS   FrameUpdate
+00541230   RELOCATION_MATCH PASS   vfunc_148
+00b18720   WARN SHARED_HEADER_AVAILABLE CPSCAttractor (engine/CPSCAttractor.h)
+00b18720   RELOCATION_MATCH PASS   GetGUIName
+009035f0   RELOCATION_MATCH PASS   GetActionName
+00b05a90   RELOCATION_MATCH PASS   GetGUIName
+008e0780   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e0780   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e0780   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e0780   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008e0780   RELOCATION_MATCH PASS   FrameUpdate
+006579e0   WARN SHARED_HEADER_AVAILABLE CDrawAbilityButtons (engine/NPlayerGui_CDrawAbilityButtons.h)
+006579e0   WARN STANDIN_LEAF ?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z (catalog NPlayerGui::CDrawAbilityButtonsPC::GetAbilityPositionMapping; names another function)
+006579e0   RELOCATION_MATCH PASS   GetAbilityPositionMapping
+00657ac0   WARN SHARED_HEADER_AVAILABLE CDrawAbilityButtons (engine/NPlayerGui_CDrawAbilityButtons.h)
+00657ac0   WARN STANDIN_LEAF ?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z (catalog NPlayerGui::CDrawAbilityButtonsPC::GetAbilityButtonMapping; names another function)
+00657ac0   RELOCATION_MATCH PASS   GetAbilityButtonMapping
+
+WINS: 21
+  00692150 RELOCATION_MATCH NCreatureAction::CActionEventTriggerParticle::?GetHook@CActionEventTriggerParticle@NCreatureAction@@UBE?AVCCharString@@XZ
+  00692190 RELOCATION_MATCH NCreatureAction::CActionEventCameraShake::?GetHook@CActionEventCameraShake@NCreatureAction@@UBE?AVCCharString@@XZ
+  006921d0 RELOCATION_MATCH NCreatureAction::CActionEventSound::?GetHook@CActionEventSound@NCreatureAction@@UBE?AVCCharString@@XZ
+  00692210 RELOCATION_MATCH NCreatureAction::CActionEventShot::?GetHook@CActionEventShot@NCreatureAction@@UBE?AVCCharString@@XZ
+  00692250 RELOCATION_MATCH NCreatureAction::CActionEventExplosion::?GetHook@CActionEventExplosion@NCreatureAction@@UBE?AVCCharString@@XZ
+  00714f60 RELOCATION_MATCH NTCScriptedControl::CActionOverheadTalkToThing::?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ
+  00718d90 RELOCATION_MATCH NTCScriptedControl::CActionTalkedTo::?GetActionName@CActionTalkedTo@NTCScriptedControl@@UBE?AVCCharString@@XZ
+  00759b40 RELOCATION_MATCH CTCPhysicsRigidBody::?GetRHSet@CTCPhysicsRigidBody@@UBE?AVCRightHandedSet@@M@Z
+  00787c34 MATCH CTCProjectileTrap::?ResetTrap@CTCProjectileTrap@@MAEXXZ
+  00787e12 RELOCATION_MATCH CTCProjectileTrap::?UpdateTrap@CTCProjectileTrap@@MAEXXZ
+  008db240 RELOCATION_MATCH NCreatureMode::CModeDragonLanded::?FrameUpdate@CModeDragonLanded@NCreatureMode@@UAEXXZ
+  00903570 RELOCATION_MATCH NTCScriptedControl::CActionPlayAnimation::?GetActionName@CActionPlayAnimation@NTCScriptedControl@@UBE?AVCCharString@@XZ
+  006b13d0 MATCH CTCPhysicsBase::?GetOffsetVector@CTCPhysicsBase@@MBE?AVC2DVector@@XZ
+  008db460 RELOCATION_MATCH NCreatureMode::CModeDragonHover::?FrameUpdate@CModeDragonHover@NCreatureMode@@UAEXXZ
+  00541230 RELOCATION_MATCH NUISystem::CDynamicList::?DeleteChild@CDynamicList@NUISystem@@UAEXK@Z
+  00b18720 RELOCATION_MATCH NParticleEngine::CPSCAttractor::?GetGUIName@CPSCAttractor@NParticleEngine@@UBE?AVCCharString@@XZ
+  009035f0 RELOCATION_MATCH NTCScriptedControl::CActionPlayCombatAnimation::?GetActionName@CActionPlayCombatAnimation@NTCScriptedControl@@UBE?AVCCharString@@XZ
+  00b05a90 RELOCATION_MATCH NParticleEngine::CPSCRenderMesh::?GetGUIName@CPSCRenderMesh@NParticleEngine@@UBE?AVCCharString@@XZ
+  008e0780 RELOCATION_MATCH NCreatureMode::CModeDragonFireBeam::?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+  006579e0 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtonsPC::?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  00657ac0 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtonsPC::?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z

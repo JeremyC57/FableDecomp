@@ -1,0 +1,8 @@
+# leaf ?GetRHSet@CTCPhysicsRigidBody@@UBE?AVCRightHandedSet@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?AV0@M@Z
+NOADDR	NOADDR	-	-	pickany	142	-	n	n	?Normalise@C3DVector@@QAEXXZ
+EQ	EQ	00487050	b,c	pickany	46	46	n	n	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
