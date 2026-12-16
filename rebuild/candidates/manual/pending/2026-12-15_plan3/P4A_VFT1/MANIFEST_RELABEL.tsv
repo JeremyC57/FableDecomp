@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+0064d2e1	NPlayerGui::CDrawRenown	CDrawRenown	CDrawRenown	CDrawRenown
+0064d2fd	NPlayerGui::CDrawMorality	CDrawMorality	CDrawMorality	CDrawMorality
+0064d319	NPlayerGui::CDrawCrime	CDrawCrime	CDrawCrime	CDrawCrime
+0064d36d	NPlayerGui::CDrawAutoPickups	CDrawAutoPickups	CDrawAutoPickups	CDrawAutoPickups

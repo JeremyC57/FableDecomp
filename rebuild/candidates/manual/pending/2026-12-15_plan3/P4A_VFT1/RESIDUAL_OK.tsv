@@ -1,0 +1,2 @@
+symbol	reason
+??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z	P4A_VFT1: the text hits (CDrawBase::CDrawBase) are the home 0x0064CC65 and seven derived NPlayerGui CDraw* ctors (0x0064E2A6, 0x0064E92C, 0x0064E24F, 0x0064DD4D, 0x0064E83F, 0x0064DAB4, 0x0064F659) that call the same function under its PDB spelling ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z; step 3d (object census of 6,598 landed objects): 0 define or reference the stand-in spelling; no table line is left

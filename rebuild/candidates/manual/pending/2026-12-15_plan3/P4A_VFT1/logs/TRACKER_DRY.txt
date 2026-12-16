@@ -1,0 +1,32 @@
+moves 13
+MOVE	0064d2e1	split_fixable	->	agree_pdb	1	??0CDrawRenown@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	0064d2fd	split_fixable	->	agree_pdb	1	??0CDrawMorality@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	0064d319	split_fixable	->	agree_pdb	1	??0CDrawCrime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	0064d36d	split_fixable	->	agree_pdb	1	??0CDrawAutoPickups@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	00656ba2	split_fixable	->	agree_pdb	1	??0CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@ABVCCounter@@JM@Z
+MOVE	00656bd8	split_fixable	->	agree_pdb	1	??0CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@JJM@Z
+MOVE	00656c0a	split_fixable	->	agree_pdb	1	??0CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@QAE@JJM@Z
+MOVE	0125a4f0	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a504	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a550	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a55c	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a568	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a58c	rtti_conflict	->	agree_pdb	1	
+gain_spelling 0
+REC	0064d2e1	split_fixable	2	->	agree_pdb	1	??0CDrawRenown@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (0043b570,self)
+REC	0064d2fd	split_fixable	2	->	agree_pdb	1	??0CDrawMorality@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (0043b570,self)
+REC	0064d319	split_fixable	2	->	agree_pdb	1	??0CDrawCrime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (0043b570,self)
+REC	0064d36d	split_fixable	2	->	agree_pdb	1	??0CDrawAutoPickups@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (0043b570,self)
+REC	00656ba2	split_fixable	2	->	agree_pdb	1	??0CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@ABVCCounter@@JM@Z (0064f9a7,self)
+REC	00656bd8	split_fixable	2	->	agree_pdb	1	??0CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@JJM@Z (0064fa0f,self)
+REC	00656c0a	split_fixable	2	->	agree_pdb	1	??0CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@QAE@JJM@Z (0064fa77,self)
+REC	0125a550	rtti_conflict	1	->	agree_pdb	1	??_7CDrawRenown@NPlayerGui@@6B@ (0064d2e1)
+REC	0125a55c	rtti_conflict	1	->	agree_pdb	1	??_7CDrawMorality@NPlayerGui@@6B@ (0064d2fd)
+REC	0125a568	rtti_conflict	1	->	agree_pdb	1	??_7CDrawCrime@NPlayerGui@@6B@ (0064d319)
+REC	0125a58c	rtti_conflict	1	->	agree_pdb	1	??_7CDrawAutoPickups@NPlayerGui@@6B@ (0064d36d)
+REC	0125a4f0	rtti_conflict	1	->	agree_pdb	1	??_7CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@6B@ (00656ba2)
+REC	0125a504	rtti_conflict	1	->	agree_pdb	1	??_7CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@6B@ (00656c0a)
+REC	0064cc65	split_fixable	3	->	split_fixable	2	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (0064e1be,self) || ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX
+REC	00656795	split_fixable	3	->	split_fixable	3	??0CQuestInfoElement@@QAE@M@Z (0064a450) || ??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z (00656c77,self) || ??0CQuestInfoElement@NPlayerGui@@QAE@M@Z (00656ba2)
+REC	0064427c	-	None	->	-	None	
+REC	00644295	-	None	->	-	None	
