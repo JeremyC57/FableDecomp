@@ -17778,7 +17778,7 @@ address	symbol	status	leaf_given
 009e3970	?IsSigned@CPixelFormat@@QBE_NXZ	RELOCATION_MATCH	?IsSigned@CPixelFormat@@QBE_NXZ
 009e41a0	?SetExclusiveMode@CJoystick@@UAE_N_N@Z	MATCH	?SetExclusiveMode@CJoystick@@UAE_N_N@Z
 009e41b0	?Update@CJoystick@@UAEXXZ	MATCH	?Update@CJoystick@@UAEXXZ
-009e41c0	?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z	RELOCATION_MATCH	?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z
+009e41c0	?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z	MATCH	?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z
 009e4230	?EventScanStart@CJoystick@@MBE_NPAVCInputEventScanInfo@@PAVCInputEvent@@@Z	MATCH	?EventScanStart@CJoystick@@MBE_NPAVCInputEventScanInfo@@PAVCInputEvent@@@Z
 009e42c0	?ClearAllMaintainedEvents@CJoystick@@QAEXXZ	RELOCATION_MATCH	?ClearAllMaintainedEvents@CJoystick@@QAEXXZ
 009e42e0	?UpdateMaintainedEventPositions@CJoystick@@IAEXXZ	RELOCATION_MATCH	?UpdateMaintainedEventPositions@CJoystick@@IAEXXZ
@@ -30698,5 +30698,5 @@ address	symbol	status	leaf_given
 004df4a3	?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ	RELOCATION_MATCH	?GetForwardNavigationWidthExtension@CObstacleNavigatorExternalInterface@@UBEMXZ
 006cdb00	?GetConstantFPS@CGroundNavigatorExternalInterface@@UBEJXZ	RELOCATION_MATCH	?GetConstantFPS@CGroundNavigatorExternalInterface@@UBEJXZ
 006cdb10	?GetForwardNavigationWidthExtension@CGroundNavigatorExternalInterface@@UBEMXZ	RELOCATION_MATCH	?GetForwardNavigationWidthExtension@CGroundNavigatorExternalInterface@@UBEMXZ
-00a23c20	?CanAbortResourceLoad@C3DMeshLODInfo@@UBE_NJ@Z	RELOCATION_MATCH	?CanAbortResourceLoad@C3DMeshLODInfo@@UBE_NJ@Z
-00bb6dc0	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleDecalGroup@@UAE_NJ@Z	RELOCATION_MATCH	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleDecalGroup@@UAE_NJ@Z
+00a23c20	?CanAbortResourceLoad@C3DMeshLODInfo@@UBE_NJ@Z	MATCH	?CanAbortResourceLoad@C3DMeshLODInfo@@UBE_NJ@Z
+00bb6dc0	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleDecalGroup@@UAE_NJ@Z	MATCH	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleDecalGroup@@UAE_NJ@Z
