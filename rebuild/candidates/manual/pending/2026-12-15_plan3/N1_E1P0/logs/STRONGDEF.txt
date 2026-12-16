@@ -1,0 +1,3 @@
+HEAD	00bc6b50 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00be1e20 (pickany) v 0x00BE2540 (strong): ??0C2DAlphaMaskInfo@@QAE@XZ
+HEAD	00be1e20 (pickany) v 0x00BE24D0 (strong): ?Reset@C2DAlphaMaskInfo@@QAEXXZ
