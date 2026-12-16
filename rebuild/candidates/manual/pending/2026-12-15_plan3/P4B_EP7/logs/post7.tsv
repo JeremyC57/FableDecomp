@@ -1,0 +1,18 @@
+thunk	datum	thin_datum_symbol	table	descriptive
+01228b20	013b8788	?GUI_FONT_NAME@?A0x4df95ddb@@3VCCharString@@A	add	no descriptive line
+01228eb0	013b8af8	?EASY_KEY@?A0x8c22095a@@3VCCharString@@A	add	descriptive retired
+01228ff7	013b8bb4	?WEAPON_TITLE_STRING@?A0xf74d020b@@3VCCharString@@A	add	descriptive retired
+01229a00	013bad3c	?SClockTurnAnim@?A0x78fa9754@@3VCCharString@@A	replace	no descriptive line
+01229a40	013bad5c	?CLOCKWISE_90@?A0x5884ffc0@@3VCCharString@@A	add	descriptive retired
+01229a50	013bad60	?ANTI_CLOCKWISE_90@?A0x509b65e5@@3VCCharString@@A	add	descriptive retired
+01229a60	013bad64	?CLOCKWISE_180@?A0x48bbcb8a@@3VCCharString@@A	add	descriptive retired
+01229a70	013bad68	?ANTI_CLOCKWISE_180@?A0x40a451af@@3VCCharString@@A	add	descriptive retired
+0122a1d0	013bafd4	?DEFAULT_SLEEP_ANIM_NAME@?A0xe6ccb046@@3VCCharString@@A	add	no descriptive line
+0122a3f0	013bb71c	?PICK_UP_ANIM_NAME_LEVEL1@?A0x60ea13b6@@3VCCharString@@A	add	descriptive retired
+0122a400	013bb720	?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1@?A0x91701be9@@3VCCharString@@A	add	descriptive retired
+0122a410	013bb724	?PICK_UP_ANIM_NAME_LEVEL2@?A0x996f81cc@@3VCCharString@@A	add	descriptive retired
+0122a420	013bb728	?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2@?A0x814f2fa3@@3VCCharString@@A	add	descriptive retired
+0122a430	013bb72c	?NAME_OF_BITCHIN_BOWL@?A0x8950b586@@3VCCharString@@A	add	descriptive retired
+0122a8d0	013caa48	?OPEN_BRACKET@?A0x98352fb0@@3VCCharString@@A	add	no descriptive line
+0122a8e0	013caa4c	?CLOSE_BRACKET@?A0x902ab595@@3VCCharString@@A	add	descriptive retired
+0122a8f0	013caa50	?SEPARATOR@?A0x880a1bfa@@3VCCharString@@A	add	descriptive retired
