@@ -1,0 +1,8 @@
+# leaf ?GetNextNeighbour@CNavigatorBase@@UAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??YC2DVector@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPosition@CANavQuadTreeNode@@QBEABVC2DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetBlockedNode@CNavQuadTree@@SIPAVCNavBlockedQuadTreeNode@@XZ

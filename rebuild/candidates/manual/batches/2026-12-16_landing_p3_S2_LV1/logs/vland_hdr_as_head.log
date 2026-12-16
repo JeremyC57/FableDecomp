@@ -1,0 +1,55 @@
+addr       parity           behav  name
+008cef50   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008cef50   WARN SHARED_HEADER_AVAILABLE CCreatureAction_CastAssassinRush (engine/CCreatureAction_CastAssassinRush.h)
+008cef50   RELOCATION_MATCH PASS   CCreatureAction_CastAssassinRush
+008d03a0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008d03a0   WARN SHARED_HEADER_AVAILABLE CGameScriptThing (engine/CGameScriptThing.h)
+008d03a0   RELOCATION_MATCH PASS   SetToKillOnLevelUnload
+00902233   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00902233   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00902233   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToPlayerWithWeapon (engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h)
+00902233   RELOCATION_MATCH PASS   Initialise
+00957940   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00957940   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00957940   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00957940   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBehaviourBase (engine/CAIStateGroupBehaviourBase.h)
+00957940   RELOCATION_MATCH PASS   Initialise
+00966a90   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00966a90   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00966a90   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00966a90   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00966a90   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TavernServer (engine/CAIStateGroup_TavernServer.h)
+00966a90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00966a90   RELOCATION_MATCH PASS   InitCreaturePosition
+009f4e70   WARN SHARED_HEADER_AVAILABLE CMouse (engine/CMouse.h)
+009f4e70   WARN SHARED_HEADER_AVAILABLE CKeyboard (engine/CKeyboard.h)
+009f4e70   WARN SHARED_HEADER_AVAILABLE CJoystick (engine/CJoystick.h)
+009f4e70   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+009f4e70   MATCH            PASS   SetExclusiveMode
+00a18ea0   WARN SHARED_HEADER_AVAILABLE CNavigatorFlyer (engine/CNavigatorFlyer.h)
+00a18ea0   RELOCATION_MATCH PASS   MoveToPos
+00a1fb00   WARN SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+00a1fb00   RELOCATION_MATCH PASS   MoveToPos
+00a1fb50   WARN SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+00a1fb50   RELOCATION_MATCH PASS   MoveToPosProximity
+00a1fba0   WARN SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+00a1fba0   RELOCATION_MATCH PASS   MoveToNavLineOfSightProximity
+00a472f0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a472f0   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a472f0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+00a472f0   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a472f0   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a472f0   RELOCATION_MATCH PASS   GetNextNeighbour
+
+WINS: 11
+  008cef50 RELOCATION_MATCH CCreatureAction_CastAssassinRush::??0CCreatureAction_CastAssassinRush@@QAE@ABV0@@Z
+  008d03a0 RELOCATION_MATCH CGameScriptThing::?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z
+  00902233 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToPlayerWithWeapon::?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  00957940 RELOCATION_MATCH CAIStateGroupBehaviourBase::?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  00966a90 RELOCATION_MATCH CAIStateGroup_TavernServer::?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ
+  009f4e70 MATCH CInputManager::?SetExclusiveMode@CInputManager@@UAE_N_N@Z
+  00a18ea0 RELOCATION_MATCH CNavigatorFlyer::?MoveToPos@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z
+  00a1fb00 RELOCATION_MATCH CNavigatorAStar::?MoveToPos@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z
+  00a1fb50 RELOCATION_MATCH CNavigatorAStar::?MoveToPosProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+  00a1fba0 RELOCATION_MATCH CNavigatorAStar::?MoveToNavLineOfSightProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+  00a472f0 RELOCATION_MATCH CNavigatorBase::?GetNextNeighbour@CNavigatorBase@@UAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@@Z

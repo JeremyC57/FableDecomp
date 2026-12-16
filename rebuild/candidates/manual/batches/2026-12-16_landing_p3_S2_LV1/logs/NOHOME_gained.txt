@@ -1,0 +1,1 @@
+008cef50	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@ABV0@@Z	listed: unbooked, unreached

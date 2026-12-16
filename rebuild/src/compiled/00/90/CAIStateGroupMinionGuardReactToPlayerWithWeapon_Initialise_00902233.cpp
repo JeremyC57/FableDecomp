@@ -1,5 +1,9 @@
+// Leaf: ?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
 // CAIStateGroup_MinionGuardReactToPlayerWithWeapon::Initialise(CAIBrain&, CThingAICreature&, long, EScriptAIPriority, const CCharString&) -- clear the warning record and the player pointer, then the base initialisation.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00902233, length 97 bytes, `ret 14h`, frame pointer kept
+// Name fix (PLAN3 S2_LV1; T3 nf476): the priority is the MS forward enum EScriptAIPriority (Ego_r + FableWin), so the self is
+//   ?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z (was `...JJABVCCharString@@@Z`, a `long` priority) and the base call binds the 0x008FCEC0 self
+//   ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z (was the non-virtual stand-in ?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z). Bytes unchanged.
 // (`push ebp ; mov ebp,esp` with `leave`) and the size-optimised `and dword ptr [esi+14h],0` zero stores:
 // this translation unit was built with frame pointers and /Os, reproduced in-source with
 // `#pragma optimize("y", off)` + `#pragma optimize("s", on)` (the landed 0x00902045 sibling).
@@ -17,6 +21,7 @@ class CThing;
 class CAIBrain;
 class CThingAICreature;
 class CCharString;
+enum EScriptAIPriority;                    // MS forward enum (int-sized)
 
 class CBaseObject;
 struct CBaseIntelligentPointer {
@@ -37,7 +42,7 @@ struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x01231C4C
 class CAIStateGroupBase { public:
     virtual ~CAIStateGroupBase();
     unsigned char _pad[0x10];               // +0x04..+0x13
-    void Initialise(CAIBrain& brain, CThingAICreature& creature, long id, long priority, const CCharString& name);  // 0x008FCEC0
+    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long id, EScriptAIPriority priority, const CCharString& name);  // 0x008FCEC0
 };
 
 struct CAIStateGroup_MinionGuardReactToPlayerWithWeapon : CAIStateGroupBase {
@@ -45,10 +50,10 @@ struct CAIStateGroup_MinionGuardReactToPlayerWithWeapon : CAIStateGroupBase {
     long m_frameWarned;                     // +0x18
     long m_lastWarningId;                   // +0x1c
     CIntelligentPointer PPlayer;            // +0x20 CIntelligentPointer<CThingPlayerCreature>
-    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long id, long priority, const CCharString& name);
+    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long id, EScriptAIPriority priority, const CCharString& name);
 };
 
-void CAIStateGroup_MinionGuardReactToPlayerWithWeapon::Initialise(CAIBrain& brain, CThingAICreature& creature, long id, long priority, const CCharString& name)
+void CAIStateGroup_MinionGuardReactToPlayerWithWeapon::Initialise(CAIBrain& brain, CThingAICreature& creature, long id, EScriptAIPriority priority, const CCharString& name)
 {
     m_pWarningSource = 0;
     m_frameWarned = 0;

@@ -1,7 +1,10 @@
 // CAIStateGroupBehaviourBase::Initialise(brain, creature, priorityValue, priority, name) -- base Initialise, then cache the creature's perception (0x34), opinion-of-hero (0x4F) and creature-mode (0x31) components and run the slot-14 hook
-// Leaf: Initialise@CAIStateGroupBehaviourBase
+// Leaf: ?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00957940, length 216 bytes (`ret 14h`).
+// Name fix (PLAN3 S2_LV1; T3 nf476): the priority is the MS forward enum EScriptAIPriority (Ego_r + FableWin), so the self is
+//   ?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z (was `...JJABVCCharString@@@Z`, a `long` priority) and the base call binds the 0x008FCEC0 self
+//   ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z (was ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z). Bytes unchanged.
 // Callees: CAIStateGroupBase::Initialise(CAIBrain&, CThingAICreature&, long, EScriptAIPriority, const CCharString&)
 // @ 0x008FCEC0, CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound const @ 0x004365B0 (0x34, 0x4F) and non-const @ 0x0040F020
 // (0x31), own virtual slot 14 (+0x38).
@@ -12,6 +15,7 @@
 class CTCBase;
 class CCharString;
 class CThingAICreature;
+enum EScriptAIPriority;                                     // MS forward enum (int-sized)
 
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
@@ -65,7 +69,7 @@ class CAIStateGroupBase
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void OnInitialised();                   // slot 14 (+0x38)
-    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long value, long priority,
+    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long value, EScriptAIPriority priority,
                             const CCharString& name);    // 0x008FCEC0
     CAIBrain* PBrain;                               // +0x04
     unsigned char _pad08[0x0c];                     // +0x08
@@ -77,11 +81,11 @@ struct CAIStateGroupBehaviourBase : CAIStateGroupBase
     CTCPerceiveThing* PTCPerception;                // +0x1c
     CTCCreatureOpinionOfHero* PTCOpinion;           // +0x20
     CTCCreatureModeManager* PTCCreatureMode;        // +0x24
-    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long value, long priority,
+    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long value, EScriptAIPriority priority,
                             const CCharString& name);
 };
 
-void CAIStateGroupBehaviourBase::Initialise(CAIBrain& brain, CThingAICreature& creature, long value, long priority,
+void CAIStateGroupBehaviourBase::Initialise(CAIBrain& brain, CThingAICreature& creature, long value, EScriptAIPriority priority,
                                             const CCharString& name)
 {
     CAIStateGroupBase::Initialise(brain, creature, value, priority, name);

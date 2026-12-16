@@ -1,13 +1,25 @@
-// CNavigatorAStar::MoveToPosProximity(long a1, long a2, long a3, long a4, long a5, long a6, long a7, long a8, long a9, long a10, long a11, long a12) -- forward the twelve arguments to the route planner (0x00A1E5C0) with a 0 inserted after the fifth
+// CNavigatorAStar::MoveToPosProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool x6, float) -- forward to CalculateAndMoveToPosProximity (0x00A1E5C0) with a false first flag
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A1FB50, length 80 bytes.
-// Leaf: MoveToPosProximity
+// Leaf: ?MoveToPosProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
 // Callees: 0x00A1E5C0 (thiscall, 13 arguments; labelled CNavigatorAStar_MoveTowardGoal). Shape: no frame, each argument reloaded into eax/edx and pushed right to left, `ret 30h`.
+// Name fix (PLAN3 S2_LV1): was the non-virtual stand-in ?MoveToPosProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z with eleven / twelve `long` slots; now the RTTI-placed virtual
+//   ?MoveToPosProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z (Ego_r + FableWin; CNavigatorBase slot 4), and the callee 0x00A1E5C0 is bound as its self
+//   ?CalculateAndMoveToPosProximity@CNavigatorAStar@@AAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N222222M@Z (Ego_r + FableWin; was the stand-in
+//   ?MoveTowardGoal@CNavigatorAStar@@QAEXJJJJJJJJJJJJJ@Z). C3DVector is only referenced (forward declaration); ENavigatorReturn is the MS forward enum.
+//   The floats, references and bools are pushed as the same dwords; bytes unchanged.
+class C3DVector;
+enum ENavigatorReturn;                                // MS forward enum (engine/ENavigatorReturn.h)
 class CNavigatorAStar { public:
-    void MoveTowardGoal(long c1, long c2, long c3, long c4, long c5, long c6, long c7, long c8, long c9, long c10, long c11, long c12, long c13);   // 0x00A1E5C0
-    void MoveToPosProximity(long a1, long a2, long a3, long a4, long a5, long a6, long a7, long a8, long a9, long a10, long a11, long a12);
+private:
+    ENavigatorReturn CalculateAndMoveToPosProximity(const C3DVector& from, const C3DVector& to, float minProximity, float maxProximity, C3DVector& reached,
+        bool b1, bool b2, bool b3, bool b4, bool b5, bool b6, bool b7, float speed);   // 0x00A1E5C0 (private in Ego_r / FableWin)
+public:
+    virtual ENavigatorReturn MoveToPosProximity(const C3DVector& from, const C3DVector& to, float minProximity, float maxProximity, C3DVector& reached,
+        bool b1, bool b2, bool b3, bool b4, bool b5, bool b6, float speed);
 };
 
-void CNavigatorAStar::MoveToPosProximity(long a1, long a2, long a3, long a4, long a5, long a6, long a7, long a8, long a9, long a10, long a11, long a12)
+ENavigatorReturn CNavigatorAStar::MoveToPosProximity(const C3DVector& from, const C3DVector& to, float minProximity, float maxProximity, C3DVector& reached,
+    bool b1, bool b2, bool b3, bool b4, bool b5, bool b6, float speed)
 {
-    MoveTowardGoal(a1, a2, a3, a4, a5, 0, a6, a7, a8, a9, a10, a11, a12);
+    return CalculateAndMoveToPosProximity(from, to, minProximity, maxProximity, reached, false, b1, b2, b3, b4, b5, b6, speed);
 }

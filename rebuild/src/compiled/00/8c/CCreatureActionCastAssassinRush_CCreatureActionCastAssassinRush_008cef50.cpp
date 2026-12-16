@@ -13,19 +13,7 @@
 // +0x114 / +0x115 / +0x124 / +0x128 / +0x12c / +0x134 / +0x135.
 class CCreatureActionBase;
 
-class CCPPointerInfo { public:
-    long m_count;                           // +0x00 shared reference count
-};
-
-struct CCountedPointer_CCreatureActionBase {
-    CCreatureActionBase* Data;
-    CCPPointerInfo*      Info;
-    CCountedPointer_CCreatureActionBase(const CCountedPointer_CCreatureActionBase& other) : Data(other.Data), Info(other.Info)
-    {
-        if (Info)
-            ++Info->m_count;
-    }
-};
+#include "engine/CCountedPointer.h"                 // CCountedPointer<CCreatureActionBase> (Data +0, Info +4): copied with its count add-ref'd
 
 #include "engine/C3DVector.h"
 
@@ -42,7 +30,7 @@ class CCreatureAction_CastAssassinRush : public CCombatActionBase { public:   //
     unsigned char _pad121[3];               // +0x121
     float         Distance;                 // +0x124 (PDB +0x13c)
     long          Level;                    // +0x128 (PDB +0x140)
-    CCountedPointer_CCreatureActionBase FinalAction;   // +0x12c (PDB +0x144)
+    CCountedPointer<CCreatureActionBase> FinalAction;   // +0x12c (PDB +0x144)
     bool          UseCollision;             // +0x134 (PDB +0x14c)
     bool          IsZTargetting;            // +0x135 (PDB +0x14d)
     unsigned char _pad136[2];               // +0x136

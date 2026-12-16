@@ -1,7 +1,13 @@
-// CGameScriptThing::SetToKillOnLevelUnload(long kill) -- when the intelligent pointer at +0xc holds a live thing (not dead: +0x91 bit 0), forward the flag to it (CThing::SetToKillOnLevelUnload @ 0x004C9C40)
+// Leaf: ?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z
+// CGameScriptThing::SetToKillOnLevelUnload(bool kill) -- when the intelligent pointer at +0xc holds a live thing (not dead: +0x91 bit 0), forward the flag to it (CThing::SetToKillOnLevelUnload @ 0x004C9C40)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D03A0, length 64 bytes.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 three times (on +0xc; the pointer re-fetched for every access), CThing::SetToKillOnLevelUnload @ 0x004C9C40 (on the thing, the flag).
 // Shape: the intelligent pointer's address kept in esi, `ret 4`.
+// Name fix (PLAN3 S2_LV1): was the non-virtual stand-in ?SetToKillOnLevelUnload@CGameScriptThing@@QAEXJ@Z on a vptr-less pad; now the
+//   RTTI-placed virtual ?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z (Ego_r + FableWin); the model's vptr takes 4 of the leading
+//   pad bytes, so m_thing stays at +0x0c. The flag goes through as `bool`, as CThing::SetToKillOnLevelUnload(bool) takes it (Ego_r +
+//   FableWin ?SetToKillOnLevelUnload@CThing@@QAEX_N@Z, the 0x004C9C40 self); the callee's class is still the local CThing_Retail
+//   (T3 nf291: the CThing port), so its binding letters move to `QAEX_N` and only the class token stays wrong. Bytes unchanged.
 struct CTCGraphicAppearance_Retail;
 class CCharString { public:
     void* m_pData;
@@ -21,7 +27,7 @@ class CThing_Retail { public:
     unsigned char  _pad7c[0x15];
     unsigned char  m_dead : 1;                     // +0x91 bit 0
     unsigned char  m_91_1 : 7;
-    void SetToKillOnLevelUnload(long kill);        // 0x004C9C40
+    void SetToKillOnLevelUnload(bool kill);        // 0x004C9C40
     long GetCurrentStateGroupType();               // 0x006D5AE0 (the label "_Cons_val<...>" is propagated)
 };
 class CBaseObject;
@@ -42,12 +48,13 @@ public:
 };
 
 class CGameScriptThing { public:
-    unsigned char             _pad[0xc];
+    virtual void v00();                                     // +0x00 vptr
+    unsigned char             _pad[0xc - 4];
     CIntelligentPointer<CThing_Retail> m_thing;            // +0x0c
-    void SetToKillOnLevelUnload(long kill);
+    virtual void SetToKillOnLevelUnload(bool kill);
 };
 
-void CGameScriptThing::SetToKillOnLevelUnload(long kill)
+void CGameScriptThing::SetToKillOnLevelUnload(bool kill)
 {
     if (m_thing.GetPItem()) {
         if (!m_thing.GetPItem()->m_dead)

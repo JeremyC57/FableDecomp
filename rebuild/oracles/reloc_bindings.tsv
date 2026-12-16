@@ -2924,7 +2924,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CGameScriptThing@@6B@	012852cc	008cff60
 ?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_J@Z	0051ed80	008d0200
 ?InitFromThing@CGameScriptThing@@QAEXPAUCThing_Retail@@@Z	008cffe0	008d0200
-?SetToKillOnLevelUnload@CThing_Retail@@QAEXJ@Z	004c9c40	008d03a0
 ?GetCurrentStateGroupType@CThing_Retail@@QAEJXZ	006d5ae0	008d0470
 ?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ	006924c0	008d51d0
 ??_7CCreatureAction_FireMissileTest@@6B@	01285544	008d5200
@@ -3764,7 +3763,6 @@ _iswdigit	00bfede2	00a0ce90
 ??_7CANavQuadTreeNode@@6B@	0129cbbc	00a19c00
 ??_7CSB@@6B@	0129cc1c	00a19d00
 ?Notify@SubObject@@QAEXPAX@Z	00a155c0	00a1a150
-?MoveTowardGoal@CNavigatorAStar@@QAEXJJJJJJJJJJJJJ@Z	00a1e5c0	00a1fb00
 ?Erase@CRetailTree_erase00a21640@@QAEXPAUnode@1@@Z	00a21640	00a22130
 ?Insert@CRetailTree_00a221b0@@QAEPAUSIterator@N_00a20fe0@@PAU23@PAUSNode@@1ABUSValue@@1@Z	00a21d90	00a221b0
 ??1CListMember_00a21250@@QAE@XZ	00a21250	00a22330
@@ -13324,7 +13322,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?UpdateScan@CPhysicsForceModelBase@NCameraModes@@QAEXAAVCPhysicsCollisionPointsObject@2@ABVCWorldMap@@ABVC3DVector@@JM@Z	008fc430	008fadb0
 ?DoAttractToPoint@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ	008fa800	008fcbd0
 ?DoVelocityDamping@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ	008fa7e0	008fcc10
-?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	008fcec0	00902233
 ??0CActionMoveTo@NTCScriptedControl@@QAE@ABVC3DVector@@W4EMovementType@@M_N2@Z	007e71d0	00903bc0
 ??0CActionTurnToFacePosition@NTCScriptedControl@@QAE@ABVC3DVector@@M@Z	007185d0	00904cd0
 ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	008b8590	00904f60
@@ -13356,7 +13353,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_LeapLong@@QAE@AAVCThingCreatureBase@@0@Z	008b8190	00908e90
 ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z	008bc8c0	00909140
 ?FindCallHomeEvent@CAIStateGroup_MinionKidCalledToMother@@AAEPBVCMessageEvent@@XZ	0090ee20	0090eeb0
-?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	008fcec0	00957940
 ?GetFreeSeat@CTCTavern@@QAEPAVCThing@@PAV2@@Z	007babe0	0090fb60
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	0090fd20
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@UCMessageEventFilter_IsForThing@@@@@Z	00910cf0	00910d50
@@ -46128,3 +46124,15 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z	008c57e0	008c58f0
 ?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z	008c57f0	008c5980
 ?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z	004cd9c0	008d9220
+?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z	008d03a0	008d03a0
+?SetToKillOnLevelUnload@CThing_Retail@@QAEX_N@Z	004c9c40	008d03a0
+?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00902233	00902233
+?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00957940	00957940
+?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ	00966a90	00966a90
+?SetExclusiveMode@CInputManager@@UAE_N_N@Z	009f4e70	009f4e70
+?MoveToPos@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z	00a18ea0	00a18ea0
+?MoveToPos@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MAAV3@_N22222M@Z	00a1fb00	00a1fb00
+?CalculateAndMoveToPosProximity@CNavigatorAStar@@AAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N222222M@Z	00a1e5c0	00a1fb00
+?MoveToPosProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a1fb50	00a1fb50
+?MoveToNavLineOfSightProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a1fba0	00a1fba0
+?GetNextNeighbour@CNavigatorBase@@UAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@@Z	00a472f0	00a472f0

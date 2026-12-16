@@ -1,11 +1,14 @@
+// Leaf: ?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ
 // CAIStateGroup_TavernServer::InitCreaturePosition() -- place the server beside the pub when the state is runnable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00966A90, length 56 bytes (+ int3 padding).
 // Callees: virtual slot 11 (+0x2c, IsRunnable) on this, CBaseIntelligentPointer::GetPItem
 // @ 0x00A01B50 (PPub at +0x34, engine header CAIStateGroup_TavernServer.h),
 // CThingCreatureBase::AutoPlaceNearBuilding(CThingBuilding*, float) @ 0x00666EF0.
 // Shape: identical to CAIStateGroup_TavernKeeper::InitCreaturePosition @ 0x009681A0 with the pub
-// pointer at +0x34: runnable test, creature in a named local (edi) before the 5.0f push, long
-// result (`mov eax,1` / shared `xor eax,eax`). Base modelled locally (flattened header).
+// pointer at +0x34: runnable test, creature in a named local (edi) before the 5.0f push; the int-typed `&&` gives the
+// full-register `mov eax,1` / shared `xor eax,eax` exits of the PDB bool return (as 0x009681A0). Base modelled locally (flattened header).
+// Name fix (PLAN3 S2_LV1): was the non-virtual stand-in ?InitCreaturePosition@CAIStateGroup_TavernServer@@QAEJXZ; now the RTTI-placed
+//   protected virtual ?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ (Ego_r + FableWin, as the 0x009681A0 sibling).
 class CThingBuilding;
 
 class CBaseObject;
@@ -53,19 +56,17 @@ struct CAIStateGroup_TavernServer : CAIStateGroupBase {
     CIntelligentPointer<CThingBuilding> PTable;             // +0x24 CIntelligentPointer<CThingObject>
     CIntelligentPointer<CThingBuilding> PTankard;           // +0x2c CIntelligentPointer<CThingObject>
     CIntelligentPointer<CThingBuilding> PPub;               // +0x34 CIntelligentPointer<CThingBuilding>
-    long InitCreaturePosition();
+protected:
+    virtual bool InitCreaturePosition();
 };
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x00666EF0 ?AutoPlaceNearBuilding@CThingCreatureBase@@QAE_NPBVCThingBuilding@@M@Z (was ?AutoPlaceNearBuilding@CThingAICreature@@QAE_NPAVCThingBuilding@@M@Z)
 class CThingCreatureBase { public: bool AutoPlaceNearBuilding(CThingBuilding const*, float); };
-long CAIStateGroup_TavernServer::InitCreaturePosition()
+bool CAIStateGroup_TavernServer::InitCreaturePosition()
 {
-    if (IsRunnable()) {
-        CThingAICreature* creature = PBrain->Creature;
-        if (reinterpret_cast<CThingCreatureBase*>(creature)->AutoPlaceNearBuilding(PPub.GetPItem(), 5.0f))
-            return 1;
-    }
-    return 0;
+    CThingAICreature* creature;
+    return IsRunnable()
+        && (creature = PBrain->Creature, reinterpret_cast<CThingCreatureBase*>(creature)->AutoPlaceNearBuilding(PPub.GetPItem(), 5.0f));
 }
