@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/b8/global_ClearPrimitiveList_00b8fee0.cpp: 1 declarations added to the local model of CEngineInternalPrimitiveBase, which has a shared header

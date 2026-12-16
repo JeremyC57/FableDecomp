@@ -1,0 +1,4 @@
+old	new	address	note
+?CEngineInternalPrimitiveBase_ClearPrimitiveList@@YIXPAVCEngineInternalPrimitiveBase@@@Z	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z	00b4aaa0	the call / reference to 0x00B8FEE0 (respell_batch)
+?CEngineInternalPrimitiveBase_ClearPrimitiveList@@YIXPAVCEngineInternalPrimitiveBase@@@Z	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z	00b8fee0	the self (respell_batch)
+?CEngineInternalPrimitiveBase_ClearPrimitiveList@@YIXPAVCEngineInternalPrimitiveBase@@@Z	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z	00b93660	the call / reference to 0x00B8FEE0 (respell_batch)

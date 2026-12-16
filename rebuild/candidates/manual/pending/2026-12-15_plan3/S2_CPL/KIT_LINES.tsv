@@ -1,0 +1,3 @@
+# kit S2_CPL (N2 round 13): straddle B6d self 0x00B8FEE0 CEngineInternalPrimitiveBase::ClearPrimitiveList (static __fastcall) with its two wrong binders
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b8fee0	B6d_self_other	classmove	X_self	respell_existing_model	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z	00b4aaa0,00b8fee0,00b93660	
