@@ -1,3 +1,4 @@
 // Constant-return member: returns false. __fastcall this=ecx.
-class CTCPhysicsBase { public: bool IsOnAnyStationarySurface(); };
-bool CTCPhysicsBase::IsOnAnyStationarySurface() { return false; }
+// Leaf: ?IsOnAnyStationarySurface@CTCPhysicsBase@@UBE_NXZ
+class CTCPhysicsBase { public: virtual bool IsOnAnyStationarySurface() const; };
+bool CTCPhysicsBase::IsOnAnyStationarySurface() const { return false; }

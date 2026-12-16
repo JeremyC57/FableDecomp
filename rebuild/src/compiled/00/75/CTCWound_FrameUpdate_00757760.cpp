@@ -1,5 +1,5 @@
 // CTCWound::FrameUpdate() -- update every wound against the parent's texture-decal component and erase the dead ones
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCWound@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00757760, 132 bytes (+12 int3). __fastcall, `ret`. CTCWound vtable 0x012698B4 slot 9.
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020; CTCWound::CWound::Update(CTCTextureDecal*)
@@ -45,7 +45,7 @@ class CTCWound { public:
     unsigned char _pad_0x08[4];
     unsigned long LastFrameChanged;              // +0x0c
     CRetailList<CWound> Wounds;                  // +0x10
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 void CTCWound::FrameUpdate()
 {

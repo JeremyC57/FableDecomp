@@ -1,5 +1,5 @@
 // CTCKraken::OnInitialActivate() -- link the boss component and the kraken def, find the centre marker, reset the explosion list and the attack state, enter the boss's current phase, then make the kraken untargetable and clear its leave-experience-orbs override
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCKraken@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC8E0, 230 bytes (plain `ret`). Vtable 0x01241B94 (CTCKraken, rtti-vtables.tsv) slot 6.
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (twice: CTCBoss 0xAD, CTCTargeted 9),
@@ -105,7 +105,6 @@ typedef long EKrakenBossPhase;
 
 class CTCKraken {
 public:
-    void*                     __vfptr;                   // +0x00
     CThingCreatureBase*       ParentThing;               // +0x04 (CTCBase)
     unsigned char             _pad08[4];
     CDefPointer<CKrakenDef>   PKrakenDef;                // +0x0c
@@ -124,7 +123,7 @@ public:
     bool                      ReturnHeadToWater;         // +0x5c
     private: void GetCentreMarker(); public:                              // 0x007FBC90
     void SetPhase(EKrakenBossPhase phase);               // 0x007FC820
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 
 void CTCKraken::OnInitialActivate()

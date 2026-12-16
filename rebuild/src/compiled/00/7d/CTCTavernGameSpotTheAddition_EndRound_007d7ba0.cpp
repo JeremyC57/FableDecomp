@@ -1,4 +1,5 @@
 // CTCTavernGameSpotTheAddition::EndRound() -- end-of-game override: tavern-game hook, score = the time taken, and a won game with no best time yet (0) or a faster time flags a new best score; enters state 8
+// Leaf: ?EndRound@CTCTavernGameSpotTheAddition@@UAEXXZ
 // Retail: Fable.exe @ 0x007D7BA0, 101 bytes; CTCTavernGameSpotTheAddition vtable 0x0126F814 slot 33 (same slot as the landed
 //         CTCTavernGameShoveHaPenny::vfunc_33 0x007CF4C0).
 // Callees: CTCTavernGame::vfunc_33 0x005E9AA0 (non-virtual base call; manifest "CXMVPlaybackInfo" ctor label is a
@@ -15,7 +16,8 @@ struct CHeroStats {
 };
 
 class CTCTavernGame { public:
-    unsigned char _pad[0x21];
+    virtual void v00();
+    unsigned char _pad[0x1d];
     bool GameWon;                       // +0x21
     unsigned char _pad_0x22[0xa];
     float Score;                        // +0x2c
@@ -32,7 +34,7 @@ class CTCTavernGame { public:
 
 struct CTCTavernGameSpotTheAddition : CTCTavernGame {
     float CurrentTime;                  // +0xf4
-    void EndRound();
+    virtual void EndRound();
 };
 
 void CTCTavernGameSpotTheAddition::EndRound()

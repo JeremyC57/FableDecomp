@@ -1,5 +1,5 @@
 // CTCInventoryWeapons::OpenInventory() -- opens the base inventory, sets the inventory animation render box from the inventory def's box position and extents, then tells the front-end manager the screen opened
-// Leaf: OpenInventory@CTCInventoryWeapons
+// Leaf: ?OpenInventory@CTCInventoryWeapons@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2F27, length 131 bytes. Frame-pointer size TU: optimize("s", on).
 // Callees: CTCInventoryBase::OpenInventory() @ 0x005BD4EA (explicit base call), CTCInventoryBase::SetInventoryAnimRenderBox(
 // const C2DBoxF&) @ 0x005BC58F, the def's slot 1 on release, NUISystem::CManager::GetInstance() @ 0x0041E5F2 (__fastcall)
@@ -40,7 +40,8 @@ template <class T> class CDefPointer { public:
 };
 
 struct CTCInventoryBase_Weapons {
-    unsigned char _pad00[0x68];
+    virtual void v00();
+    unsigned char _pad00[0x64];
     CDefPointer<CInventoryDef> PDef;            // +0x68
     FABLE_FORCEINLINE CDefPointer<CInventoryDef> GetPDef() const { return PDef; }
     void OpenInventory();                       // 0x005BD4EA
@@ -66,7 +67,7 @@ namespace NUISystem { class CManager { public:
     static CManager* __fastcall GetInstance();          // 0x0041E5F2
 }; }
 class CTCInventoryWeapons : public CTCInventoryBase_Weapons { public:
-    void OpenInventory();
+    virtual void OpenInventory();
 };
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target

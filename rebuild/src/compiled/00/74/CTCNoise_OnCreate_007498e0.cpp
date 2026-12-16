@@ -1,5 +1,5 @@
 // CTCNoise::OnCreate() -- copy the owning thing's noise definition into the component, take its hearing distance, and set the lifetime: a timed noise lasts LifeTime seconds (+5 frames), a single-shot one 5 frames
-// Leaf: OnCreate
+// Leaf: ?OnCreate@CTCNoise@@UAEXXZ
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007498E0, length 160 bytes. Vtable slot 4 of CTCNoise (0x01268A74; catalog "vfunc_4",
@@ -81,7 +81,7 @@ class CTCNoise : public CTCBase { public:
     float DistanceCanBeHeardFrom;               // +0x44
     CIntelligentPointerConstThing Creator;      // +0x48
 public:
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCNoise::OnCreate()

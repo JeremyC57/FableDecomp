@@ -1,4 +1,5 @@
 // CTCSmashableBase::OnInitialActivate() -- persist the parent thing's game state when its smashable def says it is smashable
+// Leaf: ?OnInitialActivate@CTCSmashableBase@@MAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007EECF0, length 48 bytes.
 // Callees: CThing::SetThingScanInclusion(bool) @ 0x004C9C10; the def's virtual Destroy (slot 1) on the last release.
 // Layout: Ego_r.pdb CTCSmashableBase (0x18 bytes): LastWorldFrameHit +0x0c, Smashed +0x10, Definition +0x14
@@ -30,7 +31,7 @@ struct CDefPointer {
 };
 
 class CTCBase { public:
-    void*   __vftable;                                   // +0x00
+    virtual void v00();                                   // +0x00
     CThing* ParentThing;                                 // +0x04
     bool    ToBeRemoved;                                 // +0x08
     bool    IsInGlobalUpdateTCs;                         // +0x09
@@ -41,7 +42,7 @@ class CTCSmashableBase : public CTCBase { public:
     bool        Smashed;                                 // +0x10
     CDefPointer Definition;                              // +0x14
     CDefPointer GetDef() const { return Definition; }
-    void OnInitialActivate();
+    protected: virtual void OnInitialActivate(); public:
 };
 
 void CTCSmashableBase::OnInitialActivate()

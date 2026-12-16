@@ -1,5 +1,5 @@
 // CTCTrespasser::LeavingRegion() -- the trespasser has left: while the trespassed thing lives, end and drop the open trespass deeds in the owner's deed log (the main one, index 2, is ended but kept), forget the informed-occupants index and mark the trespassable as no longer trespassed (stamping the frame); then clear the trespassed thing and detach the opinion source if one was attached
-// Leaf: LeavingRegion
+// Leaf: ?LeavingRegion@CTCTrespasser@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007BAF00, length 368 bytes (plain `ret`, no frame pointer; Ego_r.pdb
 //   `?LeavingRegion@CTCTrespasser@@UAEXXZ`).
@@ -67,12 +67,13 @@ inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
 
 class CTCBase
 {
+public:
+    virtual void v00();
 protected:
     CWorld& GetWorld() const;   // 0x00686A70
 };
 
 class CTCTrespasser : public CTCBase { public:
-    void*         __vftable;                            // +0x00
     CThing*       ParentThing;                          // +0x04 (CTCBase)
     bool          ToBeRemoved;                          // +0x08
     bool          IsInGlobalUpdateTCs;                  // +0x09
@@ -86,7 +87,7 @@ class CTCTrespasser : public CTCBase { public:
     bool          AttachedOpinionSource;                // +0x2c
     CIntelligentPointer<CThing> TrespassingThing;               // +0x2d
     void ClearOpinionSource(CThing* thing) { GetWorld().GetOpinionReactionManager()->ClearOpinionSource(*thing, true); }
-    void LeavingRegion();
+    virtual void LeavingRegion();
 };
 
 void CTCTrespasser::LeavingRegion()

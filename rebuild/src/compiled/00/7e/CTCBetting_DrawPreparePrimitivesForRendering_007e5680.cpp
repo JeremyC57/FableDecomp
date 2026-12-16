@@ -1,6 +1,6 @@
 // CTCBetting::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) -- while betting input is on, draw the bet box and the player's money box at their def positions (screen fractions of the render target)
 // Retry 10b (getsw sweep, FIXES B-15): the base def is read through an inline getter `GetBaseDef()`; the plain member read gives the parked register/scheduling difference.
-// Leaf: DrawPreparePrimitivesForRendering
+// Leaf: ?DrawPreparePrimitivesForRendering@CTCBetting@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007E5680, 320 bytes, `ret 4`.
 // Callees: CDefClassBase::GetSubDef<CBettingDef> 0x007E5820, CDisplayManager::GetRenderTargetDimensions() 0x009BEDC0 on
@@ -102,14 +102,13 @@ struct CThingWithDef {
 
 class CTCBetting {
 public:
-    void*          __vftable;                   // +0x00 (CTCBase)
     CThingWithDef* ParentThing;                 // +0x04
     unsigned char  _pad08[0x10 - 0x08];
     std::vector<CEnginePrimitiveHandle> BetHandles;    // +0x10
     std::vector<CEnginePrimitiveHandle> MoneyHandles;  // +0x1c
     CWideString GetBetText();                   // 0x007E50C0
     CWideString GetPlayersMoney();              // 0x007E5570
-    void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
 };
 
 void CTCBetting::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)

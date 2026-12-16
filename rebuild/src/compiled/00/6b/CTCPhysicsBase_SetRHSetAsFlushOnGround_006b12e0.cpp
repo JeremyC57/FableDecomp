@@ -1,3 +1,4 @@
 // Empty member hook. __fastcall this=ecx.
-class CTCPhysicsBase { public: void SetRHSetAsFlushOnGround(); };
+// Leaf: ?SetRHSetAsFlushOnGround@CTCPhysicsBase@@UAEXXZ
+class CTCPhysicsBase { public: virtual void SetRHSetAsFlushOnGround(); };
 void CTCPhysicsBase::SetRHSetAsFlushOnGround() {}

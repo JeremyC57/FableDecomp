@@ -1,4 +1,5 @@
 // CTCInventoryExperience::ProcessButtonAHeld() -- base handler, then drive the held "add" spend event
+// Leaf: ?ProcessButtonAHeld@CTCInventoryExperience@@UAEXXZ
 // Naming wave 18: the global stand-in g_ExperienceSpendTimeScale (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail 0x00574647, 88 bytes (vtable 0x0124F108 slot 54).
@@ -44,11 +45,12 @@ public:
 };
 
 struct CTCInventoryBase {
+    virtual void v00();
     void ProcessButtonAHeld();                     // 0x005BC65B
 };
 
 class CTCInventoryExperience : public CTCInventoryBase { public:
-    unsigned char _pad_000[0x1C];
+    unsigned char _pad_000[0x18];
     long InventorySelectionState;                  // +0x01C
     unsigned char _pad_020[0x48];
     CInventoryDefPointer PDef;                     // +0x068
@@ -56,7 +58,7 @@ class CTCInventoryExperience : public CTCInventoryBase { public:
     ExperienceSpendEvent ExperienceSpendAdd;       // +0x1C8
     ExperienceSpendEvent ExperienceSpendRemove;    // +0x1D0
     void AddExperienceSpend();                     // 0x0057462C
-    void ProcessButtonAHeld();
+    virtual void ProcessButtonAHeld();
 };
 
 void CTCInventoryExperience::ProcessButtonAHeld()

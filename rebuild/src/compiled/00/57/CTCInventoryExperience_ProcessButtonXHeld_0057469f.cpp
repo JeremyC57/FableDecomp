@@ -9,7 +9,7 @@
 // at 0x01375550, read into a local BEFORE the def copy (retail loads it ahead of the add-ref). The def is reached through a local CDefPointer copy (inline add-ref under a null
 // test, `if (--refCount == 0) Destroy()` through vtable slot 1 with no null test, tail-jumped).
 // Retail offsets (the PDB header is 0x44 bytes wider ahead of the events), local model.
-// Leaf: ProcessButtonXHeld
+// Leaf: ?ProcessButtonXHeld@CTCInventoryExperience@@UAEXXZ
 // Naming wave 18: the global stand-in g_ExperienceSpendTimeScale (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 #pragma optimize("s", on)
@@ -46,11 +46,12 @@ public:
 };
 
 struct CTCInventoryBase {
+    virtual void v00();
     void ProcessButtonXHeld();                     // 0x005BC68E
 };
 
 class CTCInventoryExperience : public CTCInventoryBase { public:
-    unsigned char _pad_000[0x1C];
+    unsigned char _pad_000[0x18];
     long InventorySelectionState;                  // +0x01C
     unsigned char _pad_020[0x48];
     CInventoryDefPointer PDef;                     // +0x068
@@ -58,7 +59,7 @@ class CTCInventoryExperience : public CTCInventoryBase { public:
     ExperienceSpendEvent ExperienceSpendAdd;       // +0x1C8
     ExperienceSpendEvent ExperienceSpendRemove;    // +0x1D0
     void RemoveExperienceSpend();                  // 0x0057463B
-    void ProcessButtonXHeld();
+    virtual void ProcessButtonXHeld();
 };
 
 void CTCInventoryExperience::ProcessButtonXHeld()

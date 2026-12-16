@@ -1,0 +1,33 @@
+moves 30 expected 30
+
+MOVE	0053d3b0	agree_unverified	->	agree_pdb	1	?ChangeState@CMenuEntry@NUISystem@@UAEXK@Z
+MOVE	00574647	agree_unverified	->	agree_pdb	1	?ProcessButtonAHeld@CTCInventoryExperience@@UAEXXZ
+MOVE	0057469f	agree_unverified	->	agree_pdb	1	?ProcessButtonXHeld@CTCInventoryExperience@@UAEXXZ
+MOVE	005c2f27	agree_unverified	->	agree_pdb	1	?OpenInventory@CTCInventoryWeapons@@UAEXXZ
+MOVE	005c311a	agree_unverified	->	agree_pdb	1	?GetItemOfTypeInInventory@CTCInventoryWeapons@@UAEPAVCThing@@J@Z
+MOVE	006b11a0	agree_unverified	->	agree_pdb	1	?IsOnAnyStationarySurface@CTCPhysicsBase@@UBE_NXZ
+MOVE	006b12e0	agree_unverified	->	agree_pdb	1	?SetRHSetAsFlushOnGround@CTCPhysicsBase@@UAEXXZ
+MOVE	006b1360	agree_unverified	->	agree_pdb	1	?Move@CTCPhysicsBase@@UAEXXZ
+MOVE	00723c20	agree_unverified	->	agree_pdb	1	?GetFacingVector@CTCPhysicsStandard@@UBE?AVC3DVector@@M@Z
+MOVE	00723c80	agree_unverified	->	agree_pdb	1	?GetRHSet@CTCPhysicsStandard@@UBE?AVCRightHandedSet@@M@Z
+MOVE	007275c0	agree_unverified	->	agree_pdb	1	?OnCreate@CTCSimpleAppearanceMorph@@UAEXXZ
+MOVE	007498e0	agree_unverified	->	agree_pdb	1	?OnCreate@CTCNoise@@UAEXXZ
+MOVE	00750730	agree_unverified	->	agree_pdb	1	?OnCreate@CTCChest@@UAEXXZ
+MOVE	00757760	agree_unverified	->	agree_pdb	1	?FrameUpdate@CTCWound@@UAEXXZ
+MOVE	00757c90	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z
+MOVE	0076e260	agree_unverified	->	agree_pdb	1	?OnSetInLimbo@CTCWeaponTrail@@EAEX_N@Z
+MOVE	0077cb60	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCHighlightItem@@UAEXXZ
+MOVE	00787780	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCBob@@UAEXXZ
+MOVE	00799320	agree_unverified	->	agree_pdb	1	?OnDie@CTCShopKeeper@@UAEXXZ
+MOVE	007baf00	agree_unverified	->	agree_pdb	1	?LeavingRegion@CTCTrespasser@@UAEXXZ
+MOVE	007c7840	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCTurncoat@@UAEXXZ
+MOVE	007d7ba0	agree_unverified	->	agree_pdb	1	?EndRound@CTCTavernGameSpotTheAddition@@UAEXXZ
+MOVE	007da090	agree_unverified	->	agree_pdb	1	?SelectCard@CTCTavernGameCardBlackjack@@UAE_NXZ
+MOVE	007e5680	agree_unverified	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCBetting@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	007ea510	agree_unverified	->	agree_pdb	1	?OnCreate@CTCTargeted@@UAEXXZ
+MOVE	007eecf0	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCSmashableBase@@MAEXXZ
+MOVE	007f04b0	agree_unverified	->	agree_pdb	1	?OnCreate@CTCResurrectionItem@@UAEXXZ
+MOVE	007f5950	agree_unverified	->	agree_pdb	1	?GetTargetedPos@CTCTargetingBase@@UBE_NAAVC3DVector@@M@Z
+MOVE	007f98e0	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCTargetingSpirit@@UAEXXZ
+MOVE	007fc8e0	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCKraken@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

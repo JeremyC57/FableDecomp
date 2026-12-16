@@ -1,3 +1,4 @@
 // Empty member hook. __fastcall this=ecx.
-class CTCPhysicsBase { public: void Move(); };
+// Leaf: ?Move@CTCPhysicsBase@@UAEXXZ
+class CTCPhysicsBase { public: virtual void Move(); };
 void CTCPhysicsBase::Move() {}

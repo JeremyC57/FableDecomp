@@ -1,4 +1,5 @@
 // CTCChest::OnCreate() -- while the chest is open, clears the flag byte (+0x10) of the parent thing's interface-9 component when the thing has that interface
+// Leaf: ?OnCreate@CTCChest@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00750730, length 67 bytes (+ int3 padding). Vtable 0x0126957C
 // (CTCChest) slot 4.
@@ -42,11 +43,10 @@ class CThing { public:
 };
 
 class CTCChest { public:                           // vtable 0x0126957C
-    void*         __vftable;                // +0x00
     CThing*       ParentThing;              // +0x04 (CTCBase)
     unsigned char _pad08[0x28];             // +0x08 CTCContainerRewardHero, ChestOpener
     bool          ChestOpen;                // +0x30
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCChest::OnCreate()

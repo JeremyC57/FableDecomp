@@ -1,4 +1,5 @@
 // CTCTargeted::OnCreate() -- loads the targeting sub-def from the parent's def; copies its glow flag (default on) and its targeting flags (default none)
+// Leaf: ?OnCreate@CTCTargeted@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007EA510, length 62 bytes. Vtable 0x0123F024 (CTCTargeted) slot 4.
 // Callee: CDefClassBase::GetSubDef<CTargetingDef>(CDefPointer<const CTargetingDef>*) @ 0x007EA960 (bool; manifest names a
 // byte-identical instantiation "GetSubDef<CAICreatureWillPowerIndicatorDef>"), called on the def object the parent thing
@@ -31,7 +32,6 @@ class CThing { public:
 };
 
 class CTCTargeted { public:
-    void*         __vftable;                 // +0x00
     CThing*       ParentThing;               // +0x04
     unsigned char _pad_0x08[0x4];            // +0x08
     unsigned long TargetingFlags;            // +0x0c
@@ -40,7 +40,7 @@ class CTCTargeted { public:
     bool          ValidTargetWithoutLOS;     // +0x12
     unsigned char _pad_0x13[0x1];
     CDefPointer<const CTargetingDef> PTargetingDef;   // +0x14
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCTargeted::OnCreate()

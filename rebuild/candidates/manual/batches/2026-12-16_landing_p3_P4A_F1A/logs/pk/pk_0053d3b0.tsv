@@ -1,0 +1,6 @@
+# leaf ?ChangeState@CMenuEntry@NUISystem@@UAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseReference@CUIDef@NUISystem@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1DefinitionPointer@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CDefinitionPointer@NUISystem@@QBEPBVCUIDef@1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@ChildArray@NUISystem@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?SetParent@CComponent@NUISystem@@QAEXPAV12@@Z

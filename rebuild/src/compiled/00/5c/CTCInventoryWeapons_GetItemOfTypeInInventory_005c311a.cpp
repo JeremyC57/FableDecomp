@@ -1,6 +1,6 @@
 // CTCInventoryWeapons::GetItemOfTypeInInventory(long itemType) -- the active melee or ranged weapon thing when it is alive and of that type, else the base inventory's freshly created item
 // Retry 10b (getsw sweep, FIXES B-15): the def index is read through an inline getter `GetDefIndex()`; the plain member read gives the parked register/scheduling difference.
-// Leaf: GetItemOfTypeInInventory@CTCInventoryWeapons
+// Leaf: ?GetItemOfTypeInInventory@CTCInventoryWeapons@@UAEPAVCThing@@J@Z
 // Leaf: GetItemOfTypeInInventory@CTCInventoryWeapons
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C311A, length 102 bytes (`ret 4`). Size TU (`#pragma optimize("s", on)`, as the
 // landed neighbour RefreshActiveWeaponData 0x005C30D3).
@@ -39,7 +39,7 @@ class CTCInventoryWeapons : public CTCInventoryBase_Retail, public NHeroInformat
     long ActiveMeleeWeaponDefIndex;           // +0x13C
     bool MeleeWeaponCarriedOnLoad;            // +0x140
     CIntelligentPointer<CThing> PActiveRangedWeapon;  // +0x141
-    CThing* GetItemOfTypeInInventory(long itemType);
+    virtual CThing* GetItemOfTypeInInventory(long itemType);
 };
 CThing* CTCInventoryWeapons::GetItemOfTypeInInventory(long itemType)
 {

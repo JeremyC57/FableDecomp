@@ -1,0 +1,33 @@
+orphan check: 30 symbols to census (--symbols)
+orphan check: 22391 landed candidate objects
+orphan check: symbol cache 22391 hits, 0 compiled ($S/orphan_cache)
+  ?ChangeState@CMenuEntry@NUISystem@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCBetting@@UAEXABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EndRound@CTCTavernGameSpotTheAddition@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCWound@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFacingVector@CTCPhysicsStandard@@UBE?AVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemOfTypeInInventory@CTCInventoryWeapons@@UAEPAVCThing@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetRHSet@CTCPhysicsStandard@@UBE?AVCRightHandedSet@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTargetedPos@CTCTargetingBase@@UBE_NAAVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsOnAnyStationarySurface@CTCPhysicsBase@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?LeavingRegion@CTCTrespasser@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Move@CTCPhysicsBase@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCChest@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCNoise@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnCreate@CTCResurrectionItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCSimpleAppearanceMorph@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnCreate@CTCTargeted@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDie@CTCShopKeeper@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCBob@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCHighlightItem@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnInitialActivate@CTCKraken@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCSmashableBase@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCTargetingSpirit@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCTurncoat@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSetInLimbo@CTCWeaponTrail@@EAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OpenInventory@CTCInventoryWeapons@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ProcessButtonAHeld@CTCInventoryExperience@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessButtonXHeld@CTCInventoryExperience@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SelectCard@CTCTavernGameCardBlackjack@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetRHSetAsFlushOnGround@CTCPhysicsBase@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

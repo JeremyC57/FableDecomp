@@ -1,5 +1,5 @@
 // CTCBob::OnInitialActivate() -- snapshot the parent's physics orientation set and position into Rhset / Pos and clear ForceVisible
-// Leaf: ?OnInitialActivate@CTCBob@@QAEXXZ
+// Leaf: ?OnInitialActivate@CTCBob@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 //
 // Retail 0x00787780, 86 bytes. Callee: the physics component's virtual slot 72 (`call [edx+120h]`,
@@ -43,14 +43,13 @@ class CTCPhysicsBase
 #pragma pack(push, 1)
 class CTCBob
 { public:
-    void*           __vftable;                      // +0x00 (CTCBase)
     CThing*         ParentThing;                    // +0x04 (CTCBase)
     unsigned char   _pad_0x08[0x4];                 // +0x08 (CTCBase flags)
     CRightHandedSet Rhset;                          // +0x0c
     C3DVector       Pos;                            // +0x24
     bool            ForceVisible;                   // +0x30
 
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 #pragma pack(pop)
 

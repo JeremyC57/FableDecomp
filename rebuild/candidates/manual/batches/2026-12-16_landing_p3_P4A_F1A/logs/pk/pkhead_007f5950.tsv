@@ -1,0 +1,4 @@
+# leaf ?GetTargetedPos@CTCTargetingBase@@QBE_NAAVC3DVector@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	static	36	-	n	n	?IsThingAlive@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z

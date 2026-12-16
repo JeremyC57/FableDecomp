@@ -1,4 +1,5 @@
 // CTCWeaponTrail::OnSetInLimbo(bool) -- calls the member method @ 0x0076E150 when the flag argument is set
+// Leaf: ?OnSetInLimbo@CTCWeaponTrail@@EAEX_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076E260, oracle length 16 bytes.
 // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); the batch README records the lane verdict.
@@ -8,7 +9,7 @@
 // manifest label when it is a plain class name, else the method is landed under a descriptive
 // placeholder); member names are descriptive. 
 class CTCWeaponTrail { public:
-    void OnSetInLimbo(bool enable);
+    private: virtual void OnSetInLimbo(bool enable); public:
 public:
     void ClearAllWeaponTrails();   // 0x0076E150
 };

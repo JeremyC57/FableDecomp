@@ -1,5 +1,5 @@
 // CTCTurncoat::OnInitialActivate() -- derives the creature's turncoat resistance from its health (PercentageOfHealthAsResistance * health + ExtraResistance), clamped from below by MinimumResistance
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCTurncoat@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007C7840, length 38 bytes. CTCTurncoat vtable 0x0126E6F4 slot 6, the CTCBase
 // OnInitialActivate slot (PDB `?OnInitialActivate@CTCTurncoat@@UAEXXZ`); the catalog's "vfunc_6" is the slot name.
 // Shape: `fld [thing+0B0h] ; fmul [def+4Ch]` is `def * health` (right operand loaded first), `fadd` the extra
@@ -23,13 +23,12 @@ class CThingCreatureBase { public:
 };
 
 class CTCTurncoat { public:
-    void*               __vftable;                  // +0x00
     CThingCreatureBase* Thing;                      // +0x04
     unsigned char       _pad_0x08[0xC];
     const CTurncoatDef* PDef_Object;                // +0x14 CDefPointer<const CTurncoatDef>::Object
     unsigned char       _pad_0x18[0x30];
     float               CreatureTurncoatResistance; // +0x48
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 
 void CTCTurncoat::OnInitialActivate()

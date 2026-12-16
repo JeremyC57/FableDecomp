@@ -1,4 +1,5 @@
 // CTCResurrectionItem::OnCreate() -- passes the member at +0xc by address to the method @ 0x005C0CFB of the object at +0x70 of the object at +0x4
+// Leaf: ?OnCreate@CTCResurrectionItem@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F04B0, oracle length 16 bytes.
 // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); the batch README records the lane verdict.
@@ -19,11 +20,10 @@ struct COwner {
 };
 
 class CTCResurrectionItem { public:
-    unsigned char _pad0[0x4];
     COwner* m_pOwner;                      // +0x4
     unsigned char _pad1[0x4];
     SEntry m_entry;                        // +0xc
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCResurrectionItem::OnCreate()

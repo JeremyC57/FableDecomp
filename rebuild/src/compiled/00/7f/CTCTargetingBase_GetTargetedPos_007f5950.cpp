@@ -1,5 +1,5 @@
 // CTCTargetingBase::GetTargetedPos(C3DVector& pos, float radius) const -- when the targeted thing is alive, its fire point (for the given radius) into pos and true; else false
-// Leaf: GetTargetedPos
+// Leaf: ?GetTargetedPos@CTCTargetingBase@@UBE_NAAVC3DVector@@M@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F5950, length 108 bytes (`ret 8`).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three times on PTargetedThing), CTCBase::GetWorld @ 0x00686A80,
@@ -23,12 +23,13 @@ C3DVector __fastcall GetTargetingPositionOnThing(const CWorld& world, const CThi
 #pragma pack(push, 1)
 class CTCBase
 {
+public:
+    virtual void v00();
 protected:
     const CWorld& PeekWorld() const;   // 0x00686A80
 };
 
 class CTCTargetingBase : public CTCBase { public:
-    void* __vfptr;                              // +0x00 (CTCBase)
     CThing* ParentThing;                        // +0x04
     unsigned char _base08[4];
     bool ScriptOverrideIgnoreEverything;        // +0x0c
@@ -36,7 +37,7 @@ class CTCTargetingBase : public CTCBase { public:
     CIntelligentPointer<CThing> PScriptOverrideInterestingThing;    // +0x15
     CIntelligentPointer<CThing> PScriptOverrideRangedTarget;        // +0x1d
     CIntelligentPointer<CThing> PTargetedThing;                     // +0x25
-    bool GetTargetedPos(C3DVector& pos, float radius) const;
+    virtual bool GetTargetedPos(C3DVector& pos, float radius) const;
 };
 #pragma pack(pop)
 

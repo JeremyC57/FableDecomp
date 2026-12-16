@@ -1,0 +1,6 @@
+??0CInventoryDefPointer@@QAE@ABU0@@Z
+??1CInventoryDefPointer@@QAE@XZ
+??CCInventoryDefPointer@@QBEPAVCInventoryDef@@XZ
+?AddRef@CInventoryDef@@QAEXXZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?Release@CInventoryDef@@QAEXXZ

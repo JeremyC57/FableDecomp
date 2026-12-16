@@ -1,4 +1,5 @@
 // CTCSimpleAppearanceMorph::OnCreate() -- give the component a fresh mesh morph set and add one base-type (3) composite blend per texture replacement in the thing def's CTextureReplacementDef
+// Leaf: ?OnCreate@CTCSimpleAppearanceMorph@@UAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007275C0, 240 bytes (plain `ret`); CTCSimpleAppearanceMorph vtable 0x012664A4 slot 4.
 // Callees: operator new @ 0x00BFEA1A (the 0x18-byte morph set), CCountedPointer<CMeshMorphSet>::Reset(CMeshMorphSet*) @ 0x007222F0
@@ -70,7 +71,7 @@ struct CTCSimpleAppearanceMorph {
     CThing* ParentThing;                                // +0x04 (CTCBase)
     unsigned char _pad08[0x0c - 0x08];
     CCountedPointer<CMeshMorphSet> PMeshMorphSet;       // +0x0c
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCSimpleAppearanceMorph::OnCreate()

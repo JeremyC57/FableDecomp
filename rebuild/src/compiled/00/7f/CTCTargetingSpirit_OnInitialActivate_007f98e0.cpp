@@ -1,5 +1,5 @@
 // CTCTargetingSpirit::OnInitialActivate() -- the base targeting activation, then take the maximum targeting distance from the owner's targeting sub-def (its per-type distance map entry for key 0x10, 0 when absent)
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCTargetingSpirit@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F98E0, length 114 bytes (padded row 128); CTCTargetingSpirit vtable 0x012419A4 slot 6
 // ("vfunc_6" on CTC classes is CTCBase::OnInitialActivate).
 // Callees: CTCTargetingBase::OnInitialActivate @ 0x007F59C0 (fills PTargetingDef +0x30; manifest label "CTCTargetingAI::OnInitialActivate" is the
@@ -52,14 +52,14 @@ struct CThingDefHolder {
     CDefClassBase* PDef;                        // +0x70
 };
 class CTCTargetingBase { public:
-    void* __vfptr;                              // +0x00 (CTCBase)
+    virtual void v00();                              // +0x00 (CTCBase)
     CThingDefHolder* ParentThing;               // +0x04
     unsigned char _pad08[0x38 - 0x08];
     void OnInitialActivate();                   // 0x007F59C0
 };
 struct CTCTargetingSpirit : CTCTargetingBase {
     float MaxTargetingDistance;                 // +0x38
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 
 void CTCTargetingSpirit::OnInitialActivate()

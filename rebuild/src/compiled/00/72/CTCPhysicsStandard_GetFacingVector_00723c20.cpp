@@ -1,4 +1,5 @@
 // CTCPhysicsStandard::GetFacingVector(float t) -- the facing (RHSet.Forward) interpolated from OldRHSet.Forward by t, returned by value
+// Leaf: ?GetFacingVector@CTCPhysicsStandard@@UBE?AVC3DVector@@M@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00723C20, length 94 bytes.
 // Callees: none (all operators inline).
@@ -18,10 +19,10 @@ struct CTCPhysicsStandard {
     C3DVector       OffsetVector3D;            // +0x44
     CRightHandedSet RHSet;                     // +0x50
     CRightHandedSet OldRHSet;                  // +0x68
-    C3DVector GetFacingVector(float t);
+    virtual C3DVector GetFacingVector(float t) const;
 };
 
-C3DVector CTCPhysicsStandard::GetFacingVector(float t)
+C3DVector CTCPhysicsStandard::GetFacingVector(float t) const
 {
     C3DVector v = (RHSet.Forward - OldRHSet.Forward) * t + OldRHSet.Forward;
     return v;
