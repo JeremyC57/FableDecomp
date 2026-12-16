@@ -1,0 +1,20 @@
+# leaf ??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	305	-	n	n	?SetInverse@CMatrix3x4@@QAEXABV1@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Is2DEmitter@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CEnginePrimitive@@IAE@W4EEnginePrimitiveType@@W4EEngineInterpolationSet@@@Z
+NOADDR	NOADDR	-	-	pickany	79	-	n	n	??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DBoundingSphere@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QBEPAVCPSCBase@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QBEPAVCParticleSystem@NParticleEngine@@XZ
+EQ	EQ	00af40b0	a2,b	pickany	71	71	n	n	?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z
+EQ	EQ	00aee560	b,c	strong	854	854	n	n	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z

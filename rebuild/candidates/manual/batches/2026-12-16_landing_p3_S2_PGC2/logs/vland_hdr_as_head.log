@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00aee240   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveParticleGroup (engine/CEnginePrimitiveParticleGroup.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aee240   WARN RELOC_NAME: ??0CEnginePrimitiveParticleGroup2D@@QAE@JABVCMatrix3x4@@ABVC2DVector@@_N2@Z -> 00af0880 labelled 'CEnginePrimitive2DParticleGroup::CEnginePrimitive2DParticleGroup'
+00aee240   RELOCATION_MATCH PASS   Initialise
+00af08d0   MATCH            PASS   CEnginePrimitiveParticleGroup
+
+WINS: 2
+  00aee240 RELOCATION_MATCH CParticleEmitter::?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z
+  00af08d0 MATCH CEnginePrimitiveParticleGroup::??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z

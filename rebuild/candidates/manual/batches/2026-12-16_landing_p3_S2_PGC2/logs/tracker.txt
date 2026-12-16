@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00af08d0	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

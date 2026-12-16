@@ -20372,7 +20372,7 @@ address	symbol	status	leaf_given
 00af0650	?DatabaseClone@CParticleEmitter@@QBEPAU1@XZ	RELOCATION_MATCH	DatabaseClone
 00af0710	?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z
 00af07a0	?SetDefault@CRightHandedSet@@QAEXXZ	MATCH	SetDefault
-00af08d0	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1J111@Z	MATCH	??0CEnginePrimitiveParticleGroup@
+00af08d0	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	MATCH	??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z
 00af0a60	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
 00af0d00	?Move_CountedPointer_00af0d00@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00af0d00
 00af0fa0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCGuiVarTransferBase@@@@V?$allocator@V?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@

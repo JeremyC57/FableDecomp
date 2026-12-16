@@ -1,9 +1,11 @@
 // NParticleEngine::CParticleEmitter::Initialise(CIEngine* engine) -- create the emitter's engine primitive group once: a 2D group (layer, the inverse of the emitter transform, the start position's X/Y, screen displacement, z-buffer read) for 2D emitters, else a 3D particle group (camera distance, bounding sphere, the draw flags and the water stage); then initialise every particle system against that group, the emitter staying initialised only if all of them succeed
-// Leaf: Initialise
+// Leaf: ?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z
+// Name fix (PLAN3 S2_PGC, Ego_r.pdb + FableWin.pdb ??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z):
+//   the 3D group constructor 0x00AF08D0 takes the bounding sphere by const reference (was a const pointer, `PBV`; same code).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AEE240, 791 bytes (+ int3 padding), `ret 4`.
 // Callees: CEnginePrimitiveParticleGroup2D(long, const CMatrix3x4&, const C2DVector&, bool, bool) 0x00AF0880 (label
-//   "C3DMeshFileBoneChunk::SetLocalizationMatrix" is wrong), CEnginePrimitiveParticleGroup(float, const C3DBoundingSphere*,
+//   "C3DMeshFileBoneChunk::SetLocalizationMatrix" is wrong), CEnginePrimitiveParticleGroup(float, const C3DBoundingSphere&,
 //   bool, bool, EEngineEffectWaterStage, bool, bool, bool) 0x00AF08D0, the engine's virtual slot 23 (+0x5c, AddPrimitive
 //   group), CParticleSystem::Initialise 0x00AF4010. 1.0f 0x0122DED8; CMatrix3x4::SetInverse is inline.
 // Layout: Ego_r.pdb CParticleEmitter minus 0x0c (landed constructor 0x00AF0380): ParticleSystems +0x08, UpdateParameters
@@ -52,7 +54,7 @@ class CEnginePrimitive { public:
 };
 struct CEnginePrimitiveParticleGroup : CEnginePrimitive {
     unsigned char _body0c[0x20];
-    CEnginePrimitiveParticleGroup(float distance, const C3DBoundingSphere* sphere, bool screenDisplacement, bool readZBuffer, EEngineEffectWaterStage waterStage, bool zBufferWritable, bool clipToWeatherMask, bool enableDithering);   // 0x00AF08D0
+    CEnginePrimitiveParticleGroup(float distance, const C3DBoundingSphere& sphere, bool screenDisplacement, bool readZBuffer, EEngineEffectWaterStage waterStage, bool zBufferWritable, bool clipToWeatherMask, bool enableDithering);   // 0x00AF08D0
 };
 struct CEnginePrimitiveParticleGroup2D : CEnginePrimitive {
     unsigned char _body0c[0x40];
@@ -152,7 +154,7 @@ bool CParticleEmitter::Initialise(CIEngine* engine)
             else
                 stage = WaterEffect ? WATER_STAGE_WATER : WATER_STAGE_POST;
             engine->AddPrimitive(&PrimitiveGroupHandle,
-                &CEnginePrimitiveParticleGroup(DistanceToCam, &BSphere, IsScreenDisplacement, ReadZBuffer, stage,
+                &CEnginePrimitiveParticleGroup(DistanceToCam, BSphere, IsScreenDisplacement, ReadZBuffer, stage,
                     ZBufferWriteable, ClipEffectToWeatherMask, EnableDithering), 2);
         }
         Initialised = true;

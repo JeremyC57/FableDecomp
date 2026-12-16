@@ -1,0 +1,14 @@
+00af08d0	??0C2DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+00af08d0	??0C2DVector@@QAE@MM@Z	listed: unbooked, unreached
+00af08d0	??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z	listed: unbooked, unreached
+00af08d0	??0CEnginePrimitive@@IAE@W4EEnginePrimitiveType@@W4EEngineInterpolationSet@@@Z	listed: unbooked, unreached
+00af08d0	??0CMatrix3x4@@QAE@XZ	listed: unbooked, unreached
+00af08d0	??C?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QBEPAVCPSCBase@NParticleEngine@@XZ	listed: unbooked, unreached
+00af08d0	?Get@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QBEPAVCParticleSystem@NParticleEngine@@XZ	listed: unbooked, unreached
+00af08d0	?Is2DEmitter@CParticleEmitter@NParticleEngine@@QBE_NXZ	listed: unbooked, unreached
+00af08d0	?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ	listed: unbooked, unreached
+00af08d0	?SetInverse@CMatrix3x4@@QAEXABV1@@Z	listed: unbooked, unreached
+00af08d0	?begin@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@XZ	listed: unbooked, unreached
+00af08d0	?begin@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ	listed: unbooked, unreached
+00af08d0	?end@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@XZ	listed: unbooked, unreached
+00af08d0	?end@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ	listed: unbooked, unreached

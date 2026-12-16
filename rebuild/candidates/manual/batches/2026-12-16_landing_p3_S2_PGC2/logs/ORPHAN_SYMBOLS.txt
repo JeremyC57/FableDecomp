@@ -1,0 +1,2 @@
+??0CEnginePrimitiveParticleGroup@@QAE@MABVC3DBoundingSphere@@_N1J111@Z	00af08d0
+??0CEnginePrimitiveParticleGroup@@QAE@MPBVC3DBoundingSphere@@_N1W4EEngineEffectWaterStage@@111@Z	00af08d0
