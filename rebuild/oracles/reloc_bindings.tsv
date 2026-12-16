@@ -14239,7 +14239,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??1CAIStateGroup_BalverineCornered@@UAE@XZ	00900533	00900533
 ?CAIStateGroup_NymphFloatAround_Destruct@@YIXPAX@Z	009005ec	009005d0
 ??1CAIStateGroup_JackDragon@@UAE@XZ	009006dd	009006c1
-?CAIStateGroup_MazeBase_Destruct@@YIXPAX@Z	008fdf0f	00900744
 ?CAIStateGroup_MazeRangedCombat_Destruct@@YIXPAX@Z	008fdf0f	00900776
 ?CAIStateGroup_MazeDefensiveMeleeCombat_Destruct@@YIXPAX@Z	008fdf0f	009007ab
 ?CAIStateGroup_MazeShieldedChase_Destruct@@YIXPAX@Z	008fdf0f	009007dd

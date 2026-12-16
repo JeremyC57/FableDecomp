@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00900744   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fdf0f   RELOCATION_MATCH PASS   ~CAIStateGroup_MazeBase
+
+WINS: 2
+  00900744 RELOCATION_MATCH CAIStateGroup_MazeBase::?CAIStateGroup_MazeBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  008fdf0f RELOCATION_MATCH CAIStateGroup_MazeBase::??1CAIStateGroup_MazeBase@@UAE@XZ

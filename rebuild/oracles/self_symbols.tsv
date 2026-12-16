@@ -15282,7 +15282,7 @@ address	symbol	status	leaf_given
 008fde1b	??0CAIStateGroup_StandStill@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_StandStill@
 008fde40	??0CAIStateGroup_BalverineWander@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_BalverineWander@
 008fde9e	??0CAIStateGroup_NymphAttack@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_NymphAttack@
-008fdf0f	@FableDestVal_008fdf0f@4	RELOCATION_MATCH	@FableDestVal_008fdf0f@4
+008fdf0f	??1CAIStateGroup_MazeBase@@UAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_MazeBase@@UAE@XZ
 008fe006	@FableDestVal_008fe006@4	RELOCATION_MATCH	@FableDestVal_008fe006@4
 008fe06f	??0CAIStateGroup_MinionReactToNoise@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionReactToNoise@
 008fe094	@FableDestVal_008fe094@4	RELOCATION_MATCH	@FableDestVal_008fe094@4
