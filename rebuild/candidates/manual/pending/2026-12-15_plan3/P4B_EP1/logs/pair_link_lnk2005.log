@@ -1,0 +1,59 @@
+01228960.obj : error LNK2005: "class CWideString GPacketFileName" (?GPacketFileName@@3VCWideString@@A) already defined in 01219fa0.obj
+01228970.obj : error LNK2005: "class CWideString GForceLevel" (?GForceLevel@@3VCWideString@@A) already defined in 01219fc0.obj
+01228990.obj : error LNK2005: "class CCharString GDummyObjectFilter" (?GDummyObjectFilter@@3VCCharString@@A) already defined in 0121a000.obj
+012289a0.obj : error LNK2005: "class CCharString GRunLUAScript" (?GRunLUAScript@@3VCCharString@@A) already defined in 0121a020.obj
+01228a00.obj : error LNK2005: "class CCharString GDebugPlaySpeechForNarratorName" (?GDebugPlaySpeechForNarratorName@@3VCCharString@@A) already defined in 0121a070.obj
+01228a10.obj : error LNK2005: "class CCharString NGlobalConsole::XBPerfLogFileName" (?XBPerfLogFileName@NGlobalConsole@@3VCCharString@@A) already defined in 0121a090.obj
+01228a20.obj : error LNK2005: "class CCharString NGlobalConsole::LastSpeechSubString" (?LastSpeechSubString@NGlobalConsole@@3VCCharString@@A) already defined in 0121a0b0.obj
+01228a30.obj : error LNK2005: "class CCharString NGlobalConsole::LastSpeechSymbol" (?LastSpeechSymbol@NGlobalConsole@@3VCCharString@@A) already defined in 0121a0d0.obj
+01228a40.obj : error LNK2005: "class CCharString NGlobalConsole::GConsoleDebugString" (?GConsoleDebugString@NGlobalConsole@@3VCCharString@@A) already defined in 0121a0f0.obj
+01228b10.obj : error LNK2005: "class CWideString ScriptDebugString" (?ScriptDebugString@@3VCWideString@@A) already defined in 0121a310.obj
+01228dc0.obj : error LNK2005: "private: static class CCharString CSubtitledMessage::MostRecentGroupQueried" (?MostRecentGroupQueried@CSubtitledMessage@@0VCCharString@@A) already defined in 0121a610.obj
+01228e60.obj : error LNK2005: "class CCharString ConsoleVarScoreboardUserName" (?ConsoleVarScoreboardUserName@@3VCCharString@@A) already defined in 0121a6f0.obj
+01228e70.obj : error LNK2005: "class CCharString ConsoleVarScoreboardPassword" (?ConsoleVarScoreboardPassword@@3VCCharString@@A) already defined in 0121a710.obj
+01228e80.obj : error LNK2005: "class CCharString ConsoleVarScoreboardSelectedClan" (?ConsoleVarScoreboardSelectedClan@@3VCCharString@@A) already defined in 0121a730.obj
+01228e90.obj : error LNK2005: "class CCharString ConsoleVarScoreboardServerIPAddress" (?ConsoleVarScoreboardServerIPAddress@@3VCCharString@@A) already defined in 0121a750.obj
+01228ea0.obj : error LNK2005: "class CCharString ConsoleVarServerScoresAgent" (?ConsoleVarServerScoresAgent@@3VCCharString@@A) already defined in 0121a770.obj
+01229470.obj : error LNK2005: "public: static class CCharString const CTCWife::MarriageEnabledMaleVoice" (?MarriageEnabledMaleVoice@CTCWife@@2VCCharString@@B) already defined in 0121e1f0.obj
+01229610.obj : error LNK2005: "public: static class CCharString const CTCDayOrNightOnlySupport::DAY_ONLY_SUFFIX" (?DAY_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B) already defined in 0121e5c0.obj
+01229620.obj : error LNK2005: "public: static class CCharString const CTCDayOrNightOnlySupport::NIGHT_ONLY_SUFFIX" (?NIGHT_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B) already defined in 0121e5e0.obj
+012296f0.obj : error LNK2005: "class CCharString const EYE_RIGHT_DUMMY_OBJECT_NAME" (?EYE_RIGHT_DUMMY_OBJECT_NAME@@3VCCharString@@B) already defined in 0121e740.obj
+01229700.obj : error LNK2005: "class CCharString const HEAD_POS_HELPER_NAME" (?HEAD_POS_HELPER_NAME@@3VCCharString@@B) already defined in 0121e760.obj
+01229710.obj : error LNK2005: "class CCharString const MOUTH_DUMMY_OBJECT_NAME" (?MOUTH_DUMMY_OBJECT_NAME@@3VCCharString@@B) already defined in 0121e780.obj
+01229720.obj : error LNK2005: "class CCharString const STRIKE_EVENT_WEAPON_START_IDENTIFIER" (?STRIKE_EVENT_WEAPON_START_IDENTIFIER@@3VCCharString@@B) already defined in 0121e7a0.obj
+01229730.obj : error LNK2005: "class CCharString const STRIKE_EVENT_WEAPON_END_IDENTIFIER" (?STRIKE_EVENT_WEAPON_END_IDENTIFIER@@3VCCharString@@B) already defined in 0121e7c0.obj
+01229740.obj : error LNK2005: "class CCharString const STRIKE_EVENT_START_IDENTIFIER" (?STRIKE_EVENT_START_IDENTIFIER@@3VCCharString@@B) already defined in 0121e7e0.obj
+01229750.obj : error LNK2005: "class CCharString const STRIKE_EVENT_END_IDENTIFIER" (?STRIKE_EVENT_END_IDENTIFIER@@3VCCharString@@B) already defined in 0121e800.obj
+01229760.obj : error LNK2005: "class CCharString const STRIKE_EVENT_RESET_COMBO" (?STRIKE_EVENT_RESET_COMBO@@3VCCharString@@B) already defined in 0121e820.obj
+01229770.obj : error LNK2005: "class CCharString const STRIKE_EVENT_BEGIN_LEGACY" (?STRIKE_EVENT_BEGIN_LEGACY@@3VCCharString@@B) already defined in 0121e840.obj
+01229780.obj : error LNK2005: "class CCharString const STRIKE_EVENT_END_LEGACY" (?STRIKE_EVENT_END_LEGACY@@3VCCharString@@B) already defined in 0121e860.obj
+01229790.obj : error LNK2005: "class CCharString const SECONDARY_STRIKE_EVENT_BEGIN_LEGACY" (?SECONDARY_STRIKE_EVENT_BEGIN_LEGACY@@3VCCharString@@B) already defined in 0121e880.obj
+012297a0.obj : error LNK2005: "class CCharString const SECONDARY_STRIKE_EVENT_END_LEGACY" (?SECONDARY_STRIKE_EVENT_END_LEGACY@@3VCCharString@@B) already defined in 0121e8a0.obj
+012297b0.obj : error LNK2005: "class CCharString const STRIKE_ACTION_FINISHED" (?STRIKE_ACTION_FINISHED@@3VCCharString@@B) already defined in 0121e8c0.obj
+012297c0.obj : error LNK2005: "class CCharString const ACTION_LATEST_START_TIME" (?ACTION_LATEST_START_TIME@@3VCCharString@@B) already defined in 0121e8e0.obj
+012297d0.obj : error LNK2005: "class CCharString const ACTION_PAUSE_ON_THIS_FRAME" (?ACTION_PAUSE_ON_THIS_FRAME@@3VCCharString@@B) already defined in 0121e900.obj
+012297e0.obj : error LNK2005: "class CCharString const NAVIGATION_TRANSITION_POINT" (?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B) already defined in 0121e920.obj
+01229820.obj : error LNK2005: "class CCharString const ACTION_POINT_SWAB_01" (?ACTION_POINT_SWAB_01@@3VCCharString@@B) already defined in 0121e9a0.obj
+01229830.obj : error LNK2005: "class CCharString const ACTION_POINT_SWAB_02" (?ACTION_POINT_SWAB_02@@3VCCharString@@B) already defined in 0121e9c0.obj
+01229840.obj : error LNK2005: "class CCharString const ACTION_POINT_ADJUST_01" (?ACTION_POINT_ADJUST_01@@3VCCharString@@B) already defined in 0121e9e0.obj
+01229850.obj : error LNK2005: "class CCharString const ACTION_POINT_BED_START_NAME" (?ACTION_POINT_BED_START_NAME@@3VCCharString@@B) already defined in 0121ea00.obj
+01229880.obj : error LNK2005: "class CCharString const WEAPON_SCABBARD_POS" (?WEAPON_SCABBARD_POS@@3VCCharString@@B) already defined in 0121ea60.obj
+012298a0.obj : error LNK2005: "class CCharString const OBJECT_GROUP_PREFIX" (?OBJECT_GROUP_PREFIX@@3VCCharString@@B) already defined in 0121eaa0.obj
+012298b0.obj : error LNK2005: "class CCharString const MESH_LIGHT_POINT_NAME" (?MESH_LIGHT_POINT_NAME@@3VCCharString@@B) already defined in 0121eac0.obj
+012298c0.obj : error LNK2005: "class CCharString const MESH_FLARE_POINT_NAME" (?MESH_FLARE_POINT_NAME@@3VCCharString@@B) already defined in 0121eae0.obj
+012298d0.obj : error LNK2005: "class CCharString const PERFORM_ACTION" (?PERFORM_ACTION@@3VCCharString@@B) already defined in 0121eb00.obj
+012298e0.obj : error LNK2005: "class CCharString const CAST_FIREBALL" (?CAST_FIREBALL@@3VCCharString@@B) already defined in 0121eb20.obj
+012298f0.obj : error LNK2005: "class CCharString const CUT_SCENE_EVENT_PREFIX" (?CUT_SCENE_EVENT_PREFIX@@3VCCharString@@B) already defined in 0121eb40.obj
+01229910.obj : error LNK2005: "class CCharString const COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT" (?COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT@@3VCCharString@@B) already defined in 0121eb80.obj
+01229940.obj : error LNK2005: "class CCharString const CARRY_SLOT_LEFT_HAND" (?CARRY_SLOT_LEFT_HAND@@3VCCharString@@B) already defined in 0121ebe0.obj
+01229950.obj : error LNK2005: "class CCharString const CARRY_SLOT_RIGHT_HAND" (?CARRY_SLOT_RIGHT_HAND@@3VCCharString@@B) already defined in 0121ec00.obj
+01229960.obj : error LNK2005: "class CCharString const CARRY_SLOT_PRIMARY_SHEATHE" (?CARRY_SLOT_PRIMARY_SHEATHE@@3VCCharString@@B) already defined in 0121ec20.obj
+01229970.obj : error LNK2005: "class CCharString const CARRY_SLOT_SECONDARY_SHEATHE" (?CARRY_SLOT_SECONDARY_SHEATHE@@3VCCharString@@B) already defined in 0121ec40.obj
+01229980.obj : error LNK2005: "class CCharString const CARRY_SLOT_BELT" (?CARRY_SLOT_BELT@@3VCCharString@@B) already defined in 0121ec60.obj
+0122a070.obj : error LNK2005: "public: static class CCharString const CWeaponDef::TooHeavyAnimationGroupName" (?TooHeavyAnimationGroupName@CWeaponDef@@2VCCharString@@B) already defined in 0121f610.obj
+0122a4e0.obj : error LNK2005: "class CWideString NFile::CurrentPath" (?CurrentPath@NFile@@3VCWideString@@A) already defined in 01223d80.obj
+0122a5b0.obj : error LNK2005: "public: static class CWideString const CSystemRegistry::GFX_RESET_KEY_NAME" (?GFX_RESET_KEY_NAME@CSystemRegistry@@2VCWideString@@B) already defined in 01223e00.obj
+0122a5c0.obj : error LNK2005: "public: static class CWideString const CSystemRegistry::GAME_LOCAL_MACHINE_REG_KEY" (?GAME_LOCAL_MACHINE_REG_KEY@CSystemRegistry@@2VCWideString@@B) already defined in 01223e40.obj
+0122a5d0.obj : error LNK2005: "public: static class CWideString const CSystemRegistry::PID_KEY_NAME" (?PID_KEY_NAME@CSystemRegistry@@2VCWideString@@B) already defined in 01223e80.obj
+0122a6b0.obj : error LNK2005: "protected: static class CWideString CDefinitionManager::CompiledDefDirectory" (?CompiledDefDirectory@CDefinitionManager@@1VCWideString@@A) already defined in 01224050.obj
+0122a880.obj : error LNK2005: "protected: static class CWideString CSymbolMap::CurrentFilename" (?CurrentFilename@CSymbolMap@@1VCWideString@@A) already defined in 01224190.obj

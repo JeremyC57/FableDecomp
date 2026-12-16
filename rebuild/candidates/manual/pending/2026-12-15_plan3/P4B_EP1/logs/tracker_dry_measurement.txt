@@ -1,0 +1,360 @@
+moves 178
+MOVE	01219fa0	standin	->	agree_std	1	_$E1
+MOVE	01219fc0	standin	->	agree_std	1	_$E1
+MOVE	0121a000	standin	->	agree_std	1	_$E1
+MOVE	0121a020	standin	->	agree_std	1	_$E1
+MOVE	0121a070	standin	->	agree_std	1	_$E1
+MOVE	0121a090	standin	->	agree_std	1	_$E1
+MOVE	0121a0b0	standin	->	agree_std	1	_$E1
+MOVE	0121a0d0	standin	->	agree_std	1	_$E1
+MOVE	0121a0f0	standin	->	agree_std	1	_$E1
+MOVE	0121a310	standin	->	agree_std	1	_$E1
+MOVE	0121a610	standin	->	agree_std	1	_$E1
+MOVE	0121a6f0	standin	->	agree_std	1	_$E1
+MOVE	0121a710	standin	->	agree_std	1	_$E1
+MOVE	0121a730	standin	->	agree_std	1	_$E1
+MOVE	0121a750	standin	->	agree_std	1	_$E1
+MOVE	0121a770	standin	->	agree_std	1	_$E1
+MOVE	0121e1f0	standin	->	agree_std	1	_$E1
+MOVE	0121e5c0	standin	->	agree_std	1	_$E1
+MOVE	0121e5e0	standin	->	agree_std	1	_$E1
+MOVE	0121e740	standin	->	agree_std	1	_$E1
+MOVE	0121e760	standin	->	agree_std	1	_$E1
+MOVE	0121e780	standin	->	agree_std	1	_$E1
+MOVE	0121e7a0	standin	->	agree_std	1	_$E1
+MOVE	0121e7c0	standin	->	agree_std	1	_$E1
+MOVE	0121e7e0	standin	->	agree_std	1	_$E1
+MOVE	0121e800	standin	->	agree_std	1	_$E1
+MOVE	0121e820	standin	->	agree_std	1	_$E1
+MOVE	0121e840	standin	->	agree_std	1	_$E1
+MOVE	0121e860	standin	->	agree_std	1	_$E1
+MOVE	0121e880	standin	->	agree_std	1	_$E1
+MOVE	0121e8a0	standin	->	agree_std	1	_$E1
+MOVE	0121e8c0	standin	->	agree_std	1	_$E1
+MOVE	0121e8e0	standin	->	agree_std	1	_$E1
+MOVE	0121e900	standin	->	agree_std	1	_$E1
+MOVE	0121e920	standin	->	agree_std	1	_$E1
+MOVE	0121e9a0	standin	->	agree_std	1	_$E1
+MOVE	0121e9c0	standin	->	agree_std	1	_$E1
+MOVE	0121e9e0	standin	->	agree_std	1	_$E1
+MOVE	0121ea00	standin	->	agree_std	1	_$E1
+MOVE	0121ea60	standin	->	agree_std	1	_$E1
+MOVE	0121eaa0	standin	->	agree_std	1	_$E1
+MOVE	0121eac0	standin	->	agree_std	1	_$E1
+MOVE	0121eae0	standin	->	agree_std	1	_$E1
+MOVE	0121eb00	standin	->	agree_std	1	_$E1
+MOVE	0121eb20	standin	->	agree_std	1	_$E1
+MOVE	0121eb40	standin	->	agree_std	1	_$E1
+MOVE	0121eb80	standin	->	agree_std	1	_$E1
+MOVE	0121ebe0	standin	->	agree_std	1	_$E1
+MOVE	0121ec00	standin	->	agree_std	1	_$E1
+MOVE	0121ec20	standin	->	agree_std	1	_$E1
+MOVE	0121ec40	standin	->	agree_std	1	_$E1
+MOVE	0121ec60	standin	->	agree_std	1	_$E1
+MOVE	0121f610	standin	->	agree_std	1	_$E1
+MOVE	01223d80	standin	->	agree_std	1	_$E1
+MOVE	01223e00	standin	->	agree_std	1	_$E1
+MOVE	01223e40	standin	->	agree_std	1	_$E1
+MOVE	01223e80	standin	->	agree_std	1	_$E1
+MOVE	01224050	standin	->	agree_std	1	_$E1
+MOVE	01224190	standin	->	agree_std	1	_$E1
+MOVE	01228960	split_unknown	->	agree_std	1	_$E2
+MOVE	01228970	split_unknown	->	agree_std	1	_$E2
+MOVE	01228990	split_unknown	->	agree_std	1	_$E2
+MOVE	012289a0	split_unknown	->	agree_std	1	_$E2
+MOVE	01228a00	split_unknown	->	agree_std	1	_$E2
+MOVE	01228a10	split_unknown	->	agree_std	1	_$E2
+MOVE	01228a20	split_unknown	->	agree_std	1	_$E2
+MOVE	01228a30	split_unknown	->	agree_std	1	_$E2
+MOVE	01228a40	split_unknown	->	agree_std	1	_$E2
+MOVE	01228b10	split_unknown	->	agree_std	1	_$E2
+MOVE	01228dc0	split_unknown	->	agree_std	1	_$E2
+MOVE	01228e60	split_unknown	->	agree_std	1	_$E2
+MOVE	01228e70	split_unknown	->	agree_std	1	_$E2
+MOVE	01228e80	split_unknown	->	agree_std	1	_$E2
+MOVE	01228e90	split_unknown	->	agree_std	1	_$E2
+MOVE	01228ea0	split_unknown	->	agree_std	1	_$E2
+MOVE	01229470	split_unknown	->	agree_std	1	_$E2
+MOVE	01229610	split_unknown	->	agree_std	1	_$E2
+MOVE	01229620	split_unknown	->	agree_std	1	_$E2
+MOVE	012296f0	split_unknown	->	agree_std	1	_$E2
+MOVE	01229700	split_unknown	->	agree_std	1	_$E2
+MOVE	01229710	split_unknown	->	agree_std	1	_$E2
+MOVE	01229720	split_unknown	->	agree_std	1	_$E2
+MOVE	01229730	split_unknown	->	agree_std	1	_$E2
+MOVE	01229740	split_unknown	->	agree_std	1	_$E2
+MOVE	01229750	split_unknown	->	agree_std	1	_$E2
+MOVE	01229760	split_unknown	->	agree_std	1	_$E2
+MOVE	01229770	split_unknown	->	agree_std	1	_$E2
+MOVE	01229780	split_unknown	->	agree_std	1	_$E2
+MOVE	01229790	split_unknown	->	agree_std	1	_$E2
+MOVE	012297a0	split_unknown	->	agree_std	1	_$E2
+MOVE	012297b0	split_unknown	->	agree_std	1	_$E2
+MOVE	012297c0	split_unknown	->	agree_std	1	_$E2
+MOVE	012297d0	split_unknown	->	agree_std	1	_$E2
+MOVE	012297e0	split_unknown	->	agree_std	1	_$E2
+MOVE	01229820	split_unknown	->	agree_std	1	_$E2
+MOVE	01229830	split_unknown	->	agree_std	1	_$E2
+MOVE	01229840	split_unknown	->	agree_std	1	_$E2
+MOVE	01229850	split_unknown	->	agree_std	1	_$E2
+MOVE	01229880	split_unknown	->	agree_std	1	_$E2
+MOVE	012298a0	split_unknown	->	agree_std	1	_$E2
+MOVE	012298b0	split_unknown	->	agree_std	1	_$E2
+MOVE	012298c0	split_unknown	->	agree_std	1	_$E2
+MOVE	012298d0	split_unknown	->	agree_std	1	_$E2
+MOVE	012298e0	split_unknown	->	agree_std	1	_$E2
+MOVE	012298f0	split_unknown	->	agree_std	1	_$E2
+MOVE	01229910	split_unknown	->	agree_std	1	_$E2
+MOVE	01229940	split_unknown	->	agree_std	1	_$E2
+MOVE	01229950	split_unknown	->	agree_std	1	_$E2
+MOVE	01229960	split_unknown	->	agree_std	1	_$E2
+MOVE	01229970	split_unknown	->	agree_std	1	_$E2
+MOVE	01229980	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a070	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a4e0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a5b0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a5c0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a5d0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a6b0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a880	split_unknown	->	agree_std	1	_$E2
+MOVE	0122aa70	split_unknown	->	standin	1	_$E2
+MOVE	013b8664	split_fixable	->	agree_pdb	1	
+MOVE	013b8668	split_fixable	->	agree_pdb	1	
+MOVE	013b8670	split_fixable	->	agree_pdb	1	
+MOVE	013b8674	split_fixable	->	agree_pdb	1	
+MOVE	013b86f8	split_fixable	->	agree_pdb	1	
+MOVE	013b86fc	split_fixable	->	agree_pdb	1	
+MOVE	013b8700	split_fixable	->	agree_pdb	1	
+MOVE	013b8704	split_fixable	->	agree_pdb	1	
+MOVE	013b8708	split_fixable	->	agree_pdb	1	
+MOVE	013b877c	split_fixable	->	agree_pdb	1	
+MOVE	013b8a50	split_fixable	->	agree_pdb	1	
+MOVE	013b8ae4	split_fixable	->	agree_pdb	1	
+MOVE	013b8ae8	split_fixable	->	agree_pdb	1	
+MOVE	013b8aec	split_fixable	->	agree_pdb	1	
+MOVE	013b8af0	split_fixable	->	agree_pdb	1	
+MOVE	013b8af4	split_fixable	->	agree_pdb	1	
+MOVE	013bab2c	split_fixable	->	agree_pdb	1	
+MOVE	013bac18	split_fixable	->	agree_pdb	1	
+MOVE	013bac1c	split_fixable	->	agree_pdb	1	
+MOVE	013bac58	split_fixable	->	agree_pdb	1	
+MOVE	013bac5c	split_fixable	->	agree_pdb	1	
+MOVE	013bac60	split_fixable	->	agree_pdb	1	
+MOVE	013bac64	split_fixable	->	agree_pdb	1	
+MOVE	013bac68	split_fixable	->	agree_pdb	1	
+MOVE	013bac6c	split_fixable	->	agree_pdb	1	
+MOVE	013bac70	split_fixable	->	agree_pdb	1	
+MOVE	013bac74	split_fixable	->	agree_pdb	1	
+MOVE	013bac78	split_fixable	->	agree_pdb	1	
+MOVE	013bac7c	split_fixable	->	agree_pdb	1	
+MOVE	013bac80	split_fixable	->	agree_pdb	1	
+MOVE	013bac84	split_fixable	->	agree_pdb	1	
+MOVE	013bac88	split_fixable	->	agree_pdb	1	
+MOVE	013bac8c	split_fixable	->	agree_pdb	1	
+MOVE	013bac90	split_fixable	->	agree_pdb	1	
+MOVE	013bac94	split_fixable	->	agree_pdb	1	
+MOVE	013baca4	split_fixable	->	agree_pdb	1	
+MOVE	013baca8	split_fixable	->	agree_pdb	1	
+MOVE	013bacac	split_fixable	->	agree_pdb	1	
+MOVE	013bacb0	split_fixable	->	agree_pdb	1	
+MOVE	013bacbc	split_fixable	->	agree_pdb	1	
+MOVE	013bacc4	split_fixable	->	agree_pdb	1	
+MOVE	013bacc8	split_fixable	->	agree_pdb	1	
+MOVE	013baccc	split_fixable	->	agree_pdb	1	
+MOVE	013bacd0	split_fixable	->	agree_pdb	1	
+MOVE	013bacd4	split_fixable	->	agree_pdb	1	
+MOVE	013bacd8	split_fixable	->	agree_pdb	1	
+MOVE	013bace0	split_fixable	->	agree_pdb	1	
+MOVE	013bacec	split_fixable	->	agree_pdb	1	
+MOVE	013bacf0	split_fixable	->	agree_pdb	1	
+MOVE	013bacf4	split_fixable	->	agree_pdb	1	
+MOVE	013bacf8	split_fixable	->	agree_pdb	1	
+MOVE	013bacfc	split_fixable	->	agree_pdb	1	
+MOVE	013baf5c	split_fixable	->	agree_pdb	1	
+MOVE	013bca10	split_fixable	->	agree_pdb	1	
+MOVE	013bca2c	split_fixable	->	agree_pdb	1	
+MOVE	013bca30	split_fixable	->	agree_pdb	1	
+MOVE	013bca34	split_fixable	->	agree_pdb	1	
+MOVE	013ca7dc	split_fixable	->	agree_pdb	1	
+MOVE	013caa34	split_fixable	->	agree_pdb	1	
+gain_spelling 0
+REC	013b8664	split_fixable	2	->	agree_pdb	1	?GPacketFileName@@3VCWideString@@A (01219fa0)
+REC	01219fa0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228960	split_unknown	2	->	agree_std	1	_$E2 (01219fa0,self)
+REC	013b8668	split_fixable	2	->	agree_pdb	1	?GForceLevel@@3VCWideString@@A (01219fc0)
+REC	01219fc0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228970	split_unknown	2	->	agree_std	1	_$E2 (01219fc0,self)
+REC	013b8670	split_fixable	2	->	agree_pdb	1	?GDummyObjectFilter@@3VCCharString@@A (0121a000)
+REC	0121a000	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228990	split_unknown	2	->	agree_std	1	_$E2 (0121a000,self)
+REC	013b8674	split_fixable	2	->	agree_pdb	1	?GRunLUAScript@@3VCCharString@@A (0121a020)
+REC	0121a020	standin	1	->	agree_std	1	_$E1 (self)
+REC	012289a0	split_unknown	2	->	agree_std	1	_$E2 (0121a020,self)
+REC	013b86f8	split_fixable	2	->	agree_pdb	1	?GDebugPlaySpeechForNarratorName@@3VCCharString@@A (0121a070)
+REC	0121a070	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228a00	split_unknown	2	->	agree_std	1	_$E2 (0121a070,self)
+REC	013b86fc	split_fixable	2	->	agree_pdb	1	?XBPerfLogFileName@NGlobalConsole@@3VCCharString@@A (0121a090)
+REC	0121a090	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228a10	split_unknown	2	->	agree_std	1	_$E2 (0121a090,self)
+REC	013b8700	split_fixable	2	->	agree_pdb	1	?LastSpeechSubString@NGlobalConsole@@3VCCharString@@A (0121a0b0)
+REC	0121a0b0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228a20	split_unknown	2	->	agree_std	1	_$E2 (0121a0b0,self)
+REC	013b8704	split_fixable	2	->	agree_pdb	1	?LastSpeechSymbol@NGlobalConsole@@3VCCharString@@A (0121a0d0)
+REC	0121a0d0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228a30	split_unknown	2	->	agree_std	1	_$E2 (0121a0d0,self)
+REC	013b8708	split_fixable	2	->	agree_pdb	1	?GConsoleDebugString@NGlobalConsole@@3VCCharString@@A (0121a0f0)
+REC	0121a0f0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228a40	split_unknown	2	->	agree_std	1	_$E2 (0121a0f0,self)
+REC	013b877c	split_fixable	2	->	agree_pdb	1	?ScriptDebugString@@3VCWideString@@A (0121a310)
+REC	0121a310	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228b10	split_unknown	2	->	agree_std	1	_$E2 (0121a310,self)
+REC	013b8a50	split_fixable	2	->	agree_pdb	1	?MostRecentGroupQueried@CSubtitledMessage@@0VCCharString@@A (0121a610)
+REC	0121a610	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228dc0	split_unknown	2	->	agree_std	1	_$E2 (0121a610,self)
+REC	013b8ae4	split_fixable	2	->	agree_pdb	1	?ConsoleVarScoreboardUserName@@3VCCharString@@A (0121a6f0)
+REC	0121a6f0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228e60	split_unknown	2	->	agree_std	1	_$E2 (0121a6f0,self)
+REC	013b8ae8	split_fixable	2	->	agree_pdb	1	?ConsoleVarScoreboardPassword@@3VCCharString@@A (0121a710)
+REC	0121a710	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228e70	split_unknown	2	->	agree_std	1	_$E2 (0121a710,self)
+REC	013b8aec	split_fixable	2	->	agree_pdb	1	?ConsoleVarScoreboardSelectedClan@@3VCCharString@@A (0121a730)
+REC	0121a730	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228e80	split_unknown	2	->	agree_std	1	_$E2 (0121a730,self)
+REC	013b8af0	split_fixable	2	->	agree_pdb	1	?ConsoleVarScoreboardServerIPAddress@@3VCCharString@@A (0121a750)
+REC	0121a750	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228e90	split_unknown	2	->	agree_std	1	_$E2 (0121a750,self)
+REC	013b8af4	split_fixable	2	->	agree_pdb	1	?ConsoleVarServerScoresAgent@@3VCCharString@@A (0121a770)
+REC	0121a770	standin	1	->	agree_std	1	_$E1 (self)
+REC	01228ea0	split_unknown	2	->	agree_std	1	_$E2 (0121a770,self)
+REC	013bab2c	split_fixable	2	->	agree_pdb	1	?MarriageEnabledMaleVoice@CTCWife@@2VCCharString@@B (0121e1f0)
+REC	0121e1f0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229470	split_unknown	2	->	agree_std	1	_$E2 (0121e1f0,self)
+REC	013bac18	split_fixable	2	->	agree_pdb	1	?DAY_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B (0121e5c0)
+REC	0121e5c0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229610	split_unknown	2	->	agree_std	1	_$E2 (0121e5c0,self)
+REC	013bac1c	split_fixable	2	->	agree_pdb	1	?NIGHT_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B (0121e5e0)
+REC	0121e5e0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229620	split_unknown	2	->	agree_std	1	_$E2 (0121e5e0,self)
+REC	013bac58	split_fixable	2	->	agree_pdb	1	?EYE_RIGHT_DUMMY_OBJECT_NAME@@3VCCharString@@B (0121e740)
+REC	0121e740	standin	1	->	agree_std	1	_$E1 (self)
+REC	012296f0	split_unknown	2	->	agree_std	1	_$E2 (0121e740,self)
+REC	013bac5c	split_fixable	2	->	agree_pdb	1	?HEAD_POS_HELPER_NAME@@3VCCharString@@B (0121e760)
+REC	0121e760	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229700	split_unknown	2	->	agree_std	1	_$E2 (0121e760,self)
+REC	013bac60	split_fixable	2	->	agree_pdb	1	?MOUTH_DUMMY_OBJECT_NAME@@3VCCharString@@B (0121e780)
+REC	0121e780	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229710	split_unknown	2	->	agree_std	1	_$E2 (0121e780,self)
+REC	013bac64	split_fixable	2	->	agree_pdb	1	?STRIKE_EVENT_WEAPON_START_IDENTIFIER@@3VCCharString@@B (0121e7a0)
+REC	0121e7a0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229720	split_unknown	2	->	agree_std	1	_$E2 (0121e7a0,self)
+REC	013bac68	split_fixable	2	->	agree_pdb	1	?STRIKE_EVENT_WEAPON_END_IDENTIFIER@@3VCCharString@@B (0121e7c0)
+REC	0121e7c0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229730	split_unknown	2	->	agree_std	1	_$E2 (0121e7c0,self)
+REC	013bac6c	split_fixable	2	->	agree_pdb	1	?STRIKE_EVENT_START_IDENTIFIER@@3VCCharString@@B (0121e7e0)
+REC	0121e7e0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229740	split_unknown	2	->	agree_std	1	_$E2 (0121e7e0,self)
+REC	013bac70	split_fixable	2	->	agree_pdb	1	?STRIKE_EVENT_END_IDENTIFIER@@3VCCharString@@B (0121e800)
+REC	0121e800	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229750	split_unknown	2	->	agree_std	1	_$E2 (0121e800,self)
+REC	013bac74	split_fixable	2	->	agree_pdb	1	?STRIKE_EVENT_RESET_COMBO@@3VCCharString@@B (0121e820)
+REC	0121e820	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229760	split_unknown	2	->	agree_std	1	_$E2 (0121e820,self)
+REC	013bac78	split_fixable	2	->	agree_pdb	1	?STRIKE_EVENT_BEGIN_LEGACY@@3VCCharString@@B (0121e840)
+REC	0121e840	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229770	split_unknown	2	->	agree_std	1	_$E2 (0121e840,self)
+REC	013bac7c	split_fixable	2	->	agree_pdb	1	?STRIKE_EVENT_END_LEGACY@@3VCCharString@@B (0121e860)
+REC	0121e860	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229780	split_unknown	2	->	agree_std	1	_$E2 (0121e860,self)
+REC	013bac80	split_fixable	2	->	agree_pdb	1	?SECONDARY_STRIKE_EVENT_BEGIN_LEGACY@@3VCCharString@@B (0121e880)
+REC	0121e880	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229790	split_unknown	2	->	agree_std	1	_$E2 (0121e880,self)
+REC	013bac84	split_fixable	2	->	agree_pdb	1	?SECONDARY_STRIKE_EVENT_END_LEGACY@@3VCCharString@@B (0121e8a0)
+REC	0121e8a0	standin	1	->	agree_std	1	_$E1 (self)
+REC	012297a0	split_unknown	2	->	agree_std	1	_$E2 (0121e8a0,self)
+REC	013bac88	split_fixable	2	->	agree_pdb	1	?STRIKE_ACTION_FINISHED@@3VCCharString@@B (0121e8c0)
+REC	0121e8c0	standin	1	->	agree_std	1	_$E1 (self)
+REC	012297b0	split_unknown	2	->	agree_std	1	_$E2 (0121e8c0,self)
+REC	013bac8c	split_fixable	2	->	agree_pdb	1	?ACTION_LATEST_START_TIME@@3VCCharString@@B (0121e8e0)
+REC	0121e8e0	standin	1	->	agree_std	1	_$E1 (self)
+REC	012297c0	split_unknown	2	->	agree_std	1	_$E2 (0121e8e0,self)
+REC	013bac90	split_fixable	2	->	agree_pdb	1	?ACTION_PAUSE_ON_THIS_FRAME@@3VCCharString@@B (0121e900)
+REC	0121e900	standin	1	->	agree_std	1	_$E1 (self)
+REC	012297d0	split_unknown	2	->	agree_std	1	_$E2 (0121e900,self)
+REC	013bac94	split_fixable	2	->	agree_pdb	1	?NAVIGATION_TRANSITION_POINT@@3VCCharString@@B (0121e920)
+REC	0121e920	standin	1	->	agree_std	1	_$E1 (self)
+REC	012297e0	split_unknown	2	->	agree_std	1	_$E2 (0121e920,self)
+REC	013baca4	split_fixable	2	->	agree_pdb	1	?ACTION_POINT_SWAB_01@@3VCCharString@@B (0121e9a0)
+REC	0121e9a0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229820	split_unknown	2	->	agree_std	1	_$E2 (0121e9a0,self)
+REC	013baca8	split_fixable	2	->	agree_pdb	1	?ACTION_POINT_SWAB_02@@3VCCharString@@B (0121e9c0)
+REC	0121e9c0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229830	split_unknown	2	->	agree_std	1	_$E2 (0121e9c0,self)
+REC	013bacac	split_fixable	2	->	agree_pdb	1	?ACTION_POINT_ADJUST_01@@3VCCharString@@B (0121e9e0)
+REC	0121e9e0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229840	split_unknown	2	->	agree_std	1	_$E2 (0121e9e0,self)
+REC	013bacb0	split_fixable	2	->	agree_pdb	1	?ACTION_POINT_BED_START_NAME@@3VCCharString@@B (0121ea00)
+REC	0121ea00	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229850	split_unknown	2	->	agree_std	1	_$E2 (0121ea00,self)
+REC	013bacbc	split_fixable	2	->	agree_pdb	1	?WEAPON_SCABBARD_POS@@3VCCharString@@B (0121ea60)
+REC	0121ea60	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229880	split_unknown	2	->	agree_std	1	_$E2 (0121ea60,self)
+REC	013bacc4	split_fixable	2	->	agree_pdb	1	?OBJECT_GROUP_PREFIX@@3VCCharString@@B (0121eaa0)
+REC	0121eaa0	standin	1	->	agree_std	1	_$E1 (self)
+REC	012298a0	split_unknown	2	->	agree_std	1	_$E2 (0121eaa0,self)
+REC	013bacc8	split_fixable	2	->	agree_pdb	1	?MESH_LIGHT_POINT_NAME@@3VCCharString@@B (0121eac0)
+REC	0121eac0	standin	1	->	agree_std	1	_$E1 (self)
+REC	012298b0	split_unknown	2	->	agree_std	1	_$E2 (0121eac0,self)
+REC	013baccc	split_fixable	2	->	agree_pdb	1	?MESH_FLARE_POINT_NAME@@3VCCharString@@B (0121eae0)
+REC	0121eae0	standin	1	->	agree_std	1	_$E1 (self)
+REC	012298c0	split_unknown	2	->	agree_std	1	_$E2 (0121eae0,self)
+REC	013bacd0	split_fixable	2	->	agree_pdb	1	?PERFORM_ACTION@@3VCCharString@@B (0121eb00)
+REC	0121eb00	standin	1	->	agree_std	1	_$E1 (self)
+REC	012298d0	split_unknown	2	->	agree_std	1	_$E2 (0121eb00,self)
+REC	013bacd4	split_fixable	2	->	agree_pdb	1	?CAST_FIREBALL@@3VCCharString@@B (0121eb20)
+REC	0121eb20	standin	1	->	agree_std	1	_$E1 (self)
+REC	012298e0	split_unknown	2	->	agree_std	1	_$E2 (0121eb20,self)
+REC	013bacd8	split_fixable	2	->	agree_pdb	1	?CUT_SCENE_EVENT_PREFIX@@3VCCharString@@B (0121eb40)
+REC	0121eb40	standin	1	->	agree_std	1	_$E1 (self)
+REC	012298f0	split_unknown	2	->	agree_std	1	_$E2 (0121eb40,self)
+REC	013bace0	split_fixable	2	->	agree_pdb	1	?COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT@@3VCCharString@@B (0121eb80)
+REC	0121eb80	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229910	split_unknown	2	->	agree_std	1	_$E2 (0121eb80,self)
+REC	013bacec	split_fixable	2	->	agree_pdb	1	?CARRY_SLOT_LEFT_HAND@@3VCCharString@@B (0121ebe0)
+REC	0121ebe0	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229940	split_unknown	2	->	agree_std	1	_$E2 (0121ebe0,self)
+REC	013bacf0	split_fixable	2	->	agree_pdb	1	?CARRY_SLOT_RIGHT_HAND@@3VCCharString@@B (0121ec00)
+REC	0121ec00	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229950	split_unknown	2	->	agree_std	1	_$E2 (0121ec00,self)
+REC	013bacf4	split_fixable	2	->	agree_pdb	1	?CARRY_SLOT_PRIMARY_SHEATHE@@3VCCharString@@B (0121ec20)
+REC	0121ec20	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229960	split_unknown	2	->	agree_std	1	_$E2 (0121ec20,self)
+REC	013bacf8	split_fixable	2	->	agree_pdb	1	?CARRY_SLOT_SECONDARY_SHEATHE@@3VCCharString@@B (0121ec40)
+REC	0121ec40	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229970	split_unknown	2	->	agree_std	1	_$E2 (0121ec40,self)
+REC	013bacfc	split_fixable	2	->	agree_pdb	1	?CARRY_SLOT_BELT@@3VCCharString@@B (0121ec60)
+REC	0121ec60	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229980	split_unknown	2	->	agree_std	1	_$E2 (0121ec60,self)
+REC	013baf5c	split_fixable	2	->	agree_pdb	1	?TooHeavyAnimationGroupName@CWeaponDef@@2VCCharString@@B (0121f610)
+REC	0121f610	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a070	split_unknown	2	->	agree_std	1	_$E2 (0121f610,self)
+REC	013bca10	split_fixable	2	->	agree_pdb	1	?CurrentPath@NFile@@3VCWideString@@A (01223d80)
+REC	01223d80	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a4e0	split_unknown	2	->	agree_std	1	_$E2 (01223d80,self)
+REC	013bca2c	split_fixable	2	->	agree_pdb	1	?GFX_RESET_KEY_NAME@CSystemRegistry@@2VCWideString@@B (01223e00)
+REC	01223e00	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a5b0	split_unknown	2	->	agree_std	1	_$E2 (01223e00,self)
+REC	013bca30	split_fixable	2	->	agree_pdb	1	?GAME_LOCAL_MACHINE_REG_KEY@CSystemRegistry@@2VCWideString@@B (01223e40)
+REC	01223e40	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a5c0	split_unknown	2	->	agree_std	1	_$E2 (01223e40,self)
+REC	013bca34	split_fixable	2	->	agree_pdb	1	?PID_KEY_NAME@CSystemRegistry@@2VCWideString@@B (01223e80)
+REC	01223e80	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a5d0	split_unknown	2	->	agree_std	1	_$E2 (01223e80,self)
+REC	013ca7dc	split_fixable	2	->	agree_pdb	1	?CompiledDefDirectory@CDefinitionManager@@1VCWideString@@A (01224050)
+REC	01224050	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a6b0	split_unknown	2	->	agree_std	1	_$E2 (01224050,self)
+REC	013caa34	split_fixable	2	->	agree_pdb	1	?CurrentFilename@CSymbolMap@@1VCWideString@@A (01224190)
+REC	01224190	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122a880	split_unknown	2	->	agree_std	1	_$E2 (01224190,self)
+REC	013d27e8	split_fixable	3	->	split_fixable	2	?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A (012242f0) || ?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A (00a39010)
+REC	012242f0	standin	1	->	standin	1	_$E1 (self)
+REC	0122aa70	split_unknown	2	->	standin	1	_$E2 (012242f0,self)
