@@ -1,0 +1,1 @@
+SAME	0x00A31640 new self (pickany) v 0x00A2E9A0 (pickany): ?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z [comdat_cmp IDENTICAL]

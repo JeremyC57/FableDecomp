@@ -1,0 +1,3 @@
+old	new	address	note
+?Reset@CCountedPointer@@QAEXPAVCContainmentVolume@@@Z	?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z	00a2e860	the call / reference to 0x00A31640 (respell_batch)
+?Reset@CCountedPointer_00a110d0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z	00a31640	the self (respell_batch)

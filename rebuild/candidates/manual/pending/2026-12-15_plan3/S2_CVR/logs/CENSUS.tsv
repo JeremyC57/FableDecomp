@@ -1,0 +1,4 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?Reset@CCountedPointer@@QAEXPAVCContainmentVolume@@@Z	00a31640	0	rebuild/src/compiled/00/bb/CCountedPointerCParticleSimulationRenderData_Reset_00bb64a0.cpp;rebuild/src/compiled/00/83/CCountedPointer_Reset_00834e40.cpp;rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_008320c0.cpp;rebuild/src/compiled/00/75/CCountedPointer_Reset_0075fa30.cpp;rebuild/src/compiled/00/64/CDisplayViewManager_SetView_00640050.cpp;rebuild/src/compiled/00/69/CCountedPointer_Reset_0069c3d0.cpp;rebuild/src/compiled/00/69/CCreatureActionBase_InitialiseActionEvents_006946c0.cpp;rebuild/src/compiled/00/6f/CCountedPointerNAnimationEventsCManager_Reset_006fd460.cpp	ok
+?Reset@CCountedPointer_00a110d0@@QAEXPAX@Z	00a31640	0	-	ok
+# residual binders: 0

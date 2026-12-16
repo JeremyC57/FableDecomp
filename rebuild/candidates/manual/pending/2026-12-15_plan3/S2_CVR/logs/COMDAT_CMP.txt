@@ -1,0 +1,27 @@
+# copy census for ?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z (FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_rows17): the new home 0x00A31640 v the one other landed emitter 0x00A2E9A0 (HEAD object; its source is not in the kit)
+selection	2	2	same
+size	103	103	same
+value	0	0	same
+bytes	e34dd84e24c89cb69d81a76de6ca43a67942e6d9	e34dd84e24c89cb69d81a76de6ca43a67942e6d9	same
+relocs	3	3	same
+  reloc	+1f	type 20	??3@YAXPAX@Z
+  reloc	+3a	type 20	??2@YAPAXI@Z
+  reloc	+50	type 6	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z
+IDENTICAL
+
+# ReleaseData the new home TU emits v its home 0x00824390
+selection	2	2	same
+size	53	53	same
+value	0	0	same
+bytes	6cc2c27502143e71852f74824bf60cc16ed55d9a	6cc2c27502143e71852f74824bf60cc16ed55d9a	same
+relocs	1	1	same
+  reloc	+1f	type 20	??3@YAXPAX@Z
+IDENTICAL
+
+# ??0CCPPointerInfo (no table home, unreached) v 0x00A2E9A0's
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	3e1ab915b20dfe0123ac10cd76261ea124a9cf5f	3e1ab915b20dfe0123ac10cd76261ea124a9cf5f	same
+relocs	0	0	same
+IDENTICAL

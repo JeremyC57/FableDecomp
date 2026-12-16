@@ -1,0 +1,2 @@
+address	name	evidence
+00a31640	CCountedPointer<CContainmentVolume>::Reset	PLAN3 S2_CVR: FableWin.pdb Debug\lib_3d_mesh_stats.obj proc 73 ?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z + Ego_r.pdb Release\lib_3d_mesh_stats.obj proc 43 (undecorated name, folded body); bound by 0x00A2E9A0 and 0x00A2E860

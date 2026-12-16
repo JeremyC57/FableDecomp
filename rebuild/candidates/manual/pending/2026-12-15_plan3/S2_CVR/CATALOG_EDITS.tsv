@@ -1,0 +1,2 @@
+address	field	old	new
+00a31640	Module	CCountedPointer_00a110d0	CCountedPointer<CContainmentVolume>

@@ -1,0 +1,2 @@
+symbol	reason
+?Reset@CCountedPointer@@QAEXPAVCContainmentVolume@@@Z	respell_batch: the text census greps `CCountedPointer::Reset`, which also matches 158 other landed rows and 11 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A31640
