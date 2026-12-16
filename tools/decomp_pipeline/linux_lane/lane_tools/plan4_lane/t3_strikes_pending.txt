@@ -46,3 +46,5 @@ AFTER E3B lands: check rebuild/oracles/self_symbols.tsv grade column for 0x00A23
 STANDING (owner 15:50): after every agent hand-back: confirm its kits on origin (git ls-remote / log), then bash $S/backup_lane.sh "<agent> <round> handback".
 IDLE (E3C): strike T3 nf309 0x009FC170 (binder 009fc540 _Helper_9fc540@4 stand-in).
 IDLE (E3D): strike T3 nf422 (0x00AA76B0/0x00AA76C0/0x00AA8460 line), nf320 + nf321 0x00AA8460, nf324 0x00AA7630 0x00AA7640 0x00AA76B0 0x00AA76C0 (read by content).
+IDLE (E3E): strike T3 alias1 x4, nf318 x4, nf321 x4 on 0x00AA4B50 0x00AA4B90 0x00AA4C00 0x00AA7230. Check: self_symbols has no line at 0x00A9D270 (Leaf ??1C3DMeshFileEngineMaterialChunk@@UAE@XZ).
+FINDINGS (E1U, agent A r6): the 117 'unlisted' E1 emitters were a grading-tool gap: $S/e1m/grade.py ran pk_all without --leaf; pk_all's default leaf picked the ??_G itself, so every verdict read NOT_LISTED. With each row's // Leaf: 5 NOHOME_EQ / 112 NOHOME_NEQ (all still rtti_identified); 2 thin-row candidates (0x0098C390, 0x00BDF740); 112 need emitter ports. Files $S/p4a/e1u/.
