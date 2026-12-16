@@ -2497,3 +2497,10 @@ date	account	item	kind	status	note
 2026-12-16	A	engine/CAIStateGroup_ApprenticeHero.h	header	released	P4A_C7H landed dea8dee613 without touching it (rows T3 or kept local models)
 2026-12-16	A	engine/CThingDeadCreature.h	header	released	P4A_C7H landed dea8dee613 without touching it (rows T3 or kept local models)
 2026-12-16	A	engine/CTCActivationTrigger.h	header	done	P4A_F1C landed 15710f9868 (guarded OnSerialise opt-in, F1-H1)
+2026-12-16	A	engine/CTCBulletTime.h	header	claimed	PLAN4 agent A round 13, kit P4A_R11B4H (ruling F1-H2): guarded virtual OnRemove override of CTCBase slot 2
+2026-12-16	A	engine/CTCWillLightning.h	header	claimed	PLAN4 agent A round 13, kit P4A_R11B4H (ruling F1-H2): guarded virtual OnRemove override of CTCBase slot 2
+2026-12-16	A	engine/CTCBattleCharge.h	header	claimed	PLAN4 agent A round 13, kit P4A_R11B4H (ruling F1-H2): guarded virtual OnRemove override of CTCBase slot 2
+2026-12-16	A	engine/CTCFireballSpell.h	header	claimed	PLAN4 agent A round 13, kit P4A_R11B4H (ruling F1-H2): guarded virtual OnRemove override of CTCBase slot 2
+2026-12-16	A	engine/CTCHealLife.h	header	claimed	PLAN4 agent A round 13, kit P4A_R11B4H (ruling F1-H2): guarded virtual OnRemove override of CTCBase slot 2
+2026-12-16	A	engine/CTCBurntEffect.h	header	claimed	PLAN4 agent A round 13, kit P4A_R11B4H (ruling F1-H2): guarded virtual OnRemove override of CTCBase slot 2
+2026-12-16	A	engine/CTCCreatureTintEffect.h	header	claimed	PLAN4 agent A round 13, kit P4A_R11B4H (ruling F1-H2): guarded virtual OnRemove override of CTCBase slot 2
