@@ -150,3 +150,31 @@ Tracker changes since d7a0bc1bca:
 Spelling classes: pdb +12, placeholder −15, unverified −39. Never-recorded addresses: 75 lines (unchanged).
 
 The census's table fixes (`fix4`): one rewitness, `?IsMapLoading@CWorldMap@@QBE_NJ@Z` at 0x004FD000, whose witness is the self (0x004FD000) rather than a binder; 0x0088E2A0 binds it (N1_IDC). It is handed to N1's next kit. 0 status moves.
+
+## Delta at 2f36a89b52 (2026-12-16 early morning, after the PLAN3 kits through S2_STY)
+
+The files in this folder are now the census at **2f36a89b52**.
+
+How it was run:
+- `final.sh`, with the census worktree moved from 0892fbdc83.
+- `inv.py` marked 2,893 cached rows stale, all because an include changed (132 changed files, 3,071 with includers). They were recompiled on two workers in 1,318 s.
+
+Grades: unchanged (no new rows). Selfs 56,815.
+
+Tracker changes since 0892fbdc83:
+
+| status | change |
+|---|---:|
+| agree_pdb | +108 |
+| rtti_identified | −92 |
+| split_fixable | −16 |
+| split_unknown | −1 |
+| agree_unverified | +1 |
+
+**The kits add up exactly.** The 18 kits landed between 0892fbdc83 and 2f36a89b52 (S2_FC9, S2_FC2, S2_FC2T, S2_FC3, S2_FC3S, S2_E2T, S2_E2U, S2_E2V, S2_PMC, S2_STX, S2_FC4, S2_FC4S, S2_FC8, S2_FC8S, S2_MBC, S2_E2W, S2_E2X, S2_STY) have 109 EXPECTED_MOVES lines with the same net change per status. The family (c) copy kits (FC*, MBC) move no status, as designed.
+
+Spelling classes: pdb +92, placeholder −7, unverified −110. Never-recorded addresses: 308 (unchanged).
+
+`TRACKER_DIFF.tsv` gains one line. At 0x00B90270 the objects read agree_pdb, but the tracker reads split_fixable, because of the `??0CEnginePrimitiveManagerOcclusionBase@@QAE@PAX@Z` spelling bound at 0x00BEBC30. This is the known PAX delete, handed to N2.
+
+The census's table fixes (`fix4`) are unchanged: the one rewitness of `?IsMapLoading@CWorldMap@@QBE_NJ@Z` at 0x004FD000 onto 0x0088E2A0, still with N1. 0 status moves.
