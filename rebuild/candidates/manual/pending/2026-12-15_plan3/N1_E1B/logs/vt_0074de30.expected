@@ -1,0 +1,5 @@
+0074de30.obj ??_7CCreatureAction_UndeadIdleUnderground@@6B@ retail 0126908c slots 81 BAD notes 0
+  0 OK 0074de30 ??_ECCreatureAction_UndeadIdleUnderground@@UAEPAXI@Z ??_G bytes EQ (30)
+  4 BAD 008ec210 ?FinishAction@CCreatureAction_UndeadIdleUnderground@@UAEXXZ want _CCreatureAction_UndeadIdleUnderground_FinishAction
+  8 BAD 0074dd70 ?GetAnimationTransitionInTime@CCreatureAction_UndeadIdleUnderground@@UBEJXZ want @CCreatureAction_UndeadIdleUnderground_GetAnimationTransitionInTime@4
+GATE2 BAD

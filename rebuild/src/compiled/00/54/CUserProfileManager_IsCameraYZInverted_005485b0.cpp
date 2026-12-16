@@ -1,2 +1,4 @@
-class CUserProfileManager { public: char pad[0xc]; unsigned char UseNewProfileValues; char pad_lo[16-0xd]; unsigned char blo; char pad_hi[208-(16+1)]; unsigned char CameraYZInvertedNewProfile; char IsCameraYZInverted(); };
-char CUserProfileManager::IsCameraYZInverted(){ if(this->UseNewProfileValues) return this->CameraYZInvertedNewProfile; return this->blo; }
+// Leaf: ?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ
+// Naming (N3 S1_SIG2): one PDB (FableWin) ?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ: a const bool getter over bool members.
+class CUserProfileManager { public: char pad[0xc]; unsigned char UseNewProfileValues; char pad_lo[16-0xd]; bool blo; char pad_hi[208-(16+1)]; bool CameraYZInvertedNewProfile; bool IsCameraYZInverted() const; };
+bool CUserProfileManager::IsCameraYZInverted() const { if(this->UseNewProfileValues) return this->CameraYZInvertedNewProfile; return this->blo; }

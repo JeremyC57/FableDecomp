@@ -1,3 +1,4 @@
+// Leaf: ??0CTCShotDefinitionThrowPredictive@@QAE@PAX@Z
 #pragma optimize("s",on)
 // NThingShot::CTCShotDefinitionThrowPredictive::CTCShotDefinitionThrowPredictive(void*) -- base CEnginePrimitiveGroupManager(argument) then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D54B2, oracle length 24 bytes.
@@ -9,17 +10,20 @@
 // constructor @ 0x004D545A; the compiler then stores this class's vtable (0x0123CE9C, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
 
-namespace N_004d545a { struct CEnginePrimitiveGroupManager {
+class CThing;
+// Naming (N3 S1_SIG2): the base constructor at 0x004D545A is CTCShotDefinitionThrow(CThing*) (registered descriptive name
+// ??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z, its landed self and callers); the stand-in N_004d545a::CEnginePrimitiveGroupManager before.
+struct CTCShotDefinitionThrow {
     virtual void v00();
-    CEnginePrimitiveGroupManager(void* argument);            // 0x004D545A
-}; } using N_004d545a::CEnginePrimitiveGroupManager;
+    CTCShotDefinitionThrow(CThing* owner);                   // 0x004D545A
+};
 
-struct CTCShotDefinitionThrowPredictive : CEnginePrimitiveGroupManager {
+struct CTCShotDefinitionThrowPredictive : CTCShotDefinitionThrow {
     virtual void v00();
     CTCShotDefinitionThrowPredictive(void* argument);
 };
 
 CTCShotDefinitionThrowPredictive::CTCShotDefinitionThrowPredictive(void* argument)
-    : CEnginePrimitiveGroupManager(argument)
+    : CTCShotDefinitionThrow(static_cast<CThing*>(argument))
 {
 }

@@ -1,0 +1,5 @@
+00656caa.obj ??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a46c slots 1 BAD notes 0
+  0 BAD 00651273 ?v00@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEXXZ want ?DrawAt@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+  RETAIL_LONGER next dword 0064a568 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD

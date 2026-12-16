@@ -1,3 +1,4 @@
+// Leaf: ?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_Type@1@J@Z
 // CTCInventoryTrade::GetTypeFromDefIndexPC(long defIndex) -- maps an item def's inventory category to the PC trade tab: 1 weapons, 0 clothing, 2 everything else
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0059C447, 617 bytes, size-optimised TU (`push 2 ; pop eax`, `leave`, `or esi,-1`).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CGameDefinitionManager::Get @ 0x0044C6B0 (static __fastcall),
@@ -28,11 +29,14 @@
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CTCInventoryItem.h"
 
+// Naming (N3 S1_SIG2): Ego_r + FableWin ?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_Type@1@J@Z (private, nested enum return).
 class CTCInventoryTrade { public:
-    long GetTypeFromDefIndexPC(long defIndex);
+    enum EItem_Menu_Type;                               // MS forward enum, nested
+private:
+    EItem_Menu_Type GetTypeFromDefIndexPC(long defIndex);
 };
 
-long CTCInventoryTrade::GetTypeFromDefIndexPC(long defIndex)
+CTCInventoryTrade::EItem_Menu_Type CTCInventoryTrade::GetTypeFromDefIndexPC(long defIndex)
 {
     long melee, ranged, headwear, torso, gloves, legwear, footwear, suits;
     { CCharString name("INVENTORY_CATEGORY_FOOD", -1); CGameDefinitionManager::Get().GetDefGlobalIndexFromName(name); }
@@ -50,31 +54,31 @@ long CTCInventoryTrade::GetTypeFromDefIndexPC(long defIndex)
 
     long category = CTCInventoryItem::GetInventoryCategory(defIndex);
     if (category == melee)
-        return 1;
+        return (EItem_Menu_Type)1;
     else if (category == ranged)
-        return 1;
+        return (EItem_Menu_Type)1;
     else if (category == headwear)
-        return 0;
+        return (EItem_Menu_Type)0;
     else if (category == torso)
-        return 0;
+        return (EItem_Menu_Type)0;
     else if (category == gloves)
-        return 0;
+        return (EItem_Menu_Type)0;
     else if (category == legwear)
-        return 0;
+        return (EItem_Menu_Type)0;
     else if (category == footwear)
-        return 0;
+        return (EItem_Menu_Type)0;
     else if (category == suits)
-        return 0;
+        return (EItem_Menu_Type)0;
     else if (CTCInventoryItem::GetUIInventoryCategory(defIndex) == UI_INVENTORY_CATEGORY_TROPHIES)
-        return 2;
+        return (EItem_Menu_Type)2;
     else if (CTCInventoryItem::GetUIInventoryCategory(defIndex) == UI_INVENTORY_CATEGORY_POTIONS)
-        return 2;
+        return (EItem_Menu_Type)2;
     else if (CTCInventoryItem::GetUIInventoryCategory(defIndex) == UI_INVENTORY_CATEGORY_GIFTS)
-        return 2;
+        return (EItem_Menu_Type)2;
     else if (CTCInventoryItem::GetUIInventoryCategory(defIndex) == UI_INVENTORY_CATEGORY_PRODUCE)
-        return 2;
+        return (EItem_Menu_Type)2;
     else if (CTCInventoryItem::GetUIInventoryCategory(defIndex) == UI_INVENTORY_CATEGORY_OTHER)
-        return 2;
+        return (EItem_Menu_Type)2;
     else
-        return 2;
+        return (EItem_Menu_Type)2;
 }

@@ -1,0 +1,6 @@
+004d91bc.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d91bc.obj ??_7CHeroSpecialMovementDef@@6B@ retail 0123d92c slots 25 BAD notes 0
+  0 OK 004d91bc ??_ECHeroSpecialMovementDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 004def3d ?Transfer@CHeroSpecialMovementDef@@UAEXAAVCPersistContext@@@Z want ?CHeroSpecialMovementDef_Transfer@@YIXPAVCCarrySlotDef@@PAXPAVCPersistContext@@@Z
+GATE2 BAD

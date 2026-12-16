@@ -1,0 +1,15 @@
+addr       parity           behav  name
+004d54b2   RELOCATION_MATCH PASS   CTCShotDefinitionThrowPredictive
+004d8d9c   RELOCATION_MATCH PASS   Alloc
+004d8e14   RELOCATION_MATCH PASS   Alloc
+004d8e50   RELOCATION_MATCH PASS   Alloc
+004deb0b   RELOCATION_MATCH PASS   Alloc
+004deb83   RELOCATION_MATCH PASS   Alloc
+
+WINS: 6
+  004d54b2 RELOCATION_MATCH NThingShot::CTCShotDefinitionThrowPredictive::??0CTCShotDefinitionThrowPredictive@@QAE@PAX@Z
+  004d8d9c RELOCATION_MATCH NThingShot::CTCShotDefinitionThrow::?CTCShotDefinitionThrow_Alloc@@YIPAUCTCShotDefinitionThrow@@PAX@Z
+  004d8e14 RELOCATION_MATCH NThingShot::CTCShotDefinitionTearInGround::?CTCShotDefinitionTearInGround_Alloc@@YIPAUCTCShotDefinitionTearInGround@@PAX@Z
+  004d8e50 RELOCATION_MATCH NThingShot::CTCShotDefinitionDragonFireball::?CTCShotDefinitionDragonFireball_Alloc@@YIPAUCTCShotDefinitionDragonFireball@@PAX@Z
+  004deb0b RELOCATION_MATCH NThingShot::CTCShotDefinitionProjectilePredictive::?CTCShotDefinitionProjectilePredictive_Alloc@@YIPAUCTCShotDefinitionProjectilePredictive@@PAX@Z
+  004deb83 RELOCATION_MATCH NThingShot::CTCShotDefinitionFireballSpell::?CTCShotDefinitionFireballSpell_Alloc@@YIPAUCTCShotDefinitionFireballSpell@@PAX@Z

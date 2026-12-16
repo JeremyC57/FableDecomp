@@ -1,0 +1,15 @@
+??0CEnginePrimitiveGroupManager@N_004d545a@@QAE@PAX@Z	004d545a
+??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@12@@Z	00656caa
+??0CTCShotDefinitionDragonFireball@@QAE@PAX@Z	004d5575
+??0CTCShotDefinitionFireballSpell@@QAE@PAX@Z	004dcae9
+??0CTCShotDefinitionProjectilePredictive@@QAE@PAX@Z	004dca91
+??0CTCShotDefinitionTearInGround@@QAE@PAX@Z	004d5500
+??0CTCShotDefinitionThrow@@QAE@PAX@Z	004d545a
+?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAEJJ@Z	0056e674
+?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PAVCThing@@@Z	0063e590
+?GetTypeFromDefIndexPC@CTCInventoryTrade@@QAEJJ@Z	0059c447
+?HasCameraMode@CGameCameraManager@@QAE_NH@Z	00697ac0
+?IsAvailableToPerformStealthAttack@CTCStealth@@QAE_NPAVCThing@@@Z	00747790
+?IsCameraYZInverted@CUserProfileManager@@QAEDXZ	005485b0
+?IsHUDTooltipEnabled@CUserProfileManager@@QAEDXZ	00548610
+?OnActionUseCommon@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z	007edee0

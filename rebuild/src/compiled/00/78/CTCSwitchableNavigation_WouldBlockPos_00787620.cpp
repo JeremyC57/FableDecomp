@@ -1,6 +1,6 @@
 // CTCSwitchableNavigation::WouldBlockPos(const C3DVector& pos) -- find the navigation node under the position on its navigation layer and ask it whether this owner's thing blocks it
 // Retry 10b (accessor sweep, FIXES B-4/B-5): the parent's UID is read through an inline accessor (`GetParentUID()`), which gives retail's 64-bit argument loads; the plain `ParentThing->GetUniqueID()` read gives the parked difference.
-// Leaf: WouldBlockPos
+// Leaf: ?WouldBlockPos@CTCSwitchableNavigation@@QAE_NABVC3DVector@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00787620, length 107 bytes (`ret 4`).
 // Callees: CTCBase::GetWorld @ 0x00686A70 (navigator manager at CWorld+0x48), CTCBase::PeekWorldMap @ 0x00686D20,
@@ -28,7 +28,7 @@ class CWorld { public:
     CNavigatorManager* NavigatorManager;        // +0x48
 };
 class CWorldMap { public:
-    long GetNavigationLayerAt(const C3DVector& pos, CThing* thing) const;   // 0x0063E590
+    long GetNavigationLayerAt(const C3DVector& pos, const CThing* thing) const;   // 0x0063E590 (N3 S1_SIG2: Ego_r + FableWin ...PBVCThing@@@Z)
 };
 class CTCBase { public:
     virtual void v00();

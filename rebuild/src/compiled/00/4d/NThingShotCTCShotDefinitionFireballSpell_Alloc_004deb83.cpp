@@ -1,3 +1,4 @@
+// Leaf: ?CTCShotDefinitionFireballSpell_Alloc@@YIPAUCTCShotDefinitionFireballSpell@@PAX@Z
 #pragma optimize("s",on)
 // NThingShot::CTCShotDefinitionFireballSpell::Alloc(CThing&) -- factory: new CTCShotDefinitionFireballSpell(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DEB83, oracle length 32 bytes.
@@ -10,12 +11,14 @@
 // argument, returning the new object (or null). One of 338 bodies of this shape; the class
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 
+class CThing;
+// Naming (N3 S1_SIG2): the constructor at 0x004DCAE9 takes CThing* (registered descriptive name ??0CTCShotDefinitionFireballSpell@@QAE@PAVCThing@@@Z, its landed self and callers).
 struct CTCShotDefinitionFireballSpell {
     unsigned char _body[0xa4];       // sizeof(CTCShotDefinitionFireballSpell) = 0xa4
-    CTCShotDefinitionFireballSpell(void* owner);                   // 0x004DCAE9
+    CTCShotDefinitionFireballSpell(CThing* owner);                   // 0x004DCAE9
 };
 
 CTCShotDefinitionFireballSpell* __fastcall CTCShotDefinitionFireballSpell_Alloc(void* owner)
 {
-    return new CTCShotDefinitionFireballSpell(owner);
+    return new CTCShotDefinitionFireballSpell(static_cast<CThing*>(owner));
 }

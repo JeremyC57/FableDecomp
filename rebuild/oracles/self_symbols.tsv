@@ -4689,10 +4689,10 @@ address	symbol	status	leaf_given
 00548520	?IsPlaying@CMovieRecoveredTail@@QBE_NXZ	MATCH	IsPlaying
 00548550	?CMovie_scalar_deleting_destructor@@YIPAXPAUCMovie@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00548590	?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ	MATCH	?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ
-005485b0	?IsCameraYZInverted@CUserProfileManager@@QAEDXZ	MATCH	IsCameraYZInverted
+005485b0	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ	MATCH	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ
 005485d0	?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ	MATCH	?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ
 005485f0	?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ	MATCH	?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ
-00548610	?IsHUDTooltipEnabled@CUserProfileManager@@QAEDXZ	MATCH	IsHUDTooltipEnabled
+00548610	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ	MATCH	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
 00548630	?fn_00548630@@YIDPAD@Z	MATCH	IsCameraResetting
 00548650	?fn_00548650@@YIDPAD@Z	MATCH	IsCameraResetting
 00548670	?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PAVCEditControlCentre@@@Z	MATCH	PeekConnectedToTrackNode
@@ -5067,7 +5067,7 @@ address	symbol	status	leaf_given
 0056e60a	_Forward	RELOCATION_MATCH	vfunc_55
 0056e60f	?ProcessButtonXReleased@CTCInventoryExperience@@UAEXXZ	RELOCATION_MATCH	ProcessButtonXReleased
 0056e62d	_Forward	RELOCATION_MATCH	vfunc_57
-0056e674	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAEJJ@Z	RELOCATION_MATCH	GetHeroTrainableAbilityType
+0056e674	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z	RELOCATION_MATCH	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z
 0056e6b6	?GetExperienceStatMovieName@CTCInventoryExperience@@QAE?AVCCharString@@W4EHeroTrainableStatType@@@Z	RELOCATION_MATCH	GetExperienceStatMovieName
 0056e75f	?GetExperienceAbilityMovieName@CTCInventoryExperience@@QAE?AVCWideString@@W4EHeroAbility@@@Z	RELOCATION_MATCH	GetExperienceAbilityMovieName
 0056ea9a	?GetOriginalExperience@CTCInventoryExperience@@QAEJJ@Z	MATCH	GetOriginalExperience
@@ -5516,7 +5516,7 @@ address	symbol	status	leaf_given
 0059b6da	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
 0059b777	?ProcessButtonAReleased@CTCInventoryTrade@@UAEXXZ	RELOCATION_MATCH	ProcessButtonAReleased@CTCInventoryTrade
 0059b79a	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	RELOCATION_MATCH	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
-0059c447	?GetTypeFromDefIndexPC@CTCInventoryTrade@@QAEJJ@Z	RELOCATION_MATCH	GetTypeFromDefIndexPC
+0059c447	?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_Type@1@J@Z	RELOCATION_MATCH	?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_Type@1@J@Z
 0059c8ae	?DeleteComponents@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?DeleteComponents@CTCInventoryTrade@@QAEXXZ
 0059c8f2	?OnCreate@CTCInventoryTrade@@UAEXXZ	RELOCATION_MATCH	OnCreate
 0059dabb	?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ
@@ -6856,7 +6856,7 @@ address	symbol	status	leaf_given
 00656c0a	??0CQuestInfoElementCounterList@NPlayerGui@@QAE@JJM@Z	RELOCATION_MATCH	??0CQuestInfoElementCounterList@
 00656c3c	??0CQuestInfoElementTick@NPlayerGui@@QAE@J_NM@Z	RELOCATION_MATCH	??0CQuestInfoElementTick@
 00656c77	??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@ABVCWideString@@_NM@Z	RELOCATION_MATCH	??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui
-00656caa	??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@12@@Z	RELOCATION_MATCH	??0CQuestInfoElementMiniGameBar@
+00656caa	??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z	RELOCATION_MATCH	??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z
 00656d0b	?AddUBYTE@CGameEvent@@QAEPAV1@XZ	RELOCATION_MATCH	AddUBYTE
 00656d20	?resize@CArrayPair@@QAEXIABUPair@@@Z	RELOCATION_MATCH	push_back
 00656d5e	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@VCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@
@@ -7753,7 +7753,7 @@ address	symbol	status	leaf_given
 00697860	?TellEngineThatCameraHasMoved@CGameCameraManager@@QAEX_N@Z	RELOCATION_MATCH	TellEngineThatCameraHasMoved
 006978c0	?RecentreCamera@CGameCameraManager@@QAEXXZ	MATCH	?RecentreCamera@CGameCameraManager@@QAEXXZ
 00697a50	?IsCameraModeInterruptable@?A0x84e766cf@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	RELOCATION_MATCH	?IsCameraModeInterruptable@?A0x
-00697ac0	?HasCameraMode@CGameCameraManager@@QAE_NH@Z	MATCH	HasCameraMode
+00697ac0	?HasCameraMode@CGameCameraManager@@QBE_NW4EMode@NCameraModes@@@Z	MATCH	?HasCameraMode@CGameCameraManager@@QBE_NW4EMode@NCameraModes@@@Z
 00697b70	?SetGameScriptedCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@_N@Z	RELOCATION_MATCH	SetGameScriptedCameraMode
 00697c10	?AssignTarget_00697c10@CGameCameraManager@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_00697c10
 00697e20	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	RELOCATION_MATCH	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z
@@ -9789,7 +9789,7 @@ address	symbol	status	leaf_given
 00747560	?StartSneaking@CTCStealth@@QAEXXZ	RELOCATION_MATCH	StartSneaking
 007475c0	?GetSoundRadiusWithModifiers@CTCHearabilityManager@@QBEMXZ	RELOCATION_MATCH	GetSoundRadiusWithModifiers
 00747660	?GetVisibilityMultiplier@CTCStealth@@QBEMXZ	RELOCATION_MATCH	GetVisibilityMultiplier
-00747790	?IsAvailableToPerformStealthAttack@CTCStealth@@QAE_NPAVCThing@@@Z	RELOCATION_MATCH	IsAvailableToPerformStealthAttack
+00747790	?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z
 00747820	??0CTCStealth@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCStealth
 00747890	?GetNumberOfAttackersOverMaximum@CTCStealth@@ABEJPAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	GetNumberOfAttackersOverMaximum
 007479b0	?UpdateHearability@CTCStealth@@AAEXXZ	RELOCATION_MATCH	?UpdateHearability@CTCStealth@@AAEXXZ

@@ -36411,7 +36411,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ?erase@CCharStringVector@@QAEPAVCCharString@@PAV2@@Z	004b8770	004b0160
 ?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z	004b9370	004fe630
 ??FSIterator@N_004c29f0@@QAEAAU01@XZ	004c29f0	004c5040
-??0CEnginePrimitiveGroupManager@N_004d545a@@QAE@PAX@Z	004d545a	004d54b2
 ??0CRetailList_node0x10@N_004db60e@@QAE@ABUCRetailAllocator@@@Z	004db60e	004e3cd7
 ??0CEnginePrimitiveGroupManager@N_004dca3a@@QAE@PAX@Z	004dca3a	007bcf67
 ??$_Destroy@PAVCTargetPoint@NPlayerTargeting@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0@Z	004dfbc6	008085c0
@@ -42202,14 +42201,9 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CTCOpinionSource@@QAE@AAVCThing@@@Z	00771360	004d3fd0
 ??0CTCResurrectionItem@@QAE@AAVCThing@@@Z	004db2b5	004dcc99
 ??0CTCSearchableContainer@@QAE@AAVCThing@@@Z	004e48a7	004e746d
-??0CTCShotDefinitionDragonFireball@@QAE@PAX@Z	004d5575	004d8e50
-??0CTCShotDefinitionFireballSpell@@QAE@PAX@Z	004dcae9	004deb83
 ??0CTCShotDefinitionNymphFun@@QAE@PAVCThing@@@Z	004dca62	004deacf
-??0CTCShotDefinitionProjectilePredictive@@QAE@PAX@Z	004dca91	004deb0b
 ??0CTCShotDefinitionQueenHornetShot@@QAE@PAX@Z	007bcf67	004d5414
 ??0CTCShotDefinitionSpreadShotProjectile@@QAE@PAX@Z	004dca3a	004dea93
-??0CTCShotDefinitionTearInGround@@QAE@PAX@Z	004d5500	004d8e14
-??0CTCShotDefinitionThrow@@QAE@PAX@Z	004d545a	004d8d9c
 ??0CTCShotDefinitionThrowPredictive@@QAE@PAX@Z	004d54b2	004d8dd8
 ??0CTCSimpleAppearanceMorph@@QAE@J@Z	00727580	004d2a14
 ??0CTCSinglePersonOccupiable@@QAE@AAVCThing@@@Z	004d8896	004db0ad
@@ -44076,7 +44070,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetItem@CSequenceList@@QBEPAUCSequenceItem@@K@Z	00c463c0	00c36c70
 ?GetMesh@C3DMeshInfo@@QBE_NAAUCCountedMeshPointer@@KK@Z	00a25e70	00b9bcc0
 ?GetMessagesFromTextName@@YIXPAUCSubtitledMessageArray@@PBD1J@Z	004cebb0	00717bc0
-?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PAVCThing@@@Z	0063e590	00787620
 ?GetNextOccupiedSlot@CCategory_Retail@@QAEJJ@Z	005bcf61	005bf24a
 ?GetNoDummyObjects@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	004be000	007f8890
 ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	00a01b50	006c17b0
@@ -44231,7 +44224,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Move_00619000@Elem@@QAEPAHPAH0@Z	00619000	00619470
 ?MultipleStaticMeshesToDraw@NGlobalConsole@@3JA	013756f0	0077ba40
 ?NullString@CScriptThing@@2VCCharString@@A	0143e8ec	01224c50
-?OnActionUseCommon@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z	007edee0	007edfd0
 ?OnUseBase@CTCCarriedActionUseBase@@QAEXPAVCThing@@@Z	007eab90	007edfd0
 ?PackedBitMasks@@3PAKA	013979e8	00a62c90
 ?ParseEnum@CSymbolMap@@IAE_NAAVCStringParser@@@Z	009e55a0	009e5ad0
@@ -46139,3 +46131,8 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_GCCreatureAction_DragonTakeOffIntoFlying@@UAEPAXI@Z	00953960	00953bc0
 ??_GCCreatureAction_JumpOutFromCover@@UAEPAXI@Z	0097b4c0	0097a1b0
 ??_GCClass@@UAEPAXI@Z	00a379e0	00a372d0
+??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z	004d545a	004d54b2
+??0CTCShotDefinitionTearInGround@@QAE@PAVCThing@@@Z	004d5500	004d8e14
+??0CTCShotDefinitionDragonFireball@@QAE@PAVCThing@@@Z	004d5575	004d8e50
+??0CTCShotDefinitionProjectilePredictive@@QAE@PAVCThing@@@Z	004dca91	004deb0b
+??0CTCShotDefinitionFireballSpell@@QAE@PAVCThing@@@Z	004dcae9	004deb83

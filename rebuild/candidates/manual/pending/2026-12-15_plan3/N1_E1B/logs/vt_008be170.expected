@@ -1,0 +1,4 @@
+008be170.obj ??_7CCreatureAction_BeingForcePushed@@6B@ retail 0127e604 slots 81 BAD notes 0
+  0 OK 008be170 ??_ECCreatureAction_BeingForcePushed@@UAEPAXI@Z ??_G bytes EQ (30)
+  57 BAD 008bdb30 ?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ want ?IsUsingAnimationMovement@CCreatureAction_BeingForcePushed@@UBE_NXZ
+GATE2 BAD

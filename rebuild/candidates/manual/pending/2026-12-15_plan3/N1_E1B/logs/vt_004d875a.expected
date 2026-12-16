@@ -1,0 +1,7 @@
+004d875a.obj ??_7CBoastingPodiumDef@@6B@ retail 0123bf0c slots 25 BAD notes 0
+  0 OK 004d875a ??_ECBoastingPodiumDef@@UAEPAXI@Z ??_G bytes EQ (34)
+  18 BAD 004de772 ?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z want ?Transfer@S@@QAEXPAVCPersistContext@@@Z
+  19 BAD 004e0a4e ?Copy@CBoastingPodiumDef@@UAEXPBVCDefClassBase@@@Z want ?Copy@CBoastingPodiumDef@@QAEXPBVCDefClassBase@@@Z
+004d875a.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 BAD
