@@ -1,0 +1,4 @@
+old	new	address	note
+?Get@CCodeSectionManagerSingleton@@SIPAVCCodeSectionManager@@XZ	?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ	00414ce0	the self (respell_batch)
+?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	00414ce0	the call / reference to 0x00413590 (respell_batch)
+?g_CodeSectionManagerSingleton@@3UCCountedCodeSectionManagerPointer@@A	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	00414ce0	the call / reference to 0x013CAA68 (respell_batch)

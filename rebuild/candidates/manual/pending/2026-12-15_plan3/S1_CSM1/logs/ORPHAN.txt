@@ -1,0 +1,6 @@
+orphan check: 3 symbols lose their last address
+orphan check: 5 landed candidate objects
+orphan check: symbol cache 4 hits, 1 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?Get@CCodeSectionManagerSingleton@@SIPAVCCodeSectionManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_CodeSectionManagerSingleton@@3UCCountedCodeSectionManagerPointer@@A: 0 landed objects define or reference it, 0 not cleared

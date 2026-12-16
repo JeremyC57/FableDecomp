@@ -1,0 +1,3 @@
+?Get@CCodeSectionManagerSingleton@@SIPAVCCodeSectionManager@@XZ	00414ce0
+?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z	00413590
+?g_CodeSectionManagerSingleton@@3UCCountedCodeSectionManagerPointer@@A	013caa68
