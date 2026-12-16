@@ -1,0 +1,9 @@
+address	leaf
+00438020	??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z
+004380a0	?GetText@CScreenMessage@NPlayerGui@@QBE?AVCWideString@@XZ
+004381b0	?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ
+0043f490	??0CScriptScreenText@NPlayerGui@@QAE@ABV01@@Z
+004d5e44	?Alloc@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
+0073a290	?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+0073a540	?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+007bedf0	?GetCreatureFireAtPos@NThingShot@@YI?AVC3DVector@@ABVCThing@@@Z

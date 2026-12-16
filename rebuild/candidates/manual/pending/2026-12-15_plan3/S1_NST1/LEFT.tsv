@@ -1,0 +1,5 @@
+owner	target	X	P	reason
+004d7a76	004d7a76	??0CTargetPoint@@QAE@XZ	??0CTargetPoint@NPlayerTargeting@@QAE@XZ	no build (type left whole, T3_ADD): header-inline ctor in tc_register.obj (Ego_r proc 439); unit-membership route; 0x00804020 emits a pick-any copy of the nested name
+006c2710	006c2170	?Load@CLevelLoaderObject@@QAEXPAVCASuspendableProcess@@@Z	?Load@CObject@CLevelLoader@@AAEXAAVCASuspendableProcess@@@Z	no build (T3_ADD): private member of the nested CLevelLoader::CObject; the row must port onto engine/CLevelLoader.h, whose ObjectList is the STLport list (N1 STLport step)
+004d2ef0	004d2ef0	??0CRegisteredTCInfo@@QAE@P6APAVCTCBase@@PAVCThing@@@ZKABVCCharString@@@Z	??0CRegisteredTCInfo@CTCBase@@QAE@P6IPAV1@AAVCThing@@@ZKABVCCharString@@@Z	no build (type left whole, T3_ADD): the type's other owner 0x004E6D8A is a stand-in Register over a local SPair bound to the STLport pair ctor 0x004D9D2F; stand-in to stand-in (PerCreatureInfo / nf308 case)
+00798330	00793a80	??0PerCreatureInfo@@QAE@ABU0@@Z	??0PerCreatureInfo@CTCUnholyPower@@QAE@ABU01@@Z	coordinator ruling: LEFT beside nf308 for the STLport step (the self is a stand-in map operator[] instance)

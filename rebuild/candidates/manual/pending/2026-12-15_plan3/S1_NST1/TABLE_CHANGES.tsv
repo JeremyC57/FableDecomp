@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	??0CModeDragonFireBeam@@QAE@PAVCThing@@@Z	008d8620	0073a540	respell_batch S1_NST1: every binder of this spelling is respelt (0073a540)
+delete	??0CModeScorpionKingExhausted@@QAE@PAVCThing@@@Z	008d82b0	0073a290	respell_batch S1_NST1: every binder of this spelling is respelt (0073a290)
+delete	??0CTCGraphicAppearanceMultipleStaticMeshes@@QAE@PAVCThing@@@Z	007e14c0	004d5e44	respell_batch S1_NST1: every binder of this spelling is respelt (004d5e44)
+add	?GetText@CScreenMessage@NPlayerGui@@QBE?AVCWideString@@XZ	004380a0	004380a0	respell_batch S1_NST1: the PDB spelling, bound by 004380a0
+add	?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ	004381b0	004381b0	respell_batch S1_NST1: the PDB spelling, bound by 004381b0
+add	??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@PAVCThing@@@Z	007e14c0	004d5e44	respell_batch S1_NST1: the PDB spelling, bound by 004d5e44
+add	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z	008d82b0	0073a290	respell_batch S1_NST1: the PDB spelling, bound by 0073a290
+add	??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z	008d8620	0073a540	respell_batch S1_NST1: the PDB spelling, bound by 0073a540
