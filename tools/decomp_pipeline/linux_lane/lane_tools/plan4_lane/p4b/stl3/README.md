@@ -62,11 +62,24 @@ The 27th address is **0x00781670**: a V5 row that round 5 moved out of STL1's 29
 - **Added:** the private `ABE` `_M_lower_bound` / `_M_upper_bound` at 0x0042AE90 / 0x0042AEB5. At 0x0042AE90 the `QBE` line stays: binder 0x005B3167 still spells it, and its port waits on R7's port-class pass.
 
 ## Gates
-See `logs/gate_P4B_STL3.log`; the numbers are in the commit report.
-- Earlier gate runs and their stops:
-  - run 1: 3d orphan, 0x008843F0;
-  - run 2: 6b, 0x006F2760 / 0x006F27B0.
-- Each stop dropped those rows to T3. No booking and no table workaround.
+`logs/gate_P4B_STL3.log` (run 4, at 492f3f53e8): **KIT_P4B_STL3_GATES_PASS**.
+- Step 3: 4 deletes and 2 adds, 0 misses; multi-target 44 -> 44; self_symbols 4 added and 12 replaced.
+- Step 3c: symbols at 2+ addresses 1021 -> 1021.
+- Step 3d: 16 symbols leave, 0 landed definers or referencers.
+- Step 4: regrade 17 / 17 strict. Step 4w: 1 datum witness added.
+- Step 5: pk_all NEQ 0 (EQ 20, NOADDR 164); 0 bookings; 120 no-home copies listed (unbooked, unreached; NOHOME_gained.txt).
+- Step 6: vtgate2 1 OK, unchanged.
+- Step 6b: 0 clashes. New-self check: 16 new selves, 10 outside copies, all comdat_cmp IDENTICAL.
+- Step 7c: OBJEQ_RENAME PASS for 0x0042AEB5 / 0x00579D18 / 0x00579D55.
+- Step 7d: LEAFEQ PASS for the other 14 rows, 0x0122A9F0 included.
+- Step 7b: owner link rc=0, 0 LNK2005 / LNK1169, 0 gained.
+- Step 8: moves 19, expected 19; no address gains a spelling outside EXPECTED_MOVES; 9 T3 lines.
+- Earlier runs, each stop dropping its rows to T3 (no booking, no table workaround):
+  - run 1: step 3d orphan, 0x008843F0;
+  - run 2: step 6b, 0x006F2760 / 0x006F27B0;
+  - run 3: step 7c, the thunk's LEAFEQ.tsv line was missing from the composed kit; fixed by composition.
+- N1_TOOLS3 lines: NEQ 0, bookings 0, listed copies 120.
+- LNK2005: none.
 
 ## Tracker moves (EXPECTED_MOVES = the respell_batch tracker check (18) + the thunk (1) = gate step 8): 19
 15 pilot rows; the callee addresses 0x00A60890, 0x00A61270, 0x00AD4540 (split_unknown -> agree_std: the last non-canonical binder spelling leaves); and the thunk 0x0122A9F0.

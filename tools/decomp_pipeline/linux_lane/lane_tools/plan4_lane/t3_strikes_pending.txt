@@ -63,3 +63,5 @@ IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
 2026-12-16 19:27: P4A_F1A landed b967e04536 (2nd since census f8a416642e).
 2026-12-16 19:32: P4A_HOME1 landed 492f3f53e8 (3rd since census f8a416642e).
 2026-12-16 20:09: P4A_F1B 8f5fa9756a queued (23 moves). AFTER it lands: check/strike T3 nf290 0x009387C0 (self has PDB spelling since S2_STX, per A).
+2026-12-16 20:12: A round 10 handed back. nf290 0x009387C0 verified stale (self+binder carry W4EMovementType since S2_STX): strike after F1B lands.
+2026-12-16 20:14: P4B_STL3 daed6440d3 queued (19 moves; C5 pilot 15/21 EQ + GScratchBuffer thunk).
