@@ -1,0 +1,2 @@
+symbol	reason
+?_M_create_node@CNPCNameMapTree@@QAEPAU?$_Rb_tree_node@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@@ABU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@Z	respell_batch: the text census greps `CNPCNameMapTree::_M_create_node`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005289C0

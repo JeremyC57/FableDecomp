@@ -1,0 +1,2 @@
+definer_check: 4 deletes, 0 kept because a landed row outside the kit still defines or references the spelling
+build: 16 rows proven, 21 renames, 15 leafeq, 16 self respells, 6 table lines, 18 predicted moves (tracker check: matches (18 moves)), 0 lines left
