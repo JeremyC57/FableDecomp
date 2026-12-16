@@ -1,52 +1,52 @@
 {
  "grades": {
   "LIBRARY_MATCH": 350,
-  "RELOCATION_MATCH": 46119,
+  "RELOCATION_MATCH": 46117,
   "MATCH": 12062,
-  "DIFFER": 1,
+  "DIFFER": 3,
   "LIBRARY_UNPROVEN_LANE": 101
  },
  "object_status": {
   "agree_unverified": 3135,
-  "agree_std": 5401,
-  "agree_pdb": 35447,
-  "split_fixable": 3608,
-  "split_unknown": 6382,
-  "rtti_identified": 1384,
-  "agree_descriptive": 2377,
-  "standin": 7305,
+  "agree_std": 5404,
+  "agree_pdb": 35754,
+  "split_fixable": 3520,
+  "split_unknown": 6376,
+  "rtti_identified": 1166,
+  "agree_descriptive": 2382,
+  "standin": 7303,
   "rtti_conflict": 102,
-  "split_pdb_multi": 41,
+  "split_pdb_multi": 40,
   "unmeasured": 10
  },
  "tracker_status": {
   "agree_unverified": 3137,
-  "agree_std": 5399,
-  "agree_pdb": 35469,
-  "split_fixable": 3619,
-  "split_unknown": 6329,
-  "rtti_identified": 1381,
-  "agree_descriptive": 2382,
-  "standin": 7369,
+  "agree_std": 5402,
+  "agree_pdb": 35775,
+  "split_fixable": 3531,
+  "split_unknown": 6323,
+  "rtti_identified": 1164,
+  "agree_descriptive": 2387,
+  "standin": 7367,
   "rtti_conflict": 103,
-  "split_pdb_multi": 34,
+  "split_pdb_multi": 33,
   "unmeasured": 12
  },
  "spelling_classes": {
-  "unverified": 15339,
-  "pdb": 39294,
-  "compiler_std": 8900,
-  "placeholder": 11276,
+  "unverified": 14955,
+  "pdb": 39511,
+  "compiler_std": 8899,
+  "placeholder": 11265,
   "descriptive": 2345
  },
  "never_recorded_spellings": {
-  "pdb": 23,
+  "pdb": 24,
   "unverified": 142,
   "compiler_std": 22,
   "placeholder": 338,
   "descriptive": 8
  },
- "never_recorded_addresses": 310,
+ "never_recorded_addresses": 311,
  "tracker_diff": [
   [
    "standin",
@@ -61,7 +61,7 @@
   [
    "split_fixable",
    "agree_pdb",
-   21
+   22
   ],
   [
    "split_unknown",
@@ -149,11 +149,6 @@
    2
   ],
   [
-   "split_fixable",
-   "rtti_identified",
-   2
-  ],
-  [
    "unmeasured",
    "agree_std",
    2
@@ -172,10 +167,45 @@
    "standin",
    "agree_std",
    2
+  ],
+  [
+   "split_fixable",
+   "rtti_identified",
+   1
+  ],
+  [
+   "agree_pdb",
+   "rtti_identified",
+   1
+  ],
+  [
+   "agree_pdb",
+   "agree_unverified",
+   1
+  ],
+  [
+   "agree_descriptive",
+   "split_fixable",
+   1
+  ],
+  [
+   "split_pdb_multi",
+   "agree_pdb",
+   1
+  ],
+  [
+   "rtti_conflict",
+   "split_fixable",
+   1
+  ],
+  [
+   "-",
+   "agree_pdb",
+   1
   ]
  ],
- "pairs": 42334,
- "selfs": 56815,
+ "pairs": 42229,
+ "selfs": 56813,
  "anon_mapped": 1301,
  "anon_census_hash": 22
 }
