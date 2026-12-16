@@ -194,7 +194,6 @@ address	tracker_status	object_status	tracker_spellings	object_spellings
 00f25f90	split_fixable	agree_pdb	??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z (00f25f60,self) || ??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z (00f25ca0)	??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z (00f25f60,self)
 00f3b640	split_pdb_multi	agree_pdb	??4?$CArray@G@@QAEAAV0@ABV0@@Z (00f3b970) || ??4?$vector@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z (00f3b850,self)	??4?$vector@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z (00f3b850,00f3b8a0,00f3b8f0,00f3b970,00f3d980,self)
 01213aa0	agree_std	standin	??1CVtable_012b46b8@@QAE@XZ (self)	??1CVtable_012b46b8@@QAE@XZ (self)
-0121e480	standin	agree_std	_$E1 (self)	_$E1 (self)
 0121ea20	standin	agree_std	_$E1 (self)	_$E1 (self)
 0121eba0	standin	agree_std	_$E1 (self)	_$E1 (self)
 0121ebc0	standin	agree_std	_$E1 (self)	_$E1 (self)

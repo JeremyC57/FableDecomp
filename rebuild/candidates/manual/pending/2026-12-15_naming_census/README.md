@@ -490,3 +490,41 @@ The DN1 note pass (83c0917605, corrected by 41897b5eba under ruling R6b) changes
 `TRACKER_DIFF.tsv` shrinks by 1 line, to 248: 1 added, 2 removed.
 - **Added:** 0x0121E480, P4B_EP8's AttitudeStrings initializer. It reads agree_std in the objects and standin in the tracker. The datum's table witness is the binder 0x00683C10, so this initializer has no witness line. It is the same step 4w scope gap as the five `_$E1` initializers of the 40f2a809a0 delta, and agent B reported it in the kit README.
 - **Removed:** 0x0042951B and 0x0042955B, the `_Rb_global<bool>` `_Rotate_left` / `_Rotate_right` copies, which now agree after P4B_STL1.
+
+## Delta at d08e568148 (2026-12-16, after eight more PLAN4 landings, P4B_EP9 through P4B_STL4)
+
+The files in this folder are now the census at **d08e568148**.
+
+How it was run: `final.sh`, census worktree moved from f8a416642e. `inv.py` marked 2,263 cached rows stale (2,260 by a changed include, 3 by oracle; 148 changed files, 2,435 with includers): the STL3 / STL4 ports and C7H / F1C header opt-ins reach many includers. A container restart killed the first run in aggregation, after both shards had finished; the re-run at the same HEAD reused the shard cache, and the exact match below is its check.
+
+**Grades: unchanged** (58,633 rows: MATCH 12,062, RELOCATION_MATCH 46,119, LIBRARY 451, DIFFER 1).
+
+Tracker changes since f8a416642e:
+
+| status | change |
+|---|---:|
+| agree_pdb | +71 |
+| agree_std | +36 |
+| agree_descriptive | +1 |
+| rtti_identified | −1 |
+| split_fixable | −1 |
+| standin | −2 |
+| split_unknown | −43 |
+| agree_unverified | −61 |
+
+**The kits add up exactly.** The eight kits landed in this interval have 112 EXPECTED_MOVES lines with the same net change per status:
+
+| kit | moves |
+|---|---:|
+| P4B_EP9 | 5 |
+| P4A_F1A | 30 |
+| P4A_HOME1 | 1 |
+| P4A_F1B | 23 (1 agree_descriptive: 0x00A10720, wchar mangling) |
+| P4B_STL3 | 19 |
+| P4A_C7H | 6 |
+| P4A_F1C | 10 (9 closes, 0x006AF700 lateral split_unknown → split_fixable) |
+| P4B_STL4 | 18 (17 closes, 0x009B7BC0 lateral) |
+
+**fix4: 4 rewitness lines applied, 0 status moves.** The table witnesses of four STL tree symbols pointed at rows STL3 / STL4 changed; each now names a current binder (0x0042AEB5 → 0x0042C058, 0x008840D0 → 0x008843F0, 0x00884120 → 0x00884490, 0x009AA900 → 0x009AAEB0). Multi-target 44 → 44. Never-recorded addresses: 320 (unchanged).
+
+`TRACKER_DIFF.tsv` shrinks by 1 line, to 246: 0x0121E480 (the AttitudeStrings initializer of the f8a416642e delta) is removed, closed by P4B_EP9's rewitness.
