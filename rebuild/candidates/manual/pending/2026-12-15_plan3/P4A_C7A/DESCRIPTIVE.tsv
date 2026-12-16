@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	009fd8d0	?Sizeof@CGraphicDataBank@@QBEKXZ	one-source:pdb-object-order	R11 tier B alone: Ego_r object order places the spelling here name-blind; FableWin silent (bracket counts 12/1); no vftable slot or caller match: a one-source layout-predictor placement, counted apart (the spelling itself is in both PDB name sets)
