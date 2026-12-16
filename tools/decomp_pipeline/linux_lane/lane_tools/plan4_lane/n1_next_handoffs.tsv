@@ -1,0 +1,7 @@
+# For the next N1 brief (from N3 r4; vft_coupled or N1 ground)
+0x006DFCB0 0x006F8390 0x006F8500 0x006F8830 0x006F88E0 0x0074DF80 0x007F06D0	slot-11 Clone rows	local models emit a one-slot ??_7 (v00 BAD at HEAD); the virtual adds BAD slots 1..11 (T3 lines added by S1_LV3)
+0x004D5414 0x004D8D9C 0x004D8E14 0x004DEB83	NThingShot Alloc rows	ctor rows 0x007BCF67 / 0x004D545A / 0x004D5500 / 0x004DCAE9 keep top-level selves and define the old ??_7; the class move puts ??_7 in the map
+0x0073A0A0	CModeCarryingWeaponStand Alloc	ctor 0x008D7C20 (>= 0x00840000) defines the old ??_7
+0x00742A80	CModeBerserk Alloc	ctor 0x007409C0 defines the old ??_7
+0x0051A3D0	-> 0x005195B0 ??1CObject@CLevelLoader	binder's own self is the ScalarDeletingDestructor stand-in; becomes ??_GCObject@CLevelLoader (E1); waits on S1_NST1
+0x006C27D0	forwarder	waits on S1_NST1 (target 0x006C2710 edited there)
