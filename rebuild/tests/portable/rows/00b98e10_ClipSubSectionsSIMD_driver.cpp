@@ -2,7 +2,8 @@
 // hand-SSE kernel is the shared macro FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_CLIPSUBSECTIONSSIMD in
 // engine/CEnginePrimitiveManagerRepeatedStaticMeshesClipSubSectionsSIMD.h; built as-is = the asm path, /DFABLE_PORTABLE = its C++ twin).
 // tools/decomp_pipeline/portable_twins_check.py builds it both ways and requires identical output: the full per-case trace of
-// 7680 recursive clip cases (finite and raw-IEEE inputs, three tree shapes, ten flag sets). Derived from the row's behaviour test
+// 7680 recursive clip cases (finite and raw-IEEE inputs, three tree shapes, ten flag sets). It ends with the line `DONE`, which
+// portable_twins_check requires as the last line of a row driver (without it identical outputs read "output lengths differ"). Derived from the row's behaviour test
 // (Codex pass 22), which carries the production body verbatim over a layout fixture; the trace goes to stdout here.
 #include <cstdio>
 #include <cstdlib>
@@ -115,4 +116,4 @@ static void One(std::FILE*f,bool fuzz,int shape,unsigned long flags){
  if(!fuzz){Manager::CClipListElement*expected=gExpected;Oracle(gNodes,(flags&0xf0)!=0,expected);CHECK(unsigned(expected-gExpected)==n);CHECK(std::memcmp(gExpected,gActual+3,n*2)==0);}
  std::fprintf(f,"%u %u",gCase,n);for(unsigned i=0;i<n;++i)std::fprintf(f," %u,%u",unsigned(gActual[3+i].Start),unsigned(gActual[3+i].Size));std::fputc('\n',f);
 }
-int main(int argc,char**argv){(void)argc;(void)argv;std::FILE*f=stdout;CHECK(f!=0);unsigned long flags[]={0,0xf0,0xffffff,0x111110,0x888880,0xf00,0xf000,0xf0000,0xf00000,0x80000000UL};for(int fuzz=0;fuzz<2;++fuzz)for(int shape=0;shape<3;++shape)for(int which=0;which<10;++which)for(int i=0;i<128;++i)One(f,fuzz!=0,shape,flags[which]);std::fflush(f);CHECK(gCase==7680);std::puts("00b98e10_TEST PASS");return 0;}
+int main(int argc,char**argv){(void)argc;(void)argv;std::FILE*f=stdout;CHECK(f!=0);unsigned long flags[]={0,0xf0,0xffffff,0x111110,0x888880,0xf00,0xf000,0xf0000,0xf00000,0x80000000UL};for(int fuzz=0;fuzz<2;++fuzz)for(int shape=0;shape<3;++shape)for(int which=0;which<10;++which)for(int i=0;i<128;++i)One(f,fuzz!=0,shape,flags[which]);std::fflush(f);CHECK(gCase==7680);std::puts("00b98e10_TEST PASS");std::puts("DONE");return 0;}
