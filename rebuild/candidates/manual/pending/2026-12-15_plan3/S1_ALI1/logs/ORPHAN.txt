@@ -1,0 +1,9 @@
+orphan check: 6 symbols lose their last address
+orphan check: 22736 landed candidate objects
+orphan check: symbol cache 22736 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CSecond_00579c35@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SRecord_006815f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CBase_00431f10_Derived_0045403d@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CBase_00431f10_Derived_004e15a0@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlayerModeInfo@CPlayer@@2PAUCPlayerModeInfo@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CRCTable@@3PAKA: 0 landed objects define or reference it, 0 not cleared
