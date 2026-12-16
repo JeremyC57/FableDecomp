@@ -1,0 +1,3 @@
+0090010e.obj : error LNK2005: "public: __thiscall CAIStateGroup_WanderAroundShops::CAIStateGroup_WanderAroundShops(void)" (??0CAIStateGroup_WanderAroundShops@@QAE@XZ) already defined in 009000f2.obj
+00900517.obj : error LNK2005: "public: __thiscall CAIStateGroup_BalverineCornered::CAIStateGroup_BalverineCornered(void)" (??0CAIStateGroup_BalverineCornered@@QAE@XZ) already defined in 009004e0.obj
+00900533.obj : error LNK2005: "public: __thiscall CAIStateGroup_BalverineCornered::CAIStateGroup_BalverineCornered(void)" (??0CAIStateGroup_BalverineCornered@@QAE@XZ) already defined in 009004e0.obj

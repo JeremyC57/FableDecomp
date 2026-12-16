@@ -1,0 +1,5 @@
+# leaf ??0CAIStateGroup_BalverineCornered@@QAE@XZ  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 52 bytes v retail 27; no single object block of the retail length)
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	004d6915	nohome	pickany	36	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NEQ	NEQ	00900517	b,c	pickany	30	28	n	y	??_GCAIStateGroup_BalverineCornered@@UAEPAXI@Z

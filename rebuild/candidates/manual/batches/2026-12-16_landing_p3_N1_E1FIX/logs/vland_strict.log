@@ -1,0 +1,14 @@
+addr       parity           behav  name
+009000f2   WARN STANDIN_LEAF ?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z (catalog CAIStateGroup_WanderAroundShops::`scalar deleting destructor'; names another function)
+009000f2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090010e   RELOCATION_MATCH PASS   ~CAIStateGroup_WanderAroundShops
+009004e0   RELOCATION_MATCH PASS   CAIStateGroup_BalverineCornered
+00900517   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900533   RELOCATION_MATCH PASS   ~CAIStateGroup_BalverineCornered
+
+WINS: 5
+  009000f2 RELOCATION_MATCH CAIStateGroup_WanderAroundShops::?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  0090010e RELOCATION_MATCH CAIStateGroup_WanderAroundShops::??1CAIStateGroup_WanderAroundShops@@UAE@XZ
+  009004e0 RELOCATION_MATCH CAIStateGroup_BalverineCornered::??0CAIStateGroup_BalverineCornered@@QAE@XZ
+  00900517 RELOCATION_MATCH CAIStateGroup_BalverineCornered::??_GCAIStateGroup_BalverineCornered@@UAEPAXI@Z
+  00900533 RELOCATION_MATCH CAIStateGroup_BalverineCornered::??1CAIStateGroup_BalverineCornered@@UAE@XZ

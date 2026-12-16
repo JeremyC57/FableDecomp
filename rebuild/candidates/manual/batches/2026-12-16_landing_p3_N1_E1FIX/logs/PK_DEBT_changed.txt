@@ -1,0 +1,8 @@
+009000f2 no-home debt copy changed: ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+0090010e no-home debt copy changed: ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+009004e0 no-home debt copy changed: ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+009004e0 no-home debt copy changed: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+00900517 no-home debt copy changed: ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+00900517 no-home debt copy changed: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+00900533 no-home debt copy changed: ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+00900533 no-home debt copy changed: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z

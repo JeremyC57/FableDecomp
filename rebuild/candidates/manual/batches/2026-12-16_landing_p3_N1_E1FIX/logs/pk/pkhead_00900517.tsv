@@ -1,0 +1,5 @@
+# leaf ??_GCAIStateGroup_BalverineCornered@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	004d6915	nohome	pickany	34	28	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+EQ	EQ	009004e0	b,c	strong	51	51	n	n	??0CAIStateGroup_BalverineCornered@@QAE@XZ

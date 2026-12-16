@@ -1,0 +1,9 @@
+# leaf ??0CAIStateGroup_WanderAroundShops@@QAE@XZ  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 52 bytes v retail 27; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	009000f2	b	pickany	30	28	n	y	??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z

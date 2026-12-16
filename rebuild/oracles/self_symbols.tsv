@@ -15460,7 +15460,7 @@ address	symbol	status	leaf_given
 00900060	?CAIStateGroup_LightWorkCandle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 009000a0	??_GCAIStateGroup_LookAtInterestingThings@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 009000ef	?CAIStateGroup_WanderAroundShops_AllowPriorityOverlap@@YI_NXZ	MATCH	AllowPriorityOverlap
-009000f2	??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z
+009000f2	?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0090014d	?CAIStateGroup_StayNearFoodHall_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00900173	??0CAIStateGroup_GoToPub@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_GoToPub
 009001d6	??_GCAIStateGroup_GoToPub@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_GoToPub@@UAEPAXI@Z
@@ -30690,3 +30690,4 @@ address	symbol	status	leaf_given
 00995e70	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ	MATCH	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ
 00996f00	??_GCDataOutputStream@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDataOutputStream@@UAEPAXI@Z
 009973c0	??_GCMemoryDataOutputStream@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMemoryDataOutputStream@@UAEPAXI@Z
+009004e0	??0CAIStateGroup_BalverineCornered@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_BalverineCornered@@QAE@XZ

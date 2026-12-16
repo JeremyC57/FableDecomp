@@ -48116,6 +48116,7 @@ $catalog = @(
         Module = 'CAIStateGroup_WanderAroundShops'
         Source = '00/90/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0090010e.cpp'
         TestSource = '00/90/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0090010e_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = 'DESTROY_ORDER_OK 1c 14 00'
     }
     [pscustomobject]@{
@@ -48123,6 +48124,7 @@ $catalog = @(
         Module = 'CAIStateGroup_BalverineCornered'
         Source = '00/90/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00900533.cpp'
         TestSource = '00/90/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00900533_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = 'DEST_VAL_OK'
     }
     [pscustomobject]@{

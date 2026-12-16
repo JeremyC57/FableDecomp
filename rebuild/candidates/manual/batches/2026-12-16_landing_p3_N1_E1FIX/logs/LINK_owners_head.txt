@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+0090010e.obj : error LNK2005: "public: __thiscall CAIStateGroup_WanderAroundShops::CAIStateGroup_WanderAroundShops(void)" (??0CAIStateGroup_WanderAroundShops@@QAE@XZ) already defined in 009000f2.obj
+00900517.obj : error LNK2005: "public: __thiscall CAIStateGroup_BalverineCornered::CAIStateGroup_BalverineCornered(void)" (??0CAIStateGroup_BalverineCornered@@QAE@XZ) already defined in 009004e0.obj
+00900533.obj : error LNK2005: "public: __thiscall CAIStateGroup_BalverineCornered::CAIStateGroup_BalverineCornered(void)" (??0CAIStateGroup_BalverineCornered@@QAE@XZ) already defined in 009004e0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_p3_N1_E1FIX\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
