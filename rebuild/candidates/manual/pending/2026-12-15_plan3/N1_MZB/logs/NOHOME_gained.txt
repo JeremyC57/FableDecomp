@@ -1,0 +1,2 @@
+00900744	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+008fdf0f	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
