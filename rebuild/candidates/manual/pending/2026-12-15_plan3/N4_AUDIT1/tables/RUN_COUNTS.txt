@@ -1,0 +1,12 @@
+WRONG_CALLEE(self_home_elsewhere)	7
+WRONG_CALLEE?(no_home,target_has_other_self)	1415
+copy_no_home	2187
+copy_no_home(bound_by_other_rows)	6995
+data	10955
+duplicate_definer(right_target)	4688
+own_self(recursion)	233
+pairs	142719
+pairs_D	27083
+pairs_U	115636
+rows_checked	34496
+tu_local	603

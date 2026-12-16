@@ -1,0 +1,9 @@
+pattern	recorded_with_this_row_as_witness	recorded_by_other_rows_only	not_in_reloc_bindings	total
+WRONG_CALLEE(self_home_elsewhere)	6	1	0	7
+WRONG_CALLEE?(no_home,target_has_other_self)	860	551	4	1415
+copy_no_home	2185	0	2	2187
+copy_no_home(bound_by_other_rows)	14	6981	0	6995
+data	3330	7618	7	10955
+duplicate_definer(right_target)	1019	3667	2	4688
+own_self(recursion)	162	71	0	233
+tu_local	589	13	1	603

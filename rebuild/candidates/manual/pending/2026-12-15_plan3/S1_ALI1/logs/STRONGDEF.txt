@@ -1,0 +1,2 @@
+HEAD	006b97e0 (pickany) v 0x006B94E0 (strong): ?SetAsAlliedWithFaction@CFaction@@QAEXABV1@@Z
+HEAD	006b97e0 (pickany) v 0x006B9530 (strong): ?SetAsEnemyOfFaction@CFaction@@QAEXABV1@@Z

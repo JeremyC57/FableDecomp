@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	0045403d	split_fixable	->	agree_pdb	1	??4CDragonActionNapalmDef@@QAEAAV0@ABV0@@Z
+MOVE	004e15a0	split_fixable	->	agree_pdb	1	??4CFishingRodDef@@QAEAAV0@ABV0@@Z
+MOVE	00579c35	split_fixable	->	agree_pdb	1	??0SExpSpendUndo@@QAE@ABU0@@Z
+MOVE	006815f0	split_fixable	->	agree_pdb	1	??0COpinionTransientOffset@@QAE@XZ
+MOVE	0121af20	standin	->	agree_std	1	_$E1
+MOVE	0129a168	split_fixable	->	agree_pdb	1	
+MOVE	013b8c88	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

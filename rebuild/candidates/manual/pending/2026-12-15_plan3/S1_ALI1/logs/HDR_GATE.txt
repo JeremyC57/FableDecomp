@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/45/unattributed_operator_0045403d.cpp: new local class CDragonActionNapalmDef (no shared header)
+NOTE	rebuild/src/compiled/00/4e/unattributed_operator_004e15a0.cpp: new local class CFishingRodDef (no shared header)
+NOTE	rebuild/src/compiled/00/57/unattributed_SPairLongCSecond00579c35_00579cfb.cpp: new local class SExpSpendUndo (no shared header)
+NOTE	rebuild/src/compiled/00/68/COpinionTransientOffset_COpinionTransientOffset_006815f0.cpp: new local class COpinionTransientOffset (no shared header)

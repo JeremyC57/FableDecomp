@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0CSecond_00579c35@@QAE@ABU0@@Z	00579c35	00579cfb	respell_batch S1_ALI1: every binder of this spelling is respelt (00579cfb)
+delete	?PlayerModeInfo@CPlayer@@2PAUCPlayerModeInfo@@A	013b8c88	00633bf0	respell_batch S1_ALI1: every binder of this spelling is respelt (00633bf0,00633cb0)
+delete	?g_CRCTable@@3PAKA	0129a168	006b97e0	respell_batch S1_ALI1: every binder of this spelling is respelt (006b97e0)

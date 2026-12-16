@@ -1,0 +1,10 @@
+row	self	row_has_D_list	other_objects_defining_self	row_defines_other_selfs
+00d68f00	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	orphan_cache	2:00d69450,00d6ed40	3:??0CScriptThing@@QAE@XZ@006e7b40;??0CTimer@@QAE@XZ@00cd4450;??_GCScriptThing@@UAEPAXI@Z@004ab170
+00d80c30	??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	orphan_cache	1:00d80e10	4:??0CScriptGameResourceObjectBase@@QAE@XZ@006e7a60;??0CTimer@@QAE@XZ@00cd4450;??_GCScriptGameResourceObjectBase@@UAEPAXI@Z@006e70a0;??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z@007e7520
+009baa10	?Init@CPersistContext@@QAEXPAVCCharString@@PAVCDefinitionManager@@@Z	orphan_cache	1:009bae10	0:
+00a02c00	?GrowFreeArea@CHandleBasedMemoryPool@@QAE_NAAPAUHeader@@@Z	orphan_cache	0:	0:
+00afe220	??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MJ@Z	orphan_cache	0:	0:
+00afe2a0	??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@J@Z	orphan_cache	0:	0:
+00b50c80	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z	lane	0:	0:
+0064cc11	??0CStatBase@NPlayerGui@@QAE@PAVCPlayerGuiDef@@@Z	lane	0:	0:
+0041db84		orphan_cache	0:	0:
