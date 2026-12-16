@@ -1,0 +1,8 @@
+?C3DAnimFileLoader_dtor@@YIXPAUC3DAnimFileLoader@@@Z	00a996d0
+?C3DAnimFileLoader_scalar_deleting_destructor@@YIPAXPAUC3DAnimFileLoader@@HI@Z	00a9a7a0
+?CManagedTextureData_dtor@@YIXPAVCManagedTextureData@@@Z	00a6b5b0
+?CManagedTextureData_scalar_deleting_destructor@@YIPAXPAVCManagedTextureData@@HI@Z	00a6b590
+?Dtor@CCombatManager@@QAEXXZ	006ed480
+?Dtor@CEngineScene@@QAEXXZ	00b94b50
+?ScalarDeletingDestructor@CCombatManager@@QAEPAXI@Z	006f5120
+?ScalarDeletingDestructor@CEngineScene@@QAEPAXI@Z	00b98a10

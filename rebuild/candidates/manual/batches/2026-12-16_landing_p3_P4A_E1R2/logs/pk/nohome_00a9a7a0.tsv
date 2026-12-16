@@ -1,0 +1,8 @@
+??$_Destroy@PAVCChunkedFileChunk@@@std@@YAXPAPAVCChunkedFileChunk@@0@Z
+??$__destroy@PAPAVCChunkedFileChunk@@PAV1@@std@@YAXPAPAVCChunkedFileChunk@@00@Z
+??$__destroy_aux@PAPAVCChunkedFileChunk@@@std@@YAXPAPAVCChunkedFileChunk@@0ABU__true_type@0@@Z
+??1?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAE@XZ
+??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+??1?$_Vector_base@PAVCChunkedFileChunk@@V?$allocator@PAVCChunkedFileChunk@@@std@@@std@@QAE@XZ
+??1?$vector@PAVCChunkedFileChunk@@V?$allocator@PAVCChunkedFileChunk@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@PAVCChunkedFileChunk@@@std@@QAEXPAPAVCChunkedFileChunk@@I@Z

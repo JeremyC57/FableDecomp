@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006f5120   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a6b590   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a9a7a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b98a10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  006f5120 RELOCATION_MATCH CCombatManager::??_GCCombatManager@@UAEPAXI@Z
+  00a6b590 RELOCATION_MATCH CManagedTextureData::??_GCManagedTextureData@@UAEPAXI@Z
+  00a9a7a0 RELOCATION_MATCH C3DAnimFileLoader::??_GC3DAnimFileLoader@@UAEPAXI@Z
+  00b98a10 RELOCATION_MATCH CEngineScene::??_GCEngineScene@@UAEPAXI@Z

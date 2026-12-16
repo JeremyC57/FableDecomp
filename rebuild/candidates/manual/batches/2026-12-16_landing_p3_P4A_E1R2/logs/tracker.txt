@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	006ed480	split_fixable	->	agree_pdb	1	??1CCombatManager@@UAE@XZ
+MOVE	006f5120	rtti_identified	->	agree_pdb	1	??_GCCombatManager@@UAEPAXI@Z
+MOVE	00a6b590	rtti_identified	->	agree_pdb	1	??_GCManagedTextureData@@UAEPAXI@Z
+MOVE	00a6b5b0	split_fixable	->	agree_pdb	1	??1CManagedTextureData@@UAE@XZ
+MOVE	00a9a7a0	rtti_identified	->	agree_pdb	1	??_GC3DAnimFileLoader@@UAEPAXI@Z
+MOVE	00b94b50	split_fixable	->	agree_pdb	1	??1CEngineScene@@UAE@XZ
+MOVE	00b98a10	rtti_identified	->	agree_pdb	1	??_GCEngineScene@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

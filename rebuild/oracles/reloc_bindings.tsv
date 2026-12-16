@@ -42964,7 +42964,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?BuildTreeArray_004e35d4@T@@QAEXPAX@Z	004e35d4	004e4108
 ?BuildTreeArray_0057fefb@T@@QAEXPAX@Z	0057fefb	0058060d
 ?BuildTreeArray_00593795@T@@QAEXPAX@Z	00593795	00593b99
-?C3DAnimFileLoader_dtor@@YIXPAUC3DAnimFileLoader@@@Z	00a996d0	00a9a7a0
 ?C3DAnimFileSaver_dtor@@YIXPAUC3DAnimFileSaver@@@Z	00aa7580	00a9a2c0
 ?C3DAnimationManager_dtor@@YIXPAVC3DAnimationManager@@@Z	00aa4170	00aa4150
 ?C3DMeshFileEngineMaterialChunk_dtor@@YIXPAVC3DMeshFileEngineMaterialChunk@@@Z	00a9d270	00ac6290
@@ -43267,7 +43266,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00e839f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00e839f0	00e839d0
 ?CLandscapeBackgroundPatch_dtor_00f270d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00f270d0	00f270b0
 ?CLandscapeBackgroundPatch_dtor_00f29530@@YIXPAVCLandscapeBackgroundPatch@@@Z	00f29530	00f29510
-?CManagedTextureData_dtor@@YIXPAVCManagedTextureData@@@Z	00a6b5b0	00a6b590
 ?CMapFilenames_dtor@@YIXPAUCMapFilenames@@@Z	00ac6210	00ac61f0
 ?CMeshData_dtor@@YIXPAUCMeshData@@@Z	00a2b630	00a2b610
 ?CMeshData_dtor_00a2b6f0@@YIXPAUCMeshData@@@Z	00a2b6f0	00a2b6d0
@@ -43581,7 +43579,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CCombatAbilityBlockHeavyWeaponAttackDef@@QAEXXZ	00453e51	00454a64
 ?Dtor@CCombatAbilityBlockLightWeaponAttackDef@@QAEXXZ	00453e51	00454a32
 ?Dtor@CCombatAbilityBlockUnarmedAttackDef@@QAEXXZ	00453e51	00454a00
-?Dtor@CCombatManager@@QAEXXZ	006ed480	006f5120
 ?Dtor@CComponent@@QAEXXZ	00532d90	00535c10
 ?Dtor@CCompositeSurfaceCache@@QAEXXZ	00b2b910	00b2ee00
 ?Dtor@CConsoleClasslessCommand@@QAEXXZ	00414f90	00415050
@@ -43608,7 +43605,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEnginePrimitiveManager2DStaticMeshes@@QAEXXZ	00ba8c70	00ba92b0
 ?Dtor@CEnginePrimitiveManagerMeshBase@@QAEXXZ	00b38590	00beda90
 ?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ	0099a300	00b8b600
-?Dtor@CEngineScene@@QAEXXZ	00b94b50	00b98a10
 ?Dtor@CEngineSceneGridCell@@QAEXXZ	00b93660	00b970f0
 ?Dtor@CEngineSkyRenderer@@QAEXXZ	00b621a0	00b66e70
 ?Dtor@CEngineStateBlocks@@QAEXXZ	00b59730	00b28cf0
@@ -46235,3 +46231,7 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_GCTemporaryBuffer@@UAEPAXI@Z	00a98980	00a98910
 ??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z	00bacb80	00baca20
 ??_GCStartupDefinitionManager@@UAEPAXI@Z	00433d19	00433693
+??_GCCombatManager@@UAEPAXI@Z	006f5120	006ed480
+??_GCManagedTextureData@@UAEPAXI@Z	00a6b590	00a6b5b0
+??_GC3DAnimFileLoader@@UAEPAXI@Z	00a9a7a0	00a996d0
+??_GCEngineScene@@UAEPAXI@Z	00b98a10	00b94b50

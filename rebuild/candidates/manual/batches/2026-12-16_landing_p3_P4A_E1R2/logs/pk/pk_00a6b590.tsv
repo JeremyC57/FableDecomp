@@ -1,0 +1,12 @@
+# leaf ??_GCManagedTextureData@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0noncopyable@boost@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1noncopyable@boost@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCTexture@@@@QAE@XZ
+EQ	EQ	0041bc90	b	pickany	53	53	n	n	??1?$CCountedPointer@VCTexture@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCVolumeTexture@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCVolumeTexture@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$scoped_ptr@UIDirect3DVolumeTexture9@@@boost@@QAE@PAUIDirect3DVolumeTexture9@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$checked_delete@UIDirect3DVolumeTexture9@@@boost@@YAXPAUIDirect3DVolumeTexture9@@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??1?$scoped_ptr@UIDirect3DVolumeTexture9@@@boost@@QAE@XZ
+EQ	EQ	00a69980	c	strong	67	67	n	n	??0CManagedTextureData@@QAE@XZ
+EQ	EQ	00a6b5b0	a	pickany	107	107	y	y	??1CManagedTextureData@@UAE@XZ

@@ -8714,7 +8714,7 @@ address	symbol	status	leaf_given
 006f4e40	?DestroyNodeAndCleanup@CCombatantMap@@QAEXPAUSNode@@0@Z	RELOCATION_MATCH	DestroyNodeAndCleanup
 006f5000	??0?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??0?$_Rb_tree@
 006f5040	??1CRetailTree_erase006f4c20@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase006f4c20@
-006f5120	?ScalarDeletingDestructor@CCombatManager@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+006f5120	??_GCCombatManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatManager@@UAEPAXI@Z
 006f51f0	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 006f5400	?InsertUnique_CRetailTree_006f5400@CRetailTree_006f5400@@QAE?AUSPairIB@@ABUSValue@@@Z	RELOCATION_MATCH	InsertUnique_CRetailTree_006f5400
 006f5530	??0CCreatureAction_ScreamerDrainAttack@@QAE@XZ	RELOCATION_MATCH	??0CCreatureAction_ScreamerDrainAttack@
@@ -19264,7 +19264,7 @@ address	symbol	status	leaf_given
 00a6b420	??$__unguarded_partition@PAV?$pair@KK@std@@V12@V?$less@V?$pair@KK@std@@@2@@std@@YIPAV?$pair@KK@0@PAV10@0V10@V?$less@V?$pair@KK@std@@@0@@Z	MATCH	??$__unguarded_partition@
 00a6b480	??$__unguarded_insertion_sort_aux@PAV?$pair@KK@std@@V12@V?$less@V?$pair@KK@std@@@2@@std@@YIXPAV?$pair@KK@0@00V?$less@V?$pair@KK@std@@@0@@Z	MATCH	??$__unguarded_insertion_sort_aux@
 00a6b4f0	?_Adjust_heap@FableHeap_00a6b4f0@@YIXPAU?$pair@KK@1@JJU21@U?$less@U?$pair@KK@FableHeap_00a6b4f0@@@1@@Z	RELOCATION_MATCH	_Adjust_heap
-00a6b590	?CManagedTextureData_scalar_deleting_destructor@@YIPAXPAVCManagedTextureData@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00a6b590	??_GCManagedTextureData@@UAEPAXI@Z	RELOCATION_MATCH	??_GCManagedTextureData@@UAEPAXI@Z
 00a6b620	??0?$CSTLportVector@USLinkPair@@@@QAE@K@Z	RELOCATION_MATCH	??0?$CSTLportVector@
 00a6b680	??0?$CSTLportVector@USHandle@@@@QAE@K@Z	RELOCATION_MATCH	??0?$CSTLportVector@
 00a6b700	?Destroy_00a6b700@@YIXPAUCCountedPointer@@0J@Z	MATCH	Destroy_00a6b700
@@ -19648,7 +19648,7 @@ address	symbol	status	leaf_given
 00a9a2c0	?C3DAnimFileSaver_scalar_deleting_destructor@@YIPAXPAUC3DAnimFileSaver@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a9a2e0	?ScalarDeletingDestructor@C3DAnimFileRootChunk@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a9a730	??_GC3DAnimFile@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DAnimFile@@UAEPAXI@Z
-00a9a7a0	?C3DAnimFileLoader_scalar_deleting_destructor@@YIPAXPAUC3DAnimFileLoader@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00a9a7a0	??_GC3DAnimFileLoader@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DAnimFileLoader@@UAEPAXI@Z
 00a9ad00	?AddChunkType@C3DMeshFileLoader@@AAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@PAVCChunkedFileSuperChunk@@@Z	RELOCATION_MATCH	?AddChunkType@C3DMeshFileLoader@@AAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@PAVCChunkedFileSuperChunk@@@Z
 00a9ad80	??0C3DMeshFile@@QAE@XZ	RELOCATION_MATCH	??0C3DMeshFile@@QAE@XZ
 00a9ae60	??0C3DMeshFile@@AAE@ABV?$CCountedPointer@VC3DMeshFileRootChunk@@@@@Z	RELOCATION_MATCH	??0C3DMeshFile@@AAE@ABV?$CCountedPointer@VC3DMeshFileRootChunk@@@@@Z
@@ -21295,7 +21295,7 @@ address	symbol	status	leaf_given
 00b985d0	?insert_unique@?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@2@U32@ABU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@2@@Z	RELOCATION_MATCH	?insert_unique@?$_Rb_tree@
 00b98800	??1CRetailTree_erase00b98350@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00b98350@
 00b98890	??1CRetailTree_erase00b98350@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00b98350@
-00b98a10	?ScalarDeletingDestructor@CEngineScene@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00b98a10	??_GCEngineScene@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineScene@@UAEPAXI@Z
 00b98a50	??0CEngineSubPrimitiveBase@@QAE@PAX@Z	RELOCATION_MATCH	??0CEngineSubPrimitiveBase@
 00b98bc0	??0CEngineSubPrimitiveRepeatedStaticMesh@@QAE@PAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@@Z	RELOCATION_MATCH	??0CEngineSubPrimitiveRepeatedStaticMesh@@QAE@PAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@@Z
 00b98d70	?M@C_00b98d70@@QAEEPAUP_00b98d70@@@Z	MATCH	GetBoundingBoxWorldSpace

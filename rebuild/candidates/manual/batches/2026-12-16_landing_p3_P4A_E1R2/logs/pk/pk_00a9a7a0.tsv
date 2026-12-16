@@ -1,0 +1,10 @@
+# leaf ??_GC3DAnimFileLoader@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@PAVCChunkedFileChunk@@@std@@QAEXPAPAVCChunkedFileChunk@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCChunkedFileChunk@@@std@@YAXPAPAVCChunkedFileChunk@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCChunkedFileChunk@@V?$allocator@PAVCChunkedFileChunk@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCChunkedFileChunk@@PAV1@@std@@YAXPAPAVCChunkedFileChunk@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCChunkedFileChunk@@@std@@YAXPAPAVCChunkedFileChunk@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCChunkedFileChunk@@V?$allocator@PAVCChunkedFileChunk@@@std@@@std@@QAE@XZ
+EQ	EQ	00a996d0	a	strong	357	357	y	y	??1C3DAnimFileLoader@@UAE@XZ

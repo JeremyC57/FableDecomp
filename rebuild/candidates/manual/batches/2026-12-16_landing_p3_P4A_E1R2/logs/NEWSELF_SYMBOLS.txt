@@ -1,0 +1,4 @@
+??_GC3DAnimFileLoader@@UAEPAXI@Z
+??_GCCombatManager@@UAEPAXI@Z
+??_GCEngineScene@@UAEPAXI@Z
+??_GCManagedTextureData@@UAEPAXI@Z

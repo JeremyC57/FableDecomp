@@ -1,0 +1,12 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16432 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 3849 landed candidate objects
+orphan check: symbol cache 3849 hits, 0 compiled ($S/orphan_cache)
+  ?C3DAnimFileLoader_dtor@@YIXPAUC3DAnimFileLoader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DAnimFileLoader_scalar_deleting_destructor@@YIPAXPAUC3DAnimFileLoader@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CManagedTextureData_dtor@@YIXPAVCManagedTextureData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CManagedTextureData_scalar_deleting_destructor@@YIPAXPAVCManagedTextureData@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CCombatManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineScene@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CCombatManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineScene@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,5 @@
+SAME	0x006F5120 new self (pickany) v 0x006ED3F0 (pickany): ??_GCCombatManager@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A6B590 new self (pickany) v 0x00A6A670 (pickany): ??_GCManagedTextureData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A9A7A0 new self (pickany) v 0x00A999B0 (pickany): ??_GC3DAnimFileLoader@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B98A10 new self (pickany) v 0x00B94A80 (pickany): ??_GCEngineScene@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	00a6b590 (strong) v 0x00A69980 (strong): ??0CManagedTextureData@@QAE@XZ [the landed parent unit 0x00A6B5B0 carries it]
