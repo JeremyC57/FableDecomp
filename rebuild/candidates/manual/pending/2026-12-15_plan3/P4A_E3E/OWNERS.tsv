@@ -1,0 +1,9 @@
+address	leaf
+00aa4c00	?WriteToFile@C3DMeshFileXMappingInfoChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+00aa4b50	?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+00aa4b90	?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+00aa4c30	?CreateNewInstance@C3DMeshFileXMappingInfoChunk@@UBEPAVCChunkedFileChunk@@XZ
+00aa4fb0	?CreateNewInstance@C3DMeshFileXBoundingSphereChunk@@UBEPAVCChunkedFileChunk@@XZ
+00aa5250	?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ
+00aa7230	?GetChunkDescription@C3DMeshFileXVertexDataChunk@@UBE?BVCCharString@@XZ
+00ac6180	?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ

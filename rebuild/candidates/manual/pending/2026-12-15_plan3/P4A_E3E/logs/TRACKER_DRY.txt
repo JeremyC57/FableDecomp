@@ -1,0 +1,24 @@
+moves 11
+MOVE	00aa4b50	rtti_identified	->	agree_pdb	1	?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+MOVE	00aa4b90	rtti_identified	->	agree_pdb	1	?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+MOVE	00aa4c00	rtti_identified	->	agree_pdb	1	?WriteToFile@C3DMeshFileXMappingInfoChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+MOVE	00aa4c30	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXMappingInfoChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa4fb0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXBoundingSphereChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa5250	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa7230	rtti_identified	->	agree_pdb	1	?GetChunkDescription@C3DMeshFileXVertexDataChunk@@UBE?BVCCharString@@XZ
+MOVE	00ac6180	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	0129e238	split_fixable	->	agree_pdb	1	
+MOVE	0129e2bc	split_fixable	->	agree_pdb	1	
+MOVE	0129e2fc	split_fixable	->	agree_pdb	1	
+gain_spelling 0
+REC	00aa4c00	rtti_identified	1	->	agree_pdb	1	?WriteToFile@C3DMeshFileXMappingInfoChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z (self)
+REC	00aa4b50	rtti_identified	1	->	agree_pdb	1	?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z (self)
+REC	00aa4b90	rtti_identified	1	->	agree_pdb	1	?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z (self)
+REC	00aa4c30	rtti_identified	1	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXMappingInfoChunk@@UBEPAVCChunkedFileChunk@@XZ (self)
+REC	00aa4fb0	rtti_identified	1	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXBoundingSphereChunk@@UBEPAVCChunkedFileChunk@@XZ (self)
+REC	00aa5250	rtti_identified	1	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ (self)
+REC	00aa7230	rtti_identified	1	->	agree_pdb	1	?GetChunkDescription@C3DMeshFileXVertexDataChunk@@UBE?BVCCharString@@XZ (self)
+REC	00ac6180	rtti_identified	1	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ (self)
+REC	0129e238	split_fixable	2	->	agree_pdb	1	??_7C3DMeshFileXMappingInfoChunk@@6B@ (00aa4c30,00aa5c80)
+REC	0129e2bc	split_fixable	2	->	agree_pdb	1	??_7C3DMeshFileXBoundingSphereChunk@@6B@ (00aa4fb0,00aa5c80)
+REC	0129e2fc	split_fixable	2	->	agree_pdb	1	??_7C3DMeshFileXBoundingBoxChunk@@6B@ (00aa5250,00aa5c80)

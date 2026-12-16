@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00aa4c00	?WriteToFile@C3DMeshFileXMappingInfoChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	?WriteToFile@C3DMeshFileXMappingInfoChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z		
+00aa4b50	?WriteToFile@C3DMeshFileXBoundingSphereChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z		
+00aa4b90	?WriteToFile@C3DMeshFileXBoundingBoxChunk_Methods@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z		
+00aa4c30	?CreateNewInstance@C3DMeshFileXMappingInfoChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	?CreateNewInstance@C3DMeshFileXMappingInfoChunk@@UBEPAVCChunkedFileChunk@@XZ	??_7C3DMeshFileXMappingInfoChunkRetail@@6B@	??_7C3DMeshFileXMappingInfoChunk@@6B@
+00aa4fb0	?CreateNewInstance@C3DMeshFileXBoundingSphereChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	?CreateNewInstance@C3DMeshFileXBoundingSphereChunk@@UBEPAVCChunkedFileChunk@@XZ	??_7C3DMeshFileXBoundingSphereChunkRetail@@6B@	??_7C3DMeshFileXBoundingSphereChunk@@6B@
+00aa5250	?CreateNewInstance@C3DMeshFileXBoundingBoxChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ	??_7C3DMeshFileXBoundingBoxChunkRetail@@6B@	??_7C3DMeshFileXBoundingBoxChunk@@6B@
+00aa7230	?GetChunkDescription@C3DMeshFileXVertexDataChunk_Methods@@QBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileXVertexDataChunk@@UBE?BVCCharString@@XZ		
+00ac6180	?CreateNewInstance@C3DMeshFileEngineMaterialChunkFactory@@QAEPAUC3DMeshFileChunk@@XZ	?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ		
