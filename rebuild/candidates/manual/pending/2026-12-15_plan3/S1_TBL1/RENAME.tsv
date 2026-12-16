@@ -1,0 +1,2 @@
+old	new	address	note
+?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z	?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KW4EDialogueLayer@NSpeechGainManager@@_N1@Z	01229de0	the call / reference to 0x006E3B10 (respell_batch)

@@ -1,0 +1,5 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z	006e3b10	0	rebuild/src/compiled/00/6e/CTCTalk_PlaySpeech_006e3890.cpp;rebuild/src/compiled/00/6e/CTCTalk_PlayAISpeech_006e3b30.cpp;rebuild/src/compiled/00/6e/CTCTalk_PlayAISpeech_006e3b60.cpp;rebuild/src/compiled/00/6e/CTCTalk_PlaySpeech_006e3ab0.cpp;rebuild/src/compiled/00/6e/CTCTalk_PlaySpeech_006e3b10.cpp;rebuild/src/compiled/00/6e/CTCTalk_PlaySpeech_006e3580.cpp;rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_SetUpTextAndSpeech_00716b30.cpp;rebuild/src/compiled/00/7e/CTCOracleMinigame_GetTextWithNarrator_007e5ff0.cpp	ok
+?Reset@CCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z	00413590	0	-	ok
+?g_pCodeSectionManager@@3UCCodeSectionManagerPointer@@A	013caa68	0	-	ok
+# residual binders: 0

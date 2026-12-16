@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00413590	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z
+MOVE	006e3b10	split_fixable	->	agree_pdb	1	?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KW4EDialogueLayer@NSpeechGainManager@@_N1@Z
+MOVE	01224230	standin	->	agree_std	1	_$E1
+MOVE	0122a960	standin	->	agree_std	1	_$E2
+MOVE	013caa68	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

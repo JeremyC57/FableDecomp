@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?PlaySpeech@CTCTalk@@QAEJKW4EDialogueLayer@@_N1@Z	006e3b10	01229de0	respell_batch S1_TBL1: every binder of this spelling is respelt (01229de0)
+delete	?Reset@CCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z	00413590	004b3a20	S1_TBL1: stale since S1_CSM1; the witness 0x004B3A20 object binds ?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z (census at 620c90ea47; cc.py compile at 78211dfe1d)
+delete	?g_pCodeSectionManager@@3UCCodeSectionManagerPointer@@A	013caa68	004b3a20	S1_TBL1: stale since S1_CSM1; the witness 0x004B3A20 object binds ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A (census at 620c90ea47; cc.py compile at 78211dfe1d)
