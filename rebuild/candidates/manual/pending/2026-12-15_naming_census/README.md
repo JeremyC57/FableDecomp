@@ -244,6 +244,8 @@ Tracker changes since 110a0fe10b:
 
 In the objects, all 191 E1 rows read agree_pdb, the same as in the tracker.
 
+**Update (N1_E1FIX, 511d3d241f):** the two dependents are repaired. 0x00900533 is now a thin row of the BalverineCornered ctor unit 0x009004E0, which moved onto its shared header and emits the `??1` EQ. 0x0090010E is a thin row of 0x009000F2's restored pre-E1C unit. The ported WanderAroundShops unit would emit a /Os `??_G?$CIntelligentPointer<CThing>` copy that differs from retail 0x004A9710 only by optimisation mode (T3 n1_e1fix 0x009000F2). So the E1 result is **190 thin rows**; 0x009000F2 reads split_fixable.
+
 Spelling classes: pdb +217, unverified −384, placeholder −11, compiler_std −1. Never-recorded addresses: 311 (+1).
 
 `TRACKER_DIFF.tsv` (244 lines, unchanged):
