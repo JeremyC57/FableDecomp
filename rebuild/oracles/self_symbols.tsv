@@ -9554,7 +9554,7 @@ address	symbol	status	leaf_given
 0073db00	??0list_T_0x8_0073db00@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_0073db00@std@@
 0073df30	??$__make_heap@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@U12@H@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@0V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@0PAH@Z	RELOCATION_MATCH	??$__make_heap@
 0073e1d0	?Accepts@CAnimFilterOf3Groups@@UAEJPBVCAnimationEntry@@@Z	RELOCATION_MATCH	Accepts
-0073e2f0	?Clone@CAnimFilterOf3Groups@@UAEPAU1@XZ	RELOCATION_MATCH	Clone
+0073e2f0	?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ	RELOCATION_MATCH	?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ
 0073e3e0	?CModeStandFront_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073e4d0	?CModeStandLeft_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073e5c0	?CModeStandRight_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -10419,7 +10419,7 @@ address	symbol	status	leaf_given
 00783bc0	?OnHeroApproachPodiumArea@CTCBoastingCrowdControl@@QAEXXZ	RELOCATION_MATCH	OnHeroApproachPodiumArea
 00783bf0	?OnHeroEnterPodiumArea@CTCBoastingCrowdControl@@QAEXXZ	RELOCATION_MATCH	OnHeroEnterPodiumArea
 00783c20	?OnHeroLeavePodiumArea@CTCBoastingCrowdControl@@QAEXXZ	RELOCATION_MATCH	OnHeroLeavePodiumArea
-00783c50	?OnHeroBoast@CTCBoastingCrowdControl@@QAEXJ@Z	RELOCATION_MATCH	OnHeroBoast
+00783c50	?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z	RELOCATION_MATCH	?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z
 00783c80	?OnHeroAttackCrowdMember@CTCBoastingCrowdControl@@QAEXXZ	RELOCATION_MATCH	OnHeroAttackCrowdMember
 00783d90	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00783e20	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
@@ -10431,7 +10431,7 @@ address	symbol	status	leaf_given
 007841c0	?CurrentStateIsOffPodiumType@CTCCreatureGroupBoastingCrowd_Retail@@QAEJXZ	MATCH	CurrentStateIsOffPodiumType
 00784690	?OnHeroEnterBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ	RELOCATION_MATCH	OnHeroEnterBoastingArea@CTCCreatureGroupBoastingCrowd
 007846b0	?OnHeroLeaveBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ	RELOCATION_MATCH	OnHeroLeaveBoastingArea
-00784920	?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBUCBoast@@@Z	RELOCATION_MATCH	OnHeroBoast
+00784920	?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z	RELOCATION_MATCH	?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z
 007849c0	?OnHeroAttackCrowdMember@CTCCreatureGroupBoastingCrowd@@QAEXXZ	RELOCATION_MATCH	OnHeroAttackCrowdMember
 00784b20	?Detach@C@@QAEXXZ	RELOCATION_MATCH	DetachTarget
 00784b30	??0CTCCreatureGroupBoastingCrowd@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCCreatureGroupBoastingCrowd

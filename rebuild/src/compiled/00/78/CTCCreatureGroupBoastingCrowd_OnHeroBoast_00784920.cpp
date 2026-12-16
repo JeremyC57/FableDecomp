@@ -1,4 +1,4 @@
-// Leaf: ?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBUCBoast@@@Z
+// Leaf: ?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z
 // CTCCreatureGroupBoastingCrowd::OnHeroBoast(const CBoast* boast) -- the hero boasted: advance the encouragement state (2 -> 3 -> 4), schedule leaving the post-boast state 5..10 seconds ahead, and enter crowd state 6 for a flagged boast or 5 otherwise (recording the latter)
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -24,10 +24,10 @@ public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
 
-struct CBoast {
-    unsigned char _pad00[0x18];
-    bool Evil;                              // +0x18
-};
+// Naming (N3 S1_OHB): Ego_r + FableWin ?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z: the boast is the nested
+// CQuestManager::CBoast (engine/CQuestManager.h retail branch; Ego_r layout, Evil +0x18).
+#define FABLE_RETAIL_CQUESTMANAGER
+#include "engine/CQuestManager.h"
 class CTCBase
 {
 public:
@@ -55,10 +55,10 @@ private:
     // Naming (N3 S1_ECS): Ego_r + FableWin ?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@AAEXW4EBoastingCrowdState@1@@Z (private, nested enum).
     void EnterCrowdState(EBoastingCrowdState state);   // 0x00784260
 public:
-    void OnHeroBoast(const CBoast* boast);
+    void OnHeroBoast(const CQuestManager::CBoast* boast);
 };
 
-void CTCCreatureGroupBoastingCrowd::OnHeroBoast(const CBoast* boast)
+void CTCCreatureGroupBoastingCrowd::OnHeroBoast(const CQuestManager::CBoast* boast)
 {
     HeroBoasted = true;
     switch (CurrentEncouragementState) {

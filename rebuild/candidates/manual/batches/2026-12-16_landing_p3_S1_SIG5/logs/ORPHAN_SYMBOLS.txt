@@ -1,0 +1,4 @@
+?Clone@CAnimFilterOf3Groups@@UAEPAU1@XZ	0073e2f0
+?OnHeroBoast@CTCBoastingCrowdControl@@QAEXJ@Z	00783c50
+?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	00784920
+?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBUCBoast@@@Z	00784920

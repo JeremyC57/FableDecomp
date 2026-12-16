@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00783c50   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00783c50   WARN SHARED_HEADER_AVAILABLE CTCBoastingCrowdControl (engine/CTCBoastingCrowdControl.h)
+00783c50   RELOCATION_MATCH PASS   OnHeroBoast
+00784920   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00784920   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00784920   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00784920   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+00784920   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784920   RELOCATION_MATCH PASS   OnHeroBoast
+
+WINS: 2
+  00783c50 RELOCATION_MATCH CTCBoastingCrowdControl::?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z
+  00784920 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z

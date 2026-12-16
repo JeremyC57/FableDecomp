@@ -1,0 +1,7 @@
+orphan check: 4 symbols lose their last address
+orphan check: 27 landed candidate objects
+orphan check: symbol cache 27 hits, 0 compiled ($S/orphan_cache)
+  ?Clone@CAnimFilterOf3Groups@@UAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnHeroBoast@CTCBoastingCrowdControl@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBUCBoast@@@Z: 0 landed objects define or reference it, 0 not cleared

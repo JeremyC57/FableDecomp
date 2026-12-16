@@ -22757,7 +22757,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?OnHeroApproachBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ	00784600	00783bc0
 ?OnHeroEnterBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ	00784690	00783bf0
 ?OnHeroLeaveBoastingArea@CTCCreatureGroupBoastingCrowd@@QAEXXZ	007846b0	00783c20
-?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	00784920	00783c50
 ?OnHeroAttackCrowdMember@CTCCreatureGroupBoastingCrowd@@QAEXXZ	007849c0	00783c80
 ??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z	007e5820	007e5570
 ?BettingActive@CTCAIScratchpad@@2_NA	013bae1d	007e5570
@@ -46236,3 +46235,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??_GCAIStateGroup_MazeTutorialBattleRespondToLightning@@UAEPAXI@Z	00900873	0090279b
 ??_GCAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z	009008a5	009027bf
 ??_GCAIStateGroup_MazeTeleport@@UAEPAXI@Z	009026cb	00902e01
+?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ	0073e2f0	0073e2f0
+?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z	00784920	00783c50
+?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z	00783c50	00783c50

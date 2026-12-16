@@ -1,3 +1,4 @@
+// Leaf: ?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z
 // CTCBoastingCrowdControl::OnHeroBoast(long boast) -- when the parent already has a boasting crowd, pass the hero's boast on to it
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00783C50, length 47 bytes (+ int3 padding).
 // Callees: CTCBoastingCrowdControl::GetCrowd @ 0x00783A30 (no creation), CTCCreatureGroupBoastingCrowd::
@@ -11,12 +12,16 @@
 // the call; the local also fixes the eax/ecx choice for the argument and the crowd pointer.
 // Name fix (agentNF6 2026-11-10): CTCBoastingCrowdControl::GetCrowd 0x00783A30 is private, CThing by reference (?GetCrowd@CTCBoastingCrowdControl@@AAE_NAAVCThing@@PAPAV2@PAPAVCTCCreatureGroupBoastingCrowd@@_N@Z, Ego_r.pdb / FableWin.pdb).
 class CThing;
+// Naming (N3 S1_OHB): Ego_r + FableWin ?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z (this self) and
+// ?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z (the call at 0x00784920): the boast is the nested CQuestManager::CBoast.
+#define FABLE_RETAIL_CQUESTMANAGER
+#include "engine/CQuestManager.h"
 
 class CTCCreatureGroupBoastingCrowd { public:
     void OnHeroApproachBoastingArea();                      // 0x00784600
     void OnHeroEnterBoastingArea();                         // 0x00784690
     void OnHeroLeaveBoastingArea();                         // 0x007846B0
-    void OnHeroBoast(long boast);                           // 0x00784920
+    void OnHeroBoast(const CQuestManager::CBoast* boast);   // 0x00784920
     void OnHeroAttackCrowdMember();                         // 0x007849C0
 };
 
@@ -31,10 +36,10 @@ class CTCBoastingCrowdControl { public:
 private:
     bool GetCrowd(CThing& thing, CThing** groupThing, CTCCreatureGroupBoastingCrowd** crowd, bool create);
 public:   // 0x00783A30
-    void OnHeroBoast(long boast);
+    void OnHeroBoast(const CQuestManager::CBoast* boast);
 };
 
-void CTCBoastingCrowdControl::OnHeroBoast(long boast)
+void CTCBoastingCrowdControl::OnHeroBoast(const CQuestManager::CBoast* boast)
 {
     CThing* parent = ParentThing;
     CThing* groupThing;
