@@ -49,11 +49,23 @@ ps = open('rebuild/build_candidates.ps1', encoding='utf-8-sig').read(); ent = {}
 for blk in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}", ps, re.S):
     kv = dict(re.findall(r"(\w+) = '([^']*)'", blk))
     if 'Address' in kv: ent[kv['Address'].lower()] = kv
+# (N1_TOOLS5) every MSVC operator / special-member code, not only ??0 ??1 ??4 ??_G ??_E ??_7: `??<x>` (x = 0-9 A-Z: ctor, dtor, new,
+# delete, =, >>, <<, !, ==, !=, [], conversion, ->, *, ++, --, -, +, &, ->*, /, %, <, <=, >, >=, `,`, (), ~, ^, |, &&, ||, *=, +=, -=),
+# `??_<x>` (x = 0-9 A-Z: /=, %=, >>=, <<=, &=, |=, ^=, vftable, vbtable, vcall, typeof, guard, vbase dtor, the deleting destructors, the
+# closures and iterators, new[], delete[], ...) and `??__<x>` (dynamic initialiser / atexit destructor of a static). RTTI records are
+# read apart: `??_R0?AV<class>@@@8` (type descriptor), `??_R1...<class>@@8` (base class descriptor: its class is the last scope), `??_R2` /
+# `??_R3` / `??_R4<class>@@...`. String literals (`??_C@`) and global operators (`??2@YAPAXI@Z`: no class) give no token, as before.
+OPC = r'(?:__[A-Z]|_R[234]|_[0-9A-Z]|[0-9A-Z])'
 def tokens(sym):   # strongdef_check.py's, plus (N1_TOOLS3) every enclosing class / namespace of a plain qualified name: a stand-in namespace
     #               (`??1CBaseClass@NFactory006ac910@@`) narrows the census to the rows that name it, not every row naming CBaseClass
-    m = re.match(r'\?\?(?:0|1|4|_G|_E|_7)(\w+(?:@\w+)*)@@', sym) or re.match(r'\?(\w+(?:@\w+)+)@@', sym)
+    m = re.match(r'\?\?_R0\?A[UV](\w+(?:@\w+)*)@@', sym)
+    if m: return [c for c in m.group(1).split('@') if c and not c.isdigit()]
+    m = re.match(r'\?\?_R1', sym) and re.search(r'@([A-Za-z_]\w*)@@8$', sym)
+    if m: return [m.group(1)]
+    if sym.startswith(('??_C@', '??_R1')): return []
+    m = re.match(r'\?\?' + OPC + r'(\w+(?:@\w+)*)@@', sym) or re.match(r'\?(\w+(?:@\w+)+)@@', sym)
     if m and '?$' not in m.group(1): return [c for c in m.group(1).split('@') if c and not c.isdigit()]
-    m = re.match(r'\?\?(?:0|1|4|_G|_E|_7)(?:\?\$)?(\w+)@', sym)
+    m = re.match(r'\?\?' + OPC + r'(?:\?\$)?(\w+)@', sym)
     if m: return [m.group(1)]
     m = re.match(r'\?(\w+)@(?:\?\$)?(\w+)@', sym)
     if m: return [m.group(1), m.group(2)]
@@ -73,11 +85,51 @@ def namers(tok):   # strongdef_check.py's: the rows whose source names tok or in
     if hs: files |= set(g(['-E', '#\\s*include *[<"]([^">]*/)?(%s)[">]' % '|'.join(re.escape(x) for x in sorted(hs)), 'rebuild/src/compiled']))
     nc[tok] = set().union(*[bysrc.get(f, set()) for f in files]) if files else set()
     return nc[tok]
+# (N1_TOOLS5, advisor ruling on N1_K6O) An operator symbol (`??<x>` for x in OPTXT, and the compound assignments `??_0`..`??_6`) is
+# narrowed after the class-token census: only rows whose preprocessed text DEFINES that operator (its spelling, a parameter list, an
+# optional const, then a body) or whose own source spells it (a row-local model's declaration) can define or call a copy. A row that
+# only calls a header-declared operator references an external symbol, which the census pairs already bind. `??4` (it can be
+# compiler-generated: no text), `??0` / `??1` and the other `??_x` specials keep the class-token route unnarrowed.
+OPTXT = {'2': 'new', '3': 'delete', '5': '>>', '6': '<<', '7': '!', '8': '==', '9': '!=', 'A': '[]', 'C': '->', 'D': '*', 'E': '++',
+         'F': '--', 'G': '-', 'H': '+', 'I': '&', 'J': '->*', 'K': '/', 'L': '%', 'M': '<', 'N': '<=', 'O': '>', 'P': '>=', 'Q': ',',
+         'R': '()', 'S': '~', 'T': '^', 'U': '|', 'V': '&&', 'W': '||', 'X': '*=', 'Y': '+=', 'Z': '-=', '_0': '/=', '_1': '%=',
+         '_2': '>>=', '_3': '<<=', '_4': '&=', '_5': '|=', '_6': '^=', '_U': 'new[]', '_V': 'delete[]'}
+def op_rx(sym):
+    m = re.match(r'\?\?(_[0-6UV]|[2-9A-Z])', sym)
+    if not m or m.group(1) == '4': return None
+    c = m.group(1)
+    op = r'[A-Za-z_][\w:<>,*& ]*' if c == 'B' else r'\s*'.join(re.escape(ch) for ch in OPTXT[c])
+    sp = r'\boperator\s*' if c != 'B' else r'\boperator\s+'
+    return (re.compile(sp + op + r'\s*\([^;{}]*\)\s*(?:const\s*)?(?:throw\s*\([^)]*\)\s*)?\{'),
+            re.compile(sp + op + r'\s*\('))
+STUB = os.path.join(os.environ.get('S', ''), 'stubinc_equiv'); os.makedirs(STUB, exist_ok=True); INC = os.path.abspath('rebuild/include')
+PPT = {}
+def pptext(a):   # equiv_check.py's pp(): gcc cpp text of the source, whitespace collapsed, the tree path neutralised (memoised)
+    if a in PPT: return PPT[a]
+    f = 'rebuild/src/compiled/' + ent[a]['Source']
+    args = ['cpp', '-P', '-nostdinc', '-undef', '-D_MSC_VER=1310', '-D_M_IX86=600', '-D_WIN32', '-x', 'c++', '-I', INC, '-I', STUB, '-idirafter', INC, f]
+    for _ in range(60):
+        r = subprocess.run(args, capture_output=True, text=True, errors='replace'); m = re.search(r"fatal error: ([^:\n]+): No such file", r.stderr)
+        if not m: break
+        q = os.path.join(STUB, m.group(1).strip())
+        if '..' in q: break
+        os.makedirs(os.path.dirname(q), exist_ok=True); open(q, 'a').close()
+    PPT[a] = ' '.join(r.stdout.split()).replace(os.path.abspath('.'), 'TREE'); return PPT[a]
+def raw(a):
+    try: return open('rebuild/src/compiled/' + ent[a]['Source'], encoding='utf-8', errors='replace').read()
+    except OSError: return ''
+narrow = {}
 cand = {}
 for s in gone:
     t = tokens(s); c = set.intersection(*[namers(x) for x in t]) if t else set()
+    rx = op_rx(s)
+    if rx and c:
+        with ThreadPoolExecutor(int(os.environ.get('ORPHAN_JOBS', '3'))) as ex:
+            keep = [a for a, k in zip(sorted(c), ex.map(lambda a: bool(rx[1].search(raw(a)) or rx[0].search(pptext(a))), sorted(c))) if k]
+        narrow[s] = (len(c), len(keep)); c = set(keep)
     c |= {w for w in hwit.get(s, ()) if w in ent}
     for a in c - rows: cand.setdefault(a, set()).add(s)
+for s, (n0, n1) in sorted(narrow.items()): print(f'orphan check: operator {s}: {n0} class-token rows, {n1} define or spell it (preprocessed text)')
 print(f'orphan check: {len(cand)} landed candidate objects')
 book = {}
 bp = 'rebuild/oracles/nohome_copies.tsv'
@@ -112,18 +164,9 @@ def compile_row(a, o):
         r = subprocess.run(cmd, capture_output=True, text=True)
     return r.returncode == 0 and os.path.exists(o)
 CACHE = os.environ.get('ORPHAN_CACHE') or os.path.join(os.environ.get('S', ''), 'orphan_cache'); os.makedirs(CACHE, exist_ok=True); KEEP = int(os.environ.get('ORPHAN_CACHE_KEEP', '2'))
-STUB = os.path.join(os.environ.get('S', ''), 'stubinc_equiv'); os.makedirs(STUB, exist_ok=True); INC = os.path.abspath('rebuild/include')
-def ppkey(a):   # equiv_check.py's pp(): gcc cpp text of the source, the tree path neutralised; plus the catalog flags
+def ppkey(a):   # the cache key: the preprocessed text plus the catalog flags and the source path
     f = 'rebuild/src/compiled/' + ent[a]['Source']
-    args = ['cpp', '-P', '-nostdinc', '-undef', '-D_MSC_VER=1310', '-D_M_IX86=600', '-D_WIN32', '-x', 'c++', '-I', INC, '-I', STUB, '-idirafter', INC, f]
-    for _ in range(60):
-        r = subprocess.run(args, capture_output=True, text=True, errors='replace'); m = re.search(r"fatal error: ([^:\n]+): No such file", r.stderr)
-        if not m: break
-        q = os.path.join(STUB, m.group(1).strip())
-        if '..' in q: break
-        os.makedirs(os.path.dirname(q), exist_ok=True); open(q, 'a').close()
-    body = ' '.join(r.stdout.split()).replace(os.path.abspath('.'), 'TREE')
-    return hashlib.sha1((body + '\n##FLAGS##\n' + ent[a].get('CompilerFlags', '') + '\n' + f).encode()).hexdigest()
+    return hashlib.sha1((pptext(a) + '\n##FLAGS##\n' + ent[a].get('CompilerFlags', '') + '\n' + f).encode()).hexdigest()
 stat = {'hit': 0, 'compiled': 0}
 def symbols(a):
     k = os.path.join(CACHE, f'{a}.{ppkey(a)}.tsv')

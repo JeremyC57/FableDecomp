@@ -28,7 +28,7 @@ Per edited row (build):
      pairs whose X the HEAD object has and whose P the new object has, plus HAND lines, plus the compiler-local `$L` map (kit/lmap.py; the
      landing regenerates it, so RENAME.tsv carries none);
   3. proof: objeq_rename (whole object, 7c). For a self respell whose class model changes, the leaf COMDAT compare (leafeq, 7d) instead,
-     with at most one callee pair, as LEAFEQ.tsv allows;
+     with at most two callee pairs (one LEAFEQ.tsv line each; N1_TOOLS5);
   4. second-target refusal (tools01 A3.4 semantics): an external, non-placeholder P already bound at another target reverts the row;
      an X the row binds at two targets reverts it (the rename would move both).
 A failed row is restored to HEAD (source and test) and each of its lines goes to LEFT.tsv with the reason.
@@ -305,7 +305,7 @@ def build(a):
             hs = P_.get(o + '#self') or ''
             if not selfm and len(calls) == 1 and hs and hs not in {x for x, _ in calls}:
                 selfm = [(hs, hs)]   # (N1_IDB) a binder whose class model changes: the unchanged self's COMDAT under the one call pair
-            if len(selfm) == 1 and len(calls) <= 1:
+            if len(selfm) == 1 and len(calls) <= 2:   # (N1_TOOLS5, N1_K6P) up to two callee pairs: gate step 7d reads every LEAFEQ line
                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
                 r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, selfm[0][0], selfm[0][1], lf])
                 if r2.returncode == 0: proof = 'leafeq'
@@ -329,7 +329,7 @@ def build(a):
         if proof == 'leafeq':
             selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
             if not selfm: selfm = [(hl, hl)]   # (N1_IDB) binder leafeq: head_leaf = new_leaf = the unchanged self
-            leafeq.append((o, selfm[0][0], selfm[0][1]) + (calls[0] if calls else ()))
+            for c in (calls or [()]): leafeq.append((o, selfm[0][0], selfm[0][1]) + tuple(c))   # one LEAFEQ line per callee pair
         for x, p, ln in mp:
             if ln.get('self') == 'y': selfs[o] = (x, p)
     if hard: sys.exit('--headers: the changed headers reach rows that do not prove (%s); fix the headers or the rows and build again'
