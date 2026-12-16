@@ -1,0 +1,3 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+??1CActiveQuest@@QAE@XZ	004b9b90	0	rebuild/src/compiled/00/4b/CCountedPointer_DeleteData_004baef0.cpp;rebuild/tests/00/4b/CActiveQuest_CActiveQuest_004b9b90_test.cpp	ok
+# residual binders: 0

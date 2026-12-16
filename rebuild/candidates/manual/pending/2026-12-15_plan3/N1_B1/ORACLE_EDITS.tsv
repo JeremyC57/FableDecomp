@@ -1,0 +1,2 @@
+address	field	old	new
+00449420	name	CGamePlayerInterface::`scalar_deleting_destructor'	CGamePlayerInterface::`scalar deleting destructor'

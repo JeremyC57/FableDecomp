@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00446be0	??1CGamePlayerInterface@@QAE@XZ	??1CGamePlayerInterface@@UAE@XZ	??1CInputProcessManager@@QAE@XZ	??1CInputProcessManager@@UAE@XZ
+00449420	?ScalarDeletingDestructor@CGamePlayerInterface@@QAEPAXI@Z	??_GCGamePlayerInterface@@UAEPAXI@Z	?Dtor@CGamePlayerInterface@@QAEXXZ	??1CGamePlayerInterface@@UAE@XZ

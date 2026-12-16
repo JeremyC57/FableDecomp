@@ -1,0 +1,10 @@
+00446be0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 BAD 004016b0 ?v00@CDiskFileWin32@@UAEXXZ want ?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z
+  1 BAD 0099a6a0 ?Open@CDiskFileWin32@@UAEXXZ want ?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z;?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+00446be0.obj ??_7CGamePlayerInterface@@6B@ retail 01231bdc slots 1 BAD notes 0
+  0 OK 00449420 ??_ECGamePlayerInterface@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00446a30 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+GATE2 BAD

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Dtor@CGamePlayerInterface@@QAEXXZ	00446be0	00449420	N1_B1: 0x00449420 becomes a thin row of 0x004473A0; no other landed row binds the stand-in ?Dtor@CGamePlayerInterface@@QAEXXZ at 0x00446BE0
+add	??_GCGamePlayerInterface@@UAEPAXI@Z	00449420	004473a0	N1_B1: the RTTI deleting destructor, bound by the vftable store of 0x004473A0 (and 0x00446BE0)
+replace	??1CInputProcessManager@@QAE@XZ -> ??1CInputProcessManager@@UAE@XZ	00a0d810	00446be0	N1_B1: both PDBs name the base destructor public virtual (Ego_r 0x00B75110, FableWin 0x0318DC00); 0x00446BE0 is its only binder

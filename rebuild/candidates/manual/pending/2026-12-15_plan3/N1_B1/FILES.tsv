@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/44/CGamePlayerInterface_CGamePlayerInterface_00446be0.cpp	8d719936b130159cec83f0233b2eb7363640be9b	127	rebuild/candidates/manual/pending/2026-12-15_plan3/N1_B1/stage/rebuild/src/compiled/00/44/CGamePlayerInterface_CGamePlayerInterface_00446be0.cpp	replace	fc06ba808cf11003c166589b08e47a5e86935420
+rebuild/src/compiled/00/44/CGamePlayerInterface_scalardeletingdestructor_00449420.cpp	75b10b23835de99f58b35defbe82f8f210b131cf	14	rebuild/candidates/manual/pending/2026-12-15_plan3/N1_B1/stage/rebuild/src/compiled/00/44/CGamePlayerInterface_scalardeletingdestructor_00449420.cpp	replace	e50dcb63b245726a1bcced256b6b1fc7e3df5694
