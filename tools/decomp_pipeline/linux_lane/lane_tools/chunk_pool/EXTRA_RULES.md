@@ -905,3 +905,10 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
 - **Scaffolding that emits an implicit member (advisor ruling, 2026-12-16, N1_K6P).** A never-called instantiation may make a row's
   TU emit an implicit (compiler-generated) member only while no landed object emits it, only to fix a wrong-shape home, never to
   change a home's selection. It carries `// Fidelity: scaffolding, not retail:` and a T3 exit naming the unit whose port retires it.
+- **Same-object inlined member settled by unit membership (advisor ruling, 2026-12-16, S1 EnterCrowdState).** When a row defines an
+  out-of-line member strongly because retail inlined that member into the row (so the body must be in its TU), and the member's home
+  is another landed row in the same object (both PDBs), the fix is an Option S unit of home + row, not an in-place respell (which gives
+  the home a second strong definer) and not a table rewitness. One definition survives under the PDB spelling; direction follows the
+  N1_TCP0 thin-row parent rule; LEAFEQ on both leaves; the old table line is deleted. Same footing as the header-inline ctor rule: later
+  rows of this shape need no ruling. Fallback when the unit does not close in one round: respell the pure binders, rewitness the old
+  line to the in-TU definer, one T3 line for the unit.
