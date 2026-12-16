@@ -1,0 +1,19 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+index 07f0bf21d3..11ed2c9c92 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+@@ -343,7 +343,13 @@ step 4p
+ #     row whose step-4 object's `_$E1` relocates only to that static (modulo the hash), resolving to one datum, and defines it once; every
+ #     table spelling at the datum after step 3 is that symbol modulo the hash; the datum's descriptive line is retired; add-only. Written
+ #     before step 8 (einit_proc/lines.py regenerates the lines; a kit's lines are its output).
+-python3 $KT/einit_proc_anchor.py $NR $L || stop "einit proc anchors (EINIT_PROC.txt): a line the objects or tables do not bear out"
++#     (P4B_TOOLS_PROC2) and EINIT_THUNKS.tsv (row thunk row_sha1 note): rebuild/oracles/einit_thunks.tsv lines for the Option S thin `_$E2`
++#     thunks of P-anchored initializers (naming_status anch_th; the thin thunk's own spelling of the static cannot get a table line beside
++#     the initializer's). Measured: the row is P-anchored (a kit P line that passed, or an oracle P line that passes now); its step-4
++#     object's `_$E1` relocation to `_$E2` resolves to the line's thunk; the thunk is a kit row (staged), OPTION_S names the row, its source is one
++#     #include of the row's file and nothing else, its object defines `_$E2`; row_sha1 is the row's now; add-only on row and thunk. Both
++#     files are measured before either oracle is written.
++python3 $KT/einit_proc_anchor.py $NR $L || stop "einit proc anchors (EINIT_PROC.txt, EINIT_THUNKS.txt): a line the objects or tables do not bear out"
+ step 5
+ # 5. pk_all
+ # PK_DEBT (EXTRA_RULES 2026-11-24, extended to respells / header ports by the 2026-12-15 ruling): a gained NEQ copy listed for this address is

@@ -1,0 +1,102 @@
+FABLE_ROOT=$S/wt_p4b5  tip=5ac9ddab16  out=$S/p4b/tproc2/t2
+--- (D0) tracker at the tip, before the patch
+applied 01_einit_proc_anchor_thunks.patch
+applied 02_land_check_step4p_thunks.patch
+PASS  S1 einit_proc_anchor.py and land_check.sh parse
+PASS  S2 the patches touch only einit_proc_anchor.py and land_check.sh (naming_status.py unchanged: no tracker change)
+PASS  S3 step 4p still sits after 4 and 4w and before 8 (298 < 331 < 339 < 543); one call; no new helper
+--- (D1) tracker with the patch only
+PASS  D1 dump diff 1, patch only: 0 records change and no output file differs
+--- (A) lines and staged pairs
+PASS  A1 lines.py: 17 P lines at the tip
+PASS  A2 17 pairs staged: thin thunks, 16 stand-in deletes (SClockTurnAnim's thunk keeps its variant), 13 descriptive lines retired, 34 objects
+PASS  B0 P lines alone (anchors-only kit): 17 added, einit_thunks.tsv untouched
+--- (B) step 4p positive
+PASS  B1 17 P lines and 17 EINIT_THUNKS lines measured and appended; nothing removed
+PASS  B2 rerun: 17 + 17 already present, both oracles unchanged
+PASS  B3 thunk-only kit with the P lines already in the oracle (each re-checked now): 17 added, same oracle as B1
+PASS  B4 neither file: no-op
+--- (C) EINIT_THUNKS negatives
+PASS  C1 wrong thunk address: stop (_$E1 relocation to _$E2 resolves to 01229a00, not the line's thunk 01229a40), both oracles untouched
+PASS  C2 thunk not a kit row (FILES.tsv does not stage it): stop (the thunk is not a kit row), both oracles untouched
+PASS  C2b thunk not in rows.txt (not a kit row or owner): stop (the thunk is not a kit row), both oracles untouched
+PASS  C3a no OPTION_S line: stop (OPTION_S.tsv does not name the initializer), both oracles untouched
+PASS  C3b thunk still the stand-in (real tip text, no include): stop (the thunk's source is not one #include of the initializer's file), both oracles untouched
+PASS  C4 row_sha1 mismatch: stop (row_sha1 000000000000 != the initializer's now), both oracles untouched
+PASS  C5a initializer not P-anchored (no P line): stop (not P-anchored: no P line for the row), both oracles untouched
+PASS  C5b an I-anchored initializer (real 0x0121A2DC): stop (not P-anchored: no P line for the row), both oracles untouched
+PASS  C6a rewrite of an existing line (note): stop (rewrite: the oracle line has another note), both oracles untouched
+PASS  C6b rewrite of an existing line (row and thunk each already in the oracle; thunk = NF502's 0x01228AF1): stop (rewrite: the oracle already has), both oracles untouched
+PASS  C6c a row_sha1 change of an existing line: stop (row_sha1 111111111111), both oracles untouched
+PASS  C7a duplicate line: stop (duplicate row in the kit), both oracles untouched
+PASS  C7b one thunk under two rows: stop (duplicate thunk in the kit), both oracles untouched
+PASS  C8 a header that is not the oracle's: stop
+PASS  C9 one write: with 17 passing P lines and one failing thunk line, einit_anchors.tsv is not written either
+--- (D) dump diffs
+PASS  D3 dump diff 3, staged pairs + step 4p's lines: exactly the 51 expected moves (17 datums -> agree_proc, 17 initializers and 17 thunks -> agree_std)
+PASS  D3p the same staged state with the P lines only (no EINIT_THUNKS): records changed: 51 (status moves 51); expected 0; thunks: {'standin': 16, 'agree_std': 1}
+--- diff1
+records changed: 0 (status moves 0); expected 0
+group	moves	addresses
+
+FILE AGREE_PROC.tsv: 0 lines differ
+FILE BATCHES.tsv: 0 lines differ
+FILE FUNCLETS_DONE.tsv: 0 lines differ
+FILE ONE_PDB.tsv: 0 lines differ
+FILE OPEN.tsv: 0 lines differ
+FILE QUEUE_STATUS.tsv: 0 lines differ
+FILE SHARED_PDB.tsv: 0 lines differ
+FILE SUMMARY.md: 0 lines differ
+--- diff3
+derived count only (fix text of unchanged open records): 65 x 'shared name (192 addresses)' -> 'shared name (209 addresses)'
+records changed: 51 (status moves 51); expected 51
+group	moves	addresses
+ANTI_CLOCKWISE_180	3	0121edf0:standin->agree_std 01229a70:split_unknown->agree_std 013bad68:split_unknown->agree_proc
+ANTI_CLOCKWISE_90	3	0121edb0:standin->agree_std 01229a50:split_unknown->agree_std 013bad60:split_unknown->agree_proc
+CLOCKWISE_180	3	0121edd0:standin->agree_std 01229a60:split_unknown->agree_std 013bad64:split_unknown->agree_proc
+CLOCKWISE_90	3	0121ed90:standin->agree_std 01229a40:split_unknown->agree_std 013bad5c:split_unknown->agree_proc
+CLOSE_BRACKET	3	012241f0:standin->agree_std 0122a8e0:split_unknown->agree_std 013caa4c:split_unknown->agree_proc
+DEFAULT_SLEEP_ANIM_NAME	3	0121f760:standin->agree_std 0122a1d0:split_unknown->agree_std 013bafd4:split_unknown->agree_proc
+EASY_KEY	3	0121a790:standin->agree_std 01228eb0:split_unknown->agree_std 013b8af8:split_unknown->agree_proc
+GUI_FONT_NAME	3	0121a330:standin->agree_std 01228b20:split_unknown->agree_std 013b8788:split_unknown->agree_proc
+NAME_OF_BITCHIN_BOWL	3	01221ca0:standin->agree_std 0122a430:split_unknown->agree_std 013bb72c:split_unknown->agree_proc
+OPEN_BRACKET	3	012241d0:standin->agree_std 0122a8d0:split_unknown->agree_std 013caa48:split_unknown->agree_proc
+PICK_UP_ANIM_NAME_LEVEL1	3	01221c20:standin->agree_std 0122a3f0:split_unknown->agree_std 013bb71c:split_unknown->agree_proc
+PICK_UP_ANIM_NAME_LEVEL2	3	01221c60:standin->agree_std 0122a410:split_unknown->agree_std 013bb724:split_unknown->agree_proc
+PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1	3	01221c40:standin->agree_std 0122a400:split_unknown->agree_std 013bb720:split_unknown->agree_proc
+PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2	3	01221c80:standin->agree_std 0122a420:split_unknown->agree_std 013bb728:split_unknown->agree_proc
+SClockTurnAnim	3	0121ed40:standin->agree_std 01229a00:split_unknown->agree_std 013bad3c:agree_unverified->agree_proc
+SEPARATOR	3	01224210:standin->agree_std 0122a8f0:split_unknown->agree_std 013caa50:split_unknown->agree_proc
+WEAPON_TITLE_STRING	3	0121ab94:standin->agree_std 01228ff7:split_unknown->agree_std 013b8bb4:split_unknown->agree_proc
+REC	ANTI_CLOCKWISE_180	0121edf0	standin -> agree_std	fields: fix,status,tier
+REC	ANTI_CLOCKWISE_180	01229a70	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+--- diff3p
+derived count only (fix text of unchanged open records): 65 x 'shared name (192 addresses)' -> 'shared name (209 addresses)'
+records changed: 51 (status moves 51); expected 0
+group	moves	addresses
+-	51	0121a330:standin->agree_std 0121a790:standin->agree_std 0121ab94:standin->agree_std 0121ed40:standin->agree_std 0121ed90:standin->agree_std 0121edb0:standin->agree_std 0121edd0:standin->agree_std 0121edf0:standin->agree_std 0121f760:standin->agree_std 012
+REC	-	0121a330	standin -> agree_std	fields: fix,status,tier
+REC	-	0121a790	standin -> agree_std	fields: fix,status,tier
+REC	-	0121ab94	standin -> agree_std	fields: fix,status,tier
+REC	-	0121ed40	standin -> agree_std	fields: fix,status,tier
+REC	-	0121ed90	standin -> agree_std	fields: fix,status,tier
+REC	-	0121edb0	standin -> agree_std	fields: fix,status,tier
+REC	-	0121edd0	standin -> agree_std	fields: fix,status,tier
+REC	-	0121edf0	standin -> agree_std	fields: fix,status,tier
+REC	-	0121f760	standin -> agree_std	fields: fix,status,tier
+REC	-	01221c20	standin -> agree_std	fields: fix,status,tier
+REC	-	01221c40	standin -> agree_std	fields: fix,status,tier
+REC	-	01221c60	standin -> agree_std	fields: fix,status,tier
+REC	-	01221c80	standin -> agree_std	fields: fix,status,tier
+REC	-	01221ca0	standin -> agree_std	fields: fix,status,tier
+REC	-	012241d0	standin -> agree_std	fields: fix,status,tier
+REC	-	012241f0	standin -> agree_std	fields: fix,status,tier
+REC	-	01224210	standin -> agree_std	fields: fix,status,tier
+REC	-	01228b20	split_unknown -> standin	fields: fix,n_spellings,names,self_leaf,spellings,status
+--- d3 kinds
+1 agree_unverified -> agree_proc
+16 split_unknown -> agree_proc
+17 split_unknown -> agree_std
+17 standin -> agree_std
+P4B_TOOLS_PROC2_TEST_PASS
+tree reset, patches reversed

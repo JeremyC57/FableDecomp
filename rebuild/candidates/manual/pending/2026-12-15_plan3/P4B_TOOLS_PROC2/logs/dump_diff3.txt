@@ -1,0 +1,200 @@
+derived count only (fix text of unchanged open records): 65 x 'shared name (192 addresses)' -> 'shared name (209 addresses)'
+records changed: 51 (status moves 51); expected 51
+group	moves	addresses
+ANTI_CLOCKWISE_180	3	0121edf0:standin->agree_std 01229a70:split_unknown->agree_std 013bad68:split_unknown->agree_proc
+ANTI_CLOCKWISE_90	3	0121edb0:standin->agree_std 01229a50:split_unknown->agree_std 013bad60:split_unknown->agree_proc
+CLOCKWISE_180	3	0121edd0:standin->agree_std 01229a60:split_unknown->agree_std 013bad64:split_unknown->agree_proc
+CLOCKWISE_90	3	0121ed90:standin->agree_std 01229a40:split_unknown->agree_std 013bad5c:split_unknown->agree_proc
+CLOSE_BRACKET	3	012241f0:standin->agree_std 0122a8e0:split_unknown->agree_std 013caa4c:split_unknown->agree_proc
+DEFAULT_SLEEP_ANIM_NAME	3	0121f760:standin->agree_std 0122a1d0:split_unknown->agree_std 013bafd4:split_unknown->agree_proc
+EASY_KEY	3	0121a790:standin->agree_std 01228eb0:split_unknown->agree_std 013b8af8:split_unknown->agree_proc
+GUI_FONT_NAME	3	0121a330:standin->agree_std 01228b20:split_unknown->agree_std 013b8788:split_unknown->agree_proc
+NAME_OF_BITCHIN_BOWL	3	01221ca0:standin->agree_std 0122a430:split_unknown->agree_std 013bb72c:split_unknown->agree_proc
+OPEN_BRACKET	3	012241d0:standin->agree_std 0122a8d0:split_unknown->agree_std 013caa48:split_unknown->agree_proc
+PICK_UP_ANIM_NAME_LEVEL1	3	01221c20:standin->agree_std 0122a3f0:split_unknown->agree_std 013bb71c:split_unknown->agree_proc
+PICK_UP_ANIM_NAME_LEVEL2	3	01221c60:standin->agree_std 0122a410:split_unknown->agree_std 013bb724:split_unknown->agree_proc
+PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1	3	01221c40:standin->agree_std 0122a400:split_unknown->agree_std 013bb720:split_unknown->agree_proc
+PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2	3	01221c80:standin->agree_std 0122a420:split_unknown->agree_std 013bb728:split_unknown->agree_proc
+SClockTurnAnim	3	0121ed40:standin->agree_std 01229a00:split_unknown->agree_std 013bad3c:agree_unverified->agree_proc
+SEPARATOR	3	01224210:standin->agree_std 0122a8f0:split_unknown->agree_std 013caa50:split_unknown->agree_proc
+WEAPON_TITLE_STRING	3	0121ab94:standin->agree_std 01228ff7:split_unknown->agree_std 013b8bb4:split_unknown->agree_proc
+REC	ANTI_CLOCKWISE_180	0121edf0	standin -> agree_std	fields: fix,status,tier
+REC	ANTI_CLOCKWISE_180	01229a70	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	ANTI_CLOCKWISE_180	013bad68	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	ANTI_CLOCKWISE_90	0121edb0	standin -> agree_std	fields: fix,status,tier
+REC	ANTI_CLOCKWISE_90	01229a50	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	ANTI_CLOCKWISE_90	013bad60	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	CLOCKWISE_180	0121edd0	standin -> agree_std	fields: fix,status,tier
+REC	CLOCKWISE_180	01229a60	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	CLOCKWISE_180	013bad64	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	CLOCKWISE_90	0121ed90	standin -> agree_std	fields: fix,status,tier
+REC	CLOCKWISE_90	01229a40	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	CLOCKWISE_90	013bad5c	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	CLOSE_BRACKET	012241f0	standin -> agree_std	fields: fix,status,tier
+REC	CLOSE_BRACKET	0122a8e0	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	CLOSE_BRACKET	013caa4c	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	DEFAULT_SLEEP_ANIM_NAME	0121f760	standin -> agree_std	fields: fix,status,tier
+REC	DEFAULT_SLEEP_ANIM_NAME	0122a1d0	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	DEFAULT_SLEEP_ANIM_NAME	013bafd4	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	EASY_KEY	0121a790	standin -> agree_std	fields: fix,status,tier
+REC	EASY_KEY	01228eb0	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	EASY_KEY	013b8af8	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	GUI_FONT_NAME	0121a330	standin -> agree_std	fields: fix,status,tier
+REC	GUI_FONT_NAME	01228b20	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	GUI_FONT_NAME	013b8788	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	NAME_OF_BITCHIN_BOWL	01221ca0	standin -> agree_std	fields: fix,status,tier
+REC	NAME_OF_BITCHIN_BOWL	0122a430	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	NAME_OF_BITCHIN_BOWL	013bb72c	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	OPEN_BRACKET	012241d0	standin -> agree_std	fields: fix,status,tier
+REC	OPEN_BRACKET	0122a8d0	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	OPEN_BRACKET	013caa48	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	PICK_UP_ANIM_NAME_LEVEL1	01221c20	standin -> agree_std	fields: fix,status,tier
+REC	PICK_UP_ANIM_NAME_LEVEL1	0122a3f0	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	PICK_UP_ANIM_NAME_LEVEL1	013bb71c	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	PICK_UP_ANIM_NAME_LEVEL2	01221c60	standin -> agree_std	fields: fix,status,tier
+REC	PICK_UP_ANIM_NAME_LEVEL2	0122a410	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	PICK_UP_ANIM_NAME_LEVEL2	013bb724	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1	01221c40	standin -> agree_std	fields: fix,status,tier
+REC	PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1	0122a400	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1	013bb720	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2	01221c80	standin -> agree_std	fields: fix,status,tier
+REC	PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2	0122a420	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2	013bb728	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	SClockTurnAnim	0121ed40	standin -> agree_std	fields: fix,status,tier
+REC	SClockTurnAnim	01229a00	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	SClockTurnAnim	013bad3c	agree_unverified -> agree_proc	fields: status
+REC	SEPARATOR	01224210	standin -> agree_std	fields: fix,status,tier
+REC	SEPARATOR	0122a8f0	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	SEPARATOR	013caa50	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+REC	WEAPON_TITLE_STRING	0121ab94	standin -> agree_std	fields: fix,status,tier
+REC	WEAPON_TITLE_STRING	01228ff7	split_unknown -> agree_std	fields: n_spellings,names,self_leaf,spellings,status,tier
+REC	WEAPON_TITLE_STRING	013b8bb4	split_unknown -> agree_proc	fields: n_spellings,names,spellings,status,tier
+
+FILE AGREE_PROC.tsv: 17 lines differ
+  +013b8788	0121a330	GUI_FONT_NAME	release\player_gui.obj	debug\player_gui.obj	?GUI_FONT_NAME@?A0x@@3VCCharString@@A
+  +013b8af8	0121a790	EASY_KEY	release\tc_hero_online_scoreboard.obj	debug\tc_hero_online_scoreboard.obj	?EASY_KEY@?A0x@@3VCCharString@@A
+  +013b8bb4	0121ab94	WEAPON_TITLE_STRING	release\tc_inventory_weapons.obj	debug\tc_inventory_weapons.obj	?WEAPON_TITLE_STRING@?A0x@@3VCCharString@@A
+  +013bad3c	0121ed40	SClockTurnAnim	release\tc_clock.obj	debug\tc_clock.obj	?SClockTurnAnim@?A0x@@3VCCharString@@A
+  +013bad5c	0121ed90	CLOCKWISE_90	release\tc_look.obj	debug\tc_look.obj	?CLOCKWISE_90@?A0x@@3VCCharString@@A
+  +013bad60	0121edb0	ANTI_CLOCKWISE_90	release\tc_look.obj	debug\tc_look.obj	?ANTI_CLOCKWISE_90@?A0x@@3VCCharString@@A
+  +013bad64	0121edd0	CLOCKWISE_180	release\tc_look.obj	debug\tc_look.obj	?CLOCKWISE_180@?A0x@@3VCCharString@@A
+  +013bad68	0121edf0	ANTI_CLOCKWISE_180	release\tc_look.obj	debug\tc_look.obj	?ANTI_CLOCKWISE_180@?A0x@@3VCCharString@@A
+  +013bafd4	0121f760	DEFAULT_SLEEP_ANIM_NAME	release\creature_modes.obj	debug\creature_modes.obj	?DEFAULT_SLEEP_ANIM_NAME@?A0x@@3VCCharString@@A
+  +013bb71c	01221c20	PICK_UP_ANIM_NAME_LEVEL1	release\ai_state_group_work_in_warehouse.obj	debug\ai_state_group_work_in_warehouse.obj	?PICK_UP_ANIM_NAME_LEVEL1@?A0x@@3VCCharString@@A
+  +013bb720	01221c40	PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1	release\ai_state_group_work_in_warehouse.obj	debug\ai_state_group_work_in_warehouse.obj	?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1@?A0x@@3VCCharString@@A
+  +013bb724	01221c60	PICK_UP_ANIM_NAME_LEVEL2	release\ai_state_group_work_in_warehouse.obj	debug\ai_state_group_work_in_warehouse.obj	?PICK_UP_ANIM_NAME_LEVEL2@?A0x@@3VCCharString@@A
+  +013bb728	01221c80	PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2	release\ai_state_group_work_in_warehouse.obj	debug\ai_state_group_work_in_warehouse.obj	?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2@?A0x@@3VCCharString@@A
+  +013bb72c	01221ca0	NAME_OF_BITCHIN_BOWL	release\ai_state_group_sit_for_meal.obj	debug\ai_state_group_sit_for_meal.obj	?NAME_OF_BITCHIN_BOWL@?A0x@@3VCCharString@@A
+  +013caa48	012241d0	OPEN_BRACKET	.\Release\lib_console2.obj	.\Debug\lib_console2.obj	?OPEN_BRACKET@?A0x@@3VCCharString@@A
+  +013caa4c	012241f0	CLOSE_BRACKET	.\Release\lib_console2.obj	.\Debug\lib_console2.obj	?CLOSE_BRACKET@?A0x@@3VCCharString@@A
+  +013caa50	01224210	SEPARATOR	.\Release\lib_console2.obj	.\Debug\lib_console2.obj	?SEPARATOR@?A0x@@3VCCharString@@A
+FILE BATCHES.tsv: 7 lines differ
+  -T3	-	(none)	1719	3256		00401490 00406df0 00406e30 0040e130 0040e2d0 0040e350 0040e9a0 0040f390 0040f5b0 00412020 00414ef0 0041627f 0041cf2c 0041cfb2 0042899b 00429ab9 00429b02 00429b52 0042ae0e 0042b402 0042b6dc 0042bef2 00430022 0043006f 00436900 00437500 0043f510 0043f560 00440180 00440550 004437
+  +T3	-	(none)	1686	3215		00401490 00406df0 00406e30 0040e130 0040e2d0 0040e350 0040e9a0 0040f390 0040f5b0 00412020 00414ef0 0041627f 0041cf2c 0041cfb2 0042899b 00429ab9 00429b02 00429b52 0042ae0e 0042b402 0042b6dc 0042bef2 00430022 0043006f 00436900 00437500 0043f510 0043f560 00440180 00440550 004437
+  -T3	shared name (483 addresses)	(none)	351	351		01219e90 01219eb0 0121a040 0121a050 0121a110 0121a11c 0121a137 0121a152 0121a16d 0121a188 0121a1a3 0121a1be 0121a1d9 0121a1f4 0121a211 0121a22e 0121a24b 0121a268 0121a285 0121a2a2 0121a2bf 0121a2f0 0121a330 0121a350 0121a360 0121a36c 0121a3b0 0121a3c0 
+  +T3	shared name (483 addresses)	(none)	334	334		01219e90 01219eb0 0121a040 0121a050 0121a110 0121a11c 0121a137 0121a152 0121a16d 0121a188 0121a1a3 0121a1be 0121a1d9 0121a1f4 0121a211 0121a22e 0121a24b 0121a268 0121a285 0121a2a2 0121a2bf 0121a2f0 0121a350 0121a360 0121a36c 0121a3b0 0121a3c0 0121a420 
+  -T3	shared name (209 addresses)	(none)	208	208		0048d870 004b7630 004c4870 004d1fc0 00512030 0053e860 006685f0 00675770 00675bc0 0070bb60 0076b4d0 007ca500 007f3dc0 008413d0 008503f0 00a82360 00a857b0 00ab3620 00ad79e0 00aecb60 00aecc10 00c08790 00c09f10 00c0a140 00c0a430 00c0a450 00c0eef0 00c0f490 
+  +T3	shared name (209 addresses)	(none)	273	338		0048d870 004b7630 004c4870 004d1fc0 00512030 0053e860 006685f0 00675770 00675bc0 0070bb60 0076b4d0 007ca500 007f3dc0 008413d0 008503f0 00a82360 00a857b0 00ab3620 00ad79e0 00aecb60 00aecc10 00c08790 00c09f10 00c0a140 00c0a430 00c0a450 00c0eef0 00c0f490 
+  -T3	shared name (192 addresses)	(none)	65	130		012289b0 01228b30 01228b70 01228ca0 01228ce0 01228d00 01228d40 01228d80 01228df0 01228e44 01228ed8 01229030 01229060 01229090 012290c0 01229120 01229150 01229160 01229170 01229210 01229260 01229280 012292e0 01229340 01229370 01229390 01229400 01229630 0
+FILE FUNCLETS_DONE.tsv: 0 lines differ
+FILE ONE_PDB.tsv: 0 lines differ
+FILE OPEN.tsv: 180 lines differ
+  -01228b20	split_unknown	T3			2		?GlobalMethodTailThunk_01228b20@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013b8788_01228b20	01/22/global_GlobalMethodTailThunk01228b20_01228b20.cpp	?GlobalMethodTailThunk_01228b20@@YIXXZ (self) || _$E2 (0121a330)	
+  -01228eb0	split_unknown	T3			2		?GlobalMethodTailThunk_01228eb0@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013b8af8_01228eb0	01/22/global_GlobalMethodTailThunk01228eb0_01228eb0.cpp	?GlobalMethodTailThunk_01228eb0@@YIXXZ (self) || _$E2 (0121a790)	
+  -01228ff7	split_unknown	T3			2		?GlobalMethodTailThunk_01228ff7@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013b8bb4_01228ff7	01/22/global_GlobalMethodTailThunk01228ff7_01228ff7.cpp	?GlobalMethodTailThunk_01228ff7@@YIXXZ (self) || _$E2 (0121ab94)	
+  -01229a00	split_unknown	T3			2		?GlobalMethodTailThunk_01229a00@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bad3c_01229a00	01/22/global_GlobalMethodTailThunk01229a00_01229a00.cpp	?GlobalMethodTailThunk_01229a00@@YIXXZ (self) || _$E2 (0121ed40)	
+  -01229a40	split_unknown	T3			2		?GlobalMethodTailThunk_01229a40@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bad5c_01229a40	01/22/global_GlobalMethodTailThunk01229a40_01229a40.cpp	?GlobalMethodTailThunk_01229a40@@YIXXZ (self) || _$E2 (0121ed90)	
+  -01229a50	split_unknown	T3			2		?GlobalMethodTailThunk_01229a50@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bad60_01229a50	01/22/global_GlobalMethodTailThunk01229a50_01229a50.cpp	?GlobalMethodTailThunk_01229a50@@YIXXZ (self) || _$E2 (0121edb0)	
+  -01229a60	split_unknown	T3			2		?GlobalMethodTailThunk_01229a60@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bad64_01229a60	01/22/global_GlobalMethodTailThunk01229a60_01229a60.cpp	?GlobalMethodTailThunk_01229a60@@YIXXZ (self) || _$E2 (0121edd0)	
+  -01229a70	split_unknown	T3			2		?GlobalMethodTailThunk_01229a70@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bad68_01229a70	01/22/global_GlobalMethodTailThunk01229a70_01229a70.cpp	?GlobalMethodTailThunk_01229a70@@YIXXZ (self) || _$E2 (0121edf0)	
+  -0122a1d0	split_unknown	T3			2		?GlobalMethodTailThunk_0122a1d0@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bafd4_0122a1d0	01/22/global_GlobalMethodTailThunk0122a1d0_0122a1d0.cpp	?GlobalMethodTailThunk_0122a1d0@@YIXXZ (self) || _$E2 (0121f760)	
+  -0122a3f0	split_unknown	T3			2		?GlobalMethodTailThunk_0122a3f0@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bb71c_0122a3f0	01/22/global_GlobalMethodTailThunk0122a3f0_0122a3f0.cpp	?GlobalMethodTailThunk_0122a3f0@@YIXXZ (self) || _$E2 (01221c20)	
+  -0122a400	split_unknown	T3			2		?GlobalMethodTailThunk_0122a400@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bb720_0122a400	01/22/global_GlobalMethodTailThunk0122a400_0122a400.cpp	?GlobalMethodTailThunk_0122a400@@YIXXZ (self) || _$E2 (01221c40)	
+  -0122a410	split_unknown	T3			2		?GlobalMethodTailThunk_0122a410@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bb724_0122a410	01/22/global_GlobalMethodTailThunk0122a410_0122a410.cpp	?GlobalMethodTailThunk_0122a410@@YIXXZ (self) || _$E2 (01221c60)	
+  -0122a420	split_unknown	T3			2		?GlobalMethodTailThunk_0122a420@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bb728_0122a420	01/22/global_GlobalMethodTailThunk0122a420_0122a420.cpp	?GlobalMethodTailThunk_0122a420@@YIXXZ (self) || _$E2 (01221c80)	
+  -0122a430	split_unknown	T3			2		?GlobalMethodTailThunk_0122a430@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013bb72c_0122a430	01/22/global_GlobalMethodTailThunk0122a430_0122a430.cpp	?GlobalMethodTailThunk_0122a430@@YIXXZ (self) || _$E2 (01221ca0)	
+  -0122a8d0	split_unknown	T3			2		?GlobalMethodTailThunk_0122a8d0@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013caa48_0122a8d0	01/22/global_GlobalMethodTailThunk0122a8d0_0122a8d0.cpp	?GlobalMethodTailThunk_0122a8d0@@YIXXZ (self) || _$E2 (012241d0)	
+  -0122a8e0	split_unknown	T3			2		?GlobalMethodTailThunk_0122a8e0@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013caa4c_0122a8e0	01/22/global_GlobalMethodTailThunk0122a8e0_0122a8e0.cpp	?GlobalMethodTailThunk_0122a8e0@@YIXXZ (self) || _$E2 (012241f0)	
+  -0122a8f0	split_unknown	T3			2		?GlobalMethodTailThunk_0122a8f0@@YIXXZ	y	_global::AtexitDtor_CCharString_at_013caa50_0122a8f0	01/22/global_GlobalMethodTailThunk0122a8f0_0122a8f0.cpp	?GlobalMethodTailThunk_0122a8f0@@YIXXZ (self) || _$E2 (01224210)	
+  -013b8788	split_unknown	T3			2			n			?GUI_FONT_NAME@?A0x866a837c@@3VCCharString@@A (0043b570,0121a330) || ?g_AutoTinyThunkObject_013b8788@@3UAutoTinyThunkTarget@@A (01228b20)	
+  -013b8af8	split_unknown	T3			2			n			?EASY_KEY@?A0x77018dd4@@3VCCharString@@A (0121a790) || ?g_AutoTinyThunkObject_013b8af8@@3UAutoTinyThunkTarget@@A (01228eb0)	
+  -013b8bb4	split_unknown	T3			2			n			?WEAPON_TITLE_STRING@?A0xc5934706@@3VCCharString@@A (0121ab94) || ?g_AutoTinyThunkObject_013b8bb4@@3UAutoTinyThunkTarget@@A (01228ff7)	
+  -013bad5c	split_unknown	T3			2			n			?CLOCKWISE_90@?A0xe36158f6@@3VCCharString@@A (0121ed90) || ?g_AutoTinyThunkObject_013bad5c@@3UAutoTinyThunkTarget@@A (01229a40)	
+  -013bad60	split_unknown	T3			2			n			?ANTI_CLOCKWISE_90@?A0x50310662@@3VCCharString@@A (0121edb0) || ?g_AutoTinyThunkObject_013bad60@@3UAutoTinyThunkTarget@@A (01229a50)	
+  -013bad64	split_unknown	T3			2			n			?CLOCKWISE_180@?A0x60705abc@@3VCCharString@@A (0121edd0) || ?g_AutoTinyThunkObject_013bad64@@3UAutoTinyThunkTarget@@A (01229a60)	
+  -013bad68	split_unknown	T3			2			n			?ANTI_CLOCKWISE_180@?A0x704f6ef6@@3VCCharString@@A (0121edf0) || ?g_AutoTinyThunkObject_013bad68@@3UAutoTinyThunkTarget@@A (01229a70)	
+  -013bafd4	split_unknown	T3			2			n			?DEFAULT_SLEEP_ANIM_NAME@?A0x8aecfdaa@@3VCCharString@@A (008d7cd0,0121f760) || ?g_AutoTinyThunkObject_013bafd4@@3UAutoTinyThunkTarget@@A (0122a1d0)	
+  -013bb71c	split_unknown	T3			2			n			?PICK_UP_ANIM_NAME_LEVEL1@?A0x31ad2d65@@3VCCharString@@A (00943cf0,01221c20) || ?g_AutoTinyThunkObject_013bb71c@@3UAutoTinyThunkTarget@@A (0122a3f0)	
+  -013bb720	split_unknown	T3			2			n			?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1@?A0x01ec71bb@@3VCCharString@@A (00943cf0,01221c40) || ?g_AutoTinyThunkObject_013bb720@@3UAutoTinyThunkTarget@@A (0122a400)	
+  -013bb724	split_unknown	T3			2			n			?PICK_UP_ANIM_NAME_LEVEL2@?A0x11d345f1@@3VCCharString@@A (00943cf0,01221c60) || ?g_AutoTinyThunkObject_013bb724@@3UAutoTinyThunkTarget@@A (0122a410)	
+  -013bb728	split_unknown	T3			2			n			?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2@?A0x616ec807@@3VCCharString@@A (00943cf0,01221c80) || ?g_AutoTinyThunkObject_013bb728@@3UAutoTinyThunkTarget@@A (0122a420)	
+  -013bb72c	split_unknown	T3			2			n			?NAME_OF_BITCHIN_BOWL@?A0xc201a2d9@@3VCCharString@@A (009456a0,01221ca0) || ?g_AutoTinyThunkObject_013bb72c@@3UAutoTinyThunkTarget@@A (0122a430)	
+  -013caa48	split_unknown	T3			2			n			?OPEN_BRACKET@?A0xf6214067@@3VCCharString@@A (009ea3a0,009eb2c0,009ebdd0,012241d0) || ?g_AutoTinyThunkObject_013caa48@@3UAutoTinyThunkTarget@@A (0122a8d0)	
+  -013caa4c	split_unknown	T3			2			n			?CLOSE_BRACKET@?A0xdd1ad87f@@3VCCharString@@A (009ebdd0,012241f0) || ?g_AutoTinyThunkObject_013caa4c@@3UAutoTinyThunkTarget@@A (0122a8e0)	
+  -013caa50	split_unknown	T3			2			n			?SEPARATOR@?A0xd3dd6330@@3VCCharString@@A (009ebdd0,01224210) || ?g_AutoTinyThunkObject_013caa50@@3UAutoTinyThunkTarget@@A (0122a8f0)	
+  -0121a330	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::GUI_FONT_NAME	01/21/staticinit_GUIFONTNAME_0121a330.cpp	_$E1 (self)	
+  -0121a790	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::EASY_KEY	01/21/staticinit_EASYKEY_0121a790.cpp	_$E1 (self)	
+  -0121ab94	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::WEAPON_TITLE_STRING	01/21/staticinit_WEAPONTITLESTRING_0121ab94.cpp	_$E1 (self)	
+  -0121ed40	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::SClockTurnAnim	01/21/staticinit_SClockTurnAnim_0121ed40.cpp	_$E1 (self)	
+  -0121ed90	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::CLOCKWISE_90	01/21/staticinit_CLOCKWISE90_0121ed90.cpp	_$E1 (self)	
+  -0121edb0	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::ANTI_CLOCKWISE_90	01/21/staticinit_ANTICLOCKWISE90_0121edb0.cpp	_$E1 (self)	
+  -0121edd0	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::CLOCKWISE_180	01/21/staticinit_CLOCKWISE180_0121edd0.cpp	_$E1 (self)	
+  -0121edf0	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::ANTI_CLOCKWISE_180	01/21/staticinit_ANTICLOCKWISE180_0121edf0.cpp	_$E1 (self)	
+  -0121f760	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::DEFAULT_SLEEP_ANIM_NAME	01/21/staticinit_DEFAULTSLEEPANIMNAME_0121f760.cpp	_$E1 (self)	
+  -01221c20	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::PICK_UP_ANIM_NAME_LEVEL1	01/22/staticinit_PICKUPANIMNAMELEVEL1_01221c20.cpp	_$E1 (self)	
+  -01221c40	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1	01/22/staticinit_PUTCRATEINPILEANIMNAMELEVEL1_01221c40.cpp	_$E1 (self)	
+  -01221c60	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::PICK_UP_ANIM_NAME_LEVEL2	01/22/staticinit_PICKUPANIMNAMELEVEL2_01221c60.cpp	_$E1 (self)	
+  -01221c80	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2	01/22/staticinit_PUTCRATEINPILEANIMNAMELEVEL2_01221c80.cpp	_$E1 (self)	
+  -01221ca0	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::NAME_OF_BITCHIN_BOWL	01/22/staticinit_NAMEOFBITCHINBOWL_01221ca0.cpp	_$E1 (self)	
+  -012241d0	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::OPEN_BRACKET	01/22/staticinit_OPENBRACKET_012241d0.cpp	_$E1 (self)	
+  -012241f0	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::CLOSE_BRACKET	01/22/staticinit_CLOSEBRACKET_012241f0.cpp	_$E1 (self)	
+  -01224210	standin	T3	shared name (483 addresses)		1		_$E1	y	_static_init::SEPARATOR	01/22/staticinit_SEPARATOR_01224210.cpp	_$E1 (self)	
+  -012289b0	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::_$E2	01/22/global_E2_012289b0.cpp	_$E2 (0121a040,self)	
+  -01228b30	standin	T3	shared name (192 addresses)		1		_$E2	y	`dynamic atexit destructor for 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass''	01/22/global_Release013b8790_01228b30.cpp	_$E2 (0121a350,self)	
+  -01228b70	standin	T3	shared name (192 addresses)		1		_$E2	y	CPlayerGui::DestroyPGuiDef	01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp	_$E2 (0121a360,self)	
+  -01228ca0	standin	T3	shared name (192 addresses)		1		_$E2	y	`dynamic atexit destructor for 'CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass''	01/22/global_dynamicatexitdestructorforCTBaseSingletonNoDefaultAllocCQuestManagerPClass_01228ca0.cpp	_$E2 (0121a430,self)	
+  -01228ce0	standin	T3	shared name (192 addresses)		1		_$E2	y	CThing::`dynamic atexit destructor for 'TCsToBeRemoved''	01/22/CThing_dynamicatexitdestructorforTCsToBeRemoved_01228ce0.cpp	_$E2 (0121a440,self)	
+  -01228d00	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::_$E2	01/22/global_E2_01228d00.cpp	_$E2 (0121a460,self)	
+  -01228d40	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::_$E2	01/22/global_E2_01228d40.cpp	_$E2 (0121a4f0,self)	
+  -01228d80	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::_$E2	01/22/global_E2_01228d80.cpp	_$E2 (0121a580,self)	
+  -01228df0	standin	T3	shared name (192 addresses)		1		_$E2	y	NThingManager::`dynamic atexit destructor for 'UIDsToReplaceWithUID''	01/22/NThingManager_dynamicatexitdestructorforUIDsToReplaceWithUID_01228df0.cpp	_$E2 (0121a670,self)	
+  -01228e44	standin	T3	shared name (192 addresses)		1		_$E2	y	NUISystem::CList::`dynamic atexit destructor for 'GPreviousSelected'`	01/22/NUISystemCList_dynamicatexitdestructorforGPreviousSelected_01228e44.cpp	_$E2 (0121a6ac,self)	
+  -01228ed8	standin	T3	shared name (192 addresses)		1		_$E2	y	`anonymous namespace'::`dynamic atexit destructor for 'CrimeText''	01/22/global_ECrimeText_01228ed8.cpp	_$E2 (0121a7ca,self)	
+  -01229030	standin	T3	shared name (192 addresses)		1		_$E2	y	`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF''	01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp	_$E2 (0121ae20,self)	
+  -01229060	standin	T3	shared name (192 addresses)		1		_$E2	y	`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF''	01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp	_$E2 (0121ae30,self)	
+  -01229090	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::_$E2	01/22/global_E2_01229090.cpp	_$E2 (0121ae90,self)	
+  -012290c0	standin	T3	shared name (192 addresses)		1		_$E2	y	_unattributed::BinaryTree_RefcountedNode_Deleter_012290c0	01/22/unattributed_BinaryTreeRefcountedNodeDeleter012290c0_012290c0.cpp	_$E2 (0121ae40,self)	
+  -01229120	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::_$E2	01/22/global_E2_01229120.cpp	_$E2 (0121ae80,self)	
+  -01229150	standin	T3	shared name (192 addresses)		1		_$E2	y	CTCTavernGame::SetStateAfterInstructions'::`5'::`dynamic atexit destructor for 'no_text_entry''	01/22/CTCTavernGame_dynamicatexitdestructorfornotextentry_01229150.cpp	_$E2 (005eb180,self)	
+  -01229160	standin	T3	shared name (192 addresses)		1		_$E2	y	CTCTavernGame::GetText'::`2'::`dynamic atexit destructor for 'no_text_entry''	01/22/CTCTavernGame_dynamicatexitdestructorfornotextentry_01229160.cpp	_$E2 (005e9e70,self)	
+  -01229170	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::CCharString_Destructor_Stub3	01/22/global_E2_01229170.cpp	_$E2 (005eb3a0,self)	
+  -01229210	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::_$E2	01/22/global_E2_01229210.cpp	_$E2 (0121dfb0,self)	
+  -01229260	standin	T3	shared name (192 addresses)		1		_$E2	y	CTCBase::`dynamic atexit destructor for 'GlobalUpdateTCs''	01/22/CTCBase_dynamicatexitdestructorforGlobalUpdateTCs_01229260.cpp	_$E2 (0121e010,self)	
+  -01229280	standin	T3	shared name (192 addresses)		1		_$E2	y	CCreatureActionBase::`dynamic atexit destructor for 'RegisteredActionEvents''	01/22/CCreatureActionBase_dynamicatexitdestructorforRegisteredActionEvents_01229280.cpp	_$E2 (0121e030,self)	
+  -012292e0	standin	T3	shared name (192 addresses)		1		_$E2	y	_unattributed::CSoundPair_Tree_Deleter_012292e0	01/22/unattributed_CSoundPairTreeDeleter012292e0_012292e0.cpp	_$E2 (0121e070,self)	
+  -01229340	standin	T3	shared name (192 addresses)		1		_$E2	y	`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF''	01/22/StaticDestruction_DestroyDEFAULTCAMERAMODEDEF_01229340.cpp	_$E2 (0121e0b0,self)	
+  -01229370	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::_$E2	01/22/global_E2_01229370.cpp	_$E2 (006b3e60,self)	
+  -01229390	standin	T3	shared name (192 addresses)		1		_$E2	y	CEnvironment::RenderUpdate'::`5'::`dynamic atexit destructor for 'interpolated_theme''	01/22/CEnvironment_dynamicatexitdestructorforinterpolatedtheme_01229390.cpp	_$E2 (006b42f0,self)	
+  -01229400	standin	T3	shared name (192 addresses)		1		_$E2	y	CTBaseSingleton<CSkeletalMorphResourceManager>::`dynamic atexit destructor for 'PClass''	01/22/CTBaseSingleton_dynamicatexitdestructorforPClass_01229400.cpp	_$E2 (0121e180,self)	
+  -01229630	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::_$E2	01/22/global_E2_01229630.cpp	_$E2 (0070d940,self)	
+  -01229a10	standin	T3	shared name (192 addresses)		1		_$E2	y	_global::`dynamic atexit destructor for 's_NoGroupAnimFilter_01382438''	01/22/global_dynamicatexitdestructorforsNoGroupAnimFilter0138_01229a10.cpp	_$E2 (0121ed80,self)	
+  -01229be0	standin	T3	shared name (192 addresses)		1		_$E2	y	CTCAIScratchpad::`dynamic atexit destructor for 'ActiveGossipCategories''	01/22/CTCAIScratchpad_dynamicatexitdestructorforActiveGossipCategories_01229be0.cpp	_$E2 (0121f0e0,self)	
+FILE QUEUE_STATUS.tsv: 2 lines differ
+  -13180	land1122p28	013b8af8	?EASY_KEY@?A0x9aa6450b@@3VCCharString@@A	open	?EASY_KEY@?A0x77018dd4@@3VCCharString@@A || ?g_AutoTinyThunkObject_013b8af8@@3UAutoTinyThunkTarget@@A
+  +13180	land1122p28	013b8af8	?EASY_KEY@?A0x9aa6450b@@3VCCharString@@A	open	?EASY_KEY@?A0x77018dd4@@3VCCharString@@A
+FILE SHARED_PDB.tsv: 0 lines differ
+FILE SUMMARY.md: 14 lines differ
+  -| agree_std | 5592 | 8.57% | one spelling, std / compiler / C name: done |
+  -| agree_proc | 0 | 0.00% | one spelling, an anonymous-namespace static whose initializer both PDBs place by object and order (R10, einit_anchors `P` line, `AGREE_PROC.tsv`): done, counted apart |
+  +| agree_std | 5626 | 8.62% | one spelling, std / compiler / C name: done |
+  +| agree_proc | 17 | 0.03% | one spelling, an anonymous-namespace static whose initializer both PDBs place by object and order (R10, einit_anchors `P` line, `AGREE_PROC.tsv`): done, counted apart |
+  -| agree_unverified | 3139 | 4.81% | one spelling, not a PDB name, no stand-in marker: check later |
+  +| agree_unverified | 3138 | 4.81% | one spelling, not a PDB name, no stand-in marker: check later |
+  -| standin | 7271 | 11.15% | one spelling with a stand-in marker: open |
+  +| standin | 7254 | 11.12% | one spelling with a stand-in marker: open |
+  -| split_unknown | 6214 | 9.53% | 2+ spellings, no PDB name: open, research |
+  +| split_unknown | 6181 | 9.48% | 2+ spellings, no PDB name: open, research |
+  -| **total** | **65234** | | done (agree_pdb + agree_std + agree_proc): **41631 (63.82%)**; named incl. best-guess (+ agree_descriptive): **44018 (67.48%)** |
+  +| **total** | **65234** | | done (agree_pdb + agree_std + agree_proc): **41682 (63.90%)**; named incl. best-guess (+ agree_descriptive): **44069 (67.56%)** |
+  -| T3 | 16254 | 5628 | a unit: self rename, port, vtable, fold, data target, research |
+  +| T3 | 16204 | 5627 | a unit: self rename, port, vtable, fold, data target, research |

@@ -1,0 +1,2 @@
+einit proc anchors: 0 added, 0 refreshed, 17 already present (measured: line check, _$E1 relocation to the datum, table spellings, descriptive line retired)
+einit thunks: 0 added, 0 refreshed, 17 already present (measured: P-anchored initializer, its _$E1 relocation to _$E2 = the thunk, Option S thin kit row including the initializer, row_sha1)
