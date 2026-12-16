@@ -1,0 +1,5 @@
+# leaf ??_GCFileDataOutputStream@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00993b10	b,c	pickany	11	11	n	n	??1CDataStream@@UAE@XZ
+EQ	EQ	00996ea0	c	pickany	36	36	n	y	??_GCDataStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CFileDataOutputStream@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	53	-	n	n	?Create_CFileDataOutputStream@@YAPAUCFileDataOutputStream@@XZ

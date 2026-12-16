@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00996f00   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00996f00   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+00996f00   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00996f00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00996f30   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00996f30   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+00996f30   WARN SHARED_HEADER_AVAILABLE CFileDataOutputStream (engine/CFileDataOutputStream.h)
+00996f30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009971a0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009971a0   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+009971a0   WARN SHARED_HEADER_AVAILABLE CFileDataInputStream (engine/CFileDataInputStream.h)
+009971a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00996f00 RELOCATION_MATCH CDataOutputStream::??_GCDataOutputStream@@UAEPAXI@Z
+  00996f30 RELOCATION_MATCH CFileDataOutputStream::??_GCFileDataOutputStream@@UAEPAXI@Z
+  009971a0 RELOCATION_MATCH CFileDataInputStream::??_GCFileDataInputStream@@UAEPAXI@Z

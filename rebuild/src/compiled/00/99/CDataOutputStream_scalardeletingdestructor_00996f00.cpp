@@ -19,8 +19,10 @@ public:
     void* PStringData;
 };
 class CDataStream : public CBaseClassNonCopyable {       // RTTI: CBaseClassNonCopyable : CBaseClass; vtable 0x0129A69C
+protected:
+    CDataStream();                                       // 0x00993AF0: Ego_r / FableWin ??0CDataStream@@IAE@XZ (protected,
+                                                         //   out of line; kit N1_DISF: declared, so no QAE copy is emitted here)
 public:
-    CDataStream() { }
     virtual ~CDataStream() { }                           // user-declared (Ego_r.pdb ??1CDataStream@@UAE@XZ): stores its vptr
 };
 class CDataOutputStream : public CDataStream {           // Ego_r.pdb 8 bytes; its destructor is implicit

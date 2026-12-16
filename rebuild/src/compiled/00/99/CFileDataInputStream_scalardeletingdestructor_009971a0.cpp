@@ -1,5 +1,5 @@
 // CFileDataInputStream::`scalar deleting destructor'(unsigned int) -- stores the CFileDataInputStream vtable, closes the stream, the inlined CDataStream destructor stores its vtable, then CBaseClassNonCopyable::~CBaseClassNonCopyable and a free on bit 0
-// Leaf: ??_GCFileDataInputStream
+// Leaf: ??_GCFileDataInputStream@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009971A0, length 49 bytes (vtable 0x0129A728 slot 0).
 // Callees: CFileDataInputStream::Close @ 0x00994300 (virtual, called directly from the destructor),
 // CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300, operator delete @ 0x00BFE9BC.
@@ -20,7 +20,10 @@ protected:                                      // root polymorphic base
 };
 
 struct CDataStream : CBaseClassNonCopyable {                       // vtable 0x0129A69C
-    CDataStream() { }
+protected:
+    CDataStream();                                       // 0x00993AF0: Ego_r / FableWin ??0CDataStream@@IAE@XZ (protected,
+                                                         //   out of line; kit N1_DISF: declared, so no QAE copy is emitted here)
+public:
     virtual ~CDataStream() { }
 };
 

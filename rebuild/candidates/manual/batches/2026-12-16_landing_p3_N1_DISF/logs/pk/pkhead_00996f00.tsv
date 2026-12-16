@@ -1,0 +1,6 @@
+# leaf ??_GCDataOutputStream@@UAEPAXI@Z  source_a=yes  
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00996be0	pickany	18	-	n	n	??0CDataStream@@QAE@XZ
+EQ	EQ	00993b10	b,c	pickany	11	11	n	n	??1CDataStream@@UAE@XZ
+EQ	EQ	00996ea0	c	pickany	36	36	n	y	??_GCDataStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CDataOutputStream@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	46	-	n	n	?MakeStream_00996f00@@YAPAVCDataOutputStream@@XZ

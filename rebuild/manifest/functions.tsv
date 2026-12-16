@@ -33438,8 +33438,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00996ea0	ScalarDeletingDestructor	CDataStream	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
 00996ed0	`scalar_deleting_destructor'	CDataInputStream	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
 00996f00	`scalar deleting destructor'	CDataOutputStream	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
-00996f30	`scalar_deleting_destructor'	CFileDataOutputStream	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
-009971a0	`scalar_deleting_destructor'	CFileDataInputStream	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
+00996f30	`scalar deleting destructor'	CFileDataOutputStream	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
+009971a0	`scalar deleting destructor'	CFileDataInputStream	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
 009971e0	`scalar deleting destructor'	CBufferedFileDataOutputStream	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CLandscapeBackgroundPatch_vectordeletingdestructor_009971e0.cpp
 00997240	ScalarDeletingDestructor	CCompressedMemoryDataInputStream	__thiscall	void *	2	CCompressedMemoryDataInputStream *,uint	1	yes	accepted									
 009972e0	DeallocateMemory	CArray<char>	__thiscall	void	1	CArray<unsigned_char> *	1	yes	accepted									
