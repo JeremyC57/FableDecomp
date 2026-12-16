@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00900776	?CAIStateGroup_MazeRangedCombat_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MazeRangedCombat@@UAEPAXI@Z	?CAIStateGroup_MazeRangedCombat_Destruct@@YIXPAX@Z	??1CAIStateGroup_MazeBase@@UAE@XZ
+009007ab	?CAIStateGroup_MazeDefensiveMeleeCombat_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MazeDefensiveMeleeCombat@@UAEPAXI@Z	?CAIStateGroup_MazeDefensiveMeleeCombat_Destruct@@YIXPAX@Z	??1CAIStateGroup_MazeBase@@UAE@XZ
+009007dd	?CAIStateGroup_MazeShieldedChase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MazeShieldedChase@@UAEPAXI@Z	?CAIStateGroup_MazeShieldedChase_Destruct@@YIXPAX@Z	??1CAIStateGroup_MazeBase@@UAE@XZ
+0090080f	?CAIStateGroup_MazeTutorialBattle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MazeTutorialBattle@@UAEPAXI@Z	?CAIStateGroup_MazeTutorialBattle_Destruct@@YIXPAX@Z	??1CAIStateGroup_MazeBase@@UAE@XZ
+00900841	?CAIStateGroup_MazeTutorialBattleTeleport_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MazeTutorialBattleTeleport@@UAEPAXI@Z	?CAIStateGroup_MazeTutorialBattleTeleport_Destruct@@YIXPAX@Z	??1CAIStateGroup_MazeBase@@UAE@XZ
+00900873	?CAIStateGroup_MazeTutorialBattleRespondToLightning_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MazeTutorialBattleRespondToLightning@@UAEPAXI@Z	?CAIStateGroup_MazeTutorialBattleRespondToLightning_Destruct@@YIXPAX@Z	??1CAIStateGroup_MazeBase@@UAE@XZ
+009008a5	?CAIStateGroup_MazeTutorialBattleUseShield_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z	?CAIStateGroup_MazeTutorialBattleUseShield_Destruct@@YIXPAX@Z	??1CAIStateGroup_MazeBase@@UAE@XZ
+009026cb	?CAIStateGroup_MazeTeleport_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MazeTeleport@@UAEPAXI@Z	?CAIStateGroup_MazeTeleport_Destruct@@YIXPAX@Z	??1CAIStateGroup_MazeBase@@UAE@XZ

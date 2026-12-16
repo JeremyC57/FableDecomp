@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	008fdf0f	split_fixable	->	agree_pdb	1	??1CAIStateGroup_MazeBase@@UAE@XZ
+MOVE	00900776	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MazeRangedCombat@@UAEPAXI@Z
+MOVE	009007ab	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MazeDefensiveMeleeCombat@@UAEPAXI@Z
+MOVE	009007dd	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MazeShieldedChase@@UAEPAXI@Z
+MOVE	0090080f	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MazeTutorialBattle@@UAEPAXI@Z
+MOVE	00900841	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MazeTutorialBattleTeleport@@UAEPAXI@Z
+MOVE	00900873	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MazeTutorialBattleRespondToLightning@@UAEPAXI@Z
+MOVE	009008a5	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z
+MOVE	009026cb	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MazeTeleport@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

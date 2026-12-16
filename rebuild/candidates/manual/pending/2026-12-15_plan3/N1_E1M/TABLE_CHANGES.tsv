@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	?CAIStateGroup_MazeRangedCombat_Destruct@@YIXPAX@Z	008fdf0f	00900776	N1_E1M: 0x00900776 becomes a thin row of 0x009026E7; no other landed row binds ?CAIStateGroup_MazeRangedCombat_Destruct@@YIXPAX@Z at 0x008FDF0F
+add	??_GCAIStateGroup_MazeRangedCombat@@UAEPAXI@Z	00900776	009026e7	N1_E1M: the RTTI deleting destructor, bound by the vftable store of 0x009026E7
+delete	?CAIStateGroup_MazeDefensiveMeleeCombat_Destruct@@YIXPAX@Z	008fdf0f	009007ab	N1_E1M: 0x009007AB becomes a thin row of 0x0090270B; no other landed row binds ?CAIStateGroup_MazeDefensiveMeleeCombat_Destruct@@YIXPAX@Z at 0x008FDF0F
+add	??_GCAIStateGroup_MazeDefensiveMeleeCombat@@UAEPAXI@Z	009007ab	0090270b	N1_E1M: the RTTI deleting destructor, bound by the vftable store of 0x0090270B
+delete	?CAIStateGroup_MazeShieldedChase_Destruct@@YIXPAX@Z	008fdf0f	009007dd	N1_E1M: 0x009007DD becomes a thin row of 0x0090272F; no other landed row binds ?CAIStateGroup_MazeShieldedChase_Destruct@@YIXPAX@Z at 0x008FDF0F
+add	??_GCAIStateGroup_MazeShieldedChase@@UAEPAXI@Z	009007dd	0090272f	N1_E1M: the RTTI deleting destructor, bound by the vftable store of 0x0090272F
+delete	?CAIStateGroup_MazeTutorialBattle_Destruct@@YIXPAX@Z	008fdf0f	0090080f	N1_E1M: 0x0090080F becomes a thin row of 0x00902753; no other landed row binds ?CAIStateGroup_MazeTutorialBattle_Destruct@@YIXPAX@Z at 0x008FDF0F
+add	??_GCAIStateGroup_MazeTutorialBattle@@UAEPAXI@Z	0090080f	00902753	N1_E1M: the RTTI deleting destructor, bound by the vftable store of 0x00902753
+delete	?CAIStateGroup_MazeTutorialBattleTeleport_Destruct@@YIXPAX@Z	008fdf0f	00900841	N1_E1M: 0x00900841 becomes a thin row of 0x00902777; no other landed row binds ?CAIStateGroup_MazeTutorialBattleTeleport_Destruct@@YIXPAX@Z at 0x008FDF0F
+add	??_GCAIStateGroup_MazeTutorialBattleTeleport@@UAEPAXI@Z	00900841	00902777	N1_E1M: the RTTI deleting destructor, bound by the vftable store of 0x00902777
+delete	?CAIStateGroup_MazeTutorialBattleRespondToLightning_Destruct@@YIXPAX@Z	008fdf0f	00900873	N1_E1M: 0x00900873 becomes a thin row of 0x0090279B; no other landed row binds ?CAIStateGroup_MazeTutorialBattleRespondToLightning_Destruct@@YIXPAX@Z at 0x008FDF0F
+add	??_GCAIStateGroup_MazeTutorialBattleRespondToLightning@@UAEPAXI@Z	00900873	0090279b	N1_E1M: the RTTI deleting destructor, bound by the vftable store of 0x0090279B
+delete	?CAIStateGroup_MazeTutorialBattleUseShield_Destruct@@YIXPAX@Z	008fdf0f	009008a5	N1_E1M: 0x009008A5 becomes a thin row of 0x009027BF; no other landed row binds ?CAIStateGroup_MazeTutorialBattleUseShield_Destruct@@YIXPAX@Z at 0x008FDF0F
+add	??_GCAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z	009008a5	009027bf	N1_E1M: the RTTI deleting destructor, bound by the vftable store of 0x009027BF
+delete	?CAIStateGroup_MazeTeleport_Destruct@@YIXPAX@Z	008fdf0f	009026cb	N1_E1M: 0x009026CB becomes a thin row of 0x00902E01; no other landed row binds ?CAIStateGroup_MazeTeleport_Destruct@@YIXPAX@Z at 0x008FDF0F
+add	??_GCAIStateGroup_MazeTeleport@@UAEPAXI@Z	009026cb	00902e01	N1_E1M: the RTTI deleting destructor, bound by the vftable store of 0x00902E01

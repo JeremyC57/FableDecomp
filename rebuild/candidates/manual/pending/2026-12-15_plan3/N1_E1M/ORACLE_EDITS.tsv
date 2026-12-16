@@ -1,0 +1,9 @@
+address	field	old	new
+00900776	name	CAIStateGroup_MazeRangedCombat::`scalar_deleting_destructor'	CAIStateGroup_MazeRangedCombat::`scalar deleting destructor'
+009007ab	name	CAIStateGroup_MazeDefensiveMeleeCombat::`scalar_deleting_destructor'	CAIStateGroup_MazeDefensiveMeleeCombat::`scalar deleting destructor'
+009007dd	name	CAIStateGroup_MazeShieldedChase::`scalar_deleting_destructor'	CAIStateGroup_MazeShieldedChase::`scalar deleting destructor'
+0090080f	name	CAIStateGroup_MazeTutorialBattle::`scalar_deleting_destructor'	CAIStateGroup_MazeTutorialBattle::`scalar deleting destructor'
+00900841	name	CAIStateGroup_MazeTutorialBattleTeleport::`scalar_deleting_destructor'	CAIStateGroup_MazeTutorialBattleTeleport::`scalar deleting destructor'
+00900873	name	CAIStateGroup_MazeTutorialBattleRespondToLightning::`scalar_deleting_destructor'	CAIStateGroup_MazeTutorialBattleRespondToLightning::`scalar deleting destructor'
+009008a5	name	CAIStateGroup_MazeTutorialBattleUseShield::`scalar_deleting_destructor'	CAIStateGroup_MazeTutorialBattleUseShield::`scalar deleting destructor'
+009026cb	name	CAIStateGroup_MazeTeleport::`scalar_deleting_destructor'	CAIStateGroup_MazeTeleport::`scalar deleting destructor'
