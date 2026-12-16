@@ -1,0 +1,2 @@
+source	address	unit	reason
+S1_SIG5	0x0056A980	header port (binder)	CTCBoastUI::BoastTaken still binds 0x00783C50 as ?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBUCBoast@@@Z: its local struct CBoast (and the CBoastList / CBoastMap models) stand in for CQuestManager::CBoast, so the Ego_r + FableWin spelling ?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z needs the row ported onto engine/CQuestManager.h (retail branch, nested CBoast). S1_SIG5 moved the self and the 0x00783C50 -> 0x00784920 call; this is the last binder of the old spelling at 0x00783C50.

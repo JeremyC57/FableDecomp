@@ -1,0 +1,6 @@
+old_symbol	target	table_lines_left	sources_outside_kit
+?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	00784920	0	rebuild/tests/00/78/CTCCreatureGroupBoastingCrowd_OnHeroBoast_00784920_test.cpp	ok
+?Clone@CAnimFilterOf3Groups@@UAEPAU1@XZ	0073e2f0	0	rebuild/src/compiled/00/73/CAnimFilterOf3Groups_CAnimFilterOf3Groups_0073e0d0.cpp;rebuild/tests/00/73/CAnimFilterOf3Groups_Clone_0073e2f0_test.cpp	ok
+?OnHeroBoast@CTCBoastingCrowdControl@@QAEXJ@Z	00783c50	0	rebuild/src/compiled/00/56/CTCBoastUI_BoastTaken_0056a980.cpp;rebuild/src/compiled/00/78/CTCBoastingCrowdControl_OnNoBoastsRemain_00783680.cpp;rebuild/tests/00/78/CTCBoastingCrowdControl_OnHeroBoast_00783c50_test.cpp	ok
+?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBUCBoast@@@Z	00784920	0	rebuild/tests/00/78/CTCCreatureGroupBoastingCrowd_OnHeroBoast_00784920_test.cpp	ok
+# residual binders: 0

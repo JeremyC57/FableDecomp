@@ -1,0 +1,47 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_sweep3 HEAD=e89a3a6225
+[step 0] 09:15:15 +0s
+[step 0b] 09:15:21 +6s
+[step 0e] 09:15:22 +7s
+header snapshot: 3 staged sources / tests (0 new); HDR_AS_HEAD 2 rows
+[step 1] 09:15:22 +7s
+[step 1e] 09:15:22 +7s
+header policy: 3 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 09:15:23 +8s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 3
+[step 2] 09:15:23 +8s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 09:15:24 +9s
+table lines 3 to apply; 0 adds already in the table
+{'add': 3} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 0 replaced (in-place rows) 3
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1027, now 1027; widened or new 0
+respelt selves 3; descriptive lines left on an old spelling 0
+[step 3d] 09:15:24 +9s
+orphan check: 3 symbols lose their last address
+orphan check: 17 landed candidate objects
+orphan check: symbol cache 17 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?Clone@CAnimFilterOf2Groups@@UAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CAnimFilterOf3Groups@@UAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CGameNavigatorManagerExternalInterface@@UBEPAV1@XZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 09:15:30 +15s
+# residual binders: 0
+[step 4] 09:15:32 +17s
+regrade 3 / 3 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 09:15:38 +23s
+[step 5] 09:15:38 +23s
+004ab210 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0073e2f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0073ea70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 1 NOADDR 1 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 1; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 09:15:45 +30s
+[step stop] 09:15:47 +32s
+CHAIN_STOP vtgate2 owner 004ab210 differs from its HEAD verdict

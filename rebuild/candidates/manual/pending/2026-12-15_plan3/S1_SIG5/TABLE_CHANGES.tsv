@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	00784920	00783c50	respell_batch S1_SIG5: every binder of this spelling is respelt (00783c50)
+add	?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ	0073e2f0	0073e2f0	respell_batch S1_SIG5: the PDB spelling, bound by 0073e2f0
+add	?OnHeroBoast@CTCCreatureGroupBoastingCrowd@@QAEXPBVCBoast@CQuestManager@@@Z	00784920	00783c50	respell_batch S1_SIG5: the PDB spelling, bound by 00783c50
+add	?OnHeroBoast@CTCBoastingCrowdControl@@QAEXPBVCBoast@CQuestManager@@@Z	00783c50	00783c50	respell_batch S1_SIG5: the PDB spelling, bound by 00783c50
