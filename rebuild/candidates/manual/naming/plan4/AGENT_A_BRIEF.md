@@ -81,7 +81,7 @@ Never rebase, amend or force-push. Never commit retail bytes, scratch or `work/`
 
 ## Working beside the other agent
 - **Yours:** E1 / D4 / E3 deleting destructors and RTTI members, rtti_conflict (A1), identity and K04-K07 (A2), forwarders, class and vft-coupled kits, vftable lines (B7 vft, C2, D2), the PDB-hint families (C7, F1).
-- **Agent B's:** datums and `_$E` rows, STLport (anything in `stlport/*`), counted-pointer instances (D5, D5b), header rounds for binder and self respells, respell batches, tools.
+- **Agent B's:** static initializer / atexit pairs and their datums, STLport (anything in `stlport/*`), counted-pointer instances (D5, D5b), header rounds for binder and self respells, respell batches, tools.
 - A datum or STLport instance you meet goes to B: write it to `$S/p4a/for_B.tsv` and tell the coordinator. B sends you `??_G` free stand-ins the same way (`$S/p4b/for_A.tsv`).
 - **Headers:** before you stage a shared header, tell the coordinator which one (one kit in flight per header) and grep the other pending kits' FILES.tsv for it.
 - **Rows:** before you stage a row, grep the pending kits' FILES.tsv and OWNERS.tsv for it. If the other lane's pending kit has it, list it LEFT.
@@ -95,6 +95,7 @@ Never rebase, amend or force-push. Never commit retail bytes, scratch or `work/`
 ## Work order (PLAN4 `KIT_QUEUE.tsv`, agent A)
 
 ### Wave 1
+0. **Gates and agent B's replays.** B starts with two tools replays that must run alone. B tells the coordinator when each starts and ends; until the coordinator says they are done (or relays ruling R9), run no gate and do the no-build work first: the N1_FWD1 table read, the N1_B2 read and the E1 tier-2 screens.
 1. **N1_FWD1** (staged at `$S/names14/N1_FWD1/`; copy it into your lane). Its one gate run stopped at step 4 on 0x00687FD0: `RELOC_SECOND_TARGET: ?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z -> 009ea540; the table binds it at 009ea530`.
    - First: does HEAD's 0x00687FD0 fail the strict regrade too? Who added the 0x009EA530 line? Which of 0x009EA530 / 0x009EA540 is CConsole::ProcessInput in Ego_r and FableWin?
    - If it is HEAD debt, report it (ruling R8) and do not wait: drop 0x00687FD0 and 0x004379C0 to one T3 line and land the CTCCupboard pair alone (3 moves: 0x00749BF0, 0x00749C80, 0x00749C90). The pause note lists every file line to remove.

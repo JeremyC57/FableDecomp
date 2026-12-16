@@ -1,15 +1,15 @@
-class	lines	lines_whose_addresses_all_agree_now
-port	1097	198
-port (census)	378	74
-other	325	0
-copy / debt booking	303	0
-header port / round	245	83
-shared-name cluster	210	0
-identity research	208	56
-standin_alias port	134	29
-held	114	0
-self / binder respell	101	21
-note / tools / table	49	0
-unit / thin row	35	0
-flatten (catalog / unit hygiene)	11	0
-strong definer (LNK2005)	8	0
+class	lines	lines_naming_an_open_address	families_of_those_addresses	source_buckets
+port	1097	891	E3:428 B4:127 B5:83 B2:48 B8:45 B6a:28 B6c:24	nf300-349:965 nf350-399:74 other:40 nf250-299:7 nf400-449:5 plan3:4
+port (census)	378	304	B5:148 B4:73 B6d:32 B8:22 B3:10 B6c:8 R0:4	nf300-349:378
+other	325	197	B4:37 B6c:27 B6a:27 B2:24 B3:18 B5:18 B6b:14	nf250-299:178 nf400-449:51 plan3:35 nf350-399:29 nf450-499:16 other:9
+copy / debt booking	303	127	B4:58 C6:25 B5:17 B6b:5 B8:4 C5:4 C10:3	nf300-349:143 plan3:84 other:34 nf250-299:19 nf350-399:14 nf400-449:8
+header port / round	245	143	B3:62 E2:29 B6a:15 B6b:12 B5:12 B6d:8 B4:4	nf250-299:124 plan3:90 nf400-449:13 nf450-499:12 other:3 nf350-399:2
+shared-name cluster	210	182	D6:141 C6:17 C10:12 B6d:9 E3:2 C7:1	other:210
+identity research	208	128	A1:42 E1:30 B3:10 B6d:9 C6:6 D9:6 B5:5	other:100 nf400-449:34 nf300-349:26 nf350-399:26 nf250-299:19 plan3:3
+standin_alias port	134	105	B3:39 B5:29 B4:27 A2:3 B6d:2 B6b:2 B6c:1	nf350-399:92 nf250-299:42
+held	114	75	E3:68 B1:2 C7:2 E2:2 B5:1	nf300-349:90 nf400-449:16 other:5 nf250-299:2 nf350-399:1
+self / binder respell	101	71	E3:24 B6a:13 B1:13 C7:6 E2:5 B6d:4 B6c:2	other:66 nf400-449:16 plan3:11 nf350-399:5 nf300-349:2 nf250-299:1
+note / tools / table	49	13	E3:5 C6:2 B6c:2 B6a:1 C9:1 C10:1 B6d:1	nf400-449:33 nf300-349:9 nf350-399:5 plan3:2
+unit / thin row	35	19	E1:19 B5:6 A2:2 C6:2 B6d:1 C10:1 B6a:1	nf300-349:23 plan3:7 nf350-399:5
+flatten (catalog / unit hygiene)	11	7	B6d:5 E3:2	other:11
+strong definer (LNK2005)	8	8	B6a:8	plan3:8

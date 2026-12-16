@@ -13,15 +13,17 @@ say so. Nothing here was built, gated or landed.
 | `FAMILY_ROUTES.tsv` | per family: decision, order, agent, route, preconditions, pilot and threshold, expected moves (estimate), risk |
 | `KIT_QUEUE.tsv` | the ordered kit queue, waves 0 to 4 |
 | `E1_SPLIT.tsv` | the 557 open E1 addresses by emitter grade and T3 state |
-| `EINIT_SUMMARY.tsv`, `EINIT_DATUMS.tsv` | the `_$E` initializer rows by the state of the datums they wait on; the 342 open datums behind them |
-| `T3_CLASSES.tsv`, `T3_STRIKE_CANDIDATES.tsv` | T3 by class; 461 T3 lines whose addresses all agree now |
+| `EINIT_SUMMARY.tsv`, `EINIT_DATUMS.tsv` | the `_$E` initializer and atexit rows by the state of the datums they wait on; the 342 open datums behind them, with their rows, stand-in binder rows and type match |
+| `T3_CLASSES.tsv`, `T3_STRIKE_CANDIDATES.tsv` | T3 by class, with the open addresses each class names and their families (section 3.8); 461 T3 lines whose addresses all agree now |
 | `KIT_STATS.tsv` | every PLAN3 kit: rows, owners, EXPECTED_MOVES lines, landing minutes, T3 lines added |
 | `AGENT_A_BRIEF.md`, `AGENT_B_BRIEF.md` | ready-to-paste first-round briefs |
 | `tools/inventory.py`, `tools/einit_datums.py`, `tools/kitstats.py` | the scripts (read-only on the repo) |
 
 How to re-run: `naming_status.py --out X --dump-rec rec.json` at the tip; the PLAN3 scripts `index_includes.py`, `classify.py`,
 `kits.py` copied to a scratch folder with `FABLE_ROOT=<checkout>`; then `tools/inventory.py rec.json ADDR_FAMILY.tsv kits/ <checkout>
-OUT` and `tools/einit_datums.py rec.json OUT/ADDR_INVENTORY.tsv <checkout> OUT`. `ADDR_INVENTORY.tsv` (1.8 MB, one line per open
+OUT` and `tools/einit_datums.py rec.json OUT/ADDR_INVENTORY.tsv <checkout> OUT`. `T3_CLASSES.tsv`'s open-address and family columns come from a one-off join of the T3 lines with `rec.json` and
+`ADDR_INVENTORY.tsv` (the script text is in section 3.8's method: T3 address column, tracker status, inventory family);
+`inventory.py` alone writes the two-column form. `ADDR_INVENTORY.tsv` (1.8 MB, one line per open
 address with its family, sweep route, T3 and LEFT state) is regenerable and git-ignored; agents regenerate it to select rows.
 
 ---
@@ -82,7 +84,8 @@ What has already been tried (`FAMILY_DETAIL.tsv` column `state`, *measured*: an 
 - **E1** (`E1_SPLIT.tsv`): 199 thin rows landed. 557 addresses remain: 99 whose emitter graded NOHOME_EQ at 110a0fe10b (27 of
   them on T3), 142 NOHOME_NEQ, 117 with an emitter that pk_all did not list, 199 with no landed emitter (27 on T3). N1's screen
   of the EQ set left 91 rows: the 39-row ranking, 36 rows whose parents carry NEQ copies, K02b and the action family.
-- **Untried and large:** data and `_$E` (1,531), STLport (3,440), shared spellings (3,435). None has a PLAN3 pilot.
+- **Untried and large:** data and `_$E` (1,531), STLport (3,440), shared spellings (3,435). None has a PLAN3 pilot. The `_$E`
+  rows turn out to be the cheapest of the three (section 3.1).
 
 ---
 
@@ -102,7 +105,10 @@ landing took 7.3 minutes; the range was 4.5 to 14.6.
 
 The queue was never the limit. Prep was, as PLAN3's addendum said.
 
-### 2.2 Routes: pass rates and cost (measured from kit files; prep time from stage-commit times, so approximate)
+### 2.2 Routes: pass rates and cost (measured from kit files and FINDINGS; prep time from stage-commit times, so approximate)
+
+Rows and moves are counted from each kit's `rows.txt` and `EXPECTED_MOVES.tsv` (`KIT_STATS.tsv`). Pass rates are the ones FINDINGS
+and the PLAN3 addenda record; the kit READMEs were not re-read line by line.
 
 | route | kits | rows | moves | what it cost | verdict |
 |---|---|---:|---:|---|---|
@@ -149,28 +155,42 @@ took 817 seconds. Steps 3d and 6b grow with the number of new selves and with un
 `FAMILY_ROUTES.tsv` has one line per family (47, every inventory family) with its decision, route, preconditions, pilot threshold,
 expected moves and risk. The families that carry the plan:
 
-### 3.1 Data, and the `_$E` rows behind it (new first priority; B7 data 167, C3 366, D3 188, C1 302, D1 508)
+### 3.1 Static initializer pairs and their datums (new first priority; B7 data 167, C3 366, D3 188, C1 302, D1 508)
 
-The tracker closes a `_$E<n>` initializer or atexit row when every datum it binds is agree_pdb (rule R498-2). Measured
-(`EINIT_SUMMARY.tsv`, `EINIT_DATUMS.tsv`): 885 rows have a `_$E` self; 71 are done, **810 are open** (510 standin, 300
-split_unknown). Of the open rows, 569 wait on 342 open datums and 241 bind no datum in the table (file-static, or witnessed by
-another row).
+How the tracker closes these (read from `naming_status.py`, rule R498-2): a row whose only spelling is `_$E<n>` closes when every
+datum it binds is agree_pdb. A datum is agree_pdb when every row that binds it uses the one PDB name.
 
-- **107 of those datums are split_fixable**: the PDB datum name is already bound at the address and the other spellings are
-  stand-ins (`g_AutoTinyThunkObject_<addr>`, `g_pointer_<addr>`, `CUnprovenGlobal_<addr>`). They gate **181 open `_$E` rows**. For
-  73 the initializer row itself already binds the PDB spelling, so the fix is the atexit thunk row and the stand-in binders.
-  That is 107 datum moves plus up to 181 row moves from reference renames of data symbols, the cheapest proof there is (whole-
-  object equality under a rename map).
-- **209 datums are split_unknown** (C3; no PDB name among their spellings) and gate 366 rows. They need the datum's identity
-  first: the PDB data name by use, with two sources, else a descriptive name with its note. A descriptive datum does not close
-  its `_$E` rows (the rule wants agree_pdb), so only PDB-named datums carry the leverage.
-- **241 rows with no table datum** take the anchor route (`einit_anchors.tsv`, 15 anchors and 29 thunk lines exist): the row is
-  placed on the PDB proc `dynamic initializer for 'X'` by object, size and order in both PDBs.
+Measured (`EINIT_SUMMARY.tsv`, `EINIT_DATUMS.tsv`): 885 rows carry a `_$E` spelling; 71 are done and **810 are open**.
+- **510 are standin**: initializer rows whose only spelling is `_$E1`. 281 wait on open datums; 227 bind no datum in the table.
+- **300 are split_unknown**: atexit thunk rows. Their initializer binds them as `_$E2`, but their own row is a stand-in: 268 are
+  `?GlobalMethodTailThunk_<addr>@@YIXXZ`, a hand-written row that reaches the datum through a stand-in type
+  (`extern AutoTinyThunkTarget g_AutoTinyThunkObject_<addr>`) and calls a stand-in destructor (`Invoke_<addr>`). That stand-in
+  reference is also the datum's second spelling. So the thunk row is what keeps the datum, the initializer and itself open.
+- The landed fix has a precedent (0x0121A2DC / 0x01228AF1, NF234 and NF502, EXTRA_RULES "static initializer / atexit pairs"):
+  **the thunk row compiles the initializer's TU**, which defines the static under its PDB name and type, so VC7.1 emits `_$E2`
+  itself. 71 `_$E` rows are closed that way.
 
-Route: `respell_batch` kits of datum lines, 40 then 60 a kit. Preconditions: ruling R1 (the row that defines the datum takes the
-PDB name too; a PDB class static member bound through a row-local global model). Risk: a template static member that gains a
-COMDAT or an initializer is LEFT plus T3 (sweep-scope ruling). Pilot P4B_DAT1; threshold 50 % of datums closing with their rows.
-Estimate if it holds: 250 to 400 moves over four kits.
+The pools, by what the initializer row already has:
+
+| pool | datums | standin initializer rows | stand-in thunk rows | moves if all close | what the kit does |
+|---|---:|---:|---:|---:|---|
+| (1) the datum is split_fixable and the initializer already defines it under the PDB name | 73 | 73 | 71 | up to 217 | replace each thunk row's source with the initializer's TU (the pair unit); 69 of the 73 datums have at most two rows on the stand-in spellings |
+| (2) split_fixable, the initializer binds a stand-in too | 34 | 8 | 29 | up to 71 | respell the datum in the initializer TU (a type change in 97 of the 107 split_fixable datums, so a small port per row), then the pair unit |
+| (3) the datum has no PDB name among its spellings (C3) | 209 | 179 | 187 | up to 575 | identity first: the PDB proc `dynamic initializer for 'X'` names X; retail `.CRT$XCU` order against both PDBs' object order places the row (the anchor502 method), then (2) |
+| (4) no datum in the table (file-static, or witnessed elsewhere) | - | 227 | 14 | up to 241 | the `einit_anchors.tsv` route (15 anchors and 29 thunk lines exist) |
+
+Pool (1) is a generator-shaped route like the E1 thin rows: one file replaced per pair, about three tracker moves each, proven
+by the regrade of both rows, LEAFEQ and the tracker dry run. It has landed precedents and no pilot at this scale.
+- Preconditions: ruling R1 (the static-pair rule's known LNK2005 between the two rows of a pair, and whether the thunk row is an
+  Option S thin row that `#include`s the initializer's file or a second copy of the TU); the includer and copy census per row.
+- Risks: the initializer TU may emit a thunk that differs from retail's (destructor inlined or not); a stand-in destructor
+  spelling (`Invoke_<addr>`) may be the last binder of a stand-in at the destructor's address, which adds moves or needs a
+  table line; a template static member that gains a COMDAT is LEFT plus T3.
+- Pilot P4B_EP1: 40 pairs of pool (1). Threshold: 50 % of pairs close with all three addresses. Then P4B_EP2 (the rest of pool
+  1), P4B_EP3 (pool 2, pilot of 20), P4B_EP4 (pool 3, a no-build identity table first, then 30 pairs), P4B_ANC1 (pool 4).
+- The B7 data lines with no `_$E` row (about 60) are plain reference respells and ride in the respell batches.
+- A descriptive datum name does not close its `_$E` rows (the rule wants agree_pdb), so pool (3) pays only where the PDB proc
+  name is found.
 
 ### 3.2 E1, D4 and the unit lane (E1 557, D4 542, A1 102, E3 531)
 
@@ -228,14 +248,37 @@ evidence". They start only after the evidence families' pilots are decided, and 
 ### 3.7 Small and table-only items
 
 - **G1:** `descriptive_names.tsv` has 2,593 lines; 449 carry the insufficient-evidence wording and 2,144 do not (*measured* by a
-  grep for `insufficient` / `no PDB`). One scripted table-only kit (P4B_DN1) adds the note where the symbol is in no PDB set and
-  the address has no RTTI label, and lists the exceptions. No tracker move; it meets the owner's standing requirement.
+  grep for `insufficient` / `no PDB`). One scripted table-only change (P4B_DN1) adds the note where the symbol is in no PDB set and
+  the address has no RTTI label, and lists the exceptions. Gate step 3 only adds DESCRIPTIVE lines and wants the same symbol
+  on an existing address, so rewriting notes is a coordinator table edit: B delivers the script and the changed file as a
+  docs kit, and the coordinator applies it (ruling R6). No tracker move; it meets the owner's standing requirement.
 - **U0:** 12 unmeasured rows (0x006F3530, 0x0085B840, ten funclet slices at 0x012139xx): one read by the coordinator.
 - **F2:** 2,518 agree_unverified with no hint are not open; they are reviewed with the module class tables.
 - **The one-name-several-addresses family:** N4's list (`$S/tools2/item3/one_name_multi.tsv`, 1,218 rows) is 816 standin and 260
   split_unknown by tracker status, so it is the shared-spelling and STLport families under another name, plus 18 agree_pdb rows
   and the tracker's `SHARED_PDB.tsv` (142 PDB names at two or more addresses, mostly compiler `??_G` thunks). The 18 and the
   non-thunk SHARED_PDB lines are identity work for agent A's idle rounds; step 3c (1,026) keeps the count from rising.
+
+### 3.8 T3_PORT_QUEUE.tsv: what is worked and what stays parked
+
+3,217 lines (`T3_CLASSES.tsv`, *measured*). By source: nf300-349 holds 1,644 lines (the 2026-11 port census), nf250-299 393,
+nf350-399 253, nf400-449 176, the flatten shared-name clusters 220, route4-identity 100, PLAN3 kits about 250. A T3 line is
+naming work only when it names an address that is still open; 2,270 lines do.
+
+| class | lines | naming an open address | decision | absorbed by |
+|---|---:|---:|---|---|
+| port, port (census) | 1,475 | 1,195 | **Parked as lines.** They are row ports onto headers. Worked only through a header round of their class (B, wave 4) or an E3 kit (428 of the addresses are E3) | B header rounds; A's E3 pilot |
+| copy / debt bookings, scaffolding | 303 | 127 | **Parked.** Link truth, struck when a home's last pair goes IDENTICAL; no kit is built for them | - |
+| header port / round | 245 | 143 | **Worked by ranking**, one header per kit | B header rounds |
+| shared-name clusters | 210 | 182 | **Parked behind D6.** 141 are D6 addresses (`CTCCarryable_OnKill` and friends) | D6 after the D5 pilot |
+| identity research | 208 | 128 | **Worked in A's idle rounds**, 10 to 25 a kit; A1 (42) and E1 (30) addresses first | A |
+| stand-in alias ports | 134 | 105 | **Parked**; they need the binder's port (STLport or a class header) | STLport kits, header rounds |
+| held | 114 | 75 | **Held** until their ruling or owner hold lifts (68 are E3 behind nf293 / nf297 style holds) | - |
+| self / binder respells | 101 | 71 | **Worked** where a line is a plain respell: one batch (P4B_SIG6) after a no-build read | B |
+| unit / thin row | 35 | 19 | **Worked**: these are A's E1 lines | A |
+| other, notes, tools, tables, strong-definer lines | 393 | 225 | read once by the coordinator with the strike list; no kit planned | coordinator |
+
+T3_STRIKE_CANDIDATES.tsv (461 lines whose addresses all agree) goes to the coordinator's idle gaps.
 
 ---
 
@@ -269,7 +312,7 @@ Conflict rules, since rows are no longer disjoint by range:
 
 | item | state | decision |
 |---|---|---|
-| N4_TOOLS3b | patch written, one of three tests clean | **B, first.** About an hour. Every self-respell kit of both agents stops needing the hand definer check, and B's first kits are not built yet while A's are staged, so the queue stays fed |
+| N4_TOOLS3b | patch written, one of three tests clean | **B, first.** About an hour. B tells the coordinator when a replay starts and ends; until ruling R9 says otherwise A runs no gate in that window and does its no-build reads (N1_B2, the E1 screens) then. Every self-respell kit of both agents stops needing the hand definer check, and B's first kits are not built yet while A's are staged, so the queue stays fed |
 | N4_FIX2 | built, not gated | **B, straight after 3b.** One gate, 0 rows |
 | Copied owner TUs (DRIFTED_24) | list made on the shared checkout | **B, wave 2** (P4B_CPY1): recheck with `git show` at the tip, then one resync kit under ruling R5. It is naming truth (stale spellings in landed text) and may free table lines as S1_TBL1 did |
 | N4_AUDIT2 (269 historical 6b candidates) | script and candidate list ready | **Coordinator**, as an idle-gap run like a census (`$S/tools4/audit2/audit2.py`, two workers, niced), not during a landing. Its table is a docs commit. If the coordinator has no gap in the first six hours it is dropped to the next plan; nothing waits on it |
@@ -314,7 +357,7 @@ Expected moves are estimates. Each kit has one build round unless the table says
 | B1 | B | N4_TOOLS3b | the 6b definer-census patch | 0 |
 | B2 | B | N4_FIX2 | the dual-path test driver fix | 0 |
 | B3 | B | S1_QM2 | CQuestManager.h round: two rows ready, three more one round each, three to T3 | 3 to 5 |
-| B4 | B | P4B_DAT1 | datum pilot: 40 split_fixable datums whose initializer row already binds the PDB name | 55 to 85 |
+| B4 | B | P4B_EP1 | initializer-pair pilot: 40 pairs whose initializer already defines the datum under its PDB name; the stand-in thunk row takes the initializer's TU | 60 to 100 |
 
 **Wave 2 (hours three to six): pilots that decide the large families.**
 
@@ -324,19 +367,20 @@ Expected moves are estimates. Each kit has one build round unless the table says
 | A6 | A | P4A_D4S | no-build slot-owner scan over D4 | 0 |
 | A7 | A | P4A_D4A | D4 pilot, 40 thin rows of one spelling | 15 to 25 |
 | A8 | A | P4A_E1N1 | E1 NEQ cluster (a): engine primitive-manager parents | 8 to 11 |
-| B5 | B | P4B_DAT1b | the other split_fixable datums and the B7 data lines without `_$E` rows | 110 to 190 |
+| B5 | B | P4B_EP2, P4B_EP3 | the other 33 pairs of pool (1); a 20-pair pilot of pool (2) | 60 to 110 |
 | B6 | B | P4B_STL1 | STLport pilot on C5 `_Rb_tree` variants | 20 to 30 |
 | B7 | B | P4B_CPY1 | resync of the drifted verbatim copies | 0 to 10 |
 | B8 | B | P4B_DN1 | the insufficient-evidence note on 2,144 descriptive lines | 0 |
 
-**Wave 3:** A: P4A_E3A (E3 pilot), D4 follow-on kits, P4A_E1U (the 117 unlisted emitters). B: P4B_DAT2 (datum identity pilot),
-P4B_STL2 (stand-in vector models), P4B_CP1 (counted-pointer instances), P4B_ANC1 (file-static anchors).
+**Wave 3:** A: P4A_E3A (E3 pilot), D4 follow-on kits, P4A_E1U (the 117 unlisted emitters). B: P4B_EP4 (pool 3: datum identity
+from the PDB initializer procs, then 30 pairs), P4B_STL2 (stand-in vector models), P4B_CP1 (counted-pointer instances), P4B_ANC1
+(file-static anchors).
 
 **Wave 4:** A: class and vft-coupled kits, K04-K06 group F. B: header rounds by ranking; follow-on kits of the pilots that passed.
 
-**Expected rate (estimate).** Wave 1 totals 90 to 140 moves in two to three hours if P4B_DAT1 holds, about 30 to 45 moves an
+**Expected rate (estimate).** Wave 1 totals 95 to 155 moves in two to three hours if P4B_EP1 holds, about 30 to 50 moves an
 hour for the pair; without it, about 15. Today's three-to-four-agent mean was 42 an hour, carried by the E1 generator kits.
-Wave 2 is 160 to 280 if the data route holds and the D4 and STLport pilots pass. Past that the rate depends on which pilots
+Wave 2 is 110 to 190 if the pair route holds and the D4 and STLport pilots pass. Past that the rate depends on which pilots
 pass; section 6 says what to do in each case.
 
 ---
@@ -362,8 +406,8 @@ pass; section 6 says what to do in each case.
 
 | result | then |
 |---|---|
-| P4B_DAT1 passes | B stays on data to the end of the split_fixable datums (DAT1b), then DAT2 and ANC1; STLport pilot in between as queue filler |
-| P4B_DAT1 fails | B goes to P4B_STL1; the data family gets a ruling request with the measured cause |
+| P4B_EP1 passes | B stays on initializer pairs through pools (1) and (2), then the pool (3) identity table and ANC1; the STLport pilot runs in between |
+| P4B_EP1 fails | B goes to P4B_STL1; the pair family gets a ruling request with the measured cause |
 | P4B_STL1 passes | STLport becomes B's main line after data: C5 in 60-address kits, then C6 by template family |
 | P4B_STL1 fails | B takes header rounds by ranking and P4B_CP1 |
 | P4A_D4A passes | A runs D4 kits of 60 to 100 by spelling |
@@ -374,8 +418,8 @@ pass; section 6 says what to do in each case.
 
 | id | question | who waits |
 |---|---|---|
-| R1 | Datum respells: may the row that **defines** the datum (the initializer TU) take the PDB data name in the same batch as its binders, proven by whole-object equality under the map plus a definer census for the data symbol? When the PDB name is a class static member and the row binds it through a row-local global, is a reference-only declaration of that class member in the row allowed, or is it a header port? | P4B_DAT1 |
-| R2 | A datum bound under two PDB names at one address (for example `?g_ThreadedFileManager@@3...` and `?Manager@CThreadedFile@@0...` at 0x013BC870): which rule picks the one name, and is the other an identity case? | P4B_DAT1 |
+| R1 | Initializer / atexit pairs: may the stand-in thunk row (`GlobalMethodTailThunk_<addr>`) be replaced by the initializer's TU, as 0x01228AF1 was, in batches? Is the thunk row an Option S thin row that includes the initializer's file, or a second copy of the TU? Is the pair's LNK2005 on the static still booked debt under the static-pair rule, and how does gate step 7 read it for 40 pairs? | P4B_EP1 |
+| R2 | When the initializer TU must change the datum's type to define it under the PDB name (97 of the 107 split_fixable datums have a stand-in type on some binder), is that row port inside the pair kit, under the header-test rule, or a kit of its own first (parents-first)? | P4B_EP3 |
 | R3 | rtti_conflict vftables: may a kit carry a `??_7` in its rename map when the new class spelling is the RTTI class, every emitter of the vftable is in the kit, and vtgate2 changes by removals only? | P4A_VFT1 |
 | R4 | D4: is a retail vftable slot plus the RTTI class enough to name a scalar deleting destructor whose class the labels do not give, and do `??_E` vector deleting destructors stay out? | P4A_D4S |
 | R5 | Verbatim TU copies: is a resync kit proven by the copy's graded leaf alone (LEAFEQ unchanged) plus the owner's text equality, and should the gate stop a kit that changes an owner without its copies? | P4B_CPY1 |
@@ -392,7 +436,7 @@ pass; section 6 says what to do in each case.
 |---|---|---|
 | Three agents: two range sweeps and tools | Two agents by route; tools folded into B's first hour and the coordinator's gaps | the limit is two agents; the range pools are spent (81 and 248 untouched lines) |
 | Row-range kits S1_01..46, S2_01..46 | retired | S1_01 passed 15 of 39; route-first replaced it on 2026-12-16 |
-| `_$E` at order 7, data at order 13 | data first | 107 split_fixable datums gate 181 open `_$E` rows; 342 open datums gate 569 |
+| `_$E` at order 7, data at order 13 | initializer pairs first | 73 pairs need one file each for up to 217 moves; 342 open datums gate 569 open `_$E` rows |
 | E1 ahead of everything | E1's ranked remainder first for A, then D4 on the same tools | 199 thin rows landed; 99 EQ rows remain, 458 need parents, verdicts or emitters |
 | STLport at order 9, behind E1 / D4 / `_$E` / D5 | STLport pilot in wave 2 | earlier kits batched 15 to 121 rows; 3,440 records; it blocks nest moves, K04-K06 group F and an E1 cluster |
 | Header rounds inside the sweep | header rounds after the pilots | 4 of 9 and 0 of 2 attempted lines passed |
@@ -403,10 +447,10 @@ pass; section 6 says what to do in each case.
 
 ## 8. Risks and open questions
 
-1. **The data route is unpiloted.** Its leverage is measured from the tables, not from a build. The stand-in datum spellings may
-   sit in rows that define the datum with a different type (`UCCountedPointerStatic` v `V?$CCountedPointer@...`), and a type
-   change in the definer is not a reference rename. P4B_DAT1 picks the 73 datums whose initializer row already binds the PDB
-   name first for that reason. If under half close, the estimate of section 5 falls to the leftover rate.
+1. **The initializer-pair route is unpiloted at scale.** Its leverage is measured from the tables and from two landed
+   precedents, not from a batch build. The initializer TU may emit a thunk that differs from retail's, and gate step 7 will see
+   one LNK2005 per pair on the static. P4B_EP1 measures both. If under half the pairs close, section 5's estimate falls to the
+   leftover rate.
 2. **`reloc_bindings.tsv` keeps one witness per (symbol, target),** so the datum list per `_$E` row is a lower bound; some of the
    241 "no table datum" rows may bind a datum another row witnesses. The census pairs give the full list; B checks them per kit.
 3. **`untried` overstates.** It counts T3 lines and kit LEFT files, not the agents' lane pools. The header_test_first lines in
