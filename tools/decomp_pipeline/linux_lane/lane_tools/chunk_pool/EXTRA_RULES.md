@@ -845,3 +845,12 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   `NOHOME_BOOK.tsv` (step 3n, shape `addr:<hex>` or `emitter:<hex>`; no README or T3-text bookings). Step 3d stops when a symbol the
   kit removes is still defined or referenced by a landed object outside the kit (a reference-only object is never cleared); its stop
   is reported at the end of step 5 with step 5's reasons. Keep `$S/orphan_cache` between landings.
+- **N1_DIS route under the applied gate** (advisor ruling, 2026-12-16, N1 round 6 handback; supersedes the 2026-12-15 rulings that the 35 B
+  0x00995DC0 copy and the 9 B 0x00996EA0 / 0x00996ED0 copies are not renamed). The nohome table holds one shape per symbol and is not
+  widened: 0x00995DC0's 35 B body is CDataInputStream()'s under `??0CDataStream@@QAE@XZ`, a misname, not a second shape. Port 0x00995DC0
+  alone (not the nf378 family 0x00995DF0 / 0x00997240, which do not block). One probe decides where it lands: if it gates alone against
+  HEAD it is its own kit directly ahead of N1_DIS (the N1_TCP0 pattern), otherwise it folds into N1_DIS. 0x00996EA0 and 0x00996ED0 become
+  thin rows of the 0x00993B50 unit (both PDBs place them in lib_data_stream.obj). 0x00996ED0's name follows the landed precedent for a
+  `??_E` (Ego_r + FableWin) / `??_G` (Ego_d) split, noting both spellings; it is not a plain one-PDB name. The letters-only follow-on is
+  piloted on one row; if 6b stops, the fix is declaration-only (reference the unit's strong home), never a looser 6b, and it removes the
+  stale `??0CDataStream@@QAE@XZ emitter:` booking. One build round; on failure, a T3 line and on to groups O/F/W/T.
